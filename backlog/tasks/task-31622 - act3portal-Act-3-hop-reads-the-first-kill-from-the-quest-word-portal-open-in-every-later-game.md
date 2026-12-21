@@ -1,9 +1,7 @@
 ---
 id: TASK-31622
-title: >-
-  act3portal: Act 3 hop reads the first kill from the quest word (portal open in
-  every later game)
-status: Verify
+title: "act3portal: Act 3 hop reads the first kill from the quest word (portal open in every later game)"
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:06:00Z'
@@ -18,9 +16,10 @@ ordinal: 30721000
 card: "act3portal"
 no_milestone: "ad hoc fix"
 branch: agent/act3portal
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #2728 (commit 47f86e5, 2026-12-10); not verified live"
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight."
 owns:
   - "internal/task/act3.go"
   - "internal/task/act3_test.go"
@@ -47,3 +46,5 @@ decomp62 V: the portal is open from level creation once the first kill set quest
 - [x] #2 Board blurb says automatic after first kill, any time after, never while farming
 - [x] #3 effcfg hash bfaf8094fdc6 unchanged
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight.

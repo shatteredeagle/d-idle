@@ -16,7 +16,9 @@ ordinal: 735600
 card: "chickenprior"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review, item 3"
 branch: agent/chickenprior
-lane: next
+lane: later
+lane_note: "opt-in treatment rows; owner rule (align with SoloLeveling unless proven bad) decides the default, not this card; run when the lab has a drain slot"
+live_check: "Paired Earned rows level.fresh-andariel-b-chicken (seeds 2820-2825) and level.fresh-andariel-sorc-b-chicken against their -b controls (chickenPct 10, drinkLifePct 75, drinkManaPct 55): compare deaths and time to the Andariel kill, writes after start 0."
 verified: U
 owns:
   - "internal/env/tuning_combat.go"

@@ -3,7 +3,7 @@ id: TASK-74897
 title: >-
   packinv: inventory of upstream drafts and decomp findings ranked by contract
   readiness
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:14:00Z'
@@ -19,9 +19,9 @@ card: "packinv"
 no_milestone: "decomp standing mode, owner decision 2026-12-17"
 branch: agent/packinv
 lane: now
-verified: U
-result: "Inventory written: docs/upstream/pack-inventory-2026-12-17.md. 197 of 199 of our upstream PRs merged, #855 open (feature), almost every old draft merged. Unmerged packs ranked: 1 monster-block-r2, 2 cairn-portal-r1, 3 death-corpse-exp; lab differentials ranked. Docs only, nothing posted, not verified live."
-evidence: "gh pr list --repo psi29a/d2decomped --state all --author @me (read only); files read named per row in the doc; tools/preflight-local.sh"
+verified: "offline"
+result: "Inventory written: docs/upstream/pack-inventory-2026-12-17.md. 197 of 199 of our upstream PRs merged, #855 open (feature), almost every old draft merged. Unmerged packs ranked: 1 monster-block-r2, 2 cairn-portal-r1, 3 death-corpse-exp; lab differentials ranked. Docs only, nothing posted, not verified live. | Closed Done offline 2026-12-20 (bclean-verify8): docs/research/finding card: its output is the named doc or probe, nothing runs live (verify-matrix 2026-12-17 class X/D)"
+evidence: "gh pr list --repo psi29a/d2decomped --state all --author @me (read only); files read named per row in the doc; tools/preflight-local.sh | closing basis: docs/research/finding card: its output is the named doc or probe, nothing runs live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/upstream/pack-inventory-2026-12-17.md"
 exclusive: []

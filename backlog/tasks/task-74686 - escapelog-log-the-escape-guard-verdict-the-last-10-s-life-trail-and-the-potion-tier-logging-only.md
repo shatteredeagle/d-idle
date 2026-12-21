@@ -3,7 +3,7 @@ id: TASK-74686
 title: >-
   escapelog: log the escape-guard verdict, the last-10 s life trail and the
   potion tier (logging only)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:22:00Z'
@@ -19,7 +19,7 @@ ordinal: 68911000
 card: "escapelog"
 branch: agent/escapelog
 lane: next
-verified: U
+verified: "live"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/safety_test.go"
@@ -33,8 +33,8 @@ owns:
   - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Logging only: Decide and every threshold unchanged."
-evidence: "go test -p 1 ./internal/combat ./internal/bot on the worker host; TestEscapeBlockedNamesGuardAndLeavesDecideAlone, TestAutopsyLifeTrailAndPotionTiers (Sorceress and Paladin)"
+result: "merged, not verified live. Logging only: Decide and every threshold unchanged. | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned run F 6140: bot.log 4 'combat escape blocked' lines and 'death autopsy:' line carry the new logging"
+evidence: "go test -p 1 ./internal/combat ./internal/bot on the worker host; TestEscapeBlockedNamesGuardAndLeavesDecideAlone, TestAutopsyLifeTrailAndPotionTiers (Sorceress and Paladin) | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone."
 ---
 
 ## Description

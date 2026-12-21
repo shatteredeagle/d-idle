@@ -9,8 +9,7 @@ labels:
   - d2d
   - research
   - lane-lab
-dependencies:
-  - TASK-74974
+dependencies: []
 priority: high
 ordinal: 68979000
 card: "sr-p6-split"

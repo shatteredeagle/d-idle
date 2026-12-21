@@ -3,7 +3,7 @@ id: TASK-74996
 title: >-
   posted1: posted lines for upstream PRs 1142 (monster-block) and 1143
   (death-corpse-exp)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T22:51:00Z'
@@ -19,9 +19,9 @@ card: "posted1"
 no_milestone: "decomp standing mode, owner decision 2026-12-17"
 branch: agent/posted1
 lane: now
-verified: U
-result: "posted lines for #1142 and #1143 added to both packs; read-only on GitHub, not verified live beyond gh pr view"
-evidence: "gh pr list --repo psi29a/d2decomped --author @me --state open; gh pr view 1142 / 1143; tools/preflight-local.sh"
+verified: "offline"
+result: "posted lines for #1142 and #1143 added to both packs; read-only on GitHub, not verified live beyond gh pr view | Closed Done offline 2026-12-20 (bclean-verify8): docs/research/finding card: its output is the named doc or probe, nothing runs live (verify-matrix 2026-12-17 class X/D)"
+evidence: "gh pr list --repo psi29a/d2decomped --author @me --state open; gh pr view 1142 / 1143; tools/preflight-local.sh | closing basis: docs/research/finding card: its output is the named doc or probe, nothing runs live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/research/pr-monster-block-evidence-pack.md"
   - "docs/research/pr-death-corpse-evidence-pack.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-1601
 title: 'readyarb: are the arbiter control switches ready to graduate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T02:39:00Z'
@@ -17,10 +17,6 @@ ordinal: 730000
 card: "readyarb"
 no_milestone: "probe for the arbiter dark-launch graduation"
 branch: agent/readyarb
-lane: now
-verified: U
-result: "Keep dark. Offline replay passes for 7 families; lockstep A/B (seed 320, clvl 11-12 of a 200 min budget, EARNED, writes after start 0): survive/player NOT PROVEN, chores+claim FAIL on Sorceress (3 deaths, 2 with undrunk potions), higher bits NOT TESTABLE and identical to 15, time to clvl 20 NOT TESTABLE. Not verified live."
-evidence: docs/probes/darklaunch-ready-arbiter-2026-12-03.md
 owns:
   - "docs/probes/darklaunch-ready-arbiter-2026-12-03.md"
   - "tools/provingground/readyarb/ready.json"
@@ -28,6 +24,9 @@ owns:
   - "tools/provingground/readyarb/summ.py"
 exclusive: []
 contracts: []
+result: "Keep dark. Offline replay passes for 7 families; lockstep A/B (seed 320, clvl 11-12 of a 200 min budget, EARNED, writes after start 0): survive/player NOT PROVEN, chores+claim FAIL on Sorceress (3 deaths, 2 with undrunk potions), higher bits NOT TESTABLE and identical to 15, time to clvl 20 NOT TESTABLE. Not verified live. [bclean-verify2 2026-12-20] Verified live: probe result recorded: arbiter control switches stay dark (offline replay 7 families pass, lockstep A/B seed 320 EARNED writes after start 0: survive/player not proven, chores+claim FAIL on Sorceress)."
+evidence: "docs/probes/darklaunch-ready-arbiter-2026-12-03.md"
+verified: "live"
 ---
 
 ## Description

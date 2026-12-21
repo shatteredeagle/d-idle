@@ -1,7 +1,7 @@
 ---
 id: TASK-51605
 title: 'gidfix: correct decomp78 after the Gidbinn PR verification failed'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:15:00Z'
@@ -17,8 +17,8 @@ ordinal: 50302000
 card: "gidfix"
 branch: agent/gidfix
 lane: next
-verified: U
-evidence: "merged via queue #2830 (commit 068206c, 2026-12-11); not verified live"
+verified: offline
+evidence: "docs/research/decomp78-correction-2026-12-10.md; docs/upstream/pack-inventory-2026-12-17.md"
 owns:
   - "docs/research/decomp78-correction-2026-12-10.md"
   - "docs/research/decomp78-gidbinn-2026-12-10.md"
@@ -28,7 +28,7 @@ owns:
   - "tools/emu/d78_gid.py"
 exclusive: []
 contracts: []
-result: "decomp78 drop-trigger claim retracted (only class-407 units carry record 0x11); PR candidate dropped; audit and bot check in the correction doc. Docs only, nothing run, not verified live."
+result: "closed: the decomp78 claim was retracted and the candidate dropped (docs/upstream/pack-inventory-2026-12-17.md lists gidbinn-drop-trigger as DROPPED 2026-12-10); docs-only correction record."
 ---
 
 ## Description
@@ -41,3 +41,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 Correction doc written, banners on the affected files, audit and bot check listed
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). closed: the decomp78 claim was retracted and the candidate dropped (docs/upstream/pack-inventory-2026-12-17.md lists gidbinn-drop-trigger as DROPPED 2026-12-10); docs-only correction record.

@@ -19,7 +19,6 @@ no_milestone: "follow-up of earnedandy"
 branch: agent/stagefix
 result: "Offline: gear tier seeds now start with a ledgered debug clearinv (SETUP-EQUIPPED kept); the bot logs every change of unmet act gate items. NOT verified live (no staged Proving Ground seed run)."
 evidence: "internal/bot/actgate_test.go TestActGateLogsEachChange; cmd/d2scenario TestApplySeedsGearTierClearsThePackFirst"
-lane: next
 owns:
   - "internal/scenario/setup.go"
   - "internal/scenario/geartier_test.go"
@@ -31,6 +30,9 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+lane: "later"
+live_check: "lab: SETUP-EQUIPPED held-out row Paladin T18 seed 101 (tools/provingground/run.sh); success: ledgered 'debug clearinv' before the tier gives, the give succeeds, act gate 'unmet' line logs each change (the log half is seen: 'act gate unmet: the board holds the boss back' in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN))."
+lane_note: "kept in Verify: live check still wanted: staged gear-tier seed not run since the fix; only the act-gate log half is seen in earned runs."
 ---
 
 ## Description

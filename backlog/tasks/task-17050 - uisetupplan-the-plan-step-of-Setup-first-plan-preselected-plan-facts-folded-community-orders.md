@@ -1,14 +1,13 @@
 ---
 id: TASK-17050
 title: 'uisetupplan: the plan step of Setup, first plan preselected, plan facts, folded community orders'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T06:00:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -16,19 +15,20 @@ ordinal: 15002000
 card: "uisetupplan"
 no_milestone: "build pages redesign line card 3 (docs/research/ui-build-pages-review-2026-12-07.md)"
 branch: agent/uisetupplan
-lane: next
 wireframe: "https://claude.ai/artifact/YTw7VLiGTVbce3LFP1tSzw"
-verified: U
+verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/characters.js"
   - "internal/watch/web/characters.css"
   - "internal/watch/web/characters.json"
   - "internal/watch/charactersui_test.go"
   - "tools/uishots/setupcheck.py"
-result: "Plan step of Setup on the planfacts /api/plans: the first vetted plan is preselected and marked Suggested, No plan is the last radio and never preselected; each card shows the short name, one sentence, how it plays, three You will see lines (levels 12, 18, 30), run length and planned re-spends, a proof only when measured (one shared footnote otherwise); community orders are one folded group, named and described, never preselected; a what-is-a-plan line; radio group with aria-labelledby/describedby. Tests: node stub-DOM test, Go words test, setupcheck.py at 390 and 1280 for Sorceress and Paladin (all pass on the fixture viewer). Not verified on a live bot. Gap: POST /api/characters takes a build id, so a community order is sent as its build (the build's default order), not the specific order picked; needs charsel/plan.go to accept an order id."
+result: "Plan step of Setup on the planfacts /api/plans: the first vetted plan is preselected and marked Suggested, No plan is the last radio and never preselected; each card shows the short name, one sentence, how it plays, three You will see lines (levels 12, 18, 30), run length and planned re-spends, a proof only when measured (one shared footnote otherwise); community orders are one folded group, named and described, never preselected; a what-is-a-plan line; radio group with aria-labelledby/describedby. Tests: node stub-DOM test, Go words test, setupcheck.py at 390 and 1280 for Sorceress and Paladin (all pass on the fixture viewer). Not verified on a live bot. Gap: POST /api/characters takes a build id, so a community order is sent as its build (the build's default order), not the specific order picked; needs charsel/plan.go to accept an order id. | Cleanup 2026-12-20 (bclean-verify4): rendered plan step check passes."
 exclusive: []
 contracts: []
-evidence: "Verify batch 3 (api-verify-20261217c, 2026-12-16): offline-proven on main: charactersui_test.go TestCharactersPlanStepWords and TestCharactersUIJS (preselect first vetted plan, No plan last, folded community orders, proof only when measured); web/characters.js planSuggested chip; go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ok. Still needs: setupcheck.py at 390 and 1280 px for Sorceress and Paladin (44 px controls)."
+evidence: "Verify batch 3 (api-verify-20261217c, 2026-12-16): offline-proven on main: charactersui_test.go TestCharactersPlanStepWords and TestCharactersUIJS (preselect first vetted plan, No plan last, folded community orders, proof only when measured); web/characters.js planSuggested chip; go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ok. Still needs: setupcheck.py at 390 and 1280 px for Sorceress and Paladin (44 px controls). | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): setupcheck.py ok: plan step preselects the first vetted plan, No plan last, community orders folded."
 ---
 
 ## Description

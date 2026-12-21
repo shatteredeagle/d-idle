@@ -1,7 +1,7 @@
 ---
 id: TASK-2370
 title: 'questionswave1: drop the live questions, wave 1 (engine side)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:00:00Z'
@@ -10,7 +10,6 @@ labels:
   - bot
   - feature
   - ladder
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -50,7 +49,7 @@ owns:
   - "docs/adr/README.md"
   - "docs/decisions.md"
 evidence: "docs/design/player-questions-review-2026-12-05.md; docs/probes/questions-evidence-2026-12-05.md; docs/probes/cardsoff-2026-12-05.md"
-result: "Wave 1 engine side done offline: hcparity (hc constant in the key, no hardcore risk rows or defaults, data test), qevidence (docs/probes/questions-evidence-2026-12-05.md), sheetisolation (no shared knob or point; 16 rows, 53 options, 99,202,320 combinations), cardsoff (knob ladder.cards ships 0, reversible, two-class tests, scripted profiles and the T0 drill set it 1), ADR 0034 and the decisions index. Arena smoke (CHEATED setup, Windows PC lab): kills of 8 cards off vs on: Paladin 6 vs 7, Sorceress 8 vs 2 of 3 judged (the on arm was stopped four times by the PC owner watchdog; seeds 3513-3517 still to run). NOT verified live with a person; the cards-off change is tested offline."
+result: "Wave 1 engine side done offline: hcparity (hc constant in the key, no hardcore risk rows or defaults, data test), qevidence (docs/probes/questions-evidence-2026-12-05.md), sheetisolation (no shared knob or point; 16 rows, 53 options, 99,202,320 combinations), cardsoff (knob ladder.cards ships 0, reversible, two-class tests, scripted profiles and the T0 drill set it 1), ADR 0034 and the decisions index. Arena smoke (CHEATED setup, Windows PC lab): kills of 8 cards off vs on: Paladin 6 vs 7, Sorceress 8 vs 2 of 3 judged (the on arm was stopped four times by the PC owner watchdog; seeds 3513-3517 still to run). NOT verified live with a person; the cards-off change is tested offline. Cleanup 2026-12-20: closed offline: decision-data tests and docs are the whole deliverable (ADR 0034, no live questions); no live check exists."
 controls: "cardsoff arena arms: see docs/probes/cardsoff-2026-12-05.md"
 exclusive: []
 contracts: []

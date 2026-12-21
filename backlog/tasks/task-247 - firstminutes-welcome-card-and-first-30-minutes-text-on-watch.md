@@ -1,7 +1,7 @@
 ---
 id: TASK-247
 title: 'firstminutes: welcome card and first-30-minutes text on /watch'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-10T16:55:00Z'
@@ -9,12 +9,14 @@ updated_date: '2026-11-27T02:02:00Z'
 labels:
   - watch
   - feature
-  - lane-bot
+  - lane-api
 milestone: m-1
 dependencies: []
 priority: medium
 ordinal: 185000
 card: "firstminutes"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/onboarding.md"
   - "data/onboarding"
@@ -24,8 +26,9 @@ owns:
   - "internal/watch/onboarding_test.go"
 exclusive: []
 contracts: []
-result: "BUILT offline 2026-11-11 (branch agent/onboarding): panel web/panels/onboarding, /api/onboarding, data/onboarding/en.json, docs/onboarding.md. Tests: Go state/endpoints, node DOM golden, pattern tests, uilint. Not verified live or in a browser. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: looked at in a real browser on a fresh hero (live check, not done)."
-lane: next
+result: "BUILT offline 2026-11-11 (branch agent/onboarding): panel web/panels/onboarding, /api/onboarding, data/onboarding/en.json, docs/onboarding.md. Tests: Go state/endpoints, node DOM golden, pattern tests, uilint. Not verified live or in a browser. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: looked at in a real browser on a fresh hero (live check, not done). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Box 4 (looked at in a real browser on a fresh hero) is a look, dismissed by ADR 0031 point 1."
+verified: offline
+evidence: "go test ./internal/watch (onboarding state and endpoints), node DOM golden, uilint (card result 2026-11-11); fresh-hero browser look dismissed by ADR 0031 point 1 (synthetic proof replaces a user look) Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

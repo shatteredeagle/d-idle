@@ -19,6 +19,7 @@ branch: agent/w-lastchar
 lane: later
 verified: U
 evidence: "merged via queue #2897 (commit 94c33c0, 2026-12-11); not verified live"
+live_check: "bundle on the lab Mac or Windows PC: switch hero, restart the app; success = it reopens on active-char, not the first hero (test TestRunResumesLastPlayedHero already green)"
 owns:
   - "deploy/d2d-container/**"
   - "cmd/didlebundle/**"
@@ -37,3 +38,5 @@ Why: active-char was ignored when the save is not under instances/*/d2d or XDG. 
 <!-- AC:BEGIN -->
 - [x] #1 entrypoint checks D2D_USER_DIR/save and data/save, test red before and green after
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: bundle on the lab Mac or Windows PC: switch hero, restart the app; success = it reopens on active-char, not the first hero (test TestRunResumesLastPlayedHero already green)

@@ -16,11 +16,12 @@ ordinal: 50301000
 card: "bosscapneeds"
 no_milestone: "held 0.1.9 fix"
 branch: agent/land019-p2
-lane: next
+lane: later
 ship: on
 result: "Gave-up cap now raises Needs-you row quest:gaveup:<id> (Try again = the existing retry route, which lifts the cap); cleared on lift or quest done. Offline only (not verified live). TestGaveUpNeedsRowAndTryAgain fails on old code (no row), Paladin and Sorceress. No knob: app config hash unchanged."
 evidence: "log line: quest board: gave up spending gold on <quest>"
 verified: U
+live_check: "same trigger as TASK-50901: GET /api/glance has needs row quest:gaveup:<id>; Try again lifts the cap and clears it"
 owns:
   - "internal/questboard/"
   - "internal/bot/"
@@ -47,3 +48,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 Needs-you row quest:gaveup:<id> with Try again (existing retry route), Paladin and Sorceress
 - [x] #2 docs/questboard.md spend cap section updated
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: same trigger as TASK-50901: GET /api/glance has needs row quest:gaveup:<id>; Try again lifts the cap and clears it

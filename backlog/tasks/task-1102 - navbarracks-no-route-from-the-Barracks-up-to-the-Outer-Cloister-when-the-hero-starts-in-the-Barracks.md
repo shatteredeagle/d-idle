@@ -20,10 +20,11 @@ owns:
   - "internal/d2dworld/"
 exclusive: []
 contracts: []
-result: "Cause found offline, NOT verified live: unprovenTarget planned only every fifth cell of a 131 cell frontier, so a sealed pocket sorting before the 4 real strip cells hid them (live error reproduced by TestExitToFindsTheStripBehindASealedFrontierPocket, fails on the old code); fixed, plus stage 2 skips unreachable pockets. AC #1 needs the lab rerun (knobs3way barracks-return Paladin 11 3); U whether warp 38 64 lies inside the real 63000 cell grid. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: nav.barracks-return GREEN for Paladin seeds 11 and 3 with the knobs off and with nav.fullGrid, nav.warpRead, q."
+result: "Cause found offline, NOT verified live: unprovenTarget planned only every fifth cell of a 131 cell frontier, so a sealed pocket sorting before the 4 real strip cells hid them (live error reproduced by TestExitToFindsTheStripBehindASealedFrontierPocket, fails on the old code); fixed, plus stage 2 skips unreachable pockets. AC #1 needs the lab rerun (knobs3way barracks-return Paladin 11 3); U whether warp 38 64 lies inside the real 63000 cell grid. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: nav.barracks-return GREEN for Paladin seeds 11 and 3 with the knobs off and with nav.fullGrid, nav.warpRead, q. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 partial: true
 partial_reason: "merged on origin/main (3b9260e75 Merge agent/navdodge: navdodge: ExitTo door toward); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 nav.barracks-return GREEN for Paladin seeds 11 and 3 with the knobs of"
 merge_hash: "3b9260e75"
+live_check: "Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/navexit.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) row nav.barracks-return, Paladin 11 and 3, with the knobs off and with nav.fullGrid, nav.warpRead, quests.layoutRead on; success = GREEN, route Barracks to Outer Cloister found"
 ---
 
 ## Description

@@ -1,14 +1,13 @@
 ---
 id: TASK-1260
 title: 'dark-combat.deliveryUpkeep: dark-launch knob combat.deliveryUpkeep (ledger mirror)'
-status: Dark
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
 milestone: m-13
 dependencies: []
@@ -21,6 +20,8 @@ owns:
   - "data/darklaunch/combat.deliveryUpkeep.json"
 exclusive: []
 contracts: []
+result: "ledger row default-on (data/darklaunch/combat.deliveryUpkeep.json): graduated 2026-12-04 to mode 2 by owner approval (card dlgrad1); the knob stays as a rollback mode switch; not verified live. Status synced by tools/backlog/darkcards.py sync in backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "commit 8091dab4a4 (dlgrad1)"
 ---
 
 ## Description
@@ -33,5 +34,5 @@ Mirror of data/darklaunch/combat.deliveryUpkeep.json, kept by tools/backlog/dark
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->

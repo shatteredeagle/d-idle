@@ -21,6 +21,7 @@ lane: next
 verified: U
 ship: on
 allow-adr: true
+live_check: "Earned Paladin run with a pending quest reward in town; success: the hero heals, shops and repairs at the NPC while the reward is pending (chores done lists heal or shop with the reward unclaimed)"
 owns:
   - "internal/town/rewardhold.go"
   - "internal/town/rewardhold_test.go"
@@ -40,7 +41,7 @@ owns:
   - "docs/live1.md"
   - "docs/decisions.md"
 evidence: "go vet + go test -p 1 internal/town, internal/bot, internal/task on the worker host at nice 19; offline only"
-result: "The town reward hold (openNPC ErrRewardHold, HealHeld, SetRewardHold) and the low life gate's hand-in-first branch from #2346 are removed: the town heals, shops, repairs, stashes, identifies and gambles at an NPC that owes the player a quest reward. The player's claim path is unchanged (step executor and claim list refuse the bot's claim talk; the Hand in tap lifts it). Class-agnostic, no knob. Tests on Paladin and Sorceress (bot: 64% life in town with the Cain report at Akara heals and keeps the reward held; town sim: Akara heals and sells). NOT verified live: whether the heal contact pays the reward in passing (live1 L4)."
+result: "The town reward hold (openNPC ErrRewardHold, HealHeld, SetRewardHold) and the low life gate's hand-in-first branch from #2346 are removed: the town heals, shops, repairs, stashes, identifies and gambles at an NPC that owes the player a quest reward. The player's claim path is unchanged (step executor and claim list refuse the bot's claim talk; the Hand in tap lifts it). Class-agnostic, no knob. Tests on Paladin and Sorceress (bot: 64% life in town with the Cain report at Akara heals and keeps the reward held; town sim: Akara heals and sells). NOT verified live: whether the heal contact pays the reward in passing (live1 L4). Cleanup 2026-12-20: stays Verify; no earned log line isolates the pending-reward case."
 exclusive: []
 contracts: []
 ---

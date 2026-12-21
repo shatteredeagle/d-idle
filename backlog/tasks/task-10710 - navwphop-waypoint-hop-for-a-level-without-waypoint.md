@@ -18,6 +18,7 @@ card: "navwphop"
 no_milestone: "follows slice A/B 2026-12-07"
 branch: agent/navvoid9905
 lane: next
+live_check: "An Earned run (Paladin or Sorceress) that dies or chickens in Catacombs 4 (level 37) and returns with no town portal: grep the bot log for 'nav: waypoint hop toward a level without waypoint' with via=Catacombs 2 and then a successful arrival at level 37; success: the line appears at least once and the 'no route' error does not. Runs 6140 and 3007 never logged it (0 hits)."
 verified: U
 owns:
   - "internal/nav/exit.go"

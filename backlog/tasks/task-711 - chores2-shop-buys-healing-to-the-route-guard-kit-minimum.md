@@ -26,9 +26,10 @@ owns:
   - "cmd/d2bot/adapters.go"
   - "docs/probes/chores2-2026-11-21.md"
 exclusive: []
-result: "Restock and stash withdraw now satisfy the route guard kit (belt+pack, KitHealing), kit-only guard block inserts chores; unit tests Paladin+Sorceress green on the builder; live on the builder the guard restocks, but act1.tools.malus Paladin 11 stays BLOCKED (cheated hero drains potions on the road); not verified GREEN closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: act1.tools.malus Paladin 11 and Sorceress 3 GREEN on the builder (CHEATED setup, mechanics only)."
+result: "Restock and stash withdraw now satisfy the route guard kit (belt+pack, KitHealing), kit-only guard block inserts chores; unit tests Paladin+Sorceress green on the builder; live on the builder the guard restocks, but act1.tools.malus Paladin 11 stays BLOCKED (cheated hero drains potions on the road); not verified GREEN closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: act1.tools.malus Paladin 11 and Sorceress 3 GREEN on the builder (CHEATED setup, mechanics only). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 contracts: []
 lane: next
+live_check: "Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/act1more.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) row act1.tools.malus (Tools of the Trade); success = shop restock satisfies the route guard kit and the row is GREEN"
 ---
 
 ## Description

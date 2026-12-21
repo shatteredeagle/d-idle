@@ -29,8 +29,10 @@ owns:
   - "docs/lootmemory.md"
   - "docs/knobs.md"
 exclusive: []
-result: "Built and tested offline on Sorceress and Paladin (sim, game tables on the worker host); NOT verified live. Build-specific: nothing (class-generic, knobs loot.mem*). closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check after a pack fight on d2d, the hero walks back for a pile dropped beyond 30 subtiles (loot_memory l."
+result: "Built and tested offline on Sorceress and Paladin (sim, game tables on the worker host); NOT verified live. Build-specific: nothing (class-generic, knobs loot.mem*). closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check after a pack fight on d2d, the hero walks back for a pile dropped beyond 30 subtiles (loot_memory l. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 contracts: []
+lane: "next"
+live_check: "after a pack fight on d2d, the hero walks back for a pile dropped beyond 30 subtiles: success = loot_memory log line followed by a pickup of that pile; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description

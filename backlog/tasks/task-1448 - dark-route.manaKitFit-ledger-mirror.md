@@ -1,14 +1,13 @@
 ---
 id: TASK-1448
 title: 'dark-route.manaKitFit: dark-launch knob route.manaKitFit (ledger mirror)'
-status: Dark
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:52:17Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
 milestone: m-13
 dependencies: []
@@ -21,6 +20,8 @@ owns:
   - "data/darklaunch/route.manaKitFit.json"
 exclusive: []
 contracts: []
+result: "ledger row default-on (data/darklaunch/route.manaKitFit.json): graduated 2026-12-04, knob deleted (card dlgrad2). Status synced by tools/backlog/darkcards.py sync in backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "commit 1f74fd6aca (dlgrad2)"
 ---
 
 ## Description
@@ -33,5 +34,5 @@ Mirror of data/darklaunch/route.manaKitFit.json, kept by tools/backlog/darkcards
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-74423
 title: 'fixeskey: accept fixes: main-red card key'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:15:00Z'
@@ -17,8 +17,8 @@ ordinal: 68752000
 card: "fixeskey"
 branch: agent/fixeskey
 lane: next
-verified: U
-evidence: "merged via queue #3228 (commit bd32ab2, 2026-12-14); not verified live"
+verified: offline
+evidence: "python3 -I tools/backlog/test_check.py; python3 -I tools/backlog/check.py runs in every preflight ; earlier: python3 -I tools/backlog/test_check.py; python3 -I tools/backlog/check.py runs in every preflight ; earlier: merged via queue #3228 (commit bd32ab2, 2026-12-14); not verified live"
 owns:
   - "tools/backlog/check.py"
   - "tools/backlog/new_task.py"
@@ -27,7 +27,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
-result: "fixes: main-red accepted by check.py (other values rejected), new_task.py --fixes, documented; offline unit tests only, not verified live"
+result: "fixes: main-red accepted by check.py (other values rejected), new_task.py --fixes, documented; offline unit tests only, not verified live | Cleanup 2026-12-20 (bclean-verify7): fixes: main-red key accepted by check.py; unit tests are the proof (tooling, no live system) | Cleanup 2026-12-20 (bclean-verify7): fixes: main-red key accepted by check.py; unit tests are the proof (tooling, no live system)"
 ---
 
 ## Description

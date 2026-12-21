@@ -1,7 +1,7 @@
 ---
 id: TASK-74652
 title: 'uireplaybuild: replay.py answers /api/hero/build and /api/respec like uishots'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -18,15 +18,15 @@ ordinal: 68885000
 card: "uireplaybuild"
 branch: agent/uireplaybuild
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/tools/replay.py"
   - "ui/tools/test_replay.py"
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
-result: "replay.py answers GET /api/hero/build (and ?detail=), POST /api/hero/build and POST /api/respec like the Go fixture of TASK-74651, scenario ok (stateful) and refuse (409 locked, not_now). Merged, not verified live (no app run against it)."
-evidence: "python3 -I ui/tools/test_replay.py (15 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
+result: "replay.py answers GET /api/hero/build (and ?detail=), POST /api/hero/build and POST /api/respec like the Go fixture of TASK-74651, scenario ok (stateful) and refuse (409 locked, not_now). Merged, not verified live (no app run against it). | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "python3 -I ui/tools/test_replay.py (15 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths) | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

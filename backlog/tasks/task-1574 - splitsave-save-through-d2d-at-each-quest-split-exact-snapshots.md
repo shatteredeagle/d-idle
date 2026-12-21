@@ -1,7 +1,7 @@
 ---
 id: TASK-1574
 title: 'splitsave: save through d2d at each quest split, exact snapshots'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T19:53:00Z'
@@ -17,7 +17,6 @@ priority: medium
 ordinal: 720000
 card: "splitsave"
 branch: agent/splitsave
-lane: next
 owns:
   - "internal/bot/splitlog.go"
   - "internal/bot/splitlog_test.go"
@@ -31,8 +30,9 @@ owns:
   - "docs/research/fork-save-verb-2026-12-03.md"
 exclusive: []
 contracts: []
-result: "bot.saveAtSplit (default 1) calls d2d save at a non-pre split; split line saved=; d2splits snapshot -log lag 0. Offline tests only, not verified live (U). Ships ON: the verb writes the file Save and Exit would write, no state change, only with a d2d control channel and without --no-save; no dark launch needed."
-evidence: "split log line saved=; internal/bot TestSplitSave (fake saver, two classes); cmd/d2splits TestSnapshotLagFromLog. verify: live pending, checklist in report"
+result: "bot.saveAtSplit (default 1) calls d2d save at a non-pre split; split line saved=; d2splits snapshot -log lag 0. Offline tests only, not verified live (U). Ships ON: the verb writes the file Save and Exit would write, no state change, only with a d2d control channel and without --no-save; no dark launch needed. [bclean-verify2 2026-12-20] Verified live: save at each quest split: the split lines carry saved=true (5 of 5) in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): 5 split lines with \"saved\":true, 'split save ok'"
+verified: "live"
 ---
 
 ## Description
@@ -50,9 +50,9 @@ Why: a split snapshot lagged up to one save interval behind the split (the .d2s 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
 - [x] #4 result: line filled
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set

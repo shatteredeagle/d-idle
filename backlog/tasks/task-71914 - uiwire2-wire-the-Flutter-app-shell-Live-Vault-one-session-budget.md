@@ -1,7 +1,7 @@
 ---
 id: TASK-71914
 title: 'uiwire2: wire the Flutter app (shell, Live, Vault, one session, budget)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:43:00Z'
@@ -17,8 +17,8 @@ card: "uiwire2"
 no_milestone: "Flutter week-one integration step"
 branch: agent/uiwire
 lane: next
-verified: U
-evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
 owns:
   - "ui/lib/app.dart"
   - "ui/lib/main.dart"
@@ -46,7 +46,7 @@ owns:
   - "ui/tools/measure.py"
 exclusive: []
 contracts: []
-result: "Verified on the lab Mac mini against the fake-data viewer (no live game): mac.sh check green (analyze clean, 108 tests); gates.sh fake data: unfocused CPU 0.30 percent of one core, focused idle 0.27, RSS peak 142.9 MB (gates 10 and 250), foreground active 0.27 percent, 142.8 MB (not gated). Shell goldens regenerated (macOS). Screenshot of the wired window kept by the coordinator run, not committed. Not verified: a real bot, token auth against the real API, Quests and Settings are placeholders."
+result: "Verified on the lab Mac mini against the fake-data viewer (no live game): mac.sh check green (analyze clean, 108 tests); gates.sh fake data: unfocused CPU 0.30 percent of one core, focused idle 0.27, RSS peak 142.9 MB (gates 10 and 250), foreground active 0.27 percent, 142.8 MB (not gated). Shell goldens regenerated (macOS). Screenshot of the wired window kept by the coordinator run, not committed. Not verified: a real bot, token auth against the real API, Quests and Settings are placeholders. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

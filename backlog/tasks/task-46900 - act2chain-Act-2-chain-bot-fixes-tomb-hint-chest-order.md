@@ -18,6 +18,8 @@ card: "act2chain"
 partial: true
 partial_reason: "B1 journal portal is S only in decomp79; spec in result, needs a live look"
 branch: "agent/w-act2chain"
+lane: later
+live_check: "Act 2 earned Paladin run: the tomb scan starts at the hinted tomb (log line of the first explored tomb equals the hint); open box 3 (Canyon journal portal) needs a live look"
 owns:
   - "cmd/d2bot/tombscan.go"
   - "cmd/d2bot/tombscan_test.go"
@@ -45,3 +47,5 @@ decomp79 (docs/research/decomp79-act2-chain-2026-12-10.md) bot risks B2 and B3; 
 - [x] #2 openAndTake looks before it clicks
 - [ ] #3 Canyon journal portal step (spec only: needs a live look at the portal)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: Act 2 earned Paladin run: the tomb scan starts at the hinted tomb (log line of the first explored tomb equals the hint); open box 3 (Canyon journal portal) needs a live look

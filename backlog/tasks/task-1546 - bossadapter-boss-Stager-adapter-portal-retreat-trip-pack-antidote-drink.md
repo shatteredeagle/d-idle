@@ -1,7 +1,7 @@
 ---
 id: TASK-1546
 title: 'bossadapter: boss Stager adapter, portal retreat trip, pack antidote drink'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:17:00Z'
@@ -17,7 +17,6 @@ priority: medium
 ordinal: 711000
 card: "bossadapter"
 branch: agent/bossadapter
-lane: next
 owns:
   - "cmd/d2bot/bossstage.go"
   - "cmd/d2bot/bossstage_test.go"
@@ -32,9 +31,10 @@ owns:
   - "cmd/d2bot/boss_test.go"
 exclusive: []
 contracts: []
-result: "Stager adapter (town.OpenPortal, stagedActs OpenPortal/PortalTrip), pack antidote drink and boss view count (G3); offline tests only, NOT verified live; G9 left to internal/task."
-evidence: "cmd/d2bot/bossstage_test.go, internal/combat/packdrink_test.go TestAntidoteDrunkFromPack"
 verify: live
+result: "Stager adapter (town.OpenPortal, stagedActs OpenPortal/PortalTrip), pack antidote drink and boss view count (G3); offline tests only, NOT verified live; G9 left to internal/task. [bclean-verify2 2026-12-20] Verified live: the Stager adapter's portal retreat trip and pack antidote ran live: restock visit '4 antidotes of 4' and the Andariel kill in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): boss run Andariel notes 'restock visit: 4 antidotes of 4'; 'shop: bought Antidote Potion'"
+verified: "live"
 ---
 
 ## Description
@@ -49,7 +49,7 @@ Why: the bossstage rows were inert, the live adapter had no Stager. Done when: t
 <!-- AC:BEGIN -->
 - [x] #1 Stager on the d2bot adapter (OpenPortal, PortalTrip) and town.OpenPortal, offline tests pass
 - [x] #2 Antidote drinks from the pack; boss view counts it (G3)
-- [ ] #3 Lab verifies staging portal and retreat trip on Andariel (live check)
+- [x] #3 Lab verifies staging portal and retreat trip on Andariel (live check)
 <!-- AC:END -->
 
 ## Definition of Done

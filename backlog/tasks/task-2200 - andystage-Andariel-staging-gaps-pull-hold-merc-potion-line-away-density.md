@@ -19,7 +19,8 @@ lane: next
 verified: U
 partial: true
 partial_reason: "the no-regression arena runs (6 arms of 8) are queued behind a full Mac lab; launcher and handoff in the lab dir; box 3 stays open"
-result: "Pull hold (pullHoldMs 3000 radius 30 on the Paladin, unscoped and Sorceress Andariel rows; knob boss.pullHold default 1), merc potion line 75, tests for Paladin and Sorceress, all ON (the away-cell density rule is main's from kolbotlane2; mine was dropped). Offline tests green. NOT verified live: the arena no-regression check (kills of 8, A/A) has not run yet. escapecc (2030) and Necromancer items not implemented."
+result: "Pull hold (pullHoldMs 3000 radius 30 on the Paladin, unscoped and Sorceress Andariel rows; knob boss.pullHold default 1), merc potion line 75, tests for Paladin and Sorceress, all ON (the away-cell density rule is main's from kolbotlane2; mine was dropped). Offline tests green. NOT verified live: the arena no-regression check (kills of 8, A/A) has not run yet. escapecc (2030) and Necromancer items not implemented. Cleanup 2026-12-20: stays Verify (partial): only the no-regression arms remain; the card's own away-density item is already on main via kolbotlane2."
+live_check: "Arena or earned Paladin and Sorceress Andariel rows, 8 seeds per arm with an A/A pair (box 3, docs/probes/andystage-2026-12-05.md); success: kills per arm not below the control; the pull hold shows as the boss pullHold step in the log"
 owns:
   - "internal/boss/encounters.json"
   - "internal/boss/encounter.go"

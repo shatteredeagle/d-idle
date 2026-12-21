@@ -9,7 +9,7 @@ updated_date: '2026-11-16T14:26:00Z'
 labels:
   - watch
   - feature
-  - lane-bot
+  - lane-ship
 milestone: m-19
 dependencies: []
 priority: medium
@@ -40,7 +40,10 @@ owns:
   - "docs/support-bundle.md"
 exclusive: []
 contracts: []
-result: "Offline only, NOT verified live: bundle builder + redaction + fail-closed scan (internal/support), receiver cmd/d2supportrecv (auth, rate limits, quota, traversal tests), watch routes, UI sheet (node test), fit pages (browser run not done), docs/support-bundle.md with the threat model. Not deployed; deploy steps in cmd/d2supportrecv/README.md; ops fetch script written in the ops repo, uncommitted. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check real upload on the updates site (owner, after deploy)."
+result: "Offline only, NOT verified live: bundle builder + redaction + fail-closed scan (internal/support), receiver cmd/d2supportrecv (auth, rate limits, quota, traversal tests), watch routes, UI sheet (node test), fit pages (browser run not done), docs/support-bundle.md with the threat model. Not deployed; deploy steps in cmd/d2supportrecv/README.md; ops fetch script written in the ops repo, uncommitted. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check real upload on the updates site (owner, after deploy). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "waiting-owner"
+lane_note: "owner action: deploy cmd/d2supportrecv on the updates site, then one bundle upload from a sandbox hero; all code and offline tests are merged"
+live_check: "after the owner deploys cmd/d2supportrecv on the updates site: send one support bundle from a sandbox hero, success = bundle stored with redaction applied and the quota counter incremented"
 ---
 
 ## Description

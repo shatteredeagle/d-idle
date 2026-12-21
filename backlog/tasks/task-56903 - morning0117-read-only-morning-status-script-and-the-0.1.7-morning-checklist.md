@@ -1,7 +1,7 @@
 ---
 id: TASK-56903
 title: 'morning0117: read-only morning status script and the 0.1.7 morning checklist'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
@@ -16,10 +16,10 @@ priority: medium
 ordinal: 56401000
 card: "morning0117"
 branch: agent/morning
-result: "tools/morning.sh (read-only status screen) with fakes test tools/morning_test.sh, and the ordered morning checklist; not verified against the finished night (U), status screen run live read-only at 02:05 EST."
+result: "offline-verified: tools/morning_test.sh all ok 2026-12-20; status screen already run read-only live at 02:05 EST on the 0.1.7 night."
 lane: next
-verified: U
-evidence: "merged via queue #2880 (commit 365571c, 2026-12-11); not verified live"
+verified: offline
+evidence: "tools/morning_test.sh ok"
 owns:
   - "tools/morning.sh"
   - "tools/morning_test.sh"
@@ -39,3 +39,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 tools/morning.sh prints the morning status read-only; test with fakes passes
 - [x] #2 morning checklist doc written
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: tools/morning_test.sh all ok 2026-12-20; status screen already run read-only live at 02:05 EST on the 0.1.7 night.

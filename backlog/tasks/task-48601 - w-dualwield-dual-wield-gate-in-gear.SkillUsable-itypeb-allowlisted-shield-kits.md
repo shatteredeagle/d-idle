@@ -1,9 +1,7 @@
 ---
 id: TASK-48601
-title: >-
-  w-dualwield: dual-wield gate in gear.SkillUsable (itypeb), allowlisted shield
-  kits
-status: Verify
+title: "w-dualwield: dual-wield gate in gear.SkillUsable (itypeb), allowlisted shield kits"
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:50:00Z'
@@ -18,9 +16,10 @@ ordinal: 47001000
 card: "w-dualwield"
 no_milestone: "decomp80 code half, held for 0.1.8/0.1.9"
 branch: agent/w-dualwield
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #2888 (commit 401e4a7, 2026-12-11); not verified live"
+lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run a Barbarian Double Swing tier row (the pair rule gates other dual-wield skills too, tests green)."
 owns:
   - "internal/gear"
   - "internal/combat/gearcheck.go"
@@ -46,3 +45,5 @@ Why: TODO. Done when: TODO.
 - [x] #3 tier main-attack validator with allowlist for the shipped Barbarian shield kits
 - [x] #4 red-before recorded; per-package vet and tests; effcfg hash unchanged
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run a Barbarian Double Swing tier row (the pair rule gates other dual-wield skills too, tests green).

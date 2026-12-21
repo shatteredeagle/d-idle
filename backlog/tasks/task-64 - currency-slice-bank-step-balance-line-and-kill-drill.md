@@ -25,7 +25,7 @@ exclusive: []
 contracts: []
 result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
 lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred (paused 2026-11-07): internal/currencyflow does not exist; nothing built. Unfreeze: the owner reopens the item side of the metacurrency (custom items deferred by ADR 0018; Current truth, Custom items bullet); T5 work after earned Act 1."
 ---
 
 ## Description

@@ -8,6 +8,7 @@ created_date: '2026-12-19T18:45:00Z'
 labels:
   - docs
   - research
+  - lane-lab
 milestone: m-24
 dependencies: []
 priority: low
@@ -16,6 +17,7 @@ card: "dxreframe"
 branch: agent/dxreframe
 lane: next
 verified: U
+lane_note: "scope (backlog cleanup 2026-12-20): docs-only rewording of docs/research/devctl-exit-plan-2026-12-19.md and its cards file to the owner's reframing of 2026-12-19 (build for our needs, devctl stays our driver behind one adapter, upstream fit a goal not a gate); evidence and tables unchanged"
 owns:
   - "docs/research/devctl-exit-plan-2026-12-19.md"
   - "docs/research/devctl-exit-cards-2026-12-19.md"

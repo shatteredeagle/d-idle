@@ -1,7 +1,7 @@
 ---
 id: TASK-74543
 title: 'amazondead: delete the dead Valkyrie and Jab rows from the Amazon profile'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:14:00Z'
@@ -17,14 +17,14 @@ ordinal: 68818000
 card: "amazondead"
 branch: agent/deadrows
 lane: next
-verified: U
-evidence: "merged via queue #3330 (commit ff6beff, 2026-12-15); not verified live"
+verified: offline
+evidence: "go test ./internal/combat (barbshouts_test.go) per the card; commit ff6beff ; earlier: go test ./internal/combat (barbshouts_test.go) per the card; commit ff6beff ; earlier: merged via queue #3330 (commit ff6beff, 2026-12-15); not verified live"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/barbshouts_test.go"
 exclusive: []
 contracts: []
-result: "Valkyrie buff row and the three Jab band entries removed from the default amazon profile (data only); merged, not verified live"
+result: "Valkyrie buff row and the three Jab band entries removed from the default amazon profile (data only); merged, not verified live | Cleanup 2026-12-20 (bclean-verify7): data-only removal of dead Valkyrie and Jab rows from the Amazon profile; nothing to run live (class not supported, rows were unreachable) | Cleanup 2026-12-20 (bclean-verify7): data-only removal of dead Valkyrie and Jab rows from the Amazon profile; nothing to run live (class not supported, rows were unreachable)"
 ---
 
 ## Description

@@ -11,7 +11,7 @@ labels:
   - T4
 milestone: m-22
 dependencies: []
-priority: low
+priority: medium
 ordinal: 452000
 card: "epic-merc"
 owns:
@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: later
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +38,9 @@ Real gap evidenced in the repo: the lab merc is a level 1 Rogue that dies at onc
 - [ ] #4 Lab verb: `debug merc hire` takes a level or the drills use a level-appropriate merc, so Andariel and Tools rows are not judged with a level 1 merc (matrix section 8).
 - [ ] #5 A fresh-hero live run shows hire, revive and gear working with writes after start 0.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: valid: the merc matters to Act 1 now (Andariel readiness reads dead merc, matrix note 69; the free Rogue, ADR 0006); priority medium, lane later. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

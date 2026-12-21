@@ -3,7 +3,7 @@ id: TASK-74884
 title: >-
   sleconportal: town tome before potions (SoloLeveling
   TownOverrides.js:358-362), no stuck-in-Tristram with no portal
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
@@ -20,9 +20,9 @@ no_milestone: "owner priority 1 SL economy"
 branch: agent/slecportalcode
 lane: now
 epic: epic-slecon
-verified: U
-evidence: "the worker host: go test -run TomeFirst ./internal/town (4 tests, Sorceress and Paladin); wider tests per package, see report"
-result: "merged, not verified live: new knob town.tomeFirst (default 1, SL order): a hero with no Tome of Town Portal and gold for one buys it before any potion, then a scroll into it, then potions; DELIBERATE DEVIATION from SL TownOverrides.js:358-362 (no potion without a tome even when it cannot pay one): below tpTomeMinGold or without the vendor price the hero keeps potionsFirst so a poor hero never deadlocks; the tome then comes from the first junk sale once the loot flip (loot.lowGoldBelow 25000, minValuePerCell 10) is on. Not class-specific; knob in internal/env/tuning_town.go"
+verified: "live"
+evidence: "the worker host: go test -run TomeFirst ./internal/town (4 tests, Sorceress and Paladin); wider tests per package, see report | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone."
+result: "merged, not verified live: new knob town.tomeFirst (default 1, SL order): a hero with no Tome of Town Portal and gold for one buys it before any potion, then a scroll into it, then potions; DELIBERATE DEVIATION from SL TownOverrides.js:358-362 (no potion without a tome even when it cannot pay one): below tpTomeMinGold or without the vendor price the hero keeps potionsFirst so a poor hero never deadlocks; the tome then comes from the first junk sale once the loot flip (loot.lowGoldBelow 25000, minValuePerCell 10) is on. Not class-specific; knob in internal/env/tuning_town.go | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned run F 6140: bot.log 'shop: bought Tome of Town Portal' at 350 gold with 200 left, before potion buying (tome first default)"
 owns:
   - "internal/town/basicsfix.go"
   - "internal/town/shop.go"

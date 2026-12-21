@@ -21,6 +21,8 @@ lane: next
 verified: U
 ship: on
 knob: bot.corpseSpiralRun
+live_check: "Earned Paladin run with deaths; success: at least some `corpse attempt` lines show retrieved true and the gear count after is higher than before; today 0 of 341"
+lane_note: "needs-triage finding: `corpse decision` appears 459 times (369 with gearFirst true) in 11 earned logs, but of 341 `corpse attempt` lines none has retrieved true (ok true 9 and ok false 6 in run 6102 alone). Question: is retrieved computed too strictly after the equip-count change, or does no body get recovered?"
 owns:
   - "internal/bot/death.go"
   - "internal/bot/deathlog.go"
@@ -33,7 +35,7 @@ owns:
   - "data/darklaunch/bot.corpseSpiralRun.json"
   - "docs/deathspiral.md"
 evidence: "bot log: 'corpse decision' with gearFirst/lost fields, 'corpse: gear-first town trip', 'corpse attempt ... retrieved', 'gave up on this death spot after N corpse runs', 'monster level N is out of reach'"
-result: "Live job 20261206-183352-61d8d-c306c6 (9 deaths): the Stony Field body was abandoned at clvl 7 by the plan enter level (8); two Monastery Gate runs failed but counted as retrieved (equip count taken before the chores equipped gear), so no reset moved those bodies to town; the gear gate (no weapon) closed the road to the body. Fixed: reach rule bot.corpseReachLvl 2, count before each run, gear-first rebuy when the gate is closed, kit-only guard refusals wait for the after-death chores, bot.corpseSpotTries 3 per spot (12 h). Spiral/crowd -> gear-first run is dark (bot.corpseSpiralRun 0). Class-agnostic; tests Paladin and Sorceress. NOT verified live: re-run the earned Paladin seed 2601."
+result: "Live job 20261206-183352-61d8d-c306c6 (9 deaths): the Stony Field body was abandoned at clvl 7 by the plan enter level (8); two Monastery Gate runs failed but counted as retrieved (equip count taken before the chores equipped gear), so no reset moved those bodies to town; the gear gate (no weapon) closed the road to the body. Fixed: reach rule bot.corpseReachLvl 2, count before each run, gear-first rebuy when the gate is closed, kit-only guard refusals wait for the after-death chores, bot.corpseSpotTries 3 per spot (12 h). Spiral/crowd -> gear-first run is dark (bot.corpseSpiralRun 0). Class-agnostic; tests Paladin and Sorceress. NOT verified live: re-run the earned Paladin seed 2601. Cleanup 2026-12-20: stays Verify with a finding (zero retrievals logged in 341 attempts)."
 exclusive: []
 contracts: []
 ---

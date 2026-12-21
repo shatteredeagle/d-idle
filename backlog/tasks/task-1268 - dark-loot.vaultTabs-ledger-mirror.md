@@ -1,14 +1,13 @@
 ---
 id: TASK-1268
 title: 'dark-loot.vaultTabs: dark-launch knob loot.vaultTabs (ledger mirror)'
-status: Dark
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
 milestone: m-13
 dependencies: []
@@ -21,6 +20,8 @@ owns:
   - "data/darklaunch/loot.vaultTabs.json"
 exclusive: []
 contracts: []
+result: "ledger row default-on (data/darklaunch/loot.vaultTabs.json): graduated 2026-12-05, knob deleted (card vaultgrad); scenarios vault.tabs-place, vault.tabs-nowhere, loot.filter-reveal green on the Mac lab. Status synced by tools/backlog/darkcards.py sync in backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "commit 2a70459a0d (vaultgrad); docs/probes/vault-tabs-graduation-runs-2026-12-05.md"
 ---
 
 ## Description
@@ -33,5 +34,5 @@ Mirror of data/darklaunch/loot.vaultTabs.json, kept by tools/backlog/darkcards.p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->

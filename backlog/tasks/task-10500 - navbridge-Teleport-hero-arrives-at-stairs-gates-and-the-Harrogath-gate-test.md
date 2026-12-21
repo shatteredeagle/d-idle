@@ -19,7 +19,9 @@ ordinal: 734300
 card: "navbridge"
 no_milestone: "two executor findings of navact25 (#2391)"
 branch: agent/navbridge2
-lane: next
+lane: later
+lane_note: "Act 2/5 transitions run only on an Act 2+ earned arm (Act 2 for other classes opens when Paladin is green in Act 2; no new Act 3-5 chains)"
+live_check: "An Earned Act 2 run (Sorceress or other Teleport hero) crossing Act 2 stairs gates 50 to 51, 51 to 52, 52 to 53 and Harrogath 107 to 106: grep 'nav exit' lines and the absence of 'already there: empty path'; success: arrives each time."
 verified: U
 ship: on
 owns:

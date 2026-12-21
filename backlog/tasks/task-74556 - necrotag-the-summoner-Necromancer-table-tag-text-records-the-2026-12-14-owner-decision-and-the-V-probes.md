@@ -3,7 +3,7 @@ id: TASK-74556
 title: >-
   necrotag: the summoner Necromancer table tag text records the 2026-12-14 owner
   decision and the V probes
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:49:00Z'
@@ -20,14 +20,14 @@ card: "necrotag"
 no_milestone: "completes box 2 of necrodefault"
 branch: agent/necrotag
 lane: next
-verified: U
-evidence: "merged via queue #3334 (commit 81fbeaa, 2026-12-15); not verified live"
+verified: offline
+evidence: "internal/plandata build-necromancer_summoner_normal30.json tags; commit 81fbeaa ; earlier: internal/plandata build-necromancer_summoner_normal30.json tags; commit 81fbeaa ; earlier: merged via queue #3334 (commit 81fbeaa, 2026-12-15); not verified live"
 owns:
   - "internal/plandata/build-necromancer_summoner_normal30.json"
   - "docs/plan/data/build-necromancer_summoner_normal30.json"
 exclusive: []
 contracts: []
-result: "merged, not verified live; text only: tags of the summoner table record the 2026-12-14 owner decision and the two CHEATED V probes (direction only), no row changed"
+result: "merged, not verified live; text only: tags of the summoner table record the 2026-12-14 owner decision and the two CHEATED V probes (direction only), no row changed | Cleanup 2026-12-20 (bclean-verify7): text-only change to the summoner table tag (owner decision 2026-12-14 and probe notes); no row changed | Cleanup 2026-12-20 (bclean-verify7): text-only change to the summoner table tag (owner decision 2026-12-14 and probe notes); no row changed"
 ---
 
 ## Description
