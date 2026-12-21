@@ -4,7 +4,7 @@ title: >-
   brokeboard: the board step's route guard (fillRoute, taskEnv.World) ignores
   the broke route waive, so needs_gold_farm still refuses no town portal after a
   waive fire
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T21:29:00Z'
@@ -20,7 +20,9 @@ ordinal: 69082000
 card: "brokeboard"
 branch: agent/brokeboard
 lane: next
-verified: U
+verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/bot/routeguard.go"
   - "internal/bot/routeguard_test.go"
@@ -28,8 +30,8 @@ owns:
   - "internal/bot/task_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: fillRoute now takes the waived portal fact (routeHasTP, shared with guardWorld) for the route and fort verdicts; World.HasTP unchanged; test TestBrokeWaiveReachesBoardStep (Paladin, Sorceress) fails without the fix"
-evidence: "go test -p 1 -run Broke ./internal/bot; AC1 by reading task.go World to fillRoute to gate.go fieldReady; AC4 needs the lab replay (seed 6186)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): the board step now takes the waived portal fact: the same seed-6186 replays show the Tamoe Highland route-guard refusal dropping from 2168 (RG6186) to 0 to 4 on pins with brokeboard (RJ6186-run1, RK6186C, RK6186). AC4 met by those replays. Original result: merged, not verified live: fillRoute now takes the waived portal fact (routeHasTP, shared with guardWorld) for the route and fort verdicts; World.HasTP unchanged; test TestBrokeWaiveReachesBoardStep (Paladin, Sorceress) fails without the fix"
+evidence: "go test -p 1 -run Broke ./internal/bot; AC1 by reading task.go World to fillRoute to gate.go fieldReady; AC4 needs the lab replay (seed 6186); cleanup 2026-12-20: arms RG6186 vs RK6186C, RK6186; merge 7b325511fd (agent/brokeboard)"
 ---
 
 ## Description

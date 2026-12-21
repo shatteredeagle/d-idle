@@ -3,7 +3,7 @@ id: TASK-75099
 title: >-
   guardevidence: write the evidence line for BLOCKED casts too (adjacent,
   incoming, estimated loss, mode)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:43:00Z'
@@ -19,15 +19,15 @@ ordinal: 69031000
 card: "guardevidence"
 branch: agent/guardevidence
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/combat/evidence.go"
   - "internal/combat/guardevidence_test.go"
   - "internal/resource/castguard.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Blocked casts write combat evidence rule=portalGuard outcome=blocked (adjacent, reached, incoming, loss, limit, exposureMs, dmgKnown, life, mode), once per 8 s; no decision change. Live check: grep outcome=blocked in the next guard-mode arm logs."
-evidence: "go vet and go test -p 1 ./internal/combat ./internal/resource (TestPortalGuardBlockedEvidenceTwoBuilds, Sorceress and Paladin)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): blocked-cast evidence present: rule=portalGuard outcome=blocked in the guard-mode and leaveTime arms (e.g. LA6191 464 blocked vs 219 allowed, RG6186 601 vs 216; scanned 24 earned arm logs). Original result: merged, not verified live. Blocked casts write combat evidence rule=portalGuard outcome=blocked (adjacent, reached, incoming, loss, limit, exposureMs, dmgKnown, life, mode), once per 8 s; no decision change. Live check: grep outcome=blocked in the next guard-mode arm logs."
+evidence: "go vet and go test -p 1 ./internal/combat ./internal/resource (TestPortalGuardBlockedEvidenceTwoBuilds, Sorceress and Paladin); cleanup 2026-12-20: grep outcome blocked in the bot.log.zst of LA6191, RG6186; merge 4aae08a760 (agent/guardevidence)"
 ---
 
 ## Description

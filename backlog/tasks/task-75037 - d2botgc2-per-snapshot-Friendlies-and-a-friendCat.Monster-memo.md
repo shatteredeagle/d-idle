@@ -1,7 +1,7 @@
 ---
 id: TASK-75037
 title: 'd2botgc2: per-snapshot Friendlies and a friendCat.Monster memo'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:03:00Z'
@@ -18,7 +18,7 @@ ordinal: 69008000
 card: "d2botgc2"
 branch: agent/d2botgc2
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/combat/friendly.go"
   - "internal/combat/friendly_test.go"
@@ -26,8 +26,8 @@ owns:
   - "internal/bot/observe_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Per-snapshot IsFriendlyIn/FriendlyWhyIn added beside the old IsFriendly/FriendlyWhyOf, Friendlies presized, friendCat memo (class -> *data.Monster) in the observer; observeKills builds the friendly set once per snapshot. Bench (53 monsters, the worker host): per-call IsFriendly 196 allocs 60761 B 99.8us vs per-snapshot 4 allocs 1240 B 3.1us; Friendlies fresh catalog 35 allocs 27800 B vs memo 13 allocs 1328 B."
-evidence: "on the worker host: go test -p 1 -count=1 ./internal/combat ./internal/bot ok; go test -bench 'Friendly|FriendCat' -benchmem; TestFriendlyInMatchesPerCall, TestFriendCatMemoMatchesFresh (Sorceress and Paladin)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): per-snapshot friendly lookup; equality tests (TestFriendlyInMatchesPerCall, TestFriendCatMemoMatchesFresh) and the benchmark are the proof; same decisions, no play change. Original result: merged, not verified live. Per-snapshot IsFriendlyIn/FriendlyWhyIn added beside the old IsFriendly/FriendlyWhyOf, Friendlies presized, friendCat memo (class -> *data.Monster) in the observer; observeKills builds the friendly set once per snapshot. Bench (53 monsters, the worker host): per-call IsFriendly 196 allocs 60761 B 99.8us vs per-snapshot 4 allocs 1240 B 3.1us; Friendlies fresh catalog 35 allocs 27800 B vs memo 13 allocs 1328 B."
+evidence: "on the worker host: go test -p 1 -count=1 ./internal/combat ./internal/bot ok; go test -bench 'Friendly|FriendCat' -benchmem; TestFriendlyInMatchesPerCall, TestFriendCatMemoMatchesFresh (Sorceress and Paladin); cleanup 2026-12-20: tests in internal/combat and internal/bot on origin/main; bench numbers in the card result; merge b7cbf591b2 (agent/d2botgc2)"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-75122
 title: 'dxtoolsweep: every tool that opens the socket or builds d2d arguments itself'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
@@ -17,13 +17,13 @@ ordinal: 69049000
 card: "dxtoolsweep"
 branch: agent/dxtoolsweep
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/dx-toolsweep.md"
 exclusive: []
 contracts: []
-result: "Sweep recorded in docs/probes/dx-toolsweep.md: 4 own-socket Go files, 7 Python/shell client implementations with 3 reply-end rules, 20 Go tools on the typed client, 14 flag-writing scripts, D7 evidence (time-scale used only by the entrypoint case arm), patch sketches for one argument builder and one Python client. Docs only, not verified live."
-evidence: "grep sweep of cmd, tools, deploy at origin/main 2026-12-19; tools/preflight-local.sh"
+result: "Closed 2026-12-20 (cleanup TASK-75229): grep sweep doc on main; nothing to run. Original result: Sweep recorded in docs/probes/dx-toolsweep.md: 4 own-socket Go files, 7 Python/shell client implementations with 3 reply-end rules, 20 Go tools on the typed client, 14 flag-writing scripts, D7 evidence (time-scale used only by the entrypoint case arm), patch sketches for one argument builder and one Python client. Docs only, not verified live."
+evidence: "grep sweep of cmd, tools, deploy at origin/main 2026-12-19; tools/preflight-local.sh; cleanup 2026-12-20: docs/probes/dx-toolsweep.md present on origin/main (checked 2026-12-20); merge 019348ffbc (agent/dxtoolsweep)"
 ---
 
 ## Description

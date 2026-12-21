@@ -24,13 +24,14 @@ verified: U
 result: "(APP = the app binary, a host value) worker and worker-done implemented and tested offline with a stub app (boxes 1 to 3); NOT verified live (box 4 open). Live check for the coordinator: (1) $APP do space.new '{\"name\":\"lane-zz\",\"folder\":\"$HOME/code/d2lod-wt/coordinator\",\"focus\":false}' on a throwaway space, mkdir a worktree dir ~/code/d2lod-wt/zzcard; (2) LANESUP_APP_BIN=$APP tools/lanes/supervise.sh worker --dry-run zz zzcard, then without --dry-run: $APP ls shows tab zzcard in lane-zz and the owner sees it nested under the lane row; (3) worker-done zz zzcard: ls shows settled true, tab still present and its terminal running; (4) close the throwaway space with space.close."
 partial: true
 partial_reason: "filed by the board batch; the work happens on its own branch"
-evidence: "bash tools/lanes/supervise_test.sh (stub app) ok; bash -n clean"
+evidence: "bash tools/lanes/supervise_test.sh (stub app) ok; bash -n clean; cleanup 2026-12-20: kept Verify, offline stub-app test only; the live check needs the app and a lane session, nothing in the night logs covers it."
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
   - "docs/process/lane-supervisor.md"
 exclusive: []
 contracts: []
+live_check: "Lane-lab check from the result text: start a worker through the app with space.new and settle it with worker-done; needs the app binary on the lab Mac or the dev box (box 4 open)."
 ---
 
 ## Description

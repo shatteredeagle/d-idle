@@ -1,7 +1,7 @@
 ---
 id: TASK-75038
 title: 'runswitch: play-path choices keyed on D2BOT_RUN become named knobs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:04:00Z'
@@ -17,9 +17,9 @@ ordinal: 69008000
 card: "runswitch"
 branch: agent/runswitch
 lane: next
-verified: U
-result: "merged, not verified live. Four knobs bot.presetGear, bot.presetRepair, bot.presetGivers, bot.presetFarmReset (0 follows D2BOT_RUN = today, 1 app path, 2 measured path); defaults reproduce today in both measured and app, so measured-run behaviour and pins are unchanged, but the effcfg config hash (NIGHT_CFG 97739ada4ec3) changes because four new knobs exist. Gear and repair presets are read at wiring time: config knobs always, the final tuning only after applyRunPresets is called (two lines in d2dbackend.go and live.go, outside owns). effcfg.go:191 still shows the measured layer for gear."
-evidence: "go test -p 1 ./cmd/d2bot ./internal/bot ./internal/env on the worker host; TestRunPresetGear, TestRunPresetGearFinalTuning, TestRunPresetRepairGate, TestRunPresetQuestGivers, TestRunPresetFarmReset (Sorceress and Paladin), TestPresetApp"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): four preset knobs (bot.presetGear, presetRepair, presetGivers, presetFarmReset) with defaults that reproduce today; unit tests per preset (TestRunPreset*) are the proof; no play change at default. Original result: merged, not verified live. Four knobs bot.presetGear, bot.presetRepair, bot.presetGivers, bot.presetFarmReset (0 follows D2BOT_RUN = today, 1 app path, 2 measured path); defaults reproduce today in both measured and app, so measured-run behaviour and pins are unchanged, but the effcfg config hash (NIGHT_CFG 97739ada4ec3) changes because four new knobs exist. Gear and repair presets are read at wiring time: config knobs always, the final tuning only after applyRunPresets is called (two lines in d2dbackend.go and live.go, outside owns). effcfg.go:191 still shows the measured layer for gear."
+evidence: "go test -p 1 ./cmd/d2bot ./internal/bot ./internal/env on the worker host; TestRunPresetGear, TestRunPresetGearFinalTuning, TestRunPresetRepairGate, TestRunPresetQuestGivers, TestRunPresetFarmReset (Sorceress and Paladin), TestPresetApp; cleanup 2026-12-20: internal/env/tuning_bot.go tests on origin/main; merge 46c35e54b6 (agent/runswitch)"
 owns:
   - "internal/env/tuning_bot.go"
   - "docs/knobs.md"

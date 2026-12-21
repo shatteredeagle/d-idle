@@ -1,7 +1,7 @@
 ---
 id: TASK-75081
 title: 'nightpin: bump the config pin defaults in the night scripts'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T19:25:00Z'
@@ -17,9 +17,9 @@ ordinal: 69028000
 card: "nightpin"
 branch: agent/nightpin
 lane: next
-verified: U
-result: "merged, not verified live; defaults only"
-evidence: "go run ./cmd/effcfg --app top-level hash 34a3c6d736fe (was 7b7012c6c52b); night-precheck_test.sh all ok; night_test.sh 3 checks fail (drain refusal, host-wide andyrecert registrations from other sessions, not the pin); NIGHT_BASE 1767faa24 is an ancestor of origin/main"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): default pin bump in the night scripts; no live behaviour. The pin is now guarded by the hygiene check (cfgpincheck 75086). Original result: merged, not verified live; defaults only"
+evidence: "go run ./cmd/effcfg --app top-level hash 34a3c6d736fe (was 7b7012c6c52b); night-precheck_test.sh all ok; night_test.sh 3 checks fail (drain refusal, host-wide andyrecert registrations from other sessions, not the pin); NIGHT_BASE 1767faa24 is an ancestor of origin/main; cleanup 2026-12-20: tools/night.sh, tools/night-precheck.sh on origin/main; merge 385f804c3c (agent/nightpin)"
 owns:
   - "tools/night.sh"
   - "tools/night-precheck.sh"

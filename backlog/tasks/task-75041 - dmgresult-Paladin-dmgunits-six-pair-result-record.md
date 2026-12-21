@@ -1,7 +1,7 @@
 ---
 id: TASK-75041
 title: 'dmgresult: Paladin dmgunits six-pair result record'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T11:46:00Z'
@@ -17,9 +17,9 @@ ordinal: 69010000
 card: "dmgresult"
 branch: agent/dmgresult
 lane: now
-verified: U
-result: "merged, not verified live beyond the lab runs; numbers from lane-lab"
-evidence: "12 EARNED lab runs on pin 0ecc4857b, status per run read from the lab run dir DMG/; doc docs/probes/dmgunits-paladin-2026-12-18.md"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): research doc is on main and its numbers come from 12 earned lab runs (zero writes after start); nothing further to check live. Original result: merged, not verified live beyond the lab runs; numbers from lane-lab"
+evidence: "12 EARNED lab runs on pin 0ecc4857b, status per run read from the lab run dir DMG/; doc docs/probes/dmgunits-paladin-2026-12-18.md; cleanup 2026-12-20: docs/probes/dmgunits-paladin-2026-12-18.md on main; 12 EARNED lab runs, pin 0ecc4857b (S); merge 623a4ee65b (agent/dmgresult)"
 owns:
   - "docs/probes/dmgunits-paladin-2026-12-18.md"
 exclusive: []

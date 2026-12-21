@@ -1,7 +1,7 @@
 ---
 id: TASK-75118
 title: 'detdoc: docs/d2d-determinism.md follows the comparer and the state mask'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-19T17:03:00Z'
@@ -17,10 +17,10 @@ ordinal: 69045000
 card: "detdoc"
 branch: agent/sctail
 lane: next
-verified: U
+verified: offline
 controls: "n/a: docs only"
-result: "docs/d2d-determinism.md lists -min-checkpoints and exit 3 REFUSED, a prefix no longer counts as identical, and says -ignore state is not needed (sfx= and music_old= masked) and source 6 is stale. Docs only, not verified live."
-evidence: "git diff docs/d2d-determinism.md; cmd/d2ddet/main.go read"
+result: "Closed 2026-12-20 (cleanup TASK-75229): docs-only change (comparer flags, exit 3); nothing to run. Original result: docs/d2d-determinism.md lists -min-checkpoints and exit 3 REFUSED, a prefix no longer counts as identical, and says -ignore state is not needed (sfx= and music_old= masked) and source 6 is stale. Docs only, not verified live."
+evidence: "git diff docs/d2d-determinism.md; cmd/d2ddet/main.go read; cleanup 2026-12-20: docs/d2d-determinism.md present on origin/main (checked 2026-12-20); merge 586a472276 (agent/sctail)"
 owns:
   - "docs/d2d-determinism.md"
 exclusive: []

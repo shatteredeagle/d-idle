@@ -3,7 +3,7 @@ id: TASK-75036
 title: >-
   castguard: is the cast-exposure guard too strict for the early portal at
   26-39% life
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T08:50:00Z'
@@ -19,9 +19,9 @@ ordinal: 69007000
 card: "castguard"
 branch: agent/castguard
 lane: next
-verified: U
-result: "analysis only, no behaviour change: the guard is degenerate (blocks every logged case, damage read 12x to 150x the hero's life) because bot.monDmgPct is still dark; recommendation below. Merged, not verified live."
-evidence: "scripted parses of night-2026-12-18 GK 6150-6152 (Sorceress) and GQP3 6165 (Paladin) bot.logs, code reads of resource/castguard.go, combat/castguard.go, safety.go; go test ./internal/combat unchanged (no code change)"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): analysis-only card (no behaviour change); its recommendation was taken up by guardone 75087 (castGuardMode knob, merged) and arms GA/GB/GC 6186-6191 ran on it. Original result: analysis only, no behaviour change: the guard is degenerate (blocks every logged case, damage read 12x to 150x the hero's life) because bot.monDmgPct is still dark; recommendation below. Merged, not verified live."
+evidence: "scripted parses of night-2026-12-18 GK 6150-6152 (Sorceress) and GQP3 6165 (Paladin) bot.logs, code reads of resource/castguard.go, combat/castguard.go, safety.go; go test ./internal/combat unchanged (no code change); cleanup 2026-12-20: analysis in the card; TASK-75087; arms GA6186, GB6186, GC6186 in night-2026-12-18-L; merge 4bd401a327 (agent/castguard)"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/safety_test.go"

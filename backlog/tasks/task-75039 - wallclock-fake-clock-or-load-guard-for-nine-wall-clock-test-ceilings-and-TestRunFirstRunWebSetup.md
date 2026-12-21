@@ -3,7 +3,7 @@ id: TASK-75039
 title: >-
   wallclock: fake clock or load guard for nine wall-clock test ceilings, and
   TestRunFirstRunWebSetup
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:27:00Z'
@@ -19,7 +19,7 @@ ordinal: 69008000
 card: "wallclock"
 branch: agent/wallclock
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/d2dtown/adapter_wait_test.go"
   - "internal/d2denv/freeze_test.go"
@@ -33,8 +33,8 @@ owns:
   - "cmd/didlebundle/webwizard_test.go"
 exclusive: []
 contracts: []
-result: "tests only, no play change; merged, not verified live (no play path touched). internal/input/client_test.go:118 is TestSeqWork, a pure function with no wall clock, left unchanged. Shared waitFor in cmd/didlebundle/run_test.go (not owned) still polls 2 s; the wizard test now uses its own 30 s waitStarted."
-evidence: "go test -p 1 -count=20 of the changed tests on the worker host and -count=5 under 8 CPU burners at nice 19, all ok; gofmt, go vet of 7 packages, GOOS=windows go vet ./cmd/didlebundle clean"
+result: "Closed 2026-12-20 (cleanup TASK-75229): tests-only change (fake clock or load guard for wall-clock test ceilings); no play path touched; -count=20 and loaded -count=5 runs recorded at merge. Original result: tests only, no play change; merged, not verified live (no play path touched). internal/input/client_test.go:118 is TestSeqWork, a pure function with no wall clock, left unchanged. Shared waitFor in cmd/didlebundle/run_test.go (not owned) still polls 2 s; the wizard test now uses its own 30 s waitStarted."
+evidence: "go test -p 1 -count=20 of the changed tests on the worker host and -count=5 under 8 CPU burners at nice 19, all ok; gofmt, go vet of 7 packages, GOOS=windows go vet ./cmd/didlebundle clean; cleanup 2026-12-20: tests in internal/d2dtown, internal/d2denv on origin/main; merge a380c7ee31 (agent/wallclock)"
 ---
 
 ## Description

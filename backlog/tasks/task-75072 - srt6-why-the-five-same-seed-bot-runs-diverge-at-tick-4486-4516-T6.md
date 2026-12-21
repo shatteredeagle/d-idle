@@ -1,7 +1,7 @@
 ---
 id: TASK-75072
 title: 'srt6: why the five same-seed bot runs diverge at tick 4486-4516 (T6)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-18T16:16:00Z'
@@ -17,13 +17,13 @@ ordinal: 69022000
 card: "srt6"
 branch: agent/srt6
 lane: now
-verified: U
+verified: offline
 owns:
   - "docs/probes/sr-p5-t6-divergence.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live; analysis. Cause: the 3 s wall-clock auto-allocator goroutine (cmd/d2bot/pointswire.go:192, autoallocwire.go:258) spends the first skill point at a different virtual tick in each run (4486, 4516, 4633, 5341, 8568); bot-side, not an engine fault; fix = drive it from the Pacer under lockstep."
-evidence: "journals and bot logs of the det-p5 run dir read with grep/sed/python; docs/probes/sr-p5-t6-divergence.md"
+result: "Closed 2026-12-20 (cleanup TASK-75229): analysis of the T6 divergence; the cause it named (wall-clock allocator) was fixed by lockstepalloc 75074 and confirmed by sr-p5-t6-rerun.md and sr-p5-t6-rerun2.md (GREEN). Original result: merged, not verified live; analysis. Cause: the 3 s wall-clock auto-allocator goroutine (cmd/d2bot/pointswire.go:192, autoallocwire.go:258) spends the first skill point at a different virtual tick in each run (4486, 4516, 4633, 5341, 8568); bot-side, not an engine fault; fix = drive it from the Pacer under lockstep."
+evidence: "journals and bot logs of the det-p5 run dir read with grep/sed/python; docs/probes/sr-p5-t6-divergence.md; cleanup 2026-12-20: docs/probes/sr-p5-t6-divergence.md present on origin/main (checked 2026-12-20); merge 0b4149ede7 (agent/srt6)"
 ---
 
 ## Description
