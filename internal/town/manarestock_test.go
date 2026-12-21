@@ -15,7 +15,7 @@ import (
 func restockVisit(t *testing.T, class d2.Class, gold, clvl int) (town.ChoreReport, string) {
 	t.Helper()
 	r := audit(t, gold, clvl, false)
-	r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about the caster mana restock, the tome order is sleconportal_test.go
+	r.Env.Tune.Town.TPTomeMinGold = 1 << 30 // no tome is bought first (keeps the potions-first order): this test is about the caster mana restock, the tome order is sleconportal_test.go
 	r.W.Player.Class = class
 	r.Env.Tune.Resource.KitPotionGold, r.Env.Tune.Resource.KitTPGold = 30, 100
 	r.W.Add("hp1", d2.ContBelt, 0, 0)

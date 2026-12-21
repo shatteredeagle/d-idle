@@ -68,7 +68,7 @@ func dressed(w *sim.World) {
 func TestChoresAct1(t *testing.T) {
 	geartest.Need(t)
 	r := newRig(t)
-	r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about the chore pass, the tome order is sleconportal_test.go
+	r.Env.Tune.Town.TPTomeMinGold = 1 << 30 // no tome is bought first (keeps the potions-first order): this test is about the chore pass, the tome order is sleconportal_test.go
 	w := r.W
 	dressed(w)
 	w.Player.Life = 12
@@ -591,7 +591,7 @@ func TestChoresAct1AtRouteStage(t *testing.T) {
 
 func choresAtRouteStage(t *testing.T, cls d2.Class) {
 	r := newRig(t)
-	r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about the chore pass, the tome order is sleconportal_test.go
+	r.Env.Tune.Town.TPTomeMinGold = 1 << 30 // no tome is bought first (keeps the potions-first order): this test is about the chore pass, the tome order is sleconportal_test.go
 	r.Env.Tune.Town.Plan = 5
 	w := r.W
 	w.Player.Class = cls

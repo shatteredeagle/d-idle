@@ -142,14 +142,12 @@ func castTicks(name string, fcr int, d2d bool) int {
 
 // castGapFor is the minimum time between a cast of the named skill and the next command. A known skill gets its
 // cast length plus one dispatch tick (d2d took 14 ticks for a 13 tick SC cast, V-d2d docs/d2d-casts-real.md) plus
-// the margin, but never less than CastGapMs; an unknown skill, or CastPerSkill 0, gets CastGapMs.
-func castGapFor(name string, castGapMs, margin, fcr int, perSkill, d2d bool) time.Duration {
+// the margin, but never less than CastGapMs; an unknown skill gets CastGapMs.
+func castGapFor(name string, castGapMs, margin, fcr int, d2d bool) time.Duration {
 	g := castGapMs
-	if perSkill {
-		if tk := castTicks(name, fcr, d2d); tk > 0 {
-			if p := (tk+1)*tickMs + margin; p > g {
-				g = p
-			}
+	if tk := castTicks(name, fcr, d2d); tk > 0 {
+		if p := (tk+1)*tickMs + margin; p > g {
+			g = p
 		}
 	}
 	return ms(g)
@@ -170,5 +168,5 @@ func (f *Fighter) castFCR(knob int) int {
 
 func (f *Fighter) castGap() time.Duration {
 	t := f.tune()
-	return castGapFor(f.lastCastName, t.CastGapMs, t.CastMarginMs, f.castFCR(t.CastFCR), t.CastPerSkill != 0, f.D2D)
+	return castGapFor(f.lastCastName, t.CastGapMs, t.CastMarginMs, f.castFCR(t.CastFCR), f.D2D)
 }
