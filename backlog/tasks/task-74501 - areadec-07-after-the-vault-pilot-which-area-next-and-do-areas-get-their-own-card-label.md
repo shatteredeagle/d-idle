@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 68801000
 card: "areadec-07"
-branch: agent/areadec-07
+branch: agent/board-1220l
 lane: waiting-owner
 lane_note: "(b) decided no area label; (a) next area deferred until the architecture review is with the owner"
 verified: U
