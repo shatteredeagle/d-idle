@@ -3,7 +3,7 @@ id: TASK-75179
 title: >-
   novaband: Nova band from clvl 12 for the sololeveling_sorceress_start table
   (SoloLeveling Sorceress.Start.js)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T17:48:00Z'
@@ -17,12 +17,12 @@ dependencies: []
 priority: medium
 ordinal: 69097000
 card: "novaband"
-branch: agent/novaband
+branch: agent/board-1220n
 lane: next
 ship: on
-evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata ./internal/agency ./internal/bot ok; Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221); cleanup 2026-12-20: kept Verify, arms exist: kills 2 of 5 Nova arms (RN6180 GREEN, RN6181 boss killed, others RED at 4000 min) vs 0 of 3 completed baseline arms (V results.json); \"out of mana\" lines are not lower (RN6178 7648, RN6180 7734 vs RK6172C 7252 total), lifePct not scanned."
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata ./internal/agency ./internal/bot ok; Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221)"
 verified: U
-result: "merged, not verified live (live arm = seeds 6178+, lane-lab, AC 6). New profile sorceress/lightning_nova (copy of lightning, Nova band from clvl 12 requires Nova, Nova on f5 instead of Chain Lightning, economy.keepPrimary kept so the only behaviour change is the Nova band; owns widened by the coordinator to internal/combat/economy_test.go (one line: lightning_nova in the keepPrimary pin) and release/gates.json (config_hash 385db08577b8 to fc669978a298, via effcfg --app)); the table points combat at it. Golden diff: only sololeveling_sorceress_start rows clvl 12-30 changed (Nova first). Planner shadow (ad-hoc test, not committed): agree=true plan=profile=Nova at clvl 12/14/16/18; mana_starved still raised (Nova 28.8-40.4 mana/s against sustain 4.7-5.3 at 25 energy): expected, the out-of-mana backoff is the guard. Stage line, pull-hold, restock-visit and hazard abort not touched. d2-sme: V SoloLeveling Start spends CB 4, TK 1, Frost Nova 1, Static 4, Nova 7 (cum Nova clvl12=1, 14=3, 16=5, 18=7); V our arena 0 of 8 at clvl 18 ran WITHOUT the Nova band; V their merc is an Act 2 Holy Freeze merc; J Nova 1-3 points ~10-40 dmg, 15-21 mana, ~6 casts from 117 mana (mana-starved); U Static Field floor on Normal bosses, Andariel Normal resists."
+result: "merged; measured by lane-lab 2026-12-20: Nova arms killed Andariel in 2 of 7 started, controls 0 of 4; Sorceress Act 1 still NOT proven; the kills criterion moves to card sorcexp (TASK-75253). Owner 2026-12-20."
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
@@ -32,8 +32,8 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
-lane_note: "needs-triage: kills improved but out-of-mana did not; does the owner accept the kills criterion? Per-attempt lifePct still to be read."
-live_check: "Nova arms RN6178-RN6182 (pin 169d67da8) vs baseline RK6172C-RK6177C: Andariel lowest lifePct < 66 in most attempts and \"combat out of mana\" per attempt below baseline."
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---
 
 ## Description

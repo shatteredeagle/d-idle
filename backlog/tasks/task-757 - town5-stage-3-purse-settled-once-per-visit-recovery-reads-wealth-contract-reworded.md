@@ -11,7 +11,7 @@ labels:
   - lane-bot
 milestone: m-15
 dependencies:
-  - TASK-715
+  - TASK-74864
 priority: high
 parent_task_id: TASK-1332
 ordinal: 345000
@@ -29,7 +29,8 @@ exclusive: []
 contracts:
   - "town-basics"
 result: "Knob town.plan 3 (default stays 0): purse target per visit = carry line + plan spend, bank and shop-withdraw settle to it, recovery and poverty read purse plus stash. Contract sentence: 'At town.plan 3 or more the purse is settled once per visit: to the plan's spend of the visit plus the keep line, depositing the surplus and withdrawing the gap'. Offline: purse-target unit test passes, -race -count=20 on town, supply and bot recovery/poverty passes; the two-class rig tests (purserig_test.go) need the game tables: PASS on the builder host (first gate run caught my own wrong assertions, fixed), skip elsewhere. Scenarios NOT verified live: broke-after-bank Paladin GREEN already at stage 2 code, malus-errand-gold BLOCKED twice by the bot save point (purse settle seen in the bot log), Sorceress not run; setups CHEATED. Remaining (live): scenarios broke-after-bank and malus-errand-gold (AC 3). Status stays In Progress. Remaining (live): AC 3 scenarios broke-after-bank and malus-errand-gold (not in the night chain; add to the tail of Run 1)."
-lane: now
+lane: next
+lane_note: "bclean-todo1 2026-12-20: chain root, ALIVE (dependents townflip TASK-972; town10 TASK-763 rerouted to arbmig). lane now -> next: no branch activity since 2026-11-29. AC 3 waits for malusgold (TASK-74864): malus-errand-gold at town.plan 3 ran RED 4/4 in the 2026-12-17 lab prep. town.plan row stays enabled-not-default, extended 2026-12-18 (owner): waits for the earned runs (data/darklaunch/town.plan.json). TASK-715 dep removed (Done)."
 ---
 
 ## Description

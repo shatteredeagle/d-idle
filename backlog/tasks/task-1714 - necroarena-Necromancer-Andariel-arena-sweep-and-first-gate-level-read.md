@@ -1,7 +1,7 @@
 ---
 id: TASK-1714
 title: 'necroarena: Necromancer Andariel arena sweep and first gate-level read'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -9,13 +9,14 @@ labels:
   - bot
   - probe
   - lane-lab
+  - parked
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 750000
 card: "necroarena"
 branch: agent/necroready3
-lane: later
+lane: parked
 verified: U
 owns:
   - "data/seeds/heldout.json"
@@ -28,6 +29,7 @@ partial: true
 partial_reason: "sweep partly run: clvl 18 and 20 for table A, clvl 18 for table B; the other cells and the A/A wait for a free lab host"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. A CHEATED arena gate-level read for the Necromancer conflicts with the owner rules of 2026-12-17 (align to SoloLeveling, SL tests no Andariel level for the Necromancer; earned runs only count for progress). The current Necromancer Act 1 path is docs/probes/act1-ready-necromancer-2026-12-20.md (earned rows level.fresh-andariel-necro-b/-c). Unpark if earned Necromancer runs fail at Andariel and a level is wanted as direction."
 ---
 
 ## Description

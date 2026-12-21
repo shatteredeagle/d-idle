@@ -11,8 +11,10 @@ import (
 	"d2lod-bot/internal/d2"
 )
 
-// The intent arbiter in shadow mode (docs/arbiter.md, knob bot.arbiterShadow). Beside runGoal, the arbiter is asked what
-// it WOULD choose from the same world facts; the answer is only logged. runGoal and every hook in it are unchanged.
+// The intent arbiter in shadow mode (docs/arbiter.md). Beside runGoal, the arbiter is asked what it WOULD choose from the
+// same world facts; the answer is only logged. runGoal and every hook in it are unchanged. Since card shadowout (owner
+// decision 2026-12-20) the shadow is not evaluated on the tick unless the arbiter controls a family (bot.arbiterControl)
+// or a test sets arbShadow.on; the replay test keeps the code reachable.
 
 type arbShadow struct {
 	mu sync.Mutex
@@ -23,6 +25,7 @@ type arbShadow struct {
 	refNeed, refFacts, chose string
 	ctl                      atomic.Int64 // ticks the arbiter acted for since the last minute line (arbiter_control.go)
 	tickAt                   time.Time    // last "tick" line (ticklog.go)
+	on                       bool         // test switch: evaluate the shadow with bot.arbiterControl 0
 }
 
 // minuteKV is the "arb" attribute of the minute line: per hook family diverged/ticks since the last minute line.
@@ -59,8 +62,17 @@ func (r *Runner) runGoalShadowed(ctx context.Context, snap *d2.Snapshot, c contr
 	return acted
 }
 
+// shadowActive: the arbiter is evaluated on the tick only when it controls a family (the shadow is its substrate) or
+// a test asks for it.
+func (r *Runner) shadowActive() bool {
+	return r.e.Tune.Bot.ArbiterControl != 0 || r.arb.on
+}
+
 func (r *Runner) runGoalArb(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	t := r.e.Tune.Bot
+	if !r.shadowActive() {
+		return r.runGoal(ctx, snap, c)
+	}
 	v, ok := r.shadowView(snap, c)
 	if ok && t.ArbiterControl != 0 {
 		acted := r.runGoalControlled(ctx, snap, c, v)
@@ -193,11 +205,16 @@ func (r *Runner) shadowTick(v arbiter.View, acted bool) {
 // intent.
 func (r *Runner) arbRefused(need, wake string) {
 	defer func() { _ = recover() }()
-	now := r.shadowNow()
 	facts := r.wakeFacts(r.latest())
 	r.arb.mu.Lock()
-	sh := r.arb.sh
 	r.arb.refNeed, r.arb.refFacts = need, facts
+	r.arb.mu.Unlock()
+	if !r.shadowActive() {
+		return
+	}
+	now := r.shadowNow()
+	r.arb.mu.Lock()
+	sh := r.arb.sh
 	r.arb.mu.Unlock()
 	sh.Refused(need, wake, now)
 }

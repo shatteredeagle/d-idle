@@ -14,12 +14,8 @@ labels:
   - lane-bot
 milestone: m-15
 dependencies:
-  - TASK-955
   - TASK-757
-  - TASK-758
-  - TASK-759
-  - TASK-761
-priority: high
+priority: medium
 parent_task_id: TASK-1332
 ordinal: 460000
 card: "townflip"
@@ -34,6 +30,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Not verified live. Stage 4 sell side built behind town.plan 4 (default stays 0): the sell chore keeps the plan line's max(target, min) potions belt plus pack, best tier first, the rest is surplus; tested offline on Sorceress and Paladin. Runbook with the flip sequence, live check list and counts table in the design doc. Stage 2 is on in the dev sandbox after a 45 minute bundle window only; the farm sandbox and the 24 hour window are not recorded, so no criterion is ticked. Stage 3 waits on the owner look and the malus-errand-gold scenario, the pickup side of stage 4 on town6, stage 5 on town8. Build-specific data lives in the supply profiles and the class belt plan, none in Go. Remaining (live): stage 2 on both sandboxes with the 24 h watch, and the per-stage default flips (ACs 1 and 2). Dependencies checked 2026-11-27: town5 (TASK-757) and town6 (TASK-758) stage code is merged. Remaining (live): ACs 1 and 2 (24 h sandbox watch, default flips). Remaining (live): AC 1 stage 2 on both sandboxes with the 24 h watch, AC 2 default flipped per stage with counts."
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Flip work only; town.plan row extended 2026-12-18 by the owner (still dark, waits for the earned runs, data/darklaunch/town.plan.json) and stage 3 waits for town5 (TASK-757). Deps on Done cards town6, town7, town8, invmon removed."
 ---
 
 ## Description

@@ -52,6 +52,7 @@ func TestRetiredTickLogSecKeyLoads(t *testing.T) {
 func TestTickLogRateLimitedAndReplays(t *testing.T) {
 	{
 		g, buf := tickRig(t)
+		g.r.arb.on = true
 		for i := 0; i < 10; i++ {
 			g.clock.Sleep(250 * time.Millisecond)
 			g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())

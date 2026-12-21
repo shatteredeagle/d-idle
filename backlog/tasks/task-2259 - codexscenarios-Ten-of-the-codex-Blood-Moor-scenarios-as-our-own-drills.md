@@ -1,7 +1,7 @@
 ---
 id: TASK-2259
 title: 'codexscenarios: Ten of the codex Blood Moor scenarios as our own drills'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-lab
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2259000
 card: "codexscenarios"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/codexscenarios-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Ten new Blood Moor unit scenarios rebuilt from the codex corpus; the owner's order of work puts lab time on earned Act 1 and Act 2 runs (docs/decisions.md Current truth, Order of work). Unpark when the Proving Ground needs more Act 1 unit drills."
 ---
 
 ## Description
