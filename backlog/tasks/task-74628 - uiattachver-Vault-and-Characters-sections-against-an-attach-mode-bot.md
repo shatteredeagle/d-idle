@@ -22,6 +22,7 @@ owns:
   - "docs/probes/ui-attach-vault-2026-12-16.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Waits for attach404 (TASK-74622, Verify); needs a live instance and the lab Mac."
 ---
 
 ## Description

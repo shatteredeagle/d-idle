@@ -1,7 +1,7 @@
 ---
 id: TASK-2257
 title: 'necrostance: Necromancer boss stance (Bone Armor, Amplify Damage, ring distance, Bone Prison, retreat line)'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2257000
 card: "necrostance"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/necrostance-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Koolo-based arena study (priorartround2, 2026-12-05) that predates the owner order of 2026-12-17: align to SoloLeveling unless OUR earned run proves it bad (docs/decisions.md 2026-12-17 line); arena cells are CHEATED direction only. The Necromancer Act 1 path is docs/probes/act1-ready-necromancer-2026-12-20.md (SL Start table, earned rows). Unpark if earned Necromancer runs die at Andariel."
 ---
 
 ## Description

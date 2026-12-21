@@ -1,7 +1,7 @@
 ---
 id: TASK-2123
 title: 'kolbotsorcmeasure: arena runs: Meteor lead, Nova, immune fallback order, Static Field mana guard'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -9,13 +9,14 @@ labels:
   - bot
   - probe
   - lane-lab
+  - parked
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 747000
 card: "kolbotsorcmeasure"
 branch: agent/kolbotsorcmeasure
-lane: next
+lane: parked
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -24,6 +25,7 @@ owns:
 exclusive: []
 controls: "TODO"
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Meteor, Nova and the Duriel and Mephisto cells are final-build and Act 2 to 3 questions; Mephisto is Act 3 (frozen) and the Sorceress is not green in Act 1 yet (docs/probes/sorceress-deaths-2026-12-18.md). Unpark when a Sorceress final build is played or the Sorceress reaches Duriel earned."
 ---
 
 ## Description
