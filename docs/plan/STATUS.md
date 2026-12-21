@@ -253,7 +253,6 @@
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | bcleanverify8 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify8-2026-12-20.md` | - |
 | bcleanverify7 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify7-2026-12-20.md` | - |
-| bcleanverify5 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify5-2026-12-20.md` | - |
 | hbase1 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
