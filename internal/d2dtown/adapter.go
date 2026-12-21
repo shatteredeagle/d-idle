@@ -273,6 +273,12 @@ func moveGold(c *d2dctl.Client, n int, deposit bool) error {
 	return c.MoveGold(ctx, n, deposit)
 }
 
+func (h hoverBelt) BeltDrink(col int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	return h.c.Drink(ctx, col)
+}
+
 func (h hoverBelt) BeltPut(id uint32, box int) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
@@ -334,6 +340,14 @@ func (t townInput) DropClick(w input.Point) error {
 func (t townInput) WorldVerbs() (input.WorldVerbs, bool) {
 	v, ok := t.raw.(input.WorldVerbs)
 	return v, ok
+}
+
+// BeltDrink drinks the front potion of belt column col (town.beltDrinker): d2d cannot lift a belt potion out, so the
+// belt repair empties a surplus column by drinking.
+func (t townInput) BeltDrink(col int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	return t.c.Drink(ctx, col)
 }
 
 // BeltPut is the d2d way to put a pack potion into the belt (town.beltPutter).

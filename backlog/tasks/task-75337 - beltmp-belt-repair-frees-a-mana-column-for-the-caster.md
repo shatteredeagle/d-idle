@@ -1,0 +1,47 @@
+---
+id: TASK-75337
+title: 'beltmp: belt repair frees a mana column for the caster'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-21T22:22:00Z'
+updated_date: '2026-12-21T22:23:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-hero
+dependencies: []
+priority: high
+ordinal: 69204000
+card: "beltmp"
+no_milestone: "worker card: no initiative milestone fits the branch prefix"
+branch: agent/beltmp
+lane: next
+ship: on
+evidence: go test -p 1 ./internal/town/... ./internal/d2dtown/ (TestBeltRepairDrinksSurplusColumnForMana)
+verify: live
+verified: offline
+result: "merged, not verified live: belt repair drinks the surplus column out via cmd belt on d2d (click lifts the worn belt); Sorceress frees its mana column, Paladin untouched"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "lane-lab arm group: no more belt layout: could not move a potion out lines; belt mp column filled after town; kit trip cap reached (needs_potions) per arm drops from ~50 to near 0; deaths per arm not above control"
+owns:
+  - "internal/town/beltrepair.go"
+  - "internal/town/beltdrink_test.go"
+  - "internal/d2dtown/adapter.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Belt repair drinks the surplus column out on d2d instead of clicking the belt rectangle
+- [x] #2 Tests for Sorceress and Paladin pin the sequence hp=6 mp=0 rv=2, pack mp=4
+- [ ] #3 Live check: lane-lab arm group: no more belt layout: could not move a potion out lines; belt mp column filled after town; kit trip cap reached (needs_potions) per arm drops from ~50 to near 0; deaths per arm not above control (live check)
+<!-- AC:END -->

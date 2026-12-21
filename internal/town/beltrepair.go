@@ -72,6 +72,20 @@ func (t *Town) repairBelt(ctx context.Context, lay *panel.Layout, rep *BeltFillR
 		t.e.Log.Info(fmt.Sprintf("belt layout: violated, no column for %s (belt hp=%d mp=%d rv=%d slots=%d, pack %s=%d), emptying %d %s potions",
 			starved, st.Count[belt.HP], st.Count[belt.MP], st.Count[belt.RV], st.Slots, starved, belt.PackCount(t.e.Data, s.Inventory, starved), len(boxes), from),
 			"boxes", fmt.Sprint(boxes))
+		if bd, ok := t.h.E.In.(beltDrinker); ok && len(boxes) > 0 {
+			// d2d: a click on the belt rectangle lifts the worn belt, no verb lifts a potion (V lab run
+			// level.fresh-andariel-sorc-a seed 2712; V logs of three Sorceress arms 2026-12-21, every repair failed that way and
+			// the caster never got a mana column). Drink the surplus column empty instead: it is the cheapest grade of an
+			// over-plan column. Whether the game drinks at full life is U live; the re-read below ends the loop if it did not.
+			n, err := t.drinkColumn(ctx, bd, boxes[0]%belt.Columns, len(boxes))
+			moved += n
+			rep.Repaired += n
+			if err != nil {
+				t.e.Log.Warn("belt layout: could not drink a surplus column out", "column", boxes[0]%belt.Columns, "err", err)
+				return moved
+			}
+			continue
+		}
 		for _, box := range boxes {
 			if ctx.Err() != nil {
 				return moved
@@ -92,6 +106,47 @@ func (t *Town) repairBelt(ctx context.Context, lay *panel.Layout, rep *BeltFillR
 		}
 	}
 	return moved
+}
+
+// beltDrinker is an input that drinks the front potion of a belt column (d2d: "cmd belt N", the verb the fight uses).
+type beltDrinker interface {
+	BeltDrink(col int) error
+}
+
+// drinkColumn drinks up to n potions of belt column col and checks after each that the column lost one. Returns how many went.
+func (t *Town) drinkColumn(ctx context.Context, bd beltDrinker, col, n int) (int, error) {
+	done := 0
+	for ; done < n; done++ {
+		s, err := t.current()
+		if err != nil {
+			return done, err
+		}
+		before := beltColumnLen(s.Inventory, col)
+		if before == 0 {
+			return done, nil
+		}
+		if err := bd.BeltDrink(col); err != nil {
+			return done, err
+		}
+		_, ok, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool { return beltColumnLen(s.Inventory, col) < before })
+		if err != nil {
+			return done, err
+		}
+		if !ok {
+			return done, fmt.Errorf("town: belt column %d did not lose a potion after the drink", col)
+		}
+	}
+	return done, nil
+}
+
+func beltColumnLen(inv *d2.Inventory, col int) int {
+	n := 0
+	for _, u := range inv.Container(d2.ContBelt) {
+		if u.Item != nil && (u.Item.GY*belt.Columns+u.Item.GX)%belt.Columns == col {
+			n++
+		}
+	}
+	return n
 }
 
 func beltUnitAt(inv *d2.Inventory, box int) (d2.Unit, bool) {
