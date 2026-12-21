@@ -1,7 +1,7 @@
 ---
 id: TASK-74793
 title: 'dlreviewafter: review_after trigger for dark rows that need an earned run'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
@@ -18,9 +18,9 @@ no_milestone: "dark-launch ledger fix (owner decision 2026-12-16)"
 branch: agent/dlreviewafter
 lane: next
 ship: on
-result: merged; not verified live (review_after field, events file, report line; the earned-night producer is a follow-up)
-evidence: python3 -I tools/darklaunch/test_check.py (OK, 6 new ReviewAfter tests), test_expiring.py, test_ledger_cards.py, check.py ok, report.py runs
-verified: U
+result: "merged; not verified live (review_after field, events file, report line; the earned-night producer is a follow-up) | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
+evidence: "python3 -I tools/darklaunch/test_check.py (OK, 6 new ReviewAfter tests), test_expiring.py, test_ledger_cards.py, check.py ok, report.py runs | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
+verified: "offline"
 owns:
   - "tools/darklaunch/"
   - "data/darklaunch/"

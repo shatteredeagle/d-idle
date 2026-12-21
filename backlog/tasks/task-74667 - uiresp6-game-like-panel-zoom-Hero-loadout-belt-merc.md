@@ -1,7 +1,7 @@
 ---
 id: TASK-74667
 title: 'uiresp6: game-like panel zoom (Hero loadout, belt, merc)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -18,7 +18,7 @@ ordinal: 68897000
 card: "uiresp6"
 branch: agent/uiresp6
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/layout/panel_zoom.dart"
   - "ui/test/panel_zoom_test.dart"
@@ -26,8 +26,8 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "only the helper and widget (ui/lib/layout/panel_zoom.dart, ui/test/panel_zoom_test.dart); Hero panel is a bars panel with no fixed design size, so it does not adopt; inventory grid, belt and merc panels adopt in follow-up cards"
-result: "merged, not verified live. zoomStepFor/PanelZoom pick the largest step whose scaled design size fits, never below 1x (below 1x the widget scales down to fit). Stays U: the zoom steps (1, 1.25, 1.5, 2, 2.5, 3), merc panel size (not encoded), a square 29 px cell (measured pitch 29 x 28). Measured V numbers (halfPanelHeight 537, grid 290x112, pitches) supersede the earlier text-read 432 px and grid-y facts. No panel adopts PanelZoom yet (documented, tested building block; adoption to be proposed after uiresp9)."
-evidence: "cd ui; flutter test test/panel_zoom_test.dart test/tripwire_source_test.dart: all passed; flutter analyze and dart format clean; owns widened for ui/test/panel_zoom_test.dart, approved by the coordinator 2026-12-16"
+result: "merged, not verified live. zoomStepFor/PanelZoom pick the largest step whose scaled design size fits, never below 1x (below 1x the widget scales down to fit). Stays U: the zoom steps (1, 1.25, 1.5, 2, 2.5, 3), merc panel size (not encoded), a square 29 px cell (measured pitch 29 x 28). Measured V numbers (halfPanelHeight 537, grid 290x112, pitches) supersede the earlier text-read 432 px and grid-y facts. No panel adopts PanelZoom yet (documented, tested building block; adoption to be proposed after uiresp9). | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change U numbers (zoom steps, merc panel size) stay owner opinion, nothing live can settle them."
+evidence: "cd ui; flutter test test/panel_zoom_test.dart test/tripwire_source_test.dart: all passed; flutter analyze and dart format clean; owns widened for ui/test/panel_zoom_test.dart, approved by the coordinator 2026-12-16 | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

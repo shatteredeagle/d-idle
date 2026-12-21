@@ -1,7 +1,7 @@
 ---
 id: TASK-74649
 title: 'uiskills: the Builds section shows the hero''s real skills from GET /api/skills'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -18,15 +18,15 @@ ordinal: 68882000
 card: "uiskills"
 branch: agent/uiskills
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/builds.dart"
   - "ui/lib/state/panel_models.dart"
   - "ui/test"
 exclusive: []
 contracts: []
-result: "Builds shows the hero's three skill trees from GET /api/skills (name and points, 0-point skills dimmed, tabs below 720 px, 'Tree N' names because the wire carries no tab names); the plan list is labelled 'Plan:'; 404/503/empty give one line. Merged, not verified live (fixture only)."
-evidence: "cd ui && flutter test test/builds_test.dart (10 passed); python3 -I ui/tools/wirecheck.py green. Fixtures skills.json and skills_empty.json are hand-written from skilltree.View (_card uiskills), not recorded. tools/uishots does not serve /api/skills (no match in tools/uishots, ui/tools): a viewer card is needed for screenshots."
+result: "Builds shows the hero's three skill trees from GET /api/skills (name and points, 0-point skills dimmed, tabs below 720 px, 'Tree N' names because the wire carries no tab names); the plan list is labelled 'Plan:'; 404/503/empty give one line. Merged, not verified live (fixture only). | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "cd ui && flutter test test/builds_test.dart (10 passed); python3 -I ui/tools/wirecheck.py green. Fixtures skills.json and skills_empty.json are hand-written from skilltree.View (_card uiskills), not recorded. tools/uishots does not serve /api/skills (no match in tools/uishots, ui/tools): a viewer card is needed for screenshots. | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

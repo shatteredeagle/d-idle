@@ -3,7 +3,7 @@ id: TASK-74695
 title: >-
   uirespsections: centre and cap Quests, Journal, Characters and Orders by
   window class
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:31:00Z'
@@ -20,7 +20,7 @@ ordinal: 68919000
 card: "uirespsections"
 branch: agent/uirespsections
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/quests.dart"
   - "ui/lib/panels/journal.dart"
@@ -29,8 +29,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Quests, Journal, Characters, Orders centred and capped per kind via a private _Capped (contentCap); Quests/Journal lost the fixed 760 box, Characters/Orders pass maxWidth to SectionPage."
-evidence: "flutter test test/uirespsections_test.dart (12 pass, all 12 fail without the fix); quests_*, journal_test, characters_actions_test, orders_actions_test, shell_test, art_guard_test, tripwire_source_test, uirespbuilds_test pass; flutter analyze clean"
+result: "merged, not verified live. Quests, Journal, Characters, Orders centred and capped per kind via a private _Capped (contentCap); Quests/Journal lost the fixed 760 box, Characters/Orders pass maxWidth to SectionPage. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/uirespsections_test.dart (12 pass, all 12 fail without the fix); quests_*, journal_test, characters_actions_test, orders_actions_test, shell_test, art_guard_test, tripwire_source_test, uirespbuilds_test pass; flutter analyze clean | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description
