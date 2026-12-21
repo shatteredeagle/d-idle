@@ -127,7 +127,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
-.github/workflows/hygiene-baseline.yml  credit-runner  prochyg
 .gitignore  credit-runner  codegraphdeploy
 .mcp.json  credit-runner  codegraphdeploy
 AGENTS.md  credit-runner  codegraphdeploy
@@ -247,7 +246,6 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
-docs/process/backlog-hygiene.md  credit-runner  prochyg
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
@@ -458,14 +456,9 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
 tools/backlog/finish.py  credit-runner  procard
-tools/backlog/hygiene.py  credit-runner  prochyg
 tools/backlog/new_task.py  credit-runner  procard
 tools/backlog/test_finish.py  credit-runner  procard
-tools/backlog/test_hygiene.py  credit-runner  prochyg
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/check.sh  credit-runner  prochyg
-tools/ci/checkscope.py  credit-runner  prochyg
-tools/ci/test_checkscope.py  credit-runner  prochyg
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
