@@ -280,14 +280,12 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/barbband_test.go  credit-runner  barbband
-internal/combat/castguardobs_test.go  credit-runner  threatobs
 internal/combat/classdata/profiles.json  credit-runner  amazonband
 internal/combat/classdata/profiles.json  credit-runner  barbband
 internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necroband
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
-internal/combat/fighter.go  credit-runner  threatobs
 internal/combat/necroband_test.go  credit-runner  necroband
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/  credit-runner  missilekind
@@ -357,8 +355,6 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
-internal/resource/castguard.go  credit-runner  threatobs
-internal/resource/castguard_test.go  credit-runner  threatobs
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
