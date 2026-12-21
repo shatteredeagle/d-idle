@@ -18,10 +18,10 @@ no_milestone: "Fable review R3 card 3 follow-up (second stall root); coordinator
 branch: agent/stallroot2
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/bot; rig test for Sorceress + one other build
+evidence: go test -count=1 -p 1 -short ./internal/bot ./internal/env ./internal/task on the worker host; TestBrokeHeroIsNotOfferedAreasBehindTheClosedRoad fails without the fix (picks Black Marsh, walk refused) and passes with it
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live. Root cause (SXL3009): the picker excluded only the early road's own areas (10, 5), so a hero with no scroll and gold under resource.kitTPGold was offered Pit 2 / Black Marsh / Catacombs whose walk crosses the Underground Passage; routeAllowed refused every walk, stallroot's 10 min skip moved to the next such target and the idle break lifted bans again. Fix: routeguard.go beyondClosedRoad excludes plan areas whose Mover route crosses a closed road area while the hero cannot pay the scroll (outcome.go cannotPayPortal, shared with brokeRefusalEarn); the poverty farm then falls to a field it may walk. Rig test TestBrokeHeroIsNotOfferedAreasBehindTheClosedRoad, Sorceress and Paladin. Not goal.go. No knob."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: arms on the next pin show zero 'campaign stalled' exits with route guard no town portal; refusals per game hour for that guard down"
