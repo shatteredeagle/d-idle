@@ -3,7 +3,7 @@ id: TASK-2084
 title: >-
   monguide: column meanings from the d2mods guide for the columns our audits
   flagged
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -22,9 +22,9 @@ owns:
 exclusive: []
 contracts: []
 branch: agent/monguide
-verified: U
+verified: offline
 evidence: "read docs/research/priorart/engine-knowledge-2026-12-05.md, phrozenkb.md, reading-round2-2026-12-05.md; d2mods a=360 fetch blocked (bot check, HTTP 403), so rows carry prior-card V as UNVERIFIED here"
-result: "docs/research/data/monstats-columns-d2mods.md: every flagged column has guide text or absent; guide page not re-read this run (blocked). Docs only, not verified live."
+result: "docs/research/data/monstats-columns-d2mods.md: every flagged column has guide text or absent; guide page not re-read this run (blocked). Docs only, not verified live. Cleanup 2026-12-20: closed as a finished docs deliverable (no behaviour to run live); offsets and deviation claims remain tagged UNVERIFIED inside the doc."
 ---
 
 ## Description

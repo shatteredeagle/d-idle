@@ -1,7 +1,7 @@
 ---
 id: TASK-1906
 title: 'mercplan: merc aura plan: temporary merc, then the build aura merc (SoloLeveling idea)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -18,7 +18,7 @@ branch: agent/respecmerc
 lane: later
 verified: offline
 evidence: "merged via queue #2230 (commit 6fe75c7, 2026-12-05); not verified live"
-result: "pure AuraPlan with data table (Prayer temporary below 10000 gold in Normal, wanted aura per role at Nightmare, swap at 100000 gold, strip list); no class literal, role from class traits, unknown class errors; NOT wired: policy.go hire rules unchanged (they put Defiance first in Normal); offline only, not verified live; wiring is card 2231"
+result: "pure AuraPlan with data table (Prayer temporary below 10000 gold in Normal, wanted aura per role at Nightmare, swap at 100000 gold, strip list); no class literal, role from class traits, unknown class errors; NOT wired: policy.go hire rules unchanged (they put Defiance first in Normal); offline only, not verified live; wiring is card 2231 Cleanup 2026-12-20: closed as a pure data function that is NOT wired (policy.go hire rules unchanged), so no live behaviour exists to check; wiring needs its own card when the merc plan is adopted."
 owns:
   - "internal/merc/auraplan.go"
   - "internal/merc/auraplan_test.go"

@@ -21,6 +21,7 @@ lane: next
 ship: on
 verified: U
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
+live_check: "Earned Paladin andyrecert row, registered seed; success: the bot log shows no cast that breaks a skill-row condition (Holy Bolt only at undead, Smite without walking, Blessed Hammer held off dolls, Holy Shield with a shield worn, Redemption with corpse and mana), grep the cast lines per skill"
 owns:
   - "internal/combat/skillrows.go"
   - "internal/combat/skillrows_test.go"
@@ -43,7 +44,7 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "arena not run: M4, M1 and the Windows lab refused every start (busy); commands in docs/probes/palskills-2026-12.md"
-result: "Offline only, not verified live. SkillRows (Holy Bolt undead filter, Smite no-walk, Blessed Hammer hold-off from dolls, Holy Shield worn-shield check, buff margin) ship ON on the Paladin profiles; Redemption mana and corpse conditions, travel Vigor and Cleansing are aura data on the zealer build only; hammer stand spots are wired but Stand is off on all four hammer profiles. Arena no-regression NOT run: the M4, the M1 and the Windows lab refused every start (busy) for the whole session and the worker host is outside its night window, so there are no kills-of-8 numbers; cells are registered, commands in docs/probes/palskills-2026-12.md. Vengeance driver and Redemption on shipped profiles left open."
+result: "Offline only, not verified live. SkillRows (Holy Bolt undead filter, Smite no-walk, Blessed Hammer hold-off from dolls, Holy Shield worn-shield check, buff margin) ship ON on the Paladin profiles; Redemption mana and corpse conditions, travel Vigor and Cleansing are aura data on the zealer build only; hammer stand spots are wired but Stand is off on all four hammer profiles. Arena no-regression NOT run: the M4, the M1 and the Windows lab refused every start (busy) for the whole session and the worker host is outside its night window, so there are no kills-of-8 numbers; cells are registered, commands in docs/probes/palskills-2026-12.md. Vengeance driver and Redemption on shipped profiles left open. Cleanup 2026-12-20: stays Verify; conditions are not yet read from an earned log."
 controls: "free: offline unit tests only, no run. 1 claim: none made about kills. 2 event: n/a. 3 hero: n/a. 4 gear: n/a. 5 seeds: registered, none drawn. 6 code: origin/main at branch point. 7 clock: n/a. 8 judge: go test. 9 can fail: tests assert the refusals. 10 rule: owner brief 2026-12-05."
 ---
 

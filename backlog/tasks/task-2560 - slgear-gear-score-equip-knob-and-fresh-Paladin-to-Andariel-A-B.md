@@ -16,10 +16,11 @@ ordinal: 735000
 card: "slgear"
 no_milestone: "owner experiment 2026-12-06"
 branch: agent/slgear
-lane: next
+lane: later
 verified: U
 partial: true
 partial_reason: "A/B runs on seed 2600 launched 2026-12-06 (jobs 20261206-130258-15146c-f330f8 and 20261206-133218-1759e0-5a395e) were still reaching Andariel when the branch was queued; seeds 2601 to 2605 not launched"
+live_check: "andyrecert rows level.fresh-andariel-a and -b, registered seeds 2600 to 2605 equivalent, arm A default equip against arm B `leveler.gearScore 1` with the sololeveling_paladin_start table; success: A/B kills per arm and time to the kill recorded in docs/gear-score-equip.md (opt-in experiment, default off)"
 owns:
   - "internal/leveler/gearscore.go"
   - "internal/leveler/gearscore_test.go"
@@ -34,7 +35,7 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
   - "tools/provingground/scenarios/tiers.json"
 evidence: "go test ./internal/leveler ./internal/env ./internal/gearscore ./tools/knobdump ok (Paladin and Sorceress); live A/B numbers in docs/gear-score-equip.md"
-result: "knob leveler.gearScore (default 0, opt-in experiment, no dark-launch row): equip and shop rate items with internal/gearscore. Rows level.fresh-andariel-a/-b (fresh earned Paladin, zero setup writes, stop on Andariel kill). Live results: see docs/gear-score-equip.md (U until filled)."
+result: "knob leveler.gearScore (default 0, opt-in experiment, no dark-launch row): equip and shop rate items with internal/gearscore. Rows level.fresh-andariel-a/-b (fresh earned Paladin, zero setup writes, stop on Andariel kill). Live results: see docs/gear-score-equip.md (U until filled). Cleanup 2026-12-20: stays Verify (opt-in experiment); the A/B numbers of box 2 were never recorded."
 exclusive: []
 contracts: []
 ---

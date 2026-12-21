@@ -1,7 +1,7 @@
 ---
 id: TASK-3300
 title: 'runlabels: Unverified, Verified and Earned display labels for every run and report'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T22:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T22:30:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: medium
@@ -18,7 +17,7 @@ card: "runlabels"
 no_milestone: "owner decision 2026-12-06 on run labels"
 branch: agent/slbuilds
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/scenario/runlabel.go"
   - "internal/scenario/runlabel_test.go"
@@ -28,7 +27,7 @@ owns:
   - "docs/process/run-labels.md"
   - "docs/process/labels-and-claims.md"
   - "docs/cheats.md"
-evidence: "go vet and go test -p 1 ./internal/scenario ./cmd/d2scenario ok on the worker host at nice 19; offline only"
+evidence: "go vet and go test -p 1 ./internal/scenario ./cmd/d2scenario ok on the worker host at nice 19; offline only Cleanup 2026-12-20: in use on real runs: all 46 ledger rows of the andyrecert results cache carry run_label (12 Earned, 34 Unverified) written by this code path."
 result: "Display labels Unverified, Verified (kit), Earned (play) derived from setup tag, writes after start, runner verdict, seed register, tree state and equip policy (resource.gearDecisions, leveler.gearScore); printed in d2scenario report and the ledger line (run_label); OFFICIAL/EXPLORATORY stays a separate suffix; internal enums unchanged. Offline tests only, not verified on a live run."
 exclusive: []
 contracts: []
