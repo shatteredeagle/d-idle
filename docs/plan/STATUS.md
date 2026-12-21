@@ -269,7 +269,6 @@
 | causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/nest.go`<br>`internal/combat/reflex.go`<br>`internal/combat/resource.go`<br>`internal/combat/hard.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/evidence.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/guardevidence_test.go` | - |
 | threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
 | manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`docs/contracts/town-basics.md` | - |
-| linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |

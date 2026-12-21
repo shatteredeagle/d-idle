@@ -289,8 +289,6 @@ internal/combat/classdata/profiles.json  credit-runner  barbband
 internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necroband
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/drinkrule.go  credit-runner  linesgold
-internal/combat/drinkrule_test.go  credit-runner  linesgold
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/evidence.go  credit-runner  causefields-hero
 internal/combat/evidence_test.go  credit-runner  causefields-hero
@@ -309,7 +307,6 @@ internal/combat/resource.go  credit-runner  causefields-hero
 internal/combat/safety.go  credit-runner  causefields-hero
 internal/combat/safety.go  credit-runner  leavefall
 internal/combat/safety_test.go  credit-runner  leavefall
-internal/combat/testdata/drinksource.golden.txt  credit-runner  linesgold
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -385,7 +382,6 @@ internal/resource/castguard.go  credit-runner  threatobs
 internal/resource/castguard_test.go  credit-runner  threatobs
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
-internal/resource/tuning.go  credit-runner  linesgold
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile

@@ -1,10 +1,11 @@
 ---
 id: TASK-75269
 title: 'linesgold: offline golden of every drink threshold each consumer reads today'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:56:00Z'
+updated_date: '2026-12-21T15:03:00Z'
 labels:
   - bot
   - chore
