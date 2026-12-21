@@ -1,10 +1,13 @@
 ---
 id: TASK-75272
-title: 'floorback: restore the caster minMaxLife 100 floor of the underground_passage road (revert of upfloor, data row)'
-status: Proposed
+title: >-
+  floorback: restore the caster minMaxLife 100 floor of the underground_passage
+  road (revert of upfloor, data row)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T08:37:00Z'
+updated_date: '2026-12-21T09:38:00Z'
 labels:
   - bot
   - bot-fix

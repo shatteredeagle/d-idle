@@ -246,7 +246,6 @@ docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/respec-driver.md  credit-runner  respecdriver
 docs/watch-api.md  credit-runner  pprofroutes
-internal/admit/admit_test.go  credit-runner  floorback
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
@@ -254,10 +253,8 @@ internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
-internal/bot/admission_test.go  credit-runner  floorback
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
-internal/bot/kitplan_test.go  credit-runner  floorback
 internal/bot/loop.go  credit-runner  causefields-bot
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
@@ -270,7 +267,6 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/bot/upfloor_test.go  credit-runner  floorback
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
@@ -342,7 +338,6 @@ internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors
-internal/plandata/act2floors_test.go  credit-runner  floorback
 internal/plandata/actgates.json  credit-runner  amazongate
 internal/plandata/actgates.json  credit-runner  barbgate
 internal/plandata/actgates.json  credit-runner  druidandygate
@@ -353,7 +348,6 @@ internal/plandata/actgates_test.go  credit-runner  druidandygate
 internal/plandata/actgates_test.go  credit-runner  necroandygate
 internal/plandata/admission.json  credit-runner  act2arrivalrow
 internal/plandata/admission.json  credit-runner  act2slfloors
-internal/plandata/admission.json  credit-runner  floorback
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necroslstart
@@ -371,8 +365,6 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
-internal/reach/known_flags.txt  credit-runner  floorback
-internal/reach/reach_test.go  credit-runner  floorback
 internal/resource/castguard.go  credit-runner  threatobs
 internal/resource/castguard_test.go  credit-runner  threatobs
 internal/resource/potion.go  credit-runner  barbbelt
@@ -407,7 +399,6 @@ internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
-release/gates.json  credit-runner  floorback
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/knobs3way_check.py  credit-runner  cfg3waychk
 tools/ci/test_windows_check.py  credit-runner  stdmissing
