@@ -15,14 +15,13 @@ priority: medium
 ordinal: 69155000
 card: "census1-hero"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/census1
 lane: next
 ship: on
-evidence: go build ./... && go test -p 1 ./internal/combat ./internal/env
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: "python3 field-reader census over internal/env/tuning_{combat,town,resource}.go (no code change); knobdump reader=0 list verified by grep: all 15 live"
 verified: U
-result: "not started: card only"
+live_check: "commands-only determinism pair (tools/d2ddet/pair.sh --compare) on two recorded journals identical before/after: n/a while no code changes; lane-lab runs it if a later P1 pass deletes a knob"
+result: "merged, not verified live. Census P1 of the three hero knob files (combat, town, resource): 0 knobs without a reader found, 0 deleted. Counting basis: struct fields of CombatTuning, TownTuning, ResourceTuning (combat 84 + town 71 registered in env.Knobs(); resource 82 registered in internal/resource/tuning.go); docs/knobs.md has 564 knob rows over all groups (U: the E11 {Key:} literal count undercounts because most knobs are declared through k() helper calls). Before 237 fields (84+71+82), after 237. Readers searched in non-test Go (fields, env accessors, resource.GearTune mirror); every field has one, including the 15 that tools/knobdump counts as 0 readers (it misses accessors, mirrors and local copies)."
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/env/tuning_town.go"
@@ -39,6 +38,7 @@ R3 section 5.1 card 15 and 4.1 item 8, hero half (Sonnet, M). Owner decision A1 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Knobs in the hero tuning files with no reader are deleted; the before and after count is printed on the card
-- [ ] #2 Compile, go test -p 1 of the touched packages, commands-only pair identical (detpair)
+- [x] #1 Knobs in the hero tuning files with no reader are deleted; the before and after count is printed on the card
+- [x] #2 Compile and go test -p 1 of the touched packages (nothing touched)
+- [ ] #3 LIVE: the commands-only determinism pair (tools/d2ddet/pair.sh --compare) on two recorded journals is identical before/after (lane-lab; trivial while no code changes)
 <!-- AC:END -->
