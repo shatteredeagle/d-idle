@@ -249,6 +249,7 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
+| bcleanverify9 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify9-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
@@ -312,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
+- 480533977f 12-21 01:38 `Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (-)
 - 4212f9a630 12-21 01:29 `Merge agent/darkrows: Merge branch 'main' into darkrows` (darkrows)
 - 80b0adc034 12-21 01:26 `Merge branch 'main' into darkrows` (-)
 - 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
@@ -320,6 +323,4 @@
 - f7f26fb093 12-21 00:42 `Merge branch 'main' into shadowout` (-)
 - d74a84e382 12-21 00:21 `Merge agent/archdocs: Merge branch 'main' into archdocs` (archdocs)
 - a83b5a7959 12-21 00:18 `Merge branch 'main' into archdocs` (-)
-- a38219d804 12-21 00:17 `Merge agent/board-1220q: Merge branch 'main' into board-1220q` (board-1220q)
-- 1c61d7d05e 12-21 00:14 `Merge branch 'main' into board-1220q` (-)
 <!-- statusgen:end -->
