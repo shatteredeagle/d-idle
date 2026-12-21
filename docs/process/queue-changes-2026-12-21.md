@@ -1,0 +1,34 @@
+# Merge queue changes, 2026-12-21 (procq)
+
+> status: current. Source: the process review R1 of 2026-12-21 (items 1, 4a, 6, 8). The code is in the private ops repo on branch `procq-ops`; it is NOT deployed until the coordinator reviews it and restarts the worker. Claim tags: V = verified by the named offline test, U = not measured.
+
+## What changed
+
+| # | Change | Where (ops repo) | Rollback (one setting in the worker settings file, then restart the worker) | Proof test |
+|---|---|---|---|---|
+| 1a | `MERGE_FOLD_DONE` defaults to 1: the card flip (Done or Verify) is written into the merge's own `shared files (generated)` commit before the gates, so the hygiene gate and final-hygiene judge it before the push. A flip that would raise a ratchet count now fails the gate and the branch is refused, instead of a follow-up commit reddening main. | `tools/merge.sh` (`fold_done`) | `MERGE_FOLD_DONE=0` | `tests/test_merge_sh.sh` case 23 (a card the fold turns into Verify with every box ticked fails the hygiene gate, exit 6, origin unchanged; the same branch with `MERGE_FOLD_DONE=0` merges, which is the old unchecked path) and case 22 (fold on by default, off with 0) V |
+| 1b | The remaining auto commit (`auto_done.py apply` / `sync`) runs `tools/backlog/hygiene.py --json` on the staged result before it pushes. When a count would rise above the baseline and the tree it started from did not already have it, nothing is committed, the log says `skip, flip not committed`, and a needs-you line (`auto-done: needs-you:` filed by the worker) tells the owner. One hygiene run in the normal case (about 7 s); a second one, in a scratch worktree of HEAD, only when the first is over baseline. | `tools/auto_done.py` (`hygiene_rises`), `tools/mergeq.py` (`needs_you_lines`) | `AUTO_DONE_HYGIENE=0` | `tests/test_procq.py` `AutoDoneHygiene` (rise skipped and nothing pushed, no rise pushed, tree already over baseline does not block a flip that adds nothing, a second card into a red count still skipped, switch off pushes, needs-you filing) V |
+| 1c | The Proposed / To Do / In Progress to Queued move is no longer committed. The status plan has no `start` entries; the board reads `queue.jsonl` for Queued. Moves back to Proposed for old dropped entries still apply. | `tools/mergeq.py` (`card_plan`) | `MERGEQ_CARDSYNC_QUEUED=1` | `tests/test_procq.py` `Cardsync`; `tests/test_cardsync.py` runs in the rollback mode V |
+| 8a | The merge lock records its owner: `<lock>/pid` holds the pid and its start ticks (written by `merge.sh`, `merge_batch.sh` and the worker's own lock takers). The worker clears a lock whose pid is dead or reused at worker start, at every loop turn and at every `mergeq add`, with the log line `cleared stale merge lock ... (owner pid N is dead ...)`. A lock directory without a pid file (old format) is never cleared. | `tools/mergeq.py` (`clear_dead_lock`), `tools/merge.sh`, `tools/merge_batch.sh` | `MERGEQ_LOCK_SELFCLEAR=0` | `tests/test_procq.py` `Lock` and `LockInWorker` (dead pid cleared at start and at add, live pid kept and the item waits, reused pid cleared, no pid file kept, switch off) V |
+| 8b | The gate fallback host (`MERGEQ_GATE_FALLBACK`, already in the code) now logs `GATE FALLBACK: gate host down, using fallback <host>: ...` and writes a `fallback` event. The host name comes from the settings file only; there is no default and no host name in the repo. Setting it is an owner step. | `tools/mergeq.py` (`fallback_start`) | unset `MERGEQ_GATE_FALLBACK` | `tests/test_procq.py` `test_fallback_log_line_and_event` (placeholder host names); `test_mergefix.py` `GateFallback` V |
+| 6 | Machine event log: one JSON line per event (`queued`, `merged`, `failed`, `red`, `cleared`, `fallback`) with the worker's own clock (`ts` seconds, `at` Eastern text), appended to `$MERGEQ_EVENTS` (default `<MERGEQ_HOME>/events.jsonl`). No messaging code; the coordinator reads the file. | `tools/mergeq.py` (`event`) | `MERGEQ_EVENTS=off` | `tests/test_procq.py` `Events` (queued then merged, failed with reason, path from the env, off, a bad path never breaks the queue, red and cleared lines) V |
+| 4a | `mergeq add` runs only diff-scoped checks: ownscheck, cards (`backlog/check.py`, cardstate), contracts, merge-lines, leakcheck diff, wingate. The full hygiene bundle (`check.sh --hygiene-only`) no longer runs at add. | `tools/mergeq.py` (`PREFLIGHT_CHECKS`) | `MERGEQ_ADD_HYGIENE=1` | `tests/test_procq.py` `DiffScopedAdd`; `tests/test_merge_sh.sh` case 23a (a failing hygiene bundle on the merged tree is exit 6, origin untouched) V |
+
+## Why 4a is safe (read from the code, V)
+
+The worker re-runs the hygiene bundle on the merged tree before it pushes. In `tools/merge.sh`: the `hygiene` gate (`run_gate hygiene merge_scan.sh hygiene`, around the gate section) and then the `final-hygiene` gate (`final_hygiene.py`, CI's checks on the final tree with generated blocks forced on) both run before `git push`; a failure rolls the merge back (exit 6). The add-time copy therefore protected nothing the worker does not check again on the exact tree that would land. What is given up: a hygiene failure now shows when the item is merged (median queue wait is under a minute, review R1 section 2) instead of at add. Unchanged and still at add: ownscheck, cardstate, leakcheck diff, wingate.
+
+The case-23 tests also cover the other direction of item 1: the fold puts the flip inside the tree the gates judge, so a flip that breaks the ratchet fails before the push and is blamed on its branch.
+
+## Rolling back
+
+Each row has one setting. Put it in the worker settings file and restart the worker (`tools/mergeq.sh daemon stop; tools/mergeq.sh daemon start`, when nothing is merging). `MERGEQ_ADD_HYGIENE=1`, `MERGEQ_LOCK_SELFCLEAR=0` and `MERGEQ_EVENTS=off` also work for a single `mergeq add` from a shell.
+
+## Measured effect
+
+None yet (U). The review's estimate for items 1 and 4a is order of 10 hours of queue hold and agent wait per week (R1 section 2, extrapolated from two days). The live check is on the card: the next 20 merges show no `status sync (auto) after merge` commits, events.jsonl has the lines, and a killed worker's lock clears itself.
+
+## Findings for the coordinator
+
+- `tests/test_merge_sh.sh` case 21 (retry-any, three checks) fails on the unchanged ops master as well; unrelated to this change, not fixed here. The harness was also stale against the public tools (`status.py` imports `milestones`, `check.py` now requires labels, assignee and lane on the test cards); fixed in the same branch, and the test only passes when the gate-host variable of the shell is unset or equals the harness default (cases 4, 17 and 21 compare against it).
+- Item 1a changes what a card closed by the merge looks like: it is Done at gate-green, not at CI-green (the 2026-11-28 ops note already says so).
