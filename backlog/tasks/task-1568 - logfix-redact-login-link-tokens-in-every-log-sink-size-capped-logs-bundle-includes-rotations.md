@@ -3,7 +3,7 @@ id: TASK-1568
 title: >-
   logfix: redact login-link tokens in every log sink, size-capped logs, bundle
   includes rotations
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T13:52:00Z'
@@ -19,9 +19,6 @@ ordinal: 717000
 card: "logfix"
 no_milestone: "bundle soak follow-up, no milestone"
 branch: agent/logfix
-lane: next
-result: "Not verified live (offline). Token redaction now shared in internal/logx (RedactWriter) and applied to launcher child logs, fleet d2bot.log, bot.log and stdout; d2bot prints the login link only to a terminal; child and bot logs rotate at 10 MiB x 3 files (0600); support bundle reads the rotated files too. Tests: go test -p 1 ./internal/logx ./internal/fleet ./cmd/didlebundle ./cmd/d2bot."
-evidence: "docs/probes/bundle-linux-soak-2026-12-03.md: d2bot.log line 9 token, 1.8 MB/h growth"
 owns:
   - "internal/logx/"
   - "internal/fleet/bot.go"
@@ -37,6 +34,9 @@ owns:
   - "docs/ops/logs.md"
 exclusive: []
 contracts: []
+result: "Not verified live (offline). Token redaction now shared in internal/logx (RedactWriter) and applied to launcher child logs, fleet d2bot.log, bot.log and stdout; d2bot prints the login link only to a terminal; child and bot logs rotate at 10 MiB x 3 files (0600); support bundle reads the rotated files too. Tests: go test -p 1 ./internal/logx ./internal/fleet ./cmd/didlebundle ./cmd/d2bot. [bclean-verify2 2026-12-20] Verified live: login-link token redaction: 0 'watch?t=' or 'token=' lines in the bot log and taps log of andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN), and 0 in the 2026-12-03 Linux soak after the fix."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): grep -c 'watch?t\\|token=' bot.log = 0; docs/probes/bundle-linux-soak-2026-12-03.md"
+verified: "live"
 ---
 
 ## Description

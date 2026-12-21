@@ -1,7 +1,7 @@
 ---
 id: TASK-2341
 title: 'hcparity: softcore and hardcore decide the same in the decision data'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
@@ -10,7 +10,6 @@ labels:
   - bot
   - chore
   - ladder
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -28,7 +27,7 @@ owns:
   - "internal/bot/death.go"
   - "internal/bot/goldsweep.go"
 evidence: "docs/design/player-questions-review-2026-12-05.md (review, read-only; sections named in the description)"
-result: "Done on branch agent/questionswave1 (offline, tests): hc risk rows and the t2.failstreak hardcore default removed from the catalogue and rule file; Build keeps hc as a constant 'normal' in the key (key shape and stored keys unchanged, so no catalogue v5 migration was needed); TestHardcoreDecidesLikeSoftcore walks the whole rule-file universe (both flags, risk class and default equal), TestHardcoreFlagNeverReachesTheKey on two classes; corpse-run and gold-sweep branches kept with a comment. Removing the hc field itself is left to qretire (2350). Not verified live (no hardcore hero can exist)."
+result: "Done on branch agent/questionswave1 (offline, tests): hc risk rows and the t2.failstreak hardcore default removed from the catalogue and rule file; Build keeps hc as a constant 'normal' in the key (key shape and stored keys unchanged, so no catalogue v5 migration was needed); TestHardcoreDecidesLikeSoftcore walks the whole rule-file universe (both flags, risk class and default equal), TestHardcoreFlagNeverReachesTheKey on two classes; corpse-run and gold-sweep branches kept with a comment. Removing the hc field itself is left to qretire (2350). Not verified live (no hardcore hero can exist). Cleanup 2026-12-20: closed offline: decision-data tests and docs are the whole deliverable (ADR 0034, no live questions); no live check exists."
 controls: "not a measurement yet: proposal card; the variable-control lines are filled when the card is pulled"
 exclusive: []
 contracts: []

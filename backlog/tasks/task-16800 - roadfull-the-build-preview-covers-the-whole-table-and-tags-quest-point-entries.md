@@ -1,7 +1,7 @@
 ---
 id: TASK-16800
 title: 'roadfull: the build preview covers the whole table and tags quest-point entries'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T06:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T06:00:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -17,9 +16,8 @@ ordinal: 736000
 card: "roadfull"
 no_milestone: "follow-up of planroad (TASK-16500), stacked on agent/planroad"
 branch: agent/roadfull
-lane: next
 wireframe: n/a
-verified: U
+verified: offline
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/autoallocwire_test.go"
@@ -41,8 +39,8 @@ owns:
   - "internal/watch/testdata/buildcards_test.cjs"
   - "internal/watch/testdata/buildcards_dom.txt"
   - "tools/uishots/fixtures_builds.go"
-evidence: "go vet and go test -p 1 ./cmd/d2bot ./internal/points on the worker host"
-result: "BuildInfo.Preview carries every table row (the level 30 cut is gone) and each skill entry carries quest (omitted for level points) from the table. Additive, class-agnostic. Test covers Paladin, Sorceress and tables beyond level 30, and the payload size. NOT verified: a live hero."
+evidence: "go vet and go test -p 1 ./cmd/d2bot ./internal/points on the worker host | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): plancheck.py ok (the road covers the whole table with quest-tagged entries on both fixtures)."
+result: "BuildInfo.Preview carries every table row (the level 30 cut is gone) and each skill entry carries quest (omitted for level points) from the table. Additive, class-agnostic. Test covers Paladin, Sorceress and tables beyond level 30, and the payload size. NOT verified: a live hero. | Cleanup 2026-12-20 (bclean-verify4): build preview covers the whole table; payload rendered by the Plan page."
 exclusive: []
 contracts: []
 ---

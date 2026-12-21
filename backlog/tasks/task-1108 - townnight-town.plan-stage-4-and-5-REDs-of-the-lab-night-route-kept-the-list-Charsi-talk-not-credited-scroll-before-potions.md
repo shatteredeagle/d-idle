@@ -14,7 +14,6 @@ dependencies: []
 priority: medium
 ordinal: 532000
 card: "townnight"
-lane: next
 owns:
   - "internal/town/"
   - "internal/supply/"
@@ -22,6 +21,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Not live-verified. one-visit: product gap fixed in internal/town/route.go (a chore whose NPC has no preset no longer drops the route to the fixed list; tests TestReinsertChoresKeepsPrecedence, TestRouteKeepsListOnlyWhenNoStopHasAPreset; a visit where NO stop has a preset still keeps the fixed list, TestChoresAct1AtRouteStage now Sorceress and Paladin; nothing build-specific); rerun to see the stops line. malus-errand-gold: not the Charsi talk (optional greeting, skipped), the chunk parks on the route guard (life 180 needed, max 55): scenario note records it, U setup life and which record-3 bit. gold-short-priorities: marked pending for card town7; the setup also left a belt of 4 healing and a scroll so the plan saw verdict=ready. short-gold-handover and sell-keeps-need were fixed in labtriage; rerun. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: town.plan.one-visit logs  town plan route stops=  (Cain gets a position or the route tolerates a chore without."
+lane: "later"
+live_check: "lab: tools/provingground/run.sh -id town.plan.one-visit -class Paladin -seed 11; success: log line 'town plan: route stops=' with Cain given a position (or the route tolerates a chore without one). Question for triage: why 0 'town plan' lines in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): planner path not entered or knob off?"
+lane_note: "kept in Verify: live check still wanted: the earned Paladin run has 0 'town plan: route' lines, so the route-stops line is not seen in normal play."
 ---
 
 ## Description

@@ -20,12 +20,13 @@ branch: agent/stopstartunpark
 lane: next
 ship: on
 verified: U
+live_check: "Earned Paladin or scenario tapper run: Stop on a chunk, then Start; success: the chunk runs again (journal shows a slice run, not an immediate park with the old reason)"
 owns:
   - "internal/questboard/exec.go"
   - "internal/questboard/try.go"
   - "internal/questboard/stopstart_test.go"
 evidence: "go test -p 1 ./internal/questboard on the worker host (Paladin and Sorceress, machine on and legacy); the new test fails without the fix"
-result: "Board Start (and Try anyway) now lifts the task executor's block of the chunk's group, like Retry and the board's own park retry already did. Before, after Stop and then Start, the first slice parked the chunk again with the old reason and ran nothing. Earned Paladin seed 2602 (job 20261207-025828-37a37b-47b8c1) used up all 8 tapper stops on Andariel in 3 wall minutes and never tried her again. Class-agnostic, nothing build-specific. Not verified live (offline tests only)."
+result: "Board Start (and Try anyway) now lifts the task executor's block of the chunk's group, like Retry and the board's own park retry already did. Before, after Stop and then Start, the first slice parked the chunk again with the old reason and ran nothing. Earned Paladin seed 2602 (job 20261207-025828-37a37b-47b8c1) used up all 8 tapper stops on Andariel in 3 wall minutes and never tried her again. Class-agnostic, nothing build-specific. Not verified live (offline tests only). Cleanup 2026-12-20: stays Verify; the unit test fails without the fix, but no earned run stopped and restarted a chunk."
 exclusive: []
 contracts: []
 ---

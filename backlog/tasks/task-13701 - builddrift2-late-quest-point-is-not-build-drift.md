@@ -1,7 +1,7 @@
 ---
 id: TASK-13701
 title: 'builddrift2: a late quest point is not build drift (seed 2711 false positive)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T22:40:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T22:40:00Z'
 labels:
   - bot
   - bot-fix
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -17,14 +16,13 @@ ordinal: 1370100
 card: "builddrift2"
 no_milestone: "follow-up fix to the builddrift line (2375)"
 branch: agent/builddrift2
-lane: next
-verified: U
+verified: live
 owns:
   - "internal/leveler/drift.go"
   - "internal/leveler/builddrift_test.go"
   - "docs/probes/builddrift-clvl6-2026-12-07.md"
-evidence: "go test -p 1 ./internal/leveler ./internal/bot on the worker host; log of seed 2711 (level.fresh-andariel-sorc-a_Sorceress_2711.bot.log line 28027)"
-result: "Drift now accepts the spent points when they follow the table with any number of the held quest points counted (all down to none): a quest point claimed after the next row's level cannot be spent earlier. Seed 2711 fired once at clvl 6 (Fire Bolt 4 + Static Field 1, Den point held) and converged. Test on Sorceress, Paladin and Amazon tables. Offline only, not re-run live."
+evidence: "go test -p 1 ./internal/leveler ./internal/bot on the worker host; log of seed 2711 (level.fresh-andariel-sorc-a_Sorceress_2711.bot.log line 28027) | Earned Sorceress run level.fresh-andariel-sorc-b seed 3007 (pin 2e7fd71c3, ledger run_label Earned, writes after start 0, Andariel killed; docs/probes/earned-andariel-sorc3007-2026-12-18.md): 0 \"invariant build-drift\" lines over 2140 minute lines with quest points claimed. The Paladin invariant firings of run 6140 are a different case, see TASK-8330."
+result: "Drift now accepts the spent points when they follow the table with any number of the held quest points counted (all down to none): a quest point claimed after the next row's level cannot be spent earlier. Seed 2711 fired once at clvl 6 (Fire Bolt 4 + Static Field 1, Den point held) and converged. Test on Sorceress, Paladin and Amazon tables. Offline only, not re-run live. | Cleanup 2026-12-20 (bclean-verify4): verified live (Sorceress): no false build-drift on a late quest point."
 exclusive: []
 contracts: []
 ---

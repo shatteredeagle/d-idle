@@ -17,7 +17,6 @@ ordinal: 710000
 card: "act2fix"
 no_milestone: "follow-up of palact2data review"
 branch: agent/act2fix
-lane: next
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/goal_acts_test.go"
@@ -29,6 +28,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live. allowedActs offers an act past the hero's own only when its town waypoint is active; fieldsOfAct and starveStepEx read the hero's class steps; tal_rasha_tombs slice held back; Act 1 picks and floors byte-identical (probe, 180 lines, both classes). Build-specific data: Paladin slices in levelplan-normal.json. Not changed: nits 6-8."
+lane: "later"
+live_check: "earned Paladin run past Andariel: success: allowedActs offers Act 2 only once its town waypoint is active, class plan Act 2 floors apply, tal_rasha_tombs slice held back."
+lane_note: "kept in Verify: live check still wanted: no earned run has entered Act 2 yet; earned Act 2 to Duriel is next in the order of work."
 ---
 
 ## Description

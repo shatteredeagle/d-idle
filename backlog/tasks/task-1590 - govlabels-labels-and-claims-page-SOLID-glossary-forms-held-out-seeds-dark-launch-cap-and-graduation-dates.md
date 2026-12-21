@@ -3,7 +3,7 @@ id: TASK-1590
 title: >-
   govlabels: labels and claims page, SOLID glossary forms, held-out seeds,
   dark-launch cap and graduation dates
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:11:00Z'
@@ -20,7 +20,6 @@ priority: medium
 ordinal: 728000
 card: "govlabels"
 branch: agent/govlabels
-lane: next
 allow-adr: true
 owns:
   - "docs/process/labels-and-claims.md"
@@ -32,7 +31,9 @@ owns:
   - "docs/process/dark-launch.md"
 exclusive: []
 contracts: []
-result: "Labels page, SOLID glossary forms, held-out seed register with check.py, decisions line, dark-launch cap 6 (4 dark rows plus 2), graduate_by 2026-12-10 on the 10 enabled rows. Docs and data only, not verified live."
+result: "Labels page, SOLID glossary forms, held-out seed register with check.py, decisions line, dark-launch cap 6 (4 dark rows plus 2), graduate_by 2026-12-10 on the 10 enabled rows. Docs and data only, not verified live. [bclean-verify2 2026-12-20] Closed offline: docs and data only (labels page, glossary forms, held-out seed register, dark-launch cap); check.py enforces the register."
+evidence: "docs/process/labels-and-claims.md, data/seeds/heldout.json, python3 -I tools/backlog/check.py"
+verified: "offline"
 ---
 
 ## Description

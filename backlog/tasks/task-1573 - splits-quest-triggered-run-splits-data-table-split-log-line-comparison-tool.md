@@ -3,7 +3,7 @@ id: TASK-1573
 title: >-
   splits: quest-triggered run splits (data table, split log line, comparison
   tool)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T19:35:00Z'
@@ -19,9 +19,7 @@ priority: medium
 ordinal: 719000
 card: "splits"
 branch: agent/splits
-lane: next
 ship: on
-evidence: bot log line msg=split
 owns:
   - "internal/splits/"
   - "cmd/d2splits/"
@@ -31,7 +29,9 @@ owns:
   - "internal/bot/observe.go"
 exclusive: []
 contracts: []
-result: "internal/splits table (Act 1: den, cain, blood_raven, countess optional, smith, andariel; acts 2-5 empty); bot logs msg split from the quest reader (ships ON, pure logging); cmd/d2splits compare/snapshot/restore/prune; docs/splits.md. Snapshots reuse the hero corpus (pre.from_save); a clean mid-game save needs the next save point (the .d2s is written only on Save and Exit), lag recorded; forced-save-point knob and fork verb not done. Unit tests only, not verified live."
+result: "internal/splits table (Act 1: den, cain, blood_raven, countess optional, smith, andariel; acts 2-5 empty); bot logs msg split from the quest reader (ships ON, pure logging); cmd/d2splits compare/snapshot/restore/prune; docs/splits.md. Snapshots reuse the hero corpus (pre.from_save); a clean mid-game save needs the next save point (the .d2s is written only on Save and Exit), lag recorded; forced-save-point knob and fork verb not done. Unit tests only, not verified live. [bclean-verify2 2026-12-20] Verified live: split lines are live: 5 'split' lines (den, blood_raven, cain, smith, countess) with minute, clvl, kills, deaths in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): msg=split ids den, blood_raven, cain, smith, countess"
+verified: "live"
 ---
 
 ## Description

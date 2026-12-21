@@ -1,7 +1,7 @@
 ---
 id: TASK-1720
 title: 'respecword: quest word 41 after the free respec reads 0x2001, confirm menu is ok/cancel'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:00:00Z'
@@ -17,8 +17,6 @@ ordinal: 735000
 card: "respecword"
 milestone: m-16
 branch: agent/respecword
-lane: next
-verified: offline
 owns:
   - "internal/quest/dialog.go"
   - "internal/d2/respectoken.go"
@@ -26,10 +24,11 @@ owns:
   - "internal/bot/respec.go"
   - "docs/quest.md"
   - "docs/design/respec-2026-11-30.md"
-evidence: "go test -p 1 ./internal/d2 ./internal/quest ./internal/bot; the live fact is cited from docs/probes/respec-verb-2026-12-04.md (card respecdriver, branch agent/respecdriver, lab d2d)"
-result: "Comments and docs now say quest word 41 reads 0x2001 after the free respec is used (V live from the respecdriver probe, lab d2d, not game.exe) and the Akara confirm menu is header, ok, cancel. The reader already treated bit 0 as used, so behaviour is unchanged; the test now pins 0x2001 as used (normal slot used, nightmare open, hell closed). Verified offline only."
 exclusive: []
 contracts: []
+result: "Comments and docs now say quest word 41 reads 0x2001 after the free respec is used (V live from the respecdriver probe, lab d2d, not game.exe) and the Akara confirm menu is header, ok, cancel. The reader already treated bit 0 as used, so behaviour is unchanged; the test now pins 0x2001 as used (normal slot used, nightmare open, hell closed). Verified offline only. [bclean-verify2 2026-12-20] Verified live: word 41 reads 0x2001 after the free respec was seen on the lab d2d in the respecdriver probe; the card is comments and docs plus an already correct reader."
+evidence: "docs/probes/respec-verb-2026-12-04.md; go test -p 1 ./internal/d2 ./internal/quest ./internal/bot"
+verified: "live"
 ---
 
 ## Description

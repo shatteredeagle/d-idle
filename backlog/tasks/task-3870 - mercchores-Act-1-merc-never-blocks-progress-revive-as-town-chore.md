@@ -22,6 +22,7 @@ verified: U
 partial: true
 partial_reason: "paid Act 1 hire not wired (no hire window reader); lab results pending when the card was handed in"
 ship: on
+live_check: "Earned Paladin run; success: `act gate met over the margin wall: the boss may start` (seen 218 times in 11 earned logs) is followed by the Andariel chunk starting; remaining: the paid Act 1 hire is not wired (no hire window reader), so a merc-less hero still depends on the free Rogue"
 owns:
   - "internal/questboard/readiness.go"
   - "internal/questboard/readiness_test.go"
@@ -46,7 +47,7 @@ owns:
   - "internal/combat/mercfield_test.go"
   - "data/seeds/heldout.d/mercchores.json"
 evidence: "bot log line 'act gate met over the margin wall: the boss may start' and the Andariel chunk starting without a living merc; town chore step mercrevive with 'merc: revived'"
-result: "Offline, not verified live yet. Act gate met (merc-less level while no merc lives) turns a margin wall into risky (quests.gateOverWall 1, reasons gate_met and margin_low; auto-start still safe only); town step mercrevive runs the revive again right after the repair; Andariel script MercWatchOff (merc-down leave off for her run); merc-down leave at most once per merc.leaveGapSec 5 s. Build-specific: none (act gate levels stay in plandata actgates.json; MercWatchOff is boss data on the Andariel script). Tests Paladin and Sorceress (merc dead, none, alive; under gate; knob off). Lab started: fresh earned Paladin seed 2601 on M4 job 20261206-183352-61d8d-c306c6; arena base vs tip clvl 18 on M1, seeds data/seeds/heldout.d/mercchores.json, Paladin base 20261206-182942-543f5-8dbbed, the other arms queued (~/.cache/mercchores/jobs.txt). NOT done: paid Act 1 hire (no hire window reader in d2d; production hirer is nil)."
+result: "Offline, not verified live yet. Act gate met (merc-less level while no merc lives) turns a margin wall into risky (quests.gateOverWall 1, reasons gate_met and margin_low; auto-start still safe only); town step mercrevive runs the revive again right after the repair; Andariel script MercWatchOff (merc-down leave off for her run); merc-down leave at most once per merc.leaveGapSec 5 s. Build-specific: none (act gate levels stay in plandata actgates.json; MercWatchOff is boss data on the Andariel script). Tests Paladin and Sorceress (merc dead, none, alive; under gate; knob off). Lab started: fresh earned Paladin seed 2601 on M4 job 20261206-183352-61d8d-c306c6; arena base vs tip clvl 18 on M1, seeds data/seeds/heldout.d/mercchores.json, Paladin base 20261206-182942-543f5-8dbbed, the other arms queued (~/.cache/mercchores/jobs.txt). NOT done: paid Act 1 hire (no hire window reader in d2d; production hirer is nil). Cleanup 2026-12-20: stays Verify (partial): the gate-met line fires 218 times in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006; the paid hire is not built."
 exclusive: []
 contracts: []
 ---

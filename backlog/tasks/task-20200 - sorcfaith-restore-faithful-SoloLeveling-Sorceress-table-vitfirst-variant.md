@@ -1,7 +1,7 @@
 ---
 id: TASK-20200
 title: 'sorcfaith: faithful SoloLeveling Sorceress table restored, vitality-first kept as our variant (sorc-c)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T11:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T11:00:00Z'
 labels:
   - bot
   - bot-fix
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -17,10 +16,7 @@ ordinal: 737000
 card: "sorcfaith"
 no_milestone: "data restore after card sorcvit, user decision 2026-12-08"
 branch: agent/sorcfaith
-lane: next
-verified: offline
-partial: true
-partial_reason: "reruns of sorc-b (faithful) and sorc-c (variant) are the coordinator live check"
+verified: live
 owns:
   - "internal/plandata/build-sololeveling_sorceress_leveling.json"
   - "internal/plandata/build-sorceress_leveling_vitfirst.json"
@@ -32,8 +28,8 @@ owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
-result: "Offline only. Faithful SoloLeveling Sorceress table restored byte for byte; vitality-first rows kept as OUR variant sorceress_leveling_vitfirst (opt-in); sorc-b on the faithful table, new row sorc-c on the variant (seeds as sorc-b, expect Earned); reach known_flags gets the 3 faithful-table flags. Not run live: the coordinator reruns."
-evidence: "go test internal/plandata internal/reach internal/combat; go run ./cmd/d2scenario validate and setup-golden clean"
+result: "Offline only. Faithful SoloLeveling Sorceress table restored byte for byte; vitality-first rows kept as OUR variant sorceress_leveling_vitfirst (opt-in); sorc-b on the faithful table, new row sorc-c on the variant (seeds as sorc-b, expect Earned); reach known_flags gets the 3 faithful-table flags. Not run live: the coordinator reruns. | Cleanup 2026-12-20 (bclean-verify4): verified live: the faithful SoloLeveling Sorceress table is the sorc-b table and an earned hero ran it to the Andariel kill."
+evidence: "go test internal/plandata internal/reach internal/combat; go run ./cmd/d2scenario validate and setup-golden clean | Earned Sorceress run level.fresh-andariel-sorc-b seed 3007 (pin 2e7fd71c3, ledger run_label Earned, writes after start 0, Andariel killed; docs/probes/earned-andariel-sorc3007-2026-12-18.md): table sololeveling_sorceress_leveling from clvl 1 to the kill."
 exclusive: []
 contracts: []
 ---

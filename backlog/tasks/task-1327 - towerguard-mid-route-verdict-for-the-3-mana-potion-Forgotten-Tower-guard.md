@@ -17,7 +17,6 @@ priority: medium
 ordinal: 623000
 card: "towerguard"
 branch: agent/towerguard
-lane: next
 ship: on
 evidence: go test ./internal/bot -run TowerGuard on Sorceress and Necromancer fixtures
 owns:
@@ -27,6 +26,9 @@ owns:
 exclusive: []
 contracts: []
 result: "already shipped in potionloop2 (7238f5346): TowerLeaveWhy halves healing and mana floors mid-route; added TestTowerLeaveHalvesTheManaKit (paladin, sorceress; go test ./internal/task). No new knob. Not verified live."
+lane: "later"
+live_check: "earned Paladin run that enters the Countess dungeon (Forgotten T.) with a 3-mana-potion kit: grep the bot log for the TowerLeaveWhy line; success: the guard does not leave the dungeon on a mana floor that is half the town floor ('route guard: forgotten' lines in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN) show the entry floors only)."
+lane_note: "kept in Verify: live check still wanted: the earned Paladin run only logs the route guard floor lines of the Countess dungeon, not a mid-route leave verdict."
 ---
 
 ## Description

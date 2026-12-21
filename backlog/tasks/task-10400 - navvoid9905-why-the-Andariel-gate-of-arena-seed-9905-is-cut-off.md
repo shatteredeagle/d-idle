@@ -1,7 +1,7 @@
 ---
 id: TASK-10400
 title: 'navvoid9905: why the Andariel gate of Paladin arena seed 9905 is cut off'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T19:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T19:30:00Z'
 labels:
   - bot
   - bot-fix
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -17,14 +16,13 @@ ordinal: 734200
 card: "navvoid9905"
 no_milestone: "follows navexec"
 branch: agent/navvoid9905
-lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/arena-seed-9905-void-2026-12-07.md"
   - "internal/nav/transition_test.go"
   - "internal/nav/testdata/transit"
-evidence: "go test -p 1 ./internal/nav/ (offline); corpus 36 to 37 49 of 54, the 5 failures are the collector's warp pocket"
-result: "Diagnosis: the 9905 run used the pre-executor ExitTo (legacy log lines, no obstacle-handler line), a door chain the old rule could not finish at Catacombs 3 to 4; not a map shape to register as void. Added fixtures for levels 35 to 37 (seeds 204, 207, 246) and TestCrossCatacombs3ToLairFromTheStairs (Paladin and Sorceress). NOT verified: the 9905 map itself (not recorded) and a rerun on a tree with navexec."
+evidence: "go test -p 1 ./internal/nav/ (offline); corpus 36 to 37 49 of 54, the 5 failures are the collector's warp pocket | docs/probes/arena-seed-9905-void-2026-12-07.md; go test ./internal/nav TestCrossCatacombs3ToLairFromTheStairs."
+result: "Diagnosis: the 9905 run used the pre-executor ExitTo (legacy log lines, no obstacle-handler line), a door chain the old rule could not finish at Catacombs 3 to 4; not a map shape to register as void. Added fixtures for levels 35 to 37 (seeds 204, 207, 246) and TestCrossCatacombs3ToLairFromTheStairs (Paladin and Sorceress). NOT verified: the 9905 map itself (not recorded) and a rerun on a tree with navexec. | Cleanup 2026-12-20 (bclean-verify4): diagnosis plus fixtures and a two-build regression test; the 9905 map itself was never recorded and cannot be rerun."
 exclusive: []
 contracts: []
 ---

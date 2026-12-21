@@ -1,7 +1,7 @@
 ---
 id: TASK-13100
 title: 'backlogdrift2: stale() epoch-0 fix, 15 evidence closes, Done rule proposal'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T22:10:00Z'
@@ -9,14 +9,12 @@ updated_date: '2026-12-07T22:10:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: low
 card: "backlogdrift2"
 no_milestone: "housekeeping, no milestone"
 branch: agent/backlogdrift2
-lane: next
 verified: offline
 owns:
   - "backlog/tasks/task-11300 - *.md"
@@ -47,8 +45,8 @@ owns:
   - "docs/process/backlog-drift-2026-12-07.md"
   - "tools/backlog/drift.py"
   - "tools/backlog/test_drift.py"
-evidence: "python3 -I tools/backlog/test_drift.py ok (12 tests incl. test_stale_never_reports_epoch_zero); python3 -I tools/backlog/check.py 0 findings; drift.py E rows 24 -> 0"
-result: "stale() no longer prints 'no activity for 20794 days': last activity = newest of unmerged branch commit, owns commit on the ref, updated_date; nothing known = skipped. 15 of the 19 skipped all-ticked cards set to Done with real evidence (merge hash on origin/main plus the test or doc of the card), 4 left open (TASK-10501, 2026, 9902: controls checklist missing; TASK-2461: runs unfinished, controls TODO). Done-rule proposal (111 of 188 would be refused) is a section of the report doc, not implemented. Offline only."
+evidence: "python3 -I tools/backlog/test_drift.py ok (12 tests incl. test_stale_never_reports_epoch_zero); python3 -I tools/backlog/check.py 0 findings; drift.py E rows 24 -> 0 | python3 -I tools/backlog/test_drift.py 12 tests."
+result: "stale() no longer prints 'no activity for 20794 days': last activity = newest of unmerged branch commit, owns commit on the ref, updated_date; nothing known = skipped. 15 of the 19 skipped all-ticked cards set to Done with real evidence (merge hash on origin/main plus the test or doc of the card), 4 left open (TASK-10501, 2026, 9902: controls checklist missing; TASK-2461: runs unfinished, controls TODO). Done-rule proposal (111 of 188 would be refused) is a section of the report doc, not implemented. Offline only. | Cleanup 2026-12-20 (bclean-verify4): tool fix and board evidence closes; nothing to run live."
 exclusive: []
 contracts: []
 ---

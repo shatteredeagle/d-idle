@@ -17,6 +17,8 @@ ordinal: 18207000
 card: "necroearned"
 branch: agent/earnednecro
 lane: next
+lane_note: "owner 2026-12-20: get all classes ready for Act 1; the audit docs/probes/act1-ready-necromancer-2026-12-20.md says no earned Necromancer run exists yet"
+live_check: "Run Earned rows level.fresh-andariel-necro-b (seeds 2860-2865) and level.fresh-andariel-necro-c (2866-2871) through the andyrecert drain; success: ledger run_label Earned, writes after start 0, a boss_killed assert or a judged RED with the log. docs/probes/act1-ready-necromancer-2026-12-20.md lists the data gaps to close first."
 verified: U
 owns:
   - "tools/provingground/scenarios/levelfresh.json"

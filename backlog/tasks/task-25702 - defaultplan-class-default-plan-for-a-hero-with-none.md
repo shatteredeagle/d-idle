@@ -1,7 +1,7 @@
 ---
 id: TASK-25702
 title: 'defaultplan: class default plan for a hero with none'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T22:56:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T23:37:00Z'
 labels:
   - bot
   - feature
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -17,11 +16,10 @@ ordinal: 25601000
 card: "defaultplan"
 no_milestone: "follow-up of the soak stall analysis, user decision 2026-12-08"
 branch: agent/defaultplan
-lane: next
 ship: on
-evidence: "log line 'plan: no plan chosen, using the class default' then auto-alloc lines in the next soak"
-verified: U
-result: "A hero with no plan (no lock, no switch, no respec) gets its class default plan: catalogue classDefault per class (validated), locked with source=default by Desk.AutoAllocOnce, logged once, then spent like a chosen plan; unknown class errors naming it; a player choice replaces it without a respec; Plan page line Using the default plan: change anytime. Build-specific data: build-catalog.json classDefault. Barbarian default is experimental. V offline (Go tests Paladin and Sorceress, plancheck fixture); NOT verified live."
+evidence: "log line 'plan: no plan chosen, using the class default' then auto-alloc lines in the next soak | Earned Paladin run level.fresh-andariel-b-recert seed 6140 (pin 6c033f5d1, run_label Earned, writes after start 0, GREEN; docs/probes/earned-andariel-f6140-2026-12-18.md): \"plan: no plan chosen, using the class default Paladin, SoloLeveling orders\" (table sololeveling_paladin_start); seed 3007: same line for Sorceress (table sololeveling_sorceress_leveling)."
+verified: live
+result: "A hero with no plan (no lock, no switch, no respec) gets its class default plan: catalogue classDefault per class (validated), locked with source=default by Desk.AutoAllocOnce, logged once, then spent like a chosen plan; unknown class errors naming it; a player choice replaces it without a respec; Plan page line Using the default plan: change anytime. Build-specific data: build-catalog.json classDefault. Barbarian default is experimental. V offline (Go tests Paladin and Sorceress, plancheck fixture); NOT verified live. | Cleanup 2026-12-20 (bclean-verify4): verified live: a hero with no plan gets the class default plan, logged once."
 owns:
   - "internal/points"
   - "internal/plandata/catalog.go"

@@ -1,7 +1,7 @@
 ---
 id: TASK-2344
 title: 'cardsoff: one switch: no question card opens, policy then default'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
@@ -10,7 +10,6 @@ labels:
   - bot
   - feature
   - ladder
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -29,7 +28,7 @@ owns:
   - "deploy/d2d-container/entrypoint.sh"
   - "docs/t0-slice.md"
 evidence: "docs/design/player-questions-review-2026-12-05.md (review, read-only; sections named in the description)"
-result: "Knob ladder.cards (default 0, in internal/env/tuning_ladder.go, docs/knobs.md): Store.SetCards(false) makes Ask/AskWithDefault answer policy, else default or legacy, open no thought and read no learned rule; the observer still records every firing; 1 restores today's behaviour (TestCardsOffDecidesLikeTheDefaults on sorceress and paladin over all 26 points, TestCardsOffIgnoresLearnedRulesAndIsReversible). Bundle and container get it through the knob default (no env needed); a scripted --ladder-profile and the T0 drill set it to 1. docs/t0-slice.md has the banner. Arena proof: docs/probes/cardsoff-2026-12-05.md (see TASK-2370)."
+result: "Knob ladder.cards (default 0, in internal/env/tuning_ladder.go, docs/knobs.md): Store.SetCards(false) makes Ask/AskWithDefault answer policy, else default or legacy, open no thought and read no learned rule; the observer still records every firing; 1 restores today's behaviour (TestCardsOffDecidesLikeTheDefaults on sorceress and paladin over all 26 points, TestCardsOffIgnoresLearnedRulesAndIsReversible). Bundle and container get it through the knob default (no env needed); a scripted --ladder-profile and the T0 drill set it to 1. docs/t0-slice.md has the banner. Arena proof: docs/probes/cardsoff-2026-12-05.md (see TASK-2370). Cleanup 2026-12-20: closed offline: decision-data tests and docs are the whole deliverable (ADR 0034, no live questions); no live check exists."
 controls: "not a measurement yet: proposal card; the variable-control lines are filled when the card is pulled"
 exclusive: []
 contracts: []
