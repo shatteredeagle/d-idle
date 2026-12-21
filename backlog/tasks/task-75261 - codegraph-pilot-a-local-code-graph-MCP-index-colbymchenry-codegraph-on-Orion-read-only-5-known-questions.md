@@ -16,10 +16,9 @@ card: "codegraph"
 no_milestone: "owner-approved tool pilot 2026-12-21"
 branch: agent/board-1220q
 lane: next
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "pilot done, verdict adopt for some lanes (bot, api leads) as optional read-only helper: 47 s index, 2.8 GB peak RSS, 322 MB disk; 3 of 5 questions right or near, 2 misses (layer edges, string knob key); not verified beyond this pilot, MCP server and token savings untested"
 verified: U
+evidence: "codegraph 1.6.7 via pinned npm in a scratch prefix, telemetry off, index in a throwaway detached worktree at origin/main on the worker host; commands and numbers in docs/research/codegraph-pilot-2026-12-21.md"
 owns:
   - "docs/research/codegraph-pilot-2026-12-21.md"
 exclusive: []
@@ -34,7 +33,7 @@ Consumer: the owner's decision whether lane sessions get a code-graph MCP server
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pinned version installed in ONE throwaway worktree, telemetry off (codegraph telemetry off), installer script read before it runs, index outside the repo tree or gitignored, nothing committed from it, the small box is not used
-- [ ] #2 5 questions with known answers asked and timed against grep: the 20 callers of the town trip, the 838 methods on one Runner, the 10 layer-violation edges (docs/archive of the arch review E1/E2), plus 2 of the worker's choice; answers and tool calls compared
-- [ ] #3 verdict in the doc: adopt for lane sessions, adopt for some lanes, or drop; with cost (index time, RAM, disk) and the gaps (string knob keys, interface calls)
+- [x] #1 pinned version installed in ONE throwaway worktree, telemetry off (codegraph telemetry off), installer script read before it runs, index outside the repo tree or gitignored, nothing committed from it, the small box is not used
+- [x] #2 5 questions with known answers asked and timed against grep: the 20 callers of the town trip, the 838 methods on one Runner, the 10 layer-violation edges (docs/archive of the arch review E1/E2), plus 2 of the worker's choice; answers and tool calls compared
+- [x] #3 verdict in the doc: adopt for lane sessions, adopt for some lanes, or drop; with cost (index time, RAM, disk) and the gaps (string knob keys, interface calls)
 <!-- AC:END -->
