@@ -12,7 +12,7 @@ The live Paladin (clvl about 12) showed `QUEST: FIGHTING (LEVEL UP TO 16)`: a `l
 
 - The template is `normal_act1` with `Cain` off (`goals.Params.Cain` defaults to false), so the Search for Cain (floor 10) is not in the list at all.
 - Den of Evil and Blood Raven are done (they have floors 3 and 8 and would have been chosen first).
-- Tools of the Trade is optional and skipped by `ImbueSkipWhy`: `campaign.imbueMinLevel` is 20 and `campaign.imbueNeedsMerc` 1.
+- Tools of the Trade is optional and skipped by `ImbueSkipWhy` when the hero is under `campaign.imbueMinLevel` (20) or has no merc (the merc check is always on).
 - The Forgotten Tower is optional and skipped by `TowerSkipWhy` (clvl < `route.towerMinLevel` 15 without a living merc). Skipped entries never feed the "lowest floor", so they vanish instead of becoming the next level target.
 - Andariel (and the Act 2 hop) remain: the Paladin no-merc floor is 16 (`plandata.BossLevels`, docs/act-plan.md). With no living merc the planner's only remaining target is `level.16`. With the Rogue alive it would be 14.
 - So the hero is not aimless by bug; the old planner is a list of walls. The level step does not say which chapter it unlocks, the skipped optionals are invisible, and a clvl 12 Paladin who could rescue Cain, run the Countess (mlvl 7 area) or the Barracks farms instead. Probably also no living merc (Blood Raven done but the free Rogue not hired or dead): a live check (section 9).

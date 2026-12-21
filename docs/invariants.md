@@ -1,11 +1,11 @@
-# Invariant monitor (knob `bot.invariants`)
+# Invariant monitor
 
 > status: current (card invmon, 2026-11-25). Logging only. Source: P1 of `docs/research/fable-logic-review-2026-11-25.md` (section 3.1, 3.3).
 
 ## What it does
 - Once per tick `Runner.invTick` (called from `step` right after the poll) builds an `invFacts` value from the snapshot and loop state and runs the table `invRows` (`internal/bot/invariants.go`). A hit logs ONE WARN line `invariant <name>` with `detail=...`, rate limited per name (60 s, `GapSec` in the row), and counts per name.
 - The minute line gains `inv=name=n,name=n` (hits since the last minute line); nothing when none, so the default line is unchanged. `Runner.InvariantHits()` returns lifetime counts per name.
-- Nothing is acted on. Knob `bot.invariants` 1 (default) logs, 0 is off.
+- Nothing is acted on. The monitor is always on and only logs.
 - Thresholds are rows of the table (Secs, Count, Pct). The per-hero numbers (drink line, chicken line, kit minimum, belt) come from the facts and the tuning, so no row names a class or build.
 
 ## Rows
