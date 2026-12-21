@@ -25,8 +25,8 @@
       "maxTopUps": 3,
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
-      "preAntidotes": 1,
-      "carryAntidotes": 4,
+      "preAntidotes": 8,
+      "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
       "pullMinPotions": 6
@@ -57,8 +57,8 @@
       "maxTopUps": 3,
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
-      "preAntidotes": 1,
-      "carryAntidotes": 4,
+      "preAntidotes": 8,
+      "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
       "pullMinPotions": 6
@@ -89,8 +89,8 @@
       "maxTopUps": 3,
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
-      "preAntidotes": 1,
-      "carryAntidotes": 4
+      "preAntidotes": 8,
+      "carryAntidotes": 8
     },
     {
       "boss": "Andariel",
@@ -114,8 +114,8 @@
       "corpseRetrieve": true,
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
-      "preAntidotes": 1,
-      "carryAntidotes": 4,
+      "preAntidotes": 8,
+      "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
       "pullMinPotions": 6
@@ -144,8 +144,8 @@
       "crowdRetreatPct": 50,
       "clearSliceMs": 2000,
       "maxTopUps": 3,
-      "preAntidotes": 1,
-      "carryAntidotes": 4,
+      "preAntidotes": 8,
+      "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
       "pullMinPotions": 6

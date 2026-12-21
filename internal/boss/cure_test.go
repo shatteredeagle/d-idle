@@ -6,8 +6,8 @@ import "testing"
 func TestCureForRows(t *testing.T) {
 	for _, h := range []Hero{{Class: "paladin", Melee: true}, {Class: "sorceress"}, {Class: "necromancer"}, {Class: "amazon"}} {
 		pre, carry, ok := CureFor(NameAndariel, h)
-		if !ok || pre != 1 || carry != 4 {
-			t.Errorf("%s: pre %d carry %d ok %v, want 1, 4, true", h.Class, pre, carry, ok)
+		if !ok || pre != 8 || carry != 8 {
+			t.Errorf("%s: pre %d carry %d ok %v, want 8, 8, true", h.Class, pre, carry, ok)
 		}
 	}
 	if _, _, ok := CureFor(NameDuriel, Hero{Class: "paladin"}); ok {
@@ -37,6 +37,23 @@ func TestPreAntidoteFromRow(t *testing.T) {
 		}
 		if got := f.did("antidote"); got != c.want {
 			t.Errorf("knob %d: %d antidotes, want %d", c.knob, got, c.want)
+		}
+	}
+}
+
+// Card slantidote8: the shipped row drinks all 8 before the pull (knob 0), for a melee and a caster build.
+func TestPreAntidoteEightShipped(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		f := newFake()
+		f.level, f.area, f.antidotes, f.class = 30, AreaCatacombs4, 12, class
+		b := f.addBoss(Mon{Class: ClassAndariel, Name: "Andariel", Pos: Pt{200, 100}, UniqueNo: -1}, AreaCatacombs4, 60)
+		b.dmg = 0
+		f.lootN = 1
+		if _, err := run(t, NameAndariel, f, Opts{}); err != nil {
+			t.Fatalf("%s: %v %v", class, err, f.log)
+		}
+		if got := f.did("antidote"); got != 8 {
+			t.Errorf("%s: %d antidotes drunk, want 8", class, got)
 		}
 	}
 }
