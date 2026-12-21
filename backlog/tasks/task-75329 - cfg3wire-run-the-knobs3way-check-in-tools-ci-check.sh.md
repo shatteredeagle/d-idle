@@ -1,0 +1,42 @@
+---
+id: TASK-75329
+title: 'cfg3wire: run the knobs3way check in tools/ci/check.sh'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-21T20:16:00Z'
+labels:
+  - ops
+  - chore
+  - lane-ops
+dependencies: []
+priority: medium
+ordinal: 69198000
+card: "cfg3wire"
+no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
+branch: agent/board-1221j
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "the next 5 queue preflights run the knobs3way check and a seeded bad arm makes tools/ci/check.sh fail"
+owns:
+  - "tools/ci/check.sh"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The knobs3way check (cards cfg3way, cfg3waychk) exists but nothing runs it in CI, so an arm carrying an undeclared knob is caught only by hand. Wire it next to the cfgpin lines. The lab-side launcher call is the sibling card cfg3arm (lane-lab). Review at 14 days.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 After the cfgpin lines in tools/ci/check.sh add: python3 -I tools/ci/knobs3way_check.py || fail=1  and  python3 -I tools/ci/test_knobs3way_check.py >/dev/null 2>&1 || bad 'tools/ci/test_knobs3way_check.py'
+- [ ] #2 Proof: tools/ci/check.sh fails on a seeded bad arm and passes on main
+- [ ] #3 Live check: the next 5 queue preflights run the knobs3way check and a seeded bad arm makes tools/ci/check.sh fail (live check)
+<!-- AC:END -->
