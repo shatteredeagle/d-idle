@@ -55,6 +55,10 @@ type Fighter struct {
 	OnSummary func(FightSummary)
 	// OnNote, when set, hears of target ignores, melee target fallbacks and nav yields (failure markers of the minimap). Passive.
 	OnNote func(Note)
+	// OnTownIntent, when set, hears of a town portal cast whose caller is not the guard (the fight loop, the boss runner),
+	// with its emitter and cause, so the bot's `town entry` line can attribute the arrival (card causefields-portal).
+	// Passive: it runs on the casting goroutine and must not block.
+	OnTownIntent func(emitter, cause string)
 	// Loadout, when set, writes the rotation instead of the profile adapter (slot.go, card loadoutexec); nil = the profile.
 	Loadout LoadoutFunc
 
@@ -819,6 +823,7 @@ func (f *Fighter) portalAttempt(ctx context.Context) (bool, error) {
 			continue
 		}
 		if portalCast(s, it) {
+			f.noteTownIntent(ctx)
 			f.infoC(ctx, "town-portal", "town portal cast", "item", it.ID, "gx", it.Item.GX, "gy", it.Item.GY, "at", c)
 			return true, nil
 		}

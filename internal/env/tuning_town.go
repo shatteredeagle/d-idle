@@ -53,7 +53,6 @@ type TownTuning struct {
 	PovertyPortalMinItems int // the same with a portal scroll; 6 = the old constant
 	MakeRoomMin           int // card stalls: valuables left for lack of room raise a trip below the 80 percent line when the pack holds something sellable, at most once per this many minutes after any trip (0 = off)
 	FutileMinutes         int // a trip reason a visit left unfixed stays quiet this long, whatever the gold
-	TomeFirst             int // 1 (SoloLeveling order): a hero without a Tome of Town Portal that can pay one buys it before any potion; 0 = potions first (old, lab arms)
 	TPFirstLevel          int // PotionsFirst: extra floor, no first town portal scroll below this clvl (0 = none; the old rule was 4)
 	TPScrollPotions       int // PotionsFirst: the first scroll needs gold for the scroll plus this many healing potions (SME: 2; 0 with TPFirstLevel 4 = the old rule)
 	IdentifyTome          int // 1: the chore buys a Tome of Identify and keeps it topped up (default 0: buying is the player's errand)
@@ -82,7 +81,7 @@ func DefaultTownTuning() TownTuning {
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
 		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, BeltTrigger: 1, MPCapEarly: 0, MPCapLevel: 0, PotionSpendPct: 70, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
-		TomeFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, EquipKindFails: 2,
+		TPFirstLevel: 0, TPScrollPotions: 2, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, EquipKindFails: 2,
 		TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
 }
@@ -149,7 +148,6 @@ func townKnobs() []Knob {
 		townK("mercReserve", "Keep the merc revive gold", "0/1", "1: while the merc is dead the shop keeps its revive price back from the tome, spare town portal scrolls and mana potions (hero14: 950 gold went to a tome and scrolls, then 600 for the revive was missing). Healing potions and the first portal scroll still come first. 0 = off.", d.MercReserve, 0, 1, true),
 		townK("spareKeep", "Spare supplies kept", "count", "A full pack sells spare potions and identify scrolls beyond this many per kind (they fill the pack but are never belted).", d.SpareKeep, 0, 30, true),
 		townK("sellMaxS", "Sell chore cap", "s", "Time the sell chore alone may take before it is cut off.", d.SellMaxS, 15, 300, true),
-		townK("tomeFirst", "Tome before potions", "bool", "1 (SoloLeveling order, TownOverrides buyBook/buyPotions): a hero that owns no Tome of Town Portal and has the gold for one (tpTomeMinGold and the vendor price) buys it before any potion, so it is never portal-less in the field; DELIBERATE DEVIATION from SL (TownOverrides.js:358-362 buys no potion without a tome even when it cannot pay for one): below tpTomeMinGold, or without the vendor price in stock, a hero keeps the potionsFirst order and buys what it can, so a poor hero never deadlocks; the tome then comes from the first junk sale once the loot flip (loot.lowGoldBelow 25000, minValuePerCell 10) is on. 0 = potions first, the tome only from the later scroll pass (old order).", d.TomeFirst, 0, 1, true),
 		townK("tpFirstLevel", "First scroll from clvl", "clvl", "potionsFirst: extra floor, no first town portal scroll below this level. 0 = none (default, the SME gold rule decides); 4 with tpScrollPotions 0 restores the old BASICSFIX rule.", d.TPFirstLevel, 0, 30, false),
 		townK("tpScrollPotions", "Potions kept for the first scroll", "potions", "potionsFirst: the first town portal scroll is bought only when the gold left after the kit potions covers the scroll plus this many healing potions (d2-sme order, decision D3). 0 = no gold margin.", d.TPScrollPotions, 0, 10, false),
 		townK("idScrollNeed", "Identify scroll only if valuable", "bool", "1 buys identify scrolls only while an unidentified set, rare, unique or crafted item is in the pack; 0 = always idScrollTarget (old).", d.IDScrollNeed, 0, 1, true),

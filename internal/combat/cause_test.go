@@ -2,6 +2,7 @@ package combat
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"strings"
 	"testing"
@@ -147,6 +148,43 @@ func TestEmitterDoesNotChangeTheDecision(t *testing.T) {
 		a, b := keys(context.Background()), keys(WithCause(context.Background(), EmitterBoss, "x"))
 		if strings.Join(a, ",") != strings.Join(b, ",") || len(a) == 0 {
 			t.Fatalf("%v: keys %v vs %v", cls, a, b)
+		}
+	}
+}
+
+// A fight-loop portal cast hands its emitter and cause to OnTownIntent; the guard's and an unhooked cast do not, and the
+// commands sent are the same in all three.
+func TestPortalCastNotesTownIntent(t *testing.T) {
+	for _, cls := range builds {
+		var keys [3]string
+		for i, c := range []struct {
+			name, emitter string
+			hook          bool
+		}{{"fight", EmitterFight, true}, {"guard", "", true}, {"unhooked", EmitterFight, false}} {
+			h, g := newPortalHarness(t)
+			h.s.class = cls
+			var got []string
+			if c.hook {
+				h.f.OnTownIntent = func(e, cause string) { got = append(got, e+"/"+cause) }
+			}
+			ctx := context.Background()
+			if c.emitter != "" {
+				ctx = WithCause(ctx, c.emitter, "abort:x")
+			}
+			if err := h.f.Act(ctx, TownPortal); err != nil {
+				t.Fatalf("%v %s: %v", cls, c.name, err)
+			}
+			want := 0
+			if c.name == "fight" {
+				want = 1
+			}
+			if len(got) != want || want == 1 && got[0] != "fight/abort:x" {
+				t.Errorf("%v %s: got %v", cls, c.name, got)
+			}
+			keys[i] = fmt.Sprint(g.keys, g.clicks)
+		}
+		if keys[0] != keys[1] || keys[0] != keys[2] {
+			t.Errorf("%v: commands differ: %q", cls, keys)
 		}
 	}
 }

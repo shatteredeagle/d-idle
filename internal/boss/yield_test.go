@@ -108,8 +108,9 @@ func TestYieldEndsALongSliceInTime(t *testing.T) {
 // The restock visit at the door also goes for healing potions under the row's pullMinPotions (card sorcstandoff: the earned
 // Sorceress entered with 3 while the gate wants 6); a full belt and a full antidote kit go straight on. Two builds.
 func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
-	for _, class := range []string{"paladin", "sorceress"} {
-		for _, pots := range []int{3, 6} {
+	// The door line per class row: the Paladin keeps 6, the Sorceress equals her board gate (card sorcdoor).
+	for class, need := range map[string]int{"paladin": 6, "sorceress": 1} {
+		for _, pots := range []int{0, 1, 3, 6} {
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
 			s := andariel()
@@ -118,7 +119,7 @@ func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
 			if err != nil {
 				t.Fatalf("%s %d: %v %v", class, pots, err, d.log)
 			}
-			if want := pots < 6; has(res, "restock-visit") != want {
+			if want := pots < need; has(res, "restock-visit") != want {
 				t.Errorf("%s potions %d: restock-visit %v, want %v (%v)", class, pots, has(res, "restock-visit"), want, res.Phases)
 			}
 		}

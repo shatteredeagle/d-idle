@@ -1,10 +1,13 @@
 ---
 id: TASK-75296
-title: 'sldrink-one-hero: one exported drink-line resolver (profile row, else the knob)'
-status: Proposed
+title: >-
+  sldrink-one-hero: one exported drink-line resolver (profile row, else the
+  knob)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'
+updated_date: '2026-12-21T21:08:00Z'
 labels:
   - bot
   - bot-fix
@@ -14,18 +17,17 @@ priority: high
 ordinal: 69169000
 card: "sldrink-one-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sldrinkhero
 lane: next
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: 'card filed, work not started'
+verified: offline
+result: "merged-ready, not verified live: combat.ResolveDrink(class, build, knobs) returns life/rejuv/mana/chicken after the profile drink row; DrinkReads and the golden go through it, values unchanged for every profile; bot-lane Runner sites (resource.go:68, goal.go:550,583,2233,2270,2367, invariants.go:626, autopsy.go:246) and drill/retreat.go:18 still to call it (cards 75297)"
 live_check: "lane-lab: metric of the card read on the next arm group"
 owns:
   - "internal/combat/drinkrule.go"
   - "internal/combat/fighter.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 ./internal/combat/... ./internal/resource/... ok (TestResolveDrinkMatchesFighter, golden byte-identical); go vet, gofmt, GOOS=windows vet clean
 ---
 
 ## Description
@@ -48,6 +50,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
 - [ ] #2 Live check (lane-lab): metric of the card read on the next arm group
 <!-- AC:END -->
