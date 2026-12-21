@@ -161,6 +161,11 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
+| necrocaps2 | deferred | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
+| drudefault | deferred | - | `internal/plandata/`<br>`internal/combat/classdata/profiles.json` | - |
+| barbdead | deferred | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/move_test.go`<br>`internal/plandata/` | - |
+| assfade | deferred | - | `internal/plandata/` | - |
+| tablewire | deferred | - | `internal/leveler/build.go`<br>`internal/gear/gear.go`<br>`internal/buildlint/allowlist.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/buildfile/share_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/leveler/palzeal_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
@@ -246,6 +251,7 @@
 | necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
+| bcleanverify7 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify7-2026-12-20.md` | - |
 | bcleanverify5 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify5-2026-12-20.md` | - |
 | hbase1 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -304,6 +310,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bcd833df9d 12-20 19:41 `Merge agent/bclean-verify7: Merge branch 'main' into bclean-verify7` (bclean-verify7)
+- 02384de593 12-20 19:37 `Merge branch 'main' into bclean-verify7` (-)
 - 32a316a573 12-20 19:33 `Merge agent/bclean-verify5: Merge branch 'main' into bclean-verify5` (bclean-verify5)
 - d7504875d4 12-20 19:30 `Merge branch 'main' into bclean-verify5` (-)
 - c5834c6ed8 12-20 19:24 `Merge agent/board-1220j: hbase1: hygiene baseline refreshed to the current main` (board-1220j)
@@ -312,6 +320,4 @@
 - 7ed98ebe15 12-20 19:03 `Merge agent/bclean-verify6: Merge branch 'main' into bclean-verify6` (bclean-verify6)
 - 583c868b06 12-20 19:00 `Merge branch 'main' into bclean-verify6` (-)
 - d0513d13ca 12-20 19:00 `Merge agent/board-1220h: Merge branch 'main' into board-1220h` (board-1220h)
-- 676f945a30 12-20 18:46 `Merge branch 'main' into board-1220h` (-)
-- 997920e974 12-20 18:20 `Merge agent/t6stretch5: Merge branch 'main' into t6stretch5` (t6stretch5)
 <!-- statusgen:end -->
