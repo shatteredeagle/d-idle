@@ -1,7 +1,7 @@
 ---
 id: TASK-69118
 title: 'uisign: ship didle-ui.app in the bundle, inside-out signing, BUILD stamp'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
@@ -19,8 +19,8 @@ card: "uisign"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, parallel to release work"
 branch: agent/uisign
 lane: next
-verified: U
-evidence: "merged via queue #3050 (commit 5a2a351, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3050 (commit 5a2a351, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
 owns:
   - "tools/macapp.sh"
   - "tools/macsign.sh"
@@ -28,7 +28,7 @@ owns:
   - "docs/ui-build.md"
 exclusive: []
 contracts: []
-result: "uisign: didlepack --ui-dir (tar keeps checked in-bundle symlinks), macsign --stamp-ui/--app/--verify-app (inside-out, ad hoc), optional macapp --ui-app/--build-ui (off by default, default plan unchanged, config hash bfaf8094fdc6 unchanged). Verified on the lab Mac mini: stamped+signed Flutter app packs, extracts through the card-3 extractor, codesign --strict --deep exits 0, a touched file fails; UI-only change changes BUILD (Go test with fakes). NOT verified: notarisation, Gatekeeper, launch, owner update drill. Owner notarisation commands in docs/ui-build.md."
+result: "uisign: didlepack --ui-dir (tar keeps checked in-bundle symlinks), macsign --stamp-ui/--app/--verify-app (inside-out, ad hoc), optional macapp --ui-app/--build-ui (off by default, default plan unchanged, config hash bfaf8094fdc6 unchanged). Verified on the lab Mac mini: stamped+signed Flutter app packs, extracts through the card-3 extractor, codesign --strict --deep exits 0, a touched file fails; UI-only change changes BUILD (Go test with fakes). NOT verified: notarisation, Gatekeeper, launch, owner update drill. Owner notarisation commands in docs/ui-build.md. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

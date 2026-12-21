@@ -1,7 +1,7 @@
 ---
 id: TASK-74389
 title: 'act2duriel: Act 2 Duriel rows 14/15 rerun on the Tyrael-door engine (Linux)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:42:00Z'
@@ -16,9 +16,9 @@ ordinal: 68741000
 card: "act2duriel"
 branch: agent/act2-duriel
 lane: next
-verified: U
-result: "Linux Tyrael-door binary 29e0d578, Paladin 11, CHEATED setup, writes after start 0, not verified live on game.exe. duriel.stepexec: place verb works (Duriel killed in 2 of 4 judged runs, Tyrael talked in 1), 1 of 4 GREEN, 1 BLOCKED setup flake. Sorceress seed 11 repeat 3 GREEN 3 of 3 (run 20261213-152824). drill.act2.duriel RED (hero died in tomb 66). Two bot fixes with offline tests (tomb levels count as the Canyon site; town portal hop for waypoint-only targets). Open: Lut Gholein start stall, tomb scan stall, Tyrael absent after kill on this binary; see docs/probes/act2-duriel-2026-12-13.md."
-evidence: "merged to main, merge commit aa64676ce (board-close sweep 2026-12-17: status from the card and git, no new run)"
+verified: offline
+result: "Linux Tyrael-door binary 29e0d578, Paladin 11, CHEATED setup, writes after start 0, not verified live on game.exe. duriel.stepexec: place verb works (Duriel killed in 2 of 4 judged runs, Tyrael talked in 1), 1 of 4 GREEN, 1 BLOCKED setup flake. Sorceress seed 11 repeat 3 GREEN 3 of 3 (run 20261213-152824). drill.act2.duriel RED (hero died in tomb 66). Two bot fixes with offline tests (tomb levels count as the Canyon site; town portal hop for waypoint-only targets). Open: Lut Gholein start stall, tomb scan stall, Tyrael absent after kill on this binary; see docs/probes/act2-duriel-2026-12-13.md. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
+evidence: "merged to main, merge commit aa64676ce (board-close sweep 2026-12-17: status from the card and git, no new run). Closed 2026-12-20 (backlog cleanup verify6): lab drill with a CHEATED setup and writes after start 0: mechanics evidence only, never progress evidence; the acceptance criteria are met as written"
 controls: "n/a: no new measured run; status set from the card and git (board-close sweep 2026-12-17)"
 owns:
   - "docs/probes/act2-duriel-2026-12-13.md"
