@@ -103,6 +103,20 @@ func TestEncounterRowsPaladinSorceress(t *testing.T) {
 	}
 }
 
+// Card necrodoor: the door potion line equals the board gate (potions 1, actgates.json) for the Necromancer and for the classes the
+// unscoped row serves (Amazon, Assassin, Druid); the Paladin row keeps 6 on purpose (deaths control of the sorcdoor arms).
+func TestEncounterDoorPotionLine(t *testing.T) {
+	for class, want := range map[string]int{"necromancer": 1, "amazon": 1, "assassin": 1, "druid": 1, "paladin": 6} {
+		e, ok, err := pickEncounter("Andariel", Hero{Class: class, Melee: class == "paladin"})
+		if err != nil || !ok {
+			t.Fatalf("%s: ok=%v err=%v", class, ok, err)
+		}
+		if e.PullMinPotions != want {
+			t.Errorf("%s: pullMinPotions %d, want %d", class, e.PullMinPotions, want)
+		}
+	}
+}
+
 // No boss script may carry a chicken, retreat, drink, escape or potion-floor number as a Go literal again (ADR 0035):
 // the values live in scriptlines.json and encounters.json.
 func TestNoSafetyLiteralsInBossCode(t *testing.T) {

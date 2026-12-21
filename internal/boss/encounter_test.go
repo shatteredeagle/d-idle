@@ -241,7 +241,7 @@ func TestRetreatTripsAreCapped(t *testing.T) {
 	d.mons[0].hp = 100
 	_, err := andarielRun(t, d)
 	rows, _ := Encounters()
-	if d.trips > rows[NameAndariel].MaxTrips {
+	if d.trips > rows[NameAndariel].MaxTrips+1 { // plus the arrival restock visit, which spends no retreat trip
 		t.Fatalf("trips %d over cap %d", d.trips, rows[NameAndariel].MaxTrips)
 	}
 	if err == nil {
@@ -305,7 +305,7 @@ func TestStageFirstOrderAndTopUp(t *testing.T) {
 		portalFst bool // the "stage" phase comes before "outer-clear"
 		topUp     bool
 	}{
-		{"paladin on, hurt", "paladin", true, 250, 55, true, true, true},
+		{"paladin on, hurt: the restock visit tops up first", "paladin", true, 250, 55, true, true, false},
 		{"paladin on, healthy", "paladin", true, 250, 100, true, true, false},
 		{"paladin off", "paladin", true, 250, 100, false, false, false},
 		{"sorceress on keeps the old order", "sorceress", false, 170, 100, true, false, false},
@@ -334,7 +334,7 @@ func TestStageFirstOrderAndTopUp(t *testing.T) {
 			if got := has(res, "stage-heal"); got != h.topUp {
 				t.Errorf("top-up %v, want %v (phases %v notes %v)", got, h.topUp, res.Phases, res.Notes)
 			}
-			if h.topUp && indexOf(d.log, "portal-trip") > indexOf(d.log, "clear") {
+			if (h.topUp || h.behaviour && h.class == "paladin") && indexOf(d.log, "portal-trip") > indexOf(d.log, "clear") {
 				t.Errorf("the top-up trip must come before the first clear: %v", d.log)
 			}
 		})

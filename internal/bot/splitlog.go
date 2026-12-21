@@ -19,7 +19,7 @@ type Saver interface {
 const splitSaveTimeout = 2 * time.Second
 
 // logSplits writes a "split" line for each table quest that reads done for the first time (docs/splits.md). It changes
-// no game behaviour; with bot.saveAtSplit and a Saver it also asks d2d to write the character file. v is the quest view
+// no game behaviour; with a Saver it also asks d2d to write the character file. v is the quest view
 // just read; called from pollQuests with obMu held.
 func (r *Runner) logSplits(p *d2.Player, diff int, v QuestView) {
 	o := &r.ob
@@ -62,9 +62,6 @@ func (r *Runner) logSplits(p *d2.Player, diff int, v QuestView) {
 // saveAtSplit asks d2d to write the character file and reports whether it did. Every skip and failure is a log line,
 // never an error for the caller (docs/research/fork-save-verb-2026-12-03.md).
 func (r *Runner) saveAtSplit(id string) bool {
-	if r.e.Tune.Bot.SaveAtSplit <= 0 {
-		return false
-	}
 	if r.d.Saver == nil {
 		r.e.Log.Info("split save skipped: no d2d control channel", "id", id)
 		return false

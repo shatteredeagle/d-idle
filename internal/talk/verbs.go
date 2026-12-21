@@ -48,13 +48,10 @@ type VerbServices interface {
 
 var _ VerbServices = (*town.Town)(nil)
 
-// questVerbs returns the quest verbs when the verb path is on: knob quests.talkVerb, the build's caps, a controller
+// questVerbs returns the quest verbs when the verb path is on: the build's caps, a controller
 // that has them.
 func (d Adapter) questVerbs() (input.QuestVerbs, bool) {
 	if d.E == nil || d.E.In == nil {
-		return nil, false
-	}
-	if d.E.Tune != nil && d.E.Tune.Quests.TalkVerb == 0 {
 		return nil, false
 	}
 	if !d.E.Planner.HasCap(input.CapQuestTalk) {

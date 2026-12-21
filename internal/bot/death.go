@@ -430,10 +430,10 @@ func (r *Runner) bossCorpseWanted(killer string, area int, snap *d2.Snapshot) bo
 // whyResetFirst is the death record's reason while the corpse is fetched in the fresh game's town.
 const whyResetFirst = "reset first: corpse fetched in town"
 
-// resetFirst: knob bot.corpseResetFirst is on, the backend can start a fresh game and click the corpse in town, and this
+// resetFirst: the backend can start a fresh game and click the corpse in town, and this
 // death leaves a corpse worth chasing (own body, softcore, field area). The original order is kept otherwise.
 func (r *Runner) resetFirst(rec *recovery) bool {
-	if r.e.Tune.Bot.CorpseResetFirst <= 0 || r.d.Cycler == nil || r.d.CorpseTake == nil {
+	if r.d.Cycler == nil || r.d.CorpseTake == nil {
 		return false
 	}
 	if rec.target.IsZero() {

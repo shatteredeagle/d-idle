@@ -23,7 +23,7 @@ func (d *feederDuel) FeedMerc(ctx context.Context, n int) error {
 }
 
 // Cards stageonce and mercantidote: the arrival restock visit buys the row's carry count (plus the merc share with a living merc),
-// feeds the merc and returns to the one stand point; no visit with a full kit, with the knob off or with the merc share off.
+// feeds the merc and returns to the one stand point; no visit with a full kit.
 // Two builds (Paladin, Sorceress).
 func TestRestockVisitAndMercShare(t *testing.T) {
 	for _, c := range []struct {
@@ -32,18 +32,14 @@ func TestRestockVisitAndMercShare(t *testing.T) {
 		melee     bool
 		kit       int
 		merc      bool
-		restock   bool
-		share     bool
 		wantVisit bool
 		wantFed   int
 	}{
-		{"paladin short kit merc", "paladin", true, 2, true, true, true, true, 4},
-		{"sorceress short kit merc", "sorceress", false, 2, true, true, true, true, 4},
-		{"paladin short kit no merc", "paladin", true, 2, false, true, true, true, 0},
-		{"sorceress full kit", "sorceress", false, 12, true, true, true, false, 0},
-		{"paladin full hero kit merc owed", "paladin", true, 8, true, true, true, true, 4},
-		{"paladin knob off", "paladin", true, 2, true, false, true, false, 0},
-		{"sorceress share off full hero kit", "sorceress", false, 8, true, true, false, false, 0},
+		{"paladin short kit merc", "paladin", true, 2, true, true, 4},
+		{"sorceress short kit merc", "sorceress", false, 2, true, true, 4},
+		{"paladin short kit no merc", "paladin", true, 2, false, true, 0},
+		{"sorceress full kit", "sorceress", false, 12, true, false, 0},
+		{"paladin full hero kit merc owed", "paladin", true, 8, true, true, 4},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			d := &feederDuel{duel: newDuel(250, 1, 12, c.melee)}
@@ -51,7 +47,7 @@ func TestRestockVisitAndMercShare(t *testing.T) {
 			d.potions = 8 // a full potion kit: this test is about antidotes (the door's potion check: yield_test.go)
 			s := andariel()
 			s.Kite = nil
-			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Restock: c.restock, MercShare: c.share})
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true})
 			if err != nil {
 				t.Fatalf("%v %v", err, d.log)
 			}

@@ -128,6 +128,7 @@ func TestEmitterDoesNotChangeTheDecision(t *testing.T) {
 			h.s.life, h.s.maxL = float64(life), 100
 			h.s.stock(itHP1, 0, 2)
 			snap, _ := h.s.snapshot()
+			h.f.Safety(snap) // the first call selects the profile and its drink row
 			want := h.f.Safety(snap)
 			for _, em := range []string{EmitterFight, EmitterBoss, "x"} {
 				if got := h.f.safetyAs(em, snap); got != want {

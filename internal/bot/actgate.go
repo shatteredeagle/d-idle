@@ -111,15 +111,12 @@ func (rt *boardRT) atWall(quest string, row plandata.ActGate, short []plandata.A
 	return true
 }
 
-// gateOverWall lifts a margin wall on the chunks of an act boss quest whose act gate row the hero meets (knob
-// quests.gateOverWall): the word becomes risky, so a Start tap can start it, and the margin stays as a reason. The row
+// gateOverWall lifts a margin wall on the chunks of an act boss quest whose act gate row the hero meets (quests.gateOverWall
+// graduated, card census2bb): the word becomes risky, so a Start tap can start it, and the margin stays as a reason. The row
 // already reads the merc-less level while no merc lives (ActGate.Short), so a missing or dead merc lowers the odds but
 // never holds the boss by itself (owner direction 2026-12-06). Auto-start is untouched: it takes safe words only.
 // Callers hold rt.mu.
 func (rt *boardRT) gateOverWall(q questboard.Quest) {
-	if rt.r.e.Tune.Quests.GateOverWall == 0 {
-		return
-	}
 	for _, c := range q.Chunks {
 		k := questboard.ChunkKey(q.ID, c.ID)
 		if rt.ready[k] != questboard.ReadyTooHard {

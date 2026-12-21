@@ -29,7 +29,6 @@ type BotTuning struct {
 	ReflexDrink       int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
 	CrowdTripBreakMin int // virtual minutes a crowd-abandon town trip may make no kill or xp before the guard carries the escape out itself (0 = off; task crowdtrip)
 	ReflexDeadlineMs  int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
-	FieldPauseWatch   int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
 	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
 	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
 	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
@@ -89,13 +88,6 @@ type BotTuning struct {
 	// SavePointMin: the game writes the .d2s only on Save and Exit (V: docs/soak-analysis.md 6c), so a crash loses all
 	// progress since. In town, idle, the bot leaves and re-enters the game after this many minutes. 0 = off.
 	SavePointMin int
-	// SaveAtSplit: 1 = on a quest split (docs/splits.md) the bot asks d2d to write the character file now (control verb
-	// save, same code as Save and Exit, no game state change), so the split snapshot is exact. Only with a d2d control
-	// channel; game.exe has no such verb and keeps the save point.
-	SaveAtSplit int
-	// CorpseResetFirst: 1 = after a death on a backend with a Cycler and a corpse click the bot respawns, starts the fresh game and
-	// takes the corpse in town BEFORE any chore or field corpse run (card corpseorder). 0 keeps the original order.
-	CorpseResetFirst int
 	// SavePointInPlace: 1 = on a d2d run a due save point calls the control verb save instead of Save and Exit plus re-entry
 	// (no restart, no lost per-game state). Needs a Saver; without one the relaunch path runs. [dark-launch] 0 = relaunch.
 	SavePointInPlace int
@@ -127,9 +119,6 @@ type BotTuning struct {
 	// on the shadow (evaluated while this is 1). Enable rule: data/darklaunch.json.
 	ArbiterControl, ArbiterFamilies int
 	FailsafePauseMaxSec             int
-	// Invariant monitor (internal/bot/invariants.go, docs/invariants.md): 1 checks the invariant table once per tick and
-	// logs one rate-limited line per hit; it never acts. 0 is off.
-	Invariants int
 	// TypedOutcome 1 turns a refusal of the quest board step into a typed Refused outcome handled in one place
 	// (internal/bot/outcome.go, docs/outcomes.md); 0 keeps the legacy error path (a failure count per refusal).
 	TypedOutcome int
@@ -215,11 +204,11 @@ func PresetApp(mode int, measured bool) bool {
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
-		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10, FieldPauseWatch: 1,
+		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10,
 		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
-		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, CorpseResetFirst: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
-		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
+		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
+		TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
 		ZoneDial: 1, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
 		MercRetryMin: 10, MercHireMinGold: 400,
@@ -278,8 +267,6 @@ func botKnobs() []Knob {
 			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: the farm loop may reset an explored leveling zone; measured path: never. internal/bot/farmreset.go. Card runswitch."},
 		{Key: "bot.reflexDrink", Label: "Reflex drink", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
-		{Key: "bot.fieldPauseWatch", Label: "Watched field pause", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1: while the loop pauses outside town with no action running (the wait after a refused or failed step, a gate, a retry), it reads the game every slice and the safety check drinks, portals or leaves as in a fight; the wait after a refused step ends early when a hostile is within the fight radius, so the next step can fight. 0: the old blind pause, where no guard runs (earned Paladin 2026-12-06: clvl 7, 15 s refusal pauses in Stony Field, died with 8 healing potions in the belt and none drunk)."},
 		{Key: "bot.crowdTripBreakMin", Label: "Crowd trip breaker", Unit: "min", Default: 10, Min: 0, Max: 60, NoHandicap: true,
 			Desc: "Virtual minutes a town trip started by a crowd-abandon verdict may pass with no kill and no xp before the guard carries the escape out itself, whatever the acting goroutine is doing: a town portal cast that skips the portal cast guard when a scroll or tome is carried, else the chicken exit (the least bad action: two live arms stood 6500 and 7800 virtual seconds among 11 to 14 hostiles until a pack unit killed the hero). 0 = off."},
 		{Key: "bot.reflexDeadlineMs", Label: "Reflex deadline", Unit: "ms", Default: 1000, Min: 0, Max: 5000, NoHandicap: true,
@@ -384,10 +371,6 @@ func botKnobs() []Knob {
 			Desc: "Minutes the bot stays in its difficulty after a switch to the next one did not happen."},
 		{Key: "bot.savePointMin", Label: "Save point interval", Unit: "min", Default: 20, Min: 0, Max: 120, NoHandicap: true,
 			Desc: "Minutes in one game before the bot, in town and idle, saves and re-enters it (a crash loses what came after the last save); 0 is off."},
-		{Key: "bot.corpseResetFirst", Label: "Corpse: reset first", Unit: "switch", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1: after a death, with a corpse worth fetching and a backend that can start a fresh game and click the corpse in town, the bot respawns, resets, takes the corpse in town and only then does the chores; no field corpse run and no poverty plan before the pickup. A pickup that finds nothing falls back to one poverty rebuild. 0 keeps the original order (chores, field corpse run, then the reset). Card corpseorder."},
-		{Key: "bot.saveAtSplit", Label: "Save at split", Unit: "switch", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 writes the character file through d2d's save verb when a quest split fires (no restart, no state change), so a split snapshot is exact; 0 is off. Needs a d2d control channel."},
 		{Key: "bot.savePointInPlace", Label: "Save point in place", Unit: "switch", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1 makes a due save point write the character file through d2d's save verb and stay in the game (no Save and Exit, no re-entry); 0 keeps the relaunch. Needs a d2d control channel, else the relaunch runs."},
 		{Key: "bot.savePointCapMin", Label: "Save point age cap", Unit: "min", Default: 0, Min: 0, Max: 240, NoHandicap: true,
@@ -456,8 +439,6 @@ func botKnobs() []Knob {
 			Desc: "Length of the window in which the area changes of the flail guard are counted."},
 		{Key: "bot.flailHoldMin", Label: "Flail: hold", Unit: "min", Default: 5, Min: 1, Max: 120, NoHandicap: true,
 			Desc: "How long the bot stays in the current area (fights in the field, rests in town) after a flail was found. Doubles for each repeat within an hour, at most eight times."},
-		{Key: "bot.invariants", Label: "Invariant monitor", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 checks about twelve named invariants once per tick (a potion not drunk under the drink line, a field entry without the kit, a refusal counted as a failure, ...) and logs one rate-limited `invariant` line per hit plus per-name counts in the minute line. Logging only, nothing changes for the hero. 0 is off (docs/invariants.md)."},
 		{Key: "bot.typedOutcome", Label: "Typed step outcome", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 makes a refusal of the quest board step (early road, route guard, gate: not ready) a typed Refused outcome with a need and a wake fact: it is handled in one place, never counted as a failure, and logged once per change as `step refused`. 0 is the legacy path (the refusal goes through the failure counter). Other paths are not converted yet (docs/outcomes.md)."},
 		{Key: "bot.arbiterControl", Label: "Arbiter control", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,

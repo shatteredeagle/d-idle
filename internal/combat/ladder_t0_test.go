@@ -80,6 +80,8 @@ func uniqueScenario(t *testing.T) (*harness, ClearResult) {
 	h := newHarness(t)
 	h.s.class = d2.Sorceress
 	h.s.life = 68
+	h.s.stock(itHP1, 0, 8)
+	h.s.healAmount = 0
 	h.s.addMon(10, clsBoss, 130, 100, 40, 0, 0) // 30 away: seen, not yet in the fight radius
 	res, err := h.f.Clear(context.Background(), ClearOpts{Timeout: 20 * time.Second})
 	if err != nil {
