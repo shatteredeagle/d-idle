@@ -1,10 +1,11 @@
 ---
 id: TASK-75231
 title: 'bclean-todo1: backlog cleanup shard todo1 (93 cards)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:37:00Z'
+updated_date: '2026-12-21T03:46:00Z'
 labels:
   - docs
   - chore

@@ -133,7 +133,6 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
-backlog/tasks/  credit-runner  bcleantodo1
 backlog/tasks/  credit-runner  bcleanverify1
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
@@ -210,7 +209,6 @@ docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
-docs/probes/backlog-cleanup-todo1-2026-12-20.md  credit-runner  bcleantodo1
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
@@ -223,6 +221,8 @@ docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxwirelive
+docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
+docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
@@ -238,6 +238,7 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
+docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
