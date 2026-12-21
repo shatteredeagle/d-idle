@@ -16,6 +16,8 @@ dependencies:
 priority: medium
 ordinal: 103000
 card: "fid-fixtures"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/test-characters.md"
 exclusive: []

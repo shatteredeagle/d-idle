@@ -19,6 +19,8 @@ lane: next
 ship: on
 evidence: "backlog/tasks parent_task_id TASK-1334: 11 children, all status Done"
 wireframe: n/a
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "backlog/"
 exclusive: []

@@ -16,6 +16,8 @@ card: "earnedandy"
 no_milestone: "one-off probe run"
 branch: agent/earnedandy
 lane: next
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/earned-paladin-andariel-accel-2026-12-03.md"
   - "docs/probes/test-characters.md"

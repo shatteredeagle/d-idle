@@ -20,6 +20,8 @@ dependencies:
 priority: high
 ordinal: 101000
 card: "qdensity"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/decide/variants.go"
   - "internal/decide/variants_test.go"
