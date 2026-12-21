@@ -304,6 +304,7 @@
 | censusdocs | proposed | - | `docs/invariants.md`<br>`docs/splits.md`<br>`docs/campaign.md` | - |
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
+| stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -350,6 +351,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57a40986b1 12-21 18:02 `Merge agent/stallroot2: stallroot2: result` (stallroot2)
 - 74296a8c90 12-21 17:41 `Merge agent/beltmp: Merge branch 'main' into beltmp` (beltmp)
 - 6676d9ab86 12-21 17:39 `Merge branch 'main' into beltmp` (-)
 - 70ba99e30a 12-21 17:26 `Merge agent/goalpatch: Merge branch 'main' into goalpatch` (goalpatch)
@@ -359,5 +361,4 @@
 - 771324d251 12-21 17:13 `Merge branch 'main' into censusdocs` (-)
 - e73f46a60f 12-21 16:51 `Merge agent/sldrinkonebot: Merge branch 'main' into sldrinkonebot` (sldrinkonebot)
 - 3881f20fe9 12-21 16:51 `Merge agent/portalwire: Merge branch 'main' into portalwire` (portalwire)
-- 19b2f5697c 12-21 16:48 `Merge branch 'main' into sldrinkonebot` (-)
 <!-- statusgen:end -->
