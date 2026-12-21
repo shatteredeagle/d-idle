@@ -228,7 +228,6 @@
 | bcleanverify4 | in-progress | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify4-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | bcleanverify3 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify3-2026-12-20.md` | - |
-| crowdtrip | proposed | - | `internal/bot/observe.go`<br>`internal/bot/loop.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/crowdbreak.go`<br>`internal/bot/crowdtrip_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
