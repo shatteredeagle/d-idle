@@ -1,7 +1,7 @@
 ---
 id: TASK-75250
 title: 'cfg3waychk: CI check that an arm carries no undeclared knob'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:40:00Z'
@@ -15,7 +15,7 @@ priority: medium
 ordinal: 69141000
 card: "cfg3waychk"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/cfg3way
+branch: agent/board-1221h
 lane: next
 verified: U
 result: "merged, not verified live (offline test 5 ok; check.sh wiring left as a patch for the coordinator, check.sh is not in owns)"
