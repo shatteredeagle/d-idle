@@ -10,7 +10,7 @@ updated_date: '2026-12-13 22:35'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 dependencies:
   - TASK-1732
 priority: medium

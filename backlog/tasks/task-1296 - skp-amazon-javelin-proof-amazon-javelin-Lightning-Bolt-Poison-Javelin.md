@@ -8,7 +8,7 @@ created_date: '2026-11-29T18:50:00Z'
 labels:
   - bot
   - drill
-  - lane-bot
+  - lane-hero
 milestone: m-26
 dependencies:
   - TASK-1292

@@ -1,12 +1,17 @@
-# Lane: bot (play logic)
+# Lane: bot (campaign and orchestration)
 
-> status: pilot lane file (card lanebotdoc), third lane after ui and ops (owner decision 2026-12-16). Rules for every agent are in `AGENTS.md`; this file adds only what is special to this lane.
+> status: pilot lane file (card lanebotdoc), third lane after ui and ops (owner decision 2026-12-16); scope reduced by the bot lane split (card lanesplit, [ADR 0045](../../docs/adr/0045-bot-lane-split.md), 2026-12-20): combat and economy moved to the hero lane. Rules for every agent are in `AGENTS.md`; this file adds only what is special to this lane.
 
 You are the lead of the bot lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load). Loop: you run one self-paced `/loop`; when no bot worker is running, pull the next ready lane-bot card. After three empty wake-ups in a row, stop and tell the owner. Record every restart in the handoff.
 
 ## What this lane owns
-- The paths whose lane is `bot` in `tools/lanes/lanes.tsv` (longest prefix wins): `internal/` by default, `data/`, and the knob files and plan tables the manifest lists as bot data. `python3 -I tools/lanes/check.py --lane-of <path>` answers for one file; `--list bot` prints every file, pipe it to `head`.
-- NOT this lane: `ui/` (ui lane), `internal/watch/` and the wire contract (api lane), `cmd/` lab binaries (lab lane), core and ops paths (`tools/`, `.github/`, root files). A card whose `owns:` leaves the bot paths goes back to the coordinator to split.
+- The paths whose lane is `bot` in `tools/lanes/lanes.tsv` (longest prefix wins): where the hero goes and why. `internal/bot` (with `goal.go`), `cmd/d2bot`, task, nav, boss, the quest board and quest specs, leveler, points and build files, admission, survival and readiness, the arbiter and journal, `internal/plandata`, the remaining knob files, and `data/` by default. A NEW package under `internal/` defaults to bot. `python3 -I tools/lanes/check.py --lane-of <path>` answers for one file; `--list bot` prints every file, pipe it to `head`.
+- NOT this lane: combat, town, resource, loot, gear, merc and the vault packages with their knob files and data (hero lane, `lanes/hero/CLAUDE.md`); `ui/` (ui lane), `internal/watch/` and the wire contract (api lane), `cmd/` lab binaries (lab lane), core and ops paths (`tools/`, `.github/`, root files). A card whose `owns:` leaves the bot paths goes back to the coordinator to split.
+
+## The seam with the hero lane
+- You are the integrator of the binary: `internal/bot` and `cmd/d2bot` (its `*wire.go` files included) call the hero packages. A job across the two lanes is one card per lane linked with `dependencies:`: the hero card (package and tests, main green alone) first, your wiring card after it.
+- An exported change in a package the hero lane imports (`plandata`, `nav`, `journal`, `ladder`, `leveler`, `admit`, `arbiter`, `agency`, `unlock`) is your card, and the hero call sites ride in a linked hero card.
+- Mixed cards (owns in both lanes) keep `lane-bot` until you take one; then ask the coordinator to split it (`python3 -I tools/lanes/relabel_cards.py` lists them).
 
 ## Your cards
 - List them: `backlog task list -l lane-bot -s "To Do" --ready --plain` (then `-s Proposed`). Take the top one; one card, one branch `agent/<card>`, one worker.

@@ -9,7 +9,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-17
 dependencies:
   - TASK-722

@@ -10,7 +10,7 @@ labels:
   - bot
   - bug
   - merged-not-verified
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 735110

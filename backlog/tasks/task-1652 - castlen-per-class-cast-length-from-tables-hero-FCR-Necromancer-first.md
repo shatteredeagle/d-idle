@@ -9,7 +9,7 @@ updated_date: '2026-12-18T20:43:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
   - parked
 milestone: m-6
 dependencies: []

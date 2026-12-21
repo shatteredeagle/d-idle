@@ -11,7 +11,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - chore
-  - lane-bot
+  - lane-hero
 milestone: m-15
 dependencies:
   - TASK-757

@@ -1,5 +1,6 @@
 # Chunking the code base into areas: the map, the mechanisms, and the vault pilot
 
+> status: partly superseded 2026-12-20 by the bot lane split ([ADR 0045](../adr/0045-bot-lane-split.md)): the vault area is `hero/vault` (file `lanes/hero/vault/CLAUDE.md`), bot/combat and bot/town became hero/combat, hero/town and bot/survival (`tools/areas/areas.tsv`); where this text says bot/vault, read hero/vault.
 > status: PROPOSAL with a pilot implemented on branches `agent/areamap` to `agent/areavault-pilot` (not queued). Decisions 01 to 05 were made by the areas agent under the owner's free-rein order of 2026-12-14 and can be overturned; decisions 06 and 07 wait for the owner (section 9). It builds on the lanes plan ([lanes-proposal-2026-12-14.md](lanes-proposal-2026-12-14.md)) and corrects it in four places (section 2).
 
 Tags: **V** = read or run in this job on 2026-12-14 (the command is named); **S** = from a source that was read but not re-run; **U** = not verified, with the way to settle it. Numbers come from `origin/main` at 183c5d9d2 plus this branch and the 30 days from 2026-11-14. Reproduce: section 12.

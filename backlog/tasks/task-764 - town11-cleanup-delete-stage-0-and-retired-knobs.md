@@ -8,7 +8,7 @@ created_date: '2026-11-21T04:53:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-15
 dependencies:
   - TASK-1276

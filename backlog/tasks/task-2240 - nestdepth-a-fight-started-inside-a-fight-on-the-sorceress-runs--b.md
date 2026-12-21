@@ -9,7 +9,7 @@ updated_date: '2026-12-17 03:26'
 labels:
   - bot
   - bug
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 802240
