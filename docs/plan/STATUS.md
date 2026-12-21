@@ -231,7 +231,6 @@
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | bhygiene | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py`<br>`tools/backlog/hygiene-baseline.json`<br>`tools/ci/check.sh`<br>`docs/process/backlog-hygiene.md`<br>`docs/process/coordinator-runbook.md` | - |
-| bcleanverify6 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify6-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

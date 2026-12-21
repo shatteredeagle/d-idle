@@ -1,10 +1,11 @@
 ---
 id: TASK-75232
 title: 'bclean-verify6: backlog cleanup shard verify6 (92 cards)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:38:00Z'
+updated_date: '2026-12-21T00:11:00Z'
 labels:
   - docs
   - chore
