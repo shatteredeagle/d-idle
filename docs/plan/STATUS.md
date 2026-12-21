@@ -265,7 +265,6 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
 | leavefall | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/safety_test.go` | - |
 | causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go` | - |
 | threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |

@@ -1,10 +1,13 @@
 ---
 id: TASK-75261
-title: 'codegraph: pilot a local code-graph MCP index (colbymchenry/codegraph), read-only, 5 known questions'
-status: Proposed
+title: >-
+  codegraph: pilot a local code-graph MCP index (colbymchenry/codegraph),
+  read-only, 5 known questions
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T05:04:00Z'
+updated_date: '2026-12-21T10:46:00Z'
 labels:
   - docs
   - research
