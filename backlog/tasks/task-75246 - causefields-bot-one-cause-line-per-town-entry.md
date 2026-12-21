@@ -1,10 +1,11 @@
 ---
 id: TASK-75246
 title: 'causefields-bot: one cause line per town entry'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:38:00Z'
+updated_date: '2026-12-21T16:43:00Z'
 labels:
   - bot
   - feature
