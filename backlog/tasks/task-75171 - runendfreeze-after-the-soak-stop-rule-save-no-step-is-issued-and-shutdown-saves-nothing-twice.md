@@ -3,7 +3,7 @@ id: TASK-75171
 title: >-
   runendfreeze: after the soak stop-rule save no step is issued and shutdown
   saves nothing twice
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T02:37:00Z'
@@ -19,9 +19,9 @@ ordinal: 69090000
 card: "runendfreeze"
 branch: agent/runendfreeze
 lane: next
-verified: U
-result: "merged, not verified live: LateClock.Freeze (set by the soak stop fn before its save) makes Sleep, Pause and Poll send no step and wait 50 ms wall or ctx; Proc.SaveNow marks the save and SaveExit skips its own once (quit still sent); wall mode unchanged; pacer.go not needed. AC 4 (lab pair compare) open."
-evidence: "go vet and go test -count=1 -p 1 ./internal/d2denv ./internal/d2dinput ./cmd/d2bot green; TestFreezeIssuesNoStepAndSpinsNowhere, TestSaveExitSkipsTheSaveTheStopRuleSent"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): run-end freeze: sr-p5-t6-stretch5.md (V) says all six runs end with quit at the same tick 7263 and the one-core pair E vs F is identical to the end (383,767 records); the remaining RED in that doc is the run-end shutdown order, not a step after the stop rule. Original result: merged, not verified live: LateClock.Freeze (set by the soak stop fn before its save) makes Sleep, Pause and Poll send no step and wait 50 ms wall or ctx; Proc.SaveNow marks the save and SaveExit skips its own once (quit still sent); wall mode unchanged; pacer.go not needed. AC 4 (lab pair compare) open."
+evidence: "go vet and go test -count=1 -p 1 ./internal/d2denv ./internal/d2dinput ./cmd/d2bot green; TestFreezeIssuesNoStepAndSpinsNowhere, TestSaveExitSkipsTheSaveTheStopRuleSent; cleanup 2026-12-20: docs/probes/sr-p5-t6-stretch5.md; merge fdbf9095dc (agent/runendfreeze)"
 owns:
   - "internal/d2denv/env.go"
   - "internal/d2denv/env_test.go"

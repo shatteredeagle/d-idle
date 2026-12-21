@@ -1,7 +1,7 @@
 ---
 id: TASK-75062
 title: 'andyzst: compress journals and bot logs after the judge'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:59:00Z'
@@ -17,9 +17,9 @@ ordinal: 69015000
 card: "andyzst"
 branch: agent/andyzst
 lane: now
-verified: U
-result: "merged, not verified live: run_one compresses *.jnl and *.bot.log after the final RUN.txt line (MANIFEST, zstd -3 -T1, zstd -t before delete); readers read .zst; compress DIR [--go] verb; tested with fake data only"
-evidence: "bash tools/provingground/andyrecert_drain_test.sh and rowmetrics_test.sh (fake files); tools/preflight-local.sh"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): journals and bot logs compress after the judge: arms run on pins containing it (RN6180, RK6186C, RG6186) hold MANIFEST, *.jnl.zst and *.bot.log.zst in night-2026-12-18-L (V, directory listing). Original result: merged, not verified live: run_one compresses *.jnl and *.bot.log after the final RUN.txt line (MANIFEST, zstd -3 -T1, zstd -t before delete); readers read .zst; compress DIR [--go] verb; tested with fake data only"
+evidence: "bash tools/provingground/andyrecert_drain_test.sh and rowmetrics_test.sh (fake files); tools/preflight-local.sh; cleanup 2026-12-20: arm dirs RN6180, RK6186C, RG6186 (MANIFEST + .zst); merge da3afd6e60 (agent/andyzst)"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

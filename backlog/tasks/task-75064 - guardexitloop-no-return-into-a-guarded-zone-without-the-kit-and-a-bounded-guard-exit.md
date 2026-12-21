@@ -3,7 +3,7 @@ id: TASK-75064
 title: >-
   guardexitloop: no return into a guarded zone without the kit, and a bounded
   guard exit
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:00:00Z'
@@ -19,7 +19,7 @@ ordinal: 69015000
 card: "guardexitloop"
 branch: agent/guardexitloop
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/bot/tripreturn.go"
   - "internal/bot/routeguard.go"
@@ -27,8 +27,8 @@ owns:
   - "internal/bot/routeguard_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: returnToField refuses the portal into the zone just left when the route guard refuses it (errAreaGated, log 'the portal leads into a guarded zone'); guardedExit leaves the game after 2 failed exits with no hostile within 20 (log 'guard: two exits failed, nobody near: leaving the game'). Earned-run check: count 'action failed what=guard exit' per run. Build-specific: none (no class data touched; tests run Sorceress and Paladin)."
-evidence: "go vet ./internal/bot; go test -p 1 ./internal/bot (TestGuardExit*, TestReturnToFieldNeverPortalsIntoAGuardedZone, TestPortalIntoGuardOnlyForTheZoneLeft)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): guard exit bound: \"guard: two exits failed, nobody near: leaving the game\" 234 lines in 43 arm logs and \"action failed\" what=guard exit 60 in GB6187 (not an unbounded loop: 3 leave decisions); the refusal line \"back to field: the portal leads into a guarded zone\" fires 18783 times in 39 logs, so the refusal itself works but logs often (observation). Original result: merged, not verified live: returnToField refuses the portal into the zone just left when the route guard refuses it (errAreaGated, log 'the portal leads into a guarded zone'); guardedExit leaves the game after 2 failed exits with no hostile within 20 (log 'guard: two exits failed, nobody near: leaving the game'). Earned-run check: count 'action failed what=guard exit' per run. Build-specific: none (no class data touched; tests run Sorceress and Paladin)."
+evidence: "go vet ./internal/bot; go test -p 1 ./internal/bot (TestGuardExit*, TestReturnToFieldNeverPortalsIntoAGuardedZone, TestPortalIntoGuardOnlyForTheZoneLeft); cleanup 2026-12-20: arm bot logs GB6187, GA6188 and others; merge 5b6c8d4e2a (agent/guardexitloop)"
 ---
 
 ## Description

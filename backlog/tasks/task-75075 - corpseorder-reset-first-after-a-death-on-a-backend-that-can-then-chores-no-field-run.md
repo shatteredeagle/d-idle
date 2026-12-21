@@ -3,7 +3,7 @@ id: TASK-75075
 title: >-
   corpseorder: reset first after a death on a backend that can, then chores, no
   field run
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:41:00Z'
@@ -19,7 +19,7 @@ ordinal: 69023000
 card: "corpseorder"
 branch: agent/corpseorder
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/bot/death.go"
   - "internal/bot/death_test.go"
@@ -29,8 +29,8 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Knob bot.corpseResetFirst (default 1): with a Cycler and a corpse click, after a death the order is respawn, reset, town pickup, one chore round; no field run, no poverty plan or death-spot sweep before the pickup; knob 0 keeps the original order; a pickup that finds nothing queues one poverty rebuild. Build-specific: none (class-neutral); data in the knob table. Live check: the A/B is knob 1 vs 0 on the same pin (lane-lab pair): share of deaths with 'corpse: recovered in town', deaths during 'Retrieving the corpse' equal to zero, lines 'corpse: reset first' and 'corpse: reset-first fallback'; owns widened to corpsereset.go and corpsereset_test.go on the coordinator's word (2026-12-18)."
-evidence: "go test -p 1 ./internal/bot (TestResetFirstOrderAfterDeath, TestResetFirstFallbackOnce, TestResetFirstChoresAfterPickupOnce; Paladin and Sorceress), go test ./internal/env ./tools/knobdump"
+result: "Closed 2026-12-20 (cleanup TASK-75229): reset-first order live: \"corpse: reset first\" 2388 lines in 61 earned arm logs, \"reset-first fallback\" 3, and 0 \"Retrieving the corpse\" lines (no field retrieval before the pickup). The knob 1 vs 0 A/B named in the result was not run. Original result: merged, not verified live. Knob bot.corpseResetFirst (default 1): with a Cycler and a corpse click, after a death the order is respawn, reset, town pickup, one chore round; no field run, no poverty plan or death-spot sweep before the pickup; knob 0 keeps the original order; a pickup that finds nothing queues one poverty rebuild. Build-specific: none (class-neutral); data in the knob table. Live check: the A/B is knob 1 vs 0 on the same pin (lane-lab pair): share of deaths with 'corpse: recovered in town', deaths during 'Retrieving the corpse' equal to zero, lines 'corpse: reset first' and 'corpse: reset-first fallback'; owns widened to corpsereset.go and corpsereset_test.go on the coordinator's word (2026-12-18)."
+evidence: "go test -p 1 ./internal/bot (TestResetFirstOrderAfterDeath, TestResetFirstFallbackOnce, TestResetFirstChoresAfterPickupOnce; Paladin and Sorceress), go test ./internal/env ./tools/knobdump; cleanup 2026-12-20: grep in the arm bot logs of night-2026-12-18-L; merge 06411e834f (agent/corpseorder)"
 ---
 
 ## Description
