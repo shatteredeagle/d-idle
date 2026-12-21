@@ -270,6 +270,7 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/ticklog_test.go  credit-runner  shadowout
+internal/combat/  credit-runner  census2-hero
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
@@ -311,6 +312,7 @@ internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/retired_*.go  credit-runner  census2-hero
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  census2-hero
@@ -325,6 +327,8 @@ internal/gear/gear.go  credit-runner  necroslstart
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
+internal/loot/charms_test.go  credit-runner  census2-hero
+internal/loot/loot.go  credit-runner  census2-hero
 internal/merc/  credit-runner  mercplayer
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -371,6 +375,7 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/town/  credit-runner  census2-hero
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
@@ -394,6 +399,7 @@ internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  census2-hero
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing

@@ -37,7 +37,7 @@ func (f *Fighter) mercSnapshot() (merc.MercState, bool) {
 
 // mercDownLeave is the crowd rule with the merc down (merc.LeaveWithMercDown): the pack that killed her is still here,
 // so leave instead of fighting on alone. A town portal when the cast can succeed, else a retreat step; never a retreat
-// while a runner is close (the RunnerGuard knob: walking away from a runner only costs hits, so the fight goes on and
+// while a runner is close (walking away from a runner only costs hits, so the fight goes on and
 // the ordinary crowd rule decides). SafetyNone: the rule has nothing to say.
 func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction {
 	t := in.Tune

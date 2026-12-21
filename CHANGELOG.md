@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into slrow-amazon <!--sg:agent/slrow-amazon-->
+- Merge branch 'main' into slrow-assassin <!--sg:agent/slrow-assassin-->
+- Merge branch 'main' into slrow-druid <!--sg:agent/slrow-druid-->
+- Merge branch 'main' into slrow-necromancer <!--sg:agent/slrow-necromancer-->
+- Merge branch 'main' into census2 <!--sg:agent/census2-->
 - Merge branch 'main' into threatobs <!--sg:agent/threatobs-->
 - Merge branch 'main' into census1 <!--sg:agent/census1-->
 - Merge branch 'main' into causefields-bot <!--sg:agent/causefields-bot-->

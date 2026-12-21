@@ -655,7 +655,7 @@ func (n needsOf) Want(kind string, b *data.ItemBase) bool {
 			return false
 		}
 		// D4: chipped and flawed gems are only worth keeping once the Cube can upgrade them; until then they sell.
-		if n.l.e.Tune.Town.SellLowGems != 0 && lowGem(b.Code) && !n.haveCube() {
+		if lowGem(b.Code) && !n.haveCube() {
 			return false
 		}
 		have := 0

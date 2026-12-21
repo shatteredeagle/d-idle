@@ -81,7 +81,7 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		add(true, "hp", "low on healing potions")
 	}
 	// Gate 2 g2b: 3 mana columns plus one Rejuvenation counted as a kit while no healing potion was left (BELT gate).
-	if tn.TripEmptyHPBelt > 0 && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) == 0 {
+	if band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) == 0 {
 		if bt {
 			if _, tome := t.scrollCount(s, "tsc", "tbk"); env.BeltTriggerReady(p.Level, p.Gold, tome) {
 				add(false, "emptyhp", "belt has no healing potion, gold %d", p.Gold)
@@ -730,10 +730,10 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 			plan.PotionFloor = 0
 		}
 	}
-	// potionsFirst (default): the kit potions, then the first scroll when allowed (tpAllowed), then the rest of the belt.
-	// potionsFirst 0: the scroll first, as before (without one, potions eat the scroll money and the character stays portal-less).
+	// Potions first: the kit potions, then the first scroll when allowed (tpAllowed), then the rest of the belt. A visit
+	// with no potions in the plan buys the scroll alone.
 	var first error
-	if t.tune().PotionsFirst != 0 && plan.Potions {
+	if plan.Potions {
 		if t.roadTPFirst(plan) {
 			if err := t.buyFirstTP(ctx, npc, rep, true, true); err != nil {
 				first = err
@@ -755,7 +755,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	}
 	// The boss stage kit (Antidotes > 0) buys its portal scrolls before the potions beyond the kit column: a hero with
 	// gold for one of the two bought potions and no way home ended 19 Andariel trips on ErrNoPortal (card stageportalfix).
-	stageKit := plan.Scrolls && plan.Potions && plan.Antidotes > 0 && t.tune().PotionsFirst != 0
+	stageKit := plan.Scrolls && plan.Potions && plan.Antidotes > 0
 	if stageKit {
 		if err := t.buyScrolls(ctx, npc, rep, true); err != nil && first == nil {
 			first = err
