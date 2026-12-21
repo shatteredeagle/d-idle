@@ -261,6 +261,7 @@
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
 | lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
+| g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -307,6 +308,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26e57dac17 12-20 22:50 `Merge agent/board-1220m: Merge branch 'main' into board-1220m` (board-1220m)
+- 9f69a60608 12-20 22:47 `Merge branch 'main' into board-1220m` (-)
 - b587f0e688 12-20 22:41 `Merge agent/bclean-todo1: Merge branch 'main' into bclean-todo1` (bclean-todo1)
 - bf630e6907 12-20 22:39 `Merge branch 'main' into bclean-todo1` (-)
 - 21d82e7e03 12-20 22:25 `Merge agent/board-1220k: Merge branch 'main' into board-1220k` (board-1220k)
@@ -315,6 +318,4 @@
 - 2b89c1fa0f 12-20 21:25 `Merge branch 'main' into bclean-todo1` (-)
 - 1f5cb768ad 12-20 21:17 `Merge branch 'main' into board-1220k` (-)
 - db7c435008 12-20 21:10 `Merge agent/bclean-verify4: Merge branch 'main' into bclean-verify4` (bclean-verify4)
-- 1956f967d2 12-20 21:07 `Merge branch 'main' into bclean-verify4` (-)
-- 6a6353fc2a 12-20 21:07 `Merge agent/board-1220l: Merge branch 'main' into board-1220l` (board-1220l)
 <!-- statusgen:end -->
