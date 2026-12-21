@@ -17,6 +17,7 @@ dependencies: []
 priority: medium
 ordinal: 215000
 card: "queuespeed"
+branch: agent/board-1220n
 owns:
   - "docs/process/queuespeed.md"
 exclusive: []

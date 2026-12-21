@@ -17,6 +17,7 @@ dependencies: []
 priority: medium
 ordinal: 259000
 card: "verifyp03p05"
+branch: agent/board-1220n
 owns:
   - "docs/upstream/verifier-p03-p05-2026-11-14.md"
 exclusive: []
