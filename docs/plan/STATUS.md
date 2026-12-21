@@ -294,6 +294,7 @@
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
+| procsmoke | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -340,6 +341,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 421d457798 12-21 15:13 `Merge agent/board-smoke: board: procsmoke, smoke test card of the process wave` (board-smoke)
 - 2c8b0dfd1d 12-21 14:48 `Merge agent/slgate-none: Merge branch 'main' into slgate-none` (slgate-none)
 - c77cee377f 12-21 14:45 `Merge branch 'main' into slgate-none` (-)
 - f92edbb9c9 12-21 14:43 `Merge agent/procq: Merge branch 'main' into procq` (procq)
@@ -349,5 +351,4 @@
 - 72671c2c72 12-21 14:14 `Merge agent/prochyg: Merge branch 'main' into prochyg` (prochyg)
 - 0e8fd7903e 12-21 14:12 `Merge origin/main into slgate-none` (-)
 - 7640e44e8a 12-21 14:11 `Merge branch 'main' into prochyg` (-)
-- 51e98e00e2 12-21 14:03 `Merge agent/procard: Merge branch 'main' into procard` (procard)
 <!-- statusgen:end -->
