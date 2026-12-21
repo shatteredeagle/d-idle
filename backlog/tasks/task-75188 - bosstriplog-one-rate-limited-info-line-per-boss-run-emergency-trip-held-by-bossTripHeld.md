@@ -20,7 +20,7 @@ card: "bosstriplog"
 branch: agent/bosstriplog
 lane: next
 ship: on
-evidence: "go test -count=1 -p 1 -run TestBoss ./internal/bot; go test on the worker host (nice) -count=1 -p 1 ./internal/bot; GOOS=windows go vet didlebundle+didleupdate"
+evidence: "go test -count=1 -p 1 -run TestBoss ./internal/bot; go test on the worker host (nice) -count=1 -p 1 ./internal/bot; GOOS=windows go vet didlebundle+didleupdate; cleanup 2026-12-20: kept Verify, merged 2026-12-20 18:00, after the running arms RT6186-RT6188 (pin fb48b7cfa, started 17:26) were pinned; the next night arms are the first to carry it."
 result: "merged, not verified live: one rate-limited info line per held boss-run emergency trip; behaviour unchanged (bossTripHeld kept as a bool wrapper, existing tests untouched). The purse rule is unreachable through tripDue in tests, so it is tested by calling the hold directly."
 verified: U
 owns:
@@ -29,6 +29,7 @@ owns:
   - "internal/bot/runner.go"
 exclusive: []
 contracts: []
+live_check: "First arm on a pin containing bosstriplog (merge c37275e4cd): one \"boss trip held\" line per held emergency trip per boss run, at most one per 10 s."
 ---
 
 ## Description

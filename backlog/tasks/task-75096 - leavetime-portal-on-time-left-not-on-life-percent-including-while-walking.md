@@ -31,7 +31,8 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live: combat.leaveTime (dark, default 0) opens the portal on time left (life over the 3 s loss rate against profile leaveCastMs+leaveMarginMs, Sorceress and Paladin rows), also on a walking leg, through the one guardone waiver; the curse-retreat portal asks the guard; the trail span is the profile field leaveMinSpanMs (default 1000 ms, 500 on the Sorceress and Paladin rows, U lab-arm value)"
-evidence: "go test -p 1 ./internal/combat ./internal/env (TestLeaveTime*, TestLifeTrailRate, TestSafetyRuleLeaveFields, TestCurseRetreatPortalAsksTheGuard); knob off identity TestLeaveTimeOffIsIdentical"
+evidence: "go test -p 1 ./internal/combat ./internal/env (TestLeaveTime*, TestLifeTrailRate, TestSafetyRuleLeaveFields, TestCurseRetreatPortalAsksTheGuard); knob off identity TestLeaveTimeOffIsIdentical; cleanup 2026-12-20: kept Verify, dark knob; arms LA/LB/LC6191-6192 exist but no recorded comparison; enable decision is the dark-ledger row data/darklaunch/combat.leaveTime.json."
+live_check: "Paired earned arms at combat.leaveTime 1 vs 0 (castGuardMode 3 in both, same seed): deaths per 100 game minutes, deaths while moving with no fight, portal trips that start above 50 percent life. LA6191/LB6191 (1) and LC6191 (0) ran on pin 0041f555c: all RED at 4000 virtual min and not analysed; the rule has no log marker of its own."
 ---
 
 ## Description

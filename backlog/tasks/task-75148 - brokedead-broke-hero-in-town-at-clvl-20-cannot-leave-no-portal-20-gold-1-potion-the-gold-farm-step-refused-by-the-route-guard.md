@@ -3,7 +3,7 @@ id: TASK-75148
 title: >-
   brokedead: broke hero in town at clvl 20 cannot leave: no portal, 20 gold, 1
   potion, the gold-farm step refused by the route guard
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:59:00Z'
@@ -19,9 +19,9 @@ ordinal: 69074000
 card: "brokedead"
 branch: agent/brokedead
 lane: next
-verified: U
-result: "AC1+AC2 done: guardWorld (internal/bot/routeguard.go) now waives the portal part of the kit via brokeRouteWaived (mana floor untouched), so the needs_gold_farm step for Tamoe Highland (7) is no longer refused with no town portal while the waive fires; TestBrokeWaiveOpensRouteGuardedGoldFarm on Paladin and Sorceress. AC3 (seed 6186 replay) is lane-lab. Merged, not verified live."
-evidence: "RG6186 bot.log: waive fire x51 with gold 20 while the step stayed route guard (no town portal) x2570; go test -p 1 ./internal/bot ok with the patch, test passes on Paladin and Sorceress."
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): brokedead fixed live: on seed 6186 the pre-fix arm RG6186 logged 2168 \"leveling target not reachable ... Tamoe Highland (7): route guard (no town portal)\" refusals; the replays on pins with the fix log 0 (RJ6186-run1, 7 waive fires), 2 (RK6186C, 54 fires) and 4 (RK6186, 62 fires) (V, bot.log.zst counts). Original result: AC1+AC2 done: guardWorld (internal/bot/routeguard.go) now waives the portal part of the kit via brokeRouteWaived (mana floor untouched), so the needs_gold_farm step for Tamoe Highland (7) is no longer refused with no town portal while the waive fires; TestBrokeWaiveOpensRouteGuardedGoldFarm on Paladin and Sorceress. AC3 (seed 6186 replay) is lane-lab. Merged, not verified live."
+evidence: "RG6186 bot.log: waive fire x51 with gold 20 while the step stayed route guard (no town portal) x2570; go test -p 1 ./internal/bot ok with the patch, test passes on Paladin and Sorceress.; cleanup 2026-12-20: arms RG6186 (before) vs RJ6186-run1, RK6186C, RK6186 (after) in night-2026-12-18-L; merge 45a7b081bf (agent/brokedead)"
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"

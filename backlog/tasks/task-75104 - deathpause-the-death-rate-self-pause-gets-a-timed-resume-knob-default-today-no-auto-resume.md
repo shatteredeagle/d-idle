@@ -21,7 +21,7 @@ branch: agent/deathpause
 lane: next
 verified: U
 result: "merged, not verified live: knob bot.deathPauseResumeMin (default 0 = no auto-resume, unchanged) sets autoResumeAt after the death-rate pause; fake-clock test, Sorceress and Paladin"
-evidence: "go test -p 1 -run TestDeathPauseResumeKnob ./internal/bot; ./internal/env ./tools/knobdump ./internal/effcfg ./cmd/d2bot green"
+evidence: "go test -p 1 -run TestDeathPauseResumeKnob ./internal/bot; ./internal/env ./tools/knobdump ./internal/effcfg ./cmd/d2bot green; cleanup 2026-12-20: kept Verify, pause logged once in each of two earned arms and play went on, but the cause is not provable from the log (U)."
 owns:
   - "internal/bot/death.go"
   - "internal/bot/deathpause_test.go"
@@ -30,6 +30,8 @@ owns:
   - "data/darklaunch/bot.deathPauseResumeMin.json"
 exclusive: []
 contracts: []
+lane_note: "needs-triage: does the bot log the auto-resume? If not, the live proof needs a log line; question for the bot lane."
+live_check: "Arms with bot.deathPauseResumeMin=30 (LB6191, LC6192): after \"paused after too many deaths\" the log shows play continuing with no resume tap in taps.log, but no explicit auto-resume line, so the knob cannot be told from other resumes; add a log line or read the state change at pause + 30 virtual min."
 ---
 
 ## Description
