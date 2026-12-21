@@ -139,6 +139,8 @@ backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
+backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
+cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -199,6 +201,8 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  census1-bot
+docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/merc-revive.md  credit-runner  mercplayer
@@ -253,8 +257,10 @@ docs/watch-api.md  credit-runner  pprofroutes
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
+internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  act2thawing
+internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
@@ -309,14 +315,39 @@ internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
+internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
+internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bot
+internal/env/retired_campaign_journeyGoAtFloor.go  credit-runner  census1-bot
+internal/env/tuning.go  credit-runner  census1-bot
+internal/env/tuning.go  credit-runner  census2-bot
+internal/env/tuning_boss.go  credit-runner  census1-bot
+internal/env/tuning_boss.go  credit-runner  census2-bot
+internal/env/tuning_bot.go  credit-runner  census1-bot
+internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
+internal/env/tuning_ladder.go  credit-runner  census1-bot
+internal/env/tuning_ladder.go  credit-runner  census2-bot
+internal/env/tuning_leveler.go  credit-runner  census1-bot
+internal/env/tuning_leveler.go  credit-runner  census2-bot
 internal/env/tuning_merc.go  credit-runner  mercplayer
+internal/env/tuning_nav.go  credit-runner  census1-bot
+internal/env/tuning_nav.go  credit-runner  census2-bot
+internal/env/tuning_quests.go  credit-runner  census1-bot
+internal/env/tuning_quests.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  census1-hero
+internal/env/tuning_respec.go  credit-runner  census1-bot
+internal/env/tuning_respec.go  credit-runner  census2-bot
 internal/env/tuning_respec.go  credit-runner  respecdriver
+internal/env/tuning_route.go  credit-runner  census1-bot
+internal/env/tuning_route.go  credit-runner  census2-bot
+internal/env/tuning_senses.go  credit-runner  census1-bot
+internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/gear/gear.go  credit-runner  necroslstart
+internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
@@ -324,6 +355,7 @@ internal/merc/  credit-runner  mercplayer
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
+internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
@@ -387,6 +419,7 @@ internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  census1-bot
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
