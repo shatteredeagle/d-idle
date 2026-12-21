@@ -17,6 +17,7 @@ no_milestone: "owner decision card, no initiative"
 branch: agent/board-1220m
 lane: next
 verified: U
+evidence: "owner approval in chat 2026-12-20; line appended to docs/decisions.md in this branch"
 result: "DECIDED (owner 2026-12-20, chat). G1 = earned kills on the current engine, one attempt per code version; line added to docs/decisions.md in this branch."
 allow-adr: true
 owns:
