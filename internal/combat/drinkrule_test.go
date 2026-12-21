@@ -147,3 +147,34 @@ func TestDrinkReadsUnknown(t *testing.T) {
 		t.Fatalf("unknown build: %v", err)
 	}
 }
+
+// ResolveDrink must give every profile exactly what the Fighter reads (rule over knobs) and the golden records.
+func TestResolveDrinkMatchesFighter(t *testing.T) {
+	def := env.DefaultCombatTuning()
+	for c := d2.Class(0); c < 7; c++ {
+		for _, p := range Profiles() {
+			if p.Class != classKey(c) {
+				continue
+			}
+			got, err := ResolveDrink(c, Build(p.Build), def)
+			if err != nil {
+				t.Fatalf("%s: %v", p.ProfileID(), err)
+			}
+			pr, _ := LookupProfile(c, Build(p.Build))
+			want := pr.Drink.apply(def)
+			if got != (DrinkLines{want.DrinkLifePct, want.DrinkRejuvPct, want.DrinkManaPct, want.ChickenPct, want.ChickenHellPct}) {
+				t.Errorf("%s: resolver %+v, fighter %+v", p.ProfileID(), got, want)
+			}
+			rows, _ := DrinkReads(c, Build(p.Build), def)
+			if rows[0].Life != got.Life || rows[0].Rejuv != got.Rejuv || rows[2].Mana != got.Mana {
+				t.Errorf("%s: golden rows disagree with resolver", p.ProfileID())
+			}
+		}
+	}
+	if _, err := ResolveDrink(d2.Class(99), "", def); err == nil {
+		t.Error("unknown class must be an error")
+	}
+	if _, err := ResolveDrink(d2.Paladin, "nosuchbuild", def); err == nil || !strings.Contains(err.Error(), "nosuchbuild") {
+		t.Errorf("unknown build error = %v", err)
+	}
+}

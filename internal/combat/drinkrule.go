@@ -31,6 +31,24 @@ func (r *DrinkRule) apply(t env.CombatTuning) env.CombatTuning {
 	return t
 }
 
+// DrinkLines is the one answer to "where does this class drink or leave": the percent lines of a profile after its
+// drink row is applied over the knobs. The bot lane calls ResolveDrink from the Runner sites (card sldrink-one-bot).
+type DrinkLines struct {
+	Life, Rejuv, Mana, Chicken, ChickenHell int
+}
+
+// ResolveDrink returns the drink lines of the class and build: the profile's drink row over base, else base itself.
+// It is the only reader of a profile's drink row besides Fighter.tune (both go through DrinkRule.apply). An unknown
+// class or build is an error naming it, never the Sorceress.
+func ResolveDrink(c d2.Class, id Build, base env.CombatTuning) (DrinkLines, error) {
+	pr, err := LookupProfile(c, id)
+	if err != nil {
+		return DrinkLines{}, err
+	}
+	t := pr.Drink.apply(base)
+	return DrinkLines{t.DrinkLifePct, t.DrinkRejuvPct, t.DrinkManaPct, t.ChickenPct, t.ChickenHellPct}, nil
+}
+
 func (r *DrinkRule) check() error {
 	switch {
 	case r.LifePct < 0 || r.LifePct > 90 || r.ManaPct < 0 || r.ManaPct > 90:
@@ -66,11 +84,12 @@ type DrinkRead struct {
 // and env.CombatTuning without the row (runner-safety, resource-need, invariants, autopsy, drill-retreat). An
 // unknown class or build is an error naming it, never the Sorceress.
 func DrinkReads(c d2.Class, id Build, base env.CombatTuning) ([]DrinkRead, error) {
-	pr, err := LookupProfile(c, id)
+	dl, err := ResolveDrink(c, id, base)
 	if err != nil {
 		return nil, err
 	}
-	prof := pr.Drink.apply(base) // Fighter.tune, fighter.go
+	prof := base // Fighter.tune, fighter.go, through the resolver
+	prof.DrinkLifePct, prof.DrinkRejuvPct, prof.DrinkManaPct = dl.Life, dl.Rejuv, dl.Mana
 	run := resource.FromEnv(env.Tuning{Combat: base})
 	fres := resource.FromEnv(env.Tuning{Combat: prof}) // Fighter.rtune and resInput, combat/resource.go
 	return []DrinkRead{
