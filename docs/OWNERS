@@ -295,6 +295,8 @@ internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
+internal/bot/goal.go  credit-runner  goalpatch
+internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
