@@ -9,13 +9,13 @@ import (
 )
 
 // Stage 3 of town.plan on two classes (needs the game tables; skips without them). A thin purse over a big stash is
-// topped up to the purse target, and a fat purse banks down to it: one settle, whatever bankFirst and withdrawShop say.
+// topped up to the purse target, and a fat purse banks down to it: one settle, whatever bankFirst says.
 func TestStage3PurseSettles(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
 		r, c := withdrawRig(t, 8, 128000, 11, true)
 		r.W.Player.Class = class
 		r.Env.Tune.Town.Plan = 3
-		r.Env.Tune.Town.WithdrawShop, r.Env.Tune.Town.BankFirst = 0, 0
+		r.Env.Tune.Town.BankFirst = 0
 		if _, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true, Gold: true}); err != nil {
 			t.Fatalf("%v: %v", class, err)
 		}
