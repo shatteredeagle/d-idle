@@ -313,14 +313,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e74cc44639 12-21 12:02 `Merge agent/slrow-assassin: Merge branch 'main' into slrow-assassin` (slrow-assassin)
 - bdfb6a539a 12-21 12:02 `Merge agent/slrow-druid: Merge branch 'main' into slrow-druid` (slrow-druid)
 - 23550e979e 12-21 12:02 `Merge agent/slrow-necromancer: Merge branch 'main' into slrow-necromancer` (slrow-necromancer)
+- 7293669224 12-21 11:56 `Merge branch 'main' into slrow-assassin` (-)
 - 760ce92ea6 12-21 11:56 `Merge branch 'main' into slrow-druid` (-)
 - 3591fb6aef 12-21 11:56 `Merge branch 'main' into slrow-necromancer` (-)
 - b4fbf74f38 12-21 11:46 `Merge agent/census2: Merge branch 'main' into census2` (census2)
 - 7222ecf540 12-21 11:43 `Merge branch 'main' into census2` (-)
 - ec648114b9 12-21 11:36 `Merge agent/threatobs: Merge branch 'main' into threatobs` (threatobs)
 - 20170309ea 12-21 11:33 `Merge origin/main into agent/census2` (-)
-- c187f77abe 12-21 11:33 `Merge branch 'main' into threatobs` (-)
-- 2a28314ce4 12-21 11:33 `Merge agent/census1: Merge branch 'main' into census1` (census1)
 <!-- statusgen:end -->
