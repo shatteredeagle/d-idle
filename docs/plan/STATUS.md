@@ -261,10 +261,8 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go`<br>`internal/combat/castguardobs_test.go` | - |
 | manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`internal/town/manarestock_test.go`<br>`docs/contracts/town-basics.md` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
-| census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`internal/loot/loot.go`<br>`internal/loot/charms_test.go`<br>`release/gates.json` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
 | fabletrack | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -313,14 +311,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b4fbf74f38 12-21 11:46 `Merge agent/census2: Merge branch 'main' into census2` (census2)
-- 7222ecf540 12-21 11:43 `Merge branch 'main' into census2` (-)
-- ec648114b9 12-21 11:36 `Merge agent/threatobs: Merge branch 'main' into threatobs` (threatobs)
-- 20170309ea 12-21 11:33 `Merge origin/main into agent/census2` (-)
-- c187f77abe 12-21 11:33 `Merge branch 'main' into threatobs` (-)
-- 2a28314ce4 12-21 11:33 `Merge agent/census1: Merge branch 'main' into census1` (census1)
-- 4ca9cb7933 12-21 11:29 `Merge branch 'main' into census1` (-)
-- 38e76c8eba 12-21 11:15 `Merge agent/causefields-bot: Merge branch 'main' into causefields-bot` (causefields-bot)
-- 1d495814f3 12-21 11:12 `Merge branch 'main' into causefields-bot` (-)
-- 3e86da90e1 12-21 10:59 `Merge agent/manatripgate: Merge remote-tracking branch 'origin/main' into agent/manatripgate` (manatripgate)
+- 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
+- 4ddf3b75c0 12-21 12:10 `Merge agent/slrow-sorceress: Merge branch 'main' into slrow-sorceress` (slrow-sorceress)
+- 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
+- 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
+- 18fa9089eb 12-21 12:05 `Merge branch 'main' into slsynth` (-)
+- 3cb5d67208 12-21 12:05 `Merge branch 'main' into slrow-sorceress` (-)
+- 07bb4391f2 12-21 12:05 `Merge branch 'main' into slrow-paladin` (-)
+- fe20ffb0b3 12-21 12:05 `Merge branch 'main' into slrow-barbarian` (-)
+- e401d87012 12-21 12:02 `Merge agent/slrow-amazon: Merge branch 'main' into slrow-amazon` (slrow-amazon)
+- e74cc44639 12-21 12:02 `Merge agent/slrow-assassin: Merge branch 'main' into slrow-assassin` (slrow-assassin)
 <!-- statusgen:end -->

@@ -1,10 +1,11 @@
 ---
 id: TASK-75271
 title: 'census2-hero: census pass P2 (hero): switches that never vary become code'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:57:00Z'
+updated_date: '2026-12-21T17:12:00Z'
 labels:
   - bot
   - chore

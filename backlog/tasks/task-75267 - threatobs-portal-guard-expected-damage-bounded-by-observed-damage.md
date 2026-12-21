@@ -1,10 +1,11 @@
 ---
 id: TASK-75267
 title: 'threatobs: portal guard expected damage bounded by observed damage'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:55:00Z'
+updated_date: '2026-12-21T17:20:00Z'
 labels:
   - bot
   - bot-fix
