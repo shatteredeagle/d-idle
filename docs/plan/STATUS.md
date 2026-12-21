@@ -258,7 +258,7 @@
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | cfg3way | in-progress | - | `tools/provingground/knobs3way.sh`<br>`tools/provingground/knobs3way_test.sh`<br>`tools/provingground/arms.txt` | - |
 | cfg3waychk | in-progress | - | `tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
-| detpair | proposed | - | `tools/d2ddet/pair.sh` | - |
+| detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
 | lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
@@ -320,7 +320,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- afcaddb0c4 12-21 10:00 `Merge agent/detpair: Merge branch 'main' into detpair` (detpair)
 - 43d63fabdd 12-21 10:00 `Merge agent/cfg3way: Merge branch 'main' into cfg3way` (cfg3way)
+- 9e9cd87085 12-21 09:56 `Merge branch 'main' into detpair` (-)
 - 844ddc4365 12-21 09:56 `Merge branch 'main' into cfg3way` (-)
 - b153db43f8 12-21 09:50 `Merge agent/panel2: Merge branch 'main' into panel2` (panel2)
 - 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
@@ -328,6 +330,4 @@
 - 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
 - 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
 - 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
-- 7ec51e9687 12-21 09:34 `Merge agent/board-1221g: board: fabletrack, tracker card for the whole architecture review` (board-1221g)
-- 043d854d02 12-21 09:24 `Merge agent/codegraphdeploy: Merge branch 'main' into codegraphdeploy` (codegraphdeploy)
 <!-- statusgen:end -->

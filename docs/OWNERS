@@ -422,6 +422,7 @@ tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
+tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
