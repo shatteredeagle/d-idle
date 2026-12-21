@@ -301,7 +301,7 @@
 | causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
 | cfg3wire | proposed | - | `tools/ci/check.sh` | - |
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
-| census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go` | - |
+| census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | census2bb | proposed | - | `internal/env/tuning_bot.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -349,7 +349,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4d701b7b04 12-21 16:01 `Merge agent/census2bh: Merge branch 'main' into census2bh` (census2bh)
 - a05de61c3f 12-21 16:00 `Merge agent/cfportal: Merge branch 'main' into cfportal` (cfportal)
+- 05756adb69 12-21 15:54 `Merge branch 'main' into census2bh` (-)
 - d23c728344 12-21 15:54 `Merge branch 'main' into cfportal` (-)
 - 02bbae51fa 12-21 15:48 `Merge agent/sldrinkhero: sldrink-one-hero: card result` (sldrinkhero)
 - c06c5b7b1b 12-21 15:32 `Merge agent/board-1221j: Merge branch 'main' into board-1221j` (board-1221j)
@@ -357,6 +359,4 @@
 - 5ece095880 12-21 15:17 `Merge agent/slantidote8: Merge branch 'main' into slantidote8` (slantidote8)
 - 9b7300f3c6 12-21 15:15 `Merge branch 'main' into slantidote8` (-)
 - 421d457798 12-21 15:13 `Merge agent/board-smoke: board: procsmoke, smoke test card of the process wave` (board-smoke)
-- 5c81d68afc 12-21 15:09 `Merge origin/main into slantidote8` (-)
-- 2c8b0dfd1d 12-21 14:48 `Merge agent/slgate-none: Merge branch 'main' into slgate-none` (slgate-none)
 <!-- statusgen:end -->

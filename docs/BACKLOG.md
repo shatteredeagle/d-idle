@@ -2532,6 +2532,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - livepolicy: policy for live-checks rows of all-ticked merged cards (TASK-75325, merged 2026-12-21, acceptance 0 of 3): not started: card only <!--sg:agent/board-1221j-->
 - sldrink-one-hero: one exported drink-line resolver (profile row, else the knob) (TASK-75296, merged 2026-12-21, acceptance 1 of 2): merged-ready, not verified live: combat.ResolveDrink(class, build, knobs) returns life/rejuv/mana/chicken after the profile drink row; DrinkReads and the golden go through it, values unchanged for every profile ... <!--sg:agent/sldrinkhero-->
 - causefields-portal: note the town intent on a fight-loop portal cast (TASK-75328, merged 2026-12-21, acceptance 2 of 3): merged, not verified live: Fighter.OnTownIntent fires on a non-guard portal cast (log only, commands identical); bot wiring is a lane-bot patch <!--sg:agent/cfportal-->
+- census2bh: graduate the switches that only a test turns off: hero (6) (TASK-75331, merged 2026-12-21, acceptance 2 of 3): merged, not verified live. Re-verified by grep: graduated 2 of 6, castPerSkill (only combat tests set it 0) and tomeFirst (only town tests set it 0) ... <!--sg:agent/census2bh-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

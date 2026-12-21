@@ -208,6 +208,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/merc-revive.md  credit-runner  mercplayer
@@ -296,6 +297,7 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/ticklog_test.go  credit-runner  shadowout
+internal/combat/  credit-runner  census2bh
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
@@ -352,6 +354,7 @@ internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/retired_*.go  credit-runner  census2bh
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bot
@@ -448,6 +451,7 @@ internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/gate.go  credit-runner  slantidote8
+internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
@@ -474,6 +478,7 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  slgate-none
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  cfg3wire
