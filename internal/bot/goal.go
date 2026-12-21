@@ -547,7 +547,7 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 		if go2, why2 := resource.RecoveryKitTrip(resource.RecoveryKitInput{
 			Recovering: r.recoveryActive(), InTown: false, Healing: healing, Gold: kitGold, Capped: capped,
 			WayHome: r.resInput(s).HasTP || resource.ChainHomeArea(p.Area) || r.wpActive(s),
-		}, resource.FromEnv(*r.e.Tune)); go2 {
+		}, r.snapTuning(s)); go2 {
 			hard, emergency = true, true
 			plan.Potions = true
 			why = append(why, why2)
@@ -580,7 +580,7 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 			threshold = t.ResupplyPotions * 2
 			// the doubled town floor is capped by what the belt can hold (never below the field floor): a floor the belt cannot
 			// hold is never met, the shop buys nothing, and the next arrival asks again
-			if c := resource.HealingCapacity(r.resInput(s), resource.FromEnv(*r.e.Tune)); c > 0 && threshold > c {
+			if c := resource.HealingCapacity(r.resInput(s), r.snapTuning(s)); c > 0 && threshold > c {
 				threshold = max(c, t.ResupplyPotions)
 			}
 		}
@@ -2267,7 +2267,7 @@ func (r *Runner) lowLifeGate(ctx context.Context, snap *d2.Snapshot, c control) 
 	if in.Belt.HP+in.Belt.RV > 0 {
 		return false // a potion is the guard's business
 	}
-	if resource.FieldHealHold(in, resource.FromEnv(*r.e.Tune)) {
+	if resource.FieldHealHold(in, r.snapTuning(snap)) {
 		return false // a heal-only portal for life above tripHealPct burns a scroll; the potion reasons still go home
 	}
 	if l.healFails >= healFailLimit {
@@ -2364,7 +2364,7 @@ func (r *Runner) fieldVerdict(s *d2.Snapshot) resource.FieldVerdict {
 	if _, _, known := r.beltAndInv(s); !known {
 		return resource.FieldVerdict{Go: true, Reason: "belt unknown"}
 	}
-	in, rt := r.resInput(s), resource.FromEnv(*r.e.Tune)
+	in, rt := r.resInput(s), r.snapTuning(s)
 	return r.askReturn(s, in, resource.FieldGate(in, rt))
 }
 
