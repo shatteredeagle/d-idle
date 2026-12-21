@@ -18,6 +18,8 @@ card: "fightdesk"
 no_milestone: "follows fightmerc (TASK-18300)"
 branch: agent/fightdesk
 lane: next
+lane_note: "TestLoadoutMercAndGear covers the desk; the live read has not been compared with the game"
+live_check: "A running hero (Earned Paladin run or the packaged app): GET /api/loadout summary lines Mercenary and Gear show the hired merc type/level/alive and worn weapon, armor and lowest base tier; success: values match the in-game merc sheet and equipment, an unread part says 'not read yet'. Fixture tests only so far."
 wireframe: n/a
 verified: U
 owns:

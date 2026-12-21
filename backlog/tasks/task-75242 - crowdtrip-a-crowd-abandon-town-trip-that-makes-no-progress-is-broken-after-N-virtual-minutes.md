@@ -1,10 +1,13 @@
 ---
 id: TASK-75242
-title: 'crowdtrip: a crowd-abandon town trip that makes no progress is broken after N virtual minutes'
-status: Proposed
+title: >-
+  crowdtrip: a crowd-abandon town trip that makes no progress is broken after N
+  virtual minutes
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T00:57:00Z'
+updated_date: '2026-12-21T02:13:00Z'
 labels:
   - bot
   - bot-fix
