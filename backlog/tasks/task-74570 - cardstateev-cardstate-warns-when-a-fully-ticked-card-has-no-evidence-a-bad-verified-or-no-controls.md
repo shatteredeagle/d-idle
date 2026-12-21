@@ -3,7 +3,7 @@ id: TASK-74570
 title: >-
   cardstateev: cardstate warns when a fully ticked card has no evidence, a bad
   verified, or no controls
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:36:00Z'
@@ -20,8 +20,8 @@ no_milestone: "ops lane chore"
 branch: agent/cardstateev
 lane: next
 verified: offline
-evidence: "python3 -I tools/backlog/test_cardstate.py: Ran 14 tests OK; python3 -I tools/backlog/cardstate.py --branch agent/cardstateev printed the new WARN at auto-done lines until evidence: was filled"
-result: "merged, offline tests, not verified on a real merge"
+evidence: "python3 -I tools/backlog/test_cardstate.py (14 tests) ; earlier: python3 -I tools/backlog/test_cardstate.py (14 tests) ; earlier: python3 -I tools/backlog/test_cardstate.py: Ran 14 tests OK; python3 -I tools/backlog/cardstate.py --branch agent/cardstateev printed the new WARN at auto-done lines until evidence: was filled"
+result: "merged, offline tests, not verified on a real merge | Cleanup 2026-12-20 (bclean-verify7): cardstate WARNs proven by its unit tests and seen at auto-done | Cleanup 2026-12-20 (bclean-verify7): cardstate WARNs proven by its unit tests and seen at auto-done"
 owns:
   - "tools/backlog/cardstate.py"
   - "tools/backlog/test_cardstate.py"

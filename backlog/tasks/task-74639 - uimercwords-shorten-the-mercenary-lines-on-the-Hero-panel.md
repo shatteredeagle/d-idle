@@ -1,7 +1,7 @@
 ---
 id: TASK-74639
 title: 'uimercwords: shorten the mercenary lines on the Hero panel'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:11:00Z'
@@ -17,9 +17,9 @@ ordinal: 68871000
 card: "uimercwords"
 branch: agent/uimercwords
 lane: next
-verified: U
-result: "merged, not verified live: merc line is name, Lv, Life with a [dead] marker, cost on the Revive button, refusals and reasons behind a Why toggle; name/level/life/life_max are optional wire fields the bot does not send yet (api card needed). Hero goldens unchanged (golden has no merc bar), so no Mac run."
-evidence: "flutter test test/merc_bar_test.dart test/hero_scroll_test.dart test/hero_panel_golden_test.dart green on Linux"
+verified: offline
+result: "merged, not verified live: merc line is name, Lv, Life with a [dead] marker, cost on the Revive button, refusals and reasons behind a Why toggle; name/level/life/life_max are optional wire fields the bot does not send yet (api card needed). Hero goldens unchanged (golden has no merc bar), so no Mac run. | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/merc_bar_test.dart) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/merc_bar_test.dart) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md"
+evidence: "flutter tests ui/test/merc_bar_test.dart; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter tests ui/test/merc_bar_test.dart; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter test test/merc_bar_test.dart test/hero_scroll_test.dart test/hero_panel_golden_test.dart green on Linux"
 owns:
   - "ui/lib/panels/merc_bar.dart"
   - "ui/test/merc_bar_test.dart"

@@ -18,9 +18,11 @@ ordinal: 68803000
 card: "ui110-launcher"
 no_milestone: "rc packaging"
 branch: agent/ui110b
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3290 (commit 2663b2b, 2026-12-15); not verified live"
+live_check: "same drill as TASK-74458 plus DIDLE_UI=browser and DIDLE_UI=app; success: window by default, fallback to the browser within 3 s when the window does not come up"
+lane_note: "kept in Verify (cleanup 2026-12-20): real display liveness has only fake-clock tests"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"
@@ -29,7 +31,7 @@ owns:
   - "docs/standalone-quickstart.md"
 exclusive: []
 contracts: []
-result: "Launcher opens the window by default; Linux display check, 3 s liveness fallback (fake clock), DIDLE_UI=app|browser|auto knob with DIDLE_NO_UI alias; offline tests only, not verified live."
+result: "Launcher opens the window by default; Linux display check, 3 s liveness fallback (fake clock), DIDLE_UI=app|browser|auto knob with DIDLE_NO_UI alias; offline tests only, not verified live. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: real display liveness has only fake-clock tests | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: real display liveness has only fake-clock tests"
 ---
 
 ## Description

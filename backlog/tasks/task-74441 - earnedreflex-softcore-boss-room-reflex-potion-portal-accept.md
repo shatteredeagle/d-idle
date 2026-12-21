@@ -1,7 +1,7 @@
 ---
 id: TASK-74441
 title: 'earnedreflex: softcore boss-room reflex (potion, portal, accept)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:22:00Z'
@@ -17,8 +17,8 @@ ordinal: 68757000
 card: "earnedreflex"
 branch: agent/earned-reflex
 lane: next
-verified: U
-evidence: "merged via queue #3246 (commit fc02b85, 2026-12-14); not verified live"
+verified: live
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: merged via queue #3246 (commit fc02b85, 2026-12-14); not verified live"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/fighter.go"
@@ -32,7 +32,7 @@ owns:
   - "internal/boss/wire_test.go"
 exclusive: []
 contracts: []
-result: "Softcore reflex in combat.decideBase and boss runner: potion, portal, accept; exit only with neither; hardcore keeps the exit. Offline unit tests only, not verified live; lab arena confirmation advised."
+result: "Softcore reflex in combat.decideBase and boss runner: potion, portal, accept; exit only with neither; hardcore keeps the exit. Offline unit tests only, not verified live; lab arena confirmation advised. | Cleanup 2026-12-20 (bclean-verify7): softcore reflex ran in an earned run: `combat escape blocked guard=softcoreReflex wanted=chicken final=drink-life` x3 and 95 `guard: reflex` lines; hero survived to kill Andariel | Cleanup 2026-12-20 (bclean-verify7): softcore reflex ran in an earned run: `combat escape blocked guard=softcoreReflex wanted=chicken final=drink-life` x3 and 95 `guard: reflex` lines; hero survived to kill Andariel"
 ---
 
 ## Description
