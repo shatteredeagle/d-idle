@@ -17,7 +17,9 @@ ordinal: 736000
 card: "uicheckwait"
 no_milestone: "follows policycheck #2436"
 branch: agent/uicheckwait
-lane: next
+lane: later
+lane_note: "page checks are an api-lane tool; the headless pagechecks need playwright (present on the dev box)"
+live_check: "Run tools/uishots/pagechecks.sh three times under load and once with UISHOTS_DELAY=8 (a delayed viewer); success: all runs finish with no readiness or settle failure (only the known fightcheck rows may fail until TASK-17300 is fixed). One full normal run on 2026-12-20 completed without a readiness failure."
 verified: "U"
 owns:
   - "tools/uishots/pagechecks.sh"

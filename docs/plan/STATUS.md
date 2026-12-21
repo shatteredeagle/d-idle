@@ -97,6 +97,7 @@
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
+| hcarena | deferred | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/newkinds_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/loadout-atk.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.d/hcarena.json` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
@@ -225,9 +226,18 @@
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
-| bcleanverify3 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify3-2026-12-20.md` | - |
-| crowdtrip | proposed | - | `internal/bot/observe.go`<br>`internal/bot/loop.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/crowdbreak.go`<br>`internal/bot/crowdtrip_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
+| stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
+| stallinv | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
+| panel2 | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
+| shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json` | - |
+| cfg3way | proposed | - | `tools/provingground/knobs3way.sh` | - |
+| cfg3waychk | proposed | - | `tools/ci/knobs3way_check.py` | - |
+| detpair | proposed | - | `tools/d2ddet/pair.sh` | - |
+| ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
+| sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
+| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -274,14 +284,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 21d82e7e03 12-20 22:25 `Merge agent/board-1220k: Merge branch 'main' into board-1220k` (board-1220k)
+- f6d9d15502 12-20 22:23 `Merge branch 'main' into board-1220k` (-)
+- 8597295730 12-20 21:59 `Merge agent/board-1220o: board: TASK-75230 carries fixes: main-red (main CI red on hygiene in_progress_idle 11 > 10)` (board-1220o)
+- 1f5cb768ad 12-20 21:17 `Merge branch 'main' into board-1220k` (-)
+- db7c435008 12-20 21:10 `Merge agent/bclean-verify4: Merge branch 'main' into bclean-verify4` (bclean-verify4)
+- 1956f967d2 12-20 21:07 `Merge branch 'main' into bclean-verify4` (-)
 - 6a6353fc2a 12-20 21:07 `Merge agent/board-1220l: Merge branch 'main' into board-1220l` (board-1220l)
 - bb0b63ccb3 12-20 21:04 `Merge branch 'main' into board-1220l` (-)
 - 32cb217746 12-20 21:03 `Merge agent/bclean-verify3: Merge branch 'main' into bclean-verify3` (bclean-verify3)
 - c348fbb1ec 12-20 21:01 `Merge branch 'main' into bclean-verify3` (-)
-- ef7de74410 12-20 20:47 `Merge agent/crowdtrip: Merge branch 'main' into crowdtrip` (crowdtrip)
-- 81344773cc 12-20 20:44 `Merge branch 'main' into crowdtrip` (-)
-- a581075750 12-20 20:43 `Merge agent/bclean-verify2: Merge branch 'main' into bclean-verify2` (bclean-verify2)
-- 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
-- 37260e60c7 12-20 20:11 `Merge agent/pprofroutes: Merge branch 'main' into pprofroutes` (pprofroutes)
-- 83cabd7457 12-20 20:09 `Merge branch 'main' into pprofroutes` (-)
 <!-- statusgen:end -->

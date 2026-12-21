@@ -50,19 +50,19 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1200 | 954 | 4 | 0 | 160 | 0 | 62 | 80% | 2026-12-21 | 173 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
-| m-14 Proving Ground and lab | 230 | 151 | 2 | 0 | 33 | 0 | 41 | 66% | 2026-12-21 | 129 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| (none) no milestone | 1211 | 1017 | 4 | 0 | 96 | 0 | 73 | 84% | 2026-12-21 | 174 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| m-14 Proving Ground and lab | 231 | 153 | 2 | 0 | 34 | 0 | 39 | 66% | 2026-12-21 | 129 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-21 Bot core and arbiter | 217 | 146 | 1 | 0 | 61 | 0 | 5 | 67% | 2026-12-19 | 27 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
+| m-21 Bot core and arbiter | 217 | 148 | 1 | 0 | 59 | 0 | 5 | 68% | 2026-12-19 | 26 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
 | m-22 Agency, ladder and epics | 56 | 31 | 0 | 0 | 7 | 0 | 8 | 55% | 2026-12-19 | 103 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
-| m-23 Lab ops and tooling | 82 | 70 | 0 | 0 | 9 | 0 | 2 | 85% | 2026-12-19 | 8 | TASK-75045 d2botreprof, TASK-75055 slotgc |
+| m-23 Lab ops and tooling | 82 | 71 | 0 | 0 | 8 | 0 | 2 | 87% | 2026-12-19 | 8 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 94 | 0 | 0 | 7 | 0 | 1 | 91% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-10 Backlog and merge tooling | 106 | 96 | 0 | 0 | 5 | 0 | 5 | 91% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 19 | 0 | 0 | 1 | 8 | 0 | 53% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 8 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 42 | 1 | 0 | 1 | 0 | 13 | 65% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
+| m-6 Combat loadout | 65 | 43 | 1 | 0 | 0 | 0 | 13 | 66% | 2026-12-17 | 49 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
 | m-19 Watch screen and UI | 232 | 207 | 2 | 0 | 17 | 0 | 6 | 89% | 2026-12-17 | 20 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 116 | 0 | 0 | 26 | 0 | 3 | 78% | 2026-12-16 | 34 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |

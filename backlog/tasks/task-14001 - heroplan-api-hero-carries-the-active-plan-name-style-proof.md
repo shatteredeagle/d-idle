@@ -1,7 +1,7 @@
 ---
 id: TASK-14001
 title: 'heroplan: /api/hero carries plan {name, style, proof}'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T22:50:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T22:50:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -17,8 +16,7 @@ ordinal: 735000
 card: "heroplan"
 no_milestone: "follows uihdr and uipolicy2"
 branch: agent/heroplan14001
-lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/heroplan.go"
   - "internal/watch/heroplan_test.go"
@@ -28,8 +26,8 @@ owns:
   - "internal/plandata/build-catalog.json"
   - "internal/points/deskstore.go"
   - "cmd/d2bot/ladder.go"
-evidence: "go vet and go test -p 1 for plandata, points, watch on the worker host at nice 19; Paladin and Sorceress fixtures in heroplan_test.go"
-result: "GET /api/hero gets the additive plan {name, style, proof}: name = the catalogue build that owns the plan table the hero follows (points.Desk.ActiveTable, wired in ladder.go), style = new catalogue field playStyle (written for all 22 builds), proof = Build.ProofLine, empty until a rating is measured (no label counts exist yet). Absent while no table is known. Class-agnostic. NOT verified live. The Policy plan card (uipolicy2, #2421) is not merged: after it merges its catalogPlan should call watch.PlanForTable(points ActiveTable, class) and use PlayStyle instead of Identity; not done here."
+evidence: "go vet and go test -p 1 for plandata, points, watch on the worker host at nice 19; Paladin and Sorceress fixtures in heroplan_test.go | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): plancheck.py and setupcheck.py ok; plan {name, style, proof} is the data behind the plan band and plan cards."
+result: "GET /api/hero gets the additive plan {name, style, proof}: name = the catalogue build that owns the plan table the hero follows (points.Desk.ActiveTable, wired in ladder.go), style = new catalogue field playStyle (written for all 22 builds), proof = Build.ProofLine, empty until a rating is measured (no label counts exist yet). Absent while no table is known. Class-agnostic. NOT verified live. The Policy plan card (uipolicy2, #2421) is not merged: after it merges its catalogPlan should call watch.PlanForTable(points ActiveTable, class) and use PlayStyle instead of Identity; not done here. | Cleanup 2026-12-20 (bclean-verify4): /api/hero plan field renders in the plan band on both fixtures."
 exclusive: []
 contracts: []
 wireframe: n/a

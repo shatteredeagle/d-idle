@@ -1,7 +1,7 @@
 ---
 id: TASK-14800
 title: 'retwait14800: Return page lists chunks awaiting the hand-in tap'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T23:45:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T23:45:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -18,7 +17,6 @@ card: "retwait14800"
 wireframe: n/a
 no_milestone: "follow-up of uiret2wait (TASK-14400)"
 branch: agent/retwait14800
-lane: next
 verified: offline
 owns:
   - "internal/watch/funwire.go"
@@ -31,8 +29,8 @@ owns:
   - "backlog/tasks/task-14400 - uiret2wait-wire-ReturnConfig-Waiting-from-the-quest-board.md"
 exclusive: []
 contracts: []
-evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestWaitingFromBoard|TestReturnWaitingWiredFromBoard|TestReturnSummaryAndWaiting' ./internal/watch: PASS (TestWaitingFromBoardAwaitingHandIn: auto vs non-auto, Paladin and Sorceress)"
-result: "Verified offline on main 2026-12-17 (api-verify-20261217d): WaitingFromBoard lists a non-auto awaiting_handin chunk as 'X is ready to hand in to NPC.' with a handin button, an Auto chunk is not listed, failed/blocked hand-in and the awaiting_choice link stay; tests run Paladin and Sorceress inputs. Not run on a live bot."
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestWaitingFromBoard|TestReturnWaitingWiredFromBoard|TestReturnSummaryAndWaiting' ./internal/watch: PASS (TestWaitingFromBoardAwaitingHandIn: auto vs non-auto, Paladin and Sorceress) | TestWaitingFromBoardAwaitingHandIn PASS."
+result: "Verified offline on main 2026-12-17 (api-verify-20261217d): WaitingFromBoard lists a non-auto awaiting_handin chunk as 'X is ready to hand in to NPC.' with a handin button, an Auto chunk is not listed, failed/blocked hand-in and the awaiting_choice link stay; tests run Paladin and Sorceress inputs. Not run on a live bot. | Cleanup 2026-12-20 (bclean-verify4): offline tests on two classes (result says verified offline on main 2026-12-17)."
 ---
 
 ## Description

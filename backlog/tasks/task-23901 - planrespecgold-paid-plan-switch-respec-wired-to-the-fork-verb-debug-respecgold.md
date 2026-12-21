@@ -15,7 +15,9 @@ priority: medium
 ordinal: 18212000
 card: "planrespecgold"
 branch: agent/planrespecgold
-lane: next
+lane: later
+lane_note: "dark knob respec.planSwitch (data/darklaunch/respec.planSwitch.json); needs the fork engine build, not on the Act 1 gate route"
+live_check: "Lab engine from the private fork branch didle/respec-gold-20261208 (caps vault.paygold and hero.respecgold): a lab hero with the free respec spent switches plan with respec.planSwitch 1; success: stash gold pays once, the reset runs, the free token stays, a second call pays nothing. Knob respec.planSwitch stays default 0 (dark-launch row)."
 ship: dark
 verified: offline
 result: "Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208, commit bd4dcbf6f): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
