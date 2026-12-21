@@ -267,6 +267,32 @@
 | fabletrack | proposed | - | `backlog/tasks/` | - |
 | census1-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/env/retired_campaign_journeyAskWaitMin.go`<br>`internal/env/retired_campaign_journeyFarmBudgetMin.go`<br>`internal/env/retired_campaign_journeyGoAtFloor.go`<br>`internal/env/retired_bot_corpseMinValue.go`<br>`release/gates.json`<br>`backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md` | - |
 | census2-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/bot/`<br>`internal/boss/`<br>`internal/nav/`<br>`internal/leveler/`<br>`cmd/d2bot/` | - |
+| slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
+| slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go` | - |
+| sldrink-one-hero | proposed | - | `internal/combat/drinkrule.go`<br>`internal/combat/fighter.go` | - |
+| sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
+| sldrink-rows | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
+| palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
+| sorcdoor | proposed | - | `internal/boss/encounters.json` | - |
+| amaquiver | proposed | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go` | - |
+| slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
+| barbduals | proposed | - | `internal/gear/gear.go`<br>`internal/gear/score.go`<br>`internal/gear/dualwield_test.go` | - |
+| slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
+| slclassrecert-data | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/andyrecert.json` | - |
+| slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
+| sorckite-arm | proposed | - | `tools/provingground/scenarios/slsorckite.json` | - |
+| sloutofmana | proposed | - | `internal/env/tuning_resource.go`<br>`internal/combat/classdata/earlyrules.json` | - |
+| amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
+| necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md` | - |
+| necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json` | - |
+| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
+| assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
+| slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -313,6 +339,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 169747928c 12-21 13:29 `Merge agent/board-1221i: Merge branch 'main' into board-1221i` (board-1221i)
+- cbe557ca1b 12-21 13:26 `Merge branch 'main' into board-1221i` (-)
 - 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
 - 862ea2bc70 12-21 13:04 `Merge branch 'main' into census1-bot` (-)
 - 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
@@ -321,6 +349,4 @@
 - 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
 - 18fa9089eb 12-21 12:05 `Merge branch 'main' into slsynth` (-)
 - 3cb5d67208 12-21 12:05 `Merge branch 'main' into slrow-sorceress` (-)
-- 07bb4391f2 12-21 12:05 `Merge branch 'main' into slrow-paladin` (-)
-- fe20ffb0b3 12-21 12:05 `Merge branch 'main' into slrow-barbarian` (-)
 <!-- statusgen:end -->
