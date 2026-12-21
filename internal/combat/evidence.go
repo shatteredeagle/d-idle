@@ -29,14 +29,14 @@ func (f *Fighter) evidence(rule, outcome string, args ...any) {
 
 // noteCastGuard logs what the portal guard did with a town portal the survival rule asked for in a fight: the
 // refusal (both modes), or the mode 1 pass with its terms.
-func (f *Fighter) noteCastGuard(in SafetyInput, a SafetyAction) {
+func (f *Fighter) noteCastGuard(emitter string, in SafetyInput, a SafetyAction) {
 	if !in.InFight || decideBase(in) != TownPortal {
 		return
 	}
 	b, why := in.castBlocked()
 	switch g := in.CastGuard; {
 	case b && a != TownPortal:
-		f.noteCastRefused(why, in)
+		f.noteCastRefused(emitter, why, in)
 		f.noteCastBlocked(in)
 	case !b && g.Mode == 1:
 		f.evidence("portalGuard", "allowed", "adjacent", in.Adjacent, "incoming", int(g.Incoming), "dmgKnown", g.DmgKnown, "life", pct(in.Life, in.Max), "mode", g.Mode)

@@ -115,18 +115,18 @@ func TestPortalGuardEvidenceTwoBuilds(t *testing.T) {
 		h := newHarness(t)
 		buf := logTo(h)
 		a, in := portalDecision(cls, 1, 200, guardTargets(3, guardMon(3), false))
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		if got := evidenceLines(buf.String(), "portalGuard"); len(got) != 1 || !strings.Contains(got[0], "outcome=allowed adjacent=3") || !strings.Contains(got[0], "mode=1") {
 			t.Fatalf("%v allowed: %q", cls, buf.String())
 		}
 		a, in = portalDecision(cls, 1, 200, guardTargets(1, guardMon(120), true))
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		if !strings.Contains(buf.String(), "portal cast refused: expected damage") {
 			t.Fatalf("%v refused: %q", cls, buf.String())
 		}
 		buf.Reset()
 		a, in = portalDecision(cls, 0, 200, guardTargets(1, guardMon(3), false))
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		if buf.Len() != 0 {
 			t.Fatalf("%v mode 0 pass must stay silent: %q", cls, buf.String())
 		}
