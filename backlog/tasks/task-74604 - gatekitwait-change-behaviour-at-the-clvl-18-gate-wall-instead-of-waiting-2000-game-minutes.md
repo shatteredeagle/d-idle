@@ -3,7 +3,7 @@ id: TASK-74604
 title: >-
   gatekitwait: change behaviour at the clvl 18 gate wall instead of waiting 2000
   game minutes
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:27:00Z'
@@ -19,7 +19,7 @@ ordinal: 68858000
 card: "gatekitwait"
 branch: agent/gatekitwait
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/bot/actgate.go"
   - "internal/plandata/actgates.json"
@@ -28,8 +28,8 @@ owns:
   - "internal/bot/actgate_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. After wall.minutes (120, data) at the level gate with gold under 100 the board's Andariel gate drops the potion floor to 3 and the body-armour item; the level never relaxes. Gold farming not added (the gate is relaxed instead). Thresholds are U guesses (120 game min, gold <=100, potion floor 3); not measured."
-evidence: "go test -p 1 ./internal/plandata; go test -run ActGateWall ./internal/bot (Paladin and Sorceress); owns: widened by the bot lane lead with coordinator approval 2026-12-16 (three lane-bot paths)"
+result: "merged, not verified live. After wall.minutes (120, data) at the level gate with gold under 100 the board's Andariel gate drops the potion floor to 3 and the body-armour item; the level never relaxes. Gold farming not added (the gate is relaxed instead). Thresholds are U guesses (120 game min, gold <=100, potion floor 3); not measured. | Cleanup 2026-12-20 (bclean-verify7): `act gate wall` fired 5 times in each of seeds 6108 and 6109 (potion floor lowered at the clvl wall); effect on the outcome is not read | Cleanup 2026-12-20 (bclean-verify7): `act gate wall` fired 5 times in each of seeds 6108 and 6109 (potion floor lowered at the clvl wall); effect on the outcome is not read"
+evidence: "earned Paladin 6108 and 6109, night-2026-12-16 (Earned, writes 0, pin 0a1ffffab); docs/probes/earned-andariel-fixes-2026-12-17.md section 3 ; earlier: earned Paladin 6108 and 6109, night-2026-12-16 (Earned, writes 0, pin 0a1ffffab); docs/probes/earned-andariel-fixes-2026-12-17.md section 3 ; earlier: go test -p 1 ./internal/plandata; go test -run ActGateWall ./internal/bot (Paladin and Sorceress); owns: widened by the bot lane lead with coordinator approval 2026-12-16 (three lane-bot paths)"
 ---
 
 ## Description

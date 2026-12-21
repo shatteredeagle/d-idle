@@ -1,7 +1,7 @@
 ---
 id: TASK-74626
 title: 'uicharsui: pick, switch, create and delete characters from the UI'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'
@@ -16,7 +16,7 @@ ordinal: 68872000
 card: "uicharsui"
 branch: agent/uicharsui2
 lane: next
-verified: U
+verified: offline
 owns:
   - "ui/lib/panels/characters.dart"
   - "ui/lib/state/panel_models.dart"
@@ -24,8 +24,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live: Characters section follows the game's character select; widget tests pass against a fake ActionApi and, since uicharsui2, against ui/tools/replay.py scenario ok (switch, delete, restore, create change the list) and scenario refuse (the bot's 409 words show verbatim) over loopback HTTP; no window run on the lab Mac and no live bot"
-evidence: "flutter test (whole ui suite, 561 pass), ui/test/characters_actions_test.dart, ui/test/characters_replay_test.dart; python3 -I ui/tools/wirecheck.py clean"
+result: "merged, not verified live: Characters section follows the game's character select; widget tests pass against a fake ActionApi and, since uicharsui2, against ui/tools/replay.py scenario ok (switch, delete, restore, create change the list) and scenario refuse (the bot's 409 words show verbatim) over loopback HTTP; no window run on the lab Mac and no live bot | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/characters_actions_test.dart, characters_replay_test.dart against replay.py scenario ok and refuse) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/characters_actions_test.dart, characters_replay_test.dart against replay.py scenario ok and refuse) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md"
+evidence: "flutter tests ui/test/characters_actions_test.dart, characters_replay_test.dart against replay.py scenario ok and refuse; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter tests ui/test/characters_actions_test.dart, characters_replay_test.dart against replay.py scenario ok and refuse; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter test (whole ui suite, 561 pass), ui/test/characters_actions_test.dart, ui/test/characters_replay_test.dart; python3 -I ui/tools/wirecheck.py clean"
 ---
 
 ## Description

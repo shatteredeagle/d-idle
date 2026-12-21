@@ -20,6 +20,7 @@ card: "sldrink"
 branch: agent/sldrink
 lane: next
 verified: U
+live_check: "earned Sorceress row on sololeveling_sorceress_start: success: bot.log potion drink lines show life 75 and mana 65 thresholds from the drink profile; Paladin rows keep the knobs"
 owns:
   - "internal/env"
   - "internal/combat"

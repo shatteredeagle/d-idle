@@ -1,7 +1,7 @@
 ---
 id: TASK-74668
 title: 'uiresp7: density and text scale'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -18,7 +18,7 @@ ordinal: 68898000
 card: "uiresp7"
 branch: agent/uiresp7
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/assets/tokens.json"
   - "ui/lib/theme/tokens.dart"
@@ -35,8 +35,8 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "no window run of the Settings Spacing row; density sets and the 1.0-1.5 text-scale clamp are opinion numbers (U, research s9); uiresp9 matrix"
-result: "merged, not verified live: density by class (auto tight at compact/medium, comfortable above), Settings Spacing override stored in a local ui-prefs file, text scaler clamp 1.0-1.5 (opinion, research s9), 1.5x test at 700/1000/1300; the Shell is wrapped in ResponsiveScope in app.dart (lead, hot file); prefs file path from prefsFilePath(Platform.environment); Spacing row choices and 1.0-1.5 clamp are opinion (U)"
-evidence: "flutter test test/uiresp7_density_test.dart settings_test shell_test a11y_test tripwire_source_test window_class_test tokens_test shell_golden_test contrast_test: all pass; flutter analyze clean; owns corrected, approved by the coordinator 2026-12-16; goldens live_unlocks_800 and shell_narrow_1000 regenerated on Linux and the lab Mac (spacing tightens at compact/medium; owns widened for them, approved by the coordinator 2026-12-16)"
+result: "merged, not verified live: density by class (auto tight at compact/medium, comfortable above), Settings Spacing override stored in a local ui-prefs file, text scaler clamp 1.0-1.5 (opinion, research s9), 1.5x test at 700/1000/1300; the Shell is wrapped in ResponsiveScope in app.dart (lead, hot file); prefs file path from prefsFilePath(Platform.environment); Spacing row choices and 1.0-1.5 clamp are opinion (U) | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/uiresp7_density_test.dart settings_test shell_test a11y_test tripwire_source_test window_class_test tokens_test shell_golden_test contrast_test: all pass; flutter analyze clean; owns corrected, approved by the coordinator 2026-12-16; goldens live_unlocks_800 and shell_narrow_1000 regenerated on Linux and the lab Mac (spacing tightens at compact/medium; owns widened for them, approved by the coordinator 2026-12-16) | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

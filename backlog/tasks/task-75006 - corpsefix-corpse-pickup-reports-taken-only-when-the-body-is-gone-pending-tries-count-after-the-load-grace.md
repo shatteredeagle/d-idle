@@ -23,6 +23,7 @@ ship: on
 result: "merged, not verified live. Owns widened, approved by the coordinator 2026-12-17. Item 3 (always reset) already holds in code: resetForCorpse runs for every unretrieved body worth chasing, boss and crowd rules only forbid the walk back. Item 4 (why the interact misses) U."
 evidence: "bot log lines 'corpse: recovered in town' vs 'not found in town, giving up' in a Paladin death run"
 verified: U
+live_check: "earned row with a Paladin death: grep 'corpse: recovered in town' vs 'not found in town, giving up'; success: pickup reports taken only after the body is gone, no repeated pending count after the load grace"
 owns:
   - "cmd/d2bot/corpsewire.go"
   - "cmd/d2bot/corpsewire_test.go"

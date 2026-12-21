@@ -1,14 +1,13 @@
 ---
 id: TASK-51602
 title: 'fluttermac: Flutter real Mac window spike, measured'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:04:00Z'
 labels:
   - docs
   - probe
-  - unverified-live
   - lane-ui
 milestone: m-19
 dependencies: []
@@ -17,15 +16,16 @@ ordinal: 50301000
 card: "fluttermac"
 branch: agent/fluttermac
 lane: next
-verified: U
-controls: TODO
+verified: offline
+controls: "free: UI toolkit spike measured on the lab Mac, no game, no bot run"
+evidence: "docs/research/ui-mac-window-flutter-2026-12-10.md and docs/research/data/ui-mac-flutter"
 owns:
   - "docs/research/ui-mac-window-flutter-2026-12-10.md"
   - "experiments/flutter-mac"
   - "docs/research/data/ui-mac-flutter"
 exclusive: []
 contracts: []
-result: "Flutter 3.50.3 arm64 macOS window (1280x800, real hero and vault API, SSE) built and run on the lab Mac: first frame 20-26 ms, exec to first frame about 180 ms, RSS 135-150 MB, idle CPU 0.03%, 20 MB .app with 6 symlinks, ad-hoc codesign verify ok, 91 fps scroll with 0 frames over 16.7 ms; the update extractor refuses the .app (symlink); Mac vs Linux render 74% pixels differ (23% by more than 2 levels, gradient banding on the software-GL Linux side); Linux build ran under guirun. Not verified: Retina (1x screen), a compositor screenshot (no Screen Recording grant), real click and Cmd-Q."
+result: "measured on the lab Mac, results in docs/research/ui-mac-window-flutter-2026-12-10.md; the owner's toolkit choice (Flutter, ADR 0038) rests on this and 51604."
 ---
 
 ## Description
@@ -42,3 +42,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). measured on the lab Mac, results in docs/research/ui-mac-window-flutter-2026-12-10.md; the owner's toolkit choice (Flutter, ADR 0038) rests on this and 51604.

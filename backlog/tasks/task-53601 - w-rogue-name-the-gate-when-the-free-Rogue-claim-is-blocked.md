@@ -19,6 +19,7 @@ branch: agent/w-rogue
 lane: next
 verified: U
 evidence: "merged via queue #2895 (commit 20d7215, 2026-12-11); not verified live"
+live_check: "earned drain night: bot.log line 'merc: free rogue claim blocked' carries a gate=<reason>; success = the reason names the blocking gate (the line is already emitted in runs in progress; close from the finished run record)"
 owns:
   - "internal/bot/leveling.go"
   - "internal/bot/runner.go"
@@ -39,3 +40,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 claim step logs the blocking gate
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: earned drain night: bot.log line 'merc: free rogue claim blocked' carries a gate=<reason>; success = the reason names the blocking gate (the line is already emitted in runs in progress; close from the finished run record)

@@ -3,7 +3,7 @@ id: TASK-74587
 title: >-
   machofat: machocheck accepts a universal container whose only slice is arm64
   and checks that slice
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T02:17:00Z'
@@ -11,7 +11,7 @@ updated_date: '2026-12-16T02:41:00Z'
 labels:
   - ops
   - bug
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: high
 ordinal: 68844000
@@ -19,14 +19,14 @@ card: "machofat"
 no_milestone: "dry run 10 finding (run 49698942330), 0.1.10 UI in the downloads"
 branch: agent/machofat
 lane: now
-verified: U
+verified: live
 owns:
   - "release/machocheck/main.go"
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
-evidence: "go test -count=1 ./release/machocheck (TestFat, 6 synthetic fat cases); go vet and GOOS=windows go vet clean"
-result: "machocheck checks the single arm64 slice of a fat container (cpu, imports with rpath, minos); 2+ slices or non-arm64 stay problems, naming the slices. Unit tests only, not verified on the real Mac app; dry run 11 will show."
+evidence: "go test -count=1 ./release/machocheck (TestFat, 6 cases); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck (TestFat, 6 cases); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck (TestFat, 6 synthetic fat cases); go vet and GOOS=windows go vet clean"
+result: "machocheck checks the single arm64 slice of a fat container (cpu, imports with rpath, minos); 2+ slices or non-arm64 stay problems, naming the slices. Unit tests only, not verified on the real Mac app; dry run 11 will show. | Cleanup 2026-12-20 (bclean-verify7): machocheck (single-slice universal container) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml) | Cleanup 2026-12-20 (bclean-verify7): machocheck (single-slice universal container) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml)"
 ---
 
 ## Description

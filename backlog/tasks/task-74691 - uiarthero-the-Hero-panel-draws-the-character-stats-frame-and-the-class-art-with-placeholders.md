@@ -3,7 +3,7 @@ id: TASK-74691
 title: >-
   uiarthero: the Hero panel draws the character-stats frame and the class art,
   with placeholders
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
@@ -22,14 +22,14 @@ ordinal: 68915000
 card: "uiarthero"
 branch: agent/uiarthero
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/hero_panel.dart"
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live; real art never viewed. HeroPanel gets an optional ArtCache (null default): panel-char backdrop (anchored top, 320x432 ratio, 0.55 opacity) and class-<code> header art, drawn badge when the source returns null or the class is unknown. Still U: palette of class art and classtab, how the real art looks, whether 0.55 opacity reads well. HeroPanel is not mounted by app.dart (the live sheet is HeroSection), so no app.dart patch exists to apply. The art is NOT visible in the app yet (building block only); card uiarthero2 wires it into the live HeroSection/HeroSheet."
-evidence: "flutter test uiarthero_test hero_* art_guard art_test tripwire_source uiresp3_widths realbot (42 passed); flutter analyze clean; dart format"
+result: "merged, not verified live; real art never viewed. HeroPanel gets an optional ArtCache (null default): panel-char backdrop (anchored top, 320x432 ratio, 0.55 opacity) and class-<code> header art, drawn badge when the source returns null or the class is unknown. Still U: palette of class art and classtab, how the real art looks, whether 0.55 opacity reads well. HeroPanel is not mounted by app.dart (the live sheet is HeroSection), so no app.dart patch exists to apply. The art is NOT visible in the app yet (building block only); card uiarthero2 wires it into the live HeroSection/HeroSheet. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change Real-art look was later viewed on the lab Mac under uiarthero3 (TASK-74704) and rects fixed in uiarthero4 (TASK-74707)."
+evidence: "flutter test uiarthero_test hero_* art_guard art_test tripwire_source uiresp3_widths realbot (42 passed); flutter analyze clean; dart format | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

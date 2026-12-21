@@ -1,8 +1,7 @@
 ---
 id: TASK-29320
-title: >-
-  g2prep: gate G2 evidence script for the bound 0.1.6 Linux stand-in soak
-status: Verify
+title: "g2prep: gate G2 evidence script for the bound 0.1.6 Linux stand-in soak"
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T15:40:00Z'
@@ -22,9 +21,9 @@ owns:
   - "tools/linuxsoak-gate-evidence_test.sh"
 exclusive: []
 contracts: []
-result: "tools/linuxsoak-gate-evidence.sh RUN_DIR prints the draft docs/probes/linux-soak-0.1.6-standin-DATE.md body: macsoak --verdict-only (TRIP_SHIPPED=0), binding check (bundle sha, bot commit, cfg hash), 48 samples, no hard tripwire, final clvl >= 14; GATE G2: MET only if all hold, else PARTIAL with the reason. Self-test with synthetic dirs and old run-D (PARTIAL) passes. Not run on finished run E yet."
-verified: U
-evidence: "merged on origin/main, commit 7f1694046 (Merge agent/g2prep: Merge branch 'main' into g2prep); closed by the stale-claim sweep, nothing re-run"
+result: "offline-verified: tools/linuxsoak-gate-evidence_test.sh ok 2026-12-20; G2 judged in docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md (GATE G2: MET)."
+verified: offline
+evidence: "tools/linuxsoak-gate-evidence_test.sh ok; docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md"
 ---
 
 ## Description
@@ -38,3 +37,5 @@ Size: S
 - [x] #1 Script prints verdicts, binding check and a GATE G2 line that is MET only for a full 8 h run without a hard tripwire and final clvl 14
 - [x] #2 Self-test with synthetic folders passes; in-progress and 4 h samples give PARTIAL
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: tools/linuxsoak-gate-evidence_test.sh ok 2026-12-20; G2 judged in docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md (GATE G2: MET).

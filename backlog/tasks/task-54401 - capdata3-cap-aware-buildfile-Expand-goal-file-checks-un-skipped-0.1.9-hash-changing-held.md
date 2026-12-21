@@ -1,9 +1,7 @@
 ---
 id: TASK-54401
-title: >-
-  capdata3: cap-aware buildfile Expand, goal-file checks un-skipped (0.1.9,
-  hash-changing, held)
-status: Verify
+title: "capdata3: cap-aware buildfile Expand, goal-file checks un-skipped (0.1.9, hash-changing, held)"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:53:00Z'
@@ -19,9 +17,9 @@ card: "capdata3"
 no_milestone: "owner cap fix for 0.1.9"
 branch: agent/land019-p2
 lane: later
-verified: U
-evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
-result: "buildfile.Expand defers a point above the game.exe cap (plandata.SkillCapClvl, also used by the B8 lint) to the first legal level, no pull-forward, honours after-gates and prerequisites. Druid fire guide and poison nova goal-file row equality un-skipped (old Expand failed both: rows differ from the goal file expansion); their tables re-tagged/reordered inside rows only (cumulative skill levels identical). effcfg --app a8b1369c3e0e -> 9ccf1f068457 (table rows feed the hash). Frenzy goal-file check and the agency round trip skip tables the lint still finds above the cap. Not verified live. HELD for 0.1.9."
+verified: offline
+evidence: "go test -p 1 -count=1 ./internal/buildfile ./internal/buildlint ./internal/plandata ok"
+result: "offline-verified: go test ./internal/buildfile ./internal/buildlint ./internal/plandata ok 2026-12-20 (Expand defers points above the cap, row-equality tests un-skipped)."
 owns:
   - "internal/buildfile/"
   - "internal/plandata/"
@@ -52,3 +50,5 @@ Follow-up of capdata2: Expand was not cap-aware, so goal files expanded to illeg
 - [x] #2 druid fire guide and poison nova goal-file row equality un-skipped and green
 - [x] #3 combat, leveler, points, scenario, bot, agency packages green
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/buildfile ./internal/buildlint ./internal/plandata ok 2026-12-20 (Expand defers points above the cap, row-equality tests un-skipped).

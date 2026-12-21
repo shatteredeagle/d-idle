@@ -22,6 +22,7 @@ ship: on
 evidence: vault ledger move lines (manual Tidy); town-visit tidy log line
 verified: U
 result: "Per-tab Identify all and Sell all (scope tab), manual Tidy (preview, one all-or-none move batch, idempotent) and the earned auto_vault_tidy row with its town-visit runner are in. Verified offline (planner, route, keeper and DOM tests); NOT verified live."
+live_check: "vault ledger move lines after a manual Tidy on an earned hero and the town-visit tidy log line (loot.vaultTidyAuto); needs a hero past the auto_vault_tidy unlock"
 owns:
   - "internal/vault/tabs.go"
   - "internal/vaulttabs"
@@ -64,3 +65,5 @@ Card C of docs/research/vault-actions-audit-2026-12-09.md; owner decisions 2026-
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: vault ledger move lines after a manual Tidy on an earned hero and the town-visit tidy log line (loot.vaultTidyAuto); needs a hero past the auto_vault_tidy unlock

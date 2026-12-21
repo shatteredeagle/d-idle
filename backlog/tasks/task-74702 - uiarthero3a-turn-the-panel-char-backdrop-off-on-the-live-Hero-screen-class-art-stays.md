@@ -3,7 +3,7 @@ id: TASK-74702
 title: >-
   uiarthero3a: turn the panel-char backdrop off on the live Hero screen (class
   art stays)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
@@ -20,14 +20,14 @@ ordinal: 68925000
 card: "uiarthero3a"
 branch: agent/uiarthero3a
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live; heroFrameBackdrop = false, the live Hero screen draws class art and no backdrop, no worse than before uiarthero2"
-evidence: "flutter test uiarthero2_test uiarthero_test hero_* art_guard art_test tripwire_source shell uiresp3_widths: 41 pass; flutter analyze clean"
+result: "merged, not verified live; heroFrameBackdrop = false, the live Hero screen draws class art and no backdrop, no worse than before uiarthero2 | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test uiarthero2_test uiarthero_test hero_* art_guard art_test tripwire_source shell uiresp3_widths: 41 pass; flutter analyze clean | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

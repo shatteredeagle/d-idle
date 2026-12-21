@@ -1,7 +1,7 @@
 ---
 id: TASK-69116
 title: 'fwvault: Vault grid with tooltip and rarity glow'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
@@ -18,8 +18,8 @@ card: "fwvault"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, parallel to release work"
 branch: agent/fwvault
 lane: next
-verified: U
-evidence: "merged via queue #3061 (commit 1f3bd80, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3061 (commit 1f3bd80, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/lib/effects/glow.dart"
@@ -43,7 +43,7 @@ owns:
   - "data/ui-flutter-vault-tooltip.png"
 exclusive: []
 contracts: []
-result: "Vault grid (ui/lib/panels/vault.dart), rarity glow FragmentProgram + effects budget (ui/lib/effects/glow.dart, assets/shaders/glow.frag), tooltip after 400 ms from /api/vault/item tipView (row fallback), keyboard cursor, loading/empty/error states, 6 goldens + behaviour tests (flutter check passes on the lab Mac). V on the lab Mac, release build, fixture viewer data, no live game. Scroll bench, 2000 cells, 3 runs x 8 s: 0 frames over 16.7 ms, p95 7.1-7.3 ms, p99 8.0-8.3 ms. Gates with tooltip up: focused idle 0.43 % CPU, unfocused 0.50 %, RSS 151.9 MB. INFO (not gated) foreground active, cell glow + tooltip glow, 30 fps, input every second: 24.8 % of one core, RSS 151 MB; glow stops 5 s after input (effects budget). Screenshot data/ui-flutter-vault-tooltip.png; bake-flutter-vault.png (docs/research/data/bake-flutter) was compared by eye only, no pixel-diff number (different window size and fixture; ui/tools pixel diff belongs to card 69113). tipView is served by the fixture viewer. Owns widened to the ui files this card edits (tokens, pubspec, main, client getJson, measure.py)."
+result: "Vault grid (ui/lib/panels/vault.dart), rarity glow FragmentProgram + effects budget (ui/lib/effects/glow.dart, assets/shaders/glow.frag), tooltip after 400 ms from /api/vault/item tipView (row fallback), keyboard cursor, loading/empty/error states, 6 goldens + behaviour tests (flutter check passes on the lab Mac). V on the lab Mac, release build, fixture viewer data, no live game. Scroll bench, 2000 cells, 3 runs x 8 s: 0 frames over 16.7 ms, p95 7.1-7.3 ms, p99 8.0-8.3 ms. Gates with tooltip up: focused idle 0.43 % CPU, unfocused 0.50 %, RSS 151.9 MB. INFO (not gated) foreground active, cell glow + tooltip glow, 30 fps, input every second: 24.8 % of one core, RSS 151 MB; glow stops 5 s after input (effects budget). Screenshot data/ui-flutter-vault-tooltip.png; bake-flutter-vault.png (docs/research/data/bake-flutter) was compared by eye only, no pixel-diff number (different window size and fixture; ui/tools pixel diff belongs to card 69113). tipView is served by the fixture viewer. Owns widened to the ui files this card edits (tokens, pubspec, main, client getJson, measure.py). Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description
