@@ -1,10 +1,13 @@
 ---
 id: TASK-75241
-title: 'hbase1: hygiene baseline refreshed to the current main while the cleanup shards merge'
-status: Proposed
+title: >-
+  hbase1: hygiene baseline refreshed to the current main while the cleanup
+  shards merge
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T00:18:00Z'
+updated_date: '2026-12-21T00:54:00Z'
 labels:
   - ops
   - chore
