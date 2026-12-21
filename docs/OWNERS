@@ -127,6 +127,9 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+.gitignore  credit-runner  codegraphdeploy
+.mcp.json  credit-runner  codegraphdeploy
+AGENTS.md  credit-runner  codegraphdeploy
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -178,6 +181,7 @@ data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
+docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
@@ -236,6 +240,7 @@ docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
+docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze

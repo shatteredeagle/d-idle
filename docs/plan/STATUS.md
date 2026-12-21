@@ -272,6 +272,7 @@
 | linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
+| codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -318,6 +319,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 043d854d02 12-21 09:24 `Merge agent/codegraphdeploy: Merge branch 'main' into codegraphdeploy` (codegraphdeploy)
+- ee561e1e5e 12-21 09:22 `Merge branch 'main' into codegraphdeploy` (-)
 - b45bcfd842 12-21 09:17 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
 - 88fdbf79a2 12-21 09:14 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 - d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
@@ -326,6 +329,4 @@
 - 6112941886 12-21 06:44 `Merge agent/navmerc: navmerc: packNear skips the hero's own merc (stall yield)` (navmerc)
 - 256cc94911 12-21 06:14 `Merge agent/board-1221d: board: TASK-75261 codegraph Done (all boxes ticked); main hygiene verify_all_ticked 100 > 99 red` (board-1221d)
 - ada27856b4 12-21 05:40 `Merge agent/codegraph: codegraph: card branch key` (codegraph)
-- 880d8efc78 12-21 05:00 `Merge agent/board-1221c: board: hbase2, hygiene baseline lowered after the cleanup and the lane relabel` (board-1221c)
-- 9ce4718d37 12-21 03:56 `Merge agent/floorback: Merge branch 'main' into floorback` (floorback)
 <!-- statusgen:end -->

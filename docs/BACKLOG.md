@@ -2495,6 +2495,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - beltrepair: free an over-plan healing column so mana regains its columns (TASK-75275, merged 2026-12-21, acceptance 3 of 3): merged, not verified live (offline tests only) <!--sg:agent/beltrepair-->
 - beltrepair: free an over-plan healing column so mana regains its columns (TASK-75275, merged 2026-12-21, acceptance 3 of 4): merged, not verified live (offline tests only) <!--sg:agent/board-1221e-->
 - sxdec: owner closes the sorcexp question as unclear by the fixed rule, no extra lightning arms (TASK-75276, merged 2026-12-21, acceptance 1 of 1): DECIDED (owner 2026-12-21): sorcexp closed unclear by the fixed rule; no extra lightning arms. <!--sg:agent/board-1221f-->
+- codegraphdeploy: deploy the code-graph helper (pinned install, MCP entry, how-to) for the lane sessions on the worker host (TASK-75277, merged 2026-12-21, acceptance 3 of 4): codegraph 1.6.7 installed on the worker host (npm, pinned, integrity from the registry, telemetry off checked); stdio MCP handshake, two sessions on one index, sync (Go 2.2 s, Dart 9 s), Dart callers 3 of 3 exact, per-worktree index measured ... <!--sg:agent/codegraphdeploy-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
