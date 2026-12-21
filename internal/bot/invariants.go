@@ -10,6 +10,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/journal"
 )
 
 // The invariant monitor (docs/invariants.md, knob bot.invariants, review fable-logic-review-2026-11-25 P1). A table of
@@ -53,6 +54,11 @@ var invRows = []invRow{
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
 	{Name: "no-combat-profile", Hard: true, GapSec: 300, Why: "the fighter has no combat profile for the hero's class and build (Fighter.ProfileErr): it refuses to fight instead of using another class's profile and the runner parks the hero in town; hard, so a deploy or flip that loses a profile does not pass its watch"},
 	{Name: "build-drift", Hard: true, GapSec: 600, Why: "the hero's base skill or stat points are not the first points of its build table (BUILDDRIFT, owner direction 2026-12-07: only a skill's required level and prerequisites decide when a point goes in, item +skills never; a point the next row cannot take yet is held, and held points are not drift). Checked after every level-up and spend; the detail names the table and the first divergence (leveler.Build.Drift)"},
+	// Stall rows (card stallinv, RN6181 2026-12-20). They run on the virtual clock (the monitor's now, the journal vtMs): the lab clock
+	// is time-compressed, wall stamps in bot.log do not measure them. Constants, no knobs (lever freeze 2026-12-20).
+	{Name: "dead-no-respawn", Secs: 60, GapSec: 300, Why: "the hero reads dead for Secs and the death overlay has not been continued (no Esc since the death): the recovery is not acting"},
+	{Name: "verdict-no-action", Count: 3, GapSec: 300, Why: "Count safety verdicts were taken in a row while no safety action was sent (safetylat: a verdict opens, a send closes it; a cancel storm that never answers)"},
+	{Name: "no-state-read", Secs: 30, GapSec: 300, Why: "more than Secs between two ticks while the hero was in the field: no snapshot was read for that long (RN6181: 129 virtual minutes among 12 hostiles, then dead)"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
 	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
 	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
@@ -143,6 +149,9 @@ type invFacts struct {
 	minions                int           // the own minion count, meaningful with summonWatch
 	bossReady              []string      // quest ids of self-starting boss quests that read ready this tick (board on only)
 	bossKills              []invBossKill // boss monsters of board quests that died since the last tick
+	respawnAt              time.Time     // the last death overlay Esc (zero: none); dead-no-respawn
+	verdictAt              time.Time     // the open safety verdict (zero: none); verdict-no-action
+	sent                   int           // safety actions sent so far
 }
 
 // invBossKill is a board quest's boss that just died, and whether a live run of the quest was working a chunk then.
@@ -180,6 +189,10 @@ type invMon struct {
 	xpAt                  time.Time
 	lastXP                uint32
 	driftKey              string // clvl and unspent points of the last build-drift check
+	deadSince             time.Time
+	lastField             bool // the previous tick was in the field
+	verdictLast           time.Time
+	verdicts, verdictSent int
 	modeKey               string
 	modeSince             time.Time
 	modeProg              string
@@ -340,12 +353,30 @@ func (m *invMon) tick(f invFacts) []invHit {
 	if m.started.IsZero() {
 		m.started = f.now
 	}
-	if !m.lastTick.IsZero() && f.now.Sub(m.lastTick) >= invReentryGap {
+	gap := f.now.Sub(m.lastTick)
+	wasField := m.lastField && !m.lastTick.IsZero()
+	if !m.lastTick.IsZero() && gap >= invReentryGap {
 		m.deadAt, m.zeroSince = f.now, time.Time{}
 	}
 	m.lastTick = f.now
+	m.lastField = !f.inTown
 	var raw []invHit
 	hit := func(name, format string, a ...any) { raw = append(raw, invHit{name, fmt.Sprintf(format, a...)}) }
+	if r := invRowOf("no-state-read"); wasField && gap > r.dur() {
+		hit(r.Name, "no tick for=%ds area=%d state=%s step=%q dead=%v hostiles=%d", int(gap.Seconds()), f.area, f.state, f.step, f.dead, f.hostiles)
+	}
+	{
+		r := invRowOf("dead-no-respawn")
+		stuck := f.dead && (f.respawnAt.IsZero() || f.respawnAt.Before(m.deadSince))
+		if !f.dead {
+			m.deadSince = time.Time{}
+		} else if m.deadSince.IsZero() {
+			m.deadSince = f.now
+		}
+		if d := f.now.Sub(m.deadSince); stuck && d >= r.dur() {
+			hit(r.Name, "dead for=%ds area=%d state=%s step=%q", int(d.Seconds()), f.area, f.state, f.step)
+		}
+	}
 	raw = append(raw, m.pending...)
 	m.pending = nil
 	if f.dead {
@@ -357,7 +388,20 @@ func (m *invMon) tick(f invFacts) []invHit {
 	}
 	field := !f.inTown
 
-	r := invRowOf("potion-not-drunk")
+	r := invRowOf("verdict-no-action")
+	if f.sent != m.verdictSent {
+		m.verdictSent, m.verdicts, m.verdictLast = f.sent, 0, time.Time{}
+	}
+	if !f.verdictAt.IsZero() && !f.verdictAt.Equal(m.verdictLast) {
+		m.verdictLast = f.verdictAt
+		m.verdicts++
+	}
+	if m.verdicts >= r.Count {
+		hit(r.Name, "verdicts=%d sent=%d step=%q area=%d", m.verdicts, f.sent, f.step, f.area)
+		m.verdicts = 0
+	}
+
+	r = invRowOf("potion-not-drunk")
 	low := field && f.maxLife > 0 && f.lifePct < f.drinkPct && f.beltHP >= 1
 	if field && f.hostiles > 0 {
 		m.lowHostileAt = f.now
@@ -586,6 +630,12 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	r.obMu.Lock()
 	f.kills = r.ob.kills
 	r.obMu.Unlock()
+	r.obMu.Lock()
+	f.verdictAt, f.sent = r.ob.sl.verdictAt, r.ob.sl.total
+	r.obMu.Unlock()
+	if rec := r.loop.rec; rec != nil {
+		f.respawnAt = rec.lastEsc
+	}
 	r.corpseTown.mu.Lock()
 	f.corpsePending, f.corpseSince = r.corpseTown.pending, r.corpseTown.since
 	r.corpseTown.mu.Unlock()
@@ -622,7 +672,17 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 			r.d.OnInvariant(h.Name, h.Detail)
 		}
 		r.noteMonitorIncident(snap, h)
+		if invStallRow(h.Name) {
+			// the journal's stall event (journal.EvStall) with the row as cause and the step the hero was in, on the virtual clock
+			r.e.Log.Info(journal.Msg, journal.KV(journal.EvStall, "quest", h.Name, "chunk", "", "mins", 0, "cause", h.Name, "step", f.step,
+				"area", f.area, "vtMs", now.UnixMilli())...)
+		}
 	}
+}
+
+// invStallRow reports the three stall rows of card stallinv: their hits also go to the decision journal.
+func invStallRow(name string) bool {
+	return name == "dead-no-respawn" || name == "verdict-no-action" || name == "no-state-read"
 }
 
 // driftReader is the leveler's build-drift check (leveler.Leveler.Drift): "" when the hero's base points are the
