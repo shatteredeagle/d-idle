@@ -24,7 +24,20 @@ The backlog is clean when every metric of `python3 -I tools/backlog/hygiene.py` 
 
 ## The ratchet
 
-`python3 -I tools/backlog/hygiene.py` reports and exits 0. `--check` exits 1 when any count is above the baseline (a metric missing from the baseline counts as 0), and `tools/ci/check.sh` runs it, so existing debt fails nothing but a card that adds debt does. Counts only fall: `--write-baseline` rewrites the file and is run by the coordinator (it is on the `bhygiene` card's owns, and later edits go through a coordinator card) after a cleanup merges, never to excuse a new finding. A red hygiene step means: fix the card that made a count rise.
+> status: changed 2026-12-21 (process review R1 #2, card prochyg). The blocking gate is a delta, not the committed baseline.
+
+`python3 -I tools/backlog/hygiene.py` reports and exits 0. The two checks:
+
+- `--check [--vs origin/main]` is the BLOCKING gate (`tools/ci/check.sh`, so CI `checks`, `tools/preflight-local.sh`, the add-time preflight and the worker). It computes every metric for this tree and, with the same code in the same environment, for the `--vs` ref (exported with `git archive`), and exits 1 when any metric is worse. A branch is judged on what it adds: main drifting (a bot commit, the clock, an old baseline) never fails a branch, and a branch that does not touch the backlog cannot fail. When the tree is the base ref there is nothing to compare and it passes; when the ref does not exist it warns and falls back to the committed baseline.
+- `--check-baseline` compares with `tools/backlog/hygiene-baseline.json` and is the WARN-ONLY reference: the workflow `.github/workflows/hygiene-baseline.yml` (push to main, daily, manual) runs it. The merge queue judges only the `ci` workflow, so a red `hygiene-baseline` is reported as "other workflow red" and never holds a merge. A red run means the board decayed: the coordinator sends the cards to their lanes, and re-ratchets (`--write-baseline`, still working, coordinator only, after a cleanup merges) so the reference follows the real board.
+
+Clock metrics (`verify_old_unchecked`, `stale_proposed`, `in_progress_idle`) read the wall clock, the local merge-queue file and local branch refs, which a CI clone lacks. In the delta they are enforced only on the worker host (queue file present, or `HYGIENE_CLOCK=1`) and are report-only (`INFO` lines) elsewhere (`HYGIENE_CLOCK=0` forces report-only). The worker host sets nothing: it has the queue file.
+
+Safety argument: the ratchet protects board tidiness, not the build, tests or leaks, so a breach never makes the next merge unsafe. The failure class "a branch adds a violation" is still caught by the delta, on the merged tree the worker judges, and blamed on the right branch (tests: `tools/backlog/test_hygiene.py` class `DeltaGate`, one case per blocking metric, plus the clock metrics on and off the worker host). The class "main drifts" is caught by the warn-only workflow. Red hygiene means: fix the card your branch made worse.
+
+## Check scope (card prochyg, R1 #4b)
+
+`tools/ci/check.sh` asks `tools/ci/checkscope.py` for `full` or `light`. `light` skips only the checker self-tests and the env matrix of `tools/ci/test_generators_env.py` (57 s; its lint half still runs); it applies only when the diff touches none of `tools/`, `data/seeds/`, `ui/tools/`, `.github/`, `lanes/`, `go.mod`, `backlog/config.yml`. Everything else is `full`: main (HEAD is the base, or `GITHUB_REF` is main), an empty or unreadable diff, a missing base, `FULL_CHECKS=1`. Residual risk: a card or data change that exposes an environment dependence in a generator; the lint half and main CI cover it. Test: `python3 -I tools/ci/test_checkscope.py` (sample diffs for docs, cards, a generator, seeds, and a real git repo).
 
 ## How lanes keep their cards clean
 

@@ -2,17 +2,25 @@
 """Backlog hygiene report with a ratchet baseline (docs/process/backlog-hygiene.md). Read-only; never edits a card.
 
   python3 -I tools/backlog/hygiene.py [--repo DIR] [--ref origin/main] [--json]   report, exit 0
-  python3 -I tools/backlog/hygiene.py --check                                     exit 1 when a count is above the baseline
+  python3 -I tools/backlog/hygiene.py --check [--vs origin/main]                  BLOCKING gate: exit 1 when a metric of this tree is worse than
+                                                                                   the same script computes for the --vs ref (a delta, same environment)
+  python3 -I tools/backlog/hygiene.py --check-baseline                            WARN-ONLY reference: exit 1 when a count is above the committed baseline
   python3 -I tools/backlog/hygiene.py --write-baseline                            write tools/backlog/hygiene-baseline.json
 
-Each metric prints its count and the first 10 task ids. "Open" means any status except Done. The baseline holds counts only;
-a count may fall, never rise (a metric missing from the baseline counts as baseline 0). Standard library only.
+Each metric prints its count and the first 10 task ids. "Open" means any status except Done. The committed baseline holds counts
+only (a metric missing from it counts as 0) and is only the warn-only reference (.github/workflows/hygiene-baseline.yml); the
+blocking gate is the delta against the base ref, so a branch is judged on what it adds, not on how far main has drifted.
+The clock-driven metrics (CLOCK_METRICS) read the wall clock, local queue files and local branch refs that a CI clone lacks: they
+are enforced in the delta only on the worker host (queue file present, or HYGIENE_CLOCK=1) and are report-only elsewhere
+(HYGIENE_CLOCK=0 forces report-only). Standard library only.
 """
 import argparse
 import json
 import re
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -28,6 +36,8 @@ lanes_check = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lanes_check)
 
 BASELINE = HERE / "hygiene-baseline.json"
+# Metrics that move with the clock or with local state (queue file, branch refs): report-only unless clock_enforced().
+CLOCK_METRICS = ("verify_old_unchecked", "stale_proposed", "in_progress_idle")
 VERIFY_DAYS, PROPOSED_DAYS, PROGRESS_DAYS = 21, 60, 7
 
 METRICS = [  # (key, description)
@@ -121,7 +131,8 @@ def compute(tasks, rules, ref_fns, now=None):
     return res
 
 
-def git_fns(repo, ref, now):
+def git_fns(repo, ref, now, root=None):
+    root = Path(root or repo)
     queue = drift.queue_entries()
 
     stamps = {}  # one pass over history: newest commit time per card file (a per-file git log takes minutes on 3000 cards)
@@ -133,7 +144,7 @@ def git_fns(repo, ref, now):
             stamps[ln] = cur
 
     def touched(t):
-        v = stamps.get(str(t["path"].relative_to(repo)))
+        v = stamps.get(str(t["path"].relative_to(root)))
         return int((now - v) // 86400) if v else None
 
     def idle(t):
@@ -150,17 +161,77 @@ def git_fns(repo, ref, now):
     return {"touched": touched, "idle": idle}
 
 
-def report(repo, ref=None, now=None):
+def resolve(repo, ref):
+    return ref if ref and git(repo, "rev-parse", "--verify", "-q", ref + "^{commit}").strip() else None
+
+
+def report(repo, ref=None, now=None, root=None):
+    """Metrics of the card tree at `root` (default: repo's working tree); `ref` is the history the clock metrics read."""
     repo = Path(repo).resolve()
+    root = Path(root).resolve() if root else repo
     now = now or time.time()
-    if ref is None or not git(repo, "rev-parse", "--verify", "-q", ref).strip():
-        ref = "HEAD"
-    rules, _ = lanes_check.load(str(repo / "tools" / "lanes" / "lanes.tsv")) if (repo / "tools" / "lanes" / "lanes.tsv").exists() else ([], [])
-    return compute(load(repo), rules, git_fns(repo, ref, now), now)
+    ref = resolve(repo, ref) or "HEAD"
+    lanes_tsv = root / "tools" / "lanes" / "lanes.tsv"
+    rules, _ = lanes_check.load(str(lanes_tsv)) if lanes_tsv.exists() else ([], [])
+    return compute(load(root), rules, git_fns(repo, ref, now, root), now)
 
 
-def worse(res, baseline):
-    return [(k, len(res[k]), baseline.get(k, 0)) for k, _ in METRICS if len(res[k]) > baseline.get(k, 0)]
+def base_report(repo, vs, now=None):
+    """Metrics of the tree at git ref `vs`, exported to a temp dir and judged by this same code in this same environment."""
+    repo = Path(repo).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        arc = subprocess.run(["git", "-C", str(repo), "archive", vs, "backlog/tasks", "tools/lanes/lanes.tsv"], capture_output=True)
+        if arc.returncode != 0:  # lanes.tsv absent at that ref: card files alone
+            arc = subprocess.run(["git", "-C", str(repo), "archive", vs, "backlog/tasks"], capture_output=True)
+        if arc.returncode != 0:
+            raise RuntimeError("git archive %s failed: %s" % (vs, arc.stderr.decode(errors="replace").strip()))
+        subprocess.run(["tar", "-x", "-C", tmp], input=arc.stdout, check=True)
+        return report(repo, vs, now, root=tmp)
+
+
+def worse(res, baseline, skip=()):
+    return [(k, len(res[k]), baseline.get(k, 0)) for k, _ in METRICS if k not in skip and len(res[k]) > baseline.get(k, 0)]
+
+
+def clock_enforced():
+    """Clock metrics gate only on the worker host (it has the merge-queue file and the agent branch refs they read)."""
+    v = os.environ.get("HYGIENE_CLOCK")
+    if v in ("0", "1"):
+        return v == "1"
+    return drift.queue_path().exists()
+
+
+def delta(res, base_res, enforce_clock=None):
+    """-> (blocking [(metric, n, base_n)], report_only [(metric, n, base_n)]): metrics where this tree is worse than the base."""
+    ec = clock_enforced() if enforce_clock is None else enforce_clock
+    base = {k: len(base_res[k]) for k, _ in METRICS}
+    skip = () if ec else CLOCK_METRICS
+    blocking = [w for w in worse(res, base) if w[0] not in skip]
+    info = [w for w in worse(res, base) if w[0] in skip]
+    return blocking, info
+
+
+def check_delta(a, res, counts, base):
+    vs = resolve(a.repo, a.vs) or resolve(a.repo, "main")
+    if not vs:
+        print("WARN hygiene: base ref %s not found; falling back to the committed baseline (clock metrics report-only)" % a.vs)
+        bad = worse(res, base, skip=CLOCK_METRICS)
+        for k, n, b in bad:
+            print("WORSE hygiene %s: %d > committed baseline %d" % (k, n, b))
+        return 1 if bad else 0
+    if git(a.repo, "rev-parse", vs + "^{commit}").strip() == git(a.repo, "rev-parse", "HEAD").strip() and not git(a.repo, "status", "--porcelain", "--", "backlog/tasks").strip():
+        print("backlog hygiene ok (tree is %s: nothing to compare)" % a.vs)
+        return 0
+    blocking, info = delta(res, base_report(a.repo, vs))
+    for k, n, b in info:
+        print("INFO hygiene %s: %d > %d on %s (clock metric, report-only here)" % (k, n, b, a.vs))
+    for k, n, b in blocking:
+        print("WORSE hygiene %s: %d > %d on %s" % (k, n, b, a.vs))
+    if blocking:
+        print("backlog hygiene FAILED: this branch makes a metric worse than %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % a.vs)
+        return 1
+    print("backlog hygiene ok (no metric worse than %s)" % a.vs)
+    return 0
 
 
 def main(argv):
@@ -169,7 +240,9 @@ def main(argv):
     ap.add_argument("--ref", default="origin/main")
     ap.add_argument("--baseline", default=str(BASELINE))
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check", action="store_true", help="blocking delta gate against --vs")
+    ap.add_argument("--check-baseline", action="store_true", help="warn-only reference: compare with the committed baseline")
+    ap.add_argument("--vs", default="origin/main", help="base ref of the delta gate (default origin/main)")
     ap.add_argument("--write-baseline", action="store_true")
     a = ap.parse_args(argv)
     res = report(a.repo, a.ref)
@@ -190,14 +263,16 @@ def main(argv):
             print("%-22s %5d%s  %s" % (k, counts[k], "" if b is None else " (baseline %d)" % b, desc))
             if res[k]:
                 print("    " + " ".join(res[k][:10]) + (" ..." if len(res[k]) > 10 else ""))
+    if a.check:
+        return check_delta(a, res, counts, base)
     bad = worse(res, base)
     for k, n, b in bad:
         print("WORSE hygiene %s: %d > baseline %d" % (k, n, b))
-    if a.check:
+    if a.check_baseline:
         if bad:
-            print("backlog hygiene FAILED: fix the new cards, or (coordinator only) re-ratchet with --write-baseline after a cleanup")
+            print("backlog hygiene (committed baseline) is above the reference; warn-only, the blocking gate is the delta (--check)")
             return 1
-        print("backlog hygiene ok (no metric above baseline)")
+        print("backlog hygiene ok (no metric above the committed baseline)")
     return 0
 
 
