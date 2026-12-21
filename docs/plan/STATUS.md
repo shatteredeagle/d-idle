@@ -302,6 +302,7 @@
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | census2bb | proposed | - | `internal/env/tuning_bot.go` | - |
+| necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -348,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 54544b8859 12-21 16:11 `Merge agent/necrodoor: Merge branch 'main' into necrodoor` (necrodoor)
+- cfda0c636d 12-21 16:08 `Merge branch 'main' into necrodoor` (-)
 - ce57014e01 12-21 16:01 `Merge agent/sorcdoor: Merge branch 'main' into sorcdoor` (sorcdoor)
 - 4d701b7b04 12-21 16:01 `Merge agent/census2bh: Merge branch 'main' into census2bh` (census2bh)
 - a05de61c3f 12-21 16:00 `Merge agent/cfportal: Merge branch 'main' into cfportal` (cfportal)
@@ -356,6 +359,4 @@
 - d23c728344 12-21 15:54 `Merge branch 'main' into cfportal` (-)
 - 02bbae51fa 12-21 15:48 `Merge agent/sldrinkhero: sldrink-one-hero: card result` (sldrinkhero)
 - c06c5b7b1b 12-21 15:32 `Merge agent/board-1221j: Merge branch 'main' into board-1221j` (board-1221j)
-- 3d4ea65a6d 12-21 15:30 `Merge branch 'main' into board-1221j` (-)
-- 5ece095880 12-21 15:17 `Merge agent/slantidote8: Merge branch 'main' into slantidote8` (slantidote8)
 <!-- statusgen:end -->
