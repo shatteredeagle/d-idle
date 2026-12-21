@@ -188,7 +188,6 @@ data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/automation-unlocks.md  credit-runner  mercplayer
-docs/backlog-howto.md  credit-runner  procard
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
@@ -247,6 +246,7 @@ docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/process/lane-queue-plan.md  credit-runner  laneq
+docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
@@ -455,9 +455,6 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
-tools/backlog/finish.py  credit-runner  procard
-tools/backlog/new_task.py  credit-runner  procard
-tools/backlog/test_finish.py  credit-runner  procard
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
