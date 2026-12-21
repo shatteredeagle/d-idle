@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Keeps decompiled or disassembled game code and game data tables out of the repo (docs/process/gamecode-guard.md).
 # Usage: tools/ci/gamecode_guard.sh [FILE...]    no args: every tracked and untracked-not-ignored text file.
+# GAMECODE_BASE=REF (no args): incremental, only the files changed against REF (REF...HEAD, index, worktree, untracked), as the
+# merge worker does after an anchor that passed in full (R1 #4c). An unknown REF falls back to the full scan.
 # Exit 0 clean, 1 findings. Short inline backtick quotes and FUN_xxxxxxxx address tags are fine: only blocks and tables fail.
 set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
@@ -48,8 +50,18 @@ END { if (prev != "") flush(); exit found ? 1 : 0 }
 '
 
 # Fixtures, binaries and the guard itself are not scanned.
+# NUL list of the files in scope: all of them, or only those changed against GAMECODE_BASE.
+scope() {
+  if [ -n "${GAMECODE_BASE:-}" ] && git rev-parse -q --verify "$GAMECODE_BASE^{commit}" >/dev/null; then
+    { git diff -z --name-only --diff-filter=ACMR "$GAMECODE_BASE...HEAD"; git diff -z --name-only --diff-filter=ACMR HEAD
+      git ls-files -z --others --exclude-standard; } | sort -zu
+  else
+    git ls-files -co --exclude-standard -z
+  fi
+}
+
 text_files() {
-  git ls-files -co --exclude-standard -z | while IFS= read -r -d '' f; do
+  scope | while IFS= read -r -d '' f; do
     [ -f "$f" ] || continue
     case "$f" in
       */testdata/*|testdata/*|tools/ci/gamecode_*|*.png|*.gz|*.snap|*.d2mi|*.ico|*.jpg) continue ;;
@@ -67,7 +79,7 @@ big_files() {
     [ "$sz" -le 262144 ] && continue
     awk -v f="$f" '$1 == f { ok = 1 } END { exit ok ? 0 : 1 }' tools/ci/gamecode_allow.txt \
       || echo "$f:1: $sz bytes, over 256 KB and not in tools/ci/gamecode_allow.txt"
-  done < <(git ls-files -co --exclude-standard -z)
+  done < <(scope)
 }
 
 rc=0

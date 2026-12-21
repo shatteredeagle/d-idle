@@ -8,6 +8,7 @@ set -u
 # Go temp files on disk, not on a tmpfs /tmp (see tools/agentrun.sh); only when GOTMPDIR is unset.
 if [ -z "${GOTMPDIR:-}" ]; then GOTMPDIR=$HOME/.cache/gotmp; mkdir -p "$GOTMPDIR" 2>/dev/null && export GOTMPDIR; fi
 cd "$(dirname "$0")/.." || exit 2
+. tools/env.sh 2>/dev/null || true # D2_LABRUN_HOST (the machine name labrun takes) for the sentinel step
 base=origin/main fetch=1
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -20,9 +21,14 @@ done
 fail=0
 ok() { echo "ok    $*"; }
 bad() { echo "FAIL  $*"; fail=1; }
-step() { # step NAME CMD...: runs CMD, prints its output only on failure
+step() { # step NAME CMD...: runs CMD, prints its output only on failure; one retry when go's build cache is corrupt (R1 #10)
 	local n=$1 out; shift
-	if out=$("$@" 2>&1); then ok "$n"; else bad "$n"; printf '%s\n' "$out" | grep -E '(^|[[:space:]])FAIL' | head -n 8 | sed 's/^/      /'; printf '%s\n' "$out" | tail -n 12 | sed 's/^/      /'; fi
+	out=$("$@" 2>&1); local rc=$?
+	if [ $rc != 0 ] && printf '%s\n' "$out" | grep -qE 'could not import|invalid cache|go-build/.*no such file or directory'; then
+		echo "warn  $n: corrupt go build cache suspected (could not import / invalid cache), retrying once"
+		out=$("$@" 2>&1); rc=$?
+	fi
+	if [ $rc = 0 ]; then ok "$n"; else bad "$n"; printf '%s\n' "$out" | grep -E '(^|[[:space:]])FAIL' | head -n 8 | sed 's/^/      /'; printf '%s\n' "$out" | tail -n 12 | sed 's/^/      /'; fi
 }
 
 # 0. the fast card checks first (under 10 s), so a bad card shows before the slow ones run
@@ -56,13 +62,32 @@ else
 fi
 
 # 3. the preflight gates
+# gamecode_guard scans only the files this branch changed (the merge worker's incremental plan: main passed it in full, the worker
+# runs the full scan every 10th merge and whenever the scan rules change; R1 #4c). When the branch touches the guard itself, full.
+mb=$(git merge-base "$base" HEAD 2>/dev/null)
+if [ -n "$mb" ] && ! git diff --name-only "$mb" HEAD | grep -qE '^(tools/ci/gamecode_|tools/preflight-local\.sh$)'; then export GAMECODE_BASE=$mb; echo "info  gamecode_guard incremental (changed files vs ${mb:0:9})"; fi
 step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
+changed0=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)
 # Windows build gate (red main 2026-12-11): a NEW unix-only API or a test file that does not compile on Windows. The hygiene
 # step above runs it too; this line names it when it is the one that fails.
 if [ -n "$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null | grep -E '\.go$')" ]; then
 	step "windows-check (GOOS=windows go vet + test compile)" env WINCHECK_BASE="$base" tools/ci/windows-check.sh
+fi
+# Sentinel packages (R1 #9): the cross-package consistency tests that failed the merge gate most often (list: tools/preflight-sentinels.txt,
+# generated once from the gate logs), run on the worker host at nice 19 when the diff touches Go, data or knobs. Adds a check, removes none.
+if printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/preflight-sentinels.txt ]; then
+	if command -v labrun >/dev/null 2>&1; then
+		sentinel_script="rc=0"
+		while IFS=$'\t' read -r sp sr; do
+			case $sp in ""|"#"*) continue ;; esac
+			sentinel_script="$sentinel_script; go test -count=1 -p 1 -run '^($sr)\$' $sp || rc=1"
+		done <tools/preflight-sentinels.txt
+		step "sentinel packages (tools/preflight-sentinels.txt, worker host)" labrun "${D2_LABRUN_HOST:-auto}" -- nice -n 19 sh -c "$sentinel_script; exit \$rc"
+	else
+		echo "warn  labrun not found: sentinel packages SKIPPED (the merge gate runs them)"
+	fi
 fi
 step "backlog check" env CHECK_BASE="$base" python3 -I tools/backlog/check.py
 step "contracts check" python3 -I tools/contracts/check.py

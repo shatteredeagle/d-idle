@@ -293,6 +293,8 @@
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
+| procard | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_finish.py`<br>`docs/backlog-howto.md` | - |
+| procpre | proposed | - | `cmd/leakcheck/`<br>`tools/preflight-local.sh`<br>`tools/preflight-sentinels.txt`<br>`tools/ci/gamecode_guard.sh`<br>`tools/ci/gamecode_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -339,6 +341,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 51e98e00e2 12-21 14:03 `Merge agent/procard: Merge branch 'main' into procard` (procard)
+- 87091e6d24 12-21 14:00 `Merge branch 'main' into procard` (-)
+- e4e77fd367 12-21 13:59 `Merge agent/procpre: procpre: card, labrun host from env, test email shape` (procpre)
 - ee2bc0a5a7 12-21 13:32 `Merge agent/census2-bot: Merge branch 'main' into census2-bot` (census2-bot)
 - df2638966c 12-21 13:29 `Merge branch 'main' into census2-bot` (-)
 - 169747928c 12-21 13:29 `Merge agent/board-1221i: Merge branch 'main' into board-1221i` (board-1221i)
@@ -346,7 +351,4 @@
 - 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
 - 862ea2bc70 12-21 13:04 `Merge branch 'main' into census1-bot` (-)
 - 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
-- 4ddf3b75c0 12-21 12:10 `Merge agent/slrow-sorceress: Merge branch 'main' into slrow-sorceress` (slrow-sorceress)
-- 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
-- 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
 <!-- statusgen:end -->
