@@ -136,6 +136,7 @@ func (t *Town) fillBelt(ctx context.Context) (BeltFillReport, error) {
 	cand := t.beltFillCandidates(s)
 	rep.Before = belt.Read(t.e.Data, s.Inventory)
 	rep.After = rep.Before
+	t.logOverPlan(s)
 	_, _, _, repair := t.beltRepair(s)
 	if len(cand) == 0 && !repair && len(t.beltUpgrade(s)) == 0 {
 		return rep, nil

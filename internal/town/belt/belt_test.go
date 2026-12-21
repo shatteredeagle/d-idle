@@ -201,3 +201,44 @@ func TestSurplusMana(t *testing.T) {
 		t.Error("an all-mana plan was repaired")
 	}
 }
+
+// Card beltrepair: game-placed potions gave healing three columns of a hp,hp,mp,mp plan and mana one full column. The
+// healing column above the plan is freed for mana; a plan without mana, a belt within plan and rejuvenation are left alone.
+func TestSurplusHealingForMana(t *testing.T) {
+	P := func(box int, k Kind) Placed { return Placed{box, k} }
+	sor := Band{Cols: [Columns]Kind{HP, HP, MP, MP}}
+	// 12 slots (3 rows): healing in columns 0..2 (3,2,3 potions), mana full in column 3
+	over := []Placed{P(0, HP), P(4, HP), P(8, HP), P(1, HP), P(5, HP), P(2, HP), P(6, HP), P(10, HP), P(3, MP), P(7, MP), P(11, MP)}
+	boxes, from, ok := Surplus(12, over, MP, sor)
+	if !ok || from != HP || len(boxes) != 2 || boxes[0] != 5 || boxes[1] != 1 {
+		t.Fatalf("surplus healing: %v %v %v", boxes, from, ok)
+	}
+	cols, kind := ColumnKinds(12, over, sor)
+	if kind != HP || cols != [Columns]string{"hp", "hp", "hp", "mp"} {
+		t.Errorf("ColumnKinds: %v %v", cols, kind)
+	}
+	// after the repair: nothing more to give, healing may not come back, mana may join the freed column
+	after := []Placed{P(0, HP), P(4, HP), P(8, HP), P(2, HP), P(6, HP), P(10, HP), P(3, MP), P(7, MP), P(11, MP)}
+	if _, _, ok := Surplus(12, after, MP, sor); ok {
+		t.Error("a belt at its plan offered a column")
+	}
+	if _, ok := PlaceFor(12, after, HP, sor); ok {
+		t.Error("healing re-entered the freed column")
+	}
+	if _, ok := PlaceFor(12, after, MP, sor); !ok {
+		t.Error("mana cannot use the freed column")
+	}
+	// a plan without mana columns, and healing starved: unchanged (healing is never given up for healing)
+	pal := Band{Cols: [Columns]Kind{HP, HP, HP, HP}}
+	if _, _, ok := Surplus(12, over, MP, pal); ok {
+		t.Error("a no-mana plan was repaired")
+	}
+	if _, _, ok := Surplus(12, over, HP, sor); ok {
+		t.Error("healing was freed for healing")
+	}
+	// rejuvenation columns are never given up
+	rv := []Placed{P(0, RV), P(1, RV), P(2, RV), P(3, MP), P(7, MP), P(11, MP)}
+	if _, _, ok := Surplus(12, rv, MP, sor); ok {
+		t.Error("a rejuvenation column was freed")
+	}
+}

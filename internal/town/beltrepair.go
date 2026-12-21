@@ -17,7 +17,7 @@ import (
 const maxRepairColumns = 2
 
 // beltRepair says which kind lacks a belt column (the plan has room for it, the pack holds some, and PlaceFor finds no
-// box) and which belt boxes of another kind to empty for it (belt.Surplus). Healing first. ok is false when the layout is
+// box) and which belt boxes of another kind to empty for it (belt.Surplus). Healing first; a healing column above the plan is given up for mana (belt.Surplus). ok is false when the layout is
 // fine or has nothing to give. Pure: NeedsBeltFill and FillBelt share it.
 func (t *Town) beltRepair(s *d2.Snapshot) (starved belt.Kind, boxes []int, from belt.Kind, ok bool) {
 	if s == nil || s.Inventory == nil || s.Player == nil || !s.Player.InTown() {
@@ -35,6 +35,23 @@ func (t *Town) beltRepair(s *d2.Snapshot) (starved belt.Kind, boxes []int, from 
 		}
 	}
 	return
+}
+
+// logOverPlan writes one line the first time a kind holds more belt columns than the plan (game-placed potions can do
+// it, PlaceFor only stops our own fills): column kinds, plan, pack counts. The source of the potions is U, the next arm reads it here.
+func (t *Town) logOverPlan(s *d2.Snapshot) {
+	if t.overPlanLogged || s == nil || s.Inventory == nil || s.Player == nil {
+		return
+	}
+	band := t.plan(s.Player)
+	st := belt.Read(t.e.Data, s.Inventory)
+	cols, over := belt.ColumnKinds(st.Slots, belt.PlacedItems(t.e.Data, s.Inventory), band)
+	if over == belt.None {
+		return
+	}
+	t.overPlanLogged = true
+	t.e.Log.Info(fmt.Sprintf("belt over plan: %s holds more columns than planned (columns %v, plan %v, slots=%d, pack hp=%d mp=%d, source unknown)",
+		over, cols, band.Cols, st.Slots, belt.PackCount(t.e.Data, s.Inventory, belt.HP), belt.PackCount(t.e.Data, s.Inventory, belt.MP)))
 }
 
 // repairBelt empties the surplus columns found by beltRepair, one potion at a time from the top of the column, into the

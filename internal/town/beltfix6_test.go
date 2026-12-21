@@ -100,3 +100,57 @@ func TestBeltRepairLeavesPlayerPlanAlone(t *testing.T) {
 	}
 	_ = belt.HP
 }
+
+// Card beltrepair: healing in three columns of a two-healing-column plan and mana in one full column. The visit frees the
+// third healing column into the pack (nothing sold or drunk), mana fills it, and a second visit changes nothing. A class
+// whose plan has no mana column is untouched, and nothing happens outside town.
+func TestBeltRepairFreesOverPlanHealing(t *testing.T) {
+	geartest.Need(t)
+	for _, tc := range []struct {
+		name  string
+		class d2.Class
+		fix   bool
+	}{
+		{"sorceress", d2.Sorceress, true},
+		{"necromancer", d2.Necromancer, true},
+		{"barbarian", d2.Barbarian, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := newRig(t)
+			dressed(r.W)
+			r.W.Player.Class = tc.class
+			for c := 0; c < 3; c++ {
+				r.W.Add("hp1", d2.ContBelt, c, 0)
+			}
+			r.W.Add("mp1", d2.ContBelt, 3, 0)
+			addPack(r, "mp1", 3)
+			rep, err := r.T.FillBelt(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			hp, mp := 0, 0
+			for _, c := range beltBoxes(r) {
+				if strings.HasPrefix(c, "hp") {
+					hp++
+				}
+				if strings.HasPrefix(c, "mp") {
+					mp++
+				}
+			}
+			if tc.fix {
+				if rep.Repaired != 1 || hp != 2 || mp < 2 {
+					t.Fatalf("hp %d mp %d repaired %d belt %v", hp, mp, rep.Repaired, beltBoxes(r))
+				}
+				if n := packPotions(r, "hp"); n != 1 {
+					t.Errorf("the freed healing potion is not in the pack: %d", n)
+				}
+			} else if rep.Repaired != 0 || hp != 3 {
+				t.Fatalf("no-mana plan was touched: hp %d repaired %d belt %v", hp, rep.Repaired, beltBoxes(r))
+			}
+			n0 := len(r.W.Clicks)
+			if rep2, err := r.T.FillBelt(context.Background()); err != nil || rep2.Moved != 0 || rep2.Repaired != 0 || len(r.W.Clicks) != n0 {
+				t.Errorf("second visit moved things: %+v err %v", rep2, err)
+			}
+		})
+	}
+}
