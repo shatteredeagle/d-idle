@@ -281,7 +281,11 @@ type harness struct {
 
 // oldCastGap pins the 450 ms cast gap the simulator's timing fixtures were written against (the default is 650 since
 // FIXMISSILE, above the 560 ms early cast); the scenarios that pin it test other logic than the gap.
-func oldCastGap(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 450, 0 }
+func oldCastGap(tu *env.Tuning) { flatCastGap(tu, 450) }
+
+// flatCastGap restores the flat gap for every skill: a margin far below zero keeps the per-skill cast length under
+// CastGapMs, so castGapFor returns CastGapMs alone.
+func flatCastGap(tu *env.Tuning, ms int) { tu.Combat.CastGapMs, tu.Combat.CastMarginMs = ms, -100000 }
 
 func newHarness(t testing.TB, mods ...func(*env.Tuning)) *harness {
 	if t != nil {
@@ -588,9 +592,9 @@ func TestHandicapSlowerNotSuicidal(t *testing.T) {
 			func(tu *env.Tuning) { tu.Combat.PollMs = 400 },
 		}},
 		{"castGapMs", []func(*env.Tuning){
-			func(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 250, 0 },
-			func(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 600, 0 },
-			func(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 1200, 0 },
+			func(tu *env.Tuning) { flatCastGap(tu, 250) },
+			func(tu *env.Tuning) { flatCastGap(tu, 600) },
+			func(tu *env.Tuning) { flatCastGap(tu, 1200) },
 		}},
 		{"potionGapMs", []func(*env.Tuning){
 			func(tu *env.Tuning) { tu.Combat.PotionGapMs = 900 },

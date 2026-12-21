@@ -14,17 +14,20 @@ priority: medium
 ordinal: 69174000
 card: "sorcdoor"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sorcdoor
 lane: next
-verified: U
-result: "not started: card only"
+verified: offline
+result: Sorceress Andariel row pullMinPotions 6 -> 1 (data, equals board gate potions 1); Paladin row unchanged at 6; two-build test in internal/boss; merged, not verified live
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: Sorceress arm with the row at 1 vs control; attempts started per arm."
 owns:
   - "internal/boss/encounters.json"
+  - "internal/boss/lines_test.go"
+  - "internal/boss/yield_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 ./internal/boss ./internal/watch ./internal/plandata ./internal/task ./internal/bot ok; effcfg --app hash 63982604183e unchanged
 ---
 
 ## Description
@@ -47,6 +50,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
 - [ ] #2 Live check (lane-lab): Sorceress arm with the row at 1 vs control; attempts started per arm.
 <!-- AC:END -->

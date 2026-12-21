@@ -73,7 +73,7 @@ func TestPinFightNoManaStillSwings(t *testing.T) {
 func TestPinFightWiredIntoClear(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		// A 30 s cast gap stands in for any wedge: every normal branch waits, so only pinFight can swing.
-		h := newHarness(t, func(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 30000, 0 })
+		h := newHarness(t, func(tu *env.Tuning) { tu.Combat.CastGapMs = 30000 })
 		h.s.mana = 0
 		h.s.class = class
 		buf := logTo(h)

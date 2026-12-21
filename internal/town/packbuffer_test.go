@@ -26,7 +26,7 @@ func bufferRun(t *testing.T, c d2.Class, gold int, plan town.ChorePlan, prefix s
 	t.Helper()
 	r := newRig(t)
 	r.W.Player.Class, r.W.Player.Level, r.W.Player.Gold = c, 16, gold
-	r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about the buffer cells (a tome would take pack cells), the tome order is sleconportal_test.go
+	r.Env.Tune.Town.TPTomeMinGold = 1 << 30 // no tome is bought first (keeps the potions-first order): this test is about the buffer cells (a tome would take pack cells), the tome order is sleconportal_test.go
 	r.W.Add("tsc", d2.ContInventory, 9, 3)
 	if mutate != nil {
 		mutate(r)

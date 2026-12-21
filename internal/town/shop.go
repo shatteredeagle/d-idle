@@ -422,14 +422,11 @@ func (t *Town) logManaRestock(s *d2.Snapshot, mpHave, bought int) {
 	}
 }
 
-// buyTomeFirst is the SoloLeveling order (town.tomeFirst, TownOverrides buyBook before buyPotions): a hero that owns no
+// buyTomeFirst is the SoloLeveling order (TownOverrides buyBook before buyPotions): a hero that owns no
 // tome and can pay one buys it before any potion. Tome-less and too poor, or no tome in stock, it returns false and the
 // caller keeps the potionsFirst order: SL itself buys no potion without a tome, which would leave a poor hero with
 // nothing, so that case is a deliberate deviation. The merc reserve does not apply: the portal source is survival.
 func (t *Town) buyTomeFirst(ctx context.Context, npc d2.Unit, rep *ChoreReport) (bool, error) {
-	if t.tune().TomeFirst == 0 {
-		return false, nil
-	}
 	s, err := t.current()
 	if err != nil {
 		return false, err

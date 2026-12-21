@@ -36,3 +36,16 @@ func causeAttrs(ctx context.Context, def string) []any {
 func (f *Fighter) infoC(ctx context.Context, def, msg string, args ...any) {
 	f.info(msg, append(args, causeAttrs(ctx, def)...)...)
 }
+
+// noteTownIntent tells OnTownIntent who cast a town portal. The guard's own casts stay with the bot, which notes them
+// before it calls Act (noteGuardExit), so only a tagged context is passed on.
+func (f *Fighter) noteTownIntent(ctx context.Context) {
+	v, ok := ctx.Value(emitCtxKey{}).(emitCtxVal)
+	if !ok || f.OnTownIntent == nil {
+		return
+	}
+	if v.cause == "" {
+		v.cause = "town-portal"
+	}
+	f.OnTownIntent(v.emitter, v.cause)
+}
