@@ -1,7 +1,7 @@
 ---
 id: TASK-75283
 title: 'slrow-sorceress: SoloLeveling vs ours row by row for Sorceress'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T16:38:00Z'
@@ -17,6 +17,8 @@ no_milestone: "SoloLeveling alignment audits (owner order 2026-12-21)"
 branch: agent/slrow-sorceress
 lane: next
 verified: U
+result: "audit written from file reads, not verified live: 109 rows in groups A to G, 10 top deviations with proposed cards"
+evidence: "files read: SoloLeveling config/Sorceress.SoloLeveling.js, config/Builds/Sorceress.Start.js, BuildFiles, Functions/{Globals,ClassAttackOverrides,MiscOverrides,TownOverrides,Mercenary,PatherOverrides,DynamicTiers}.js, Scripts/{den,bloodraven,tristram,countess,andariel}.js, kolbot core Auto/*.js; ours internal/{leveler,plandata,combat,boss,env,resource,town,bot,d2} and data/campaign; see the Files read section of the doc"
 owns:
   - "docs/probes/sololeveling-rowbyrow-sorceress-2026-12-21.md"
 exclusive: []
@@ -31,5 +33,5 @@ Consumer: card fabletrack and the Act 1 class readiness cards (the proposals in 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the doc has the six row groups, TOP DEVIATIONS with proposed cards, and tags V/S/U on every row
+- [x] #1 the doc has the six row groups, TOP DEVIATIONS with proposed cards, and tags V/S/U on every row
 <!-- AC:END -->
