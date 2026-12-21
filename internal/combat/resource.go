@@ -227,14 +227,14 @@ func (f *Fighter) preEngage(ctx context.Context, snap *d2.Snapshot, hs, cand []T
 		if d.Action == resource.DrinkLife {
 			a = DrinkLife
 		}
-		if aerr := f.Act(ctx, a); aerr != nil {
+		if aerr := f.Act(WithCause(ctx, EmitterFight, "pre-engage"), a); aerr != nil {
 			f.info("pre-engage drink failed", "err", aerr)
 			st.skipPre = now.Add(30 * time.Second)
 			return false, nil
 		}
 		return true, f.sleep(ctx, ms(f.tune().PotionGapMs))
 	case resource.TownHeal:
-		if aerr := f.Act(ctx, TownPortal); aerr != nil {
+		if aerr := f.Act(WithCause(ctx, EmitterFight, "town-heal"), TownPortal); aerr != nil {
 			f.info("town heal unavailable", "err", aerr)
 			st.skipPre = now.Add(60 * time.Second)
 			return false, nil
@@ -276,13 +276,13 @@ func (f *Fighter) abortFight(ctx context.Context, snap *d2.Snapshot, hs []Target
 	}
 	switch d.Kind {
 	case resource.PortalOut:
-		if aerr := f.Act(ctx, TownPortal); aerr == nil {
+		if aerr := f.Act(WithCause(ctx, EmitterFight, "abort:"+d.Reason), TownPortal); aerr == nil {
 			f.info("abort fight: portal", "why", d.Reason)
 			return true, ErrTownPortal
 		}
 	case resource.LeaveGame:
 		f.info("abort fight: leaving", "why", d.Reason)
-		if aerr := f.Act(ctx, Chicken); aerr != nil {
+		if aerr := f.Act(WithCause(ctx, EmitterFight, "abort:"+d.Reason), Chicken); aerr != nil {
 			return true, aerr
 		}
 		return true, ErrChicken
@@ -439,7 +439,7 @@ func (f *Fighter) askDrink(ctx context.Context, p *d2.Player, in resource.Input,
 	case "run":
 		return resource.AbortDecision{Kind: resource.Flee, Reason: why}
 	case "drink":
-		if err := f.Act(ctx, DrinkLife); err == nil {
+		if err := f.Act(WithCause(ctx, EmitterFight, "ladder"), DrinkLife); err == nil {
 			f.info("ladder: drink", "why", d.Reason)
 			return resource.AbortDecision{Reason: why}
 		}

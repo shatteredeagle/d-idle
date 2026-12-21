@@ -50,7 +50,7 @@ func (f *Fighter) enterFight(sp fightSpec) func() {
 
 // safetyFor is Safety for a fight: a fight started while a retreat step walks never chooses the crowd retreat (it fights).
 func (f *Fighter) safetyFor(sp fightSpec, snap *d2.Snapshot) SafetyAction {
-	a := f.Safety(snap)
+	a := f.safetyAs(EmitterFight, snap)
 	if a == CrowdRetreat && sp.noRetreat {
 		return SafetyNone
 	}

@@ -308,7 +308,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 					return
 				}
 			}
-			aerr := f.Act(ctx, a)
+			aerr := f.Act(WithCause(ctx, EmitterFight, "safety:"+a.String()), a)
 			switch {
 			case (a == TownPortal || a == CrowdAbandon) && aerr == nil:
 				return res, ErrTownPortal
@@ -325,7 +325,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			case (a == TownPortal || a == CrowdAbandon) && ctx.Err() == nil:
 				// the portal could not be opened (BOSSLIVE died at 85% boss after 5 failed casts): leave the game
 				f.info("town portal failed, leaving the game", "err", aerr)
-				if lerr := f.Act(ctx, Chicken); lerr != nil {
+				if lerr := f.Act(WithCause(ctx, EmitterFight, "portal-failed"), Chicken); lerr != nil {
 					return res, fmt.Errorf("%w (leave failed: %v)", aerr, lerr)
 				}
 				return res, ErrChicken
