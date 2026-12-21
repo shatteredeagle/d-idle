@@ -235,6 +235,7 @@ docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/respec-driver.md  credit-runner  respecdriver
+docs/watch-api.md  credit-runner  pprofroutes
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
@@ -347,7 +348,10 @@ internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
 internal/watch/mercapi.go  credit-runner  mercplayer
+internal/watch/pprofapi.go  credit-runner  pprofroutes
+internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/glance  credit-runner  apiwordsshort
+internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
 internal/watch/testdata/whyline-paladin.json  credit-runner  apiwordsshort
 internal/watch/testdata/whyline-sorceress.json  credit-runner  apiwordsshort
 internal/watch/whychange.json  credit-runner  apiwordsshort
