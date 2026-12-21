@@ -11,6 +11,12 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       [-l T0|tester|d2d-skills|lane-ui|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
       (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
+      [--worker --live "what proves it live"]   # a worker's card by construction, see below
+
+--worker writes the keys a worker card always needs (docs/backlog-howto.md, "For agents"): `branch:`, `verify: live`, ONE unticked
+live-check box (after the --ac boxes) and a `live_check:` line from --live (required), `partial: true` with the standard partial_reason,
+`result: 'not started: card only'`, and, when the branch prefix names no milestone and none is passed, `no_milestone:` with a standard
+reason. tools/backlog/finish.py <n> then fills it at the end of the job. Without --worker nothing of this is written.
 
 The id is the next free number across this checkout, origin/main and every other worktree, reserved under the git common dir
 (tools/backlog/taskids.py); a reserved id of an abandoned branch is skipped, never reused, so gaps are fine.
@@ -114,8 +120,13 @@ def resolve_after(tasks_dir, refs):
     return ids, bad
 
 
+WORKER_PARTIAL = "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+WORKER_RESULT = "not started: card only"
+WORKER_NO_MS = "worker card: no initiative milestone fits the branch prefix"
+
+
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
@@ -125,6 +136,8 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
+    if worker_live:
+        out += [f"result: {dq(WORKER_RESULT)}", "partial: true", f"partial_reason: {dq(WORKER_PARTIAL)}", f"live_check: {dq(worker_live)}"]
     if controls:
         out.append("controls: TODO")  # skeleton: fill the 10 lines of docs/process/variable-control.md before the card closes
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
@@ -222,8 +235,16 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--fixes", choices=["main-red"], help="only on a card whose branch fixes a red main: the merge queue --fix-red lane requires it")
     ap.add_argument("--branch", help="agent/<name> the card merges with (default: the current git branch when it is agent/*)")
     ap.add_argument("--ac", action="append", default=[])
+    ap.add_argument("--worker", action="store_true", help="worker card by construction: verify live, one live-check box, partial, result 'not started' (needs --live)")
+    ap.add_argument("--live", help="--worker: what proves the change live (becomes live_check: and the one live-check box)")
     ap.add_argument("-d", "--description")
     a = ap.parse_args(argv)
+    if a.worker and not (a.live or "").strip():
+        ap.error("--worker needs --live TEXT (what proves the change live, e.g. 'the next 5 queue adds ...')")
+    if a.live and not a.worker:
+        ap.error("--live is only for --worker")
+    if a.worker and a.verify not in (None, "live"):
+        ap.error("--worker means verify: live")
     extra = [x for x in a.label if x not in scheme.KNOWN]
     if extra:
         ap.error(f"unknown label(s) {extra}; the closed set is in docs/backlog-howto.md (component and kind have their own flags)")
@@ -246,9 +267,12 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     if note:
         sys.stderr.write(note + "\n")
     milestone = None
-    if not a.no_milestone:
+    no_ms = a.no_milestone
+    if not no_ms:
         milestone, err = resolve_milestone(a.milestone, branch, milestones_dir or Path(tasks_dir).parent / "milestones")
-        if err:
+        if err and a.worker and not a.milestone:
+            no_ms, milestone = WORKER_NO_MS, None
+        elif err:
             ap.error(err)
     shared = siblings(tasks_dir, branch) if branch else []
     if shared:
@@ -262,7 +286,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         cmd += ["--dep", x]
     if milestone:
         cmd += ["--milestone", milestone]
-    for x in a.ac:
+    for x in a.ac + ([f"Live check: {a.live.strip()} (live check)"] if a.worker else []):
         cmd += ["--ac", x]
     cmd += ["--priority", a.priority]
     cmd += ["-d", a.description or "Why: TODO. Done when: TODO."]
@@ -278,7 +302,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     if new_id:
         path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone, a.verify, a.wireframe, fixes=a.fixes,
+                                                                       no_ms, "live" if a.worker else a.verify, a.wireframe, fixes=a.fixes,
+                                                                       worker_live=(a.live.strip() if a.worker else None),
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:

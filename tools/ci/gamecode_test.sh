@@ -23,5 +23,18 @@ printf 'The check is `cmp esi, 0x19` then `mov eax,[ecx*4+0x7A27C0]` and `xor ea
 want 0 "inline quotes and tags" "$d/ok.txt"
 printf 'mov eax, 1\nmov ebx, 2\nmov ecx, 3\nmov edx, 4\nmov esi, 5\n' > "$d/five.txt"
 want 0 "5 lines is below the limit" "$d/five.txt"
+# Incremental mode (GAMECODE_BASE, R1 #4c): only files changed against the base are scanned, and a seeded violation in a changed
+# file still fails. Run in a throwaway repo that holds a copy of the guard.
+r=$d/repo; mkdir -p "$r/tools/ci"; cp tools/ci/gamecode_guard.sh "$r/tools/ci/"; : > "$r/tools/ci/gamecode_allow.txt"
+(
+  cd "$r" && git init -q . && git config user.email "t at t" && git config user.name t
+  cp "$d/asm10.txt" old_bad.txt; echo hi > a.txt; git add -A && git commit -qm base && git branch -q base
+  echo more > b.txt; git add -A && git commit -qm clean
+) >/dev/null 2>&1
+inc() { (cd "$r" && GAMECODE_BASE=base tools/ci/gamecode_guard.sh >/dev/null 2>&1); }
+(cd "$r" && tools/ci/gamecode_guard.sh >/dev/null 2>&1) && { echo "FAIL: full scan must see old_bad.txt"; fail=1; }
+inc || { echo "FAIL: incremental scan must skip the unchanged old_bad.txt"; fail=1; }
+(cd "$r" && cp "$d/ghidra.txt" new_bad.txt && git add -A && git commit -qm bad) >/dev/null 2>&1
+inc && { echo "FAIL: incremental scan must flag a seeded violation in a changed file"; fail=1; }
 [ $fail = 0 ] && echo "gamecode_test ok"
 exit $fail
