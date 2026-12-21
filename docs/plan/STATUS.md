@@ -270,7 +270,7 @@
 | slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
-| sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
+| sldrink-one-bot | proposed | - | `internal/bot/resource.go`<br>`internal/bot/autopsy.go`<br>`internal/bot/invariants.go`<br>`internal/bot/resource_drink_test.go` | - |
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
@@ -349,7 +349,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e73f46a60f 12-21 16:51 `Merge agent/sldrinkonebot: Merge branch 'main' into sldrinkonebot` (sldrinkonebot)
 - 3881f20fe9 12-21 16:51 `Merge agent/portalwire: Merge branch 'main' into portalwire` (portalwire)
+- 19b2f5697c 12-21 16:48 `Merge branch 'main' into sldrinkonebot` (-)
 - 1960365205 12-21 16:48 `Merge branch 'main' into portalwire` (-)
 - b097acfe5d 12-21 16:34 `Merge agent/census2bb: Merge branch 'main' into census2bb` (census2bb)
 - 0497f94cfa 12-21 16:30 `Merge branch 'main' into census2bb` (-)
@@ -357,6 +359,4 @@
 - 24b1b29644 12-21 16:20 `Merge branch 'main' into sldrinkrows` (-)
 - 8619f53daf 12-21 16:17 `Merge branch 'main' into census2bb` (-)
 - 54544b8859 12-21 16:11 `Merge agent/necrodoor: Merge branch 'main' into necrodoor` (necrodoor)
-- 71295c6ce2 12-21 16:09 `Merge origin/main into census2bb; config_hash 39f8bed6fe65 (after census2bh)` (-)
-- cfda0c636d 12-21 16:08 `Merge branch 'main' into necrodoor` (-)
 <!-- statusgen:end -->
