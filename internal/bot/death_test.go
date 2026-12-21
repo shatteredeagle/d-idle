@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 )
 
@@ -21,53 +20,41 @@ func callIndex(g *rig, prefix string) int {
 }
 
 // Card corpseorder (finding F3): with a cycler and a corpse click, a death is answered by the reset first: no field corpse
-// run, no chore before the pickup; the one chore round follows the pickup. Two classes. Knob off keeps the original order:
-// chores and the field tries first, the reset last.
+// run, no chore before the pickup; the one chore round follows the pickup. Two classes.
 func TestResetFirstOrderAfterDeath(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		for _, on := range []int{1, 0} {
-			t.Run(class.String()+map[int]string{1: "/on", 0: "/off"}[on], func(t *testing.T) {
-				g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Bot.CorpseResetFirst = on })
-				tk := &fakeTaker{g: g}
-				g.r.d.CorpseTake = tk
-				g.r.d.Cycler = fakeCycler{g.w}
-				g.mover.exploreFn = blockExplore
-				g.w.set(func(w *world) {
-					w.class, w.level, w.area = class, 3, 2
-					w.x, w.y = 300, 310
-					w.items = append(w.items, gearUnit())
-				})
-				g.run()
-				defer g.finish()
-				g.r.Start(farm("Blood Moor"))
-				g.waitFor("in field", func() bool { return g.w.count("explore") > 0 })
-				die(g)
-				g.waitFor("death", func() bool { return len(g.events(goals.EvDeath)) == 1 })
-				respawn(g)
-				g.w.set(func(w *world) { w.x, w.y = 300, 310 })
-				g.waitFor("corpse taken in town", func() bool { return tk.calls.Load() > 0 })
-				g.waitFor("fresh game", func() bool { return g.w.count("newgame") > 0 })
-				ng, take, chores := callIndex(g, "newgame"), callIndex(g, "takecorpse"), callIndex(g, "chores")
-				if on == 1 {
-					if n := g.w.count("back 2"); n != 0 {
-						t.Fatalf("%d field corpse tries with the knob on: %s", n, g.w.log())
-					}
-					if chores >= 0 && chores < take {
-						t.Fatalf("chores (call %d) ran before the pickup (call %d): %s", chores, take, g.w.log())
-					}
-					if ng > take {
-						t.Fatalf("the reset (call %d) came after the pickup (call %d)", ng, take)
-					}
-					return
-				}
-				if n := g.w.count("back 2"); n != 3 {
-					t.Fatalf("%d field tries with the knob off, want the original 3: %s", n, g.w.log())
-				}
-				if chores < 0 || chores > ng {
-					t.Fatalf("knob off: chores (call %d) should run before the reset (call %d): %s", chores, ng, g.w.log())
-				}
+		t.Run(class.String(), func(t *testing.T) {
+			g := newRig(t)
+			tk := &fakeTaker{g: g}
+			g.r.d.CorpseTake = tk
+			g.r.d.Cycler = fakeCycler{g.w}
+			g.mover.exploreFn = blockExplore
+			g.w.set(func(w *world) {
+				w.class, w.level, w.area = class, 3, 2
+				w.x, w.y = 300, 310
+				w.items = append(w.items, gearUnit())
 			})
-		}
+			g.run()
+			defer g.finish()
+			g.r.Start(farm("Blood Moor"))
+			g.waitFor("in field", func() bool { return g.w.count("explore") > 0 })
+			die(g)
+			g.waitFor("death", func() bool { return len(g.events(goals.EvDeath)) == 1 })
+			respawn(g)
+			g.w.set(func(w *world) { w.x, w.y = 300, 310 })
+			g.waitFor("corpse taken in town", func() bool { return tk.calls.Load() > 0 })
+			g.waitFor("fresh game", func() bool { return g.w.count("newgame") > 0 })
+			ng, take, chores := callIndex(g, "newgame"), callIndex(g, "takecorpse"), callIndex(g, "chores")
+			if n := g.w.count("back 2"); n != 0 {
+				t.Fatalf("%d field corpse tries: %s", n, g.w.log())
+			}
+			if chores >= 0 && chores < take {
+				t.Fatalf("chores (call %d) ran before the pickup (call %d): %s", chores, take, g.w.log())
+			}
+			if ng > take {
+				t.Fatalf("the reset (call %d) came after the pickup (call %d)", ng, take)
+			}
+		})
 	}
 }
 

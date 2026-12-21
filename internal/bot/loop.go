@@ -74,7 +74,7 @@ func (r *Runner) noTimeLoop(now time.Time) bool {
 }
 
 // pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly; in the field it is watched
-// (fieldpause.go, bot.fieldPauseWatch).
+// (fieldpause.go).
 func (r *Runner) pause(ctx context.Context, d time.Duration) { r.waitIn(ctx, d, false) }
 
 // step runs one decision and at most one action. It reports whether an action ran (false: the caller sleeps a tick).
@@ -1152,11 +1152,9 @@ func (r *Runner) antidoteStock() int {
 	}
 	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
 	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class), Hardcore: r.Mode().Mode == Hardcore}
-	if r.e.Tune.Boss.MercShare != 0 {
-		// card mercantidote: with a living merc the row's merc share is bought on top (Koolo: 4 for the hero, 8 with a merc)
-		if stock, _, ok := boss.StockFor(boss.NameAndariel, h, mercUp()); ok {
-			return stock
-		}
+	// card mercantidote: with a living merc the row's merc share is bought on top (Koolo: 4 for the hero, 8 with a merc)
+	if stock, _, ok := boss.StockFor(boss.NameAndariel, h, mercUp()); ok {
+		return stock
 	}
 	if _, carry, ok := boss.CureFor(boss.NameAndariel, h); ok && carry > 0 {
 		return carry

@@ -7,26 +7,23 @@ import (
 )
 
 // Card andystage: the short hold at the stage point before the pull. Two builds (Paladin, Sorceress). The last "clear" before the
-// boss is looked for is the hold (radius of the row); it is absent with the knob off, with no row hold, and without the portal.
+// boss is looked for is the hold (radius of the row).
 func TestPullHoldBeforeThePull(t *testing.T) {
 	for _, h := range []struct {
 		name  string
 		class string
 		melee bool
-		hold  bool
 		want  bool
 	}{
-		{"paladin on", "paladin", true, true, true},
-		{"sorceress on", "sorceress", false, true, true},
-		{"paladin knob off", "paladin", true, false, false},
-		{"sorceress knob off", "sorceress", false, false, false},
+		{"paladin", "paladin", true, true},
+		{"sorceress", "sorceress", false, true},
 	} {
 		t.Run(h.name, func(t *testing.T) {
 			d := newDuel(250, 20, 12, h.melee)
 			d.class, d.pos = h.class, Pt{181, 342}
 			s := andariel()
 			s.Kite = nil
-			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: true, PullHold: h.hold})
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: true})
 			if err != nil {
 				t.Fatalf("%v %v", err, d.log)
 			}

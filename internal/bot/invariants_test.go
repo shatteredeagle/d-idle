@@ -192,27 +192,21 @@ func TestInvariantDeadFiresNothing(t *testing.T) {
 	}
 }
 
-// The hook: invTick builds the facts from a snapshot, logs one `invariant` line and calls OnInvariant; knob 0 is silent.
+// The hook: invTick builds the facts from a snapshot, logs one `invariant` line and calls OnInvariant.
 func TestInvTickLogsAndCallsOracle(t *testing.T) {
-	for _, knob := range []int{1, 0} {
-		g := newRig(t)
-		buf := &lockedBuf{}
-		g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-		g.e.Tune.Bot.Invariants = knob
-		var hits []string
-		g.r.d.OnInvariant = func(n, _ string) { hits = append(hits, n) }
-		snap := &d2.Snapshot{Player: &d2.Player{Area: 3, Life: 0, MaxLife: 100, Level: 5, Mode: 1}}
-		for i := 0; i < 5; i++ {
-			g.clock.Sleep(time.Second)
-			g.r.invTick(snap, control{})
-		}
-		out := buf.String()
-		if knob == 1 && (!strings.Contains(out, "invariant life-zero-alive") || len(hits) != 1 || g.r.InvariantHits()["life-zero-alive"] != 1) {
-			t.Fatalf("knob 1: hits %v log %q", hits, out)
-		}
-		if knob == 0 && (strings.Contains(out, "invariant") || len(hits) != 0) {
-			t.Fatalf("knob 0 logged: %v %q", hits, out)
-		}
+	g := newRig(t)
+	buf := &lockedBuf{}
+	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+	var hits []string
+	g.r.d.OnInvariant = func(n, _ string) { hits = append(hits, n) }
+	snap := &d2.Snapshot{Player: &d2.Player{Area: 3, Life: 0, MaxLife: 100, Level: 5, Mode: 1}}
+	for i := 0; i < 5; i++ {
+		g.clock.Sleep(time.Second)
+		g.r.invTick(snap, control{})
+	}
+	out := buf.String()
+	if !strings.Contains(out, "invariant life-zero-alive") || len(hits) != 1 || g.r.InvariantHits()["life-zero-alive"] != 1 {
+		t.Fatalf("hits %v log %q", hits, out)
 	}
 }
 
@@ -677,7 +671,6 @@ func TestInvTickWritesStallEvent(t *testing.T) {
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-	g.e.Tune.Bot.Invariants = 1
 	g.r.mu.Lock()
 	g.r.activity = "Going to town (crowd abandon)"
 	g.r.mu.Unlock()

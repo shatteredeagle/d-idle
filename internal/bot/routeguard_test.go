@@ -82,7 +82,7 @@ func TestFillRouteLogsOncePerChange(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.HasPrefix(w.RouteBlocked, "no merc, clvl 8 < 10") || w.RouteMinLevel != 10 || w.ImbueMinLevel != 20 || !w.ImbueNeedsMerc {
+		if !strings.HasPrefix(w.RouteBlocked, "no merc, clvl 8 < 10") || w.RouteMinLevel != 10 || w.ImbueMinLevel != 20 {
 			t.Fatalf("world %+v", w)
 		}
 	}

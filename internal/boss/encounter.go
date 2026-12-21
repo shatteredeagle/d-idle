@@ -98,7 +98,7 @@ type Encounter struct {
 	// PullHoldMs is the short hold at the stage point before the pull (card andystage, idea from the Rush script of the Kolbot family, a
 	// 3 s hold with a wide clear): with the portal open and the crowd cleared, anything that followed the hero to the stage point is
 	// killed there for this long, so the boss is looked for with an empty room behind the hero. 0 = no hold. PullHoldRadius is the clear
-	// radius (subtiles around the stage point) and is required when the hold is set. Opts.PullHold (knob boss.pullHold) switches it.
+	// radius (subtiles around the stage point) and is required when the hold is set.
 	PullHoldMs     int `json:"pullHoldMs,omitempty"`
 	PullHoldRadius int `json:"pullHoldRadius,omitempty"`
 	// Cure potions per boss (card bosscure, community sweep 2026-12-05 A28: guides carry 3 to 5 antidotes and drink one on arrival).
@@ -109,11 +109,11 @@ type Encounter struct {
 	PreAntidotes   int `json:"preAntidotes,omitempty"`
 	CarryAntidotes int `json:"carryAntidotes,omitempty"`
 	// MercAntidotes (card mercantidote, Koolo: 4 antidotes for the hero, 8 with a merc) is the share added to the stock while a merc
-	// lives and handed to the merc after the restock visit (Opts.MercShare, knob boss.mercShare). 0 = none.
+	// lives and handed to the merc after the restock visit (always on: knobs boss.pullHold, restockVisit and mercShare graduated, card census2bb). 0 = none.
 	MercAntidotes int `json:"mercAntidotes,omitempty"`
 	// RestockVisit (card stageonce, Koolo: arrive, portal out, restock, portal back, one fixed stand point) runs one restock trip through
 	// the staging portal at the arrival, before the crowd and the pull, when the kit is short or the merc is owed its share. The hero
-	// returns to the one fixed stand point (the stage point). Opts.Restock (knob boss.restockVisit) switches it.
+	// returns to the one fixed stand point (the stage point).
 	RestockVisit bool `json:"restockVisit,omitempty"`
 	// PullMinPotions (card sorcstandoff, earned Sorceress seed 2710: the second try entered the lair with 3 healing potions while the
 	// board gate wants 6, because the gate is read when the board starts the boss, not at the door) makes the restock visit also go
@@ -442,7 +442,7 @@ func (r *runner) pickEncounter(ctx context.Context) error {
 // pull line, hands the merc its share, and walks back to the one fixed stand point. It does not use up a retreat trip.
 func (r *runner) restockVisit(ctx context.Context) error {
 	e := r.enc
-	if e == nil || !r.portal || !r.o.Restock || !e.RestockVisit {
+	if e == nil || !r.portal || !e.RestockVisit {
 		return nil
 	}
 	sg, ok := r.a.(Stager)
@@ -454,7 +454,7 @@ func (r *runner) restockVisit(ctx context.Context) error {
 		return err
 	}
 	share := 0
-	if v.MercAlive && r.o.MercShare {
+	if v.MercAlive {
 		share = e.MercAntidotes
 	}
 	want := e.CarryAntidotes + share

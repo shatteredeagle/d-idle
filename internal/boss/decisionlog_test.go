@@ -18,7 +18,8 @@ func TestBossDecisionLines(t *testing.T) {
 		t.Run(h.name, func(t *testing.T) {
 			var lines []string
 			o := Opts{RetreatForce: true, Log: func(msg string, kv ...any) { lines = append(lines, msg+" "+fmt.Sprint(kv...)) }}
-			d := newDuel(h.life, 45, h.dps, h.melee)
+			d := newDuel(h.life, 60, h.dps, h.melee)
+			d.potions, d.antidotes = 6, 12 // a full kit: the arrival restock visit (always on) buys nothing and does not refill the life; the harder hit (60) keeps the retreat line reachable
 			s := andariel()
 			s.Kite = nil
 			Run(context.Background(), s, d.fake, d, o)

@@ -41,12 +41,6 @@ type Opts struct {
 	// Rings (knob boss.holdRings) clears the outer crowd in the rings of Encounter.HoldRings with a fall back to the stage point
 	// between rings; off keeps the single sweep of Script.OuterClear.
 	Rings bool
-	// PullHold (knob boss.pullHold, default on) runs the row's short hold at the stage point before the boss is looked for
-	// (Encounter.PullHoldMs); it needs the staging portal open and Behaviour on.
-	PullHold bool
-	// Restock (knob boss.restockVisit, default on) runs the row's one restock visit at the arrival portal (Encounter.RestockVisit, card
-	// stageonce); MercShare (knob boss.mercShare, default on) adds the merc's antidote share to the stock and feeds it (card mercantidote).
-	Restock, MercShare bool
 	// Log, if set, receives one structured line per retreat, chicken, escape and potion abort (decision, docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md). Logging only.
 	Log func(msg string, kv ...any)
 }
@@ -363,10 +357,10 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 
 // pullHold is the short hold at the stage point before the pull (Encounter.PullHoldMs): the retreat line is read first, then the
 // hero clears around the stage point for the row's time, so followers die at the portal and not at the boss. It does nothing
-// without the open portal, the behaviour switch, the knob or a row that asks for it.
+// without the open portal, the behaviour switch or a row that asks for it.
 func (r *runner) pullHold(ctx context.Context) error {
 	e := r.enc
-	if e == nil || !r.o.PullHold || !r.o.Behaviour || !r.portal || e.PullHoldMs <= 0 {
+	if e == nil || !r.o.Behaviour || !r.portal || e.PullHoldMs <= 0 {
 		return nil
 	}
 	v, err := r.w.View(ctx)
