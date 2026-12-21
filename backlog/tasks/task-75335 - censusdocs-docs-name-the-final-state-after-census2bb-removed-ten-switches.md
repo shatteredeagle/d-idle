@@ -1,0 +1,43 @@
+---
+id: TASK-75335
+title: 'censusdocs: docs name the final state after census2bb removed ten switches'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-21T22:09:00Z'
+labels:
+  - docs
+  - chore
+  - lane-bot
+dependencies:
+  - TASK-75332
+priority: low
+ordinal: 69203000
+card: "censusdocs"
+no_milestone: "census2bb follow-up; coordinator 2026-12-21 22:50"
+branch: agent/censusdocs
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "lane-lab: none; docs only (grep of the three files for the removed knob names returns nothing)"
+owns:
+  - "docs/invariants.md"
+  - "docs/splits.md"
+  - "docs/campaign.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Prose in docs/invariants.md, docs/splits.md and docs/campaign.md still names knobs census2bb (TASK-75332, merged) removed: bot.invariants, bot.saveAtSplit, campaign.imbueNeedsMerc (and boss.pullHold, boss.restockVisit, boss.mercShare, quests.gateOverWall, quests.talkVerb, bot.fieldPauseWatch, bot.corpseResetFirst if mentioned). Rewrite those lines so the docs describe the final state (the behaviour is always on, no knob). Docs only, owns exactly the three files.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Live check: lane-lab: none; docs only (grep of the three files for the removed knob names returns nothing) (live check)
+<!-- AC:END -->
