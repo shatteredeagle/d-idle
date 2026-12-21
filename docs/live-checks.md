@@ -208,3 +208,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75264 manafull | #3 | LIVE (lane-lab): treatment arm after upfloor: fire arms making an Andariel attempt per game age rises from 0 of 4 at age 2300+ | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75240 shrinemode | #3 | LIVE (lane-lab): 'shrine used' > 0 per game on an arm with shrines in reach, no stuck loop, deaths per 100 game minutes not above RN6178-6181 group | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75272 floorback | #4 | LIVE (lane-lab, leave unticked): fire arms F3009/F3010 do not pause before game age 600 | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75274 navmerc | #3 | LIVE (lane-lab): earned run shows fewer 'nav stalled by monsters, yielding' lines per walk and fire-arm Andariel attempts | live drill on the sandbox, fresh hero, per the card result | open |

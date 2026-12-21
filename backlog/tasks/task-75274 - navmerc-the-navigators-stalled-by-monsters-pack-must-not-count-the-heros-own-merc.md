@@ -1,10 +1,13 @@
 ---
 id: TASK-75274
-title: 'navmerc: the navigator''s stalled-by-monsters pack must not count the hero''s own merc'
-status: Proposed
+title: >-
+  navmerc: the navigator's stalled-by-monsters pack must not count the hero's
+  own merc
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T11:28:00Z'
+updated_date: '2026-12-21T12:09:00Z'
 labels:
   - bot
   - bot-fix
