@@ -264,7 +264,7 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| darkrows | proposed | - | `data/darklaunch/respec.planSwitch.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/env/tuning_respec.go`<br>`internal/loot/rulesengine.go`<br>`internal/loot/rulesengine_test.go` | - |
+| darkrows | proposed | - | `data/darklaunch/respec.planSwitch.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/env/tuning_respec.go`<br>`internal/loot/rulesengine.go`<br>`internal/loot/rulesengine_test.go`<br>`docs/knobs.md` | - |
 | codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -312,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4212f9a630 12-21 01:29 `Merge agent/darkrows: Merge branch 'main' into darkrows` (darkrows)
+- 80b0adc034 12-21 01:26 `Merge branch 'main' into darkrows` (-)
 - 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
 - f1af1de9e9 12-21 01:11 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 - ffc8c7c224 12-21 00:45 `Merge agent/shadowout: Merge branch 'main' into shadowout` (shadowout)
@@ -320,6 +322,4 @@
 - a83b5a7959 12-21 00:18 `Merge branch 'main' into archdocs` (-)
 - a38219d804 12-21 00:17 `Merge agent/board-1220q: Merge branch 'main' into board-1220q` (board-1220q)
 - 1c61d7d05e 12-21 00:14 `Merge branch 'main' into board-1220q` (-)
-- 499088e2e1 12-21 00:00 `Merge agent/stallinv: Merge branch 'main' into stallinv` (stallinv)
-- 3578d5d600 12-20 23:56 `Merge branch 'main' into stallinv` (-)
 <!-- statusgen:end -->

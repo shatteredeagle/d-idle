@@ -196,6 +196,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  darkrows
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/merc-revive.md  credit-runner  mercplayer

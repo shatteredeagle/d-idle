@@ -13,9 +13,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-17 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-17 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
-| respec.planSwitch | dark | 2026-12-08 | 2026-12-23 | DECIDED 2026-12-08 (user): ON in the d.idle app preset with the free Akara token only; the gold half shows "not available yet" until the fork lists hero.respecgold. Lab default stays 0. Original criteria: go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0 |
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
-| loot.rulesEngineLate | dark | 2026-12-08 | 2026-12-25 | Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-26 | Live drill with a standing Fallen |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
@@ -50,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1219 | 1034 | 4 | 0 | 98 | 0 | 44 | 85% | 2026-12-21 | 156 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1219 | 1034 | 4 | 0 | 98 | 0 | 44 | 85% | 2026-12-21 | 154 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-14 Proving Ground and lab | 232 | 157 | 2 | 0 | 33 | 0 | 37 | 68% | 2026-12-21 | 125 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
