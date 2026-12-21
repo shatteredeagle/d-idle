@@ -71,8 +71,9 @@ type observer struct {
 	dead          bool
 	arrivals      int // area changes since start and how many were arrival bounces (noteArrival)
 	bounces       int
-	arrived       arrival // how the character came into the current area (noteArrival, loop.go noteBounce)
-	portalFrom    int     // the field area the character last went to town from alive: where a town portal read there leads back (0: unknown)
+	townIntent    townIntent // why the hero is about to enter town (townentry.go)
+	arrived       arrival    // how the character came into the current area (noteArrival, loop.go noteBounce)
+	portalFrom    int        // the field area the character last went to town from alive: where a town portal read there leads back (0: unknown)
 	lastGood      struct {
 		area int
 		pos  input.Point
@@ -564,6 +565,11 @@ func (r *Runner) observe(s *d2.Snapshot, now time.Time) {
 			o.portalFrom = o.area
 		}
 		r.noteArrival(o, p, now)
+		if r.d.Plan.IsTown(p.Area) {
+			r.noteTownEntry(o, p, now)
+		} else {
+			o.townIntent = townIntent{}
+		}
 		o.fromTown = o.area != 0 && r.d.Plan.IsTown(o.area)
 		o.crossArea = 0
 		o.area = p.Area
