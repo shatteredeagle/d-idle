@@ -19,6 +19,9 @@ lane: next
 ship: on
 evidence: "RK6186C 109 of 109 'belt grade: could not move a potion out ... belt box N did not lift'; RN6180 118 belt grade lines, same error"
 verified: U
+partial: true
+partial_reason: "card filed, work not started: AC1 is a lane-lab probe (which click lifts a belt potion); code waits for it"
+result: "not started: card only (probe first)"
 owns:
   - "internal/town/beltrepair.go"
   - "internal/town/beltslot_test.go"
