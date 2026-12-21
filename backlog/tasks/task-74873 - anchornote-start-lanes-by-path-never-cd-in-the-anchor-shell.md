@@ -1,7 +1,7 @@
 ---
 id: TASK-74873
 title: 'anchornote: start lanes by path, never cd in the anchor shell'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:21:00Z'
@@ -18,9 +18,9 @@ no_milestone: "lane process card, owner request 2026-12-17"
 branch: agent/anchornote
 lane: next
 ship: on
-evidence: bash tools/lanes/supervise_test.sh; tools/preflight-local.sh
-verified: U
-result: "Docs line in lanes/README.md, lane-supervisor.md and lanes/coordinator/CLAUDE.md; supervise.sh start notes a linked worktree (anchor_note), pinned in supervise_test.sh. Offline test only, merged, not verified live."
+evidence: "bash tools/lanes/supervise_test.sh; tools/preflight-local.sh | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
+verified: "offline"
+result: "Docs line in lanes/README.md, lane-supervisor.md and lanes/coordinator/CLAUDE.md; supervise.sh start notes a linked worktree (anchor_note), pinned in supervise_test.sh. Offline test only, merged, not verified live. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"

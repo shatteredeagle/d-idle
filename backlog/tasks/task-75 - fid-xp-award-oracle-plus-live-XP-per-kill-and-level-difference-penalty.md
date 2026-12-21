@@ -1,7 +1,7 @@
 ---
 id: TASK-75
 title: 'fid-xp-award: oracle plus live: XP per kill and level-difference penalty'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-07T18:03:00Z'
@@ -13,6 +13,7 @@ labels:
   - d2d-monsters
   - fidelity
   - parked
+  - lane-decomp
 milestone: m-2
 dependencies: []
 priority: medium
@@ -22,7 +23,9 @@ owns:
   - "docs/probes/fid/fid-xp-award.md"
 exclusive: []
 contracts: []
-result: "AC1 proven (0 of 219,790 lines, real rules::kill_exp vs FUN_0057e2f0, upstream 7557a54d, V run). AC2 live read not done. Doc docs/probes/fid/fid-xp-award.md. Not verified live. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live read of XP before/after a Fallen, Zombie and Dark Hunter kill at clvl 4 to 6 on game.exe (read-only); exp."
+result: "AC1 proven (0 of 219,790 lines, real rules::kill_exp vs FUN_0057e2f0, upstream 7557a54d, V run). AC2 live read not done. Doc docs/probes/fid/fid-xp-award.md. Not verified live. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live read of XP before/after a Fallen, Zombie and Dark Hunter kill at clvl 4 to 6 on game.exe (read-only); exp. Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Oracle part proven (docs/probes/fid/fid-xp-award.md); live game.exe read of XP per kill not done, fidelity track parked."
+lane: "parked"
+lane_note: "live XP read on game.exe (Fallen, Zombie, Dark Hunter at clvl 4 to 6) needs a lab run; oracle AC1 is proven (0 of 219,790 lines); unfreeze: decomp lane picks a live read when an XP divergence shows up in an earned run"
 ---
 
 ## Description

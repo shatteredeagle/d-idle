@@ -1,7 +1,7 @@
 ---
 id: TASK-1
 title: "m3-act1run: fresh Sorceress clears Act 1 unattended on d2d"
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -12,11 +12,12 @@ labels:
   - T4
   - soak
 milestone: m-16
-dependencies:
-  - TASK-2
+dependencies: []
 priority: low
 ordinal: 1000
 card: "m3-act1run"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/act1-run.md"
   - "docs/probes/act1run/**"
@@ -24,14 +25,13 @@ exclusive:
   - "soak-slot:3"
 branch: "agent/m3-act1run"
 agent: "m3-act1run"
-result: ""
+result: "obsolete: the T4 acceptance run (fresh hero clears Act 1 unattended on d2d) is now release gate G1 (release/gates.json, earned Andariel kills per class) carried by epic TASK-936 (epic-act1) and the earned-run cards; no work was done on this card. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m3-act1run"
 contracts: ["proposed/m3-act1run"]
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "release/gates.json gate G1; TASK-936; docs/decisions.md Current truth, Order of work bullet (2026-12-14)"
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74711
 title: >-
   portalearly: in a fight with a portal scroll, open the town portal below a
   knob life line instead of drinking until the chicken line
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T02:21:00Z'
@@ -19,7 +19,7 @@ ordinal: 68932000
 card: "portalearly"
 branch: agent/portalearly
 lane: next
-verified: U
+verified: "live"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/safety_test.go"
@@ -30,8 +30,8 @@ owns:
   - "internal/combat/sim_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. combat.portalEarlyPct (40) ships ON (0 = off); in a fight, not staged, with a scroll and a cast that is not exposed, life below it and above the chicken line returns TownPortal before any potion. An exposed cast is skipped in decideBase (not downgraded by the guard) so a hardcore hero is never sent to Chicken above the line with the potion on cooldown. Earned run to look at: deaths per hour at the Cathedral, lastSafety (drink-life share), potions60s, 'combat escape blocked' lines."
-evidence: "go test -p 1 ./internal/combat ./internal/env; TestPortalEarly (two life bars, hardcore and softcore); three older tests that pinned the drink-first decision now set the knob 0 or expect the portal (fightend_test, sim_test, pure_test)"
+result: "merged, not verified live. combat.portalEarlyPct (40) ships ON (0 = off); in a fight, not staged, with a scroll and a cast that is not exposed, life below it and above the chicken line returns TownPortal before any potion. An exposed cast is skipped in decideBase (not downgraded by the guard) so a hardcore hero is never sent to Chicken above the line with the potion on cooldown. Earned run to look at: deaths per hour at the Cathedral, lastSafety (drink-life share), potions60s, 'combat escape blocked' lines. | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned run F 6140: bot.log 7 'potion: not drinking because chose town-portal first' lines (early portal exercised, knob default ON)"
+evidence: "go test -p 1 ./internal/combat ./internal/env; TestPortalEarly (two life bars, hardcore and softcore); three older tests that pinned the drink-first decision now set the knob 0 or expect the portal (fightend_test, sim_test, pure_test) | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone."
 ---
 
 ## Description

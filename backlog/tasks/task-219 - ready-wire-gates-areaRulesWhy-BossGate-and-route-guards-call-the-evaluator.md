@@ -13,8 +13,7 @@ labels:
   - parked
   - lane-bot
 milestone: m-25
-dependencies:
-  - TASK-214
+dependencies: []
 priority: low
 ordinal: 168000
 card: "ready-wire-gates"
@@ -25,7 +24,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred. Owner rule 2026-12-17: the SoloLeveling-aligned kit gates are the default (docs/decisions.md 2026-12-17 record), so rewiring the gates to the readiness evaluator waits until an earned run proves the kit gates wrong. Dependency TASK-214 is Done and removed. Unfreeze: an earned-run failure traced to the kit gates."
 ---
 
 ## Description

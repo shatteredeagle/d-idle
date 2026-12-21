@@ -1,7 +1,7 @@
 ---
 id: TASK-42600
 title: 'w-act4: swap Act 4 quest words 26/27 to game.exe order and click Tyrael portal 566 for the A4->A5 hop'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'
@@ -17,8 +17,9 @@ ordinal: 4260000
 card: "w-act4"
 no_milestone: "0.1.8 Group 1 cards W-A4WORDS and W-ACT4PORTAL (docs/process/didle-0.1.8-group1-cards-2026-12-10.md)"
 branch: agent/w-act4
-lane: next
+lane: parked
 verified: U
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566."
 owns:
   - "internal/saves/progress.go"
   - "internal/saves/saves_test.go"
@@ -54,3 +55,5 @@ W-A4WORDS and W-ACT4PORTAL of the 0.1.8 Group 1 plan. Hash unchanged (Go tables 
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566.

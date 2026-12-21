@@ -12,10 +12,8 @@ labels:
   - tester
   - lane-ship
 milestone: m-1
-dependencies:
-  - TASK-25
-  - TASK-31
-priority: high
+dependencies: []
+priority: low
 ordinal: 113000
 card: "ghcrpublish"
 owns:
@@ -29,6 +27,8 @@ owns:
 exclusive: []
 contracts: []
 result: "DROPPED by the owner 2026-12-16 (coordinator popup): no registry publish wanted; parked as Deferred, not pulled. Earlier: PREP only (2026-11-08, agent/ghcrprep): inert workflow_dispatch workflow + environment gate written, compose.tester.yml takes D2_IMAGE, static tests, worker-host dry run (smoke PASS, cold build numbers in docs/tester-registry.md). Nothing pushed or run on GitHub; AC 1 and 3 partly (no live registry, no scan on a hosted runner), AC 2 uses compose.tester.yml instead of compose.friends.yml; task stays open for the first publish. Status sync 2026-11-08 (stays open): PREP only, registry publish not done. closecards2: status Done is PREP only (see result); compose.friends.yml and docs/registry-publish.md do not exist on main. closecards3: reopened as In Progress, PREP only. Missing: deploy/d2d-container/compose.friends.yml and docs/registry-publish.md (not on main; compose.tester.yml and docs/tester-registry.md stand in), the first real publish to ghcr.io, the no-Blizzard-data scan on a hosted runner, and the user go for package visibility. Boxes #1 to #3 stay unticked."
+lane: parked
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: DROPPED by the owner 2026-12-16 (docs/decisions.md 2026-12-17 line: no registry publish wanted, parked, not pulled); dependencies TASK-25 and TASK-31 are Done and removed. Unfreeze: only an owner go for a registry publish."
 ---
 
 ## Description

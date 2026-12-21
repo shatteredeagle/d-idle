@@ -1,7 +1,7 @@
 ---
 id: TASK-74622
 title: 'attach404: find why --attach bots answer 404 on /api/vault and /api/characters'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:47:00Z'
@@ -17,13 +17,13 @@ ordinal: 68868000
 card: "attach404"
 branch: agent/attach404
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/attach-404-2026-12-16.md"
 exclusive: []
 contracts: []
-result: "Cause: Game.exe backend never set ladderOptions.vaultRoot/.characters so Fun.Vault/Fun.Characters were nil and the routes unmounted; already fixed on main by vault404 (f19f92f03, 11 min after the probe). Not verified live."
-evidence: "source read at b4df09ecf, git show f19f92f03; docs/probes/attach-404-2026-12-16.md; static read re-confirmed on main (funwire.go and ladder.go mounts, live.go wiring). OPEN live check: rebuild d2bot from main, start the --attach --ladder --watch line on i4, curl GET /api/vault and GET /api/characters with the watch token, expect 200 (Vault exists:false is fine)"
+result: "Cause: Game.exe backend never set ladderOptions.vaultRoot/.characters so Fun.Vault/Fun.Characters were nil and the routes unmounted; already fixed on main by vault404 (f19f92f03, 11 min after the probe). Not verified live. | Cleanup 2026-12-20 (bclean-verify7): research card: the cause (Game.exe backend never set vaultRoot/characters) is found, read from source at b4df09ecf and re-confirmed on main; the only open live check (curl on an --attach bot) is owned by TASK-74391 | Cleanup 2026-12-20 (bclean-verify7): research card: the cause (Game.exe backend never set vaultRoot/characters) is found, read from source at b4df09ecf and re-confirmed on main; the only open live check (curl on an --attach bot) is owned by TASK-74391"
+evidence: "docs/probes/attach-404-2026-12-16.md; live check tracked on TASK-74391 ; earlier: docs/probes/attach-404-2026-12-16.md; live check tracked on TASK-74391 ; earlier: source read at b4df09ecf, git show f19f92f03; docs/probes/attach-404-2026-12-16.md; static read re-confirmed on main (funwire.go and ladder.go mounts, live.go wiring). OPEN live check: rebuild d2bot from main, start the --attach --ladder --watch line on i4, curl GET /api/vault and GET /api/characters with the watch token, expect 200 (Vault exists:false is fine)"
 ---
 
 ## Description

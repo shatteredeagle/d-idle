@@ -1,7 +1,7 @@
 ---
 id: TASK-74365
 title: 'land019p7fix: act gate twoWeapons does not panic without gear tables'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:13:00Z'
@@ -16,13 +16,14 @@ card: "land019p7fix"
 no_milestone: "0.1.9 stack landing (land019), main CI red fix"
 branch: agent/land019-p7fix
 lane: next
-verified: U
+verified: offline
+evidence: "merge commit 81aa42a70b. Closed 2026-12-20 (backlog cleanup verify6): bot fix proven by a runtime red-before/green-after test; no play-behaviour claim made"
 owns:
   - "internal/bot/actgate.go"
   - "internal/bot/actgate_notables_test.go"
 exclusive: []
 contracts: []
-result: "twoWeapons (barb019d, actgate.go) called gear.SkillHandsOK on every board assessment, whose table lookup panics with no gear tables: a fake boot halted on 6 panics (main CI red at ce2668dc4, cmd/d2bot TestRunD2DBootsOnFakeAndStopsCleanly). Now empty hands answer false first and missing tables answer false (fail closed: a gate that needs two weapons stays unmet). TestTwoWeaponsWithoutGearTables (child process, empty tables dir, Barbarian and Paladin) panics on ce2668dc4 and passes with the fix (V, local); the boot test passes with no tables (V). Offline only, not verified live."
+result: "twoWeapons (barb019d, actgate.go) called gear.SkillHandsOK on every board assessment, whose table lookup panics with no gear tables: a fake boot halted on 6 panics (main CI red at ce2668dc4, cmd/d2bot TestRunD2DBootsOnFakeAndStopsCleanly). Now empty hands answer false first and missing tables answer false (fail closed: a gate that needs two weapons stays unmet). TestTwoWeaponsWithoutGearTables (child process, empty tables dir, Barbarian and Paladin) panics on ce2668dc4 and passes with the fix (V, local); the boot test passes with no tables (V). Offline only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

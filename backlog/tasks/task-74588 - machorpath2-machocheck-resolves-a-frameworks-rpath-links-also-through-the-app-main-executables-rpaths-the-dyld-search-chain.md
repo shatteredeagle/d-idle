@@ -3,7 +3,7 @@ id: TASK-74588
 title: >-
   machorpath2: machocheck resolves a framework's @rpath links also through the
   app main executable's rpaths (the dyld search chain)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T02:52:00Z'
@@ -11,7 +11,7 @@ updated_date: '2026-12-16T03:22:00Z'
 labels:
   - ops
   - bug
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: high
 ordinal: 68845000
@@ -19,9 +19,9 @@ card: "machorpath2"
 no_milestone: "dry run 11 finding (run 49703364779), 0.1.10 UI in the downloads"
 branch: agent/machorpath2
 lane: now
-verified: U
-result: "resolveRpath also tries the LC_RPATH entries of the enclosing app main executable(s), cached per app; synthetic-bundle tests pass; not verified on the real Mac app (dry run 12 will show)"
-evidence: "go test -count=1 ./release/machocheck; GOOS=windows go vet; not verified on the real Mac app"
+verified: live
+result: "resolveRpath also tries the LC_RPATH entries of the enclosing app main executable(s), cached per app; synthetic-bundle tests pass; not verified on the real Mac app (dry run 12 will show) | Cleanup 2026-12-20 (bclean-verify7): machocheck (framework rpath through the app main executable) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml) | Cleanup 2026-12-20 (bclean-verify7): machocheck (framework rpath through the app main executable) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml)"
+evidence: "go test -count=1 ./release/machocheck (synthetic bundle tests); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck (synthetic bundle tests); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck; GOOS=windows go vet; not verified on the real Mac app"
 owns:
   - "release/machocheck/main.go"
   - "release/machocheck/main_test.go"

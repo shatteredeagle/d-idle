@@ -1,7 +1,7 @@
 ---
 id: TASK-74664
 title: 'uiresp3: Live and Hero reflow and caps'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
@@ -18,7 +18,7 @@ ordinal: 68894000
 card: "uiresp3"
 branch: agent/uiresp3
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/live.dart"
   - "ui/lib/panels/hero_panel.dart"
@@ -31,8 +31,8 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "six sizes are widget tests, no window screenshots; uiresp9 delivers the matrix"
-result: "merged, not verified live. Live and Hero are centered (Padding) and capped by contentCap(WindowClass, cards); the fixed 460 is gone (460 stays only as the width under an unbounded parent)."
-evidence: "flutter test (hero_*, live_*, uiresp3_widths_test) 63 pass; flutter analyze clean; linux hero_panel.png and shell_wide_1600.png regenerated; macos hero_panel.png and shell_wide_1600.png regenerated on the lab Mac (headless); vault_golden_test fails on the Mac independently (card uivaultgold). owns widened, approved by the coordinator 2026-12-16 (shell_wide_1600 goldens added by the lead after the Linux and Mac runs showed them changing; coordinator told)"
+result: "merged, not verified live. Live and Hero are centered (Padding) and capped by contentCap(WindowClass, cards); the fixed 460 is gone (460 stays only as the width under an unbounded parent). | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test (hero_*, live_*, uiresp3_widths_test) 63 pass; flutter analyze clean; linux hero_panel.png and shell_wide_1600.png regenerated; macos hero_panel.png and shell_wide_1600.png regenerated on the lab Mac (headless); vault_golden_test fails on the Mac independently (card uivaultgold). owns widened, approved by the coordinator 2026-12-16 (shell_wide_1600 goldens added by the lead after the Linux and Mac runs showed them changing; coordinator told) | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

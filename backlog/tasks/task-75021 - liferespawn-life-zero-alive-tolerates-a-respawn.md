@@ -20,6 +20,7 @@ lane: next
 verified: U
 result: "merged, not verified live: life-zero-alive tolerates life 0 for 20s (lifeZeroRespawnGrace, game clock) after the last dead tick; stuck beyond 20s+Secs and never-died heroes still flagged; tested for sorc and pala"
 evidence: "go test ./internal/bot (TestInvariantLifeZeroRespawn) on the worker host"
+live_check: "earned row with a death and respawn: success: no 'life-zero-alive' invariant hit within 20 s of the death, still flagged when stuck beyond 20 s"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"

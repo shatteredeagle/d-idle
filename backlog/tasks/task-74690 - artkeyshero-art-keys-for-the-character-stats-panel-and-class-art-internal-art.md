@@ -3,7 +3,7 @@ id: TASK-74690
 title: >-
   artkeyshero: art keys for the character-stats panel and class art
   (internal/art)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
@@ -19,13 +19,13 @@ ordinal: 68914000
 card: "artkeyshero"
 branch: agent/artkeyshero
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "internal/art"
 exclusive: []
 contracts: []
-result: "merged, not verified live (no play change). Real install test run on the worker host: panel-char 320x432, class-<code> and classtab-<code> exist for all 7 classes (tabs 36x29). Palettes by name: panel-char ACT1, class-<code> fechar, classtab-<code> Menu0 (picked by neighbour-pixel roughness, not viewed; Menu0 is U). No wire change: keys ride the existing art route."
-evidence: "D2ART_INSTALL=<install> go test -count=1 -p 1 -run 'TestRealHeroArt|TestRealArt' ./internal/art; go test -p 1 ./internal/art; GOOS=windows go vet ./internal/art"
+result: "merged, not verified live (no play change). Real install test run on the worker host: panel-char 320x432, class-<code> and classtab-<code> exist for all 7 classes (tabs 36x29). Palettes by name: panel-char ACT1, class-<code> fechar, classtab-<code> Menu0 (picked by neighbour-pixel roughness, not viewed; Menu0 is U). No wire change: keys ride the existing art route. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change Real-install test run on the worker host is in the evidence (V)."
+evidence: "D2ART_INSTALL=<install> go test -count=1 -p 1 -run 'TestRealHeroArt|TestRealArt' ./internal/art; go test -p 1 ./internal/art; GOOS=windows go vet ./internal/art | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

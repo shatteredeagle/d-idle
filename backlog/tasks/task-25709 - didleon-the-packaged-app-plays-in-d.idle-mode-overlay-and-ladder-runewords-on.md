@@ -1,8 +1,6 @@
 ---
 id: TASK-25709
-title: >-
-  didleon: the packaged app plays in d.idle mode (overlay and ladder runewords
-  on)
+title: "didleon: the packaged app plays in d.idle mode (overlay and ladder runewords on)"
 status: Verify
 assignee:
   - credit-runner
@@ -24,6 +22,7 @@ ship: on
 evidence: "d2d log line 'ladder runewords: on (d.idle mode)' and info overlay=<hash8> in the soak bundle"
 verified: U
 result: "Packaged app (all OS) now plays in d.idle mode: overlay fragments ship in d2d/overlay (didlepack --overlay, 3 workflows), plan passes --overlay-dir, ladder runewords on via knob items.ladderRunewords (one route) when the overlay is on; vanilla heroes load unchanged. Offline tests only; not verified live (checklist in docs/standalone-bundle.md). Release note: the app now runs in d.idle mode: Marks bank, currency rows and ladder runewords."
+live_check: "next bundle soak (Mac or Linux stand-in): grep the d2d log for 'ladder runewords: on (d.idle mode)' and the info line overlay=<hash8>; success = both present on a packaged app start (docs/standalone-bundle.md checklist)"
 owns:
   - "cmd/didlepack"
   - "cmd/didlebundle"
@@ -52,3 +51,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: next bundle soak (Mac or Linux stand-in): grep the d2d log for 'ladder runewords: on (d.idle mode)' and the info line overlay=<hash8>; success = both present on a packaged app start (docs/standalone-bundle.md checklist)

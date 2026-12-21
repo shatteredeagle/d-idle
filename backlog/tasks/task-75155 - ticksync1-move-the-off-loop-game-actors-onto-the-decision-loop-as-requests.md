@@ -16,8 +16,9 @@ priority: medium
 ordinal: 69077000
 card: "ticksync1"
 branch: agent/ticksync1
-lane: next
+lane: later
 verified: U
+lane_note: "re-scoped by backlog cleanup 2026-12-20: drvspike (TASK-75154, docs/probes/drvspike.md section 5) found only save and quit off the owner in T6 runs, guardreg and featsread are merged and the stretched T6 is green to the run end (sr-p5-t6-stretch5.md); what is left is questboard, invdesk, feats and pact on the loop (25 to 40 h, U), not exercised by any T6; start when a T6 that exercises them (quest turn-in) shows a divergence"
 owns:
   - "internal/d2dctl/client.go"
   - "internal/d2dinput/pacer.go"

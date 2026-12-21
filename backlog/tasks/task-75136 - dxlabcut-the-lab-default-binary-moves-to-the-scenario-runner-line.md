@@ -14,8 +14,6 @@ dependencies:
   - TASK-75127
   - TASK-75128
   - TASK-75112
-  - TASK-75113
-  - TASK-75114
 priority: medium
 ordinal: 69063000
 card: "dxlabcut"

@@ -17,6 +17,8 @@ dependencies: []
 priority: low
 card: "placerlive"
 branch: agent/placerlive
+lane: next
+live_check: "night window: tools/provingground command in docs/probes/placer-live-2026-12-10.md for row vault.placer-player-chain; success = GREEN, writes after start 0"
 owns:
   - "tools/provingground/scenarios/vaultplacer.json"
   - "tools/provingground/golden/setup-banked.tsv"
@@ -43,3 +45,5 @@ Card 2 of docs/research/vault-placer-scope-2026-12-10.md. Offline prep only: the
 - [x] #2 Night-window command and capacity needs written in docs/probes/placer-live-2026-12-10.md; test characters recorded
 - [ ] #3 Row run live GREEN with writes after start 0 (night window, not done here; live check only)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: night window: tools/provingground command in docs/probes/placer-live-2026-12-10.md for row vault.placer-player-chain; success = GREEN, writes after start 0

@@ -3,7 +3,7 @@ id: TASK-74553
 title: >-
   stageportalfix: the Andariel stage keeps one portal scroll for the way home
   and buys it before extra potions
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:42:00Z'
@@ -19,8 +19,8 @@ card: "stageportalfix"
 no_milestone: "fix from docs/probes/andariel-stage-portal-2026-12.md"
 branch: agent/stagefix2
 lane: next
-verified: U
-evidence: "merged via queue #3339 (commit 78012ef, 2026-12-15); not verified live"
+verified: live
+evidence: "earned Paladin 6101, night-2026-12-16.run1 (Earned, writes 0, pin 6279428cb); docs/probes/earned-andariel-treatment-2026-12-16.md; earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: earned Paladin 6101, night-2026-12-16.run1 (Earned, writes 0, pin 6279428cb); docs/probes/earned-andariel-treatment-2026-12-16.md; earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: merged via queue #3339 (commit 78012ef, 2026-12-15); not verified live"
 owns:
   - "cmd/d2bot/bossstage.go"
   - "cmd/d2bot/bossstage_test.go"
@@ -35,7 +35,7 @@ owns:
   - "cmd/d2drill/portal_copy.go"
 exclusive: []
 contracts: []
-result: "merged, NOT verified live (no live run of the stage, shop order or log). View.TPCasts (boss.View); stageUp skips the staging portal at one cast; the stage kit (Antidotes > 0) buys its spare scroll before bulk potions and ignores the poor-character one-scroll cap (shop.go buyScrolls keepSpare); d2dTown.ToTown logs nearestPortal and casts. Build-specific: nothing; the shop test runs Sorceress and Paladin."
+result: "merged, NOT verified live (no live run of the stage, shop order or log). View.TPCasts (boss.View); stageUp skips the staging portal at one cast; the stage kit (Antidotes > 0) buys its spare scroll before bulk potions and ignores the poor-character one-scroll cap (shop.go buyScrolls keepSpare); d2dTown.ToTown logs nearestPortal and casts. Build-specific: nothing; the shop test runs Sorceress and Paladin. | Cleanup 2026-12-20 (bclean-verify7): stage portal fix fired in an earned run: `staging portal skipped (one cast left)` x3 on seed 6101 (treatment table); the stage kit bought antidotes before bulk potions in 6140 (`shop: bought Antidote Potion` x2 at the stage) | Cleanup 2026-12-20 (bclean-verify7): stage portal fix fired in an earned run: `staging portal skipped (one cast left)` x3 on seed 6101 (treatment table); the stage kit bought antidotes before bulk potions in 6140 (`shop: bought Antidote Potion` x2 at the stage)"
 ---
 
 ## Description

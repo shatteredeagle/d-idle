@@ -3,7 +3,7 @@ id: TASK-74572
 title: >-
   changelogprune: sharedgen moves old merged lines of CHANGELOG.md to a monthly
   archive
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:59:00Z'
@@ -19,9 +19,9 @@ card: "changelogprune"
 no_milestone: "ops lane chore, board size"
 branch: agent/changelogprune
 lane: next
-verified: U
-result: "sharedgen prune_file() generalises prune_backlog(): CHANGELOG.md over 400,000 bytes moves sg lines older than 14 days (date taken from the BACKLOG line with the same marker, BACKLOG.md or its archives; lines without a date stay) into docs/archive/CHANGELOG-merged-YYYY-MM[-NN].md (cap 200,000 bytes), archives git-added before CHANGELOG.md is replaced, archive markers count as present in add_lines. Verified offline only (unit tests, scratch-clone rehearsal of the merge.sh sequence); not verified on a real merge."
-evidence: "python3 -I tools/sharedgen/test_sharedgen.py (26 tests ok); scratch clone: SHAREDGEN_PRUNE_BYTES=200000 python3 -I tools/sharedgen/sharedgen.py apply ...; git add -u; git commit: commit holds docs/archive/CHANGELOG-merged-2026-11.md, CHANGELOG.md 311623 -> 219400 bytes, 1162 lines moved, archive 92412 bytes, second run changed nothing"
+verified: offline
+result: "sharedgen prune_file() generalises prune_backlog(): CHANGELOG.md over 400,000 bytes moves sg lines older than 14 days (date taken from the BACKLOG line with the same marker, BACKLOG.md or its archives; lines without a date stay) into docs/archive/CHANGELOG-merged-YYYY-MM[-NN].md (cap 200,000 bytes), archives git-added before CHANGELOG.md is replaced, archive markers count as present in add_lines. Verified offline only (unit tests, scratch-clone rehearsal of the merge.sh sequence); not verified on a real merge. | Cleanup 2026-12-20 (bclean-verify7): changelog prune proven by unit tests and a scratch-clone rehearsal; CHANGELOG.md is below the 400000-byte trigger so no real prune has been needed yet | Cleanup 2026-12-20 (bclean-verify7): changelog prune proven by unit tests and a scratch-clone rehearsal; CHANGELOG.md is below the 400000-byte trigger so no real prune has been needed yet"
+evidence: "tools/sharedgen/test_sharedgen.py (26 tests) ; earlier: tools/sharedgen/test_sharedgen.py (26 tests) ; earlier: python3 -I tools/sharedgen/test_sharedgen.py (26 tests ok); scratch clone: SHAREDGEN_PRUNE_BYTES=200000 python3 -I tools/sharedgen/sharedgen.py apply ...; git add -u; git commit: commit holds docs/archive/CHANGELOG-merged-2026-11.md, CHANGELOG.md 311623 -> 219400 bytes, 1162 lines moved, archive 92412 bytes, second run changed nothing"
 owns:
   - "tools/sharedgen/sharedgen.py"
   - "tools/sharedgen/test_sharedgen.py"
