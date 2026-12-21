@@ -139,6 +139,14 @@ type SafetyInput struct {
 // castBlocked reports whether a town portal cast is too exposed now, with the reason.
 func (in SafetyInput) castBlocked() (bool, string) { return in.CastGuard.Blocked(in.Adjacent, in.Life) }
 
+// castRefused reports that the portal guard of the knob in force (the old count rule or the damage guards) refuses the
+// cast now and the waiver does not apply. Unlike exposedCast it does not wait for combat.castGuardMode 3: a refused cast is
+// refused whatever the mode, and a verdict that needs it cannot be carried out (card leavefall).
+func (in SafetyInput) castRefused() bool {
+	b, _ := in.castBlocked()
+	return b && !castWaived(in.Softcore, in.Life, in.Max, in.chickenLine())
+}
+
 func pct(v, max int) int {
 	if max <= 0 {
 		return 0
@@ -155,7 +163,40 @@ func pct(v, max int) int {
 //	mana <  mana%:       mana potion
 //	hurt, out of a fight and few healing potions left: town portal (free healing, restock)
 func Decide(in SafetyInput) SafetyAction {
-	return meleeCastGuard(in, decideBase(in))
+	return leaveFall(in, meleeCastGuard(in, decideBase(in)))
+}
+
+// leaveFall is card leavefall (RN6181: the hero chose crowd-abandon with an empty belt, the cast was refused and no step
+// existed, and the verdict came back 3 to 4 times in 60 ms; 151 drink-against-leave disagreements per arm). A crowd verdict
+// that cannot run is not returned: a CrowdAbandon needs a scroll and either a step away (then the cast) or a cast the guard
+// accepts; a CrowdRetreat needs a step. Otherwise the next rung, in the same look: a ready potion under the crowd drink
+// line, a step away, else the fight goes on (the chicken line is decideBase's and stays above this rule). Verdicts that can
+// run, and every other action, pass unchanged.
+func leaveFall(in SafetyInput, a SafetyAction) SafetyAction {
+	switch a {
+	case CrowdAbandon:
+		if in.HasPortal && (in.CanRetreat || !in.castRefused()) {
+			return a
+		}
+	case CrowdRetreat:
+		if in.CanRetreat {
+			return a
+		}
+	default:
+		return a
+	}
+	if pct(in.Life, in.Max) < in.Tune.CrowdDrinkPct {
+		switch {
+		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
+			return DrinkLife
+		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
+			return DrinkRejuv
+		}
+	}
+	if in.CanRetreat {
+		return CrowdRetreat
+	}
+	return SafetyNone
 }
 
 // meleeCastGuard replaces a town portal cast that is too exposed (cards fixportalmelee, portalguard). A hit does NOT
@@ -172,7 +213,7 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 	if in.Softcore {
 		// death is inevitable (owner 2026-12-14): an exposed cast is still tried at the chicken line, and above it a ready
 		// potion or the fight goes on instead of leaving the game; only neither potion nor portal leaves (softcoreReflex).
-		if blocked, _ := in.castBlocked(); !blocked || pct(in.Life, in.Max) <= in.chickenLine() {
+		if !in.castRefused() {
 			return a
 		}
 		switch {
@@ -183,7 +224,8 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && !in.Staged:
 			// Card nopotion (V, 636 logged cases, docs/probes/fable-review-fbsafety-2026-12-18.md finding 3): nothing to drink
 			// and the cast too exposed used to return nothing from the drink line to the chicken line. Step away first, then
-			// cast (crowdAct); it skips the walk when a runner is close, a pack potion exists or no step is possible.
+			// cast (crowdAct); it skips the walk when a runner is close, a pack potion exists or no step is possible. Card
+			// leavefall: leaveFall turns it into the next rung when no step exists (CanRetreat, filled by Fighter.safety).
 			return CrowdAbandon
 		}
 		return SafetyNone

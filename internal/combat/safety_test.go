@@ -61,7 +61,7 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 		max  int
 	}{{"sorceress", 300}, {"paladin", 900}} {
 		mk := func(pctLife int, soft bool, mod func(*SafetyInput)) SafetyInput {
-			in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, InFight: true, HasPortal: true, Adjacent: 8,
+			in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, InFight: true, HasPortal: true, Adjacent: 8, CanRetreat: true,
 				Softcore: soft, Tune: env.DefaultCombatTuning()}
 			if mod != nil {
 				mod(&in)
@@ -81,6 +81,7 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 			{"30 softcore, no potion, exposed: retreat then portal", mk(30, true, nil), CrowdAbandon},
 			{"26 softcore, no potion, exposed: retreat then portal", mk(26, true, nil), CrowdAbandon},
 			{"20 softcore, at the chicken line: portal unchanged", mk(20, true, nil), TownPortal},
+			{"39 softcore, no potion, exposed, no step: fight on (card leavefall)", mk(39, true, func(in *SafetyInput) { in.CanRetreat = false }), SafetyNone},
 			{"39 softcore, potion ready: drink", mk(39, true, potion), DrinkLife},
 			{"39 softcore, potion on cooldown: unchanged none", mk(39, true, cooldown), SafetyNone},
 			{"39 softcore, staged: unchanged none", mk(39, true, staged), SafetyNone},
@@ -91,5 +92,90 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 				t.Errorf("%s %s: got %v want %v", b.name, c.name, got, c.want)
 			}
 		}
+	}
+}
+
+// Card leavefall (RN6181: 13 hostiles, life low, empty belt, 151 drink-against-leave disagreements per arm): a leave verdict
+// that cannot be carried out (a scroll but a refused cast and no step away, or no scroll and no step) falls to the next rung
+// in the same look. The rule reads no class; two life bars stand in for the Sorceress and the Paladin. Decide takes no class
+// or build, so there is no unknown-class path to test here.
+func TestLeaveFall(t *testing.T) {
+	var hp Belt
+	hp.Cols[0] = BeltColumn{PotionHealing, 3, 4, false}
+	for _, b := range []struct {
+		name string
+		max  int
+	}{{"sorceress", 300}, {"paladin", 900}} {
+		for _, soft := range []bool{false, true} {
+			mk := func(pctLife int, mod func(*SafetyInput)) SafetyInput {
+				in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, InFight: true, Crowd: 13, Adjacent: 8, HasPortal: true,
+					Softcore: soft, Tune: env.DefaultCombatTuning()}
+				if mod != nil {
+					mod(&in)
+				}
+				return in
+			}
+			noScroll := func(in *SafetyInput) { in.HasPortal = false }
+			step := func(in *SafetyInput) { in.CanRetreat = true }
+			potion := func(in *SafetyInput) { in.Belt, in.HealReady = hp, true }
+			open := func(in *SafetyInput) { in.Adjacent = 0 }
+			walk := func(in *SafetyInput) { in.Crowd, in.Walking = 15, true }
+			arrival := func(in *SafetyInput) { in.Arrival, in.Crowd = true, 3 }
+			for _, c := range []struct {
+				name string
+				in   SafetyInput
+				want SafetyAction
+			}{
+				// the RN6181 state: nothing to drink, a refused cast or no scroll, no step away: fight on
+				{"66 scroll, cast refused, no step, no potion: fight on", mk(66, nil), SafetyNone},
+				{"66 no scroll, no step, no potion: fight on", mk(66, noScroll), SafetyNone},
+				// next rung: a drink when the belt has a potion (crowd drink line 65)
+				{"60 scroll, cast refused, no step, potion: drink", mk(60, potion), DrinkLife},
+				// next rung: a step away when one exists
+				{"66 scroll, cast refused, step exists: retreat", mk(66, step), CrowdRetreat},
+				{"66 walking crowd 15, cast refused, no step: no leave verdict", mk(66, walk), SafetyNone},
+				{"66 walking crowd 15, cast refused, step: abandon (step, then cast)", mk(66, func(in *SafetyInput) { walk(in); step(in) }), CrowdAbandon},
+				{"60 walking crowd 15, cast refused, no step, potion: drink", mk(60, func(in *SafetyInput) { walk(in); potion(in) }), DrinkLife},
+				{"66 no scroll, step exists: retreat", mk(66, func(in *SafetyInput) { noScroll(in); step(in) }), CrowdRetreat},
+				// unchanged: a cast that will be accepted still leaves
+				{"66 scroll, cast open: portal", mk(66, open), TownPortal},
+				{"66 walking crowd 15, cast open: abandon", mk(66, func(in *SafetyInput) { walk(in); open(in) }), CrowdAbandon},
+				{"66 walking crowd 15, cast open, step exists: abandon", mk(66, func(in *SafetyInput) { walk(in); open(in); step(in) }), CrowdAbandon},
+				// arrival: same ladder
+				{"arrival, scroll, cast open: abandon", mk(66, func(in *SafetyInput) { arrival(in); open(in) }), CrowdAbandon},
+				{"arrival, scroll, cast refused, step: abandon", mk(66, func(in *SafetyInput) { arrival(in); step(in) }), CrowdAbandon},
+				{"arrival, scroll, cast refused, no step: no leave verdict", mk(66, arrival), SafetyNone},
+				{"arrival, no scroll, step: retreat", mk(66, func(in *SafetyInput) { arrival(in); noScroll(in); step(in) }), CrowdRetreat},
+				// the chicken line still leaves a hardcore hero
+				{"20 no scroll, no potion: chicken line", mk(20, noScroll), map[bool]SafetyAction{false: Chicken, true: Chicken}[soft]},
+			} {
+				if got := Decide(c.in); got != c.want {
+					t.Errorf("%s soft=%v %s: got %v want %v", b.name, soft, c.name, got, c.want)
+				}
+			}
+		}
+	}
+}
+
+// The same state asked again after the step failed: the verdict is not repeated more than twice in five looks.
+func TestLeaveFallNoRepeat(t *testing.T) {
+	in := SafetyInput{Life: 198, Max: 300, InFight: true, Crowd: 13, Adjacent: 8, HasPortal: true, CanRetreat: true,
+		Softcore: true, Tune: env.DefaultCombatTuning()}
+	same, last := 0, SafetyNone
+	for look := 0; look < 5; look++ {
+		a := Decide(in)
+		if a == last && a != SafetyNone {
+			same++
+		}
+		last = a
+		if a == CrowdAbandon || a == CrowdRetreat {
+			in.CanRetreat = false // the step went nowhere (retreatFailedRecently)
+		}
+	}
+	if same > 1 {
+		t.Errorf("verdict repeated %d times in 5 looks", same+1)
+	}
+	if a := Decide(in); a != SafetyNone {
+		t.Errorf("after a failed step: got %v want none", a)
 	}
 }

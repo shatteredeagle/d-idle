@@ -363,6 +363,9 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
+	if in.InFight && in.Softcore && !in.CanRetreat && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 {
+		in.CanRetreat = f.canRetreat(snap, hs) // card leavefall: the potionless abandon (meleeCastGuard) needs a step to take
+	}
 	if in.Tune.CrowdN > 0 {
 		if in.Crowd >= in.Tune.CrowdN {
 			in.CanRetreat = f.canRetreat(snap, hs)
