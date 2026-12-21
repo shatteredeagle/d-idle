@@ -1,7 +1,7 @@
 ---
 id: TASK-1077
 title: 'tuningwrite: atomic, size-checked tuning.json writes and loud restore'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:22:00Z'
@@ -16,7 +16,6 @@ dependencies: []
 priority: medium
 ordinal: 517000
 card: "tuningwrite"
-lane: next
 owns:
   - "internal/store/"
   - "internal/bot/tuner.go"
@@ -24,7 +23,9 @@ owns:
   - "tools/flip/"
 exclusive: []
 contracts: []
-result: "store.writeAtomic refuses writes under 20 bytes, checks the temp size before rename, ENOSPC keeps the old file; Tuner logs one Warn with the restored knob count (restore from the existing .bak); flip.py verify and pre-flip fail hard on a zero-byte or missing file. Offline only, not verified live."
+result: "store.writeAtomic refuses writes under 20 bytes, checks the temp size before rename, ENOSPC keeps the old file; Tuner logs one Warn with the restored knob count (restore from the existing .bak); flip.py verify and pre-flip fail hard on a zero-byte or missing file. Offline only, not verified live. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Accepted in the 2026-12-03 verify sweep (top 10 by risk); all three boxes were ticked."
+verified: offline
+evidence: "docs/probes/verify-sweep-2026-12-03.md row 8 (V): go test ./internal/store; re-run 2026-12-20 on the builder at bd986c0417, ok"
 ---
 
 ## Description

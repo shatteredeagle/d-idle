@@ -15,7 +15,7 @@ dependencies: []
 priority: medium
 ordinal: 502000
 card: "skillhand"
-result: "cmd skill now sends the hand as 1 or 0 and no unit as -1, the numbers d2d reads on stock and fork builds; before, the word left read as the right hand, which the single-player world ignores, and unit 0 skipped the at-the-spot swing (only the aura probe sent that today). Offline tests, not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live a Paladin Zeal or Smite with cmd skill <id> x y -1 1 swings at the spot on a sandbox."
+result: "cmd skill now sends the hand as 1 or 0 and no unit as -1, the numbers d2d reads on stock and fork builds; before, the word left read as the right hand, which the single-player world ignores, and unit 0 skipped the at-the-spot swing (only the aura probe sent that today). Offline tests, not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live a Paladin Zeal or Smite with cmd skill <id> x y -1 1 swings at the spot on a sandbox. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: next
 owns:
   - "internal/d2dctl/verbs.go"
@@ -30,6 +30,7 @@ owns:
   - "docs/d2dctl.md"
 exclusive: []
 contracts: []
+live_check: "sandbox Paladin: `cmd skill <id> x y -1 1` with Zeal or Smite selected; success = the hero swings at the spot (hand 1, unit -1) and the log shows the cast"
 ---
 
 ## Description

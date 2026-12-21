@@ -11,14 +11,15 @@ labels:
   - T4
 milestone: m-22
 dependencies: []
-priority: low
+priority: high
 ordinal: 446000
 card: "epic-class-paladin"
 owns:
   - "docs/epics/epic-class-paladin.md"
 exclusive: []
 contracts: []
-lane: later
+lane: next
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -39,3 +40,9 @@ Class epic for the Paladin. Builds in internal/plandata: build-paladin-normal30.
 - [ ] #6 Paladin: a fresh-hero live Normal run (no cheats, writes after start 0) reaches the end of Act N; record N and the real clvl (today: no uncheated live run recorded here, U).
 - [ ] #7 Paladin: known blockers listed and closed. Current: Smith stand click RED, Tools reward word 0x204e (drill.tools.merc17), Andariel margin at clvl 21, Act 2 flaky fights, Duriel hover scan, Acts 3 to 5 RED.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: the Paladin is the first class to be green in Act 1 (owner rule: first class green opens the act for the others); priority high, lane next. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

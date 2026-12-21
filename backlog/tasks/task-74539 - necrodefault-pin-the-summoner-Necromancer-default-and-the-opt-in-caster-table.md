@@ -1,7 +1,7 @@
 ---
 id: TASK-74539
 title: 'necrodefault: pin the summoner Necromancer default and the opt-in caster table'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
@@ -11,15 +11,14 @@ labels:
   - lane-bot
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 68814000
 card: "necrodefault"
 branch: agent/tablesplan
-lane: next
+lane: parked
 verified: U
-partial: true
-partial_reason: "the files the work needs are outside owns (see result); the coordinator widens owns or splits a wiring card"
 result: "partial, not merged, not verified live: TestDefaultTablesAndOptIns pins necromancer_summoner_normal30 as default and necromancer_leveling_normal30 as opt-in (plus the Sorceress pair), decision and V probes recorded in the test comment; the build tag text (box 2) needs the mirror docs/plan/data/build-necromancer_summoner_normal30.json too (TestPlanDataMirror), which is outside owns; no row change"
+lane_note: "parked by backlog cleanup 2026-12-20: Necromancer is a third class, frozen (owner freeze 2026-12-14); box 1 is on main (d66bb3cc40, internal/plandata/defaulttables_test.go); box 2 (build tag text, needs the docs/plan/data mirror in owns) waits until the owner lifts the third-class freeze"
 owns:
   - "internal/plandata/"
 exclusive: []

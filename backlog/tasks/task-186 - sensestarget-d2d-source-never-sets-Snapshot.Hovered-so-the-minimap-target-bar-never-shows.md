@@ -23,7 +23,9 @@ owns:
   - "internal/combat/fighter.go"
 exclusive: []
 contracts: []
-result: "Offline only. unitSource.Attacking (fed by combat.Fighter.Attacking) flags the attacked monster; d2d has per-monster HP (cur/max) so lifePct needs no fake. Not verified live: no live lockstep poll showing lifePct falling. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Test with two classes (Sorceress, Paladin) and a live lockstep poll shows lifePct falling during a fight."
+result: "Offline only. unitSource.Attacking (fed by combat.Fighter.Attacking) flags the attacked monster; d2d has per-monster HP (cur/max) so lifePct needs no fake. Not verified live: no live lockstep poll showing lifePct falling. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Test with two classes (Sorceress, Paladin) and a live lockstep poll shows lifePct falling during a fight. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "later"
+live_check: "lockstep poll on a Paladin and a Sorceress hero during a fight: GET the minimap target bar field (Snapshot.Hovered / unitSource.Attacking), success = lifePct falls over consecutive polls; run in a Proving Ground fight scenario, not an earned run"
 ---
 
 ## Description

@@ -21,6 +21,7 @@ owns:
   - "tools/provingground/scenarios/evidence.json"
 exclusive: []
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +38,9 @@ Lab 2026-11-28 (docs/probes/lab-night-results-2026-11-28c.md): evid.missile-dodg
 - [ ] #2 Either d2.MissileKindByName classes that missile as dangerous with a test for it and one other monster missile, or the scenario spawns a monster whose missile is in the table and the note says why the Gloam bolt is left out
 - [ ] #3 evid.missile-dodge GREEN on Paladin and Sorceress on the lab, outcomes counted
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: still valid: no Gloam missile fix on main since 2026-11-28 (git log --grep missile; d2.MissileKindByName unchanged); low priority, lane later.
+<!-- SECTION:NOTES:END -->

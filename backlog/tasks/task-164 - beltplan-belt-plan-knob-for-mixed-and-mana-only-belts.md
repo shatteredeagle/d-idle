@@ -12,8 +12,7 @@ labels:
   - G-C
   - lane-bot
 milestone: m-4
-dependencies:
-  - TASK-128
+dependencies: []
 priority: medium
 ordinal: 131000
 card: "beltplan"
@@ -31,7 +30,9 @@ owns:
   - "cmd/d2bot/resource_test.go"
 exclusive: []
 contracts: []
-result: "Built and tested offline, whole-repo gate green on the worker host. NOT verified live: the live drill was skipped (host busy: 18 game processes, load 7; no free hidden instance claimed). Drill checklist in docs/belt-plan.md. Status sync 2026-11-08 (stays open): live drill skipped. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live drill all mana (or skipped with reason)."
+result: "Built and tested offline, whole-repo gate green on the worker host. NOT verified live: the live drill was skipped (host busy: 18 game processes, load 7; no free hidden instance claimed). Drill checklist in docs/belt-plan.md. Status sync 2026-11-08 (stays open): live drill skipped. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live drill all mana (or skipped with reason). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "next"
+live_check: "drain night with a mana-only or mixed belt hero: run docs/belt-plan.md drill checklist (town.beltPlan set), success = belt shows all-mana columns after the belt fill log line; evidence: earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description

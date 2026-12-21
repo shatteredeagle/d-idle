@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-api
 milestone: m-8
-dependencies:
-  - TASK-75119
+dependencies: []
 priority: medium
 ordinal: 69053000
 card: "dxcontract"

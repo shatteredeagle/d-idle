@@ -1,7 +1,7 @@
 ---
 id: TASK-53103
 title: 'rung: Mac stand-in soak run G record (merc tripwire waived)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:16:00Z'
@@ -14,11 +14,12 @@ dependencies: []
 priority: medium
 ordinal: 52901000
 card: "rung"
-result: "Run G started 2026-12-10 22:09:37 EST on the lab Mac mini, same rc bundle, merc tripwire waived by owner decision via TRIP_MERC_GRACE_S=999999; start recorded, outcome not yet known (not a live-verified result)."
+result: "start record merged (98e743c51c). Outcome: run G stalled at h6 on Blood Raven (own town portal counted as an outside cancel), analysed in docs/probes/standin-soaks-h6-stall-2026-12-11.md (card h6stall). The 0.1.6 rc stand-in soak is history; closed by backlog cleanup 2026-12-20. Not a live-verified pass."
 branch: agent/rung
 lane: next
 verified: U
-controls: TODO
+controls: "free: start record only; the run's outcome is analysed in docs/probes/standin-soaks-h6-stall-2026-12-11.md"
+evidence: "docs/probes/mac-soak-runG-2026-12-10.md, docs/probes/standin-soaks-h6-stall-2026-12-11.md"
 owns:
   - "docs/probes/mac-soak-runG-2026-12-10.md"
 exclusive: []

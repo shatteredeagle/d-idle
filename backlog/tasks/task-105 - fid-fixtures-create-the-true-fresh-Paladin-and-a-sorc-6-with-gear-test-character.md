@@ -1,7 +1,7 @@
 ---
 id: TASK-105
 title: 'fid-fixtures: create the true fresh Paladin and a sorc-6 with gear test character'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T21:49:00Z'
@@ -16,11 +16,17 @@ dependencies:
 priority: medium
 ordinal: 103000
 card: "fid-fixtures"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
 lane: next
+result: "obsolete: fresh Paladins created normally with zero writes exist and are logged (docs/probes/test-characters.md rows 2026-11-15 Doofer and 2026-11-28 Questy); the sorc-6 fixture only served the same-save game.exe probe, whose reader card TASK-72 is Deferred (direction review 2026-11-07)."
+evidence: "docs/probes/test-characters.md (rows 2026-11-15 and 2026-11-28); docs/research/fidelity-probe-run1.md"
+verified: U
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +43,9 @@ Run 1 and 2 of the same-save probe lack a true fresh Paladin (Pally is clvl 4) a
 - [ ] #2 Sorceress clvl 6 with gear: genuinely played to clvl 6, or a SETUP write used and the character tagged CHEATED
 - [ ] #3 Each log row: name, class, how created, writes used, date, CHEATED/IMPOSSIBLE tag
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: closed: obsolete: fresh Paladins created normally with zero writes exist and are logged (docs/probes/test-characters.md rows 2026-11-15 Doofer and 2026-11-28 Questy); the sorc-6 fixture only served the same-save game.exe probe, whose reader card TASK-72 is Deferred (direction review 2026-11-07).
+<!-- SECTION:NOTES:END -->

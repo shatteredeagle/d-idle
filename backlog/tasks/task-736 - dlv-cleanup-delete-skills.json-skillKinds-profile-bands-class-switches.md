@@ -10,7 +10,12 @@ labels:
   - chore
   - lane-bot
 milestone: m-17
-dependencies: []
+dependencies:
+  - TASK-723
+  - TASK-727
+  - TASK-730
+  - TASK-731
+  - TASK-732
 priority: medium
 parent_task_id: TASK-1331
 ordinal: 357000
@@ -21,7 +26,8 @@ owns:
   - "tools/ci/"
 exclusive: []
 contracts: []
-lane: next
+lane: later
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -40,3 +46,9 @@ Design: docs/design/fable-review-2026-11-21/combat-engine-d-cards.md (user-appro
 - [ ] #4 Knob combat.delivery.<driver> 0/1/2 where a driver ships; rollback is the knob
 - [ ] #5 go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakcheck clean
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: still valid: skills.json is now generated (internal/combat/classdata/skills.json, dlv-data TASK-718) and skillKinds is still read in internal/delivery and internal/agency; the delete waits for every driver knob at 2, so the open dlv slices are its dependencies. lane later.
+<!-- SECTION:NOTES:END -->

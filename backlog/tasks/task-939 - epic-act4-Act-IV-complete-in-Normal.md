@@ -1,7 +1,7 @@
 ---
 id: TASK-939
 title: 'epic-act4: Act IV complete in Normal'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-26T03:03:00Z'
@@ -19,7 +19,9 @@ owns:
   - "docs/epics/epic-act4.md"
 exclusive: []
 contracts: []
-lane: later
+lane: parked
+lane_note: "Freeze (owner 2026-12-14, AGENTS.md Freeze): no new Act 3 to 5 quest chains until a class is green there; Act 2 for other classes opens only when the Paladin is green in Act 2. Unpark when a class is green in Act 2 and the owner lifts the Act 3-5 freeze."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -40,3 +42,9 @@ Act IV epic (Normal). Quests, bosses and areas below; the living status is docs/
 - [ ] #6 Docs: an act page in docs/ (docs/act4.md) with the quest map and known issues, current with the board data.
 - [ ] #7 Works for the default Sorceress and at least one other class (build flexibility rule); drill matrix rows exist for both.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: Freeze (owner 2026-12-14, AGENTS.md Freeze): no new Act 3 to 5 quest chains until a class is green there; Act 2 for other classes opens only when the Paladin is green in Act 2. Unpark when a class is green in Act 2 and the owner lifts the Act 3-5 freeze.
+<!-- SECTION:NOTES:END -->
