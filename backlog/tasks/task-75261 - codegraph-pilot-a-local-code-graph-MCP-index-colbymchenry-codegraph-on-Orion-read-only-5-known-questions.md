@@ -14,7 +14,7 @@ priority: low
 ordinal: 69148000
 card: "codegraph"
 no_milestone: "owner-approved tool pilot 2026-12-21"
-branch: agent/board-1220q
+branch: agent/codegraph
 lane: next
 result: "pilot done, verdict adopt for some lanes (bot, api leads) as optional read-only helper: 47 s index, 2.8 GB peak RSS, 322 MB disk; 3 of 5 questions right or near, 2 misses (layer edges, string knob key); not verified beyond this pilot, MCP server and token savings untested"
 verified: U
