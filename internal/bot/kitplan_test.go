@@ -209,7 +209,7 @@ func TestEarlyRouteClosesBelowTheLevelAndTheKit(t *testing.T) {
 		{d2.Paladin, 8, 3, 69, "life 180 needed"}, // the Questy hero: clvl 8, nothing in vitality
 		{d2.Sorceress, 7, 3, 120, "level 8 needed"},
 		{d2.Sorceress, 8, 2, 120, ""},
-		{d2.Sorceress, 8, 3, 60, "life 100 needed"},
+		{d2.Sorceress, 8, 3, 60, ""}, // card upfloor: no caster life floor on this road
 	} {
 		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
 		g.w.set(func(w *world) {

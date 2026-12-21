@@ -23,7 +23,20 @@ func TestUndergroundPassageCasterLifeFloorDropped(t *testing.T) {
 		{d2.Paladin, 100, "life 180 needed for the underground_passage road"},
 	} {
 		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
-		g.w.set(func(w *world) { w.class, w.level, w.area, w.maxL, w.life = tc.class, 12, 1, tc.maxL, tc.maxL })
+		g.w.set(func(w *world) {
+			w.class, w.level, w.area, w.maxL, w.life = tc.class, 12, 1, tc.maxL, tc.maxL
+			var keep []d2.Unit
+			for _, u := range w.items {
+				if u.Class != 1 && u.Class != 5 {
+					keep = append(keep, u)
+				}
+			}
+			for i := 0; i < 3; i++ {
+				keep = append(keep, d2.Unit{ID: uint32(700 + i), Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContBelt}})
+			}
+			// a portal scroll
+			w.items = append(keep, d2.Unit{ID: 799, Type: d2.TypeItem, Class: 5, Item: &d2.Item{Where: d2.ContInventory}})
+		})
 		g.r.poll()
 		got := g.r.earlyRouteWhy(g.r.latest(), pit)
 		if tc.want == "" && got != "" || tc.want != "" && !strings.Contains(got, tc.want) {
