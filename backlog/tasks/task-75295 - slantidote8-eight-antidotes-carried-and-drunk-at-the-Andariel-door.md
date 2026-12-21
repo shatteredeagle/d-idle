@@ -25,6 +25,10 @@ live_check: "lane-lab: one arm group on the earned Andariel run; read poison dam
 owns:
   - "internal/boss/encounters.json"
   - "internal/task/gate.go"
+  - "internal/boss/cure_test.go"
+  - "internal/boss/preantidote_test.go"
+  - "internal/boss/restock_test.go"
+  - "internal/bot/hellrules_test.go"
 exclusive: []
 contracts: []
 ---
