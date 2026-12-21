@@ -97,6 +97,7 @@
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
+| hcarena | deferred | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/newkinds_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/loadout-atk.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.d/hcarena.json` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
@@ -224,6 +225,7 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
+| bcleanverify4 | in-progress | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify4-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | bcleanverify3 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify3-2026-12-20.md` | - |
 | crowdtrip | proposed | - | `internal/bot/observe.go`<br>`internal/bot/loop.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/crowdbreak.go`<br>`internal/bot/crowdtrip_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
@@ -274,6 +276,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- db7c435008 12-20 21:10 `Merge agent/bclean-verify4: Merge branch 'main' into bclean-verify4` (bclean-verify4)
+- 1956f967d2 12-20 21:07 `Merge branch 'main' into bclean-verify4` (-)
 - 6a6353fc2a 12-20 21:07 `Merge agent/board-1220l: Merge branch 'main' into board-1220l` (board-1220l)
 - bb0b63ccb3 12-20 21:04 `Merge branch 'main' into board-1220l` (-)
 - 32cb217746 12-20 21:03 `Merge agent/bclean-verify3: Merge branch 'main' into bclean-verify3` (bclean-verify3)
@@ -282,6 +286,4 @@
 - 81344773cc 12-20 20:44 `Merge branch 'main' into crowdtrip` (-)
 - a581075750 12-20 20:43 `Merge agent/bclean-verify2: Merge branch 'main' into bclean-verify2` (bclean-verify2)
 - 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
-- 37260e60c7 12-20 20:11 `Merge agent/pprofroutes: Merge branch 'main' into pprofroutes` (pprofroutes)
-- 83cabd7457 12-20 20:09 `Merge branch 'main' into pprofroutes` (-)
 <!-- statusgen:end -->

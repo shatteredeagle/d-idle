@@ -135,6 +135,7 @@ backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
 backlog/tasks/  credit-runner  bcleanverify3
+backlog/tasks/  credit-runner  bcleanverify4
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
@@ -211,6 +212,7 @@ docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanpropos
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/backlog-cleanup-verify3-2026-12-20.md  credit-runner  bcleanverify3
+docs/probes/backlog-cleanup-verify4-2026-12-20.md  credit-runner  bcleanverify4
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
