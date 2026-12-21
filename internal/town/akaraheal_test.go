@@ -14,15 +14,18 @@ func TestHealFirstShrinksManaTopUp(t *testing.T) {
 	for _, c := range []struct {
 		name  string
 		class d2.Class
+		level int
 		heals bool
 		want  int
 	}{
-		{"sorceress healed", d2.Sorceress, true, 2},
-		{"barbarian healed", d2.Barbarian, true, 2},
-		{"sorceress not refilled", d2.Sorceress, false, 4},
-		{"barbarian not refilled", d2.Barbarian, false, 4},
+		{"sorceress healed below kit level", d2.Sorceress, 5, true, 2},
+		{"sorceress healed at kit level", d2.Sorceress, 12, true, 4},
+		{"barbarian healed", d2.Barbarian, 12, true, 2},
+		{"paladin healed", d2.Paladin, 12, true, 2},
+		{"sorceress not refilled", d2.Sorceress, 12, false, 4},
+		{"barbarian not refilled", d2.Barbarian, 12, false, 4},
 	} {
-		r := audit(t, 1500, 12, false)
+		r := audit(t, 1500, c.level, false)
 		r.W.Player.Class = c.class
 		r.W.Player.Mana = 1
 		r.Env.Tune.Resource.KitPotionGold, r.Env.Tune.Resource.KitTPGold = 30, 100
