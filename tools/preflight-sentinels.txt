@@ -1,0 +1,18 @@
+# preflight sentinels (R1 #9): the cross-package consistency tests that failed the merge gate at least twice in the 136 saved gate logs
+# of one week (~/.cache/d2-mergeq/last-fail-*.log on the worker host), so a branch finds them before the queue does.
+# Format: <package dir> TAB <go test -run alternation>. tools/preflight-local.sh runs them through the worker host when the diff
+# touches Go, data/ or knobs. Timing-flaky tests (ring buffer, idle-while-moving, stream frame, first-run web setup) are left out.
+# Regenerate: grep '^--- FAIL' and the 'FAIL d2lod-bot/<pkg>' line that follows in the gate logs; keep tests that failed >= 2 times.
+./cmd/d2bot	TestAgencyWireShadowLineAndView|TestEtherNoDeadlockStoreAndWallet|TestProductionTypesSatisfyTheRunnersOptionalInterfaces|TestResourceKnobsRegistered
+./cmd/d2drill	TestPortalCopyInStep
+./cmd/d2scenario	TestEarnedAndarielRowsLabel|TestSetupGoldenCatchesAProfileChange|TestSmokeOnShippedData
+./cmd/stepcat	TestRepoCatalogueIsClean
+./internal/buildfile	TestExportImportIdentity
+./internal/combat	TestAvoidListIsPerProfile|TestScaffoldRowsLeaveEveryExistingTableUnchanged
+./internal/loot	TestDefaultPackBuffer|TestPackBufferHealingAndManaApart|TestPotionWantByBuildAndDifficulty|TestPotionWantNormalBuildWithoutManaHeavy|TestPotionWantNormalManaHeavyColumns
+./internal/resource	TestManaHeavyFromTableFlag|TestManaHeavyMatchesJSON
+./internal/scenario	TestPreSkillIDsExistForTheClass|TestSeedListedSpareSeeds|TestTiersCoverEveryScenario
+./internal/town	TestChoresAct1AtRouteStage
+./internal/watch	TestQuestsNextGoldens|TestQuestsRouteEtherGoldens|TestQuestsRouteGoldens|TestViewGateTokenKindAndNoFile
+./tools/areas	TestManifestIsWellFormed
+./tools/levelsim	TestPlanRowsMatchPlandata
