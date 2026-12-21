@@ -57,6 +57,15 @@ func (r *runnerRef) noteLeave() {
 	}
 }
 
+// noteTownIntent tells the runner why the hero is about to enter town (a `town entry` log line); no-op before it exists.
+func (r *runnerRef) noteTownIntent(emitter, cause string) {
+	if r != nil {
+		if run := r.p.Load(); run != nil {
+			run.NoteTownIntent(emitter, cause)
+		}
+	}
+}
+
 // beat stamps the runner's watchdog heartbeat (a finished sub-step of a long restart); no-op before the runner exists.
 func (r *runnerRef) beat() {
 	if r != nil {
@@ -153,6 +162,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	bh.Task = newTaskDeps(ctx, o, tw, nv, e, charName)
 	ta := townAdapter{t: tw, e: e, mv: nv}
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
+	bg.townIntent = ref.noteTownIntent
 	bg.stage = &stageKit{cast: tw.OpenPortal, town: ta}
 	br := newBossRunner(bg)
 	bh.Task.Boss = bossKill(br, e.Log.Info)
