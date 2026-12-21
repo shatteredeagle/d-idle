@@ -1,7 +1,7 @@
 ---
 id: TASK-69104
 title: 'nightproof: prove the detached night --go paths'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:01:00Z'
@@ -16,9 +16,10 @@ ordinal: 68702000
 card: "nightproof"
 branch: agent/nightproof
 lane: next
-verified: U
-result: "Stub-proved on the dev box (not live): detach, registry, stop by name, 08:30 rule, status OK; defect fixed: a second drain --go was not refused (test added). docs/probes/night-detach-proof-2026-12-11.md"
+verified: offline
+result: "Stub-proved on the dev box (not live): detach, registry, stop by name, 08:30 rule, status OK; defect fixed: a second drain --go was not refused (test added). docs/probes/night-detach-proof-2026-12-11.md Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 controls: TODO
+evidence: "merge commit 57525b252e. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/night.sh"
   - "tools/night_test.sh"

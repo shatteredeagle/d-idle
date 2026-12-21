@@ -1,7 +1,7 @@
 ---
 id: TASK-59905
 title: 'radfix3: apply the verifier r2 changes to the Radament search PR candidate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:30:00Z'
@@ -17,9 +17,9 @@ ordinal: 59502000
 card: "radfix3"
 branch: agent/radfix3
 lane: next
-verified: U
-evidence: "merged via queue #2923 (commit 0294782, 2026-12-11); not verified live"
-result: "Draft r3 and addendum: verifier r2 changes applied; fork squashed to two commits on upstream fb5e7f041 (test 1561e38da, fix 676cc3570), pushed to the private remote; fresh GCC Debug rebuild: test_radament_search 48 mismatches on the test commit, 0 after the fix, other three tests ok, oracle 864 rows byte-identical. Offline, not verified live"
+verified: offline
+evidence: "merged via queue #2923 (commit 0294782, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): decomp/upstream doc with the oracle or emulator run recorded in result; the PR outcome is tracked on the upstream card, not here"
+result: "Draft r3 and addendum: verifier r2 changes applied; fork squashed to two commits on upstream fb5e7f041 (test 1561e38da, fix 676cc3570), pushed to the private remote; fresh GCC Debug rebuild: test_radament_search 48 mismatches on the test commit, 0 after the fix, other three tests ok, oracle 864 rows byte-identical. Offline, not verified live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "docs/upstream/drafts/radament-search.md"
   - "docs/probes/radament-search-rebase-addendum-2026-12-11.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-59900
 title: 'notes018f: 0.1.8 draft and cut checklist update'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
@@ -17,14 +17,14 @@ ordinal: 56401000
 card: "notes018f"
 branch: agent/notes018f
 lane: next
-verified: U
-evidence: "merged via queue #2917 (commit 7700c44, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2917 (commit 7700c44, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): docs or research only; nothing to run"
 owns:
   - "docs/releases/0.1.8-draft.md"
   - "docs/process/cut-0.1.8-plan-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "0.1.8 draft and cut plan updated with br-count, sockpath (pending merge), lastchar, hire reader, API additions, waived gates; docs only, not verified live"
+result: "0.1.8 draft and cut plan updated with br-count, sockpath (pending merge), lastchar, hire reader, API additions, waived gates; docs only, not verified live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description
