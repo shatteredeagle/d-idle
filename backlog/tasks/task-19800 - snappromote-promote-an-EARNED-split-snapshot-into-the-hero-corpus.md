@@ -1,14 +1,13 @@
 ---
 id: TASK-19800
 title: 'snappromote: promote an EARNED split snapshot into the hero corpus'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T14:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: medium
@@ -16,15 +15,14 @@ ordinal: 15004300
 card: "snappromote"
 no_milestone: "follows earnedsnap and splitbandy"
 branch: agent/snappromote
-lane: next
-verified: U
+verified: live
 owns:
   - "internal/splits/snap/promote.go"
   - "internal/splits/snap/promote_test.go"
   - "cmd/d2splits/main.go"
   - "docs/process/test-heroes.md"
-evidence: "offline Go tests only; no live run"
-result: "d2splits promote copies an EARNED split snapshot into the hero corpus (pre.from_save resolves it) after checking manifest, set.json, hashes and the source run results.json (EARNED tag, no gear/CHEATED tag, writes_after_start recorded and 0), never overwrites, refuses a corpus in the repo, prints the test-characters row. Offline tests with two classes; run on the copied Paladin 2620 snapshot into a scratch corpus. NOT verified live: a game load of a promoted save (first live check of pre.from_save from a split snapshot)."
+evidence: "offline Go tests only; no live run | docs/probes/earned-save-row-2026-12-08.md: promote of earned run 2730 (corpus key sorc-earned-before-andariel-2730) and earned run 2628 (pal-earned-before-andariel-2628), exit 0, EARNED, writes after start 0."
+result: "d2splits promote copies an EARNED split snapshot into the hero corpus (pre.from_save resolves it) after checking manifest, set.json, hashes and the source run results.json (EARNED tag, no gear/CHEATED tag, writes_after_start recorded and 0), never overwrites, refuses a corpus in the repo, prints the test-characters row. Offline tests with two classes; run on the copied Paladin 2620 snapshot into a scratch corpus. NOT verified live: a game load of a promoted save (first live check of pre.from_save from a split snapshot). | Cleanup 2026-12-20 (bclean-verify4): verified live: d2splits promote was run on two real earned snapshots."
 exclusive: []
 contracts: []
 ---

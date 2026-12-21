@@ -1,7 +1,7 @@
 ---
 id: TASK-21700
 title: 'hcarena: hardcore Andariel arena row, trigger.mode hardcore writes the operator field, A/A seeds registered'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'
@@ -11,13 +11,15 @@ labels:
   - feature
   - unverified-live
   - lane-lab
+  - parked
 dependencies: []
 priority: medium
 ordinal: 735000
 card: "hcarena"
 no_milestone: "coordinator brief 2026-12-08: first unblocked card of the hardcore chain (design note mode-keyed-variables section 7)"
 branch: agent/hcarena
-lane: next
+lane: parked
+lane_note: "hardcore arena row is an Unverified CHEATED-setup drill; hardcore stays unbuilt until the earned Act 1 gate passes (ADR 0035 one system, owner order of work 2026-12-14). Unfreeze: owner plans a hardcore earned arm; then run the OOG hardcore create + A/A cell from the card."
 verified: U
 owns:
   - "internal/scenario/scenario.go"

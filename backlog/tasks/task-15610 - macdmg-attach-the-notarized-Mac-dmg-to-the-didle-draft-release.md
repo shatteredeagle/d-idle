@@ -17,7 +17,9 @@ ordinal: 734100
 card: "macdmg"
 no_milestone: "follows macrelease line"
 branch: agent/macdmg2112
-lane: next
+lane: later
+lane_note: "waits on a release build with a notarized Mac app (owner step: signing and notarization)"
+live_check: "On the next tagged didle release build where mac-sign ran: the build job places d.idle-<version>.dmg in didle-out and in SHA256SUMS, and tools/didle-release-files.sh passes with 8 files in the draft job; success: the draft release lists the dmg and the checksum line matches. (release.json is 0.1.10 rc; the owner has not run a notarized Mac download yet.)"
 verified: U
 owns:
   - ".github/workflows/didle-release.yml"

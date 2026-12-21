@@ -1,7 +1,7 @@
 ---
 id: TASK-8140
 title: 'sorcaheadhold: a skill point ahead of the table waits for the next row instead of buying a later row'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T16:45:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T16:45:00Z'
 labels:
   - bot
   - bot-fix
-  - unverified-live
   - lane-bot
 dependencies: []
 priority: high
@@ -17,17 +16,16 @@ ordinal: 734000
 card: "sorcaheadhold"
 no_milestone: "earned Sorceress at Andariel diagnosis"
 branch: agent/sorcandy
-lane: next
-verified: U
-partial: true
-partial_reason: "box 3 needs a live earned run on main after merge"
+verified: live
 ship: on
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/leveler/plan.go"
   - "internal/leveler/aheadhold_test.go"
   - "docs/probes/earned-sorc-andariel-2710-2026-12-07.md"
-evidence: "job 20261207-075816-3229d3-208cb0 seed 2710: Telekinesis bought at clvl 11 (Fire Bolt one point ahead, Fire Ball needs 12), table moved to legacy fallback; both Andariel deaths to Dark One adds at clvl 18/19 with no Fire Ball and 154 life"
-result: "Diagnosis in docs/probes/earned-sorc-andariel-2710-2026-12-07.md: dominant cause of the earned Sorceress Andariel failures is table drift (bot bug), under-gearing second. Fix: Build.PlanWhy keeps a point when a future row's skill is refused today instead of buying a later row's skill (class-agnostic, no data or knob). Tests: TestAheadPointWaitsForTheNextRow on the Sorceress and Paladin fresh tables (fails without the fix), leveler/points/agency/plandata/scenario-hero/town/d2scenario green. NOT verified live; re-measure with a fresh earned Sorceress on main."
+evidence: "job 20261207-075816-3229d3-208cb0 seed 2710: Telekinesis bought at clvl 11 (Fire Bolt one point ahead, Fire Ball needs 12), table moved to legacy fallback; both Andariel deaths to Dark One adds at clvl 18/19 with no Fire Ball and 154 life | Earned Sorceress run level.fresh-andariel-sorc-b seed 3007 (pin 2e7fd71c3, ledger run_label Earned, writes after start 0, Andariel killed; docs/probes/earned-andariel-sorc3007-2026-12-18.md): table sololeveling_sorceress_leveling on all 2140 minute lines, 0 \"invariant build-drift\" lines (zstd -dc bot.log | grep)."
+result: "Diagnosis in docs/probes/earned-sorc-andariel-2710-2026-12-07.md: dominant cause of the earned Sorceress Andariel failures is table drift (bot bug), under-gearing second. Fix: Build.PlanWhy keeps a point when a future row's skill is refused today instead of buying a later row's skill (class-agnostic, no data or knob). Tests: TestAheadPointWaitsForTheNextRow on the Sorceress and Paladin fresh tables (fails without the fix), leveler/points/agency/plandata/scenario-hero/town/d2scenario green. NOT verified live; re-measure with a fresh earned Sorceress on main. | Cleanup 2026-12-20 (bclean-verify4): verified live: the earned Sorceress now stays on its table through the whole run (the card named sorceress_normal30_atk, the class default is now the SoloLeveling table)."
 exclusive: []
 contracts: []
 ---

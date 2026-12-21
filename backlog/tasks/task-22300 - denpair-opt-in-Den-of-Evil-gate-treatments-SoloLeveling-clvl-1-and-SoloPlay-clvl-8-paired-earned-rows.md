@@ -16,7 +16,9 @@ ordinal: 735700
 card: "denpair"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review, A19/B39"
 branch: agent/denpair
-lane: next
+lane: later
+lane_note: "opt-in treatment; owner rule 2026-12-20: align with SoloLeveling unless proven bad in our own earned run, so the arms are the proof; run when the lab has a drain slot"
+live_check: "Paired Earned rows -den1 and -den8 for Paladin and Sorceress (6 registered seeds each from 2900) against their -b controls; knob campaign.denNoKitMinLevel (dark-launch row data/darklaunch/campaign.denNoKitMinLevel.json). Compare deaths and time to the Andariel kill, writes after start 0."
 verified: U
 owns:
   - "internal/env/tuning_route.go"

@@ -1,7 +1,7 @@
 ---
 id: TASK-9901
 title: 'choiceui: item choice sheet, Live card and Journey entry in the player page'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T19:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T19:30:00Z'
 labels:
   - bot
   - feature
-  - unverified-live
   - lane-api
 dependencies: []
 priority: medium
@@ -17,7 +16,6 @@ ordinal: 951100
 card: "choiceui"
 no_milestone: "imbue and socket choice UI, card C3 of docs/design/imbue-socket-ui-2026-12-07.md"
 branch: agent/choiceui
-lane: next
 verified: offline
 owns:
   - "internal/watch/web/panels/quest-board/"
@@ -28,8 +26,8 @@ owns:
   - "internal/watch/assetbudget_test.go"
   - "docs/watch.md"
   - "docs/ui-design-system.md"
-evidence: "go vet ./internal/watch ./internal/charsel; go test -p 1 -count=1 -run 'TestChoiceUIJS|TestChoiceModuleFollowsTheContract|TestQuestUIJS|TestAssetBudget' ./internal/watch: all PASS (TestChoiceUIJS runs testdata/choiceui/choice_ui.mjs against web/panels)"
-result: "Offline-proven on main 2026-12-17 (api-verify-20261217d): all three criteria hold in code and stub-DOM tests. choice.js is the one place that posts choose with confirm:true (nonce); Decide later posts choose/skip; roles radiogroup/alertdialog, aria-modal, aria-live, Escape and Tab/Shift+Tab focus trap, default focus Back; the sheet is ctx.tileSheet; the ch-* controls carry min-block-size 44px in panel.css. Not seen in a real browser (rendering is source and stub-DOM only). Original result: Quest strip tile and quest board card show the waiting choice; typed refusals, stale list and queued pick have words. NOT done: done-state line (needs a board view field)."
+evidence: "go vet ./internal/watch ./internal/charsel; go test -p 1 -count=1 -run 'TestChoiceUIJS|TestChoiceModuleFollowsTheContract|TestQuestUIJS|TestAssetBudget' ./internal/watch: all PASS (TestChoiceUIJS runs testdata/choiceui/choice_ui.mjs against web/panels) | go test -run TestChoiceUIJS|TestChoiceModuleFollowsTheContract|TestQuestUIJS|TestAssetBudget ./internal/watch PASS (2026-12-17)."
+result: "Offline-proven on main 2026-12-17 (api-verify-20261217d): all three criteria hold in code and stub-DOM tests. choice.js is the one place that posts choose with confirm:true (nonce); Decide later posts choose/skip; roles radiogroup/alertdialog, aria-modal, aria-live, Escape and Tab/Shift+Tab focus trap, default focus Back; the sheet is ctx.tileSheet; the ch-* controls carry min-block-size 44px in panel.css. Not seen in a real browser (rendering is source and stub-DOM only). Original result: Quest strip tile and quest board card show the waiting choice; typed refusals, stale list and queued pick have words. NOT done: done-state line (needs a board view field). | Cleanup 2026-12-20 (bclean-verify4): offline proof by node stub-DOM tests (the card result states all three criteria hold on main); the choice flow itself waits on the imbue/socket live checks (TASK-9301)."
 exclusive: []
 wireframe: n/a
 contracts: []

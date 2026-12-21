@@ -18,6 +18,7 @@ card: "gameclock"
 no_milestone: "lab fidelity fix from the earned Sorceress diagnosis"
 branch: agent/gameclock
 lane: next
+live_check: "In an Earned run that reaches the Andariel boss runner (Paladin or Sorceress row of andyrecert), grep the bot log for the boss runner's retreat-check lines ('combat staged' / 'boss view') and compare the game-time gap between two checks from the journal vtMs field; success: gap about the row sliceMs (1 s game time), not about 10 s as in docs/probes/sorc-standoff-2026-12-07.md. Runs 6140 and 3007 have the lines but their per-check game-time gap was not computed."
 verified: U
 ship: on
 evidence: "lab bot log of a staged boss fight: the game time between two boss runner retreat checks is about the row's sliceMs (1 s), not about 10 s as in docs/probes/sorc-standoff-2026-12-07.md; TestSliceCadenceIsGameTime"
