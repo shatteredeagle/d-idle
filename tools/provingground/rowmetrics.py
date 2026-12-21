@@ -2,6 +2,7 @@
 """Per-hero metrics table for one or more recert run folders (docs/process/progression-levers-2026-12-11.md sections 3-4).
 
   python3 -I tools/provingground/rowmetrics.py [--json] [--min-clvl 14] RUNDIR|NIGHTDIR ...
+  python3 -I tools/provingground/rowmetrics.py --panel [--json] DIR ...   (fixed-age pre-boss panel per arm, panel_scan below)
 
 RUNDIR holds RUN.txt and out/ (bot.log, taps.log, ledger.jsonl); a NIGHTDIR is a folder of such RUNDIRs
 (level.*-NNNN). Read-only, stdlib only, one streaming pass over bot.log (a night row is about 240 MB).
@@ -277,12 +278,204 @@ def rundirs(paths):
     return out
 
 
+# ---- the fixed-age pre-boss panel (R3 6.1 and 6.3, card panel2) ----
+# One pass over a bot.log (.zst read by stream). Windows by minute age: "cum" is age <= 300 (game hour 0 to 5), "win" is
+# 300 < age <= 600 (hour 5 to 10). An event (shop line, death autopsy, refused portal cast, yield) belongs to the window of
+# the last `minute` line before it, the same cut the lane-lab scratch scripts use (snapshot taken when the first minute with
+# age > 300 arrives). Counter deltas (kills, deaths, lifeLost) come from the minute lines of the same window.
+PANEL_CUT = (300, 600)
+SKILL_RE = re.compile(r'"skill":"((?:[^"\\]|\\.)*)"')
+AREA_RE = re.compile(r'"area":"((?:[^"\\]|\\.)*)"')
+INV_RE = re.compile(r'"msg":"invariant ([a-z-]+)"')
+
+
+def _win(age):
+    return "cum" if age <= PANEL_CUT[0] else ("win" if age <= PANEL_CUT[1] else None)
+
+
+def _new_bucket():
+    return {"lifeLost": 0, "kills": 0, "deaths": 0, "hp": 0, "mp": 0, "scrolls": 0, "refused": 0, "yields": 0, "areas": {}}
+
+
+def panel_scan(botlog):
+    b = {"cum": _new_bucket(), "win": _new_bucket()}
+    edge = {"cum": None, "win": None}   # last minute row inside each window
+    skills, inv, pauses, attempts, kg = {}, {}, [], [], []
+    last = {}
+    prev_k = prev_d = 0                 # kills and deaths of the previous minute row, for deltas
+    boss_life = []                      # Andariel `boss decision` bossLife values since the last attempt
+    with _open_log(botlog) as f:
+        for line in f:
+            age = last.get("age", 0)
+            if '"msg":"minute"' in line:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                w = _win(o.get("age", 0))
+                if w:
+                    x = b[w]
+                    x["lifeLost"] += o.get("lifeLost", 0) or 0
+                    x["kills"] += max(0, (o.get("kills", 0) or 0) - prev_k)
+                    x["deaths"] += max(0, (o.get("deaths", 0) or 0) - prev_d)
+                    edge[w] = o
+                prev_k, prev_d = o.get("kills", 0) or 0, o.get("deaths", 0) or 0
+                last = o
+            elif '"code":"attack"' in line and '"ev":"engage"' in line:
+                m = SKILL_RE.search(line)
+                if m:
+                    skills[m.group(1)] = skills.get(m.group(1), 0) + 1
+            elif '"msg":"shop: bought"' in line:
+                w = _win(age)
+                try:
+                    it = json.loads(line).get("item", "")
+                except ValueError:
+                    continue
+                if w:
+                    if "Town Portal" in it and "Tome" not in it:
+                        b[w]["scrolls"] += 1
+                    elif "Healing" in it:
+                        b[w]["hp"] += 1
+                    elif "Mana" in it:
+                        b[w]["mp"] += 1
+            elif '"msg":"death autopsy' in line:
+                w = _win(age)
+                m = AREA_RE.search(line)
+                if w:
+                    a = m.group(1) if m else "?"
+                    b[w]["areas"][a] = b[w]["areas"].get(a, 0) + 1
+            elif '"msg":"kitgate-trip"' in line:
+                kg.append(age)
+            elif '"msg":"nav stalled by monsters, yielding"' in line:
+                w = _win(age)
+                if w:
+                    b[w]["yields"] += 1
+            elif '"msg":"portal cast refused' in line:
+                w = _win(age)
+                if w:
+                    b[w]["refused"] += 1
+            elif '"msg":"invariant ' in line:
+                m = INV_RE.search(line)
+                if m:
+                    inv.setdefault(m.group(1), []).append(age)
+            elif '"msg":"paused after too many deaths"' in line:
+                pauses.append({"age": age, "deaths": last.get("deaths"), "after_600": age > PANEL_CUT[1]})
+            elif '"msg":"boss decision"' in line and '"boss":"Andariel"' in line:
+                try:
+                    bl = json.loads(line).get("bossLife", -1)
+                except ValueError:
+                    continue
+                if isinstance(bl, (int, float)) and bl >= 0:
+                    boss_life.append(bl)
+            elif '"msg":"boss run"' in line and '"boss":"Andariel"' in line:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                attempts.append({"age": age, "clvl": last.get("clvl"), "life": last.get("life"), "maxLife": last.get("maxLife"),
+                                 "gold": last.get("gold"), "killed": bool(o.get("killed")),
+                                 "lowest_boss_life_pct": min(boss_life) if boss_life else None})
+                boss_life = []
+    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last}
+
+
+def _rate(n, minutes):
+    return round(n * 60.0 / minutes, 2) if minutes > 0 else None
+
+
+def panel_row(label, botlog):
+    s = panel_scan(botlog)
+    last = s["last"]
+    end = last.get("age", 0)
+    top = sorted(s["skills"].items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+    r = {"arm": label, "log_age": end, "clvl_end": last.get("clvl"), "build": [k for k, _ in top], "build_counts": dict(top)}
+    spans = {"cum": min(end, PANEL_CUT[0]), "win": max(0, min(end, PANEL_CUT[1]) - PANEL_CUT[0])}
+    for w in ("cum", "win"):
+        x, mins = s["b"][w], spans[w]
+        e = s["edge"][w] or {}
+        r[w] = {"minutes": mins, "life_lost_per_kill": round(x["lifeLost"] / x["kills"], 2) if x["kills"] else None,
+                "kills": x["kills"], "healing_per_vh": _rate(x["hp"], mins), "mana_per_vh": _rate(x["mp"], mins),
+                "scrolls_per_vh": _rate(x["scrolls"], mins), "deaths": x["deaths"],
+                "deaths_by_area": dict(sorted(x["areas"].items(), key=lambda kv: -kv[1])),
+                "clvl": e.get("clvl"), "gold": e.get("gold"), "yields": x["yields"], "portal_refused": x["refused"],
+                "portal_refused_per_vh": _rate(x["refused"], mins)}
+    r["pauses"] = s["pauses"]
+    r["andariel_attempts"] = s["attempts"]
+    r["andariel_first"] = s["attempts"][0] if s["attempts"] else None
+    r["kitgate"] = {"trips": len(s["kitgate"]), "per_game_min": round(len(s["kitgate"]) / end, 4) if end else None}
+    r["invariants"] = {k: len(v) for k, v in sorted(s["inv"].items())}
+    # R3 6.3 gates a single arm can answer. leavefall and manatripgate compare with the previous group or need a per-trip
+    # scroll balance the journal does not carry, so they stay null.
+    refused = r["win"]["portal_refused_per_vh"]
+    r["gates"] = {"stallroot_zero_mode_no_exit": len(s["inv"].get("mode-no-exit", [])) == 0,
+                  "stall_invariant_count": sum(len(v) for k, v in s["inv"].items() if k.startswith("stall")),
+                  "threatobs_refused_per_vh_lt_2": None if refused is None else refused < 2,
+                  "leavefall_repeat_verdicts_down_80pct": None, "manatripgate_trips_returning_less_lt_25pct": None}
+    return r
+
+
+def panel_logs(paths):
+    """(label, botlog) for every run folder under paths: a directory that holds *bot.log* itself or in its out/."""
+    out = []
+    for root in paths:
+        root = os.path.abspath(root)
+        for dp, dns, fns in os.walk(root):
+            dns.sort()
+            hit = sorted(fn for fn in fns if re.search(r"bot\.log(\.zst|\.gz)?$", fn))
+            if hit:
+                lab = os.path.relpath(dp, os.path.dirname(root))
+                out.append((re.sub(r"/out$", "", lab), os.path.join(dp, hit[0])))
+                dns[:] = []
+    return out
+
+
+def _f(v, n=2):
+    return "-" if v is None else ("%.*f" % (n, v) if isinstance(v, float) else str(v))
+
+
+def panel_table(rows):
+    L = []
+    for w, title in (("win", "window: game age 300..600 min (hour 5 to 10)"), ("cum", "cumulative: age 0..300 min (hour 0 to 5)")):
+        L.append(title)
+        L.append("%-40s %-30s %7s %6s %6s %6s %6s %6s %5s %s" % ("arm", "build (top 3 by casts)", "hp/kill", "kills", "hp/vh", "mp/vh", "scr/vh", "deaths", "clvl", "deaths by area"))
+        for r in rows:
+            x = r[w]
+            L.append("%-40s %-30s %7s %6s %6s %6s %6s %6s %5s %s" % (r["arm"][-40:], ", ".join(r["build"])[:30], _f(x["life_lost_per_kill"]), x["kills"],
+                     _f(x["healing_per_vh"], 1), _f(x["mana_per_vh"], 1), _f(x["scrolls_per_vh"], 1), x["deaths"], _f(x["clvl"]),
+                     ", ".join("%s %d" % kv for kv in x["deaths_by_area"].items()) or "-"))
+        L.append("")
+    L.append("pause, first Andariel attempt, kitgate, yields, gates")
+    L.append("%-40s %6s %-22s %-34s %-14s %6s %s" % ("arm", "age", "pause age/deaths/vs600", "Andariel age clvl maxlife gold bosslow%", "kitgate (/min)", "yield", "gates"))
+    for r in rows:
+        ps = "; ".join("%s/%s/%s" % (p["age"], p["deaths"], "after" if p["after_600"] else "before") for p in r["pauses"]) or "-"
+        a = r["andariel_first"]
+        at = "%s %s %s %s %s%s" % (a["age"], a["clvl"], a["maxLife"], a["gold"], _f(a["lowest_boss_life_pct"]), " kill" if a["killed"] else "") if a else "-"
+        g = r["gates"]
+        gs = "noexit0=%s stallinv=%s refused<2=%s" % (g["stallroot_zero_mode_no_exit"], g["stall_invariant_count"], g["threatobs_refused_per_vh_lt_2"])
+        L.append("%-40s %6s %-22s %-34s %-14s %6s %s" % (r["arm"][-40:], r["log_age"], ps[:22], at[:34], "%d (%s)" % (r["kitgate"]["trips"], _f(r["kitgate"]["per_game_min"], 3)),
+                 r["win"]["yields"] + r["cum"]["yields"], gs))
+    return "\n".join(L) + "\n"
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--panel", action="store_true", help="fixed-age pre-boss panel (hour 5 to 10 window, cumulative to hour 5) per arm")
     ap.add_argument("--min-clvl", type=int, default=14, help="clvl from which picker states and holdings count (default 14)")
     a = ap.parse_args(argv)
+    if a.panel:
+        logs = panel_logs(a.paths)
+        if not logs:
+            print("rowmetrics: no bot.log under %s" % a.paths, file=sys.stderr)
+            return 2
+        rows = [panel_row(lab, p) for lab, p in logs]
+        if a.json:
+            json.dump(rows, sys.stdout, indent=1)
+            print()
+        else:
+            sys.stdout.write(panel_table(rows))
+        return 0
     dirs = rundirs(a.paths)
     if not dirs:
         print("rowmetrics: no run folder under %s" % a.paths, file=sys.stderr)

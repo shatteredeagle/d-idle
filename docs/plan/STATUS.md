@@ -256,9 +256,9 @@
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | panel2 | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
-| cfg3way | proposed | - | `tools/provingground/knobs3way.sh` | - |
-| cfg3waychk | proposed | - | `tools/ci/knobs3way_check.py` | - |
-| detpair | proposed | - | `tools/d2ddet/pair.sh` | - |
+| cfg3way | in-progress | - | `tools/provingground/knobs3way.sh`<br>`tools/provingground/knobs3way_test.sh`<br>`tools/provingground/arms.txt` | - |
+| cfg3waychk | in-progress | - | `tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
+| detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
 | lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
@@ -266,10 +266,9 @@
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | leavefall | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/safety_test.go` | - |
-| causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go` | - |
+| causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/nest.go`<br>`internal/combat/reflex.go`<br>`internal/combat/resource.go`<br>`internal/combat/hard.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/evidence.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/guardevidence_test.go` | - |
 | threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
 | manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`docs/contracts/town-basics.md` | - |
-| linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
@@ -320,14 +319,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7ec51e9687 12-21 09:34 `Merge agent/board-1221g: board: fabletrack, tracker card for the whole architecture review` (board-1221g)
-- 043d854d02 12-21 09:24 `Merge agent/codegraphdeploy: Merge branch 'main' into codegraphdeploy` (codegraphdeploy)
-- ee561e1e5e 12-21 09:22 `Merge branch 'main' into codegraphdeploy` (-)
-- b45bcfd842 12-21 09:17 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
-- 88fdbf79a2 12-21 09:14 `Merge branch 'main' into lab-cards-2026-12-21` (-)
-- d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
-- dfa08e828b 12-21 08:44 `Merge agent/board-1221e: board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red` (board-1221e)
-- 3e24916dea 12-21 07:55 `Merge agent/beltrepair: beltrepair: card` (beltrepair)
-- 6112941886 12-21 06:44 `Merge agent/navmerc: navmerc: packNear skips the hero's own merc (stall yield)` (navmerc)
-- 256cc94911 12-21 06:14 `Merge agent/board-1221d: board: TASK-75261 codegraph Done (all boxes ticked); main hygiene verify_all_ticked 100 > 99 red` (board-1221d)
+- afcaddb0c4 12-21 10:00 `Merge agent/detpair: Merge branch 'main' into detpair` (detpair)
+- 43d63fabdd 12-21 10:00 `Merge agent/cfg3way: Merge branch 'main' into cfg3way` (cfg3way)
+- 9e9cd87085 12-21 09:56 `Merge branch 'main' into detpair` (-)
+- 844ddc4365 12-21 09:56 `Merge branch 'main' into cfg3way` (-)
+- b153db43f8 12-21 09:50 `Merge agent/panel2: Merge branch 'main' into panel2` (panel2)
+- 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
+- 72af17f15b 12-21 09:46 `Merge branch 'main' into panel2` (-)
+- 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
+- 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
+- 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
 <!-- statusgen:end -->

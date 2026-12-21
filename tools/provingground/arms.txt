@@ -1,0 +1,14 @@
+# Checked-in arm declarations for tools/provingground/knobs3way.sh (cards cfg3way, cfg3waychk).
+#   allow <knob>                       a knob any arm may carry (none today: an arm declares what it changes)
+#   dropped <knob>                     owner decision 2026-12-20 (A3): not in new arms, not promoted to a default
+#   arm <name> <row|-> <k=v,k=v> [declared=k1,k2] [legacy=1]
+#                                      an arm: its scenario row (its trigger.knobs are declared by the row), the D2SCEN_KNOBS
+#                                      text, knobs declared on top of the row, legacy=1 only for an arm that already ran
+# An arm may carry a knob only if the row, its declared= list or an allow line names it; `knobs3way.sh check` fails otherwise.
+dropped bot.castGuardMode
+dropped route.brokeWaiveMin
+dropped bot.deathPauseResumeMin
+dropped quests.autoRetryNoCap
+# The arm baseline of the Nova and RT groups (night launcher, E3-levers.md section 3): the four dropped knobs. Legacy: it ran
+# before A3; a new arm copies none of it.
+arm legacy-rkk - bot.castGuardMode=0,route.brokeWaiveMin=30,bot.deathPauseResumeMin=30,quests.autoRetryNoCap=1 declared=bot.castGuardMode,route.brokeWaiveMin,bot.deathPauseResumeMin,quests.autoRetryNoCap legacy=1

@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Offline test of rowmetrics.py --panel on short synthetic bot logs (no real logs, no game).
+
+Expected numbers are worked out by hand from the log below, with the same cut the lane-lab scripts use: an event belongs to
+the window of the last `minute` line before it; window = minute age 301..600, cumulative = age 1..300."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+here = os.path.dirname(os.path.abspath(__file__))
+tool = os.path.join(here, "rowmetrics.py")
+
+
+def minute(age, clvl, kills, deaths, lost, gold=100, life=200, maxlife=250):
+    return {"msg": "minute", "age": age, "clvl": clvl, "kills": kills, "deaths": deaths, "lifeLost": lost, "gold": gold,
+            "life": life, "maxLife": maxlife}
+
+
+def attack(skill):
+    return {"msg": "journal", "ev": "engage", "code": "attack", "skill": skill}
+
+
+def log_lines():
+    L = []
+    L += [attack("Fire Bolt")] * 5 + [attack("Fire Ball")] * 3 + [attack("Attack")] * 2 + [attack("Static Field")]
+    L.append(minute(100, 8, 100, 0, 50))
+    L.append({"msg": "shop: bought", "item": "Minor Healing Potion", "price": 30})
+    L.append({"msg": "shop: bought", "item": "Minor Mana Potion", "price": 30})
+    L.append({"msg": "shop: bought", "item": "Tome of Town Portal", "price": 450})   # a tome is not a scroll
+    L.append({"msg": "death autopsy: fighting in Cave Level 1, killed by X", "area": "Cave Level 1", "killer": "X"})
+    L.append(minute(300, 10, 400, 1, 150))                                           # last row of the cumulative part
+    L.append({"msg": "shop: bought", "item": "Scroll of Town Portal", "price": 100})  # still cumulative (last minute age 300)
+    L.append(minute(301, 10, 405, 1, 10))
+    L.append({"msg": "shop: bought", "item": "Light Healing Potion", "price": 50})
+    L.append({"msg": "shop: bought", "item": "Light Healing Potion", "price": 50})
+    L.append({"msg": "shop: bought", "item": "Light Mana Potion", "price": 50})
+    for _ in range(10):
+        L.append({"msg": "shop: bought", "item": "Scroll of Town Portal", "price": 100})
+    L.append({"msg": "nav stalled by monsters, yielding", "near": 1})
+    L.append({"msg": "portal cast refused: expected damage 9 reaches 1"})
+    L.append({"msg": "kitgate-trip", "level": "INFO", "missing": "mana"})
+    L.append({"msg": "death autopsy: x", "area": "Stony Field", "killer": "Y"})
+    L.append({"msg": "death autopsy: x", "area": "Stony Field", "killer": "Y"})
+    L.append(minute(450, 12, 800, 3, 100))
+    L.append({"msg": "boss decision", "boss": "Andariel", "kind": "retreat", "bossLife": 80})
+    L.append({"msg": "boss decision", "boss": "Andariel", "kind": "retreat", "bossLife": 35})
+    L.append({"msg": "boss run", "boss": "Andariel", "killed": False})
+    L.append(minute(600, 13, 1000, 3, 90))
+    L.append({"msg": "kitgate-trip"})
+    L.append({"msg": "paused after too many deaths", "lastHour": 8})
+    L.append({"msg": "shop: bought", "item": "Minor Healing Potion", "price": 30})   # last row age 600: window
+    L.append(minute(601, 13, 1010, 3, 999))                                          # beyond the window, counted nowhere
+    L.append({"msg": "invariant mode-no-exit", "detail": "x"})
+    L.append({"msg": "kitgate-trip"})
+    L.append({"msg": "paused after too many deaths"})
+    return L
+
+
+def write(path, lines, zst=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    data = "\n".join(json.dumps(x, separators=(",", ":")) for x in lines) + "\n"
+    if zst:
+        subprocess.run(["zstd", "-q", "-o", path], input=data.encode(), check=True)
+    else:
+        with open(path, "w") as f:
+            f.write(data)
+
+
+def run(*args):
+    o = subprocess.run([sys.executable, "-I", tool, "--panel", *args], capture_output=True, text=True)
+    return o.returncode, o.stdout, o.stderr
+
+
+class Panel(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
+
+    def row(self, name="ARM1", zst=False):
+        night = os.path.join(self.d, "night")
+        write(os.path.join(night, name, "level.x-1", "out", "level.x_S_1.bot.log" + (".zst" if zst else "")), log_lines(), zst)
+        rc, out, err = run(night, "--json")
+        self.assertEqual(rc, 0, err)
+        rows = json.loads(out)
+        self.assertEqual(len(rows), 1)
+        return rows[0]
+
+    def test_window_numbers(self):
+        r = self.row()
+        w, c = r["win"], r["cum"]
+        # kills 400 -> 1000 over age 301..600: row 301 adds 5, 450 adds 395, 600 adds 200 = 600; lifeLost 10+100+90 = 200
+        self.assertEqual(w["kills"], 600)
+        self.assertAlmostEqual(w["life_lost_per_kill"], 0.33, places=2)
+        self.assertEqual(w["minutes"], 300)
+        self.assertAlmostEqual(w["healing_per_vh"], 0.6, places=2)    # 2 Light + 1 Minor after the row at 600
+        self.assertAlmostEqual(w["mana_per_vh"], 0.2, places=2)
+        self.assertAlmostEqual(w["scrolls_per_vh"], 2.0, places=2)    # 10 scrolls, none of them the tome
+        self.assertEqual(w["deaths"], 2)
+        self.assertEqual(w["deaths_by_area"], {"Stony Field": 2})
+        self.assertEqual((w["clvl"], w["gold"]), (13, 100))
+        self.assertEqual((w["yields"], w["portal_refused"]), (1, 1))
+        self.assertAlmostEqual(w["portal_refused_per_vh"], 0.2, places=2)
+        # cumulative: kills 400 (first row counts from 0), lifeLost 200, one scroll after the row at 300
+        self.assertEqual(c["kills"], 400)
+        self.assertAlmostEqual(c["life_lost_per_kill"], 0.5, places=2)
+        self.assertAlmostEqual(c["healing_per_vh"], 0.2, places=2)
+        self.assertAlmostEqual(c["mana_per_vh"], 0.2, places=2)
+        self.assertAlmostEqual(c["scrolls_per_vh"], 0.2, places=2)
+        self.assertEqual((c["deaths"], c["clvl"]), (1, 10))
+        self.assertEqual(c["deaths_by_area"], {"Cave Level 1": 1})
+
+    def test_build_pause_andariel_kitgate(self):
+        r = self.row()
+        self.assertEqual(r["build"], ["Fire Bolt", "Fire Ball", "Attack"])
+        self.assertEqual(r["build_counts"]["Fire Bolt"], 5)
+        self.assertEqual(r["pauses"], [{"age": 600, "deaths": 3, "after_600": False}, {"age": 601, "deaths": 3, "after_600": True}])
+        a = r["andariel_first"]
+        self.assertEqual((a["age"], a["clvl"], a["maxLife"], a["gold"], a["killed"], a["lowest_boss_life_pct"]), (450, 12, 250, 100, False, 35))
+        self.assertEqual(r["kitgate"]["trips"], 3)
+        self.assertAlmostEqual(r["kitgate"]["per_game_min"], 3 / 601, places=4)
+        self.assertEqual(r["gates"]["stallroot_zero_mode_no_exit"], False)
+        self.assertEqual(r["gates"]["threatobs_refused_per_vh_lt_2"], True)
+        self.assertIsNone(r["gates"]["leavefall_repeat_verdicts_down_80pct"])
+
+    @unittest.skipUnless(shutil.which("zstd"), "no zstd")
+    def test_zst_same_as_plain(self):
+        a = self.row("PLAIN")
+        shutil.rmtree(os.path.join(self.d, "night"))
+        b = self.row("PLAIN", zst=True)
+        self.assertEqual(a, b)
+
+    def test_table_and_no_log(self):
+        write(os.path.join(self.d, "r", "out", "x.bot.log"), log_lines())
+        rc, out, _ = run(os.path.join(self.d, "r"))
+        self.assertEqual(rc, 0)
+        for s in ("window: game age 300..600", "cumulative", "Fire Bolt, Fire Ball, Attack", "0.33", "Stony Field 2"):
+            self.assertIn(s, out)
+        self.assertEqual(run(os.path.join(self.d, "empty-nowhere"))[0], 2)
+
+    def test_short_run_has_no_window(self):
+        write(os.path.join(self.d, "r", "out", "x.bot.log"), [minute(50, 5, 20, 0, 40)])
+        r = json.loads(run(os.path.join(self.d, "r"), "--json")[1])[0]
+        self.assertEqual(r["win"]["minutes"], 0)
+        self.assertIsNone(r["win"]["life_lost_per_kill"])
+        self.assertIsNone(r["win"]["healing_per_vh"])
+        self.assertIsNone(r["andariel_first"])
+
+
+if __name__ == "__main__":
+    unittest.main()

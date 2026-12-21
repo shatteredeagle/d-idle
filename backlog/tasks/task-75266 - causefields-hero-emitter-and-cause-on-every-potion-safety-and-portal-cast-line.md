@@ -14,18 +14,29 @@ priority: medium
 ordinal: 69151000
 card: "causefields-hero"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/causefields-hero
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/combat
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/resource/... (cause_test.go: potion, portal cast, refusal and skip lines per emitter on Sorceress and Paladin; decisions and keys sent identical); go vet; GOOS=windows go vet ./internal/combat"
+live_check: "lane-lab: in the next arms, every combat potion, safety decision and portal cast line carries emitter and cause (safety decision is the bot half, causefields-bot)"
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: combat potion, not-drinking, portal cast and portal-refused lines carry emitter (guard, fight, boss) and cause; no decision changes. The bot-lane safety decision line and the boss runner tag are a patch in the report"
+
 owns:
   - "internal/combat/fighter.go"
   - "internal/combat/safety.go"
   - "internal/combat/potioneffect.go"
+  - "internal/combat/cause.go"
+  - "internal/combat/cause_test.go"
+  - "internal/combat/fight.go"
+  - "internal/combat/nest.go"
+  - "internal/combat/reflex.go"
+  - "internal/combat/resource.go"
+  - "internal/combat/hard.go"
+  - "internal/combat/portalverb.go"
+  - "internal/combat/evidence.go"
+  - "internal/combat/evidence_test.go"
+  - "internal/combat/guardevidence_test.go"
 exclusive: []
 contracts: []
 ---
@@ -38,6 +49,7 @@ R3 section 5.1 card 6 and 4.1 item 6 (Sonnet, S, no behaviour change). Why: E8, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every combat potion, safety decision and portal cast line carries emitter (guard, fight, boss) and cause
-- [ ] #2 Unit test per emitter; no decision changes: commands-only pair identical
+- [x] #1 Every combat potion and portal cast line in internal/combat carries emitter (guard, fight, boss) and cause (the bot-side safety decision line is the bot half)
+- [x] #2 Unit test per emitter; no decision changes: decisions and keys sent identical (cause_test.go)
+- [ ] #3 LIVE (lane-lab): in the next arms the potion, safety and portal cast lines carry emitter and cause
 <!-- AC:END -->
