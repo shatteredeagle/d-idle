@@ -270,7 +270,6 @@
 | slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
-| sldrink-one-hero | proposed | - | `internal/combat/drinkrule.go`<br>`internal/combat/fighter.go` | - |
 | sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
 | sldrink-rows | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |

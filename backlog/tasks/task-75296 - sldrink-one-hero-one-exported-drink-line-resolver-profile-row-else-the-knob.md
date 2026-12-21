@@ -1,10 +1,13 @@
 ---
 id: TASK-75296
-title: 'sldrink-one-hero: one exported drink-line resolver (profile row, else the knob)'
-status: Proposed
+title: >-
+  sldrink-one-hero: one exported drink-line resolver (profile row, else the
+  knob)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'
+updated_date: '2026-12-21T21:08:00Z'
 labels:
   - bot
   - bot-fix
