@@ -262,7 +262,7 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
+| threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go`<br>`internal/combat/castguardobs_test.go` | - |
 | manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`internal/town/manarestock_test.go`<br>`docs/contracts/town-basics.md` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
@@ -314,6 +314,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ec648114b9 12-21 11:36 `Merge agent/threatobs: Merge branch 'main' into threatobs` (threatobs)
+- c187f77abe 12-21 11:33 `Merge branch 'main' into threatobs` (-)
 - 2a28314ce4 12-21 11:33 `Merge agent/census1: Merge branch 'main' into census1` (census1)
 - 4ca9cb7933 12-21 11:29 `Merge branch 'main' into census1` (-)
 - 38e76c8eba 12-21 11:15 `Merge agent/causefields-bot: Merge branch 'main' into causefields-bot` (causefields-bot)
@@ -322,6 +324,4 @@
 - 0927c19b52 12-21 10:54 `Merge remote-tracking branch 'origin/main' into agent/causefields-bot` (-)
 - 26dcec7662 12-21 10:53 `Merge remote-tracking branch 'origin/main' into agent/manatripgate` (-)
 - a79756b813 12-21 10:44 `Merge agent/leavefall: Merge branch 'main' into leavefall` (leavefall)
-- b254fff893 12-21 10:42 `Merge branch 'main' into leavefall` (-)
-- aafe01991e 12-21 10:42 `Merge agent/lab-cards-2026-12-21b: Merge branch 'main' into lab-cards-2026-12-21b` (lab-cards-2026-12-21b)
 <!-- statusgen:end -->

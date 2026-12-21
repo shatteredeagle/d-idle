@@ -288,6 +288,7 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguardobs_test.go  credit-runner  threatobs
 internal/combat/classdata/profiles.json  credit-runner  amazonband
 internal/combat/classdata/profiles.json  credit-runner  barbband
 internal/combat/classdata/profiles.json  credit-runner  druidstartband
