@@ -18,6 +18,8 @@ no_milestone: "owner priority 2026-12-05, coordinator picks the milestone"
 branch: agent/stage2
 lane: next
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/boss"
   - "internal/merc"

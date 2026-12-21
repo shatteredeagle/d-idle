@@ -19,6 +19,8 @@ lane: next
 verified: offline
 result: "ui/ skeleton, pinned SDK and release build merged (83926b2509), verified on the lab Mac with fake data, not live. Box 4 (regenerate the three bake-off pictures from goldens) closed as obsolete by backlog cleanup 2026-12-20: the bake-off is over (Flutter chosen, ADR 0038) and the ui lane's own golden tests replaced the spike views."
 evidence: "merge 83926b2509 (agent/flutterslice1); flutter check + 8 tests + release build on the lab Mac; shot docs/research/data/flutter-slice1/hero-panel-mac.png"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "ui/"
   - "docs/ui-build.md"

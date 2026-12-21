@@ -21,6 +21,8 @@ verified: U
 result: "obsolete: the live-slot pair.sh comparison was parked (same-binary pairs diverged at tick 15, r4 never compared); the 'nothing else moved' evidence for monster-block r4 came instead from the world-tier scenario runner gate srgate (TASK-74993 Done, GO melee at Normal) and srnext/mbmissile (TASK-74995, TASK-74997, bow GO at Normal), cited by the packs (gatepack TASK-74994). Closed by backlog cleanup 2026-12-20. Not verified live."
 evidence: "docs/probes/detmb-monster-block-r4.md"
 controls: "free: the live pairs of this card were parked (same-binary pairs diverged at tick 15); the measured gate is on TASK-74993 with its own controls"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/detmb-monster-block-r4.md"
 exclusive:

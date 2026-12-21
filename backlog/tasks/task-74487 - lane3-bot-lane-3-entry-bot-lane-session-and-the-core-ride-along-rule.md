@@ -23,6 +23,8 @@ lane: later
 verified: U
 result: "obsolete: the bot lane session exists since lanebotdoc (6a96e407a6, lanes/bot/CLAUDE.md, owner decision 2026-12-16) and lanedec-03 (TASK-74468 Done) made core a protected path class with no session, so no lanes/core/CLAUDE.md; the core ride-along rule is in AGENTS.md (Lanes). Closed by backlog cleanup 2026-12-20."
 evidence: "lanes/bot/CLAUDE.md on main; AGENTS.md section Lanes"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "lanes/bot/"
   - "lanes/core/"

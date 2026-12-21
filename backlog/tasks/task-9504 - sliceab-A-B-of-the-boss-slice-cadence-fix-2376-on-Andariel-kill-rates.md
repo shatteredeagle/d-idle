@@ -19,6 +19,8 @@ lane: next
 verified: U
 controls: "free: this card never ran; the measured runs and their controls are on TASK-9902 and TASK-10501"
 evidence: "docs/probes/slice-ab2-2026-12-07.md (TASK-10501 Done)"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/slice-ab-2026-12-07.md"
   - "data/seeds/heldout.d/sliceab.json"
