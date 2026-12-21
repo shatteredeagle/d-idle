@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into lanesplit <!--sg:agent/lanesplit-->
 - Merge branch 'main' into manafull <!--sg:agent/manafull-->
 - Merge branch 'main' into upfloor <!--sg:agent/upfloor-->
 - Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version) <!--sg:agent/bclean-verify9-->

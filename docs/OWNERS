@@ -127,13 +127,16 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+AGENTS.md  credit-runner  lanesplit
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
+backlog/config.yml  credit-runner  lanesplit
 backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
+backlog/tasks/  credit-runner  lanesplit
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
@@ -178,7 +181,10 @@ data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
+docs/adr/  credit-runner  lanesplit
 docs/automation-unlocks.md  credit-runner  mercplayer
+docs/backlog-howto.md  credit-runner  lanesplit
+docs/ci.md  credit-runner  lanesplit
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
@@ -186,6 +192,7 @@ docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
+docs/decisions.md  credit-runner  lanesplit
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -231,8 +238,10 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
+docs/process/  credit-runner  lanesplit
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/questboard.md  credit-runner  mercplayer
+docs/research/  credit-runner  lanesplit
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-pilot-2026-12-21.md  credit-runner  codegraph
@@ -372,14 +381,20 @@ internal/watch/testdata/whyline-sorceress.json  credit-runner  apiwordsshort
 internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
+lanes/  credit-runner  lanesplit
 release/features.json  credit-runner  mercplayer
+tools/areas/  credit-runner  lanesplit
+tools/backlog/check.py  credit-runner  lanesplit
+tools/backlog/test_check.py  credit-runner  lanesplit
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/knobs3way_check.py  credit-runner  cfg3waychk
+tools/ci/test_areascheck.sh  credit-runner  lanesplit
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
+tools/lanes/  credit-runner  lanesplit
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass

@@ -249,6 +249,7 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
+| lanesplit | proposed | - | `AGENTS.md`<br>`backlog/tasks/`<br>`tools/lanes/`<br>`lanes/`<br>`docs/adr/`<br>`docs/decisions.md`<br>`docs/research/`<br>`docs/process/`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`docs/backlog-howto.md`<br>`backlog/config.yml`<br>`tools/areas/`<br>`tools/ci/test_areascheck.sh`<br>`docs/ci.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
@@ -311,6 +312,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a2a187085b 12-21 02:48 `Merge agent/lanesplit: Merge branch 'main' into lanesplit` (lanesplit)
+- 9d4a640f12 12-21 02:46 `Merge branch 'main' into lanesplit` (-)
+- acdf6c5a28 12-21 02:38 `Merge remote-tracking branch 'origin/main' into agent/lanesplit` (-)
 - 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
 - 99b57f37e6 12-21 02:18 `Merge branch 'main' into manafull` (-)
 - 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
@@ -318,7 +322,4 @@
 - 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
 - 480533977f 12-21 01:38 `Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (-)
 - 4212f9a630 12-21 01:29 `Merge agent/darkrows: Merge branch 'main' into darkrows` (darkrows)
-- 80b0adc034 12-21 01:26 `Merge branch 'main' into darkrows` (-)
-- 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
-- f1af1de9e9 12-21 01:11 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 <!-- statusgen:end -->
