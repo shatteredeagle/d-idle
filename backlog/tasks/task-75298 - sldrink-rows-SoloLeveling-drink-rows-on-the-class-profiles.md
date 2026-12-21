@@ -15,13 +15,23 @@ priority: medium
 ordinal: 69171000
 card: "sldrink-rows"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sldrinkrows
 lane: next
 verified: offline
 result: "29 profiles got the SoloLeveling softcore drink row (life 75, mana 55; Sorceress fire/cold/blizzard/meteor/nova mana 65; lightning rows untouched; rejuv stays 40, chicken stays 25 and 30 Hell: DrinkRule has no chicken field and the 25 vs 10 pair is not shown consistent, see description of the safety order: portalEarly 40, chicken 25, drink 75). Golden regenerated (every fighter/guard/fighter-resource life 55 to 75, mana 25 to 55 or 65; knob-path rows unchanged until sldrink-one-bot 75297 reads ResolveDrink). 8 combat tests that assumed the 55 line adjusted. Config hash edf2daca12 unchanged. Merged, not verified live."
 live_check: "lane-lab: one arm group (profile rows on vs off, same pin and seeds); deaths per arm first."
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/testdata/drinksource.golden.txt"
+  - "internal/combat/drinkrule_test.go"
+  - "internal/combat/cause_test.go"
+  - "internal/combat/dangerwire_test.go"
+  - "internal/combat/fightwire_test.go"
+  - "internal/combat/fightend_test.go"
+  - "internal/combat/ladder_t0_test.go"
+  - "internal/combat/packfight_test.go"
+  - "internal/combat/pinned_test.go"
+  - "internal/combat/sim_test.go"
 exclusive: []
 contracts: []
 evidence: go test -p 1 ./internal/combat ./internal/resource; D2LOD_WRITE_GOLDEN=1 go test ./internal/combat -run DrinkSource; go run ./cmd/effcfg --app (hash unchanged); GOOS=windows go vet
