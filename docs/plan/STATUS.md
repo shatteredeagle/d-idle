@@ -249,7 +249,7 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
-| bcleanverify9 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify9-2026-12-20.md` | - |
+| bcleanverify9 | queued | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify9-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
@@ -265,7 +265,6 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| darkrows | proposed | - | `data/darklaunch/respec.planSwitch.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/env/tuning_respec.go`<br>`internal/loot/rulesengine.go`<br>`internal/loot/rulesengine_test.go`<br>`docs/knobs.md` | - |
 | codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |

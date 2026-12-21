@@ -1,10 +1,13 @@
 ---
 id: TASK-75260
-title: 'darkrows: close the dark rows of respec.planSwitch and loot.rulesEngineLate (owner 2026-12-20: retire the row, keep what ships)'
-status: Proposed
+title: >-
+  darkrows: close the dark rows of respec.planSwitch and loot.rulesEngineLate
+  (owner 2026-12-20: retire the row, keep what ships)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T03:43:00Z'
+updated_date: '2026-12-21T06:48:00Z'
 labels:
   - bot
   - chore
