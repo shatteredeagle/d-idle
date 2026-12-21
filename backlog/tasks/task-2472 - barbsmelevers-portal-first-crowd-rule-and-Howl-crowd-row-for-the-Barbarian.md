@@ -8,7 +8,7 @@ created_date: '2026-12-06T13:00:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
   - parked
 dependencies: []
 priority: medium

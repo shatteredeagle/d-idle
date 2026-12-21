@@ -14,7 +14,7 @@ labels:
   - metacurrency
   - T5
   - parked
-  - lane-bot
+  - lane-hero
 milestone: m-3
 dependencies: []
 priority: low

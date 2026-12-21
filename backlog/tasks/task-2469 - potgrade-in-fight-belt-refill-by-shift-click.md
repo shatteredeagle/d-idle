@@ -9,7 +9,7 @@ labels:
   - bot
   - drill
   - merged-not-verified
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: medium
 card: "potgrade"

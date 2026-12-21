@@ -11,7 +11,7 @@ updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore
-  - lane-bot
+  - lane-hero
 milestone: m-6
 dependencies: []
 priority: medium

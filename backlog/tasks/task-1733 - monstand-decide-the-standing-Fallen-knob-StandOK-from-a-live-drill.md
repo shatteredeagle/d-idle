@@ -9,7 +9,7 @@ updated_date: '2026-12-17T03:55:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
   - parked
 dependencies: []
 priority: medium

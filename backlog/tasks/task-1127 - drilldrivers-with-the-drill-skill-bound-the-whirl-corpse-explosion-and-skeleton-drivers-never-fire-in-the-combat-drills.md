@@ -8,7 +8,7 @@ created_date: '2026-11-28T07:26:00Z'
 labels:
   - bot
   - bug
-  - lane-bot
+  - lane-hero
   - parked
 milestone: m-14
 dependencies:
