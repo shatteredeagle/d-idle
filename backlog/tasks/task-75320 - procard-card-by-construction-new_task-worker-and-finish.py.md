@@ -17,10 +17,8 @@ card: "procard"
 branch: agent/procard
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: new_task.py --worker and finish.py written with tests; verified offline (tests), not live; the live box stays open.
 live_check: "the next 5 worker cards created with --worker and closed with finish.py pass cardstate strict with no hand edit of result, evidence, verified or boxes"
 owns:
   - "tools/backlog/new_task.py"
@@ -29,6 +27,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+evidence: "python3 -I tools/backlog/test_finish.py, test_new_task.py, test_cardstate.py: ok"
 ---
 
 ## Description
@@ -39,9 +38,9 @@ Why: R1 #7, the hand edits of result/evidence/boxes/partial fail cardstate and t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 new_task.py --worker writes branch, verify live, one live-check box, live_check, partial and a standard result
-- [ ] #2 finish.py fills result/evidence/verified, ticks non-live boxes only, runs cardstate strict
-- [ ] #3 tests: worker card passes check and cardstate after finish; all-ticked-no-live refused; live box never ticked; non-worker card unchanged
-- [ ] #4 docs/backlog-howto.md For agents names the three commands
+- [x] #1 new_task.py --worker writes branch, verify live, one live-check box, live_check, partial and a standard result
+- [x] #2 finish.py fills result/evidence/verified, ticks non-live boxes only, runs cardstate strict
+- [x] #3 tests: worker card passes check and cardstate after finish; all-ticked-no-live refused; live box never ticked; non-worker card unchanged
+- [x] #4 docs/backlog-howto.md For agents names the three commands
 - [ ] #5 Live check: the next 5 worker cards created with --worker and closed with finish.py pass cardstate strict with no hand edit of result, evidence, verified or boxes (live check)
 <!-- AC:END -->
