@@ -417,6 +417,7 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/knobs3way_check.py  credit-runner  cfg3waychk
+tools/ci/test_knobs3way_check.py  credit-runner  cfg3waychk
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
@@ -426,9 +427,11 @@ tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/arms.txt  credit-runner  cfg3way
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/knobs3way.sh  credit-runner  cfg3way
+tools/provingground/knobs3way_test.sh  credit-runner  cfg3way
 tools/provingground/rowmetrics.py  credit-runner  panel2
 tools/provingground/rowmetrics_test.py  credit-runner  panel2
 tools/provingground/scenarios/  credit-runner  dxsetupflip
