@@ -251,6 +251,7 @@
 | necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
+| bcleanverify8 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify8-2026-12-20.md` | - |
 | bcleanverify7 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify7-2026-12-20.md` | - |
 | bcleanverify5 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify5-2026-12-20.md` | - |
 | hbase1 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
@@ -310,14 +311,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 37ea632b49 12-20 19:44 `Merge agent/bclean-verify8: Merge branch 'main' into bclean-verify8` (bclean-verify8)
+- 05c26f724e 12-20 19:41 `Merge branch 'main' into bclean-verify8` (-)
 - bcd833df9d 12-20 19:41 `Merge agent/bclean-verify7: Merge branch 'main' into bclean-verify7` (bclean-verify7)
 - 02384de593 12-20 19:37 `Merge branch 'main' into bclean-verify7` (-)
 - 32a316a573 12-20 19:33 `Merge agent/bclean-verify5: Merge branch 'main' into bclean-verify5` (bclean-verify5)
 - d7504875d4 12-20 19:30 `Merge branch 'main' into bclean-verify5` (-)
 - c5834c6ed8 12-20 19:24 `Merge agent/board-1220j: hbase1: hygiene baseline refreshed to the current main` (board-1220j)
+- 6415c87058 12-20 19:14 `Merge branch 'main' into bclean-verify8` (-)
 - d24d7095c4 12-20 19:10 `Merge agent/bhygiene: Merge branch 'main' into bhygiene` (bhygiene)
 - b194661cb9 12-20 19:07 `Merge branch 'main' into bhygiene` (-)
-- 7ed98ebe15 12-20 19:03 `Merge agent/bclean-verify6: Merge branch 'main' into bclean-verify6` (bclean-verify6)
-- 583c868b06 12-20 19:00 `Merge branch 'main' into bclean-verify6` (-)
-- d0513d13ca 12-20 19:00 `Merge agent/board-1220h: Merge branch 'main' into board-1220h` (board-1220h)
 <!-- statusgen:end -->
