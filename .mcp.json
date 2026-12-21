@@ -3,6 +3,11 @@
     "backlog": {
       "command": "backlog",
       "args": ["mcp", "start"]
+    },
+    "codegraph": {
+      "command": "nice",
+      "args": ["-n", "19", "codegraph-d2", "serve", "--mcp"],
+      "env": { "CODEGRAPH_TELEMETRY": "0", "CODEGRAPH_MCP_TOOLS": "explore,callers,callees,search,impact,status" }
     }
   }
 }

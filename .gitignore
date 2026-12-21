@@ -54,3 +54,6 @@ cmd/d2dsetup/d2dsetup
 
 # lab mirror facts (tools/mirrorfacts.sh); sent to a mirror without .git, never committed
 /MIRROR_FACTS.json
+
+# codegraph code-graph index (docs/agents/codegraph.md); never commit it
+.codegraph/
