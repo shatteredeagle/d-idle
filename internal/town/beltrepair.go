@@ -222,6 +222,23 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 // the weakest belt potions first, at most BeltUpgradeMax. Each pair is belt grade < pack grade, so after the swap the
 // fill puts the better grade into the freed boxes and nothing is left to swap: it converges. Pure.
 func (t *Town) beltUpgrade(s *d2.Snapshot) []d2.Unit {
+	if t.cannotLiftBeltPotion() {
+		return nil
+	}
+	return t.beltUpgradeWanted(s)
+}
+
+// cannotLiftBeltPotion is true for the d2d input: it has a belt drink but no way to lift a chosen belt potion (a click on
+// the belt rectangle lifts the worn belt; V logs of the 2026-12-21 arms, "belt grade: could not move a potion out"). A
+// grade swap would have to drink the front of a column, which is not the potion chosen and costs a potion at full life,
+// so the swap is skipped there; the fill still puts the best grade into every free box.
+func (t *Town) cannotLiftBeltPotion() bool {
+	_, ok := t.h.E.In.(beltDrinker)
+	return ok
+}
+
+// beltUpgradeWanted is beltUpgrade without the input check: what the swap would do on a backend that can lift a potion.
+func (t *Town) beltUpgradeWanted(s *d2.Snapshot) []d2.Unit {
 	if s == nil || s.Inventory == nil || s.Player == nil || !s.Player.InTown() || t.tune().BeltUpgradeMax <= 0 {
 		return nil
 	}

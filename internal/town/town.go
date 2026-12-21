@@ -50,13 +50,14 @@ var (
 
 // Town is the Townsman implementation.
 type Town struct {
-	overPlanLogged bool            // the belt-over-plan line was written (once per Town)
-	pulled         map[uint32]bool // belt potions beltgrade already pulled out for order (once each)
-	mover          invdesk.Mover   // verb-first item actions (nil: clicks only)
-	e              *env.Env
-	mv             Mover
-	judge          Judge
-	h              *hand.Hand
+	overPlanLogged  bool            // the belt-over-plan line was written (once per Town)
+	gradeSkipLogged bool            // the belt-grade-skipped line was written in this FillBelt call
+	pulled          map[uint32]bool // belt potions beltgrade already pulled out for order (once each)
+	mover           invdesk.Mover   // verb-first item actions (nil: clicks only)
+	e               *env.Env
+	mv              Mover
+	judge           Judge
+	h               *hand.Hand
 
 	kitHealing    int                      // ChorePlan.KitHealing of the visit under way
 	kitMana       int                      // ChorePlan.KitMana of the visit under way

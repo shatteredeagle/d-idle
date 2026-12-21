@@ -1,0 +1,46 @@
+---
+id: TASK-75339
+title: 'beltgrade2: belt grade path stops clicking the belt rectangle'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-21T22:59:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-hero
+dependencies: []
+priority: medium
+ordinal: 69205000
+card: beltgrade2
+no_milestone: "worker card: no initiative milestone fits the branch prefix"
+branch: agent/beltgrade
+lane: next
+ship: on
+evidence: go test ./internal/town ./internal/d2dtown (TestBeltGradeSkippedWhereNoPotionCanBeLifted, Sorceress+Paladin)
+verify: live
+verified: offline
+result: grade swap skipped on inputs that cannot lift a belt potion (d2d); legacy input unchanged; merged, not verified live
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "lane-lab arm group: no more 'belt grade: could not move a potion out' lines; belt grade lines per arm drop to ~0"
+owns:
+  - "internal/town/beltrepair.go"
+  - "internal/town/beltfill.go"
+  - "internal/town/town.go"
+  - "internal/town/beltgrade_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: on d2d a click on the belt rectangle lifts the worn belt, so the grade swap failed on every visit. Done when: an input with a belt drink skips the swap (one log line per visit) and the fill is unchanged.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 grade swap skipped where the input cannot lift a belt potion (Sorceress and Paladin test)
+- [ ] #2 Live check: lane-lab arm group: no more 'belt grade: could not move a potion out' lines; belt grade lines per arm drop to ~0 (live check)
+<!-- AC:END -->
