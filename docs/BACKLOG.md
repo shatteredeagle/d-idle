@@ -2516,6 +2516,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - slrow-assassin: SoloLeveling vs ours row by row for Assassin (TASK-75285, merged 2026-12-21, acceptance 1 of 1): audit written from file reads, not verified live: 72 rows in groups A to G, 10 top deviations, one not-comparable list <!--sg:agent/slrow-assassin-->
 - slrow-amazon: SoloLeveling vs ours row by row for Amazon (TASK-75287, merged 2026-12-21, acceptance 1 of 1): audit written from file reads, not verified live: 97 rows (A to G), 10 proposed cards <!--sg:agent/slrow-amazon-->
 - slrow-barbarian: SoloLeveling vs ours row by row for Barbarian (TASK-75288, merged 2026-12-21, acceptance 1 of 1): Audit written from file reads, not verified live: 98 rows in groups A to G, 10 ranked deviations with proposed cards, NOT COMPARABLE list. ... <!--sg:agent/slrow-barbarian-->
+- slrow-paladin: SoloLeveling vs ours row by row for Paladin (TASK-75286, merged 2026-12-21, acceptance 1 of 1): audit written from file reads, not verified live: 95 table rows (A to G) plus a 24-row level-by-level build table, 10 TOP DEVIATIONS with proposed cards <!--sg:agent/slrow-paladin-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

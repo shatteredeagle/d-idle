@@ -313,7 +313,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
 - 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
+- 07bb4391f2 12-21 12:05 `Merge branch 'main' into slrow-paladin` (-)
 - fe20ffb0b3 12-21 12:05 `Merge branch 'main' into slrow-barbarian` (-)
 - e401d87012 12-21 12:02 `Merge agent/slrow-amazon: Merge branch 'main' into slrow-amazon` (slrow-amazon)
 - e74cc44639 12-21 12:02 `Merge agent/slrow-assassin: Merge branch 'main' into slrow-assassin` (slrow-assassin)
@@ -321,6 +323,4 @@
 - 23550e979e 12-21 12:02 `Merge agent/slrow-necromancer: Merge branch 'main' into slrow-necromancer` (slrow-necromancer)
 - f9a1d05d87 12-21 11:56 `Merge branch 'main' into slrow-amazon` (-)
 - 7293669224 12-21 11:56 `Merge branch 'main' into slrow-assassin` (-)
-- 760ce92ea6 12-21 11:56 `Merge branch 'main' into slrow-druid` (-)
-- 3591fb6aef 12-21 11:56 `Merge branch 'main' into slrow-necromancer` (-)
 <!-- statusgen:end -->
