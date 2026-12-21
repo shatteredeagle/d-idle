@@ -1,7 +1,7 @@
 ---
 id: TASK-71900
 title: 'g5tool2: G5 data rule counts the active hero rewrite'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:31:00Z'
@@ -17,9 +17,9 @@ card: "g5tool2"
 no_milestone: "owner-approved gate tool fix"
 branch: agent/g5tool
 lane: next
-verified: U
-evidence: "merged via queue #3054 (commit 3f03cf1, 2026-12-12); not verified live"
-result: "New data rule in tools/updatedrill-evidence.sh with tests (bash tools/updatedrill-evidence_test.sh passes); run on the saved Neo paste gives GATE G5: MET. Offline only, not verified live."
+verified: offline
+evidence: "merged via queue #3054 (commit 3f03cf1, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
+result: "New data rule in tools/updatedrill-evidence.sh with tests (bash tools/updatedrill-evidence_test.sh passes); run on the saved Neo paste gives GATE G5: MET. Offline only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "tools/updatedrill-evidence.sh"
   - "tools/updatedrill-evidence_test.sh"

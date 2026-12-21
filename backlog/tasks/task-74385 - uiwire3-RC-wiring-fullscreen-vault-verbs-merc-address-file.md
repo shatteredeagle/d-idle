@@ -16,9 +16,10 @@ priority: medium
 ordinal: 68741000
 card: "uiwire3"
 branch: agent/uiwire
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
+live_check: "against a real bot: Vault Sell (quote, confirm), Equip, Identify, merc Claim and Revive from the UI; success = each verb takes effect in the bot (log line) and the window reflects it"
 owns:
   - "ui/lib/app.dart"
   - "ui/lib/panels/shell.dart"

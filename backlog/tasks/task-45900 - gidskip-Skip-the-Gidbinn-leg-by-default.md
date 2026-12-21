@@ -1,7 +1,7 @@
 ---
 id: TASK-45900
 title: 'gidskip: the board never starts the Gidbinn leg by itself (autoStart never); the player can still tap Start'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'
@@ -17,8 +17,9 @@ ordinal: 4590000
 card: "gidskip"
 no_milestone: "owner decision 2026-12-10: the Gidbinn leg is optional and off the Mephisto path"
 branch: agent/w-gidskip
-lane: next
+lane: parked
 verified: U
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 board run: the Gidbinn leg is skipped by default and never auto-started."
 owns:
   - "data/questboard/act3.json"
   - "internal/questboard/gidskip_test.go"
@@ -49,3 +50,5 @@ result: "Stacked on agent/w-act3chain (its owns listed here only so ownscheck pa
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 board run: the Gidbinn leg is skipped by default and never auto-started.

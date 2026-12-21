@@ -1,7 +1,7 @@
 ---
 id: TASK-71912
 title: 'evidmask: updatedrill evidence emits HOME not masked user dir'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:35:00Z'
@@ -16,10 +16,10 @@ ordinal: 68717000
 card: "evidmask"
 no_milestone: "small tool fix"
 branch: agent/evidmask
-result: "home paths now $HOME / %USERPROFILE% in doc and embedded paste; new paths test fails on old tool, passes on new; not verified live"
+result: "home paths now $HOME / %USERPROFILE% in doc and embedded paste; new paths test fails on old tool, passes on new; not verified live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 lane: next
-verified: U
-evidence: "merged via queue #3064 (commit 8f84476, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3064 (commit 8f84476, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/updatedrill-evidence.sh"
   - "tools/updatedrill-evidence_test.sh"

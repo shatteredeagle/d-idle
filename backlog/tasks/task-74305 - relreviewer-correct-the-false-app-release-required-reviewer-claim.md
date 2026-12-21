@@ -1,7 +1,7 @@
 ---
 id: TASK-74305
 title: 'relreviewer: correct the false app-release required reviewer claim'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T06:16:00Z'
@@ -17,8 +17,8 @@ card: "relreviewer"
 no_milestone: "docs correction"
 branch: agent/relreviewer
 lane: next
-verified: U
-evidence: "merged via queue #3079 (commit 6f32c67, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3079 (commit 6f32c67, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): docs or research only; nothing to run"
 owns:
   - ".github/workflows/didle-release.yml"
   - ".github/workflows/app-release.yml"
@@ -29,7 +29,7 @@ owns:
   - "docs/live-checks.md"
 exclusive: []
 contracts: []
-result: "Docs and workflow comments corrected: app-release has no required reviewer (V, gh api 2026-12-12); comments and docs only, YAML parses identically; not verified live."
+result: "Docs and workflow comments corrected: app-release has no required reviewer (V, gh api 2026-12-12); comments and docs only, YAML parses identically; not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description
