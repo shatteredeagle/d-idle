@@ -1,7 +1,7 @@
 ---
 id: TASK-1652
 title: 'castlen: per-class cast length from tables, hero FCR (Necromancer first)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:46:00Z'
@@ -10,13 +10,13 @@ labels:
   - bot
   - feature
   - lane-bot
+  - parked
 milestone: m-6
 dependencies: []
 priority: high
 ordinal: 738000
 card: "castlen"
 branch: agent/castlen
-lane: next
 ship: on
 verified: U
 owns:
@@ -30,6 +30,8 @@ partial: true
 partial_reason: "AC 4 needs a lab slot (lab pair per class)"
 result: "Cast length per class is data (classdata/basic.json cast block, tagged); Necromancer Bone Spear 730 ms and Druid Twister 850 ms at FCR 0 instead of the flat 650; hero FCR (stat 105) used unless combat.castFCR is set; Sorceress unchanged. Merged, not verified live (AC 4 lab pair open; skill kinds are lists, not read from Skills.txt, see docs/fixcastgap.md section 7)."
 evidence: "docs/research/skill-usage-review-2026-12-04.md; go test -p 1 -count=1 ./internal/combat green; go vet ./internal/combat clean"
+lane: "parked"
+lane_note: "cast length per class lands first for the Necromancer (third class); AC4 needs a before/after lab pair per class. Third-class freeze (Necromancer first). Unfreeze: owner lifts it; then lab pair per class reports the share of cut and no_effect casts before and after. Paladin and Sorceress casts already run on the new data in earned runs (9105 'cast gap' lines in the Paladin run)."
 ---
 
 ## Description

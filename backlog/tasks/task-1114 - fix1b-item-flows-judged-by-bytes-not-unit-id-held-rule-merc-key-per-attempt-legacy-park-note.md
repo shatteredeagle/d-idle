@@ -18,7 +18,6 @@ dependencies: []
 priority: high
 ordinal: 534000
 card: "fix1b"
-lane: next
 owns:
   - "internal/vaultkeep"
   - "internal/questboard"
@@ -26,6 +25,9 @@ owns:
 exclusive: []
 contracts: []
 result: "NOT verified live (offline fakes only, Sorceress and Paladin; merc test on two merc kinds). N2: resolveDirect judges an unanswered direct Equip by the bytes in the slot (old bytes: nothing moved; the new item's bytes, stored in the order as New: swapped), never by unit id; an unreadable occupied slot keeps the order open; an empty slot now holding the new item retires its record. N1: carried charms are matched to units by bytes in one pass, found units are written back, and the carry repair compares the count of equal-bytes items with the count before the move (Seen), so a twin is not taken for the charm. N3: heldBy (active equip order, carry or stow intent, merc intent) is honoured by saleSkip, Carry, the direct Equip precheck and EquipMerc. N5: the merc create key is the attempt's order id. B2: ResumeNote on the legacy board says only the player clears the park; legacy Reset clears stored parks. Build-specific part: none. Left: backpack-only matching needs a location in the item list (U); the settle time for a command the engine runs after the look (review N2 last point), N4 two-hander and journal write errors, N6, N8, B1, B3, B4. U live: the fork reports a worn item with the norm bytes it was created from."
+lane: "later"
+live_check: "sandbox with vault verbs, throwaway hero (copy of a played hero): do a direct Equip, a Carry and a Stow across a new game; success: ops log shows the item judged by bytes (new item in the slot, record retired), no stale-unit-id retry, nothing lost."
+lane_note: "kept in Verify: live check still wanted: the lab d2d has no vault verbs (earned log: 'the vault is inert'), so direct Equip, Carry, Stow need a sandbox."
 ---
 
 ## Description

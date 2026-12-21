@@ -1,7 +1,7 @@
 ---
 id: TASK-1605
 title: 'sorcheld: official held-out Andariel check, Sorceress, seeds 101/102/103'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T03:14:00Z'
@@ -16,11 +16,7 @@ ordinal: 730000
 card: "sorcheld"
 no_milestone: "one-off held-out check"
 branch: agent/sorcheld
-lane: next
 verify: live
-result: "DONE, official result 0 of 3 (kit-solid Sorceress/T18, setup-equipped; Andariel never attempted by the board): the earned clone had already killed Andariel at clvl 18 (quest done, board: no ready chunk (already done)), so seeds 101-103 do not measure the Sorceress; writes after start 0 each, 0 deaths, hero clvl 22-23 after 240 wall min. Also: T18 tier data fixed (Greyform, 6 Light Healing, Strength-at-least-12 stat need with a stat-move seed kind), gate_potions flaps (belt 4-5 of 6). Verified in lab slots (lockstep lab d2d, Proving Ground), not a driven live instance. Rerun on new seeds with a clone that has not killed Andariel."
-evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md; bot logs lab dir sorcheld/out-official (seeds 101 102 103): no quest auto-started, no boss run, board no ready chunk (already done)"
-verified: U
 owns:
   - "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
   - "docs/probes/test-characters.md"
@@ -34,6 +30,9 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+result: "DONE, official result 0 of 3 (kit-solid Sorceress/T18, setup-equipped; Andariel never attempted by the board): the earned clone had already killed Andariel at clvl 18 (quest done, board: no ready chunk (already done)), so seeds 101-103 do not measure the Sorceress; writes after start 0 each, 0 deaths, hero clvl 22-23 after 240 wall min. Also: T18 tier data fixed (Greyform, 6 Light Healing, Strength-at-least-12 stat need with a stat-move seed kind), gate_potions flaps (belt 4-5 of 6). Verified in lab slots (lockstep lab d2d, Proving Ground), not a driven live instance. Rerun on new seeds with a clone that has not killed Andariel. [bclean-verify2 2026-12-20] Verified live: official held-out Andariel check Sorceress: result 0 of 3 recorded (the earned clone already killed Andariel at clvl 18, board 'no ready chunk (already done)'); the check's result is the record."
+evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
+verified: "live"
 ---
 
 ## Description

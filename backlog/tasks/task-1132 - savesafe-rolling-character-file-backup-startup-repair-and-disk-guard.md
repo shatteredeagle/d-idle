@@ -16,7 +16,6 @@ dependencies: []
 priority: high
 ordinal: 537000
 card: "savesafe"
-lane: next
 owns:
   - "internal/savesafe/"
   - "cmd/d2bot/savesafewire.go"
@@ -38,6 +37,9 @@ owns:
 exclusive: []
 contracts: []
 result: "NOT verified live (unit tests with built character file images, Sorceress and Paladin). internal/savesafe copies a valid, changed d2s and its side files to state/savebackups every 10 wall minutes and at town arrival (temp, fsync, rename; newest 12 plus one a day for 7 days), restores the newest valid backup at startup before classForStart can read an empty file as no save, and refuses to write under 200 MB free. The planned save point is refused on a low disk (bot.Deps.DiskLow). Notices in ops status --why and a viewer bar; d2bot ops save check is read only. Nothing is build-specific: no skill, class or level rule. Not covered: recycle and NewGame paths still save on a full disk; only the managed d2d path is wired; the fork still writes in place (docs/design/fork-save-atomic.md)."
+lane: "later"
+live_check: "sandbox: copy hero, stop the bot, truncate its .d2s, start; success: 'save repair' in the ops log and the viewer bar, hero restored from state/savebackups."
+lane_note: "kept in Verify: live check still wanted: no earned or lab log shows a save repair or backup line."
 ---
 
 ## Description

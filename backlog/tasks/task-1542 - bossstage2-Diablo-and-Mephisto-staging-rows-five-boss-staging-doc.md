@@ -1,7 +1,7 @@
 ---
 id: TASK-1542
 title: 'bossstage2: Diablo and Mephisto staging rows, five-boss staging doc'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:47:00Z'
@@ -11,6 +11,7 @@ labels:
   - feature
   - merged-not-verified
   - lane-bot
+  - parked
 milestone: m-21
 dependencies: []
 priority: medium
@@ -18,12 +19,13 @@ ordinal: 710000
 card: "bossstage2"
 branch: agent/bossstage2
 result: "Offline only, not verified live. Diablo stub (area 108) and refined Mephisto stub (area 102, primary wave room, alt just inside) in encounters.json, Stage.Alt field, stub validation tests, doc with per-boss lab-must-verify list."
-lane: next
 owns:
   - "internal/boss/"
   - "docs/boss-staging.md"
 exclusive: []
 contracts: []
+lane: "parked"
+lane_note: "Diablo and Mephisto staging stubs are Act 4 and Act 3 boss rows; no new Act 3 to 5 work until a class is green there. Act 3-5 freeze. Unfreeze: a class green in Act 3 (Mephisto) or Act 4 (Diablo); then run the per-boss lab-must-verify list in docs/boss-staging.md."
 ---
 
 ## Description

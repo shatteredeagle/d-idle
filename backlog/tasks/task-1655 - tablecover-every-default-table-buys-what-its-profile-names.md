@@ -1,7 +1,7 @@
 ---
 id: TASK-1655
 title: 'tablecover: every default table buys what its profile names'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:50:00Z'
@@ -16,14 +16,13 @@ priority: medium
 ordinal: 741000
 card: "tablecover"
 branch: agent/tablecover
-lane: later
-verified: U
-result: "Not verified live (offline test). The generic all-seven-class test already sits on main (barbshouts_test.go, gaps since cut by tablewire, drudefault, assfade, deadrows); this card adds TestKnownTableGapsAreExplained: each remaining gap has a reason and an owner, no stale note. Gaps today: Paladin Holy Shield (task-1293, kept on purpose); Sorceress Charged Bolt, Chilling Armor, Shiver Armor (needs card each, one card: drop the profile rows or buy them). Amazon, Assassin, Druid, Barbarian, Necromancer: none."
-evidence: "docs/research/skill-usage-review-2026-12-04.md; go vet ./internal/combat; go test -p 1 -run TestKnownTableGaps|TestDefaultTableBuys ./internal/combat"
 owns:
   - "internal/combat/tablecover_test.go"
 exclusive: []
 contracts: []
+result: "Not verified live (offline test). The generic all-seven-class test already sits on main (barbshouts_test.go, gaps since cut by tablewire, drudefault, assfade, deadrows); this card adds TestKnownTableGapsAreExplained: each remaining gap has a reason and an owner, no stale note. Gaps today: Paladin Holy Shield (task-1293, kept on purpose); Sorceress Charged Bolt, Chilling Armor, Shiver Armor (needs card each, one card: drop the profile rows or buy them). Amazon, Assassin, Druid, Barbarian, Necromancer: none. [bclean-verify2 2026-12-20] Closed offline: offline test card: TestKnownTableGapsAreExplained and the all-seven-class table test are the deliverable; nothing to run live."
+evidence: "go test -p 1 -run 'TestKnownTableGaps|TestDefaultTableBuys' ./internal/combat"
+verified: "offline"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1127
 title: 'drilldrivers: with the drill skill bound, the whirl, corpse-explosion and skeleton drivers never fire in the combat drills'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T07:26:00Z'
@@ -9,13 +9,13 @@ labels:
   - bot
   - bug
   - lane-bot
+  - parked
 milestone: m-14
 dependencies:
   - TASK-1105
 priority: medium
 ordinal: 535000
 card: "drilldrivers"
-lane: next
 owns:
   - "internal/combat/"
   - "tools/provingground/scenarios/combatdrills.json"
@@ -27,6 +27,8 @@ result: "drv2, offline only, NOT verified live or in the lab (no rerun). Built: 
 partial: true
 partial_reason: "merged on origin/main (9bdb99688 Merge agent/drv2: drv2: combat hold driver log, dr); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 combat.whirlwind-clears shows at least one 'combat move ... use=whirl'; #3 combat.corpse-explodes shows a 'combat corpse-explosion' line and necr; #4 combat.hold-interruptible and combat.teleport-reposition get an encoun"
 merge_hash: "9bdb99688"
+lane: "parked"
+lane_note: "Barbarian and Necromancer driver drills, third classes, frozen. Third-class freeze (owner 2026-12-14). Unfreeze: owner lifts it; then combat.whirlwind-clears shows a 'use=whirl' leg, combat.corpse-explodes a 'combat corpse-explosion' line, hold-interruptible and teleport-reposition get an encounter that lowers life."
 ---
 
 ## Description
