@@ -255,8 +255,6 @@
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
-| cfg3way | in-progress | - | `tools/provingground/knobs3way.sh`<br>`tools/provingground/knobs3way_test.sh`<br>`tools/provingground/arms.txt` | - |
-| cfg3waychk | in-progress | - | `tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
@@ -317,6 +315,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a864e9085a 12-21 10:16 `Merge agent/board-1221h: Merge branch 'main' into board-1221h` (board-1221h)
+- 3992635a91 12-21 10:13 `Merge branch 'main' into board-1221h` (-)
 - afcaddb0c4 12-21 10:00 `Merge agent/detpair: Merge branch 'main' into detpair` (detpair)
 - 43d63fabdd 12-21 10:00 `Merge agent/cfg3way: Merge branch 'main' into cfg3way` (cfg3way)
 - 9e9cd87085 12-21 09:56 `Merge branch 'main' into detpair` (-)
@@ -325,6 +325,4 @@
 - 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
 - 72af17f15b 12-21 09:46 `Merge branch 'main' into panel2` (-)
 - 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
-- 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
-- 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
 <!-- statusgen:end -->
