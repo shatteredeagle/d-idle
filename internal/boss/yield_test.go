@@ -135,7 +135,7 @@ func TestRestockVisitDoorLineNecroAmazon(t *testing.T) {
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
 			s := andariel()
 			s.Kite = nil
-			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Restock: true})
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true})
 			if err != nil {
 				t.Fatalf("%s %d: %v %v", class, pots, err, d.log)
 			}
