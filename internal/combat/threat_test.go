@@ -161,15 +161,13 @@ func TestRunnerAndStander(t *testing.T) {
 	}
 }
 
-func TestRunnerCloseKnob(t *testing.T) {
+func TestRunnerClose(t *testing.T) {
 	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Run: 3, Killable: true}}}
 	snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5},
 		Monsters: []d2.Unit{{ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}}}
-	for _, on := range []int{0, 1} {
-		h := newHarness(nil, func(tn *env.Tuning) { tn.Combat.RunnerGuard = on })
-		h.f.SetCatalog(cat)
-		if got := h.f.runnerClose(snap, snap.Player, 4); got != (on == 1) {
-			t.Errorf("guard %d: %v", on, got)
-		}
+	h := newHarness(nil)
+	h.f.SetCatalog(cat)
+	if !h.f.runnerClose(snap, snap.Player, 4) {
+		t.Error("a runner two cells away is close")
 	}
 }
