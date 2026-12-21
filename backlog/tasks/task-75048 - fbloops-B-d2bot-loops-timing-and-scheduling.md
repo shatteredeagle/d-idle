@@ -1,7 +1,7 @@
 ---
 id: TASK-75048
 title: 'fbloops: B: d2bot loops, timing and scheduling'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:41:00Z'
@@ -17,9 +17,9 @@ ordinal: 69014000
 card: "fbloops"
 branch: agent/fbloops
 lane: now
-verified: U
-result: "merged, not verified live; review only. Report docs/probes/fable-review-fbloops-2026-12-18.md: a lockstep slot has no idle state (LateClock.Sleep is the guard, one look per step); a level re-plan cancel storm on the quest-board path sits inside profile window w1; GC cycles and the heap-profile walk are the largest share; cmd/d2bot tickers and scanSaves are under 1.5 percent of a core. Five proposed cards as text, none filed."
-evidence: "go tool pprof -peek and -top on cpu-w1.pprof and cpu-w2.pprof of the lab run dir GQP3; verb, step and call-site counts of that run's d2dctl journal; pace and re-plan lines of its bot log; code read at the file:line references in the report. No lab run, no game, no Go change."
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): review report only; on main, no behaviour to check live. Original result: merged, not verified live; review only. Report docs/probes/fable-review-fbloops-2026-12-18.md: a lockstep slot has no idle state (LateClock.Sleep is the guard, one look per step); a level re-plan cancel storm on the quest-board path sits inside profile window w1; GC cycles and the heap-profile walk are the largest share; cmd/d2bot tickers and scanSaves are under 1.5 percent of a core. Five proposed cards as text, none filed."
+evidence: "go tool pprof -peek and -top on cpu-w1.pprof and cpu-w2.pprof of the lab run dir GQP3; verb, step and call-site counts of that run's d2dctl journal; pace and re-plan lines of its bot log; code read at the file:line references in the report. No lab run, no game, no Go change.; cleanup 2026-12-20: docs/probes/fable-review-fbloops-2026-12-18.md present on origin/main (checked 2026-12-20); merge c8c0f20418 (agent/fbloops)"
 owns:
   - "docs/probes/fable-review-fbloops-2026-12-18.md"
 exclusive: []

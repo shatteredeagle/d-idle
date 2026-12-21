@@ -13,9 +13,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-17 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-17 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
-| respec.planSwitch | dark | 2026-12-08 | 2026-12-23 | DECIDED 2026-12-08 (user): ON in the d.idle app preset with the free Akara token only; the gold half shows "not available yet" until the fork lists hero.respecgold. Lab default stays 0. Original criteria: go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0 |
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
-| loot.rulesEngineLate | dark | 2026-12-08 | 2026-12-25 | Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-26 | Live drill with a standing Fallen |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
@@ -50,17 +48,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1219 | 1034 | 4 | 0 | 98 | 0 | 44 | 85% | 2026-12-21 | 156 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
-| m-14 Proving Ground and lab | 232 | 157 | 2 | 0 | 33 | 0 | 37 | 68% | 2026-12-21 | 125 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
-| m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
+| (none) no milestone | 1219 | 1034 | 4 | 0 | 99 | 0 | 43 | 85% | 2026-12-21 | 154 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| m-14 Proving Ground and lab | 233 | 175 | 2 | 0 | 16 | 0 | 37 | 75% | 2026-12-21 | 124 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
+| m-8 Fork and upstream sync | 41 | 26 | 0 | 0 | 0 | 0 | 15 | 63% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-21 Bot core and arbiter | 217 | 152 | 1 | 0 | 58 | 0 | 2 | 70% | 2026-12-19 | 24 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
-| m-22 Agency, ladder and epics | 56 | 31 | 0 | 0 | 7 | 0 | 8 | 55% | 2026-12-19 | 103 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
-| m-23 Lab ops and tooling | 82 | 72 | 0 | 0 | 7 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
-| m-24 Research and reviews | 103 | 94 | 0 | 0 | 7 | 0 | 1 | 91% | 2026-12-19 | 6 | TASK-75146 dxreframe |
-| m-10 Backlog and merge tooling | 106 | 96 | 0 | 0 | 5 | 0 | 5 | 91% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
-| m-13 Dark ledger | 36 | 19 | 0 | 0 | 1 | 8 | 0 | 53% | 2026-12-18 | 16 | - |
+| m-21 Bot core and arbiter | 217 | 186 | 1 | 0 | 24 | 0 | 2 | 86% | 2026-12-19 | 20 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
+| m-22 Agency, ladder and epics | 56 | 35 | 0 | 0 | 3 | 0 | 8 | 62% | 2026-12-19 | 103 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
+| m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
+| m-10 Backlog and merge tooling | 106 | 99 | 0 | 0 | 2 | 0 | 5 | 93% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
+| m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 8 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 43 | 1 | 0 | 0 | 0 | 8 | 66% | 2026-12-17 | 49 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-2121 kolbotbuffs |
 | m-19 Watch screen and UI | 232 | 211 | 2 | 0 | 14 | 0 | 4 | 91% | 2026-12-17 | 18 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |

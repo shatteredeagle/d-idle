@@ -3,7 +3,7 @@ id: TASK-75176
 title: >-
   srclaims: rewrite the ScenarioRunner text to the smallest honest claim (the PR
   body) and list the hash gaps
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T16:28:00Z'
@@ -19,11 +19,11 @@ ordinal: 69094000
 card: "srclaims"
 branch: agent/srclaims
 lane: next
-verified: U
-result: "docs only, not verified live: draft rewritten as PR-body material to the Fable smallest honest claim; hash gaps listed; nothing posted"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): draft text only (nothing posted); leakcheck and preflight clean at merge. Original result: docs only, not verified live: draft rewritten as PR-body material to the Fable smallest honest claim; hash gaps listed; nothing posted"
 owns:
   - "docs/upstream/scenariorunner-issue-draft.md"
-evidence: "docs/upstream/scenariorunner-issue-draft.md; go run ./cmd/leakcheck -mode fail; tools/preflight-local.sh"
+evidence: "docs/upstream/scenariorunner-issue-draft.md; go run ./cmd/leakcheck -mode fail; tools/preflight-local.sh; cleanup 2026-12-20: docs/upstream/scenariorunner-issue-draft.md present on origin/main (checked 2026-12-20); merge 2f4011416c (agent/srclaims)"
 exclusive: []
 contracts: []
 ---

@@ -1,7 +1,7 @@
 ---
 id: TASK-75073
 title: 'seedssorc3: register Sorceress spare seeds 6180-6189 before any run'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:18:00Z'
@@ -17,9 +17,9 @@ ordinal: 69022000
 card: "seedssorc3"
 branch: agent/seedssorc3
 lane: now
-verified: U
-result: "merged, not verified live; config only"
-evidence: "python3 -I -m json.tool data/seeds/heldout.d/andyrecert.json OK; both sorc-b-recert lists equal, 30 entries, 6180-6189 present in both; hygiene: python3 -I data/seeds/check.py and tools/ci/check.sh (see preflight run)"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): config-only: Sorceress spare seeds 6180-6189 are registered; arms on those seeds (RN6180 to RN6185, GA6186 to GA6189) ran in night-2026-12-18-L, so the runner accepted them. Original result: merged, not verified live; config only"
+evidence: "python3 -I -m json.tool data/seeds/heldout.d/andyrecert.json OK; both sorc-b-recert lists equal, 30 entries, 6180-6189 present in both; hygiene: python3 -I data/seeds/check.py and tools/ci/check.sh (see preflight run); cleanup 2026-12-20: data/seeds/heldout.d/andyrecert.json; python3 -I data/seeds/check.py at merge; arm dirs RN6180 to RN6185; merge b44d63db42 (agent/seedssorc3)"
 owns:
   - "data/seeds/heldout.d/andyrecert.json"
   - "internal/scenario/runlabel_spare_test.go"

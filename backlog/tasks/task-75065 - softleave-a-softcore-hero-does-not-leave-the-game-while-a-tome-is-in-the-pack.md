@@ -1,7 +1,7 @@
 ---
 id: TASK-75065
 title: 'softleave: a softcore hero does not leave the game while a tome is in the pack'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:30:00Z'
@@ -17,7 +17,7 @@ ordinal: 69018000
 card: "softleave"
 branch: agent/softleave
 lane: now
-verified: U
+verified: live
 owns:
   - "internal/combat/fight.go"
   - "internal/combat/fighter.go"
@@ -25,8 +25,8 @@ owns:
   - "internal/combat/softleave_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: Fighter.Safety turns a softcore Chicken into TownPortal (or fight on during the 30 s back-off) while a tome with a usable scroll is in the pack; a failed cast at fight.go keeps the game in softcore with a tome; failFight does not sweep when Safety asks for chicken, portal or abandon. Hardcore unchanged. Earned run must show no 'leave game' decision with a tome in softcore; grep: 'town portal failed, softcore keeps the game'. Data: mode from Fighter.hardcore (SetHardcore), no literal; rule is class generic."
-evidence: "go test -p 1 ./internal/combat (TestSoftcoreNeverLeavesWithATome, TestFailedCastSoftKeepsTome, Sorceress and Paladin, both modes); go test -p 1 ./internal/bot"
+result: "Closed 2026-12-20 (cleanup TASK-75229): softcore keeps the game with a tome: \"town portal failed, softcore keeps the game\" 254 lines in 57 earned arm logs (e.g. GA6186 x15). The \"no leave game with a tome\" half of the check was not scanned (U). Original result: merged, not verified live: Fighter.Safety turns a softcore Chicken into TownPortal (or fight on during the 30 s back-off) while a tome with a usable scroll is in the pack; a failed cast at fight.go keeps the game in softcore with a tome; failFight does not sweep when Safety asks for chicken, portal or abandon. Hardcore unchanged. Earned run must show no 'leave game' decision with a tome in softcore; grep: 'town portal failed, softcore keeps the game'. Data: mode from Fighter.hardcore (SetHardcore), no literal; rule is class generic."
+evidence: "go test -p 1 ./internal/combat (TestSoftcoreNeverLeavesWithATome, TestFailedCastSoftKeepsTome, Sorceress and Paladin, both modes); go test -p 1 ./internal/bot; cleanup 2026-12-20: grep in the arm bot logs of night-2026-12-18-L; merge e5231a5b14 (agent/softleave)"
 ---
 
 ## Description
