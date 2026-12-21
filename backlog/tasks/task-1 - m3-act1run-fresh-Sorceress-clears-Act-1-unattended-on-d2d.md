@@ -16,6 +16,8 @@ dependencies: []
 priority: low
 ordinal: 1000
 card: "m3-act1run"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/act1-run.md"
   - "docs/probes/act1run/**"

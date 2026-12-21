@@ -18,6 +18,8 @@ dependencies: []
 priority: low
 ordinal: 70000
 card: "fid-probe-readers"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/fid/fid-probe-readers.md"
 exclusive: []

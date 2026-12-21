@@ -14,6 +14,8 @@ dependencies: []
 priority: low
 ordinal: 189000
 card: "palprofile"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/sme/class-paladin.md"
   - "docs/sme/class-early-game.md"

@@ -17,6 +17,8 @@ dependencies: []
 priority: low
 ordinal: 98000
 card: "fid-matrix-refresh"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/fid/fid-matrix-refresh.md"
 exclusive: []

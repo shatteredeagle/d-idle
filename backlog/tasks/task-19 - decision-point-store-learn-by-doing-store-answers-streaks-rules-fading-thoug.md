@@ -18,6 +18,8 @@ dependencies: []
 priority: low
 ordinal: 19000
 card: "decision-point-store"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/decide/**"
   - "docs/decision-points.md"

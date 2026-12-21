@@ -17,6 +17,8 @@ dependencies: []
 priority: low
 ordinal: 16000
 card: "m2-roam"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/nav/roam.go"
   - "internal/nav/roam_test.go"

@@ -15,6 +15,8 @@ dependencies: []
 priority: low
 ordinal: 28000
 card: "testerlicence"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/tester-licence.md"
 exclusive: []
