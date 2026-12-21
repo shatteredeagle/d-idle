@@ -1,7 +1,7 @@
 ---
 id: TASK-74315
 title: 'uiports: Flutter UI default address 8891 and POSTs to the answer listener'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:39:00Z'
@@ -17,8 +17,8 @@ card: "uiports"
 no_milestone: "fix of a merged slice"
 branch: agent/uiports
 lane: next
-verified: U
-evidence: "merged via queue #3089 (commit 8893d0a, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3089 (commit 8893d0a, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
 owns:
   - "ui/lib/data/token.dart"
   - "ui/lib/live/live_api.dart"
@@ -26,7 +26,7 @@ owns:
   - "ui/test/live_test.dart"
   - "ui/test/wire_test.dart"
 exclusive: []
-result: "Survey claims confirmed in code: d2bot --watch serves the API on 8891 and POSTs on the answer listener 8892 (8890 is the d2watch dashboard). UI default now 8891; posts go to DIDLE_UI_ANSWER_ADDR, else /api/config answerBase or answerPort, else the API address. mac.sh check green, 141 tests pass. Not verified against a live bot."
+result: "Survey claims confirmed in code: d2bot --watch serves the API on 8891 and POSTs on the answer listener 8892 (8890 is the d2watch dashboard). UI default now 8891; posts go to DIDLE_UI_ANSWER_ADDR, else /api/config answerBase or answerPort, else the API address. mac.sh check green, 141 tests pass. Not verified against a live bot. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 contracts: []
 ---
 

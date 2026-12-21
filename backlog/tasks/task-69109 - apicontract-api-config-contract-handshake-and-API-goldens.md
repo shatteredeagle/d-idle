@@ -1,7 +1,7 @@
 ---
 id: TASK-69109
 title: 'apicontract: /api/config contract handshake and API goldens'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:20:00Z'
@@ -17,8 +17,8 @@ card: "apicontract"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, parallel to release work"
 branch: agent/apicontract
 lane: next
-verified: "offline"
-evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestContract|TestOldConfig|TestDocVaultQueryParams' ./internal/watch: ok"
+verified: offline
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestContract|TestOldConfig|TestDocVaultQueryParams' ./internal/watch: ok. Closed 2026-12-20 (backlog cleanup verify6): offline contract tests on main (go test ./internal/watch)"
 owns:
   - "internal/watch/views.go"
   - "internal/watch/views_test.go"
@@ -26,7 +26,7 @@ owns:
   - "internal/watch/testdata/contract/"
   - "docs/contracts/watch-api/"
 exclusive: []
-result: "2026-12-17 offline check from main (worktree api-verify-b2): Contract and ContractMin are set on /api/config (views.go; Contract is 1.7 now, 1.2 when merged, ContractMin 1.0); contract goldens exist for config, hero, vault tabs on/off, vault item and events (testdata/contract/*.shape); TestContractShapes*, TestOldConfigFixtureStillParses and TestDocVaultQueryParams pass. AC3: the doc was renamed, the parameter table is in docs/watch-api.md and docs/contracts/watch-api/vq.md points at it (no vault-query.md any more); the doc test fails on drift. AC4 is the original result text (ship digest unchanged, additive); not re-run. Not verified live."
+result: "2026-12-17 offline check from main (worktree api-verify-b2): Contract and ContractMin are set on /api/config (views.go; Contract is 1.7 now, 1.2 when merged, ContractMin 1.0); contract goldens exist for config, hero, vault tabs on/off, vault item and events (testdata/contract/*.shape); TestContractShapes*, TestOldConfigFixtureStillParses and TestDocVaultQueryParams pass. AC3: the doc was renamed, the parameter table is in docs/watch-api.md and docs/contracts/watch-api/vq.md points at it (no vault-query.md any more); the doc test fails on drift. AC4 is the original result text (ship digest unchanged, additive); not re-run. Not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 contracts: []
 ---
 

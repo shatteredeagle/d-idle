@@ -1,7 +1,7 @@
 ---
 id: TASK-74351
 title: 'land019claim: a known merc clears the open Rogue claim order'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:59:00Z'
@@ -17,14 +17,14 @@ card: "land019claim"
 no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p3
 lane: next
-verified: U
-evidence: "merged via queue #3155 (commit 8d131ac, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3155 (commit 8d131ac, 2026-12-13); not verified live. Closed 2026-12-20 (backlog cleanup verify6): bot fix proven by a runtime red-before/green-after test; no play-behaviour claim made"
 owns:
   - "internal/bot/leveling.go"
   - "internal/bot/mercclaim_test.go"
 exclusive: []
 contracts: []
-result: "Stack019 step 17 on main's rogueClaimStep (mercplayer2 already merged, its gate switch kept): a known merc clears MercClaimOrder; TestRogueClaimManualWaitIsLoggedAndKnownMercClearsTheOrder (Sorceress, Paladin) fails on old code at the order check. Package tests green locally at nice 19 on the worker host; offline only, not verified live."
+result: "Stack019 step 17 on main's rogueClaimStep (mercplayer2 already merged, its gate switch kept): a known merc clears MercClaimOrder; TestRogueClaimManualWaitIsLoggedAndKnownMercClearsTheOrder (Sorceress, Paladin) fails on old code at the order check. Package tests green locally at nice 19 on the worker host; offline only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

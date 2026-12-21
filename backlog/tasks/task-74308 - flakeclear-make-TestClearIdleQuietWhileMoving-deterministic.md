@@ -1,7 +1,7 @@
 ---
 id: TASK-74308
 title: 'flakeclear: make TestClearIdleQuietWhileMoving deterministic'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:04:00Z'
@@ -17,13 +17,13 @@ card: "flakeclear"
 branch: agent/flakeclear
 lane: next
 verified: offline
-evidence: "merged via queue #3093 (commit d529775, 2026-12-12); not verified live"
+evidence: "merged via queue #3093 (commit d529775, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): test-only flake or race fix; its red-before/green-after test (named in result) is the proof, no game involved"
 owns:
   - "internal/bot/failsafe_test.go"
   - "internal/bot/fakes_test.go"
 exclusive: []
 contracts: []
-result: "The test now calls observe and stuckCheck synchronously (no goroutine, no wall clock) and asserts the watchdog fires after 21 idle seconds; rig.waitFor ceiling raised from 30 s to 3 min (the gate failures were that deadline expiring under load). Verified on the worker host: -count=200 pass, -cpu 1,2,8 -count=50 pass, mutation (no bump on movement) fails at step 20, whole ./internal/bot passes in 215 s."
+result: "The test now calls observe and stuckCheck synchronously (no goroutine, no wall clock) and asserts the watchdog fires after 21 idle seconds; rig.waitFor ceiling raised from 30 s to 3 min (the gate failures were that deadline expiring under load). Verified on the worker host: -count=200 pass, -cpu 1,2,8 -count=50 pass, mutation (no bump on movement) fails at step 20, whole ./internal/bot passes in 215 s. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

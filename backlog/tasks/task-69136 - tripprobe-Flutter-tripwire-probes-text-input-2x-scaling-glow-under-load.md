@@ -1,7 +1,7 @@
 ---
 id: TASK-69136
 title: 'tripprobe: Flutter tripwire probes (text input, 2x scaling, glow under load)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:25:00Z'
@@ -16,9 +16,10 @@ card: "tripprobe"
 no_milestone: "owner-offered tripwire measurements, no decision"
 branch: agent/tripprobe
 lane: next
-verified: U
+verified: offline
 controls: TODO
-result: "Verified live on the lab Mac mini with fake data: T1 text input only via simulated channel tests (real keyboard/IME not driveable, U); T2 scaling run at ratios 1/1.5/2 on a 1x display (no retina, U); T3 glow budget stops 4.95 s after input, idle CPU 1.0 %, but 4 loops on 10 cores is a weak load test. No tripwire hit; nothing decided."
+result: "Verified live on the lab Mac mini with fake data: T1 text input only via simulated channel tests (real keyboard/IME not driveable, U); T2 scaling run at ratios 1/1.5/2 on a 1x display (no retina, U); T3 glow budget stops 4.95 s after input, idle CPU 1.0 %, but 4 loops on 10 cores is a weak load test. No tripwire hit; nothing decided. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
+evidence: "merge commit ff8f3cad8f. Closed 2026-12-20 (backlog cleanup verify6): research probe; the run record is the doc named in result"
 owns:
   - "docs/research/flutter-tripwire-probes-2026-12-11.md"
   - "docs/research/data/flutter-tripwire/glow_summary.json"
