@@ -18,10 +18,10 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/beltmp
 lane: next
 ship: on
-evidence: "log: no 'belt layout: could not move a potion out' line, belt mp>0 after town"
+evidence: go test -p 1 ./internal/town/... ./internal/d2dtown/ (TestBeltRepairDrinksSurplusColumnForMana)
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: belt repair drinks the surplus column out via cmd belt on d2d (click lifts the worn belt); Sorceress frees its mana column, Paladin untouched"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab arm group: no more belt layout: could not move a potion out lines; belt mp column filled after town; kit trip cap reached (needs_potions) per arm drops from ~50 to near 0; deaths per arm not above control"
