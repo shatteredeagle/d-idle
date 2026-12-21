@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into linesgold <!--sg:agent/linesgold-->
 - board: fabletrack, tracker card for the whole architecture review <!--sg:agent/board-1221g-->
 - Merge branch 'main' into codegraphdeploy <!--sg:agent/codegraphdeploy-->
 - board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line <!--sg:agent/board-1221f-->

@@ -320,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
+- 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
 - 7ec51e9687 12-21 09:34 `Merge agent/board-1221g: board: fabletrack, tracker card for the whole architecture review` (board-1221g)
 - 043d854d02 12-21 09:24 `Merge agent/codegraphdeploy: Merge branch 'main' into codegraphdeploy` (codegraphdeploy)
 - ee561e1e5e 12-21 09:22 `Merge branch 'main' into codegraphdeploy` (-)
@@ -328,6 +330,4 @@
 - d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
 - dfa08e828b 12-21 08:44 `Merge agent/board-1221e: board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red` (board-1221e)
 - 3e24916dea 12-21 07:55 `Merge agent/beltrepair: beltrepair: card` (beltrepair)
-- 6112941886 12-21 06:44 `Merge agent/navmerc: navmerc: packNear skips the hero's own merc (stall yield)` (navmerc)
-- 256cc94911 12-21 06:14 `Merge agent/board-1221d: board: TASK-75261 codegraph Done (all boxes ticked); main hygiene verify_all_ticked 100 > 99 red` (board-1221d)
 <!-- statusgen:end -->
