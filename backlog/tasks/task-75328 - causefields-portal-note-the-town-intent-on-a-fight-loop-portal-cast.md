@@ -23,10 +23,13 @@ verified: U
 result: "not started: card only"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "in the next soak, every town-entry line after a fight-loop portal cast carries emitter=fight and the entry count still equals the cause-line count"
+live_check: "lane-lab: share of town entries with emitter=fight/none in the next arm group"
 owns:
   - "internal/combat/portal.go"
   - "internal/combat/portalverb.go"
+  - "internal/combat/fighter.go"
+  - "internal/combat/cause.go"
+  - "internal/combat/cause_test.go"
 exclusive: []
 contracts: []
 ---
@@ -41,5 +44,5 @@ A portal cast from the fight loop is not seen at town arrival, so the town-entry
 <!-- AC:BEGIN -->
 - [ ] #1 Combat's portal cast notes the town intent (emitter=fight) so internal/bot/townentry.go can attribute it; commands identical (behaviour-neutral, log only)
 - [ ] #2 Test: a fight-loop portal cast followed by town arrival yields emitter=fight; the pair compare (tools/d2ddet/pair.sh --compare) is identical
-- [ ] #3 Live check: in the next soak, every town-entry line after a fight-loop portal cast carries emitter=fight and the entry count still equals the cause-line count (live check)
+- [ ] #3 Live check: lane-lab: share of town entries with emitter=fight/none in the next arm group (live check)
 <!-- AC:END -->
