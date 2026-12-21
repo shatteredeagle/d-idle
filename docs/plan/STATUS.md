@@ -273,6 +273,7 @@
 | linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
+| floorback | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/act2floors_test.go`<br>`internal/admit/admit_test.go`<br>`internal/bot/upfloor_test.go`<br>`internal/reach/reach_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/admission_test.go`<br>`release/gates.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -319,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9ce4718d37 12-21 03:56 `Merge agent/floorback: Merge branch 'main' into floorback` (floorback)
+- b79952549f 12-21 03:52 `Merge branch 'main' into floorback` (-)
 - fd6ab69fcb 12-21 03:44 `Merge agent/board-1221b: board: beltgridclick card relabelled lane-hero; causefields-bot depends on causefields-hero` (board-1221b)
 - ab11515a9d 12-21 03:29 `Merge agent/beltgridclick: Merge branch 'main' into beltgridclick` (beltgridclick)
 - 8c354fa234 12-21 03:26 `Merge branch 'main' into beltgridclick` (-)
@@ -327,6 +330,4 @@
 - 71ef1d3cd2 12-21 03:08 `Merge agent/shrinemode: Merge branch 'main' into shrinemode` (shrinemode)
 - decee584d0 12-21 03:05 `Merge branch 'main' into shrinemode` (-)
 - a2a187085b 12-21 02:48 `Merge agent/lanesplit: Merge branch 'main' into lanesplit` (lanesplit)
-- 9d4a640f12 12-21 02:46 `Merge branch 'main' into lanesplit` (-)
-- acdf6c5a28 12-21 02:38 `Merge remote-tracking branch 'origin/main' into agent/lanesplit` (-)
 <!-- statusgen:end -->

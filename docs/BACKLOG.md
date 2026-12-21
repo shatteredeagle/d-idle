@@ -2487,6 +2487,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - leavefall: a leave verdict that cannot run falls to the next rung (TASK-75265, merged 2026-12-21, acceptance 0 of 3): not started: card only <!--sg:agent/board-1221a-->
 - beltgridclick: take a potion out of a belt box with the belt grid''s own coordinates, not the paper-doll belt slot (TASK-75239, merged 2026-12-21, acceptance 0 of 5): not started: card only (probe first) <!--sg:agent/beltgridclick-->
 - beltgridclick: take a potion out of a belt box with the belt grid''s own coordinates, not the paper-doll belt slot (TASK-75239, merged 2026-12-21, acceptance 0 of 5): not started: card only (probe first) <!--sg:agent/board-1221b-->
+- floorback: restore the caster minMaxLife 100 floor of the underground_passage road (revert of upfloor, data row) (TASK-75272, merged 2026-12-21, acceptance 3 of 4): merged, not verified live. The caster minMaxLife 100 key of underground_passage is back (exact pre-upfloor row) with its tests, known_flags and config_hash e328955b7c52 from effcfg --app; upfloor_test.go is removed because the restored tests pin the floor. ... <!--sg:agent/floorback-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
