@@ -37,32 +37,29 @@ func TestCastGapCoversEveryPlanSkill(t *testing.T) {
 	d := env.DefaultCombatTuning()
 	for _, name := range []string{"Fire Bolt", "Charged Bolt", "Ice Bolt", "Frost Nova", "Lightning", "Chain Lightning", "Teleport", "Frozen Armor"} {
 		for _, fcr := range []int{0, 9, 20, 37, 63, 105, 200} {
-			g := castGapFor(name, d.CastGapMs, d.CastMarginMs, fcr, true, false)
+			g := castGapFor(name, d.CastGapMs, d.CastMarginMs, fcr, false)
 			if g < time.Duration(castMs(name, fcr)+tickMs)*time.Millisecond {
 				t.Errorf("%s at FCR %d: gap %v below the cast %d ms", name, fcr, g, castMs(name, fcr))
 			}
 		}
 	}
-	g := castGapFor("Chain Lightning", d.CastGapMs, d.CastMarginMs, 0, true, false)
+	g := castGapFor("Chain Lightning", d.CastGapMs, d.CastMarginMs, 0, false)
 	if g != 890*time.Millisecond {
 		t.Errorf("Chain Lightning at FCR 0: %v, want 890ms", g)
 	}
-	if g := castGapFor("Fire Bolt", d.CastGapMs, d.CastMarginMs, 0, true, false); g != 650*time.Millisecond {
+	if g := castGapFor("Fire Bolt", d.CastGapMs, d.CastMarginMs, 0, false); g != 650*time.Millisecond {
 		t.Errorf("Fire Bolt at FCR 0: %v, want the old 650ms", g)
 	}
 }
 
 func TestCastGapFallbackAndOverride(t *testing.T) {
-	if g := castGapFor("Hydra", 650, 90, 0, true, false); g != 650*time.Millisecond {
+	if g := castGapFor("Hydra", 650, 90, 0, false); g != 650*time.Millisecond {
 		t.Errorf("unknown skill: %v, want CastGapMs", g)
 	}
-	if g := castGapFor("Lightning", 650, 90, 0, false, false); g != 650*time.Millisecond {
-		t.Errorf("per-skill off: %v, want CastGapMs", g)
-	}
-	if g := castGapFor("Fire Bolt", 1200, 90, 0, true, false); g != 1200*time.Millisecond {
+	if g := castGapFor("Fire Bolt", 1200, 90, 0, false); g != 1200*time.Millisecond {
 		t.Errorf("a raised CastGapMs is a floor: %v", g)
 	}
-	if g := castGapFor("Lightning", 650, 90, 200, true, false); g != 650*time.Millisecond {
+	if g := castGapFor("Lightning", 650, 90, 200, false); g != 650*time.Millisecond {
 		t.Errorf("a fast caster is floored at CastGapMs: %v", g)
 	}
 }
@@ -108,13 +105,8 @@ func earlyReissues(t *testing.T, mods ...func(*env.Tuning)) (early, cmds int) {
 	return early, cmds
 }
 
-// The old flat gap (650 ms) re-issues Lightning 650 + a poll tick after the last one; at the 760 ms cast that is
-// sometimes early. The per-skill gap never is.
+// The per-skill gap never re-issues Lightning before the 760 ms cast has ended (the flat 650 ms gap did).
 func TestFightLoopLightningNeverReissuedEarly(t *testing.T) {
-	earlyOld, n := earlyReissues(t, func(tu *env.Tuning) { tu.Combat.CastPerSkill = 0 })
-	if n < 5 || earlyOld == 0 {
-		t.Fatalf("old flat gap: %d early of %d commands, want some early ones (the test must see the bug)", earlyOld, n)
-	}
 	early, n := earlyReissues(t)
 	if n < 5 || early != 0 {
 		t.Fatalf("per-skill gap: %d early of %d commands", early, n)
@@ -126,10 +118,10 @@ func TestFightLoopLightningNeverReissuedEarly(t *testing.T) {
 func TestLightningGapPerBackend(t *testing.T) {
 	d := env.DefaultCombatTuning()
 	for _, name := range []string{"Lightning", "Chain Lightning"} {
-		if g := castGapFor(name, d.CastGapMs, d.CastMarginMs, 0, true, false); g != 890*time.Millisecond {
+		if g := castGapFor(name, d.CastGapMs, d.CastMarginMs, 0, false); g != 890*time.Millisecond {
 			t.Errorf("%s game.exe: %v, want 890ms", name, g)
 		}
-		if g := castGapFor(name, d.CastGapMs, d.CastMarginMs, 0, true, true); g != 650*time.Millisecond {
+		if g := castGapFor(name, d.CastGapMs, d.CastMarginMs, 0, true); g != 650*time.Millisecond {
 			t.Errorf("%s d2d: %v, want 650ms", name, g)
 		}
 	}
@@ -170,13 +162,13 @@ func TestCastTicksPerClassOracle(t *testing.T) {
 // Necromancer and Druid gaps: cast + one dispatch tick + margin, floored at CastGapMs (the default 650).
 func TestCastGapNecroDruid(t *testing.T) {
 	d := env.DefaultCombatTuning()
-	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 0, true, false); g != 730*time.Millisecond { // (15+1)*40+90
+	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 0, false); g != 730*time.Millisecond { // (15+1)*40+90
 		t.Errorf("Bone Spear at FCR 0: %v, want 730ms (the flat 650 was shorter than the cast)", g)
 	}
-	if g := castGapFor("Twister", d.CastGapMs, d.CastMarginMs, 0, true, false); g != 850*time.Millisecond { // (18+1)*40+90
+	if g := castGapFor("Twister", d.CastGapMs, d.CastMarginMs, 0, false); g != 850*time.Millisecond { // (18+1)*40+90
 		t.Errorf("Twister at FCR 0: %v, want 850ms", g)
 	}
-	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 125, true, false); g != 650*time.Millisecond {
+	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 125, false); g != 650*time.Millisecond {
 		t.Errorf("Bone Spear at FCR 125: %v, want the CastGapMs floor", g)
 	}
 }
@@ -228,7 +220,7 @@ func TestFighterGapUsesHeroFCR(t *testing.T) {
 		f := &Fighter{e: &env.Env{}, lastCastName: "Bone Spear"}
 		p := &d2.Player{Class: d2.Necromancer, Stats: d2.Stats{statFasterCastRate: int32(c.stat)}}
 		f.snapFn = func() (*d2.Snapshot, error) { return &d2.Snapshot{Player: p}, nil }
-		got := castGapFor(f.lastCastName, 650, 90, f.castFCR(c.knob), true, false)
+		got := castGapFor(f.lastCastName, 650, 90, f.castFCR(c.knob), false)
 		if got != c.want {
 			t.Errorf("stat %d knob %d: gap %v, want %v", c.stat, c.knob, got, c.want)
 		}
