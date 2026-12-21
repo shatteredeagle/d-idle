@@ -15,10 +15,11 @@ priority: medium
 ordinal: 68740000
 card: "livegame"
 branch: agent/uilive
-lane: next
+lane: later
 verified: U
 result: "Live view: stall/reconnect, overlay, fit, fullscreen (needs a Navigator above Shell), responsive Live, native-rate cap 30 (nativeFps 25). Offline tests only (flutter test, fake frames + loopback bench 30 fps end to end); not verified against a live bot."
 evidence: "merged to main, merge commit a25bbf7e4 (board-close sweep 2026-12-17: status from the card and git, no new run)"
+live_check: "run the d.idle app against a real bot with -watch-video: success = live view shows frames at about 25 fps, stall overlay on a paused stream, fullscreen works"
 owns:
   - "ui/lib/panels/video_panel.dart"
   - "ui/lib/state/video_model.dart"

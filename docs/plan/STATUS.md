@@ -200,6 +200,37 @@
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
+| act2slfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/act2floors_test.go` | - |
+| act2summfloor | proposed | - | `data/questboard/act2.json`<br>`internal/task/act2.go`<br>`internal/task/act2_campaign.go`<br>`internal/plandata/progression-normal.json` | - |
+| act2thawing | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/cure.go`<br>`internal/supply/profiles.json` | - |
+| act2retry5 | proposed | - | `internal/bot/questboard.go` | - |
+| act2arrivalrow | proposed | - | `internal/combat/arrival.go`<br>`internal/plandata/admission.json`<br>`internal/combat/arrival_test.go` | - |
+| palrespec19 | proposed | - | `internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_paladin_hammerdin.json` | - |
+| palmercprayer | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/auraplan.go`<br>`internal/merc/policy_test.go` | - |
+| act2datacheck | proposed | - | `internal/nav/act2datacheck_test.go`<br>`internal/plandata/act2datacheck_test.go` | - |
+| archetypesrc | proposed | - | `internal/d2/classtraits.go`<br>`internal/bot/admission.go`<br>`internal/bot/earlyroute.go` | - |
+| slpalholdwake | proposed | - | `internal/bot/boardmode.go`<br>`internal/questboard/sm_reason.go`<br>`internal/bot/outcome_hold_test.go` | - |
+| padseeddrill | proposed | - | `internal/nav/padseed_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json` | - |
+| andyrecertclass | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert.py` | - |
+| amazonslammo | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_amazon_leveling.json`<br>`internal/plandata/build-sololeveling_amazon_javazon.json`<br>`internal/plandata/build-sololeveling_amazon_witchyzon.json`<br>`internal/town/ammo_test.go` | - |
+| amazonband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/combat/amazonband_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt` | - |
+| amazongate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| amazonrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/amazonrecert.json` | - |
+| assassinmana | proposed | - | `internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/combat/assassinband_test.go` | - |
+| assassinrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/assassinrecert.json` | - |
+| barbband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/combat/barbband_test.go` | - |
+| barbbelt | proposed | - | `internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/resource/potion.go`<br>`internal/resource/potion_test.go` | - |
+| barbgate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| barbrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/barbrecert.json` | - |
+| druidstartband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/combat/druidstartband_test.go` | - |
+| druidandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
+| necroslstart | proposed | - | `internal/gear/gear.go`<br>`internal/plandata/build-necromancer_summoner_normal30.json` | - |
+| necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go` | - |
+| necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
+| necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
+| bhygiene | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py`<br>`tools/backlog/hygiene-baseline.json`<br>`tools/ci/check.sh`<br>`docs/process/backlog-hygiene.md`<br>`docs/process/coordinator-runbook.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -256,14 +287,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d24d7095c4 12-20 19:10 `Merge agent/bhygiene: Merge branch 'main' into bhygiene` (bhygiene)
+- b194661cb9 12-20 19:07 `Merge branch 'main' into bhygiene` (-)
+- 7ed98ebe15 12-20 19:03 `Merge agent/bclean-verify6: Merge branch 'main' into bclean-verify6` (bclean-verify6)
+- 583c868b06 12-20 19:00 `Merge branch 'main' into bclean-verify6` (-)
+- d0513d13ca 12-20 19:00 `Merge agent/board-1220h: Merge branch 'main' into board-1220h` (board-1220h)
+- 676f945a30 12-20 18:46 `Merge branch 'main' into board-1220h` (-)
 - 997920e974 12-20 18:20 `Merge agent/t6stretch5: Merge branch 'main' into t6stretch5` (t6stretch5)
 - 4a791e4fd3 12-20 18:18 `Merge branch 'main' into t6stretch5` (-)
 - c37275e4cd 12-20 18:00 `Merge agent/bosstriplog: Merge branch 'main' into bosstriplog` (bosstriplog)
 - 203b7b0965 12-20 17:57 `Merge branch 'main' into bosstriplog` (-)
-- a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
-- a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
-- c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
-- e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
-- 51b34b165b 12-20 17:05 `Merge agent/bossgoldgate: Merge branch 'main' into bossgoldgate` (bossgoldgate)
-- a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
 <!-- statusgen:end -->

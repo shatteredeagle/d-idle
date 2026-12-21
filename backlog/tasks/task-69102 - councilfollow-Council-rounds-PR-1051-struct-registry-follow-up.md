@@ -1,7 +1,7 @@
 ---
 id: TASK-69102
 title: 'councilfollow: Council rounds PR 1051 struct-registry follow-up'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:54:00Z'
@@ -17,13 +17,13 @@ ordinal: 68501000
 card: "councilfollow"
 branch: agent/councilfollow
 lane: next
-verified: U
-evidence: "merged via queue #3016 (commit 9011c60, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3016 (commit 9011c60, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): decomp/upstream doc with the oracle or emulator run recorded in result; the PR outcome is tracked on the upstream card, not here"
 owns:
   - "docs/probes/council-follow-up-2026-12-11.md"
 exclusive: []
 contracts: []
-result: "Follow-up c0b6cfefd pushed to didle/council-rounds-pr5; 211 oracle rows byte-identical, test_council_rounds 211/0, pr_guard 0 FAIL; PR comment posted. Not verified live (no game)."
+result: "Follow-up c0b6cfefd pushed to didle/council-rounds-pr5; 211 oracle rows byte-identical, test_council_rounds 211/0, pr_guard 0 FAIL; PR comment posted. Not verified live (no game). Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

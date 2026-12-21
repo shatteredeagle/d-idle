@@ -3,7 +3,7 @@ id: TASK-74353
 title: >-
   land019gold5: setup goldens and levelfresh control rows for the Andariel gate
   11
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:00:00Z'
@@ -19,14 +19,14 @@ card: "land019gold5"
 no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p5
 lane: next
-verified: U
-evidence: "merged via queue #3158 (commit fe79d32, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3158 (commit fe79d32, 2026-12-13); not verified live. Closed 2026-12-20 (backlog cleanup verify6): dev-tool or test-data change proven offline (golden/knob/band tests on main)"
 owns:
   - "tools/provingground/golden/setup-banked.tsv"
   - "tools/provingground/scenarios/levelfresh.json"
 exclusive: []
 contracts: []
-result: "Andariel gate default 11 (deathrules R4): 41 setup-banked golden rows regenerated with setup-golden -write on current main (hash-only); levelfresh control rows pin quests.andarielGateLevel 0 (deathrules review fix plus stack019 step 14). Offline only, not verified live."
+result: "Andariel gate default 11 (deathrules R4): 41 setup-banked golden rows regenerated with setup-golden -write on current main (hash-only); levelfresh control rows pin quests.andarielGateLevel 0 (deathrules review fix plus stack019 step 14). Offline only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

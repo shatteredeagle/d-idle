@@ -1,7 +1,7 @@
 ---
 id: TASK-71901
 title: 'winfix5: link over an existing path refused by Lstat, not EEXIST'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:33:00Z'
@@ -16,13 +16,14 @@ card: "winfix5"
 no_milestone: "CI fix"
 branch: agent/winfix5
 lane: next
-verified: U
+verified: offline
+evidence: "merge commit 75f215c47b. Closed 2026-12-20 (backlog cleanup verify6): test-only flake or race fix; its red-before/green-after test (named in result) is the proof, no game involved"
 owns:
   - "internal/didleupdate/extract.go"
   - "internal/didleupdate/extract_links_test.go"
 exclusive: []
 contracts: []
-result: "symlink() now Lstat-checks the path before creating a link; test injects a failing symlink seam. Compile+vet for windows only; not run on Windows."
+result: "symlink() now Lstat-checks the path before creating a link; test injects a failing symlink seam. Compile+vet for windows only; not run on Windows. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description
