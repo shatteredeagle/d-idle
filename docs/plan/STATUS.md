@@ -320,7 +320,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b153db43f8 12-21 09:50 `Merge agent/panel2: Merge branch 'main' into panel2` (panel2)
 - 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
+- 72af17f15b 12-21 09:46 `Merge branch 'main' into panel2` (-)
 - 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
 - 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
 - 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
@@ -328,6 +330,4 @@
 - 043d854d02 12-21 09:24 `Merge agent/codegraphdeploy: Merge branch 'main' into codegraphdeploy` (codegraphdeploy)
 - ee561e1e5e 12-21 09:22 `Merge branch 'main' into codegraphdeploy` (-)
 - b45bcfd842 12-21 09:17 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
-- 88fdbf79a2 12-21 09:14 `Merge branch 'main' into lab-cards-2026-12-21` (-)
-- d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
 <!-- statusgen:end -->
