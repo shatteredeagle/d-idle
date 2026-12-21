@@ -71,12 +71,3 @@ func TestBigCharmsNeedThreeFreeCells(t *testing.T) {
 		t.Fatalf("full pack: %v", v)
 	}
 }
-
-// With town.sellLowGems 0 the old rule returns: low gems are kept for the cube even without one.
-func TestSellLowGemsKnobOffKeepsThem(t *testing.T) {
-	l, r := newLooter(t)
-	r.Env.Tune.Town.SellLowGems = 0
-	if v := l.EvaluateUnit(r.W.NewItem("gcv", 2)); v.Action != loot.Stash {
-		t.Fatalf("%v", v)
-	}
-}

@@ -71,11 +71,11 @@ type repairLatch struct {
 	gold, low int
 }
 
-// repairLatched is the repairLatch knob: after a failed repair the chore stays quiet until the lowest durability changed
+// repairLatched: after a failed repair the chore stays quiet until the lowest durability changed
 // or gold grew by FutileGoldStep (the SME: "it did not change, do not retry"; d2d logged 5 failed repairs in one run).
 func (t *Town) repairLatched(s *d2.Snapshot, low int) bool {
 	l := t.repairFail
-	if !l.set || t.tune().RepairLatch == 0 {
+	if !l.set {
 		return false
 	}
 	if low != l.low || s.Player.Gold >= l.gold+max(t.tune().FutileGoldStep, 1) {
@@ -141,7 +141,7 @@ func (t *Town) bank(ctx context.Context, a *Act, plan ChorePlan) error {
 	return first
 }
 
-// tpAllowed is the potionsFirst knob (d2-sme order, user decision D3): the first town portal scroll waits for the kit
+// tpAllowed is the potions-first order (d2-sme order, user decision D3): the first town portal scroll waits for the kit
 // potions and is bought only when the gold left covers the scroll plus TPScrollPotions potions. TPFirstLevel stays
 // an extra clvl floor (default 0 = none). A held scroll or tome is never affected. Prices are the kit tuning's.
 func (t *Town) tpAllowed(s *d2.Snapshot) bool {
@@ -152,8 +152,8 @@ func (t *Town) tpAllowed(s *d2.Snapshot) bool {
 // tpAllowedAt is tpAllowed with the scroll and cheapest healing potion prices of the vendor in front of us.
 func (t *Town) tpAllowedAt(s *d2.Snapshot, scroll, potion int) bool {
 	tu := t.tune()
-	// goldfloor: potions first, the scroll waits until 2 healing potions are carried (not with potionsFirst 0, the old order)
-	return tu.PotionsFirst == 0 || !t.poorKit(s) && s.Player.Level >= tu.TPFirstLevel && s.Player.Gold >= scroll+tu.TPScrollPotions*potion
+	// goldfloor: potions first, the scroll waits until 2 healing potions are carried
+	return !t.poorKit(s) && s.Player.Level >= tu.TPFirstLevel && s.Player.Gold >= scroll+tu.TPScrollPotions*potion
 }
 
 // kitPotions is the healing potion count of the kit pass (resource HPFirst, at most a recovery floor).
@@ -254,9 +254,6 @@ func (t *Town) shopTarget(s *d2.Snapshot, plan ChorePlan) int {
 	if t.PlanStage() >= 3 {
 		return max(t.shopCost(s, plan), t.kitGold(), t.goldKeep(s.Player.Level)) // the purse target: withdraw the gap
 	}
-	if !t.withdrawShop() {
-		return 0
-	}
 	return max(t.shopCost(s, plan), t.kitGold())
 }
 
@@ -265,7 +262,7 @@ func (t *Town) shopTarget(s *d2.Snapshot, plan ChorePlan) int {
 // withdrew (tpfix diagnosis 2026-11-18). A stash that reads 0 is logged, since it may be unreadable.
 func (t *Town) needShopWithdraw(s *d2.Snapshot, plan ChorePlan) bool {
 	stage3 := t.PlanStage() >= 3
-	if !t.withdrawShop() || !plan.Gold || !plan.Potions && !plan.Scrolls {
+	if !plan.Gold || !plan.Potions && !plan.Scrolls {
 		return false
 	}
 	if _, can := t.e.In.(goldMover); !can {
