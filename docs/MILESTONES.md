@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1200 | 865 | 4 | 0 | 242 | 0 | 75 | 72% | 2026-12-21 | 203 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
-| m-14 Proving Ground and lab | 223 | 138 | 2 | 0 | 38 | 0 | 43 | 62% | 2026-12-20 | 141 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 223 | 138 | 2 | 0 | 39 | 0 | 42 | 62% | 2026-12-20 | 141 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-15 Town and economy | 77 | 51 | 0 | 0 | 11 | 0 | 11 | 66% | 2026-12-20 | 36 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-21 Bot core and arbiter | 217 | 134 | 1 | 0 | 72 | 0 | 7 | 62% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
