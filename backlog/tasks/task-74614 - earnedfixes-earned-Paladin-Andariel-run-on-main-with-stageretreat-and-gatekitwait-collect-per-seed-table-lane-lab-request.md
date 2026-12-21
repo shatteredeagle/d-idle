@@ -1,7 +1,7 @@
 ---
 id: TASK-74614
 title: 'earnedfixes: earned Paladin Andariel run on main with stageretreat and gatekitwait, collect per-seed table (lane-lab request)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
@@ -15,13 +15,12 @@ priority: high
 ordinal: 68865000
 card: "earnedfixes"
 branch: agent/earnedfixes
-lane: next
 verified: U
 owns:
   - "docs/probes/earned-andariel-fixes-2026-12-17.md"
 exclusive: []
-result: "part 1 merged: docs/probes/earned-andariel-fixes-2026-12-17.md covers the 12-16 drain (only 6108 and 6109 ran on a tip with stageretreat and gatekitwait; all RED, writes after start 0, kind=hold fired in none, so that fix is untested). Part 2 (tonight) fills it. Not verified live beyond the log read."
-evidence: "greps of the per-seed JSON logs under ~/.cache/andyrecert/night-2026-12-16; tools/preflight-local.sh"
+result: "obsolete (part 1 kept): part 1 (12-16 drain) is in docs/probes/earned-andariel-fixes-2026-12-17.md; part 2 was overtaken: stageretreat (74f563c70d) and gatekitwait (09bc8a2eb7) are inside pin 6c033f5d1, on which the Paladin killed Andariel in EARNED runs 6140 and 6141 (docs/probes/earned-andariel-f6140-2026-12-18.md). Whether 'boss decision kind=hold' ever fired stays U and belongs to the Verify cards stageretreat TASK-74603 and gatekitwait TASK-74604. Closed by bclean-todo1 2026-12-20."
+evidence: "docs/probes/earned-andariel-fixes-2026-12-17.md; git merge-base --is-ancestor 74f563c70d 6c033f5d1 and 09bc8a2eb7; docs/probes/earned-andariel-f6140-2026-12-18.md"
 partial: true
 partial_reason: "part 1 (12-16 drain, doc merged); part 2 needs tonight's earned runs (spares 6120-6123, Sorceress 6116-6118)"
 contracts: []

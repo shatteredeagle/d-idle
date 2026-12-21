@@ -1,7 +1,7 @@
 ---
 id: TASK-2258
 title: 'palfirezeal: Paladin Holy Fire and Zeal route to the pull level'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,15 @@ priority: medium
 ordinal: 2258000
 card: "palfirezeal"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/palfirezeal-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the Paladin point order and stats now follow SoloLeveling by owner order (docs/decisions.md 2026-12-17 line) and that setup killed Andariel in earned runs (docs/probes/earned-andariel-f6140-2026-12-18.md); a diff against the Koolo 2023 order would only propose deviations. Closed by bclean-todo1 2026-12-20."
+evidence: "docs/decisions.md 2026-12-17 SL alignment line; docs/probes/earned-andariel-f6140-2026-12-18.md"
 ---
 
 ## Description

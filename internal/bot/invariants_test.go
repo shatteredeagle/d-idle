@@ -187,7 +187,7 @@ func TestInvariantDeadFiresNothing(t *testing.T) {
 	m := &invMon{}
 	f := invHeroes[0].facts(t0)
 	f.dead = true
-	if got := runInv(m, f, 100, func(f *invFacts, _ int) { f.life, f.lifePct = 0, 0 }); len(got) != 0 {
+	if got := runInv(m, f, 50, func(f *invFacts, _ int) { f.life, f.lifePct = 0, 0 }); len(got) != 0 {
 		t.Fatalf("%v", got)
 	}
 }
@@ -560,5 +560,136 @@ func TestInvariantLifeZeroReentry(t *testing.T) {
 		}); got["life-zero-alive"] == 0 {
 			t.Errorf("%s: mid-game life 0 not flagged", h.name)
 		}
+	}
+}
+
+// Card stallinv: the three stall rows, on the virtual clock the facts carry.
+func TestInvariantDeadNoRespawn(t *testing.T) {
+	for _, h := range invHeroes {
+		f := h.facts(t0)
+		f.dead, f.life, f.lifePct = true, 0, 0
+		if got := runInv(&invMon{}, f, 59, nil); got["dead-no-respawn"] != 0 {
+			t.Fatalf("%s: fired before 60 s: %v", h.name, got)
+		}
+		if got := runInv(&invMon{}, f, 70, nil); got["dead-no-respawn"] != 1 {
+			t.Fatalf("%s: dead 70 s with no Esc: %v", h.name, got)
+		}
+		// the overlay was continued after the death: the recovery is acting, nothing fires
+		if got := runInv(&invMon{}, f, 120, func(f *invFacts, _ int) { f.respawnAt = f.now }); got["dead-no-respawn"] != 0 {
+			t.Fatalf("%s: Esc pressed but fired: %v", h.name, got)
+		}
+		// an Esc of an older death does not count for this one
+		f.respawnAt = t0.Add(-time.Hour)
+		if got := runInv(&invMon{}, f, 70, nil); got["dead-no-respawn"] != 1 {
+			t.Fatalf("%s: stale Esc: %v", h.name, got)
+		}
+	}
+}
+
+func TestInvariantVerdictNoAction(t *testing.T) {
+	for _, h := range invHeroes {
+		f := h.facts(t0)
+		m := &invMon{}
+		got := runInv(m, f, 10, func(f *invFacts, i int) { f.verdictAt = t0.Add(time.Duration(i/2+1) * time.Second) }) // a new verdict every 2 s, none sent
+		if got["verdict-no-action"] != 1 {
+			t.Fatalf("%s: 5 verdicts, nothing sent: %v", h.name, got)
+		}
+		// each verdict answered by a send: never three in a row
+		m = &invMon{}
+		got = runInv(m, f, 20, func(f *invFacts, i int) { f.verdictAt, f.sent = t0.Add(time.Duration(i+1)*time.Second), i/2 })
+		if got["verdict-no-action"] != 0 {
+			t.Fatalf("%s: verdicts with sends fired: %v", h.name, got)
+		}
+		// one long-open verdict is one verdict
+		if got = runInv(&invMon{}, f, 60, func(f *invFacts, _ int) { f.verdictAt = t0 }); got["verdict-no-action"] != 0 {
+			t.Fatalf("%s: one verdict: %v", h.name, got)
+		}
+	}
+}
+
+func TestInvariantNoStateRead(t *testing.T) {
+	for _, h := range invHeroes {
+		m := &invMon{}
+		f := h.facts(t0)
+		m.tick(f)
+		f.now = f.now.Add(31 * time.Second)
+		if hits := m.tick(f); len(hits) != 1 || hits[0].Name != "no-state-read" {
+			t.Fatalf("%s: 31 s gap in the field: %v", h.name, hits)
+		}
+		// a gap that starts in town is a chore wait, not a stall
+		m = &invMon{}
+		f.inTown = true
+		m.tick(f)
+		f.now = f.now.Add(10 * time.Minute)
+		f.xp++ // the earn rows stay out of this case
+		if hits := m.tick(f); len(hits) != 0 {
+			t.Fatalf("%s: town gap: %v", h.name, hits)
+		}
+		// 30 s exactly is allowed
+		m = &invMon{}
+		f.inTown = false
+		m.tick(f)
+		f.now = f.now.Add(30 * time.Second)
+		if hits := m.tick(f); len(hits) != 0 {
+			t.Fatalf("%s: 30 s gap: %v", h.name, hits)
+		}
+	}
+}
+
+// rn6181 is the recorded stall window of run RN6181 (2026-12-20, 16:10:28 to 16:12:00 wall, journal vtMs 116250880 to
+// 124016760 = 129 virtual minutes): the hero stood in Black Marsh among 12 hostiles on "Going to town (crowd abandon)",
+// no tick for 90 wall seconds, then the next tick found it dead. One row per tick: vtMs, life, hostiles, dead.
+const rn6181 = `116250880 90 12 0
+116251130 85 12 0
+116251380 84 12 0
+124016760 0 12 1`
+
+func TestInvariantReplayRN6181(t *testing.T) {
+	m := &invMon{}
+	hits := map[string]int{}
+	for _, ln := range strings.Split(rn6181, "\n") {
+		var vt int64
+		var life, host, dead int
+		if _, err := fmt.Sscan(ln, &vt, &life, &host, &dead); err != nil {
+			t.Fatal(err)
+		}
+		f := invHeroes[0].facts(time.UnixMilli(vt).UTC())
+		f.area, f.life, f.maxLife, f.lifePct = 6, life, 127, life*100/127
+		f.hostiles, f.dead, f.step = host, dead == 1, "Going to town (crowd abandon)"
+		for _, h := range m.tick(f) {
+			hits[h.Name]++
+		}
+	}
+	if hits["no-state-read"] != 1 {
+		t.Fatalf("the 129 minute gap did not fire no-state-read: %v", hits)
+	}
+	cs := map[string]int{}
+	for _, c := range m.Counters() {
+		cs[c.Name] = c.Count
+	}
+	if cs["no-state-read"] != 1 {
+		t.Fatalf("the panel counter (Counters) misses the hit: %v", cs)
+	}
+}
+
+// invTick writes the journal stall event with the step name and the virtual time.
+func TestInvTickWritesStallEvent(t *testing.T) {
+	g := newRig(t)
+	buf := &lockedBuf{}
+	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+	g.e.Tune.Bot.Invariants = 1
+	g.r.mu.Lock()
+	g.r.activity = "Going to town (crowd abandon)"
+	g.r.mu.Unlock()
+	snap := &d2.Snapshot{Player: &d2.Player{Area: 3, Life: 50, MaxLife: 100, Level: 5, Mode: 1}}
+	g.r.invTick(snap, control{})
+	g.clock.Sleep(40 * time.Second)
+	g.r.invTick(snap, control{})
+	out := buf.String()
+	if !strings.Contains(out, "ev=stall") || !strings.Contains(out, "cause=no-state-read") || !strings.Contains(out, "step=\"Going to town (crowd abandon)\"") || !strings.Contains(out, "vtMs=") {
+		t.Fatalf("no stall journal event: %q", out)
+	}
+	if g.r.InvariantHits()["no-state-read"] != 1 {
+		t.Fatalf("%v", g.r.InvariantHits())
 	}
 }

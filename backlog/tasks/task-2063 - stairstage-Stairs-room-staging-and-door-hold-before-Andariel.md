@@ -1,7 +1,7 @@
 ---
 id: TASK-2063
 title: 'stairstage: Stairs room staging and door hold before Andariel'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2063000
 card: "stairstage"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/andariel-staging-plan-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Community-guide arena study (priorartcommunity, 2026-12-05) that predates the owner order of 2026-12-17: align to SoloLeveling unless OUR earned run proves it bad (docs/decisions.md 2026-12-17 line); the Paladin kills Andariel in earned runs on the SL-aligned setup (docs/probes/earned-andariel-f6140-2026-12-18.md), and arena cells are CHEATED direction only. The pull hold at the stage point is default-on (andystage, boss.pullHold 1). Unpark if earned runs show deaths before the boss in Catacombs 4 that a stairs staging would avoid."
 ---
 
 ## Description

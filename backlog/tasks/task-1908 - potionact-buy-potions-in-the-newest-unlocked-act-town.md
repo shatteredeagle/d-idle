@@ -10,7 +10,7 @@ labels:
   - feature
   - lane-bot
 dependencies: []
-priority: medium
+priority: low
 ordinal: 767000
 card: "potionact"
 no_milestone: "follows sololeveling research"
@@ -26,6 +26,7 @@ owns:
   - "internal/town/potionact_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). The chooser is on main; the walk to another act's town matters only once a hero has Act 2 open (Paladin Act 2 work is live); Normal Act 1 is unchanged."
 ---
 
 ## Description

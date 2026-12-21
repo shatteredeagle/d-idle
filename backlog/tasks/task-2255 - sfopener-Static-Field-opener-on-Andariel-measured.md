@@ -1,7 +1,7 @@
 ---
 id: TASK-2255
 title: 'sfopener: Static Field opener on Andariel, measured'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2255000
 card: "sfopener"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/sfopener-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Koolo-based arena study (priorartround2, 2026-12-05) that predates the owner order of 2026-12-17: align to SoloLeveling unless OUR earned run proves it bad (docs/decisions.md 2026-12-17 line); arena cells are CHEATED direction only. SoloLeveling's Sorceress Start already plays Static Field. Unpark if earned Sorceress runs reach Andariel and fail on kill time (today they die on the road: docs/probes/sorceress-deaths-2026-12-18.md)."
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74780
 title: >-
   herostatbot: the hero sheet reads stamina, attack rating and the second damage
   row
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:19:00Z'
@@ -17,7 +17,7 @@ dependencies: []
 priority: medium
 ordinal: 68941000
 card: "herostatbot"
-branch: agent/herostatbot
+branch: agent/board-1220n
 lane: later
 verified: U
 live_check: "on a lab hero open the game's C screen and the Hero panel side by side; success: Stamina and Attack Rating match, second damage row decision recorded (needs d2-sme or decomp)"
@@ -26,8 +26,10 @@ owns:
   - "internal/bot/heroattrs_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live (offline vector only). Added Stamina/MaxStamina (stats 10/11, V by code) and AttackRating (raw stat 19, V by code) with Has flags. U, not added: second Damage row (stats 23/24?), second Attack Rating row (dex share?), live screen match of all three; need d2-sme/decomp."
+result: "merged, offline vector only; the live Hero panel vs C screen comparison (Stamina, Attack Rating, second damage row decision) moves to card herostatlive (owner 2026-12-20). Not verified live."
 evidence: "go test -p 1 -run Sheet ./internal/bot (Sorceress and Paladin vectors); GOOS=windows go vet ./internal/bot"
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---
 
 ## Description

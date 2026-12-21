@@ -16,8 +16,8 @@ priority: medium
 ordinal: 744348
 card: "onedial"
 no_milestone: "player questions review 2026-12-05, pending the owner's decision"
-lane: next
-lane_note: "unblocked: the owner decided in ADR 0034 (2026-12-05), docs/decisions.md line 10"
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do, lane next -> later. Owner-decided follow-up of ADR 0034 (no live questions, 2026-12-05), still unbuilt on main (V: files named in owns absent or unchanged); the owner's order of work (docs/decisions.md Current truth, 2026-12-14) puts the away digest and return-screen work after earned Act 1 and Act 2. ADR 0034 decided one risk dial."
 verified: U
 owns:
   - "internal/survival/params.json"

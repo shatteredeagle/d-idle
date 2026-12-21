@@ -15,12 +15,13 @@ priority: medium
 ordinal: 739000
 card: "act2xp"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: next
+lane: later
 owns:
   - "internal/levelplan/areaxp.csv"
   - "internal/levelplan/act2xp_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 is open for the Paladin). areaxp.csv still has no rows for lids 45, 51-54, 73 (V); waits for the game.exe population run (docs/research/fidelity-open-items-2026-12-05.md night step 3)."
 ---
 
 ## Description

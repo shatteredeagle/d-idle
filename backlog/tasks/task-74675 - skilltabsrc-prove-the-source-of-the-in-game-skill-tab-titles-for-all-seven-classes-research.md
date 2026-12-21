@@ -1,7 +1,7 @@
 ---
 id: TASK-74675
 title: 'skilltabsrc: prove the source of the in-game skill tab titles for all seven classes (research)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:02:00Z'
@@ -15,13 +15,12 @@ priority: low
 ordinal: 68904000
 card: "skilltabsrc"
 branch: agent/skilltabsrc
-lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/skilltabsrc-2026-12-16.md"
 exclusive: []
 contracts: []
-result: "Titles are StrSklTree6..34 (V); Paladin page 1 = Combat (key 15) by elimination (V text, U selection rule); decomp needed only to prove the rule; not verified live"
+result: "Done (offline): AC 1 is the doc docs/probes/skilltabsrc-2026-12-16.md (titles are StrSklTree6..34, V; Paladin page 1 reads Combat). AC 2 is overtaken by the owner decision of 2026-12-17 that the Paladin skill tab names are 'Combat Skills' (docs/decisions.md), so the page-to-key proof is no longer needed for the name. Closed by bclean-todo1 2026-12-20."
 evidence: "docs/probes/skilltabsrc-2026-12-16.md; read-only LoadInstall probe on the worker host; Game.exe grep 0 hits"
 partial: true
 partial_reason: "box 2 stays open: the page-to-key rule is U (decomp or screen check first)"

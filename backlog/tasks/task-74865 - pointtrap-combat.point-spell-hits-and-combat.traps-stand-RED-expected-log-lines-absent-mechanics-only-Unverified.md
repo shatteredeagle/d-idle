@@ -25,6 +25,7 @@ owns:
   - "internal/combat/assassin.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do; fresh lab finding of 2026-12-17 with a concrete ask (investigate before any play change)."
 ---
 
 ## Description

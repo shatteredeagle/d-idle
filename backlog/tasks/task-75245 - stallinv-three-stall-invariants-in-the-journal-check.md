@@ -1,10 +1,11 @@
 ---
 id: TASK-75245
 title: 'stallinv: three stall invariants in the journal check'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:38:00Z'
+updated_date: '2026-12-21T05:27:00Z'
 labels:
   - bot
   - bot-fix
@@ -14,12 +15,11 @@ priority: medium
 ordinal: 69136000
 card: "stallinv"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1220k
+branch: agent/stallinv
 lane: next
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
 verified: U
-result: "planned, not done"
+result: "merged, not verified live. Rows dead-no-respawn, verdict-no-action, no-state-read (constants, no knob) write a journal stall event with cause and step on the virtual clock. The RN6181 window replays (inline 4-row fixture) and fires no-state-read, count in Counters/panel; the other two are covered synthetically on Sorceress and Paladin facts."
+evidence: "go test -count=1 -p 1 ./internal/bot (ok, on the worker host); TestInvariantReplayRN6181, TestInvariantDeadNoRespawn, TestInvariantVerdictNoAction, TestInvariantNoStateRead, TestInvTickWritesStallEvent"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"
@@ -35,6 +35,6 @@ R3 section 5.1 card 4, model Sonnet, size S. No dependency. Owner approved the N
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Three journal invariants: hero dead with no respawn action for 60 virtual s; one safety verdict repeated 3 times with no executed action; more than 30 virtual s in the field with no state read. Each writes 'stall' with the step name. No new knob (constants)
-- [ ] #2 Fires on the recorded RN6181 window replayed through a rig; the count appears on the panel
+- [x] #1 Three journal invariants: hero dead with no respawn action for 60 virtual s; one safety verdict repeated 3 times with no executed action; more than 30 virtual s in the field with no state read. Each writes 'stall' with the step name. No new knob (constants)
+- [x] #2 Fires on the recorded RN6181 window replayed through a rig; the count appears on the panel
 <!-- AC:END -->
