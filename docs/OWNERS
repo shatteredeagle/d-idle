@@ -272,6 +272,7 @@ internal/boss/encounters.json  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
@@ -441,6 +442,7 @@ internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/watch/hero.go  credit-runner  apiwordsshort
+internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
 internal/watch/mercapi.go  credit-runner  mercplayer
@@ -455,6 +457,7 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  slgate-none
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
