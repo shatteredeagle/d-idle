@@ -16,16 +16,18 @@ priority: medium
 ordinal: 68742000
 card: "vault404"
 branch: agent/vault404
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3193 (commit 9efff45, 2026-12-13); not verified live"
+live_check: "labrun a build of d2bot from main, start the Game.exe-backend line with --attach --ladder --watch on a hidden instance, then curl GET /api/vault and GET /api/characters with the viewer cookie; success: HTTP 200 with a JSON body, not 404 (docs/probes/attach-404-2026-12-16.md)"
+lane_note: "kept in Verify (cleanup 2026-12-20): game.exe is the oracle backend, d2d the product: low value, no earned run covers --attach"
 owns:
   - "cmd/d2bot/charwire.go"
   - "cmd/d2bot/live.go"
   - "cmd/d2bot/charwire_gameexe_test.go"
 exclusive: []
 contracts: []
-result: "Game.exe backend (live.go) never set ladderOptions.vaultRoot or .characters, so Fun.Vault and Fun.Characters stayed nil and the routes were never mounted (404); the d2d backend set both. Now wireGameExeDesks sets them; additive, no contract change. Offline tests only, not verified live."
+result: "Game.exe backend (live.go) never set ladderOptions.vaultRoot or .characters, so Fun.Vault and Fun.Characters stayed nil and the routes were never mounted (404); the d2d backend set both. Now wireGameExeDesks sets them; additive, no contract change. Offline tests only, not verified live. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: game.exe is the oracle backend, d2d the product: low value, no earned run covers --attach | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: game.exe is the oracle backend, d2d the product: low value, no earned run covers --attach"
 ---
 
 ## Description

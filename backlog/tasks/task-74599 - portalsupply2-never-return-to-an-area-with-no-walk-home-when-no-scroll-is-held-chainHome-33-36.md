@@ -3,7 +3,7 @@ id: TASK-74599
 title: >-
   portalsupply2: never return to an area with no walk home when no scroll is
   held (chainHome 33-36)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T06:33:00Z'
@@ -19,7 +19,7 @@ card: "portalsupply2"
 no_milestone: "earned Act 1 first (owner 2026-12-14); part A of the fix proposal in docs/probes/portal-supply-2026-12-16.md (branch agent/portalprobe, queued), fix list accepted by owner 2026-12-16"
 branch: agent/portalsupply2
 lane: now
-verified: U
+verified: live
 owns:
   - "internal/resource/town.go"
   - "internal/resource/town_test.go"
@@ -29,8 +29,8 @@ owns:
   - "internal/town/beltfix3_test.go"
 exclusive: []
 contracts: []
-result: "Done offline, tested with game tables on the worker host (town and resource packages pass), NOT verified live. Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done."
-evidence: "worker host, nice go test -p 1 ./internal/town ./internal/resource ok (game tables present); go vet and GOOS=windows go vet clean; gofmt clean"
+result: "Done offline, tested with game tables on the worker host (town and resource packages pass), NOT verified live. Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done. | Cleanup 2026-12-20 (bclean-verify7): the no-way-home guard fired in earned Sorceress runs (`town: no way home from the target level and no scroll or tome charge` 69 times in 6170, 47 in 6171, 58 in 6131); whether it prevents the 6101 walk storm is not measured | Cleanup 2026-12-20 (bclean-verify7): the no-way-home guard fired in earned Sorceress runs (`town: no way home from the target level and no scroll or tome charge` 69 times in 6170, 47 in 6171, 58 in 6131); whether it prevents the 6101 walk storm is not measured"
+evidence: "earned Sorceress 6170 (night-2026-12-18/GL1, Earned, writes 0, pin 5b3f979a7), 6171, 6131 ; earlier: earned Sorceress 6170 (night-2026-12-18/GL1, Earned, writes 0, pin 5b3f979a7), 6171, 6131 ; earlier: worker host, nice go test -p 1 ./internal/town ./internal/resource ok (game tables present); go vet and GOOS=windows go vet clean; gofmt clean"
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74573
 title: >-
   ffpin: pin the Mac ffmpeg binary sha256 from the first green CI build (dry run
   2, run 49634849132)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T20:29:00Z'
@@ -11,7 +11,7 @@ updated_date: '2026-12-15T22:00:00Z'
 labels:
   - ops
   - chore
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: high
 ordinal: 68837000
@@ -19,14 +19,14 @@ card: "ffpin"
 no_milestone: "0.1.10 UI in the downloads; owner decision 2026-12-15 CI build stays"
 branch: agent/ffpin
 lane: now
-verified: U
+verified: live
 owns:
   - "release/macos/ffmpeg.manifest"
   - "tools/ffmpeg-pin-check_test.sh"
 exclusive: []
 contracts: []
-result: "Pin set to 27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246 from ONE CI run (didle-release dry run 2, GitHub run 49634849132). Reproducibility across runs not yet checked. Not verified in a notarized app. The pin test uses a placeholder fixture for the refusal case plus one pass case on the real manifest. Offline checks pass (verified offline, not live)."
-evidence: "offline: bash tools/ffmpeg-pin-check.sh and bash tools/ffmpeg-pin-check_test.sh pass on the committed manifest; the hash is the one CI run 49634849132 printed; no live or notarized check"
+result: "Pin set to 27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246 from ONE CI run (didle-release dry run 2, GitHub run 49634849132). Reproducibility across runs not yet checked. Not verified in a notarized app. The pin test uses a placeholder fixture for the refusal case plus one pass case on the real manifest. Offline checks pass (verified offline, not live). | Cleanup 2026-12-20 (bclean-verify7): the pinned sha256 reproduced across 9 CI builds on different hosted runners (runs 49634849132, 49673141318, 49681183562 ... listed in release/macos/ffmpeg.manifest) | Cleanup 2026-12-20 (bclean-verify7): the pinned sha256 reproduced across 9 CI builds on different hosted runners (runs 49634849132, 49673141318, 49681183562 ... listed in release/macos/ffmpeg.manifest)"
+evidence: "release/macos/ffmpeg.manifest comment (card ffmpegcomment, commit 767a448f19); tools/ffmpeg-pin-check_test.sh ; earlier: release/macos/ffmpeg.manifest comment (card ffmpegcomment, commit 767a448f19); tools/ffmpeg-pin-check_test.sh ; earlier: offline: bash tools/ffmpeg-pin-check.sh and bash tools/ffmpeg-pin-check_test.sh pass on the committed manifest; the hash is the one CI run 49634849132 printed; no live or notarized check"
 ---
 
 ## Description

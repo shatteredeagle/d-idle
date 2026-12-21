@@ -1,10 +1,11 @@
 ---
 id: TASK-75228
 title: 'bhygiene: backlog hygiene report with ratchet baseline'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:36:00Z'
+updated_date: '2026-12-21T00:26:00Z'
 labels:
   - ops
   - chore

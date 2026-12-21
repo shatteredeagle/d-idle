@@ -3,7 +3,7 @@ id: TASK-74439
 title: >-
   earnedrogue: stand-in player takes the free Rogue (merc:claim row) in earned
   runs
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:20:00Z'
@@ -19,8 +19,8 @@ ordinal: 68757000
 card: "earnedrogue"
 branch: agent/earned-rogue
 lane: next
-verified: U
-evidence: "merged via queue #3248 (commit 8f35972, 2026-12-14); not verified live"
+verified: live
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: merged via queue #3248 (commit 8f35972, 2026-12-14); not verified live"
 owns:
   - "cmd/d2scenario/tapmerc.go"
   - "cmd/d2scenario/tap.go"
@@ -35,7 +35,7 @@ owns:
   - "docs/automation-unlocks.md"
 exclusive: []
 contracts: []
-result: "Owner 2026-12-14: an untended hero claims the free Blood Raven Rogue by itself. rogueClaimStep and task.ClaimNeeded no longer gate on merc.auto 0 (merc.enabled, the quest word, the known-merc check and MercClaimOrder stay; paid hire and revive stay player-managed). The merc:claim row and /api/merc/claim stay. The scenario tapper and the macsoak stand-in also tap the row. AMENDS ADR 0036 item 1 / the 2026-12-10 merc.auto decision (ADR text is the owners to edit). Offline only (Sorceress and Paladin tests), not verified live."
+result: "Owner 2026-12-14: an untended hero claims the free Blood Raven Rogue by itself. rogueClaimStep and task.ClaimNeeded no longer gate on merc.auto 0 (merc.enabled, the quest word, the known-merc check and MercClaimOrder stay; paid hire and revive stay player-managed). The merc:claim row and /api/merc/claim stay. The scenario tapper and the macsoak stand-in also tap the row. AMENDS ADR 0036 item 1 / the 2026-12-10 merc.auto decision (ADR text is the owners to edit). Offline only (Sorceress and Paladin tests), not verified live. | Cleanup 2026-12-20 (bclean-verify7): the stand-in/untended hero claims the free Rogue in an earned run: log `merc: claiming the free rogue`, `merc: claimed free rogue`, `merc: claim verified` once each | Cleanup 2026-12-20 (bclean-verify7): the stand-in/untended hero claims the free Rogue in an earned run: log `merc: claiming the free rogue`, `merc: claimed free rogue`, `merc: claim verified` once each"
 ---
 
 ## Description

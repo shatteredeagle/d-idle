@@ -3,7 +3,7 @@ id: TASK-74577
 title: >-
   runneryaml: exact YAML patch text for the ui-mac job to run on the labmac
   runner, for the owner to apply
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T22:10:00Z'
@@ -19,13 +19,13 @@ card: "runneryaml"
 no_milestone: "owner order 2026-12-15 lab runner"
 branch: agent/runneryaml
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/process/lab-mac-runner-yaml-patch.md"
 exclusive: []
 contracts: []
-result: "docs/process/lab-mac-runner-yaml-patch.md: exact old/new pairs and unified diff for ui-mac only (labels, CocoaPods hard failure); verified offline on a scratch copy, not applied; no .github file touched"
-evidence: "git apply --check of the doc's diff on the real workflow: ok; python3 -I tools/ci/runner_labels.py --root <patched copy>: ok: runner labels (labmac/self-hosted only in didle-release.yml job ui-mac); same with the label also in job build: 2 forbidden-label lines, exit 1; tools/ci/actionlint.sh: WARN binary not found, skipped. verified: offline"
+result: "docs/process/lab-mac-runner-yaml-patch.md: exact old/new pairs and unified diff for ui-mac only (labels, CocoaPods hard failure); verified offline on a scratch copy, not applied; no .github file touched | Cleanup 2026-12-20 (bclean-verify7): docs-only patch text; git apply --check and runner_labels.py on a patched copy passed; not applied by design (owner step) | Cleanup 2026-12-20 (bclean-verify7): docs-only patch text; git apply --check and runner_labels.py on a patched copy passed; not applied by design (owner step)"
+evidence: "git apply --check ok; python3 -I tools/ci/runner_labels.py ok on patched copy ; earlier: git apply --check ok; python3 -I tools/ci/runner_labels.py ok on patched copy ; earlier: git apply --check of the doc's diff on the real workflow: ok; python3 -I tools/ci/runner_labels.py --root <patched copy>: ok: runner labels (labmac/self-hosted only in didle-release.yml job ui-mac); same with the label also in job build: 2 forbidden-label lines, exit 1; tools/ci/actionlint.sh: WARN binary not found, skipped. verified: offline"
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74596
 title: >-
   mercantidote2: the merc antidote reaches the merc (free a belt box) before
   Andariel
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:59:00Z'
@@ -19,14 +19,14 @@ card: "mercantidote2"
 no_milestone: "earned Act 1 first (owner 2026-12-14); owner accepted 2026-12-16 the fix plan of docs/probes/earned-andariel-treatment-2026-12-16.md"
 branch: agent/mercantidote2
 lane: now
-verified: U
+verified: live
 owns:
   - "internal/combat/mercfield.go"
   - "internal/combat/mercfield_test.go"
 exclusive: []
 contracts: []
-result: "tested offline, NOT verified live: with no free belt column the smallest lesser-kind (mana) column is drunk empty and takes the antidote; healing, rejuv and antidote columns are never touched. Build-specific: none. The d2d verb cmd belt <col> merc and the belt put stay UNVERIFIED live."
-evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat (TestGiveMercAntidotesFreesColumn, Sorceress and Paladin); GOOS=windows go vet ./internal/combat"
+result: "tested offline, NOT verified live: with no free belt column the smallest lesser-kind (mana) column is drunk empty and takes the antidote; healing, rejuv and antidote columns are never touched. Build-specific: none. The d2d verb cmd belt <col> merc and the belt put stay UNVERIFIED live. | Cleanup 2026-12-20 (bclean-verify7): freeing a belt box works: `merc: gave antidote col=N` in earned runs (Paladin 6141 GREEN; Sorceress 6170 and 6151 Earned) where the 12-16 arm had only `no free belt box` | Cleanup 2026-12-20 (bclean-verify7): freeing a belt box works: `merc: gave antidote col=N` in earned runs (Paladin 6141 GREEN; Sorceress 6170 and 6151 Earned) where the 12-16 arm had only `no free belt box`"
+evidence: "earned Paladin seed 6141, night-2026-12-18/F (Earned, writes_after_start 0, GREEN, pin 6c033f5d1); sorceress 6170 (GL1, pin 5b3f979a7) and 6151 (GK, pin 4a031b73d), Earned, writes 0 ; earlier: earned Paladin seed 6141, night-2026-12-18/F (Earned, writes_after_start 0, GREEN, pin 6c033f5d1); sorceress 6170 (GL1, pin 5b3f979a7) and 6151 (GK, pin 4a031b73d), Earned, writes 0 ; earlier: go vet ./internal/combat; go test -p 1 ./internal/combat (TestGiveMercAntidotesFreesColumn, Sorceress and Paladin); GOOS=windows go vet ./internal/combat"
 ---
 
 ## Description

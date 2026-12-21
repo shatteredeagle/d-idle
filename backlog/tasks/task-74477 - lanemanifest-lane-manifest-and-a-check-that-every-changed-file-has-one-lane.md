@@ -1,7 +1,7 @@
 ---
 id: TASK-74477
 title: 'lanemanifest: lane manifest and a check that every changed file has one lane'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:45:00Z'
@@ -19,14 +19,14 @@ ordinal: 68777000
 card: "lanemanifest"
 branch: agent/lanemanifest
 lane: next
-verified: U
-evidence: "merged via queue #3271 (commit 69b4b25, 2026-12-14); not verified live"
+verified: offline
+evidence: "tools/lanes/test_check.py (12 tests); ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: tools/lanes/test_check.py (12 tests); ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: merged via queue #3271 (commit 69b4b25, 2026-12-14); not verified live"
 owns:
   - "tools/lanes/"
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
-result: "tools/lanes/lanes.tsv (draft manifest + optional area field), check.py (--lane-of, --list, FAIL on unmatched/malformed/duplicate, WARN on two code lanes and card label mismatch), test_check.py (12 tests), wired into tools/ci/check.sh hygiene. Offline; not verified live (no game involved)."
+result: "tools/lanes/lanes.tsv (draft manifest + optional area field), check.py (--lane-of, --list, FAIL on unmatched/malformed/duplicate, WARN on two code lanes and card label mismatch), test_check.py (12 tests), wired into tools/ci/check.sh hygiene. Offline; not verified live (no game involved). | Cleanup 2026-12-20 (bclean-verify7): lane manifest check runs in tools/ci/check.sh hygiene on every merge (green on main) | Cleanup 2026-12-20 (bclean-verify7): lane manifest check runs in tools/ci/check.sh hygiene on every merge (green on main)"
 ---
 
 ## Description

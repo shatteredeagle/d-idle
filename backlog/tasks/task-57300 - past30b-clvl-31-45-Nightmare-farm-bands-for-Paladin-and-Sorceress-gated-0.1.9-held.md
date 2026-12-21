@@ -20,6 +20,7 @@ lane: later
 verified: U
 evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 result: "Two gated Nightmare rows (clvl 38-44 nominal, 38-43 effective) for the one-class families sorceress and paladin, fail closed to the shipped rows; ApplyFarmBand keeps the shipped rows when all bands are gated. Normal rows and the Act 2/3 rows stay disabled (doc). Floors are DISPLAYED (-10 fire/cold/lightning, poison -40; gates.displayed, negatives allowed; zero minima no longer fail negative readings). Hash 13db9790fd1e (was bfaf8094fdc6). Not verified live."
+live_check: "Nightmare run at clvl 38-44 for Paladin or Sorceress: gated farm band row is taken when resist gate holds and skipped otherwise; needs a Nightmare hero"
 owns:
   - "internal/plandata/farmband.json"
   - "internal/plandata/farmband.go"
@@ -43,3 +44,5 @@ Data for the farmgates schema: see docs/research/farmband-past30b-2026-12-11.md.
 - [x] #2 tests at clvl 31/36/41/44 meeting and not meeting the gates, red on the base
 - [x] #3 d2d-style displayed snapshot test (raw 30 + penalty -40 = -10 meets, -11 misses, poison -41 misses), red on the raw 30 floors
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: Nightmare run at clvl 38-44 for Paladin or Sorceress: gated farm band row is taken when resist gate holds and skipped otherwise; needs a Nightmare hero
