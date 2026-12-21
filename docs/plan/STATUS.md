@@ -265,6 +265,8 @@
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
 | fabletrack | proposed | - | `backlog/tasks/` | - |
+| census1-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/env/retired_campaign_journeyAskWaitMin.go`<br>`internal/env/retired_campaign_journeyFarmBudgetMin.go`<br>`internal/env/retired_campaign_journeyGoAtFloor.go`<br>`internal/env/retired_bot_corpseMinValue.go`<br>`release/gates.json`<br>`backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md` | - |
+| census2-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/bot/`<br>`internal/boss/`<br>`internal/nav/`<br>`internal/leveler/`<br>`cmd/d2bot/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -311,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
+- 862ea2bc70 12-21 13:04 `Merge branch 'main' into census1-bot` (-)
 - 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
 - 4ddf3b75c0 12-21 12:10 `Merge agent/slrow-sorceress: Merge branch 'main' into slrow-sorceress` (slrow-sorceress)
 - 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
@@ -319,6 +323,4 @@
 - 3cb5d67208 12-21 12:05 `Merge branch 'main' into slrow-sorceress` (-)
 - 07bb4391f2 12-21 12:05 `Merge branch 'main' into slrow-paladin` (-)
 - fe20ffb0b3 12-21 12:05 `Merge branch 'main' into slrow-barbarian` (-)
-- e401d87012 12-21 12:02 `Merge agent/slrow-amazon: Merge branch 'main' into slrow-amazon` (slrow-amazon)
-- e74cc44639 12-21 12:02 `Merge agent/slrow-assassin: Merge branch 'main' into slrow-assassin` (slrow-assassin)
 <!-- statusgen:end -->

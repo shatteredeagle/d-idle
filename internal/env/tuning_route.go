@@ -18,11 +18,6 @@ type CampaignTuning struct {
 	FullKitPotions    int // healing potions that count as a full belt for the planner's kit_clvl rows (with a town portal); 4 = the old constant
 	DenYieldGap       int // levels below its Den floor a hero may be when the floor yields; 1 = the old constant
 	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
-	// Guided journey (docs/campaign.md): the veto window of a floor question, the level-step time before the hero offers
-	// to go at the floor, and the default go-at policy of a hero that never chose one.
-	JourneyAskWaitMin    int
-	JourneyFarmBudgetMin int
-	JourneyGoAtFloor     int
 }
 
 // RouteTuning holds the route guard knob (internal/task/route.go).
@@ -53,8 +48,7 @@ type RouteTuning struct {
 
 func DefaultCampaignTuning() CampaignTuning {
 	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
-		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2, FullKitPotions: 4,
-		JourneyAskWaitMin: 10, JourneyFarmBudgetMin: 30}
+		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2, FullKitPotions: 4}
 }
 func DefaultRouteTuning() RouteTuning {
 	return RouteTuning{MonasteryMinLevel: 10, MonasteryMinLevelMerc: 10, TowerMinLevel: 15, TowerMinLevelMerc: 14, TowerNeedsMerc: 0,
@@ -97,12 +91,6 @@ func routeKnobs() []Knob {
 			Desc: "A step whose entry level is this many levels or more above the hero is refused as the first-eligible fallback while a cleared step still covers the level (the hero waits or starts a fresh game); a step with its own early_gap in the plan data keeps it. H11. Prior art: none: SoloLeveling and SoloPlay do not gate this (same two rows); the old constant 2."},
 		{Key: "campaign.fullKitPotions", Label: "Full kit: belt potions", Unit: "potions", Default: 4, Min: 0, Max: 8, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Healing potions (plus a town portal) that make a full kit for the farm planner: plan rows that carry a kit_clvl are skipped without it, which confines a short-belt hero to the rows without one (Cold Plains and later). 0 = a town portal alone is a kit. H05 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: SoloLeveling D4 and SoloPlay C19 trip on an empty column, with no count (priorart-sololeveling-gates-2026-12-08.md, priorart-soloplay-gates-2026-12-08.md, S); the old constant 4."},
-		{Key: "campaign.journeyAskWaitMin", Label: "Journey: question veto window", Unit: "minutes", Default: 10, Min: 0, Max: 240, NoHandicap: true,
-			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). Guided journey (docs/campaign.md): a 'go to the next chapter at the floor?' question with no answer counts as yes after this many minutes; 0 = never by default (the hero keeps farming until answered). U: judgment."},
-		{Key: "campaign.journeyFarmBudgetMin", Label: "Journey: level step before the floor offer", Unit: "minutes", Default: 30, Min: 0, Max: 600, NoHandicap: true,
-			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). After this many minutes in a level step for a chapter that is ready at its floor (but under its recommended level) the hero asks whether to go at the floor; 0 = never asks. U: judgment, one level step budget."},
-		{Key: "campaign.journeyGoAtFloor", Label: "Journey: go at the floor by default", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). 0: Auto chapters go at the recommended level (comfortable); 1: at the floor (ready). The default for a hero that never set the policy row on the Journey panel; the hero's own choice wins."},
 		{Key: "route.monasteryMinLevel", Label: "Monastery road level floor (no merc)", Unit: "levels", Default: 10, Min: 10, Max: 40, HigherIsBetter: true, NoHandicap: true,
 			Desc: "The Monastery road (Tamoe Highland, Monastery Gate, Cloisters, Barracks, Jail, Cathedral, Catacombs, so Andariel too) is entered without a living merc only from this clvl, and always with the supply kit (4 healing, 2 portals, mana for casters). Otherwise the bot levels in Cold Plains to Black Marsh and the caves. Interim (ADR 0011, grill 0003; merc decision 2026-11-02): 14 with a full kit, was 16 and 20, so a dead or missing merc does not block the road (the living-merc floors rate a 140-HP Rogue too high). If road deaths fail the death rule at 14 in the act1run soak raise it to 16 or 18 and re-grill. 20 restores the old number."},
 		{Key: "route.monasteryMinLevelMerc", Label: "Monastery road level floor (living merc)", Unit: "levels", Default: 10, Min: 0, Max: 40, HigherIsBetter: true, NoHandicap: true,
