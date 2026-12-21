@@ -1,8 +1,6 @@
 ---
 id: TASK-27520
-title: >-
-  andyrecert: G1 recertification of Andariel kills on the shipped engine, 20
-  control runs
+title: "andyrecert: G1 recertification of Andariel kills on the shipped engine, 20 control runs"
 status: Verify
 assignee:
   - credit-runner
@@ -11,17 +9,19 @@ updated_date: '2026-12-10T15:48:00Z'
 labels:
   - ops
   - feature
+  - lane-lab
 dependencies: []
 priority: high
 ordinal: 27520000
 card: "andyrecert"
 branch: agent/andyrecert
 no_milestone: "weekly review 2026-12-09 action A-2, release gate G1"
-lane: next
+lane: now
 result: "Rows level.fresh-andariel-b-recert and -sorc-b-recert (seeds 6100-6119, spares 6120-6123 and 6130-6133, registered), tiers, golden +2 rows, drain script, judge script printing kills x of 10 per class and a GATE G1 line file, runbook. validate and setup-golden clean; judge tested on synthetic results. No run made. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live the 20 runs (live check, docs/live-checks.md)."
 ship: on
 evidence: weekly review 2026-12-09 actions A-2 and A-4; all phase 2 Andariel evidence is on engine d7e6d7769, the shipped line is didle-line-20261209 (e882f88bd)
 verified: U
+live_check: "G1: the 20 control rows (10 Paladin, 10 Sorceress) through tools/provingground/andyrecert.sh; judge prints 'kills x of 10' per class and the GATE G1 line; one earned Paladin kill so far (docs/probes/earned-andariel-f6140-2026-12-18.md)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
@@ -48,3 +48,5 @@ Why: release gate G1 needs 8 Andariel kills of 10 per class on the shipping engi
 - [x] #3 judge script prints kills x of 10 per class with Earned counts and writes the GATE G1 line file; offline test passes
 - [ ] #4 live: the 20 runs (live check, docs/live-checks.md)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane now. Live check: G1: the 20 control rows (10 Paladin, 10 Sorceress) through tools/provingground/andyrecert.sh; judge prints 'kills x of 10' per class and the GATE G1 line; one earned Paladin kill so far (docs/probes/earned-andariel-f6140-2026-12-18.md)

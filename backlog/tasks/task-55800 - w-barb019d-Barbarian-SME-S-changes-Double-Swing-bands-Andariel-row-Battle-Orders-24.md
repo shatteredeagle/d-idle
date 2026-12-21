@@ -1,7 +1,7 @@
 ---
 id: TASK-55800
 title: 'w-barb019d: Barbarian SME review S changes (Double Swing bands, Andariel row, Battle Orders 24)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-11T05:00:00Z'
@@ -15,9 +15,10 @@ ordinal: 55801000
 card: "w-barb019d"
 no_milestone: "fix on the held 0.1.9 Barbarian stack"
 branch: agent/land019-p7
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
+lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the Barbarian Andariel row (Battle Orders 24, life 260)."
 owns:
   - "data/gearTiers/barbarian.json"
   - "data/seeds/heldout.d/andyrecert.json"
@@ -69,3 +70,5 @@ Apply the standard-knowledge changes of the Barbarian SME review on the held sta
 <!-- AC:BEGIN -->
 - [x] #1 plandata, agency, bot, combat, scenario, buildlint tests pass
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the Barbarian Andariel row (Battle Orders 24, life 260).

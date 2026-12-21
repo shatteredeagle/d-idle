@@ -1,7 +1,7 @@
 ---
 id: TASK-58902
 title: 'finalsteps: owner checklist for the 0.1.7 cut after the drill'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:04:00Z'
@@ -17,13 +17,13 @@ ordinal: 58401000
 card: "finalsteps"
 branch: agent/finalsteps
 lane: next
-verified: U
-evidence: "merged via queue #2910 (commit 283616d, 2026-12-11); not verified live"
+verified: offline
+evidence: "git tag didle-v0.1.7; docs/releases/0.1.7.md"
 owns:
   - "docs/process/cut-0.1.7-final-steps-2026-12-11.md"
 exclusive: []
 contracts: []
-result: "Owner checklist for the 0.1.7 cut written from dry runs on the local release branch; not verified live."
+result: "offline-verified: docs-only checklist; the 0.1.7 cut it describes shipped (tag didle-v0.1.7, docs/releases/0.1.7.md)."
 ---
 
 ## Description
@@ -36,3 +36,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 Checklist file with the exact owner commands
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: docs-only checklist; the 0.1.7 cut it describes shipped (tag didle-v0.1.7, docs/releases/0.1.7.md).

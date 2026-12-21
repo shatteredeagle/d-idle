@@ -1,9 +1,7 @@
 ---
 id: TASK-53104
-title: >-
-  w-barb019c: agency fixture and prior-pick Why follow the Barbarian profile
-  bands
-status: Verify
+title: "w-barb019c: agency fixture and prior-pick Why follow the Barbarian profile bands"
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:18:00Z'
@@ -18,9 +16,10 @@ ordinal: 49901000
 card: "w-barb019c"
 no_milestone: "0.1.9 stack piece 1 of the ordered landing (owner go 2026-12-12)"
 branch: agent/land019-p1
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #3150 (commit 4e07481, 2026-12-13); not verified live"
+lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the agency fixture check; text-only Why change merged with w-barb019."
 owns:
   - "internal/agency"
   - "internal/plandata/farmband.json"
@@ -59,3 +58,5 @@ TestOffPlan and TestPlannerAgreementFixture failed on w-barb019 tip; fixture reg
 <!-- AC:BEGIN -->
 - [x] #1 agency tests pass
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the agency fixture check; text-only Why change merged with w-barb019.

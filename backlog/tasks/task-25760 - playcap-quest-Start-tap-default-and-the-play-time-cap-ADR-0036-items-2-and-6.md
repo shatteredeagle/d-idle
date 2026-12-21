@@ -1,9 +1,7 @@
 ---
 id: TASK-25760
-title: >-
-  playcap: quest Start tap default and the play-time cap (ADR 0036 items 2 and
-  6)
-status: Verify
+title: "playcap: quest Start tap default and the play-time cap (ADR 0036 items 2 and 6)"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:51:00Z'
@@ -11,7 +9,6 @@ updated_date: '2026-12-09T21:34:00Z'
 labels:
   - bot
   - feature
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -21,9 +18,9 @@ no_milestone: "0.1.6 feature card of ADR 0036"
 branch: agent/playcap
 lane: next
 ship: on
-evidence: "log line 'play-time cap: N min without a player action' and GET /api/playcap in the app"
-verified: U
-result: "Play-time cap (data/playcap, 60 min, ON in the app; lab never parks): one clock from the player's last accepted dashboard POST, parks the hero idle in town at the cap, stored quest resumes on the next action, Needs-you row 'Parked: waiting for you' (launcher notifies once), GET /api/playcap. The quest Start tap is already the default (quests.autoAll 0). Not verified live. Release note: 'Your hero now checks in after an hour without you: it waits in town until you tap Start or any order.' Follow-up: Grind zone order, stay-in-safe-zone mode, Resume button in the panel."
+evidence: "docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md; docs/probes/park-synthetic-2026-12-10.md"
+verified: live
+result: "verified live in the 0.1.6 Mac bundle soak: playcap enabled=true remainingSec=0 parked=true with the playcap:parked attention id and a clean park at the cap (docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md, owner rule C PASS); the resume path is proved by tests and the tapper (TASK-45401)."
 owns:
   - "internal/playcap"
   - "data/playcap"
@@ -61,3 +58,5 @@ Why: ADR 0036 items 2 and 6 (the choices are the player's; the hero checks in af
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (live). verified live in the 0.1.6 Mac bundle soak: playcap enabled=true remainingSec=0 parked=true with the playcap:parked attention id and a clean park at the cap (docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md, owner rule C PASS); the resume path is proved by tests and the tapper (TASK-45401).
