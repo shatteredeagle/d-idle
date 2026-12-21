@@ -274,6 +274,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6a6353fc2a 12-20 21:07 `Merge agent/board-1220l: Merge branch 'main' into board-1220l` (board-1220l)
+- bb0b63ccb3 12-20 21:04 `Merge branch 'main' into board-1220l` (-)
 - 32cb217746 12-20 21:03 `Merge agent/bclean-verify3: Merge branch 'main' into bclean-verify3` (bclean-verify3)
 - c348fbb1ec 12-20 21:01 `Merge branch 'main' into bclean-verify3` (-)
 - ef7de74410 12-20 20:47 `Merge agent/crowdtrip: Merge branch 'main' into crowdtrip` (crowdtrip)
@@ -282,6 +284,4 @@
 - 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
 - 37260e60c7 12-20 20:11 `Merge agent/pprofroutes: Merge branch 'main' into pprofroutes` (pprofroutes)
 - 83cabd7457 12-20 20:09 `Merge branch 'main' into pprofroutes` (-)
-- 1f82e5ceec 12-20 20:08 `Merge agent/bclean-deferred-dark: Merge branch 'main' into bclean-deferred-dark` (bclean-deferred-dark)
-- 9edd1cfd4b 12-20 20:06 `Merge branch 'main' into bclean-deferred-dark` (-)
 <!-- statusgen:end -->
