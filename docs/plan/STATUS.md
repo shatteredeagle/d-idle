@@ -302,6 +302,7 @@
 | necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | portalwire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/portalwire_test.go` | - |
 | censusdocs | proposed | - | `docs/invariants.md`<br>`docs/splits.md`<br>`docs/campaign.md` | - |
+| goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -348,14 +349,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 70ba99e30a 12-21 17:26 `Merge agent/goalpatch: Merge branch 'main' into goalpatch` (goalpatch)
+- 50593a0911 12-21 17:24 `Merge branch 'main' into goalpatch` (-)
 - 52469fbcf3 12-21 17:15 `Merge agent/censusdocs: Merge branch 'main' into censusdocs` (censusdocs)
+- a538971e4c 12-21 17:14 `Merge origin/main into goalpatch` (-)
 - 771324d251 12-21 17:13 `Merge branch 'main' into censusdocs` (-)
 - e73f46a60f 12-21 16:51 `Merge agent/sldrinkonebot: Merge branch 'main' into sldrinkonebot` (sldrinkonebot)
 - 3881f20fe9 12-21 16:51 `Merge agent/portalwire: Merge branch 'main' into portalwire` (portalwire)
 - 19b2f5697c 12-21 16:48 `Merge branch 'main' into sldrinkonebot` (-)
 - 1960365205 12-21 16:48 `Merge branch 'main' into portalwire` (-)
 - b097acfe5d 12-21 16:34 `Merge agent/census2bb: Merge branch 'main' into census2bb` (census2bb)
-- 0497f94cfa 12-21 16:30 `Merge branch 'main' into census2bb` (-)
-- 3e7dc7ee27 12-21 16:22 `Merge agent/sldrinkrows: Merge branch 'main' into sldrinkrows` (sldrinkrows)
-- 24b1b29644 12-21 16:20 `Merge branch 'main' into sldrinkrows` (-)
 <!-- statusgen:end -->
