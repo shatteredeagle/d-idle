@@ -230,6 +230,7 @@
 | necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
+| bcleanverify6 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify6-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -286,6 +287,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7ed98ebe15 12-20 19:03 `Merge agent/bclean-verify6: Merge branch 'main' into bclean-verify6` (bclean-verify6)
+- 583c868b06 12-20 19:00 `Merge branch 'main' into bclean-verify6` (-)
 - d0513d13ca 12-20 19:00 `Merge agent/board-1220h: Merge branch 'main' into board-1220h` (board-1220h)
 - 676f945a30 12-20 18:46 `Merge branch 'main' into board-1220h` (-)
 - 997920e974 12-20 18:20 `Merge agent/t6stretch5: Merge branch 'main' into t6stretch5` (t6stretch5)
@@ -294,6 +297,4 @@
 - 203b7b0965 12-20 17:57 `Merge branch 'main' into bosstriplog` (-)
 - a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
 - a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
-- c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
-- e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
 <!-- statusgen:end -->
