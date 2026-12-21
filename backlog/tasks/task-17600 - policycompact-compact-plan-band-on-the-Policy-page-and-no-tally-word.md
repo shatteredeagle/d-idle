@@ -17,6 +17,8 @@ no_milestone: "follow-up to uipolicyplan (Fable review problem 11: tally never e
 branch: agent/policycompact
 wireframe: n/a
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/policysheet.go"
   - "internal/watch/policyplancard_test.go"

@@ -17,6 +17,8 @@ card: "dmgunits"
 no_milestone: "user go 2026-12-08: investigate and remediate the monster damage unit finding (dangerscore probe)"
 branch: agent/dmgunits
 verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/data/monsterdmg.go"
   - "internal/data/monsterdmg_test.go"

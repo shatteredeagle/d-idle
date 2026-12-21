@@ -18,6 +18,8 @@ wireframe: n/a
 no_milestone: "UI audit 2026-12-07 build card 6 (finding 10, 11)"
 branch: agent/uivault2
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/vault.js"
   - "internal/watch/web/vault.css"

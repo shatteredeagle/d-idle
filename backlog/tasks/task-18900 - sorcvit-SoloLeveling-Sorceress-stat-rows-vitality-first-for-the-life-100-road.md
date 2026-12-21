@@ -17,6 +17,8 @@ card: "sorcvit"
 no_milestone: "fix from the sorc-b probe, follows the sorcbslow diagnosis"
 branch: agent/sorcvit
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/plandata/build-sololeveling_sorceress_leveling.json"
   - "internal/plandata/sorcvit_test.go"

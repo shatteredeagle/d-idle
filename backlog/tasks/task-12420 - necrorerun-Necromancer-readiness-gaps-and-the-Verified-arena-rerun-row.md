@@ -17,6 +17,8 @@ ordinal: 12420000
 card: "necrorerun"
 branch: agent/necrorerun
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/combat/necro.go"
   - "internal/combat/necro_test.go"

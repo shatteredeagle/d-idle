@@ -18,6 +18,8 @@ wireframe: n/a
 no_milestone: "card 1 of the wireframe build order (docs/research/ui-audit-2026-12-07.md, finding 14)"
 branch: agent/uihdr
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/nav.js"
   - "internal/watch/web/nav.css"

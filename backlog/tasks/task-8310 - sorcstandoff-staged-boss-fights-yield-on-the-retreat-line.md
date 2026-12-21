@@ -18,6 +18,8 @@ no_milestone: "earned Sorceress at Andariel diagnosis"
 branch: agent/sorcstandoff
 verified: live
 ship: on
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/run.go"

@@ -18,6 +18,8 @@ wireframe: n/a
 no_milestone: "card 4 of the wireframe build order (docs/research/ui-audit-2026-12-07.md, finding 9)"
 branch: agent/uiret2
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/returnscreen.go"
   - "internal/watch/returnscreen_test.go"

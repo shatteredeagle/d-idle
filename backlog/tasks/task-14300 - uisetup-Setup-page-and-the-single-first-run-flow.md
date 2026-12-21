@@ -18,6 +18,8 @@ wireframe: n/a
 no_milestone: "card 3 of the wireframe build order (docs/research/ui-audit-2026-12-07.md, findings 7 and 8; ADR 0034)"
 branch: agent/uisetup
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/characters.js"
   - "internal/watch/web/characters.css"

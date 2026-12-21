@@ -17,6 +17,8 @@ no_milestone: "build pages redesign line card 3 (docs/research/ui-build-pages-re
 branch: agent/uisetupplan
 wireframe: "https://claude.ai/artifact/YTw7VLiGTVbce3LFP1tSzw"
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/characters.js"
   - "internal/watch/web/characters.css"

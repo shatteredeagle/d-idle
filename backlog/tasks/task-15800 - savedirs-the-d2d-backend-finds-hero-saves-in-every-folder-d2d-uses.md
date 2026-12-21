@@ -18,6 +18,8 @@ no_milestone: "release-blocking fix of d.idle 0.1.5 (Mac Characters page)"
 branch: agent/savedirs15800
 wireframe: n/a
 verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/enginesave/"
   - "cmd/didlebundle/savedir.go"

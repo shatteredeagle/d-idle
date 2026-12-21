@@ -17,6 +17,8 @@ card: "potiontrig"
 no_milestone: "gates synthesis item 4, user go 2026-12-08 (phase 2 of the progression-gate review)"
 branch: agent/potiontrig
 verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/env/tuning_town.go"
   - "internal/env/belttrigger_test.go"

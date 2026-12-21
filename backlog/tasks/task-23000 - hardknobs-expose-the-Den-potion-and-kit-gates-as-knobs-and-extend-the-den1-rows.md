@@ -17,6 +17,8 @@ card: "hardknobs"
 no_milestone: "coordinator brief 2026-12-08: hardgates findings H03/H04/H05 (docs/research/gates-hardcoded-2026-12-08.md), follow-up of denpair"
 branch: agent/hardknobs
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/env/tuning_route.go"
   - "internal/task/campaign.go"
