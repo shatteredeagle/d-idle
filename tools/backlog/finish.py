@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Finish a worker card: fill result/evidence/verified, tick the non-live boxes, run the card-state check strictly.
+
+  python3 -I tools/backlog/finish.py <task-number> --result "what is done, verified live or not" --evidence "commands run" \\
+      [--verified offline|U] [--all-met] [--tick 1,2] [--repo DIR]
+
+Writes only what check.py and cardstate.py already demand (they are unchanged):
+  - `result:`, `evidence:` (one-line scalars) and `verified:` (offline by default; never `live`, a live proof is the live box).
+  - ticks the NON-live boxes (all of them, or only --tick K,K). A live box (cardstate.LIVE_BOX) is never ticked and the
+    `live_check:` line is never touched.
+  - `partial: true` and its `partial_reason:` are removed only with --all-met, which also demands every non-live box ticked.
+Refuses (exit 2, nothing written) when the card would end with every box ticked and no open live box (a card like that is the
+hygiene ratchet's verify_all_ticked), or when --all-met is given while a non-live box stays open.
+Then it runs cardstate's per-card check in strict mode (exit 1 on any problem) and prints ONE line to paste into the report.
+Standard library only.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cardstate  # noqa: E402
+import check as scheme  # noqa: E402
+from new_task import yaml_value  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+BOX = re.compile(r"^- \[([ xX])\] (?:#(\d+) )?(.*)$")
+
+
+def find_card(repo, n):
+    hits = sorted((Path(repo) / "backlog" / "tasks").glob(f"task-{n} - *.md"))
+    return hits[0] if hits else None
+
+
+def set_key(fm, key, value):
+    """Replace or add `key: value` in the frontmatter text `fm` (lines between the --- fences); a folded continuation is dropped."""
+    lines = fm.split("\n")
+    out, i, done = [], 0, False
+    while i < len(lines):
+        ln = lines[i]
+        if re.match(rf"{key}:", ln):
+            i += 1
+            while i < len(lines) and lines[i].startswith((" ", "\t")):
+                i += 1
+            if value is not None and not done:
+                out.append(f"{key}: {value}")
+            done = True
+            continue
+        out.append(ln)
+        i += 1
+    if not done and value is not None:
+        while out and out[-1] == "":
+            out.pop()
+        out.append(f"{key}: {value}")
+    return "\n".join(out)
+
+
+def finish(text, result, evidence, verified, all_met, only):
+    """-> (new text, ticked box numbers, error). error is a message for exit 2."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    ac = re.search(r"(<!-- AC:BEGIN -->\n)(.*?)(<!-- AC:END -->)", text, re.S)
+    if not m or not ac:
+        return text, [], "no frontmatter or no acceptance block"
+    lines = ac.group(2).split("\n")
+    ticked, open_live, open_other = [], 0, 0
+    for k, ln in enumerate(lines):
+        b = BOX.match(ln)
+        if not b:
+            continue
+        num = int(b.group(2) or sum(1 for x in lines[:k + 1] if BOX.match(x)))
+        live = bool(cardstate.LIVE_BOX.search(b.group(3)))
+        if b.group(1) != " ":
+            continue
+        if live:
+            open_live += 1
+        elif only is None or num in only:
+            lines[k] = f"- [x] {ln[6:]}"
+            ticked.append(num)
+        else:
+            open_other += 1
+    if not open_live:
+        return text, [], "the card would end with every box ticked and no open live box (verify_all_ticked); add the live-check box first (new_task.py --worker --live) and tick nothing live"
+    if all_met and open_other:
+        return text, [], f"--all-met given but {open_other} non-live box(es) stay open"
+    fm = set_key(m.group(1), "result", yaml_value(result))
+    fm = set_key(fm, "evidence", yaml_value(evidence))
+    fm = set_key(fm, "verified", verified)
+    if all_met:
+        fm = set_key(set_key(fm, "partial", None), "partial_reason", None)
+    new_ac = ac.group(1) + "\n".join(lines) + ac.group(3)
+    body = text[m.end():]
+    body = body[:ac.start() - m.end()] + new_ac + body[ac.end() - m.end():]
+    return "---\n" + fm + "\n---\n" + body, ticked, ""
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("number", type=int)
+    ap.add_argument("--result", required=True)
+    ap.add_argument("--evidence", required=True)
+    ap.add_argument("--verified", choices=["offline", "U"], default="offline")
+    ap.add_argument("--all-met", action="store_true", help="every non-live criterion is met: drop partial: and partial_reason:")
+    ap.add_argument("--tick", help="comma list of box numbers to tick (default: every open non-live box)")
+    ap.add_argument("--repo", default=str(HERE.parents[1]))
+    a = ap.parse_args(argv)
+    f = find_card(a.repo, a.number)
+    if not f:
+        print(f"finish: no card task-{a.number} under {a.repo}/backlog/tasks", file=sys.stderr)
+        return 1
+    only = {int(x) for x in a.tick.split(",") if x.strip()} if a.tick else None
+    new, ticked, err = finish(f.read_text(), a.result.strip(), a.evidence.strip(), a.verified, a.all_met, only)
+    if err:
+        print(f"finish: refused (nothing written): {err}", file=sys.stderr)
+        return 2
+    f.write_text(new)
+    fm = scheme.parse(f)
+    probs = cardstate.problems(f, fm) + [p for p in scheme.yaml_findings(scheme.front_matter(f) or "")]
+    for p in probs:
+        print("FAIL cardstate: " + p)
+    if probs:
+        return 1
+    bx = cardstate.boxes(new)
+    state = "partial" if fm.get("partial", "").lower() == "true" else "complete"
+    print(f"cardstate strict ok: {fm['id'].upper()} {state}, boxes {sum(1 for ok, _ in bx if ok)}/{len(bx)} ticked "
+          f"(ticked {','.join(map(str, ticked)) or 'none'}), live box open, verified: {a.verified}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
