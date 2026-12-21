@@ -141,13 +141,9 @@ backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
-cmd/d2bot/behaviors.go  credit-runner  causefields-bot
-cmd/d2bot/boss.go  credit-runner  causefields-bot
-cmd/d2bot/bossstage.go  credit-runner  causefields-bot
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
-cmd/d2bot/d2dwire.go  credit-runner  causefields-bot
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
@@ -263,8 +259,6 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
-internal/bot/loop.go  credit-runner  causefields-bot
-internal/bot/observe.go  credit-runner  causefields-bot
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
@@ -276,8 +270,6 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/bot/townentry.go  credit-runner  causefields-bot
-internal/bot/townentry_test.go  credit-runner  causefields-bot
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
@@ -288,6 +280,7 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguardobs_test.go  credit-runner  threatobs
 internal/combat/classdata/profiles.json  credit-runner  amazonband
 internal/combat/classdata/profiles.json  credit-runner  barbband
 internal/combat/classdata/profiles.json  credit-runner  druidstartband

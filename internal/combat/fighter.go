@@ -154,6 +154,7 @@ type Fighter struct {
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
 	skipAt           time.Time
+	hitTrail         resource.HitTrail    // damage actually taken, bounds the cast guard estimate (card threatobs)
 	leaveMu          sync.Mutex           // guards leaveTrail (card leavetime)
 	leaveTrail       []lifeSample         // life samples of the last leaveWindow while combat.leaveTime is on
 	portalBackoff    time.Time            // no TownPortal safety action before this (diagMu)
@@ -357,6 +358,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
+	in.CastGuard.ObsDps, in.CastGuard.ObsKnown = f.hitTrail.Add(now, p.Life, p.InTown())
 	if t.DangerScore != 0 && in.InFight {
 		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
 		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
