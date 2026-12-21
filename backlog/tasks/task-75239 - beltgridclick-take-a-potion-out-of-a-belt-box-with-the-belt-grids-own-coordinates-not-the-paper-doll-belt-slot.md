@@ -8,13 +8,13 @@ created_date: '2026-12-21T00:02:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 milestone: m-14
 dependencies: []
 priority: low
 ordinal: 69133000
 card: "beltgridclick"
-branch: agent/beltgridclick
+branch: agent/board-1221b
 lane: next
 ship: on
 evidence: "RK6186C 109 of 109 'belt grade: could not move a potion out ... belt box N did not lift'; RN6180 118 belt grade lines, same error"

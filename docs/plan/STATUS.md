@@ -319,6 +319,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fd6ab69fcb 12-21 03:44 `Merge agent/board-1221b: board: beltgridclick card relabelled lane-hero; causefields-bot depends on causefields-hero` (board-1221b)
 - ab11515a9d 12-21 03:29 `Merge agent/beltgridclick: Merge branch 'main' into beltgridclick` (beltgridclick)
 - 8c354fa234 12-21 03:26 `Merge branch 'main' into beltgridclick` (-)
 - 5a95ff181a 12-21 03:24 `Merge agent/board-1221a: Merge branch 'main' into board-1221a` (board-1221a)
@@ -328,5 +329,4 @@
 - a2a187085b 12-21 02:48 `Merge agent/lanesplit: Merge branch 'main' into lanesplit` (lanesplit)
 - 9d4a640f12 12-21 02:46 `Merge branch 'main' into lanesplit` (-)
 - acdf6c5a28 12-21 02:38 `Merge remote-tracking branch 'origin/main' into agent/lanesplit` (-)
-- 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
 <!-- statusgen:end -->
