@@ -8,12 +8,12 @@ created_date: '2026-11-28T05:19:00Z'
 labels:
   - bot
   - bug
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: medium
 ordinal: 530000
 card: "bsmnight"
-lane: next
 owns:
   - "tools/provingground/scenarios/board.json"
   - "internal/questboard/"
@@ -23,6 +23,9 @@ result: "Not live-verified. restart-mid-chain: the step line repeats because a f
 partial: true
 partial_reason: "merged on origin/main (5e6060a73 Merge agent/nf4: nf4: board restart scenario timin); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Both GREEN for Paladin 11 and Sorceress 3, then the quests.boardSM led"
 merge_hash: "5e6060a73"
+lane: "later"
+live_check: "lab: tools/provingground/run.sh -id board.sm.restart-mid-chain,board.sm.stop-cascades -class Paladin -seed 11, then -class Sorceress -seed 3; success: both GREEN (one 'starting chunk search_for_cain/scroll' per run, restart fired mid-chain), then re-read the quests.boardSM ledger row."
+lane_note: "kept in Verify: live check still wanted: board.sm.* scenarios last read RED in the 2026-11-28 lab night, no later rerun in docs/probes."
 ---
 
 ## Description

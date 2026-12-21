@@ -1,7 +1,7 @@
 ---
 id: TASK-990
 title: 'ckptlive: Checkpoint portals live drill: portal cast, retreat at low life, retur'
-status: Proposed
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:59:00Z'
@@ -18,6 +18,8 @@ owns:
   - "docs/probes/checkpoint-live-drill.md"
 exclusive: []
 contracts: []
+lane: next
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -33,3 +35,9 @@ bot.checkpointEnable is built (checkpoint1, 2026-11-25) and UNVERIFIED live; led
 - [ ] #1 Drill steps run on a hidden instance with the writes ledger line
 - [ ] #2 Result says verified live or not
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: still the enable criterion of bot.checkpointEnable (data/darklaunch/bot.checkpointEnable.json: status enabled on sandboxes, review_by 2026-12-17 passed; docs/probes/graduations-2026-11-28.md: NOT YET, 0 checkpoint lines in 6.5 h); accepted as To Do, lane next. Fill controls: before the drill measures.
+<!-- SECTION:NOTES:END -->

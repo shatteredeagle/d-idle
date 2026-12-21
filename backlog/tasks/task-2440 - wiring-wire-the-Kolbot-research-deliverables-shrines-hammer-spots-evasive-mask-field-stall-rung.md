@@ -15,12 +15,14 @@ priority: high
 ordinal: 2440000
 card: "wiredeliv"
 branch: agent/wiring
-lane: now
+lane: next
 evidence: docs/probes/wiring-2026-12.md
 verified: U
 partial: true
 partial_reason: "shrines per game and the arena cells need lab runs (labs were busy at the time)"
-result: "Wired and ON, offline tests only (U live): shrineStep walks to wells and the fixed health and mana shrines by shrinerules.json (reach, name map) and logs `shrine seen` and `shrine used`; hammer spots are wired by palskills (standSpot, Stand false), nothing added here; evademask: evasive walks carry input.WithEvasive and the navigator runs no town portal escape or mana refill inside them; one new field stall rung (walk home after 12 virtual minutes without progress) from fieldstallrungs.json; escapecc Necromancer Terror test. Shrines per game and the no-regression arena cells: see docs/probes/wiring-2026-12.md."
+result: "Wired and ON, offline tests only (U live): shrineStep walks to wells and the fixed health and mana shrines by shrinerules.json (reach, name map) and logs `shrine seen` and `shrine used`; hammer spots are wired by palskills (standSpot, Stand false), nothing added here; evademask: evasive walks carry input.WithEvasive and the navigator runs no town portal escape or mana refill inside them; one new field stall rung (walk home after 12 virtual minutes without progress) from fieldstallrungs.json; escapecc Necromancer Terror test. Shrines per game and the no-regression arena cells: see docs/probes/wiring-2026-12.md. Cleanup 2026-12-20: stays Verify with a finding (seen but never used)."
+live_check: "Earned Paladin run; success: `shrine used` appears at least once per game with a shrine seen within reach (health or mana shrine at low life or mana); today 4,278 seen against 0 used (11 earned logs)"
+lane_note: "needs-triage finding: in the 11 earned runs the log shows `shrine seen` 4,278 times but `shrine used` 0 times and no `shrine: walk failed` or `interact failed` line, so shrineStep sees shrines and never reaches the walk or the use. Question: is shrineStep gated off (reach or knob) in earned runs?"
 owns:
   - "internal/input/evasive.go"
   - "internal/nav/walk.go"

@@ -18,6 +18,7 @@ card: "navid"
 no_milestone: "nav fix from earned Paladin runs 2604/2605"
 branch: agent/navid
 lane: next
+live_check: "An Earned run that crosses Tower Cellar 3 to 4 (barrel-sealed gate): grep the bot log for 'nav: breakable objects seal the way to the gate, breaking one' followed by a 'nav exit' with kind barrels to level 22/23 and no 'break interact failed ... NPC range'. Runs 6140 and 3007 never logged the seal line (0 hits), so the path did not fire."
 verified: U
 owns:
   - "internal/nav/breakers.go"

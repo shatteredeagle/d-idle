@@ -17,7 +17,9 @@ ordinal: 735000
 card: "gatefloors"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review"
 branch: agent/gatefloors
-lane: next
+lane: later
+lane_note: "opt-in treatment knob (default 0, dark-launch row); the enable decision follows the SoloLeveling alignment true-up, not this card"
+live_check: "Paired Earned rows level.fresh-andariel-b-nofloor (seeds 2740-2745) and level.fresh-andariel-sorc-b-nofloor against their controls (knob route.roadFloorsOff 1): compare deaths and game minutes to the Andariel kill, writes after start 0 on all. The dark-launch row data/darklaunch/route.roadFloorsOff.json holds the enable criterion."
 verified: U
 owns:
   - "internal/admit/"

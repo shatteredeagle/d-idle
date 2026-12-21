@@ -1,7 +1,7 @@
 ---
 id: TASK-5700
 title: 'sevenfix: restore seven_tombs requires summoner (revert the softening of questgatefix)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T06:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T06:30:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -18,7 +17,7 @@ card: "sevenfix"
 no_milestone: "follows questgatefix"
 branch: agent/sevenfix
 lane: next
-verified: U
+verified: offline
 owns:
   - "data/questboard/act2.json"
   - "internal/questboard/placefix_test.go"
@@ -26,7 +25,7 @@ owns:
   - "docs/act4.md"
   - "docs/research/quest-gates-vs-game-2026-12-07.md"
 evidence: "go vet and go test -p 1 internal/questboard, quest, task, watch ok on the worker host at nice 19"
-result: "seven_tombs requires summoner again (V lab 2026-11-23: the Canyon needs the Summoner's portal); the two correct questgatefix gates stay; docs note and evidence correction. Offline only, not verified live."
+result: "seven_tombs requires summoner again (V lab 2026-11-23: the Canyon needs the Summoner's portal); the two correct questgatefix gates stay; docs note and evidence correction. Offline only, not verified live. Cleanup 2026-12-20: closed offline: a data requirement (seven_tombs requires summoner) with unit tests; Act 2 is not reached by earned runs, and the data was confirmed in the lab on 2026-11-23 (V in the result)."
 exclusive: []
 contracts: []
 ---

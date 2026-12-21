@@ -3,7 +3,7 @@ id: TASK-1083
 title: >-
   mercgold: dead merc with gold is a trip reason, merc none and revive-off are
   visible
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:17:00Z'
@@ -18,8 +18,7 @@ dependencies: []
 priority: medium
 ordinal: 518000
 card: "mercgold"
-lane: next
-result: "Wire revive ran only on unrelated trips (legacy chore hidden by the mercTown wrapper): a dead merc the policy would pay for is now a trip reason; merc none and revive-off log lines, status lastDecision and /api/explain refusal. Paid Act 1 hire (no hire window reader) and the Blood Raven start NOT done; knob stays off. Offline only, not verified live."
+result: "Wire revive ran only on unrelated trips (legacy chore hidden by the mercTown wrapper): a dead merc the policy would pay for is now a trip reason; merc none and revive-off log lines, status lastDecision and /api/explain refusal. Paid Act 1 hire (no hire window reader) and the Blood Raven start NOT done; knob stays off. Offline only, not verified live. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Accepted in the 2026-12-03 verify sweep (top 10 by risk); all three boxes were ticked."
 owns:
   - "cmd/d2bot/mercwire.go"
   - "cmd/d2bot/mercwire_test.go"
@@ -28,6 +27,8 @@ owns:
   - "docs/probes/merc-revive-live-checklist.md"
 exclusive: []
 contracts: []
+verified: offline
+evidence: "docs/probes/verify-sweep-2026-12-03.md row 10 (V): go test ./cmd/d2bot -run Merc ./internal/merc; internal/merc re-run 2026-12-20 on the builder at bd986c0417, ok"
 ---
 
 ## Description

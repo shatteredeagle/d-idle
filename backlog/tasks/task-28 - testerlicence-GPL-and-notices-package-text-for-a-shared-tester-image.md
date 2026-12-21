@@ -1,7 +1,7 @@
 ---
 id: TASK-28
 title: 'testerlicence: GPL package for the d.idle fork shipped with its source'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T14:27:00Z'
@@ -15,13 +15,14 @@ dependencies: []
 priority: low
 ordinal: 28000
 card: "testerlicence"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/tester-licence.md"
 exclusive: []
 contracts: []
-result: "partial: docs/tester-licence.md drafted (NOTICE, SOURCE.txt, offer, ship list, decision list); AC1 stays open until vendor hashes and the Ubuntu source list are cut from a real build and the Freepik terms are checked; not verified live Status sync 2026-11-07: stays open, AC 1 needs the vendor hashes and the Ubuntu source list cut from a real build (placeholders at pack cut)."
-lane: parked
-lane_note: "In Progress with no commit on its owns paths in 14 days (2026-11-25): finish, re-scope or Defer"
+result: "obsolete: the tester-image licence pack is superseded by the stand-alone bundle licence work TASK-1408 (licchk), TASK-1479 (rc1prep) and TASK-1482 (licfix), all Done; docs/tester-licence.md stays as history. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: partial: docs/tester-licence.md drafted (NOTICE, SOURCE.txt, offer, ship list, decision list); AC1 stays open until vendor hashes and the Ubuntu source list are cut from a real build and the Freepik terms are checked; not verified live Status sync 2026-11-07: stays open, AC 1 needs the vendor hashes and the Ubuntu source list cut from a real build (placeholders at pack cut)."
+evidence: "TASK-1408, TASK-1479, TASK-1482 Done"
 ---
 
 ## Description

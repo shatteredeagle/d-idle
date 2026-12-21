@@ -1,7 +1,7 @@
 ---
 id: TASK-1475
 title: 'skpbarb: Barbarian CHEATED skill-proof row (frenzy build)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:12:00Z'
@@ -15,7 +15,7 @@ ordinal: 689000
 card: "skpbarb"
 no_milestone: "skill proof program m-26"
 branch: agent/skpbarb
-lane: next
+lane: parked
 verify: live
 result: "PARTIAL, CHEATED, not a promotion: one run seed 11, writes after start 0, 0 deaths. Double Swing, Battle Orders, Shout cast; Frenzy BLOCKED (setup cannot equip two weapons, bot never equips); Bash, War Cry, Leap Attack, Whirlwind not proven. Build-specific data: barbarian_frenzy_guide, profile barbarian/frenzy. docs/probes/skill-proof-barbarian-2026-12-01.md"
 owns:
@@ -27,6 +27,8 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+lane_note: "skill proof of the Barbarian, named in the third-class freeze (the Barbarian 0.1.9 card included). Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others)."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -52,3 +54,9 @@ User decision 2026-12-01: every skill proven, CHEATED allowed (mechanics only). 
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: skill proof of the Barbarian, named in the third-class freeze (the Barbarian 0.1.9 card included). Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others).
+<!-- SECTION:NOTES:END -->

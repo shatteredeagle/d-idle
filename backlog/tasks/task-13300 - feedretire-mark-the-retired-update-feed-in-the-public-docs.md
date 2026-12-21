@@ -1,7 +1,7 @@
 ---
 id: TASK-13300
 title: 'feedretire: mark the retired update feed in the public docs'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T18:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T18:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ship
 dependencies: []
 priority: medium
@@ -17,7 +16,6 @@ ordinal: 735000
 card: "feedretire"
 no_milestone: "docs only"
 branch: agent/feedretire
-lane: next
 verified: offline
 owns:
   - "docs/friend-feed.md"
@@ -26,8 +24,8 @@ owns:
   - "docs/self-update-release.md"
   - "README.md"
   - "tools/release/feed-publish.sh"
-evidence: "tools/preflight-local.sh"
-result: "Update feed retired 2026-12-07: friend-feed.md archived with RETIRED banner and stub, friend-guide and README say no feed is running and a new update path is planned, retired comment in feed-publish.sh. standalone-update, self-update-didle, self-update-drill and arch describe no feed, left unchanged. Docs only, no behaviour change."
+evidence: "tools/preflight-local.sh | tools/preflight-local.sh at the time; docs/archive stub for friend-feed."
+result: "Update feed retired 2026-12-07: friend-feed.md archived with RETIRED banner and stub, friend-guide and README say no feed is running and a new update path is planned, retired comment in feed-publish.sh. standalone-update, self-update-didle, self-update-drill and arch describe no feed, left unchanged. Docs only, no behaviour change. | Cleanup 2026-12-20 (bclean-verify4): docs only."
 exclusive: []
 contracts: []
 ---

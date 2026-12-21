@@ -19,6 +19,7 @@ branch: agent/leanloop
 lane: next
 verified: U
 evidence: "merged via queue #2928 (commit a0bce2c, 2026-12-11); not verified live"
+live_check: "run the 0.1.9 recert row for a Normal lean hero (no portal, under 4 potions) at clvl 13+ and read the farm-area pick log: first two fields and areas with monster level <= clvl-6 are used; success = those areas appear in the run log with zero writes after start (`d2cheat ledger --since-run`)"
 owns:
   - "internal/bot/resource.go"
   - "internal/bot/povertyfarm.go"

@@ -1,7 +1,7 @@
 ---
 id: TASK-2467
 title: 'ownsrename: ownscheck accepts a renamed own card file'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T12:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T12:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -18,12 +17,12 @@ card: "ownsrename"
 no_milestone: "tooling fix"
 branch: agent/ownsrename
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/ci/ownscheck.py"
   - "tools/ci/test_ownscheck.py"
 evidence: "python3 -I tools/ci/test_ownscheck.py: 15 tests ok; the rename test fails on the old ownscheck.py"
-result: "ownscheck treats the old path of a renamed own card file (card key in the merge base is one of the branch's cards) as the card's own file, so renaming a card no longer needs --no-verify. Test for a low-similarity card rename and for removing another card (still fails). Offline tooling, nothing live."
+result: "ownscheck treats the old path of a renamed own card file (card key in the merge base is one of the branch's cards) as the card's own file, so renaming a card no longer needs --no-verify. Test for a low-similarity card rename and for removing another card (still fails). Offline tooling, nothing live. Cleanup 2026-12-20: closed; offline tooling fix with its test named in evidence."
 exclusive: []
 contracts: []
 ---

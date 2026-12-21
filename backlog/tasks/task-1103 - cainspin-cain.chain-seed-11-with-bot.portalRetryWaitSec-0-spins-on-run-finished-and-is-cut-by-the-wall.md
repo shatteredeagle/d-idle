@@ -14,7 +14,6 @@ dependencies: []
 priority: medium
 ordinal: 527000
 card: "cainspin"
-lane: next
 owns:
   - "internal/bot/"
 exclusive: []
@@ -23,6 +22,9 @@ result: "Cause (V, bot log of run 20261127-232846): after the Tristram failsafe 
 partial: true
 partial_reason: "merged on origin/main (a02253d37 Merge agent/nf2: nf2: flail hold and sweep in a cl); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 cain.chain Paladin 11 with bot.portalRetryWaitSec 0 ends inside its vi"
 merge_hash: "a02253d37"
+lane: "later"
+live_check: "lab: tools/provingground/run.sh -id cain.chain -class Paladin -seed 11 with tuning bot.portalRetryWaitSec 0; success: the run ends inside its virtual budget (no endless 'run finished' loop, verdict GREEN or RED, not BLOCKED by the wall); the earned run andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN) shows no flail-hold spin (0 'flail' lines)."
+lane_note: "kept in Verify: live check still wanted: no earned run uses bot.portalRetryWaitSec 0, so the spin fix is unproven for that knob."
 ---
 
 ## Description

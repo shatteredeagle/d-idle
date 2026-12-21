@@ -18,8 +18,9 @@ priority: medium
 ordinal: 68941000
 card: "herostatbot"
 branch: agent/herostatbot
-lane: next
+lane: later
 verified: U
+live_check: "on a lab hero open the game's C screen and the Hero panel side by side; success: Stamina and Attack Rating match, second damage row decision recorded (needs d2-sme or decomp)"
 owns:
   - "internal/bot/heroattrs.go"
   - "internal/bot/heroattrs_test.go"

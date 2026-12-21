@@ -130,6 +130,22 @@ The id comes from the stored choice (`state.build`), so no bot change is needed.
 
 `GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is served for every class page the tables or the override data can name: a `skilltree` tab override row (class, page, name; today Paladin page 1, "Combat Skills", owner decision 2026-12-16, in-game wording U) wins over the table text, which gives the other pages. It is absent only when neither names the page. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (`skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; on a failed check the tab names are left off and the rest is served).
 
+## Debug routes (card pprofroutes, additive)
+
+Mounted on the answer listener only when `D2BOT_PPROF_HTTP=1`; same Origin rule and token gate as the other write routes (401 without a token, 403 for a foreign Origin), `Cache-Control: no-store`. They never appear in the shape goldens.
+
+| Route | Answer |
+|---|---|
+| `POST /api/debug/cpuprofile?secs=N` | start a CPU profile (N 1..60, default 30); 409 while one runs |
+| `POST /api/debug/cpuprofile/stop` | stop early, keep the file |
+| `GET /api/debug/cpuprofile` | status JSON (`running`, `file`, `leftSecs`) |
+| `GET /api/debug/cpuprofile/file` | newest finished profile (`go tool pprof -top FILE`); 409 while running, 404 before the first |
+| `GET /api/debug/pprof/goroutine` | goroutine snapshot; `?debug=N` 0 (binary, `application/octet-stream`), 1 (default, text), 2 (full stack dump) |
+| `GET /api/debug/pprof/heap` | heap profile, same `debug` values |
+| `GET /api/debug/pprof/allocs` | allocation profile, same `debug` values |
+
+The pprof routes are GET only (405 otherwise); a `debug` value that is not 0, 1 or 2 gives 400. V `TestProfilerPprofRoutes`, `TestProfilerRoutes`.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).

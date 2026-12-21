@@ -1,7 +1,7 @@
 ---
 id: TASK-75052
 title: 'replanboard: one level re-plan per level on the board and hold paths (cancel storm)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:54:00Z'
@@ -17,6 +17,9 @@ card: "replanboard"
 branch: agent/replanboard
 lane: now
 verified: U
+result: "merged, not verified live (07297452e4, merge dad648a4ca): on a level-change cause the guard stamps ob.stepLevel before the cancel, so board and hold paths re-plan once per level. Card moved to Verify by backlog cleanup 2026-12-20."
+evidence: "go test -p 1 -count=1 -run Replan ./internal/bot ok (TestLevelUpOnTheBoardPathReplansOnce, Sorceress and Paladin), re-run 2026-12-20"
+live_check: "next earned or zero-write lab run of either class: count 'action cancelled: re-plan why=character level changed' lines in bot.log; success: at most the number of levels gained in the run (before: 4,466 in the profiled run, docs/probes/fable-review-fbloops-2026-12-18.md)"
 owns:
   - "internal/bot/loop.go"
   - "internal/bot/replan_board_test.go"
@@ -32,5 +35,5 @@ From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fblo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one errReplan per level on board and hold paths, two-class test, TASK-1143 tests green
+- [x] #1 one errReplan per level on board and hold paths, two-class test, TASK-1143 tests green
 <!-- AC:END -->

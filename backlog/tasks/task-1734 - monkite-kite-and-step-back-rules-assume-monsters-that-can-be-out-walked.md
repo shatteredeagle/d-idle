@@ -15,7 +15,6 @@ priority: medium
 ordinal: 738000
 card: "monkite"
 no_milestone: "from monfid1 bot findings"
-lane: next
 branch: agent/monkite
 owns:
   - "internal/env/tuning_combat.go"
@@ -24,6 +23,9 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. Kite, step back and curse retreat were already data-driven (RunnerGuard knob, monstats Run column, botthreat); this adds the same guard to the melee back-off (meleeGuard), which still walked away from runners. Ships ON under the existing RunnerGuard (default 1). Fleeing Fallen pace 50 is a runtime state, not table data: not covered. Earned signal: kite and back-off steps vs deaths to Zombie/Brute/Rogue packs."
 evidence: "go test -p 1 ./internal/combat ./internal/env; TestMeleeGuardHoldsAgainstRunners (Paladin default and Blizzard)"
+lane: "later"
+live_check: "earned Paladin run: grep combat 'backoff' lines against runner monsters (Run column in monstats); success: backoffs against runners stay 0 or are held (meleeGuard). Log source: andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140."
+lane_note: "kept in Verify: live check still wanted: melee back-off guard tested offline only."
 ---
 
 ## Description

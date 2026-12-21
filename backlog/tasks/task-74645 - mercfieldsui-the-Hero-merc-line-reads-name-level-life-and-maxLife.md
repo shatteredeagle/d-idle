@@ -1,7 +1,7 @@
 ---
 id: TASK-74645
 title: 'mercfieldsui: the Hero merc line reads name, level and lifePct'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
@@ -19,14 +19,14 @@ ordinal: 68880000
 card: "mercfieldsui"
 branch: agent/mercfieldsui
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/merc_bar.dart"
   - "ui/test/merc_bar_test.dart"
 exclusive: []
 contracts: []
-result: "merged, not verified live: merc line shows name, Lv and Life percent from lifePct"
-evidence: "flutter test test/merc_bar_test.dart test/hero_lines_test.dart test/hero_panel_golden_test.dart green; wirecheck 0 UNPINNED"
+result: "merged, not verified live: merc line shows name, Lv and Life percent from lifePct | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/merc_bar_test.dart test/hero_lines_test.dart test/hero_panel_golden_test.dart green; wirecheck 0 UNPINNED | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-74594
 title: 'ffmpegcomment: ffmpeg.manifest comment: 9 runs reproduce the same sha256'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
@@ -16,13 +16,13 @@ card: "ffmpegcomment"
 no_milestone: "tiny comment fix"
 branch: agent/ffmpegcomment
 lane: next
-verified: U
+verified: offline
 owns:
   - "release/macos/ffmpeg.manifest"
 exclusive: []
 contracts: []
-result: "comment only; hash unchanged; not verified live"
-evidence: "release/macos/ffmpeg.manifest: comment lines only (git diff origin/main shows only '#' lines); sha256 line unchanged (grep -c, 1 match); go run ./cmd/leakcheck -mode fail: 0 hits; tools/preflight-local.sh run after commit"
+result: "comment only; hash unchanged; not verified live | Cleanup 2026-12-20 (bclean-verify7): comment-only change to ffmpeg.manifest; the nine reproducing run ids are listed in the file | Cleanup 2026-12-20 (bclean-verify7): comment-only change to ffmpeg.manifest; the nine reproducing run ids are listed in the file"
+evidence: "release/macos/ffmpeg.manifest lines 38 ff; commit 767a448f19 ; earlier: release/macos/ffmpeg.manifest lines 38 ff; commit 767a448f19 ; earlier: release/macos/ffmpeg.manifest: comment lines only (git diff origin/main shows only '#' lines); sha256 line unchanged (grep -c, 1 match); go run ./cmd/leakcheck -mode fail: 0 hits; tools/preflight-local.sh run after commit"
 ---
 
 ## Description

@@ -20,6 +20,7 @@ branch: agent/andykit
 lane: next
 verified: U
 ship: on
+live_check: "Earned Sorceress andyrecert row (only run 6118 exists, a3f2e9006, RED); success: before the Andariel chunk the gate chores step logs the antidote purchase to the stock (4, or 8 with a merc) and the gate check passes; the grep for antidote in run 6118 found 0 lines"
 owns:
   - "internal/task/gate.go"
   - "internal/task/gatechores_test.go"
@@ -27,7 +28,7 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/andykit_test.go"
 evidence: "lab run level.fresh-andariel-sorc-a Sorceress seed 2711 (worker host, lab d2d d7e6d776, bot 087abf7b2): the tapper started sisters_to_the_slaughter/andariel at clvl 13 (01:29:20 EST); quest.sisters_to_slaughter/chores ran twice, 'ran but is still needed (evidence 2)', the chunk parked 'gave up after 3 tries'. The shop bought no antidote until 02:02 EST (clvl 16 = act gate 18 minus 2, antidotesWanted); the gate (task.bossGates QAndariel, Antidotes 2) opens at the boss floor 10/11. The Paladin seeds of 2026-12-06 were tapped at clvl 18 and never met the gap."
-result: "The Andariel gate's chores step marks its run with task.WithAntidotes (the gate's count); taskActs.Chores then buys the hero's Andariel antidote stock (antidoteStock: the encounter row, 4 or 8 with a merc) whatever the level. Plain task chores and every other trip keep the old level rule (antidotesWanted = act gate level minus 2). Class-agnostic, no knob, no data. Tests: task TestGateChoresStepAsksForAntidotes, bot TestGateChoresBuyAntidotesBelowTheKitLevel (Sorceress and Paladin; fails on the old code). Not verified live."
+result: "The Andariel gate's chores step marks its run with task.WithAntidotes (the gate's count); taskActs.Chores then buys the hero's Andariel antidote stock (antidoteStock: the encounter row, 4 or 8 with a merc) whatever the level. Plain task chores and every other trip keep the old level rule (antidotesWanted = act gate level minus 2). Class-agnostic, no knob, no data. Tests: task TestGateChoresStepAsksForAntidotes, bot TestGateChoresBuyAntidotesBelowTheKitLevel (Sorceress and Paladin; fails on the old code). Not verified live. Cleanup 2026-12-20: stays Verify; no antidote purchase line in the one earned Sorceress log."
 exclusive: []
 contracts: []
 ---

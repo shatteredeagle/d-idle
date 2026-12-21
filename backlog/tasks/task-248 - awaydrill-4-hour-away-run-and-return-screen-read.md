@@ -9,6 +9,7 @@ updated_date: '2026-12-10T13:54:00Z'
 labels:
   - ops
   - drill
+  - lane-lab
 milestone: m-4
 dependencies: []
 priority: medium
@@ -18,8 +19,10 @@ owns:
   - "docs/away-drill.md"
 exclusive: []
 contracts: []
-lane: next
-result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: one 4-hour unattended run; return screen read in under 3 minutes and 3 or more policies set from it (absorbs T."
+lane: "later"
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: one 4-hour unattended run; return screen read in under 3 minutes and 3 or more policies set from it (absorbs T. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+live_check: "one 4-hour unattended run of a fresh Paladin, then read the return screen: success = return screen read in under 3 minutes and 3 or more policies set from it, recorded in docs/session-record.md format; owner order of work lists the away digest after the earned Act 1 runs"
+controls: "pending: the ten lines of docs/process/variable-control.md are filled by the lab lead when the run is scheduled (zero-write fresh hero, shipping engine pin, registered seed, night window)"
 ---
 
 ## Description

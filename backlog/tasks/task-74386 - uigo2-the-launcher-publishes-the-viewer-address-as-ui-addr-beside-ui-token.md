@@ -1,7 +1,7 @@
 ---
 id: TASK-74386
 title: 'uigo2: the launcher publishes the viewer address as ui-addr beside ui-token'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:27:00Z'
@@ -17,14 +17,14 @@ no_milestone: "follow-up of uigo: Finder launch needs the address"
 branch: agent/uigo2
 lane: next
 verified: offline
-evidence: "merged via queue #3189 (commit c6abfcc, 2026-12-13). publishUIAddr and its clean-exit removal: cmd/didlebundle/uiaddr.go:51-62; go test -p 1 -count=1 -run TestPublishUIAddr ./cmd/didlebundle passes (uiaddr_test.go:11, per OS path). Not run with the real app."
+evidence: "merged via queue #3189 (commit c6abfcc, 2026-12-13). publishUIAddr and its clean-exit removal: cmd/didlebundle/uiaddr.go:51-62; go test -p 1 -count=1 -run TestPublishUIAddr ./cmd/didlebundle passes (uiaddr_test.go:11, per OS path). Not run with the real app.. Closed 2026-12-20 (backlog cleanup verify6): offline contract tests on main (go test ./internal/watch)"
 owns:
   - "cmd/didlebundle/uiaddr.go"
   - "cmd/didlebundle/uiaddr_test.go"
   - "cmd/didlebundle/main.go"
   - "docs/ui-go-side.md"
 exclusive: []
-result: "Launcher writes and removes ui-addr beside ui-token; unit-tested per OS path, not run with the real app"
+result: "Launcher writes and removes ui-addr beside ui-token; unit-tested per OS path, not run with the real app Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 contracts: []
 ---
 

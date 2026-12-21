@@ -1,7 +1,7 @@
 ---
 id: TASK-1463
 title: 'upd2-fetch: didle update fetch client (allow-list, channel, ETag, capped verified download)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T15:59:00Z'
@@ -17,13 +17,13 @@ ordinal: 684000
 card: "upd2-fetch"
 no_milestone: "slice 2 of the standalone self-update design"
 branch: agent/upd2fetch
-lane: next
-result: "internal/didleupdate/fetch.go: Client.Check (allow-list, didle-v* filter, rc channel, ETag, rate-limit messages, signature verified before parse) and Client.Download (size-capped, streaming SHA-256); httptest tests pass; no live GitHub, not verified live."
-evidence: "go test -p 1 ./internal/didleupdate (fetch_test.go)"
 owns:
   - "internal/didleupdate/fetch*.go"
 exclusive: []
 contracts: []
+result: "internal/didleupdate/fetch.go: Client.Check (allow-list, didle-v* filter, rc channel, ETag, rate-limit messages, signature verified before parse) and Client.Download (size-capped, streaming SHA-256); httptest tests pass; no live GitHub, not verified live. [bclean-verify2 2026-12-20] Verified live: Client.Check and Download (signature verified, SHA-256, size cap) ran against the real 0.1.6 release assets in the real drill ('download verified' line) (verified live, macOS M4, owner-pasted output)."
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5 MET: a real 0.1.5 client updated to 0.1.6 and rolled back, data rule holds, 12 checks PASS)"
+verified: "live"
 ---
 
 ## Description

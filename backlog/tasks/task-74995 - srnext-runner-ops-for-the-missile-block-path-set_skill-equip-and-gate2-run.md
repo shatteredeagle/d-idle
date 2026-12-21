@@ -1,7 +1,7 @@
 ---
 id: TASK-74995
 title: 'srnext: runner ops for the missile block path (set_skill, equip) and gate2 run'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T22:45:00Z'
@@ -17,17 +17,15 @@ no_milestone: "owner order 2026-12-17"
 branch: agent/sr-next
 lane: now
 epic: epic-scenariorunner
-verified: U
-controls: TODO
+verified: offline
+controls: "free: world-tier runner, same-binary pairs and controls per arm, conditions in docs/probes/sr-next.md"
 owns:
   - "docs/probes/sr-next.md"
 exclusive:
   - "fork-branch:scenario-runner"
 contracts: []
-result: "Runner ops set_skill and equip added and read back (fork scenario-runner 02536a4e3, pushed to the private remote). gate2-base 02536a4e3 and gate2-mb-r4 d359db441 built; same-binary pairs identical on all files; bow (missile) path: controls identical, first changed state the struck affected-row monster, first changed block outcome on an affected row (GO for the bow path at Normal); Fire Bolt identical (spell not touched). dc-band and dc-mid unchanged. Verified in the world-tier runner, not live, not an earned run. Open: session-tier hero.difficulty, shield-look choice (not needed), seed sweep, call-site attribution."
+result: "Runner ops set_skill and equip added and read back (fork 02536a4e3); bow path GO at Normal, Fire Bolt identical (docs/probes/sr-next.md), used by mbmissile TASK-74997. Not done and not carded: session-tier hero.difficulty, a seed sweep, call-site attribution of the missile hits (listed in the record). Closed by backlog cleanup 2026-12-20 (its one box ticked). World tier, not live, not an earned run."
 evidence: "docs/probes/sr-next.md (commands, shas with ls-remote proof, digests); test_sr_p2_runner and test_sr_p2_json pass."
-partial: true
-partial_reason: "session-tier hero.difficulty, a seed sweep and the call-site attribution of the missile hits are not done (documented in the record)"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-15700
 title: 'plandataflake: keep the first TestBuildTablesConsistent failure output in check.sh'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T22:40:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T22:40:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: low
@@ -17,13 +16,12 @@ ordinal: 735000
 card: "plandataflake"
 no_milestone: "flake investigation of the macdmg preflight"
 branch: agent/plandataflake
-lane: next
-verified: U
+verified: offline
 owns:
   - "tools/ci/check.sh"
   - "internal/plandata/consistency_test.go"
-evidence: "go test -count=50, -race -count=10 and -cpu 1,4 -count=10 of TestBuildTablesConsistent on the worker host: all pass, no repro"
-result: "Not reproduced (70 runs). The test has no map-order, parallel or goroutine dependence (findings are deduped and sorted). check.sh ran the test with output discarded and then reran it, so the first failure was lost; it now prints the first run. The test logs its input counts on failure. Cause of the one failure unknown. NOT verified: the cause."
+evidence: "go test -count=50, -race -count=10 and -cpu 1,4 -count=10 of TestBuildTablesConsistent on the worker host: all pass, no repro | go test -count=50, -race -count=10 of TestBuildTablesConsistent: pass."
+result: "Not reproduced (70 runs). The test has no map-order, parallel or goroutine dependence (findings are deduped and sorted). check.sh ran the test with output discarded and then reran it, so the first failure was lost; it now prints the first run. The test logs its input counts on failure. Cause of the one failure unknown. NOT verified: the cause. | Cleanup 2026-12-20 (bclean-verify4): CI diagnostic change (check.sh keeps the first failure output); the flake did not reproduce in 70 runs."
 exclusive: []
 contracts: []
 ---

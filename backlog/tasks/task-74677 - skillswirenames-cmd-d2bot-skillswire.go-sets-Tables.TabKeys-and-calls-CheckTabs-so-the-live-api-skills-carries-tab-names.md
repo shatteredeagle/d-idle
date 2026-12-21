@@ -3,7 +3,7 @@ id: TASK-74677
 title: >-
   skillswirenames: cmd/d2bot/skillswire.go sets Tables.TabKeys and calls
   CheckTabs so the live /api/skills carries tab names
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:29:00Z'
@@ -19,7 +19,7 @@ ordinal: 68906000
 card: "skillswirenames"
 branch: agent/skillswirenames
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "cmd/d2bot/skillswire.go"
   - "cmd/d2bot/skillswire_test.go"
@@ -27,8 +27,8 @@ owns:
   - "cmd/d2bot/live.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. owns widened, approved by the coordinator 2026-12-16. skillsAPI(db, ref, log) logs a CheckTabs error at error level and still builds the API with TabKeys unset (tab names empty); no panic."
-evidence: "go test -p 1 -run SkillsWire ./cmd/d2bot (Sorceress names present, Paladin page 1 withheld, unknown class errors)"
+result: "merged, not verified live. owns widened, approved by the coordinator 2026-12-16. skillsAPI(db, ref, log) logs a CheckTabs error at error level and still builds the API with TabKeys unset (tab names empty); no panic. | Closed Done offline 2026-12-20 (bclean-verify8): bot code with a unit or race test that fails before the fix and passes after (named in evidence); no behaviour depends on a live-only signal"
+evidence: "go test -p 1 -run SkillsWire ./cmd/d2bot (Sorceress names present, Paladin page 1 withheld, unknown class errors) | closing basis: bot code with a unit or race test that fails before the fix and passes after; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

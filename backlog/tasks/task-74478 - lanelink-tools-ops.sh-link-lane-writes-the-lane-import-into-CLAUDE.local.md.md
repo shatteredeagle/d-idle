@@ -1,7 +1,7 @@
 ---
 id: TASK-74478
 title: 'lanelink: tools/ops.sh link --lane writes the lane import into CLAUDE.local.md'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:45:00Z'
@@ -19,9 +19,9 @@ ordinal: 68778000
 card: "lanelink"
 branch: agent/lanelink
 lane: next
-verified: U
-evidence: "merged via queue #3273 (commit 6fe0550, 2026-12-14); not verified live"
-result: "ops.sh link --lane L validates lanes/L/CLAUDE.md first (exit 2, one line, file untouched), then writes the private import plus @lanes/L/CLAUDE.md; status prints lane L. tools/ops-link-test.sh passes (fake ops dir, red on old ops.sh). Not verified live; not wired into tools/ci/scripts.sh (not in owns)."
+verified: offline
+evidence: "bash tools/ops-link-test.sh ; earlier: bash tools/ops-link-test.sh ; earlier: merged via queue #3273 (commit 6fe0550, 2026-12-14); not verified live"
+result: "ops.sh link --lane L validates lanes/L/CLAUDE.md first (exit 2, one line, file untouched), then writes the private import plus @lanes/L/CLAUDE.md; status prints lane L. tools/ops-link-test.sh passes (fake ops dir, red on old ops.sh). Not verified live; not wired into tools/ci/scripts.sh (not in owns). | Cleanup 2026-12-20 (bclean-verify7): ops.sh link --lane covered by tools/ops-link-test.sh; the coordinator session is itself set up through it | Cleanup 2026-12-20 (bclean-verify7): ops.sh link --lane covered by tools/ops-link-test.sh; the coordinator session is itself set up through it"
 owns:
   - "tools/ops.sh"
   - "tools/ops-link-test.sh"

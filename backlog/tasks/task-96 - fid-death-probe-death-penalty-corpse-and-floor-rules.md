@@ -13,6 +13,7 @@ labels:
   - d2d-items
   - fidelity
   - parked
+  - lane-decomp
 milestone: m-2
 dependencies: []
 priority: low
@@ -24,7 +25,7 @@ exclusive: []
 contracts: []
 result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
 lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: death gold toll, floor and corpse rules still matter for softcore; the player-kill case is TASK-74987 (pvpdeath). Run it as a per-rule differential, not the live clvl 6 death of the old AC. Unfreeze: the decomp lane takes it into its own queue (ADR 0023 per-rule differential), or an earned run shows a deviation in this rule."
 ---
 
 ## Description

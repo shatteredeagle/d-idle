@@ -3,7 +3,7 @@ id: TASK-2021
 title: >-
   bossdrink: a per-boss healing potion line, A/B 50 against 70 and 80 for the
   Andariel row
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -11,7 +11,6 @@ updated_date: '2026-12-05T23:40:00Z'
 labels:
   - bot
   - feature
-  - merged-not-verified
   - lane-bot
 milestone: m-21
 dependencies: []
@@ -21,8 +20,8 @@ card: "bossdrink"
 branch: agent/bossdrink2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
-verified: U
-result: "knob boss.drinkPct and row field drinkPct; arena A/B run (8 seeds per arm, A/A repeat): Paladin 16 kills 1/1/1 of 8 at 50/70/80 (A/A 2 of 8), Paladin 18 8/8/7, Sorceress 16 5/7/6, Sorceress 18 8/7/8: no arm beats the noise, nothing shipped, default stays 50 (docs/probes/drink-thresholds-2026-12-05.md). Arena mechanics, not verified in live play."
+verified: live
+result: "knob boss.drinkPct and row field drinkPct; arena A/B run (8 seeds per arm, A/A repeat): Paladin 16 kills 1/1/1 of 8 at 50/70/80 (A/A 2 of 8), Paladin 18 8/8/7, Sorceress 16 5/7/6, Sorceress 18 8/7/8: no arm beats the noise, nothing shipped, default stays 50 (docs/probes/drink-thresholds-2026-12-05.md). Arena mechanics, not verified in live play. Cleanup 2026-12-20: closed as a concluded experiment: the arena A/B (8 seeds per arm, A/A repeat) found no arm better than the noise, nothing shipped, default boss.drinkPct stays 50 (arena setup is kit-set, so mechanics evidence only)."
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"

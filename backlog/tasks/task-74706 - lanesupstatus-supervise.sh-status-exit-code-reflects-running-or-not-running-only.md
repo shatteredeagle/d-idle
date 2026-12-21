@@ -3,7 +3,7 @@ id: TASK-74706
 title: >-
   lanesupstatus: supervise.sh status exit code reflects running or not running
   only
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:41:00Z'
@@ -19,9 +19,9 @@ card: "lanesupstatus"
 no_milestone: "ops tooling bug"
 branch: agent/lanesupstatus
 lane: next
-verified: U
-result: "status exit code is loop_alive only (0 running, 1 not; all-lanes status 0); merged, not verified live, no live loop touched"
-evidence: "bash tools/lanes/supervise_test.sh -> ok (new cases: no supervisor line, empty and missing handoff, stopped lane, all-lanes)"
+verified: "offline"
+result: "status exit code is loop_alive only (0 running, 1 not; all-lanes status 0); merged, not verified live, no live loop touched | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
+evidence: "bash tools/lanes/supervise_test.sh -> ok (new cases: no supervisor line, empty and missing handoff, stopped lane, all-lanes) | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"

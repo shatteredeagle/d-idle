@@ -1,7 +1,7 @@
 ---
 id: TASK-74452
 title: 'rel019: prepare the 0.1.9 release files'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T14:18:00Z'
@@ -17,8 +17,8 @@ card: "rel019"
 no_milestone: "release prep"
 branch: agent/rel019
 lane: next
-verified: U
-evidence: "merged via queue #3259 (commit 2ee2aa8, 2026-12-14); not verified live"
+verified: offline
+evidence: "git tag didle-v0.1.9; docs/releases/0.1.9.md ; earlier: git tag didle-v0.1.9; docs/releases/0.1.9.md ; earlier: merged via queue #3259 (commit 2ee2aa8, 2026-12-14); not verified live"
 owns:
   - "release/release.json"
   - "release/gates.json"
@@ -28,7 +28,7 @@ owns:
   - "docs/probes/waiver-G1-0.1.9-2026-12-14.md"
 exclusive: []
 contracts: []
-result: "Release files for 0.1.9 prepared (rc, seq 10, hash pin 8d39e0c57491, G1 waived by owner 2026-12-14); offline only, not verified live, not queued, tagged or published."
+result: "Release files for 0.1.9 prepared (rc, seq 10, hash pin 8d39e0c57491, G1 waived by owner 2026-12-14); offline only, not verified live, not queued, tagged or published. | Cleanup 2026-12-20 (bclean-verify7): 0.1.9 release files prepared and used: tag didle-v0.1.9 exists; docs/releases/0.1.9.md and release/gates.json on main | Cleanup 2026-12-20 (bclean-verify7): 0.1.9 release files prepared and used: tag didle-v0.1.9 exists; docs/releases/0.1.9.md and release/gates.json on main"
 ---
 
 ## Description

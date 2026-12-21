@@ -3,7 +3,7 @@ id: TASK-1535
 title: >-
   gearsetup2: SETUP-EQUIPPED honesty (accepted-write count, tier vs level, worn
   read, gear-save provenance)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:26:00Z'
@@ -19,10 +19,8 @@ ordinal: 708000
 card: "gearsetup2"
 no_milestone: "follow-up of gearsetup, same milestone family"
 branch: agent/gearsetup2
-lane: next
 allow-adr: true
 ship: on
-evidence: go test ./internal/scenario -run GearTier|WornEnd|LabPlayed|WriteNeeds; go test ./cmd/d2scenario -run Journal|Accepted|Worn
 owns:
   - "cmd/d2scenario/"
   - "internal/scenario/"
@@ -32,8 +30,10 @@ owns:
   - "docs/process/test-heroes.md"
   - "tools/hero-kit/"
 exclusive: []
-result: "F1 F2 F4 F5 of the 2026-12-03 review fixed offline: accepted writes counted from the d2dctl journal (town starts), write needs refuse SETUP-EQUIPPED/EARNED, GearTier.Clvl enforced with a staged from_save form, worn set read at start and end and compared with the table, gear saves cannot be declared lab-played, case bug fixed. Tests: go test ./internal/scenario ./cmd/d2scenario, unittest tools/hero-kit. NOT verified live (give q7, equip requirements, items slot/q attrs, journal on the fork are U)."
 contracts: []
+result: "F1 F2 F4 F5 of the 2026-12-03 review fixed offline: accepted writes counted from the d2dctl journal (town starts), write needs refuse SETUP-EQUIPPED/EARNED, GearTier.Clvl enforced with a staged from_save form, worn set read at start and end and compared with the table, gear saves cannot be declared lab-played, case bug fixed. Tests: go test ./internal/scenario ./cmd/d2scenario, unittest tools/hero-kit. NOT verified live (give q7, equip requirements, items slot/q attrs, journal on the fork are U). [bclean-verify2 2026-12-20] Verified live: SETUP-EQUIPPED honesty (accepted write count, tier vs level worn, provenance) is used by the official held-out rows, which ran on the lab d2d with the label SETUP-EQUIPPED and writes after start 0."
+evidence: "docs/probes/andariel-heldout-paladin-2026-12-03.md, docs/probes/andariel-heldout-sorceress-2026-12-03.md"
+verified: "live"
 ---
 
 ## Description
