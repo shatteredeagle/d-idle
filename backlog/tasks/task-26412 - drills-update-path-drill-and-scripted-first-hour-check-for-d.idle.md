@@ -1,14 +1,13 @@
 ---
 id: TASK-26412
 title: 'drills: update-path drill and scripted first-hour check for d.idle'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T13:15:00Z'
 labels:
   - ops
   - drill
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -17,9 +16,10 @@ card: "drills"
 no_milestone: "weekly review 2026-12-09 action A-5"
 branch: agent/drills
 lane: next
-verified: U
-result: "tools/updatedrill.sh (old bundle in a temp HOME, real didle --update against a loopback mirror of SIGNED assets, data hash + active-char + rollback asserts) and tools/firsthourcheck.sh (macsoak sampling with TRIP_SHIPPED=1, 5 asserts); both self-tests pass with fakes. NOT run against a real bundle or the game; the real-bundle run needs the signed assets of a release draft and the game folder. tools/firsthour.sh already existed (container row), so the new script is firsthourcheck.sh."
+verified: offline
+result: "offline-verified: tools/updatedrill_test.sh and tools/firsthourcheck_test.sh pass (2026-12-20); the real 0.1.5 to 0.1.6 update ran later on a real client, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md)."
 controls: 'free: offline shell tooling, no game, no measured run'
+evidence: "tools/updatedrill_test.sh ok, tools/firsthourcheck_test.sh ok; docs/probes/update-drill-real-2026-12-11-macos.md"
 owns:
   - "tools/updatedrill.sh"
   - "tools/updatedrill_test.sh"
@@ -44,3 +44,5 @@ Why: weekly review 2026-12-09 action A-5, the update path and the first hour had
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: tools/updatedrill_test.sh and tools/firsthourcheck_test.sh pass (2026-12-20); the real 0.1.5 to 0.1.6 update ran later on a real client, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md).

@@ -3,7 +3,7 @@ id: TASK-74603
 title: >-
   stageretreat: log why the hero is low before the first hit and stop retreating
   from a nearly dead Andariel
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:27:00Z'
@@ -19,7 +19,7 @@ ordinal: 68857000
 card: "stageretreat"
 branch: agent/stageretreat
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/boss/run.go"
   - "internal/boss/encounter.go"
@@ -27,8 +27,8 @@ owns:
   - "internal/boss/stageretreat_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Per-phase `boss phase` log line (phase, heroLife, bossHit=false) before the first hit; new row field noRetreatBossPct (25, all five Andariel rows, data in internal/boss/encounters.json) suppresses the row retreat, and the fighter yield, while the boss is seen under 25 percent and the hero is at or above the row's chickenPct; a `hold` decision line is logged. Build-specific: none, the field is per row (tested paladin, sorceress, necromancer)."
-evidence: "go vet ./internal/boss; go test -p 1 -count=1 ./internal/boss (stageretreat_test.go: TestNoRetreatFromNearlyDeadBoss, TestNoRetreatBossPctValidation, TestPhaseLifeLogBeforeFirstHit). Earned run requested through the coordinator."
+result: "merged, not verified live. Per-phase `boss phase` log line (phase, heroLife, bossHit=false) before the first hit; new row field noRetreatBossPct (25, all five Andariel rows, data in internal/boss/encounters.json) suppresses the row retreat, and the fighter yield, while the boss is seen under 25 percent and the hero is at or above the row's chickenPct; a `hold` decision line is logged. Build-specific: none, the field is per row (tested paladin, sorceress, necromancer). | Cleanup 2026-12-20 (bclean-verify7): both halves fired in an earned run: `boss phase` lines with heroLife before the first hit (6108/6109) and `boss decision kind=hold reason no retreat: boss under 25%` at bossLife 3, after which Andariel died | Cleanup 2026-12-20 (bclean-verify7): both halves fired in an earned run: `boss phase` lines with heroLife before the first hit (6108/6109) and `boss decision kind=hold reason no retreat: boss under 25%` at bossLife 3, after which Andariel died"
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md); docs/probes/earned-andariel-fixes-2026-12-17.md ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md); docs/probes/earned-andariel-fixes-2026-12-17.md ; earlier: go vet ./internal/boss; go test -p 1 -count=1 ./internal/boss (stageretreat_test.go: TestNoRetreatFromNearlyDeadBoss, TestNoRetreatBossPctValidation, TestPhaseLifeLogBeforeFirstHit). Earned run requested through the coordinator."
 ---
 
 ## Description

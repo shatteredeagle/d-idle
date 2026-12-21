@@ -1,7 +1,7 @@
 ---
 id: TASK-74683
 title: 'uiscrollcompact: Live, Hero and Vault scroll at compact window heights'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:05:00Z'
@@ -18,11 +18,11 @@ ordinal: 68909000
 card: "uiscrollcompact"
 branch: agent/uiscrollcompact
 lane: next
-verified: U
+verified: "offline"
 partial: true
 partial_reason: "Live, Hero and Vault already scroll (no code fix needed); the shotmatrix Mac re-check was not run"
-result: "No bug: at 560x480 and 700x560 Live scrolls (max extent 128 and 12 px), Hero scrolls to the Codex, the Vault tab grid shrinks to fit and the Vault list grid is a GridView; the cut seen in the matrix shots is the viewport. 1800x928 last journal row is inside the card. Tests only; merged, not verified live; Mac shotmatrix re-check not run."
-evidence: "cd ui && flutter test test/uiscrollcompact_test.dart (9 pass); flutter analyze; dart format"
+result: "No bug: at 560x480 and 700x560 Live scrolls (max extent 128 and 12 px), Hero scrolls to the Codex, the Vault tab grid shrinks to fit and the Vault list grid is a GridView; the cut seen in the matrix shots is the viewport. 1800x928 last journal row is inside the card. Tests only; merged, not verified live; Mac shotmatrix re-check not run. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "cd ui && flutter test test/uiscrollcompact_test.dart (9 pass); flutter analyze; dart format | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "ui/lib/panels/live.dart"
   - "ui/lib/panels/hero_panel.dart"

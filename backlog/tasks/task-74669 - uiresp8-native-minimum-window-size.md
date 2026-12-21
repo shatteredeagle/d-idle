@@ -18,6 +18,7 @@ card: "uiresp8"
 branch: agent/uiresp8
 lane: next
 verified: U
+live_check: "run the built app on the lab Mac (ui/tools/mac.sh) and on Linux, drag the window smaller than 560 x 480; success: the window stops at 560 x 480 and nothing is cut"
 owns:
   - "ui/macos/Runner/MainFlutterWindow.swift"
   - "ui/linux/runner/my_application.cc"

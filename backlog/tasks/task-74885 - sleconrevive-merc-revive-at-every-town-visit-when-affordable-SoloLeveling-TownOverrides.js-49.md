@@ -3,7 +3,7 @@ id: TASK-74885
 title: >-
   sleconrevive: merc revive at every town visit when affordable (SoloLeveling
   TownOverrides.js:49)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
@@ -20,9 +20,9 @@ no_milestone: "owner priority 1 SL economy"
 branch: agent/slecrevivecode
 lane: now
 epic: epic-slecon
-verified: U
-result: 'merged, not verified live: SL revive default (revive after the kit, cap 12/h, stop deaths 12, stop mult 1, reserve unchanged 0/50); knobs merc.reviveAfterKit, reviveMaxPerHour, stopDeathsPerHour, stopGoldMult in internal/env/tuning_merc.go; no build-specific code, tests with Sorceress and Paladin'
-evidence: 'go test -count=1 -p 1 ./internal/merc ./internal/env ./internal/survival ./tools/knobdump ./cmd/d2bot; go vet of the same; tools/preflight-local.sh'
+verified: "live"
+result: "merged, not verified live: SL revive default (revive after the kit, cap 12/h, stop deaths 12, stop mult 1, reserve unchanged 0/50); knobs merc.reviveAfterKit, reviveMaxPerHour, stopDeathsPerHour, stopGoldMult in internal/env/tuning_merc.go; no build-specific code, tests with Sorceress and Paladin | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned run F 6140: bot.log 12 'merc: revived' lines and 'zone revive: merc_left_dead ... kit comes first'; town trips 'merc dead, revive due' (merc alive at zone entry 74 to 83 percent in the probe doc)"
+evidence: "go test -count=1 -p 1 ./internal/merc ./internal/env ./internal/survival ./tools/knobdump ./cmd/d2bot; go vet of the same; tools/preflight-local.sh | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone."
 owns:
   - "internal/survival/revive.go"
   - "internal/survival/sleconrevive_test.go"

@@ -3,7 +3,7 @@ id: TASK-74583
 title: >-
   runnerredfix: main CI red from the lab-mac-runner tests (ulimit value and
   shellcheck findings)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T00:44:00Z'
@@ -20,14 +20,14 @@ no_milestone: "main red"
 branch: agent/runnerredfix
 lane: next
 fixes: main-red
-verified: offline
+verified: live
 owns:
   - "tools/lab-mac-runner-setup.sh"
   - "tools/lab-mac-runner-setup_test.sh"
   - "tools/lab-mac-runner-remove.sh"
   - "tools/lab-mac-runner-remove_test.sh"
-result: "merged, offline: tests and shellcheck 0.11.0 clean on the head box and under a 63000 process limit; not verified on the CI runner until main goes green"
-evidence: "bash tools/lab-mac-runner-setup_test.sh and -remove_test.sh ok with shellcheck on PATH (venv shellcheck-py 0.11.0); shellcheck -x on the four files rc 0; the same test under ulimit -u 63000 ok; tools/ci/scripts.sh prints no lab-mac FAIL (the nobody-traced lines come from tools/credit/test_credit.py); the log of run 49678414773 listed the original findings"
+result: "merged, offline: tests and shellcheck 0.11.0 clean on the head box and under a 63000 process limit; not verified on the CI runner until main goes green | Cleanup 2026-12-20 (bclean-verify7): main CI is green again after the lab-mac-runner test fix (the card's own condition: not verified until main goes green) | Cleanup 2026-12-20 (bclean-verify7): main CI is green again after the lab-mac-runner test fix (the card's own condition: not verified until main goes green)"
+evidence: "ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: bash tools/lab-mac-runner-setup_test.sh and -remove_test.sh ok with shellcheck on PATH (venv shellcheck-py 0.11.0); shellcheck -x on the four files rc 0; the same test under ulimit -u 63000 ok; tools/ci/scripts.sh prints no lab-mac FAIL (the nobody-traced lines come from tools/credit/test_credit.py); the log of run 49678414773 listed the original findings"
 exclusive: []
 contracts: []
 ---

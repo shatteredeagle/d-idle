@@ -1,7 +1,7 @@
 ---
 id: TASK-71902
 title: 'flakefix2: TestPersistentHoldsSlotAndClosesWhenIdle idle clock hook'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:36:00Z'
@@ -17,14 +17,14 @@ card: flakefix2
 no_milestone: "gate flake fix"
 branch: agent/flakefix
 lane: next
-verified: U
-evidence: "merged via queue #3059 (commit c7403ca, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3059 (commit c7403ca, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): test-only flake or race fix; its red-before/green-after test (named in result) is the proof, no game involved"
 owns:
   - "internal/viewport/stream.go"
   - "internal/viewport/viewport_test.go"
 exclusive: []
 contracts: []
-result: "Root cause: test assumed the 50 ms idle window outlasts the first frame; a scheduler stall closed the session (11/200 failures plain under 20 busy loops on the worker host). Stream gets an unexported injectable clock; test drives idle with a fake clock. After: 0/200 plain and 0/200 -race. Not verified live (no game needed)."
+result: "Root cause: test assumed the 50 ms idle window outlasts the first frame; a scheduler stall closed the session (11/200 failures plain under 20 busy loops on the worker host). Stream gets an unexported injectable clock; test drives idle with a fake clock. After: 0/200 plain and 0/200 -race. Not verified live (no game needed). Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

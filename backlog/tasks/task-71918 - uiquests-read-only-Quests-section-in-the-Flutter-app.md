@@ -1,7 +1,7 @@
 ---
 id: TASK-71918
 title: 'uiquests: read-only Quests section in the Flutter app'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:54:00Z'
@@ -17,9 +17,9 @@ card: "uiquests"
 no_milestone: "Flutter week-one follow-up"
 branch: agent/uiquests
 lane: next
-verified: U
-evidence: "merged via queue #3083 (commit 6a37e0a, 2026-12-12); not verified live"
-result: "Quests section (read-only, GET /api/quests via the shared Session) on top of the merged uiwire app. mac.sh check 144 tests green, gates.sh PASS: cpu 0.20 pct focused and unfocused, RSS 142.8 MB on the lab Mac with fake data; not verified against a live bot; no screenshot."
+verified: offline
+evidence: "merged via queue #3083 (commit 6a37e0a, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
+result: "Quests section (read-only, GET /api/quests via the shared Session) on top of the merged uiwire app. mac.sh check 144 tests green, gates.sh PASS: cpu 0.20 pct focused and unfocused, RSS 142.8 MB on the lab Mac with fake data; not verified against a live bot; no screenshot. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "ui/lib/panels/quests.dart"
   - "ui/test/quests_test.dart"

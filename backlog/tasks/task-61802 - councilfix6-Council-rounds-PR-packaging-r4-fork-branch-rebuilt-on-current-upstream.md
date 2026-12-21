@@ -3,7 +3,7 @@ id: TASK-61802
 title: >-
   councilfix6: Council rounds PR packaging r4, fork branch rebuilt on current
   upstream
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:22:00Z'
@@ -19,9 +19,9 @@ card: "councilfix6"
 no_milestone: "upstream PR candidate packaging"
 branch: agent/councilfix6
 lane: next
-verified: U
-evidence: "merged via queue #2935 (commit 47799fa, 2026-12-11); not verified live"
-result: "fork didle/council-rounds-pr4 tip 6f4926c36 (private remote), base fb5e7f041, commits test/oracle/fix; test_council_rounds 211 rows 0 mismatches at the tip, 353 on the parent; pr_guard clean; oracle script not re-run; offline, not verified live"
+verified: offline
+evidence: "merged via queue #2935 (commit 47799fa, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): decomp/upstream doc with the oracle or emulator run recorded in result; the PR outcome is tracked on the upstream card, not here"
+result: "fork didle/council-rounds-pr4 tip 6f4926c36 (private remote), base fb5e7f041, commits test/oracle/fix; test_council_rounds 211 rows 0 mismatches at the tip, 353 on the parent; pr_guard clean; oracle script not re-run; offline, not verified live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "docs/upstream/drafts/council-rounds.md"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-74638
 title: 'uireplaychar: replay.py answers the character verbs like uishots'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:03:00Z'
@@ -18,9 +18,9 @@ ordinal: 68870000
 card: "uireplaychar"
 branch: agent/uireplaychar
 lane: next
-verified: U
-result: "replay.py answers the character verbs (rules, plans, create, switch, delete, restore; ok stateful, refuse 409 measured_run) like the Go fixture. Merged, not verified live (no app run against it)."
-evidence: "python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
+verified: offline
+result: "replay.py answers the character verbs (rules, plans, create, switch, delete, restore; ok stateful, refuse 409 measured_run) like the Go fixture. Merged, not verified live (no app run against it). | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py"
+evidence: "python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py ; earlier: python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py ; earlier: python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
 owns:
   - "ui/tools/replay.py"
   - "ui/tools/test_replay.py"

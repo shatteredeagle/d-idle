@@ -3,7 +3,7 @@ id: TASK-69128
 title: >-
   decompnext2: vendor stock restock rule FUN_00537230 (game.exe 1.14d) against
   d2d leave_town
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:51:00Z'
@@ -19,9 +19,9 @@ card: "decompnext2"
 no_milestone: "downtime decomp pull"
 branch: agent/decompnext2
 lane: next
-verified: U
-evidence: "merged via queue #3038 (commit 4574aa8, 2026-12-12); not verified live"
-result: "game.exe FUN_00537230 re-rolls vendor stock when the last player leaves a town (4-minute timer only with other players, 0x3a980 ms); d2d leave_town equals it for single player: clean, no PR candidate. V run emulator 640 cases byte-identical on rerun; earlier no-timer/no-setter claims corrected. Offline, not verified live."
+verified: offline
+evidence: "merged via queue #3038 (commit 4574aa8, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): decomp/upstream doc with the oracle or emulator run recorded in result; the PR outcome is tracked on the upstream card, not here"
+result: "game.exe FUN_00537230 re-rolls vendor stock when the last player leaves a town (4-minute timer only with other players, 0x3a980 ms); d2d leave_town equals it for single player: clean, no PR candidate. V run emulator 640 cases byte-identical on rerun; earlier no-timer/no-setter claims corrected. Offline, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "docs/probes/vendor-restock-2026-12-11.md"
   - "tools/emu/dp2_restock.py"

@@ -1,7 +1,7 @@
 ---
 id: TASK-74665
 title: 'uiresp4: Vault cell scale and centered grid (HOT: vault.dart)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
@@ -18,7 +18,7 @@ ordinal: 68895000
 card: "uiresp4"
 branch: agent/uiresp4
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/lib/theme/tokens.json"
@@ -31,8 +31,8 @@ owns:
   - "ui/test/goldens/macos/vault_tooltip_rare.png"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Tab-grid cell follows the pane in 4 px steps up to 64 (const vaultCellCap, tokens.json outside owns); grid and list grid centered; list cell shrinks below 60 and the header count ellipsizes at a narrow pane. 'Zoom step' was implemented as the 4 px snap (no +/- control). Also fixes the main-red vault_tooltip_rare macOS golden (regenerated on the lab Mac)."
-evidence: "flutter test test/vault_*_test.dart test/uiresp4_vault_test.dart (45 pass); flutter analyze clean; linux goldens vault_grid, vault_tabs_grid, vault_tooltip_rare regenerated; macOS vault_grid, vault_tabs_grid, vault_tooltip_rare regenerated on the lab Mac (flutter test --update-goldens test/vault_golden_test.dart test/vault_tabs_test.dart: All tests passed); owns widened, approved by the coordinator 2026-12-16"
+result: "merged, not verified live. Tab-grid cell follows the pane in 4 px steps up to 64 (const vaultCellCap, tokens.json outside owns); grid and list grid centered; list cell shrinks below 60 and the header count ellipsizes at a narrow pane. 'Zoom step' was implemented as the 4 px snap (no +/- control). Also fixes the main-red vault_tooltip_rare macOS golden (regenerated on the lab Mac). | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/vault_*_test.dart test/uiresp4_vault_test.dart (45 pass); flutter analyze clean; linux goldens vault_grid, vault_tabs_grid, vault_tooltip_rare regenerated; macOS vault_grid, vault_tabs_grid, vault_tooltip_rare regenerated on the lab Mac (flutter test --update-goldens test/vault_golden_test.dart test/vault_tabs_test.dart: All tests passed); owns widened, approved by the coordinator 2026-12-16 | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

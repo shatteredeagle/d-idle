@@ -3,7 +3,7 @@ id: TASK-74597
 title: >-
   runlabelblank: the official block prints the run label and skips code_on_main
   for non-official rows
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T05:02:00Z'
@@ -19,7 +19,7 @@ card: "runlabelblank"
 no_milestone: "earned Act 1 first (owner 2026-12-14); follow-up 7 of docs/probes/earned-andariel-treatment-2026-12-16.md, fix list accepted by owner 2026-12-16"
 branch: agent/runlabelblank
 lane: now
-verified: U
+verified: live
 owns:
   - "cmd/d2scenario/official.go"
   - "cmd/d2scenario/official_test.go"
@@ -27,8 +27,8 @@ owns:
   - "tools/provingground/andyrecert_test.py"
 exclusive: []
 contracts: []
-result: 'Tested offline, NOT verified live. Shape of results.json unchanged (OfficialRecord is in internal/scenario, not owned, so code_on_main cannot be omitted). For a non-official stop_on row the official block now has label blank (official axis empty, correct), code_on_main taken from label_basis.on_main, and why names the ledger run_label. andyrecert.py prints run_label and writes after start per seed. Consumers: only docs/official-rows.md and two probe docs mention the fields; no code reads them.'
-evidence: 'go vet and go test -p 1 ./cmd/d2scenario ok; GOOS=windows go vet ok; andyrecert_test.py ok'
+result: "Tested offline, NOT verified live. Shape of results.json unchanged (OfficialRecord is in internal/scenario, not owned, so code_on_main cannot be omitted). For a non-official stop_on row the official block now has label blank (official axis empty, correct), code_on_main taken from label_basis.on_main, and why names the ledger run_label. andyrecert.py prints run_label and writes after start per seed. Consumers: only docs/official-rows.md and two probe docs mention the fields; no code reads them. | Cleanup 2026-12-20 (bclean-verify7): non-official rows print a blank label and take code_on_main from label_basis: seen in the earned results since (official.label empty by design, code_on_main true) | Cleanup 2026-12-20 (bclean-verify7): non-official rows print a blank label and take code_on_main from label_basis: seen in the earned results since (official.label empty by design, code_on_main true)"
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md); go test ./cmd/d2scenario; andyrecert_test.py ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md); go test ./cmd/d2scenario; andyrecert_test.py ; earlier: go vet and go test -p 1 ./cmd/d2scenario ok; GOOS=windows go vet ok; andyrecert_test.py ok"
 ---
 
 ## Description

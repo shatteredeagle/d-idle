@@ -1,9 +1,7 @@
 ---
 id: TASK-58402
-title: >-
-  prnext4: Radament's search outside Normal, game.exe vs d2d (local PR
-  candidate)
-status: Verify
+title: "prnext4: Radament's search outside Normal, game.exe vs d2d (local PR candidate)"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:46:00Z'
@@ -19,9 +17,9 @@ card: "prnext4"
 no_milestone: "one-off research note"
 branch: agent/prnext4
 lane: next
-verified: U
-evidence: "merged via queue #2905 (commit 864a516, 2026-12-11); not verified live"
-result: "Radament outside Normal: game.exe counts any undead in every difficulty and skips champions, uniques and superuniques outside Normal; d2d had both conditions wrong. Differential 48 of 864 rows differ before, 0 after (game.exe FUN_005f2b10 from its entry under the emulator vs d2d test through monster_update); local fork branch didle/radament-search-pr (tip 9a41ebc26) pushed to the private remote only; independent verifier not run; not verified live."
+verified: offline
+evidence: "docs/probes/radament-search-verification-2026-12-11.md; docs/upstream/pack-inventory-2026-12-17.md"
+result: "closed: verification PASS WITH CHANGES (docs/probes/radament-search-verification-2026-12-11.md); PR merged upstream (#1049, docs/upstream/pack-inventory-2026-12-17.md)."
 owns:
   - "docs/research/prnext4-radament-search-2026-12-11.md"
   - "docs/upstream/drafts/radament-search.md"
@@ -42,3 +40,5 @@ Why: the next provable upstream PR after #1041..#1043: Radament outside Normal (
 - [x] #2 Differential with before > 0 and after 0 on the fork branch
 - [x] #3 Draft with a how-this-could-be-wrong section
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). closed: verification PASS WITH CHANGES (docs/probes/radament-search-verification-2026-12-11.md); PR merged upstream (#1049, docs/upstream/pack-inventory-2026-12-17.md).

@@ -3,7 +3,7 @@ id: TASK-74416
 title: >-
   watchapi2: glance verdict, return/automation/unlocks topics, return since,
   death records (contract 1.6)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:42:00Z'
@@ -19,9 +19,9 @@ card: "watchapi2"
 no_milestone: "additive watch API follow-up for the UI agents"
 branch: agent/watchapi2
 lane: next
-verified: "offline"
-evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestGlanceVerdict|TestDeathRecords|TestReturnSince|TestAutomationAndReturn|TestAwayLogLen' ./internal/watch: ok"
-result: "2026-12-17 offline check from main (worktree api-verify-b2): TestGlanceVerdict, TestAutomationAndReturnTopics, TestReturnSinceIsNoLook, TestDeathRecords and TestAwayLogLen pass; docs/contracts/watch-api/vq.md has the 'Contract 1.6 (additive)' section. Not verified live."
+verified: offline
+evidence: "go test -p 1 ./internal/watch TestGlanceVerdict etc. (re-run 2026-12-17 from main per the card) ; earlier: go test -p 1 ./internal/watch TestGlanceVerdict etc. (re-run 2026-12-17 from main per the card) ; earlier: go vet ./internal/watch; go test -p 1 -count=1 -run 'TestGlanceVerdict|TestDeathRecords|TestReturnSince|TestAutomationAndReturn|TestAwayLogLen' ./internal/watch: ok"
+result: "2026-12-17 offline check from main (worktree api-verify-b2): TestGlanceVerdict, TestAutomationAndReturnTopics, TestReturnSinceIsNoLook, TestDeathRecords and TestAwayLogLen pass; docs/contracts/watch-api/vq.md has the 'Contract 1.6 (additive)' section. Not verified live. | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 ./internal/watch TestGlanceVerdict etc. (re-run 2026-12-17 from main per the card) | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 ./internal/watch TestGlanceVerdict etc. (re-run 2026-12-17 from main per the card)"
 owns:
   - "internal/watch/watchapi2.go"
   - "internal/watch/watchapi2_test.go"

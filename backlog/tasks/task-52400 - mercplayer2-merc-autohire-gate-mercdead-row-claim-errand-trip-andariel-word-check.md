@@ -1,8 +1,6 @@
 ---
 id: TASK-52400
-title: >-
-  mercplayer2: merc.autoHire gate, merc:dead row, claim errand trip, Andariel
-  word check
+title: "mercplayer2: merc.autoHire gate, merc:dead row, claim errand trip, Andariel word check"
 status: Verify
 assignee:
   - credit-runner
@@ -19,11 +17,12 @@ ordinal: 51800000
 card: "mercplayer"
 no_milestone: "held 0.1.9 work, config-hash-changing"
 branch: agent/w-mercplayer2
-lane: next
+lane: later
 ship: on
 result: "Follow-up of mercplayer. merc.autoHire (default 0, hash a3b80fa2ba20, was 26cb66757375) gates the Act 2/3/5 hire steps, the legacy hire chore, HireStep and rehire; revive and claim stay on merc.auto; nothing lays autoHire yet (Duriel unlock is a later card). Needs row merc:dead (Revive verb, POST /api/merc/revive); no merc:hire row (no hire route to act on). The claim order is a town errand (errandTripStep, Town.ToTown) then rogueClaimStep. Andariel word: unlock predicate Done or reward-pending equals the Act 2 hop (Stage Cleared or Done). Offline only, not verified live. Red at runtime on 5d5f585cd (knob stubbed to compile): TestMercAutoOffNoHireByItself 'Sorceress: hired by itself with merc.auto 1 and merc.autoHire 0'; TestMercAutoHireGatesRehireNotRevive 'Sorceress: rehired by itself with merc.autoHire 0'; TestDeadRow 'row {ID: ...}' (stub returns no row); TestMercClaimOrderTakesTheHeroHomeLikeAnErrand 'the order did not take the hero home (0)'; TestLegacyHireChoreFollowsAutoHire 'Sorceress: hire wanted with merc.autoHire 0: hire'."
 evidence: "needs row merc:claim on /api/glance"
 verified: U
+live_check: "earned Act 2 run with merc.autoHire off by default: needs rows merc:dead and merc:claim on /api/glance after a merc death; success = row present and Revive verb works (merc.autoHire stays 0 until a later card lays it)"
 owns:
   - "internal/bot/"
   - "internal/merc/"
@@ -71,3 +70,5 @@ Why: follow-up of TASK-51800; owner 2026-12-10, the mercenary is the player's un
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: earned Act 2 run with merc.autoHire off by default: needs rows merc:dead and merc:claim on /api/glance after a merc death; success = row present and Revive verb works (merc.autoHire stays 0 until a later card lays it)

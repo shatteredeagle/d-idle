@@ -13,9 +13,10 @@ dependencies: []
 priority: medium
 card: "w-hirereader"
 branch: agent/w-hirereader
-lane: next
+lane: later
 no_milestone: "0.1.9 held reader, no hiring behaviour"
 verified: offline
+live_check: "capture of a full hire window through the d2d menu verb with aura and rows 8 to 10 (box 2); needs an Act 2 hire window open"
 owns:
   - "internal/d2dmerc/**"
 exclusive: []
@@ -35,3 +36,5 @@ Offers() on d2d parses the open hire window from the menu verb (name, level, pri
 - [x] #1 parse ok, fail closed naming the line, affordability, tests red on the stub base
 - [ ] #2 live capture of a full window (aura, rows 8 to 10) stays open
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: capture of a full hire window through the d2d menu verb with aura and rows 8 to 10 (box 2); needs an Act 2 hire window open

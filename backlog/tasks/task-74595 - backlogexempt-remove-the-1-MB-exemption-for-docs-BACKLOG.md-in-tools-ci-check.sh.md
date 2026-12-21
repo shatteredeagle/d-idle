@@ -3,7 +3,7 @@ id: TASK-74595
 title: >-
   backlogexempt: remove the 1 MB exemption for docs/BACKLOG.md in
   tools/ci/check.sh
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
@@ -19,14 +19,14 @@ card: "backlogexempt"
 no_milestone: "ops follow-up"
 branch: agent/backlogexempt
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/ci/check.sh"
   - "tools/ci/test_checksize.sh"
 exclusive: []
 contracts: []
-result: "2026-12-15: size_exempt block and its use removed from tools/ci/check.sh; docs/BACKLOG.md is now held to the 1 MB rule like every file. test_checksize.sh now runs the real check.sh --hygiene-only in a scratch repo and asserts a 1.1 MB docs/BACKLOG.md (also docs/other.md, nested BACKLOG.md) FAILS. Margins on fresh origin/main (2adb2b636): docs/BACKLOG.md 703,040 B (< 800,000; prune at PRUNE_BYTES = 900000, 1 MB limit 345 KB away); CHANGELOG.md 312,996 B (CHANGELOG_PRUNE_BYTES = 400000). Not verified live."
-evidence: "bash tools/ci/test_checksize.sh -> ok: checksize; shellcheck on test_checksize.sh clean (check.sh warnings SC2164/SC2221/SC2046 pre-exist); bash tools/ci/check.sh --hygiene-only; tools/preflight-local.sh"
+result: "2026-12-15: size_exempt block and its use removed from tools/ci/check.sh; docs/BACKLOG.md is now held to the 1 MB rule like every file. test_checksize.sh now runs the real check.sh --hygiene-only in a scratch repo and asserts a 1.1 MB docs/BACKLOG.md (also docs/other.md, nested BACKLOG.md) FAILS. Margins on fresh origin/main (2adb2b636): docs/BACKLOG.md 703,040 B (< 800,000; prune at PRUNE_BYTES = 900000, 1 MB limit 345 KB away); CHANGELOG.md 312,996 B (CHANGELOG_PRUNE_BYTES = 400000). Not verified live. | Cleanup 2026-12-20 (bclean-verify7): size_exempt removed and proven by test_checksize.sh in a scratch repo; runs in every CI hygiene step | Cleanup 2026-12-20 (bclean-verify7): size_exempt removed and proven by test_checksize.sh in a scratch repo; runs in every CI hygiene step"
+evidence: "bash tools/ci/test_checksize.sh; ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: bash tools/ci/test_checksize.sh; ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: bash tools/ci/test_checksize.sh -> ok: checksize; shellcheck on test_checksize.sh clean (check.sh warnings SC2164/SC2221/SC2046 pre-exist); bash tools/ci/check.sh --hygiene-only; tools/preflight-local.sh"
 ---
 
 ## Description
