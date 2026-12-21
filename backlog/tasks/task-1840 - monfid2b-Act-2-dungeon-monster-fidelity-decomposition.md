@@ -18,6 +18,8 @@ no_milestone: "part B of the Act 2 fidelity audit (monfid2 line)"
 branch: agent/monfid2b
 lane: next
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/act2-monster-fidelity-b-dungeons-2026-12-05.md"
   - "docs/research/data/act2-b-fidelity-chart.json"

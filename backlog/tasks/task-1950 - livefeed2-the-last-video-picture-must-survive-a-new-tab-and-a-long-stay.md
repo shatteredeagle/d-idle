@@ -20,6 +20,8 @@ verified: offline
 evidence: "go test -p 1 -count=1 -run 'TestVideoPanel' ./internal/watch: PASS; docs/probes/live-feed-resume-2-2026-12-05.md (headless Chrome timings, read only); Waterfox and real feed not run"
 result: "Offline-proven part (2026-12-17): poster.js uses localStorage plus sessionStorage (posterStore), POSTER_MAX_AGE 12 h, SAVE_EVERY 3000 ms; TestVideoPanelKeepsLastPicture (node testdata/video_poster.js against panel.js) passes. The headless Chrome before/after timings (poster at ~200 ms vs empty box until 0.8 s MJPEG / 1.6 to 2.1 s lossless) are in docs/probes/live-feed-resume-2-2026-12-05.md, read not re-run here; they were taken on a synthetic-frame bundle, so verified is U rather than live. Still needs (AC3): owner's Waterfox on the real game feed, new tab and Vault stay over 5 min, poster visible at once. Cleanup 2026-12-20: closed offline (ADR 0031 point 1, user look dismissed): TestVideoPanelKeepsLastPicture passes on main and the headless Chrome before/after timings are in docs/probes/live-feed-resume-2-2026-12-05.md."
 controls: "poster is best effort: storage denied or an over-12-hour or non-image poster means the old empty box"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/panels/video/poster.js"
   - "internal/watch/web/panels/video/panel.js"

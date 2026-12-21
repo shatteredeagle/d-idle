@@ -18,6 +18,8 @@ no_milestone: "release gate earned-leveling path"
 branch: agent/slbuilds
 lane: now
 verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/supply/solve.go"
   - "internal/supply/solve_test.go"

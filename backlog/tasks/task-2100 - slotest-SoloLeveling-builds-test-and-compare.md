@@ -18,6 +18,8 @@ no_milestone: "owner request 2026-12-05: test the SoloLeveling builds and compar
 branch: agent/slotest
 lane: next
 verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/plandata/build-sololeveling_paladin_start.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
