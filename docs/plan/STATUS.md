@@ -314,6 +314,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2a28314ce4 12-21 11:33 `Merge agent/census1: Merge branch 'main' into census1` (census1)
+- 4ca9cb7933 12-21 11:29 `Merge branch 'main' into census1` (-)
 - 38e76c8eba 12-21 11:15 `Merge agent/causefields-bot: Merge branch 'main' into causefields-bot` (causefields-bot)
 - 1d495814f3 12-21 11:12 `Merge branch 'main' into causefields-bot` (-)
 - 3e86da90e1 12-21 10:59 `Merge agent/manatripgate: Merge remote-tracking branch 'origin/main' into agent/manatripgate` (manatripgate)
@@ -322,6 +324,4 @@
 - a79756b813 12-21 10:44 `Merge agent/leavefall: Merge branch 'main' into leavefall` (leavefall)
 - b254fff893 12-21 10:42 `Merge branch 'main' into leavefall` (-)
 - aafe01991e 12-21 10:42 `Merge agent/lab-cards-2026-12-21b: Merge branch 'main' into lab-cards-2026-12-21b` (lab-cards-2026-12-21b)
-- 4e773b30d3 12-21 10:39 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
-- 7bd5a7daa7 12-21 10:25 `Merge agent/stallroot: Merge branch 'main' into stallroot` (stallroot)
 <!-- statusgen:end -->
