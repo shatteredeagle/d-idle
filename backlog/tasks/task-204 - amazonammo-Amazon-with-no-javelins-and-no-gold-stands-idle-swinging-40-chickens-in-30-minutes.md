@@ -22,7 +22,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: Amazon bug, frozen by the no-third-class rule (freeze list 2026-12-14). Unfreeze: the owner lifts the third-class freeze for the Amazon; re-run the classpacing seed 13 then."
 ---
 
 ## Description

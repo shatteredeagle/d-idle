@@ -8,8 +8,8 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +21,8 @@ owns:
   - "data/darklaunch/quests.stepExec.json"
 exclusive: []
 contracts: []
+lane: next
+lane_note: "backlog cleanup 2026-12-20: ledger row quests.stepExec is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-14 is past; enabled rows do not fail the ledger check (only dark and trial do), but the date is stale. Recommendation (coordinator, owner of the row): run the four stepexec scenarios (2 of 3 green each) and the 24 h sandbox watch, or extend with a reason; Act 2 Duriel scenario is fine to run (Paladin Act 2 work is open)."
 ---
 
 ## Description
