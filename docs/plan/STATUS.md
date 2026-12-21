@@ -221,6 +221,7 @@
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | bcleanverify2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify2-2026-12-20.md` | - |
+| crowdtrip | proposed | - | `internal/bot/observe.go`<br>`internal/bot/loop.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/crowdbreak.go`<br>`internal/bot/crowdtrip_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -268,6 +269,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ef7de74410 12-20 20:47 `Merge agent/crowdtrip: Merge branch 'main' into crowdtrip` (crowdtrip)
+- 81344773cc 12-20 20:44 `Merge branch 'main' into crowdtrip` (-)
 - a581075750 12-20 20:43 `Merge agent/bclean-verify2: Merge branch 'main' into bclean-verify2` (bclean-verify2)
 - 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
 - 37260e60c7 12-20 20:11 `Merge agent/pprofroutes: Merge branch 'main' into pprofroutes` (pprofroutes)
@@ -276,6 +279,4 @@
 - 9edd1cfd4b 12-20 20:06 `Merge branch 'main' into bclean-deferred-dark` (-)
 - 27cb3c6bf2 12-20 20:03 `Merge agent/bclean-proposed2: Merge branch 'main' into bclean-proposed2` (bclean-proposed2)
 - 4817c77338 12-20 20:03 `Merge agent/bclean-proposed1: Merge branch 'main' into bclean-proposed1` (bclean-proposed1)
-- 4305a3e706 12-20 20:03 `Merge agent/bclean-verify1: Merge branch 'main' into bclean-verify1` (bclean-verify1)
-- 40cb9f59d3 12-20 19:58 `Merge branch 'main' into bclean-proposed2` (-)
 <!-- statusgen:end -->
