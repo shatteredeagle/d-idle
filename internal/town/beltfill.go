@@ -102,6 +102,7 @@ func (t *Town) NeedsBeltFill(s *d2.Snapshot) bool {
 // re-reads the belt after every move. It opens the backpack itself and closes it again. Safe in town and, with no
 // hostile near, in the field. The returned error is the last move failure, if any move failed.
 func (t *Town) FillBelt(ctx context.Context) (BeltFillReport, error) {
+	t.gradeSkipLogged = false
 	rep, err := t.fillBelt(ctx)
 	// BELTFIX: a pass may take the last free column; while a planned kind still has pack potions and no column, free a
 	// surplus mana column and fill again (at most maxFillPasses in all, so a stuck belt cannot loop).
@@ -138,6 +139,10 @@ func (t *Town) fillBelt(ctx context.Context) (BeltFillReport, error) {
 	rep.After = rep.Before
 	t.logOverPlan(s)
 	_, _, _, repair := t.beltRepair(s)
+	if n := len(t.beltUpgradeWanted(s)); n > 0 && t.cannotLiftBeltPotion() && !t.gradeSkipLogged {
+		t.gradeSkipLogged = true
+		t.e.Log.Info(fmt.Sprintf("belt grade: %d belt potions could be swapped for a better grade, skipped (this input cannot lift a belt potion)", n))
+	}
 	if len(cand) == 0 && !repair && len(t.beltUpgrade(s)) == 0 {
 		return rep, nil
 	}
