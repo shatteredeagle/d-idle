@@ -1,10 +1,13 @@
 ---
 id: TASK-75279
-title: 'stallroot: a broke hero refused for no town portal must earn gold instead of re-picking the refused target'
-status: Proposed
+title: >-
+  stallroot: a broke hero refused for no town portal must earn gold instead of
+  re-picking the refused target
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T14:42:00Z'
+updated_date: '2026-12-21T15:52:00Z'
 labels:
   - bot
   - bot-fix
