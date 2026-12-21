@@ -264,7 +264,7 @@
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | leavefall | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/safety_test.go` | - |
 | threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
-| manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`docs/contracts/town-basics.md` | - |
+| manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`internal/town/manarestock_test.go`<br>`docs/contracts/town-basics.md` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
@@ -315,6 +315,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3e86da90e1 12-21 10:59 `Merge agent/manatripgate: Merge remote-tracking branch 'origin/main' into agent/manatripgate` (manatripgate)
+- 26dcec7662 12-21 10:53 `Merge remote-tracking branch 'origin/main' into agent/manatripgate` (-)
 - a79756b813 12-21 10:44 `Merge agent/leavefall: Merge branch 'main' into leavefall` (leavefall)
 - b254fff893 12-21 10:42 `Merge branch 'main' into leavefall` (-)
 - aafe01991e 12-21 10:42 `Merge agent/lab-cards-2026-12-21b: Merge branch 'main' into lab-cards-2026-12-21b` (lab-cards-2026-12-21b)
@@ -323,6 +325,4 @@
 - 60704e3d6d 12-21 10:22 `Merge branch 'main' into stallroot` (-)
 - a864e9085a 12-21 10:16 `Merge agent/board-1221h: Merge branch 'main' into board-1221h` (board-1221h)
 - 3992635a91 12-21 10:13 `Merge branch 'main' into board-1221h` (-)
-- a4d2e62670 12-21 10:05 `Merge branch 'main' into stallroot` (-)
-- 7f4e088b83 12-21 10:03 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
 <!-- statusgen:end -->
