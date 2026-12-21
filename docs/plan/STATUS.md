@@ -318,6 +318,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dfa08e828b 12-21 08:44 `Merge agent/board-1221e: board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red` (board-1221e)
 - 3e24916dea 12-21 07:55 `Merge agent/beltrepair: beltrepair: card` (beltrepair)
 - 6112941886 12-21 06:44 `Merge agent/navmerc: navmerc: packNear skips the hero's own merc (stall yield)` (navmerc)
 - 256cc94911 12-21 06:14 `Merge agent/board-1221d: board: TASK-75261 codegraph Done (all boxes ticked); main hygiene verify_all_ticked 100 > 99 red` (board-1221d)
@@ -327,5 +328,4 @@
 - b79952549f 12-21 03:52 `Merge branch 'main' into floorback` (-)
 - fd6ab69fcb 12-21 03:44 `Merge agent/board-1221b: board: beltgridclick card relabelled lane-hero; causefields-bot depends on causefields-hero` (board-1221b)
 - ab11515a9d 12-21 03:29 `Merge agent/beltgridclick: Merge branch 'main' into beltgridclick` (beltgridclick)
-- 8c354fa234 12-21 03:26 `Merge branch 'main' into beltgridclick` (-)
 <!-- statusgen:end -->

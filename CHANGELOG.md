@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red <!--sg:agent/board-1221e-->
 - beltrepair: card <!--sg:agent/beltrepair-->
 - navmerc: packNear skips the hero's own merc (stall yield) <!--sg:agent/navmerc-->
 - board: TASK-75261 codegraph Done (all boxes ticked); main hygiene verify_all_ticked 100 > 99 red <!--sg:agent/board-1221d-->
