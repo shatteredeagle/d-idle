@@ -15,7 +15,6 @@ import (
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/repair"
-	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/town/belt"
 	"d2lod-bot/internal/town/panel"
 )
@@ -97,17 +96,21 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		t.emptyHPLogged = false
 	}
 	mpTrips := !t.mpCapped(p) // goldfloor: below MPCapLevel mana potions never raise a trip
-	// A caster that has reached the kit gate level wants the first mana potions (MPFirst, the route kit's two) in the belt,
-	// not just one; the trip needs the gold of one potion, or it could not fix anything (TASK-A).
-	minMP := tn.TripMinMPPotions
-	if resource.ManaNeedFor(p.Class, t.build) >= 2 && p.Level >= t.e.Tune.Resource.KitGateLevel && p.Gold >= mpPriceEstimate {
-		minMP = max(minMP, t.e.Tune.Resource.MPFirst)
-	}
-	if mpTrips && band.Capacity(belt.MP, st.Slots) > 0 && minMP > 0 && st.Count[belt.MP]+belt.PackCount(t.e.Data, inv, belt.MP) < minMP {
-		add(true, "mp", "low on mana potions")
+	// Mana follows the healing trigger (SoloLeveling MiscOverrides.js:328-343 behind the :310 gate): with town.beltTrigger
+	// the trip needs no mana potion left in belt and pack, clvl 3, a purse above 500 and a tome. The count rule below is
+	// the beltTrigger 0 path; the old MPFirst raise behind a 60 gold clause is gone.
+	if mpTrips && band.Capacity(belt.MP, st.Slots) > 0 {
+		have := st.Count[belt.MP] + belt.PackCount(t.e.Data, inv, belt.MP)
+		if bt {
+			if _, tome := t.scrollCount(s, "tsc", "tbk"); have == 0 && env.BeltTriggerReady(p.Level, p.Gold, tome) {
+				add(true, "mp", "no mana potion, gold %d", p.Gold)
+			}
+		} else if tn.TripMinMPPotions > 0 && have < tn.TripMinMPPotions {
+			add(true, "mp", "low on mana potions")
+		}
 	}
 	for _, k := range []belt.Kind{belt.HP, belt.MP} {
-		if bt && k == belt.HP {
+		if bt { // both columns give way to the empty-belt trigger
 			continue
 		}
 		if (mpTrips || k != belt.MP) && band.Capacity(k, st.Slots) > 0 && band.FillPct(st, k) < tn.TripBeltColumnPct && belt.PackCount(t.e.Data, inv, k) == 0 {

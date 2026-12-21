@@ -63,25 +63,46 @@ func TestMeleeBuildUnchangedByManaRestock(t *testing.T) {
 	}
 }
 
-// The trip trigger: a caster at the kit gate level with one mana potion and gold for another goes to town; a
-// caster without the gold for one, and a Barbarian (no mana column), do not.
-func TestCasterTripAtFewerThanFirstMana(t *testing.T) {
+// The mana trip follows the SoloLeveling rule (town.beltTrigger): no mana potion left in belt and pack, clvl 3, a purse
+// above 500 and a tome. One mana potion left, the old 60 gold clause and the "fewer than 2" count raise no trip. A
+// Paladin (mana need 0, so the old MPFirst raise never applied) trips only on zero, as before; a Barbarian (no mana
+// column) never trips on mana.
+func TestManaTripIsTheEmptyBeltRule(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
 		class d2.Class
 		gold  int
+		mp    int // mana potions in the belt
+		tome  bool
 		want  bool
-	}{{"sorceress", d2.Sorceress, 300, true}, {"sorceress poor", d2.Sorceress, 20, false}, {"barbarian", d2.Barbarian, 300, false}} {
+	}{
+		{"sorceress empty, rich, tome", d2.Sorceress, 600, 0, true, true},
+		{"sorceress one potion left", d2.Sorceress, 600, 1, true, false},
+		{"sorceress 500 is not above", d2.Sorceress, 500, 0, true, false},
+		{"sorceress 300 gold", d2.Sorceress, 300, 0, true, false},
+		{"sorceress no tome", d2.Sorceress, 600, 0, false, false},
+		{"paladin empty trips as before", d2.Paladin, 600, 0, true, true},
+		{"paladin one potion, no raise (need 0)", d2.Paladin, 600, 1, true, false},
+		{"barbarian unchanged", d2.Barbarian, 600, 0, true, false},
+	} {
 		r := audit(t, tc.gold, 12, false)
+		r.Env.Tune.Town.BeltTrigger = 1
 		r.W.Player.Class = tc.class
 		r.W.Add("hp1", d2.ContBelt, 0, 0)
 		r.W.Add("hp1", d2.ContBelt, 1, 0)
 		r.W.Add("hp1", d2.ContBelt, 3, 0)
-		r.W.Add("mp1", d2.ContBelt, 2, 0)
-		r.W.Add("tsc", d2.ContInventory, 9, 3)
+		if tc.mp > 0 {
+			r.W.Add("mp1", d2.ContBelt, 2, 0)
+		}
+		if tc.tome {
+			r.W.Add("tbk", d2.ContInventory, 9, 3)
+		} else {
+			r.W.Add("tsc", d2.ContInventory, 9, 3)
+		}
 		s, _ := r.W.Snapshot()
-		if got, why := r.T.NeedsTrip(s); got != tc.want {
-			t.Errorf("%s: NeedsTrip = %v (%s), want %v", tc.name, got, why, tc.want)
+		got, why := r.T.NeedsTrip(s)
+		if got2 := got && strings.Contains(why, "no mana potion"); got2 != tc.want {
+			t.Errorf("%s: NeedsTrip = %v (%s), want mana trip %v", tc.name, got, why, tc.want)
 		}
 	}
 }
