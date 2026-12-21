@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into slantidote8 <!--sg:agent/slantidote8-->
 - board: procsmoke, smoke test card of the process wave <!--sg:agent/board-smoke-->
 - Merge branch 'main' into slgate-none <!--sg:agent/slgate-none-->
 - Merge branch 'main' into procq <!--sg:agent/procq-->
