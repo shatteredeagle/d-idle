@@ -211,3 +211,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75274 navmerc | #3 | LIVE (lane-lab): earned run shows fewer 'nav stalled by monsters, yielding' lines per walk and fire-arm Andariel attempts | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75269 linesgold | #4 | LIVE: golden used as the proof for the first drink-source change | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75266 causefields-hero | #3 | LIVE (lane-lab): in the next arms the potion, safety and portal cast lines carry emitter and cause | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75247 panel2 | #3 | LIVE: lane-lab reads one real arm folder with the command and its numbers match the hand read (and the named arms fire 3007, GS4, RN6180, Paladin 6140 within 2 percent of pre.json) | live drill on the sandbox, fresh hero, per the card result | open |

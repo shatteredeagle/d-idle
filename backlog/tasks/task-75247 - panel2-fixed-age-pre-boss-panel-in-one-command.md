@@ -1,10 +1,11 @@
 ---
 id: TASK-75247
 title: 'panel2: fixed-age pre-boss panel in one command'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:39:00Z'
+updated_date: '2026-12-21T15:11:00Z'
 labels:
   - ops
   - feature

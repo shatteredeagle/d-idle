@@ -254,7 +254,6 @@
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
-| panel2 | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | cfg3way | in-progress | - | `tools/provingground/knobs3way.sh`<br>`tools/provingground/knobs3way_test.sh`<br>`tools/provingground/arms.txt` | - |
 | cfg3waychk | in-progress | - | `tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |

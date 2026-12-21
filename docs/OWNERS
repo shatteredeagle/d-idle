@@ -415,8 +415,6 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/knobs3way.sh  credit-runner  cfg3way
 tools/provingground/knobs3way_test.sh  credit-runner  cfg3way
-tools/provingground/rowmetrics.py  credit-runner  panel2
-tools/provingground/rowmetrics_test.py  credit-runner  panel2
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
