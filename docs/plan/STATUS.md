@@ -266,6 +266,13 @@
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
+| leavefall | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/safety_test.go` | - |
+| causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go` | - |
+| threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
+| manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`docs/contracts/town-basics.md` | - |
+| linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
+| census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
+| census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -312,6 +319,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5a95ff181a 12-21 03:24 `Merge agent/board-1221a: Merge branch 'main' into board-1221a` (board-1221a)
+- ed795c5941 12-21 03:21 `Merge branch 'main' into board-1221a` (-)
 - 71ef1d3cd2 12-21 03:08 `Merge agent/shrinemode: Merge branch 'main' into shrinemode` (shrinemode)
 - decee584d0 12-21 03:05 `Merge branch 'main' into shrinemode` (-)
 - a2a187085b 12-21 02:48 `Merge agent/lanesplit: Merge branch 'main' into lanesplit` (lanesplit)
@@ -320,6 +329,4 @@
 - 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
 - 99b57f37e6 12-21 02:18 `Merge branch 'main' into manafull` (-)
 - 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
-- c362a53102 12-21 01:57 `Merge branch 'main' into upfloor` (-)
-- 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
 <!-- statusgen:end -->
