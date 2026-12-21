@@ -19,6 +19,7 @@ lane: next
 verified: U
 allow-adr: true
 owns:
+  - "AGENTS.md"
   - "tools/lanes/"
   - "lanes/"
   - "docs/adr/"
