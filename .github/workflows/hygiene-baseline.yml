@@ -1,0 +1,25 @@
+# Warn-only reference for the backlog hygiene ratchet (docs/process/backlog-hygiene.md). It is NOT a gate: the blocking check is the
+# delta in `ci` (tools/ci/check.sh -> hygiene.py --check against origin/main). This workflow compares main with the committed
+# tools/backlog/hygiene-baseline.json so board decay shows up as a red run here and a needs-you line, never a hold on the merge queue
+# (mergeq judges only the `ci` workflow; any other workflow is reported as "other workflow red").
+name: hygiene-baseline
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hygiene against the committed baseline (warn-only)
+        run: python3 -I tools/backlog/hygiene.py --check-baseline

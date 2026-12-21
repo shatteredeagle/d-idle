@@ -13,8 +13,11 @@
         "classes": {
           "paladin":   {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0, "requiresRetreat": true, "noRetreatLevel": 21, "noRetreatLevelMerc": 21},
           "sorceress": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0},
-          "necromancer": {"level": 18, "levelMerc": 18, "potions": 1, "torso": false, "minResist": 0, "provisional": true},
-          "barbarian": {"level": 16, "levelMerc": 15, "potions": 6, "torso": true, "minResist": 0, "minLife": 260, "antidotes": 3, "twoWeapons": true, "provisional": true}
+          "amazon": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0},
+          "assassin": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0},
+          "barbarian": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0},
+          "druid": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0},
+          "necromancer": {"level": 1, "levelMerc": 1, "kitLevel": 18, "kitLevelMerc": 18, "potions": 1, "torso": false, "minResist": 0}
         }
       }
     }
@@ -31,6 +34,7 @@
     "necromancer": "PROVISIONAL, U (card necroandy, 2026-12-05): 18 is the hypothesis H1 of docs/research/necromancer-readiness-2026-12.md section 5 (a Teeth and Bone Spear hero with Clay Golem and Iron Maiden, merc on), NOT a measurement; it replaces the untested summoner archetype 15/14 for this class and stays provisional until the arena card necroarena (docs/probes/necromancer-compare-2026-12-05.md) measures it. potions, torso and minResist are the archetype values. No retreat requirement is written: the class row in internal/boss/encounters.json is off by default",
     "barbarian": "PROVISIONAL, U (0.1.9 Barbarian card, SME answer d): its own class row, clvl 16 and 15 with a merc (raised from 15/14 by the SME review 2026-12-10, S: life by table is 243 at 15 and 265 at 16 against the 260 the SME file wants), life at least 260, 6 potions, 3 antidotes and a melee weapon in both hands (so the main attack is not a plain swing); NOT a measurement (the arena runs of card barbarianfull killed 0 of 6 at clvl 14 and 2 of 8 at 18 with a shield kit that could not cast its main attack, docs/probes/barbarian-andariel-2026-12-05.md; the two-one-hander kit is unmeasured). Veteran wants Iron Skin, Vitality and two belt rows; Andariel poison is the usual killer. No retreat requirement is written",
     "wall": "U (card gatekitwait, docs/probes/earned-andariel-treatment-2026-12-16.md proposal 5): seed 6100 stood at clvl 18 for 2000 game minutes with 3 of 6 potions, no body armour and gold 0 (VOID). After 120 game minutes with the level met, the rest unmet and gold under 100, the board reads 1 potion and no body-armour item instead (SL alignment 2026-12-17: was 3; the validator wants wall potions at or under every row, and the Paladin and Sorceress rows now ask 1, so the wall changes nothing for them; it still relieves the Barbarian row); the level item never relaxes. 120 and 3 are guesses, not measurements. Applies to every row of the difficulty unless the row has its own wall",
+    "slgate-none": "OWNER DECISION D1 2026-12-21 (card slgate-none, TASK-75294, decisions.md line of that date): the Andariel level gate is NONE for the Amazon, Assassin, Barbarian, Druid and Necromancer too, as for the Paladin and Sorceress (SoloLeveling tests no level and no door kit, only !me.andariel; docs/probes/sololeveling-synthesis-2026-12-21.md rank 3). Each class has its own row (level 1 stands for none, kitLevel 18, 1 potion, no torso, no life floor, no antidotes, one-handed ok); the Assassin has its own row, not the melee archetype (synthesis conflicts 5 and 6). The board knob quests.andarielGateLevel (11) stays the floor. Supersedes the necromancer and barbarian tags (PROVISIONAL rows 18 and 16/15 with life 260, 6 potions, torso, 3 antidotes, two weapons), kept above as history. S: the audit docs, nothing ran",
     "retry": "the retry rule is the quest's autoRetry in data/questboard/act1.json, not here"
   }
 }

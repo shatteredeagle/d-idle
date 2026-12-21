@@ -51,9 +51,10 @@ console.log(JSON.stringify(out));`
 
 // The quest board's Andariel line (panels/quest-board bossLine) reads the level out of the act gate's own reason text and keys the other
 // needs on the gate codes (the torso need is gone from these rows since card sleconkit); this pins the producer to that reading, for a summoner and a melee row that still carry a level gate.
-// The paladin and sorceress rows have no level gate (owner decision 2026-12-18), so they are not iterated here.
+// Every class now has its own 'none' row without a level gate (owner decisions 2026-12-18 and 2026-12-21, card slgate-none), so the
+// archetype rows, which still carry the level gate, are read here with no class row ("" falls through to the archetype).
 func TestActGateReasonsMatchTheBossLine(t *testing.T) {
-	for _, c := range []struct{ arch, class string }{{"summoner", "necromancer"}, {"melee", "barbarian"}} {
+	for _, c := range []struct{ arch, class string }{{"summoner", ""}, {"melee", ""}} {
 		g, err := plandata.ActGateFor(plandata.GateAndariel, "normal", c.arch, c.class)
 		if err != nil {
 			t.Fatal(err)

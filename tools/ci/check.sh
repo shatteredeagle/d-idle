@@ -6,6 +6,13 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
 
+# Scope (R1 #4b, tools/ci/checkscope.py): `light` skips only the checker self-tests and the generators env matrix, when the diff touches
+# none of tools/, data/seeds, ui/tools, .github, lanes. Unsure or main means `full`. FULL_CHECKS=1 forces full.
+scope=$(python3 -I tools/ci/checkscope.py 2>/dev/null); [ "$scope" = light ] || scope=full
+echo "check scope: $scope"
+selftest() { [ "$scope" = full ] || return 0; python3 -I "$1" >/dev/null 2>&1 || bad "$1"; }
+python3 -I tools/ci/test_checkscope.py >/dev/null 2>&1 || bad "tools/ci/test_checkscope.py"
+
 # Files to inspect: tracked plus untracked-not-ignored (so it works before commit).
 files() { git ls-files -co --exclude-standard -z; }
 
@@ -40,36 +47,40 @@ python3 -I tools/backlog/drift.py --summary || true
 # --- card state of this branch's cards (result filled, boxes ticked or partial; tools/backlog/cardstate.py): WARN, CARDSTATE_STRICT=1 fails ---
 python3 -I tools/backlog/cardstate.py || fail=1
 for t in test_cardstate test_new_task test_check test_drift test_board test_hygiene; do
-  python3 -I tools/backlog/$t.py >/dev/null 2>&1 || bad "tools/backlog/$t.py"
+  selftest tools/backlog/$t.py
 done
 
-# --- backlog hygiene ratchet (docs/process/backlog-hygiene.md): FAILS only when a metric is worse than tools/backlog/hygiene-baseline.json ---
-python3 -I tools/backlog/hygiene.py --check || fail=1
+# --- backlog hygiene ratchet (docs/process/backlog-hygiene.md): FAILS only when a metric is worse than the same script computes for origin/main
+# (a delta in this environment, no committed baseline; the baseline comparison is the warn-only workflow hygiene-baseline.yml) ---
+python3 -I tools/backlog/hygiene.py --check --vs origin/main || fail=1
 
 # --- d2d shim register (docs/d2d-deviations.md): every d2d branch outside the adapters needs a row ---
 python3 -I tools/shims/check.py || fail=1
-python3 -I tools/shims/test_check.py >/dev/null 2>&1 || bad "tools/shims/test_check.py"
+selftest tools/shims/test_check.py
 
 # --- dark-launch ledger: every [dark-launch] knob has a row, no open row past its review-by date (docs/process/dark-launch.md) ---
 python3 -I tools/darklaunch/check.py || fail=1
-python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaunch/test_check.py"
+selftest tools/darklaunch/test_check.py
 
 # --- workflow lint (tools/ci/actionlint.sh): WARN only until clean on all workflows and CI has the binary; ACTIONLINT_STRICT=1 fails ---
 bash tools/ci/actionlint.sh || fail=1
 
 # --- runner labels: only job ui-mac of didle-release.yml may name labmac / self-hosted (public repo, fork PRs) ---
 python3 -I tools/ci/runner_labels.py || fail=1
-python3 -I tools/ci/test_runner_labels.py >/dev/null 2>&1 || bad "tools/ci/test_runner_labels.py"
+selftest tools/ci/test_runner_labels.py
 
 # --- docs hygiene (docs/process/docs-hygiene.md): dead links and anchors, banner targets, stale generated blocks FAIL; overdue dark-launch rows and orphan docs WARN ---
 python3 -I tools/ci/docs_hygiene.py || fail=1
-python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"
+selftest tools/ci/test_docs_hygiene.py
 # generators byte-identical across git abbrev / TZ / locale / hash seed, and no env-dependent constructs in them (red main 2026-12-20)
-python3 -I tools/ci/test_generators_env.py >/dev/null 2>&1 || bad "tools/ci/test_generators_env.py (a generated block depends on the environment)"
+# light scope: only the lint half (57 s of env matrix skipped, checkscope.py); the matrix runs on main and when tools/, data/seeds, ui/tools or a generator changes
+if [ "$scope" = full ]; then gen_tests=""; else gen_tests="T.test_lint_clean T.test_lint_catches"; fi
+# shellcheck disable=SC2086
+python3 -I tools/ci/test_generators_env.py $gen_tests >/dev/null 2>&1 || bad "tools/ci/test_generators_env.py (a generated block depends on the environment)"
 
 # --- lane manifest (tools/lanes/lanes.tsv): every tracked or changed file has one lane (FAIL); two code lanes in a branch and a card label that differs from its owns: lane (WARN) ---
 python3 -I tools/lanes/check.py || fail=1
-python3 -I tools/lanes/test_check.py >/dev/null 2>&1 || bad "tools/lanes/test_check.py"
+selftest tools/lanes/test_check.py
 
 # --- areas manifest vs lane manifest (tools/areas/areas.tsv against tools/lanes/lanes.tsv; red main 2026-12 areavault-knobs): an area line may not put a path in another lane than lanes.tsv does; every bot package has an area. tools/ci/test_areascheck.sh proves a mismatch fails. ---
 if command -v go >/dev/null 2>&1; then
@@ -78,32 +89,32 @@ fi
 
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
 python3 -I tools/contracts/check.py || fail=1
-python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"
+selftest tools/contracts/test_check.py
 
 # --- held-out seed register (data/seeds/heldout.json + heldout.d/*.json): a malformed register fails ---
 python3 -I data/seeds/check.py || fail=1
-python3 -I data/seeds/test_check.py >/dev/null 2>&1 || bad "data/seeds/test_check.py"
+selftest data/seeds/test_check.py
 
 # --- config pin: release/gates.json config_hash must equal `go run ./cmd/effcfg --app` (FAIL on main, FAIL on a branch that changes code or data, WARN otherwise; tools/ci/cfgpin_check.sh) ---
 nice -n 19 bash tools/ci/cfgpin_check.sh || fail=1
-bash tools/ci/test_cfgpin_check.sh >/dev/null 2>&1 || bad "tools/ci/test_cfgpin_check.sh"
+[ "$scope" = full ] && { bash tools/ci/test_cfgpin_check.sh >/dev/null 2>&1 || bad "tools/ci/test_cfgpin_check.sh"; }
 
 # --- branch ownership: changed files inside the card's owns:, ADR/decisions/GLOSSARY only with allow-adr (tools/ci/ownscheck.py) ---
 # Owns findings and the ADR guard both fail (the 2026-12-01 rollout window has ended; the flag below is a no-op). main and non-agent branches are skipped.
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1
-python3 -I tools/ci/test_ownscheck.py >/dev/null 2>&1 || bad "tools/ci/test_ownscheck.py"
+selftest tools/ci/test_ownscheck.py
 
 # --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; the evidence-row half fails; the knob count is reported only (--report) ---
 python3 -I tools/ci/knobbudget.py --report || fail=1
-python3 -I tools/ci/test_knobbudget.py >/dev/null 2>&1 || bad "tools/ci/test_knobbudget.py"
+selftest tools/ci/test_knobbudget.py
 
 # --- input layer I6: pointer call sites outside the adapters may fall, never rise (docs/design/input-i5-i7.md) ---
 python3 -I tools/ci/pointercount.py || fail=1
-python3 -I tools/ci/test_pointercount.py >/dev/null 2>&1 || bad "tools/ci/test_pointercount.py"
+selftest tools/ci/test_pointercount.py
 
 # --- combat engine: class and skill literals in internal/combat and internal/power may fall, never rise (card dlv-cleanup, DLVc) ---
 python3 -I tools/ci/literalcount.py || fail=1
-python3 -I tools/ci/test_literalcount.py >/dev/null 2>&1 || bad "tools/ci/test_literalcount.py"
+selftest tools/ci/test_literalcount.py
 
 # --- no decompiled game code or game data tables (docs/process/gamecode-guard.md) ---
 tools/ci/gamecode_guard.sh || fail=1
@@ -111,9 +122,9 @@ tools/ci/gamecode_guard.sh || fail=1
 # --- test heroes: templates valid; a card or ledger line naming a mechanics-only hero says so (docs/process/test-heroes.md) ---
 python3 -I tools/hero-kit/herokit.py validate >/dev/null || { python3 -I tools/hero-kit/herokit.py validate; bad "tools/hero-kit validate"; }
 python3 -I tools/hero-kit/herokit.py evidence-check >/dev/null || { python3 -I tools/hero-kit/herokit.py evidence-check; bad "tools/hero-kit evidence-check"; }
-python3 -I -m unittest discover -s tools/hero-kit >/dev/null 2>&1 || bad "tools/hero-kit unit tests"
+[ "$scope" = full ] && { python3 -I -m unittest discover -s tools/hero-kit >/dev/null 2>&1 || bad "tools/hero-kit unit tests"; }
 python3 -I tools/buildcatalog/check.py --check-index >/dev/null || { python3 -I tools/buildcatalog/check.py --check-index; bad "tools/buildcatalog check"; }
-python3 -I -m unittest discover -s tools/buildcatalog >/dev/null 2>&1 || bad "tools/buildcatalog unit tests"
+[ "$scope" = full ] && { python3 -I -m unittest discover -s tools/buildcatalog >/dev/null 2>&1 || bad "tools/buildcatalog unit tests"; }
 
 # --- watch UI panel contract: layered CSS, panel scope, no inline styles (tools/uilint, docs/ui-regression-plan.md) ---
 go run ./tools/uilint >/dev/null 2>&1 || { go run ./tools/uilint; bad "tools/uilint (watch UI panel contract)"; }
@@ -151,14 +162,14 @@ if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config 
 # --- Windows build gate (tools/ci/windows-check.sh; docs/process/red-main-prevention-2026-12-11.md): GOOS=windows vet and test compile of the Windows job's packages and the changed ones ---
 if command -v go >/dev/null 2>&1; then
   if ! out=$(tools/ci/windows-check.sh 2>&1); then bad "windows-check (GOOS=windows vet / test compile):"$'\n'"$out"; fi
-  python3 -I tools/ci/test_windows_check.py >/dev/null 2>&1 || bad "tools/ci/test_windows_check.py"
+  selftest tools/ci/test_windows_check.py
 fi
 # --- dated gates that trip in the next 72 h (WARN only, never a FAIL; tools/darklaunch/expiring.py) ---
 python3 -I tools/darklaunch/expiring.py || true
-python3 -I tools/darklaunch/test_expiring.py >/dev/null 2>&1 || bad "tools/darklaunch/test_expiring.py"
+selftest tools/darklaunch/test_expiring.py
 
 # --- wire check (card uiwirecheck): every path of the client's recorded replies is promised by the server's shape goldens ---
-python3 -I ui/tools/test_wirecheck.py >/dev/null 2>&1 || bad "ui/tools/test_wirecheck.py"
+selftest ui/tools/test_wirecheck.py
 if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.py:"$'\n'"$out"; fi
 
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }

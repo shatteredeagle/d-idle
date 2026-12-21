@@ -14,18 +14,19 @@ priority: high
 ordinal: 69167000
 card: "slgate-none"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/slgate-none
 lane: next
 ship: on
-evidence: "offline test of the row plus the metric of the card: `actgates` golden test on two classes; a clvl 11 hero with one potion reads ready for each of the five classes; first-at"
+evidence: "go test -p 1 -count=1 -short ./internal/plandata (TestActGateRowsAreNoneForAllClasses, TestActGateClvl11OnePotionReadyFiveClasses, TestActGateAndarielLevelNone); effcfg --app hash 63982604183e set in release/gates.json"
 verified: U
-result: "not started: card only"
-partial: true
-partial_reason: 'card filed, work not started'
+result: "merged, not verified live: Andariel gate row is none (level 1, kitLevel 18, 1 potion, no torso, no life/antidote/weapon floor, not provisional) for Amazon, Assassin, Barbarian, Druid and Necromancer, each its own class row; plandata tests cover all seven classes and a clvl 11 hero with one potion reads ready for the five"
 live_check: "lane-lab: the first earned recert run per class shows the gate reading ready at clvl 11 (card slclassrecert-data)."
 owns:
   - "internal/plandata/actgates.json"
   - "internal/plandata/actgates_test.go"
+  - "internal/bot/andplan_test.go"
+  - "release/gates.json"
+  - "internal/watch/herostrip_test.go"
 exclusive: []
 contracts: []
 ---
@@ -52,6 +53,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
 - [ ] #2 Live check (lane-lab): the first earned recert run per class shows the gate reading ready at clvl 11 (card slclassrecert-data).
 <!-- AC:END -->

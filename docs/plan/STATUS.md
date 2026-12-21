@@ -268,7 +268,7 @@
 | census1-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/env/retired_campaign_journeyAskWaitMin.go`<br>`internal/env/retired_campaign_journeyFarmBudgetMin.go`<br>`internal/env/retired_campaign_journeyGoAtFloor.go`<br>`internal/env/retired_bot_corpseMinValue.go`<br>`release/gates.json`<br>`backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md` | - |
 | census2-bot | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_ladder.go`<br>`internal/env/tuning_leveler.go`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_respec.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_senses.go`<br>`docs/knobs.md`<br>`internal/bot/`<br>`internal/boss/`<br>`internal/nav/`<br>`internal/leveler/`<br>`cmd/d2bot/` | - |
 | slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
-| slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go` | - |
 | sldrink-one-hero | proposed | - | `internal/combat/drinkrule.go`<br>`internal/combat/fighter.go` | - |
 | sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
@@ -293,6 +293,7 @@
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
+| procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -339,14 +340,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ee2bc0a5a7 12-21 13:32 `Merge agent/census2-bot: Merge branch 'main' into census2-bot` (census2-bot)
-- df2638966c 12-21 13:29 `Merge branch 'main' into census2-bot` (-)
-- 169747928c 12-21 13:29 `Merge agent/board-1221i: Merge branch 'main' into board-1221i` (board-1221i)
-- cbe557ca1b 12-21 13:26 `Merge branch 'main' into board-1221i` (-)
-- 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
-- 862ea2bc70 12-21 13:04 `Merge branch 'main' into census1-bot` (-)
-- 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
-- 4ddf3b75c0 12-21 12:10 `Merge agent/slrow-sorceress: Merge branch 'main' into slrow-sorceress` (slrow-sorceress)
-- 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
-- 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
+- 2c8b0dfd1d 12-21 14:48 `Merge agent/slgate-none: Merge branch 'main' into slgate-none` (slgate-none)
+- c77cee377f 12-21 14:45 `Merge branch 'main' into slgate-none` (-)
+- f92edbb9c9 12-21 14:43 `Merge agent/procq: Merge branch 'main' into procq` (procq)
+- b494fe0c31 12-21 14:41 `Merge branch 'main' into procq` (-)
+- 3b9919bd6b 12-21 14:39 `Merge remote-tracking branch 'origin/main' into agent/slgate-none` (-)
+- 92da85153f 12-21 14:19 `Merge branch 'main' into slgate-none` (-)
+- 72671c2c72 12-21 14:14 `Merge agent/prochyg: Merge branch 'main' into prochyg` (prochyg)
+- 0e8fd7903e 12-21 14:12 `Merge origin/main into slgate-none` (-)
+- 7640e44e8a 12-21 14:11 `Merge branch 'main' into prochyg` (-)
+- 51e98e00e2 12-21 14:03 `Merge agent/procard: Merge branch 'main' into procard` (procard)
 <!-- statusgen:end -->
