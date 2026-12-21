@@ -276,8 +276,10 @@ internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slantidote8
 internal/boss/encounters.json  credit-runner  sorcdoor
+internal/boss/lines_test.go  credit-runner  sorcdoor
 internal/boss/preantidote_test.go  credit-runner  slantidote8
 internal/boss/restock_test.go  credit-runner  slantidote8
+internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
