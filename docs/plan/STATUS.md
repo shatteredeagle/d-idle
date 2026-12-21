@@ -269,6 +269,7 @@
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
 | fabletrack | proposed | - | `backlog/tasks/` | - |
+| stallroot | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/earlyroute_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/bot/stallroot_test.go`<br>`internal/env/tuning_route.go`<br>`docs/knobs.md`<br>`data/darklaunch/route.brokeWaiveMin.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -315,14 +316,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aafe01991e 12-21 10:42 `Merge agent/lab-cards-2026-12-21b: Merge branch 'main' into lab-cards-2026-12-21b` (lab-cards-2026-12-21b)
+- 4e773b30d3 12-21 10:39 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
+- 7bd5a7daa7 12-21 10:25 `Merge agent/stallroot: Merge branch 'main' into stallroot` (stallroot)
+- 60704e3d6d 12-21 10:22 `Merge branch 'main' into stallroot` (-)
 - a864e9085a 12-21 10:16 `Merge agent/board-1221h: Merge branch 'main' into board-1221h` (board-1221h)
 - 3992635a91 12-21 10:13 `Merge branch 'main' into board-1221h` (-)
+- a4d2e62670 12-21 10:05 `Merge branch 'main' into stallroot` (-)
+- 7f4e088b83 12-21 10:03 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
 - afcaddb0c4 12-21 10:00 `Merge agent/detpair: Merge branch 'main' into detpair` (detpair)
 - 43d63fabdd 12-21 10:00 `Merge agent/cfg3way: Merge branch 'main' into cfg3way` (cfg3way)
-- 9e9cd87085 12-21 09:56 `Merge branch 'main' into detpair` (-)
-- 844ddc4365 12-21 09:56 `Merge branch 'main' into cfg3way` (-)
-- b153db43f8 12-21 09:50 `Merge agent/panel2: Merge branch 'main' into panel2` (panel2)
-- 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
-- 72af17f15b 12-21 09:46 `Merge branch 'main' into panel2` (-)
-- 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
 <!-- statusgen:end -->

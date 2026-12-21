@@ -197,7 +197,41 @@ func (r *Runner) handleRefused(ctx context.Context, ref *Refused) {
 	if r.fieldWatch() {
 		r.hazard(ctx, r.latest())
 	}
+	r.brokeRefusalEarn(ctx, ref, st.n == 1)
 	r.waitIn(ctx, pause, true)
+}
+
+// brokeNoPortalLong is how long the planner stays off a target the road guard refuses for a scroll the hero cannot buy.
+const brokeNoPortalLong = 10 * time.Minute
+
+// brokeRefusalEarn (card stallroot, campaign-stall exits SXA3009 SXG3011 SXB3011): a hero in town refused for "no town
+// portal" that cannot pay a scroll (gold plus stash under resource.kitTPGold) waited on a fact only gold can change, and
+// nothing in the loop earned gold: the farm picker had the first fields cleared and offered the refused target again, 150 s
+// later again, for 60 virtual minutes. The sell trip that would have paid (3 items, bot.sellMinItems 4) never started. Now
+// the first look after a change sells what the looter would sell (any count), and with nothing to sell the planner is kept
+// off the refused target for brokeNoPortalLong so the farm and fresh-game rungs run. The sale runs on the first look after a
+// change of facts; the skip is asserted on every look, because the gate's own 150 s skip (gateStanding) runs first and
+// would shorten it.
+func (r *Runner) brokeRefusalEarn(ctx context.Context, ref *Refused, first bool) {
+	s := r.latest()
+	if ref.Need != "route_closed" || !strings.Contains(ref.Why, "no town portal") || s == nil || s.Player == nil || !s.Player.InTown() || r.d.Town == nil {
+		return
+	}
+	gold := s.Player.Gold + s.Player.StashGold
+	if r.resInput(s).HasTP || gold >= r.e.Tune.Resource.KitTPGold {
+		return
+	}
+	if n := r.sellable(s); n > 0 {
+		if !first {
+			return
+		}
+		rep, err := r.townChores(ctx, ChorePlan{Reason: "broke, refused for no town portal", Sell: true})
+		r.e.Log.Info("stallroot: broke and no town portal, sold for gold", "sellable", n, "gold", gold, "done", rep.Done, "err", err)
+		return
+	}
+	if r.skipTargetFor(whyGate, brokeNoPortalLong) && first {
+		r.e.Log.Info("stallroot: broke and no town portal, nothing to sell: off the refused target", "gold", gold, "minutes", int(brokeNoPortalLong/time.Minute))
+	}
 }
 
 // holdRefused records a refusal that is a decision and not a step error (the kit gate holding a trip back, a town chore
