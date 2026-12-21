@@ -18,6 +18,9 @@ no_milestone: "gate reading for the G1 rule card g1rule"
 branch: agent/board-1220m
 lane: next
 verified: U
+partial: true
+partial_reason: "card filed by the coordinator; the run happens later in lane-lab"
+result: "OPEN, not run yet (owner approved the G1 rule 2026-12-20; this card is the gate reading). Not verified live."
 controls: TODO
 owns:
   - "docs/probes/g1-paladin-current-tip-2026-12.md"
