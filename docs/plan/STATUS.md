@@ -295,7 +295,6 @@
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | procard | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_finish.py`<br>`docs/backlog-howto.md` | - |
 | prochyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py`<br>`tools/ci/check.sh`<br>`tools/ci/checkscope.py`<br>`tools/ci/test_checkscope.py`<br>`.github/workflows/hygiene-baseline.yml`<br>`docs/process/backlog-hygiene.md` | - |
-| procpre | proposed | - | `cmd/leakcheck/`<br>`tools/preflight-local.sh`<br>`tools/preflight-sentinels.txt`<br>`tools/ci/gamecode_guard.sh`<br>`tools/ci/gamecode_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

@@ -169,7 +169,6 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
-cmd/leakcheck/  credit-runner  procpre
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdinzeal
@@ -466,8 +465,6 @@ tools/backlog/test_hygiene.py  credit-runner  prochyg
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  prochyg
 tools/ci/checkscope.py  credit-runner  prochyg
-tools/ci/gamecode_guard.sh  credit-runner  procpre
-tools/ci/gamecode_test.sh  credit-runner  procpre
 tools/ci/test_checkscope.py  credit-runner  prochyg
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
@@ -477,8 +474,6 @@ tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/preflight-local.sh  credit-runner  procpre
-tools/preflight-sentinels.txt  credit-runner  procpre
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass

@@ -217,3 +217,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75246 causefields-bot | #3 | LIVE: on an earned arm log, count of town entry lines equals count of town zone entries, commands-only pair identical (lane-lab) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75271 census2-hero | #3 | LIVE: commands-only pair identical before/after on two recorded journals (tools/d2ddet/pair.sh --compare), by lane-lab | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75267 threatobs | #3 | Live check: R3 section 6.3 gate read on one lightning group (live run, lane-lab) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75322 procpre | #4 | LIVE: the next 5 queue adds after merge show no preflight step over 60 s for gamecode and no sentinel failure first seen at the merge gate | live drill on the sandbox, fresh hero, per the card result | open |

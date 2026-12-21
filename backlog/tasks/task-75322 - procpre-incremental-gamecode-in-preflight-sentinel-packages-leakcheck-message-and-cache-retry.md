@@ -1,10 +1,13 @@
 ---
 id: TASK-75322
-title: 'procpre: incremental gamecode in preflight, sentinel packages, leakcheck message and cache retry'
-status: Proposed
+title: >-
+  procpre: incremental gamecode in preflight, sentinel packages, leakcheck
+  message and cache retry
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:48:00Z'
+updated_date: '2026-12-21T19:16:00Z'
 labels:
   - ops
   - chore
