@@ -249,7 +249,6 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
-| lanesplit | proposed | - | `AGENTS.md`<br>`backlog/tasks/`<br>`tools/lanes/`<br>`lanes/`<br>`docs/adr/`<br>`docs/decisions.md`<br>`docs/research/`<br>`docs/process/`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`docs/backlog-howto.md`<br>`backlog/config.yml`<br>`tools/areas/`<br>`tools/ci/test_areascheck.sh`<br>`docs/ci.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |

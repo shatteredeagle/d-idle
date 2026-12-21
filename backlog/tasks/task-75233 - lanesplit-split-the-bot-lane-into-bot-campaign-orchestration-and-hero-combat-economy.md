@@ -1,10 +1,13 @@
 ---
 id: TASK-75233
-title: 'lanesplit: split the bot lane into bot (campaign, orchestration) and hero (combat, economy)'
-status: Proposed
+title: >-
+  lanesplit: split the bot lane into bot (campaign, orchestration) and hero
+  (combat, economy)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:39:00Z'
+updated_date: '2026-12-21T08:04:00Z'
 labels:
   - docs
   - chore
