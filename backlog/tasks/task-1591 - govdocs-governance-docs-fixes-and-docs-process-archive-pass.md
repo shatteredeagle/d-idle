@@ -1,7 +1,7 @@
 ---
 id: TASK-1591
 title: 'govdocs: governance docs fixes and docs/process archive pass'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:11:00Z'
@@ -17,7 +17,6 @@ priority: medium
 ordinal: 728000
 card: "govdocs"
 branch: agent/govdocs
-lane: next
 owns:
   - "AGENTS.md"
   - "docs/agents/rules-short.md"
@@ -28,9 +27,11 @@ owns:
   - "docs/archive/"
   - "docs/roadmap.md"
   - "tools/ci/check.sh"
-result: "Docs only, not verified live. AGENTS.md names tools/preflight-local.sh as the one pre-report command; review section 3 stale text fixed; agent count unified (no cap, keep 3+); docs diet, pre-push, Size line and D2d-area labels dropped from docs; 27 superseded docs/process files archived to docs/archive/process with stubs."
 exclusive: []
 contracts: []
+result: "Docs only, not verified live. AGENTS.md names tools/preflight-local.sh as the one pre-report command; review section 3 stale text fixed; agent count unified (no cap, keep 3+); docs diet, pre-push, Size line and D2d-area labels dropped from docs; 27 superseded docs/process files archived to docs/archive/process with stubs. [bclean-verify2 2026-12-20] Closed offline: governance docs fixes only; nothing to run."
+evidence: "AGENTS.md, docs/agents/rules-short.md, docs/process/; tools/preflight-local.sh"
+verified: "offline"
 ---
 
 ## Description

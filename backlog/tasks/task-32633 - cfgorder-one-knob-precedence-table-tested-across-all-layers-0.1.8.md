@@ -1,7 +1,7 @@
 ---
 id: TASK-32633
 title: 'cfgorder: one knob precedence table, tested across all layers (0.1.8)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-10T19:30:00Z'
 labels:
   - bot
   - chore
-  - merged-not-verified
   - lane-bot
 milestone: m-21
 dependencies:
@@ -20,8 +19,8 @@ card: "cfgorder"
 branch: agent/cfgorder2
 lane: next
 ship: on
-evidence: go test ./internal/bot -run TunerOrder passes; effcfg hash of --app, --lab and every scenario row equal before and after
-verified: U
+evidence: "go test -p 1 -count=1 ./internal/bot -run TunerOrder; ./cmd/d2bot -run TestMergeSites ok"
+verified: offline
 owns:
   - "cmd/d2bot/mergesites_test.go"
   - "internal/bot/tuner_order_test.go"
@@ -38,7 +37,7 @@ owns:
   - "internal/automation/order_test.go"
 exclusive: []
 contracts: []
-result: "Done. Tested order (internal/bot/tuner_order_test.go), docs/knobs.md section 1, effective-config Limits and the ladder.go comment state it; dashboard edit now beats an earned automation (owner decision 2026-12-10, intended behaviour change). AC2: docs/process/effective-config.md has the table effcfg versus the bot per way of getting a config; cmd/d2bot TestMergeSitesAgree feeds the same inputs to effcfg and the real d2bot path (withPlayerTuning, withGearPolicy, BuildTuning, NewTuner on a saved file) for app, lab, scenario row, env knobs, config file and saved tuning. It found ONE disagreement: effcfg applied row and D2SCEN_KNOBS before --config (config beat the row); the bot has the row knobs as saved tuning.json over the config file. Fixed in internal/effcfg (dump only; bot untouched); hashes of --app (bfaf8094fdc6), --lab and every scenario row without --config equal before and after. Not verified live."
+result: "offline-verified: go test ./internal/bot -run TunerOrder and cmd/d2bot TestMergeSitesAgree ok 2026-12-20; a precedence table is an offline property."
 ---
 
 ## Description
@@ -57,3 +56,5 @@ Why: the tuner replaced the app preset twice; tunefix fixed and tested that, but
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/bot -run TunerOrder and cmd/d2bot TestMergeSitesAgree ok 2026-12-20; a precedence table is an offline property.

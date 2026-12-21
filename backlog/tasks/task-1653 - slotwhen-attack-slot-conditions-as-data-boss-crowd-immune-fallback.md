@@ -1,7 +1,7 @@
 ---
 id: TASK-1653
 title: 'slotwhen: attack-slot conditions as data (boss, crowd, immune fallback)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:47:00Z'
@@ -16,9 +16,7 @@ priority: high
 ordinal: 739000
 card: "slotwhen"
 branch: agent/slotwhen2
-lane: next
 ship: on
-verified: U
 owns:
   - "internal/delivery/slot.go"
   - "internal/combat/rotation.go"
@@ -38,8 +36,9 @@ owns:
   - "internal/combat/rangescale_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Static Field reach is data now: reach.rangeByLevel {base 4, mul 2, div 3} in capabilities.json, carried by capgen into classdata/skills.json and skillMeta; makeSpec holds no skill name. Build-specific data: slots rows on the six Sorceress profiles in classdata/profiles.json (Static Field opener and fallback, Frost Nova crowd 3 within 4); the condition words are generic (internal/delivery/slot.go) and a band entry may carry them for any class. Sorceress decisions pinned by golden digests; default Sorceress buys no new skill."
-evidence: "go test -p 1 ./internal/combat ./internal/delivery (TestRangeByLevelFormula, TestMakeSpecStaticFieldRange, TestRangeByLevelCarriedAndValidated); go test -p 1 ./internal/combat ./internal/delivery (TestSlotDecisionsGoldenColdSorceress, TestNovaDecisionsGoldenColdSorceress, TestBandEntryBossOnlyForTheNecromancer, TestBandEntryConditions, TestSlotRowsValidate)"
+result: "merged, not verified live. Static Field reach is data now: reach.rangeByLevel {base 4, mul 2, div 3} in capabilities.json, carried by capgen into classdata/skills.json and skillMeta; makeSpec holds no skill name. Build-specific data: slots rows on the six Sorceress profiles in classdata/profiles.json (Static Field opener and fallback, Frost Nova crowd 3 within 4); the condition words are generic (internal/delivery/slot.go) and a band entry may carry them for any class. Sorceress decisions pinned by golden digests; default Sorceress buys no new skill. [bclean-verify2 2026-12-20] Verified live: Static Field reach is data now and Sorceress earned play uses it: 6170 'Static Field' lines in andyrecert night 2026-12-18-L row RN6180 run level.fresh-andariel-sorc-b-recert-6180 (Sorceress seed 6180, tip 169d67da8, engine e882f88b, run_label Earned, writes_after_start 0, GREEN), GREEN, no regression."
+evidence: "andyrecert night 2026-12-18-L row RN6180 run level.fresh-andariel-sorc-b-recert-6180 (Sorceress seed 6180, tip 169d67da8, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): 6170 Static Field lines"
+verified: "live"
 ---
 
 ## Description

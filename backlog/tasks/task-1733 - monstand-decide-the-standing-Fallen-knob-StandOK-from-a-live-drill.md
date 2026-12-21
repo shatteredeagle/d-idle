@@ -1,7 +1,7 @@
 ---
 id: TASK-1733
 title: 'monstand: decide the standing-Fallen knob StandOK from a live drill'
-status: Verify
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
@@ -9,14 +9,14 @@ updated_date: '2026-12-17T03:55:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
+  - parked
 dependencies: []
 priority: medium
 ordinal: 738000
 card: "monstand"
 branch: agent/monstand
 no_milestone: "from monfid1 bot findings"
-lane: next
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/threat.go"
@@ -27,6 +27,8 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. The stander list moved from a Go map to classdata/standers.json (AI name; data.Monster has no aip column); StandOK stays 0, marked [dark-launch], row extended to 2026-12-19. Live drill for the lab lane: a Fallen standing at distance with StandOK=1; signal: standOK kept evidence line and the bot walks up to it, writes after start 0. Extra files (coordinator note: bot lane): internal/combat/threat.go, evidence_test.go, classdata/standers.json."
 evidence: "go test -p 1 ./internal/combat ./internal/env green; TestStandersAreData (class-independent: monster AI keyed)."
+lane: "parked"
+lane_note: "the decision belongs to the dark-launch row combat.standOK (status enabled in ledger, review_by 2026-12-26, owner 2026-12-18: waits for the earned runs). Tracked by data/darklaunch/combat.standOK.json (enable criteria: live drill with a standing Fallen). Unfreeze: earned run lines show a standing Fallen; then flip the knob via the ledger."
 ---
 
 ## Description

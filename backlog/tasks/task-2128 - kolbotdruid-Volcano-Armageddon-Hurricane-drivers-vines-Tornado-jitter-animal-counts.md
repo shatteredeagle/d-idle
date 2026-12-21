@@ -1,21 +1,22 @@
 ---
 id: TASK-2128
 title: 'kolbotdruid: Volcano, Armageddon, Hurricane drivers, vines, Tornado jitter, animal counts'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
+  - parked
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 752000
 card: "kolbotdruid"
 branch: agent/kolbotdruid
-lane: next
+lane: parked
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -24,6 +25,7 @@ owns:
   - "internal/combat/aim_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Kolbot skill-matrix card (2026-12-05) for skills of final builds (clvl 24 and up), outside the Normal Act 1 and Act 2 work; Act 3 to 5 are frozen (owner 2026-12-14). The class's Act 1 path is its readiness audit docs/probes/act1-ready-druid-2026-12-20.md. Unpark when a Druid elemental final build is played."
 ---
 
 ## Description

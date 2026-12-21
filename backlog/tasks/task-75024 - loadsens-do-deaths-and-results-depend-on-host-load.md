@@ -8,7 +8,7 @@ created_date: '2026-12-18T05:23:00Z'
 labels:
   - docs
   - research
-  - lane-ops
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: medium

@@ -1,7 +1,7 @@
 ---
 id: TASK-74314
 title: 'apifields: update status gains channel (contract 1.5)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:35:00Z'
@@ -17,9 +17,9 @@ ordinal: 68720000
 card: "apifields"
 branch: agent/apifields
 lane: next
-verified: U
-evidence: "merged via queue #3090 (commit 68b2529, 2026-12-12); not verified live"
-result: "GET /api/update/status gains channel (stable or rc, bundle updater), contract 1.5, additive. dataDir deliberately NOT exposed (home path on a LAN endpoint). Offline tests only, not verified live."
+verified: offline
+evidence: "merged via queue #3090 (commit 68b2529, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): offline contract tests on main (go test ./internal/watch)"
+result: "GET /api/update/status gains channel (stable or rc, bundle updater), contract 1.5, additive. dataDir deliberately NOT exposed (home path on a LAN endpoint). Offline tests only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "internal/selfupdate/engine.go"
   - "internal/didleupdate/adapter.go"

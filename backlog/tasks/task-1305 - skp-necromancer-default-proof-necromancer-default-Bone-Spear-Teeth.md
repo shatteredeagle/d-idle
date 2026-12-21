@@ -1,14 +1,14 @@
 ---
 id: TASK-1305
 title: 'skp-necromancer-default: proof necromancer default: Bone Spear, Teeth, ...'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-29T18:50:00Z'
 labels:
   - bot
   - drill
-  - lane-bot
+  - lane-hero
 milestone: m-26
 dependencies:
   - TASK-1292
@@ -16,7 +16,7 @@ priority: medium
 ordinal: 610000
 card: "skp-necromancer-default"
 branch: agent/skillmatrix
-lane: next
+lane: parked
 ship: on
 evidence: "scenario rows for necromancer/default; GREEN in 2 of 3 zero-write runs"
 verify: live
@@ -27,6 +27,8 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+lane_note: "skill proof of a frozen class. Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others)."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -55,3 +57,9 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: skill proof of a frozen class. Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others).
+<!-- SECTION:NOTES:END -->

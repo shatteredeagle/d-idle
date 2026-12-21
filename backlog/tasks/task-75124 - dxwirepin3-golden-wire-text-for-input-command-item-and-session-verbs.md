@@ -1,7 +1,7 @@
 ---
 id: TASK-75124
 title: 'dxwirepin3: golden wire text for input, command, item and session verbs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
@@ -18,9 +18,9 @@ ordinal: 69051000
 card: "dxwirepin3"
 branch: agent/dxwirepins
 lane: next
-verified: U
-result: "merged, not verified live: input.txt holds 78 reply blocks (4 V copied from recorded lab transcripts, 63 S from the d2dctl tests and fork docs, 11 U guesses: merc verbs, personalize, portal take and refusal, buy fill, state/dump edits are S); the request text of 42 plain methods is a table in the test, the priming click rule is pinned as sequences, 9 composite methods (HoverClick, UseItem, SelectTab, BuyItem, SellItem, MoveGold, RepairAll, CastTP, ChooseWaypoint) as request sequences; no block is hash-recorded, dxwirelive replaces the S and U ones; no production file changed"
-evidence: "go test -p 1 -count=1 -run TestWireInput ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): golden wire text for the input, command, item and session verbs family is on main with its replay test; the blocks tagged U or S are to be replaced against a real binary by card dxwirelive (TASK-75127), so this card needs no live check of its own. Original result: merged, not verified live: input.txt holds 78 reply blocks (4 V copied from recorded lab transcripts, 63 S from the d2dctl tests and fork docs, 11 U guesses: merc verbs, personalize, portal take and refusal, buy fill, state/dump edits are S); the request text of 42 plain methods is a table in the test, the priming click rule is pinned as sequences, 9 composite methods (HoverClick, UseItem, SelectTab, BuyItem, SellItem, MoveGold, RepairAll, CastTP, ChooseWaypoint) as request sequences; no block is hash-recorded, dxwirelive replaces the S and U ones; no production file changed"
+evidence: "go test -p 1 -count=1 -run TestWireInput ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh; cleanup 2026-12-20: internal/d2dctl wire tests and testdata/wire files on origin/main; follow-up TASK-75127; merge 0c19d46481 (agent/dxwirepins)"
 owns:
   - "internal/d2dctl/wire_input_test.go"
   - "internal/d2dctl/testdata/wire/input.txt"

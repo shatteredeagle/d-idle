@@ -1,7 +1,7 @@
 ---
 id: TASK-3077
 title: 'necrosolid: Necromancer clvl 18 Andariel cell, cause of the 50 percent and the fixes'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-06T12:00:00Z'
@@ -10,14 +10,16 @@ labels:
   - bot
   - bug
   - lane-bot
+  - parked
 dependencies: []
 priority: high
 ordinal: 735000
 card: "necrosolid"
 no_milestone: "owner priority 2026-12-06: first classes solid before new classes"
 branch: agent/necrosolid
-lane: next
+lane: parked
 verified: U
+lane_note: "Necromancer Andariel cell; other classes wait for the first class green in Act 1 (owner rule b, Paladin first); unfreeze when Paladin is green in Act 1, then rerun the necrosolid cell on a registered seed set"
 owns:
   - "data/seeds/heldout.d/necrosolid.json"
   - "internal/scenario/logline.go"
@@ -30,7 +32,7 @@ owns:
   - "internal/combat/testdata/tablerotations.golden.txt"
   - "docs/probes/necrosolid-2026-12-06.md"
 evidence: "docs/probes/necrosolid-2026-12-06.md"
-result: "Cause: a judge gap (boss killed by the minions after the hero fight loop ended has no combat kill line; 4 of 8 base reds had a dead boss) and a cave-mouth approach loop that parked the boss quest (5 of 24 runs). Fixes: boss_killed also accepts the killtime line; approachPointClear turns the approach point around a mouth. M1 cells of 12 new seeds, runner-judged, writes after start 0: base 4 old judge / 8 re-judged, A/A 8, table solid 6, approach fix 11 and 10 (21 of 24). Verified in the lab arena (CHEATED setup, kit-solid direction only), not live earned play. Table solid gave no gain. Not done: official.go judge, second host, a second class lab control."
+result: "Cause: a judge gap (boss killed by the minions after the hero fight loop ended has no combat kill line; 4 of 8 base reds had a dead boss) and a cave-mouth approach loop that parked the boss quest (5 of 24 runs). Fixes: boss_killed also accepts the killtime line; approachPointClear turns the approach point around a mouth. M1 cells of 12 new seeds, runner-judged, writes after start 0: base 4 old judge / 8 re-judged, A/A 8, table solid 6, approach fix 11 and 10 (21 of 24). Verified in the lab arena (CHEATED setup, kit-solid direction only), not live earned play. Table solid gave no gain. Not done: official.go judge, second host, a second class lab control. Cleanup 2026-12-20: Deferred, not closed: fix is merged but its cell is not wanted before the first class is green."
 exclusive: []
 contracts: []
 ---

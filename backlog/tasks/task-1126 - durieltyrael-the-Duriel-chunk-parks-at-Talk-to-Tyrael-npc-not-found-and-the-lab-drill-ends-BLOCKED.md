@@ -1,7 +1,7 @@
 ---
 id: TASK-1126
 title: 'durieltyrael: the Duriel chunk parks at Talk to Tyrael (npc not found) and the lab drill ends BLOCKED'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:59:00Z'
@@ -9,13 +9,13 @@ labels:
   - bot
   - bug
   - lane-bot
+  - parked
 milestone: m-16
 dependencies:
   - TASK-1107
 priority: medium
 ordinal: 534000
 card: "durieltyrael"
-lane: next
 owns:
   - "internal/questboard/"
   - "internal/task/"
@@ -27,6 +27,8 @@ result: "Root cause found offline (V: the fork's drlg-dump and Objects.txt on th
 partial: true
 partial_reason: "merged on origin/main (9ebe774bf Merge agent/dur2: dur2: Tyrael door finding (fork)); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Unit test for the step with a recorded Duriel's Lair state, two classe; #3 drill.act2.duriel.stepexec GREEN 2 of 3 on the lab (Paladin 11), then "
 merge_hash: "9ebe774bf"
+lane: "parked"
+lane_note: "Tyrael-door fix was proven only in CHEATED Act 2 drills (docs/probes/act2-tyrael-linux-2026-12-13.md: mechanics only); Act 2 cheated drills are frozen. Frozen Act 2 drill. Unfreeze: earned Act 2 once Paladin is green in Act 2; then drill.act2.duriel.stepexec GREEN 2 of 3 (Paladin 11) and re-read the quests.stepExec ledger row."
 ---
 
 ## Description

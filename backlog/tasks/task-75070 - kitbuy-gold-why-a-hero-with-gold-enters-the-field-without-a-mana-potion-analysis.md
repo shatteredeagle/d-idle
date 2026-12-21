@@ -3,7 +3,7 @@ id: TASK-75070
 title: >-
   kitbuy-gold: why a hero with gold enters the field without a mana potion
   (analysis)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:00:00Z'
@@ -19,13 +19,13 @@ ordinal: 69021000
 card: "kitbuygold"
 branch: agent/kitbuygold
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/kitbuy-gold-2026-12-18.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live; analysis. The hit gold is purse plus stash; 8 of 16 lines (gold >= 100, GQ1, GQ4, GS1 to GS5) are pack mana potions that never reach the belt (kit counts belt only, shop counts pack): bug, card proposed in the doc"
-evidence: "bot.log greps of the lab night dirs, source read (kitgate.go, shop.go, invariants.go); docs/probes/kitbuy-gold-2026-12-18.md"
+result: "Closed 2026-12-20 (cleanup TASK-75229): analysis doc only; on main, the bug it found is its own card. Original result: merged, not verified live; analysis. The hit gold is purse plus stash; 8 of 16 lines (gold >= 100, GQ1, GQ4, GS1 to GS5) are pack mana potions that never reach the belt (kit counts belt only, shop counts pack): bug, card proposed in the doc"
+evidence: "bot.log greps of the lab night dirs, source read (kitgate.go, shop.go, invariants.go); docs/probes/kitbuy-gold-2026-12-18.md; cleanup 2026-12-20: docs/probes/kitbuy-gold-2026-12-18.md present on origin/main (checked 2026-12-20); merge ecf4df54a6 (agent/kitbuygold)"
 ---
 
 ## Description

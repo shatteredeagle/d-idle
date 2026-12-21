@@ -1,7 +1,7 @@
 ---
 id: TASK-17100
 title: 'updnotes: fix the wrong update feed cause in the 0.1.5 notes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T00:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T00:30:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ship
 dependencies: []
 priority: medium
@@ -17,8 +16,7 @@ ordinal: 735000
 card: "updnotes"
 no_milestone: "docs fix for the 0.1.5 release candidate"
 branch: agent/updnotes17100
-lane: next
-verified: U
+verified: offline
 owns:
   - "docs/releases/0.1.5.md"
   - "CHANGELOG.md"
@@ -27,8 +25,8 @@ owns:
   - "docs/friend-feed.md"
   - "docs/probes/bundle-drill-0.1.5.md"
   - "tools/release/feed-publish.sh"
-evidence: "go test ./release/... ok; release.json parses; git grep 'update feed' shows no standalone claim"
-result: "The 0.1.5 notes, CHANGELOG, README and release.json no longer blame the retired feed (the standalone app never used it); they give the real reasons (rc pre-releases are ignored by default installs, the darwin asset is rejected by the 0.1.4 parser, no real update between two releases was ever run) and the by-hand install steps. Added the Characters page saves fix line. Banners of friend-feed.md and feed-publish.sh say the container update feed. Docs only; versions not bumped. Not run on a real machine."
+evidence: "go test ./release/... ok; release.json parses; git grep 'update feed' shows no standalone claim | go test ./release/... ok."
+result: "The 0.1.5 notes, CHANGELOG, README and release.json no longer blame the retired feed (the standalone app never used it); they give the real reasons (rc pre-releases are ignored by default installs, the darwin asset is rejected by the 0.1.4 parser, no real update between two releases was ever run) and the by-hand install steps. Added the Characters page saves fix line. Banners of friend-feed.md and feed-publish.sh say the container update feed. Docs only; versions not bumped. Not run on a real machine. | Cleanup 2026-12-20 (bclean-verify4): docs and release.json text fix."
 exclusive: []
 contracts: []
 ---

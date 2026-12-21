@@ -9,22 +9,23 @@ updated_date: '2026-12-18T21:10:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-core
 milestone: m-21
 dependencies: []
 priority: high
 ordinal: 69018000
 card: "deathholdfarm"
 branch: agent/deathholdfarm
-lane: now
+lane: next
 verified: U
 result: "merged, not verified live. A ReachLevel goal at MaxDeaths is no longer paused: it stays active (the corpse decision still sees a goal), farms where the planner and the bot's death-spiral ban allow, with a rest marker (ResumeAt, lock) that clears on a level up or the timer; other goal types unchanged. The area ban is the bot's existing spiral breaker (V by code read), the manager has no area list. Arm check, to read from the next earned runs: idle minute share (steps Stopped) and deaths per 100 game minutes. Risk: more play means more absolute deaths per run."
-evidence: "go test -p 1 ./internal/goals (TestDeathHoldLevelGoalKeepsFarming, Sorceress and Paladin, level up and timer); preflight-local"
+evidence: "go test -p 1 ./internal/goals (TestDeathHoldLevelGoalKeepsFarming, Sorceress and Paladin, level up and timer); preflight-local; cleanup 2026-12-20: kept Verify, offline tests pass and the code is on main, but no arm analysis of idle share or deaths per 100 minutes exists in the cache; relabelled lane-bot to lane-core (owns internal/goals/ is core by tools/lanes/check.py)."
 owns:
   - "internal/goals/manager.go"
   - "internal/goals/manager_test.go"
 exclusive: []
 contracts: []
+live_check: "Earned arm with a level goal that reaches MaxDeaths: idle minute share (steps Stopped) and deaths per 100 game minutes against a pair on the previous pin; read in the next Sorceress and Paladin night arms."
 ---
 
 ## Description

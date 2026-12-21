@@ -3,7 +3,7 @@ id: TASK-2046
 title: >-
   progresswatch: no progress ladder with tile blacklist, cursor item step and an
   in fight watch
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -19,9 +19,9 @@ card: "progresswatch"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/progresswatch
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3112 (commit 54df8b9, 2026-12-12); not verified live"
-result: "Pure ladder state machine in internal/nav/progresswatch.go (blacklist, random step, cursor drop, restart, in-fight watch, exemptions as data), unwired so no bot behaviour change; offline tests only, not verified live."
+result: "Pure ladder state machine in internal/nav/progresswatch.go (blacklist, random step, cursor drop, restart, in-fight watch, exemptions as data), unwired so no bot behaviour change; offline tests only, not verified live. Cleanup 2026-12-20: closed as a pure unwired state machine (no bot behaviour change); wiring would need its own card."
 owns:
   - "internal/nav/progresswatch.go"
   - "internal/nav/progresswatch_test.go"

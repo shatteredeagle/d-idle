@@ -16,10 +16,12 @@ priority: medium
 ordinal: 68745000
 card: "uivideopolicy"
 branch: agent/uivideopolicy
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3206 (commit 933ea19, 2026-12-13); not verified live"
-result: "Video keeps playing unfocused (inactive); hidden/paused/detached or panel off screen stops; idle gate off by default (idleAfter null), fps cap unchanged. mac.sh check green (345 tests). Not verified in a live window."
+result: "Video keeps playing unfocused (inactive); hidden/paused/detached or panel off screen stops; idle gate off by default (idleAfter null), fps cap unchanged. mac.sh check green (345 tests). Not verified in a live window. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: needs a real game picture in a real window; widget tests only so far; no new video work (Freeze) | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: needs a real game picture in a real window; widget tests only so far; no new video work (Freeze)"
+live_check: "start the Flutter app against a bot run with --watch-video (docs/ui-rc.md rows 20, 22), focus another window for 60 s; success: frames shown per second stays above 0 while unfocused and stops on minimize"
+lane_note: "kept in Verify (cleanup 2026-12-20): needs a real game picture in a real window; widget tests only so far; no new video work (Freeze)"
 owns:
   - "ui/lib/state/video_model.dart"
   - "ui/lib/panels/video_panel.dart"

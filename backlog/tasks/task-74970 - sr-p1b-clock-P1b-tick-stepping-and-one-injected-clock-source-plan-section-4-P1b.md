@@ -3,7 +3,7 @@ id: TASK-74970
 title: >-
   sr-p1b-clock: P1b tick stepping and one injected clock source (plan section 4
   P1b)
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T17:33:00Z'
@@ -21,11 +21,11 @@ no_milestone: "owner order 2026-12-17 scenario runner"
 branch: agent/sr-p1b-clock
 lane: next
 epic: epic-scenariorunner
-verified: U
+verified: "offline"
 partial: true
 partial_reason: "session-tier determinism shown with a text-dump digest over 400 ticks, not the engine hash (P3); held-input timers and screenshot spacing not exercised; the fork branch is not yet merged into a deployable line"
-result: "P1b done on fork branch scenario-runner, pushed to the private remote as 906522c31 (apps/d2d/time_source.hpp, lockstep.cpp, main.cpp, tests/game/test_sr_p1b_stepping.cpp): stepping source = one tick per requested frame, idle lockstep passes are not frames (frame == tick), default source unchanged; world-tier and new stepping tests pass; 5 parallel processes give identical hash streams across 3 level changes (sha 63ac775d...) and 5 parallel headless lockstep sessions give identical digests; K1 and K2 not triggered; offline fork test run only, not verified live in a game window; ctest: 973 tests, 3 fail (test_mpq, item_create_identified_d2d, coop_d2d), the same 3 failed before the change"
-evidence: "docs/probes/sr-p1b-clock.md: fork sha 906522c319ddd09e9cb61ab63d926153bc3755fd on the private remote branch scenario-runner (git ls-remote proof); test_sr_p1b_stepping ok; 5 processes sha256 63ac775d51c2d22b31da4a7ac5be452d5aaf222fa14f9b10886bad54ad96453c; 5 sessions 316265883b55...; Go client Clock/Step run against the binary"
+result: "P1b done on fork branch scenario-runner, pushed to the private remote as 906522c31 (apps/d2d/time_source.hpp, lockstep.cpp, main.cpp, tests/game/test_sr_p1b_stepping.cpp): stepping source = one tick per requested frame, idle lockstep passes are not frames (frame == tick), default source unchanged; world-tier and new stepping tests pass; 5 parallel processes give identical hash streams across 3 level changes (sha 63ac775d...) and 5 parallel headless lockstep sessions give identical digests; K1 and K2 not triggered; offline fork test run only, not verified live in a game window; ctest: 973 tests, 3 fail (test_mpq, item_create_identified_d2d, coop_d2d), the same 3 failed before the change | Closed Done offline 2026-12-20 (bclean-verify8): lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live"
+evidence: "docs/probes/sr-p1b-clock.md: fork sha 906522c319ddd09e9cb61ab63d926153bc3755fd on the private remote branch scenario-runner (git ls-remote proof); test_sr_p1b_stepping ok; 5 processes sha256 63ac775d51c2d22b31da4a7ac5be452d5aaf222fa14f9b10886bad54ad96453c; 5 sessions 316265883b55...; Go client Clock/Step run against the binary | closing basis: lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/probes/sr-p1b-clock.md"
 exclusive:

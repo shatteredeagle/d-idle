@@ -1,7 +1,7 @@
 ---
 id: TASK-4410
 title: 'repairauto: repair is automatic at every town visit (default mode always)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T20:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T02:14:00Z'
 labels:
   - bot
   - bug
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -18,7 +17,7 @@ card: "repairauto"
 no_milestone: "owner decision 2026-12-06 after the earned Paladin run defence collapse"
 branch: agent/repairauto
 lane: next
-verified: U
+verified: live
 allow-adr: true
 owns:
   - "internal/repair/"
@@ -28,7 +27,7 @@ owns:
   - "data/unlocks/ladder.json"
   - "docs/repair.md"
   - "docs/decisions.md"
-evidence: "go test -p 1 internal/repair town watch decide unlock drill cmd/d2bot ok on the worker host; offline only"
+evidence: "go test -p 1 internal/repair town watch decide unlock drill cmd/d2bot ok on the worker host; offline only Cleanup 2026-12-20: town `chores done` lines in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006: repair ran in 4,580 of 6,547 visits, 1,021 skipped as not needed, 53 reported not confirmed (durability unchanged)."
 result: "Default repair mode is always (any damaged worn piece, every town visit, skipped without blocking when gold is short); manual stays as a free stricter option; repair_always ladder row retired (old saves keep loading, unknown ids are ignored). Tests on Sorceress and Paladin. NOT verified live."
 exclusive: []
 contracts: []

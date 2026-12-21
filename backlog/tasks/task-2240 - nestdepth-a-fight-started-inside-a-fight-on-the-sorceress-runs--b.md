@@ -9,7 +9,7 @@ updated_date: '2026-12-17 03:26'
 labels:
   - bot
   - bug
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 802240
@@ -18,6 +18,8 @@ no_milestone: "from the trace detector findings (docs/probes/trace-detectors-202
 branch: agent/nestdepth
 lane: next
 verified: U
+live_check: "d2why -detect over the bot log of an earned Paladin run; success: nested episodes (nested kind only) 0 and late ticks reported separately"
+lane_note: "needs-triage: d2why -detect over an earned run (2026-12-16 seed 6108) reports 233 nested-fight or late-tick events; unclear if those are nesting episodes or late ticks (the detector merges both). Question: should the card's box 2 read 0 episodes of the nested kind only?"
 owns:
   - "internal/combat/nestguard.go"
   - "internal/combat/nestguard_test.go"
@@ -25,7 +27,7 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "AC2 needs a d2why -detect replay of fresh Sorceress run logs (not available offline)"
-result: "Already delivered by the nestfight commits of 2026-12-05 (internal/combat/nest.go, nestguard_test.go): TestNestedFightDepthIsBounded (Paladin and Sorceress) shows at most one nested fight (depth 2 total, deliberate, V arena rows), a third level and any fight inside a retreat walk refused and counted; passes on the worker host. No code change here. AC2 (d2why -detect replay reports 0 nesting episodes) NOT verified: needs fresh Sorceress run logs, not live-verified; the card stays open for that replay."
+result: "Already delivered by the nestfight commits of 2026-12-05 (internal/combat/nest.go, nestguard_test.go): TestNestedFightDepthIsBounded (Paladin and Sorceress) shows at most one nested fight (depth 2 total, deliberate, V arena rows), a third level and any fight inside a retreat walk refused and counted; passes on the worker host. No code change here. AC2 (d2why -detect replay reports 0 nesting episodes) NOT verified: needs fresh Sorceress run logs, not live-verified; the card stays open for that replay. Cleanup 2026-12-20: stays Verify with a triage question; unit test TestNestedFightDepthIsBounded is green but the detector still reports 233 events on an earned log."
 evidence: "go test -p 1 -run TestNestedFightDepthIsBounded|TestRetreatWalkDoesNotNestAFight ./internal/combat (Paladin and Sorceress); wiring: internal/combat/fight.go:208 enterFight, nest.go:30-45 nestedFight/refuseNested; commits ad3529785, 0b77bf498"
 ---
 

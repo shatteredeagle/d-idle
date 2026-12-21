@@ -1,7 +1,7 @@
 ---
 id: TASK-1105
 title: 'drillskills: combat and necro drills with hero_profile played run without the build''s skills (no leveler line, last_skill Attack)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -9,12 +9,12 @@ labels:
   - bot
   - bug
   - lane-lab
+  - parked
 milestone: m-14
 dependencies: []
 priority: medium
 ordinal: 529000
 card: "drillskills"
-lane: next
 owns:
   - "internal/scenario/"
   - "cmd/d2scenario/"
@@ -27,6 +27,8 @@ result: "NOT fixed. Premise corrected (V, lab results json of run 20261128-00013
 partial: true
 partial_reason: "merged on origin/main (28216bd08 Merge agent/nf1b: nf1b: pre.bind and pre.summon (T); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 A combat drill log shows the skills of trigger.build learned before th; #2 combat.whirlwind-clears, combat.hold-interruptible, combat.teleport-re"
 merge_hash: "28216bd08"
+lane: "parked"
+lane_note: "combat and necro drills (Barbarian, Necromancer main attacks) belong to third classes, frozen. Third-class freeze (no Barbarian, Necromancer, Amazon work; owner 2026-12-14). Unfreeze: owner lifts the freeze; then rerun combat.whirlwind-clears, combat.hold-interruptible, combat.teleport-reposition, combat.corpse-explodes and necro.corpse-ce1/ce5 with the drill skill bound."
 ---
 
 ## Description

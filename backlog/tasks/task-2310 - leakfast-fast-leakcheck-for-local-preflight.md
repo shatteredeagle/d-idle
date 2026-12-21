@@ -1,7 +1,7 @@
 ---
 id: TASK-2310
 title: 'leakfast: fast leakcheck (-base mode, cached binary) for local preflight'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T12:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-05T12:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -27,7 +26,7 @@ owns:
   - ".gitignore"
   - "backlog/tasks/task-2310 - leakfast-fast-leakcheck-for-local-preflight.md"
 evidence: "go test ./cmd/leakcheck (TestBaseModeScansOnlyChangedFiles: changed leak found, unchanged pre-existing leak not scanned in -base but found in the full scan, staged mode ok); timings on this branch: before go run full 133 s wall / 103 s cpu, before go run range 0.16 s; after cached -base 0.06 s / 0.07 s cpu; the full scan is unchanged (about 104 s wall, 93 s cpu, the scan itself, not the build)"
-result: "leakcheck -base REF scans only files changed against REF (REF...HEAD, index, worktree); tools/leakcheck.sh builds the command once into tools/leakcheck-bin (gitignored, keyed by source hash); preflight-local.sh and precommit-cards.sh use it; the full scan (-mode fail without -base) is unchanged for the merge queue. Ops follow-up (owner merges agent/leakfast-ops): mergeq preflight calls the cached binary instead of go run. Verified offline, no game."
+result: "leakcheck -base REF scans only files changed against REF (REF...HEAD, index, worktree); tools/leakcheck.sh builds the command once into tools/leakcheck-bin (gitignored, keyed by source hash); preflight-local.sh and precommit-cards.sh use it; the full scan (-mode fail without -base) is unchanged for the merge queue. Ops follow-up (owner merges agent/leakfast-ops): mergeq preflight calls the cached binary instead of go run. Verified offline, no game. Cleanup 2026-12-20: closed; preflight-local.sh runs leakcheck -base in every queue entry."
 exclusive: []
 contracts: []
 ---

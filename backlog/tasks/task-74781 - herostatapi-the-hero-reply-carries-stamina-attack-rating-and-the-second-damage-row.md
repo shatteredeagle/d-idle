@@ -1,7 +1,7 @@
 ---
 id: TASK-74781
 title: 'herostatapi: the hero reply carries stamina, attack rating and the second damage row'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:19:00Z'
@@ -15,13 +15,10 @@ dependencies:
 priority: medium
 ordinal: 68942000
 card: "herostatapi"
-partial: true
-partial_reason: "AC2 fixture half (ui/test/fixtures/hero.json) is lane-ui card 74782; the second damage row is not served (U, empty)"
 branch: agent/herostatapi
-lane: next
-verified: U
-result: "merged, not verified live: /api/hero stats gains stamina, maxStamina, attackRating (omitempty); damage2 not served"
-evidence: "go test -p 1 ./internal/watch (TestHeroStatsSheetFields, contract shapes), UPDATE_CONTRACT regen additions only"
+verified: live
+result: "merged; /api/hero serves stamina, maxStamina, attackRating (omitempty), seen live through the UI by herostatui (TASK-74782: Stamina 89/89 and Attack Rating 260 on the lab Mac, level-1 Paladin). damage2 is not served (U, empty). AC 2: ui/test/fixtures/hero.json carries the three fields and wirecheck is green (bclean-todo1 2026-12-20: 14 pinned, 0 UNPINNED). Closed by bclean-todo1 2026-12-20."
+evidence: "go test -p 1 ./internal/watch (card); python3 -I ui/tools/wirecheck.py -> 14 pinned, 0 UNPINNED, 0 known gaps, 0 bad paths; TASK-74782 result"
 owns:
   - "internal/watch/hero.go"
   - "internal/watch/herosheet_test.go"
@@ -43,5 +40,5 @@ Second link of the Hero empty-boxes chain (bot TASK-74780 first, ui card after).
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 GET /api/hero adds optional fields stamina, maxStamina, attackRating (second damage row not served, U); documented in docs/watch-api.md, shape goldens updated
-- [ ] #2 python3 -I ui/tools/wirecheck.py stays green with the new paths pinned; fixture ui/test/fixtures/hero.json carries them
+- [x] #2 python3 -I ui/tools/wirecheck.py stays green with the new paths pinned; fixture ui/test/fixtures/hero.json carries them
 <!-- AC:END -->

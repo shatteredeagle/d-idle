@@ -1,7 +1,7 @@
 ---
 id: TASK-75015
 title: 'coordrc: coordinator always starts with Remote Control'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T02:30:00Z'
@@ -17,9 +17,9 @@ card: "coordrc"
 no_milestone: "owner decision 2026-12-17: Remote Control always on for the coordinator only"
 branch: agent/coordrc
 lane: next
-verified: U
-result: "merged, not verified live: supervise.sh adds --remote-control <coordinator session> for the coordinator only (LANESUP_NO_RC=1 opts out); supervise_test.sh proves it"
-evidence: "bash tools/lanes/supervise_test.sh: ok"
+verified: "offline"
+result: "merged, not verified live: supervise.sh adds --remote-control <coordinator session> for the coordinator only (LANESUP_NO_RC=1 opts out); supervise_test.sh proves it | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
+evidence: "bash tools/lanes/supervise_test.sh: ok | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"

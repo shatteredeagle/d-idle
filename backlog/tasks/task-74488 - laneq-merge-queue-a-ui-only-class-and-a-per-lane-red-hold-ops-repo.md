@@ -11,7 +11,6 @@ labels:
   - lane-ops
 milestone: m-10
 dependencies:
-  - TASK-74484
   - TASK-74504
 priority: low
 ordinal: 68788000

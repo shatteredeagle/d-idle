@@ -1,15 +1,16 @@
 ---
 id: TASK-1560
 title: 'dark-boss.retreat: dark-launch knob boss.retreat (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:47:01Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
+  - by-design
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +22,8 @@ owns:
   - "data/darklaunch/boss.retreat.json"
 exclusive: []
 contracts: []
+lane: parked
+lane_note: "backlog cleanup 2026-12-20: ledger row boss.retreat is by_design: a permanent default the owner gates (no review date, owner decision 2026-12-16); nothing to graduate. Unfreeze: an owner decision changes the default. Lab lever; the Paladin Andariel row runs the staged retreat from data (owner 2026-12-03)."
 ---
 
 ## Description

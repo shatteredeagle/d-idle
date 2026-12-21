@@ -9,7 +9,7 @@ updated_date: '2026-11-10T16:54:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 milestone: m-17
 dependencies: []
 priority: medium
@@ -19,7 +19,9 @@ owns:
   - "internal/combat"
 exclusive: []
 contracts: []
-result: " closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin without a shield still attacks; fight.tick logged."
+result: "closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin without a shield still attacks; fight.tick logged. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "next"
+live_check: "Paladin without a shield (build skill refused by gear): success = fight.tick lines logged with the basic Attack fallback and kills continue; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description

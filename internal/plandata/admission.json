@@ -6,7 +6,7 @@
       "evidence": 1, "evidence_ref": "single incident: needs seed set",
       "areas": [10, 5],
       "minLevel": {"melee": 7, "caster": 8},
-      "minMaxLife": {"melee": 180, "caster": 100},
+      "minMaxLife": {"melee": 180},
       "kit": {"healing": 2, "portal": 1}
     },
     {"id": "act2_sewers", "evidence": 1, "evidence_ref": "SME ballpark 2026-11-26 and quest legacyFloor (U); caster life 130 from the Necromancer SME delta (docs/probes/necro-readiness-2026-11-26.md, S): needs seed set", "areas": [47, 48, 49], "minLevel": {"melee": 14, "caster": 16}, "kit": {"healing": 2, "portal": 1}, "minMaxLife": {"melee": 120, "caster": 130}},

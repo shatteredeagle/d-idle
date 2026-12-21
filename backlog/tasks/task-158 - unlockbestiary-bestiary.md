@@ -1,7 +1,7 @@
 ---
 id: TASK-158
 title: 'unlockbestiary: bestiary'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-08T03:16:00Z'
@@ -11,11 +11,12 @@ labels:
   - feature
   - lane-api
 milestone: m-4
-dependencies:
-  - TASK-153
+dependencies: []
 priority: low
 ordinal: 136000
 card: "unlockbestiary"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/unlockbestiary.go"
   - "internal/watch/unlockbestiary_test.go"
@@ -27,7 +28,9 @@ owns:
   - "docs/unlock-bestiary.md"
 exclusive: []
 contracts: []
-result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock and ./cmd/d2bot (-run BestiaryWired|BestiaryWithout) pass; golden payloads at 10 and 50 kills, spoiler rule, replay, restart persistence (TestBestiaryGoldenTwoClasses, TestBestiarySpoilerRule, TestBestiaryReplayAndUnlisted, TestBestiaryWiredWithTableAndRestart). Fixtures only; NOT verified live or in a browser. Stays open: AC #5 (panel in a browser) and #6 (live run) unticked; kind names unchecked against the real monstats (U). closecards3 Remaining (live): #5, #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: panel  Cain s notes  renders correctly in a real browser (no browser check run yet)."
+result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock and ./cmd/d2bot (-run BestiaryWired|BestiaryWithout) pass; golden payloads at 10 and 50 kills, spoiler rule, replay, restart persistence (TestBestiaryGoldenTwoClasses, TestBestiarySpoilerRule, TestBestiaryReplayAndUnlisted, TestBestiaryWiredWithTableAndRestart). Fixtures only; NOT verified live or in a browser. Stays open: AC #5 (panel in a browser) and #6 (live run) unticked; kind names unchecked against the real monstats (U). closecards3 Remaining (live): #5, #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: panel  Cain s notes  renders correctly in a real browser (no browser check run yet). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Offline proof (fixtures, golden payloads, wiring tests) is the acceptance; the browser render and live-run boxes are dismissed by ADR 0031 and stay unticked (they move to docs/live-checks.md)."
+verified: offline
+evidence: "go test ./internal/watch ./internal/unlock ./cmd/d2bot (-run named in the result, 2026-11-08); browser and live-panel boxes dismissed by ADR 0031 point 1 (synthetic proof replaces a user look); class O in docs/probes/verify-matrix-2026-12-17.md Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

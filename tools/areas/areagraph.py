@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Area numbers for docs/research/areas-proposal-2026-12-14.md. Read-only; standard library; needs `go` and `git`.
 
-An AREA is the second level under a lane: `<lane>/<name>` (bot/vault, bot/combat, api/vault ...). The area manifest is
+An AREA is the second level under a lane: `<lane>/<name>` (hero/vault, bot/nav, api/vault ...). The area manifest is
 tools/areas/areas.tsv (`<path prefix><TAB><lane>/<name>`; the longest prefix wins; a prefix may end inside a file
 name, so `cmd/d2bot/vault` claims cmd/d2bot/vault*.go). The lane manifest is the lanes plan's (tools/lanes/lanes.tsv
 once card lanemanifest lands, the draft under docs/research/lane-drafts/ until then).
@@ -401,7 +401,7 @@ def merged_branches(since):
 
 # The composition hub wires every area, so "leans elsewhere" does not count references to or from it.
 HUBS = {"bot/loop"}
-CODE_LANES = {"ui", "api", "bot", "core", "lab", "ship", "ops"}
+CODE_LANES = {"ui", "api", "bot", "hero", "core", "lab", "ship", "ops"}
 
 
 def cmd_history(r, argv):

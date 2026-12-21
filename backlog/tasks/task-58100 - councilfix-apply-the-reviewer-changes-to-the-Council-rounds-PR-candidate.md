@@ -1,7 +1,7 @@
 ---
 id: TASK-58100
 title: 'councilfix: apply the reviewer changes to the Council rounds PR candidate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T09:00:00Z'
@@ -16,10 +16,10 @@ ordinal: 58100000
 card: "councilfix"
 no_milestone: "upstream PR candidate, reviewer changes"
 branch: agent/councilfix
-result: "C1-C5 applied on fork branch didle/council-rounds-pr2 (landed flails close the flail round; dead Death fields dropped; text fixes in the draft). d2d test_council_rounds on 211 rows (161 original + 47 cursor-flail + 3 noland rows from the reviewer's oracle, re-run here): parent 353 mismatching deaths, earlier revision 9, now 0. Offline (emulator and d2d test on the worker host), not verified live; re-verification requested"
+result: "closed: re-verification PASS (text only) docs/probes/council-rounds-reverification-2026-12-11.md; PR merged upstream (#1051, docs/upstream/pack-inventory-2026-12-17.md)."
 lane: next
-verified: U
-evidence: "merged via queue #2898 (commit c48a918, 2026-12-11); not verified live"
+verified: offline
+evidence: "docs/probes/council-rounds-reverification-2026-12-11.md; docs/upstream/pack-inventory-2026-12-17.md"
 owns:
   - "docs/upstream/drafts/council-rounds.md"
   - "docs/research/prnext3-council-rounds-2026-12-11.md"
@@ -41,3 +41,5 @@ Apply the councilverify changes C1-C5 to the Council rounds upstream PR candidat
 - [x] #2 C2-C5 text and dead fields fixed
 - [x] #3 d2d test re-run with D2_REQUIRE_DATA=1: 0 mismatches
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). closed: re-verification PASS (text only) docs/probes/council-rounds-reverification-2026-12-11.md; PR merged upstream (#1051, docs/upstream/pack-inventory-2026-12-17.md).

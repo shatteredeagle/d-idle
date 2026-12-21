@@ -1,7 +1,7 @@
 ---
 id: TASK-6910
 title: 'slgearres: fresh earned Paladin to Andariel, A/B results (partial)'
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T08:00:00Z'
@@ -16,7 +16,6 @@ ordinal: 737000
 card: "slgearres"
 no_milestone: "owner experiment 2026-12-06"
 branch: agent/slgear2
-lane: next
 verified: U
 partial: true
 partial_reason: "seeds 2604 and 2605 relaunched on tip 9a9177103; the table is written for seeds 2600 to 2603"
@@ -24,7 +23,7 @@ owns:
   - "docs/probes/slgear-earned-2026-12-07.md"
   - "docs/gear-score-equip.md"
 evidence: "runner results of jobs 20261206-225811-3de70b-995d64, 20261206-232950-17ec1-d20169, 20261207-023131-32d555-2d312d, 20261207-023219-32f9d9-20e068, 20261207-042615-81d57-a1b898, 20261207-051716-146c13-76af5b"
-result: "Partial Earned comparison written down: arm A killed Andariel on 2601 and 2603 (489 and 632 game minutes), arm B on 2600, 2601 and 2603 (391 to 525); old-tip stalls and the 2602 RED/VOID spelled out. UNDECIDED, n small, no interval. Not verified: seeds 2604 and 2605, the displayed run label."
+result: "obsolete (partial record kept): the SL start table plus gear-score A/B on seeds 2600 to 2603 is written in docs/probes/slgear-earned-2026-12-07.md (EARNED, UNDECIDED, n small); the question it served was decided by the owner order of 2026-12-17 (switch everything to the SoloLeveling setup after the aligned earned kills, docs/decisions.md 2026-12-17 line). Seeds 2604 and 2605 were never added (AC 2 not claimed). Closed by bclean-todo1 2026-12-20."
 exclusive: []
 contracts: []
 ---

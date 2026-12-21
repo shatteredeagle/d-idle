@@ -1,7 +1,7 @@
 ---
 id: TASK-74660
 title: 'uiskilltabs: the Builds skill trees use the game''s tab names'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:35:00Z'
@@ -19,15 +19,15 @@ ordinal: 68891000
 card: "uiskilltabs"
 branch: agent/uiskilltabs
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/builds.dart"
   - "ui/lib/state/panel_models.dart"
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live: Builds skill trees show trees[].name as heading and tab label, Tree N only when empty"
-evidence: "flutter test test/builds_test.dart (11 pass), flutter analyze clean, python3 -I ui/tools/wirecheck.py green"
+result: "merged, not verified live: Builds skill trees show trees[].name as heading and tab label, Tree N only when empty | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/builds_test.dart (11 pass), flutter analyze clean, python3 -I ui/tools/wirecheck.py green | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

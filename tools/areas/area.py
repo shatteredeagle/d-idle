@@ -2,12 +2,12 @@
 """What an area session asks about its area. Standard library; `test` needs `go`, the rest only git.
 
   python3 -I tools/areas/area.py list                      # the areas and how many files each claims
-  python3 -I tools/areas/area.py files bot/vault           # every tracked file of the area
-  python3 -I tools/areas/area.py slice vault               # the same name in every lane (bot/vault, api/vault, ui/vault ...)
-  python3 -I tools/areas/area.py pkgs bot/vault            # its Go packages as ./paths (whole directories only)
+  python3 -I tools/areas/area.py files hero/vault          # every tracked file of the area
+  python3 -I tools/areas/area.py slice vault               # the same name in every lane (hero/vault, bot/vault, api/vault ...)
+  python3 -I tools/areas/area.py pkgs hero/vault           # its Go packages as ./paths (whole directories only)
   python3 -I tools/areas/area.py of <path>...              # the area of each path
   python3 -I tools/areas/area.py touched [--base origin/main]   # areas the branch's diff touches, one per line
-  python3 -I tools/areas/area.py test bot/vault [--base REF]    # the area's tests as CI runs them (short, no game tables, -p 1)
+  python3 -I tools/areas/area.py test hero/vault [--base REF]    # the area's tests as CI runs them (short, no game tables, -p 1)
 
 `test` runs `D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1` on the area's packages, then `go test ./tools/areas`
 (the import rules). With --base it first prints the areas the diff touches and runs nothing when the area is not among them.

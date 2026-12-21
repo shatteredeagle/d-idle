@@ -9,7 +9,7 @@ updated_date: '2026-12-17 03:16'
 labels:
   - bot
   - bug
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 802241
@@ -20,8 +20,10 @@ lane: next
 verified: U
 partial: true
 partial_reason: "AC2 needs a lab replay of a run with the pinned detector (d2why -detect)"
-result: "merged, not verified live. pinFight helper (pinfight.go) is wired into the fight loop in fight.go by card pinwire (commit dbffdc9a0); unit tests incl. TestPinFightWiredIntoClear on Sorceress and Paladin pass offline. AC2 (d2why -detect pinned count on a replayed run) not run: needs a lab replay."
+result: "merged, not verified live. pinFight helper (pinfight.go) is wired into the fight loop in fight.go by card pinwire (commit dbffdc9a0); unit tests incl. TestPinFightWiredIntoClear on Sorceress and Paladin pass offline. AC2 (d2why -detect pinned count on a replayed run) not run: needs a lab replay. Cleanup 2026-12-20: stays Verify, with a finding: pinned time is still large on earned logs."
 evidence: "go vet ./internal/combat; go test -count=1 -p 1 -run PinFight ./internal/combat ok on origin/main 9f3ed6eb6"
+live_check: "d2why -detect over the bot log of an earned Paladin run on a build with pinFight; success: pinned episodes and seconds fall against the same detector on the logs of 2026-12-16 (265 episodes, 13586 s of 21553 s)"
+lane_note: "needs-triage finding: d2why -detect on earned runs 6108 (2026-12-16) and 6102 (run1) reports 265 pinned episodes (13586 s without a swing in a 21553 s log) and 123 episodes (1998 s of 6711 s); the pin fix is wired but the pinned count did not fall to the card's target"
 owns:
   - "internal/combat/pinfight.go"
   - "internal/combat/pinfight_test.go"

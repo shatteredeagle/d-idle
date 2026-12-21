@@ -10,7 +10,7 @@ labels:
   - feature
   - lane-bot
 dependencies: []
-priority: medium
+priority: low
 ordinal: 768000
 card: "bosscure"
 no_milestone: "follows sololeveling research"
@@ -27,6 +27,7 @@ owns:
   - "internal/plandata/bosscure_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). AC 2 the thawing short line: Duriel (Act 2, open for the Paladin) is the live half; Mephisto is Act 3 (frozen chain)."
 ---
 
 ## Description

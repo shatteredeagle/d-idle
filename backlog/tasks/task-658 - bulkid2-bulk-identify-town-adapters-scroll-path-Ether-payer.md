@@ -32,7 +32,9 @@ owns:
   - "docs/design/bulk-identify-2026-11-18.md"
 exclusive: []
 contracts: []
-result: "Town adapters (Mover, Lister, CainTalk), the bulkid chore after identify, file journal with recovery under any policy, Cain quest word gate, scroll path (policy 2, buys only with town.identifyTome) and an Ether tap payer built offline with must-fail tests. NOT run live: the Cain drill is design sections 9 and 11. Ether charge semantics (what replaces the identify tool) is U. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live Cain drill (design sections 9 and 11) run."
+result: "Town adapters (Mover, Lister, CainTalk), the bulkid chore after identify, file journal with recovery under any policy, Cain quest word gate, scroll path (policy 2, buys only with town.identifyTome) and an Ether tap payer built offline with must-fail tests. NOT run live: the Cain drill is design sections 9 and 11. Ether charge semantics (what replaces the identify tool) is U. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live Cain drill (design sections 9 and 11) run. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: later
+live_check: "live Cain drill of docs/design/bulk-identify-2026-11-18.md sections 9 and 11 on a lab slot: success = bulk identify trip runs through the town adapters, journal recovers, scroll path buys only with town.identifyTome"
 ---
 
 ## Description

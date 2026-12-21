@@ -9,6 +9,7 @@ updated_date: '2026-11-25T05:27:00Z'
 labels:
   - watch
   - feature
+  - lane-bot
 milestone: m-20
 dependencies: []
 priority: medium
@@ -30,7 +31,9 @@ owns:
 exclusive: []
 contracts: []
 allow-adr: true
-result: "Built offline and Proving Ground GREEN on the devp29 binary (swap and 10-piece wearset, Paladin 11, builder lab). NOT verified live on the sandbox image (needs devp29); Sorceress 3 not run. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check on the sandbox image (needs the devp29 image)."
+result: "Built offline and Proving Ground GREEN on the devp29 binary (swap and 10-piece wearset, Paladin 11, builder lab). NOT verified live on the sandbox image (needs devp29); Sorceress 3 not run. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check on the sandbox image (needs the devp29 image). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: later
+live_check: "live check on the sandbox image with the devp29 fork build: vault Equip and Wear set write the items at once (item equipdirect, item wearset), displaced pieces become vault records; Sorceress 3 row not run yet; success = GREEN on both classes, writes limited to the ADR 0029 purpose"
 ---
 
 ## Description

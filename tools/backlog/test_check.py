@@ -136,7 +136,8 @@ class T(unittest.TestCase):
 
     def test_code_lane_labels(self):
         # a code lane label is optional, in the closed set, and at most one per card (docs/backlog-howto.md "Code lanes")
-        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot")), task(2, "b", labels=("watch", "feature", "lane-ui"))]), [])
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot")), task(2, "b", labels=("watch", "feature", "lane-ui")), task(3, "c", labels=("bot", "feature", "lane-hero"))]), [])
+        self.assertTrue(any("more than one code lane" in x for x in self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot", "lane-hero"))])))
         out = self.run_dir([task(1, "a", labels=("bot", "feature", "lane-ui", "lane-api"))])
         self.assertTrue(any("more than one code lane" in x and "lane-api lane-ui" in x for x in out), out)
         self.assertTrue(any("unknown label 'lane-backend'" in x for x in self.run_dir([task(1, "a", labels=("bot", "feature", "lane-backend"))])))

@@ -1,7 +1,7 @@
 ---
 id: TASK-16600
 title: 'soakmac1208: 8 hour soak of the didle 0.1.5 darwin-arm64 bundle on the M4'
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T05:20:00Z'
@@ -16,14 +16,13 @@ ordinal: 737000
 card: "soakmac1208"
 no_milestone: "release gate: 8 hour soak per OS"
 branch: agent/soakmac1208
-lane: next
 verified: U
 partial: true
 partial_reason: "soak runs until 08:15 EST; verdict added after it ends"
 owns:
   - "docs/process/soak-mac-2026-12-08.md"
-evidence: "started 2026-12-08 00:14 EST on the M4, macsoak.sh, folder ~/macsoak-0.1.5-20261208-0014; first sample shows running, game ok"
-result: "Soak started, not finished. Read the verdict in docs/process/soak-mac-2026-12-08.md after 08:15 EST."
+evidence: "docs/process/soak-mac-2026-12-08.md status line; release/gates.json"
+result: "obsolete: the 0.1.5 Mac soak verdict was never written (docs/process/soak-mac-2026-12-08.md still says running) and that bundle is four releases old; the current release soak evidence is tracked per version in release/gates.json (soaked_version 0.1.9). No pass or fail is claimed for 0.1.5. Closed by bclean-todo1 2026-12-20."
 exclusive: []
 contracts: []
 ---

@@ -1,15 +1,16 @@
 ---
 id: TASK-1599
 title: 'dark-bot.savePointInPlace: dark-launch knob bot.savePointInPlace (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T02:35:13Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
+  - by-design
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +22,8 @@ owns:
   - "data/darklaunch/bot.savePointInPlace.json"
 exclusive: []
 contracts: []
+lane: waiting-owner
+lane_note: "backlog cleanup 2026-12-20: ledger row bot.savePointInPlace is by_design (owner-gated) and the mirror is now Deferred. Owner question (open since 2026-12-05, ledger note 'owner decision pending'): turn on the adaptive save point (bot.savePointCapMin and bot.savePointRiskPct, arm B of docs/adaptive-save.md) and the in-place d2d save verb (bot.savePointInPlace) after a measured arm, or keep today's fixed save interval with all three at 0? Code card TASK-1597 (adaptsave) is in Verify."
 ---
 
 ## Description

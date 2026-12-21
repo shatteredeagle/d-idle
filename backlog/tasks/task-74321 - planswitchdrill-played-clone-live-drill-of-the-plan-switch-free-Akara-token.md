@@ -28,6 +28,7 @@ contracts: []
 partial: true
 partial_reason: "card only; the live drill needs a night window and a free hidden instance"
 result: "card created; drill not run; needs a night window and a free hidden instance (owner go for the night)"
+lane_note: "bclean-todo1 2026-12-20: kept To Do. respec.planSwitch is still dark with review_by 2026-12-23 (data/darklaunch/respec.planSwitch.json, extended 2026-12-16 to wait for the earned runs); the drill is the evidence for that row. Needs a night window and a free hidden instance."
 ---
 
 ## Description

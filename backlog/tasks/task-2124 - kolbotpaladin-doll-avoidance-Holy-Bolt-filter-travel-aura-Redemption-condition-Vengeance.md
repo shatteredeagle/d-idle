@@ -8,14 +8,14 @@ created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 748000
 card: "kolbotpaladin"
 branch: agent/kolbotpaladin
-lane: next
+lane: later
 ship: on
 verified: U
 partial: true
@@ -27,6 +27,7 @@ owns:
   - "internal/combat/aura_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). ACs 1 to 4 merged (palskills 66fc68c5c); only AC 5, a Vengeance driver for the zealer build, is open; the shipping Paladin follows the SL tables."
 ---
 
 ## Description

@@ -30,7 +30,8 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live. A boss try counts toward AutoRetry.Max only once the hero is seen in the boss area (autoInput fills BossHere from rt.bossArea). A restart loses the pending try, so the cap can only be too permissive (boss_failed comes later); retries stay gated by the level/armour/merc rule. AC4 (seed 6186 replay) is lane-lab."
-evidence: "go vet + go test -p 1 ./internal/questboard (TestBossTryCountsOnlyInBossArea, Paladin+Sorceress)"
+evidence: "go vet + go test -p 1 ./internal/questboard (TestBossTryCountsOnlyInBossArea, Paladin+Sorceress); cleanup 2026-12-20: kept Verify, AC4 open; no completed arm after the merge exists yet (RT6186-RT6188 are running) and the older night logs carry no explicit marker."
+live_check: "Seed 6186 replay on a pin containing bosstry (merge 1069e6e966; the running arms RT6186-RT6188 on pin fb48b7cfa have it): the board does not log boss_failed before area 37 is entered; compare RG6186-style logs (3 tries noted without boss-area entry)."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-38
 title: 'ladder-t2: Runner tier: urgency stage 2 and the unwired T2 points'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:02:00Z'
@@ -17,13 +17,14 @@ dependencies: []
 priority: low
 ordinal: 38000
 card: "ladder-t2"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/ladder-t2.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: T2 Runner urgency stage 2 and the unwired T2 points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md). No work was done. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0034-no-live-questions.md; docs/adr/0036-idle-vs-play-balance.md"
 ---
 
 ## Description

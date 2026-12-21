@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "first sweep note written (docs/research/priorart/sweep-2026-12.md): gh refresh of 43 repos, searches, Arctic Shift titles; not verified live (docs only). REGISTER.md and the reading queue NOT edited (outside owns): changes proposed in the note; next sweep card not created (brief). AC2 open."
+lane_note: "bclean-todo1 2026-12-20: kept To Do. AC 2 (REGISTER.md and reading queue updated from docs/research/priorart/sweep-2026-12.md, next sweep card created) is outside this card's owns; the coordinator creates the January sweep card in the first week of 2027-01."
 ---
 
 ## Description

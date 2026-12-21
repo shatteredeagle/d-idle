@@ -13,10 +13,7 @@ labels:
   - lane-bot
 milestone: m-4
 dependencies:
-  - TASK-166
-  - TASK-169
   - TASK-170
-  - TASK-94
 priority: low
 ordinal: 149000
 card: "pactnightmare"
@@ -26,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: needs Baal in Normal, frozen (no new Act 3-5 quest chains until a class is green there); dependencies TASK-166 and TASK-169 Done and TASK-94 (closed obsolete) removed. Unfreeze: a class green through Act 5 Normal and the owner lifts the Act 3-5 freeze."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-74533
 title: 'nightprep: night.sh pins the d7bdc011c09b config for the Paladin check'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:54:00Z'
@@ -17,9 +17,9 @@ ordinal: 68813000
 card: "nightprep"
 branch: agent/nightprep
 lane: next
-verified: U
-evidence: "merged via queue #3321 (commit d554d8e, 2026-12-15); not verified live"
-result: "NIGHT_CFG default now d7bdc011c09b (matches release/gates.json and effcfg at origin/main); night_test.sh green; dry runs only, not verified live"
+verified: offline
+evidence: "bash tools/night_test.sh; effcfg hash in results of night-2026-12-15..18 ; earlier: bash tools/night_test.sh; effcfg hash in results of night-2026-12-15..18 ; earlier: merged via queue #3321 (commit d554d8e, 2026-12-15); not verified live"
+result: "NIGHT_CFG default now d7bdc011c09b (matches release/gates.json and effcfg at origin/main); night_test.sh green; dry runs only, not verified live | Cleanup 2026-12-20 (bclean-verify7): NIGHT_CFG default pinned; night_test.sh green; the pin is the config hash the earned nights since 12-15 ran under (RUN.txt/effcfg) | Cleanup 2026-12-20 (bclean-verify7): NIGHT_CFG default pinned; night_test.sh green; the pin is the config hash the earned nights since 12-15 ran under (RUN.txt/effcfg)"
 owns:
   - "tools/night.sh"
   - "tools/night_test.sh"

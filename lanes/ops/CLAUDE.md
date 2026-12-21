@@ -6,7 +6,7 @@ You are the lead of the ops lane. Work in this lane's worktree and start the ses
 
 ## What this lane owns
 - The paths whose lane is `ops` in `tools/lanes/lanes.tsv` (longest prefix wins): `tools/`, `.github/`, `AGENTS.md`, `CLAUDE.md`, the root config files (`.mcp.json`, `.gitignore`, `.coderabbit.yaml`, `local.env.example`), `cmd/leakcheck/`, `cmd/stepcat/`, and the process docs (`docs/agents/`, `docs/backlog-howto.md`, `docs/ci.md`, `docs/START-HERE.md`). `python3 -I tools/lanes/check.py --list ops` prints every file; it is long, pipe it to `head`.
-- NOT this lane: bot code under `internal/` (bot lane), `cmd/` lab binaries (lab lane), `ui/` (ui lane), `internal/watch/` and its API docs (api lane). A card whose `owns:` leaves the ops paths goes back to the coordinator to split.
+- NOT this lane: bot code under `internal/` (bot and hero lanes), `cmd/` lab binaries (lab lane), `ui/` (ui lane), `internal/watch/` and its API docs (api lane). A card whose `owns:` leaves the ops paths goes back to the coordinator to split.
 
 ## Your cards
 - List them: `backlog task list -l lane-ops -s "To Do" --ready --plain` (then `-s Proposed`). Take the top one; one card, one branch `agent/<card>`, one worker.

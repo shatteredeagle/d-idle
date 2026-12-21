@@ -12,14 +12,15 @@ labels:
   - gate
 milestone: m-22
 dependencies: []
-priority: low
+priority: high
 ordinal: 437000
 card: "epic-act1"
 owns:
   - "docs/epics/epic-act1.md"
 exclusive: []
 contracts: []
-lane: later
+lane: next
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -40,3 +41,9 @@ Act I epic (Normal). Quests, bosses and areas below; the living status is docs/e
 - [ ] #6 Docs: an act page in docs/ (docs/act1check.md, docs/boss.md, docs/act-plan.md) with the quest map and known issues, current with the board data.
 - [ ] #7 Works for the default Sorceress and at least one other class (build flexibility rule); drill matrix rows exist for both.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: the current top goal (owner order of work 2026-12-14: earned Act 1 on the shipping engine first); priority raised to high, lane next. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

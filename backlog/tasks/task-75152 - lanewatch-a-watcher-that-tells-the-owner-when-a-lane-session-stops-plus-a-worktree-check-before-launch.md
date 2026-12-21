@@ -26,7 +26,8 @@ owns:
 exclusive: []
 contracts: []
 result: "lanewatch.sh written and tested offline against fake status and handoff files; not installed, not run against real lanes (not verified live)"
-evidence: "bash tools/lanes/lanewatch_test.sh -> lanewatch_test: ok"
+evidence: "bash tools/lanes/lanewatch_test.sh -> lanewatch_test: ok; cleanup 2026-12-20: kept Verify, offline test against fake status files only; never run against real lanes."
+live_check: "Install lanewatch.sh on the lane host and let one lane session stop: the owner is told once, and the worktree check refuses a launch from a dirty worktree."
 ---
 
 ## Description

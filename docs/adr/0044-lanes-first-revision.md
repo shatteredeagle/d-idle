@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0044: Lanes, first revision: work is split by path into session lanes
 
+> Amended 2026-12-20 by [ADR 0045](0045-bot-lane-split.md): the bot lane splits into bot (campaign and orchestration) and hero (combat and economy).
+
 Source: owner, 2026-12-14 (V, relayed by the coordinator): popup answers to the twelve questions of [the lanes proposal](../research/lanes-proposal-2026-12-14.md), a one-by-one review the same day (eleven kept, one changed), and approval of the drafted index lines as written ([draft](../research/lanes-decisions-lines-draft-2026-12-14.md)). The owner's words for the whole: a FIRST REVISION, NOT PERMANENT. This ADR carries decisions 1, 3, 5, 7, 8, 11 and 12; decisions 2, 4, 6, 9 and 10 are index lines in [decisions.md](../decisions.md) only. Status stays `proposed` until the ui pilot record (card uipilot, `docs/probes/lane-pilot-ui.md`) exists; the record's go or no-go decides whether it becomes `accepted` or is amended.
 
 ## Context

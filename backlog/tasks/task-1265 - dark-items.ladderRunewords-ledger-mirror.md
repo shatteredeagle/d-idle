@@ -1,15 +1,13 @@
 ---
 id: TASK-1265
 title: 'dark-items.ladderRunewords: dark-launch knob items.ladderRunewords (ledger mirror)'
-status: Deferred
+status: Done
 assignee:
   - user
 created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
-  - by-design
 milestone: m-13
 dependencies: []
 priority: low
@@ -21,6 +19,8 @@ owns:
   - "data/darklaunch/items.ladderRunewords.json"
 exclusive: []
 contracts: []
+result: "ledger row default-on (data/darklaunch/items.ladderRunewords.json): owner go 2026-12-16, default 1 (card ladderrw, TASK-74791; docs/decisions.md 2026-12-17 line). Status synced by tools/backlog/darkcards.py sync in backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "commit c6861182b6 (ladderrw)"
 ---
 
 ## Description
@@ -33,5 +33,5 @@ Mirror of data/darklaunch/items.ladderRunewords.json, kept by tools/backlog/dark
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->

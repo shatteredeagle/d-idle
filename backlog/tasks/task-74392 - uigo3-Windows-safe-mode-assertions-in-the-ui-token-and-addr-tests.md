@@ -1,7 +1,7 @@
 ---
 id: TASK-74392
 title: 'uigo3: Windows-safe mode assertions in the ui token and addr tests'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:06:00Z'
@@ -16,12 +16,13 @@ card: "uigo3"
 no_milestone: "main CI red: test-windows"
 branch: agent/uigo3
 lane: next
-verified: U
+verified: offline
+evidence: "ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests); GOOS=windows go vet ./cmd/didlebundle ; earlier: ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests); GOOS=windows go vet ./cmd/didlebundle"
 owns:
   - "cmd/didlebundle/uiapp_test.go"
   - "cmd/didlebundle/uiaddr_test.go"
 exclusive: []
-result: "Mode assertions guarded with runtime.GOOS != windows; GOOS=windows go vet and the Linux tests pass; the Windows CI job itself not run here"
+result: "Mode assertions guarded with runtime.GOOS != windows; GOOS=windows go vet and the Linux tests pass; the Windows CI job itself not run here | Cleanup 2026-12-20 (bclean-verify7): Windows-safe mode assertions: GOOS=windows go vet clean and the test-windows job is green on main | Cleanup 2026-12-20 (bclean-verify7): Windows-safe mode assertions: GOOS=windows go vet clean and the test-windows job is green on main"
 contracts: []
 ---
 

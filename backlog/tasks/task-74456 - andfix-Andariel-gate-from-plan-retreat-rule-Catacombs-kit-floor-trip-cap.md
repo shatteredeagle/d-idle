@@ -1,7 +1,7 @@
 ---
 id: TASK-74456
 title: 'andfix: Andariel gate from plan, retreat rule, Catacombs kit floor, trip cap'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:31:00Z'
@@ -18,9 +18,9 @@ no_milestone: "overnight baseline follow-up"
 branch: agent/andfix
 lane: next
 ship: dark
-verified: U
-evidence: "merged via queue #3263 (commit 5143b52, 2026-12-14); not verified live"
-result: "P3 knob boss.andarielGateFromPlan (dark, 0): the Andariel wall also wants the class actgates.json row. P1 (data, on): Andariel rows drink at 60, retreat at 45 or under 60 with no potion, no crowd line above 50. P4 knob route.catacombsMinHealing (dark, 0): no entry to areas 33 to 37 below N healing potions, no relax. P2 knob town.tripMaxPerHour (dark, 0): routine potion trips capped per game hour. Offline unit tests only, not verified live. Release pin bump (owner decision 2026-12-14): config hash 8d39e0c57491 -> d7bdc011c09b in release/gates.json, tools/night-precheck.sh, tools/night-precheck_test.sh."
+verified: live
+evidence: "docs/probes/earned-andariel-recert-2026-12-15.md; docs/probes/earned-andariel-treatment-2026-12-16.md; data/darklaunch/boss.andarielGateFromPlan.json, route.catacombsMinHealing.json ; earlier: docs/probes/earned-andariel-recert-2026-12-15.md; docs/probes/earned-andariel-treatment-2026-12-16.md; data/darklaunch/boss.andarielGateFromPlan.json, route.catacombsMinHealing.json ; earlier: merged via queue #3263 (commit 5143b52, 2026-12-14); not verified live"
+result: "P3 knob boss.andarielGateFromPlan (dark, 0): the Andariel wall also wants the class actgates.json row. P1 (data, on): Andariel rows drink at 60, retreat at 45 or under 60 with no potion, no crowd line above 50. P4 knob route.catacombsMinHealing (dark, 0): no entry to areas 33 to 37 below N healing potions, no relax. P2 knob town.tripMaxPerHour (dark, 0): routine potion trips capped per game hour. Offline unit tests only, not verified live. Release pin bump (owner decision 2026-12-14): config hash 8d39e0c57491 -> d7bdc011c09b in release/gates.json, tools/night-precheck.sh, tools/night-precheck_test.sh. | Cleanup 2026-12-20 (bclean-verify7): P1 data (drink 60, retreat 45) is live and ran in earned runs 12-15 and 12-16; P3/P4 are dark knobs, switched on in the 12-16 lab arm: `route guard: catacombs entry needs 3 healing potions` 50-155 times per run, no visible change for P3; the knobs stay dark in data/darklaunch (review_by 2026-12-30) | Cleanup 2026-12-20 (bclean-verify7): P1 data (drink 60, retreat 45) is live and ran in earned runs 12-15 and 12-16; P3/P4 are dark knobs, switched on in the 12-16 lab arm: `route guard: catacombs entry needs 3 healing potions` 50-155 times per run, no visible change for P3; the knobs stay dark in data/darklaunch (review_by 2026-12-30)"
 owns:
   - "internal/bot/andarielfloor.go"
   - "internal/bot/andplan_test.go"

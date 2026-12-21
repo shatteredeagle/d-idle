@@ -16,9 +16,10 @@ ordinal: 51801000
 card: "w-mercprice"
 no_milestone: "follow-up to the held 0.1.9 merc stack"
 branch: agent/land019-p3
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3155 (commit 8d131ac, 2026-12-13); not verified live"
+live_check: "earned Act 2 run (Paladin): the hire step reads Ready at the real Desert price band (hireprice.json) and hires; success = hire log line with the price paid"
 owns:
   - "internal/plandata/hireprice.go"
   - "internal/plandata/hireprice.json"
@@ -59,3 +60,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 Hire gates use the real Normal price by act, difficulty and clvl
 - [x] #2 Wrong 360 constants, comments, test data and doc lines fixed
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: earned Act 2 run (Paladin): the hire step reads Ready at the real Desert price band (hireprice.json) and hires; success = hire log line with the price paid

@@ -11,14 +11,14 @@ updated_date: '2026-12-20T02:20:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 milestone: m-15
 dependencies: []
 priority: high
 ordinal: 69083000
 card: "repairgold"
 result: "merged, not verified live. needRepair (internal/town/chores.go) now adds tpReserve (resource KitTPGold, whenever no scroll is carried: an EMPTY tome counts as none, as in RG6186 tome true tp 0) to the automatic repair cost, so Repair All is skipped when it would eat the scroll gold; a requested repair (Repair now) is unchanged. tpfirst dropped: not reproduced; canpaytrip dropped: the trip fires, repair eats the scroll gold"
-evidence: "RG6186 bot.log.zst (zstdcat) lines 153339-155623: 12:03:35 route waive refuse can pay gold 154; 12:03:39 town trip recovery restock gold 154; 12:03:40 shop visit bought {} spent 147 gold 7 broke tp 0 tome true; town budget byChore repair -147 left 7; chores done [repair, shop]; 12:03:52 shop bought Scroll of Town Portal (gold left 153). go test -p 1 ./internal/town ./internal/bot ok on the worker host; TestRepairLeavesTheScrollGold (Sorceress, Paladin; empty-tome case fails with the no-tome condition); AC3 replay not run"
+evidence: "RG6186 bot.log.zst (zstdcat) lines 153339-155623: 12:03:35 route waive refuse can pay gold 154; 12:03:39 town trip recovery restock gold 154; 12:03:40 shop visit bought {} spent 147 gold 7 broke tp 0 tome true; town budget byChore repair -147 left 7; chores done [repair, shop]; 12:03:52 shop bought Scroll of Town Portal (gold left 153). go test -p 1 ./internal/town ./internal/bot ok on the worker host; TestRepairLeavesTheScrollGold (Sorceress, Paladin; empty-tome case fails with the no-tome condition); AC3 replay not run; cleanup 2026-12-20: kept Verify, AC3 only says \"or the card says not verified live\"; the cleanup scan found no \"shop visit bought\" lines in RG6186 or RK6186C to compare, so the check has no marker yet."
 branch: agent/repairgold
 lane: next
 verified: U
@@ -29,6 +29,7 @@ owns:
   - "internal/town/route_test.go"
 exclusive: []
 contracts: []
+live_check: "Seed 6186 replay on a pin with repairgold (merge 4d7ea5b909; in the running arms RT6186-RT6188): in every town visit with tp 0 and gold below repair cost plus resource.KitTPGold, the \"town budget\" repair spend stays at gold minus KitTPGold or the repair is skipped; no \"chores done [repair, shop]\" where repair took the scroll gold."
 ---
 
 ## Description

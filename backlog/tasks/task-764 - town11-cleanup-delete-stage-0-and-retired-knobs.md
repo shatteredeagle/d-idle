@@ -8,10 +8,10 @@ created_date: '2026-11-21T04:53:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-15
 dependencies:
-  - TASK-715
+  - TASK-1276
 priority: low
 parent_task_id: TASK-1332
 ordinal: 351000
@@ -25,8 +25,9 @@ owns:
 exclusive: []
 contracts:
   - "town-basics"
-lane: next
+lane: parked
 result: "NOT DONE, blocked on a precondition (no code changed): the card deletes stage 0, and stage 0 is today the default path (town.plan default 0, stages 3 to 5 still dark, townflip-p5 section 3 flip sequence not run, no release at stage 5). Deleting bankFirst/withdrawShop (read at internal/town/basicsfix.go:100,257,268 and stash.go:131; defined in internal/env/tuning_town.go:57,58,147,148 and mirrored in cmd/d2drill/stash_lab.go:35-43, both outside owns) would change the live default. Follow-up when stage 5 has held one release: make the stage 3 behaviour unconditional, drop the two knobs plus their rows in tuning_town.go, regenerate docs/knobs.md with go run ./tools/knobdump -write, reword the town-basics contract (bank before the shop) in the same branch, run the B4 set twice per class. Checkboxes left open. Offline slice done (agent/town11): deletion plan in townflip-p5 section 6; every read of bankFirst/withdrawShop now goes through townLegacy()/bankFirst()/withdrawShop() in internal/town/planshadow.go, test TestTownLegacySeamMatchesTheOldExpressions proves identical behaviour at town.plan 0..3 (not live). Remaining (live): AC 1 stage 0 deletion blocked until the townflip-p5 flip sequence has run and a release sits at stage 5; AC 2 B4 set green twice per class."
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: deleting stage 0 is blocked until town.plan graduates (ledger row data/darklaunch/town.plan.json is enabled, code default 0; mirror card TASK-1276 closes when it goes default-on); dependency TASK-715 Done replaced by TASK-1276. Unfreeze: stage 5 held one release."
 ---
 
 ## Description
@@ -34,7 +35,7 @@ result: "NOT DONE, blocked on a precondition (no code changed): the card deletes
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: once town.plan stage 5 is the default, the stage 0 town code and its knobs are dead weight. Done when: stage 0 and the bankFirst, withdrawShop and duplicate trip knobs are gone and the B4 set is green twice per class.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

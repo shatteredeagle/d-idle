@@ -10,7 +10,7 @@ labels:
   - bot
   - bug
   - merged-not-verified
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 735000
@@ -18,6 +18,7 @@ card: "imbuepick"
 no_milestone: "follows questbot"
 branch: agent/imbuepick2
 lane: next
+live_check: "An Earned Paladin run that reaches clvl 20 and hands in the Malus (Charsi imbue, quest imbue): grep the bot log for the imbue pick lines and 'did not change after the pick'; success: the imbue lands (item changed) within 2 repeats from a fresh read. Run 6140 skipped the imbue quest at clvl under 20, so the path did not fire."
 verified: U
 owns:
   - "internal/town/imbue.go"

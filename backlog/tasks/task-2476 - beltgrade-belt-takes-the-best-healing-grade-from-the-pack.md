@@ -19,6 +19,8 @@ no_milestone: "potion grade follow-up of potgrade"
 branch: agent/beltgrade
 lane: next
 verified: U
+live_check: "Earned Paladin run; success: after `belt grade: swapping`, a better-grade potion sits in the belt box (no `could not move a potion out` warning); today 1,241 swaps against 1,241 failures"
+lane_note: "needs-triage finding: in the 11 earned runs `belt grade: swapping N belt potions for a better grade` appears 1,241 times and `belt grade: could not move a potion out` (err: belt box did not lift the potion) appears 1,241 times, so no swap ever completed. Question: is the belt box click in d2d lifting the potion at all (same family as TASK-5420)?"
 owns:
   - "internal/town/beltfill.go"
   - "internal/town/beltrepair.go"
@@ -32,7 +34,7 @@ owns:
   - "docs/probes/beltgrade-2026-12-06.md"
   - "docs/knobs.md"
 evidence: "go test -p 1 ./internal/town/ ./internal/combat/ ./internal/env/ ok; M4 lab arms in docs/probes/beltgrade-2026-12-06.md"
-result: "Town swaps weaker belt potions for a better pack grade and pulls a weaker front potion below a better one (town.beltUpgradeMax 8, 0 = off), combat column tier is the front potion; tested on Paladin and Sorceress in the sim. NOT verified live on d2d: the lab cannot lift a belt potion (verb refuses, click fails), so Barbarian clvl 22 Andariel A 1/8, B 1/8, A/A 0/8 show no effect; Paladin clvl 18 A 1/8, B 0/8 (not the potgrade cell); writes after start 0 on all runs."
+result: "Town swaps weaker belt potions for a better pack grade and pulls a weaker front potion below a better one (town.beltUpgradeMax 8, 0 = off), combat column tier is the front potion; tested on Paladin and Sorceress in the sim. NOT verified live on d2d: the lab cannot lift a belt potion (verb refuses, click fails), so Barbarian clvl 22 Andariel A 1/8, B 1/8, A/A 0/8 show no effect; Paladin clvl 18 A 1/8, B 0/8 (not the potgrade cell); writes after start 0 on all runs. Cleanup 2026-12-20: stays Verify with a finding (every swap failed in earned runs)."
 exclusive: []
 contracts: []
 ---

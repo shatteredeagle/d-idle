@@ -1,14 +1,14 @@
 ---
 id: TASK-1291
 title: 'skp-paladin-default: proof paladin default: Blessed Hammer, Holy Shield, ...'
-status: Proposed
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-29T18:50:00Z'
 labels:
   - bot
   - drill
-  - lane-bot
+  - lane-hero
 milestone: m-26
 dependencies: []
 priority: high
@@ -27,6 +27,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -55,3 +56,9 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: still open: Blessed Hammer and Holy Shield have no proven.json row (docs/skill-proof-matrix.md: missing, unprovable on default); the paladin-example-clone row is now on main (tools/provingground/scenarios/loadout.json), so the Blessed Hammer run can be counted from it. Friends' build: accepted as To Do, priority high, lane next.
+<!-- SECTION:NOTES:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-75123
 title: 'dxwirepin2: golden wire text for state reads, debug reads and combat reads'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
@@ -18,9 +18,9 @@ ordinal: 69050000
 card: "dxwirepin2"
 branch: agent/dxwirepins
 lane: next
-verified: U
-result: "merged, not verified live: 59 blocks in reads.txt: 23 V (payload copied from recorded lab transcripts under docs/probes and the doors fixtures, status line rebuilt, binary hash not recorded), 26 S (fixtures and test constants of the fork records), 10 U (guesses: charselect and no-scene state, objectlist, missiles, corpses, passives, states-unknown, warps with click columns, dump unknown verb, the >64 KiB line is built by the test); no block is hash-recorded, dxwirelive replaces the S and U ones; client-side replay through the real Client, typed methods and parsers; no production file changed"
-evidence: "go test -p 1 -count=1 -run TestWireReads ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): golden wire text for the state, debug and combat reads family is on main with its replay test; the blocks tagged U or S are to be replaced against a real binary by card dxwirelive (TASK-75127), so this card needs no live check of its own. Original result: merged, not verified live: 59 blocks in reads.txt: 23 V (payload copied from recorded lab transcripts under docs/probes and the doors fixtures, status line rebuilt, binary hash not recorded), 26 S (fixtures and test constants of the fork records), 10 U (guesses: charselect and no-scene state, objectlist, missiles, corpses, passives, states-unknown, warps with click columns, dump unknown verb, the >64 KiB line is built by the test); no block is hash-recorded, dxwirelive replaces the S and U ones; client-side replay through the real Client, typed methods and parsers; no production file changed"
+evidence: "go test -p 1 -count=1 -run TestWireReads ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh; cleanup 2026-12-20: internal/d2dctl wire tests and testdata/wire files on origin/main; follow-up TASK-75127; merge 0c19d46481 (agent/dxwirepins)"
 owns:
   - "internal/d2dctl/wire_reads_test.go"
   - "internal/d2dctl/testdata/wire/reads.txt"

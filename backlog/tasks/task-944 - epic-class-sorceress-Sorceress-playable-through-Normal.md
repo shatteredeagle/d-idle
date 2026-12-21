@@ -11,7 +11,7 @@ labels:
   - T4
 milestone: m-22
 dependencies: []
-priority: low
+priority: medium
 ordinal: 445000
 card: "epic-class-sorceress"
 owns:
@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: later
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -39,3 +40,9 @@ Class epic for the Sorceress. Builds in internal/plandata: build-sorceress_norma
 - [ ] #6 Sorceress: a fresh-hero live Normal run (no cheats, writes after start 0) reaches the end of Act N; record N and the real clvl (today: no uncheated live run recorded here, U).
 - [ ] #7 Sorceress: known blockers listed and closed. Current: Rows other than sail east are not drilled as Sorceress; Act 1 Tools of the Trade RED applies.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: the Sorceress is one of the two worked classes (earned Act 1 for both classes, owner 2026-12-14); priority medium, lane later. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

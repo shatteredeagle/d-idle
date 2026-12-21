@@ -1,14 +1,13 @@
 ---
 id: TASK-16900
 title: 'uiplanpage: the Plan page (plan band, road, plan switcher, one Auto-spend switch)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T05:40:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: high
@@ -16,9 +15,8 @@ ordinal: 15002000
 card: "uiplanpage"
 no_milestone: "build pages redesign line card 4 (docs/research/ui-build-pages-review-2026-12-07.md)"
 branch: agent/uiplanpage
-lane: next
 wireframe: n/a
-verified: U
+verified: offline
 owns:
   - "internal/watch/web/points.js"
   - "internal/watch/web/points.css"
@@ -55,8 +53,8 @@ owns:
   - "tools/uishots/fixtures_setup.go"
   - "tools/uishots/fixtures_setup_test.go"
   - "tools/uishots/serve.go"
-evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots; python3 -I tools/uishots/plancheck.py BASE (sorceress and paladin viewers, 390 and 1280 px); node stub-DOM tests TestBuildCardsDOM, TestPlanBandDOM, TestNavJS"
-result: "Skills area is Plan (default, /watch/points), Tree, Fighting (nav.json; old ?tab=build opens Plan). web/planband.js (plan name, five states as glyph and word, level meter, next point; interface in its header, reused by cards 5 to 7). Plan page: band, held points / Waiting on you (only while Auto-spend is off), ONE Auto-spend switch, the road (done folded, you are here, next steps, held, You will see milestones, end of table), attributes as one row with plus buttons only when spending by hand, plan switcher from /api/plans (community orders folded, never preselected, respec price with the gold balance), Choose via the plan confirm sheet. Stars, pros and cons, developer text and the Build cards are gone. Tests: node stub-DOM TestBuildCardsDOM and TestPlanBandDOM, tools/uishots/plancheck.py at 390 and 1280 px for Sorceress and Paladin fixtures (no plan, on plan, Auto-spend off), fixture viewer is class-aware. Not verified live: no live hero; the respec button stays closed (no respec verb), the road lists the rows the wire sends (cut at level 30). Stacked on planroad and planfacts."
+evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots; python3 -I tools/uishots/plancheck.py BASE (sorceress and paladin viewers, 390 and 1280 px); node stub-DOM tests TestBuildCardsDOM, TestPlanBandDOM, TestNavJS | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): plancheck.py 12 of 12 ok per class (plan band, road, one Auto-spend switch)."
+result: "Skills area is Plan (default, /watch/points), Tree, Fighting (nav.json; old ?tab=build opens Plan). web/planband.js (plan name, five states as glyph and word, level meter, next point; interface in its header, reused by cards 5 to 7). Plan page: band, held points / Waiting on you (only while Auto-spend is off), ONE Auto-spend switch, the road (done folded, you are here, next steps, held, You will see milestones, end of table), attributes as one row with plus buttons only when spending by hand, plan switcher from /api/plans (community orders folded, never preselected, respec price with the gold balance), Choose via the plan confirm sheet. Stars, pros and cons, developer text and the Build cards are gone. Tests: node stub-DOM TestBuildCardsDOM and TestPlanBandDOM, tools/uishots/plancheck.py at 390 and 1280 px for Sorceress and Paladin fixtures (no plan, on plan, Auto-spend off), fixture viewer is class-aware. Not verified live: no live hero; the respec button stays closed (no respec verb), the road lists the rows the wire sends (cut at level 30). Stacked on planroad and planfacts. | Cleanup 2026-12-20 (bclean-verify4): rendered Plan page check passes."
 exclusive: []
 contracts: []
 ---

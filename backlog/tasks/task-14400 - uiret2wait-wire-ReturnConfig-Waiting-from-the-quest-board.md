@@ -1,7 +1,7 @@
 ---
 id: TASK-14400
 title: 'uiret2wait: wire ReturnConfig.Waiting from the quest board desk'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T23:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T23:30:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -18,8 +17,7 @@ card: "uiret2wait"
 wireframe: n/a
 no_milestone: "follow-up of uiret2 (TASK-14237)"
 branch: agent/uiret2wait
-lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/funwire.go"
   - "internal/watch/returnscreen_test.go"
@@ -30,8 +28,8 @@ owns:
   - "backlog/tasks/task-14237 - uiret2-Return-page-summary-while-you-were-away.md"
 exclusive: []
 contracts: []
-evidence: "go vet + go test -p 1 ./internal/watch at nice 19 on the worker host via labrun: TestReturnWaitingWiredFromBoard (Sorceress and Paladin) ok"
-result: "Stacked on agent/uiret2 (#2426): owns lists its files because the branch carries them until it merges. Fun.returnWaiting reads the bound quest board desk at request time and passes WaitingFromBoard(View) as ReturnConfig.Waiting, so a pending choice and a failed hand-in show on the Return page; an empty board shows the empty state. Not run live."
+evidence: "go vet + go test -p 1 ./internal/watch at nice 19 on the worker host via labrun: TestReturnWaitingWiredFromBoard (Sorceress and Paladin) ok | TestReturnWaitingWiredFromBoard (Sorceress and Paladin)."
+result: "Stacked on agent/uiret2 (#2426): owns lists its files because the branch carries them until it merges. Fun.returnWaiting reads the bound quest board desk at request time and passes WaitingFromBoard(View) as ReturnConfig.Waiting, so a pending choice and a failed hand-in show on the Return page; an empty board shows the empty state. Not run live. | Cleanup 2026-12-20 (bclean-verify4): offline wiring test on two classes."
 ---
 
 ## Description

@@ -215,11 +215,11 @@ func TestEngineDefaultStageIsGround(t *testing.T) {
 	}
 }
 
-// loot.rulesEngineLate carries stages 2 and 3; the higher of the two knobs wins and the default late value is 1 (tidy).
+// loot.rulesEngineLate carries stage 2 only (value 2, sell, dropped 2026-12-20: clamped to tidy); the higher of the two knobs wins and the default late value is 1 (tidy).
 func TestEngineStageLate(t *testing.T) {
 	l, _ := synthLooter(t)
 	for _, c := range []struct{ engine, late, want int }{
-		{1, 0, StageGround}, {0, 2, StageOff}, {1, 1, StageTidy}, {1, 2, StageSell}, {2, 0, StageTidy}, {3, 1, StageSell}, {2, 2, StageSell},
+		{1, 0, StageGround}, {0, 2, StageOff}, {1, 1, StageTidy}, {1, 2, StageTidy}, {2, 0, StageTidy}, {3, 1, StageSell}, {2, 2, StageTidy},
 	} {
 		l.e.Tune.Loot.RulesEngine, l.e.Tune.Loot.RulesEngineLate = c.engine, c.late
 		if got := l.EngineStage(); got != c.want {

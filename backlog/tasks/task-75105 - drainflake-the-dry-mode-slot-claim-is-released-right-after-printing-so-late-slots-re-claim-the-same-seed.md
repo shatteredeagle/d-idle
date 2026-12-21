@@ -3,7 +3,7 @@ id: TASK-75105
 title: >-
   drainflake: the dry-mode slot claim is released right after printing, so late
   slots re-claim the same seed
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T03:44:00Z'
@@ -19,9 +19,9 @@ ordinal: 69034000
 card: "drainflake"
 branch: agent/drainflake
 lane: next
-verified: U
-result: "merged, not verified live (offline test). Dry-mode claims are held until every slot has listed, then removed; the drain test exports a private D2D_PROCS_DIR and has a 25-round distinct-seed check."
-evidence: "bash tools/provingground/andyrecert_drain_test.sh 3 runs all ok with 2 busy-loop jobs; the same test on the old andyrecert.sh with 3 busy loops: 4 failed (distinct-seed check round 1, plus map/precedence), so the cause is reproduced and fixed"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): dry-mode slot claims are held until every slot has listed; the drain test (25-round distinct-seed check) fails on the old script and passes on the new, which is the whole defect (a test flake), so no live check applies. Original result: merged, not verified live (offline test). Dry-mode claims are held until every slot has listed, then removed; the drain test exports a private D2D_PROCS_DIR and has a 25-round distinct-seed check."
+evidence: "bash tools/provingground/andyrecert_drain_test.sh 3 runs all ok with 2 busy-loop jobs; the same test on the old andyrecert.sh with 3 busy loops: 4 failed (distinct-seed check round 1, plus map/precedence), so the cause is reproduced and fixed; cleanup 2026-12-20: tools/provingground/andyrecert_drain_test.sh at merge; merge 34941a3bea (agent/drainflake)"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

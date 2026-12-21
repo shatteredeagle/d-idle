@@ -9,7 +9,7 @@ updated_date: '2026-11-10T16:54:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 milestone: m-21
 dependencies: []
 priority: medium
@@ -19,7 +19,9 @@ owns:
   - "internal/resource"
 exclusive: []
 contracts: []
-result: " closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin swings in a big pack without mana; Sorceress unchanged."
+result: "closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin swings in a big pack without mana; Sorceress unchanged. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "next"
+live_check: "Paladin with 0 mana in a pack of 6 or more: success = fight.tick lines show action attack (melee swing) and no back-off; Sorceress unchanged; run as an earned Paladin drain night with a mana-drained opening or a Proving Ground combat row; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description

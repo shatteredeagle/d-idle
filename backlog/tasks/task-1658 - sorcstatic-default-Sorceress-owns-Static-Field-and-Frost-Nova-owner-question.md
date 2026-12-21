@@ -1,7 +1,7 @@
 ---
 id: TASK-1658
 title: 'sorcstatic: default Sorceress owns Static Field and Frost Nova? (owner question)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:56:00Z'
@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-bot
 milestone: m-6
-dependencies:
-  - TASK-1653
+dependencies: []
 priority: low
 ordinal: 743000
 card: "sorcstatic"
@@ -32,7 +31,9 @@ owns:
   - "internal/combat/sim_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-07 21:47'
+updated_date: '2026-12-20 23:50'
+lane: parked
+lane_note: "AC2 needs Duriel (Act 2) and Mephisto (Act 3) arena cells for the Sorceress: Act 2 opens for the Sorceress only once the Paladin is green in Act 2, and Act 3 is frozen (owner 2026-12-14). AC1 decided and merged offline. Unpark when the Sorceress plays Act 2."
 ---
 
 ## Description
@@ -46,3 +47,9 @@ OWNER QUESTION, not decided here. Review section 7 point 2 and gap 3 in docs/res
 - [x] #1 Owner decision recorded: one Static Field point after Andariel (reviewer recommendation) or stay two-button until a measured boss needs it
 - [ ] #2 If yes: table row plus Duriel and Mephisto arena cells with and without combat.staticCasts, n >= 8 per cell (variable-control rules)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: AC2 needs Duriel (Act 2) and Mephisto (Act 3) arena cells for the Sorceress: Act 2 opens for the Sorceress only once the Paladin is green in Act 2, and Act 3 is frozen (owner 2026-12-14). AC1 decided and merged offline. Unpark when the Sorceress plays Act 2.
+<!-- SECTION:NOTES:END -->

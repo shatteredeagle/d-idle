@@ -9,12 +9,11 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-17
 dependencies:
   - TASK-722
-  - TASK-721
-priority: medium
+priority: low
 parent_task_id: TASK-1331
 ordinal: 346000
 card: "dlv-upkeep-minions"
@@ -23,7 +22,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live. A census-driven minion driver (minions.go) keeps summon groups from profile data (necro block derived, druid and assassin minions blocks), behind combat.deliveryUpkeep (1 shadow, 2 acts). Offline scenarios army-holds and pets-hold pass; the shadow plays the old Necromancer loop with zero disagreements. Literal count in the summon files 35 to 33. The old class loops stay until knob 2 is proven; differential A11 and the live shadow run are open. Remaining (live): shadow run versus the old loop and differential A11 (ACs 2 and 3). Remaining (live): AC 2 shadow run vs the old loop and AC 3 differential A11 (combat.army-holds, combat.pets-hold on the fork build)."
-lane: next
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do. AC 2 (shadow vs old loop) is moot since combat.deliveryUpkeep graduated to mode 2 (data/darklaunch/combat.deliveryUpkeep.json, dlgrad1 2026-12-04); AC 3 differential A11 for summoner specials is worth running once a summoner class runs earned Act 1 (Necromancer readiness audit docs/probes/act1-ready-necromancer-2026-12-20.md); TASK-721 dep removed (Done)."
 ---
 
 ## Description

@@ -10,15 +10,16 @@ updated_date: '2026-12-13 22:35'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 dependencies:
   - TASK-1732
 priority: medium
 ordinal: 739000
 card: "act2threat"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: next
+lane: later
 branch: agent/land019-p9
+live_check: "Act 2 earned run to Duriel (opens when Paladin is green in Act 2, owner rule); success: the combat log shows Runs() true only for monsters whose monstats Run column is set (or Flying) and no unknown shooter name error"
 owns:
   - "internal/combat/threat.go"
   - "internal/combat/act2threat_test.go"
@@ -26,7 +27,7 @@ owns:
   - "internal/combat/mercfield_test.go"
 exclusive: []
 contracts: []
-result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live (nothing verified live); one bot-package failure, TestCorpseResetAfterFailedTriesAndTakenInTown, passed alone on rerun; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent."
+result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live (nothing verified live); one bot-package failure, TestCorpseResetAfterFailedTriesAndTakenInTown, passed alone on rerun; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent. Cleanup 2026-12-20: stays Verify, lane later: Act 2 is not reached by earned runs yet."
 evidence: "merged to main, merge commit 94c27078b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-1545
 title: 'sorcstr: Sorceress Strength variant table and trial'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:02:00Z'
@@ -17,7 +17,6 @@ priority: medium
 ordinal: 710000
 card: "sorcstr"
 branch: agent/sorcstr
-lane: next
 owns:
   - "internal/plandata/"
   - "internal/resource/manaheavy_test.go"
@@ -29,7 +28,9 @@ owns:
   - "docs/probes/sorceress-strength-2026-12-03.md"
 exclusive: []
 contracts: []
-result: "Opt-in sorceress_normal30_str (5 Vitality to Strength at clvl 11-13, Str 15 by clvl 13) registered with tests and row loadout.sorceress-quests-str-fresh; default unchanged. Three uncheated runs (seeds 13, 12, 11) read: final clvl 20/17/20, deaths 1/6/0; the bot never equips armor (gear advice only) so the table has no effect to measure; no_writes RED on a read-only debug quest show at run end. Recommendation: keep the energy default. Build-specific: Sorceress table data only. Not verified beyond these runs."
+result: "Opt-in sorceress_normal30_str (5 Vitality to Strength at clvl 11-13, Str 15 by clvl 13) registered with tests and row loadout.sorceress-quests-str-fresh; default unchanged. Three uncheated runs (seeds 13, 12, 11) read: final clvl 20/17/20, deaths 1/6/0; the bot never equips armor (gear advice only) so the table has no effect to measure; no_writes RED on a read-only debug quest show at run end. Recommendation: keep the energy default. Build-specific: Sorceress table data only. Not verified beyond these runs. [bclean-verify2 2026-12-20] Verified live: opt-in variant sorceress_normal30_str ran as three uncheated runs (seeds 13, 12, 11); the result recorded the numbers and the recommendation to keep the energy default (the variant stays opt-in, default unchanged)."
+evidence: "card result (three uncheated runs, seeds 13/12/11), tools/provingground/scenarios/loadout-strength.json"
+verified: "live"
 ---
 
 ## Description

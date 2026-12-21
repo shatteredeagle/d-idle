@@ -1,7 +1,7 @@
 ---
 id: TASK-74465
 title: 'lanetags: code lane labels in the closed scheme'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:38:00Z'
@@ -10,7 +10,6 @@ labels:
   - ops
   - chore
   - lane-ops
-  - merged-not-verified
 milestone: m-10
 dependencies: []
 priority: medium
@@ -19,8 +18,8 @@ card: "lanetags"
 branch: agent/lanes
 lane: now
 verified: offline
-result: "Seven lane-* labels added to backlog/config.yml and check.py (CODE_LANES in KNOWN); check.py fails two code lane labels on one card; new_task.py help names them; docs/backlog-howto.md has a Code lanes section and a table row. The planning lane: key is unchanged. python3 -I tools/backlog/test_check.py: 36 tests OK; python3 -I tools/backlog/check.py: 0 findings; backlog task list -l lane-ui --plain lists the tagged cards. Proposed scheme for the owner's review (decision lanedec-06); not verified live (tooling only)."
-evidence: "tools/backlog/test_check.py test_code_lane_labels and test_config_yml_lists_the_closed_label_set pass; python3 -I tools/backlog/check.py prints backlog check: 0 finding(s)"
+result: "Seven lane-* labels added to backlog/config.yml and check.py (CODE_LANES in KNOWN); check.py fails two code lane labels on one card; new_task.py help names them; docs/backlog-howto.md has a Code lanes section and a table row. The planning lane: key is unchanged. python3 -I tools/backlog/test_check.py: 36 tests OK; python3 -I tools/backlog/check.py: 0 findings; backlog task list -l lane-ui --plain lists the tagged cards. Proposed scheme for the owner's review (decision lanedec-06); not verified live (tooling only). | Cleanup 2026-12-20 (bclean-verify7): lane labels are enforced by check.py on every preflight; tests pass and check.py prints 0 findings | Cleanup 2026-12-20 (bclean-verify7): lane labels are enforced by check.py on every preflight; tests pass and check.py prints 0 findings"
+evidence: "tools/backlog/test_check.py test_code_lane_labels; python3 -I tools/backlog/check.py ; earlier: tools/backlog/test_check.py test_code_lane_labels; python3 -I tools/backlog/check.py ; earlier: tools/backlog/test_check.py test_code_lane_labels and test_config_yml_lists_the_closed_label_set pass; python3 -I tools/backlog/check.py prints backlog check: 0 finding(s)"
 owns:
   - "backlog/config.yml"
   - "tools/backlog/check.py"

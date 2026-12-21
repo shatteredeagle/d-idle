@@ -19,6 +19,7 @@ lane: next
 verified: U
 result: "merged, not verified live. Cause (U, strong): the hero is dead (PlrMode 0/17, not in busyPMode) when the click goes out, so it is dropped and all retries are too; fix gives up at once with errPlayerDead. Not a lockstep-time artefact of the retry."
 evidence: "bot.log GK 6150 lines 145795-145802 (hero life 5, 7 Bone Mages adjacent, died at 145809); night cache: 51 first-try drops, 49 reach try 2 and 3 (no transient recovery), 35 of 49 followed by character died within 60 lines. go test ./cmd/d2bot (the worker host)."
+live_check: "earned row with a Sorceress death near a portal click (GK/GL runs): success: bot.log shows give-up at once with errPlayerDead instead of repeated dropped clicks"
 owns:
   - "cmd/d2bot/d2dwire.go"
   - "cmd/d2bot/d2dwire_test.go"

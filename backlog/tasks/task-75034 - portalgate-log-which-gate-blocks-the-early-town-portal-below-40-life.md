@@ -1,7 +1,7 @@
 ---
 id: TASK-75034
 title: 'portalgate: log which gate blocks the early town portal below 40% life'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T07:26:00Z'
@@ -17,13 +17,13 @@ ordinal: 69004000
 card: "portalgate"
 branch: agent/portalgate
 lane: now
-verified: U
+verified: live
 owns:
   - "internal/combat/"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Fighter.Safety logs `combat early portal skipped gate=<not-in-fight|staged|portal-backoff|no-portal-scroll|cast-blocked|earlier-rule> life=<pct> scrolls=<n> action=<a>` once per reason per 8 s when life is under combat.portalEarlyPct and the rule did not answer TownPortal; decisions unchanged. The rule fires in an in-radius fight with a scroll for Paladin and Sorceress (the cast guard blocks it with 3 adjacent hostiles, which is by design, not a gate bug). Earned run: grep the GQ Andariel log for 'early portal skipped' and read the gate counts."
-evidence: "go test -count=1 -run EarlyPortalGate ./internal/combat (TestEarlyPortalGateLines, two builds); preflight line in the report"
+result: "Closed 2026-12-20 (cleanup TASK-75229): portal-gate log line present in 81 earned arm logs of night-2026-12-18-L (16378 lines, e.g. GA6186 gate=cast-blocked life 37-38 scrolls 2): the rule is skipped by the cast guard, not by a missing scroll or back-off, as the card result predicted. Original result: merged, not verified live. Fighter.Safety logs `combat early portal skipped gate=<not-in-fight|staged|portal-backoff|no-portal-scroll|cast-blocked|earlier-rule> life=<pct> scrolls=<n> action=<a>` once per reason per 8 s when life is under combat.portalEarlyPct and the rule did not answer TownPortal; decisions unchanged. The rule fires in an in-radius fight with a scroll for Paladin and Sorceress (the cast guard blocks it with 3 adjacent hostiles, which is by design, not a gate bug). Earned run: grep the GQ Andariel log for 'early portal skipped' and read the gate counts."
+evidence: "go test -count=1 -run EarlyPortalGate ./internal/combat (TestEarlyPortalGateLines, two builds); preflight line in the report; cleanup 2026-12-20: grep \"early portal skipped\" in bot.log.zst of GA6186 and 80 other arms (writes after start 0); merge fa76ed2ee4 (agent/portalgate)"
 ---
 
 ## Description

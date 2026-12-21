@@ -78,7 +78,7 @@ User go 2026-11-07. The label set is CLOSED: `backlog/config.yml` lists it and `
 | Kind | `feature`, `bug`, `probe`, `oracle`, `drill`, `research`, `chore`, `readonly`, `d2d-measure`, `model-check`, `upstream-pr`, `bot-fix` | exactly one per card |
 | Track | `fidelity`, `gate`, `tester`, `onboarding`, `metacurrency`, `ladder` | at least one when it applies |
 | Tier / gate | `T0`..`T5` (at most one), `G-A`..`G-G` (the Gate A..G groups, exactly as used) | when it applies |
-| Code lane | `lane-ui`, `lane-api`, `lane-bot`, `lane-core`, `lane-lab`, `lane-ship`, `lane-ops`, `lane-decomp` | at most one per card, optional; see "Code lanes" below |
+| Code lane | `lane-ui`, `lane-api`, `lane-bot`, `lane-hero`, `lane-core`, `lane-lab`, `lane-ship`, `lane-ops`, `lane-decomp` | at most one per card, optional; see "Code lanes" below |
 | Modifier | `soak` (needs a soak slot), `parked` (kept, not ranked; also status Deferred), `dark` (mirrors an open dark-launch ledger row, or a ship: dark card whose knob is open), `by-design` (a by_design ledger row) | when it applies; `dark` and `by-design` are set by `tools/backlog/darkcards.py sync`, not by hand |
 
 Mapping of the retired labels: `bot-defect` is kind `bug` (or `bot-fix` for a bot change that answers a d2d deviation) with component `bot`; `upstream` is kind `upstream-pr` with component `d2d`; `drills` is kind `drill`; `tooling` is component `ops`; `decisions` is component `docs`; `watch` stays as a component; `tester`, `onboarding`, `gate` stay as tracks. Component by `owns:` paths: internal/ and cmd/ is `bot` (cmd/d2dsetup, deploy/, the image is `container`; internal/watch is `watch`; fork work is `d2d`), tools/ and ops is `ops`, docs only is `docs`. A fidelity card is `d2d` for oracle, probe, upstream and measure work on the engine, `bot` for tooling and policy work in internal/. `docs/cards.md` shows the tier, else the first label (the component), in its goal column.
@@ -306,7 +306,8 @@ Every open card carries exactly one code lane label, except epics (`epic-*` card
 |---|---|
 | `lane-ui` | the Flutter client `ui/` and its docs |
 | `lane-api` | `internal/watch`, `internal/api`, `internal/server`: the HTTP and SSE layer, the web screen it serves, the wire contract |
-| `lane-bot` | play logic (`internal/bot`, combat, nav, town, quests, loot, plan data, knob files), `cmd/d2bot` |
+| `lane-bot` | campaign and orchestration (`internal/bot` with `goal.go`, task, nav, boss, quests and the quest board, leveler, plan data, the other knob files), `cmd/d2bot` (ADR 0045) |
+| `lane-hero` | how the hero fights, drinks, loots, shops and keeps items (`internal/combat`, `town`, `resource`, `loot`, `gear`, `merc`, the vault packages, their knob files and data; ADR 0045, `lanes/hero/CLAUDE.md`) |
 | `lane-core` | reading and driving the game and the shared kernel (`internal/mem`, `d2`, `data`, `input`, `d2dctl`, `goals`, ...) |
 | `lane-lab` | Proving Ground, drills, soaks, probes |
 | `lane-ship` | launcher, updater, bundles, containers, release |

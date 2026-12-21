@@ -1,14 +1,13 @@
 ---
 id: TASK-24100
 title: 'relstable: release channel and prerelease flag derived from release.json (stable from 0.1.6)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T19:00:00Z'
 labels:
   - docs
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -16,9 +15,9 @@ ordinal: 18210000
 card: "relstable"
 no_milestone: "update path 2026-12-08 design, user decisions"
 branch: agent/relstable
-lane: next
-verified: U
-result: "tools/didle-release-meta.sh derives version check, channel (stable|rc) and prerelease flag from release/release.json (rc default true, stable false, rc+false refused, --dry-run prints the gh release create line); the build and draft jobs use it; tools/didle-release-meta_test.sh (in tools/ci/scripts.sh) proves stable gives a non-prerelease draft, rc a prerelease, tag/version mismatch fails; docs/self-update-didle.md has the stable/rc rule. Offline only: the workflow has not run on GitHub. release.json 0.1.6 edit left to the coordinator."
+verified: offline
+result: "tools/didle-release-meta.sh derives version check, channel (stable|rc) and prerelease flag from release/release.json (rc default true, stable false, rc+false refused, --dry-run prints the gh release create line); the build and draft jobs use it; tools/didle-release-meta_test.sh (in tools/ci/scripts.sh) proves stable gives a non-prerelease draft, rc a prerelease, tag/version mismatch fails; docs/self-update-didle.md has the stable/rc rule. Offline only: the workflow has not run on GitHub. release.json 0.1.6 edit left to the coordinator. | Cleanup 2026-12-20 (bclean-verify4): script plus tests; the next tagged release exercises it."
+evidence: "tools/didle-release-meta_test.sh in tools/ci/scripts.sh."
 owns:
   - ".github/workflows/didle-release.yml"
   - "tools/didle-release-meta.sh"

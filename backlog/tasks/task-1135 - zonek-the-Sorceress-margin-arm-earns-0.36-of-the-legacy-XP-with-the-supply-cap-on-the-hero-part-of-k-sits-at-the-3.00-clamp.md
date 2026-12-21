@@ -15,7 +15,6 @@ dependencies:
 priority: medium
 ordinal: 538000
 card: "zonek"
-lane: next
 owns:
   - "internal/survival/"
   - "docs/survival/zonemodel.md"
@@ -25,6 +24,9 @@ result: "k_hero compared fight seconds (approach, targeting, mana waits) with th
 partial: true
 partial_reason: "merged on origin/main (6b1d500c3 Merge agent/zonek: zonek: hero k counts move time ); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8"
 merge_hash: "6b1d500c3"
+lane: "later"
+live_check: "lab: rerun the zone5 checklist of docs/survival/zonemodel.md section 8 on the same eight seeds; success: abreport does not say FAIL on XP (k_hero no longer sits at the 3.00 clamp)."
+lane_note: "kept in Verify: live check still wanted: zone5 8-seed rerun not done."
 ---
 
 ## Description
