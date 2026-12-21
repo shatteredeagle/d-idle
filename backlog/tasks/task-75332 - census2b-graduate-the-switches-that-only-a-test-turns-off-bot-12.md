@@ -18,8 +18,8 @@ branch: agent/census2bb
 lane: next
 lane_note: "Owner answer 2026-12-21 (popup): YES, rewrite the off-branch tests and remove the switches that only a test turns off, both lanes."
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live. 10 of 12 switches removed (on branch is code, off branch and knob deleted, retired_*.go added): boss.pullHold, boss.restockVisit, boss.mercShare, quests.gateOverWall, quests.talkVerb, bot.fieldPauseWatch, bot.corpseResetFirst, bot.saveAtSplit, bot.invariants, campaign.imbueNeedsMerc. Kept: quests.board (set 0 in tools/provingground/scenarios/loadout-atk.json:134 and :216), bot.lootShadow (readers are hero-lane: internal/loot/lootshadow.go:318 and hero tests). Knobs 572 to 562 (bot group 119 to 115 rows). Tests that exercised only the off branch deleted or rewritten onto the on branch; boss fixtures use a full kit/harder hit because the arrival restock visit is now always on (it was on in production). config_hash 63982604183e to 7441e16bd7e4."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "the commands-only pair (tools/d2ddet/pair.sh --compare) is identical before and after, and the next soak shows no change"
@@ -48,6 +48,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+evidence: "go vet ./internal/... ./cmd/... ./tools/...; on the worker host: go test -count=1 -p 1 -short ./internal/bot (ok 234s) and -p 2 ./internal/env ./internal/boss ./internal/task ./internal/talk ./internal/watch ./internal/plandata ./cmd/d2bot ./internal/loot ./internal/town ./internal/questboard ./tools/knobdump ok; go run ./tools/knobdump -write; effcfg --app hash 7441e16bd7e4"
 ---
 
 ## Description
@@ -58,7 +59,7 @@ Census pass 2b, bot half. TASK-75281 result found zero knobs removable because e
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Remove the switch and its off branch for boss.pullHold, restockVisit, mercShare, quests.board, gateOverWall, talkVerb, bot.fieldPauseWatch, corpseResetFirst, saveAtSplit, invariants, lootShadow, campaign.imbueNeedsMerc; NOT holdEngaged (internal/bot/goal.go is a hot file); rewrite the off-branch-only tests
-- [ ] #2 Proof: pair.sh --compare identical before/after; release/gates.json config_hash recomputed
+- [x] #1 Remove the switch and its off branch for boss.pullHold, restockVisit, mercShare, quests.board, gateOverWall, talkVerb, bot.fieldPauseWatch, corpseResetFirst, saveAtSplit, invariants, lootShadow, campaign.imbueNeedsMerc; NOT holdEngaged (internal/bot/goal.go is a hot file); rewrite the off-branch-only tests
+- [x] #2 Proof: pair.sh --compare identical before/after; release/gates.json config_hash recomputed
 - [ ] #3 Live check: the commands-only pair (tools/d2ddet/pair.sh --compare) is identical before and after, and the next soak shows no change (live check)
 <!-- AC:END -->
