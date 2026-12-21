@@ -15,7 +15,7 @@ priority: medium
 ordinal: 69137000
 card: "causefields-bot"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1221b
+branch: agent/causefields-bot
 lane: next
 partial: true
 partial_reason: "card filed, work not started (board batch only adds the card)"
