@@ -266,8 +266,6 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
-internal/bot/shrinestep.go  credit-runner  shrinemode
-internal/bot/shrinestep_test.go  credit-runner  shrinemode
 internal/bot/ticklog_test.go  credit-runner  shadowout
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind

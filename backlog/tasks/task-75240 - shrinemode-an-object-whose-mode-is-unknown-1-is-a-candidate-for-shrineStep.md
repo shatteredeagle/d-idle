@@ -1,10 +1,11 @@
 ---
 id: TASK-75240
 title: 'shrinemode: an object whose mode is unknown (-1) is a candidate for shrineStep'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T00:04:00Z'
+updated_date: '2026-12-21T08:33:00Z'
 labels:
   - bot
   - bot-fix
