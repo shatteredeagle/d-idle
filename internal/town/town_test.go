@@ -420,24 +420,6 @@ func TestRebuyNeverBuysIntoSwappedSet(t *testing.T) {
 	}
 }
 
-// BASICSFIX: with potionsFirst 0 (the old order) the first portal scroll comes before the potions.
-func TestShopBuysTownPortalBeforePotionsWhenPotionsFirstIsOff(t *testing.T) {
-	geartest.Need(t)
-	r := newRig(t)
-	r.W.Player.Gold = 120
-	r.Env.Tune.Town.PotionsFirst = 0
-	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if rep.Bought["Scroll of Town Portal"] != 1 {
-		t.Fatalf("no town portal scroll first: %v spent %d", rep.Bought, rep.Spent)
-	}
-	if rep.Spent > 120 {
-		t.Errorf("overspent %d", rep.Spent)
-	}
-}
-
 // Between the trip floor and twice the floor the pack gets at most two spare scrolls, however large the target.
 func TestShopCapsSpareScrollsWhenNotRich(t *testing.T) {
 	geartest.Need(t)
@@ -545,18 +527,16 @@ func TestTPMinGoldPotionsFirst(t *testing.T) {
 func TestNoScrollTripRespectsPotionsFirst(t *testing.T) {
 	geartest.Need(t)
 	for _, c := range []struct {
-		name        string
-		gold, first int
-		want        bool
+		name string
+		gold int
+		want bool
 	}{
-		{"gold under scroll plus 2 potions", 150, 1, false},
-		{"gold for scroll plus 2 potions", 160, 1, true},
-		{"potionsFirst off", 100, 0, true},
+		{"gold under scroll plus 2 potions", 150, false},
+		{"gold for scroll plus 2 potions", 160, true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			r := newRig(t)
 			r.W.Player.Gold = c.gold
-			r.Env.Tune.Town.PotionsFirst = c.first
 			for i := 0; i < 3; i++ {
 				r.W.Add("hp1", d2.ContBelt, i, 0)
 			}
@@ -589,7 +569,6 @@ func TestPoorHeroKeepsScrollReserve(t *testing.T) {
 			r.Env.Tune.Town.TPScrollTarget = 4
 			r.Env.Tune.Town.TPTomeMinGold = 5000
 			r.Env.Tune.Town.TPReserve = tc.res
-			r.Env.Tune.Town.PotionsFirst = 0
 			rep, err := r.T.Chores(context.Background(), town.ChorePlan{Scrolls: true})
 			if err != nil {
 				t.Fatal(err)

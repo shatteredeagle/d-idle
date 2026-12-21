@@ -95,7 +95,6 @@ type CombatTuning struct {
 	DodgeRadius     int // step away from hostile missiles closer than this
 	DodgeReactMs    int // time from poll to the character moving, the threat model's dodge budget (I)
 	ShooterKillMin  int // >0: kill first ranged monsters with an elemental-only attack and a peak hit of at least this (card botthreat, U)
-	RunnerGuard     int // 1 = no walk-away retreat while a monster that runs after the player is close (V run, monster-ai-trace D1-D5)
 	StandOK         int // 1 = a standing Fallen is not dropped as "never in range" (S, mon-wake-trace; off until a live drill)
 	MissileDodge    int // 1 = sidestep fire walls, lightning, hydra and chaos missiles (off: U until verified live)
 	CurseRetreatPct int // an Amplify/Iron Maiden curse on the player counts as danger and retreats below this life %
@@ -112,7 +111,6 @@ type CombatTuning struct {
 	LeftFailSec int // after a left skill could not be selected, do not try it again for this long
 
 	// Paladin early profile (docs/palprofile.md): Sacrifice costs life, Holy Fire only pays in a pack.
-	Sacrifice           int // 1 = a profile may attack with Sacrifice (its band lists it); 0 = never, plain Attack instead
 	SacrificeMinLifePct int // Sacrifice only at or above this life %; below it plain Attack until life is back 10 points above
 	SacrificeMinPotions int // Sacrifice only with at least this many healing/rejuvenation potions in the belt
 	// DeliveryUpkeep: the state-observed upkeep driver (internal/combat/upkeep.go): 0 old buff pass, 1 shadow (log where
@@ -136,9 +134,9 @@ func DefaultCombatTuning() CombatTuning {
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastPerSkill: 1, CastMarginMs: 90, CastFCR: 0, LowManaWaitMs: 700, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
-		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, RunnerGuard: 1, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
+		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
-		Sacrifice: 1, SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
+		SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
 	}
 }
 
@@ -217,7 +215,6 @@ func combatKnobs() []Knob {
 		k("missileDodge", "Sidestep dangerous missiles", "bool", "1 sidesteps fire walls, lightning, hydra and chaos missiles (unverified live, off by default).", float64(d.MissileDodge), 0, 1, true),
 		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),
-		k("runnerGuard", "No retreat from runners", "bool", "1 skips the kite, step-back and curse retreat while a monster that runs at the player (Zombie, Brute, Blood Hawk, Corrupt Rogue) is close; walking away cannot break contact.", float64(d.RunnerGuard), 0, 1, true),
 		k("standOK", "Standing Fallen is fine", "bool", "[dark-launch] 1 does not drop a monster whose AI is in combat/classdata/standers.json (the Fallen: it stands until the hero is inside aip2 = 10 or it is hit or rallied) as never in range; the per-unit time and no-progress limits still end the fight. 0 = dropped as never in range (S, off until a live drill, card monstand).", float64(d.StandOK), 0, 1, true),
 		k("curseRetreatPct", "Retreat when cursed below", "%", "With Amplify Damage or Iron Maiden on the player, retreat and drink below this life percent.", float64(d.CurseRetreatPct), 30, 90, true),
 		k("maxApproaches", "Approach steps per target", "count", "Approach steps per target before it is dropped as unreachable.", float64(d.MaxApproaches), 4, 30, true),
@@ -225,7 +222,6 @@ func combatKnobs() []Knob {
 		k("ignoreMemorySec", "Ignore memory", "s", "How long an ignored target is left alone (the memory doubles with every repeat).", float64(d.IgnoreMemorySec), 20, 300, true),
 		k("auraCheckMs", "Aura check", "ms", "How often the fight loop re-reads the active aura and re-applies it.", float64(d.AuraCheckMs), 500, 5000, false),
 		k("leftFailSec", "Left skill retry", "s", "After a left skill could not be selected, wait this long before trying it again.", float64(d.LeftFailSec), 10, 300, true),
-		k("sacrifice", "Paladin Sacrifice attack", "bool", "1 lets a profile attack with Sacrifice (about x1.9 damage over Attack, costs 8 percent of the damage dealt in life, docs/palprofile.md); 0 keeps plain Attack.", float64(d.Sacrifice), 0, 1, true),
 		k("sacrificeMinLifePct", "Sacrifice life floor", "%", "Sacrifice only at or above this life percent; below it plain Attack until life is 10 points above the floor again.", float64(d.SacrificeMinLifePct), 40, 100, true),
 		k("sacrificeMinPotions", "Sacrifice potion floor", "count", "Sacrifice only with at least this many healing or rejuvenation potions in the belt (and no dead merc).", float64(d.SacrificeMinPotions), 0, 8, true),
 		k("deliveryUpkeep", "Upkeep driver (state observed)", "mode", "2 = the driver acts (default since 2026-12-04); 0 = old buff pass; 1 = shadow: the old pass acts and a line is logged wherever the driver would decide otherwise; the driver (mode 2, the default): buff state ids from the game tables (Skills.txt aurastate), curses never kept up as self buffs, inside a fight non-vital upkeep limited to one cast in the profile's share and above its mana reserve, and a pass after each clear (combat plan 3.2, Q7).", float64(d.DeliveryUpkeep), 0, 2, false),
