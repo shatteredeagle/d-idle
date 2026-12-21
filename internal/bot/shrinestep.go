@@ -9,7 +9,7 @@ import (
 	"d2lod-bot/internal/input"
 )
 
-// shrineTries is how many times one shrine or well is walked to; a used object leaves mode 0 (U) and is skipped, a click
+// shrineTries is how many times one shrine or well is walked to; an object with mode > 0 is used or opened (V docs/act2.md: opened objects read 2) and is skipped; mode 0 and the snapshot's -1 (unknown, V: all 1513 logged 'shrine seen' lines) stay candidates, a click
 // that took nothing is not repeated forever.
 const shrineTries = 2
 
@@ -24,7 +24,7 @@ func shrinePick(objs []d2.Unit, name func(class int) string, tries map[uint32]in
 	best := math.MaxFloat64
 	for _, o := range objs {
 		kinds := t.KindsByObjectName[strings.ToLower(name(o.Class))]
-		if len(kinds) == 0 || o.Mode != 0 || tries[o.ID] >= shrineTries {
+		if len(kinds) == 0 || o.Mode > 0 || tries[o.ID] >= shrineTries {
 			continue
 		}
 		d := math.Hypot(float64(o.X-hero.X), float64(o.Y-hero.Y))
