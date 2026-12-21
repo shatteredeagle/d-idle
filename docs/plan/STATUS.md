@@ -298,7 +298,7 @@
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
 | lockcap | proposed | - | `docs/process/mergeq-lock-age-cap-2026-12-21.md` | - |
 | agentsptr | proposed | - | `AGENTS.md`<br>`docs/process/coordinator-runbook.md` | - |
-| causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go` | - |
+| causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
 | cfg3wire | proposed | - | `tools/ci/check.sh` | - |
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go` | - |
@@ -349,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a05de61c3f 12-21 16:00 `Merge agent/cfportal: Merge branch 'main' into cfportal` (cfportal)
+- d23c728344 12-21 15:54 `Merge branch 'main' into cfportal` (-)
 - 02bbae51fa 12-21 15:48 `Merge agent/sldrinkhero: sldrink-one-hero: card result` (sldrinkhero)
 - c06c5b7b1b 12-21 15:32 `Merge agent/board-1221j: Merge branch 'main' into board-1221j` (board-1221j)
 - 3d4ea65a6d 12-21 15:30 `Merge branch 'main' into board-1221j` (-)
@@ -357,6 +359,4 @@
 - 421d457798 12-21 15:13 `Merge agent/board-smoke: board: procsmoke, smoke test card of the process wave` (board-smoke)
 - 5c81d68afc 12-21 15:09 `Merge origin/main into slantidote8` (-)
 - 2c8b0dfd1d 12-21 14:48 `Merge agent/slgate-none: Merge branch 'main' into slgate-none` (slgate-none)
-- c77cee377f 12-21 14:45 `Merge branch 'main' into slgate-none` (-)
-- f92edbb9c9 12-21 14:43 `Merge agent/procq: Merge branch 'main' into procq` (procq)
 <!-- statusgen:end -->
