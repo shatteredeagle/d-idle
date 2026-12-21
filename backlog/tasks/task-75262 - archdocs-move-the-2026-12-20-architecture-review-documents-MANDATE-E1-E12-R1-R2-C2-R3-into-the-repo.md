@@ -1,10 +1,13 @@
 ---
 id: TASK-75262
-title: 'archdocs: move the 2026-12-20 architecture review documents (MANDATE, E1-E12, R1, R2, C2, R3) into the repo'
-status: Proposed
+title: >-
+  archdocs: move the 2026-12-20 architecture review documents (MANDATE, E1-E12,
+  R1, R2, C2, R3) into the repo
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T05:07:00Z'
+updated_date: '2026-12-21T05:32:00Z'
 labels:
   - docs
   - research
