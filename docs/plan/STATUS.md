@@ -293,7 +293,6 @@
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
-| procard | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_finish.py`<br>`docs/backlog-howto.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
