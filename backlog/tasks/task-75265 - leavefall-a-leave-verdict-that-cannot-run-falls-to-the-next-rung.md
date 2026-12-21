@@ -1,10 +1,11 @@
 ---
 id: TASK-75265
 title: 'leavefall: a leave verdict that cannot run falls to the next rung'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:54:00Z'
+updated_date: '2026-12-21T16:05:00Z'
 labels:
   - bot
   - bot-fix

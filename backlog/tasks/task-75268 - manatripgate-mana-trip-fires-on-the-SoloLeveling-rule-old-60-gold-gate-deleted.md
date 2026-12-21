@@ -15,17 +15,19 @@ priority: medium
 ordinal: 69153000
 card: "manatripgate"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/manatripgate
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/town
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: "go test -count=1 -p 1 ./internal/town (TestManaTripIsTheEmptyBeltRule, Sorceress, Paladin, Barbarian); live: panel2 reading not done"
+live_check: "one lightning group on panel2, 14 days: trips per vh, scroll gold bought per vh, share of scroll trips returning less than a scroll (43 percent now); deaths per arm not above control"
 verified: U
-result: "not started: card only"
+partial: true
+partial_reason: "criterion 3 is the live reading on one lightning group (panel2, 14 days); code and offline tests done"
+result: "merged, not verified live. Premise verified: chores.go mana trip was count based (belt+pack below max(tripMinMPPotions 1, MPFirst 2 raised for ManaNeed>=2 at clvl>=8 and gold>=60, old chores.go:99-108) plus a belt-column trip; no 500 gold, clvl 3 or tome clause. With town.beltTrigger 1 (default) it now fires only on zero mana in belt and pack, clvl>=3, gold>500, tome (SoloLeveling MiscOverrides.js:310,328-343); MPFirst raise, 60 gold clause and mp belt-column trip deleted; no new knob. Kit gate in internal/bot/kitgate.go already min 1 (bot lane, untouched)."
 owns:
   - "internal/town/chores.go"
   - "internal/town/chores_test.go"
+  - "internal/town/manarestock_test.go"
   - "docs/contracts/town-basics.md"
 exclusive: []
 contracts: []
@@ -39,7 +41,7 @@ R3 section 5.1 card 11 and 4.1 item 4 (Sonnet, S, behaviour). Why: our mana trip
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The mana trip fires on SoloLeveling's three conditions (zero mana potions in the belt, purse above 500, a tome); the old 60 gold gate is deleted in the same card
-- [ ] #2 Two-build unit test (Sorceress and one other class); town tests need the game tables on the worker host
+- [x] #1 The mana trip fires on SoloLeveling's three conditions (zero mana potions in the belt, purse above 500, a tome); the old 60 gold gate is deleted in the same card
+- [x] #2 Two-build unit test (Sorceress and one other class); town tests need the game tables on the worker host
 - [ ] #3 Reading: R3 section 6.3 gate on one lightning group (live box)
 <!-- AC:END -->

@@ -288,11 +288,8 @@ internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necroband
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
-internal/combat/fighter.go  credit-runner  leavefall
 internal/combat/fighter.go  credit-runner  threatobs
 internal/combat/necroband_test.go  credit-runner  necroband
-internal/combat/safety.go  credit-runner  leavefall
-internal/combat/safety_test.go  credit-runner  leavefall
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -380,6 +377,7 @@ internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
+internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
