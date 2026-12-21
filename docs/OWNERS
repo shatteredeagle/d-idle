@@ -143,6 +143,7 @@ backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/  credit-runner  census2bb
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/class.go  credit-runner  palsldefault
@@ -208,6 +209,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  census2bb
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
@@ -270,6 +272,7 @@ internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss/  credit-runner  census2-bot
+internal/boss/  credit-runner  census2bb
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
 internal/boss/encounters.json  credit-runner  act2thawing
@@ -284,6 +287,7 @@ internal/boss/restock_test.go  credit-runner  slantidote8
 internal/boss/yield_test.go  credit-runner  necrodoor
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
+internal/bot/  credit-runner  census2bb
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
@@ -368,14 +372,25 @@ internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/retired_*.go  credit-runner  census2bh
+internal/env/retired_boss_mercShare.go  credit-runner  census2bb
+internal/env/retired_boss_pullHold.go  credit-runner  census2bb
+internal/env/retired_boss_restockVisit.go  credit-runner  census2bb
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
+internal/env/retired_bot_corpseResetFirst.go  credit-runner  census2bb
+internal/env/retired_bot_fieldPauseWatch.go  credit-runner  census2bb
+internal/env/retired_bot_invariants.go  credit-runner  census2bb
+internal/env/retired_bot_saveAtSplit.go  credit-runner  census2bb
+internal/env/retired_campaign_imbueNeedsMerc.go  credit-runner  census2bb
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyGoAtFloor.go  credit-runner  census1-bot
+internal/env/retired_quests_gateOverWall.go  credit-runner  census2bb
+internal/env/retired_quests_talkVerb.go  credit-runner  census2bb
 internal/env/tuning.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census1-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
+internal/env/tuning_boss.go  credit-runner  census2bb
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  census2bb
@@ -391,6 +406,7 @@ internal/env/tuning_nav.go  credit-runner  census1-bot
 internal/env/tuning_nav.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  census1-bot
 internal/env/tuning_quests.go  credit-runner  census2-bot
+internal/env/tuning_quests.go  credit-runner  census2bb
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_quests.go  credit-runner  palsldefault
 internal/env/tuning_resource.go  credit-runner  census1-hero
@@ -400,6 +416,7 @@ internal/env/tuning_respec.go  credit-runner  census2-bot
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  census1-bot
 internal/env/tuning_route.go  credit-runner  census2-bot
+internal/env/tuning_route.go  credit-runner  census2bb
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
@@ -460,6 +477,8 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/supply/profiles.json  credit-runner  act2thawing
+internal/talk/  credit-runner  census2bb
+internal/task/  credit-runner  census2bb
 internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
@@ -491,6 +510,7 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  census2bb
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  slgate-none
 tools/ci/  credit-runner  dlv-cleanup
@@ -501,6 +521,7 @@ tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
+tools/knobdump/  credit-runner  census2bb
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
