@@ -2453,6 +2453,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - act2slfloors: drop the invented Act 2 level floors in the admission rows to SoloLeveling (none), keep the life and kit floors (TASK-75189, merged 2026-12-20, acceptance 0 of 4): not started: card only <!--sg:agent/board-1220h-->
 - bcleanverify6: backlog cleanup shard verify6 (92 cards) (TASK-75232, merged 2026-12-20, acceptance 1 of 1): 92 cards examined: 77 Done (offline or live), 2 Done obsolete, 13 kept in Verify with live_check; table in docs/probes/backlog-cleanup-verify6-2026-12-20.md. check.py clean. Not a code change. <!--sg:agent/bclean-verify6-->
 - bhygiene: backlog hygiene report with ratchet baseline (TASK-75228, merged 2026-12-20, acceptance 3 of 3): merged, not verified live (offline tool): hygiene.py reports 13 metrics, --check ratchets against hygiene-baseline.json, wired into tools/ci/check.sh; 11 unit tests pass <!--sg:agent/bhygiene-->
+- hbase1: hygiene baseline refreshed to the current main while the cleanup shards merge (TASK-75241, merged 2026-12-20, acceptance 1 of 1): baseline rewritten at origin/main (verify_all_ticked 609 -> 532 and the others as measured); not verified live <!--sg:agent/board-1220j-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

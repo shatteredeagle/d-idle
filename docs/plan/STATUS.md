@@ -231,6 +231,7 @@
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | bhygiene | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py`<br>`tools/backlog/hygiene-baseline.json`<br>`tools/ci/check.sh`<br>`docs/process/backlog-hygiene.md`<br>`docs/process/coordinator-runbook.md` | - |
+| hbase1 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -287,6 +288,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c5834c6ed8 12-20 19:24 `Merge agent/board-1220j: hbase1: hygiene baseline refreshed to the current main` (board-1220j)
 - d24d7095c4 12-20 19:10 `Merge agent/bhygiene: Merge branch 'main' into bhygiene` (bhygiene)
 - b194661cb9 12-20 19:07 `Merge branch 'main' into bhygiene` (-)
 - 7ed98ebe15 12-20 19:03 `Merge agent/bclean-verify6: Merge branch 'main' into bclean-verify6` (bclean-verify6)
@@ -296,5 +298,4 @@
 - 997920e974 12-20 18:20 `Merge agent/t6stretch5: Merge branch 'main' into t6stretch5` (t6stretch5)
 - 4a791e4fd3 12-20 18:18 `Merge branch 'main' into t6stretch5` (-)
 - c37275e4cd 12-20 18:00 `Merge agent/bosstriplog: Merge branch 'main' into bosstriplog` (bosstriplog)
-- 203b7b0965 12-20 17:57 `Merge branch 'main' into bosstriplog` (-)
 <!-- statusgen:end -->
