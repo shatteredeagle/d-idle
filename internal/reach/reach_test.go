@@ -83,10 +83,10 @@ func TestMainTablesReachDeclaredFloors(t *testing.T) {
 	}
 }
 
-// The table as it was before card sorcvit fixed the stat order (testdata) held 51 max life at clvl 12. Card upfloor dropped the
-// underground_passage caster life floor (100), so this table no longer fails that road; the 55 life figure (the sorc-b probe's
-// own measurement, V) stays pinned so the curve is still checked, and no caster life requirement may name the road.
-func TestPreFixSorceressTableNoLongerFailsRoad(t *testing.T) {
+// Deliberate violation (testdata, tag: DELIBERATE VIOLATION, the table as it was before card sorcvit fixed the stat
+// order): 51 max life at clvl 12 before the row's points, so the underground_passage caster floor 100 at clvl 8 must FAIL, naming table, road,
+// requirement and clvl. V: the 51 / 55 life figures are the sorc-b probe's own measurement.
+func TestPreFixSorceressTableFails(t *testing.T) {
 	tb, reqs, arch := setup(t)
 	js, err := os.ReadFile("testdata/violation_sololeveling_sorceress_leveling_prefix.json")
 	if err != nil {
@@ -104,10 +104,22 @@ func TestPreFixSorceressTableNoLongerFailsRoad(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, r := range rs {
-		if strings.Contains(r.Req.Source, "underground_passage (caster)") {
-			t.Errorf("caster underground_passage requirement still present: %s", r.Line())
+	var hit *Result
+	for i := range rs {
+		if strings.Contains(rs[i].Req.Source, "underground_passage") {
+			hit = &rs[i]
 		}
+	}
+	if hit == nil || hit.Status != Fail {
+		t.Fatalf("pre-fix table did not fail underground_passage: %+v", hit)
+	}
+	for _, want := range []string{"sololeveling_sorceress_leveling", "underground_passage", "max life 100", "clvl 8"} {
+		if !strings.Contains(hit.Line(), want) {
+			t.Errorf("message %q lacks %q", hit.Line(), want)
+		}
+	}
+	if hit.FirstMet <= 12 {
+		t.Errorf("pre-fix first met clvl %d, want later than 12", hit.FirstMet)
 	}
 }
 

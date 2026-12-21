@@ -58,11 +58,11 @@ func TestMayEnterTable(t *testing.T) {
 		{"life 90 of 176 lean melee", "melee", func(v *View) { v.HasTP, v.Healing, v.Life, v.InTown, v.Area = false, 3, 90, false, stonyField }, bloodMoor, Level, true, NeedNotReady, "lean"},
 		{"life 90 of 176 with portal", "melee", func(v *View) { v.Life, v.InTown, v.Area = 90, false, bloodMoor }, stonyField, Level, false, "", ""},
 		{"life 120 of 176 lean ok", "caster", func(v *View) { v.HasTP, v.Healing, v.Life, v.InTown, v.Area = false, 3, 120, false, stonyField }, bloodMoor, Level, false, "", ""},
-		// Dark Wood life floor 180 (melee), none for a caster (card upfloor)
+		// Dark Wood life floor 180 (melee), 100 (caster)
 		{"dark wood melee life 176", "melee", nil, darkWood, QuestWalk, true, NeedTooWeak, "underground_passage"},
 		{"dark wood melee life 185", "melee", func(v *View) { v.MaxLife = 185 }, darkWood, QuestWalk, false, "", ""},
 		{"dark wood caster life 176", "caster", nil, darkWood, QuestWalk, false, "", ""},
-		{"dark wood caster life 50 passes", "caster", func(v *View) { v.MaxLife = 50 }, darkWood, QuestWalk, false, "", ""},
+		{"dark wood caster life 90", "caster", func(v *View) { v.MaxLife = 90 }, darkWood, QuestWalk, true, NeedTooWeak, "underground_passage"},
 		{"dark wood melee level 6", "melee", func(v *View) { v.Level, v.MaxLife = 6, 300 }, darkWood, QuestWalk, true, NeedTooWeak, "underground_passage"},
 		{"dark wood caster level 7", "caster", func(v *View) { v.Level = 7 }, 10, QuestWalk, true, NeedTooWeak, "underground_passage"},
 		{"dark wood one potion", "caster", func(v *View) { v.Healing = 1 }, darkWood, QuestWalk, true, NeedPotions, "underground_passage"},
@@ -342,8 +342,8 @@ func TestRoadFloorsOffTreatment(t *testing.T) {
 }
 
 // Card brokefarm (RK6186): the broke-route waiver forces HasTP true (the scroll part of the kit) and nothing else: the road max
-// life floor stays. A hero with a real scroll and too little life is refused too (underground_passage: life 180 melee; the caster
-// floor was dropped by card upfloor, so the caster is refused only by level).
+// life floor stays. A hero with a real scroll and too little life is refused too. Both archetypes (underground_passage: life 180
+// melee, 100 caster).
 func TestBrokeWaiveKeepsTheRoadLifeFloor(t *testing.T) {
 	r := mustRows(t)
 	const pit = 10
@@ -353,12 +353,7 @@ func TestBrokeWaiveKeepsTheRoadLifeFloor(t *testing.T) {
 	}{{"melee", 91}, {"caster", 78}} {
 		v := hero(c.arch)
 		v.Level, v.MaxLife, v.Life, v.InTown, v.Area, v.HasTP = 20, c.maxLife, c.maxLife, false, 2, true // waived: a forced scroll
-		got := r.MayEnter(v, pit, Level)
-		if c.arch == "caster" {
-			if got.Refused {
-				t.Errorf("caster waived, life %d: %+v, want admitted (no caster life floor)", c.maxLife, got)
-			}
-		} else if !got.Refused || got.Row != "underground_passage" || got.Need != NeedTooWeak {
+		if got := r.MayEnter(v, pit, Level); !got.Refused || got.Row != "underground_passage" || got.Need != NeedTooWeak {
 			t.Errorf("%s waived, low life: %+v, want the life refusal", c.arch, got)
 		}
 		v.Level = 1
@@ -446,27 +441,5 @@ func TestPortalWhyIsTheRoadKitRule(t *testing.T) {
 		if got := r.MayEnter(v, darkWood, QuestWalk); got.Refused {
 			t.Errorf("%s forced scroll: %+v, want open", arch, got)
 		}
-	}
-}
-
-// Card upfloor: the caster life floor of underground_passage is gone (the SoloLeveling Sorceress table holds 50 life at clvl 11),
-// the level and kit floors stay and the melee floor stays. The unknown-class error and the bot-side verdict are in
-// internal/bot/upfloor_test.go.
-func TestUndergroundPassageCasterLifeFloorDropped(t *testing.T) {
-	r := mustRows(t)
-	const pit = 10
-	v := hero("caster")
-	v.Level, v.MaxLife, v.Life, v.InTown, v.Area = 8, 50, 50, true, 1
-	if got := r.MayEnter(v, pit, Level); got.Refused {
-		t.Errorf("caster clvl 8 life 50 with kit: %+v, want admitted", got)
-	}
-	v.Level = 7
-	if got := r.MayEnter(v, pit, Level); !got.Refused {
-		t.Errorf("caster clvl 7: admitted, the level floor must stay")
-	}
-	m := hero("melee")
-	m.MaxLife, m.Life = 100, 100
-	if got := r.MayEnter(m, pit, Level); !got.Refused || got.Need != NeedTooWeak {
-		t.Errorf("melee life 100: %+v, want the melee life floor", got)
 	}
 }
