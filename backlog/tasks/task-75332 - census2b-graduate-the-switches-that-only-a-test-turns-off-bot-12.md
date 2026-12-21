@@ -25,6 +25,27 @@ partial_reason: "worker card created, job not finished: non-live boxes open unti
 live_check: "the commands-only pair (tools/d2ddet/pair.sh --compare) is identical before and after, and the next soak shows no change"
 owns:
   - "internal/env/tuning_bot.go"
+  - "internal/env/tuning_boss.go"
+  - "internal/env/tuning_quests.go"
+  - "internal/env/tuning_route.go"
+  - "internal/env/retired_boss_pullHold.go"
+  - "internal/env/retired_boss_restockVisit.go"
+  - "internal/env/retired_boss_mercShare.go"
+  - "internal/env/retired_quests_gateOverWall.go"
+  - "internal/env/retired_quests_talkVerb.go"
+  - "internal/env/retired_bot_fieldPauseWatch.go"
+  - "internal/env/retired_bot_corpseResetFirst.go"
+  - "internal/env/retired_bot_saveAtSplit.go"
+  - "internal/env/retired_bot_invariants.go"
+  - "internal/env/retired_campaign_imbueNeedsMerc.go"
+  - "internal/boss/"
+  - "internal/bot/"
+  - "internal/task/"
+  - "internal/talk/"
+  - "cmd/d2bot/"
+  - "tools/knobdump/"
+  - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
