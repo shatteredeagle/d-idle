@@ -312,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
+- f1af1de9e9 12-21 01:11 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 - ffc8c7c224 12-21 00:45 `Merge agent/shadowout: Merge branch 'main' into shadowout` (shadowout)
 - f7f26fb093 12-21 00:42 `Merge branch 'main' into shadowout` (-)
 - d74a84e382 12-21 00:21 `Merge agent/archdocs: Merge branch 'main' into archdocs` (archdocs)
@@ -320,6 +322,4 @@
 - 1c61d7d05e 12-21 00:14 `Merge branch 'main' into board-1220q` (-)
 - 499088e2e1 12-21 00:00 `Merge agent/stallinv: Merge branch 'main' into stallinv` (stallinv)
 - 3578d5d600 12-20 23:56 `Merge branch 'main' into stallinv` (-)
-- fa5cc15024 12-20 23:45 `Merge agent/board-1220p: Merge origin/main into board-1220p (decisions.md: keep both lines)` (board-1220p)
-- 9f5bbf1034 12-20 23:38 `Merge origin/main into board-1220p (decisions.md: keep both lines)` (-)
 <!-- statusgen:end -->
