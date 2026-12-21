@@ -15,17 +15,21 @@ priority: high
 ordinal: 69170000
 card: "sldrink-one-bot"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sldrinkonebot
 lane: next
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: owned Runner drink sites (resource.go safety/resource-need via resTuning, invariants, autopsy) read combat.ResolveDrink; goal.go sites handed over as a patch; no row = knob value, config hash unchanged"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: metric of the card read on the next arm group"
 owns:
   - "internal/bot/resource.go"
+  - "internal/bot/autopsy.go"
+  - "internal/bot/invariants.go"
+  - "internal/bot/resource_drink_test.go"
 exclusive: []
 contracts: []
+evidence: go test -short ./internal/bot ./internal/combat ./cmd/d2bot green on the worker host; TestRunnerDrinkLinesFollowTheResolver (Sorceress row, Paladin no row); effcfg --app = release/gates.json config_hash edf2daca81f6
 ---
 
 ## Description
@@ -48,6 +52,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
 - [ ] #2 Live check (lane-lab): metric of the card read on the next arm group
 <!-- AC:END -->

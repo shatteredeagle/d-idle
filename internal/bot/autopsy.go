@@ -234,6 +234,7 @@ func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy
 	au.BeltHP, au.BeltMP = a.kit.BeltHP, a.kit.BeltMP
 	au.GoldCarried, au.StashGold, au.MercAlive = a.gold, a.stashGold, a.merc
 	au.RouteID = o.routeID()
+	drinkLife := r.drinkLines(p).Life
 	var last SafetyAction
 	first := -1
 	for i, t := range o.trail {
@@ -243,7 +244,7 @@ func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy
 		}
 		if t.field {
 			au.FieldSecs++
-			if t.life < r.e.Tune.Combat.DrinkLifePct {
+			if t.life < drinkLife {
 				au.LowLifeSecs++
 			}
 		}

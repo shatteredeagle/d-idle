@@ -621,9 +621,10 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	p := snap.Player
 	now := r.e.Clock.Now()
 	t := r.e.Tune
+	dl := r.drinkLines(p)
 	f := invFacts{now: now, inTown: p.InTown(), dead: isDead(p), paused: c.paused, parked: r.parkedBoard.Load() || r.noProfile.Load(),
 		area: p.Area, life: p.Life, maxLife: p.MaxLife, lifePct: p.LifePct(), xp: p.Exp, gold: p.Gold + p.StashGold,
-		drank: r.drank.Load(), drinkPct: t.Combat.DrinkLifePct, chickenPct: t.Combat.ChickenPct}
+		drank: r.drank.Load(), drinkPct: dl.Life, chickenPct: dl.Chicken}
 	r.mu.Lock()
 	f.state, f.step = string(r.st), r.activity
 	r.mu.Unlock()

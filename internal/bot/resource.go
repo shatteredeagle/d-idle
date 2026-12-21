@@ -65,7 +65,7 @@ func (r *Runner) resInputOpt(s *d2.Snapshot, judge bool) resource.Input {
 
 // tripVerdict is the resource policy's answer to "is a town trip worth it now".
 func (r *Runner) tripVerdict(s *d2.Snapshot) resource.Trip {
-	in, rt := r.resInput(s), resource.FromEnv(*r.e.Tune)
+	in, rt := r.resInput(s), r.snapTuning(s)
 	trip := resource.TownTripTrigger(in, rt)
 	return r.askTrip(s, in, rt, trip)
 }
@@ -542,4 +542,75 @@ func mercHireGate(knob int, p *d2.Player) int {
 		return 1 << 30
 	}
 	return max(knob, hi)
+}
+
+// drinkBuildKey is what buildName reads: the table choice changes only with these.
+type drinkBuildKey struct {
+	cfg        string
+	class      d2.Class
+	level, pts int
+}
+
+var drinkCombatBuild sync.Map // drinkBuildKey -> combat.Build (the sites run every tick; LoadBuild parses a table)
+
+// combatBuildOf is the combat profile id of the character, resolved as cmd/d2bot planForClass does: the table's
+// combat key, else the class name for a class without a table.
+func (r *Runner) combatBuildOf(p *d2.Player) (combat.Build, error) {
+	k := drinkBuildKey{cfg: r.cfg.LevelerBuild, class: p.Class, level: p.Level}
+	for _, s := range p.Skills {
+		k.pts += s.Level
+	}
+	if v, ok := drinkCombatBuild.Load(k); ok {
+		return v.(combat.Build), nil
+	}
+	b := combat.Build(strings.ToLower(p.Class.String()))
+	if lb := r.buildName(p); lb != "-" {
+		bd, err := leveler.LoadBuild(lb, "")
+		if err != nil {
+			return "", err
+		}
+		b = combat.Build(bd.Combat)
+	}
+	drinkCombatBuild.Store(k, b)
+	return b, nil
+}
+
+var drinkErrLogged sync.Map // error text -> true: one log line per distinct failure, the sites run every tick
+
+// drinkLines is the drink lines the Runner's sites read (card sldrink-one-bot): the Fighter's resolver over the knobs
+// (combat.ResolveDrink), so a profile's drink row moves the Runner with the Fighter. With no hero, no class table or an
+// unknown class or build the knobs stand, as before the row existed, and the failure is logged once.
+func (r *Runner) drinkLines(p *d2.Player) combat.DrinkLines {
+	base := r.e.Tune.Combat
+	knobs := combat.DrinkLines{Life: base.DrinkLifePct, Rejuv: base.DrinkRejuvPct, Mana: base.DrinkManaPct, Chicken: base.ChickenPct, ChickenHell: base.ChickenHellPct}
+	if p == nil {
+		return knobs
+	}
+	b, err := r.combatBuildOf(p)
+	if err == nil {
+		var dl combat.DrinkLines
+		if dl, err = combat.ResolveDrink(p.Class, b, base); err == nil {
+			return dl
+		}
+	}
+	if _, seen := drinkErrLogged.LoadOrStore(err.Error(), true); !seen && r.e.Log != nil {
+		r.e.Log.Warn("drink lines: no profile row, the knobs stand", "err", err)
+	}
+	return knobs
+}
+
+// resTuning is resource.FromEnv with the drink lines of the hero's profile (drinkLines).
+func (r *Runner) resTuning(p *d2.Player) resource.Tuning {
+	rt := resource.FromEnv(*r.e.Tune)
+	dl := r.drinkLines(p)
+	rt.DrinkLifePct, rt.DrinkRejuvPct, rt.DrinkManaPct, rt.ChickenPct, rt.ChickenHell = dl.Life, dl.Rejuv, dl.Mana, dl.Chicken, dl.ChickenHell
+	return rt
+}
+
+// snapTuning is resTuning for a snapshot that may carry no player.
+func (r *Runner) snapTuning(s *d2.Snapshot) resource.Tuning {
+	if s == nil {
+		return r.resTuning(nil)
+	}
+	return r.resTuning(s.Player)
 }
