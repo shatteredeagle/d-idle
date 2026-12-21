@@ -14,6 +14,7 @@ import (
 
 	"d2lod-bot/internal/api"
 	"d2lod-bot/internal/bot"
+	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/d2map"
 	"d2lod-bot/internal/data"
@@ -160,6 +161,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		return err
 	}
 	disp.run = runner
+	wireTownIntent(bh.combat, runner) // bh.combat is nil on the stub path
 	if err := runner.PersistDifficultyGo(filepath.Join(ip.State(), "diffgo.json")); err != nil {
 		log.Warn("difficulty go state unreadable, starting without it", "err", err)
 	}
@@ -432,4 +434,13 @@ func haltError(err error) error {
 		return &exitError{exitStorm, fmt.Errorf("bot halted: %w", err)}
 	}
 	return &exitError{exitFatal, fmt.Errorf("bot halted: %w", err)}
+}
+
+// wireTownIntent hands the fight loop's and the boss runner's town portal casts to the runner's `town entry` cause line.
+// Nil-safe: the stub path has no combat.Fighter.
+func wireTownIntent(f *combat.Fighter, r *bot.Runner) {
+	if f == nil || r == nil {
+		return
+	}
+	f.OnTownIntent = r.NoteTownIntent
 }
