@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: later
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +38,9 @@ Difficulty epic: Normal is the current target (docs/decisions.md Current truth).
 - [ ] #4 At least two classes have completed Normal (epic-class-* criterion f).
 - [ ] #5 Normal-difficulty floors (docs/difficulty.md) agree with measured drills.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: valid long-range rollup; Acts 3 to 5 are frozen, so it cannot close before the freeze lifts; lane later. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

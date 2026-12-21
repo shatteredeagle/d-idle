@@ -11,7 +11,7 @@ labels:
   - research
   - lane-lab
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2089000
 no_milestone: "research side card"
 card: "serverhost"
@@ -19,6 +19,8 @@ owns:
   - "docs/research/priorart/dedicated-server-oracle.md"
 exclusive: []
 contracts: []
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Docs-only go/no-go on a headless game.exe oracle host; no consumer is waiting (fidelity runs use hidden instances today)."
 ---
 
 ## Description

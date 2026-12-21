@@ -1,7 +1,7 @@
 ---
 id: TASK-1292
 title: 'skp-sorceress-cold: proof sorceress cold: Ice Blast, Glacial Spike, ...'
-status: Proposed
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-29T18:50:00Z'
@@ -29,6 +29,8 @@ exclusive:
   - "d2d-lab-binary"
 contracts: []
 result: "Rerun of loadout.sorceress-example-fresh seeds 11-13 on main (link-wait, points-not-spent): final clvl 16/16/17, writes after start 0, not GREEN; Teleport not reached (needs clvl 18), nothing new promoted; docs/probes/sorceress-proof-2026-11-29.md section 10. Verified live (lab, zero-write)."
+remaining: "AC2 zero-write runs GREEN in 2 of 3 seeds (a longer row or an earned save past clvl 18); AC3 matrix regenerated"
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -57,3 +59,9 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: partly merged (AC1 scenario rows, agent/skp1292 merged 687ce7f2bc); the zero-write rerun reached clvl 16 to 17, not GREEN, Teleport needs clvl 18 (docs/probes/sorceress-proof-2026-11-29.md section 10). Friends' build: To Do, lane next.
+<!-- SECTION:NOTES:END -->

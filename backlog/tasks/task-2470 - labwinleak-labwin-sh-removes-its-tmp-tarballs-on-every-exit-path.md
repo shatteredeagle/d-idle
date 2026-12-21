@@ -1,7 +1,7 @@
 ---
 id: TASK-2470
 title: 'labwinleak: labwin.sh removes its /tmp tarballs on every exit path'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T12:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T12:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -18,11 +17,11 @@ card: "labwinleak"
 no_milestone: "tooling fix"
 branch: agent/labwinleak
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/labwin.sh"
 evidence: "bash -n tools/labwin.sh ok; with ssh stubbed and scp failing on the tree tarball, the old script left a 48 MB labvenus-tree tgz in /tmp and the new one leaves none"
-result: "labwin.sh lists every /tmp tarball it builds (tree, scenario, fetch, corpus) in TMPF and removes them in an EXIT trap (INT and TERM exit 130/143 through it), so a busy or unreachable lab no longer leaks tarballs. Verified offline with stubbed ssh/scp (old script leaked, new one does not). NOT verified against the real Windows lab."
+result: "labwin.sh lists every /tmp tarball it builds (tree, scenario, fetch, corpus) in TMPF and removes them in an EXIT trap (INT and TERM exit 130/143 through it), so a busy or unreachable lab no longer leaks tarballs. Verified offline with stubbed ssh/scp (old script leaked, new one does not). NOT verified against the real Windows lab. Cleanup 2026-12-20: closed; offline tooling fix with its test named in evidence."
 exclusive: []
 contracts: []
 ---

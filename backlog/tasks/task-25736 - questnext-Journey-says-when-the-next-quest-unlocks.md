@@ -1,7 +1,7 @@
 ---
 id: TASK-25736
 title: 'questnext: Journey says when the next quest unlocks'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T16:01:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-09T16:26:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -19,10 +18,10 @@ no_milestone: "small UI card from a user request"
 branch: agent/questnext
 lane: next
 ship: on
-evidence: "display only: GET /api/quests carries next when no offer exists"
-verified: U
+evidence: "go test -p 1 -count=1 ./internal/questboard ./internal/watch ok"
+verified: offline
 wireframe: n/a
-result: "Not verified live. When no quest is on offer, GET /api/quests carries next and the Journey and strip say No quest available. Next: Den of Evil at level 3 (or: The Guardian, finish Khalims Will first / Radaments Lair needs Act 2 / All quests done for this difficulty). Release note: the Journey now says when the next quest unlocks."
+result: "offline-verified: go test ./internal/questboard ./internal/watch ok 2026-12-20 (next and Journey text, fixtures Paladin and Sorceress); display only, ADR 0031 (synthetic proof replaces a user look)."
 owns:
   - "internal/questboard/nextunlock.go"
   - "internal/questboard/nextunlock_test.go"
@@ -50,3 +49,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/questboard ./internal/watch ok 2026-12-20 (next and Journey text, fixtures Paladin and Sorceress); display only, ADR 0031 (synthetic proof replaces a user look).

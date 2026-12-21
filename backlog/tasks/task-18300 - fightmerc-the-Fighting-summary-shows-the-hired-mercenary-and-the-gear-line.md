@@ -17,6 +17,8 @@ card: "fightmerc"
 no_milestone: "follows uifighting (TASK-17300)"
 branch: agent/fightmerc
 lane: next
+lane_note: "same stale fightcheck.py as TASK-17300; offline TestLoadoutSummary passes"
+live_check: "After the fightcheck.py regex fix named on TASK-17300: python3 -I tools/uishots/fightcheck.py passes and the summary shows the Mercenary and Gear lines (Sorceress 'not read yet', Paladin merc plus gear); desk wiring is TASK-19200."
 wireframe: n/a
 verified: U
 owns:

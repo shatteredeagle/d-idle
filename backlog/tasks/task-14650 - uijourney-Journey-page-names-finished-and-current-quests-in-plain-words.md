@@ -18,7 +18,9 @@ card: "uijourney"
 wireframe: n/a
 no_milestone: "card 5 of the wireframe build order (docs/research/ui-audit-2026-12-07.md, finding 12)"
 branch: agent/uijourney
-lane: next
+lane: later
+lane_note: "needs the fit harness (chrome-stable on Xvfb) on a host that has it"
+live_check: "On a host with google-chrome-stable: tools/uishots.sh --fit journey* passes at 390 px (Quests tab) and 1280 px (drawer): shared header, Now line, finished and current quests in plain words. No journeycheck.py exists in pagechecks.sh and this dev box has no chrome-stable, so it was not run."
 verified: U
 owns:
   - "internal/watch/web/panels/journey/**"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75144
 title: 'journalsock: journal text of a failed exchange carries no per-run socket path'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:13:00Z'
@@ -17,16 +17,14 @@ ordinal: 69071000
 card: "journalsock"
 branch: agent/journalfix
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/d2dctl/journal.go"
   - "internal/d2dctl/journal_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: a failed exchange's journal text masks the per-run socket path (<sock>), the error class stays; box 3 (d2ddet compare on a real pair) needs a lab run"
-evidence: "go test -count=1 -p 1 ./internal/d2dctl (TestJournalFailedExchangeHasNoSocketPath fails without the mask); GOOS=windows go vet ./internal/d2dctl"
-partial: true
-partial_reason: "box 3 needs a lab pair run with d2ddet compare"
+result: "merged (7a635067a0): a failed exchange's journal text masks the per-run socket path. Box 3 met by stretch 3 (TASK-75169): d2ddet compare on raw journals of every pair passes all game ends with no filter. Closed by backlog cleanup 2026-12-20. Headless d2d, not the live game."
+evidence: "7a635067a0; docs/probes/sr-p5-t6-stretch3.md (raw journals, no -ignore and no filter, identical through all four game ends)"
 ---
 
 ## Description
@@ -39,5 +37,5 @@ From sr-p5-t6-stretch section 5 (V): at the end of each game the bot sends save,
 <!-- AC:BEGIN -->
 - [x] #1 a failed exchange's journal digest text is 'fail' plus the error class, with no path
 - [x] #2 test with two different socket paths gives equal digests
-- [ ] #3 d2ddet compare on raw journals of a pair no longer reports a false divergence at the first game end
+- [x] #3 d2ddet compare on raw journals of a pair no longer reports a false divergence at the first game end
 <!-- AC:END -->

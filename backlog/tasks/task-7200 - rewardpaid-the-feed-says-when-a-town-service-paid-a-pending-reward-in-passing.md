@@ -20,6 +20,7 @@ branch: agent/rewardpaid
 lane: next
 verified: U
 ship: on
+live_check: "Earned Paladin run: a town chore run pays a pending reward in passing; success: one feed line from the whyline.json template (NPC paid ...) per quest and a goals.EvRewardPaid in the journal"
 owns:
   - "internal/bot/rewardhold.go"
   - "internal/bot/rewardheal_test.go"
@@ -38,7 +39,7 @@ owns:
   - "docs/live1.md"
   - "docs/town.md"
 evidence: "go vet + go test -p 1 internal/town, internal/watch, internal/bot, internal/goals on the worker host at nice 19; offline only"
-result: "Town chores now go through Runner.townChores: when the held-reward set (claim: player quests cleared) shrinks across a chore run, one goals.EvRewardPaid per quest is emitted; the watch bridge posts one feed line from the whyline.json feed template ('<NPC> paid your reward for <quest> while healing.', NPC name from the questspec step target, quest title from the quest table) and the away log adds a reward_paid event shown as a Reward paid moment on the return card. No class or NPC literal in Go. Tests on Paladin and Sorceress (one event with a reward paid, none without; heal path unchanged). NOT verified live (whether the heal pays the reward is live1 L4, unverified)."
+result: "Town chores now go through Runner.townChores: when the held-reward set (claim: player quests cleared) shrinks across a chore run, one goals.EvRewardPaid per quest is emitted; the watch bridge posts one feed line from the whyline.json feed template ('<NPC> paid your reward for <quest> while healing.', NPC name from the questspec step target, quest title from the quest table) and the away log adds a reward_paid event shown as a Reward paid moment on the return card. No class or NPC literal in Go. Tests on Paladin and Sorceress (one event with a reward paid, none without; heal path unchanged). NOT verified live (whether the heal pays the reward is live1 L4, unverified). Cleanup 2026-12-20: stays Verify; no EvRewardPaid event found in the 46 board logs."
 exclusive: []
 contracts: []
 ---

@@ -12,9 +12,7 @@ labels:
   - parked
   - lane-api
 milestone: m-4
-dependencies:
-  - TASK-153
-  - TASK-135
+dependencies: []
 priority: low
 ordinal: 141000
 card: "unlockhall"
@@ -24,7 +22,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: off the playable path; its 30 s replay clip is new video work (frozen 2026-12-14); dependencies TASK-153 and TASK-135 are Done and removed. Unfreeze: gate G1 met and the owner lifts the video freeze or drops the replay part."
 ---
 
 ## Description

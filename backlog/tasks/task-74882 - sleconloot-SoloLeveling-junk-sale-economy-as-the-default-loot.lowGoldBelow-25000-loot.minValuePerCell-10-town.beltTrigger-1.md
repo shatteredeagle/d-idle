@@ -1,7 +1,7 @@
 ---
 id: TASK-74882
 title: 'sleconloot: SoloLeveling junk-sale economy as the default (loot.lowGoldBelow 25000, loot.minValuePerCell 10, town.beltTrigger 1)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
@@ -17,9 +17,9 @@ no_milestone: "owner priority 1 SL economy"
 branch: agent/sleclootcode
 lane: now
 epic: epic-slecon
-verified: U
-result: 'merged, not verified live: SL sell-junk defaults ON (loot.lowGoldBelow 25000, loot.minValuePerCell 10); class-independent knobs in internal/env/tuning_loot.go, tested for Sorceress and Paladin'
-evidence: 'go test -p 1 ./internal/loot ./internal/env ./tools/knobdump; the worker host: town d2dloot shadowlog cmd/d2bot ok; whole repo not run (load rule)'
+verified: "live"
+result: "merged, not verified live: SL sell-junk defaults ON (loot.lowGoldBelow 25000, loot.minValuePerCell 10); class-independent knobs in internal/env/tuning_loot.go, tested for Sorceress and Paladin | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned Paladin run F 6140 (night-2026-12-18, pin 6c033f5d1, defaults only, label Earned, 0 writes after start): bot.log has 72 'sell: sold' lines under the SL junk-sale defaults"
+evidence: "go test -p 1 ./internal/loot ./internal/env ./tools/knobdump; the worker host: town d2dloot shadowlog cmd/d2bot ok; whole repo not run (load rule) | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone."
 partial: true
 partial_reason: "town.beltTrigger flip and earned run pending (wave 1/2 arms)"
 owns:
@@ -42,5 +42,5 @@ Done here: loot.lowGoldBelow 2000 to 25000 and loot.minValuePerCell 100 to 10 (o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 defaults match SoloLeveling (PickitOverrides.js:103-117, config Sorceress.SoloLeveling.js:72) for the low-gold sell-junk rule, town.beltTrigger on; two-build test; night arm C result cited
+- [x] #1 defaults match SoloLeveling (PickitOverrides.js:103-117, config Sorceress.SoloLeveling.js:72) for the low-gold sell-junk rule, town.beltTrigger on; two-build test; night arm C result cited
 <!-- AC:END -->

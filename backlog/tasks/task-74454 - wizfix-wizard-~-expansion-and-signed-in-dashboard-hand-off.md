@@ -1,7 +1,7 @@
 ---
 id: TASK-74454
 title: 'wizfix: wizard ~ expansion and signed-in dashboard hand-off'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:08:00Z'
@@ -17,8 +17,8 @@ ordinal: 68762000
 card: "wizfix"
 branch: agent/wizfix
 lane: next
-verified: U
-evidence: "merged via queue #3260 (commit 7570e4f, 2026-12-14); not verified live"
+verified: offline
+evidence: "go test ./cmd/didlebundle -p 1 (wizard_test.go) ; earlier: go test ./cmd/didlebundle -p 1 (wizard_test.go) ; earlier: merged via queue #3260 (commit 7570e4f, 2026-12-14); not verified live"
 owns:
   - "cmd/didlebundle/wizard.go"
   - "cmd/didlebundle/webwizard.go"
@@ -27,7 +27,7 @@ owns:
   - "cmd/didlebundle/webwizard_test.go"
 exclusive: []
 contracts: []
-result: "Both fixed and unit-tested offline (go test ./cmd/didlebundle/ -p 1); not verified live. ~ expands in web and terminal wizard (error names typed text); the setup page gets the dashboard link with ?t=TOKEN from the token file via /api/state only once d2bot wrote it, token never logged."
+result: "Both fixed and unit-tested offline (go test ./cmd/didlebundle/ -p 1); not verified live. ~ expands in web and terminal wizard (error names typed text); the setup page gets the dashboard link with ?t=TOKEN from the token file via /api/state only once d2bot wrote it, token never logged. | Cleanup 2026-12-20 (bclean-verify7): wizard ~ expansion and the dashboard link are covered by go test ./cmd/didlebundle (offline); the wizard needs a person, ADR 0031 dismisses a look | Cleanup 2026-12-20 (bclean-verify7): wizard ~ expansion and the dashboard link are covered by go test ./cmd/didlebundle (offline); the wizard needs a person, ADR 0031 dismisses a look"
 ---
 
 ## Description

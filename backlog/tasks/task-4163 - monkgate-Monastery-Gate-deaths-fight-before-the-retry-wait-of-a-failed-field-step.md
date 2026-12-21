@@ -22,6 +22,7 @@ branch: agent/monkgate
 lane: next
 ship: on
 verified: U
+live_check: "Earned Paladin run through Monastery Gate; success: no death within seconds of the arrival in the nook and a fight starts before the retry wait of a failed field step; earned logs show Outer Cloister entered 120 times against Monastery Gate entered 132 times"
 owns:
   - "internal/bot/failfight.go"
   - "internal/bot/failfight_test.go"
@@ -30,7 +31,7 @@ owns:
   - "internal/env/tuning_bot.go"
   - "docs/probes/monkgate-2026-12-06.md"
 evidence: "job 20261206-183352-61d8d-c306c6 (fresh earned Paladin, seed 2601, Mac lab): 11 of 12 deaths in the Monastery Gate arrival nook; offline test TestFailedStepFightsBeforeTheWait (Paladin, Sorceress)"
-result: "Cause: all 11 Monastery Gate deaths (clvl 13-18, merc alive, 4-8 Minor potions, def 5-40) came within seconds of the arrival from Tamoe Highland: the walk to the Outer Cloister failed (gate door unreachable from the nook with the pack around, no exit to that level) and Runner.fail slept bot.noExitCoolSec 20 s among 5-16 Dark Stalkers with 0 casts. Fix: knob bot.failFightN (3, ON, class generic): a failed field step with that many hostiles within bot.clearRadius sweeps in place before the wait; failure count kept. Not build-specific. Tests: TestFailedStepFightsBeforeTheWait (Paladin, Sorceress); go vet and go test internal/bot, internal/env on the worker host. NOT verified live yet: run 20261206-200220-173a4b-f1fcec (M1, same row and seed) started, result pending. Analysis docs/probes/monkgate-2026-12-06.md."
+result: "Cause: all 11 Monastery Gate deaths (clvl 13-18, merc alive, 4-8 Minor potions, def 5-40) came within seconds of the arrival from Tamoe Highland: the walk to the Outer Cloister failed (gate door unreachable from the nook with the pack around, no exit to that level) and Runner.fail slept bot.noExitCoolSec 20 s among 5-16 Dark Stalkers with 0 casts. Fix: knob bot.failFightN (3, ON, class generic): a failed field step with that many hostiles within bot.clearRadius sweeps in place before the wait; failure count kept. Not build-specific. Tests: TestFailedStepFightsBeforeTheWait (Paladin, Sorceress); go vet and go test internal/bot, internal/env on the worker host. NOT verified live yet: run 20261206-200220-173a4b-f1fcec (M1, same row and seed) started, result pending. Analysis docs/probes/monkgate-2026-12-06.md. Cleanup 2026-12-20: stays Verify; the Gate crossing works in earned logs (see TASK-6040) but the fight-before-retry path has no log line of its own."
 exclusive: []
 contracts: []
 ---

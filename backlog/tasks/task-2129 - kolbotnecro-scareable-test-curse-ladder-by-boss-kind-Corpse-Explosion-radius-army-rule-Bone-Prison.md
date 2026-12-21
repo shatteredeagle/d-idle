@@ -11,11 +11,11 @@ labels:
   - lane-bot
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 753000
 card: "kolbotnecro"
 branch: agent/kolbotnecro
-lane: next
+lane: later
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -24,6 +24,7 @@ owns:
   - "internal/combat/necro_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Curse ladder and Corpse Explosion rules touch the Necromancer Act 1 path (docs/probes/act1-ready-necromancer-2026-12-20.md candidate 4 necroband); Bone Prison and Bone Spirit are later."
 ---
 
 ## Description

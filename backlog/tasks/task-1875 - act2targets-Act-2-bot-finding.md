@@ -15,12 +15,13 @@ priority: low
 ordinal: 739000
 card: "act2targets"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: next
+lane: later
 owns:
   - "internal/combat/target.go"
   - "internal/combat/act2targets_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 open for the Paladin). killFirstNames in internal/combat/target.go is still a name list (V); no buried-maggot model."
 ---
 
 ## Description

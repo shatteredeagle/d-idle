@@ -1,7 +1,7 @@
 ---
 id: TASK-206
 title: 'whyline: the watch screen shows why the hero is doing what it is doing'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-08T19:51:00Z'
@@ -15,6 +15,8 @@ dependencies: []
 priority: high
 ordinal: 160000
 card: "whyline"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/whyline.go"
   - "internal/watch/whyline.json"
@@ -42,7 +44,9 @@ owns:
   - "cmd/d2bot/play.go"
 exclusive: []
 contracts: []
-result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: verified on the live sandbox (needs the passphrase for the page; API fields by curl)."
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: verified on the live sandbox (needs the passphrase for the page; API fields by curl). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Box 5 (live sandbox with the passphrase, API fields by curl) is a scripted API check dismissed by ADR 0031 point 1."
+verified: offline
+evidence: "verify-matrix class O; watch API fields are scripted-API checks (ADR 0031 point 1): go test ./internal/watch ./internal/explain; docs/probes/dark-queue-final-2026-11-27.md lists the why-line rows Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

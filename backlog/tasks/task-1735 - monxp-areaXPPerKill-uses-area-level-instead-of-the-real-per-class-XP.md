@@ -15,11 +15,12 @@ priority: low
 ordinal: 738000
 card: "monxp"
 no_milestone: "from monfid1 bot findings"
-lane: next
+lane: later
 owns:
   - "internal/bot/recoveryxp.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do, still true: internal/bot/recoveryxp.go areaXPPerKill is the 10 x mlvl fit (V code read). Small data fix, low value."
 ---
 
 ## Description

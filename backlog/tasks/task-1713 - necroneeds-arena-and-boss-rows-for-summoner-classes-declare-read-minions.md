@@ -1,7 +1,7 @@
 ---
 id: TASK-1713
 title: 'necroneeds: arena and boss rows for summoner classes declare read.minions'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -11,13 +11,13 @@ labels:
   - feature
   - merged-not-verified
   - lane-lab
+  - parked
 milestone: m-6
 dependencies: []
 priority: medium
 ordinal: 749000
 card: "necroneeds"
 branch: agent/necroready3
-lane: later
 verified: U
 owns:
   - "cmd/d2scenario/bossarena.go"
@@ -26,6 +26,8 @@ evidence: docs/research/necromancer-readiness-2026-12.md
 result: "arenaNeeds adds read.minions from the profile (necro or minions block) to generated arena rows; two-class test TestArenaNeedsReadMinions (Necromancer both tables yes, Paladin and Sorceress no). Offline only, not verified live."
 exclusive: []
 contracts: []
+lane: "parked"
+lane_note: "arena and boss rows for summoner classes (Necromancer), third class, frozen. Third-class freeze (owner 2026-12-14). Unfreeze: owner lifts it; then a generated Necromancer arena row declares read.minions and TestArenaNeedsReadMinions stays green."
 ---
 
 ## Description

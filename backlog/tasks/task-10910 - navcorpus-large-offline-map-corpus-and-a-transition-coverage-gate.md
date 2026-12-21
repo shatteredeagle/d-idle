@@ -1,7 +1,7 @@
 ---
 id: TASK-10910
 title: 'navcorpus: large offline map corpus and a transition coverage gate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T21:56:00Z'
 labels:
   - bot
   - bot-fix
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -17,8 +16,7 @@ ordinal: 734300
 card: "navcorpus"
 no_milestone: "owner-approved nav rebuild (nav-root-cause-2026-12-07), after navexec and navact25: prove every transition offline on many seeds"
 branch: agent/navcorpus
-lane: next
-verified: U
+verified: offline
 ship: on
 owns:
   - "cmd/navinfer/collect.go"
@@ -29,8 +27,8 @@ owns:
   - "tools/navcorpus_sample.py"
   - "tools/mac/navcorpus-mac.sh"
   - "docs/nav-corpus.md"
-evidence: "offline only, no canary judgement: TestTransitionCoverage on internal/nav/testdata/navcorpus in CI (go test -run TestTransitionCoverage ./internal/nav/), tools/navcorpus.sh gate on the full corpus"
-result: "navinfer collect -lite (no edge warps, MANIFEST.json, goto cell marked setup), tools/navcorpus.sh (gen on the Mac within capacity-mac.sh, fetch, unpack, gate, sample) and tools/mac/navcorpus-mac.sh (pack <seed>.tar.zst, 0.45 MB a seed), packed-seed loader, TestTransitionCoverage (every walkable row of the five tables, play entries only, reason codes, baseline regression with a serial retry) on a committed 20-seed sample (8 MB). Coverage, 24 complete old seeds: act 1..5 94.9/94.1/80.3/61.7/90.0 %, all 88.3 % of 12487 pairs (31 seeds incl. partial: 80.0 %). First 100 lite seeds (900001..900100) started on the M4 as labrun job 20261207-151649-33a940-420fe5 (TTL 12 h), waiting for a free slot; no lite seed measured yet. Offline only, NOT verified live. Build-specific: none."
+evidence: "offline only, no canary judgement: TestTransitionCoverage on internal/nav/testdata/navcorpus in CI (go test -run TestTransitionCoverage ./internal/nav/), tools/navcorpus.sh gate on the full corpus | TestTransitionCoverage in CI; docs/nav-corpus.md."
+result: "navinfer collect -lite (no edge warps, MANIFEST.json, goto cell marked setup), tools/navcorpus.sh (gen on the Mac within capacity-mac.sh, fetch, unpack, gate, sample) and tools/mac/navcorpus-mac.sh (pack <seed>.tar.zst, 0.45 MB a seed), packed-seed loader, TestTransitionCoverage (every walkable row of the five tables, play entries only, reason codes, baseline regression with a serial retry) on a committed 20-seed sample (8 MB). Coverage, 24 complete old seeds: act 1..5 94.9/94.1/80.3/61.7/90.0 %, all 88.3 % of 12487 pairs (31 seeds incl. partial: 80.0 %). First 100 lite seeds (900001..900100) started on the M4 as labrun job 20261207-151649-33a940-420fe5 (TTL 12 h), waiting for a free slot; no lite seed measured yet. Offline only, NOT verified live. Build-specific: none. | Cleanup 2026-12-20 (bclean-verify4): offline map corpus and CI coverage gate (TestTransitionCoverage on the committed 20-seed sample); the gate is its own proof."
 exclusive: []
 contracts: []
 ---

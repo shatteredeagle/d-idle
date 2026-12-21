@@ -19,6 +19,7 @@ lane: now
 verified: U
 partial: true
 partial_reason: "no-regression arena rows not run: the worker hosts refused (busy); seeds registered, commands in the branch handoff"
+live_check: "Earned Paladin andyrecert row, registered seed, shipping engine; success: before the Andariel fight the bot log shows the Andariel antidote stock bought (4, or 8 with a merc) and one pre-drink; the no-regression arena arms of box 4 (8 seeds per arm, Paladin and Sorceress clvl 18) are the open box"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"
@@ -27,7 +28,7 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/hellrules_test.go"
   - "data/seeds/heldout.d/townbuy.json"
-result: "Ships ON. Row data: Andariel rows (all four) preAntidotes 1 (same single drink as before, V by reading the runner) and carryAntidotes 4 (was 2). CureFor, runner and bot.antidotesWanted read it; unit tests pass offline (boss, bot). Duriel and Mephisto stubs stay off. Not verified live: see the no-regression line in the branch report."
+result: "Ships ON. Row data: Andariel rows (all four) preAntidotes 1 (same single drink as before, V by reading the runner) and carryAntidotes 4 (was 2). CureFor, runner and bot.antidotesWanted read it; unit tests pass offline (boss, bot). Duriel and Mephisto stubs stay off. Not verified live: see the no-regression line in the branch report. Cleanup 2026-12-20: stays Verify; the antidote purchase is not yet read from an earned log (grep antidote found only merc belt lines)."
 evidence: "merged to main, merge commit f32428f0c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 exclusive: []
 contracts: []

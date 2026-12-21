@@ -21,6 +21,8 @@ owns:
 exclusive: []
 contracts: []
 result: " closecards2: status was Done but decisions_mirror.py does not exist on main (git log: only the deferred card merged); set back to Deferred."
+lane: parked
+lane_note: "backlog cleanup 2026-12-20: kept Deferred. User decision 2026-11-05: ADRs and docs/decisions.md stay the source, the board mirror is 'do later'; no reader needs it. Unfreeze: the owner asks for decisions shown on the Backlog board."
 ---
 
 ## Description

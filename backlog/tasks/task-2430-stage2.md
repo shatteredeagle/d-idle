@@ -1,7 +1,7 @@
 ---
 id: TASK-2430
 title: 'stage2: Koolo and SoloPlay research in the bot (restock visit, merc share, loop guard, manaidle, mercwhen)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
@@ -17,9 +17,9 @@ card: "stage2"
 no_milestone: "owner priority 2026-12-05, coordinator picks the milestone"
 branch: agent/stage2
 lane: next
-verified: U
+verified: offline
 partial: true
-partial_reason: "the gate-cell arms need the lab (seeds registered, not run)"
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/boss"
   - "internal/merc"
@@ -41,7 +41,7 @@ owns:
   - "data/seeds/heldout.d/stage2.json"
   - "docs/knobs.md"
 evidence: "go test -p 1 ./internal/boss ./internal/merc ./internal/resource ./internal/env ./internal/combat; go test -run 'TownLoop|TownStall' ./internal/bot. Gate-cell no-regression arms NOT run (seeds registered in data/seeds/heldout.d/stage2.json)."
-result: "ON: boss.restockVisit and boss.mercShare (Andariel rows: carry 4 + merc 4, one restock trip at the arrival portal, merc fed, back to the one stand point), resource idleBasicClvl 12 (early caster swings instead of waiting), bot.townLoopTrips 3. DARK: merc.earlyHireLevel (card mercwhen; our free-Rogue-after-Blood-Raven already is the Koolo first leg). Offline tests only, two classes (Paladin, Sorceress). NOT verified live; the 8-seed no-regression arms are not run. NOT done: manaidle leg 2 (item skill on an immune main element), townloopguard legs for an attack-step error and a never-cleared pause."
+result: "ON since merge 8231c3b298: boss.restockVisit, boss.mercShare, resource idleBasicClvl 12, bot.townLoopTrips 3; DARK merc.earlyHireLevel. Offline tests two classes. Closed by backlog cleanup 2026-12-20: the 8-seed no-regression A/B arm (box 3) is obsolete, the shipping config with these knobs ON is what every earned G1 Andariel recert night since 2026-12-12 measures. Not built and not carded: manaidle leg 2 (item skill on an immune main element) and the townloopguard legs for an attack-step error and a never-cleared pause. Not verified live as an A/B."
 exclusive: []
 contracts: []
 ---

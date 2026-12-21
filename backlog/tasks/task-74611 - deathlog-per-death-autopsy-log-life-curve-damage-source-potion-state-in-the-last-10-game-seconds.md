@@ -3,7 +3,7 @@ id: TASK-74611
 title: >-
   deathlog: per-death autopsy log (life curve, damage source, potion state in
   the last 10 game seconds)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
@@ -19,14 +19,14 @@ ordinal: 68862000
 card: "deathlog"
 branch: agent/deathlog
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/bot/observe.go"
   - "internal/bot/autopsy.go"
   - "internal/bot/autopsy_test.go"
 exclusive: []
-result: "merged, not verified live"
-evidence: "owns widened to autopsy.go and autopsy_test.go (Autopsy fields, helper, test); go vet + go test -p 1 -run Autopsy|Death ./internal/bot ok; TestAutopsyLifeBeforeDeath on Sorceress and Paladin"
+result: "merged, not verified live | Cleanup 2026-12-20 (bclean-verify7): per-death autopsy line fires in earned runs: `death autopsy: fighting in Stony Field, killed by Carver; ... belt 3 hp 2 mp, 1 portal scrolls ...` | Cleanup 2026-12-20 (bclean-verify7): per-death autopsy line fires in earned runs: `death autopsy: fighting in Stony Field, killed by Carver; ... belt 3 hp 2 mp, 1 portal scrolls ...`"
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: owns widened to autopsy.go and autopsy_test.go (Autopsy fields, helper, test); go vet + go test -p 1 -run Autopsy|Death ./internal/bot ok; TestAutopsyLifeBeforeDeath on Sorceress and Paladin"
 contracts: []
 ---
 

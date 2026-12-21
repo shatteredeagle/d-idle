@@ -1,7 +1,7 @@
 ---
 id: TASK-2047
 title: 'affixrows: curse and aura rows (Amplify Damage, Decrepify, Lower Resist, Holy Fire, Fanaticism, Conviction) as data per difficulty'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -10,19 +10,21 @@ labels:
   - bot
   - feature
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 802047
 card: "affixrows"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/affixrows
-lane: next
+lane: parked
 verified: U
 owns:
   - "internal/danger/affixrows.json"
   - "internal/danger/affixrows_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. The rows are empty in Normal by design, so they matter only in Nightmare and Hell, which follow Normal Acts 3 to 5 (frozen, owner 2026-12-14). Unpark when a class is cleared to play Nightmare."
 ---
 
 ## Description

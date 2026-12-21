@@ -24,6 +24,7 @@ owns:
   - "docs/probes/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -52,3 +53,9 @@ Done when: each unsupported skill a build names is blocked in data or has its dr
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: still valid for the friends' Paladin: Charge is still in the Paladin profile bands (internal/combat/classdata/profiles.json) with driver none (docs/skill-proof-matrix.md: unsupported). Leap Attack, Whirlwind (Barbarian) and Tornado, Hurricane (Druid) fall under the third-class freeze: decide them only when that lifts. lane next.
+<!-- SECTION:NOTES:END -->

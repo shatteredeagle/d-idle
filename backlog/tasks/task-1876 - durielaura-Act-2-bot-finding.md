@@ -16,14 +16,15 @@ priority: medium
 ordinal: 739000
 card: "durielaura"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: next
+lane: later
+live_check: "Act 2 earned run reaching the Duriel fight; success: the step-away fires at reach 7 (ColdAuraReach) with no life-percent read, and the D6 differential confirms the constant (then drop the U tag)"
 owns:
   - "internal/boss/act2.go"
   - "internal/boss/duriel_aura_test.go"
 branch: agent/land019-p10
 exclusive: []
 contracts: []
-result: "Duriel step-away no longer reads life percent (ColdAuraReach, reach const durielAuraReach=7, still U until the D6 differential). Offline unit test only; nothing verified live. Behaviour change: HELD, not queued."
+result: "Duriel step-away no longer reads life percent (ColdAuraReach, reach const durielAuraReach=7, still U until the D6 differential). Offline unit test only; nothing verified live. Behaviour change: HELD, not queued. Cleanup 2026-12-20: stays Verify, lane later (Act 2, constant still U until the D6 differential)."
 evidence: "merged to main, merge commit 2197e8f6b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 

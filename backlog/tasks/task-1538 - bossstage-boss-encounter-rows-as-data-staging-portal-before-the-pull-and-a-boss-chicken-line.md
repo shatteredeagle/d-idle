@@ -3,7 +3,7 @@ id: TASK-1538
 title: >-
   bossstage: boss encounter rows as data, staging portal before the pull and a
   boss chicken line
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:32:00Z'
@@ -19,7 +19,6 @@ ordinal: 709000
 card: "bossstage"
 no_milestone: "follow-up of the fableboss review G1 G2 G10"
 branch: agent/bossstage
-lane: next
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"
@@ -30,7 +29,9 @@ owns:
   - "docs/boss-staging.md"
 exclusive: []
 contracts: []
-result: "Offline only, not verified live. internal/boss/encounters.json (Andariel enabled, Duriel and Mephisto stubs), runner stage/retreat/boss chicken line, FightTuner in cmd/d2bot; duel sim for Paladin and Sorceress shaped heroes. Build-specific data: encounters.json (boss side). The adapter Stager (cast portal without entering, heal/refill/return) is NOT built: the row is inert live until it is."
+result: "Offline only, not verified live. internal/boss/encounters.json (Andariel enabled, Duriel and Mephisto stubs), runner stage/retreat/boss chicken line, FightTuner in cmd/d2bot; duel sim for Paladin and Sorceress shaped heroes. Build-specific data: encounters.json (boss side). The adapter Stager (cast portal without entering, heal/refill/return) is NOT built: the row is inert live until it is. [bclean-verify2 2026-12-20] Verified live: boss encounter rows staged live: the Andariel row ran the phases stage, restock-visit (4 antidotes of 4), outer-clear, hold-ring, pull-hold, locate, attack and killed her in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): msg 'boss run' boss=Andariel killed=true path=board class=kill phases=stage,restock-visit,..."
+verified: "live"
 ---
 
 ## Description

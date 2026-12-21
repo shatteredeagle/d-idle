@@ -22,6 +22,7 @@ lane: next
 verified: U
 result: "Cause: the self-pause after 8 deaths made the guard cancel every action with errPause while step() re-entered finishRecovery ahead of the pause and auto-resume, so the restock never ended (213k cancelled Akara visits). Fix: auto-resume first, a paused runner parks with the recovery open; restock given up after 5 failed chore actions (logged once); cancelled visits not logged as vendor failures. Any class with a self-pause during recovery can hit it, not only gold 0. Merged, not verified live."
 evidence: "go test -p 1 ./internal/bot ./internal/town on the worker host; TestSelfPausedRecoveryParksInsteadOfRestockLoop fails without the loop.go change (Sorceress and Paladin)"
+live_check: "earned row that ends in self-pause after 8 deaths: success: bot.log shows no endless 'npc visit failed' loop, the runner parks with the recovery open and resumes"
 owns:
   - "internal/bot"
   - "internal/town"

@@ -1,7 +1,7 @@
 ---
 id: TASK-26
 title: 'testerdocs: d2d tester guide and first-stranger checklist'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T14:27:00Z'
@@ -17,13 +17,14 @@ dependencies:
 priority: low
 ordinal: 26000
 card: "testerdocs"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/tester-guide.md"
 exclusive: []
 contracts: []
-result: "Superseded by TASK-29 (2026-11-10 true-up). No work done on this card; its guide and checklist criteria moved to TASK-29. Not verified live."
-lane: parked
-lane_note: "status Deferred (Superseded by TASK-29 (2026-11-10 true-up). No work done on)"
+result: "duplicate of TASK-29 (testerpack, Done), which carried the guide and checklist. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: Superseded by TASK-29 (2026-11-10 true-up). No work done on this card; its guide and checklist criteria moved to TASK-29. Not verified live."
+evidence: "TASK-29 Done"
 ---
 
 ## Description

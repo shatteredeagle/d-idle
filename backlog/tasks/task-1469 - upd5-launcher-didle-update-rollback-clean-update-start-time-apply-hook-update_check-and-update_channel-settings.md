@@ -3,7 +3,7 @@ id: TASK-1469
 title: >-
   upd5-launcher: didle --update/--rollback/--clean-update, start-time apply
   hook, update_check and update_channel settings
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:21:00Z'
@@ -20,7 +20,6 @@ priority: medium
 ordinal: 686000
 card: "upd5-launcher"
 branch: agent/upd5launcher
-lane: next
 owns:
   - "cmd/didlebundle/update*.go"
   - "cmd/didlebundle/main.go"
@@ -28,7 +27,9 @@ owns:
   - "docs/standalone-update.md"
 exclusive: []
 contracts: []
-result: "cmd/didlebundle/update.go (+ hooks in main.go, two settings fields): didle --update [--check], --rollback, --clean-update, --selftest-update, internal --swap-from helper, start-time Recover then apply of a READY stage under the lock then restart, update_check (default off, message only) and update_channel settings, DIDLE_UPDATE=off, data/update/state.json floor written by the launcher, empty key set says updates are not enabled. Offline tests with httptest and tmp bundles (race clean). NOT verified live: Windows running-exe rename and helper path, real GitHub feed. No build-specific data."
+result: "cmd/didlebundle/update.go (+ hooks in main.go, two settings fields): didle --update [--check], --rollback, --clean-update, --selftest-update, internal --swap-from helper, start-time Recover then apply of a READY stage under the lock then restart, update_check (default off, message only) and update_channel settings, DIDLE_UPDATE=off, data/update/state.json floor written by the launcher, empty key set says updates are not enabled. Offline tests with httptest and tmp bundles (race clean). NOT verified live: Windows running-exe rename and helper path, real GitHub feed. No build-specific data. [bclean-verify2 2026-12-20] Verified live: didle --update, --rollback and the update_channel setting ran in the real drill (update_channel rc, --update --check names a newer version) (verified live, macOS M4, owner-pasted output)."
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5 MET: a real 0.1.5 client updated to 0.1.6 and rolled back, data rule holds, 12 checks PASS)"
+verified: "live"
 ---
 
 ## Description

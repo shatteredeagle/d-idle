@@ -1,7 +1,7 @@
 ---
 id: TASK-949
 title: 'epic-nightmare: Nightmare difficulty complete'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-26T03:05:00Z'
@@ -18,7 +18,9 @@ owns:
   - "docs/epics/epic-nightmare.md"
 exclusive: []
 contracts: []
-lane: later
+lane: parked
+lane_note: "Nightmare waits for epic-normal TASK-948 (its AC1) and the Act 3-5 freeze; no Nightmare hero is played (docs/nightmare-campaign.md OFFLINE ONLY). Unpark when Normal is complete."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +39,9 @@ Difficulty epic: Nightmare never ran live (docs/nightmare-campaign.md status ban
 - [ ] #4 Resist penalty and immunity handling (curses, merc, gear) proven for at least two classes.
 - [ ] #5 A fresh hero completes Nightmare Acts I to V live, writes after start 0.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: Nightmare waits for epic-normal TASK-948 (its AC1) and the Act 3-5 freeze; no Nightmare hero is played (docs/nightmare-campaign.md OFFLINE ONLY). Unpark when Normal is complete.
+<!-- SECTION:NOTES:END -->

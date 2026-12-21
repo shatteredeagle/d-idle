@@ -18,6 +18,7 @@ card: "skillkey"
 branch: agent/skillkey
 lane: next
 verified: U
+live_check: "earned Paladin or Sorceress row where a buff/summon skill is learned after prepare: success: bot.log shows the buff cast (e.g. aura/Static Field) after the learn without a pseudo hotkey"
 owns:
   - "internal/combat"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-1630
 title: 'officialrows: certification rows, runner verdict, entry state, VOID, witness'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:14:00Z'
@@ -17,10 +17,6 @@ ordinal: 736000
 card: "officialrows"
 no_milestone: "follow-up of the testreview card"
 branch: agent/officialrows
-lane: next
-verified: offline
-result: "Official rows enforced offline (guards, stop_on boss_killed, preflight, entry state, VOID, witness report); unit and fake-game tests pass for Paladin and Sorceress. NOT verified live: no real labelled dry run was possible without a game slot. The corpus sets official-paladin-andariel and official-sorceress-andariel must be built with the recipe fields, and the lab wrapper must export D2D_ENGINE_COMMIT and D2D_DATA_VERSION. Entry values in data/gearTiers are S/U."
-evidence: docs/official-rows.md
 owns:
   - "cmd/d2scenario/official.go"
   - "cmd/d2scenario/official_test.go"
@@ -45,6 +41,9 @@ owns:
   - "docs/official-rows.md"
 exclusive: []
 contracts: []
+result: "Official rows enforced offline (guards, stop_on boss_killed, preflight, entry state, VOID, witness report); unit and fake-game tests pass for Paladin and Sorceress. NOT verified live: no real labelled dry run was possible without a game slot. The corpus sets official-paladin-andariel and official-sorceress-andariel must be built with the recipe fields, and the lab wrapper must export D2D_ENGINE_COMMIT and D2D_DATA_VERSION. Entry values in data/gearTiers are S/U. [bclean-verify2 2026-12-20] Verified live: official rows' VOID verdict and entry-state checks are live in the nightly andyrecert ledger (e.g. night 2026-12-17 row 6120: verdict VOID 'no measured event at game minute 0: the bot run was cut before its virtual budget'); earned GREEN/RED rows carry run_label Earned and writes_after_start 0."
+evidence: "andyrecert night 2026-12-17 run dir level.fresh-andariel-b-recert-6120/out/ledger.jsonl (VOID), docs/official-rows.md"
+verified: "live"
 ---
 
 ## Description

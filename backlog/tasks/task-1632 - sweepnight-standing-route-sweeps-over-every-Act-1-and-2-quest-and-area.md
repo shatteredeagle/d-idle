@@ -16,7 +16,6 @@ priority: high
 ordinal: 737000
 card: "sweepnight"
 branch: agent/sweepnight
-lane: next
 verify: live
 verified: U
 result: "Tooling built and tested offline (go test -p 1 ./internal/sweep ./cmd/d2scenario green; sweep check ok; coverage page generated; sweep gen rows validate and BuildSetup for both classes). NOT verified live: the first Act 1 sweep (Paladin, seeds 700-719) is queued but the lab refused slot admission for 90+ minutes (host load); no failure catalogue yet."
@@ -47,6 +46,9 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+lane: "later"
+live_check: "lab: tools/sweeps/nightly.sh -act 1 -n 20 -window 0 -parallel 2 (seeds 700-719 registered in data/seeds/heldout.json); success: trend.jsonl gets a row per segment and the failure catalogue is written to docs/probes."
+lane_note: "kept in Verify: live check still wanted: the first Act 1 sweep was started but never got a lab slot (docs/probes/route-sweep-first-2026-12-04.md) and data/sweeps/trend.jsonl does not exist."
 ---
 
 ## Description

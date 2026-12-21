@@ -8,14 +8,14 @@ created_date: '2026-11-30T00:20:00Z'
 labels:
   - bot
   - feature
-  - lane-ops
+  - lane-bot
 milestone: m-5
 dependencies: []
 priority: medium
 ordinal: 629000
 card: "fam-vaulttabs"
 branch: agent/backlogutil
-lane: next
+lane: later
 ship: on
 evidence: umbrella card, children carry the work
 wireframe: n/a
@@ -23,6 +23,7 @@ owns:
   - "backlog/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -30,7 +31,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: L
 
-Why: TODO. Done when: TODO.
+Why: umbrella for the vault tabs, shop and cube cards (parent_task_id TASK-1333); the children carry the work. Done when: every child card is Done or Deferred with a reason.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -47,3 +48,9 @@ Why: TODO. Done when: TODO.
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: every child is Done except TASK-1328 vaultclear (Verify, not run on a sandbox); closes when TASK-1328 closes. Code lane label fixed lane-ops -> lane-bot (internal/vault); lane later.
+<!-- SECTION:NOTES:END -->

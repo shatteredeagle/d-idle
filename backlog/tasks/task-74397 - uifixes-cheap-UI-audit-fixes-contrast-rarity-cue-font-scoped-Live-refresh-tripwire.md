@@ -3,7 +3,7 @@ id: TASK-74397
 title: >-
   uifixes: cheap UI audit fixes (contrast, rarity cue, font, scoped Live
   refresh, tripwire)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T21:06:00Z'
@@ -19,9 +19,9 @@ card: "uifixes"
 no_milestone: "ui audit follow-up"
 branch: agent/uifixes
 lane: next
-result: "Done on the lab Mac (flutter test, analyze, format clean; goldens regenerated there), not verified in a live window. Contrast: textMute 3.83->4.72, bad 3.86->4.54 (worst surface), life/mana track 2.2->3.07/3.10; rarity mark+edge+tooltip name; IBM Plex Sans (OFL) bundled; LiveModel and LiveViewModel refresh by topic (vault change: 0 GETs); FrameSource held in app state; tripwire tests for contrast and repeat/BackdropFilter."
-verified: U
-evidence: "merged via queue #3201 (commit 4199e87, 2026-12-13); not verified live"
+result: "Done on the lab Mac (flutter test, analyze, format clean; goldens regenerated there), not verified in a live window. Contrast: textMute 3.83->4.72, bad 3.86->4.54 (worst surface), life/mana track 2.2->3.07/3.10; rarity mark+edge+tooltip name; IBM Plex Sans (OFL) bundled; LiveModel and LiveViewModel refresh by topic (vault change: 0 GETs); FrameSource held in app state; tripwire tests for contrast and repeat/BackdropFilter. | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test goldens, contrast numbers in result) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test goldens, contrast numbers in result) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md"
+verified: offline
+evidence: "flutter tests ui/test goldens, contrast numbers in result; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter tests ui/test goldens, contrast numbers in result; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: merged via queue #3201 (commit 4199e87, 2026-12-13); not verified live"
 owns:
   - "ui/assets/tokens.json"
   - "ui/assets/fonts"

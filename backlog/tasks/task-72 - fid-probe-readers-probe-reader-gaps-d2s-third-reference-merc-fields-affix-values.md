@@ -1,7 +1,7 @@
 ---
 id: TASK-72
 title: 'fid-probe-readers: probe reader gaps: d2s third reference, merc fields, affix values'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-07T18:03:00Z'
@@ -14,18 +14,18 @@ labels:
   - fidelity
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
+dependencies: []
 priority: low
 ordinal: 70000
 card: "fid-probe-readers"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/fid/fid-probe-readers.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue. No work was done. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md"
 ---
 
 ## Description

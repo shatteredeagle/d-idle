@@ -27,6 +27,7 @@ result: "merged, not verified live: a hero with no portal scroll or tome (raw lo
 partial: true
 partial_reason: "earned run pending (lane-lab ARM B)"
 evidence: "go test -count=1 -p 1 -run BrokeHero|RichHero|PauseKeeps ./internal/bot fails before the fix and passes after; gofmt, go vet and GOOS=windows go vet ./internal/bot clean; full ./internal/bot package on the worker host"
+live_check: "earned row with a hero that has no portal scroll or tome and gold under resource.recoveryKitGold (e.g. the 6116/6117 scenario): success: bot.log shows the needs_gold_farm refusal once and the failsafe pause ladder does not replay the same travel"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/loop.go"

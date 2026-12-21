@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 524000
 card: "fix4"
-lane: next
+lane: later
 owns:
   - "deploy/d2d-container/tester-report.sh"
   - "deploy/d2d-container/tester_report_test.go"
@@ -35,10 +35,11 @@ owns:
   - "docs/diffready.md"
 exclusive: []
 contracts: []
-result: "scrubber, watch token redirect and headers, per-hero expiring difficulty go with audit, budget and measured-run refusal, flip container run check, NUL-safe log tail, volume procedure doc; offline tests only, NOT verified live. Build-specific: nothing (the go rule is tested for two classes; GoTTL lives in internal/diffready). Hub link fix is in the ops repo, branch agent/fix4. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-report.sh in ."
+result: "scrubber, watch token redirect and headers, per-hero expiring difficulty go with audit, budget and measured-run refusal, flip container run check, NUL-safe log tail, volume procedure doc; offline tests only, NOT verified live. Build-specific: nothing (the go rule is tested for two classes; GoTTL lives in internal/diffready). Hub link fix is in the ops repo, branch agent/fix4. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-report.sh in . Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 partial: true
 partial_reason: "merged on origin/main (f8daf5458 Merge agent/fix4: fix4: scrubber, watch token redi); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #7 live check: open /watch?t=<token> in a browser on a sandbox and see th"
 merge_hash: "f8daf5458"
+live_check: "on a sandbox: open /watch?t=<token> in a headless browser, success = the address is redirected clean and the token is not in the URL (ADR 0031 allows a headless screenshot); run tools/tester-report.sh in a tester container, success = report written, scrubber leaves no secrets"
 ---
 
 ## Description

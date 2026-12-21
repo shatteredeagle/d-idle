@@ -14,7 +14,6 @@ dependencies: []
 priority: high
 ordinal: 540000
 card: "navdodge"
-lane: now
 owns:
   - "internal/nav/"
   - "internal/combat/"
@@ -27,6 +26,9 @@ result: "NOT verified live. Barracks (TASK-1102): no door was ever looked for to
 partial: true
 partial_reason: "merged on origin/main (3b9260e75 Merge agent/navdodge: navdodge: ExitTo door toward); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #4 LIVE: nav.barracks-return and evid.missile-dodge GREEN on the lab (Pal"
 merge_hash: "3b9260e75"
+lane: "later"
+live_check: "lab: tools/provingground/run.sh -id nav.barracks-return,evid.missile-dodge -class Paladin -seed 11, then Sorceress; success: both GREEN, the no-gate line prints pos, reach, closedDoors, scan."
+lane_note: "kept in Verify: live check still wanted: nav.barracks-return and evid.missile-dodge not rerun on the fix; the earned Paladin run reaches and kills the Smith (Barracks) but does not exercise the unproven-strip door case."
 ---
 
 ## Description

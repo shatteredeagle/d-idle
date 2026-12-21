@@ -17,8 +17,9 @@ ordinal: 802230
 card: "farmsched"
 no_milestone: "implements TASK-2041 (farmband) and the community leveling-routes card; the coordinator picks the milestone"
 branch: agent/farmsched
-lane: next
+lane: later
 verified: U
+live_check: "Proving Ground leveling rows, knob leveler.farmSchedule 0 against 1, 4 registered seeds (box 4); success: time to the Andariel level is not worse with the schedule on and the log shows the farm band picked per level"
 owns:
   - "internal/plandata/farmband.go"
   - "internal/plandata/farmband.json"
@@ -33,7 +34,7 @@ owns:
   - "data/seeds/heldout.d/farmsched.json"
   - "data/darklaunch/leveler.farmSchedule.json"
 evidence: "go test -p 1 ./internal/plandata ./internal/env ./internal/bot -run FarmBand ok (offline); no live run"
-result: "farmband.json (Act 1 bands for the caster family from measured XP, martial family copied from the Paladin plan, quest rewards as data), loader and validator, Pick, Plan.ApplyFarmBand, knob leveler.farmSchedule default 1 (off switch, no dark row). Behaviour change: the default Sorceress farms the Catacombs at clvl 13 to 21 instead of five weak fields; Paladin unchanged; Act 2 entries are proposals in the doc only. NOT verified: no Proving Ground off/on run (no leveling row exists)."
+result: "farmband.json (Act 1 bands for the caster family from measured XP, martial family copied from the Paladin plan, quest rewards as data), loader and validator, Pick, Plan.ApplyFarmBand, knob leveler.farmSchedule default 1 (off switch, no dark row). Behaviour change: the default Sorceress farms the Catacombs at clvl 13 to 21 instead of five weak fields; Paladin unchanged; Act 2 entries are proposals in the doc only. NOT verified: no Proving Ground off/on run (no leveling row exists). Cleanup 2026-12-20: stays Verify; no 'farm band' log line occurs in the 11 earned runs read today, so it is U whether the band is picked in play."
 exclusive: []
 contracts: []
 ---

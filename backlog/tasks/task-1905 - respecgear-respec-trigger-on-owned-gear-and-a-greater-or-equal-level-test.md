@@ -18,7 +18,8 @@ branch: agent/respecmerc
 lane: later
 verified: offline
 evidence: "merged via queue #2230 (commit 6fe75c7, 2026-12-05); not verified live"
-result: "respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201)"
+result: "respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201) Cleanup 2026-12-20: stays Verify, lane later: it ships dark with the respec driver (skipped-live card TASK-1661 still In Progress)."
+live_check: "After TASK-1661 (respecdriver) merges and fills the owned-gear input: a fresh earned run crossing a step with when_owned; success: RespecDue turns true at greater-or-equal level with the item owned and one respec happens (journal respec event), no respec when the item is missing"
 owns:
   - "internal/leveler/build.go"
   - "internal/leveler/respec.go"

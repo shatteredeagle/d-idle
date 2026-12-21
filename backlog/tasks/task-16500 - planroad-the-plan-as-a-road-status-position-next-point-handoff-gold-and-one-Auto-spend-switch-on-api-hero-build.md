@@ -1,7 +1,7 @@
 ---
 id: TASK-16500
 title: 'planroad: the plan as a road (status, position, next point, handoff, gold) and one Auto-spend switch on /api/hero/build'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T05:20:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T05:20:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: high
@@ -17,9 +16,8 @@ ordinal: 735000
 card: "planroad"
 no_milestone: "card 2 of 7 of the build pages redesign (docs/research/ui-build-pages-review-2026-12-07.md)"
 branch: agent/planroad
-lane: next
 wireframe: n/a
-verified: U
+verified: offline
 owns:
   - "internal/points/autoalloc.go"
   - "internal/points/autoalloc_test.go"
@@ -38,8 +36,8 @@ owns:
   - "internal/watch/testdata/buildcards_test.cjs"
   - "internal/watch/testdata/buildcards_dom.txt"
   - "tools/uishots/fixtures_builds.go"
-evidence: "go vet and go test -p 1 ./internal/points ./internal/watch ./tools/uishots"
-result: "GET /api/hero/build and the points sheet carry road (status, meter, next, road rows, handoff, gold with button state, the one autoSpend switch, waiting) and words; Autopilot and Auto-spend are one switch (Settings.Auto, old files migrated on read, every write keeps the old two fields); stars, pros and cons are no longer emitted (empty lists remain for the old page); no waiting-for-you while the switch is on. Held points show as held. Tests: Paladin, Sorceress, held point, late quest point, migration. Page JS and CSS untouched. NOT verified: a live hero. Known limit: the road lists the rows of BuildInfo.Preview, which the wire cuts at level 30 (cmd/d2bot/autoallocwire.go previewLevels, outside this card), and quest tags are not in the preview rows."
+evidence: "go vet and go test -p 1 ./internal/points ./internal/watch ./tools/uishots | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): plancheck.py 12 of 12 ok per class (road, one Auto-spend switch rendered from /api/hero/build)."
+result: "GET /api/hero/build and the points sheet carry road (status, meter, next, road rows, handoff, gold with button state, the one autoSpend switch, waiting) and words; Autopilot and Auto-spend are one switch (Settings.Auto, old files migrated on read, every write keeps the old two fields); stars, pros and cons are no longer emitted (empty lists remain for the old page); no waiting-for-you while the switch is on. Held points show as held. Tests: Paladin, Sorceress, held point, late quest point, migration. Page JS and CSS untouched. NOT verified: a live hero. Known limit: the road lists the rows of BuildInfo.Preview, which the wire cuts at level 30 (cmd/d2bot/autoallocwire.go previewLevels, outside this card), and quest tags are not in the preview rows. | Cleanup 2026-12-20 (bclean-verify4): road and one switch render end to end on both fixtures."
 exclusive: []
 contracts: []
 ---

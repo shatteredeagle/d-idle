@@ -1,14 +1,14 @@
 ---
 id: TASK-15400
 title: 'rel015: prepare didle 0.1.5 pre-release (notes, README, version, bundle drill)'
-status: Verify
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-07T21:00:00Z'
 labels:
   - docs
   - chore
-  - merged-not-verified
   - lane-ship
 dependencies: []
 priority: medium
@@ -16,7 +16,6 @@ ordinal: 760000
 card: "rel015"
 no_milestone: "release prep, no initiative"
 branch: agent/rel015
-lane: next
 owns:
   - "release/release.json"
   - "docs/releases/0.1.5.md"
@@ -26,8 +25,8 @@ owns:
   - "docs/self-update-didle.md"
 exclusive: []
 contracts: []
-evidence: "docs/probes/bundle-drill-0.1.5.md"
-result: "release.json 0.1.5 seq 6 rc (fork pin unchanged), notes docs/releases/0.1.5.md and a CHANGELOG section, README moved from 0.1.3 to 0.1.5, Linux bundle built locally with the workflow steps and drilled (docs/probes/bundle-drill-0.1.5.md: VERSION, selftest, ABI floor glibc 2.38, licences byte-equal). NOT done: Windows bundle, signed manifest, tag, GitHub draft; no new Verified numbers claimed."
+evidence: "docs/probes/bundle-drill-0.1.5.md | docs/probes/bundle-drill-0.1.5.md; release/release.json is 0.1.10."
+result: "release.json 0.1.5 seq 6 rc (fork pin unchanged), notes docs/releases/0.1.5.md and a CHANGELOG section, README moved from 0.1.3 to 0.1.5, Linux bundle built locally with the workflow steps and drilled (docs/probes/bundle-drill-0.1.5.md: VERSION, selftest, ABI floor glibc 2.38, licences byte-equal). NOT done: Windows bundle, signed manifest, tag, GitHub draft; no new Verified numbers claimed. | Cleanup 2026-12-20 (bclean-verify4): obsolete: the 0.1.5 pre-release was prepared and drilled offline and has been followed by releases up to 0.1.10; nothing left to do on this card."
 ---
 
 ## Description

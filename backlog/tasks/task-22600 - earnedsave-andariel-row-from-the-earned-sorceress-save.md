@@ -16,7 +16,9 @@ ordinal: 736000
 card: "earnedsave"
 no_milestone: "follows earnedsnap (TASK-19000)"
 branch: agent/earnedsave
-lane: next
+lane: later
+lane_note: "arena-from-save row; earned fresh rows now carry the Sorceress, run only when a from-save Andariel trial is wanted"
+live_check: "Run row arena.andariel.sorceress.from-earned-save (seeds 3600-3607) on the lab d2d, first on an unregistered seed such as 13: read the prep line for 'hero level 18' in the Act 1 town; success: the save loads (else BLOCKED) and the run is labelled Earned with writes after start 0."
 verified: offline
 owns:
   - "tools/provingground/scenarios/earnedsave.json"

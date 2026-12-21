@@ -1,7 +1,7 @@
 ---
 id: TASK-19902
 title: 'macsoakfix: macsoak finds the bot log under the bundle data dir'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T14:40:00Z'
@@ -15,13 +15,13 @@ priority: medium
 ordinal: 18202000
 card: "macsoakfix"
 branch: agent/macsoakfix
-lane: next
-verified: U
+verified: offline
 owns:
   - "tools/macsoak.sh"
   - "backlog/tasks/task-19902 - macsoakfix-macsoak-finds-the-bot-log-under-the-bundle-data-dir.md"
 exclusive: []
-result: "tools/macsoak.sh: finds the newest <bundle>/data/instances/*/logs/bot.log* (falls back to status log_dir/d2bot.log), parses the JSON minute line (clvl area kills deaths xp), relaunch counts by reason, logkb; each sample also records status level and attention (no token). Old sample lines unchanged. Tested offline with a fake bundle (real run with a fake didle, dry-run, --verdict-only). NOT run on the Mac; layout verified live on the M4 2026-12-08."
+result: "tools/macsoak.sh: finds the newest <bundle>/data/instances/*/logs/bot.log* (falls back to status log_dir/d2bot.log), parses the JSON minute line (clvl area kills deaths xp), relaunch counts by reason, logkb; each sample also records status level and attention (no token). Old sample lines unchanged. Tested offline with a fake bundle (real run with a fake didle, dry-run, --verdict-only). NOT run on the Mac; layout verified live on the M4 2026-12-08. | Cleanup 2026-12-20 (bclean-verify4): tool fix tested with a fake bundle; the 0.1.5 soak doc records the script could not find the log before this fix."
+evidence: "tools/macsoak.sh offline test; docs/probes/mac-soak-0.1.5-final-2026-12-08.md."
 contracts: []
 ---
 

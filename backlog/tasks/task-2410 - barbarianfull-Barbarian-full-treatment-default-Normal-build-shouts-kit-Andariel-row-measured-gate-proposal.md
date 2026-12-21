@@ -1,7 +1,7 @@
 ---
 id: TASK-2410
 title: 'barbarianfull: Barbarian build, shouts, kit, Andariel row, gate proposal'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-05T20:00:00Z'
@@ -11,16 +11,18 @@ labels:
   - feature
   - merged-not-verified
   - lane-bot
+  - parked
 dependencies: []
 priority: high
 ordinal: 735000
 card: "barbarianfull"
 no_milestone: "owner decision 2026-12-05: the Barbarian is the next class"
 branch: agent/barbarian
-lane: next
+lane: parked
 verified: U
 partial: true
 partial_reason: "A/A, hp2 belt arm and a passing level were not reached; the lab was full and the Windows PC watchdog killed jobs"
+lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class, Barbarian 0.1.9 card included); unfreeze when the owner lifts the freeze or the first class is green in Act 1 (owner rule b), then run the Barbarian Andariel arena rows"
 owns:
   - "data/gearTiers/barbarian.json"
   - "internal/scenario/geartier_barbarian_test.go"
@@ -33,7 +35,7 @@ owns:
   - "internal/combat/barbarian_shouts_test.go"
   - "internal/combat/barbshouts_test.go"
 evidence: "offline unit tests (gear tier, encounter row, shout rows); arena cells in docs/probes/barbarian-andariel-2026-12-05.md"
-result: "Offline (V unit tests): Barbarian gear tiers T10 to T30 (data/gearTiers/barbarian.json), Andariel class row (off by default), Battle Orders and Shout vital with a 30 s skill-row recast margin on every Barbarian profile, two-class tests. Arena (V, Mac lab, runner-judged, writes after start 0, CHEATED kit, 8 seeds registered first): default table kills 0/6 at clvl 14, 0/7 at 16, 2/8 at 18, 0/8 at 20, 0/8 at 22, 1/7 at 24; frenzy guide 1/8 and war cry table 0/8 at 18; belt hp1x4 1/8. Default build unchanged (no arm separated). Failure is surviving the lair crowd (chicken 3 to 6 per run), not deaths. No A/A, no hp2 arm, no clvl 26. Gate row proposed only (provisional 26), actgates.json untouched. Not verified on the live game."
+result: "Offline (V unit tests): Barbarian gear tiers T10 to T30 (data/gearTiers/barbarian.json), Andariel class row (off by default), Battle Orders and Shout vital with a 30 s skill-row recast margin on every Barbarian profile, two-class tests. Arena (V, Mac lab, runner-judged, writes after start 0, CHEATED kit, 8 seeds registered first): default table kills 0/6 at clvl 14, 0/7 at 16, 2/8 at 18, 0/8 at 20, 0/8 at 22, 1/7 at 24; frenzy guide 1/8 and war cry table 0/8 at 18; belt hp1x4 1/8. Default build unchanged (no arm separated). Failure is surviving the lair crowd (chicken 3 to 6 per run), not deaths. No A/A, no hp2 arm, no clvl 26. Gate row proposed only (provisional 26), actgates.json untouched. Not verified on the live game. Cleanup 2026-12-20: Deferred, not closed: no Barbarian run is wanted under the class freeze; offline tests stay green."
 exclusive: []
 contracts: []
 ---

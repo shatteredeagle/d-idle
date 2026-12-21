@@ -3,7 +3,7 @@ id: TASK-74687
 title: >-
   uishotwait: the screenshot tool waits for the section to load (SHOT_DELAY_MS
   or the section's desk) and the matrix docs say so
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:29:00Z'
@@ -19,7 +19,7 @@ ordinal: 68911000
 card: "uishotwait"
 branch: agent/uishotwait
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/shot.dart"
   - "ui/lib/main.dart"
@@ -28,8 +28,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged candidate. shoot() waits for SHOT_DELAY_MS and for the Loading text to go (3 clean polls, 15 s bound); verified on the lab Mac fixture viewer: Builds loaded at 900x600, 1300x800, 1800x928 (looked at the PNGs); live, hero, vault at 900x600 still shoot. Not verified against a live bot."
-evidence: "flutter test test/shot_settle_test.dart tripwire_source_test.dart; flutter analyze; bash -n shotmatrix.sh; SECTIONS=builds ui/tools/shotmatrix.sh OUT 900x600 1300x800 1800x1000 on build 37a4e14ea (Mac, UI_MAC_DIR maclab/uishotwait)"
+result: "merged candidate. shoot() waits for SHOT_DELAY_MS and for the Loading text to go (3 clean polls, 15 s bound); verified on the lab Mac fixture viewer: Builds loaded at 900x600, 1300x800, 1800x928 (looked at the PNGs); live, hero, vault at 900x600 still shoot. Not verified against a live bot. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test test/shot_settle_test.dart tripwire_source_test.dart; flutter analyze; bash -n shotmatrix.sh; SECTIONS=builds ui/tools/shotmatrix.sh OUT 900x600 1300x800 1800x1000 on build 37a4e14ea (Mac, UI_MAC_DIR maclab/uishotwait) | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

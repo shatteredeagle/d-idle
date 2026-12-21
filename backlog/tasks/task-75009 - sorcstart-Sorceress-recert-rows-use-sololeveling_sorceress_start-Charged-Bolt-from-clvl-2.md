@@ -3,7 +3,7 @@ id: TASK-75009
 title: >-
   sorcstart: Sorceress recert rows use sololeveling_sorceress_start (Charged
   Bolt from clvl 2)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T00:34:00Z'
@@ -19,14 +19,14 @@ card: "sorcstart"
 no_milestone: "owner order SL alignment 2026-12-17"
 branch: agent/sorcstart
 lane: now
-verified: U
+verified: "offline"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
-result: "Only level.fresh-andariel-sorc-b-recert named the leveling table; it now names sololeveling_sorceress_start (combat lightning, read from the build file). Unit tests green; not verified live."
-evidence: "go test -p 1 ./internal/scenario ./internal/leveler ./internal/plandata; tools/preflight-local.sh"
+result: "Only level.fresh-andariel-sorc-b-recert named the leveling table; it now names sololeveling_sorceress_start (combat lightning, read from the build file). Unit tests green; not verified live. | Closed Done offline 2026-12-20 (bclean-verify8): lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live Data row for recert scenarios; effect shows in the next Sorceress earned row, no separate check."
+evidence: "go test -p 1 ./internal/scenario ./internal/leveler ./internal/plandata; tools/preflight-local.sh | closing basis: lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live Data row for recert scenarios; effect shows in the next Sorceress earned row, no separate check.; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

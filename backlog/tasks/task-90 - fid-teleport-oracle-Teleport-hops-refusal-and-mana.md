@@ -13,9 +13,9 @@ labels:
   - d2d-skills
   - fidelity
   - parked
+  - lane-decomp
 milestone: m-2
-dependencies:
-  - TASK-92
+dependencies: []
 priority: low
 ordinal: 88000
 card: "fid-teleport"
@@ -25,7 +25,7 @@ exclusive: []
 contracts: []
 result: "AC2 proven (destination rule 0 differ, 2 x 20000 cases on real build, V run). AC1 not proven (refused-hop mana V read both sides, differential not built); AC3 live not done. Doc docs/probes/fid/fid-teleport.md. Not verified live."
 lane: parked
-lane_note: "status Deferred (AC2 proven (destination rule 0 differ, 2 x 20000 cases on re)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred, partial (AC2 proven, docs/probes/fid/fid-teleport.md): refused-hop mana differential (AC1) open; dependency TASK-92 closed as obsolete and removed. Unfreeze: the decomp lane takes it into its own queue (ADR 0023 per-rule differential), or an earned run shows a deviation in this rule."
 ---
 
 ## Description
