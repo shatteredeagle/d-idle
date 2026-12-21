@@ -6,6 +6,7 @@ import (
 
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/bot"
+	"d2lod-bot/internal/combat"
 )
 
 // The boss.Stager of the adapter (docs/boss-staging.md): the staging portal and the retreat trip of an encounter row.
@@ -88,7 +89,7 @@ func (a stagedActs) OpenPortal(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if err := a.k.cast(ctx); err != nil {
+	if err := a.k.cast(combat.WithCause(ctx, combat.EmitterBoss, "boss-portal-open")); err != nil {
 		return err
 	}
 	a.k.area, a.k.antidotes = area, anti
@@ -102,7 +103,8 @@ func (a stagedActs) PortalTrip(ctx context.Context) error {
 	if a.k.area == 0 {
 		return fmt.Errorf("boss stage: no portal was opened")
 	}
-	if err := a.k.town.ToTown(ctx); err != nil {
+	a.g.noteTown("boss-portal-trip")
+	if err := a.k.town.ToTown(combat.WithCause(ctx, combat.EmitterBoss, "boss-portal-trip")); err != nil {
 		return fmt.Errorf("boss stage trip: to town: %w", err)
 	}
 	want := a.k.antidotes
