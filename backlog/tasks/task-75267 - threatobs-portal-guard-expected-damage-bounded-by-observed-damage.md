@@ -41,5 +41,5 @@ R3 section 5.1 card 9 and 4.1 item 3 (Sonnet, M, behaviour, R2 S5 as a data fix)
 <!-- AC:BEGIN -->
 - [x] #1 The cast guard's expected damage is bounded by the damage observed over the last seconds; the static estimate is only a prior before the first hit; no new knob
 - [x] #2 Rig: the RN6181 line (17,691 expected, life 127) no longer refuses when observed damage is under the life left; tested against two builds
-- [ ] #3 Reading: R3 section 6.3 gate on one lightning group (live box)
+- [ ] #3 Live check: R3 section 6.3 gate read on one lightning group (live run, lane-lab)
 <!-- AC:END -->
