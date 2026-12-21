@@ -225,7 +225,6 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
-| bcleanverify4 | in-progress | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify4-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | bcleanverify3 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify3-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
@@ -275,6 +274,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8597295730 12-20 21:59 `Merge agent/board-1220o: board: TASK-75230 carries fixes: main-red (main CI red on hygiene in_progress_idle 11 > 10)` (board-1220o)
 - db7c435008 12-20 21:10 `Merge agent/bclean-verify4: Merge branch 'main' into bclean-verify4` (bclean-verify4)
 - 1956f967d2 12-20 21:07 `Merge branch 'main' into bclean-verify4` (-)
 - 6a6353fc2a 12-20 21:07 `Merge agent/board-1220l: Merge branch 'main' into board-1220l` (board-1220l)
@@ -284,5 +284,4 @@
 - ef7de74410 12-20 20:47 `Merge agent/crowdtrip: Merge branch 'main' into crowdtrip` (crowdtrip)
 - 81344773cc 12-20 20:44 `Merge branch 'main' into crowdtrip` (-)
 - a581075750 12-20 20:43 `Merge agent/bclean-verify2: Merge branch 'main' into bclean-verify2` (bclean-verify2)
-- 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
 <!-- statusgen:end -->
