@@ -16,6 +16,7 @@ priority: medium
 ordinal: 286000
 card: "support"
 branch: agent/board-1220n
+wireframe: n/a
 owns:
   - "internal/support"
   - "internal/watch/supportapi.go"
