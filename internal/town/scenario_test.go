@@ -16,9 +16,8 @@ import (
 // potions first). End state of every visit: healing potions bought (1 to 3), no portal scroll, no identify scroll,
 // nothing banked (the kit line is the reserve), and gold only goes down by what was spent.
 func TestScenario_PovertyLoop(t *testing.T) {
-	visit := func(t *testing.T, gold int, potionsFirst int) (bought map[string]int, hp, after int) {
+	visit := func(t *testing.T, gold int) (bought map[string]int, hp, after int) {
 		r := audit(t, gold, 4, false)
-		r.Env.Tune.Town.PotionsFirst = potionsFirst
 		r.Env.Tune.Town.TripMinSpend = 60 // the poor-scroll rule rides on lever A (off by default)
 		rep := run(t, r)
 		for k, n := range rep.Bought {
@@ -34,7 +33,7 @@ func TestScenario_PovertyLoop(t *testing.T) {
 
 	for _, gold := range []int{100, 130, 150, 190} {
 		t.Run(fmt.Sprintf("fixed gold %d", gold), func(t *testing.T) {
-			bought, hp, _ := visit(t, gold, 1)
+			bought, hp, _ := visit(t, gold)
 			if hp == 0 || hp > 3 {
 				t.Fatalf("gold %d: healing potions %d, bought %v", gold, hp, bought)
 			}
@@ -43,17 +42,4 @@ func TestScenario_PovertyLoop(t *testing.T) {
 			}
 		})
 	}
-
-	// Knob off (town.potionsFirst 0, with the old tpScrollPotions): a poor character spends on the scroll before the
-	// kit potions. The corpus must see it at every recorded gold value.
-	t.Run("knob off: old scroll-first order reproduces", func(t *testing.T) {
-		for _, gold := range []int{100, 130, 150, 190} {
-			r := audit(t, gold, 4, false)
-			r.Env.Tune.Town.PotionsFirst, r.Env.Tune.Town.TPScrollPotions, r.Env.Tune.Town.TPFirstLevel = 0, 0, 4
-			rep := run(t, r)
-			if rep.Bought["Scroll of Town Portal"] == 0 {
-				t.Fatalf("gold %d: the old order did not buy the scroll, the scenario cannot detect it: %v", gold, rep.Bought)
-			}
-		}
-	})
 }

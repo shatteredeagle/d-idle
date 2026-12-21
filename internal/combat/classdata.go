@@ -123,7 +123,7 @@ type Profile struct {
 	// use, docs/capabilities.md); the bands stay as the game plays them, so removing the entry restores the order.
 	Avoid []string `json:"avoid"`
 	// LifePrice names attack skills that cost life (Sacrifice: 8 percent of the damage dealt). They are offered only
-	// while the life, potion and merc rules of Fighter.lifePriceOK allow it (combat.sacrifice*).
+	// while the life, potion and merc rules of Fighter.lifePriceOK allow it (combat.sacrificeMin*).
 	LifePrice []string          `json:"lifePrice"`
 	Buffs     [][]string        `json:"buffs"`
 	Layout    map[string]string `json:"layout"`

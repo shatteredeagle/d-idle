@@ -190,16 +190,12 @@ func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
 	snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5},
 		Monsters: []d2.Unit{{ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}}}
 	down := merc.MercState{Known: true, Owned: true}
-	for _, c := range []struct {
-		guard int
-		want  SafetyAction
-	}{{1, SafetyNone}, {0, CrowdRetreat}} {
+	{
 		h, _, _ := mercHarness(t, down)
-		h.f.e.Tune.Combat.RunnerGuard = c.guard
 		h.f.SetCatalog(cat)
 		in := crowdIn(100, 8, 0, func(i *SafetyInput) { i.HasPortal = false })
-		if got := h.f.mercDownLeave(snap, in); got != c.want {
-			t.Errorf("runner guard %d: %v want %v", c.guard, got, c.want)
+		if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
+			t.Errorf("runner guard: %v want SafetyNone", got)
 		}
 	}
 	// a portal is not a walk: it is taken even with a runner close

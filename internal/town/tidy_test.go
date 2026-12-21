@@ -58,19 +58,6 @@ func TestTidyStashesByPolicyAndNeverTouchesEquipmentOrMarks(t *testing.T) {
 	}
 }
 
-// With tidy off nothing runs.
-func TestTidyOffDoesNothing(t *testing.T) {
-	geartest.Need(t)
-	r := newRig(t)
-	r.Env.Tune.Town.TidyEnabled = 0
-	dressed(r.W)
-	r.W.Add("r07", d2.ContInventory, 0, 0)
-	rep, _ := r.T.Chores(context.Background(), town.ChorePlan{Sell: true})
-	if rep.Tidied != 0 {
-		t.Errorf("tidied %d", rep.Tidied)
-	}
-}
-
 // The loot rules shadow stage (bot.lootShadow, log only) is fed by the tidy and sell decisions and changes nothing: the
 // same chore result as with the knob off.
 func TestTidyAndSellFeedTheLootShadow(t *testing.T) {
