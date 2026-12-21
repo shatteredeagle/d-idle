@@ -17,7 +17,6 @@ type CampaignTuning struct {
 	HireGoldAct5      int // same for Act 5; 0 = derived
 	FullKitPotions    int // healing potions that count as a full belt for the planner's kit_clvl rows (with a town portal); 4 = the old constant
 	DenYieldGap       int // levels below its Den floor a hero may be when the floor yields; 1 = the old constant
-	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
 }
 
 // RouteTuning holds the route guard knob (internal/task/route.go).
@@ -47,7 +46,7 @@ type RouteTuning struct {
 }
 
 func DefaultCampaignTuning() CampaignTuning {
-	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
+	return CampaignTuning{ImbueMinLevel: 20, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
 		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2, FullKitPotions: 4}
 }
 func DefaultRouteTuning() RouteTuning {
@@ -61,8 +60,6 @@ func routeKnobs() []Knob {
 	return []Knob{
 		{Key: "campaign.imbueMinLevel", Label: "Imbue quest level floor", Unit: "levels", Default: 20, Min: 8, Max: 40, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Below this character level the optional Tools of the Trade quest (kill Smith in the Barracks, Charsi imbues an item) is skipped; Sorceress, Necromancer, Druid and Amazon never do it. G1 attempts 11 to 15 died on its walk three times at clvl 12."},
-		{Key: "campaign.imbueNeedsMerc", Label: "Imbue quest needs a merc", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1: the Imbue quest is also skipped while no mercenary is alive (an unknown merc counts as none). 0: the level floor alone decides."},
 		{Key: "campaign.denMinLevelCaster", Label: "Den of Evil level floor (casters)", Unit: "levels", Default: 5, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Sorceress, Necromancer, Druid and a bow-less Amazon enter the Den of Evil (always the first quest) only from this clvl; below it they level in Blood Moor (log: den: waiting for clvl N in Blood Moor). SME: a ~40 life caster dies to Fallen packs on floor 1; 5 is the safe end of clvl 4-5."},
 		{Key: "campaign.denMinLevelMelee", Label: "Den of Evil level floor (melee)", Unit: "levels", Default: 3, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,

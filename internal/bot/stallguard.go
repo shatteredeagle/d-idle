@@ -49,7 +49,7 @@ func (r *Runner) stampLog() {
 // stallCheck is called by the guard on every look. It returns true when it logged a stall.
 func (r *Runner) stallCheck(snap *d2.Snapshot, now time.Time) bool {
 	row := invRowOf("guard-stall")
-	if r.e.Tune.Bot.Invariants == 0 || snap == nil || snap.Player == nil || snap.Player.InTown() || isDead(snap.Player) {
+	if snap == nil || snap.Player == nil || snap.Player.InTown() || isDead(snap.Player) {
 		return false
 	}
 	last := time.Unix(0, r.lastLogAt.Load())
@@ -118,7 +118,7 @@ type fightProgress struct {
 // Boss runs and every other state are left alone.
 func (r *Runner) fightStallCheck(snap *d2.Snapshot, now time.Time, st State) bool {
 	row := invRowOf("fight-stall")
-	if r.e.Tune.Bot.Invariants == 0 || st != StateClearing || r.bossRun.Load() || snap == nil || snap.Player == nil || snap.Player.InTown() {
+	if st != StateClearing || r.bossRun.Load() || snap == nil || snap.Player == nil || snap.Player.InTown() {
 		return false
 	}
 	r.mu.Lock()

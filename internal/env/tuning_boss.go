@@ -18,9 +18,6 @@ type BossTuning struct {
 	Retreat              int // 1: the staged boss retreat (staging portal, retreat trips, boss chicken line; docs/boss-staging.md) is on
 	Behaviour            int // 1 (default): the player-like boss behaviours of card bossbehaviour (a ready potion before the boss chicken line, corpse recovery after a boss death when the encounter row says so); 0 is the before arm of the Boss Testing Ground
 	HoldRings            int // 1 (default): the outer crowd is cleared ring by ring from the stage point (encounter row holdRings); 0 is the single sweep
-	RestockVisit         int // 1 (default): one restock trip at the arrival portal before the pull (card stageonce); 0 = none
-	MercShare            int // 1 (default): the merc antidote share is bought and fed (card mercantidote); 0 = the hero kit only
-	PullHold             int // 1 (default): the encounter row's short hold at the stage point before the pull (pullHoldMs, card andystage); 0 pulls straight after the crowd clear
 	AndarielGateFromPlan int // 1: the Andariel wall reads the class row of plandata actgates.json (level, potions, antidotes) on top of the floor knobs; 0 = the knobs only
 	AndarielHold         int // 1: the campaign makes no unattended Andariel attempt until the throwaway fight (card m3-andariel) has won once
 
@@ -68,7 +65,7 @@ func BRClassFloorFor(class string) (BRClassFloor, error) {
 }
 
 func DefaultBossTuning() BossTuning {
-	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, RestockVisit: 1, MercShare: 1, AndarielHold: 1, BRCasterLevel: 6, BRMeleeLevel: 6, BRPotions: 0, BRManaPotions: 0,
+	return BossTuning{Behaviour: 1, HoldRings: 1, AndarielHold: 1, BRCasterLevel: 6, BRMeleeLevel: 6, BRPotions: 0, BRManaPotions: 0,
 		BRTPCharges: 0, BRGold: 0, BRMaxRetreats: 2}
 }
 
@@ -84,12 +81,6 @@ func bossKnobs() []Knob {
 			Desc: "1: while a boss staging portal is open a ready healing potion is drunk before the boss chicken line leaves the game, and after a death to a boss whose encounter row says corpseRetrieve (data, internal/boss/encounters.json: Andariel) the hero goes back for its corpse instead of writing it off. 0: today's behaviour before card bossbehaviour (the before arm of docs/probes/boss-behaviour-2026-12-04.md)."},
 		{Key: "boss.holdRings", Label: "Boss: clear the crowd in rings from the stage point", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "1: with boss.behaviour on, a row with holdRings (data, internal/boss/encounters.json: Andariel) clears the crowd in the stairs room, then the next ring, and walks back to the staging portal between rings to heal. 0: the single outer sweep of before (the 'current' arm of docs/probes/boss-behaviour-2026-12-04.md)."},
-		{Key: "boss.pullHold", Label: "Boss: hold at the stage point before the pull", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
-			Desc: "1: with boss.behaviour on and the staging portal open, a row with pullHoldMs (data, internal/boss/encounters.json: Andariel) clears around the stage point for that long before the boss is looked for, so followers die at the portal. 0: the pull follows the crowd clear at once (the old arm of docs/probes/andystage-2026-12-05.md)."},
-		{Key: "boss.restockVisit", Label: "Boss: one restock visit at the arrival portal", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
-			Desc: "1: with boss.behaviour on and the staging portal open, a row with restockVisit (data, internal/boss/encounters.json: Andariel) makes one town trip before the crowd when the antidote stock is under its carry count or life is under the pull line, then returns to the one fixed stand point (card stageonce; the two-visit staging of the Koolo bot). 0: no extra trip."},
-		{Key: "boss.mercShare", Label: "Boss: antidote share for the merc", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
-			Desc: "1: while a merc lives the town visits buy the row's mercAntidotes on top of carryAntidotes (data: Andariel 4 + 4) and the restock visit hands them to the merc (card mercantidote; Koolo buys 4 antidotes, 8 with a merc). 0: the hero kit only."},
 		{Key: "boss.andarielGateFromPlan", Label: "Andariel wall from the class plan row", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1: the campaign's Andariel wall (task.BossGate) also wants the class row of internal/plandata/actgates.json: its level (merc or not, the no-retreat level when the staged retreat is off), its healing potion count and its antidotes, whichever is higher than the floor knobs and the flat 4 potions. A class without a row holds the quest with a reason that names it. 0: the floor knobs (boss.andarielMinLevel*, class row of boss_levels.go) and 4 potions only (diagnosis docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, P3)."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,

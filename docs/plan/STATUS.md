@@ -271,7 +271,6 @@
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
 | sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
-| sldrink-rows | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/cause_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/fightwire_test.go`<br>`internal/combat/fightend_test.go`<br>`internal/combat/ladder_t0_test.go`<br>`internal/combat/packfight_test.go`<br>`internal/combat/pinned_test.go`<br>`internal/combat/sim_test.go` | - |
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
@@ -301,7 +300,7 @@
 | cfg3wire | proposed | - | `tools/ci/check.sh` | - |
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
-| census2bb | proposed | - | `internal/env/tuning_bot.go` | - |
+| census2bb | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_route.go`<br>`internal/env/retired_boss_pullHold.go`<br>`internal/env/retired_boss_restockVisit.go`<br>`internal/env/retired_boss_mercShare.go`<br>`internal/env/retired_quests_gateOverWall.go`<br>`internal/env/retired_quests_talkVerb.go`<br>`internal/env/retired_bot_fieldPauseWatch.go`<br>`internal/env/retired_bot_corpseResetFirst.go`<br>`internal/env/retired_bot_saveAtSplit.go`<br>`internal/env/retired_bot_invariants.go`<br>`internal/env/retired_campaign_imbueNeedsMerc.go`<br>`internal/boss/`<br>`internal/bot/`<br>`internal/task/`<br>`internal/talk/`<br>`cmd/d2bot/`<br>`tools/knobdump/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -349,14 +348,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b097acfe5d 12-21 16:34 `Merge agent/census2bb: Merge branch 'main' into census2bb` (census2bb)
+- 0497f94cfa 12-21 16:30 `Merge branch 'main' into census2bb` (-)
 - 3e7dc7ee27 12-21 16:22 `Merge agent/sldrinkrows: Merge branch 'main' into sldrinkrows` (sldrinkrows)
 - 24b1b29644 12-21 16:20 `Merge branch 'main' into sldrinkrows` (-)
+- 8619f53daf 12-21 16:17 `Merge branch 'main' into census2bb` (-)
 - 54544b8859 12-21 16:11 `Merge agent/necrodoor: Merge branch 'main' into necrodoor` (necrodoor)
+- 71295c6ce2 12-21 16:09 `Merge origin/main into census2bb; config_hash 39f8bed6fe65 (after census2bh)` (-)
 - cfda0c636d 12-21 16:08 `Merge branch 'main' into necrodoor` (-)
 - ce57014e01 12-21 16:01 `Merge agent/sorcdoor: Merge branch 'main' into sorcdoor` (sorcdoor)
 - 4d701b7b04 12-21 16:01 `Merge agent/census2bh: Merge branch 'main' into census2bh` (census2bh)
-- a05de61c3f 12-21 16:00 `Merge agent/cfportal: Merge branch 'main' into cfportal` (cfportal)
-- a0bfaff356 12-21 15:55 `Merge branch 'main' into sorcdoor` (-)
-- 05756adb69 12-21 15:54 `Merge branch 'main' into census2bh` (-)
-- d23c728344 12-21 15:54 `Merge branch 'main' into cfportal` (-)
 <!-- statusgen:end -->

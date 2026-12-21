@@ -33,17 +33,9 @@ type QuestsTuning struct {
 	// offered; 0 = warn only (ADR 0011, "warn, never wall"). Default 2: a hero more than two levels under the floor waits.
 	LegacyWall int
 
-	// GateOverWall 1 (default): an act boss quest whose act gate row is met (the merc-less level without a living merc) reads
-	// risky instead of too hard when the margin model walls it, so a missing or dead merc never blocks the boss by itself.
-	GateOverWall int
-
 	// AndarielGateLevel overrides the character level of the Andariel act gate row (plandata actgates.json, 18 for the Paladin and
 	// the Sorceress) with and without a living merc; 0 = the data row. Potions, body armour and resist of the row stay.
 	AndarielGateLevel int
-
-	// TalkVerb 1 (default): the NPC quest talk (hand-in, reward, Charsi's imbue, Larzuk's sockets) goes through the fork's
-	// quest verbs when the connected d2d lists input.quest-talk, with the click dialogue as the fallback; 0: clicks only.
-	TalkVerb int
 
 	// StaffNeedsRadament 1 (default): the Horadric Staff quest is locked until Radament is done (the data row `requires` of
 	// data/questboard/act2.json); 0 drops that one cross term, so the Cube, shaft and amulet chunks can run while Radament waits.
@@ -54,7 +46,7 @@ type QuestsTuning struct {
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 12, SpendCapLevels: 2, LegacyWall: 2, GateOverWall: 1, AndarielGateLevel: 11, TalkVerb: 1, StaffNeedsRadament: 1}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 12, SpendCapLevels: 2, LegacyWall: 2, AndarielGateLevel: 11, StaffNeedsRadament: 1}
 }
 
 func questsKnobs() []Knob {
@@ -85,12 +77,8 @@ func questsKnobs() []Knob {
 			Desc: "The gold cap of quests.spendCapFails lifts by itself when the hero is this many levels above the level it gave up at, and the quest gets a fresh count."},
 		{Key: "quests.legacyWall", Label: "Level wall for floor-only quests", Unit: "levels", Default: 2, Min: 0, Max: 10, NoHandicap: true,
 			Desc: "A chunk judged only by the old level guide (no boss margin) reads too hard, and is not startable, when the hero is more than this many levels under its floor: the board said risky for a clvl 4 Paladin and the Cain scroll walk through the Underground Passage killed it (Questy bed 2026-11-25, floor 9). 0: warn only, as ADR 0011 had it (the owner's Start anyway still starts it)."},
-		{Key: "quests.gateOverWall", Label: "Act gate over the margin wall", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 (default): an act boss quest whose act gate row (internal/plandata/actgates.json: level, potions, body armour, resist; the merc-less level while no merc lives) is met reads risky, not too hard, when the survival margin walls it, so the player's Start (and a scenario tap) can start it; the margin stays as a 'hard fight' reason. A missing or dead merc lowers the odds but never blocks the boss by itself (owner direction 2026-12-06, Kolbot and SoloLeveling practice, card mercchores). Auto-start still takes safe words only. 0: the margin wall stands."},
 		{Key: "quests.andarielGateLevel", Label: "Andariel act gate level", Unit: "levels", Default: 11, Min: 0, Max: 25, NoHandicap: true,
 			Desc: "Overrides the character level the Andariel act gate row wants before the board's Start (and a scenario tap) reads the boss as ready, with or without a living merc; default 11 since 2026-12-11 (card deathrules, owner decision: death is inevitable, a failed Andariel is a retry, R4 of docs/research/death-is-inevitable-act1-2026-12-11.md); 0 = the data row (internal/plandata/actgates.json: 18 for the Paladin and the Sorceress). Potions, body armour, resist and the boss kit gate stay as they are. 11 is the SoloPlay line (docs/research/andy11-arm-2026-12-09.md); the class floor boss.andarielMinLevel (11) is a separate knob."},
-		{Key: "quests.talkVerb", Label: "Quest talk by verb", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 (default): the NPC quest talk (the hand-in, a reward, Charsi's imbue, Larzuk's sockets) uses the d2d quest verbs (quest talk, hear, close, service) when the connected d2d lists input.quest-talk: no pointer, the same client messages. A verb that fails for any reason but a game rule (an older build, a joined game, a talk that never opened) falls back to the click dialogue; a rule refusal (no such topic, the service does not take the item) fails the step with its reason. Owner decision 2026-12-07 (docs/design/quest-verbs-and-ui-text-2026-12-07.md). 0: the click dialogue only. The game.exe backend has no verbs and always clicks."},
 		{Key: "quests.autoRetryNoCap", Label: "Boss retry cap off (lab)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 0 (default): a boss quest the board starts by itself stops after its autoRetry max attempts (boss_failed; it waits for the player), the away/pact contract. 1 (lab arms only): the cap is ignored and the board keeps retrying until the kill or the run budget; the level, body armour and merc change between attempts is still required."},
 		{Key: "quests.staffNeedsRadament", Label: "Horadric Staff waits for Radament", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,

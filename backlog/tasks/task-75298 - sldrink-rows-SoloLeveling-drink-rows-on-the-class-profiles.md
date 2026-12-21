@@ -1,10 +1,11 @@
 ---
 id: TASK-75298
 title: 'sldrink-rows: SoloLeveling drink rows on the class profiles'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:09:00Z'
+updated_date: '2026-12-21T21:48:00Z'
 labels:
   - bot
   - feature

@@ -98,7 +98,7 @@ func TestActGateLogsEachChange(t *testing.T) {
 
 // Card mercchores (owner direction 2026-12-06): a margin wall no longer holds an act boss whose act gate row the hero meets.
 // The merc state only moves the odds: dead, none or alive, the word is risky (startable by a tap) with the margin kept as a
-// "hard fight" reason, for a melee and a caster build. Under the gate level, or with quests.gateOverWall 0, the wall stands.
+// "hard fight" reason, for a melee and a caster build. Under the gate level, the wall stands.
 func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 	type mercCase struct {
 		name         string
@@ -110,11 +110,10 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 			for _, tc := range []struct {
 				name  string
 				level int
-				knob  int
 				want  questboard.Word
-			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 10, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
+			}{{"gate met", 20, questboard.ReadyRisky}, {"under gate", 10, questboard.ReadyTooHard}} {
 				t.Run(class.String()+"/"+mc.name+"/"+tc.name, func(t *testing.T) {
-					g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.GateOverWall = tc.knob })
+					g, _, _ := smBoardRig(t, class, nil)
 					g.w.set(func(w *world) { w.level, w.maxL, w.life = tc.level, 1400, 1400 })
 					g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
 					dbg := &bytes.Buffer{}

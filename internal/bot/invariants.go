@@ -614,8 +614,8 @@ func (r *Runner) InvariantHits() map[string]int { return r.inv.Totals() }
 
 // invTick builds the facts for this tick and logs the hits. snap is a valid in-game snapshot.
 func (r *Runner) invTick(snap *d2.Snapshot, c control) {
-	r.boardJournal() // the decision journal's board lines do not depend on the invariant knob
-	if r.e.Tune.Bot.Invariants == 0 || snap == nil || snap.Player == nil {
+	r.boardJournal()
+	if snap == nil || snap.Player == nil {
 		return
 	}
 	p := snap.Player
