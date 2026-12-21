@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69197000
 card: "causefields-portal"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
+branch: agent/cfportal
 lane: next
 ship: on
 evidence: go test -p 1 ./internal/combat (TestPortalCastNotesTownIntent, Sorceress+Paladin, key capture identical)
