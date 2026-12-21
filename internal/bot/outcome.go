@@ -204,6 +204,12 @@ func (r *Runner) handleRefused(ctx context.Context, ref *Refused) {
 // brokeNoPortalLong is how long the planner stays off a target the road guard refuses for a scroll the hero cannot buy.
 const brokeNoPortalLong = 10 * time.Minute
 
+// cannotPayPortal says the hero has no town portal scroll and gold plus stash (resource.kitTPGold) cannot buy one: a
+// "no town portal" refusal then waits on a fact only gold can change.
+func (r *Runner) cannotPayPortal(s *d2.Snapshot) bool {
+	return s != nil && s.Player != nil && !r.resInput(s).HasTP && s.Player.Gold+s.Player.StashGold < r.e.Tune.Resource.KitTPGold
+}
+
 // brokeRefusalEarn (card stallroot, campaign-stall exits SXA3009 SXG3011 SXB3011): a hero in town refused for "no town
 // portal" that cannot pay a scroll (gold plus stash under resource.kitTPGold) waited on a fact only gold can change, and
 // nothing in the loop earned gold: the farm picker had the first fields cleared and offered the refused target again, 150 s
@@ -217,10 +223,10 @@ func (r *Runner) brokeRefusalEarn(ctx context.Context, ref *Refused, first bool)
 	if ref.Need != "route_closed" || !strings.Contains(ref.Why, "no town portal") || s == nil || s.Player == nil || !s.Player.InTown() || r.d.Town == nil {
 		return
 	}
-	gold := s.Player.Gold + s.Player.StashGold
-	if r.resInput(s).HasTP || gold >= r.e.Tune.Resource.KitTPGold {
+	if !r.cannotPayPortal(s) {
 		return
 	}
+	gold := s.Player.Gold + s.Player.StashGold
 	if n := r.sellable(s); n > 0 {
 		if !first {
 			return

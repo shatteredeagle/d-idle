@@ -375,12 +375,15 @@ func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
 		ex[a] = true // the pack we fled from is still there: level elsewhere until the kit is rebuilt
 		why = append(why, fmt.Sprintf("stalepack=%d", a))
 	}
+	closed := map[int]bool{}
 	for _, a := range []int{10, 5} { // the early road (earlyroutes.json): the level picker never offers it while it is closed
 		if w := r.earlyRouteWhy(s, a); w != "" {
 			ex[a] = true
+			closed[a] = true
 			why = append(why, fmt.Sprintf("early%d=%s", a, w))
 		}
 	}
+	r.beyondClosedRoad(s, ex, closed)
 	if r.denGated(s) {
 		ex[areaDenOfEvil] = true // the Den waits for its class floor (campaign.denMinLevel*): level in Blood Moor
 		why = append(why, "den=class floor")
@@ -405,6 +408,33 @@ func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
 		why = append(why, "forgotten="+tw)
 	}
 	return strings.Join(why, "; ")
+}
+
+// beyondClosedRoad adds every plan area whose walk from the hero crosses a closed early-road area to ex, for a hero that
+// cannot pay the scroll the road wants (card stallroot2, SXL3009: clvl 20, 56 gold, no scroll, 3475 virtual seconds in town).
+// The picker excluded only the road's own areas, so it offered Pit 2 and the Catacombs, whose walk crosses the Underground
+// Passage; the walk was refused ("no town portal for the underground_passage road"), the target skipped, the next one
+// refused the same way, and the idle break lifted the bans again. Only gold opens that road, so those areas are not
+// offered; a hero that can pay keeps them (the refusal sends it to the chores trip that buys the scroll).
+func (r *Runner) beyondClosedRoad(s *d2.Snapshot, ex, closed map[int]bool) {
+	if len(closed) == 0 || r.d.Mover == nil || s.Player.Area == 0 || !r.cannotPayPortal(s) {
+		return
+	}
+	for _, st := range r.allPlanSteps(difficultyName(s.Player.Difficulty)) {
+		if ex[st.Area] || r.d.Plan.IsTown(st.Area) {
+			continue
+		}
+		hops, err := r.d.Mover.Route(s.Player.Area, st.Area)
+		if err != nil {
+			continue
+		}
+		for _, h := range hops {
+			if closed[h] {
+				ex[st.Area] = true
+				break
+			}
+		}
+	}
 }
 
 // guardCrowdN is the hostile count within guardCrowdRadius at which a town portal is not worth its cast time (the crowd
