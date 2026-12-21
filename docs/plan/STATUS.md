@@ -312,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 499088e2e1 12-21 00:00 `Merge agent/stallinv: Merge branch 'main' into stallinv` (stallinv)
+- 3578d5d600 12-20 23:56 `Merge branch 'main' into stallinv` (-)
 - fa5cc15024 12-20 23:45 `Merge agent/board-1220p: Merge origin/main into board-1220p (decisions.md: keep both lines)` (board-1220p)
 - 9f5bbf1034 12-20 23:38 `Merge origin/main into board-1220p (decisions.md: keep both lines)` (-)
 - f47dec6f7a 12-20 23:29 `Merge agent/board-1220n: Merge remote-tracking branch 'origin/main' into agent/board-1220n` (board-1220n)
@@ -319,7 +321,5 @@
 - 26e57dac17 12-20 22:50 `Merge agent/board-1220m: Merge branch 'main' into board-1220m` (board-1220m)
 - 9f69a60608 12-20 22:47 `Merge branch 'main' into board-1220m` (-)
 - b587f0e688 12-20 22:41 `Merge agent/bclean-todo1: Merge branch 'main' into bclean-todo1` (bclean-todo1)
-- bf630e6907 12-20 22:39 `Merge branch 'main' into bclean-todo1` (-)
-- 21d82e7e03 12-20 22:25 `Merge agent/board-1220k: Merge branch 'main' into board-1220k` (board-1220k)
-- f6d9d15502 12-20 22:23 `Merge branch 'main' into board-1220k` (-)
+- c4a6e6f994 12-20 22:39 `Merge origin/main into stallinv (card file: main's branch key, our result and ticked boxes)` (-)
 <!-- statusgen:end -->
