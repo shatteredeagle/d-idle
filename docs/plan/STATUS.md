@@ -250,6 +250,7 @@
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
+| beltgridclick | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltslot_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go` | - |
 | shrinemode | proposed | - | `internal/bot/shrinestep.go`<br>`internal/bot/shrinestep_test.go` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
@@ -319,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ab11515a9d 12-21 03:29 `Merge agent/beltgridclick: Merge branch 'main' into beltgridclick` (beltgridclick)
+- 8c354fa234 12-21 03:26 `Merge branch 'main' into beltgridclick` (-)
 - 5a95ff181a 12-21 03:24 `Merge agent/board-1221a: Merge branch 'main' into board-1221a` (board-1221a)
 - ed795c5941 12-21 03:21 `Merge branch 'main' into board-1221a` (-)
 - 71ef1d3cd2 12-21 03:08 `Merge agent/shrinemode: Merge branch 'main' into shrinemode` (shrinemode)
@@ -327,6 +330,4 @@
 - 9d4a640f12 12-21 02:46 `Merge branch 'main' into lanesplit` (-)
 - acdf6c5a28 12-21 02:38 `Merge remote-tracking branch 'origin/main' into agent/lanesplit` (-)
 - 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
-- 99b57f37e6 12-21 02:18 `Merge branch 'main' into manafull` (-)
-- 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
 <!-- statusgen:end -->
