@@ -1,7 +1,7 @@
 ---
 id: TASK-542
 title: 'support: send a support bundle to the updates site'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-16T04:02:00Z'
@@ -42,9 +42,9 @@ owns:
   - "docs/support-bundle.md"
 exclusive: []
 contracts: []
-result: "merged; owner decided 2026-12-20 to deploy cmd/d2supportrecv now (steps in its README); then the live checklist in docs/support-bundle.md."
+result: "DEPLOYED on the file server 2026-12-20 (container didle-support-recv, nginx routes, in-network upload verified); public path NOT live by owner decision (update server not needed now): reopen to start didle-updates-cloudflared and add the Cloudflare Transform Rule, then run the live checklist in docs/support-bundle.md."
 lane: "waiting-owner"
-lane_note: "owner deploying 2026-12-20; then the live checklist in docs/support-bundle.md"
+lane_note: "owner 2026-12-20: update server not needed now; receiver deployed on the file server and tested in-network; public path (cloudflared + Transform Rule) off until the update server is wanted"
 live_check: "after the owner deploys cmd/d2supportrecv on the updates site: send one support bundle from a sandbox hero, success = bundle stored with redaction applied and the quota counter incremented"
 ---
 
