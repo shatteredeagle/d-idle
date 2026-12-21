@@ -26,6 +26,7 @@ owns:
   - "internal/plandata/actgates_test.go"
   - "internal/bot/andplan_test.go"
   - "release/gates.json"
+  - "internal/watch/herostrip_test.go"
 exclusive: []
 contracts: []
 ---
