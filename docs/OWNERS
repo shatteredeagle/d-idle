@@ -257,8 +257,6 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
-internal/bot/invariants.go  credit-runner  stallinv
-internal/bot/invariants_test.go  credit-runner  stallinv
 internal/bot/loop.go  credit-runner  causefields-bot
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5

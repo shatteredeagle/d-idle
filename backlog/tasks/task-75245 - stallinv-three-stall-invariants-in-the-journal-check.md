@@ -1,10 +1,11 @@
 ---
 id: TASK-75245
 title: 'stallinv: three stall invariants in the journal check'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:38:00Z'
+updated_date: '2026-12-21T05:27:00Z'
 labels:
   - bot
   - bot-fix
