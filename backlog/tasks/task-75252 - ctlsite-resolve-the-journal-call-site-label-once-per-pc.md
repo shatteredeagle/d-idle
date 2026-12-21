@@ -14,8 +14,10 @@ priority: low
 ordinal: 69143000
 card: "ctlsite"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/ctlsite
+branch: agent/board-1220k
 lane: next
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
 verified: U
 result: "planned, not done"
 owns:

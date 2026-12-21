@@ -15,9 +15,11 @@ priority: medium
 ordinal: 69144000
 card: "sorcexp"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/sorcexp
+branch: agent/board-1220k
 lane: next
 verify: live
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
 verified: U
 controls: "1 claim: which Sorceress build (fire or lightning) lives with low life lost per kill on one tip; label Earned. 2 event: arm reaches game hour 10 (else VOID, rerun). 3 entry: fresh Sorceress, row start, no setup writes. 4 gear and supply: as the row; nothing from setup. 5 seeds: same 4 fresh seeds per cell (3 in C), registered for both rows before start, independent n. 6 code: one pin of main containing crowdtrip, same bot_sha256 and d2d build in all arms; only the cell factor differs (C: two drink knobs). 7 clock: row budget in virtual minutes, wall cap VOID only, at most 4 slots, no arm baseline knobs. 8 judge: runner verdict from the committed rows, no hand stop. 9 can fail: the decision rule has an UNCLEAR outcome and void arms are replaced once. 10 rule: written in the description before the run."
 result: "planned, not done"

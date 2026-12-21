@@ -14,9 +14,11 @@ priority: medium
 ordinal: 69135000
 card: "stalldump"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/stalldump
+branch: agent/board-1220k
 lane: next
 verify: live
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
 verified: U
 controls: TODO
 result: "planned, not done"

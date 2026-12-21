@@ -14,7 +14,7 @@ priority: high
 ordinal: 69145000
 card: "lanedec-freeze"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/lanedec-freeze
+branch: agent/board-1220k
 lane: next
 verified: U
 result: "DECIDED by the owner 2026-12-20 (relayed by the coordinator): NOW set and the seven-rule lever freeze approved (text in docs/research/lever-freeze-2026-12-20.md); Sorceress experiment approved (sorcexp); A5 arbiter shadow retired from the tick (shadowout); A3 the four arm-baseline knobs dropped from new arms (cfg3way, cfg3waychk). decisions.md line: the coordinator files it separately."
