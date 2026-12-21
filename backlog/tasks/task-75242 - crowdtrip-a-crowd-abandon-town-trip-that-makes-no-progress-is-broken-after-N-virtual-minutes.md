@@ -17,13 +17,17 @@ card: "crowdtrip"
 branch: agent/crowdtrip
 lane: next
 ship: on
-evidence: "mode-no-exit episodes > 1216 s in state resupplying 'Going to town (crowd abandon)': RN6181 7764 virtual s, RG3-6198 6542 virtual s (castGuardMode 3), both arms had killed Andariel and turned RED"
-result: "Not done: root cause of the silent stall not found offline (see the description notes); no code changed."
+evidence: "mode-no-exit episodes > 1216 s in state resupplying 'Going to town (crowd abandon)': RN6181 7764 virtual s, RG3-6198 6542 virtual s (castGuardMode 3), both arms had killed Andariel and turned RED; tests: go test -count=1 -p 1 -run TestCrowdTrip ./internal/bot, go test ./tools/knobdump, the worker host: go test ./internal/bot ./internal/combat ./internal/env"
+result: "merged, not verified live. Cause (V in a rig, U which call blocks live): the 240 s watchdog and the 180 s step timeout cancel the way home, but an action that ignores its context never returns; the guard fires once per action and the escalation runs on the acting goroutine, so nothing ran until the pack killed the hero (stuckReason set, ladder step 0 in the rig). Fix: guard-level breaker bot.crowdTripBreakMin (default 10 virtual min, 0 off) in crowdbreak.go: after that long with no kill or xp in a crowd-abandon trip the guard carries out a town portal cast (Act skips the portal cast guard) when a scroll or tome is carried, else the chicken exit; it runs on every guard look, also after the cancel. Safer variant chosen: no forced walk or fight from the guard."
 verified: U
 owns:
   - "internal/bot/observe.go"
   - "internal/bot/loop.go"
   - "internal/env/tuning_bot.go"
+  - "internal/bot/crowdbreak.go"
+  - "internal/bot/crowdtrip_test.go"
+  - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
@@ -36,9 +40,9 @@ Crowd-abandon town trip stalls 6500-7800 virtual s; the 240 s stuck watchdog for
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unit (Sorceress and Paladin, fake clock): a crowd-abandon trip with the portal refused and no progress takes the breaker after the knob's minutes and not before
-- [ ] #2 Progress inside the window resets it; knob 0 = today's behaviour
-- [ ] #3 A test for the root cause of why stuckCheck did not fire (fails before the fix)
-- [ ] #4 go vet and go test of internal/bot internal/combat internal/env; knobs.md, gates.json config hash, preflight clean
+- [x] #1 Unit (Sorceress and Paladin, fake clock): a crowd-abandon trip with the portal refused and no progress takes the breaker after the knob's minutes and not before
+- [x] #2 Progress inside the window resets it; knob 0 = today's behaviour
+- [x] #3 A test for the root cause of why stuckCheck did not fire (fails before the fix)
+- [x] #4 go vet and go test of internal/bot internal/combat internal/env; knobs.md, gates.json config hash, preflight clean
 - [ ] #5 LIVE (lane-lab): zero mode-no-exit episodes over 1216 s in state resupplying in the next arm group
 <!-- AC:END -->
