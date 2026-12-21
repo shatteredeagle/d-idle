@@ -3,7 +3,7 @@ id: TASK-74802
 title: >-
   ignorerace: Fighter.ignores map read without a lock crashes the bot
   (concurrent map read and map write)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T09:04:00Z'
@@ -19,10 +19,10 @@ card: "ignorerace"
 no_milestone: "bot crash fix"
 lane: next
 fixes: main-red
-verified: U
+verified: "offline"
 branch: agent/ignorerace
-result: "merged, not verified live: Fighter.ignores guarded by imu RWMutex; race test two builds"
-evidence: "TestIgnoreRaceReadersVsWriters fails under go test -race before the fix, passes after; nice -n 19 go vet ./internal/combat; GOOS=windows go vet ./internal/combat; go test -count=1 -p 1 ./internal/combat ok (2 skips, pre-existing)"
+result: "merged, not verified live: Fighter.ignores guarded by imu RWMutex; race test two builds | Closed Done offline 2026-12-20 (bclean-verify8): bot code with a unit or race test that fails before the fix and passes after (named in evidence); no behaviour depends on a live-only signal Race fix: the race test fails under -race before the fix."
+evidence: "TestIgnoreRaceReadersVsWriters fails under go test -race before the fix, passes after; nice -n 19 go vet ./internal/combat; GOOS=windows go vet ./internal/combat; go test -count=1 -p 1 ./internal/combat ok (2 skips, pre-existing) | closing basis: bot code with a unit or race test that fails before the fix and passes after; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "internal/combat/reach.go"
   - "internal/combat/fight.go"

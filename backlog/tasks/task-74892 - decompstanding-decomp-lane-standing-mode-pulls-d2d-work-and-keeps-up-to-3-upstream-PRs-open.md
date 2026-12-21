@@ -3,7 +3,7 @@ id: TASK-74892
 title: >-
   decompstanding: decomp lane standing mode, pulls d2d work and keeps up to 3
   upstream PRs open
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:01:00Z'
@@ -19,9 +19,9 @@ card: "decompstanding"
 no_milestone: "owner decision 2026-12-17"
 branch: agent/decompstanding
 lane: now
-verified: U
-result: "contract requirement rewritten into the standing go with cap 3 and scenarios; lanes/decomp/CLAUDE.md has the standing loop; docs only, not verified live"
-evidence: "docs/decisions.md line 2026-12-17 standing go; tools/preflight-local.sh"
+verified: "offline"
+result: "contract requirement rewritten into the standing go with cap 3 and scenarios; lanes/decomp/CLAUDE.md has the standing loop; docs only, not verified live | Closed Done offline 2026-12-20 (bclean-verify8): docs/research/finding card: its output is the named doc or probe, nothing runs live (verify-matrix 2026-12-17 class X/D)"
+evidence: "docs/decisions.md line 2026-12-17 standing go; tools/preflight-local.sh | closing basis: docs/research/finding card: its output is the named doc or probe, nothing runs live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/contracts/upstream-pr.md"
   - "lanes/decomp/CLAUDE.md"

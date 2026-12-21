@@ -18,8 +18,9 @@ priority: low
 ordinal: 68946000
 card: "herostatar"
 branch: agent/herostatar
-lane: next
+lane: later
 verified: U
+live_check: "same lab comparison as TASK-74780 for a Paladin and a Sorceress with different dex: Hero panel Attack Rating equals the game C screen; success line: both match, else the U formula is replaced"
 owns:
   - "internal/bot/heroattrs.go"
   - "internal/bot/heroattrs_test.go"

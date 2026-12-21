@@ -3,7 +3,7 @@ id: TASK-74971
 title: >-
   sr-p2-loader: P2 runner library, WorldSession, JSON scenario reader, setup
   operations and seal (plan section 4 P2)
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T17:34:00Z'
@@ -21,11 +21,11 @@ no_milestone: "owner order 2026-12-17 scenario runner"
 branch: agent/sr-p2-loader
 lane: next
 epic: epic-scenariorunner
-verified: U
+verified: "offline"
 partial: true
 partial_reason: "merc and object setup operations, set_level experience and the --scenario app entry (P4) not done; the runner, reader, seal, include check and CLI are"
-result: "world-tier runner built and pushed to the private remote (37b8f4dd7, daf65c1de on scenario-runner); reader, 8 setup operations, seal, include check, d2d-not-linked check and 5 equal CLI streams pass; merged only as a record, not verified live"
-evidence: "test_sr_p2_json, test_sr_p2_includes, test_sr_p2_runner, scenario_not_in_d2d pass; five scenario-run processes give one stream sha256 f700f125...235c; docs/probes/sr-p2-loader.md"
+result: "world-tier runner built and pushed to the private remote (37b8f4dd7, daf65c1de on scenario-runner); reader, 8 setup operations, seal, include check, d2d-not-linked check and 5 equal CLI streams pass; merged only as a record, not verified live | Closed Done offline 2026-12-20 (bclean-verify8): lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live"
+evidence: "test_sr_p2_json, test_sr_p2_includes, test_sr_p2_runner, scenario_not_in_d2d pass; five scenario-run processes give one stream sha256 f700f125...235c; docs/probes/sr-p2-loader.md | closing basis: lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/probes/sr-p2-loader.md"
 exclusive:
