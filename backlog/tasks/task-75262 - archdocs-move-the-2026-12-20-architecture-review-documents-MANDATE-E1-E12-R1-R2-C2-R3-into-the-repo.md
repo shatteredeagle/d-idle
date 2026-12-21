@@ -17,6 +17,8 @@ no_milestone: "architecture review 2026-12-20 (owner order: move the documents)"
 branch: agent/archdocs
 lane: now
 verified: U
+result: "17 review documents plus INDEX.md moved into docs/research/architecture-review-2026-12-20/; 11 leakcheck hits generalised (worker host, scratch path, Forgotten Tower knob wording). Docs only, not verified live."
+evidence: "go run ./cmd/leakcheck -staged -list: 0 hits; tools/preflight-local.sh via agentrun"
 owns:
   - "docs/research/architecture-review-2026-12-20/"
 exclusive: []
@@ -31,6 +33,6 @@ Consumer: docs/research/ readers, the lane leads and the next architecture round
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 all 17 documents under docs/research/architecture-review-2026-12-20/ with an INDEX.md (reading order R3 first, status banner: R3 is final, R2 partly withdrawn, C2 challenge, evidence E1-E12 and which claims are V/S/U)
-- [ ] #2 leakcheck clean: hostnames, home paths and people names removed or generalised without changing numbers; tools/preflight-local.sh clean
+- [x] #1 all 17 documents under docs/research/architecture-review-2026-12-20/ with an INDEX.md (reading order R3 first, status banner: R3 is final, R2 partly withdrawn, C2 challenge, evidence E1-E12 and which claims are V/S/U)
+- [x] #2 leakcheck clean: hostnames, home paths and people names removed or generalised without changing numbers; tools/preflight-local.sh clean
 <!-- AC:END -->
