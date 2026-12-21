@@ -254,7 +254,7 @@
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | panel2 | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
-| shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json` | - |
+| shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | cfg3way | proposed | - | `tools/provingground/knobs3way.sh` | - |
 | cfg3waychk | proposed | - | `tools/ci/knobs3way_check.py` | - |
 | detpair | proposed | - | `tools/d2ddet/pair.sh` | - |
@@ -312,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ffc8c7c224 12-21 00:45 `Merge agent/shadowout: Merge branch 'main' into shadowout` (shadowout)
+- f7f26fb093 12-21 00:42 `Merge branch 'main' into shadowout` (-)
 - d74a84e382 12-21 00:21 `Merge agent/archdocs: Merge branch 'main' into archdocs` (archdocs)
 - a83b5a7959 12-21 00:18 `Merge branch 'main' into archdocs` (-)
 - a38219d804 12-21 00:17 `Merge agent/board-1220q: Merge branch 'main' into board-1220q` (board-1220q)
@@ -320,6 +322,4 @@
 - 3578d5d600 12-20 23:56 `Merge branch 'main' into stallinv` (-)
 - fa5cc15024 12-20 23:45 `Merge agent/board-1220p: Merge origin/main into board-1220p (decisions.md: keep both lines)` (board-1220p)
 - 9f5bbf1034 12-20 23:38 `Merge origin/main into board-1220p (decisions.md: keep both lines)` (-)
-- f47dec6f7a 12-20 23:29 `Merge agent/board-1220n: Merge remote-tracking branch 'origin/main' into agent/board-1220n` (board-1220n)
-- f4fefc105f 12-20 23:17 `Merge remote-tracking branch 'origin/main' into agent/board-1220n` (-)
 <!-- statusgen:end -->
