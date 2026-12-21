@@ -334,7 +334,9 @@ internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
+internal/nav/packmerc_test.go  credit-runner  navmerc
 internal/nav/padseed_test.go  live-agent  padseeddrill
+internal/nav/walk.go  credit-runner  navmerc
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors
 internal/plandata/actgates.json  credit-runner  amazongate
