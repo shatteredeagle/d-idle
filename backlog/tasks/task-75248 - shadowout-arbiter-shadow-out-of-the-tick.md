@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69139000
 card: "shadowout"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1220k
+branch: agent/shadowout
 lane: next
 verified: U
 result: "merged, not verified live. With bot.arbiterControl 0 the tick no longer evaluates the arbiter shadow (no view, no tick line, no starved rows); shadow code stays reachable for the replay and control paths and tests. Dark row bot.arbiterShadow set to retired; the knob was already deleted. CPU profile gain not measured offline."
