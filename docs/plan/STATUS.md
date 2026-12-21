@@ -305,7 +305,6 @@
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
-| beltgrade2 | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

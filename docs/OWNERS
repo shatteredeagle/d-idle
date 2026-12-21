@@ -470,9 +470,6 @@ internal/task/gate.go  credit-runner  slantidote8
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltdrink_test.go  credit-runner  beltmp
-internal/town/beltfill.go  credit-runner  beltgrade2
-internal/town/beltgrade_test.go  credit-runner  beltgrade2
-internal/town/beltrepair.go  credit-runner  beltgrade2
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltrepair.go  credit-runner  beltmp
 internal/town/beltslot_test.go  credit-runner  beltgridclick
@@ -483,7 +480,6 @@ internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/town.go  credit-runner  beltgrade2
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort

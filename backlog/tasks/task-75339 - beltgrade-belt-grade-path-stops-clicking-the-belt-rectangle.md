@@ -1,10 +1,11 @@
 ---
 id: TASK-75339
 title: 'beltgrade2: belt grade path stops clicking the belt rectangle'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:59:00Z'
+updated_date: '2026-12-21T23:39:00Z'
 labels:
   - bot
   - bot-fix
