@@ -316,14 +316,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aafe01991e 12-21 10:42 `Merge agent/lab-cards-2026-12-21b: Merge branch 'main' into lab-cards-2026-12-21b` (lab-cards-2026-12-21b)
+- 4e773b30d3 12-21 10:39 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
 - 7bd5a7daa7 12-21 10:25 `Merge agent/stallroot: Merge branch 'main' into stallroot` (stallroot)
 - 60704e3d6d 12-21 10:22 `Merge branch 'main' into stallroot` (-)
 - a864e9085a 12-21 10:16 `Merge agent/board-1221h: Merge branch 'main' into board-1221h` (board-1221h)
 - 3992635a91 12-21 10:13 `Merge branch 'main' into board-1221h` (-)
 - a4d2e62670 12-21 10:05 `Merge branch 'main' into stallroot` (-)
+- 7f4e088b83 12-21 10:03 `Merge branch 'main' into lab-cards-2026-12-21b` (-)
 - afcaddb0c4 12-21 10:00 `Merge agent/detpair: Merge branch 'main' into detpair` (detpair)
 - 43d63fabdd 12-21 10:00 `Merge agent/cfg3way: Merge branch 'main' into cfg3way` (cfg3way)
-- 9e9cd87085 12-21 09:56 `Merge branch 'main' into detpair` (-)
-- 844ddc4365 12-21 09:56 `Merge branch 'main' into cfg3way` (-)
-- b153db43f8 12-21 09:50 `Merge agent/panel2: Merge branch 'main' into panel2` (panel2)
 <!-- statusgen:end -->
