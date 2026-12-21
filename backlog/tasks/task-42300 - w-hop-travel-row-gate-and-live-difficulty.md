@@ -17,8 +17,9 @@ ordinal: 734301
 card: "w-hop"
 no_milestone: "decomp67 finding B2; held, not queued until after the 0.1.7 cut"
 branch: agent/w-hop
-lane: later
+lane: next
 verified: offline
+live_check: "same night row as TASK-29950 (drill.act1.kill-to-sail) plus the Act 1 to 2 hop in an earned run: hop log line, no ErrHopRowAbsent; Nightmare and Hell difficulty read is a later check"
 owns:
   - "internal/talk/talk.go"
   - "internal/talk/talk_test.go"
@@ -48,3 +49,5 @@ Why: decomp67 B2: a forced-visible travel row clicks Talk when bit 0 never arriv
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: same night row as TASK-29950 (drill.act1.kill-to-sail) plus the Act 1 to 2 hop in an earned run: hop log line, no ErrHopRowAbsent; Nightmare and Hell difficulty read is a later check

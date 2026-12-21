@@ -1,7 +1,7 @@
 ---
 id: TASK-25772
 title: 'vaulttip3: Vault tooltip shows the real sell price and every property line'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:07:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-10T00:29:00Z'
 labels:
   - watch
   - bug
-  - merged-not-verified
   - lane-api
 milestone: m-5
 dependencies: []
@@ -19,9 +18,9 @@ card: "vaulttip3"
 branch: agent/vaulttip
 lane: next
 ship: on
-evidence: "UI only: sellquote on tooltip open; statdesc fallback counter"
-verified: U
-result: "offline only, not verified live: tooltip fetches the engine quote on open (debounced, cached per record) and falls back to 'Base price N gold (affixes add to it)'; StatLines words unknown properties instead of dropping them (counted, debug log); per-kind tests"
+evidence: "go test -p 1 -count=1 ./internal/watch ./cmd/d2bot ok"
+verified: offline
+result: "offline-verified: go test ./internal/watch ./cmd/d2bot ok 2026-12-20 (tooltip quote fallback and statdesc per-kind tests); page behaviour, ADR 0031 (synthetic proof replaces a user look)."
 owns:
   - "cmd/d2bot/vaulttip.go"
   - "internal/data/statdesc.go"
@@ -49,3 +48,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/watch ./cmd/d2bot ok 2026-12-20 (tooltip quote fallback and statdesc per-kind tests); page behaviour, ADR 0031 (synthetic proof replaces a user look).

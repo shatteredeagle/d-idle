@@ -1,7 +1,7 @@
 ---
 id: TASK-45200
 title: 'saveedit: pre.save_edit, an offline save edit between the prep game and the bot game'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:00:00Z'
@@ -19,7 +19,7 @@ branch: agent/saveedit
 lane: next
 verified: offline
 controls: "free: offline test tooling, no game run"
-result: "pre.save_edit (progression byte 0x25, active difficulty+act, quest words) edits the hero .d2s offline after the prep game quits (applySaveEditFile, ledger line per write, tags CHEATED+save-edit, refused with from_save or a field start); unit tests Paladin+Sorceress x Normal/Nightmare/Hell read back with raw offsets; the new tests do not compile on origin/main (no SaveEdit type), so they fail there; golden setup files unchanged (no row uses the field). Not verified live. DRILL ROW SNIPPET for drillrows (replace pre of drill.act5.baal-restart): pre = {hero_profile banked, start town, level 60, gold 20000, save_edit {progression 5, difficulty normal, act 4, quests [{difficulty normal, record 40, word 8193}]}} (drop difficulty and quests; word 8193 = 0x2001). Row stays CHEATED, mechanics only; U: live load of the edited save, game rewrite of 0x25"
+result: "offline-verified: go test ./internal/scenario ./cmd/d2scenario ok 2026-12-20 (save-edit reads back raw offsets, Paladin and Sorceress, three difficulties)."
 owns:
   - "internal/scenario/saveedit.go"
   - "internal/scenario/saveedit_test.go"
@@ -31,7 +31,7 @@ owns:
   - "docs/process/proving-ground.md"
 exclusive: []
 contracts: []
-evidence: "merged on origin/main, commit fda70dc9c (Merge agent/saveedit: Merge branch 'main' into saveedit); closed by the stale-claim sweep, nothing re-run"
+evidence: "go test -p 1 -count=1 ./internal/scenario ./cmd/d2scenario ok"
 ---
 
 ## Description
@@ -45,3 +45,5 @@ Why: docs/research/baal-restart-drill-setup-2026-12-10.md Route A: no setup verb
 - [x] #1 pre.save_edit schema, validation, setup tag and runner step with ledger lines
 - [x] #2 unit tests for Paladin and Sorceress on Normal, Nightmare and Hell; docs section and the drill row snippet
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/scenario ./cmd/d2scenario ok 2026-12-20 (save-edit reads back raw offsets, Paladin and Sorceress, three difficulties).

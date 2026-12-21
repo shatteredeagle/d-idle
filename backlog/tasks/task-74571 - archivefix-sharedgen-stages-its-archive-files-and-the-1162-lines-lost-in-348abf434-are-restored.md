@@ -3,7 +3,7 @@ id: TASK-74571
 title: >-
   archivefix: sharedgen stages its archive files, and the 1,162 lines lost in
   348abf434 are restored
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:43:00Z'
@@ -20,9 +20,9 @@ no_milestone: "ops lane fix of a merged change"
 branch: agent/archivefix
 lane: next
 fixes: main-red
-verified: U
-result: "Fixed and restored; verified offline only (unit tests plus a scratch-clone rehearsal of merge.sh sequence apply, git add -u, commit); not verified on a real merge."
-evidence: "Rehearsal commit contained BACKLOG-merged-2026-11.md (+643) and -2026-11-02.md (+526) and BACKLOG -1162. Recovery: prune of 348abf434~1:docs/BACKLOG.md at 2026-12-15 moved 1161 sg lines; 1161 of 1161 removed markers found in archives, 0 missing, 0 archive lines still in current BACKLOG. Sizes: 2026-11.md 199904 B, 2026-11-02.md 157484 B, both under 262144 (asserted)."
+verified: offline
+result: "Fixed and restored; verified offline only (unit tests plus a scratch-clone rehearsal of merge.sh sequence apply, git add -u, commit); not verified on a real merge. | Cleanup 2026-12-20 (bclean-verify7): archive files restored and staged; 1161 of 1161 removed markers found in the archives; the archives are on main | Cleanup 2026-12-20 (bclean-verify7): archive files restored and staged; 1161 of 1161 removed markers found in the archives; the archives are on main"
+evidence: "unit tests plus scratch-clone rehearsal in the card; docs/archive/BACKLOG-merged-2026-11*.md on main ; earlier: unit tests plus scratch-clone rehearsal in the card; docs/archive/BACKLOG-merged-2026-11*.md on main ; earlier: Rehearsal commit contained BACKLOG-merged-2026-11.md (+643) and -2026-11-02.md (+526) and BACKLOG -1162. Recovery: prune of 348abf434~1:docs/BACKLOG.md at 2026-12-15 moved 1161 sg lines; 1161 of 1161 removed markers found in archives, 0 missing, 0 archive lines still in current BACKLOG. Sizes: 2026-11.md 199904 B, 2026-11-02.md 157484 B, both under 262144 (asserted)."
 owns:
   - "tools/sharedgen/sharedgen.py"
   - "tools/sharedgen/test_sharedgen.py"
