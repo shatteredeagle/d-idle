@@ -1,7 +1,7 @@
 ---
 id: TASK-75265
 title: 'leavefall: a leave verdict that cannot run falls to the next rung'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:54:00Z'
@@ -14,14 +14,13 @@ priority: medium
 ordinal: 69150000
 card: "leavefall"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/leavefall
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/combat
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: "go test -count=1 -p 1 ./internal/combat/... ./internal/resource/... (TestLeaveFall, TestLeaveFallNoRepeat, TestPotionlessRetreatThenPortal); go vet; GOOS=windows go vet ./internal/combat"
 verified: U
-result: "not started: card only"
+live_check: "lane-lab reads: no repeated unexecuted leave verdicts in the next arm group; deaths per arm not above control"
+result: "merged, not verified live. A leave verdict that cannot run (cast refused by the portal guard of any mode, no step away) is no longer returned; crowdDecide, the arrival rule and the softcore potionless abandon fall to drink, step away or fight on in the same look. No new knob."
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/fighter.go"
@@ -38,7 +37,7 @@ R3 section 5.1 card 5 and 4.1 item 2 (Sonnet, M, behaviour). Why: the hero chose
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 When a leave action cannot run (no scroll and tome empty, or the portal guard refuses), the decider returns the next rung in the same look: drink if the belt has a potion, else step away or keep fighting, else leave the game at the chicken line
-- [ ] #2 Rig of the RN6181 state (life 66 percent, belt 0, tome 0, 13 hostiles) gives an action inside 5 virtual s and no verdict repeated more than twice; tests cover the Sorceress and the Paladin (two builds, builds are data)
+- [x] #1 When a leave action cannot run (no scroll and tome empty, or the portal guard refuses), the decider returns the next rung in the same look: drink if the belt has a potion, else step away or keep fighting, else leave the game at the chicken line
+- [x] #2 Rig of the RN6181 state (life 66 percent, belt 0, tome 0, 13 hostiles) gives an action inside 5 virtual s and no verdict repeated more than twice; tests cover the Sorceress and the Paladin (two builds, builds are data)
 - [ ] #3 Reading: R3 section 6.3 behaviour gate on one lightning group (live box; may stay open, card closes as merged, not verified live)
 <!-- AC:END -->
