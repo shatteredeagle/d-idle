@@ -10,7 +10,7 @@ labels:
   - research
   - lane-bot
 dependencies: []
-priority: medium
+priority: low
 ordinal: 753000
 card: "roadmanasupply"
 no_milestone: "follows dlgrad2"
@@ -22,6 +22,7 @@ owns:
   - "docs/research/roadmanasupply.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. AC 1 done; AC 2 (row route.manakitfit-sorc clean) not met with packbuffer (TASK-1901 Done) and route.manaKitFit is now default-on (V ledger). The current Sorceress Act 1 death analysis is sordeath (TASK-75026, docs/probes/sorceress-deaths-2026-12-18.md); rerun the row on main after that work lands."
 ---
 
 ## Description

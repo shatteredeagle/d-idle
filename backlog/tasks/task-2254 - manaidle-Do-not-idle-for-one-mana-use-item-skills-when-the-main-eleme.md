@@ -1,7 +1,7 @@
 ---
 id: TASK-2254
 title: 'manaidle: Do not idle for one mana; use item skills when the main element is immune'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,15 @@ priority: medium
 ordinal: 2254000
 card: "manaidle"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/manaidle-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: rule 1 exists (a caster under resource.idleBasicClvl 12 with no mana potion uses the free basic attack, per internal/combat/classdata/earlyrules.json and docs/research/earlyrules-2026-12-05.md); rule 2 (item-granted skills on an immune boss) has no case in Normal Acts 1 and 2 and duplicates the immune-primary row of earlyrules (TASK-2049, parked). No measurement run. Closed by bclean-todo1 2026-12-20."
+evidence: "internal/combat/classdata/earlyrules.json comment; docs/research/earlyrules-2026-12-05.md"
 ---
 
 ## Description

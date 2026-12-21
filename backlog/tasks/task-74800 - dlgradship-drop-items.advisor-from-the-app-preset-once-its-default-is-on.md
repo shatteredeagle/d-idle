@@ -16,7 +16,7 @@ ordinal: 68948000
 card: "dlgradship"
 no_milestone: "dark-launch ledger fix (owner decision 2026-12-16)"
 branch: agent/dlgradship
-lane: next
+lane: later
 ship: on
 evidence: go test -p 1 ./internal/apppreset
 verified: U
@@ -24,6 +24,7 @@ owns:
   - "internal/apppreset/apppreset.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do; only acts if dlgradbot (TASK-74799) makes items.advisor default 1, else close as not needed."
 ---
 
 ## Description

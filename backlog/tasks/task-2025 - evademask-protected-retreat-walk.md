@@ -1,7 +1,7 @@
 ---
 id: TASK-2025
 title: 'evademask: a protected section for retreat walks: upkeep, gold interlude, pickup and yield off'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -10,15 +10,13 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-21
-dependencies:
-  - TASK-1891
+dependencies: []
 priority: medium
 ordinal: 2025000
 card: "evademask"
 branch: agent/evademask
-lane: later
-verified: U
-result: "merged, not verified live. internal/combat/evademask.go marks every evasive walk (kite, dodge, back-off, crowd retreat) with input.WithEvasive so the navigator runs no town portal escape or refill inside it; the safety decision order is unchanged. Offline test, Paladin and Sorceress, bounded and unbounded."
+verified: offline
+result: "Done (offline): merged, the evasive mask is always on (no knob; wiring 0b3dd4a702) and its pure tests pass for Paladin and Sorceress; the change rides in the EARNED Paladin runs of pin 6c033f5d1 (0b3dd4a702 is an ancestor, docs/probes/earned-andariel-f6140-2026-12-18.md) but no targeted live check of portal or refill inside an evasive walk was read. Closed by bclean-todo1 2026-12-20; TASK-1891 dep removed (Done)."
 evidence: "internal/combat/evademask_test.go TestEvasiveStepsRunMasked (walks 1, masked 1, portals 0, refills 0) and TestEvasiveMarkIsOffByDefault; wiring commit 0b3dd4a70 on main"
 owns:
   - "internal/combat/evademask.go"

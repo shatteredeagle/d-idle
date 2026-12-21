@@ -3,7 +3,7 @@ id: TASK-75104
 title: >-
   deathpause: the death-rate self-pause gets a timed resume (knob, default today
   = no auto-resume)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T02:41:00Z'
@@ -17,10 +17,10 @@ dependencies: []
 priority: high
 ordinal: 69033000
 card: "deathpause"
-branch: agent/deathpause
+branch: agent/board-1220n
 lane: next
 verified: U
-result: "merged, not verified live: knob bot.deathPauseResumeMin (default 0 = no auto-resume, unchanged) sets autoResumeAt after the death-rate pause; fake-clock test, Sorceress and Paladin"
+result: "merged, default unchanged (bot.deathPauseResumeMin 0 = no auto-resume), NOT promoted (arm-baseline knob drop approved by the owner 2026-12-20); the live log-line check is dropped. Not verified live."
 evidence: "go test -p 1 -run TestDeathPauseResumeKnob ./internal/bot; ./internal/env ./tools/knobdump ./internal/effcfg ./cmd/d2bot green"
 owns:
   - "internal/bot/death.go"
@@ -30,6 +30,8 @@ owns:
   - "data/darklaunch/bot.deathPauseResumeMin.json"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---
 
 ## Description

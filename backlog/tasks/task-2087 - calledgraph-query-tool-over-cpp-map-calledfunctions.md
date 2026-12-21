@@ -11,7 +11,7 @@ labels:
   - research
   - lane-ops
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2087000
 no_milestone: "research side card"
 card: "calledgraph"
@@ -24,6 +24,8 @@ partial_reason: "criterion 2 needs the Redivivus Source/ clone (the .cpp.map fil
 result: "tool built; synthetic selftest passes; not verified live, 68-address answer not run (no map data here)"
 evidence: "python3 -I tools/research/callers_from_map.py --selftest -> selftest ok"
 contracts: []
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). Tool on main with a selftest; AC 2 needs the Redivivus Source clone on the worker host. Research tooling, no play effect."
 ---
 
 ## Description

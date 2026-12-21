@@ -168,7 +168,9 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkrows
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/respec.planSwitch.json  credit-runner  darkrows
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
@@ -221,6 +223,8 @@ docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxwirelive
+docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
+docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
@@ -236,6 +240,7 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
+docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -303,13 +308,17 @@ internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/tuning_bot.go  credit-runner  shadowout
+internal/env/tuning_loot.go  credit-runner  darkrows
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_quests.go  credit-runner  mercplayer
+internal/env/tuning_respec.go  credit-runner  darkrows
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/gear/gear.go  credit-runner  necroslstart
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
+internal/loot/rulesengine.go  credit-runner  darkrows
+internal/loot/rulesengine_test.go  credit-runner  darkrows
 internal/merc/  credit-runner  mercplayer
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
