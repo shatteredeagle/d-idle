@@ -3,7 +3,7 @@ id: TASK-75149
 title: >-
   retrycaplab: lab-only override of the quest board's boss retry cap (product
   default unchanged)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:05:00Z'
@@ -19,7 +19,7 @@ ordinal: 69074000
 card: "retrycaplab"
 branch: agent/retrycaplab
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/questboard/auto.go"
   - "internal/questboard/auto_test.go"
@@ -31,8 +31,8 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
-result: "merged, not verified live; night line to add in ops repo lab-arm defaults: quests.autoRetryNoCap=1"
-evidence: "go vet ./internal/questboard; go test -p 1 -count=1 ./internal/questboard (TestReadyBossRetryCapOverride, TestRetryWhyNoRetryCap)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): lab-only no-cap retry works live: arms with knob quests.autoRetryNoCap=1 in ARM.txt show Andariel boss-run lines well past the product cap of 3 (RK6172C 94, RK6175C 103, RN6181 59, RN6179 42, RK6174C 30; scan of the \"boss run\" lines). Product default unchanged. The lab night default line is the ops repo. Original result: merged, not verified live; night line to add in ops repo lab-arm defaults: quests.autoRetryNoCap=1"
+evidence: "go vet ./internal/questboard; go test -p 1 -count=1 ./internal/questboard (TestReadyBossRetryCapOverride, TestRetryWhyNoRetryCap); cleanup 2026-12-20: arms RK6172C, RK6175C, RN6181 (ARM.txt knobs quests.autoRetryNoCap=1); merge 5baf78712f (agent/retrycaplab)"
 ---
 
 ## Description

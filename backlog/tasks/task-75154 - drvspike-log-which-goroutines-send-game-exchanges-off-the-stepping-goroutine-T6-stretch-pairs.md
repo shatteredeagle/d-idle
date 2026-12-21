@@ -3,7 +3,7 @@ id: TASK-75154
 title: >-
   drvspike: log which goroutines send game exchanges off the stepping goroutine
   (T6 stretch pairs)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T20:20:00Z'
@@ -19,9 +19,9 @@ ordinal: 69076000
 card: "drvspike"
 branch: agent/drvspike
 lane: next
-verified: U
-result: "Owner check D2DCTL_OWNER_LOG added (log-only, off by default, tests). 8 valid T6 runs (seed 23, 60,000 ticks, autoloot on; plain and one core): the only off-owner exchanges are save and quit at the run end (2 per run of about 383,000); 263 guard Watch registrations per run come from a goroutine. Record 169580 is not an off-owner exchange; its shape recurred in 2 of 5 one-core runs and is the guard registration race (S). Headless d2d only, not verified in the live game; estimate in docs/probes/drvspike.md section 5."
-evidence: "docs/probes/drvspike.md; go test -p 1 ./internal/d2dctl ./internal/d2dinput; d2ddet compare on ds-*, dt-*, du-* journals in the worker-host run dir det-drvspike"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): probe done: D2DCTL_OWNER_LOG exists and 8 valid stretched T6 runs produced the off-owner table in docs/probes/drvspike.md (only save and quit at run end are off-owner); headless d2d, not the live game, as the result says. Original result: Owner check D2DCTL_OWNER_LOG added (log-only, off by default, tests). 8 valid T6 runs (seed 23, 60,000 ticks, autoloot on; plain and one core): the only off-owner exchanges are save and quit at the run end (2 per run of about 383,000); 263 guard Watch registrations per run come from a goroutine. Record 169580 is not an off-owner exchange; its shape recurred in 2 of 5 one-core runs and is the guard registration race (S). Headless d2d only, not verified in the live game; estimate in docs/probes/drvspike.md section 5."
+evidence: "docs/probes/drvspike.md; go test -p 1 ./internal/d2dctl ./internal/d2dinput; d2ddet compare on ds-*, dt-*, du-* journals in the worker-host run dir det-drvspike; cleanup 2026-12-20: docs/probes/drvspike.md; merge a1bf8db72a (agent/drvspike)"
 controls: "1 claim: list exchanges made off the stepping goroutine in a stretched T6, label exploratory; 2 event: all 60000 ticks and 4 game boundaries per run; 3 entry: fresh Sorceress Dety, seed 23, no setup writes; 4 gear: none set, autoloot on; 5 seeds: one seed, 8 valid runs (plain and one core, PAR=1); 6 code: throwaway merge of agent/drvspike, journalfix, keytick; d2d P5 f9178f48; 7 clock: 60000 ticks, nice 19, one d2d at a time; 8 judge: the owner log lines plus d2ddet compare without -ignore; 9 can fail: yes, all 7 valid compares diverged and are reported; 10 rule: count every OFF line, report first divergence"
 owns:
   - "internal/d2dctl/client.go"

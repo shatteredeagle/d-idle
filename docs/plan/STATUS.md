@@ -252,10 +252,9 @@
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
-| stallinv | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | panel2 | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
-| shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json` | - |
+| shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | cfg3way | proposed | - | `tools/provingground/knobs3way.sh` | - |
 | cfg3waychk | proposed | - | `tools/ci/knobs3way_check.py` | - |
 | detpair | proposed | - | `tools/d2ddet/pair.sh` | - |
@@ -265,7 +264,8 @@
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| darkrows | proposed | - | `data/darklaunch/respec.planSwitch.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/env/tuning_respec.go`<br>`internal/loot/rulesengine.go`<br>`internal/loot/rulesengine_test.go` | - |
+| codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
+| manafull | proposed | - | `internal/town/shop.go`<br>`internal/town/akaraheal_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -312,14 +312,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fa5cc15024 12-20 23:45 `Merge agent/board-1220p: Merge origin/main into board-1220p (decisions.md: keep both lines)` (board-1220p)
-- 9f5bbf1034 12-20 23:38 `Merge origin/main into board-1220p (decisions.md: keep both lines)` (-)
-- f47dec6f7a 12-20 23:29 `Merge agent/board-1220n: Merge remote-tracking branch 'origin/main' into agent/board-1220n` (board-1220n)
-- f4fefc105f 12-20 23:17 `Merge remote-tracking branch 'origin/main' into agent/board-1220n` (-)
-- 26e57dac17 12-20 22:50 `Merge agent/board-1220m: Merge branch 'main' into board-1220m` (board-1220m)
-- 9f69a60608 12-20 22:47 `Merge branch 'main' into board-1220m` (-)
-- b587f0e688 12-20 22:41 `Merge agent/bclean-todo1: Merge branch 'main' into bclean-todo1` (bclean-todo1)
-- bf630e6907 12-20 22:39 `Merge branch 'main' into bclean-todo1` (-)
-- 21d82e7e03 12-20 22:25 `Merge agent/board-1220k: Merge branch 'main' into board-1220k` (board-1220k)
-- f6d9d15502 12-20 22:23 `Merge branch 'main' into board-1220k` (-)
+- 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
+- 99b57f37e6 12-21 02:18 `Merge branch 'main' into manafull` (-)
+- 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
+- c362a53102 12-21 01:57 `Merge branch 'main' into upfloor` (-)
+- 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
+- 480533977f 12-21 01:38 `Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (-)
+- 4212f9a630 12-21 01:29 `Merge agent/darkrows: Merge branch 'main' into darkrows` (darkrows)
+- 80b0adc034 12-21 01:26 `Merge branch 'main' into darkrows` (-)
+- 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
+- f1af1de9e9 12-21 01:11 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 <!-- statusgen:end -->

@@ -20,7 +20,7 @@ card: "tpbuyfirst"
 branch: agent/tpbuyfirst
 lane: next
 ship: on
-evidence: "go test -count=1 -p 1 ./internal/admit ./internal/town ./internal/bot; TestRoadKitBuysTheScrollBeforeThePotions (Sorceress, Barbarian; fails with the fix switched off), TestPortalWhyIsTheRoadKitRule, TestAdmitGuardAndEarlyRouteAgreeUnderTheWaiver (Paladin, Sorceress)"
+evidence: "go test -count=1 -p 1 ./internal/admit ./internal/town ./internal/bot; TestRoadKitBuysTheScrollBeforeThePotions (Sorceress, Barbarian; fails with the fix switched off), TestPortalWhyIsTheRoadKitRule, TestAdmitGuardAndEarlyRouteAgreeUnderTheWaiver (Paladin, Sorceress); cleanup 2026-12-20: kept Verify, only the RT6186-RT6188 arms (started 2026-12-20 17:26) contain the code and are still running."
 verified: U
 result: "merged, not verified live. Cause: potionsFirst (default 1) buys the first scroll only when gold covers price + tpScrollPotions (2) potions, and tpMinGold / no-tome rules also hold it back, while the road guard and the broke waiver say 'can pay' from gold >= kitTPGold: at gold 106 the shop bought two Minor Healing Potions twice (tp stayed 0) and the guard refused every tick (U: the exact gold path of the live run is read from the log, the order is proven by a test that fails without the fix). Fix: a visit whose plan carries the route guard kit (KitHealing > 0) buys the scroll first at gold >= its price (town.roadTPFirst, buyFirstTP road mode); admit.PortalWhy is the one portal rule used by admit.MayEnter and earlyRouteCheck, so both give the same verdict and words under the waiver. Build-specific: none, no class or area id in the code."
 owns:
@@ -29,6 +29,7 @@ owns:
   - "internal/town"
 exclusive: []
 contracts: []
+live_check: "Arms that repeat the RK6186C shape on a pin with tpbuyfirst (merge 9312f76683): no mode-no-exit above 30 virtual minutes and no campaign stalled in town. Baseline RK6186C: mode-no-exit 158, campaign stalled 4. Waiting on the running arms RT6186-RT6188 (pin fb48b7cfa)."
 ---
 
 ## Description

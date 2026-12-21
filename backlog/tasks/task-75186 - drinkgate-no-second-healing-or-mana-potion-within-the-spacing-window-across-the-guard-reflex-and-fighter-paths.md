@@ -20,7 +20,7 @@ card: "drinkgate"
 branch: agent/drinkgate
 lane: next
 ship: on
-evidence: "go test -count=1 -p 1 -run DrinkGate ./internal/combat (failed before the fix, 3 drinks inside the gap, passes after); go vet and go test ./internal/combat ./internal/bot"
+evidence: "go test -count=1 -p 1 -run DrinkGate ./internal/combat (failed before the fix, 3 drinks inside the gap, passes after); go vet and go test ./internal/combat ./internal/bot; cleanup 2026-12-20: kept Verify, only the running arms RT6186-RT6188 contain the code."
 verified: U
 result: "merged, not verified live. Cause (a): drinkMode, the one drink path of the guard reflex and the fighter, had no spacing; combat.potionGapMs was read only by safety() and drinkIfDue, and life under potionEmergencyPct lifted the same-tier wait with no gap, so a second key press followed 76-110 ms after the first (mana had no gate at all). (c) ruled out in the sim (the effect is set; at 45% the second drink was already blocked); (b) not shown offline, AC 5 belt count delta will tell. Fix: Fighter.drinkTooSoon in drinkMode, gap per kind (rejuv: rejuvGapMs), no new knob; the 139 in-window drinks at life >= 30% are not fully explained by it (U)"
 owns:
@@ -30,6 +30,7 @@ owns:
   - "internal/combat/drinkgate_test.go"
 exclusive: []
 contracts: []
+live_check: "RT6186-RT6188 (running): pairs of \"combat potion\" of the same kind less than 0.5 s apart = 0. Baseline on pins without the gate: 519 to 1064 such pairs per arm (RK6172C 867, RK6186 1027, RN6180 615)."
 ---
 
 ## Description

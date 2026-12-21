@@ -46,6 +46,15 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into manafull <!--sg:agent/manafull-->
+- Merge branch 'main' into upfloor <!--sg:agent/upfloor-->
+- Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version) <!--sg:agent/bclean-verify9-->
+- Merge branch 'main' into darkrows <!--sg:agent/darkrows-->
+- Merge branch 'main' into lab-cards-2026-12-21 <!--sg:agent/lab-cards-2026-12-21-->
+- Merge branch 'main' into shadowout <!--sg:agent/shadowout-->
+- Merge branch 'main' into archdocs <!--sg:agent/archdocs-->
+- Merge branch 'main' into board-1220q <!--sg:agent/board-1220q-->
+- Merge branch 'main' into stallinv <!--sg:agent/stallinv-->
 - Merge origin/main into board-1220p (decisions.md: keep both lines) <!--sg:agent/board-1220p-->
 - Merge remote-tracking branch 'origin/main' into agent/board-1220n <!--sg:agent/board-1220n-->
 - Merge branch 'main' into board-1220m <!--sg:agent/board-1220m-->

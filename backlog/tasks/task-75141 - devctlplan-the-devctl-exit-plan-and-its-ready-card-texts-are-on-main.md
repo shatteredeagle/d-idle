@@ -1,7 +1,7 @@
 ---
 id: TASK-75141
 title: 'devctlplan: the devctl exit plan and its ready card texts are on main'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:12:00Z'
@@ -17,9 +17,9 @@ ordinal: 69068000
 card: "devctlplan"
 branch: agent/dxcards
 lane: next
-verified: U
-result: "Plan and card-text docs added; 26 follow-up cards filed as Proposed (dx*, fk*, keytick, itematpin, journalsock). Docs only, not verified live (nothing to run)."
-evidence: "tools/preflight-local.sh; python3 -I tools/backlog/check.py"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): plan and card-text docs on main, both ACs ticked; nothing to run. Original result: Plan and card-text docs added; 26 follow-up cards filed as Proposed (dx*, fk*, keytick, itematpin, journalsock). Docs only, not verified live (nothing to run)."
+evidence: "tools/preflight-local.sh; python3 -I tools/backlog/check.py; cleanup 2026-12-20: docs/research/devctl-exit-plan-2026-12-19.md and devctl-exit-cards-2026-12-19.md present on origin/main (checked 2026-12-20); merge 7fef5d65bc (agent/dxcards)"
 owns:
   - "docs/research/devctl-exit-plan-2026-12-19.md"
   - "docs/research/devctl-exit-cards-2026-12-19.md"
