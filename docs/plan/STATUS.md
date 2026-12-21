@@ -248,7 +248,6 @@
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
-| bcleantodo1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-todo1-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
