@@ -50,25 +50,25 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1200 | 866 | 4 | 0 | 243 | 0 | 72 | 72% | 2026-12-21 | 202 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1199 | 875 | 4 | 0 | 244 | 0 | 61 | 73% | 2026-12-21 | 191 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
-| m-14 Proving Ground and lab | 225 | 138 | 2 | 0 | 39 | 0 | 44 | 61% | 2026-12-20 | 141 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
-| m-15 Town and economy | 77 | 53 | 0 | 0 | 10 | 0 | 10 | 69% | 2026-12-20 | 35 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-14 Proving Ground and lab | 226 | 145 | 2 | 0 | 39 | 0 | 38 | 64% | 2026-12-20 | 134 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-15 Town and economy | 77 | 53 | 0 | 0 | 10 | 0 | 9 | 69% | 2026-12-20 | 35 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-21 Bot core and arbiter | 217 | 138 | 1 | 0 | 66 | 0 | 7 | 64% | 2026-12-19 | 38 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
+| m-21 Bot core and arbiter | 217 | 138 | 1 | 0 | 68 | 0 | 5 | 64% | 2026-12-19 | 36 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 8 | 48% | 2026-12-19 | 114 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 82 | 70 | 0 | 0 | 9 | 0 | 2 | 85% | 2026-12-19 | 8 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 91 | 0 | 0 | 10 | 0 | 1 | 88% | 2026-12-19 | 7 | TASK-75146 dxreframe |
-| m-10 Backlog and merge tooling | 106 | 91 | 0 | 0 | 9 | 0 | 6 | 86% | 2026-12-18 | 15 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
+| m-10 Backlog and merge tooling | 106 | 92 | 0 | 0 | 9 | 0 | 5 | 87% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 11 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 38 | 1 | 0 | 7 | 0 | 14 | 58% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
-| m-19 Watch screen and UI | 231 | 207 | 2 | 0 | 17 | 0 | 5 | 90% | 2026-12-17 | 19 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
+| m-6 Combat loadout | 65 | 38 | 1 | 0 | 7 | 0 | 13 | 58% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
+| m-19 Watch screen and UI | 232 | 207 | 2 | 0 | 17 | 0 | 6 | 89% | 2026-12-17 | 20 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 111 | 0 | 0 | 32 | 0 | 3 | 75% | 2026-12-16 | 38 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 29 | 0 | 1 | 2 | 0 | 8 | 54% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 52 | 0 | 0 | 1 | 0 | 0 | 88% | 2026-12-13 | 15 | - |
-| m-18 Upstream PRs (decomp) | 159 | 155 | 0 | 0 | 2 | 0 | 2 | 97% | 2026-12-12 | 4 | TASK-59910 imbueverify, TASK-69134 elverify |
-| m-25 Fidelity gates | 32 | 24 | 0 | 0 | 0 | 0 | 1 | 75% | 2026-12-11 | 9 | TASK-53103 rung |
+| m-18 Upstream PRs (decomp) | 159 | 157 | 0 | 0 | 2 | 0 | 0 | 99% | 2026-12-12 | 2 | - |
+| m-25 Fidelity gates | 32 | 25 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-11 | 9 | - |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 0 | 50% | 2026-12-10 | 54 | - |
 | m-5 Vault tabs | 43 | 37 | 0 | 0 | 3 | 0 | 1 | 86% | 2026-12-10 | 3 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 60 | 51 | 0 | 0 | 8 | 0 | 0 | 85% | 2026-12-09 | 9 | - |
