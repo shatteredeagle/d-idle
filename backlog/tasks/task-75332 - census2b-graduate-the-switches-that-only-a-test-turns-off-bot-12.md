@@ -1,10 +1,11 @@
 ---
 id: TASK-75332
 title: 'census2bb: graduate the switches that only a test turns off: bot (12)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:18:00Z'
+updated_date: '2026-12-21T22:04:00Z'
 labels:
   - bot
   - chore
