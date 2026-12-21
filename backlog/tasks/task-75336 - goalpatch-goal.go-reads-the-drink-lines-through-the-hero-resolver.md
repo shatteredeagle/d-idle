@@ -20,6 +20,8 @@ ship: on
 evidence: the worker host go vet and go test -count=1 -p 1 ./internal/bot ok 247s; tests TestRunnerDrinkLinesFollowTheResolver, TestGoalSitesReadSnapTuning, windows-check ok
 verify: live
 verified: offline
+partial: true
+partial_reason: "offline part done and merged; the live check (lane-lab arm group) stays open after merge"
 result: "merged, not verified live: choresDue (RecoveryKitTrip, HealingCapacity), lowLifeGate (FieldHealHold) and fieldVerdict (FieldGate) read r.snapTuning(s); Sorceress/Amazon/Necromancer Runner drink lines 55/25 -> 75/65, Paladin (no row) stays on the knobs; resumeLifePct unchanged"
 live_check: "lane-lab arm group: Runner drink lines of Sorceress/Amazon/Necromancer read 75/65 (from 55/25); deaths per arm not above control; potions bought per vh"
 owns:
