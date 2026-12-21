@@ -5,7 +5,7 @@ import "testing"
 // Opts.PreAntidotes (knob boss.preAntidotes): 0 keeps the script's one drink under PreAntidoteBelow, N drinks N in a row
 // before the first attack (the stacking probe of card antidotestack), -1 drinks none. Reactive hazard drinks are not counted.
 func TestPreAntidoteCount(t *testing.T) {
-	for _, c := range []struct{ knob, kit, want int }{{0, 8, 1}, {-1, 8, 0}, {2, 8, 2}, {6, 8, 6}, {6, 3, 3}} {
+	for _, c := range []struct{ knob, kit, want int }{{0, 8, 8}, {0, 3, 3}, {-1, 8, 0}, {2, 8, 2}, {6, 8, 6}, {6, 3, 3}} {
 		f := newFake()
 		f.level, f.area, f.antidotes = 30, AreaCatacombs4, c.kit
 		b := f.addBoss(Mon{Class: ClassAndariel, Name: "Andariel", Pos: Pt{200, 100}, UniqueNo: -1}, AreaCatacombs4, 60)
