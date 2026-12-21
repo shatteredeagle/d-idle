@@ -27,6 +27,7 @@ partial_reason: "worker card created, job not finished: non-live boxes open unti
 live_check: "lane-lab: arms on the next pin show zero 'campaign stalled' exits with route guard no town portal; refusals per game hour for that guard down"
 owns:
   - "internal/bot/outcome.go"
+  - "internal/bot/routeguard.go"
   - "internal/bot/fieldpause.go"
   - "internal/bot/earlyroute.go"
   - "internal/bot/stall.go"
