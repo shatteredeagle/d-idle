@@ -1,10 +1,13 @@
 ---
 id: TASK-75263
-title: 'upfloor: drop the caster minMaxLife 100 floor of the underground_passage road (data row)'
-status: Proposed
+title: >-
+  upfloor: drop the caster minMaxLife 100 floor of the underground_passage road
+  (data row)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T06:10:00Z'
+updated_date: '2026-12-21T07:27:00Z'
 labels:
   - bot
   - bot-fix

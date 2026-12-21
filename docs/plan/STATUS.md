@@ -265,7 +265,6 @@
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
-| upfloor | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/act2floors_test.go`<br>`internal/admit/admit_test.go`<br>`internal/bot/upfloor_test.go`<br>`internal/reach/reach_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/admission_test.go`<br>`release/gates.json` | - |
 | manafull | proposed | - | `internal/town/shop.go`<br>`internal/town/akaraheal_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
