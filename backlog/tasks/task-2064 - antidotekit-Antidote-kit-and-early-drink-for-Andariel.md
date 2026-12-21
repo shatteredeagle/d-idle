@@ -16,6 +16,8 @@ ordinal: 2064000
 card: "antidotekit"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/andariel-antidote-kit-2026-12.md"
 exclusive: []

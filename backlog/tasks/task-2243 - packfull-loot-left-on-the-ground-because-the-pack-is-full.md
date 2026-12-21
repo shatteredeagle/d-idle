@@ -17,6 +17,8 @@ card: "packfull"
 no_milestone: "from the trace detector findings (docs/probes/trace-detectors-2026-12-05.md); the coordinator picks the milestone"
 branch: agent/packfull
 verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/packfull-2026-12-05.md"
 exclusive: []

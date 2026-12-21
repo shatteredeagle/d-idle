@@ -16,6 +16,8 @@ ordinal: 2251000
 card: "mercantidote"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/mercantidote-2026-12.md"
 exclusive: []

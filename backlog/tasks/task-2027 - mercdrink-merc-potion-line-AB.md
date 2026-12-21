@@ -17,6 +17,8 @@ card: "mercdrink"
 branch: agent/mercdrink
 evidence: "git show 2f2ebddc09; internal/env/tuning_merc.go merc.potionLifePct Default 75"
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/mercdrink-2026-12.md"
 exclusive: []

@@ -15,6 +15,8 @@ priority: low
 ordinal: 738000
 card: "monretreat"
 no_milestone: "from monfid1 bot findings"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/boss/encounters.json"
 exclusive: []

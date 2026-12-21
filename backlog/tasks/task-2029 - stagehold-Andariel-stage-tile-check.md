@@ -17,6 +17,8 @@ card: "stagehold"
 branch: agent/stagehold
 evidence: "git show 2f2ebddc09; docs/research/andariel-staging-2026-12-05.md"
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/stagehold-2026-12.md"
 exclusive: []
