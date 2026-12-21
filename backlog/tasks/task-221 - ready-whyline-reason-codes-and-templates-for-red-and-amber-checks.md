@@ -13,8 +13,7 @@ labels:
   - parked
   - lane-bot
 milestone: m-25
-dependencies:
-  - TASK-214
+dependencies: []
 priority: low
 ordinal: 170000
 card: "ready-whyline"
@@ -24,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: readiness why-line templates follow the gate wiring (TASK-219); why-line panels come after the RC (UI principles decision 2026-12-13). Dependency TASK-214 is Done and removed. Unfreeze: TASK-219 starts."
 ---
 
 ## Description

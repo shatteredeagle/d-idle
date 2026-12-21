@@ -8,14 +8,14 @@ created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 750000
 card: "kolbotamazon"
 branch: agent/kolbotamazon
-lane: next
+lane: later
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,6 +23,7 @@ owns:
   - "internal/combat/classdata/profiles.json"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Inner Sight and Jab are early Amazon skills (Act 1 open for other classes); Plague Javelin, Lightning Fury and Decoy are later. Check against docs/probes/act1-ready-amazon-2026-12-20.md before starting."
 ---
 
 ## Description

@@ -21,7 +21,7 @@ branch: agent/bossgoldgate
 lane: next
 ship: on
 verified: U
-evidence: "go test -count=1 -p 1 ./internal/bot ./internal/env ./tools/knobdump (TestBossRunEmergencyTripGates, TestBossTripHeldPurse, Sorceress+Paladin); go run ./tools/knobdump; go run ./cmd/effcfg --app = 9b6a62516890 in release/gates.json"
+evidence: "go test -count=1 -p 1 ./internal/bot ./internal/env ./tools/knobdump (TestBossRunEmergencyTripGates, TestBossTripHeldPurse, Sorceress+Paladin); go run ./tools/knobdump; go run ./cmd/effcfg --app = 9b6a62516890 in release/gates.json; cleanup 2026-12-20: kept Verify, only the running arms RT6186-RT6188 contain the code; no log yet."
 result: "merged, not verified live. Cause: an emergency (empty belt) town trip cancelled the running Andariel boss script even when the purse bought nothing or the boss was a few hits from dead (RN6180 8 of 21 attempts, RN6178 boss under 1 percent). Fix: tripState holds an emergency trip while a boss run is active when gold plus stash is below resource.kitPotionGold, or when an alive unique in fight range is under the finish line and hero life is at or above combat.potionEmergencyPct (boss life read from the snapshot already in the guard). Knob combat.bossFinishPct (10, 0 = off, ship on); note kitPotionGold is 30, so gold 49 and 69 of RN6180 are not covered by rule 1 and only rule 2 can help there."
 owns:
   - "internal/bot/goal.go"
@@ -32,6 +32,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+live_check: "RT6186-RT6188 (pin fb48b7cfa, running): \"boss trip held\" lines present, boss runs cancelled from outside with trip reason gold < price = 0, attempts to first kill vs baseline RN6180 19."
 ---
 
 ## Description

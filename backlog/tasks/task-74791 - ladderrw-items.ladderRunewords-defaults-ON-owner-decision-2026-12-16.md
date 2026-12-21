@@ -16,8 +16,9 @@ priority: medium
 ordinal: 68941000
 card: "ladderrw"
 branch: agent/ladderrw
-lane: next
+lane: later
 verified: U
+live_check: "next earned Paladin or Sorceress night row with items.ladderRunewords default ON: grep bot.log for the ladder runeword craft/socket lines; success: at least one runeword made and no new invariant hit, writes after start 0"
 owns:
   - "internal/env/tuning_items.go"
   - "data/darklaunch/items.ladderRunewords.json"

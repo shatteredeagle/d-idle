@@ -21,6 +21,7 @@ owns:
   - "internal/data/summoner_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Shooter() is derived from skill rows since monrange (internal/data/monsters.go linkMonsterShooters, V) but no test over the Summoner row exists (internal/data/summoner_test.go absent): AC 1 is a quick check that may close the card as stale."
 ---
 
 ## Description

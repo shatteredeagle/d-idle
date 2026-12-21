@@ -1,7 +1,7 @@
 ---
 id: TASK-2027
 title: 'mercdrink: merc potion line A/B at 50 against 75 in the Andariel arena'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,13 +15,15 @@ priority: medium
 ordinal: 2027000
 card: "mercdrink"
 branch: agent/mercdrink
-lane: later
-evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
+evidence: "git show 2f2ebddc09; internal/env/tuning_merc.go merc.potionLifePct Default 75"
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/mercdrink-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: merc.potionLifePct default is 75, the SoloPlay line, since andystage (2f2ebddc09, internal/env/tuning_merc.go); the owner rule of 2026-12-17 aligns with SoloLeveling/SoloPlay unless our earned run proves it bad, so the 50 vs 75 arena A/B is not needed. Closed by bclean-todo1 2026-12-20."
 ---
 
 ## Description

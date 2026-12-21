@@ -3,7 +3,7 @@ id: TASK-75084
 title: >-
   sleconrec: reconcile the SL economy epic: which of the 10 deviation rows are
   done
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:39:00Z'
@@ -19,9 +19,9 @@ ordinal: 69028000
 card: "sleconrec"
 branch: agent/sleconrec
 lane: now
-verified: U
-result: 'merged, not verified live; reconciliation: of the 10 rows 4 DONE (1 junk sale, 2 kit gates, 5 tome first, 8 merc revive), 1 PARTIAL (4 Sorceress build), 5 OPEN (3 Andariel gate 18, 6 levelling place, 7 Tools of the Trade, 9 retreat, 10 respec); docs/probes/slecon-reconcile-2026-12-18.md'
-evidence: 'read-only: card files, git log of origin/main, file:line reads listed in the doc; tools/preflight-local.sh'
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): reconciliation doc only; the open rows it lists live on their own cards. Original result: merged, not verified live; reconciliation: of the 10 rows 4 DONE (1 junk sale, 2 kit gates, 5 tome first, 8 merc revive), 1 PARTIAL (4 Sorceress build), 5 OPEN (3 Andariel gate 18, 6 levelling place, 7 Tools of the Trade, 9 retreat, 10 respec); docs/probes/slecon-reconcile-2026-12-18.md"
+evidence: "read-only: card files, git log of origin/main, file:line reads listed in the doc; tools/preflight-local.sh; cleanup 2026-12-20: docs/probes/slecon-reconcile-2026-12-18.md present on origin/main (checked 2026-12-20); merge 7a52020db1 (agent/sleconrec)"
 owns:
   - "docs/probes/slecon-reconcile-2026-12-18.md"
 exclusive: []

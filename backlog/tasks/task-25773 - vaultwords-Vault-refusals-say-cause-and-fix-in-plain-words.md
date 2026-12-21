@@ -1,7 +1,7 @@
 ---
 id: TASK-25773
 title: 'vaultwords: Vault refusals say cause and fix in plain words'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:13:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-10T00:57:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 milestone: m-5
 dependencies: []
@@ -19,10 +18,10 @@ card: "vaultwords"
 branch: agent/vaultwords
 lane: next
 ship: on
-evidence: DOM goldens vault_identall and vault_cube; page text only, no behaviour change except the twin Keep
-verified: U
+evidence: "go test -p 1 -count=1 ./internal/watch ok (DOM goldens)"
+verified: offline
 wireframe: n/a
-result: "Plain-language vault reasons (no knob or flag names), Identify all off sentence per cause via whyCode, sell prompt ack and text, numbers on stash short and shop broke, cube, shelf, room, cancel-late sentences, Keep accepts a twin. Offline tests only; not verified live. Residual: item-sheet gold confirm still arm-twice (wording matched to the bar), bar keeps Yes/Back."
+result: "offline-verified: go test ./internal/watch ok 2026-12-20 (DOM goldens vault_identall and vault_cube); page text, ADR 0031 (synthetic proof replaces a user look)."
 owns:
   - "internal/watch/web/vault.json"
   - "internal/watch/web/vault-logic.js"
@@ -53,3 +52,5 @@ Audit card A (docs/research/vault-actions-audit-2026-12-09.md, ranks 1, 6, 10 an
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/watch ok 2026-12-20 (DOM goldens vault_identall and vault_cube); page text, ADR 0031 (synthetic proof replaces a user look).

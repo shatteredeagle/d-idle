@@ -22,13 +22,14 @@ type BotTuning struct {
 	FarmResetPct         int // coverage percent from which a reset is considered
 	FarmResetCooldownMin int // least minutes between two farm resets
 	// Run presets (card runswitch): which play paths a process takes. 0 follows D2BOT_RUN (a measured run keeps the legacy path, the app takes the product path), 1 forces the app path, 2 the measured-run path. See PresetApp.
-	PresetGear       int // bot decides gear and points (measured) or the player does (app)
-	PresetRepair     int // legacy durability rule (measured) or the player's repair controller (app)
-	PresetGivers     int // quest-giver town visits off (measured) or on (app)
-	PresetFarmReset  int // no farm reset (measured) or farm reset allowed (app)
-	ReflexDrink      int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
-	ReflexDeadlineMs int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
-	FieldPauseWatch  int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
+	PresetGear        int // bot decides gear and points (measured) or the player does (app)
+	PresetRepair      int // legacy durability rule (measured) or the player's repair controller (app)
+	PresetGivers      int // quest-giver town visits off (measured) or on (app)
+	PresetFarmReset   int // no farm reset (measured) or farm reset allowed (app)
+	ReflexDrink       int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
+	CrowdTripBreakMin int // virtual minutes a crowd-abandon town trip may make no kill or xp before the guard carries the escape out itself (0 = off; task crowdtrip)
+	ReflexDeadlineMs  int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
+	FieldPauseWatch   int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
 	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
 	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
 	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
@@ -118,13 +119,13 @@ type BotTuning struct {
 	// Anti-flail guard (internal/bot/flail.go): FlailMoves area changes within FlailWindowMin minutes without a kill or
 	// XP hold the bot in place for FlailHoldMin minutes (doubled per repeat, at most x8). 0 moves = off.
 	FlailMoves, FlailWindowMin, FlailHoldMin int
-	// Intent arbiter shadow (internal/arbiter, docs/arbiter.md), always on: it runs beside the chain and
-	// logs where it would choose differently; it never acts. Dwell is its commitment lease, TravelSec the window in
+	// Intent arbiter shadow (internal/arbiter, docs/arbiter.md): off the tick since card shadowout (2026-12-20); it runs
+	// beside the chain only while bot.arbiterControl is 1, logs where it would choose differently and never acts itself. Dwell is its commitment lease, TravelSec the window in
 	// which an area change is not undone without progress, LogGapSec the rate limit of the divergence lines.
 	ArbiterDwellSec, ArbiterTravelSec, ArbiterLogGapSec int
 	// ArbiterControl [dark-launch]: 1 lets the arbiter ACT for the families in the ArbiterFamilies bit list (bit order:
-	// arbiter.Families); the chain's hooks of such a family defer to its decision. 0 (default) changes nothing. Needs
-	// the shadow (always on). Enable rule: data/darklaunch.json.
+	// arbiter.Families); the chain's hooks of such a family defer to its decision. 0 (default) changes nothing. Runs
+	// on the shadow (evaluated while this is 1). Enable rule: data/darklaunch.json.
 	ArbiterControl, ArbiterFamilies int
 	FailsafePauseMaxSec             int
 	// Invariant monitor (internal/bot/invariants.go, docs/invariants.md): 1 checks the invariant table once per tick and
@@ -215,7 +216,7 @@ func PresetApp(mode int, measured bool) bool {
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
-		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, FieldPauseWatch: 1,
+		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10, FieldPauseWatch: 1,
 		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, CorpseResetFirst: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
@@ -280,6 +281,8 @@ func botKnobs() []Knob {
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
 		{Key: "bot.fieldPauseWatch", Label: "Watched field pause", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: while the loop pauses outside town with no action running (the wait after a refused or failed step, a gate, a retry), it reads the game every slice and the safety check drinks, portals or leaves as in a fight; the wait after a refused step ends early when a hostile is within the fight radius, so the next step can fight. 0: the old blind pause, where no guard runs (earned Paladin 2026-12-06: clvl 7, 15 s refusal pauses in Stony Field, died with 8 healing potions in the belt and none drunk)."},
+		{Key: "bot.crowdTripBreakMin", Label: "Crowd trip breaker", Unit: "min", Default: 10, Min: 0, Max: 60, NoHandicap: true,
+			Desc: "Virtual minutes a town trip started by a crowd-abandon verdict may pass with no kill and no xp before the guard carries the escape out itself, whatever the acting goroutine is doing: a town portal cast that skips the portal cast guard when a scroll or tome is carried, else the chicken exit (the least bad action: two live arms stood 6500 and 7800 virtual seconds among 11 to 14 hostiles until a pack unit killed the hero). 0 = off."},
 		{Key: "bot.reflexDeadlineMs", Label: "Reflex deadline", Unit: "ms", Default: 1000, Min: 0, Max: 5000, NoHandicap: true,
 			Desc: "A portal, chicken or crowd cancel gives the running action this long to return; after that the guard carries the safety action out itself, so a stuck action cannot hold a flee back. 0 turns the deadline off."},
 		{Key: "bot.yieldRoundSec", Label: "Pack fight round", Unit: "s", Default: 4, Min: 2, Max: 20, NoHandicap: true,

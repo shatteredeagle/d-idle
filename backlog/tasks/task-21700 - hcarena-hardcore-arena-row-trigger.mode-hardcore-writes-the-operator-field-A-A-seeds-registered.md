@@ -1,7 +1,7 @@
 ---
 id: TASK-21700
 title: 'hcarena: hardcore Andariel arena row, trigger.mode hardcore writes the operator field, A/A seeds registered'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'
@@ -11,13 +11,15 @@ labels:
   - feature
   - unverified-live
   - lane-lab
+  - parked
 dependencies: []
 priority: medium
 ordinal: 735000
 card: "hcarena"
 no_milestone: "coordinator brief 2026-12-08: first unblocked card of the hardcore chain (design note mode-keyed-variables section 7)"
-branch: agent/hcarena
-lane: next
+branch: agent/board-1220n
+lane: parked
+lane_note: "owner 2026-12-20: reopen after Act 1 is green for all classes"
 verified: U
 owns:
   - "internal/scenario/scenario.go"
@@ -32,7 +34,9 @@ owns:
 exclusive: []
 contracts: []
 evidence: "go vet and go test of internal/scenario, cmd/d2scenario, internal/bot; d2scenario setup-golden -write; data/seeds/check.py"
-result: "Scenario field trigger.mode (softcore|hardcore); hardcore makes d2scenario write config.json hardcore true (the operator field, so the overlay loads and a game-bit mismatch is a start error); row arena.andariel.sorceress-atk.l18-t10-merc-hc (Sorceress, seeds 2900-2907, expect_label Unverified, CHEATED setup), tiers and setup golden rows, seeds 2900-2915 registered (A and A/A arms). NOT verified: no lab run, no hardcore character was created; the OOG hardcore create and the flag read back are lab steps. No hardcore value of ours (all rows stay S/UNVERIFIED)."
+result: "DEFERRED (owner 2026-12-20): hardcore is outside the Act 1 earned-run priorities; reopen after Act 1 is green for all classes. Merged, never run live."
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---
 
 ## Description

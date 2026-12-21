@@ -1,7 +1,7 @@
 ---
 id: TASK-74447
 title: 'verifycol: Verify-column sweep tool and daily budget advisory'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:20:00Z'
@@ -9,15 +9,14 @@ updated_date: '2026-12-14T05:03:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 68759000
 card: "verifycol"
-result: "verify_sweep.py (dry run default) and verify_budget.py (advisory) with tests and a counts doc; dry run on the real backlog: 427 Verify = 50 unverified-live, 52 verified live, 134 docs-only, 191 merged-not-verified; --apply not run; not verified live (tooling, offline tests)."
-evidence: "python3 -I tools/backlog/test_verify_sweep.py, dry run counts in docs/process/verify-sweep-2026-12-14.md"
+result: "verify_sweep.py (dry run default) and verify_budget.py (advisory) with tests and a counts doc; dry run on the real backlog: 427 Verify = 50 unverified-live, 52 verified live, 134 docs-only, 191 merged-not-verified; --apply not run; not verified live (tooling, offline tests). | Cleanup 2026-12-20 (bclean-verify7): sweep tool and budget advisory are offline tools; their tests pass and the sweep ran on the real backlog (dry run counts in docs/process/verify-sweep-2026-12-14.md) | Cleanup 2026-12-20 (bclean-verify7): sweep tool and budget advisory are offline tools; their tests pass and the sweep ran on the real backlog (dry run counts in docs/process/verify-sweep-2026-12-14.md)"
+evidence: "python3 -I tools/backlog/test_verify_sweep.py; docs/process/verify-sweep-2026-12-14.md ; earlier: python3 -I tools/backlog/test_verify_sweep.py; docs/process/verify-sweep-2026-12-14.md ; earlier: python3 -I tools/backlog/test_verify_sweep.py, dry run counts in docs/process/verify-sweep-2026-12-14.md"
 branch: agent/verify-sweep
 lane: next
 verified: offline

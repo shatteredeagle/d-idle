@@ -1,7 +1,7 @@
 ---
 id: TASK-74985
 title: 'seedsreg: spare seeds count as registered (seeds block) so runs label Earned'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:12:00Z'
@@ -17,14 +17,14 @@ card: "seedsreg"
 no_milestone: "owner priority SL-aligned earned runs"
 branch: agent/seeds-reg
 lane: now
-verified: U
+verified: "offline"
 owns:
   - "data/seeds/heldout.d/andyrecert.json"
   - "internal/scenario/runlabel_spare_test.go"
 exclusive: []
 contracts: []
-result: "Spare seeds registered as a second block andyrecert_g1_spares.seeds (SeedRegistered reads keys named seeds); the drain reads andyrecert_g1 only, unchanged. Test proves 6120-6155 spares registered. Not verified live."
-evidence: "go test ./internal/scenario -run SeedListed; andyrecert.py report unchanged"
+result: "Spare seeds registered as a second block andyrecert_g1_spares.seeds (SeedRegistered reads keys named seeds); the drain reads andyrecert_g1 only, unchanged. Test proves 6120-6155 spares registered. Not verified live. | Closed Done offline 2026-12-20 (bclean-verify8): lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live"
+evidence: "go test ./internal/scenario -run SeedListed; andyrecert.py report unchanged | closing basis: lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

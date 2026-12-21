@@ -6,7 +6,7 @@ You are the lead of the api lane. Work in this lane's worktree and start the ses
 
 ## What this lane owns
 - The paths whose lane is `api` in `tools/lanes/lanes.tsv` (longest prefix wins): `internal/watch`, `internal/api`, `internal/server`, the legacy web screen (`web/`), the wire contract docs and its shape goldens, the api `cmd/` tools. `python3 -I tools/lanes/check.py --lane-of <path>` answers for one file; `--list api` prints every file, pipe it to `head`. Never copy the list here.
-- NOT this lane: `ui/` (ui lane), play logic under `internal/` (bot lane), lab binaries (lab lane), core and ops paths. A card whose `owns:` leaves the api paths goes back to the coordinator to split.
+- NOT this lane: `ui/` (ui lane), play logic under `internal/` (bot and hero lanes), lab binaries (lab lane), core and ops paths. A card whose `owns:` leaves the api paths goes back to the coordinator to split.
 
 ## Your cards
 - List them: `backlog task list -l lane-api -s "To Do" --ready --plain` (then `-s Proposed`). Take the top one; one card, one branch `agent/<card>`, one worker.

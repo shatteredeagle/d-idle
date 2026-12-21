@@ -1,7 +1,7 @@
 ---
 id: TASK-75050
 title: 'fbrecover: D: recovery and town flows'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:42:00Z'
@@ -17,9 +17,9 @@ ordinal: 69014000
 card: "fbrecover"
 branch: agent/fbrecover
 lane: now
-verified: U
-result: "merged, not verified live; review only. Top findings: the fresh-game town corpse pickup returned the gear 192 of 192 times in GK 6150 to 6152 and was booked as failed every time (wall-clock settle wait under lockstep, success test needs found); the field corpse run worked 0 of 142; the goal manager's death hold idles a level goal for 40 percent of the game minutes; a guard exit loop with no portal (314 failed exits); no reset after a second death (7). Five cards proposed as text."
-evidence: "docs/probes/fable-review-fbrecover-2026-12-18.md; grep and awk counts on the three GK bot logs of the 2026-12-18 night cache, markers named in section 3; code read with file:line in section 4; tools/preflight-local.sh"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): review report only; on main (its findings became corpsebook 75063, guardexitloop 75064, deathholdfarm 75067). Original result: merged, not verified live; review only. Top findings: the fresh-game town corpse pickup returned the gear 192 of 192 times in GK 6150 to 6152 and was booked as failed every time (wall-clock settle wait under lockstep, success test needs found); the field corpse run worked 0 of 142; the goal manager's death hold idles a level goal for 40 percent of the game minutes; a guard exit loop with no portal (314 failed exits); no reset after a second death (7). Five cards proposed as text."
+evidence: "docs/probes/fable-review-fbrecover-2026-12-18.md; grep and awk counts on the three GK bot logs of the 2026-12-18 night cache, markers named in section 3; code read with file:line in section 4; tools/preflight-local.sh; cleanup 2026-12-20: docs/probes/fable-review-fbrecover-2026-12-18.md present on origin/main (checked 2026-12-20); merge c9c9443173 (agent/fbrecover)"
 owns:
   - "docs/probes/fable-review-fbrecover-2026-12-18.md"
 exclusive: []

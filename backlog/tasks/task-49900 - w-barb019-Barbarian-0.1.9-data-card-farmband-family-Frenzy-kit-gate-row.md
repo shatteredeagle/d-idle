@@ -1,9 +1,7 @@
 ---
 id: TASK-49900
-title: >-
-  w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24,
-  two-one-hander kit, Andariel gate row)
-status: Verify
+title: "w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24, two-one-hander kit, Andariel gate row)"
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:30:00Z'
@@ -18,9 +16,10 @@ ordinal: 49900000
 card: "w-barb019"
 no_milestone: "0.1.9 stack piece 1 of the ordered landing (owner go 2026-12-12)"
 branch: agent/land019-p1
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #3150 (commit 4e07481, 2026-12-13); not verified live"
+lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the Barbarian Act 1 band row with farmband family and Frenzy kit gate."
 owns:
   - "internal/plandata/farmband.json"
   - "internal/plandata/farmband_test.go"
@@ -60,3 +59,5 @@ Why: docs/process/barbarian-0.1.9-card-spec-2026-12-10.md plus the SME answers (
 - [x] #3 Barbarian Andariel gate row (15 / 14 merc, provisional)
 - [x] #4 two-class tests red on the old data; buildlint 0 new; per-package vet and tests; hash old and new recorded
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the Barbarian Act 1 band row with farmband family and Frenzy kit gate.

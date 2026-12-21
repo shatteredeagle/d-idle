@@ -17,6 +17,8 @@ ordinal: 29950000
 no_milestone: "ad hoc review"
 branch: "agent/hopreview"
 card: "hopreview"
+lane: next
+live_check: "night row drill.act1.kill-to-sail (CHEATED mechanics set): success = the hero reaches Lut Gholein through the boat dialog with no stuck dialog; read the log line of the travel row pick"
 owns:
   - "internal/task/hop_failure_test.go"
   - "docs/probes/act-hop-review-2026-12-10.md"
@@ -43,3 +45,5 @@ The Act 1 to 2 hop is the next unproven step; review it offline and harden the t
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: night row drill.act1.kill-to-sail (CHEATED mechanics set): success = the hero reaches Lut Gholein through the boat dialog with no stuck dialog; read the log line of the travel row pick

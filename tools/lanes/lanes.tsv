@@ -1,7 +1,7 @@
 # Lane manifest (enforced by tools/lanes/check.py, called from tools/ci/check.sh). Plan: docs/research/lanes-proposal-2026-12-14.md.
 # Format: <path prefix or exact file><TAB><lane>[<TAB><area>]. The LONGEST matching prefix wins; a prefix ending in "/" matches a tree.
 # The optional third field is an area (lowercase letters, digits, dashes); the lane checks ignore it. A fourth field or a bad area fails.
-# Lanes: ui api bot core lab ship ops decomp | board (the coordinator's records) | commons (any lane, governed by the card's owns: only).
+# Lanes: ui api bot hero core lab ship ops decomp | board (the coordinator's records) | commons (any lane, governed by the card's owns: only).
 # New top-level path: add a line here, or check.py fails and names the file.
 #
 # --- defaults for whole trees ---
@@ -157,29 +157,20 @@ cmd/clipstap/	core
 docs/cheats.md	core
 docs/digest/d2d-fork-lab.md	core
 #
-# --- bot: play logic. internal/ defaults to bot; the knob files and plan tables sit in high fan-in packages but are bot data ---
+# --- bot: campaign and orchestration (ADR 0045). internal/ defaults to bot; the knob files and plan tables sit in high fan-in packages but are bot data ---
 internal/env/tuning.go	bot
 internal/d2/classtraits.go	bot
 internal/d2/classtraits.json	bot
 internal/d2/classtraits_test.go	bot
 internal/env/tuning_boss.go	bot
 internal/env/tuning_bot.go	bot
-internal/env/tuning_combat.go	bot
-internal/env/tuning_identify.go	bot
-internal/env/tuning_invdesk.go	bot
-internal/env/tuning_items.go	bot
 internal/env/tuning_ladder.go	bot
 internal/env/tuning_leveler.go	bot
-internal/env/tuning_loot.go	bot
-internal/env/tuning_merc.go	bot
 internal/env/tuning_nav.go	bot
 internal/env/tuning_quests.go	bot
-internal/env/tuning_resource.go	bot
 internal/env/tuning_respec.go	bot
 internal/env/tuning_route.go	bot
 internal/env/tuning_senses.go	bot
-internal/env/tuning_town.go	bot
-internal/env/tuning_vault.go	bot
 internal/goals/sim/	bot
 cmd/d2bot/	bot
 cmd/d2arbiter/	bot
@@ -192,24 +183,78 @@ cmd/navtemplate/	bot
 cmd/navinfer/	bot
 tools/levelsim/	bot
 tools/plandatasync/	bot
-tools/capgen/	bot
 tools/knobdump/	bot
 tools/buildcatalog/	bot
 tools/hero-kit/	bot
 tools/skillmatrix/	bot
 docs/contracts/bot-loop.md	bot
-docs/contracts/combat-loop.md	bot
-docs/contracts/town-basics.md	bot
-docs/contracts/merc-policy.md	bot
 docs/contracts/death-rule.md	bot
 docs/contracts/early-game-policy.md	bot
 docs/contracts/act1-campaign.md	bot
-docs/contracts/vault-tabs.md	bot
 docs/digest/bot-loop-goals.md	bot
-docs/digest/combat.md	bot
 docs/digest/nav.md	bot
-docs/digest/town-economy-loot.md	bot
 docs/classes/	bot
+#
+# --- hero: how the hero fights, drinks, loots, shops and keeps items (ADR 0045, split from bot 2026-12-20; lanes/hero/CLAUDE.md).
+# A NEW package under internal/ still defaults to bot: a new hero-side package needs its line here in the same card.
+internal/combat/	hero
+internal/town/	hero
+internal/resource/	hero
+internal/loot/	hero
+internal/lootrules/	hero
+internal/gear/	hero
+internal/gearscore/	hero
+internal/merc/	hero
+internal/repair/	hero
+internal/supply/	hero
+internal/invdesk/	hero
+internal/itemreq/	hero
+internal/bulkid/	hero
+internal/charms/	hero
+internal/cubejobs/	hero
+internal/cuberecipes/	hero
+internal/appetite/	hero
+internal/tidy/	hero
+internal/vault/	hero
+internal/vaultplace/	hero
+internal/vaulttabs/	hero
+internal/vaultcube/	hero
+internal/vaultkeep/	hero
+internal/ether/	hero
+internal/advisor/	hero
+internal/loadout/	hero
+internal/loadoutwords/	hero
+internal/delivery/	hero
+internal/hotkeymap/	hero
+internal/d2dloot/	hero
+internal/d2dtown/	hero
+internal/d2dmerc/	hero
+internal/env/tuning_combat.go	hero
+internal/env/tuning_identify.go	hero
+internal/env/tuning_invdesk.go	hero
+internal/env/tuning_items.go	hero
+internal/env/tuning_loot.go	hero
+internal/env/tuning_merc.go	hero
+internal/env/tuning_resource.go	hero
+internal/env/tuning_town.go	hero
+internal/env/tuning_vault.go	hero
+internal/env/tuning_combat_test.go	hero
+internal/env/tuning_items_test.go	hero
+internal/env/tuning_vault_test.go	hero
+data/bulkid/	hero
+data/capabilities/	hero
+data/gearTiers/	hero
+data/loadout/	hero
+data/vault/	hero
+data/questitems/	hero
+data/research/	hero
+tools/capgen/	hero
+docs/contracts/combat-loop.md	hero
+docs/contracts/town-basics.md	hero
+docs/contracts/merc-policy.md	hero
+docs/contracts/vault-tabs.md	hero
+docs/digest/combat.md	hero
+docs/digest/town-economy-loot.md	hero
 #
 # --- lab: proving ground, drills, soaks, probes, fidelity (cmd/ defaults to lab) ---
 # Owner decision 12 (2026-12-14): the lab is also a SESSION lane, but its lead edits none of these paths: it runs checks,
@@ -297,6 +342,7 @@ tools/branding/	ship
 tools/stubmeta/	ship
 tools/subreaperproof/	ship
 tools/publish/	ship
+data/ffmpeg/	ship
 .github/workflows/didle-release.yml	ship
 .github/workflows/didle-mac-bundle.yml	ship
 .github/workflows/app-release.yml	ship

@@ -3,7 +3,7 @@ id: TASK-74491
 title: >-
   areavault-knobs: vault knob list moves to internal/env/tuning_vault.go (no
   value changes)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
@@ -12,7 +12,6 @@ labels:
   - bot
   - chore
   - lane-bot
-  - merged-not-verified
 milestone: m-10
 dependencies:
   - TASK-74489
@@ -22,8 +21,8 @@ card: "areavault-knobs"
 branch: agent/areavault-knobs
 lane: next
 verified: offline
-result: "Done offline, nothing live; no behaviour change. The 15 loot.vault* knob registrations moved from lootKnobs() in internal/env/tuning_loot.go to vaultKnobs() in internal/env/tuning_vault.go; lootKnobs() puts them first as before. Keys, defaults, ranges and order unchanged: go run ./tools/knobdump is byte-identical before and after (sha1 f21ff42a...), go run ./cmd/effcfg --app prints hash d7bdc011c09b and --lab aa50190f7ee0 on main and on the branch, --app --check exits 0, go run ./cmd/d2scenario setup-golden prints setup golden ok. TestVaultKnobsLiveInTheirOwnFile passes and fails on the old layout (run against the old tuning_loot.go: 'tuning_loot.go registers loot.vaultKeep'). go vet ./internal/env clean; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/env ./tools/areas ok. Manifest lines added: the file is a bot knob file (lane draft) of area bot/vault. Build-specific: nothing; no knob value, class or skill is touched. Not verified live (nothing to verify live: the effective config is identical)."
-evidence: "effcfg --app hash d7bdc011c09b before and after; --lab aa50190f7ee0 before and after; knobdump sha1 f21ff42ad511dca849c6eb1b140e6408402d6847 before and after; setup golden ok; go test ./internal/env ok"
+result: "Done offline, nothing live; no behaviour change. The 15 loot.vault* knob registrations moved from lootKnobs() in internal/env/tuning_loot.go to vaultKnobs() in internal/env/tuning_vault.go; lootKnobs() puts them first as before. Keys, defaults, ranges and order unchanged: go run ./tools/knobdump is byte-identical before and after (sha1 f21ff42a...), go run ./cmd/effcfg --app prints hash d7bdc011c09b and --lab aa50190f7ee0 on main and on the branch, --app --check exits 0, go run ./cmd/d2scenario setup-golden prints setup golden ok. TestVaultKnobsLiveInTheirOwnFile passes and fails on the old layout (run against the old tuning_loot.go: 'tuning_loot.go registers loot.vaultKeep'). go vet ./internal/env clean; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/env ./tools/areas ok. Manifest lines added: the file is a bot knob file (lane draft) of area bot/vault. Build-specific: nothing; no knob value, class or skill is touched. Not verified live (nothing to verify live: the effective config is identical). | Cleanup 2026-12-20 (bclean-verify7): pure move of 15 knob registrations; effcfg hashes identical before and after (app d7bdc011c09b, lab aa50190f7ee0) and knobdump sha1 unchanged | Cleanup 2026-12-20 (bclean-verify7): pure move of 15 knob registrations; effcfg hashes identical before and after (app d7bdc011c09b, lab aa50190f7ee0) and knobdump sha1 unchanged"
+evidence: "effcfg --app and --lab hashes before/after; go test ./internal/env ; earlier: effcfg --app and --lab hashes before/after; go test ./internal/env ; earlier: effcfg --app hash d7bdc011c09b before and after; --lab aa50190f7ee0 before and after; knobdump sha1 f21ff42ad511dca849c6eb1b140e6408402d6847 before and after; setup golden ok; go test ./internal/env ok"
 owns:
   - "internal/env/tuning_vault.go"
   - "internal/env/tuning_vault_test.go"

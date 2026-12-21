@@ -1,7 +1,7 @@
 ---
 id: TASK-950
 title: 'epic-hell: Hell difficulty complete'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-26T03:05:00Z'
@@ -18,7 +18,9 @@ owns:
   - "docs/epics/epic-hell.md"
 exclusive: []
 contracts: []
-lane: later
+lane: parked
+lane_note: "Hell waits for epic-nightmare TASK-949 (its AC1). Unpark when Nightmare is complete."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -36,3 +38,9 @@ Difficulty epic: Hell never ran live (docs/nightmare-campaign.md: hell_all templ
 - [ ] #3 Immune-pack handling (curses, elemental damage, merc) proven for the builds that play Hell.
 - [ ] #4 A fresh hero completes Hell Acts I to V live, writes after start 0.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: Hell waits for epic-nightmare TASK-949 (its AC1). Unpark when Nightmare is complete.
+<!-- SECTION:NOTES:END -->

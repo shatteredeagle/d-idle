@@ -1,7 +1,7 @@
 ---
 id: TASK-2750
 title: 'fmlight: Finger Mage lightning immunity from the resist data, not the name'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T16:20:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T16:20:00Z'
 labels:
   - bot
   - bot-fix
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -24,7 +23,7 @@ owns:
   - "internal/combat/rules_test.go"
   - "docs/difficulty.md"
 evidence: "monstats ResLi fingermage1-5: Normal 40/50/60/60/60, Nightmare 50/60/75/75/75, Hell 100 (V read of the table cache); go test ./internal/combat with Paladin and Sorceress, Normal/Nightmare/Hell"
-result: "The Finger Mage NoMelee/KeepRange rule now needs the target to be lightning immune (live stat-list resist, else the monstats row of the difficulty), so it applies in Hell only; melee builds no longer avoid Normal/Nightmare units. Build-specific: none, the data is the monstats table. Not verified live."
+result: "The Finger Mage NoMelee/KeepRange rule now needs the target to be lightning immune (live stat-list resist, else the monstats row of the difficulty), so it applies in Hell only; melee builds no longer avoid Normal/Nightmare units. Build-specific: none, the data is the monstats table. Not verified live. Cleanup 2026-12-20: closed offline: the rule is table-driven (monstats ResLi) and applies in Hell only, which no run reaches; unit tests on Paladin and Sorceress."
 exclusive: []
 contracts: []
 ---

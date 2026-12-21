@@ -1,7 +1,7 @@
 ---
 id: TASK-17
 title: "m2-tripwp: leave town by waypoint, portal back to the field"
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-04T00:00:00Z'
@@ -17,6 +17,8 @@ dependencies: []
 priority: low
 ordinal: 17000
 card: "m2-tripwp"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/town/trip.go"
   - "internal/town/trip_test.go"
@@ -27,14 +29,13 @@ exclusive:
   - "soak-slot:3"
 branch: "agent/m2-tripwp"
 agent: "m2-tripwp"
-result: ""
+result: "obsolete: on main: travelTo takes the waypoint trip out of town (wpHub, act2fixes 08c923a9dd and 55d5786d16) and town.BackToField returns by portal (internal/town/trip.go, portalsupply2 d42e559f56); this card's branch never ran. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m2-tripwp"
 contracts: ["proposed/m2-tripwp"]
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "commits 08c923a9dd, 55d5786d16, d42e559f56"
 ---
 
 ## Description

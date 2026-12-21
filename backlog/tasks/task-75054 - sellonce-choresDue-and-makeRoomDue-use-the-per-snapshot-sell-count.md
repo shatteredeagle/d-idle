@@ -1,7 +1,7 @@
 ---
 id: TASK-75054
 title: 'sellonce: choresDue and makeRoomDue use the per-snapshot sell count'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:55:00Z'
@@ -17,9 +17,9 @@ ordinal: 69016000
 card: "sellonce"
 branch: agent/sellonce
 lane: next
-verified: U
-result: "merged, not verified live; choresDue and makeRoomDue use sellableOnce (4 call sites), same plans for Sorceress and Paladin, at most 1 sell judgement per snapshot"
-evidence: "go test -run TestChoresDueJudgesSellsOncePerSnapshot (fails before, passes after); go test ./internal/bot ok; other open goal.go owners at start: bandfix-held, stack019d, stack019e (not this branch)"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): choresDue and makeRoomDue judge the sell count once per snapshot; TestChoresDueJudgesSellsOncePerSnapshot fails before and passes after, plans unchanged for Sorceress and Paladin; no play change. Original result: merged, not verified live; choresDue and makeRoomDue use sellableOnce (4 call sites), same plans for Sorceress and Paladin, at most 1 sell judgement per snapshot"
+evidence: "go test -run TestChoresDueJudgesSellsOncePerSnapshot (fails before, passes after); go test ./internal/bot ok; other open goal.go owners at start: bandfix-held, stack019d, stack019e (not this branch); cleanup 2026-12-20: internal/bot/sellonce_test.go on origin/main; merge fb6ed2d95e (agent/sellonce)"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/sellonce_test.go"

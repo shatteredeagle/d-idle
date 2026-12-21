@@ -1,7 +1,7 @@
 ---
 id: TASK-2150
 title: 'ciflow: CI flow fixes (card checks at commit, heldout register split, early wiring gate)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-05T15:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: high
@@ -38,7 +37,7 @@ owns:
   - "docs/process/ci-failures-2026-12-05.md"
 evidence: "python3 -I tools/backlog/test_check.py (BaseTest: bad card on base warns, changed bad card fails); python3 -I data/seeds/test_check.py; go test -p 1 ./internal/scenario ./cmd/d2scenario; tools/precommit-cards.sh (2 s); tools/ci/gowhole-early.sh (25 s on the worker host); ops repo: python3 -m unittest tools.tests.test_mergeq (43 ok)"
 controls: "free, offline tooling change: no game, no measured run, no behaviour of the bot changes"
-result: "check.py --base/CHECK_BASE turns findings on cards the branch did not change into WARN (main's CI still fails); tools/precommit-cards.sh plus install-hooks.sh (pre-commit); seed register split into data/seeds/heldout.d/<branch>.json with Go and Python readers merged; tools/ci/gowhole-early.sh; new_task.py hang explained (backlog CLI scans 362 branches) and given a timeout; failure table in docs/process/ci-failures-2026-12-05.md. Ops-repo change (mergeq passes CHECK_BASE) is on ops branch agent/ciflow-ops, to be merged by the owner. Not verified live (offline tooling)."
+result: "check.py --base/CHECK_BASE turns findings on cards the branch did not change into WARN (main's CI still fails); tools/precommit-cards.sh plus install-hooks.sh (pre-commit); seed register split into data/seeds/heldout.d/<branch>.json with Go and Python readers merged; tools/ci/gowhole-early.sh; new_task.py hang explained (backlog CLI scans 362 branches) and given a timeout; failure table in docs/process/ci-failures-2026-12-05.md. Ops-repo change (mergeq passes CHECK_BASE) is on ops branch agent/ciflow-ops, to be merged by the owner. Not verified live (offline tooling). Cleanup 2026-12-20: closed; the tools it changed are in daily use (check.py --base, per-branch heldout.d register, pre-commit hook)."
 exclusive: []
 contracts: []
 ---

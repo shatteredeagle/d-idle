@@ -1,7 +1,7 @@
 ---
 id: TASK-75120
 title: 'dxwirepin1: golden wire text for the lockstep family'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
@@ -17,14 +17,14 @@ ordinal: 69047000
 card: "dxwirepin1"
 branch: agent/dxwirepin1
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/d2dctl/wire_lockstep_test.go"
   - "internal/d2dctl/testdata/wire/lockstep.txt"
 exclusive: []
 contracts: []
-result: "merged, not verified live: 12 blocks in lockstep.txt, none recorded from a binary (8 tagged S from docs/d2d-fork.md, 4 tagged U; dxwirelive replaces them); client-side replay of Step, StepRender, Clock, the freezer and the journal tick/ReplyHash rule; no production file changed"
-evidence: "go test -p 1 ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh"
+result: "Closed 2026-12-20 (cleanup TASK-75229): golden wire text for the lockstep family is on main with its replay test; the blocks tagged U or S are to be replaced against a real binary by card dxwirelive (TASK-75127), so this card needs no live check of its own. Original result: merged, not verified live: 12 blocks in lockstep.txt, none recorded from a binary (8 tagged S from docs/d2d-fork.md, 4 tagged U; dxwirelive replaces them); client-side replay of Step, StepRender, Clock, the freezer and the journal tick/ReplyHash rule; no production file changed"
+evidence: "go test -p 1 ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh; cleanup 2026-12-20: internal/d2dctl wire tests and testdata/wire files on origin/main; follow-up TASK-75127; merge 24d8e3c3b7 (agent/dxwirepin1)"
 ---
 
 ## Description

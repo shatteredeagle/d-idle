@@ -1,7 +1,7 @@
 ---
 id: TASK-2300
 title: 'kolbotlane2: no-regression arena for the Kolbot idea rules'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:30:00Z'
@@ -15,9 +15,8 @@ priority: medium
 ordinal: 2300000
 card: "kolbotlane2"
 branch: agent/kolbotlane2
-lane: next
 verified: U
-result: "Seeds registered before any run; the arena was NOT run (both Mac minis refused every start: busy), so no kills of 8 before or after; the rules ship on unmeasured. Commands in docs/probes/kolbotlane2-2026-12.md."
+result: "obsolete: the Kolbot idea rules shipped on (kolbotlane2 merge 5d0543fb84) and are inside pin 6c033f5d1, where the Paladin killed Andariel in EARNED runs 6140 and 6141 (docs/probes/earned-andariel-f6140-2026-12-18.md); a CHEATED no-regression arena would add only direction. The arena was never run (AC 2 not claimed). Closed by bclean-todo1 2026-12-20."
 controls: TODO
 partial: true
 partial_reason: "arena not run: both Mac minis refused every start (busy); commands in docs/probes/kolbotlane2-2026-12.md"
@@ -26,6 +25,7 @@ owns:
   - "data/seeds/heldout.d/kolbotlane2.json"
 exclusive: []
 contracts: []
+evidence: "git merge-base --is-ancestor 5d0543fb84 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-3400
 title: 'runlabeldocs: run labels (Unverified/Verified/Earned) in decisions and glossary'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-06T18:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T18:00:00Z'
 labels:
   - docs
   - chore
-  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -17,13 +16,13 @@ card: "runlabeldocs"
 no_milestone: "follows runlabels"
 branch: agent/runlabeldocs
 lane: next
-verified: U
+verified: offline
 allow-adr: true
 owns:
   - "docs/decisions.md"
   - "GLOSSARY.md"
 evidence: "tools/preflight-local.sh (see commit); docs only"
-result: "Two decisions.md Current-truth bullets (labels, Earned requirements) and GLOSSARY entries Unverified, Verified, Earned, OFFICIAL/EXPLORATORY, citing docs/process/run-labels.md (branch agent/slbuilds, queue 2319). Docs only, not run live."
+result: "Two decisions.md Current-truth bullets (labels, Earned requirements) and GLOSSARY entries Unverified, Verified, Earned, OFFICIAL/EXPLORATORY, citing docs/process/run-labels.md (branch agent/slbuilds, queue 2319). Docs only, not run live. Cleanup 2026-12-20: closed; docs only, entries are in decisions.md Current truth and GLOSSARY."
 exclusive: []
 contracts: []
 ---

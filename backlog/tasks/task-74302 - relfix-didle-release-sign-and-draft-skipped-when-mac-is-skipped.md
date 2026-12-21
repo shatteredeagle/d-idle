@@ -8,15 +8,16 @@ created_date: '2026-12-12T05:47:00Z'
 labels:
   - ops
   - bug
-  - lane-ops
+  - lane-ship
 milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 68718000
 card: "relfix"
 branch: agent/relfix
-lane: next
+lane: later
 verified: U
+live_check: "dispatch didle-release with the Mac job skipped (dry run): success = the sign and draft jobs still run after build"
 owns:
   - ".github/workflows/didle-release.yml"
   - "tools/didle-gate-check_test.sh"

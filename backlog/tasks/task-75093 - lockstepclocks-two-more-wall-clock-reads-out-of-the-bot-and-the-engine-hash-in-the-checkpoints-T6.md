@@ -3,7 +3,7 @@ id: TASK-75093
 title: >-
   lockstepclocks: two more wall-clock reads out of the bot, and the engine hash
   in the checkpoints (T6)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T21:03:00Z'
@@ -19,7 +19,7 @@ ordinal: 69028000
 card: "lockstepclocks"
 branch: agent/lockstepclocks
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/d2dsrc/items.go"
   - "internal/points/desk.go"
@@ -33,8 +33,8 @@ owns:
   - "cmd/d2bot/pointswire.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live; T6 re-run is the proof (srt6rerun follow-up). Presets age: d2dsrc.Options.Now (env.go passes the LateClock). Desk.fresh: unchanged code, Config.Now/Sleep already existed, pointswire.go now wires the env clock. Checkpoint verb list lives in journal.go (not checkpoint.go); hash is optional there (err reply from a stock d2d skips it)."
-evidence: "go vet and go test -p 1 ./internal/d2dsrc ./internal/points ./internal/d2dctl ./internal/d2dinput ./internal/d2denv ./cmd/d2bot (ok); GOOS=windows go vet ./cmd/d2bot ./internal/d2dctl (clean)."
+result: "Closed 2026-12-20 (cleanup TASK-75229): the two wall-clock reads (presets age, Desk.fresh poll) are gone: sr-p5-t6-rerun2.md (V) is GREEN, five same-seed full-bot runs identical to 12,000 ticks with engine hash in the checkpoints; later stretches (stretch3, stretch5) identical through 243 checkpoints. Original result: merged, not verified live; T6 re-run is the proof (srt6rerun follow-up). Presets age: d2dsrc.Options.Now (env.go passes the LateClock). Desk.fresh: unchanged code, Config.Now/Sleep already existed, pointswire.go now wires the env clock. Checkpoint verb list lives in journal.go (not checkpoint.go); hash is optional there (err reply from a stock d2d skips it)."
+evidence: "go vet and go test -p 1 ./internal/d2dsrc ./internal/points ./internal/d2dctl ./internal/d2dinput ./internal/d2denv ./cmd/d2bot (ok); GOOS=windows go vet ./cmd/d2bot ./internal/d2dctl (clean).; cleanup 2026-12-20: docs/probes/sr-p5-t6-rerun2.md, sr-p5-t6-stretch3.md; merge 8385ccb902 (agent/lockstepclocks)"
 ---
 
 ## Description

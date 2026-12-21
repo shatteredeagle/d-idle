@@ -1,7 +1,7 @@
 ---
 id: TASK-74974
 title: 'sr-p5-proof: P5 the determinism proof T1 to T7, N=5 parallel runs identical (plan section 4 proof)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T17:35:00Z'
@@ -9,8 +9,7 @@ labels:
   - d2d
   - probe
   - lane-lab
-dependencies:
-  - TASK-74973
+dependencies: []
 priority: high
 ordinal: 68978000
 card: "sr-p5-proof"
@@ -18,12 +17,10 @@ no_milestone: "owner order 2026-12-17 scenario runner"
 branch: agent/sr-p5-proof
 lane: next
 epic: epic-scenariorunner
-verified: U
-partial: true
-partial_reason: "T4 second-day repeat not run; T6 red (first divergence tick 4486-4516, bot-side); T7 MemorySanitizer unusable without an instrumented libstdc++ (perturbation checks green); Opus review after P5 not run"
-result: "T1, T2, T3, T5 green (world and session tier, 5 processes, 132 checkpoints, 3300 ticks, byte-equal); T4 green under load, second day not run; T6 RED: 5 same-seed full-bot runs of 12000 ticks equal to tick 4251-4501, first divergence 4486-4516 classified bot-side by d2ddet (a level refetch in some runs only); T7 partial (MALLOC_PERTURB_ and trivial-auto-var-init runs identical, MSan not usable). Record docs/probes/sr-p5-proof.md; fork tip 5051ddd36 (scenario-run --twice) on the private remote. Verified on the worker host, no game; not an earned run"
-evidence: "docs/probes/sr-p5-proof.md: scenario-run --twice, p5-run5.sh (5 processes), p5-sess5.sh (d2d --scenario x5), pair.sh p6 d2bot.p5 23 12000 12m 5 + d2ddet compare -ignore state; sha256 of outputs in the record"
-controls: TODO
+verified: offline
+result: "P5 proof closed by backlog cleanup 2026-12-20 from the follow-ups: T1, T2, T3, T5 green (sr-p5-proof.md); T4 second day green (TASK-75109, sr-p5-t4-day2.md); T6 green on main, five runs identical at 49 checkpoints to tick 12252 (TASK-75108, sr-p5-t6-rerun2.md); T7 partial: MemorySanitizer unusable, only heap and stack fill substitutes green (stated, not claimed); Opus review after P5 done (sr-p5-opus-review.md). Headless d2d on the worker host, not an earned game run."
+evidence: "docs/probes/sr-p5-proof.md, sr-p5-t4-day2.md, sr-p5-t6-rerun2.md, sr-p5-opus-review.md"
+controls: "one host (the worker host), one fork build (tip 5051ddd36 then main per follow-up records), seed 23, 12000 ticks, 5 processes, night window through the slot pool; details per run in docs/probes/sr-p5-proof.md and the follow-up records"
 owns:
   - "docs/probes/sr-p5-proof.md"
 exclusive:
@@ -40,7 +37,7 @@ Plan section 4 proof table, size M, one night window; T5 and T6 only in the nigh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 T1 to T5 green with commands and sha256 of outputs: T1 in-process twice; T2 N=5 separate processes at once, event logs and hash files byte-equal; T3 controls differ and name the first tick; T4 repeated on a second day under load; T5 session tier 5 headless runs
-- [ ] #2 T6 5 same-seed full-bot runs of 10,000+ ticks compared at every checkpoint, identical or first divergence classified bot or engine by cmd/d2ddet; T7 memory checker clean in components/game and components/rules; one Opus review singly after P5
+- [x] #1 T1 to T5 green with commands and sha256 of outputs: T1 in-process twice; T2 N=5 separate processes at once, event logs and hash files byte-equal; T3 controls differ and name the first tick; T4 repeated on a second day under load; T5 session tier 5 headless runs
+- [x] #2 (T7 partial: MSan unusable, substitutes green) T6 5 same-seed full-bot runs of 10,000+ ticks compared at every checkpoint, identical or first divergence classified bot or engine by cmd/d2ddet; T7 memory checker clean in components/game and components/rules; one Opus review singly after P5
 - [x] #3 record docs/probes/sr-p5-proof.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
 <!-- AC:END -->

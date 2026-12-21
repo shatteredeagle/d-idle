@@ -1,7 +1,7 @@
 ---
 id: TASK-75043
 title: 'd2botgogc: GC percent as a knob for d2bot (GC is about half of its CPU)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:17:00Z'
@@ -17,9 +17,9 @@ ordinal: 69011000
 card: "d2botgogc"
 branch: agent/d2botgogc
 lane: now
-verified: U
-result: "merged, not verified live. Knob bot.gcPercent (default 100 = no change) and applyGCPercent exist with tests; the call is wired in cmd/d2bot/live.go before the heapguard goroutine (owns widened by the coordinator 12-18; the call line itself has no test). Offline table below; recommended 200."
-evidence: "go test -p 1 ./cmd/d2bot ./internal/env; offline loop table in this card"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): knob bot.gcPercent applied before the heap guard; confirmed in earned runs: gcfacts lines in the night-2026-12-18-L bot logs show the applied gcPercent (card gcfacts 75058, default 200 by gcdefault 75079). Original result: merged, not verified live. Knob bot.gcPercent (default 100 = no change) and applyGCPercent exist with tests; the call is wired in cmd/d2bot/live.go before the heapguard goroutine (owns widened by the coordinator 12-18; the call line itself has no test). Offline table below; recommended 200."
+evidence: "go test -p 1 ./cmd/d2bot ./internal/env; offline loop table in this card; cleanup 2026-12-20: gcfacts log lines, e.g. GA6186 and GQG arms (bot.gcPercent=200); merge 10f48cf69d (agent/d2botgogc)"
 owns:
   - "cmd/d2bot/main.go"
   - "cmd/d2bot/heapguard.go"

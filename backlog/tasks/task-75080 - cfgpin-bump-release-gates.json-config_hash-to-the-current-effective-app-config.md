@@ -3,7 +3,7 @@ id: TASK-75080
 title: >-
   cfgpin: bump release/gates.json config_hash to the current effective app
   config
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T18:28:00Z'
@@ -19,13 +19,13 @@ ordinal: 69027000
 card: "cfgpin"
 branch: agent/cfgpin
 lane: next
-verified: U
+verified: offline
 owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
-result: "config pin only: release/gates.json config_hash set to 16a4606a4c50 (effcfg --app on this branch, after gcdefault); no shipped-code change; merged, not verified live. Stale pins left outside owns: tools/night.sh (NIGHT_CFG 7b7012c6c52b), tools/night-precheck.sh (PC_CFG 7b7012c6c52b), tools/night_test.sh and tools/night-precheck_test.sh (test stubs, 7b7012c6c52b); the NIGHT_CFG default lives in tools/night.sh, not tools/provingground/"
-evidence: "go run ./cmd/effcfg --app -> top-level hash 16a4606a4c50; grep -rn 7b7012c6c52b --include=*.sh --include=*.json --include=*.md ."
+result: "Closed 2026-12-20 (cleanup TASK-75229): config pin of release/gates.json config_hash; a pin has no live behaviour. Later bumps and the new hygiene check cfgpincheck 75086 keep it true. Original result: config pin only: release/gates.json config_hash set to 16a4606a4c50 (effcfg --app on this branch, after gcdefault); no shipped-code change; merged, not verified live. Stale pins left outside owns: tools/night.sh (NIGHT_CFG 7b7012c6c52b), tools/night-precheck.sh (PC_CFG 7b7012c6c52b), tools/night_test.sh and tools/night-precheck_test.sh (test stubs, 7b7012c6c52b); the NIGHT_CFG default lives in tools/night.sh, not tools/provingground/"
+evidence: "go run ./cmd/effcfg --app -> top-level hash 16a4606a4c50; grep -rn 7b7012c6c52b --include=*.sh --include=*.json --include=*.md .; cleanup 2026-12-20: release/gates.json; tools/ci/cfgpin_check.sh; merge 0e7831708b (agent/cfgpin)"
 ---
 
 ## Description

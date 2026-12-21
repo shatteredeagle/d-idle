@@ -1,6 +1,6 @@
 // Package areas reads the area manifest (areas.tsv) and the lane manifest it
 // sits under. An area is the second level under a lane, "<lane>/<name>"
-// (bot/vault): the set of paths one focused session works in. The numbers
+// (hero/vault): the set of paths one focused session works in. The numbers
 // behind the split come from areagraph.py in this directory; the rules a
 // closed area keeps are checked by the tests of this package.
 package areas

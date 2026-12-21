@@ -46,6 +46,40 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into board-1221a <!--sg:agent/board-1221a-->
+- Merge branch 'main' into shrinemode <!--sg:agent/shrinemode-->
+- Merge branch 'main' into lanesplit <!--sg:agent/lanesplit-->
+- Merge branch 'main' into manafull <!--sg:agent/manafull-->
+- Merge branch 'main' into upfloor <!--sg:agent/upfloor-->
+- Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version) <!--sg:agent/bclean-verify9-->
+- Merge branch 'main' into darkrows <!--sg:agent/darkrows-->
+- Merge branch 'main' into lab-cards-2026-12-21 <!--sg:agent/lab-cards-2026-12-21-->
+- Merge branch 'main' into shadowout <!--sg:agent/shadowout-->
+- Merge branch 'main' into archdocs <!--sg:agent/archdocs-->
+- Merge branch 'main' into board-1220q <!--sg:agent/board-1220q-->
+- Merge branch 'main' into stallinv <!--sg:agent/stallinv-->
+- Merge origin/main into board-1220p (decisions.md: keep both lines) <!--sg:agent/board-1220p-->
+- Merge remote-tracking branch 'origin/main' into agent/board-1220n <!--sg:agent/board-1220n-->
+- Merge branch 'main' into board-1220m <!--sg:agent/board-1220m-->
+- Merge branch 'main' into bclean-todo1 <!--sg:agent/bclean-todo1-->
+- Merge branch 'main' into board-1220k <!--sg:agent/board-1220k-->
+- board: TASK-75230 carries fixes: main-red (main CI red on hygiene in_progress_idle 11 > 10) <!--sg:agent/board-1220o-->
+- Merge branch 'main' into bclean-verify4 <!--sg:agent/bclean-verify4-->
+- Merge branch 'main' into board-1220l <!--sg:agent/board-1220l-->
+- Merge branch 'main' into bclean-verify3 <!--sg:agent/bclean-verify3-->
+- Merge branch 'main' into crowdtrip <!--sg:agent/crowdtrip-->
+- Merge branch 'main' into bclean-verify2 <!--sg:agent/bclean-verify2-->
+- Merge branch 'main' into pprofroutes <!--sg:agent/pprofroutes-->
+- Merge branch 'main' into bclean-deferred-dark <!--sg:agent/bclean-deferred-dark-->
+- Merge branch 'main' into bclean-proposed2 <!--sg:agent/bclean-proposed2-->
+- Merge branch 'main' into bclean-proposed1 <!--sg:agent/bclean-proposed1-->
+- Merge branch 'main' into bclean-verify1 <!--sg:agent/bclean-verify1-->
+- Merge branch 'main' into bclean-verify8 <!--sg:agent/bclean-verify8-->
+- Merge branch 'main' into bclean-verify7 <!--sg:agent/bclean-verify7-->
+- Merge branch 'main' into bclean-verify5 <!--sg:agent/bclean-verify5-->
+- hbase1: hygiene baseline refreshed to the current main <!--sg:agent/board-1220j-->
+- Merge branch 'main' into bhygiene <!--sg:agent/bhygiene-->
+- Merge branch 'main' into bclean-verify6 <!--sg:agent/bclean-verify6-->
 - Merge branch 'main' into board-1220h <!--sg:agent/board-1220h-->
 - Merge branch 'main' into t6stretch5 <!--sg:agent/t6stretch5-->
 - Merge branch 'main' into bosstriplog <!--sg:agent/bosstriplog-->

@@ -9,7 +9,7 @@ updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: medium
 ordinal: 25638000
@@ -21,6 +21,7 @@ ship: on
 evidence: town trip log lines with reason 'heal-only' fewer; scrolls bought per hour
 verified: U
 result: "Held 0.1.9 branch, default ON (resource.healPortalPct 35): a heal-only trip (life reason only, kit fine) portals only below 35 percent life; above it walks near town, else carries on. Offline only: worker-host go test of internal/resource and internal/env passes, not verified live; the death-rate gate is the recert run. effcfg --app hash 1a70554341c7. No overlap with the deathrules route/road guard files."
+live_check: "earned recert run: success = fewer town trips with reason heal-only and fewer town portal scrolls bought per hour than the same seed with resource.healPortalPct 0; writes after start 0"
 owns:
   - "internal/resource/town.go"
   - "internal/resource/tuning.go"

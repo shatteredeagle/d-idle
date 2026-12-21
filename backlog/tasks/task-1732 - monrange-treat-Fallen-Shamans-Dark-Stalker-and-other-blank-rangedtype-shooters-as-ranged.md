@@ -12,13 +12,12 @@ labels:
   - bot
   - bot-fix
   - unverified-live
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 738000
 card: "monrange"
 no_milestone: "from monfid1 bot findings"
-lane: next
 owns:
   - "internal/combat/threat.go"
   - "internal/combat/fight.go"
@@ -34,6 +33,9 @@ verified: offline
 controls: "inputs: stock 1.14d monstats and skills tables (real install, skipped when absent) and synthetic rows; held: combat tuning defaults, Hostiles and kite code paths unchanged; varied: Monster.Shooter() (rangedtype OR a MissA/MissS/MissC slot OR a skill row with a server missile) instead of Ranged; classes: Sorceress and Paladin snapshots; no live run"
 result: "Monster.Shooter() derives ranged from data (monstats Miss* slots plus skills.txt srvmissile*, Leap excluded by srvstfunc 40, NPC rows excluded); ShooterPeak and kiteThreats use it. Types Fallen/Carver/Devilkin/Dark Shaman, Fetish shamans, Dark Stalker (corruptrogue3), Blood Raven, Andariel, Greater Mummies, Sand Maggots and others that rangedtype left blank. Verified offline only (unit tests, real tables); not verified live."
 evidence: "internal/data/monshoot_test.go, internal/combat/monrange_test.go"
+lane: "later"
+live_check: "earned Paladin run through Cold Plains/Stony Field (Fallen Shamans): grep 'kite' lines naming a Fallen Shaman; success: the hero treats it as ranged (kite or approach logic keyed by Shooter), no melee-only walk into its missiles. Run andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 exists as a log source."
+lane_note: "kept in Verify: live check still wanted: Shooter() derived ranged threat has only unit tests; no earned-log kite line tied to a Fallen Shaman or Dark Stalker was checked."
 ---
 
 ## Description

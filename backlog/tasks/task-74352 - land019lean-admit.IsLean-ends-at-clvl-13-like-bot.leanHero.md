@@ -1,7 +1,7 @@
 ---
 id: TASK-74352
 title: 'land019lean: admit.IsLean ends at clvl 13 like bot.leanHero'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:00:00Z'
@@ -17,13 +17,13 @@ card: "land019lean"
 no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p5
 lane: next
-verified: U
-evidence: "merged via queue #3158 (commit fe79d32, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3158 (commit fe79d32, 2026-12-13); not verified live. Closed 2026-12-20 (backlog cleanup verify6): dev-tool or test-data change proven offline (golden/knob/band tests on main)"
 owns:
   - "internal/admit/admit.go"
 exclusive: []
 contracts: []
-result: "admit.IsLean ends at clvl 13 like bot.leanHero (deathrules R3, f53dd16c9). internal/bot TestAdmissionDifferentialExhaustive fails without it on the stack merged with main (new-only lean row, 702 cases for Necromancer; V on the worker host per held diag note) and passes with it. Offline only, not verified live."
+result: "admit.IsLean ends at clvl 13 like bot.leanHero (deathrules R3, f53dd16c9). internal/bot TestAdmissionDifferentialExhaustive fails without it on the stack merged with main (new-only lean row, 702 cases for Necromancer; V on the worker host per held diag note) and passes with it. Offline only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74946
 title: >-
   buildsel: the configured levelerBuild (scenario trigger.build) never locks the
   allocation desk, so recert rows spend points by the class default
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:32:00Z'
@@ -20,10 +20,10 @@ no_milestone: "owner priority 1 SL economy, finding of the gates audit"
 branch: agent/buildselcode
 lane: next
 epic: epic-slecon
-verified: U
-result: "merged, not verified live: the desk DefaultPlan prefers the configured levelerBuild (cmd/d2bot/autoallocwire.go; runD2D and runLive call setAllocBuild(cfg.LevelerBuild) after bot.LoadConfig); class-checked, error naming table and class, unset keeps the class default; class-neutral code, data in the leveler tables and build-catalog.json"
+verified: "live"
+result: "merged, not verified live: the desk DefaultPlan prefers the configured levelerBuild (cmd/d2bot/autoallocwire.go; runD2D and runLive call setAllocBuild(cfg.LevelerBuild) after bot.LoadConfig); class-checked, error naming table and class, unset keeps the class default; class-neutral code, data in the leveler tables and build-catalog.json | Closed Done 2026-12-20 (bclean-verify8): verified in an earned run, earned run F 6140: bot.log 'auto-alloc: clvl 2 -> skill Might (build sololeveling_paladin_start)' so the configured build reaches the allocator"
 partial: true
-evidence: "go vet + GOOS=windows go vet ./cmd/d2bot; D2_MPQ_DIR=... go test -count=1 -p 1 ./cmd/d2bot ok (2 SKIP); new tests TestConfiguredDefaultPlanTwoBuilds, TestConfiguredDefaultPlanErrors; TestRunD2DConfiguredBuildReachesPlan drives runD2D with a config levelerBuild"
+evidence: "go vet + GOOS=windows go vet ./cmd/d2bot; D2_MPQ_DIR=... go test -count=1 -p 1 ./cmd/d2bot ok (2 SKIP); new tests TestConfiguredDefaultPlanTwoBuilds, TestConfiguredDefaultPlanErrors; TestRunD2DConfiguredBuildReachesPlan drives runD2D with a config levelerBuild | See docs/probes/earned-andariel-f6140-2026-12-18.md; run dir andyrecert night-2026-12-18/F/level.fresh-andariel-b-recert-6140 (bot.log read read-only). One run, mechanics exercised, not an A/B of this change alone. AC2 also read in night-2026-12-18 F sorc-b-recert-6130 (auto-alloc ... build sololeveling_sorceress_leveling) and GS sorc-b-recert-6130 (build sololeveling_sorceress_start via trigger.build)."
 partial_reason: "earned run pending"
 owns:
   - "cmd/d2bot/autoallocwire.go"
@@ -45,5 +45,5 @@ owns widened, approved by the coordinator 2026-12-17 (none widened; wiring call 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 A hero with config levelerBuild set (what trigger.build writes) and no plan locked in the points store gets that table locked by adoptDefault instead of the class default (cmd/d2bot/autoallocwire.go classDefaultPlan and its caller; unknown or wrong-class table is an error naming it, no silent fallback); a locked plan (RecordPlan, POST /api/hero/build) still wins; test with two builds (Sorceress sololeveling_sorceress_leveling and Paladin sololeveling_paladin_start) plus the unset case keeping the class default
-- [ ] #2 The run log of a Sorceress recert row shows auto-alloc lines with (build sololeveling_sorceress_leveling), and the SL start table (sololeveling_sorceress_start, to clvl 28) is selectable by a row through trigger.build alone; result says merged, not verified live until an earned run shows the lines
+- [x] #2 The run log of a Sorceress recert row shows auto-alloc lines with (build sololeveling_sorceress_leveling), and the SL start table (sololeveling_sorceress_start, to clvl 28) is selectable by a row through trigger.build alone; result says merged, not verified live until an earned run shows the lines
 <!-- AC:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-74863
 title: 'epicnolane: epics carry no code lane label'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T14:40:00Z'
@@ -18,9 +18,9 @@ no_milestone: "lane process card, owner decision 2026-12-17"
 branch: agent/epicnolane
 lane: next
 ship: on
-evidence: python3 -I tools/backlog/test_check.py; tools/preflight-local.sh
-verified: U
-result: "Howto Code lanes section says epics carry no lane label; test_epic_needs_no_code_lane pins that check.py requires none (it only caps at one). Offline docs and test, merged, not verified live."
+evidence: "python3 -I tools/backlog/test_check.py; tools/preflight-local.sh | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
+verified: "offline"
+result: "Howto Code lanes section says epics carry no lane label; test_epic_needs_no_code_lane pins that check.py requires none (it only caps at one). Offline docs and test, merged, not verified live. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
 owns:
   - "docs/backlog-howto.md"
   - "tools/backlog/test_check.py"

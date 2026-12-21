@@ -3,7 +3,7 @@ id: TASK-74586
 title: >-
   machorpath: machocheck resolves @rpath links through the binary's LC_RPATH and
   accepts them when the target is inside the bundle
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T01:43:00Z'
@@ -11,7 +11,7 @@ updated_date: '2026-12-16T02:19:00Z'
 labels:
   - ops
   - bug
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: high
 ordinal: 68843000
@@ -19,14 +19,14 @@ card: "machorpath"
 no_milestone: "dry run 9 finding (run 49693877792), 0.1.10 UI in the downloads"
 branch: agent/machorpath
 lane: now
-verified: U
+verified: live
 owns:
   - "release/machocheck/main.go"
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
-evidence: "go test -count=1 ./release/machocheck (TestRpath, 8 cases); GOOS=windows go vet ./release/machocheck; gofmt clean; offline only"
-result: "merged-ready, not verified on the real Mac app (dry run 10 will show). machocheck resolves @rpath via the binary's LC_RPATH (@loader_path, @executable_path, absolute), accepts only a regular file inside the bundle root after symlink resolution; reasons: no LC_RPATH, not found, outside the bundle. @executable_path: the file's own dir for an executable, else Contents/MacOS of the nearest enclosing .app, else unresolved."
+evidence: "go test -count=1 ./release/machocheck (TestRpath, 8 cases); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck (TestRpath, 8 cases); didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: go test -count=1 ./release/machocheck (TestRpath, 8 cases); GOOS=windows go vet ./release/machocheck; gofmt clean; offline only"
+result: "merged-ready, not verified on the real Mac app (dry run 10 will show). machocheck resolves @rpath via the binary's LC_RPATH (@loader_path, @executable_path, absolute), accepts only a regular file inside the bundle root after symlink resolution; reasons: no LC_RPATH, not found, outside the bundle. @executable_path: the file's own dir for an executable, else Contents/MacOS of the nearest enclosing .app, else unresolved. | Cleanup 2026-12-20 (bclean-verify7): machocheck (@rpath resolution through LC_RPATH) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml) | Cleanup 2026-12-20 (bclean-verify7): machocheck (@rpath resolution through LC_RPATH) ran inside the mac job of didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) on the real Mac bundle (job mac success, machocheck step in didle-release.yml)"
 ---
 
 ## Description

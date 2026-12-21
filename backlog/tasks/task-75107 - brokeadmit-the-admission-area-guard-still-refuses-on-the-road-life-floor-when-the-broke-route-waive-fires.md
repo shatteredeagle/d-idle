@@ -3,7 +3,7 @@ id: TASK-75107
 title: >-
   brokeadmit: the admission area guard still refuses on the road life floor when
   the broke route waive fires
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T05:51:00Z'
@@ -19,9 +19,11 @@ ordinal: 69036000
 card: "brokeadmit"
 branch: agent/brokeadmit
 lane: next
-verified: U
-result: "merged, not verified live. View.BrokeWaived (set by admitView from the broke waive, separate from HasTP) makes Rows.MayEnter skip rd.MinMaxLife; level floor and kit rows unchanged; default knob 0 unchanged. Build-specific data stays in internal/plandata/admission.json (minMaxLife per archetype). AC3 (RB6186 replay) is lane-lab."
-evidence: "go test -p 1 ./internal/admit; go test -run 'Admit|Admission|Route|Broke|EarlyRoute' ./internal/bot (TestBrokeWaivedSkipsOnlyTheRoadLifeFloor, TestAdmissionBrokeWaiveCoversRoadLifeFloor)"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): admission waive of the road life floor on the same knob path; offline tests (TestBrokeWaivedSkipsOnlyTheRoadLifeFloor) plus 689 waive fire lines in earned arms. AC3 (RB6186 replay) was lane-lab; the seed-6186 replays RK6186 and RK6186C ran on a pin with it. route.brokeWaiveMin dark knob (enable decision is the ledger row data/darklaunch/route.brokeWaiveMin.json, by_design with criteria). Original result: merged, not verified live. View.BrokeWaived (set by admitView from the broke waive, separate from HasTP) makes Rows.MayEnter skip rd.MinMaxLife; level floor and kit rows unchanged; default knob 0 unchanged. Build-specific data stays in internal/plandata/admission.json (minMaxLife per archetype). AC3 (RB6186 replay) is lane-lab."
+evidence: "go test -p 1 ./internal/admit; go test -run 'Admit|Admission|Route|Broke|EarlyRoute' ./internal/bot (TestBrokeWaivedSkipsOnlyTheRoadLifeFloor, TestAdmissionBrokeWaiveCoversRoadLifeFloor); cleanup 2026-12-20: tests in internal/admit; arms RK6186, RK6186C; merge 4f58f2d082 (agent/brokeadmit)"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/admit/admit.go"
   - "internal/admit/admit_test.go"

@@ -1,14 +1,14 @@
 ---
 id: TASK-2022
 title: 'potpack: class and level rows for the pack potion stock (healing and mana)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-15
 dependencies: []
 priority: medium
@@ -27,10 +27,11 @@ owns:
   - "internal/loot/lootskip_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 17:03'
+updated_date: '2026-12-20 23:50'
 partial: true
 partial_reason: "AC2 is a lab run (staged tier run, mana trips counted); plan stage 4 kit sizing (internal/town/planshadow.go) still uses the scalar knobs"
 result: "merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go). Owns widened again for internal/loot/lootskip_test.go (gate fix: two old pack-buffer tests pinned 4/2 and fail with the real class tables), approved by the coordinator 2026-12-16."
+live_check: "staged tier run, Paladin and Sorceress, before (rows off) and after (rows on), zero writes after start: count mana trips per hour and the Paladin heal potions used; check the pack cells left against loot.freeCellsKeep"
 ---
 
 ## Description
@@ -44,3 +45,9 @@ SoloPlay carries 4 to 8 healing and 4 to 10 mana potions in the pack at level 1 
 - [x] #1 rows as data, not a formula in Go; table test for two builds at three levels
 - [ ] #2 staged tier run before and after, mana trips counted; pack cell budget checked against loot.freeCellsKeep
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: merged (f53de6f9d7) and ON (env.PackStockRows is data, no knob gate); only the lab run of AC2 is open, so status Verify with a live_check line. Code lane bot; lane later.
+<!-- SECTION:NOTES:END -->

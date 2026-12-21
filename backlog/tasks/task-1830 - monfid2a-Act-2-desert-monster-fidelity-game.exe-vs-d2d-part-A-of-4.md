@@ -1,7 +1,7 @@
 ---
 id: TASK-1830
 title: 'monfid2a: Act 2 outdoor desert monster fidelity, game.exe vs d2d (part A of 4)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T16:50:00Z'
@@ -17,7 +17,9 @@ card: "monfid2a"
 no_milestone: "fidelity audit act 2"
 branch: agent/monfid2a
 lane: next
-verified: U
+verified: offline
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/act2-monster-fidelity-a-desert-2026-12-05.md"
   - "docs/research/data/act2-a-fidelity-chart.json"
@@ -25,8 +27,8 @@ owns:
   - "tools/emu/mf2a_killmix.py"
   - "tools/emu/mf2a_chart.py"
   - "backlog/tasks/task-1830 - monfid2a-Act-2-desert-monster-fidelity-game.exe-vs-d2d-part-A-of-4.md"
-evidence: "docs only; class list from the patched tables (D), counts quoted from the cited traces (V run in those), fork head c8e3eeeab read (V read); no emulator job (daytime), night commands in section 12"
-result: "Trace with 16 family rows (4 MATCH, 1 DEVIATES nest label, 11 UNTESTED), 13 deviation rows, ranked top 10 with closing steps, bot findings B1..B4, chart JSON, night commands. Static only: no emulator run, nothing verified live, no PR candidate."
+evidence: "docs only; class list from the patched tables (D), counts quoted from the cited traces (V run in those), fork head c8e3eeeab read (V read); no emulator job (daytime), night commands in section 12 the research doc and chart json named in owns exist on main"
+result: "Trace with 16 family rows (4 MATCH, 1 DEVIATES nest label, 11 UNTESTED), 13 deviation rows, ranked top 10 with closing steps, bot findings B1..B4, chart JSON, night commands. Static only: no emulator run, nothing verified live, no PR candidate. Cleanup 2026-12-20: closed as a finished research deliverable (docs and chart json); every row is tagged MATCH/DEVIATES/UNTESTED in the doc and the DEVIATES rows are claims, not verified live; the independent check is the lane-decomp verifier, not this card."
 exclusive: []
 contracts: []
 ---

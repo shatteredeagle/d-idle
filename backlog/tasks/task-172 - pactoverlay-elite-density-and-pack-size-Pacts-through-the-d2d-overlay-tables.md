@@ -10,6 +10,7 @@ labels:
   - d2d
   - research
   - parked
+  - lane-bot
 milestone: m-4
 dependencies:
   - TASK-170
@@ -21,7 +22,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: elite-density Pacts through the overlay are research for post-Act-1 meta work (docs/research/pact-system.md is a design note, not a decision). Unfreeze: gate G1 met and the owner schedules Pacts."
 ---
 
 ## Description

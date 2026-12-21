@@ -8,18 +8,20 @@ created_date: '2026-12-05T20:36:00Z'
 labels:
   - bot
   - feature
-  - lane-bot
+  - lane-hero
 milestone: m-15
-dependencies: []
+dependencies:
+  - TASK-75182
 priority: low
 ordinal: 2152000
 card: "mercwire"
 branch: agent/respecmerc
-lane: next
-verified: S
+lane: later
+verified: U
 result: "follow-up wiring card, not started; the pure part is on cards 1905 and 1906; not verified live"
 partial: true
 partial_reason: "wiring not started, filed as a follow-up"
+lane_note: "waits for act2merc (TASK-75182): its recommendation for the Act 2 hire of the earned Paladin (Normal rows are Prayer, Defiance, Blessed Aim) says whether this wiring is wanted as filed (backlog cleanup 2026-12-20)"
 owns:
   - "internal/town/mercplan_wire.go"
 exclusive: []

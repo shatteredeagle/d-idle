@@ -17,6 +17,8 @@ card: "uifighting"
 no_milestone: "build pages redesign line card 6 (docs/research/ui-build-pages-review-2026-12-07.md)"
 branch: agent/uifighting
 lane: next
+lane_note: "stale page check after the short-words change; needs a card for the api lane (owns tools/uishots) to fix tools/uishots/fightcheck.py (outside this cleanup)"
+live_check: "Finding: tools/uishots/fightcheck.py line 60 expects the first summary line to match 'Your <class> fights with ..' but the page now says 'Fights with Zeal.' (api short words, docs/probes/api-words-short-2026-12-16.md), so 4 of 6 runs FAIL on both classes with pagechecks.sh on origin/main bd986c0417 (the 2 locked runs ok). Fix the regex (or the wire text) in the api lane, then python3 -I tools/uishots/fightcheck.py http://127.0.0.1:<port> must print 6 ok for sorceress and paladin."
 wireframe: n/a
 verified: U
 owns:

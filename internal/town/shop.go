@@ -273,9 +273,10 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		}
 		want[belt.MP] = max(min(want[belt.MP], left), 0)
 	}
-	if t.manaHealDue && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana {
+	if t.manaHealDue && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana && !t.kitAsksMana(s.Player) {
 		// The free heal just refilled the mana pool: the town top-up shrinks to the field floor (the belt keeps MPFirst
-		// mana potions for fights). Narrowest reading of L1; the belt plan's numbers are untouched.
+		// mana potions for fights). Narrowest reading of L1; the belt plan's numbers are untouched. Not from the kit
+		// gate level for a caster: the boss kit gate reads belt mana, and the shrunk visit left it at 2 of 4 (manafull).
 		mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)
 		want[belt.MP] = max(min(want[belt.MP], t.e.Tune.Resource.MPFirst-mpHave), 0)
 	}
@@ -1328,4 +1329,11 @@ func (t *Town) stockNames(stock []d2.Unit, k belt.Kind) []string {
 		}
 	}
 	return out
+}
+
+// kitAsksMana reports a build the boss kit gate asks mana potions of at this level: the same test as the chore
+// planner's mana trip (chores.go), with KitGateLevel 0 meaning the gate never opens.
+func (t *Town) kitAsksMana(p *d2.Player) bool {
+	lv := t.e.Tune.Resource.KitGateLevel
+	return lv > 0 && p.Level >= lv && resource.ManaNeedFor(p.Class, t.build) >= 2
 }

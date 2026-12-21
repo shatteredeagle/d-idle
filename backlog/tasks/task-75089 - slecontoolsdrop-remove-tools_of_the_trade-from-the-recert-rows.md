@@ -11,12 +11,13 @@ labels:
   - lane-lab
 milestone: m-22
 dependencies: []
-priority: low
+priority: medium
 ordinal: 69028000
 card: "slecontoolsdrop"
 branch: agent/slecontoolsdrop
 lane: next
 verified: U
+epic: "epic-slecon"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
 exclusive: []

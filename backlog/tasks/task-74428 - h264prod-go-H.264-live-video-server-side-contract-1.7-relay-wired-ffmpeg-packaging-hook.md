@@ -18,10 +18,12 @@ ordinal: 68753000
 card: "h264prod-go"
 no_milestone: "owner decision 2026-12-13, pre-RC"
 branch: agent/h264prod-go
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3235 (commit cea3c6e, 2026-12-14); not verified live"
-result: "Contract 1.7 (GET /stream.h264 fMP4, video block in /api/config), relay wired into watch.Serve and d2bot --watch-video-codec mjpeg|h264|auto, ffmpeg/encoder discovery, didlepack --ffmpeg hook, docs/ffmpeg-packaging.md. Tested with a fake ffmpeg; NOT verified live (tap to ffmpeg to mpv, VAAPI, VideoToolbox)."
+result: "Contract 1.7 (GET /stream.h264 fMP4, video block in /api/config), relay wired into watch.Serve and d2bot --watch-video-codec mjpeg|h264|auto, ffmpeg/encoder discovery, didlepack --ffmpeg hook, docs/ffmpeg-packaging.md. Tested with a fake ffmpeg; NOT verified live (tap to ffmpeg to mpv, VAAPI, VideoToolbox). | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: tested with a fake ffmpeg only; the release notes list H.264 playback as NOT VERIFIED; no new video work (Freeze) | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: tested with a fake ffmpeg only; the release notes list H.264 playback as NOT VERIFIED; no new video work (Freeze)"
+live_check: "d2bot --watch-video-codec h264 with the real ffmpeg on the worker host, open GET /stream.h264 in mpv for 60 s; success: fMP4 plays, /api/config has the video block (docs/ffmpeg-packaging.md)"
+lane_note: "kept in Verify (cleanup 2026-12-20): tested with a fake ffmpeg only; the release notes list H.264 playback as NOT VERIFIED; no new video work (Freeze)"
 owns:
   - "experiments/h264proto"
   - "backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md"

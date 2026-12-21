@@ -3,7 +3,7 @@ id: TASK-75106
 title: >-
   brokestall: clvl-20 broke stall, the route waive covers only the portal guard
   and not the Pit life gate
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T05:32:00Z'
@@ -19,14 +19,16 @@ ordinal: 69035000
 card: "brokestall"
 branch: agent/brokestall
 lane: next
-verified: U
+verified: live
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
   - "internal/bot/brokeroute_test.go"
 exclusive: []
-result: "merged, not verified live. brokeRouteWaived logs fire/refuse (rate limited), covers the road life floor (not the level floor), clock ignores clvl moves and gold flicker under 5 virtual min. Data-driven by route.brokeWaiveMin (default 0 unchanged) and the roads minMaxLife table (internal/plandata/admission.json); two families tested."
-evidence: "go test -p 1 -run Route|Broke|EarlyRoute|Admission ./internal/bot: new tests TestBrokeWaive* pass; TestBrokeRouteWaiver level-up case updated (brokeroute_test.go added to owns by the coordinator)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): brokeRouteWaived logs fire and refuse (rate limited) and covers the road life floor: same 26 earned arm logs show both lines. route.brokeWaiveMin dark knob (enable decision is the ledger row data/darklaunch/route.brokeWaiveMin.json, by_design with criteria). Original result: merged, not verified live. brokeRouteWaived logs fire/refuse (rate limited), covers the road life floor (not the level floor), clock ignores clvl moves and gold flicker under 5 virtual min. Data-driven by route.brokeWaiveMin (default 0 unchanged) and the roads minMaxLife table (internal/plandata/admission.json); two families tested."
+evidence: "go test -p 1 -run Route|Broke|EarlyRoute|Admission ./internal/bot: new tests TestBrokeWaive* pass; TestBrokeRouteWaiver level-up case updated (brokeroute_test.go added to owns by the coordinator); cleanup 2026-12-20: grep route waive in arm bot logs; merge bb09322ba3 (agent/brokestall)"
 contracts: []
 ---
 

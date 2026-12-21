@@ -1,7 +1,7 @@
 ---
 id: TASK-44302
 title: 'macsoakfix2: initialise lastnote in macsoak.sh (run-E died under set -u)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:34:00Z'
@@ -14,12 +14,12 @@ milestone: m-23
 dependencies: []
 priority: medium
 ordinal: 42102000
-result: "tools/macsoak.sh: lastnote initialised (the run-E crash, set -u); test added; offline only, not verified live"
+result: "offline-verified: tools/macsoak_test.sh ok 2026-12-20 (lastnote initialised); later runs F and G ran with the fix (docs/probes/mac-soak-runG-2026-12-10.md)."
 card: "macsoakfix2"
 branch: agent/macsoakfix
 lane: next
-verified: U
-evidence: "merged via queue #2772 (commit a968b59, 2026-12-10); not verified live"
+verified: offline
+evidence: "tools/macsoak_test.sh ok; docs/probes/mac-soak-runG-2026-12-10.md"
 owns:
   - "tools/macsoak.sh"
   - "tools/macsoak_test.sh"
@@ -37,3 +37,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 lastnote initialised; regression test runs the record-only note path under set -u
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: tools/macsoak_test.sh ok 2026-12-20 (lastnote initialised); later runs F and G ran with the fix (docs/probes/mac-soak-runG-2026-12-10.md).

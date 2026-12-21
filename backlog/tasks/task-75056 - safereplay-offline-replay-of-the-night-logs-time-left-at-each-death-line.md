@@ -1,7 +1,7 @@
 ---
 id: TASK-75056
 title: 'safereplay: offline replay of the night logs, time left at each death line'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:56:00Z'
@@ -17,14 +17,14 @@ ordinal: 69014000
 card: "safereplay"
 branch: agent/safereplay
 lane: now
-verified: U
+verified: offline
 owns:
   - "docs/probes/safereplay-2026-12-18.md"
   - "tools/safereplay/"
 exclusive: []
 contracts: []
-result: "merged, not verified live; analysis: 641 deaths in 14 Sorceress night logs, 6 s portal cast could not finish from the 40% line in 84% (median time left 2.56 s, measured cast-to-zone median 2.60 s)"
-evidence: "python3 -I tools/safereplay/safereplay.py scan tools/safereplay/data <14 logs> and summary; docs/probes/safereplay-2026-12-18.md"
+result: "Closed 2026-12-20 (cleanup TASK-75229): offline log replay analysis; doc and tool are on main, the analysis is the deliverable. Original result: merged, not verified live; analysis: 641 deaths in 14 Sorceress night logs, 6 s portal cast could not finish from the 40% line in 84% (median time left 2.56 s, measured cast-to-zone median 2.60 s)"
+evidence: "python3 -I tools/safereplay/safereplay.py scan tools/safereplay/data <14 logs> and summary; docs/probes/safereplay-2026-12-18.md; cleanup 2026-12-20: docs/probes/safereplay-2026-12-18.md and tools/safereplay/ present on origin/main (checked 2026-12-20); merge 244d3d5a1f (agent/safereplay)"
 ---
 
 ## Description

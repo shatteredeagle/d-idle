@@ -1,7 +1,7 @@
 ---
 id: TASK-75087
 title: 'guardone: one damage estimator and one reach for every portal path'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:46:00Z'
@@ -17,7 +17,7 @@ ordinal: 69028000
 card: "guardone"
 branch: agent/guardone
 lane: now
-verified: U
+verified: live
 owns:
   - "internal/combat/castguard.go"
   - "internal/combat/danger.go"
@@ -31,8 +31,8 @@ owns:
   - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Dark knob bot.castGuardMode (0 today, byte-identical; 1 count rule only; 2 never block) and the guardone estimator (DangerScore/HitDamage over the measured 3.5 s exposure, one reach: combat.dangerMeleeReach/dangerRangedReach) behind a seam that is off; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin). ONE waiver: a softcore hero at or below its chicken line casts anyway. Curse retreat path (fighter.go) left to a patch."
-evidence: "go test -count=1 -p 1 ./internal/combat ./internal/resource ./internal/bot on the worker host; TestGuardOne*"
+result: "Closed 2026-12-20 (cleanup TASK-75229): one estimator and one reach behind the dark knob bot.castGuardMode: modes 0, 2 and 3 were run as earned arms (GA/GB/GC 6186-6191, LA/LB/LC 6191-6192) and the guard evidence lines differ by mode (V, arm ARM.txt knobs). Whether mode 3 should become the default is the dark-ledger row data/darklaunch/bot.castGuardMode.json (by_design, enable criteria recorded), not this card. Original result: merged, not verified live. Dark knob bot.castGuardMode (0 today, byte-identical; 1 count rule only; 2 never block) and the guardone estimator (DangerScore/HitDamage over the measured 3.5 s exposure, one reach: combat.dangerMeleeReach/dangerRangedReach) behind a seam that is off; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin). ONE waiver: a softcore hero at or below its chicken line casts anyway. Curse retreat path (fighter.go) left to a patch."
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/resource ./internal/bot on the worker host; TestGuardOne*; cleanup 2026-12-20: arms GA6186, GB6186, GC6186; data/darklaunch/bot.castGuardMode.json; merge 873c773d3f (agent/guardone)"
 ---
 
 ## Description

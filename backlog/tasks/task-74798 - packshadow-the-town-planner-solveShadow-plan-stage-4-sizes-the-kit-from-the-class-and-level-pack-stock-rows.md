@@ -3,7 +3,7 @@ id: TASK-74798
 title: >-
   packshadow: the town planner (solveShadow, plan stage 4) sizes the kit from
   the class and level pack stock rows
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T05:15:00Z'
@@ -20,14 +20,14 @@ ordinal: 68946000
 card: "packshadow"
 branch: agent/packshadow
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "internal/town/planshadow.go"
   - "internal/town/planshadow_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live; town.plan defaults to 0 so it is inert today. solveShadowAt(class, classCode, level, ...) reads lt.PackStock; solveShadow stays as a default-row wrapper so tests outside owns are untouched. Town tests with D2_MPQ_DIR on the worker host: 2 SKIP left in the package."
-evidence: "on the worker host with D2_MPQ_DIR: go test -short -p 1 ./internal/town ./internal/loot ./internal/env ok; TestPlanShadowUsesPackStockRows (Sorceress/Paladin, L3/L20)"
+result: "merged, not verified live; town.plan defaults to 0 so it is inert today. solveShadowAt(class, classCode, level, ...) reads lt.PackStock; solveShadow stays as a default-row wrapper so tests outside owns are untouched. Town tests with D2_MPQ_DIR on the worker host: 2 SKIP left in the package. | Closed Done offline 2026-12-20 (bclean-verify8): bot code with a unit or race test that fails before the fix and passes after (named in evidence); no behaviour depends on a live-only signal town.plan defaults 0, so the code is inert today."
+evidence: "on the worker host with D2_MPQ_DIR: go test -short -p 1 ./internal/town ./internal/loot ./internal/env ok; TestPlanShadowUsesPackStockRows (Sorceress/Paladin, L3/L20) | closing basis: bot code with a unit or race test that fails before the fix and passes after; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

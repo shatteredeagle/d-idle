@@ -13,8 +13,7 @@ labels:
   - parked
   - lane-api
 milestone: m-25
-dependencies:
-  - TASK-214
+dependencies: []
 priority: low
 ordinal: 172000
 card: "ready-policy"
@@ -23,7 +22,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: no strictness row exists; under ADR 0034 the launch policy sheet is six rows plus one risk dial chosen by the owner. Dependency TASK-214 is Done and removed. Unfreeze: the owner picks readiness strictness as a policy sheet row."
 result: "Not delivered; the two boxes were unticked because no code backs them. The card owns internal/watch/funwire.go, which only mounts the readiness route (funwire.go:145-146 field, :774-775 handler); no Strict/Balanced/Bold readiness policy row or knob exists in internal/ or data/. The nearest thing is a different dial in data/questboard/readiness.json:3-7 (cautious/balanced/bold, defaultDial balanced). Parked (Deferred) until a Nightmare character exists. Not verified live."
 ---
 

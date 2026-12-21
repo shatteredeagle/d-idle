@@ -1,7 +1,7 @@
 ---
 id: TASK-2045
 title: 'itemscore: table driven item score for the equip unlock'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-05T18:30:00Z'
 labels:
   - bot
   - feature
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -19,7 +18,7 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/gearscore
 lane: next
 verified: offline
-result: "Done by the same package as TASK-1904 (internal/gearscore, one scorer instead of two): resists past the cap add nothing, a 4 column belt beats a 3 column belt (beltColumn weight), merc weight set (role merc), two builds in tests. Weights are our own starting points, U, paraphrased ideas only from the Koolo and SoloLeveling reads. Inert, not wired to the equip unlock."
+result: "Done by the same package as TASK-1904 (internal/gearscore, one scorer instead of two): resists past the cap add nothing, a 4 column belt beats a 3 column belt (beltColumn weight), merc weight set (role merc), two builds in tests. Weights are our own starting points, U, paraphrased ideas only from the Koolo and SoloLeveling reads. Inert, not wired to the equip unlock. Cleanup 2026-12-20: closed with TASK-1904 (same package, one scorer); live use is carried by TASK-2560."
 evidence: "internal/gearscore/score_test.go; go test ./internal/gearscore (offline, no live run)"
 controls: "offline unit tests only; weights are U tuning guesses; nothing wired"
 owns:

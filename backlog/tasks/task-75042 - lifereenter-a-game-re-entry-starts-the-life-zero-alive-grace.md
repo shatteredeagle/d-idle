@@ -1,7 +1,7 @@
 ---
 id: TASK-75042
 title: 'lifereenter: a game re-entry starts the life-zero-alive grace'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T11:47:00Z'
@@ -17,9 +17,9 @@ ordinal: 69010000
 card: "lifereenter"
 branch: agent/lifereenter
 lane: next
-verified: U
-result: "merged, not verified live. A tick gap of 5 s or more (invReentryGap, the out-of-game stretch of a re-entry) resets zeroSince and sets deadAt, so life-zero-alive gets the 20 s grace; a hero at life 0 on steady ticks still hits. Gap signal, no frame field; a fresh process still has no grace."
-evidence: "go test -p 1 ./internal/bot ok; TestInvariantLifeZeroReentry (sorc + pala)"
+verified: live
+result: "Closed 2026-12-20 (cleanup TASK-75229): a re-entry no longer trips the life-zero-alive hard invariant: 0 hits in all 90 earned arm logs (85 on pins with the fix, with about 2500 death re-entries in night-2026-12-18-L alone); the 5 pre-fix logs have none either, so there is no before/after contrast (S). Original result: merged, not verified live. A tick gap of 5 s or more (invReentryGap, the out-of-game stretch of a re-entry) resets zeroSince and sets deadAt, so life-zero-alive gets the 20 s grace; a hero at life 0 on steady ticks still hits. Gap signal, no frame field; a fresh process still has no grace."
+evidence: "go test -p 1 ./internal/bot ok; TestInvariantLifeZeroReentry (sorc + pala); cleanup 2026-12-20: grep life-zero in the arm bot logs of night-2026-12-18-L; merge cd1db37435 (agent/lifereenter)"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"

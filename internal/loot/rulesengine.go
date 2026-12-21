@@ -107,8 +107,7 @@ func (e *Engine) fallback(log *slog.Logger, err error) {
 	}
 }
 
-// EngineStage is the knob loot.rulesEngine (stage 1 is its default) together with loot.rulesEngineLate (stages 2 and
-// 3), clamped to the stages that exist.
+// EngineStage is the knob loot.rulesEngine (stage 1 is its default) together with loot.rulesEngineLate (stage 2), clamped to the stages that exist.
 func (l *Looter) EngineStage() int {
 	if l == nil || l.engine == nil || l.e == nil || l.e.Tune == nil {
 		return StageOff
@@ -116,7 +115,7 @@ func (l *Looter) EngineStage() int {
 	t := l.e.Tune.Loot
 	stage := max(t.RulesEngine, 0)
 	if stage >= StageGround && t.RulesEngineLate > 0 {
-		stage = max(stage, t.RulesEngineLate+StageGround) // late 1 = tidy (stage 2), late 2 = sell (stage 3)
+		stage = max(stage, min(t.RulesEngineLate, 1)+StageGround) // late 1 = tidy (stage 2); sell is loot.rulesEngine 3 only
 	}
 	return min(stage, StageSell)
 }

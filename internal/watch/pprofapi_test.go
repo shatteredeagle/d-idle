@@ -62,3 +62,50 @@ func TestProfilerRoutes(t *testing.T) {
 		t.Fatalf("stored file: %v", err)
 	}
 }
+
+func TestProfilerPprofRoutes(t *testing.T) {
+	h := (&Profiler{Dir: t.TempDir()}).Handler(AnswerOptions{Token: "tok", Origins: []string{"http://ok"}})
+	do := func(method, path, tok, origin string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(method, path, nil)
+		if tok != "" {
+			r.Header.Set("Authorization", "Bearer "+tok)
+		}
+		if origin != "" {
+			r.Header.Set("Origin", origin)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+	const g = "/api/debug/pprof/goroutine"
+	if w := do("GET", g, "", ""); w.Code != http.StatusUnauthorized {
+		t.Fatalf("no token: %d", w.Code)
+	}
+	if w := do("GET", g, "tok", "http://evil"); w.Code != http.StatusForbidden {
+		t.Fatalf("bad origin: %d", w.Code)
+	}
+	w := do("GET", g+"?debug=2", "tok", "")
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "goroutine 1") || w.Header().Get("Cache-Control") != "no-store" || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/plain") {
+		t.Fatalf("goroutine debug=2: %d %v", w.Code, w.Header())
+	}
+	if w := do("GET", g, "tok", ""); w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "goroutine profile") {
+		t.Fatalf("goroutine default: %d", w.Code)
+	}
+	if w := do("GET", g+"?debug=0", "tok", ""); w.Code != http.StatusOK || w.Header().Get("Content-Type") != "application/octet-stream" {
+		t.Fatalf("goroutine debug=0: %d %v", w.Code, w.Header())
+	}
+	for _, p := range []string{"heap", "allocs"} {
+		if w := do("GET", "/api/debug/pprof/"+p, "tok", ""); w.Code != http.StatusOK || w.Body.Len() == 0 {
+			t.Fatalf("%s: %d", p, w.Code)
+		}
+	}
+	if w := do("POST", g, "tok", ""); w.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("post: %d", w.Code)
+	}
+	if w := do("GET", g+"?debug=x", "tok", ""); w.Code != http.StatusBadRequest {
+		t.Fatalf("debug=x: %d", w.Code)
+	}
+	if w := do("GET", "/api/debug/pprof/nope", "tok", ""); w.Code != http.StatusNotFound {
+		t.Fatalf("unknown profile: %d", w.Code)
+	}
+}

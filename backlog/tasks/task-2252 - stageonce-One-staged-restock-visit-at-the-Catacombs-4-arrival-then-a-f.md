@@ -1,7 +1,7 @@
 ---
 id: TASK-2252
 title: 'stageonce: One staged restock visit at the Catacombs 4 arrival, then a fixed stand point'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,15 @@ priority: medium
 ordinal: 2252000
 card: "stageonce"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/research/stageonce-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the rule is built and on by default: stage2 (530c90d2aa) added one restock visit at the arrival portal (boss.restockVisit default 1); the earned Paladin kill shows the phase restock-visit (docs/probes/earned-andariel-f6140-2026-12-18.md). The with/without measurement was not run. Closed by bclean-todo1 2026-12-20."
+evidence: "git show 530c90d2aa; docs/probes/earned-andariel-f6140-2026-12-18.md boss run line"
 ---
 
 ## Description

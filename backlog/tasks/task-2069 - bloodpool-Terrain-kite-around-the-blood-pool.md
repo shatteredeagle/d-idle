@@ -1,7 +1,7 @@
 ---
 id: TASK-2069
 title: 'bloodpool: Terrain kite around the blood pool'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2069000
 card: "bloodpool"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/andariel-terrain-kite-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Community-guide arena study (priorartcommunity, 2026-12-05) that predates the owner order of 2026-12-17: align to SoloLeveling unless OUR earned run proves it bad (docs/decisions.md 2026-12-17 line); the Paladin kills Andariel in earned runs on the SL-aligned setup (docs/probes/earned-andariel-f6140-2026-12-18.md), and arena cells are CHEATED direction only. Unpark if earned runs show Andariel melee deaths that a terrain kite would avoid."
 ---
 
 ## Description

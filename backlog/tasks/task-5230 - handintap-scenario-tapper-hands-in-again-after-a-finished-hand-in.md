@@ -1,7 +1,7 @@
 ---
 id: TASK-5230
 title: 'handintap: scenario tapper hands in again after a finished hand-in'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-06T23:40:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T05:08:00Z'
 labels:
   - ops
   - bug
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: high
@@ -18,12 +17,12 @@ card: "handintap"
 no_milestone: "harness fix found by the arm A stall diagnosis"
 branch: agent/handintap
 lane: next
-verified: U
+verified: live
 owns:
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"
   - "internal/scenario/taps.go"
-evidence: "go test -p 1 ./cmd/d2scenario ./internal/scenario (new tests fail on the old code); job 20261206-225729-3dcf12-8cf1c8 taps.log and bot.log"
+evidence: "go test -p 1 ./cmd/d2scenario ./internal/scenario (new tests fail on the old code); job 20261206-225729-3dcf12-8cf1c8 taps.log and bot.log Cleanup 2026-12-20: taps.log files of 46 andyrecert run directories (results cache): `tap start` lines for the chunks after the Den hand-in (read: The Search for Cain started; sail_east: Sail east to Act 2 started); runs reached the Cain report and Act 2 sail, so the tapper no longer stalls at a finished hand-in."
 result: "Harness-only fix: the HTTP tapper and the scripted-taps engine treated the board's last hand-in view (kept after it ended, state done) as a dialogue in flight, so after the Den hand-in no later Hand in was ever tapped; arm A (Paladin seed 2600) left search_for_cain/report awaiting_handin 60 virtual min and the bot's stall watchdog ended the run. Now only running/confirming hold the tap. Offline tests only; not verified live yet (verification run handed to the coordinator). No build- or class-specific part."
 exclusive: []
 contracts: []

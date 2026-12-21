@@ -1,7 +1,7 @@
 ---
 id: TASK-74316
 title: 'relmetafix: release-meta dry-run test follows release.json'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:43:00Z'
@@ -16,8 +16,9 @@ card: "relmetafix"
 no_milestone: "CI hotfix"
 branch: agent/relmetafix
 lane: next
-verified: U
-result: "test derives tag from release.json, mismatch negative kept; red on old main test, green here; verified locally, not live"
+verified: offline
+result: "test derives tag from release.json, mismatch negative kept; red on old main test, green here; verified locally, not live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
+evidence: "merge commit 1eebb74bd6. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/didle-release-meta_test.sh"
 exclusive: []

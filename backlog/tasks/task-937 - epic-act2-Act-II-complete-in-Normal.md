@@ -12,7 +12,7 @@ labels:
   - gate
 milestone: m-22
 dependencies: []
-priority: low
+priority: medium
 ordinal: 438000
 card: "epic-act2"
 owns:
@@ -20,6 +20,7 @@ owns:
 exclusive: []
 contracts: []
 lane: later
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -40,3 +41,9 @@ Act II epic (Normal). Quests, bosses and areas below; the living status is docs/
 - [ ] #6 Docs: an act page in docs/ (docs/act2.md) with the quest map and known issues, current with the board data.
 - [ ] #7 Works for the default Sorceress and at least one other class (build flexibility rule); drill matrix rows exist for both.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: valid; earned Act 2 to Duriel starts once Act 1 reads 5 of 10 (owner order of work 2026-12-14), Paladin first (Act 2 opens for other classes when the Paladin is green there); priority medium, lane later. Epic rollup: lane-agnostic, no lane label (owner decision 2026-12-17, docs/backlog-howto.md Code lanes).
+<!-- SECTION:NOTES:END -->

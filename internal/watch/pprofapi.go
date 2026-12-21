@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime/pprof"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -19,6 +20,7 @@ import (
 //	POST /api/debug/cpuprofile/stop     stop early and keep the file
 //	GET  /api/debug/cpuprofile          status as JSON
 //	GET  /api/debug/cpuprofile/file     the newest finished profile (go tool pprof -top FILE)
+//	GET  /api/debug/pprof/{goroutine,heap,allocs}?debug=N   runtime/pprof snapshot (debug 1 default; 2 on goroutine = full stacks)
 type Profiler struct {
 	Dir string // where cpu-<time>.pprof files go; the newest keepProfiles stay
 
@@ -36,7 +38,8 @@ const (
 )
 
 // ProfilerRoutes are the paths the answer listener hands to Profiler.Handler.
-var ProfilerRoutes = []string{"/api/debug/cpuprofile", "/api/debug/cpuprofile/stop", "/api/debug/cpuprofile/file"}
+var ProfilerRoutes = []string{"/api/debug/cpuprofile", "/api/debug/cpuprofile/stop", "/api/debug/cpuprofile/file",
+	"/api/debug/pprof/goroutine", "/api/debug/pprof/heap", "/api/debug/pprof/allocs"}
 
 // Start begins a profile of secs seconds (clamped to 1..MaxProfileSecs) and returns its file.
 func (p *Profiler) Start(secs int) (string, error) {
@@ -129,6 +132,10 @@ func (p *Profiler) Handler(o AnswerOptions) http.Handler {
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		post := r.Method == http.MethodPost
+		if name, ok := strings.CutPrefix(r.URL.Path, "/api/debug/pprof/"); ok {
+			serveProfile(w, r, name)
+			return
+		}
 		switch {
 		case r.URL.Path == "/api/debug/cpuprofile" && post:
 			secs := defaultProfSecs
@@ -168,4 +175,33 @@ func (p *Profiler) Handler(o AnswerOptions) http.Handler {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		}
 	})
+}
+
+// serveProfile writes one runtime/pprof snapshot. debug 0 is the binary profile, 1 and 2 are text.
+func serveProfile(w http.ResponseWriter, r *http.Request, name string) {
+	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", "GET")
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	prof := pprof.Lookup(name)
+	if prof == nil {
+		http.NotFound(w, r)
+		return
+	}
+	debug := 1
+	if v := r.URL.Query().Get("debug"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < 0 || n > 2 {
+			http.Error(w, "debug must be 0, 1 or 2", http.StatusBadRequest)
+			return
+		}
+		debug = n
+	}
+	if debug == 0 {
+		w.Header().Set("Content-Type", "application/octet-stream")
+	} else {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	}
+	prof.WriteTo(w, debug)
 }

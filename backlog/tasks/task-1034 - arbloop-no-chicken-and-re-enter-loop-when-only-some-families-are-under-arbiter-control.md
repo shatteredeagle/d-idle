@@ -14,16 +14,17 @@ dependencies: []
 priority: medium
 ordinal: 500000
 card: "arbloop"
-lane: next
+lane: later
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/arbloop_test.go"
 exclusive: []
 contracts: []
-result: "Cause: a chicken outside the trip's own action (the survive hook fighting mid-leg under families 3) re-entered the game in town with the trip still on its leg back to the field, which walked out at 9 of 45 life and chickened again, 169 times. Fix: in town below the resume line that leg ends the trip and the low-life gate heals and holds; shared by the chain and the arbiter chores hook, no build data. Offline test on Necromancer and Paladin, arbiter off, families 3 and 255; not verified live (lab rerun box open). Remaining (lab): AC 2 featuresoak arbiter3 necromancer seed 201 rerun. Remaining (live): AC 2, featuresoak arbiter3 necromancer seed 201 rerun (Run 3 of the night plan plus one --classes necromancer line). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-no-exit hi."
+result: "Cause: a chicken outside the trip's own action (the survive hook fighting mid-leg under families 3) re-entered the game in town with the trip still on its leg back to the field, which walked out at 9 of 45 life and chickened again, 169 times. Fix: in town below the resume line that leg ends the trip and the low-life gate heals and holds; shared by the chain and the arbiter chores hook, no build data. Offline test on Necromancer and Paladin, arbiter off, families 3 and 255; not verified live (lab rerun box open). Remaining (lab): AC 2 featuresoak arbiter3 necromancer seed 201 rerun. Remaining (live): AC 2, featuresoak arbiter3 necromancer seed 201 rerun (Run 3 of the night plan plus one --classes necromancer line). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-no-exit hi. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 partial: true
 partial_reason: "merged on origin/main (fce2a0b5d Merge agent/arbloop: Merge branch 'main' into arbl); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit ne"
 merge_hash: "fce2a0b5d"
+live_check: "featuresoak with the arbiter on all families on a Paladin seed (the necromancer seed 201 of the card is frozen with the third class): success = Save and Exit near the base count and no mode-no-exit hit"
 ---
 
 ## Description
