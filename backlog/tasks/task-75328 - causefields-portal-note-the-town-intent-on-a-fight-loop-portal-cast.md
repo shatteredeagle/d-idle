@@ -17,10 +17,10 @@ no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiati
 branch: agent/board-1221j
 lane: next
 ship: on
-evidence: town-entry cause line shows emitter=fight for a portal cast from the fight loop, not emitter=none
+evidence: go test -p 1 ./internal/combat (TestPortalCastNotesTownIntent, Sorceress+Paladin, key capture identical)
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: Fighter.OnTownIntent fires on a non-guard portal cast (log only, commands identical); bot wiring is a lane-bot patch"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: share of town entries with emitter=fight/none in the next arm group"
@@ -42,7 +42,7 @@ A portal cast from the fight loop is not seen at town arrival, so the town-entry
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Combat's portal cast notes the town intent (emitter=fight) so internal/bot/townentry.go can attribute it; commands identical (behaviour-neutral, log only)
-- [ ] #2 Test: a fight-loop portal cast followed by town arrival yields emitter=fight; the pair compare (tools/d2ddet/pair.sh --compare) is identical
+- [x] #1 Combat's portal cast notes the town intent (emitter=fight) so internal/bot/townentry.go can attribute it; commands identical (behaviour-neutral, log only)
+- [x] #2 Test: a fight-loop portal cast followed by town arrival yields emitter=fight; the pair compare (tools/d2ddet/pair.sh --compare) is identical
 - [ ] #3 Live check: lane-lab: share of town entries with emitter=fight/none in the next arm group (live check)
 <!-- AC:END -->
