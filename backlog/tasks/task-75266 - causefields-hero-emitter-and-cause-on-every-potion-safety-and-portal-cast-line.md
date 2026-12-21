@@ -1,10 +1,13 @@
 ---
 id: TASK-75266
-title: 'causefields-hero: emitter and cause on every potion, safety and portal cast line'
-status: Proposed
+title: >-
+  causefields-hero: emitter and cause on every potion, safety and portal cast
+  line
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:55:00Z'
+updated_date: '2026-12-21T15:11:00Z'
 labels:
   - bot
   - chore
