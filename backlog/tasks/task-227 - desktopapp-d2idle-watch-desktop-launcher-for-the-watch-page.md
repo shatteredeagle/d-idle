@@ -15,6 +15,8 @@ dependencies: []
 priority: medium
 ordinal: 175000
 card: "desktopapp"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "apps/desktop"
   - "docs/desktop-app.md"

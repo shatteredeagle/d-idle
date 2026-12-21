@@ -15,6 +15,8 @@ dependencies: []
 priority: medium
 ordinal: 165000
 card: "panelgrid"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/web/app.css"
   - "internal/watch/watchlayout_test.go"

@@ -15,6 +15,8 @@ dependencies: []
 priority: medium
 ordinal: 283000
 card: "resetinstant"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/bot/playerreset.go"
   - "internal/bot/playerreset_test.go"

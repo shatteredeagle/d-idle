@@ -15,6 +15,8 @@ dependencies: []
 priority: low
 ordinal: 139000
 card: "unlockorderqueue"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/unlockorderqueue.go"
   - "internal/watch/unlockorderqueue_test.go"
