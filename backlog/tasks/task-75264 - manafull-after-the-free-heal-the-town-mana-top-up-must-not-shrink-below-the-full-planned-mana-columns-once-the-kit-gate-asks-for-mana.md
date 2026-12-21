@@ -17,6 +17,7 @@ card: "manafull"
 branch: agent/manafull
 lane: next
 ship: on
+result: "merged, not verified live. Smallest change: one condition in shop.go (skip the free-heal mana shrink from resource.kitGateLevel for a mana-need-2 build, the chores.go mana-trip test); below the level the akaraheal gold economy is unchanged, Barbarian and Paladin unchanged (test). Build-specific: mana need comes from resource.ManaNeedFor. FALLBACK if the metric does not move (not this card): count pack mana potions in the kit read like healing (kitgate.go kitRead). Expect only a partial effect."
 evidence: "SXA3009: 100 kitgate-trip cycles, 387 Minor Mana Potions bought vs 454 drunk, 'shop: potion plan' wantMP 2 at slots 8 (two mana columns hold 4), beltMP 2 after the visit; kitgate-trip lines whole log SXA3010 144, SXA3011 48, SXA6199 55; 0 Andariel attempts at game age 2300+"
 verified: U
 owns:
@@ -34,7 +35,7 @@ Lever freeze (owner 2026-12-20). Named failure: after the free Akara heal the sh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sorceress (mana need 2) at clvl >= resource.kitGateLevel with a free heal that refills mana buys up to the full planned mana columns; below the kit level it still shrinks to resource.mpFirst; Barbarian and Paladin unchanged (test TestHealFirstShrinksManaTopUp)
-- [ ] #2 go vet and go test -count=1 -p 1 for internal/town internal/resource internal/bot pass; GOOS=windows vet line; tools/preflight-local.sh clean
+- [x] #1 Sorceress (mana need 2) at clvl >= resource.kitGateLevel with a free heal that refills mana buys up to the full planned mana columns; below the kit level it still shrinks to resource.mpFirst; Barbarian and Paladin unchanged (test TestHealFirstShrinksManaTopUp)
+- [x] #2 go vet and go test -count=1 -p 1 for internal/town internal/resource internal/bot pass; GOOS=windows vet line; tools/preflight-local.sh clean
 - [ ] #3 LIVE (lane-lab): treatment arm after upfloor: fire arms making an Andariel attempt per game age rises from 0 of 4 at age 2300+
 <!-- AC:END -->
