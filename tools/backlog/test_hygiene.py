@@ -238,6 +238,56 @@ class DeltaGate(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("WARN hygiene: base ref", r.stdout)
 
+    def fork_then_main_moves(self, main_card_edit):
+        """Branch forks from main now; main then changes a card (main_card_edit), moving origin/main ahead of the fork point."""
+        self.mark_main()
+        self.git("checkout", "-q", "-B", "main-next", "origin/main")
+        main_card_edit()
+        self.commit("main moves")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.git("checkout", "-q", "agent/x")
+
+    def test_stale_branch_without_card_changes_passes_against_newer_main(self):
+        self.card(10, card(10, labels=(), title="debt: 10"))
+        self.fork_then_main_moves(lambda: self.card(10, card(10, title="debt: 10")))  # main fixed the debt after the fork
+        (self.r / "tools" / "y.py").write_text("x = 1\n")
+        self.commit("code only")
+        r = self.check()
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_stale_branch_adding_a_violation_still_fails(self):
+        self.card(10, card(10, labels=(), title="debt: 10"))
+        self.fork_then_main_moves(lambda: self.card(10, card(10, title="debt: 10")))
+        self.card(50, card(50, labels=()))
+        self.commit()
+        r = self.check()
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("WORSE hygiene no_lane_label:", r.stdout)
+
+    def test_head_behind_newer_main_passes(self):
+        """The main-CI race: origin/main is newer than the pushed sha and fixed debt; the older head must not go red."""
+        self.card(10, card(10, labels=(), title="debt: 10"))
+        self.mark_main()
+        self.git("checkout", "-q", "-B", "main-next", "origin/main")
+        self.card(10, card(10, title="debt: 10"))
+        self.commit("main fixes")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.git("checkout", "-q", "agent/x")  # HEAD is an ancestor of origin/main
+        r = self.check()
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_check_baseline_clock_metrics_report_only(self):
+        self.card(60, CLOCK["in_progress_idle"](60))
+        self.commit("base")
+        base = self.r / "b.json"
+        base.write_text(json.dumps({k: 0 for k, _ in hygiene.METRICS}))
+        def run(clock):
+            env = {"PATH": os.environ["PATH"], "HYGIENE_CLOCK": clock, "D2_MERGEQ_QUEUE": str(self.r / "none.jsonl"), "HOME": str(self.r)}
+            return subprocess.run([sys.executable, "-I", ME, "--repo", str(self.r), "--baseline", str(base), "--check-baseline"], capture_output=True, text=True, env=env)
+        self.assertEqual(run("0").returncode, 0)
+        self.assertIn("INFO hygiene in_progress_idle", run("0").stdout)
+        self.assertEqual(run("1").returncode, 1)
+
     def test_delta_unit(self):
         a = {k: [] for k, _ in hygiene.METRICS}
         b = {k: [] for k, _ in hygiene.METRICS}

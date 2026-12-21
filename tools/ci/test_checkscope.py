@@ -25,6 +25,15 @@ class T(unittest.TestCase):
         self.assertEqual(v(["tools/ci/check.sh"]), "full")
         self.assertEqual(v(["tools/sharedgen/sharedgen.py", "docs/a.md"]), "full")
 
+    def test_every_scope_entry_flips_to_full(self):
+        for pre in checkscope.SCOPE_PREFIXES:
+            self.assertEqual(checkscope.verdict([pre + "x/y.json"]), "full", pre)
+        for f in checkscope.SCOPE_FILES:
+            self.assertEqual(checkscope.verdict([f]), "full", f)
+        for f in ("data/heroes/k1/a.json", "internal/plandata/b.json", "data/darklaunch-cap.json", "data/darklaunch/x.json", "docs/knobs.md"):
+            self.assertEqual(checkscope.verdict([f]), "full", f)
+        self.assertEqual(checkscope.verdict(["data/other/a.json", "docs/knobs2.md"]), "light")
+
     def test_unsure_is_full(self):
         self.assertEqual(checkscope.verdict([]), "full")
         self.assertEqual(checkscope.verdict(["docs/a.md"], forced=True), "full")

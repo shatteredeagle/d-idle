@@ -165,18 +165,18 @@ def resolve(repo, ref):
     return ref if ref and git(repo, "rev-parse", "--verify", "-q", ref + "^{commit}").strip() else None
 
 
-def report(repo, ref=None, now=None, root=None):
+def report(repo, ref=None, now=None, root=None, hist=None):
     """Metrics of the card tree at `root` (default: repo's working tree); `ref` is the history the clock metrics read."""
     repo = Path(repo).resolve()
     root = Path(root).resolve() if root else repo
     now = now or time.time()
-    ref = resolve(repo, ref) or "HEAD"
+    ref = resolve(repo, hist or ref) or "HEAD"
     lanes_tsv = root / "tools" / "lanes" / "lanes.tsv"
     rules, _ = lanes_check.load(str(lanes_tsv)) if lanes_tsv.exists() else ([], [])
     return compute(load(root), rules, git_fns(repo, ref, now, root), now)
 
 
-def base_report(repo, vs, now=None):
+def base_report(repo, vs, now=None, hist=None):
     """Metrics of the tree at git ref `vs`, exported to a temp dir and judged by this same code in this same environment."""
     repo = Path(repo).resolve()
     with tempfile.TemporaryDirectory() as tmp:
@@ -186,7 +186,7 @@ def base_report(repo, vs, now=None):
         if arc.returncode != 0:
             raise RuntimeError("git archive %s failed: %s" % (vs, arc.stderr.decode(errors="replace").strip()))
         subprocess.run(["tar", "-x", "-C", tmp], input=arc.stdout, check=True)
-        return report(repo, vs, now, root=tmp)
+        return report(repo, vs, now, root=tmp, hist=hist or vs)
 
 
 def worse(res, baseline, skip=()):
@@ -212,25 +212,36 @@ def delta(res, base_res, enforce_clock=None):
 
 
 def check_delta(a, res, counts, base):
-    vs = resolve(a.repo, a.vs) or resolve(a.repo, "main")
+    vs = resolve(a.repo, a.vs)
+    if not vs and resolve(a.repo, "main"):
+        vs = "main"
+        print("WARN hygiene: %s not found; using the local ref main" % a.vs)
     if not vs:
         print("WARN hygiene: base ref %s not found; falling back to the committed baseline (clock metrics report-only)" % a.vs)
         bad = worse(res, base, skip=CLOCK_METRICS)
         for k, n, b in bad:
             print("WORSE hygiene %s: %d > committed baseline %d" % (k, n, b))
         return 1 if bad else 0
-    if git(a.repo, "rev-parse", vs + "^{commit}").strip() == git(a.repo, "rev-parse", "HEAD").strip() and not git(a.repo, "status", "--porcelain", "--", "backlog/tasks").strip():
-        print("backlog hygiene ok (tree is %s: nothing to compare)" % a.vs)
+    # The base is the commit the branch forked from, not the current tip of --vs: cards main fixed or broke after the fork are not
+    # this branch's doing. In the merge gate HEAD already contains main, so merge-base == origin/main and nothing changes there.
+    mb = git(a.repo, "merge-base", "HEAD", vs).strip()
+    if not mb:
+        print("WARN hygiene: no merge-base with %s; comparing with its tree" % vs)
+        mb = vs
+    if mb == git(a.repo, "rev-parse", "HEAD").strip() and not git(a.repo, "status", "--porcelain", "--", "backlog/tasks").strip():
+        print("backlog hygiene ok (HEAD is on %s: nothing to compare)" % vs)
         return 0
-    blocking, info = delta(res, base_report(a.repo, vs))
+    now = time.time()
+    res = report(a.repo, vs, now)
+    blocking, info = delta(res, base_report(a.repo, mb, now, hist=vs))
     for k, n, b in info:
-        print("INFO hygiene %s: %d > %d on %s (clock metric, report-only here)" % (k, n, b, a.vs))
+        print("INFO hygiene %s: %d > %d on %s (clock metric, report-only here)" % (k, n, b, vs))
     for k, n, b in blocking:
-        print("WORSE hygiene %s: %d > %d on %s" % (k, n, b, a.vs))
+        print("WORSE hygiene %s: %d > %d on %s" % (k, n, b, vs))
     if blocking:
-        print("backlog hygiene FAILED: this branch makes a metric worse than %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % a.vs)
+        print("backlog hygiene FAILED: this branch makes a metric worse than its fork point with %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % vs)
         return 1
-    print("backlog hygiene ok (no metric worse than %s)" % a.vs)
+    print("backlog hygiene ok (no metric worse than the fork point with %s)" % vs)
     return 0
 
 
@@ -265,9 +276,13 @@ def main(argv):
                 print("    " + " ".join(res[k][:10]) + (" ..." if len(res[k]) > 10 else ""))
     if a.check:
         return check_delta(a, res, counts, base)
-    bad = worse(res, base)
+    skip = () if clock_enforced() else CLOCK_METRICS
+    bad = worse(res, base, skip=skip)
     for k, n, b in bad:
         print("WORSE hygiene %s: %d > baseline %d" % (k, n, b))
+    for k, n, b in worse(res, base):
+        if k in skip:
+            print("INFO hygiene %s: %d > baseline %d (clock metric, report-only here)" % (k, n, b))
     if a.check_baseline:
         if bad:
             print("backlog hygiene (committed baseline) is above the reference; warn-only, the blocking gate is the delta (--check)")

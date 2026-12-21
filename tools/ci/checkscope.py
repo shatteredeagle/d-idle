@@ -8,7 +8,7 @@ branch's own content still runs. `full` is the default: it is printed whenever t
   python3 -I tools/ci/checkscope.py [--base REF] [--files F...]   exit 0 always; stdout is the verdict
 
 Full when: FULL_CHECKS=1; main CI (GITHUB_REF is refs/heads/main, or HEAD is the base); the base or the diff cannot be read; the
-diff is empty; or any changed path starts with a SCOPE_PREFIXES entry (tools/, data/seeds/, ui/tools/, .github/, lanes/) or is one
+diff is empty; or any changed path starts with a SCOPE_PREFIXES entry (see SCOPE_PREFIXES) or is one
 of SCOPE_FILES. Standard library only.
 """
 import argparse
@@ -17,8 +17,9 @@ import subprocess
 import sys
 
 # tools/ covers the checkers, their self-tests and every generator (status.py, cards_md.py, build_index.py, sharedgen.py).
-SCOPE_PREFIXES = ("tools/", "data/seeds/", "ui/tools/", ".github/", "lanes/")
-SCOPE_FILES = ("go.mod", "backlog/config.yml")
+SCOPE_PREFIXES = ("tools/", "data/seeds/", "data/heroes/", "data/darklaunch", "internal/plandata/", "ui/tools/", ".github/", "lanes/")
+# data/heroes + internal/plandata: hero-kit self-test reads real kits; data/darklaunch*, docs/knobs.md: darklaunch self-test reads the real ledger and cap.
+SCOPE_FILES = ("go.mod", "backlog/config.yml", "docs/knobs.md")
 
 
 def touches_scope(files):
