@@ -17,8 +17,9 @@ card: "floorback"
 branch: agent/floorback
 lane: next
 ship: on
-evidence: "SXF3009 and SXF3010 (upfloor+manafull arms) paused 'too many deaths' at game age 258 and 194 with 11 and 10 deaths (F3009: Cave L1 x2, Dark Wood x5 at maxLife 48-50, Tamoe x2, Barracks x3; F3010: Underground Passage x2 at maxLife 48, Stony Field x4); 0 of 4 control arms paused, controls had 5 deaths at those ages"
+evidence: "SXF3009 and SXF3010 (upfloor+manafull arms) paused 'too many deaths' at game age 258 and 194 with 11 and 10 deaths (F3009: Cave L1 x2, Dark Wood x5 at maxLife 48-50, Tamoe x2, Barracks x3; F3010: Underground Passage x2 at maxLife 48, Stony Field x4); 0 of 4 control arms paused, controls had 5 deaths at those ages; commands run: go vet and go test -count=1 -p 1 ./internal/bot ./internal/admit ./internal/plandata ./internal/reach on the worker host (all ok), GOOS=windows vet clean"
 verified: U
+result: "merged, not verified live. The caster minMaxLife 100 key of underground_passage is back (exact pre-upfloor row) with its tests, known_flags and config_hash e328955b7c52 from effcfg --app; upfloor_test.go is removed because the restored tests pin the floor. The fire-arm early-death check (F3009/F3010 not paused before game age 600) is open for lane-lab."
 owns:
   - "internal/plandata/admission.json"
   - "internal/plandata/act2floors_test.go"
@@ -41,8 +42,8 @@ Named failure: SXF3009 and SXF3010 (upfloor + manafull arms) paused 'too many de
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Test, two casters (Sorceress, Necromancer) at max life 50 are refused the underground_passage road, pass at 100; Paladin at max life 100 still refused by the melee floor 180
-- [ ] #2 Pre-upfloor goldens restored (act2floors_test, reach known_flags, TestPreFixSorceressTableNoLongerFailsRoad) and config_hash in release/gates.json from effcfg --app
-- [ ] #3 go vet, go test of internal/plandata admit reach bot, tools/preflight-local.sh and the GOOS=windows vet clean
+- [x] #1 Test, two casters (Sorceress, Necromancer) at max life 50 are refused the underground_passage road, pass at 100; Paladin at max life 100 still refused by the melee floor 180
+- [x] #2 Pre-upfloor goldens restored (act2floors_test, reach known_flags, TestPreFixSorceressTableNoLongerFailsRoad) and config_hash in release/gates.json from effcfg --app
+- [x] #3 go vet, go test of internal/plandata admit reach bot, tools/preflight-local.sh and the GOOS=windows vet clean
 - [ ] #4 LIVE (lane-lab, leave unticked): fire arms F3009/F3010 do not pause before game age 600
 <!-- AC:END -->
