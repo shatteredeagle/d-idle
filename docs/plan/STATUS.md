@@ -349,6 +349,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 02bbae51fa 12-21 15:48 `Merge agent/sldrinkhero: sldrink-one-hero: card result` (sldrinkhero)
 - c06c5b7b1b 12-21 15:32 `Merge agent/board-1221j: Merge branch 'main' into board-1221j` (board-1221j)
 - 3d4ea65a6d 12-21 15:30 `Merge branch 'main' into board-1221j` (-)
 - 5ece095880 12-21 15:17 `Merge agent/slantidote8: Merge branch 'main' into slantidote8` (slantidote8)
@@ -358,5 +359,4 @@
 - 2c8b0dfd1d 12-21 14:48 `Merge agent/slgate-none: Merge branch 'main' into slgate-none` (slgate-none)
 - c77cee377f 12-21 14:45 `Merge branch 'main' into slgate-none` (-)
 - f92edbb9c9 12-21 14:43 `Merge agent/procq: Merge branch 'main' into procq` (procq)
-- b494fe0c31 12-21 14:41 `Merge branch 'main' into procq` (-)
 <!-- statusgen:end -->
