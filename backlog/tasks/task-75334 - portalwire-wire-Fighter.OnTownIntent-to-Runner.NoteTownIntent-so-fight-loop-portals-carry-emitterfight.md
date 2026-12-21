@@ -18,10 +18,10 @@ no_milestone: "Fable review R3 card 7 follow-up; coordinator 2026-12-21 22:15"
 branch: agent/portalwire
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./cmd/d2bot ./internal/bot ./internal/combat; logs only, commands identical
+evidence: go test -count=1 -p 1 -short ./cmd/d2bot ./internal/bot ./internal/combat (worker host) ok; TestWireTownIntent
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: Fighter.OnTownIntent wired to Runner.NoteTownIntent at the d2d and live bot.New sites via nil-safe wireTownIntent; logs only, config hash unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: after the next pin, town entries from a fight-loop portal show emitter=fight with a cause in the 'town entry' lines of an arm log"
