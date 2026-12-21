@@ -34,13 +34,10 @@
 ### Active changes
 | task (backlog/tasks) | status | agent | owns | exclusive |
 |---|---|---|---|---|
-| m3-act1run | deferred | m3-act1run | `docs/act1-run.md`<br>`docs/probes/act1run/**` | `soak-slot:3` |
-| fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
 | fid-poison-res-diag | deferred | - | `docs/research/fid-poisonres-trace.md` | - |
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | ghcrpublish | deferred | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | updboot | deferred | - | `cmd/didleboot`<br>`docs/self-update-drill.md`<br>`deploy/d2d-container/Dockerfile.d2d`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/update_image_test.go`<br>`internal/selfupdate`<br>`tools/release` | - |
-| dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
@@ -50,7 +47,6 @@
 | skp-amazon-multishot | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-assassin-default | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-barbarian-default | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | skp-barbarian-frenzy | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-barbarian-warcry | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-druid-default | deferred | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -73,21 +69,20 @@
 | skpbarb | deferred | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
-| m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| dark-boss.retreat | deferred | - | `data/darklaunch/boss.retreat.json` | - |
+| dark-bot.savePointCapMin | deferred | - | `data/darklaunch/bot.savePointCapMin.json` | - |
+| dark-bot.savePointInPlace | deferred | - | `data/darklaunch/bot.savePointInPlace.json` | - |
+| dark-bot.savePointRiskPct | deferred | - | `data/darklaunch/bot.savePointRiskPct.json` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | sorcstatic | deferred | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
 | respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
-| m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | recoverypace | deferred | - | `docs/soaks/recoverypace.md`<br>`docs/probes/recoverypace/`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/tuning.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
-| decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
-| m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
-| t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
@@ -97,19 +92,10 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
-| palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
-| testerdocs | deferred | - | `docs/tester-guide.md` | - |
-| testerlicence | deferred | - | `docs/tester-licence.md` | - |
-| m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | act34auto | deferred | - | `data/questboard/act3.json`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_hop_test.go`<br>`internal/questboard/def.go`<br>`internal/questboard/desk.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`docs/questboard.md`<br>`internal/watch/testdata/quests/` | - |
 | act3town | deferred | - | `internal/task/act3.go`<br>`internal/task/act3town_test.go` | - |
 | act3portal | deferred | - | `internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/act3town_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/act3.go`<br>`data/questboard/act3.json`<br>`docs/questboard.md`<br>`docs/act3.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
-| dpwire | deferred | - | `docs/dp-wiring.md` | - |
-| t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
-| ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
-| ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
-| gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | stashany | deferred | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | w-act3 | deferred | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
 | w-act4 | deferred | - | `internal/saves/progress.go`<br>`internal/saves/saves_test.go`<br>`internal/cheat/save_progress.go`<br>`internal/task/act4.go`<br>`internal/task/act45_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_room_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/hops_act4_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`docs/saves.md`<br>`docs/act5.md` | - |
@@ -121,7 +107,6 @@
 | gidskip | deferred | - | `data/questboard/act3.json`<br>`internal/questboard/gidskip_test.go`<br>`internal/watch/testdata/quests`<br>`internal/task/act2.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/openandtake_test.go`<br>`internal/bot/task.go`<br>`internal/bot/act3chain_test.go`<br>`internal/quest/dialog.go`<br>`internal/talk/tables.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_wronglevel_test.go`<br>`backlog/tasks/` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | w-dualwield | deferred | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |
-| onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | w-barb019 | deferred | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md` | - |
 | mercplayer | in-progress | - | `internal/bot/`<br>`internal/merc/`<br>`internal/task/`<br>`internal/automation/`<br>`internal/quest/baaldone.go`<br>`internal/apppreset/`<br>`internal/effcfg/effcfg_test.go`<br>`internal/env/tuning_merc.go`<br>`internal/watch/mercapi.go`<br>`cmd/d2bot/`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/golden/`<br>`docs/automation-unlocks.md`<br>`docs/merc-wire.md`<br>`docs/merc-revive.md`<br>`docs/knobs.md`<br>`internal/questboard/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md` | - |
 | w-act3b | deferred | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
@@ -136,11 +121,8 @@
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | survhold3 | deferred | - | `internal/survival`<br>`docs/probes/survival-holdout3-2026-11-18.md` | - |
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
-| fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | dlv-mark | deferred | - | `internal/combat/` | - |
-| fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
-| fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | mgonejob | deferred | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -225,24 +207,19 @@
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
+| bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
-| town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
-| fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
-| m1-liveproof | deferred | drills | `docs/basics-audit.md`<br>`docs/basics-live.md`<br>`docs/primitives.md`<br>`docs/probes/basics/**`<br>`cmd/d2drill/**`<br>`internal/drill/**`<br>`docs/probes/drills/**` | `soak-slot:0` |
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
-| fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
-| fid-quest-den-raven | deferred | - | `docs/probes/fid/fid-quest-den-raven.md` | - |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | deferred | - | `docs/epics/epic-act3.md` | - |
 | epic-act4 | deferred | - | `docs/epics/epic-act4.md` | - |
-| fid-quest-andariel | deferred | - | `docs/probes/fid/fid-quest-andariel.md` | - |
 | epic-act5 | deferred | - | `docs/epics/epic-act5.md` | - |
 | epic-class-amazon | deferred | - | `docs/epics/epic-class-amazon.md` | - |
 | epic-class-barbarian | deferred | - | `docs/epics/epic-class-barbarian.md` | - |
@@ -255,9 +232,6 @@
 | epic-hell | deferred | - | `docs/epics/epic-hell.md` | - |
 | epic-merc | proposed | - | `docs/epics/epic-merc.md` | - |
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
-| fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
-| fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
-| fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
@@ -281,14 +255,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1f82e5ceec 12-20 20:08 `Merge agent/bclean-deferred-dark: Merge branch 'main' into bclean-deferred-dark` (bclean-deferred-dark)
+- 9edd1cfd4b 12-20 20:06 `Merge branch 'main' into bclean-deferred-dark` (-)
 - 27cb3c6bf2 12-20 20:03 `Merge agent/bclean-proposed2: Merge branch 'main' into bclean-proposed2` (bclean-proposed2)
 - 4817c77338 12-20 20:03 `Merge agent/bclean-proposed1: Merge branch 'main' into bclean-proposed1` (bclean-proposed1)
 - 4305a3e706 12-20 20:03 `Merge agent/bclean-verify1: Merge branch 'main' into bclean-verify1` (bclean-verify1)
 - 40cb9f59d3 12-20 19:58 `Merge branch 'main' into bclean-proposed2` (-)
 - 3aa0d7911d 12-20 19:58 `Merge branch 'main' into bclean-proposed1` (-)
 - d84d6ed4b9 12-20 19:58 `Merge branch 'main' into bclean-verify1` (-)
+- aefec32ab6 12-20 19:56 `Merge branch 'main' into bclean-deferred-dark` (-)
 - af49aeba2e 12-20 19:50 `Merge branch 'main' into bclean-proposed2` (-)
-- c2c840723a 12-20 19:44 `Merge branch 'main' into bclean-proposed1` (-)
-- 37ea632b49 12-20 19:44 `Merge agent/bclean-verify8: Merge branch 'main' into bclean-verify8` (bclean-verify8)
-- bb5ad6d982 12-20 19:41 `Merge branch 'main' into bclean-verify1` (-)
 <!-- statusgen:end -->

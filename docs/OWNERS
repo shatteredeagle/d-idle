@@ -130,6 +130,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
+backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
@@ -203,6 +204,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
+docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
