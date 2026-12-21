@@ -142,41 +142,41 @@ necromancer/poisonmage	resource-need	55	40	25
 necromancer/poisonmage	invariants	55	-	-
 necromancer/poisonmage	autopsy	55	-	-
 necromancer/poisonmage	drill-retreat	55	-	-
-paladin	fighter	75	40	-
-paladin	guard	75	40	-
-paladin	fighter-resource	75	40	55
+paladin	fighter	55	40	-
+paladin	guard	55	40	-
+paladin	fighter-resource	55	40	25
 paladin	runner-safety	55	40	25
 paladin	resource-need	55	40	25
 paladin	invariants	55	-	-
 paladin	autopsy	55	-	-
 paladin	drill-retreat	55	-	-
-paladin/hammerdin	fighter	75	40	-
-paladin/hammerdin	guard	75	40	-
-paladin/hammerdin	fighter-resource	75	40	55
+paladin/hammerdin	fighter	55	40	-
+paladin/hammerdin	guard	55	40	-
+paladin/hammerdin	fighter-resource	55	40	25
 paladin/hammerdin	runner-safety	55	40	25
 paladin/hammerdin	resource-need	55	40	25
 paladin/hammerdin	invariants	55	-	-
 paladin/hammerdin	autopsy	55	-	-
 paladin/hammerdin	drill-retreat	55	-	-
-paladin/hammerdin_zeal	fighter	75	40	-
-paladin/hammerdin_zeal	guard	75	40	-
-paladin/hammerdin_zeal	fighter-resource	75	40	55
+paladin/hammerdin_zeal	fighter	55	40	-
+paladin/hammerdin_zeal	guard	55	40	-
+paladin/hammerdin_zeal	fighter-resource	55	40	25
 paladin/hammerdin_zeal	runner-safety	55	40	25
 paladin/hammerdin_zeal	resource-need	55	40	25
 paladin/hammerdin_zeal	invariants	55	-	-
 paladin/hammerdin_zeal	autopsy	55	-	-
 paladin/hammerdin_zeal	drill-retreat	55	-	-
-paladin/palsac	fighter	75	40	-
-paladin/palsac	guard	75	40	-
-paladin/palsac	fighter-resource	75	40	55
+paladin/palsac	fighter	55	40	-
+paladin/palsac	guard	55	40	-
+paladin/palsac	fighter-resource	55	40	25
 paladin/palsac	runner-safety	55	40	25
 paladin/palsac	resource-need	55	40	25
 paladin/palsac	invariants	55	-	-
 paladin/palsac	autopsy	55	-	-
 paladin/palsac	drill-retreat	55	-	-
-paladin/zealer	fighter	75	40	-
-paladin/zealer	guard	75	40	-
-paladin/zealer	fighter-resource	75	40	55
+paladin/zealer	fighter	55	40	-
+paladin/zealer	guard	55	40	-
+paladin/zealer	fighter-resource	55	40	25
 paladin/zealer	runner-safety	55	40	25
 paladin/zealer	resource-need	55	40	25
 paladin/zealer	invariants	55	-	-
@@ -263,9 +263,9 @@ assassin/martial	invariants	55	-	-
 assassin/martial	autopsy	55	-	-
 assassin/martial	drill-retreat	55	-	-
 # distinct life values per purpose across all profiles (the knob path is one value, the profile path two)
-# fighter	[75]
-# guard	[75]
-# fighter-resource	[75]
+# fighter	[55 75]
+# guard	[55 75]
+# fighter-resource	[55 75]
 # runner-safety	[55]
 # resource-need	[55]
 # invariants	[55]
