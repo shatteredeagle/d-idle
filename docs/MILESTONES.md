@@ -50,31 +50,31 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1200 | 865 | 4 | 0 | 242 | 0 | 75 | 72% | 2026-12-21 | 203 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1199 | 875 | 4 | 0 | 244 | 0 | 61 | 73% | 2026-12-21 | 191 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
-| m-14 Proving Ground and lab | 223 | 138 | 2 | 0 | 39 | 0 | 42 | 62% | 2026-12-20 | 141 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
-| m-15 Town and economy | 77 | 51 | 0 | 0 | 11 | 0 | 11 | 66% | 2026-12-20 | 36 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
-| m-21 Bot core and arbiter | 217 | 134 | 1 | 0 | 72 | 0 | 7 | 62% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
-| m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
-| m-23 Lab ops and tooling | 82 | 69 | 0 | 0 | 9 | 0 | 4 | 84% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-14 Proving Ground and lab | 227 | 147 | 2 | 0 | 39 | 0 | 39 | 65% | 2026-12-20 | 128 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
+| m-21 Bot core and arbiter | 217 | 141 | 1 | 0 | 68 | 0 | 5 | 65% | 2026-12-19 | 27 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
+| m-22 Agency, ladder and epics | 56 | 31 | 0 | 0 | 7 | 0 | 8 | 55% | 2026-12-19 | 103 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| m-23 Lab ops and tooling | 82 | 70 | 0 | 0 | 9 | 0 | 2 | 85% | 2026-12-19 | 8 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 91 | 0 | 0 | 10 | 0 | 1 | 88% | 2026-12-19 | 7 | TASK-75146 dxreframe |
-| m-10 Backlog and merge tooling | 106 | 91 | 0 | 0 | 9 | 0 | 6 | 86% | 2026-12-18 | 15 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
-| m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 38 | 1 | 0 | 7 | 0 | 15 | 58% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
-| m-19 Watch screen and UI | 231 | 204 | 2 | 0 | 20 | 0 | 5 | 88% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
-| m-16 Quests and navigation | 148 | 108 | 0 | 0 | 34 | 0 | 4 | 73% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
-| m-26 Skill proof | 54 | 29 | 0 | 1 | 2 | 0 | 22 | 54% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
-| m-1 Friends build | 59 | 49 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-13 | 18 | - |
-| m-18 Upstream PRs (decomp) | 159 | 154 | 0 | 0 | 2 | 0 | 3 | 97% | 2026-12-12 | 6 | TASK-59910 imbueverify, TASK-69134 elverify, TASK-45 upstream-next |
-| m-25 Fidelity gates | 32 | 23 | 0 | 0 | 1 | 0 | 2 | 72% | 2026-12-11 | 9 | TASK-216 ready-audit, TASK-53103 rung |
-| m-2 Fidelity Gate A | 40 | 19 | 0 | 0 | 2 | 0 | 3 | 48% | 2026-12-10 | 57 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
+| m-10 Backlog and merge tooling | 106 | 92 | 0 | 0 | 9 | 0 | 5 | 87% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
+| m-13 Dark ledger | 36 | 19 | 0 | 0 | 1 | 8 | 0 | 53% | 2026-12-18 | 16 | - |
+| m-17 Combat (legacy) | 92 | 71 | 0 | 0 | 11 | 0 | 8 | 77% | 2026-12-18 | 30 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
+| m-6 Combat loadout | 65 | 38 | 1 | 0 | 7 | 0 | 13 | 58% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
+| m-19 Watch screen and UI | 232 | 207 | 2 | 0 | 17 | 0 | 6 | 89% | 2026-12-17 | 20 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
+| m-16 Quests and navigation | 148 | 112 | 0 | 0 | 32 | 0 | 3 | 76% | 2026-12-16 | 35 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-74618 zonepick |
+| m-26 Skill proof | 54 | 29 | 0 | 1 | 2 | 0 | 8 | 54% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
+| m-1 Friends build | 59 | 55 | 0 | 0 | 1 | 0 | 0 | 93% | 2026-12-13 | 9 | - |
+| m-18 Upstream PRs (decomp) | 159 | 157 | 0 | 0 | 2 | 0 | 0 | 99% | 2026-12-12 | 2 | - |
+| m-25 Fidelity gates | 32 | 26 | 0 | 0 | 0 | 0 | 0 | 81% | 2026-12-11 | 7 | - |
+| m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
 | m-5 Vault tabs | 43 | 37 | 0 | 0 | 3 | 0 | 1 | 86% | 2026-12-10 | 3 | TASK-1333 fam-vaulttabs |
-| m-20 Loot and vault (legacy) | 60 | 48 | 0 | 0 | 10 | 0 | 2 | 80% | 2026-12-09 | 13 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-4 Find the fun | 91 | 67 | 0 | 0 | 14 | 0 | 2 | 74% | 2026-11-30 | 39 | TASK-108 qdensity, TASK-115 qqueue |
+| m-20 Loot and vault (legacy) | 60 | 51 | 0 | 0 | 8 | 0 | 0 | 85% | 2026-12-09 | 9 | - |
+| m-4 Find the fun | 91 | 78 | 0 | 0 | 5 | 0 | 0 | 86% | 2026-11-30 | 21 | - |
 | m-9 Dark ledger closeout | 36 | 35 | 0 | 0 | 1 | 0 | 0 | 97% | 2026-11-29 | 1 | - |
-| m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-11-07 | 3 | TASK-40 tpreserve-live |
+| m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 0 | 94% | 2026-11-07 | 1 | - |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-11 Legit hero generator and test heroes | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |

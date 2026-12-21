@@ -29,10 +29,12 @@ owns:
   - "data/darklaunch.json"
 exclusive: []
 contracts: []
-result: "Tick line built behind bot.tickLogSec (default 0, dark-launch row), rate-limited by the bot clock, facts of the arbiter view, independent of the shadow; the replay (d2arbiter, -follow) reads tick lines and skips minute lines then. Offline tests only, NOT verified live: no sandbox night recorded yet (procedure in docs/design/ticklog-t4.md). Not build-specific. Remaining (live): the sandbox night recording and replay (AC 2). Remaining (live): AC 2 replay of one real sandbox night. Remaining (live): AC 2 replay of one real sandbox night with -follow documented. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Replay of one real sandbox night with -follow documented."
+result: "Tick line built behind bot.tickLogSec (default 0, dark-launch row), rate-limited by the bot clock, facts of the arbiter view, independent of the shadow; the replay (d2arbiter, -follow) reads tick lines and skips minute lines then. Offline tests only, NOT verified live: no sandbox night recorded yet (procedure in docs/design/ticklog-t4.md). Not build-specific. Remaining (live): the sandbox night recording and replay (AC 2). Remaining (live): AC 2 replay of one real sandbox night. Remaining (live): AC 2 replay of one real sandbox night with -follow documented. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Replay of one real sandbox night with -follow documented. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 partial: true
 partial_reason: "merged on origin/main (ee716b023 Merge agent/ticklog: ticklog: tests, ledger row, k); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Replay of one real sandbox night with -follow documented"
 merge_hash: "ee716b023"
+lane: later
+live_check: "set bot.tickLogSec on one sandbox night, replay it with d2arbiter -follow and document the replay in docs/arbiter.md; success = the replay reads the tick lines and skips minute lines"
 ---
 
 ## Description

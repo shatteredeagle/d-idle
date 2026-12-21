@@ -1,7 +1,7 @@
 ---
 id: TASK-123
 title: 'updboot: boot shim, automatic rollback and update drills'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-07T23:28:00Z'
@@ -10,12 +10,10 @@ labels:
   - container
   - drill
   - tester
-  - lane-lab
+  - lane-ship
 milestone: m-1
 dependencies:
-  - TASK-25
   - TASK-120
-  - TASK-31
 priority: high
 ordinal: 116000
 card: "updboot"
@@ -29,7 +27,9 @@ owns:
   - "tools/release"
 exclusive: []
 contracts: []
-result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: worker host drills update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image."
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: worker host drills update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image. Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Boot shim code and offline tests are merged; the container drills were never run and the product ships as the stand-alone app (ADR 0032)."
+lane: "parked"
+lane_note: "container drills (update, bad update rolls back, hash mismatch, bad signature, offline, image upgrade) need a built tester image; docs/self-update-drill.md says no image was built; the container is the second packaging (ADR 0032); unfreeze: container packaging is revived"
 ---
 
 ## Description

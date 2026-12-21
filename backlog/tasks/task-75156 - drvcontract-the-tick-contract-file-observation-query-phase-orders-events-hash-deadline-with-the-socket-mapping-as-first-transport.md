@@ -16,7 +16,7 @@ priority: low
 ordinal: 69078000
 card: "drvcontract"
 branch: agent/drvcontract
-lane: next
+lane: later
 verified: U
 owns:
   - "docs/contracts/driver-tick.md"

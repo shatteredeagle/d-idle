@@ -17,6 +17,7 @@ card: "stdmissing"
 branch: agent/stdmissing
 lane: next
 verified: U
+lane_note: "scope (backlog cleanup 2026-12-20): wingate.py lives in the private ops repo (tools/wingate.py, tests tools/test_gatelogs.py already recognise the line), not in tools/ci/; the classify and retry change is an ops-repo commit, this repo's part is tools/ci/windows-check.sh and its test"
 owns:
   - "tools/ci/windows-check.sh"
   - "tools/ci/wingate.py"

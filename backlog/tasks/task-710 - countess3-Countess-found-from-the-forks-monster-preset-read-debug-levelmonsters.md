@@ -28,7 +28,8 @@ exclusive:
   - "fork-branch:didle/level-monsters-20261121"
 contracts: []
 lane: next
-result: " Remaining (live): ACs 2 and 3 fork verb differential and the Paladin 11 run. closecards3: status set to Done, merged on main; only the live or lab boxes above remain open (listed in Remaining). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: fork verb built and differential 0 differences (live-check)."
+result: "Remaining (live): ACs 2 and 3 fork verb differential and the Paladin 11 run. closecards3: status set to Done, merged on main; only the live or lab boxes above remain open (listed in Remaining). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: fork verb built and differential 0 differences (live-check). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+live_check: "1) build the fork verb debug levelmonsters and run the differential, success = 0 differences; 2) Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/act1.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) row act1.forgotten.countess with the new binary, Paladin 11"
 ---
 
 ## Description

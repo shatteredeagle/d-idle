@@ -1,7 +1,7 @@
 ---
 id: TASK-103
 title: 'fid-poison-res-diag: diagnose Freshe poison resist 6 in d2d, absent in game.exe'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-07T21:49:00Z'
@@ -21,7 +21,9 @@ owns:
   - "docs/research/fid-poisonres-trace.md"
 exclusive: []
 contracts: []
-lane: next
+lane: parked
+lane_note: "blocked by TASK-72 fid-probe-readers (Deferred, paused by direction review 2026-11-07): no d2d item reader with socket contents. Unpark when TASK-72 reopens."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -38,3 +40,9 @@ Matrix rows IT04 ST06. Evidence: docs/research/fidelity-probe-run1.md finding 3 
 - [ ] #2 game.exe side read for the same item (rule or reader scope)
 - [ ] #3 Verdict: d2d bug, game.exe reader scope, or equal; matrix row updated
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: blocked by TASK-72 fid-probe-readers (Deferred, paused by direction review 2026-11-07): no d2d item reader with socket contents. Unpark when TASK-72 reopens.
+<!-- SECTION:NOTES:END -->

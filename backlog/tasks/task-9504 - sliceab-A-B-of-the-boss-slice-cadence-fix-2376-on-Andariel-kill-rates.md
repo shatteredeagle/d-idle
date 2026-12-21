@@ -1,7 +1,7 @@
 ---
 id: TASK-9504
 title: 'sliceab: A/B of the boss slice cadence fix (#2376) on Andariel kill rates'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T18:22:00Z'
@@ -17,13 +17,14 @@ no_milestone: "follows gameclock probe"
 branch: agent/sliceab
 lane: next
 verified: U
-controls: TODO
+controls: "free: this card never ran; the measured runs and their controls are on TASK-9902 and TASK-10501"
+evidence: "docs/probes/slice-ab2-2026-12-07.md (TASK-10501 Done)"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/slice-ab-2026-12-07.md"
   - "data/seeds/heldout.d/sliceab.json"
-partial: true
-partial_reason: "A/B not run: M4 lab disk full, M1 over cap; blocked on the lab, see the probe doc"
-result: "NOT RUN: #2376 merged 13:06 EST (merge commit dc731ef37, A = aea09fcd3), but the M4 Mac lab disk was full (about 110 MB free, 46 GB of old run dirs under maclab/runs) so every job died in the Go build with no space left on device; M1 over cap. No kill counts exist. Seeds registered, exact launch commands in docs/probes/slice-ab-2026-12-07.md. Not verified live."
+result: "obsolete: the A/B was run by the follow-ups TASK-9902 (sliceab2, Sorceress 12/12 vs 12/12, Paladin 11/12 vs 9/12) and TASK-10501 (sliceab3, pooled Paladin 32 of 36 vs 32 of 36, no difference), docs/probes/slice-ab-2026-12-07.md and slice-ab2-2026-12-07.md. This card itself ran nothing (disk full). Closed by backlog cleanup 2026-12-20."
 exclusive: []
 contracts: []
 ---

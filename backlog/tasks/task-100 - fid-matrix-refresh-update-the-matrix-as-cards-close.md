@@ -1,7 +1,7 @@
 ---
 id: TASK-100
 title: 'fid-matrix-refresh: update the matrix as cards close'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-07T18:04:00Z'
@@ -17,13 +17,14 @@ dependencies: []
 priority: low
 ordinal: 98000
 card: "fid-matrix-refresh"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/fid/fid-matrix-refresh.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: docs/research/fidelity-matrix.md is updated by the cards that change its rows (last change 242317c3db, 2026-12-10); a separate refresh card adds nothing. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "git log docs/research/fidelity-matrix.md (242317c3db)"
 ---
 
 ## Description
