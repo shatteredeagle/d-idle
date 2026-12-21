@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 )
 
