@@ -35,7 +35,14 @@
 | task (backlog/tasks) | status | agent | owns | exclusive |
 |---|---|---|---|---|
 | fid-poison-res-diag | deferred | - | `docs/research/fid-poisonres-trace.md` | - |
+| summonerstall | deferred | - | `internal/bot/`<br>`internal/nav/`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md` | - |
+| drillskills | deferred | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/scenarios/necro.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| act2night | deferred | - | `internal/bot/`<br>`tools/provingground/scenarios/stepexec-act2chunks.json` | - |
+| durieltyrael | deferred | - | `internal/questboard/`<br>`internal/task/`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go` | - |
+| drilldrivers | deferred | - | `internal/combat/`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/scenarios/necro.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
+| amazonbow | deferred | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
+| clsfix | deferred | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | ghcrpublish | deferred | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | updboot | deferred | - | `cmd/didleboot`<br>`docs/self-update-drill.md`<br>`deploy/d2d-container/Dockerfile.d2d`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/update_image_test.go`<br>`internal/selfupdate`<br>`tools/release` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
@@ -69,16 +76,20 @@
 | skpbarb | deferred | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| bossstage2 | deferred | - | `internal/boss/`<br>`docs/boss-staging.md` | - |
 | dark-boss.retreat | deferred | - | `data/darklaunch/boss.retreat.json` | - |
 | dark-bot.savePointCapMin | deferred | - | `data/darklaunch/bot.savePointCapMin.json` | - |
 | dark-bot.savePointInPlace | deferred | - | `data/darklaunch/bot.savePointInPlace.json` | - |
 | dark-bot.savePointRiskPct | deferred | - | `data/darklaunch/bot.savePointRiskPct.json` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| castlen | deferred | - | `internal/combat/castgap.go`<br>`internal/combat/castgap_test.go`<br>`internal/combat/classdata/basic.json`<br>`docs/fixcastgap.md` | - |
 | sorcstatic | deferred | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
 | respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
+| necroneeds | deferred | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
+| monstand | deferred | - | `internal/env/tuning_combat.go`<br>`internal/combat/threat.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/classdata/standers.json`<br>`data/darklaunch/combat.standOK.json` | - |
 | recoverypace | deferred | - | `docs/soaks/recoverypace.md`<br>`docs/probes/recoverypace/`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/tuning.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
@@ -209,6 +220,7 @@
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
+| bcleanverify2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify2-2026-12-20.md` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -256,6 +268,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a581075750 12-20 20:43 `Merge agent/bclean-verify2: Merge branch 'main' into bclean-verify2` (bclean-verify2)
+- 085be9169d 12-20 20:41 `Merge branch 'main' into bclean-verify2` (-)
 - 37260e60c7 12-20 20:11 `Merge agent/pprofroutes: Merge branch 'main' into pprofroutes` (pprofroutes)
 - 83cabd7457 12-20 20:09 `Merge branch 'main' into pprofroutes` (-)
 - 1f82e5ceec 12-20 20:08 `Merge agent/bclean-deferred-dark: Merge branch 'main' into bclean-deferred-dark` (bclean-deferred-dark)
@@ -264,6 +278,4 @@
 - 4817c77338 12-20 20:03 `Merge agent/bclean-proposed1: Merge branch 'main' into bclean-proposed1` (bclean-proposed1)
 - 4305a3e706 12-20 20:03 `Merge agent/bclean-verify1: Merge branch 'main' into bclean-verify1` (bclean-verify1)
 - 40cb9f59d3 12-20 19:58 `Merge branch 'main' into bclean-proposed2` (-)
-- 3aa0d7911d 12-20 19:58 `Merge branch 'main' into bclean-proposed1` (-)
-- d84d6ed4b9 12-20 19:58 `Merge branch 'main' into bclean-verify1` (-)
 <!-- statusgen:end -->
