@@ -134,14 +134,13 @@ backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
-backlog/tasks/  credit-runner  bcleanverify3
-backlog/tasks/  credit-runner  bcleanverify4
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/d2dwire.go  credit-runner  causefields-bot
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
@@ -168,6 +167,7 @@ data/capabilities/proven.json  live-agent  skp-paladin-hammerdinzeal
 data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
@@ -210,8 +210,6 @@ docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleande
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
-docs/probes/backlog-cleanup-verify3-2026-12-20.md  credit-runner  bcleanverify3
-docs/probes/backlog-cleanup-verify4-2026-12-20.md  credit-runner  bcleanverify4
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
@@ -226,8 +224,10 @@ docs/probes/dx-wirelive.md  credit-runner  dxwirelive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
+docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
+docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/questboard.md  credit-runner  mercplayer
@@ -235,6 +235,7 @@ docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
+docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -249,6 +250,9 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/earlyroute.go  credit-runner  archetypesrc
+internal/bot/invariants.go  credit-runner  stallinv
+internal/bot/invariants_test.go  credit-runner  stallinv
+internal/bot/loop.go  credit-runner  causefields-bot
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
@@ -257,6 +261,8 @@ internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
+internal/bot/shadow.go  credit-runner  shadowout
+internal/bot/shadow_test.go  credit-runner  shadowout
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
@@ -280,6 +286,7 @@ internal/d2/classtraits.go  credit-runner  archetypesrc
 internal/d2/classtraits.json  credit-runner  necromerc
 internal/d2/classtraits.json  credit-runner  palmercprayer
 internal/d2dctl/client.go  credit-runner  ticksync1
+internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
 internal/d2dctl/respec.go  credit-runner  respecdriver
@@ -295,6 +302,7 @@ internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_respec.go  credit-runner  respecdriver
@@ -363,9 +371,11 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/knobs3way_check.py  credit-runner  cfg3waychk
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
+tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
@@ -373,6 +383,9 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
+tools/provingground/knobs3way.sh  credit-runner  cfg3way
+tools/provingground/rowmetrics.py  credit-runner  panel2
+tools/provingground/rowmetrics_test.py  credit-runner  panel2
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
