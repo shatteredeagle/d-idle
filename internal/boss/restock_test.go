@@ -40,10 +40,10 @@ func TestRestockVisitAndMercShare(t *testing.T) {
 		{"paladin short kit merc", "paladin", true, 2, true, true, true, true, 4},
 		{"sorceress short kit merc", "sorceress", false, 2, true, true, true, true, 4},
 		{"paladin short kit no merc", "paladin", true, 2, false, true, true, true, 0},
-		{"sorceress full kit", "sorceress", false, 8, true, true, true, false, 0},
-		{"paladin full hero kit merc owed", "paladin", true, 4, true, true, true, true, 4},
+		{"sorceress full kit", "sorceress", false, 12, true, true, true, false, 0},
+		{"paladin full hero kit merc owed", "paladin", true, 8, true, true, true, true, 4},
 		{"paladin knob off", "paladin", true, 2, true, false, true, false, 0},
-		{"sorceress share off full hero kit", "sorceress", false, 4, true, true, false, false, 0},
+		{"sorceress share off full hero kit", "sorceress", false, 8, true, true, false, false, 0},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			d := &feederDuel{duel: newDuel(250, 1, 12, c.melee)}
@@ -72,10 +72,10 @@ func TestStockFor(t *testing.T) {
 	for _, class := range []string{"paladin", "sorceress"} {
 		h := Hero{Class: class, Melee: class == "paladin"}
 		st, sh, ok := StockFor(NameAndariel, h, true)
-		if !ok || st != 8 || sh != 4 {
+		if !ok || st != 12 || sh != 4 {
 			t.Errorf("%s with merc: %d %d %v", class, st, sh, ok)
 		}
-		if st, sh, _ := StockFor(NameAndariel, h, false); st != 4 || sh != 0 {
+		if st, sh, _ := StockFor(NameAndariel, h, false); st != 8 || sh != 0 {
 			t.Errorf("%s no merc: %d %d", class, st, sh)
 		}
 	}

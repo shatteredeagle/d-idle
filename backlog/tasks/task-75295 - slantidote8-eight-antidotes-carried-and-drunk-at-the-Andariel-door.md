@@ -14,12 +14,13 @@ priority: medium
 ordinal: 69168000
 card: "slantidote8"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/slantidote8
 lane: next
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: Andariel rows preAntidotes 1 -> 8 and carryAntidotes 4 -> 8 (all five class rows, data only, no knob); the gate takes the stock from the row (max with the plan), so gate.go is unchanged; two-build tests (Sorceress, Paladin) drink 8 and read 8/8 (12 with a living merc, mercShare 4 on top, unchanged)"
+evidence: "go test -p 1 -count=1 -short ./internal/boss ./internal/task ./internal/plandata ./internal/effcfg ./internal/combat ./internal/bot; effcfg --app hash unchanged 74cf2b26a97d"
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'live reading (criterion 2) not taken'
 live_check: "lane-lab: one arm group on the earned Andariel run; read poison damage share and deaths per arm."
 owns:
   - "internal/boss/encounters.json"
@@ -48,6 +49,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
 - [ ] #2 Live check (lane-lab): one arm group on the earned Andariel run; read poison damage share and deaths per arm.
 <!-- AC:END -->
