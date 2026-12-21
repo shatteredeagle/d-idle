@@ -272,7 +272,6 @@
 | linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | census2-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
-| beltrepair | proposed | - | `internal/town/belt/`<br>`internal/town/beltfill.go`<br>`internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfix_test.go`<br>`internal/town/beltfix6_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

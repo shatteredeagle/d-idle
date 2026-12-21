@@ -1,10 +1,11 @@
 ---
 id: TASK-75275
 title: 'beltrepair: free an over-plan healing column so mana regains its columns'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T12:45:00Z'
+updated_date: '2026-12-21T13:15:00Z'
 labels:
   - bot
   - bot-fix
