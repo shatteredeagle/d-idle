@@ -94,6 +94,7 @@ type observer struct {
 	lastProgress  time.Time
 	campaignAt    time.Time // last campaign progress (stall.go): kill or xp, non-town area entered, purchase, quest step
 	rearmAt       time.Time
+	crowdBrk      crowdBreaker // crowdbreak.go
 	real          uint64       // progress that resets the failsafe ladder
 	realWall      atomic.Int64 // wall-clock unix nanos of the last progress the acting goroutine made (beat; heartbeat for the d2bot watchdog, see LastStep)
 	questStepAt   time.Time    // last quest step (townloop.go)

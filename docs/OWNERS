@@ -134,7 +134,7 @@ backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
 backlog/tasks/  credit-runner  bcleanverify1
-backlog/tasks/  credit-runner  bcleanverify2
+backlog/tasks/  credit-runner  bcleanverify3
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
@@ -193,6 +193,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  crowdtrip
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/merc-revive.md  credit-runner  mercplayer
@@ -209,7 +210,7 @@ docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleande
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
-docs/probes/backlog-cleanup-verify2-2026-12-20.md  credit-runner  bcleanverify2
+docs/probes/backlog-cleanup-verify3-2026-12-20.md  credit-runner  bcleanverify3
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
@@ -246,7 +247,11 @@ internal/boss/encounters.json  credit-runner  act2thawing
 internal/bot/  credit-runner  mercplayer
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
+internal/bot/crowdbreak.go  credit-runner  crowdtrip
+internal/bot/crowdtrip_test.go  credit-runner  crowdtrip
 internal/bot/earlyroute.go  credit-runner  archetypesrc
+internal/bot/loop.go  credit-runner  crowdtrip
+internal/bot/observe.go  credit-runner  crowdtrip
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
@@ -293,6 +298,7 @@ internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/tuning_bot.go  credit-runner  crowdtrip
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_respec.go  credit-runner  respecdriver
@@ -360,6 +366,7 @@ internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  crowdtrip
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing

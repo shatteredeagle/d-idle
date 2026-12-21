@@ -1,7 +1,7 @@
 ---
 id: TASK-2343
 title: 'sheetisolation: policy rows share no knob and no point (data test)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
@@ -10,7 +10,6 @@ labels:
   - bot
   - chore
   - ladder
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -22,7 +21,7 @@ verified: offline
 owns:
   - "internal/decide/policy_isolation_test.go"
 evidence: "docs/design/player-questions-review-2026-12-05.md (review, read-only; sections named in the description)"
-result: "internal/decide/policy_isolation_test.go: no knob and no decision point is set by two rows today (known-exception lists are empty); prints rows 16, visible options 53, product 99,202,320, 19,840,464 without unlock-gated options (matches the review). No behaviour or data change."
+result: "internal/decide/policy_isolation_test.go: no knob and no decision point is set by two rows today (known-exception lists are empty); prints rows 16, visible options 53, product 99,202,320, 19,840,464 without unlock-gated options (matches the review). No behaviour or data change. Cleanup 2026-12-20: closed offline: decision-data tests and docs are the whole deliverable (ADR 0034, no live questions); no live check exists."
 controls: "not a measurement yet: proposal card; the variable-control lines are filled when the card is pulled"
 exclusive: []
 contracts: []

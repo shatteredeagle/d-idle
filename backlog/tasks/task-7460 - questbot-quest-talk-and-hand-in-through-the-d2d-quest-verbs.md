@@ -10,7 +10,7 @@ labels:
   - bot
   - feature
   - unverified-live
-  - lane-bot
+  - lane-core
 dependencies: []
 priority: medium
 ordinal: 734200
@@ -21,6 +21,8 @@ lane: next
 verified: U
 ship: on
 evidence: "bot log line 'npc: talk by verb' (and 'npc: quest verb failed before the talk opened, using the click dialogue' on a fallback) once the lab image carries fork branch didle/quest-verbs"
+live_check: "Earned run on an engine pin whose capability list includes input.quest-talk; success: log line `npc: talk by verb` for the hand-in and the Akara reward, no `quest verb failed before the talk opened` fallback line"
+lane_note: "needs-triage finding: knob quests.talkVerb defaults to 1 but needs the connected d2d to list input.quest-talk; in 11 earned logs `npc: talk by verb` and `npc: quest verb` appear 0 times, so the engine pin of those runs did not offer the verbs. Question: which engine pin carries input.quest-talk?"
 owns:
   - "internal/d2dctl/quest_verbs.go"
   - "internal/d2dctl/quest_verbs_test.go"
@@ -34,7 +36,7 @@ owns:
   - "internal/town/service_verb.go"
   - "internal/town/service_verb_test.go"
   - "internal/env/tuning_quests.go"
-result: "Typed d2dctl wrappers for quest talk/status/hear/close/service/text (refusals as VerbRefusal, caps input.quest-talk); input.QuestVerbs implemented by the d2d controller; talk.Adapter (the hand-in tap, the auto runner and every quest talk go through it) uses the verbs when caps list input.quest-talk and knob quests.talkVerb (default 1) is on: one talk per call, the greeting does the step, a topic is heard only when no greeting played (several topics: matched by title text read at run time, never stored), close, the Akara skill-point check; Charsi's imbue and Larzuk's sockets by quest service on the town's chosen item (or the player's choice, pick imbue:<id> / sockets:<id>). Fallback to the click dialogue on any non-rule failure before the talk opened; rule refusals and failures after it opened fail the step with the reason (board attempts and park as before). Tests offline on fakes, Sorceress and Paladin. NOT verified live (the lab engine has no quest verbs yet). Build-specific: none (NPC classes from the talk tables, item choice from PickImbue's class weights)."
+result: "Typed d2dctl wrappers for quest talk/status/hear/close/service/text (refusals as VerbRefusal, caps input.quest-talk); input.QuestVerbs implemented by the d2d controller; talk.Adapter (the hand-in tap, the auto runner and every quest talk go through it) uses the verbs when caps list input.quest-talk and knob quests.talkVerb (default 1) is on: one talk per call, the greeting does the step, a topic is heard only when no greeting played (several topics: matched by title text read at run time, never stored), close, the Akara skill-point check; Charsi's imbue and Larzuk's sockets by quest service on the town's chosen item (or the player's choice, pick imbue:<id> / sockets:<id>). Fallback to the click dialogue on any non-rule failure before the talk opened; rule refusals and failures after it opened fail the step with the reason (board attempts and park as before). Tests offline on fakes, Sorceress and Paladin. NOT verified live (the lab engine has no quest verbs yet). Build-specific: none (NPC classes from the talk tables, item choice from PickImbue's class weights). Cleanup 2026-12-20: stays Verify; lane label bot changed to core (owns d2dctl and input)."
 exclusive: []
 contracts: []
 ---

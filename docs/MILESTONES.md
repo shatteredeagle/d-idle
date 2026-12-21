@@ -50,16 +50,16 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1200 | 905 | 4 | 0 | 213 | 0 | 62 | 75% | 2026-12-21 | 184 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1200 | 954 | 4 | 0 | 160 | 0 | 62 | 80% | 2026-12-21 | 173 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| m-14 Proving Ground and lab | 230 | 151 | 2 | 0 | 33 | 0 | 41 | 66% | 2026-12-21 | 129 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
-| m-14 Proving Ground and lab | 228 | 151 | 2 | 0 | 32 | 0 | 40 | 66% | 2026-12-20 | 128 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-21 Bot core and arbiter | 217 | 144 | 1 | 0 | 64 | 0 | 5 | 66% | 2026-12-19 | 27 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
+| m-21 Bot core and arbiter | 217 | 146 | 1 | 0 | 61 | 0 | 5 | 67% | 2026-12-19 | 27 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |
 | m-22 Agency, ladder and epics | 56 | 31 | 0 | 0 | 7 | 0 | 8 | 55% | 2026-12-19 | 103 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 82 | 70 | 0 | 0 | 9 | 0 | 2 | 85% | 2026-12-19 | 8 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 94 | 0 | 0 | 7 | 0 | 1 | 91% | 2026-12-19 | 6 | TASK-75146 dxreframe |
-| m-10 Backlog and merge tooling | 106 | 93 | 0 | 0 | 8 | 0 | 5 | 88% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
+| m-10 Backlog and merge tooling | 106 | 96 | 0 | 0 | 5 | 0 | 5 | 91% | 2026-12-18 | 13 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 19 | 0 | 0 | 1 | 8 | 0 | 53% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 8 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 42 | 1 | 0 | 1 | 0 | 13 | 65% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |

@@ -10,15 +10,16 @@ labels:
   - ops
   - bug
   - unverified-live
-  - lane-bot
+  - lane-core
 dependencies: []
 priority: high
 ordinal: 735000
 card: "d2denvfix"
 no_milestone: "urgent regression fix for the Mac app"
 branch: agent/d2denvfix
-lane: next
+lane: later
 verified: offline
+live_check: "Mac mini app start with D2D_USER_DIR set in the caller's environment; success: the d2d child process uses that directory (no per-instance darwin directory is added); go test of d2denv and d2dinput caller-wins already green"
 owns:
   - "internal/d2denv/proc.go"
   - "internal/d2denv/userdir_test.go"
@@ -27,7 +28,7 @@ owns:
   - "internal/d2dinput/lifecycle.go"
   - "docs/probes/d2denv-darwin-userdir-2026-12-05.md"
 evidence: "go test -p 1 ./internal/d2denv ./internal/d2dinput ./cmd/didlebundle ./cmd/d2bot ./internal/gclock ok; GOOS=darwin/windows vet ok; live proof is the macbuild4 drill, to be re-run"
-result: "UserDirEnv(goos, configDir, env) adds the darwin per-instance D2D_USER_DIR only when env has none; both callers (d2denv.Proc.Start, d2dinput lifecycle) pass cmd.Env. Table tests incl. caller-wins for every GOOS. NOT verified live on a Mac."
+result: "UserDirEnv(goos, configDir, env) adds the darwin per-instance D2D_USER_DIR only when env has none; both callers (d2denv.Proc.Start, d2dinput lifecycle) pass cmd.Env. Table tests incl. caller-wins for every GOOS. NOT verified live on a Mac. Cleanup 2026-12-20: stays Verify; lane label changed from bot to core (owns internal/d2denv and d2dinput)."
 exclusive: []
 contracts: []
 controls: "caller-wins test in internal/d2denv for every GOOS"

@@ -20,6 +20,8 @@ branch: agent/potionpause
 lane: next
 verified: U
 ship: on
+live_check: "Earned Paladin run with a refused quest step wait; success: no `invariant potion-not-drunk` with hostiles near during a loop pause"
+lane_note: "needs-triage: `invariant potion-not-drunk` fired in an earned run (2026-12-16, life 49 percent against line 50, beltHP 4, hostiles 17, step Walking to Catacombs Level 3), so a drink gap still happens during a walk step; question: is that inside the watched pause, or another gap?"
 owns:
   - "internal/bot/fieldpause.go"
   - "internal/bot/fieldpause_test.go"
@@ -27,7 +29,7 @@ owns:
   - "internal/bot/loop.go"
   - "internal/env/tuning_bot.go"
 evidence: "earned Paladin seed 2601 (job 20261206-183352-61d8d-c306c6, bot.log line 29394): Blood Raven travel step refused too_weak each board tick, handleRefused paused 15 s with no guard; tick life_pct 83 at vtMs 4863560, fight start hp 0 at 4881560 with 9 hostiles near; autopsy 8 hp potions, 0 drunk, 0 s under the drink line. go test -run Pause ./internal/bot (Paladin + Sorceress)."
-result: "Root cause: the loop's own pauses (refused step 15 s, failed step, gate) sleep the lockstep clock with no guard, so monsters hit a hero nobody reads; not a belt/hotkey problem (belt 8 hp in 8 boxes, earlier drinks worked). Fix: pause() is watched in the field (a game read + the safety check each 100 ms slice, drinks spaced by combat.potionGapMs, skipped in town, while an action runs, frozen or player-paused); the refusal pause also checks first and ends when a hostile is within combat.fightRadius. Knob bot.fieldPauseWatch (1, ship on; 0 = old blind pause). Class-agnostic, no build data. Verified offline only (fake rig, Paladin and Sorceress); NOT verified live."
+result: "Root cause: the loop's own pauses (refused step 15 s, failed step, gate) sleep the lockstep clock with no guard, so monsters hit a hero nobody reads; not a belt/hotkey problem (belt 8 hp in 8 boxes, earlier drinks worked). Fix: pause() is watched in the field (a game read + the safety check each 100 ms slice, drinks spaced by combat.potionGapMs, skipped in town, while an action runs, frozen or player-paused); the refusal pause also checks first and ends when a hostile is within combat.fightRadius. Knob bot.fieldPauseWatch (1, ship on; 0 = old blind pause). Class-agnostic, no build data. Verified offline only (fake rig, Paladin and Sorceress); NOT verified live. Cleanup 2026-12-20: stays Verify with a finding (one potion-not-drunk firing with 17 hostiles near during a walk step)."
 exclusive: []
 contracts: []
 ---

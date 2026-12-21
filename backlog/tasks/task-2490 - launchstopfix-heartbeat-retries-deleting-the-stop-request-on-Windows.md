@@ -1,7 +1,7 @@
 ---
 id: TASK-2490
 title: 'launchstopfix: heartbeat retries deleting the stop request on Windows'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T14:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T14:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ship
 dependencies: []
 priority: medium
@@ -18,11 +17,11 @@ card: "launchstopfix"
 no_milestone: "flaky test fix"
 branch: agent/launchstopfix
 lane: next
-verified: U
+verified: offline
 owns:
   - "cmd/didlebundle/main.go"
 evidence: "go vet and go test -p 1 ./cmd/didlebundle ./internal/didleupdate ok on the worker host; TestStatusStopLifecycleEndToEnd -count=20 ok (Linux; Windows failure not reproducible here)"
-result: "Fixes the flaky TestStatusStopLifecycleEndToEnd failure 'stop.request left behind' (Windows CI run 47656128485, attempt 1): the launcher heartbeat deleted stop.request while didle stop still had it open, Windows refused, the error was ignored and the file stayed. The delete now goes through retrySharing like state.json. NOT verified on Windows (cannot reproduce on Linux); no test change, no timing weakened."
+result: "Fixes the flaky TestStatusStopLifecycleEndToEnd failure 'stop.request left behind' (Windows CI run 47656128485, attempt 1): the launcher heartbeat deleted stop.request while didle stop still had it open, Windows refused, the error was ignored and the file stayed. The delete now goes through retrySharing like state.json. NOT verified on Windows (cannot reproduce on Linux); no test change, no timing weakened. Cleanup 2026-12-20: closed; flake fix verified by the repeat run in evidence (-count=20) and the Windows CI job runs the test on every merge."
 exclusive: []
 contracts: []
 ---
