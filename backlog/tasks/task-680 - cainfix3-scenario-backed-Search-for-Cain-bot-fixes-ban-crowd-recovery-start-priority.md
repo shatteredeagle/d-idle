@@ -30,11 +30,12 @@ owns:
   - "tools/provingground/scenarios/cain.json"
 exclusive: []
 contracts: []
-result: "GREEN on the builder lab slots (CHEATED setups, mechanics only): cain.stones Paladin 11 and Sorceress 3, cain.cage both, cain.scroll Sorceress 3. cain.chain Paladin 11 is FLAKY, not green: GREEN once without the d2bot adapter wiring of the crowd override, RED once with it (potion trip out of Tristram returns by a stale town portal, see docs/probes/provingground-cainfix3-2026-11-19.md). F1 ban waiver and F2 override are unit-tested; no run hit a death ban. Build-specific data: Chunk.noGold in data/questboard/act1.json, knob combat.crowdAbandonQuestN. Remaining (lab): AC 3 cain.chain Paladin 11 is flaky, not green. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: cain.chain Paladin seed 11 (flaky, see result)."
+result: "GREEN on the builder lab slots (CHEATED setups, mechanics only): cain.stones Paladin 11 and Sorceress 3, cain.cage both, cain.scroll Sorceress 3. cain.chain Paladin 11 is FLAKY, not green: GREEN once without the d2bot adapter wiring of the crowd override, RED once with it (potion trip out of Tristram returns by a stale town portal, see docs/probes/provingground-cainfix3-2026-11-19.md). F1 ban waiver and F2 override are unit-tested; no run hit a death ban. Build-specific data: Chunk.noGold in data/questboard/act1.json, knob combat.crowdAbandonQuestN. Remaining (lab): AC 3 cain.chain Paladin 11 is flaky, not green. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: cain.chain Paladin seed 11 (flaky, see result). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: next
 partial: true
 partial_reason: "merged on origin/main (210163518 Merge agent/cainfix3: cainfix3: record the flaky c); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 cain.chain Paladin seed 11 (flaky, see result)"
 merge_hash: "210163518"
+live_check: "cain.chain Paladin seed 11 on a lab slot, three runs: success = GREEN 3 of 3 with the d2bot crowd-override adapter wiring in (was GREEN once, RED once, flaky); writes after start 0"
 ---
 
 ## Description

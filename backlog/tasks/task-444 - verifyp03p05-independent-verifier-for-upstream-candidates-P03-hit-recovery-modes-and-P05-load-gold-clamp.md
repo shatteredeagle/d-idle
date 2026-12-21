@@ -20,9 +20,11 @@ card: "verifyp03p05"
 owns:
   - "docs/upstream/verifier-p03-p05-2026-11-14.md"
 exclusive: []
-result: "P05 PASS WITH CHANGES, P03 PASS WITH CHANGES (not postable: clang-tidy 3 errors, restart claim lacks an oracle, block_len.py game never run); d2d side V run on the NAS builder (17,195/34,314 -> 0, R 10 15 -> 10 10, 363/539 -> 0), game side S; not verified live, no emulator run (worker host off limits) closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Emulator runs done on the worker host (live/emulator; blocked today, the worker host off limits)."
+result: "P05 PASS WITH CHANGES, P03 PASS WITH CHANGES (not postable: clang-tidy 3 errors, restart claim lacks an oracle, block_len.py game never run); d2d side V run on the NAS builder (17,195/34,314 -> 0, R 10 15 -> 10 10, 363/539 -> 0), game side S; not verified live, no emulator run (worker host off limits) closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Emulator runs done on the worker host (live/emulator; blocked today, the worker host off limits). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, needs-triage: are upstream candidates P03 (hit recovery modes) and P05 (load gold clamp) still wanted? Verdict was PASS WITH CHANGES, not postable (clang-tidy 3 errors, restart claim lacks an oracle); the emulator runs of AC5 were blocked on worker-host access"
 contracts: []
-lane: now
+lane: "later"
+live_check: "run the emulator differential on the worker host for P03 and P05 per docs/upstream/verifier-p03-p05-2026-11-14.md, success = 0 differences game side"
+lane_note: "needs-triage: are upstream candidates P03 (hit recovery modes) and P05 (load gold clamp) still wanted? Verdict was PASS WITH CHANGES, not postable (clang-tidy 3 errors, restart claim lacks an oracle); the emulator runs of AC5 were blocked on worker-host access"
 ---
 
 ## Description
