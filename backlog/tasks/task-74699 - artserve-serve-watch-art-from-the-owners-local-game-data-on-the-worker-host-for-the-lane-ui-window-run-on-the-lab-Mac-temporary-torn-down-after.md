@@ -21,6 +21,7 @@ owns:
   - "docs/probes/artserve-2026-12-17.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do; open question. The art server ran (herostatui TASK-74782 cites artserve 6 and 6b on the lab Mac), but the teardown record docs/probes/artserve-2026-12-17.md does not exist; the consumer uiarthero2 (TASK-74697) is still In Progress. lane-lab: confirm the process, tunnel and token file are gone and write the record."
 ---
 
 ## Description

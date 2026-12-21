@@ -3,7 +3,7 @@ id: TASK-13600
 title: >-
   dlretire1207: retire bot.corpseSpiralRun, combat.antidoteNormal,
   merc.earlyHireLevel
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T21:00:00Z'
@@ -11,7 +11,6 @@ updated_date: '2026-12-07T23:11:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -19,8 +18,7 @@ ordinal: 736000
 card: "dlretire1207"
 no_milestone: "ledger hygiene, owner decision 2026-12-07"
 branch: agent/dlretire1207
-lane: next
-verified: U
+verified: offline
 owns:
   - "data/darklaunch/bot.corpseSpiralRun.json"
   - "data/darklaunch/combat.antidoteNormal.json"
@@ -31,8 +29,8 @@ owns:
   - "internal/resource"
   - "internal/merc"
   - "docs/knobs.md"
-evidence: "go vet and go test -p 1 per package on the worker host; tools/preflight-local.sh"
-result: "R for all three, no behaviour change (no evidence to graduate): knobs removed with today's OFF behaviour, dead paths deleted (gear-first corpse run past the area ban, AntidoteNeededOn, earlyHireLevel), rows status retired, keys registered in internal/env/retired_*.go. Tests on Paladin and Sorceress. Not verified live."
+evidence: "go vet and go test -p 1 per package on the worker host; tools/preflight-local.sh | go test per package; internal/env retired_*.go."
+result: "R for all three, no behaviour change (no evidence to graduate): knobs removed with today's OFF behaviour, dead paths deleted (gear-first corpse run past the area ban, AntidoteNeededOn, earlyHireLevel), rows status retired, keys registered in internal/env/retired_*.go. Tests on Paladin and Sorceress. Not verified live. | Cleanup 2026-12-20 (bclean-verify4): three retired knobs, no behaviour change (behaviour was OFF); tests on two classes."
 exclusive: []
 contracts: []
 ---

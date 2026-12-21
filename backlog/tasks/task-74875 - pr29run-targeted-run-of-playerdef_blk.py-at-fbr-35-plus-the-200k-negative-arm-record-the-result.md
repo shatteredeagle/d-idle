@@ -22,6 +22,7 @@ owns:
   - "docs/probes/pr29-negfbr-run.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. A read-only emulator run requested by the decomp lane for its PR 29 check; low priority, worker host time only."
 ---
 
 ## Description

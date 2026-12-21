@@ -27,6 +27,7 @@ owns:
   - "internal/combat/upkeep_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial; AC 3 merged). Cited as Act 1 Barbarian candidate 6 in docs/probes/act1-ready-barbarian-2026-12-20.md (SL precasts Taunt, Howl, Battle Cry from clvl 12); Kolbot precast rules are what SoloLeveling runs. AC 4 (Bone Armor absorb) serves the Necromancer."
 ---
 
 ## Description

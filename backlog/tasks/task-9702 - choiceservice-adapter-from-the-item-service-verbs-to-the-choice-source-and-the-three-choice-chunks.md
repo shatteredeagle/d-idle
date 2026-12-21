@@ -17,7 +17,9 @@ ordinal: 970200
 card: "choiceservice"
 no_milestone: "imbue and socket choice UI, card C2 of docs/design/imbue-socket-ui-2026-12-07.md"
 branch: agent/choiceservice
-lane: next
+lane: later
+lane_note: "depends on the item-service live check (TASK-9301); not on the Act 1 gate route"
+live_check: "After TASK-9301 passes: an earned Paladin at the Charsi imbue chunk resolves the choice through talk.Choices (item service verbs), logs one feed line and one alert, and the spend is verified by reward state; dialogue-flow fallback when the cap is absent."
 verified: U
 owns:
   - "internal/town/choice.go"

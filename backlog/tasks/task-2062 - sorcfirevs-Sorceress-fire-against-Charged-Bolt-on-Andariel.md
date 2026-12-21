@@ -1,7 +1,7 @@
 ---
 id: TASK-2062
 title: 'sorcfirevs: Sorceress fire against Charged Bolt on Andariel'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -10,17 +10,19 @@ labels:
   - docs
   - research
   - lane-bot
+  - parked
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2062000
 card: "sorcfirevs"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
-lane: later
+lane: parked
 verified: U
 owns:
   - "docs/research/sorc-andariel-element-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Community-guide arena study (priorartcommunity, 2026-12-05) that predates the owner order of 2026-12-17: align to SoloLeveling unless OUR earned run proves it bad (docs/decisions.md 2026-12-17 line); the Paladin kills Andariel in earned runs on the SL-aligned setup (docs/probes/earned-andariel-f6140-2026-12-18.md), and arena cells are CHEATED direction only. SoloLeveling's Sorceress Start build plays Charged Bolt and Static Field to clvl 28 (docs/research/sololeveling-build-inventory-2026-12-06.md, Sorceress Start row), so a fire swap is a deviation. Unpark if earned Sorceress runs reach Andariel and fail on kill time (today they die on the road: docs/probes/sorceress-deaths-2026-12-18.md)."
 ---
 
 ## Description

@@ -11,11 +11,11 @@ labels:
   - lane-bot
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 751000
 card: "kolbotassassin"
 branch: agent/kolbotassassin
-lane: next
+lane: later
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,6 +23,7 @@ owns:
   - "data/capabilities/capabilities.json"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Martial-arts and Dragon Flight rows; check against docs/probes/act1-ready-assassin-2026-12-20.md before starting (Act 1 open for other classes)."
 ---
 
 ## Description

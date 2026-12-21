@@ -13,8 +13,9 @@ labels:
   - feature
   - lane-bot
 milestone: m-21
-dependencies: []
-priority: high
+dependencies:
+  - TASK-74799
+priority: medium
 ordinal: 461000
 card: "arbmig"
 owns:
@@ -33,6 +34,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Stages 1 to 4 built, NOT verified live. Stage 4: the outcome verdict over a whole recorded session (d2scenario arbiter-replay -session on the bot tick lines), a hit counted once per episode, two builds and a must-fail case tested offline. Stages 1 to 3: outcome harness on the Questy cases, temporary intents, lost-control hook, control path behind bot.arbiterControl with all eight families wired and a ledger row. Criterion 2 waits for a confirmed sandbox night; no real night scored yet. Remaining (live): AC 2, first family acting on one sandbox behind its knob. Stale dependency on TASK-981 removed (ticklog is merged). Remaining (live): AC 2 first arbiter family (survive, player) acting on one sandbox behind its knob with a ledger row."
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do. AC 2 (first family acting on a sandbox) is decided by dlgradbot (TASK-74799, owner decision 2026-12-16: graduate bot.arbiterControl or make it by_design); the 2026-12-08 dark-launch review row 4 says mask 3 is not proven (docs/research/darklaunch-review-2026-12-08.md). Dependency added."
 ---
 
 ## Description

@@ -22,6 +22,7 @@ owns:
   - "tools/provingground/andyrecert_test.py"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. andyrecert.py still has no best-life or attempts column (V grep); tooling for the G1 earned recert, worker card briefed by the coordinator."
 ---
 
 ## Description

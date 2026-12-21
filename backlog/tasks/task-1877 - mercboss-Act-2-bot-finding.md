@@ -15,13 +15,14 @@ priority: low
 ordinal: 739000
 card: "mercboss"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: next
+lane: later
 owns:
   - "internal/merc/policy.go"
   - "internal/plandata/boss_levels.go"
   - "internal/merc/mercboss_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 open for the Paladin). No HireableBossDamagePercent read in internal/merc or internal/plandata (V grep); waits for the D13 differential."
 ---
 
 ## Description

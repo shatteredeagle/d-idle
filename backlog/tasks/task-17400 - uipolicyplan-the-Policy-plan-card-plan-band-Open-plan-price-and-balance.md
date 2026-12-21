@@ -1,14 +1,13 @@
 ---
 id: TASK-17400
 title: 'uipolicyplan: the Policy plan card (plan band, Open plan, locked options with price and balance)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T06:10:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: high
@@ -16,9 +15,8 @@ ordinal: 15003000
 card: "uipolicyplan"
 no_milestone: "build pages redesign line card 7 (docs/research/ui-build-pages-review-2026-12-07.md)"
 branch: agent/uipolicyplan
-lane: next
 wireframe: n/a
-verified: U
+verified: offline
 owns:
   - "internal/watch/policysheet.go"
   - "internal/watch/policysheet_test.go"
@@ -65,8 +63,8 @@ owns:
   - "tools/uishots/fixtures_setup.go"
   - "tools/uishots/fixtures_setup_test.go"
   - "tools/uishots/serve.go"
-evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots ./cmd/d2bot (worker host, nice 19); python3 -I tools/uishots/policycheck.py BASE (sorceress and paladin viewers, 390 and 1280 px); TestPolicyPlanCardWords"
-result: "Policy plan card = the plan name and style, the plan band (web/planband.js, loaded not copied, mounted from /api/hero/build), an Open plan link and a pointer to the Plan tab for changing the plan (the change stays on the Plan page). Locked options show the price AND the tally balance (/api/policy tally.have from the tally strip; 'You have 42, 78 short.'), the buy tap is off while short. Boldness stays the one risk dial with a plain line of what it changes. No questions, no developer text, taps 44 px. policycheck.py extended (band, Open plan, price and balance) and passes at 390 and 1280 px for Sorceress and Paladin; goldens updated. Not verified live (no live hero). Stacked on uiplanpage."
+evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots ./cmd/d2bot (worker host, nice 19); python3 -I tools/uishots/policycheck.py BASE (sorceress and paladin viewers, 390 and 1280 px); TestPolicyPlanCardWords | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): policycheck.py ok at 390 and 1280 px for both classes (band, Open plan, price and balance)."
+result: "Policy plan card = the plan name and style, the plan band (web/planband.js, loaded not copied, mounted from /api/hero/build), an Open plan link and a pointer to the Plan tab for changing the plan (the change stays on the Plan page). Locked options show the price AND the tally balance (/api/policy tally.have from the tally strip; 'You have 42, 78 short.'), the buy tap is off while short. Boldness stays the one risk dial with a plain line of what it changes. No questions, no developer text, taps 44 px. policycheck.py extended (band, Open plan, price and balance) and passes at 390 and 1280 px for Sorceress and Paladin; goldens updated. Not verified live (no live hero). Stacked on uiplanpage. | Cleanup 2026-12-20 (bclean-verify4): rendered Policy plan card check passes."
 exclusive: []
 contracts: []
 ---
