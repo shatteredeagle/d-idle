@@ -18,10 +18,8 @@ branch: agent/census2bh
 lane: next
 lane_note: "Owner answer 2026-12-21 (popup): YES, remove the switches that only a test turns off, both lanes (hero and bot). Per-switch re-verification in the result."
 verify: live
-verified: U
+verified: offline
 result: "merged, not verified live. Re-verified by grep: graduated 2 of 6, castPerSkill (only combat tests set it 0) and tomeFirst (only town tests set it 0); keys kept in the retired map, tests that exercised only the off branch deleted, others pinned through flatCastGap / TPTomeMinGold. Not graduated, setter is not a test: combat.kiteEnabled (set to 0 by boss code cmd/bossrun/adapter.go:326, cmd/bossrun/main.go:103, cmd/d2bot/boss.go:552), town.sellJunk (policy row internal/decide/policy_chores.json:120, tools/itemverbs/live_compare.py:97), town.idScrollNeed (policy row policy_chores.json:128), town.bankFirst (13+ Proving Ground scenario rows, e.g. tools/provingground/scenarios/labstat.json:88, necro.json:435; seam internal/town/planshadow.go:26). Knob counts combat 82 to 81, town 65 to 64 (total 229 to 227). config_hash edf2daca81f6. Pair proof: not run (no recorded journals offline), left to the live box; the replay and golden tests of the touched packages pass. Build-specific: none."
-partial: true
-partial_reason: "offline part done; the live check stays open after merge"
 live_check: "the commands-only pair (tools/d2ddet/pair.sh --compare) is identical before and after, and the next soak shows no change in town or combat counts"
 owns:
   - "internal/env/tuning_combat.go"
@@ -31,7 +29,7 @@ owns:
   - "internal/town/"
   - "docs/knobs.md"
   - "release/gates.json"
-evidence: "go test -count=1 -p 1 ./internal/env ./internal/combat ./internal/town/... ./internal/resource ./tools/knobdump ./internal/effcfg; go run ./tools/knobdump -write; go run ./cmd/effcfg --app"
+evidence: go test -count=1 -p 1 ./internal/env ./internal/combat ./internal/town/... ./internal/resource ./tools/knobdump ./internal/effcfg; go run ./tools/knobdump -write; go run ./cmd/effcfg --app
 exclusive: []
 contracts: []
 ---
