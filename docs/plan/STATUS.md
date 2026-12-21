@@ -266,6 +266,7 @@
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
 | upfloor | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/act2floors_test.go`<br>`internal/admit/admit_test.go`<br>`internal/bot/upfloor_test.go`<br>`internal/reach/reach_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/admission_test.go`<br>`release/gates.json` | - |
+| manafull | proposed | - | `internal/town/shop.go`<br>`internal/town/akaraheal_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -312,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 152f864dbf 12-21 02:21 `Merge agent/manafull: Merge branch 'main' into manafull` (manafull)
+- 99b57f37e6 12-21 02:18 `Merge branch 'main' into manafull` (-)
 - 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
 - c362a53102 12-21 01:57 `Merge branch 'main' into upfloor` (-)
 - 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
@@ -320,6 +323,4 @@
 - 80b0adc034 12-21 01:26 `Merge branch 'main' into darkrows` (-)
 - 168f5e4663 12-21 01:15 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
 - f1af1de9e9 12-21 01:11 `Merge branch 'main' into lab-cards-2026-12-21` (-)
-- ffc8c7c224 12-21 00:45 `Merge agent/shadowout: Merge branch 'main' into shadowout` (shadowout)
-- f7f26fb093 12-21 00:42 `Merge branch 'main' into shadowout` (-)
 <!-- statusgen:end -->

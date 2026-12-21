@@ -365,8 +365,10 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/town/akaraheal_test.go  credit-runner  manafull
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/shop.go  credit-runner  manafull
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
