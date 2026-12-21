@@ -2529,6 +2529,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - slgate-none: Andariel gate row is none for Amazon, Assassin, Barbarian, Druid, (TASK-75294, merged 2026-12-21, acceptance 1 of 2): merged, not verified live: Andariel gate row is none (level 1, kitLevel 18, 1 potion, no torso, no life/antidote/weapon floor, not provisional) for Amazon, Assassin, Barbarian, Druid and Necromancer, each its own class row ... <!--sg:agent/slgate-none-->
 - procsmoke: smoke test of the process wave (card tooling, queue events, lock pid) (TASK-75324, merged 2026-12-21, acceptance 1 of 2): smoke test card; tooling check only <!--sg:agent/board-smoke-->
 - slantidote8: eight antidotes carried and drunk at the Andariel door (TASK-75295, merged 2026-12-21, acceptance 1 of 2): merged, not verified live: Andariel rows preAntidotes 1 -> 8 and carryAntidotes 4 -> 8 (all five class rows, data only, no knob); the gate takes the stock from the row (max with the plan), so gate.go is unchanged ... <!--sg:agent/slantidote8-->
+- livepolicy: policy for live-checks rows of all-ticked merged cards (TASK-75325, merged 2026-12-21, acceptance 0 of 3): not started: card only <!--sg:agent/board-1221j-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

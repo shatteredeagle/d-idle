@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/ci.yml  credit-runner  uici-required
 .gitignore  credit-runner  codegraphdeploy
 .mcp.json  credit-runner  codegraphdeploy
+AGENTS.md  credit-runner  agentsptr
 AGENTS.md  credit-runner  codegraphdeploy
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -246,7 +247,10 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
+docs/process/coordinator-runbook.md  credit-runner  agentsptr
 docs/process/lane-queue-plan.md  credit-runner  laneq
+docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/process/mergeq-lock-age-cap-2026-12-21.md  credit-runner  lockcap
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
@@ -320,6 +324,8 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  sldrink-one-hero
 internal/combat/necroband_test.go  credit-runner  necroband
+internal/combat/portal.go  credit-runner  causefields-portal
+internal/combat/portalverb.go  credit-runner  causefields-portal
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/d2/  credit-runner  missilekind
@@ -353,8 +359,10 @@ internal/env/tuning_boss.go  credit-runner  census1-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
+internal/env/tuning_bot.go  credit-runner  census2bb
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
+internal/env/tuning_combat.go  credit-runner  census2bh
 internal/env/tuning_ladder.go  credit-runner  census1-bot
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census1-bot
@@ -376,6 +384,7 @@ internal/env/tuning_route.go  credit-runner  census2-bot
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
+internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  slsmall-town
 internal/gear/ammo.go  credit-runner  amaquiver
 internal/gear/dualwield_test.go  credit-runner  barbduals
@@ -464,6 +473,7 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  slgate-none
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  cfg3wire
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
@@ -477,6 +487,7 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
+tools/provingground/run.sh  credit-runner  cfg3arm
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
