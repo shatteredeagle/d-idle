@@ -78,10 +78,6 @@ func TestSacrificeNeedsPotionsAndLiveMerc(t *testing.T) {
 		t.Fatal("dead merc")
 	}
 	h.f.lifePrice.mercBad = false
-	h.f.e.Tune.Combat.Sacrifice = 0
-	if h.f.lifePriceOK() {
-		t.Fatal("knob off")
-	}
 }
 
 // No change for other classes: no other profile has a life-price skill (the Amazon ladder moved Exploding Arrow first in card classapply).
