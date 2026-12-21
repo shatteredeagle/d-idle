@@ -61,7 +61,6 @@ type BotTuning struct {
 	RepeatSiteEscalate  int // 1: the second repeat-site ban in one area within 12 h lasts 4x, the third 12x (cap 6 h)
 	RepeatSiteWindowMin int // window in which a second death in one area counts as a repeat site
 	RepeatSiteGapSec    int // a death this soon after the previous one (any area) counts as a repeat site
-	CorpseMinValue      int // gold-equivalent below which the in-field corpse run is skipped outright
 	CorpseReachLvl      int // a corpse area is in reach when its monster level (else its plan enter level) is at most clvl plus this
 	CorpseSpotTries     int // corpse runs to one death spot (area and nearby cells, 12 h) before the bot gives up on that spot (0 = no limit)
 	// Early death (TASK-39): a pack we fled from is not walked back into, and a potion burst becomes a retreat.
@@ -217,7 +216,7 @@ func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
 		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10, FieldPauseWatch: 1,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, CorpseResetFirst: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
@@ -313,8 +312,6 @@ func botKnobs() []Knob {
 			Desc: "Two deaths in one area within this many minutes make it a repeat site."},
 		{Key: "bot.repeatSiteGapSec", Label: "Repeat-site gap", Unit: "s", Default: 180, Min: 30, Max: 600,
 			Desc: "A death within this many seconds of the previous death (any area) makes the area a repeat site."},
-		{Key: "bot.corpseMinValue", Label: "Corpse run minimum value", Unit: "gold", Default: 50, Min: 0, Max: 5000,
-			Desc: "No longer read: a corpse with anything on it is chased (user 2026-11-25); one worth 0 is skipped."},
 		{Key: "bot.corpseReachLvl", Label: "Corpse run level reach", Unit: "levels", Default: 2, Min: 0, Max: 5,
 			Desc: "A corpse is fetched when its area's monster level is at most the character level plus this (the plan's enter level when the monster level is unknown). 2 matches the death rule that calls an area clearly too high at 3 levels over. Card corpseretrieve."},
 		{Key: "bot.corpseSpotTries", Label: "Corpse runs per death spot", Unit: "count", Default: 3, Min: 0, Max: 9, HigherIsBetter: true,
