@@ -19,7 +19,7 @@ branch: agent/census2
 lane: next
 ship: on
 verified: U
-result: "merged, not verified live. Graduated 8 default-on switches that no preset, arm, mode row or handicap profile sets off and that have no dark-launch row: combat.runnerGuard, combat.sacrifice, town.potionsFirst, town.sellLowGems, town.withdrawShop, town.repairLatch, town.tripEmptyHPBelt, town.tidyEnabled (knobs and off branches deleted, keys kept in the retired map). Knob counts before to after: combat 84 to 82, town 71 to 65, resource 82 to 82 (total 237 to 229). Left on purpose: combat.castPerSkill and town.tomeFirst (many simulator tests pin the off value as a fixture), combat.kiteEnabled (boss code sets it off), town.sellJunk, town.idScrollNeed, town.bankFirst (policy rows and stepground scenarios set 0). Blocked by bot lane: town.beltTrigger (readers in internal/bot, task, admit; bot rigs pin 0), town.mercReserve (off branch in internal/bot/resource.go); resource knobs are registered in cmd/d2bot (bot lane), none touched. No dark-launch row exists for any of them. Build-specific: none."
+result: "merged, not verified live. Graduated 8 default-on switches that no preset, arm, mode row or handicap profile sets off and that have no dark-launch row: combat.runnerGuard, combat.sacrifice, town.potionsFirst, town.sellLowGems, town.withdrawShop, town.repairLatch, town.tripEmptyHPBelt, town.tidyEnabled (knobs and off branches deleted, keys kept in the retired map). Knob counts before to after: combat 84 to 82, town 71 to 65, resource 82 to 82 (total 237 to 229). Not graduated: off value pinned by tests or policy rows: combat.castPerSkill, town.tomeFirst, combat.kiteEnabled, town.sellJunk, town.idScrollNeed, town.bankFirst. release/gates.json config_hash bumped to 8cbfb611f753 (the knob list is part of the hash). Blocked by bot lane: town.beltTrigger (readers in internal/bot, task, admit; bot rigs pin 0), town.mercReserve (off branch in internal/bot/resource.go); resource knobs are registered in cmd/d2bot (bot lane), none touched. No dark-launch row exists for any of them. Build-specific: none."
 live_check: "commands-only pair identical before/after on two recorded journals (tools/d2ddet/pair.sh --compare), by lane-lab"
 evidence: "go build ./...; go test -count=1 -p 1 ./internal/env ./internal/combat ./tools/knobdump ./internal/effcfg ./internal/town/... ./internal/loot ./internal/resource ./cmd/d2bot; knobdump -write regenerated docs/knobs.md (8 knob rows removed, no other row changed)"
 owns:
@@ -31,6 +31,7 @@ owns:
   - "internal/town/"
   - "internal/loot/loot.go"
   - "internal/loot/charms_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
