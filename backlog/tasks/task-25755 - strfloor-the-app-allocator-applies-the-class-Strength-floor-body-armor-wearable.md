@@ -17,6 +17,7 @@ no_milestone: "bug fix from the 2026-12-09 soak"
 branch: agent/strfloor
 lane: next
 verified: U
+live_check: "earned Sorceress fresh run (level.fresh-andariel-sorc-b-recert): by clvl 4 Str 12 and by clvl 8 a worn body armor in the snapshot; success = both in bot.log or the result snapshot"
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/autoallocwire_test.go"
@@ -41,3 +42,5 @@ Root cause: the Points desk allocator (allocWire.next) built its planner input w
 - [x] #2 macsoak tripwire: slot 3 worn by clvl 8, fail closed
 - [ ] #3 live recheck: 8 h soak, hour-1 Str 12 by clvl 4, body armor by clvl 8, gear shop spent > 0 (not run)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: earned Sorceress fresh run (level.fresh-andariel-sorc-b-recert): by clvl 4 Str 12 and by clvl 8 a worn body armor in the snapshot; success = both in bot.log or the result snapshot

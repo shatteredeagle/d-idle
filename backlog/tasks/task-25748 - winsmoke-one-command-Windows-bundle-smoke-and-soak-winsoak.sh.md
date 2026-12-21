@@ -1,7 +1,7 @@
 ---
 id: TASK-25748
 title: 'winsmoke: one-command Windows bundle smoke and soak (winsoak.sh)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T18:40:00Z'
@@ -16,11 +16,9 @@ ordinal: 25621000
 card: "winsmoke"
 branch: agent/winsmoke
 lane: next
-verified: U
-partial: true
-partial_reason: "live smoke needs the PC reachable over ssh"
-result: "Script, Windows-side sampler, offline fake-ssh test and docs done (V offline). NOT run live: the PC answered ping but not ssh on 2026-12-09, so the 30-minute smoke is U; box 3 stays open."
-evidence: "merged to main, merge commit dea72ef17 (board-close sweep 2026-12-17: status from the card and git, no new run)"
+verified: live
+result: "verified live: Windows smoke of the 0.1.6 bundle ran 30 of 30 samples, 0 deaths, GATE G4 MET (docs/probes/windows-smoke-0.1.6-2026-12-10.md); tools/winsoak_test.sh ok 2026-12-20."
+evidence: "docs/probes/windows-smoke-0.1.6-2026-12-10.md (GATE G4: MET, 30 of 30 samples); tools/winsoak_test.sh ok"
 owns:
   - "tools/winsoak.sh"
   - "tools/winsoak-win.ps1"
@@ -41,5 +39,7 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 tools/winsoak.sh smoke and soak, offline test with fake ssh
 - [x] #2 docs/process/windows-soak.md
-- [ ] #3 30-minute smoke run live on the test PC (needs the PC reachable)
+- [x] #3 30-minute smoke run live on the test PC (needs the PC reachable)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (live). verified live: Windows smoke of the 0.1.6 bundle ran 30 of 30 samples, 0 deaths, GATE G4 MET (docs/probes/windows-smoke-0.1.6-2026-12-10.md); tools/winsoak_test.sh ok 2026-12-20.

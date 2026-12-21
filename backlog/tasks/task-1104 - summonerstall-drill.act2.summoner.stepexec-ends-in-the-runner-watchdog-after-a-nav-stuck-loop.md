@@ -1,7 +1,7 @@
 ---
 id: TASK-1104
 title: 'summonerstall: drill.act2.summoner.stepexec ends in the runner watchdog after a nav stuck loop'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -9,12 +9,12 @@ labels:
   - bot
   - bug
   - lane-bot
+  - parked
 milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 528000
 card: "summonerstall"
-lane: next
 owns:
   - "internal/bot/"
   - "internal/nav/"
@@ -27,6 +27,8 @@ result: "Cause found offline (not verified live): in the Arcane Sanctuary the Su
 partial: true
 partial_reason: "merged on origin/main (f9b1c3551 Merge agent/nf3b: nf3b: nav seam, mapKillErr, Appr); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 drill.act2.summoner.stepexec Paladin 11 is judged (GREEN or RED), not "
 merge_hash: "f9b1c3551"
+lane: "parked"
+lane_note: "Act 2 stepexec drill (Summoner, Arcane Sanctuary) is a CHEATED Act 2 drill: frozen as progress evidence (AGENTS.md Freeze). Act 2 cheated drills are frozen (owner 2026-12-14). Unfreeze: earned Act 2 opens once Paladin is green in Act 2 (owner rule b); then rerun drill.act2.summoner.stepexec Paladin 11, success = judged GREEN or RED, not BLOCKED."
 ---
 
 ## Description

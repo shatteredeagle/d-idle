@@ -1,7 +1,7 @@
 ---
 id: TASK-62619
 title: 'flakes2: pacing test strict cadence check always runs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:15:00Z'
@@ -17,15 +17,15 @@ card: "flakes2"
 no_milestone: "test hardening follow-up"
 branch: agent/flakes2
 lane: next
-verified: U
-evidence: "merged via queue #2950 (commit 5a89107, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2950 (commit 5a89107, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): test-only flake or race fix; its red-before/green-after test (named in result) is the proof, no game involved"
 owns:
   - "cmd/d2dview/pacing_test.go"
   - "backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md"
   - "internal/dbusmini/sni/sni_test.go"
 exclusive: []
 contracts: []
-result: "The pacing writer is driven in lockstep with the client, so the strict one-step cadence check runs every time: 20 of 20 runs on an idle test host and 20 of 20 under 16 busy loops (before: 0 of 20 loaded, skipped). A stamp one step late fails it 3 of 3. Not verified live (offline test)."
+result: "The pacing writer is driven in lockstep with the client, so the strict one-step cadence check runs every time: 20 of 20 runs on an idle test host and 20 of 20 under 16 busy loops (before: 0 of 20 loaded, skipped). A stamp one step late fails it 3 of 3. Not verified live (offline test). Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

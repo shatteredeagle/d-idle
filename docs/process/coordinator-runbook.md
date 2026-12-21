@@ -70,6 +70,10 @@ The lab's cards reach main the same way as yours: a card-only branch that you qu
 
 The first five commands are in `lanes/coordinator/CLAUDE.md`. The owner is reached through `docs/needs-you.md` and AskUserQuestion popups. The tick cron (`7,22,37,52 * * * *`) is session-only: recreate it with CronCreate from the handoff's tick section and confirm with CronList. Messaging between sessions: `lanes/MESSAGING.md` when present (coordinator session `didle-coordinator`; `supervise.sh` adds `--remote-control didle-coordinator` to the coordinator start automatically, no hand-set CLAUDE_ARGS needed; `LANESUP_NO_RC=1` opts out).
 
+## Backlog hygiene
+
+`python3 -I tools/backlog/hygiene.py` (read-only, about 10 s) counts the open cards without a lane label, with a wrong lane, Verify cards that are stale or fully ticked, dead dependency roots, idle In Progress cards and the rest (docs/process/backlog-hygiene.md). Per tick: run it; when a count rose, find the cards with `--json`, send each to its lane and never let a branch add debt (CI fails a worse count against `tools/backlog/hygiene-baseline.json`). Weekly: ratchet the baseline down with `--write-baseline` (counts only fall) and report the counts to the owner.
+
 ## Reconcile after merges
 
 `python3 -I tools/backlog/drift.py`, then `python3 -I tools/backlog/board.py` (READY list), then one line per lane lead: what merged, what is now unblocked.

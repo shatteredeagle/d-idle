@@ -3,7 +3,7 @@ id: TASK-74549
 title: >-
   tablewire: wire the Druid and Assassin v2 tables into leveler, gear, buildlint
   and the goldens
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-15T13:10:00Z'
@@ -19,10 +19,11 @@ ordinal: 68823000
 card: "tablewire"
 no_milestone: "wiring for drudefault and assfade"
 branch: agent/tablesplan
-lane: next
+lane: parked
 verified: U
-evidence: "merged via queue #3328 (commit 7cbf5bf, 2026-12-15); not verified live"
-result: "merged, not verified live: Druid and Assassin v2 tables wired (freshBuild, gear buildNames, buildlint, golden, capBanked, known_flags) and the two tests that encoded the old defaults updated; per-package tests of plandata, leveler, gear, buildlint, combat, buildfile, reach pass, windows vet and go build ./cmd/d2bot pass"
+evidence: "offline plandata/combat tests per the card; no earned run exists for this class ; earlier: offline plandata/combat tests per the card; no earned run exists for this class ; earlier: merged via queue #3328 (commit 7cbf5bf, 2026-12-15); not verified live"
+result: "merged, not verified live: Druid and Assassin v2 tables wired (freshBuild, gear buildNames, buildlint, golden, capBanked, known_flags) and the two tests that encoded the old defaults updated; per-package tests of plandata, leveler, gear, buildlint, combat, buildfile, reach pass, windows vet and go build ./cmd/d2bot pass | Cleanup 2026-12-20 (bclean-verify7): Druid and Assassin v2 table wiring: merged data change, tests pass; live check parked, only Paladin and Sorceress are supported classes (docs/releases/0.1.10.md) | Cleanup 2026-12-20 (bclean-verify7): Druid and Assassin v2 table wiring: merged data change, tests pass; live check parked, only Paladin and Sorceress are supported classes (docs/releases/0.1.10.md)"
+lane_note: "Live check waits for the class to open: the first class green in Act 1 opens the freeze for the other classes (Paladin first; Barbarian/third class frozen, AGENTS.md Freeze). Offline: plandata/combat tests pass."
 owns:
   - "internal/leveler/build.go"
   - "internal/gear/gear.go"

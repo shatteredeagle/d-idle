@@ -3,7 +3,7 @@ id: TASK-1731
 title: >-
   monfid2: static fidelity audit of every Act 2 monster class (Normal) against
   game.exe
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:30:00Z'
@@ -17,16 +17,15 @@ priority: medium
 ordinal: 737000
 card: "monfid2"
 no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
-lane: next
-verified: U
-evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
 controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"
 owns:
   - "docs/research/act2-monster-fidelity-2026-12-04.md"
 exclusive: []
 branch: agent/monfid2
-result: "Consolidated Act 2 page act2-monster-fidelity-2026-12-04.md: 57 Normal ids in 23 AI families derived from Levels/MonStats (D), 24 verdict rows (9 MATCH, 9 PARTIAL, 6 UNTESTED) merging parts A-D with decomp54/56/59/60/61/66, layer table L1-L15, top 10 with closing steps. Static: nothing re-run, not verified live."
 contracts: []
+result: "Consolidated Act 2 page act2-monster-fidelity-2026-12-04.md: 57 Normal ids in 23 AI families derived from Levels/MonStats (D), 24 verdict rows (9 MATCH, 9 PARTIAL, 6 UNTESTED) merging parts A-D with decomp54/56/59/60/61/66, layer table L1-L15, top 10 with closing steps. Static: nothing re-run, not verified live. [bclean-verify2 2026-12-20] Closed offline: static audit of the Act 2 monsters (57 ids, 24 verdict rows); read-only research, no live check applies. Independent d2-reviewer read not run (U)."
+evidence: "docs/research/act2-monster-fidelity-2026-12-04.md"
+verified: "offline"
 ---
 
 ## Description

@@ -15,7 +15,6 @@ dependencies:
 priority: medium
 ordinal: 533000
 card: "boardsidestart"
-lane: next
 owns:
   - "internal/questboard/"
   - "internal/bot/questboard.go"
@@ -25,6 +24,9 @@ result: "Board side: a failure whose text is nav's 'no exit to that level' (or n
 partial: true
 partial_reason: "merged on origin/main (2fe8c0f07 dur2: merge origin/main, cards TASK-1120 and TASK-); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 board.sm.restart-mid-chain GREEN for Paladin 11 after the fix (lab run"
 merge_hash: "2fe8c0f07"
+lane: "later"
+live_check: "lab: tools/provingground/run.sh -id board.sm.restart-mid-chain -class Paladin -seed 11; success: GREEN; a no-exit failure repeated within a minute is one try (no gave_up within one second)."
+lane_note: "kept in Verify: live check still wanted: board.sm.restart-mid-chain Paladin 11 not rerun since the fix."
 ---
 
 ## Description

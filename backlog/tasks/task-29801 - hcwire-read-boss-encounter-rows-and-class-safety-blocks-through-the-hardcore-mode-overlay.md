@@ -1,9 +1,7 @@
 ---
 id: TASK-29801
-title: >-
-  hcwire: read boss encounter rows and class safety blocks through the hardcore
-  mode overlay
-status: Verify
+title: "hcwire: read boss encounter rows and class safety blocks through the hardcore mode overlay"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:10:00Z'
@@ -19,8 +17,8 @@ card: "hcwire"
 no_milestone: "owner scope 2026-12-10 hardcore chain"
 branch: agent/hcwire
 lane: next
-verified: U
-evidence: "merged via queue #2689 (commit aa0b5e4, 2026-12-10); not verified live"
+verified: offline
+evidence: "go test -p 1 -count=1 ./internal/boss ./internal/combat ./cmd/d2bot ok"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/types.go"
@@ -38,7 +36,7 @@ owns:
   - "docs/modevars.md"
 exclusive: []
 contracts: []
-result: "Hero.Hardcore (boss) and Fighter.SetHardcore (combat) read encounter rows and safety blocks through ForMode; zero diff without hardcore rows, effcfg config bfaf8094fdc6 unchanged; Paladin and Sorceress tested in both modes; no values added; not verified live."
+result: "offline-verified: go test ./internal/boss ./internal/combat ./cmd/d2bot ok 2026-12-20 (hcwire tests, both modes, Paladin and Sorceress); zero diff without hardcore rows so there is nothing to see live until rows exist."
 ---
 
 ## Description
@@ -52,3 +50,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 Encounter rows are picked through ForMode for a hardcore hero; the fighter reads the safety rule through ForMode
 - [x] #2 Zero diff without hardcore rows: effcfg hash unchanged, tests for Paladin and Sorceress in both modes
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/boss ./internal/combat ./cmd/d2bot ok 2026-12-20 (hcwire tests, both modes, Paladin and Sorceress); zero diff without hardcore rows so there is nothing to see live until rows exist.

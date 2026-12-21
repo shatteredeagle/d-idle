@@ -1,7 +1,7 @@
 ---
 id: TASK-74627
 title: 'uiwords: cut the wordiness of the Hero and Live sections'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:49:00Z'
@@ -16,7 +16,7 @@ priority: high
 ordinal: 68873000
 card: "uiwords"
 lane: next
-verified: U
+verified: offline
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/lib/panels/hero_panel.dart"
@@ -30,8 +30,8 @@ owns:
 exclusive: []
 contracts: []
 branch: agent/uiwords
-result: "merged, not verified live. Hero page 39 -> 32 text rows (rendered, recorded real-bot replies), 7 explanation sentences gone or behind expand controls (Why, About this build, More, Tips); Hero sheet follows the game's character screen (Experience, Next Level, Strength..Energy, Defense, Damage, Life, Mana, Fire/Cold/Lightning/Poison, Gold). Live: Since you left shows one headline, Merc note and Str line dropped from Live, Res/Progress/level lines shortened. Linux goldens regenerated for the 5 golden tests; macOS goldens need the lab Mac. Wire wording left for the api lane is in the report."
-evidence: "tools/ci/ui-gates.sh: PASS (421 tests); ui/test/hero_lines_test.dart; before/after pair = git diff of ui/test/goldens/linux/{hero_panel,live_data,progress_panel}.png (fixture viewer not run, ui/tools/gates.sh --fast measured gates not run here)"
+result: "merged, not verified live. Hero page 39 -> 32 text rows (rendered, recorded real-bot replies), 7 explanation sentences gone or behind expand controls (Why, About this build, More, Tips); Hero sheet follows the game's character screen (Experience, Next Level, Strength..Energy, Defense, Damage, Life, Mana, Fire/Cold/Lightning/Poison, Gold). Live: Since you left shows one headline, Merc note and Str line dropped from Live, Res/Progress/level lines shortened. Linux goldens regenerated for the 5 golden tests; macOS goldens need the lab Mac. Wire wording left for the api lane is in the report. | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/hero_lines_test.dart, goldens diff) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (ui/test/hero_lines_test.dart, goldens diff) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md"
+evidence: "flutter tests ui/test/hero_lines_test.dart, goldens diff; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter tests ui/test/hero_lines_test.dart, goldens diff; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: tools/ci/ui-gates.sh: PASS (421 tests); ui/test/hero_lines_test.dart; before/after pair = git diff of ui/test/goldens/linux/{hero_panel,live_data,progress_panel}.png (fixture viewer not run, ui/tools/gates.sh --fast measured gates not run here)"
 ---
 
 ## Description

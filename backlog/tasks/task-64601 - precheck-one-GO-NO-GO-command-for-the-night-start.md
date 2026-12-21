@@ -1,7 +1,7 @@
 ---
 id: TASK-64601
 title: 'precheck: one GO/NO-GO command for the night start'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:31:00Z'
@@ -17,14 +17,14 @@ ordinal: 62607000
 card: "precheck"
 branch: agent/precheck
 lane: next
-verified: U
-evidence: "merged via queue #2954 (commit 4314611, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2954 (commit 4314611, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/night-precheck.sh"
   - "tools/night-precheck_test.sh"
 exclusive: []
 contracts: []
-result: "tools/night-precheck.sh: 20 checks in 8 groups, GO/NO-GO table, exit 1 on NO-GO, --quiet, --json; PATH-shim test all ok; real run at 13:30 printed the table; not verified at night."
+result: "tools/night-precheck.sh: 20 checks in 8 groups, GO/NO-GO table, exit 1 on NO-GO, --quiet, --json; PATH-shim test all ok; real run at 13:30 printed the table; not verified at night. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

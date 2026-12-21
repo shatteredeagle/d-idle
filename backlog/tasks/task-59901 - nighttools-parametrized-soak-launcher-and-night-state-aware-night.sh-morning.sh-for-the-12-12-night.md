@@ -3,7 +3,7 @@ id: TASK-59901
 title: >-
   nighttools: parametrized soak launcher and night-state aware
   night.sh/morning.sh for the 12-12 night
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:10:00Z'
@@ -19,9 +19,9 @@ ordinal: 59502000
 card: "nighttools"
 branch: agent/nighttools
 lane: next
-verified: U
-evidence: "merged via queue #2922 (commit f3de004, 2026-12-11); not verified live"
-result: "Soak launcher parametrized (tools/linuxsoak-launch.sh), night.sh/morning.sh keyed to the night state, sheet rewritten for 00:00-08:30; tests and dry runs only, not verified live."
+verified: offline
+evidence: "merged via queue #2922 (commit f3de004, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
+result: "Soak launcher parametrized (tools/linuxsoak-launch.sh), night.sh/morning.sh keyed to the night state, sheet rewritten for 00:00-08:30; tests and dry runs only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "tools/linuxsoak-launch.sh"
   - "tools/linuxsoak-launch_test.sh"

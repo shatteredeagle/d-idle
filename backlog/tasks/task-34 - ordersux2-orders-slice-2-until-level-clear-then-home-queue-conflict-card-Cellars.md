@@ -27,7 +27,7 @@ exclusive: []
 contracts: []
 result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
 lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred (paused by direction review 2026-11-07, D1/D4/D5). The order verbs exist (ADR 0030: hold, home, go, park). Unfreeze: the ui lane schedules orders UX in the Flutter app (ADR 0038) and files the api card for the wire; rewrite this card then."
 ---
 
 ## Description

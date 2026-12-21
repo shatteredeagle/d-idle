@@ -1,14 +1,13 @@
 ---
 id: TASK-2465
 title: 'potsupply: drink a pack potion in a fight when the belt has none (combat.packDrinkPct)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T05:00:00Z'
 labels:
   - bot
   - drill
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -16,7 +15,7 @@ card: "potsupply"
 no_milestone: "follows barbarianfull finding"
 branch: agent/potsupply
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/combat/packdrink.go"
   - "internal/combat/packdrink_test.go"
@@ -26,7 +25,7 @@ owns:
   - "docs/beltfix.md"
   - "docs/probes/potsupply-2026-12-06.md"
   - "data/seeds/heldout.d/potsupply.json"
-evidence: ""
+evidence: "Cleanup 2026-12-20: `combat potion: pack drink` appears 574 times in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006."
 result: "combat.packDrinkPct (55, 0 = old window under drinkRejuvPct 35) lets a fight drink the pack with an empty belt; Amazon and Sorceress tests. Barbarian clvl 22 Andariel, 8 seeds: A 1 kill 15 chickens, B 2 kills 15 chickens, A/A 0 of 6 valid 17 chickens: no measurable gain. Paladin 18 B 8 of 8, no A arm. In-fight refill and potion grade not done. Mechanics only (CHEATED setup), not verified on a played hero."
 exclusive: []
 contracts: []

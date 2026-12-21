@@ -17,7 +17,6 @@ priority: medium
 ordinal: 730000
 card: "adaptsave"
 branch: agent/adaptsave
-lane: next
 ship: dark
 owns:
   - "internal/bot/savepoint.go"
@@ -39,6 +38,9 @@ knob:
   - "bot.savePointInPlace"
 result: "Corpse guard ON (no relaunch save point while a worthwhile corpse is unretrieved). Dark knobs bot.savePointInPlace (d2d save verb instead of Save and Exit; relaunch kept for game.exe, --no-save, knob 0), bot.savePointCapMin and bot.savePointRiskPct (adaptive spacing, both 0). Minute line gains age, riskXP, savesInPlace. Offline tests only, not verified live (U). Graduation: docs/adaptive-save.md enable plan, flip_plan questy 2h."
 evidence: "internal/bot TestSavePointCorpseGuard, TestSavePointInPlaceSavesWithoutRelaunch, TestSavePointInPlaceFailureAndFallback, TestSavePointAdaptiveSpacing (two classes or levels, fake clock, fake saver); log line 'save point: saved in place'. verified: offline"
+lane: "later"
+live_check: "earned Paladin run with a worthwhile unretrieved corpse at a save point: success: log shows the relaunch save point deferred (corpse guard). Dark knobs: see data/darklaunch/bot.savePointInPlace.json (the save-point 'save and re-entering' relaunch is seen 2494 times in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 class runs, in-place verb unrun)."
+lane_note: "kept in Verify: live check still wanted: the corpse guard ON half has no log line in the earned run; the dark knobs bot.savePointInPlace and bot.savePointCapMin are tracked by their ledger rows (enable criteria: lab soak)."
 ---
 
 ## Description

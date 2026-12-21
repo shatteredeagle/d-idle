@@ -1,7 +1,7 @@
 ---
 id: TASK-69108
 title: 'uisdk: pin Flutter SDK and move the spike into ui/'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:20:00Z'
@@ -16,10 +16,11 @@ card: "uisdk"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, parallel to release work"
 branch: agent/flutterslice1
 lane: next
-verified: U
+verified: offline
+result: "ui/ skeleton, pinned SDK and release build merged (83926b2509), verified on the lab Mac with fake data, not live. Box 4 (regenerate the three bake-off pictures from goldens) closed as obsolete by backlog cleanup 2026-12-20: the bake-off is over (Flutter chosen, ADR 0038) and the ui lane's own golden tests replaced the spike views."
+evidence: "merge 83926b2509 (agent/flutterslice1); flutter check + 8 tests + release build on the lab Mac; shot docs/research/data/flutter-slice1/hero-panel-mac.png"
 partial: true
-partial_reason: "AC 4 (three bake-off reference pictures regenerated from goldens) not done; first slice built a new skeleton with one panel golden"
-result: "Partly done, verified on the lab Mac (not live game; fake data from the fixture viewer): ui/ skeleton (client for config/hero/glance/uptime + SSE with contract check, hero panel with placeholder art, tokens.json, in-app shot harness, measure.py), flutter check + 8 tests + release build pass. Release build idle CPU 0.27 percent focused, 0.23 unfocused, RSS 137 MB (gates 10 percent, 250 MB). Not done: #4 (the three bake-off reference pictures from goldens); the skeleton is new code, not a copy of the spike views. Shot: docs/research/data/flutter-slice1/hero-panel-mac.png"
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "ui/"
   - "docs/ui-build.md"

@@ -3,7 +3,7 @@ id: TASK-74542
 title: >-
   barbdead: Barbarian Leap Attack move row: buy it or drop it (new -v2 file if
   table)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
@@ -18,16 +18,17 @@ priority: medium
 ordinal: 68817000
 card: "barbdead"
 branch: agent/deadrows
-lane: next
+lane: parked
 verified: U
-evidence: "merged via queue #3330 (commit ff6beff, 2026-12-15); not verified live"
+evidence: "offline plandata/combat tests per the card; no earned run exists for this class ; earlier: offline plandata/combat tests per the card; no earned run exists for this class ; earlier: merged via queue #3330 (commit ff6beff, 2026-12-15); not verified live"
+lane_note: "Live check waits for the class to open: the first class green in Act 1 opens the freeze for the other classes (Paladin first; Barbarian/third class frozen, AGENTS.md Freeze). Offline: plandata/combat tests pass."
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/move_test.go"
   - "internal/plandata/"
 exclusive: []
 contracts: []
-result: "dropped the Leap Attack move row from the default barbarian profile (smaller than a -v2 table, no freshBuild wiring, Freeze holds a second weapon; the frenzy and whirlwind builds keep their rows); merged, not verified live"
+result: "dropped the Leap Attack move row from the default barbarian profile (smaller than a -v2 table, no freshBuild wiring, Freeze holds a second weapon; the frenzy and whirlwind builds keep their rows); merged, not verified live | Cleanup 2026-12-20 (bclean-verify7): Barbarian Leap Attack row drop: merged data change, tests pass; live check parked, only Paladin and Sorceress are supported classes (docs/releases/0.1.10.md) | Cleanup 2026-12-20 (bclean-verify7): Barbarian Leap Attack row drop: merged data change, tests pass; live check parked, only Paladin and Sorceress are supported classes (docs/releases/0.1.10.md)"
 ---
 
 ## Description

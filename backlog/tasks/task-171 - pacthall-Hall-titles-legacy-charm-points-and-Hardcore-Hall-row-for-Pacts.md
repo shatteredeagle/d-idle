@@ -13,8 +13,6 @@ labels:
   - lane-api
 milestone: m-4
 dependencies:
-  - TASK-166
-  - TASK-135
   - TASK-136
 priority: low
 ordinal: 147000
@@ -25,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: Pacts Hall rows wait for legacy charms (TASK-136, metacurrency deferred by ADR 0018); dependencies TASK-166 and TASK-135 are Done and removed. Unfreeze: the owner reopens the metacurrency item side."
 ---
 
 ## Description

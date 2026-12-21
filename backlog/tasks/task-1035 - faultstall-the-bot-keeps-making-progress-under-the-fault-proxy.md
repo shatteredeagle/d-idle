@@ -22,7 +22,8 @@ owns:
   - "docs/probes/faultsoak-design-2026-11-26.md"
 exclusive: []
 contracts: []
-result: "Cause: the fault sets counted commands, so a 20 s held reply came every few frames and the bot waited most of the time, one runner step outlived the 10 minute watchdog; the proxy also kept the game slot and its lock during a hold after the bot hung up, so redials met err busy. Fix: rates in time, a hold ends when the bot hangs up, unknown set keys rejected. Verified offline with a single-client fake game, not live. Not build-specific. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live soak row under the mixed set logs minute lines (live check)."
+result: "Cause: the fault sets counted commands, so a 20 s held reply came every few frames and the bot waited most of the time, one runner step outlived the 10 minute watchdog; the proxy also kept the game slot and its lock during a hold after the bot hung up, so redials met err busy. Fix: rates in time, a hold ends when the bot hangs up, unknown set keys rejected. Verified offline with a single-client fake game, not live. Not build-specific. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live soak row under the mixed set logs minute lines (live check). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+live_check: "soak row under the mixed fault set on the worker host (night window): success = minute lines keep appearing for the whole run and no runner step outlives the 10 minute watchdog; writes after start 0"
 ---
 
 ## Description

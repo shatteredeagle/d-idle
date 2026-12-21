@@ -1190,8 +1190,22 @@ func (r *Runner) guard(ctx context.Context, cancel context.CancelCauseFunc, done
 		}
 		if r.guardOnce(ctx, cancel, st) {
 			r.holdForHard(done)
+			r.watchAfterCancel(ctx, done, every)
 			return
 		}
+	}
+}
+
+// watchAfterCancel keeps the breaker running after the guard has cancelled an action that does not return (crowdbreak.go).
+func (r *Runner) watchAfterCancel(ctx context.Context, done <-chan struct{}, every time.Duration) {
+	for {
+		select {
+		case <-done:
+			return
+		default:
+		}
+		r.e.Clock.Sleep(every)
+		r.crowdBreak(r.e.Clock.Now())
 	}
 }
 
@@ -1211,7 +1225,9 @@ func (r *Runner) guardRegister(ctx context.Context, cancel context.CancelCauseFu
 	var fired atomic.Bool
 	return w.Watch(every, func() {
 		if fired.Load() || ctx.Err() != nil {
-			r.forceIfLate(r.e.Clock.Now()) // a hard cancel the action has not answered
+			now := r.e.Clock.Now()
+			r.forceIfLate(now) // a hard cancel the action has not answered
+			r.crowdBreak(now)  // an action that ignores its context: the breaker does not need it to return
 			return
 		}
 		if r.guardOnce(ctx, cancel, st) {
@@ -1245,6 +1261,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 		if snap == nil {
 			return false
 		}
+		r.crowdBreak(now)
 		r.stallCheck(snap, now) // diagnostic only (stallguard.go)
 		if r.fightStallCheck(snap, now, st) {
 			cancel(errFightStall)

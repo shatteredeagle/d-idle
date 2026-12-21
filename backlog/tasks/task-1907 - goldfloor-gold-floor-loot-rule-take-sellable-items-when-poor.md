@@ -1,7 +1,7 @@
 ---
 id: TASK-1907
 title: 'goldfloor: gold floor loot rule: take sellable items when poor (SoloLeveling idea)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -9,16 +9,18 @@ labels:
   - bot
   - feature
   - lane-bot
+  - parked
 dependencies: []
 priority: medium
 ordinal: 766000
 card: "goldfloor"
 no_milestone: "follows sololeveling research"
 branch: agent/goldfloor
-lane: later
+lane: parked
 verified: U
-result: "merged, not verified live. internal/loot/goldfloor.go + goldfloor.json: the poor-mode gold line and the junk sell value rise per difficulty from data (Normal rows absent = the knobs loot.poorGoldBelow / loot.poorMinSell unchanged); Nightmare and Hell numbers are tagged U. Pack pressure: a sell pickup leaves FreeCellsKeep plus sellKeepExtra cells free. Tests live in internal/loot/poor_test.go (outside the card's owns list)."
+result: "merged, not verified live. internal/loot/goldfloor.go + goldfloor.json: the poor-mode gold line and the junk sell value rise per difficulty from data (Normal rows absent = the knobs loot.poorGoldBelow / loot.poorMinSell unchanged); Nightmare and Hell numbers are tagged U. Pack pressure: a sell pickup leaves FreeCellsKeep plus sellKeepExtra cells free. Tests live in internal/loot/poor_test.go (outside the card's owns list). Cleanup 2026-12-20: Deferred, not closed: the behaviour change only applies from Nightmare."
 evidence: "internal/loot/poor_test.go TestGoldFloorPerDifficulty, TestGoldFloorJudgesByDifficulty (same junk item Drop in Normal, Sell in Nightmare at 600 gold), TestRecoverySellPickupUsesTheLastCells; shipped in 0a6b607f3 (townbuy)"
+lane_note: "Nightmare and Hell gold-floor rows cannot fire before an earned run reaches Nightmare (Normal rows are unchanged by design); unfreeze when the first class is green in Normal Act 5 or earlier if epic-slecon re-judges the poor-mode rules (verify matrix class S)"
 owns:
   - "internal/loot/goldfloor.go"
   - "internal/loot/goldfloor_test.go"

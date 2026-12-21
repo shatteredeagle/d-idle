@@ -1,7 +1,7 @@
 ---
 id: TASK-1142
 title: 'clsfix: aura-off watches only toggled auras; thrown path rebuys a gone stack; amazon.level-1-30 runs with the bot gear policy'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T11:59:00Z'
@@ -9,12 +9,12 @@ labels:
   - bot
   - bug
   - lane-bot
+  - parked
 milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 540000
 card: "clsfix"
-lane: next
 owns:
   - "internal/bot/"
   - "internal/town/"
@@ -28,6 +28,8 @@ result: "NOT verified live (offline tests only). TASK-1139: Sword, Axe and Mace 
 partial: true
 partial_reason: "merged on origin/main (765e0d225 Merge agent/clsfix: clsfix: toggled-aura facts for); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30"
 merge_hash: "765e0d225"
+lane: "parked"
+lane_note: "Amazon thrown path and Barbarian aura-off checks are third-class work, frozen. Third-class freeze (owner 2026-12-14). Unfreeze: owner lifts it; then amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines."
 ---
 
 ## Description

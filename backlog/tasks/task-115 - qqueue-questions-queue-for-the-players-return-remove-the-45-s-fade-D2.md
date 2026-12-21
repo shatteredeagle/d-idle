@@ -1,11 +1,11 @@
 ---
 id: TASK-115
 title: 'qqueue: questions queue for the player''s return; remove the 45 s fade (D2)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-07T21:56:00Z'
-updated_date: '2026-11-11T21:25:00Z'
+updated_date: '2026-12-20 23:50'
 labels:
   - bot
   - feature
@@ -18,6 +18,8 @@ dependencies:
 priority: high
 ordinal: 108000
 card: "qqueue"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/decide/queue.go"
   - "internal/decide/queue_test.go"
@@ -25,6 +27,9 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+result: "obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions; the return-screen queue it asked for shipped as returnscreen TASK-127 and proposezone TASK-131 (both Done). Nothing built by this card."
+evidence: "docs/adr/0034-no-live-questions.md; TASK-127 and TASK-131 Done"
+verified: U
 ---
 
 ## Description
@@ -50,4 +55,5 @@ Deferred 2026-11-07 (ADR 0018): folded into returnscreen (TASK-127, missed quest
 Closed as superseded in the 2026-11-10 true-up: folded into the return screen by ADR 0018.
 
 Driftfix 2026-11-11: reopened; Done had open offline boxes that no live-check row covers and the card result does not show them built.
+bclean-proposed1 2026-12-20: closed: obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions; the return-screen queue it asked for shipped as returnscreen TASK-127 and proposezone TASK-131 (both Done). Nothing built by this card.
 <!-- SECTION:NOTES:END -->

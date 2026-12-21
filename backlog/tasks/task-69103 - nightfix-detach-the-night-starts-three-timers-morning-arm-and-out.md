@@ -1,7 +1,7 @@
 ---
 id: TASK-69103
 title: 'nightfix: detach the night starts, three timers, morning arm and out'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:55:00Z'
@@ -17,9 +17,9 @@ ordinal: 68701000
 card: "nightfix"
 branch: agent/nightfix
 lane: next
-verified: U
-evidence: "merged via queue #3008 (commit 4d25610, 2026-12-12); not verified live"
-result: "night.sh soak and drain --go start detached (setsid+nohup, log in ~/.cache/tick, sleep smoke test: child survived parent shell, listed by agentreap, reaped); new night.sh stop; precheck default timers include d2-gate-measure; morning.sh prints arm tapskip per seed; sheet and morning-after fixed (--out, ANDY_CLASS, 00:05 check, gaming response, 6112 confound, 0.1.6 bundle stand-in). Offline, no live night, not verified live"
+verified: offline
+evidence: "merged via queue #3008 (commit 4d25610, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
+result: "night.sh soak and drain --go start detached (setsid+nohup, log in ~/.cache/tick, sleep smoke test: child survived parent shell, listed by agentreap, reaped); new night.sh stop; precheck default timers include d2-gate-measure; morning.sh prints arm tapskip per seed; sheet and morning-after fixed (--out, ANDY_CLASS, 00:05 check, gaming response, 6112 confound, 0.1.6 bundle stand-in). Offline, no live night, not verified live Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "tools/night.sh"
   - "tools/night-precheck.sh"

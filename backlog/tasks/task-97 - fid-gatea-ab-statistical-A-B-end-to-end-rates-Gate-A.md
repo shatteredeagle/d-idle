@@ -1,7 +1,7 @@
 ---
 id: TASK-97
 title: 'fid-gatea-ab: statistical A:B: end-to-end rates, Gate A'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:04:00Z'
@@ -17,21 +17,18 @@ labels:
   - soak
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
-  - TASK-56
-  - TASK-72
-  - TASK-92
+dependencies: []
 priority: low
 ordinal: 95000
 card: "fid-gatea-ab"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/probes/fid/fid-gatea-ab.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07; Gate A and Gate 3 runs wait for the design brief v1 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07; Gate A and)"
+result: "obsolete: the statistical game.exe versus d2d A:B for Gate A is replaced by per-rule differentials (ADR 0023, Current truth Done means bullet). Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07; Gate A and Gate 3 runs wait for the design brief v1 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md"
 ---
 
 ## Description

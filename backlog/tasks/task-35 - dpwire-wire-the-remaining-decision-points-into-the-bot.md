@@ -1,7 +1,7 @@
 ---
 id: TASK-35
 title: 'dpwire: wire the remaining decision points into the bot'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:02:00Z'
@@ -17,13 +17,14 @@ dependencies: []
 priority: low
 ordinal: 35000
 card: "dpwire"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/dp-wiring.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: wiring the remaining decision points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md). No work was done. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0034-no-live-questions.md; docs/adr/0036-idle-vs-play-balance.md"
 ---
 
 ## Description

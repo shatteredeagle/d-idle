@@ -3,7 +3,7 @@ id: TASK-74451
 title: >-
   decisions-apply: owner decisions 2026-12-14 into decisions.md, ADRs 0039-0043,
   AGENTS.md, stale docs
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:56:00Z'
@@ -19,9 +19,9 @@ card: "decisions-apply"
 no_milestone: "docs-only apply of owner decisions"
 branch: agent/decisions-apply
 lane: next
-verified: U
-evidence: "merged via queue #3257 (commit 731b091, 2026-12-14); not verified live"
-result: "Docs only, not verified live. decisions.md lines, ADR 0039-0043 (proposed), amended-by notes, AGENTS.md blocks, stale fixes; open: ui/tools/gates.sh video scenario, THIRD_PARTY count, data/unlocks Baal row."
+verified: offline
+evidence: "docs/decisions.md; docs/adr/0039..0043; commit 731b091 ; earlier: docs/decisions.md; docs/adr/0039..0043; commit 731b091 ; earlier: merged via queue #3257 (commit 731b091, 2026-12-14); not verified live"
+result: "Docs only, not verified live. decisions.md lines, ADR 0039-0043 (proposed), amended-by notes, AGENTS.md blocks, stale fixes; open: ui/tools/gates.sh video scenario, THIRD_PARTY count, data/unlocks Baal row. | Cleanup 2026-12-20 (bclean-verify7): docs-only: decisions.md lines, ADRs 0039-0043, AGENTS.md blocks applied; the open items named in the card (gates.sh video scenario, THIRD_PARTY count, unlocks Baal row) are not part of this card | Cleanup 2026-12-20 (bclean-verify7): docs-only: decisions.md lines, ADRs 0039-0043, AGENTS.md blocks applied; the open items named in the card (gates.sh video scenario, THIRD_PARTY count, unlocks Baal row) are not part of this card"
 allow-adr: true
 owns:
   - "docs/decisions.md"

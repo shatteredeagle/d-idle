@@ -1,14 +1,13 @@
 ---
 id: TASK-1496
 title: 'dark-merc.rehireRatio: dark-launch knob merc.rehireRatio (ledger mirror)'
-status: Dark
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T06:11:13Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
 milestone: m-13
 dependencies: []
@@ -21,6 +20,8 @@ owns:
   - "data/darklaunch/merc.rehireRatio.json"
 exclusive: []
 contracts: []
+result: "ledger row retired (data/darklaunch/merc.rehireRatio.json): retired 2026-12-05: no hire actor wired, so the rule cannot act; returns with a safe hire actor (cards mercwhen, mercplan). Status synced by tools/backlog/darkcards.py sync in backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "commit 414eb535f8"
 ---
 
 ## Description
@@ -33,5 +34,5 @@ Mirror of data/darklaunch/merc.rehireRatio.json, kept by tools/backlog/darkcards
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->

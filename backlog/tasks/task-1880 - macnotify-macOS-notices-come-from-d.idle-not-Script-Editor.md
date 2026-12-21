@@ -17,8 +17,9 @@ ordinal: 735000
 card: "macnotify"
 no_milestone: "follows macrelease line"
 branch: agent/macnotify
-lane: next
+lane: later
 verified: U
+live_check: "Mac mini with an unlocked screen and notification permission granted; run `didle notify test`; success: a banner titled with the d.idle name and icon appears (usernoted log shows app.didle.app, not com.apple.ScriptEditor2) and clicking it runs didle open"
 owns:
   - "cmd/didlebundle/notice_spool.go"
   - "cmd/didlebundle/notice_spool_test.go"
@@ -32,7 +33,7 @@ owns:
   - "docs/standalone-bundle.md"
   - "docs/process/leakcheck-allow.txt"
 evidence: "go test -p 1 ./cmd/didlebundle ./cmd/didleapp ./internal/gclock ok; GOOS=windows/linux vet ok; Mac: signed unnotarized app built, helper compiled, notice spooled and picked up, permission request sent as app.didle.app (usernoted log); the permission prompt is blocked while the Mac screen is locked, so the banner and the click are not seen"
-result: "On macOS, didle writes each notice as a small file in <data>/notices/ and the menu bar helper (inside d.idle.app) posts it with UNUserNotificationCenter, so it carries d.idle's name and icon and a click runs didle open. osascript stays only as the fallback (no helper known, tray off). Offline tests cover helper chosen, fallback chosen, text never in a script, file mode 0600, pruning. Verified on the Mac: build and signing, spool pickup, the request is made as app.didle.app (the old path shows as com.apple.ScriptEditor2 in the same log). NOT verified: the permission prompt, the banner and the click (screen locked); the owner clicks once, see the probe."
+result: "On macOS, didle writes each notice as a small file in <data>/notices/ and the menu bar helper (inside d.idle.app) posts it with UNUserNotificationCenter, so it carries d.idle's name and icon and a click runs didle open. osascript stays only as the fallback (no helper known, tray off). Offline tests cover helper chosen, fallback chosen, text never in a script, file mode 0600, pruning. Verified on the Mac: build and signing, spool pickup, the request is made as app.didle.app (the old path shows as com.apple.ScriptEditor2 in the same log). NOT verified: the permission prompt, the banner and the click (screen locked); the owner clicks once, see the probe. Cleanup 2026-12-20: stays Verify: the 2026-12-05 probe could not show the permission prompt (screen locked), so the banner itself is U."
 exclusive: []
 controls: "no game run, no hero; Mac session with a scratch support and data folder, signed unnotarized app, owner notification settings untouched; writes after start: none; the live banner and click are not seen (screen locked)"
 contracts: []

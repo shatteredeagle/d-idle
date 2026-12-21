@@ -3,7 +3,7 @@ id: TASK-74490
 title: >-
   areavault-rules: import rules for the closed area bot/vault with a shrinking
   allow list
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
@@ -12,7 +12,6 @@ labels:
   - ops
   - chore
   - lane-ops
-  - merged-not-verified
 milestone: m-10
 dependencies:
   - TASK-74489
@@ -22,8 +21,8 @@ card: "areavault-rules"
 branch: agent/areavault-rules
 lane: next
 verified: offline
-result: "Done offline, nothing live. tools/areas/rules.tsv closes bot/vault (may import core and itself); tools/areas/allow.tsv lists the 8 edges that break that today, each with a reason; tools/areas/rules_test.go (go/parser over import lines, production and test files, no subprocess, 0.13 s) fails on a new edge and on a stale line. go vet ./tools/areas clean; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./tools/areas ok. Mutation checks run: a file in internal/vault importing internal/town fails with rule 1; a file in internal/combat importing internal/vaultkeep fails with rule 2; an allow line with no edge fails. The test is blocking as written: owner question areadec-06. Not verified: whole-repo gates."
-evidence: "go test ./tools/areas: ok; mutation M1 'new import edge across a closed area: internal/vault -> internal/town rule 1', M2 'internal/combat -> internal/vaultkeep rule 2', M3 'allow.tsv: internal/vault -> internal/nav no longer exists ... delete the line'"
+result: "Done offline, nothing live. tools/areas/rules.tsv closes bot/vault (may import core and itself); tools/areas/allow.tsv lists the 8 edges that break that today, each with a reason; tools/areas/rules_test.go (go/parser over import lines, production and test files, no subprocess, 0.13 s) fails on a new edge and on a stale line. go vet ./tools/areas clean; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./tools/areas ok. Mutation checks run: a file in internal/vault importing internal/town fails with rule 1; a file in internal/combat importing internal/vaultkeep fails with rule 2; an allow line with no edge fails. The test is blocking as written: owner question areadec-06. Not verified: whole-repo gates. | Cleanup 2026-12-20 (bclean-verify7): closed-area import rules proven by go test ./tools/areas with three mutations; runs in the CI areas job | Cleanup 2026-12-20 (bclean-verify7): closed-area import rules proven by go test ./tools/areas with three mutations; runs in the CI areas job"
+evidence: "go test ./tools/areas; mutations M1-M3; ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: go test ./tools/areas; mutations M1-M3; ci on main, GitHub run 50694881824 (2026-12-20, success: checks, test, test-windows, crossbuild, area-tests) ; earlier: go test ./tools/areas: ok; mutation M1 'new import edge across a closed area: internal/vault -> internal/town rule 1', M2 'internal/combat -> internal/vaultkeep rule 2', M3 'allow.tsv: internal/vault -> internal/nav no longer exists ... delete the line'"
 owns:
   - "tools/areas/rules.tsv"
   - "tools/areas/allow.tsv"

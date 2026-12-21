@@ -1,7 +1,7 @@
 ---
 id: TASK-74794
 title: 'dlownerrows: owner-owned dark rows monthly with default_if_silent keep'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
@@ -19,9 +19,9 @@ no_milestone: "dark-launch ledger fix (owner decision 2026-12-16)"
 branch: agent/dlownerrows
 lane: next
 ship: on
-evidence: python3 -I tools/darklaunch/test_check.py (OwnerBatch tests), test_expiring.py, test_ledger_cards.py, check.py ok, report.py --monthly lists 3 owner rows
-verified: U
-result: merged; not verified live (offline tests only)
+evidence: "python3 -I tools/darklaunch/test_check.py (OwnerBatch tests), test_expiring.py, test_ledger_cards.py, check.py ok, report.py --monthly lists 3 owner rows | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
+verified: "offline"
+result: "merged; not verified live (offline tests only) | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
 owns:
   - "tools/darklaunch/"
   - "data/darklaunch/"

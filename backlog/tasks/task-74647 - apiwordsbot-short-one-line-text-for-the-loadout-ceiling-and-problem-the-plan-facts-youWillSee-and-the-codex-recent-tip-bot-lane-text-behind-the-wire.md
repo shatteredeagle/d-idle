@@ -3,7 +3,7 @@ id: TASK-74647
 title: >-
   apiwordsbot: short one-line text for the loadout ceiling and problem, the plan
   facts youWillSee and the codex recent tip (bot-lane text behind the wire)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:02:00Z'
@@ -19,7 +19,7 @@ ordinal: 68882000
 card: "apiwordsbot"
 branch: agent/apiwordsbot
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "internal/loadout/caps.go"
   - "internal/loadout/tactics.json"
@@ -36,8 +36,8 @@ owns:
   - "docs/probes/api-words-short-2026-12-16.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live"
-evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md Cross-lane exception approved by the coordinator 2026-12-16, generated goldens, wording only (four internal/watch/testdata wording goldens)."
+result: "merged, not verified live | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): contract goldens, wirecheck and fixture tests named in evidence are the acceptance"
+evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md Cross-lane exception approved by the coordinator 2026-12-16, generated goldens, wording only (four internal/watch/testdata wording goldens). | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

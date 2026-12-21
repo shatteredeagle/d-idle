@@ -1,7 +1,7 @@
 ---
 id: TASK-6610
 title: 'gatedoorlog: a gate door walk cut by a fight is no reach failure'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T12:05:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T12:30:00Z'
 labels:
   - bot
   - bug
-  - merged-not-verified
   - lane-bot
 dependencies: []
 priority: medium
@@ -19,11 +18,11 @@ no_milestone: "follow-up of monkgatenav from the Sorceress seed 2710 rerun"
 branch: agent/gatedoorlog
 lane: next
 ship: on
-verified: U
+verified: live
 owns:
   - "internal/nav/gatedoor.go"
   - "internal/nav/monkgate_test.go"
-evidence: "go test -p 1 -run 'MonasteryGate|GateDoorWalk' ./internal/nav ok; the new test fails on main (logs 'could not reach the gate door' err=context canceled)"
+evidence: "go test -p 1 -run 'MonasteryGate|GateDoorWalk' ./internal/nav ok; the new test fails on main (logs 'could not reach the gate door' err=context canceled) Cleanup 2026-12-20: in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006 fight-cut walks log `nav: gate door walk interrupted` (599 times) and real failures stay `could not reach the gate door` (57 times)."
 result: "Offline only, not verified live. Sorceress seed 2710 (job 20261207-055605-186141-b691d8, tip 5076a67cf) crossed Monastery Gate to Outer Cloister 11 of 11 times: monkgatenav works for her too. Its 21 'could not reach the gate door' lines were in Outer Cloister, Barracks and Catacombs, 19 with err 'context canceled' (a fight or crowd-retreat preempted the walk) and 2 'left the game to survive'; its one grid dump was drawn on the town level. useDoorAt now logs 'nav: gate door walk interrupted' when the context is done, the observation fails or the level changed, and keeps the once-per-game grid for a real reach failure. Behaviour unchanged (still returns true, retries bounded as before). Class-agnostic, no build data."
 exclusive: []
 contracts: []

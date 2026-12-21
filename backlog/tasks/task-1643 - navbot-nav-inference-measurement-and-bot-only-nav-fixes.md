@@ -15,7 +15,6 @@ ordinal: 737000
 card: "navbot"
 no_milestone: "follows the navreview card"
 branch: agent/navbot
-lane: next
 verified: U
 result: "Measured (23 of 36 seeds complete at writing, acts 1 to 5, M4 lab slots, SETUP verbs only): placement 0 wrong in 2572 pairs, contact misses 2.6 percent of runs, 17.5 percent of linked edges closed along their whole length (Cathedral 23 of 23), 6.8 percent of targets sealed after rooms up. Fixed offline with tests that failed first: typed Runner.fail cause, door built/room and unbuilt-door stamps, hard border cells, navbreak, navfarside, town NPC presets (townnpc patch). Not verified live; the before and after nav sweep was not run. Docs: docs/probes/nav-inference-measurement-2026-12-04.md."
 evidence: "cmd/navinfer analyze over ~/d2d-lab/navbot/raw (23 seeds); go test -p 1 ./internal/nav ./internal/d2dworld ./internal/questboard ./internal/bot ./internal/gclock ./internal/d2map ./cmd/navinfer"
@@ -45,6 +44,9 @@ owns:
   - "internal/nav/seed242_test.go"
 exclusive: []
 contracts: []
+lane: "later"
+live_check: "lab: rerun the nav sweep (docs/probes/nav-sweep-2026-12-03.md seeds) on main with the bot-only nav fixes vs the parent commit; success: reached-and-killed count not lower, failures classed."
+lane_note: "kept in Verify: live check still wanted: the nav sweep before/after on the same seeds (AC7) was not run; the 23-seed measurement itself is recorded."
 ---
 
 ## Description

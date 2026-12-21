@@ -3,7 +3,7 @@ id: TASK-1526
 title: >-
   actmetrics: per-act segment metrics for Proving Ground runs and a boss_killed
   assert
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:03:00Z'
@@ -19,15 +19,15 @@ priority: medium
 ordinal: 708000
 card: "actmetrics"
 branch: agent/actmetrics
-lane: next
 owns:
   - "cmd/d2scenario/"
   - "internal/scenario/"
   - "docs/probes/actmetrics.md"
 exclusive: []
 contracts: []
-result: "d2scenario acts prints per-act segment rows from results.json plus bot log; boss_killed assert kind. Checked on the 3 palproof3 logs (single act 1, time_cap, deaths and clvl match the proof doc) and synthetic Paladin-like and Sorceress-like fixtures; not verified live (no real act-change or boss-kill log exists yet). vet and go test -short -p 1 of internal/scenario and cmd/d2scenario, tools/ci/check.sh ok."
-evidence: "docs/probes/actmetrics.md"
+result: "d2scenario acts prints per-act segment rows from results.json plus bot log; boss_killed assert kind. Checked on the 3 palproof3 logs (single act 1, time_cap, deaths and clvl match the proof doc) and synthetic Paladin-like and Sorceress-like fixtures; not verified live (no real act-change or boss-kill log exists yet). vet and go test -short -p 1 of internal/scenario and cmd/d2scenario, tools/ci/check.sh ok. [bclean-verify2 2026-12-20] Closed offline: tooling card; `d2scenario acts` rows and the boss_killed assert were checked on three recorded palproof3 logs (docs/probes/actmetrics.md) and the split lines it reads are live in earned runs ('min' unit in docs/splits.md)."
+evidence: "docs/probes/actmetrics.md; go test ./cmd/d2scenario ./internal/scenario"
+verified: "offline"
 ---
 
 ## Description

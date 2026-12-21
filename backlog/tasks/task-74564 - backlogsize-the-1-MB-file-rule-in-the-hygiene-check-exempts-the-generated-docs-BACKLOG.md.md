@@ -3,7 +3,7 @@ id: TASK-74564
 title: >-
   backlogsize: the 1 MB file rule in the hygiene check exempts the generated
   docs/BACKLOG.md
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:39:00Z'
@@ -19,9 +19,9 @@ card: "backlogsize"
 no_milestone: "blocks every merge: main docs/BACKLOG.md is 1048480 bytes, limit 1048576"
 branch: agent/backlogsize
 lane: now
-verified: U
-evidence: "merged via queue #3344 (commit 2a2c834, 2026-12-15); not verified live"
-result: "check.sh exempts only docs/BACKLOG.md via size_exempt(); test_checksize.sh proves it. Not verified live: no real >1 MB merge exercised. test_checksize.sh is not wired into tools/ci/scripts.sh (not in owns)."
+verified: offline
+evidence: "bash tools/ci/test_checksize.sh ; earlier: bash tools/ci/test_checksize.sh ; earlier: merged via queue #3344 (commit 2a2c834, 2026-12-15); not verified live"
+result: "check.sh exempts only docs/BACKLOG.md via size_exempt(); test_checksize.sh proves it. Not verified live: no real >1 MB merge exercised. test_checksize.sh is not wired into tools/ci/scripts.sh (not in owns). | Cleanup 2026-12-20 (bclean-verify7): superseded by TASK-74595 (exemption removed); test_checksize.sh passes | Cleanup 2026-12-20 (bclean-verify7): superseded by TASK-74595 (exemption removed); test_checksize.sh passes"
 owns:
   - "tools/ci/check.sh"
   - "tools/ci/test_checksize.sh"

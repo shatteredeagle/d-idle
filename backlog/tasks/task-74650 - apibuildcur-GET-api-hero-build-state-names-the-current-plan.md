@@ -1,7 +1,7 @@
 ---
 id: TASK-74650
 title: 'apibuildcur: GET /api/hero/build state names the current plan'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -17,14 +17,14 @@ ordinal: 68883000
 card: "apibuildcur"
 branch: agent/apibuildcur
 lane: next
-verified: offline
+verified: "offline"
 owns:
   - "internal/watch/pointsapi.go"
   - "internal/watch/pointsapi_planid_test.go"
   - "internal/watch/testdata/contract"
   - "docs/watch-api.md"
-result: "merged, not verified live; planId is derived in internal/watch from state.build, so no bot change"
-evidence: "go test -short -p 1 ./internal/watch (TestBuildStatePlanID, TestContractShapesHeroBuild); wirecheck.py ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
+result: "merged, not verified live; planId is derived in internal/watch from state.build, so no bot change | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): contract goldens, wirecheck and fixture tests named in evidence are the acceptance"
+evidence: "go test -short -p 1 ./internal/watch (TestBuildStatePlanID, TestContractShapesHeroBuild); wirecheck.py ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 exclusive: []
 contracts: []
 ---

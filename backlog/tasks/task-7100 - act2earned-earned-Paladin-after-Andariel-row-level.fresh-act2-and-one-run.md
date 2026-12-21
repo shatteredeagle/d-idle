@@ -1,7 +1,7 @@
 ---
 id: TASK-7100
 title: 'act2earned: earned Paladin after Andariel, row level.fresh-act2 and one run'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T13:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T13:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: medium
@@ -18,7 +17,7 @@ card: "act2earned"
 no_milestone: "probe row, no line"
 branch: agent/act2earned
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
@@ -26,7 +25,7 @@ owns:
   - "data/seeds/heldout.d/act2earned.json"
   - "docs/probes/act2-earned-2026-12-07.md"
 evidence: "tools/preflight-local.sh; run job id in ~/.cache/act2run/jobs.txt (not read by this card)"
-result: "Row level.fresh-act2 (Paladin, sololeveling_paladin_start, gearScore 1, no stop_on, 6000 game minute cap, seed 2800 registered before the run), tiers and golden regenerated, reading guide in docs/probes/act2-earned-2026-12-07.md. The run itself is read by the coordinator; not verified live by this card."
+result: "Row level.fresh-act2 (Paladin, sololeveling_paladin_start, gearScore 1, no stop_on, 6000 game minute cap, seed 2800 registered before the run), tiers and golden regenerated, reading guide in docs/probes/act2-earned-2026-12-07.md. The run itself is read by the coordinator; not verified live by this card. Cleanup 2026-12-20: closed: the card only provisions the row level.fresh-act2 (registered seed 2800, tiers and golden regenerated); the run readings are in docs/probes/act2-earned-2026-12-07.md and docs/probes/act2-earned-m4-2026-12-10.md."
 exclusive: []
 contracts: []
 ---

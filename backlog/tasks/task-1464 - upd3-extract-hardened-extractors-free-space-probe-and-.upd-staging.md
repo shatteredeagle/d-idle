@@ -1,7 +1,7 @@
 ---
 id: TASK-1464
 title: 'upd3-extract: hardened extractors, free-space probe and .upd staging'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:00:00Z'
@@ -16,14 +16,15 @@ priority: medium
 ordinal: 684000
 card: "upd3-extract"
 branch: agent/upd3extract
-lane: next
 owns:
   - "internal/didleupdate/extract*.go"
   - "internal/didleupdate/stage*.go"
   - "internal/didleupdate/space_*.go"
 exclusive: []
 contracts: []
-result: "internal/didleupdate extract.go (tar.gz and zip extractors: traversal, absolute, links, devices, setuid, duplicates, case collisions, data/ and non-program names, entry and size caps), space_*.go (FreeBytes), stage.go (.upd/new staging, READY.json last, WipeIncomplete); offline tests and GOOS=windows vet pass; not verified live (GetDiskFreeSpaceEx is U)."
+result: "internal/didleupdate extract.go (tar.gz and zip extractors: traversal, absolute, links, devices, setuid, duplicates, case collisions, data/ and non-program names, entry and size caps), space_*.go (FreeBytes), stage.go (.upd/new staging, READY.json last, WipeIncomplete); offline tests and GOOS=windows vet pass; not verified live (GetDiskFreeSpaceEx is U). [bclean-verify2 2026-12-20] Verified live: hardened extractors and .upd staging ran on the real 0.1.6 tarball in the real drill (version after update is 0.1.6) (verified live, macOS M4, owner-pasted output)."
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5 MET: a real 0.1.5 client updated to 0.1.6 and rolled back, data rule holds, 12 checks PASS)"
+verified: "live"
 ---
 
 ## Description

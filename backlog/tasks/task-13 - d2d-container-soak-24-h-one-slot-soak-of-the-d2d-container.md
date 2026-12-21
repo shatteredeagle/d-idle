@@ -1,7 +1,7 @@
 ---
 id: TASK-13
 title: 'd2d-container-soak: 24 h one-slot soak of the d2d container'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -16,20 +16,21 @@ dependencies: []
 priority: low
 ordinal: 13000
 card: "d2d-container-soak"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "docs/d2d-container-soak.md"
 exclusive:
   - "soak-slot:1"
 branch: "agent/d2d-container-soak"
 agent: "d2d-container-soak"
-result: ""
+result: "obsolete: the soak was the gate to end game.exe in the product path (ADR 0009); ADR 0023 ended that, and ADR 0032 made the stand-alone app the product with the container a second packaging (Current truth: d2d container deferred). Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/d2d-container-soak"
 contracts: ["proposed/d2d-container-soak"]
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md; docs/adr/0032-standalone-app.md"
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-74666
 title: >-
   uiresp5: video sizing and window fullscreen (HOT: video_panel.dart and
   app.dart, one worker)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
@@ -21,7 +21,7 @@ ordinal: 68896000
 card: "uiresp5"
 branch: agent/uiresp5
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "ui/lib/panels/video_panel.dart"
   - "ui/lib/app.dart"
@@ -30,8 +30,8 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "no real-window fullscreen run, no whole-box widget test at four widths; uiresp9 matrix"
-result: "merged, not verified live. app.dart needed no change (Shell is already the home route and the Fullscreen button was already live), so no hot-file edit beyond video_panel.dart: video box is height-first, capped at 2x the source width (800 default), Fullscreen route already works because Shell is the home route (app.dart unchanged); real window fullscreen not run"
-evidence: "flutter test uiresp5_video_test fullscreen_nav live_view video_panel video_source a11y shell tripwire_source window_class: all passed; lab Mac full suite: only vault_golden_test red (fixed by uiresp4); owns widened, approved by the coordinator 2026-12-16"
+result: "merged, not verified live. app.dart needed no change (Shell is already the home route and the Fullscreen button was already live), so no hot-file edit beyond video_panel.dart: video box is height-first, capped at 2x the source width (800 default), Fullscreen route already works because Shell is the home route (app.dart unchanged); real window fullscreen not run | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): the flutter tests/goldens named in evidence are the acceptance; no wire or bot change"
+evidence: "flutter test uiresp5_video_test fullscreen_nav live_view video_panel video_source a11y shell tripwire_source window_class: all passed; lab Mac full suite: only vault_golden_test red (fixed by uiresp4); owns widened, approved by the coordinator 2026-12-16 | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

@@ -1,9 +1,7 @@
 ---
 id: TASK-54002
-title: >-
-  capdata2: reorder the remaining plan tables to the game.exe skill cap (0.1.9,
-  hash-changing, held)
-status: Verify
+title: "capdata2: reorder the remaining plan tables to the game.exe skill cap (0.1.9, hash-changing, held)"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:43:00Z'
@@ -19,8 +17,8 @@ card: "capdata2"
 no_milestone: "owner cap fix for 0.1.9"
 branch: agent/land019-p2
 lane: later
-verified: U
-evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
+verified: offline
+evidence: "go test -p 1 -count=1 ./internal/buildlint ./internal/plandata ./internal/agency ok"
 owns:
   - "internal/plandata/"
   - "internal/buildlint/allowlist.json"
@@ -34,7 +32,7 @@ owns:
   - "backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md"
 exclusive: []
 contracts: []
-result: "7 tables (amazon javelin/multishot, assassin fireblast/sentry, druid fire guide/tornado, necro poison nova sme) obey clvl >= reqlevel + points held: overspend deferred to the first legal level; fireblast clvl 30 point goes to Fire Trauma (Wake of Fire caps at 19). Barbarian frenzy guide skipped (w-barb019 owns). B8 red on old data per table, green after; effcfg --app 00bf4acedb37 -> a8b1369c3e0e (stacked on agent/capdata, whose owns are listed too). Not verified live. HELD for 0.1.9, not for the 0.1.8 queue."
+result: "offline-verified: B8 lint green on all seven tables (go test ./internal/buildlint ./internal/plandata ./internal/agency ok 2026-12-20); Amazon, Assassin, Druid and Necromancer tables are data for classes behind the class freeze, nothing to run live."
 ---
 
 ## Description
@@ -48,3 +46,5 @@ Stacked on agent/capdata (4 tables done there). Reorders the 7 other B8 tables b
 - [x] #1 B8 clean for 7 tables, allowlist entries removed
 - [x] #2 per-package tests pass
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: B8 lint green on all seven tables (go test ./internal/buildlint ./internal/plandata ./internal/agency ok 2026-12-20); Amazon, Assassin, Druid and Necromancer tables are data for classes behind the class freeze, nothing to run live.

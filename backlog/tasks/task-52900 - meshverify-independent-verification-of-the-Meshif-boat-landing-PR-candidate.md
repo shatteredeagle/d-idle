@@ -1,7 +1,7 @@
 ---
 id: TASK-52900
 title: 'meshverify: independent verification of the Meshif boat landing PR candidate'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-11T02:50:00Z'
@@ -16,10 +16,10 @@ ordinal: 52900000
 card: "meshverify"
 no_milestone: "verification of an upstream PR candidate"
 branch: agent/meshverify
-result: "PASS WITH CHANGES: the act-change arm FUN_0053acc0 run natively keeps index 5 and lands (208,58) on 16 seeds; d2d before 16/48, after 0/48, Warriv controls equal. Changes: oracle must run the real arm (it hand-set +0x1ac), re-author fork commits with the Agent trailer, name the env vars in the re-check. Offline (emulator and d2d unit test), not verified live."
+result: "closed: verdict PASS WITH CHANGES recorded; the PR merged upstream (#1042, docs/upstream/pack-inventory-2026-12-17.md)."
 lane: next
-verified: U
-evidence: "merged via queue #2840 (commit 103fbf3, 2026-12-11); not verified live"
+verified: offline
+evidence: "docs/probes/meshif-pr-verification-2026-12-10.md; docs/upstream/pack-inventory-2026-12-17.md"
 owns:
   - "docs/probes/meshif-pr-verification-2026-12-10.md"
   - "tools/emu/mv_actarm.py"
@@ -40,3 +40,5 @@ Opus verifier for prnext (task-52500): PASS / PASS WITH CHANGES / FAIL. Done whe
 - [x] #3 before/after differential re-run on fresh builds, plus 8 more seeds
 - [x] #4 diff scope, wording, identity and other act hops checked; verdict with evidence lines
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). closed: verdict PASS WITH CHANGES recorded; the PR merged upstream (#1042, docs/upstream/pack-inventory-2026-12-17.md).

@@ -3,7 +3,7 @@ id: TASK-74610
 title: >-
   merchandin: the Blood Raven hand-in and the free rogue claim land reliably so
   the hero has a merc at Andariel
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:14:00Z'
@@ -19,7 +19,7 @@ ordinal: 68861000
 card: "merchandin"
 branch: agent/merchandin
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/bot/leveling.go"
   - "internal/bot/mercclaim_test.go"
@@ -28,8 +28,8 @@ owns:
   - "internal/bot/roguclaim_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Cause: the scenario tapper drops Sisters' Burial Grounds as optional after 2 parks, so Blood Raven was never killed on 6104; fix: the bot's own Blood Raven errand in LevelTo (mercDebtStep)."
-evidence: "6104 bot.log/taps.log read on the worker host; go test -p 1 ./internal/bot (TestMercDebtStepKillsBloodRaven, Paladin and Sorceress). owns widened inside the bot lane to runner.go (loop field) and task.go (one-line hook in LevelTo); no goal.go edit."
+result: "merged, not verified live. Cause: the scenario tapper drops Sisters' Burial Grounds as optional after 2 parks, so Blood Raven was never killed on 6104; fix: the bot's own Blood Raven errand in LevelTo (mercDebtStep). | Cleanup 2026-12-20 (bclean-verify7): Blood Raven hand-in then the free rogue claim landed in an earned run (`merc: claim verified` after `claim blocked: Blood Raven quest word below cleared` x6); one run, reliability across seeds is not claimed | Cleanup 2026-12-20 (bclean-verify7): Blood Raven hand-in then the free rogue claim landed in an earned run (`merc: claim verified` after `claim blocked: Blood Raven quest word below cleared` x6); one run, reliability across seeds is not claimed"
+evidence: "earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: earned Paladin seed 6140, andyrecert cache night-2026-12-18/F (ledger: run_label Earned, writes_after_start 0, GREEN, pin 6c033f5d1; docs/probes/earned-andariel-f6140-2026-12-18.md) ; earlier: 6104 bot.log/taps.log read on the worker host; go test -p 1 ./internal/bot (TestMercDebtStepKillsBloodRaven, Paladin and Sorceress). owns widened inside the bot lane to runner.go (loop field) and task.go (one-line hook in LevelTo); no goal.go edit."
 ---
 
 ## Description
