@@ -339,6 +339,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee2bc0a5a7 12-21 13:32 `Merge agent/census2-bot: Merge branch 'main' into census2-bot` (census2-bot)
+- df2638966c 12-21 13:29 `Merge branch 'main' into census2-bot` (-)
 - 169747928c 12-21 13:29 `Merge agent/board-1221i: Merge branch 'main' into board-1221i` (board-1221i)
 - cbe557ca1b 12-21 13:26 `Merge branch 'main' into board-1221i` (-)
 - 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
@@ -347,6 +349,4 @@
 - 4ddf3b75c0 12-21 12:10 `Merge agent/slrow-sorceress: Merge branch 'main' into slrow-sorceress` (slrow-sorceress)
 - 8a58bee1aa 12-21 12:10 `Merge agent/slrow-paladin: Merge branch 'main' into slrow-paladin` (slrow-paladin)
 - 1e73848546 12-21 12:10 `Merge agent/slrow-barbarian: Merge branch 'main' into slrow-barbarian` (slrow-barbarian)
-- 18fa9089eb 12-21 12:05 `Merge branch 'main' into slsynth` (-)
-- 3cb5d67208 12-21 12:05 `Merge branch 'main' into slrow-sorceress` (-)
 <!-- statusgen:end -->
