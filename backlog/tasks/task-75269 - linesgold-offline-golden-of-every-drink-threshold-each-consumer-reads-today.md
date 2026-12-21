@@ -14,14 +14,13 @@ priority: medium
 ordinal: 69154000
 card: "linesgold"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/linesgold
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/combat ./internal/resource ./internal/env
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: go test -count=1 -p 1 ./internal/combat/... ./internal/resource/...; one-value mutation of profiles.json drink manaPct 65 to 64 failed TestDrinkSourceGolden, reverted
 verified: U
-result: "not started: card only"
+live_check: "golden used as the proof for the first drink-source change (the card that moves a Runner consumer to the profile-applied tuning)"
+result: "merged, not verified live: DrinkReads + testdata/drinksource.golden.txt record every drink line each consumer reads (8 purposes, every profile); knob path one life value (55), profile path two (55, 75); no behaviour change"
 owns:
   - "internal/combat/drinkrule.go"
   - "internal/resource/tuning.go"
@@ -39,7 +38,8 @@ R3 section 5.1 card 12 and 4.1 item 5 (Sonnet, M, no behaviour change). Why: two
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An offline golden table: for every profile and both modes, the value each consumer reads today, under a purpose name (lightning 75/65 on the fighter and guard path, the knobs on the Runner path); an unknown class or profile is an error, no silent Sorceress fallback
-- [ ] #2 go test passes; a deliberate one-value change fails the golden
-- [ ] #3 Golden covers two builds (Sorceress and one other class)
+- [x] #1 An offline golden table: for every profile and both modes, the value each consumer reads today, under a purpose name (lightning 75/65 on the fighter and guard path, the knobs on the Runner path); an unknown class or profile is an error, no silent Sorceress fallback
+- [x] #2 go test passes; a deliberate one-value change fails the golden
+- [x] #3 Golden covers two builds (Sorceress and one other class)
+- [ ] #4 LIVE: golden used as the proof for the first drink-source change
 <!-- AC:END -->

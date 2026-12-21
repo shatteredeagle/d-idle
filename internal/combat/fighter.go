@@ -282,7 +282,13 @@ func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 
 // Safety is the pure survival decision for one snapshot (cooldowns come from the Fighter's own drink times).
 func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
-	return f.softNoLeave(snap, f.safety(snap))
+	return f.safetyAs(EmitterGuard, snap)
+}
+
+// safetyAs is Safety for a named emitter: the guard polls it, the fight loop asks it through safetyFor. The name only
+// reaches the log lines; the decision does not read it.
+func (f *Fighter) safetyAs(emitter string, snap *d2.Snapshot) SafetyAction {
+	return f.softNoLeave(snap, f.safety(emitter, snap))
 }
 
 // softNoLeave is the softcore rule of card softleave (owner decision 2026-12-18, restating the 2026-12-14 boss-room reflex):
@@ -299,7 +305,7 @@ func (f *Fighter) softNoLeave(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 	return TownPortal
 }
 
-func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
+func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if snap == nil || snap.Player == nil || snap.State != d2.StateInGame {
 		return SafetyNone
 	}
@@ -374,7 +380,7 @@ func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
 		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
-	f.noteCastGuard(in, a)
+	f.noteCastGuard(emitter, in, a)
 	f.noteEarlyPortal(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
@@ -387,7 +393,7 @@ func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 	}
 	f.noteEscapeBlocked(in, a, snap)
 	if why := drinkSkipReason(in, a); why != "" {
-		f.noteDrinkSkip(why, in)
+		f.noteDrinkSkip(emitter, why, in)
 	}
 	if a != SafetyNone {
 		return a
@@ -475,7 +481,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 		return nil // the belt drinks by hotkey on the next tick
 	}
 	if f.drinkTooSoon(kind) {
-		f.log().Debug("combat potion: the last one is under the gap, waiting", "kind", kind.String())
+		f.log().Debug("combat potion: the last one is under the gap, waiting", append([]any{"kind", kind.String()}, causeAttrs(ctx, a.String())...)...)
 		return nil
 	}
 	// an emergency takes the strongest potion, a scratch the weakest
@@ -485,7 +491,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	if he := f.healNow(); kind == PotionHealing && he.active(f.now()) && lp >= f.tune().PotionEmergencyPct {
 		// a potion is still working: only a higher tier is worth it, the lowest of those
 		if col, ok = belt.ColumnAbove(kind, he.Tier); !ok {
-			f.log().Debug("combat potion: one is still working, waiting", "tier", he.Tier)
+			f.log().Debug("combat potion: one is still working, waiting", append([]any{"tier", he.Tier}, causeAttrs(ctx, a.String())...)...)
 			return nil
 		}
 	}
@@ -504,7 +510,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 		return err
 	}
 	f.noteDrunk(kind, belt.Cols[col].Tier, snap.Player.Class)
-	f.info("potion", "kind", kind.String(), "col", col+1, "life", snap.Player.Life, "mana", snap.Player.Mana)
+	f.infoC(ctx, a.String(), "potion", "kind", kind.String(), "col", col+1, "life", snap.Player.Life, "mana", snap.Player.Mana)
 	f.emit(goals.Event{Type: goals.EvPotion, Potion: kind.String(),
 		Message: "Drank a " + kind.String() + " potion at " + strconv.Itoa(pct(snap.Player.Life, snap.Player.MaxLife)) + "% life"})
 	return nil
@@ -592,7 +598,7 @@ func (f *Fighter) Antidote(ctx context.Context) error {
 		return err
 	}
 	f.noteDrunk(PotionAntidote, 0, 0)
-	f.info("potion", "kind", PotionAntidote.String(), "col", col+1, "poisoned", snap.Player.Poisoned())
+	f.infoC(ctx, "antidote", "potion", "kind", PotionAntidote.String(), "col", col+1, "poisoned", snap.Player.Poisoned())
 	f.emit(goals.Event{Type: goals.EvPotion, Potion: PotionAntidote.String(), Message: "Drank an antidote potion"})
 	return nil
 }
@@ -673,6 +679,7 @@ func (f *Fighter) openPortalTries(ctx context.Context) error {
 // the potion is ready. A cast is a blocking sequence of about 2 s per try (6 s for three failed tries) that Safety
 // cannot interrupt; Stony Field i4 and Dark Wood i5 (2026-10-30) died inside it with potions in the belt.
 func (f *Fighter) drinkIfDue(ctx context.Context) {
+	ctx = WithCause(ctx, EmitterFight, "before-portal-cast")
 	snap, err := f.snapFn()
 	if err != nil || snap == nil || snap.Player == nil || snap.State != d2.StateInGame || snap.Player.InTown() {
 		return
@@ -684,7 +691,7 @@ func (f *Fighter) drinkIfDue(ctx context.Context) {
 	if BeltOf(snap.Inventory, f.cat).Count(PotionHealing) == 0 {
 		// BELTFIX: an empty belt but a pack potion at critical life is drunk from the pack before the cast
 		if pct(p.Life, p.MaxLife) < t.DrinkRejuvPct && f.packPotion(snap, PotionHealing) != nil && f.drink(ctx, DrinkLife) != nil {
-			f.info("potion: pack drink before the portal cast failed")
+			f.infoC(ctx, "before-portal-cast", "potion: pack drink before the portal cast failed")
 		}
 		return
 	}
@@ -697,7 +704,7 @@ func (f *Fighter) drinkIfDue(ctx context.Context) {
 	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
 		if h.Dist <= float64(t.FightRadius) {
 			if err := f.drink(ctx, DrinkLife); err != nil {
-				f.info("potion: drink during the portal cast failed", "err", err)
+				f.infoC(ctx, "before-portal-cast", "potion: drink during the portal cast failed", "err", err)
 			}
 			return
 		}
@@ -807,7 +814,7 @@ func (f *Fighter) portalAttempt(ctx context.Context) (bool, error) {
 			continue
 		}
 		if portalCast(s, it) {
-			f.info("town portal cast", "item", it.ID, "gx", it.Item.GX, "gy", it.Item.GY, "at", c)
+			f.infoC(ctx, "town-portal", "town portal cast", "item", it.ID, "gx", it.Item.GX, "gy", it.Item.GY, "at", c)
 			return true, nil
 		}
 	}
@@ -1286,7 +1293,7 @@ func (b Belt) String() string {
 }
 
 // noteDrinkSkip logs a skipped drink, at most once per reason and 2 s.
-func (f *Fighter) noteDrinkSkip(why string, in SafetyInput) {
+func (f *Fighter) noteDrinkSkip(emitter, why string, in SafetyInput) {
 	now := f.now()
 	f.diagMu.Lock()
 	if why == f.skipWhy && now.Sub(f.skipAt) < 2*time.Second {
@@ -1295,12 +1302,12 @@ func (f *Fighter) noteDrinkSkip(why string, in SafetyInput) {
 	}
 	f.skipWhy, f.skipAt = why, now
 	f.diagMu.Unlock()
-	f.log().Info(fmt.Sprintf("potion: not drinking because %s life=%d%% belt=%s", why, pct(in.Life, in.Max), in.Belt))
+	f.log().Info(fmt.Sprintf("potion: not drinking because %s life=%d%% belt=%s", why, pct(in.Life, in.Max), in.Belt), "emitter", emitter, "cause", why)
 }
 
 // noteCastRefused logs, at most every 2 s per reason, that the portal guard refused a town portal cast (the survival
 // action then is a potion or leaving the game).
-func (f *Fighter) noteCastRefused(why string, in SafetyInput) {
+func (f *Fighter) noteCastRefused(emitter, why string, in SafetyInput) {
 	why = "portal cast refused: " + why
 	now := f.now()
 	f.diagMu.Lock()
@@ -1310,7 +1317,7 @@ func (f *Fighter) noteCastRefused(why string, in SafetyInput) {
 	}
 	f.skipWhy, f.skipAt = why, now
 	f.diagMu.Unlock()
-	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), in.CastGuard.Mode))
+	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), in.CastGuard.Mode), "emitter", emitter, "cause", strings.TrimPrefix(why, "portal cast refused: "))
 }
 
 // lifeLossRate records the life of this snapshot and returns the recent loss per second (card leavetime). The trail is

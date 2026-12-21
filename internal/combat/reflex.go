@@ -55,7 +55,7 @@ func (f *Fighter) ReflexDrink(ctx context.Context, a SafetyAction) (bool, error)
 		return true, nil // the fighter is drinking right now
 	}
 	defer f.sendMu.Unlock()
-	err := f.drinkBelt(ctx, a)
+	err := f.drinkBelt(WithCause(ctx, EmitterGuard, "reflex"), a)
 	if errors.Is(err, errNoBeltColumn) {
 		return false, ErrNeedsAction
 	}

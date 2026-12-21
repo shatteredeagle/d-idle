@@ -19,7 +19,7 @@ func TestPortalGuardBlockedEvidenceTwoBuilds(t *testing.T) {
 		if a == TownPortal {
 			t.Fatalf("%v: guard did not block", cls)
 		}
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		got := evidenceLines(buf.String(), "portalGuard")
 		if len(got) != 1 {
 			t.Fatalf("%v: %q", cls, buf.String())
@@ -36,14 +36,14 @@ func TestPortalGuardBlockedEvidenceTwoBuilds(t *testing.T) {
 			t.Errorf("%v: decision moved %v -> %v", cls, a, a2)
 		}
 		// rate limit: same reason inside 8 s is silent, after 8 s it writes again
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		if n := len(evidenceLines(buf.String(), "portalGuard")); n != 1 {
 			t.Errorf("%v: %d lines inside the gap", cls, n)
 		}
 		h.f.diagMu.Lock()
 		h.f.evidAt["portalGuard/blocked"] = h.f.evidAt["portalGuard/blocked"].Add(-earlyPortalGap - time.Second)
 		h.f.diagMu.Unlock()
-		h.f.noteCastGuard(in, a)
+		h.f.noteCastGuard(EmitterGuard, in, a)
 		if n := len(evidenceLines(buf.String(), "portalGuard")); n != 2 {
 			t.Errorf("%v: %d lines after the gap", cls, n)
 		}
@@ -52,7 +52,7 @@ func TestPortalGuardBlockedEvidenceTwoBuilds(t *testing.T) {
 		h2 := newHarness(t)
 		buf2 := logTo(h2)
 		a, in = portalDecision(cls, 0, 200, guardTargets(resource.CastAdjacentMax, guardMon(3), false))
-		h2.f.noteCastGuard(in, a)
+		h2.f.noteCastGuard(EmitterGuard, in, a)
 		got = evidenceLines(buf2.String(), "portalGuard")
 		if a == TownPortal || len(got) != 1 || !strings.Contains(got[0], "loss=0") || !strings.Contains(got[0], "mode=0") {
 			t.Errorf("%v mode 0: action %v %q", cls, a, buf2.String())

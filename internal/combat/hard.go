@@ -134,7 +134,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 			return nil
 		case TownPortal:
 			f.info("mana burn: pool empty twice, opening a town portal")
-			err := f.Act(ctx, TownPortal)
+			err := f.Act(WithCause(ctx, EmitterFight, "mana-burn"), TownPortal)
 			switch {
 			case err == nil:
 				return ErrTownPortal
@@ -147,7 +147,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 			return nil
 		}
 		f.info("mana burn: pool empty twice, leaving the game")
-		if err := f.Act(ctx, Chicken); err != nil {
+		if err := f.Act(WithCause(ctx, EmitterFight, "mana-burn"), Chicken); err != nil {
 			return err
 		}
 		return ErrChicken

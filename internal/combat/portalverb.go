@@ -41,7 +41,7 @@ func (f *Fighter) portalByVerb(ctx context.Context, it *d2.Unit) (done, handled 
 		}
 		if portalCast(s, it) || f.tomeSpent(s, it, qty0) {
 			f.e.Planner.Count(input.PathVerb)
-			f.info("town portal cast", "item", it.ID, "path", string(input.PathVerb))
+			f.infoC(ctx, "town-portal", "town portal cast", "item", it.ID, "path", string(input.PathVerb))
 			return true, true, nil
 		}
 	}

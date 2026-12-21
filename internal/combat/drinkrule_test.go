@@ -1,6 +1,9 @@
 package combat
 
 import (
+	"fmt"
+	"os"
+	"sort"
 	"strings"
 	"testing"
 
@@ -40,5 +43,107 @@ func TestDrinkRule(t *testing.T) {
 		if err := c.r.check(); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%+v: err %v, want %q", c.r, err, c.want)
 		}
+	}
+}
+
+const drinkGolden = "testdata/drinksource.golden.txt"
+
+// drinkHeader names the call sites behind each purpose (V by grep, 2026-12-21). Consumers outside the hero lane are
+// listed, never edited here.
+const drinkHeader = `# Card linesgold: the drink lines every consumer reads today, per profile. A record, not a rule: no behaviour changed.
+# Columns: profile, purpose, life%, rejuv%, mana% ("-" = the consumer does not read that line).
+# Two read paths. Profile path: the profile's drink row over the knobs. Knob path: the knobs alone.
+# Profile path (hero lane):
+#   fighter           internal/combat/fighter.go:216 tune(), used at fighter.go:681-686
+#   guard             internal/combat/safety.go:333-348 (Decide), Tune built at fighter.go:328-336, mana zeroed at :335
+#   fighter-resource  internal/combat/fighter.go:331 rtune(), internal/combat/resource.go:41
+# Knob path:
+#   runner-safety     internal/bot/resource.go:68 (bot lane)
+#   resource-need     internal/bot/goal.go:550,583,2270,2367 (bot lane), internal/resource/potion.go:79-86,295 reads the same Tuning
+#   invariants        internal/bot/invariants.go:626 (bot lane), life only
+#   autopsy           internal/bot/autopsy.go:246 (bot lane), life only
+#   drill-retreat     internal/drill/retreat.go:18 (lab lane), life only
+# Consumers outside the hero lane: internal/bot/resource.go:68, goal.go:550,583,2233,2270,2367, invariants.go:626, autopsy.go:246; internal/drill/retreat.go:18.
+# Rejuvenation per class (S, E10-supply-sheet): SoloLeveling reads Sorceress 50, Paladin 40; every row below reads the knob 40 (combat.drinkRejuvPct), so the Sorceress is 10 under its reference.
+# Knob defaults: env.DefaultCombatTuning (life 55, rejuv 40, mana 25). Regenerate only for a deliberate change: D2LOD_WRITE_GOLDEN=1 go test ./internal/combat -run DrinkSource
+`
+
+func drinkSourceTable(t *testing.T) string {
+	t.Helper()
+	def := env.DefaultCombatTuning()
+	num := func(v int) string {
+		if v == 0 {
+			return "-"
+		}
+		return fmt.Sprint(v)
+	}
+	var b strings.Builder
+	b.WriteString(drinkHeader)
+	seen := 0
+	vals := map[string]map[int]bool{} // purpose -> distinct life values across profiles
+	for c := d2.Class(0); c < 7; c++ {
+		for _, p := range Profiles() {
+			if p.Class != classKey(c) {
+				continue
+			}
+			seen++
+			rows, err := DrinkReads(c, Build(p.Build), def)
+			if err != nil {
+				t.Fatalf("%s: %v", p.ProfileID(), err)
+			}
+			for _, r := range rows {
+				fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\n", p.ProfileID(), r.Purpose, num(r.Life), num(r.Rejuv), num(r.Mana))
+				if vals[r.Purpose] == nil {
+					vals[r.Purpose] = map[int]bool{}
+				}
+				vals[r.Purpose][r.Life] = true
+			}
+		}
+	}
+	if seen != len(Profiles()) {
+		t.Fatalf("covered %d of %d profiles", seen, len(Profiles()))
+	}
+	b.WriteString("# distinct life values per purpose across all profiles (the knob path is one value, the profile path two)\n")
+	for _, pu := range []string{"fighter", "guard", "fighter-resource", "runner-safety", "resource-need", "invariants", "autopsy", "drill-retreat"} {
+		var vs []int
+		for v := range vals[pu] {
+			vs = append(vs, v)
+		}
+		sort.Ints(vs)
+		fmt.Fprintf(&b, "# %s\t%v\n", pu, vs)
+	}
+	return b.String()
+}
+
+func TestDrinkSourceGolden(t *testing.T) {
+	got := drinkSourceTable(t)
+	if os.Getenv("D2LOD_WRITE_GOLDEN") != "" {
+		if err := os.WriteFile(drinkGolden, []byte(got), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	want, err := os.ReadFile(drinkGolden)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != string(want) {
+		gl, wl := strings.Split(got, "\n"), strings.Split(string(want), "\n")
+		for i := 0; i < len(gl) && i < len(wl); i++ {
+			if gl[i] != wl[i] {
+				t.Fatalf("a drink line moved (golden %s; regenerate with D2LOD_WRITE_GOLDEN=1 only for a deliberate change):\n got  %s\n want %s", drinkGolden, gl[i], wl[i])
+			}
+		}
+		t.Fatalf("drink table: %d lines, golden has %d", len(gl), len(wl))
+	}
+}
+
+func TestDrinkReadsUnknown(t *testing.T) {
+	def := env.DefaultCombatTuning()
+	if _, err := DrinkReads(d2.Class(99), "", def); err == nil || !strings.Contains(err.Error(), "99") && !strings.Contains(err.Error(), "class") {
+		t.Fatalf("unknown class: %v", err)
+	}
+	if _, err := DrinkReads(d2.Paladin, "nosuchbuild", def); err == nil || !strings.Contains(err.Error(), "nosuchbuild") {
+		t.Fatalf("unknown build: %v", err)
 	}
 }
