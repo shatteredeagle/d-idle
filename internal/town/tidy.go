@@ -77,7 +77,7 @@ func (t *Town) tidyCtx(s *d2.Snapshot) tidy.Ctx {
 // TidyWhyFor binds the tooltip line to one snapshot: the returned func answers "Will stash: rune" for a backpack unit
 // and its mark, "" for everything else or when tidying is off. The grid fill is read once, not per item.
 func (t *Town) TidyWhyFor(s *d2.Snapshot) func(u d2.Unit, mark string) string {
-	if t.tune().TidyEnabled == 0 || s == nil || s.Player == nil || s.Inventory == nil {
+	if s == nil || s.Player == nil || s.Inventory == nil {
 		return nil
 	}
 	p, err := tidyPolicy()
@@ -158,9 +158,6 @@ func planDecided(items []tidy.Item, decided map[uint32]tidy.Decision, p *tidy.Po
 }
 
 func (t *Town) needTidy(s *d2.Snapshot) bool {
-	if t.tune().TidyEnabled == 0 {
-		return false
-	}
 	plan, _, c, err := t.tidyPlan(s)
 	if err != nil || len(plan) == 0 {
 		return false

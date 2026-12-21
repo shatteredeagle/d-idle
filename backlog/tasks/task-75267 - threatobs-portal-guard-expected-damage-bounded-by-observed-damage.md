@@ -15,18 +15,18 @@ priority: medium
 ordinal: 69152000
 card: "threatobs"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/board-1221a
+branch: agent/threatobs
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/combat ./internal/resource
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
+evidence: go test -count=1 -p 1 ./internal/combat/... ./internal/resource/... (TestCastGuardObservedBound, TestHitTrail, TestPortalGuardObservedBoundTwoBuilds)
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: the cast guard estimate is capped by the life actually lost over the last 5 s once a hit was seen (resource.HitTrail, CastGuard.ObsDps); the static estimate is the prior before the first hit; no new knob, castGuardMode 0..3 unchanged; applied on the fighter safety path"
+live_check: "lane-lab: refused portal casts per vh under 2 in the next arm group; deaths per arm not above control"
 owns:
   - "internal/combat/fighter.go"
   - "internal/resource/castguard.go"
   - "internal/resource/castguard_test.go"
+  - "internal/combat/castguardobs_test.go"
 exclusive: []
 contracts: []
 ---
@@ -39,7 +39,7 @@ R3 section 5.1 card 9 and 4.1 item 3 (Sonnet, M, behaviour, R2 S5 as a data fix)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The cast guard's expected damage is bounded by the damage observed over the last seconds; the static estimate is only a prior before the first hit; no new knob
-- [ ] #2 Rig: the RN6181 line (17,691 expected, life 127) no longer refuses when observed damage is under the life left; tested against two builds
-- [ ] #3 Reading: R3 section 6.3 gate on one lightning group (live box)
+- [x] #1 The cast guard's expected damage is bounded by the damage observed over the last seconds; the static estimate is only a prior before the first hit; no new knob
+- [x] #2 Rig: the RN6181 line (17,691 expected, life 127) no longer refuses when observed damage is under the life left; tested against two builds
+- [ ] #3 Live check: R3 section 6.3 gate read on one lightning group (live run, lane-lab)
 <!-- AC:END -->

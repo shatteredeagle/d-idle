@@ -40,6 +40,8 @@ type bossGame struct {
 	lt  *loot.Looter
 	// toTown is the Townsman's ToTown (reuses an open portal); loot walks use the navigator.
 	toTown func(ctx context.Context) error
+	// townIntent tells the runner why the hero is about to enter town (Runner.NoteTownIntent); nil in tests without one.
+	townIntent func(emitter, cause string)
 
 	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
 	pinned     pinState  // consecutive Attack slices that ended near one spot
@@ -275,7 +277,7 @@ func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) er
 	defer cancel()
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
-	err := unpinned(a.g.e, &a.g.pinned, func() error { return a.g.f.Kill(sctx, id) })
+	err := unpinned(a.g.e, &a.g.pinned, func() error { return a.g.f.Kill(combat.WithCause(sctx, combat.EmitterBoss, "boss-attack"), id) })
 	if errors.Is(err, combat.ErrTownPortal) || errors.Is(err, combat.ErrChicken) || errors.Is(err, combat.ErrDead) {
 		a.logFightEnd(err) // one line per ended attempt: why the safety ladder ended the fight (probe paladin-andariel-2026-12-02)
 	}
@@ -321,16 +323,18 @@ func (a bossActs) ClearAround(ctx context.Context, p boss.Pt, radius int, budget
 	origin := input.Point{X: p.X, Y: p.Y}
 	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
-	_, err := a.g.f.Clear(sctx, combat.ClearOpts{Radius: radius, Origin: &origin, Timeout: budget})
+	_, err := a.g.f.Clear(combat.WithCause(sctx, combat.EmitterBoss, "boss-clear"), combat.ClearOpts{Radius: radius, Origin: &origin, Timeout: budget})
 	return mapKillErr(ctx, sctx, err)
 }
 
-func (a bossActs) Antidote(ctx context.Context) error { return a.g.f.Antidote(ctx) }
+func (a bossActs) Antidote(ctx context.Context) error {
+	return a.g.f.Antidote(combat.WithCause(ctx, combat.EmitterBoss, "boss-antidote"))
+}
 
 func (a bossActs) DrinkHealing(ctx context.Context) error {
-	err := a.g.f.Act(ctx, combat.DrinkLife)
+	err := a.g.f.Act(combat.WithCause(ctx, combat.EmitterBoss, "boss-drink-life"), combat.DrinkLife)
 	if errors.Is(err, combat.ErrNoPotion) {
-		err = a.g.f.Act(ctx, combat.DrinkRejuv)
+		err = a.g.f.Act(combat.WithCause(ctx, combat.EmitterBoss, "boss-drink-rejuv"), combat.DrinkRejuv)
 	}
 	return err
 }
@@ -373,7 +377,17 @@ func (a bossActs) logGround(spec boss.LootSpec) {
 	a.g.e.Log.Info("boss quest drop: nothing picked, ground list", "quest", spec.Quest, "center", spec.Center, "player", [2]int{s.Player.X, s.Player.Y}, "ground", items)
 }
 
-func (a bossActs) ToTown(ctx context.Context) error { return a.g.toTown(ctx) }
+func (a bossActs) ToTown(ctx context.Context) error {
+	a.g.noteTown("boss-portal")
+	return a.g.toTown(combat.WithCause(ctx, combat.EmitterBoss, "boss-portal"))
+}
+
+// noteTown tells the runner the boss runner is taking the hero to town for cause (a log line only).
+func (g *bossGame) noteTown(cause string) {
+	if g.townIntent != nil {
+		g.townIntent(combat.EmitterBoss, cause)
+	}
+}
 
 // BossSurvival replaces the fighter's leave-game line for the fight of an encounter row that has its staging portal
 // open (boss.FightTuner, review G1): the shared line is a field line and one boss hit is 17 to 28 percent of the bar.
@@ -415,7 +429,8 @@ func (a bossActs) MercWatch(on bool) func() {
 }
 
 func (a bossActs) Chicken(ctx context.Context) error {
-	return a.g.f.Act(ctx, combat.Chicken)
+	a.g.noteTown("boss-chicken")
+	return a.g.f.Act(combat.WithCause(ctx, combat.EmitterBoss, "boss-chicken"), combat.Chicken)
 }
 
 // ---- runner ----
