@@ -36,6 +36,7 @@ contracts: []
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Crowd-abandon town trip stalls 6500-7800 virtual s; the 240 s stuck watchdog for resupplying never fired.
+LEVER-FREEZE EXEMPTION (owner decisions 2026-12-20, R3 sec 5.5 rule 2): ONE knob, bot.crowdTripBreakMin (default 10 virtual minutes, 0 = off), named failure: RN6181 (stall 7,764 virtual s, 16:10:28-16:12:00 wall, 'invariant mode-no-exit state=resupplying step="Going to town (crowd abandon)"') and RG3-6198 (6,542 virtual s, 18:56:21-18:57:52 wall, castGuardMode 3); both arms had killed Andariel and turned RED. Panel metric it should move: mode-no-exit episodes over 1216 s in state resupplying per arm group, reading before: 2 of the 3 Andariel-killing arms. Removal date: 14 days after merge (the knob and crowdbreak.go are deleted or promoted to a constant by then, whichever the live reading supports). docs/knobs.md count rises by 1 under this exemption only.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
