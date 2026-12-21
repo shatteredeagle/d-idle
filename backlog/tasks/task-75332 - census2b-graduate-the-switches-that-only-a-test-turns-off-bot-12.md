@@ -14,9 +14,9 @@ priority: medium
 ordinal: 69201000
 card: "census2bb"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
-lane: waiting-owner
-lane_note: "QUESTION to the owner: A1 says never-varying knobs qualify; rewrite the off-branch tests to remove 18 more switches (12 bot here, 6 in the hero card): OK?"
+branch: agent/census2bb
+lane: next
+lane_note: "Owner answer 2026-12-21 (popup): YES, rewrite the off-branch tests and remove the switches that only a test turns off, both lanes."
 verify: live
 verified: U
 result: "not started: card only"

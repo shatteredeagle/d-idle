@@ -195,12 +195,12 @@ type World struct {
 	MercNoHire bool
 
 	// Route guard and imbue knobs (route.go); zero = rule off. RouteMinLevel: clvl that opens the Monastery road without a
-	// merc. ImbueMinLevel: clvl floor of the optional Imbue quest; ImbueUseful: the class is melee; ImbueNeedsMerc: also
-	// needs a living merc.
+	// merc. ImbueMinLevel: clvl floor of the optional Imbue quest; ImbueUseful: the class is melee. The quest also needs
+	// a living merc (campaign.imbueNeedsMerc graduated, card census2bb).
 	RouteMinLevel, ImbueMinLevel int
 	// RouteMinLevelMerc is the road floor with a living merc; 0 = a living merc opens the road at any level.
-	RouteMinLevelMerc           int
-	ImbueUseful, ImbueNeedsMerc bool
+	RouteMinLevelMerc int
+	ImbueUseful       bool
 	// RouteBlocked is RouteWhy(w) filled by the bot ("" = open): fieldReady keeps every step into a guarded area waiting.
 	RouteBlocked string
 	// EarlyBlocked is the early road guard by area (earlyroutes.json, filled by the bot): a step into one of these areas waits with the

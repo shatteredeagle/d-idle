@@ -35,7 +35,7 @@ func (r *Runner) routeHasTP(s *d2.Snapshot, hasTP bool) bool {
 func (r *Runner) fillRouteTP(w *task.World, class d2.Class, p *d2.Player, guardTP bool) {
 	t := r.e.Tune
 	w.RouteMinLevel, w.RouteMinLevelMerc = t.Route.MonasteryMinLevel, t.Route.MonasteryMinLevelMerc
-	w.ImbueMinLevel, w.ImbueNeedsMerc = t.Campaign.ImbueMinLevel, t.Campaign.ImbueNeedsMerc != 0
+	w.ImbueMinLevel = t.Campaign.ImbueMinLevel
 	w.ImbueUseful = class == d2.Barbarian || class == d2.Paladin || class == d2.Assassin
 	w.TowerMinLevel, w.TowerMinLevelMerc, w.TowerNeedsMerc = t.Route.TowerMinLevel, t.Route.TowerMinLevelMerc, t.Route.TowerNeedsMerc != 0
 	r.fillTower(w, t.Route, class, p)

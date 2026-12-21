@@ -50,7 +50,7 @@ func (g *bossGame) stageKitOf() *stageKit {
 	if g.stage.want == nil {
 		g.stage.want = func() int {
 			s, err := g.e.Snapshot()
-			if err != nil || s.Player == nil || g.e.Tune.Boss.MercShare == 0 {
+			if err != nil || s.Player == nil {
 				return 0
 			}
 			v := g.viewOf(s)

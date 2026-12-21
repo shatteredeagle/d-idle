@@ -386,7 +386,7 @@ func RouteLine(w World) string {
 
 // ImbueSkipWhy says why the optional Imbue quest (Tools of the Trade: Barracks Malus and the Charsi imbue) is skipped
 // ("" = do it). Never for non-melee classes (Sorceress, Necromancer, Druid, Amazon: World.ImbueUseful false); melee
-// classes only from ImbueMinLevel and, with ImbueNeedsMerc, with a living merc.
+// classes only from ImbueMinLevel and, with a living merc.
 func ImbueSkipWhy(w World) string {
 	if w.ImbueMinLevel <= 0 || !normalDiff(w) {
 		return ""
@@ -396,7 +396,7 @@ func ImbueSkipWhy(w World) string {
 		return "class has no use for the imbue"
 	case w.Level < w.ImbueMinLevel:
 		return fmt.Sprintf("clvl %d < %d", w.Level, w.ImbueMinLevel)
-	case w.ImbueNeedsMerc && !routeMercOK(w):
+	case !routeMercOK(w):
 		return "no merc"
 	}
 	return ""

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Watched field pause (knob bot.fieldPauseWatch). The guard only runs while an action runs (runAction); the loop's own
+// Watched field pause (bot.fieldPauseWatch graduated, card census2bb). The guard only runs while an action runs (runAction); the loop's own
 // waits between actions (the pause after a refused or failed step, a gate, a retry) used to sleep blind. Under the
 // lockstep clock that sleep steps the game, so the monsters keep hitting while nobody reads life. V earned Paladin,
 // seed 2601, 2026-12-06: clvl 7 in Stony Field, the Blood Raven travel step refused (too_weak) every board tick and
@@ -54,12 +54,9 @@ func (r *Runner) waitIn(ctx context.Context, d time.Duration, breakOnHostile boo
 	}
 }
 
-// fieldWatch says whether a loop pause starting now is watched: knob on, the hero in the field, no action running (its
+// fieldWatch says whether a loop pause starting now is watched: the hero in the field, no action running (its
 // guard watches already), the game not frozen and the player not pausing the bot.
 func (r *Runner) fieldWatch() bool {
-	if r.e.Tune.Bot.FieldPauseWatch == 0 {
-		return false
-	}
 	r.mu.Lock()
 	acting, frozen := r.cancelAct != nil, r.frz.on
 	r.mu.Unlock()
