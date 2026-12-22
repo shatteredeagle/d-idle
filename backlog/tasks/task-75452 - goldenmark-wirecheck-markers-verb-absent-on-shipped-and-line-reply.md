@@ -17,8 +17,8 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/goldenmark
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "done: wirecheck markers [verb-absent-on-shipped] and [line-reply], 6 raw items fixtures; tools/d2ddet/wirecheck.sh exit 0 on the shipped default and on d2d.cmdfeed-ff1c0d9c-clean-linuxbuild (worker host, nice 19, 2026-12-22); boundary check unticked"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "tools/d2ddet/wirecheck.sh exit 0 on the shipped default and on d2d.cmdfeed-ff1c0d9c-clean-linuxbuild at the boundary"
@@ -28,6 +28,7 @@ owns:
   - "internal/d2dctl/testdata/wire"
 exclusive: []
 contracts: []
+evidence: go test -p 1 ./cmd/d2ddet ./internal/d2dctl; tools/d2ddet/wirecheck.sh twice, exit code 0 each
 ---
 
 ## Description
@@ -38,7 +39,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 wirecheck handles [verb-absent-on-shipped] (pass if refused or ok) and [line-reply] (items headers by grammar and count), tests with six raw replies
-- [ ] #2 golden blocks hash, events-since-0 and items-recorded carry the new markers
+- [x] #1 wirecheck handles [verb-absent-on-shipped] (pass if refused or ok) and [line-reply] (items headers by grammar and count), tests with six raw replies
+- [x] #2 golden blocks hash, events-since-0 and items-recorded carry the new markers
 - [ ] #3 Live check: tools/d2ddet/wirecheck.sh exit 0 on the shipped default and on d2d.cmdfeed-ff1c0d9c-clean-linuxbuild at the boundary (live check)
 <!-- AC:END -->
