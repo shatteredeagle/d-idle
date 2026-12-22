@@ -293,15 +293,11 @@
 | manasupply | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitmana_test.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`docs/probes/mana-supply-2026-12-22.md` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
-| stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
-| dldate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
-| silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
-| jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | decisions1222 | proposed | - | `docs/decisions.md`<br>`docs/adr/0020-proving-ground-and-stat-skill-agency.md`<br>`release/gates.json`<br>`docs/process/gate-evidence-plan-2026-12-10.md`<br>`docs/upstream/pr-body-corrections-2026-12-22.md` | - |
@@ -314,18 +310,13 @@
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
-| wirefix | in-progress | - | `cmd/d2ddet`<br>`internal/d2dctl/testdata/wire`<br>`docs/probes/dx-wirelive.md` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/lines_test.go`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
-| amazonassassinrows | proposed | - | `tools/provingground/scenarios/amazonassassin.json`<br>`data/seeds/heldout.d/amazonassassin.json`<br>`internal/scenario/amazonassassin_rows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| shopsecondweapon | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/dualwire_test.go` | - |
-| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh`<br>`tools/ci/check_nogo_test.sh`<br>`tools/didle-gate-check_test.sh` | - |
-| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
@@ -336,7 +327,6 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
-| beltskip | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfill.go`<br>`internal/town/beltskip_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | tripcancel | proposed | - | `internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/journal.go`<br>`internal/bot/stagehold.go`<br>`internal/bot/stagehold_test.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
@@ -353,7 +343,9 @@
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
-| verifyrows3 | proposed | - | `backlog/tasks/` | - |
+| obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
+| leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
+| manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -400,14 +392,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7abca74c04 12-22 18:07 `Merge agent/obscards: obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate` (obscards)
+- aa2938aa55 12-22 18:07 `Merge agent/lab-cards-2026-12-22c: lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248` (lab-cards-2026-12-22c)
+- 1b1a5808db 12-22 18:06 `Merge agent/detfloor73: Merge branch 'main' into detfloor73` (detfloor73)
+- f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
+- 388ce15198 12-22 18:02 `Merge branch 'main' into detfloor73` (-)
 - e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
 - 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
 - f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
 - a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
 - 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
-- 4ef8fba556 12-22 17:16 `Merge branch 'main' into tripcancel` (-)
-- e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
-- 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
-- 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
-- 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
 <!-- statusgen:end -->

@@ -1,10 +1,13 @@
 ---
 id: TASK-75406
-title: 'gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips checks silently'
-status: Proposed
+title: >-
+  gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips
+  checks silently
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:22:00Z'
+updated_date: '2026-12-22T23:17:00Z'
 labels:
   - ops
   - bug
