@@ -17,12 +17,14 @@ card: "startstamp2"
 no_milestone: "follow-up of startstamp (TASK-75410), coordinator 2026-12-22"
 branch: agent/startstamp2
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/backlog/finish.py"
   - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
+result: "finish.py refuses results/evidence dated before started: or the branch's first commit unless --note; offline, not live"
+evidence: python3 -I tools/backlog/test_new_task.py; python3 -I tools/backlog/test_finish.py
 ---
 
 ## Description
@@ -33,5 +35,6 @@ TASK-75410 only refuses a started: date in the future. This is the stronger read
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 finish.py refuses (exit 2, nothing written) a result or evidence that predates the card's started: date or the first commit of its branch, unless --note is given; test for both cases
+- [x] #1 finish.py refuses (exit 2, nothing written) a result or evidence that predates the card's started: date or the first commit of its branch, unless --note is given; test for both cases
+- [ ] #2 Live check: next worker card finishes with the new refusal active (live check)
 <!-- AC:END -->
