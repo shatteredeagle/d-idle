@@ -1,0 +1,13 @@
+# Import edges between internal/ packages that break the layering of
+# imports_test.go. The list may only shrink: a new edge fails the test, and a
+# line that no longer matches an edge fails it too. Format: importer -> imported.
+internal/bot -> internal/api
+internal/bot -> internal/splits
+internal/bot -> internal/stepgroup
+internal/bot -> internal/watch
+internal/effcfg -> internal/apppreset
+internal/fleet -> internal/bot
+internal/invdesk -> internal/status
+internal/sentinel -> internal/server
+internal/sentinel -> internal/status
+internal/watch -> internal/selfupdate
