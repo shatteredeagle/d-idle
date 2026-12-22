@@ -538,12 +538,9 @@ internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/basicsaudit_test.go  credit-runner  slsmall-town
-internal/town/beltfill.go  credit-runner  beltskip
 internal/town/beltfix5_test.go  credit-runner  slsmall-town
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
-internal/town/beltrepair.go  credit-runner  beltskip
-internal/town/beltskip_test.go  credit-runner  beltskip
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores.go  credit-runner  manatriplog
@@ -556,7 +553,6 @@ internal/town/purse_test.go  credit-runner  slsmall-town
 internal/town/seed_test.go  credit-runner  slsmall-town
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/town.go  credit-runner  beltskip
 internal/town/town_test.go  credit-runner  slsmall-town
 internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/pprofapi.go  credit-runner  pprofroutes

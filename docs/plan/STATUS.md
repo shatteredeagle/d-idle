@@ -329,7 +329,6 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
-| beltskip | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfill.go`<br>`internal/town/beltskip_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | tripcancel | proposed | - | `internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/journal.go`<br>`internal/bot/stagehold.go`<br>`internal/bot/stagehold_test.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
