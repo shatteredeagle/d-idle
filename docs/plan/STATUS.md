@@ -315,7 +315,6 @@
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
-| fablegaps | proposed | - | `docs/probes/fable-gaps-2026-12-22.md`<br>`backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

@@ -1,10 +1,13 @@
 ---
 id: TASK-75367
-title: 'fablegaps: one table of every Fable review recommendation, its card and what blocks it'
-status: Proposed
+title: >-
+  fablegaps: one table of every Fable review recommendation, its card and what
+  blocks it
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:03:00Z'
+updated_date: '2026-12-22T14:28:00Z'
 labels:
   - docs
   - probe
