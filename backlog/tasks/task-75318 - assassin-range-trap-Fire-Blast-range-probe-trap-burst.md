@@ -9,8 +9,7 @@ labels:
   - bot
   - probe
   - lane-hero
-dependencies:
-  - TASK-75309
+dependencies: []
 priority: low
 size: M
 ordinal: 69190000
@@ -49,6 +48,9 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 Worker notes: Two steps, the code change waits for the probe. Files: `internal/combat/classdata/skills.json`, `internal/combat/trap.go`. Dependency TASK-75309 (earned Assassin row). The probe needs a hidden instance: the lab lead runs it, a worker only writes the test and change after the reading.
 
 Done when: the probe reading is on the card and the tests above pass; or the result says the probe was not run and nothing changed.
+
+Rescope 2026-12-22: dependency TASK-75309 dropped. The probe (AC 1) uses a throwaway Assassin on a hidden instance and AC 2 is a unit test; neither needs an earned Andariel row. The metric "Andariel kill time" can be read later on `level.fresh-andariel-assassin-b` (TASK-75399, tip 51b1fb3084, amazonassassin.json, seeds 6210-6239), which is not a start condition. Startable now. Sources: task-75399.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
