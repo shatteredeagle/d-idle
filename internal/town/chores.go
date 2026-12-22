@@ -48,9 +48,6 @@ func (t *Town) NeedsTrip(s *d2.Snapshot) (bool, string) {
 		if r.key == "tsc" && t.e.Clock.Now().Before(t.tscQuietUntil) {
 			continue
 		}
-		if r.key == "mp" {
-			t.e.Log.Info("mana trip: planner fires", "why", r.why, "gold", s.Player.Gold, "clvl", s.Player.Level)
-		}
 		return true, r.why
 	}
 	return false, ""

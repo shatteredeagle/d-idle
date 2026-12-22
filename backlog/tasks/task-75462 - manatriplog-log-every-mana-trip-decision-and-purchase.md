@@ -39,6 +39,6 @@ Fable tracker 75268: no mana-trip lines in arm logs. Log only, not CFG. Hero lan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 One slog line 'mana trip' when the planner fires the mana trip and when the purchase completes (bought, belt, pack, gold, clvl); no behaviour change
+- [x] #1 One slog line 'mana trip' when the potion purchase completes (the polled planner is not logged, no dedupe) (bought, belt, pack, gold, clvl); no behaviour change
 - [ ] #2 Live check: an arm log shows 'mana trip: bought N (belt M)' per trip (live check)
 <!-- AC:END -->
