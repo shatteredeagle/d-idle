@@ -142,7 +142,6 @@ backlog/tasks/  credit-runner  evfix
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
-backlog/tasks/  credit-runner  verifyrows
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
@@ -156,6 +155,7 @@ cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2dsetup/wizardclass.go  credit-runner  silentsorcs
+cmd/d2dsetup/wizardclass_test.go  credit-runner  silentsorcs
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
@@ -170,6 +170,7 @@ cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
 cmd/didlebundle/wizard.go  credit-runner  silentsorcs
+cmd/didlebundle/wizard_test.go  credit-runner  silentsorcs
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
@@ -223,7 +224,6 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
-docs/live-checks.md  credit-runner  verifyrows
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -231,7 +231,6 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
-docs/probes/act1-floors-2026-12-22.md  credit-runner  act1floors
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -250,7 +249,6 @@ docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
-docs/probes/kitgate-recheck-2026-12-22.md  credit-runner  kitgaterecheck
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
 docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
@@ -261,7 +259,6 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
-docs/process/codegraph-verdict-2026-12-22.md  credit-runner  codegraphdoc
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
@@ -275,7 +272,6 @@ docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
 docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
-docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath8
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
 docs/watch-api.md  credit-runner  pprofroutes
@@ -484,7 +480,9 @@ internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
+internal/setup/setup_test.go  credit-runner  silentsorcs
 internal/setup/steps.go  credit-runner  silentsorcs
+internal/setup/web_test.go  credit-runner  silentsorcs
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
