@@ -1,10 +1,11 @@
 ---
 id: TASK-75329
 title: 'cfg3wire: run the knobs3way check in tools/ci/check.sh'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:16:00Z'
+updated_date: '2026-12-22T02:38:00Z'
 labels:
   - ops
   - chore

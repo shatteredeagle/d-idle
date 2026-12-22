@@ -496,7 +496,6 @@ release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  slgate-none
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/check.sh  credit-runner  cfg3wire
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
