@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69217000
 card: "silentsorcl"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/silentsorcl
+branch: agent/silentsorc-lab
 lane: next
 verified: U
 owns:
