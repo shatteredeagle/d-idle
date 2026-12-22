@@ -21,6 +21,7 @@ result: "six mutants mA..mF all abort the pins on the r4 bytes (counts equal pha
 evidence: "docs/research/pr-pvp-death-penalty-evidence-pack.md phase 6"
 owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
+  - "docs/upstream/bodies/pvp-death-penalty-body.md"
 exclusive: []
 contracts: []
 ---
