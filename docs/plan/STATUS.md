@@ -273,7 +273,7 @@
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json`<br>`internal/scenario/slmerc_test.go`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
+| assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go`<br>`internal/combat/trap_test.go`<br>`internal/combat/assassin.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/tuning_town_sl_test.go`<br>`internal/town/basicsaudit_test.go`<br>`internal/town/beltfix5_test.go`<br>`internal/town/fixbank_test.go`<br>`internal/town/purse_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/town_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
@@ -402,14 +402,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
 - f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
 - b8c2da18b8 12-22 18:57 `Merge agent/slmerc: Merge branch 'main' into slmerc` (slmerc)
 - 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
+- 6f5ad72ccc 12-22 18:50 `Merge branch 'main' into assassintrap` (-)
 - 014fa2d8e4 12-22 18:50 `Merge branch 'main' into doorwins` (-)
 - e9a0a28dbc 12-22 18:49 `Merge branch 'main' into slmerc` (-)
 - 4ff0210f41 12-22 18:49 `Merge branch 'main' into doorladder` (-)
 - 4e91932300 12-22 18:49 `Merge agent/board-1222b: Merge branch 'main' into board-1222b` (board-1222b)
 - 7ac12a18eb 12-22 18:47 `Merge branch 'main' into board-1222b` (-)
-- 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
-- 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
 <!-- statusgen:end -->

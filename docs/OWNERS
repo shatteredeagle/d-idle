@@ -377,6 +377,7 @@ internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
+internal/combat/assassin.go  credit-runner  assassin-range-trap
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/bandratchet_test.go  credit-runner  slband-ratchet
 internal/combat/barbband_test.go  credit-runner  barbband
@@ -410,6 +411,7 @@ internal/combat/portalverb.go  credit-runner  causefields-portal
 internal/combat/safety.go  credit-runner  leavefallog
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap
+internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
 internal/d2/classtraits.json  credit-runner  manasupply
