@@ -324,6 +324,7 @@
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
 | stoponfight | proposed | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json` | - |
+| bossrunmetric | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -370,7 +371,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 28a3cf8b52 12-22 12:19 `Merge agent/bossrunmetric: Merge branch 'main' into bossrunmetric` (bossrunmetric)
 - 59e9460fd3 12-22 12:19 `Merge agent/stoponfight: Merge branch 'main' into stoponfight` (stoponfight)
+- 71981073e5 12-22 12:16 `Merge branch 'main' into bossrunmetric` (-)
 - 408c53c4fd 12-22 12:16 `Merge branch 'main' into stoponfight` (-)
 - b903d243d8 12-22 12:06 `Merge agent/andygate: Merge branch 'main' into andygate` (andygate)
 - 069cb9d821 12-22 12:03 `Merge branch 'main' into andygate` (-)
@@ -378,6 +381,4 @@
 - fcaca90ba4 12-22 11:48 `Merge branch 'main' into act2entryrow` (-)
 - 1c2f056b11 12-22 11:47 `Merge agent/pvpdeath6: Merge branch 'main' into pvpdeath6` (pvpdeath6)
 - 14727f9945 12-22 11:46 `Merge branch 'main' into pvpdeath6` (-)
-- 3eee5676ab 12-22 11:38 `Merge agent/palrepl: Merge branch 'main' into palrepl` (palrepl)
-- eae5a90bbc 12-22 11:38 `Merge agent/drinkevents: Merge branch 'main' into drinkevents` (drinkevents)
 <!-- statusgen:end -->
