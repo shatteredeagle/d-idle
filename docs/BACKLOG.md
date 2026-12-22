@@ -2227,6 +2227,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/goalgold: Merge branch 'main' into goalgold (merged 2026-12-22) <!--sg:agent/goalgold-->
 - orphanexcl: docs_hygiene.py excludes record groups (soaks, probes, upstream, ui briefs) from the orphan WARN (TASK-75439, merged 2026-12-22, acceptance 1 of 1): docs_hygiene.py skips ORPHAN_SKIP_PREFIXES (soaks, probes, upstream, ui briefs); orphan WARNs 136 -> 67; verified offline, not live <!--sg:agent/orphanexcl-->
 - crowdtripdec: bot.crowdTripBreakMin becomes a constant or the crowdtrip card is reverted by 2027-01-03 (TASK-75466, merged 2026-12-22, acceptance 0 of 1): card only: decision due 2026-12-28 tick, removal date 2027-01-03; nothing decided or built; not verified live <!--sg:agent/crowdtripdec-->
+- bossready-api: boss readiness floor and gap on /api/quests rows (TASK-75468, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/board-1222b-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

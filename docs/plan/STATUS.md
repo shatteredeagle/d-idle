@@ -349,6 +349,11 @@
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
+| bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
+| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
+| vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
+| notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
+| notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -395,6 +400,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4e91932300 12-22 18:49 `Merge agent/board-1222b: Merge branch 'main' into board-1222b` (board-1222b)
+- 7ac12a18eb 12-22 18:47 `Merge branch 'main' into board-1222b` (-)
 - 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
 - 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
 - 495fe61917 12-22 18:38 `Merge branch 'main' into economystall` (-)
@@ -403,6 +410,4 @@
 - 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
 - dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
 - dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
-- 628731c8fe 12-22 18:18 `Merge branch 'main' into orphanexcl` (-)
-- 458e8722d1 12-22 18:18 `Merge branch 'main' into goalgold` (-)
 <!-- statusgen:end -->
