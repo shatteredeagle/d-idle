@@ -324,6 +324,7 @@
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | g1paldoc | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
+| skpevidence | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -370,14 +371,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
 - c257b97fa9 12-22 13:01 `Merge agent/procmeasure: Merge branch 'main' into procmeasure` (procmeasure)
 - ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
+- 2fd205d4b0 12-22 12:54 `Merge branch 'main' into skpevidence` (-)
 - 569368217e 12-22 12:54 `Merge branch 'main' into trigcheck` (-)
 - 4a626ada6e 12-22 12:54 `Merge branch 'main' into procmeasure` (-)
 - af95f6abdd 12-22 12:54 `Merge branch 'main' into fkverbfiles` (-)
 - d307f4dbd2 12-22 12:51 `Merge agent/g1paldoc: Merge branch 'main' into g1paldoc` (g1paldoc)
 - 2714e7816d 12-22 12:51 `Merge agent/fabletrack-1222: Merge branch 'main' into fabletrack-1222` (fabletrack-1222)
-- b70fa73dc2 12-22 12:51 `Merge agent/forkcards: Merge branch 'main' into forkcards` (forkcards)
-- d43bde6494 12-22 12:50 `Merge agent/lab-cards-2026-12-22: Merge branch 'main' into lab-cards-2026-12-22` (lab-cards-2026-12-22)
 <!-- statusgen:end -->
