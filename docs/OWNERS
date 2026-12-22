@@ -559,9 +559,7 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
-tools/provingground/rowmetrics.py  credit-runner  bossrunmetric
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
-tools/provingground/rowmetrics_test.py  credit-runner  bossrunmetric
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
