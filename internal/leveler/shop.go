@@ -44,11 +44,17 @@ var ShopTabs = map[int]Pt{0: {X: 118, Y: 75}, 1: {X: 200, Y: 75}, 3: {X: 361, Y:
 // assumed worn first (Equip will do that), and each pick is assumed worn afterwards, so a second item for the same slot
 // must beat the first. Pure.
 func PlanBuys(eq map[int]Cand, pack, stock []Cand, budget int) []Cand {
+	return PlanBuysFor("", 0, eq, pack, stock, budget)
+}
+
+// PlanBuysFor is PlanBuys with the dual-wield rule of ChooseGearFor: a build whose main attack needs a weapon in both
+// hands at clvl also buys the one-hand weapon for the left hand. An empty build plans exactly as PlanBuys.
+func PlanBuysFor(build string, clvl int, eq map[int]Cand, pack, stock []Cand, budget int) []Cand {
 	eq2 := map[int]Cand{}
 	for k, v := range eq {
 		eq2[k] = v
 	}
-	for _, sw := range ChooseGear(eq, pack) {
+	for _, sw := range ChooseGearFor(build, clvl, eq, pack) {
 		eq2[sw.Slot] = sw.Item
 	}
 	var buys []Cand
@@ -63,7 +69,7 @@ func PlanBuys(eq map[int]Cand, pack, stock []Cand, budget int) []Cand {
 		best, bestRatio := -1, 0.0
 		var bestSwap Swap
 		for _, c := range affordable { // each item on its own: value is gain per gold, not the best score of a slot
-			for _, sw := range ChooseGear(eq2, []Cand{c}) {
+			for _, sw := range ChooseGearFor(build, clvl, eq2, []Cand{c}) {
 				if ratio := sw.Gain / float64(sw.Item.Price); ratio > bestRatio {
 					best, bestRatio, bestSwap = 1, ratio, sw
 				}
@@ -179,7 +185,8 @@ func (l *Leveler) shopAt(ctx context.Context, h *hand.Hand, v Vendor, class int,
 		if l.gearScoreOn() {
 			l.rescoreGear(s.Player, eq, stock)
 		}
-		buys := PlanBuys(eq, pack, stock, *budget)
+		build, clvl := l.pairBuild(s)
+		buys := PlanBuysFor(build, clvl, eq, pack, stock, *budget)
 		if len(buys) == 0 {
 			return nil
 		}
@@ -233,7 +240,8 @@ func (l *Leveler) buyWithRoom(ctx context.Context, h *hand.Hand, v Vendor, class
 			return err
 		}
 		keep := map[uint32]bool{}
-		for _, sw := range ChooseGear(eq, pack) {
+		build, clvl := l.pairBuild(s)
+		for _, sw := range ChooseGearFor(build, clvl, eq, pack) {
 			keep[sw.Item.Unit.ID] = true
 		}
 		var junk []d2.Unit

@@ -1,0 +1,58 @@
+{
+ "amazonassassin_amazon_andariel": {
+  "key": "amazonassassin",
+  "decided": "2026-12-22 (coordinator brief, card amazonassassinrows; recert cards TASK-75205 and TASK-75207 name the same ranges)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Amazon to a killed Andariel on the SoloLeveling start table (amazon-b), zero setup writes",
+  "seeds": {
+   "amazon-b": [
+    6210,
+    6211,
+    6212,
+    6213
+   ],
+   "amazon-b-spare": [
+    6214,
+    6215,
+    6216,
+    6217,
+    6218,
+    6219,
+    6220,
+    6221,
+    6222,
+    6223,
+    6224
+   ]
+  },
+  "judge": "runner boss_killed, writes after start 0; no setup, so not CHEATED"
+ },
+ "amazonassassin_assassin_andariel": {
+  "key": "amazonassassin",
+  "decided": "2026-12-22 (coordinator brief, card amazonassassinrows; recert cards TASK-75205 and TASK-75207 name the same ranges)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Assassin to a killed Andariel on the SoloLeveling start table (assassin-b), zero setup writes",
+  "seeds": {
+   "assassin-b": [
+    6225,
+    6226,
+    6227,
+    6228
+   ],
+   "assassin-b-spare": [
+    6229,
+    6230,
+    6231,
+    6232,
+    6233,
+    6234,
+    6235,
+    6236,
+    6237,
+    6238,
+    6239
+   ]
+  },
+  "judge": "runner boss_killed, writes after start 0; no setup, so not CHEATED"
+ }
+}

@@ -161,6 +161,9 @@ func beltUnitAt(inv *d2.Inventory, box int) (d2.Unit, bool) {
 // beltToPack takes one potion out of its belt box into the first free pack cell: a click on the box and a put in the pack
 // (V live on the M4 lab, card beltgrade: the item verb refuses a belt item, "place: not in a grid", and Move means pack and stash) (U for d2d: does a left click on a belt box lift the potion; game.exe does).
 func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slots int) error {
+	if t.beltLifts {
+		return fmt.Errorf("%w: a belt box click already lifted the worn belt this game, not trying for %s", hand.ErrCursor, t.nameOf(u))
+	}
 	slot, ok := lay.Slots["belt"]
 	if !ok {
 		return fmt.Errorf("town: no belt slot in the layout")
@@ -189,6 +192,7 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 			// (V lab run level.fresh-andariel-sorc-a seed 2712, 2026-12-07: the Sash went to the cursor, the pack was full, the
 			// cursor could not be cleared and the hero lost its belt and could not use a waypoint). Put it straight back.
 			t.e.Log.Warn("belt box click lifted the worn belt; putting it back", "box", box)
+			t.beltLifts = true // the rectangle is the same for every box: later chores skip the click instead of lifting the belt again
 			if err := click(); err != nil {
 				return err
 			}
@@ -266,6 +270,9 @@ func (t *Town) beltUpgradeWanted(s *d2.Snapshot) []d2.Unit {
 		for i := 0; i < len(inBelt) && room+i < len(inPack) && len(out) < t.tune().BeltUpgradeMax; i++ {
 			if belt.Tier(t.base(inBelt[i])) >= belt.Tier(t.base(inPack[room+i])) {
 				break
+			}
+			if t.beltLifts {
+				continue
 			}
 			out = append(out, inBelt[i])
 		}

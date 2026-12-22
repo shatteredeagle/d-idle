@@ -329,6 +329,7 @@ def panel_scan(botlog):
     edge = {"cum": None, "win": None}   # last minute row inside each window
     skills, inv, pauses, attempts, kg = {}, {}, [], [], []
     last = {}
+    pause_open, paused_min = None, 0    # age of the open death-rate pause; game minutes spent paused (card econstall)
     first_hp = None                     # life percent of the first hp drink of the log (card drinkevents)
     prev_k = prev_d = 0                 # kills and deaths of the previous minute row, for deltas
     boss, killtime = {}, {}             # per boss: boss run lines (JSON), observer boss kills; killtime lines per monster
@@ -403,6 +404,10 @@ def panel_scan(botlog):
                     inv.setdefault(m.group(1), []).append(age)
             elif '"msg":"paused after too many deaths"' in line:
                 pauses.append({"age": age, "deaths": last.get("deaths"), "after_600": age > PANEL_CUT[1]})
+                if pause_open is None:
+                    pause_open = age
+            elif '"msg":"self pause ended by timeout' in line and pause_open is not None:
+                paused_min, pause_open = paused_min + max(0, age - pause_open), None
             elif '"msg":"combat kill"' in line or line.startswith("combat kill ") or " combat kill " in line or 'msg="combat kill"' in line:
                 m = _boss_kill(line)
                 if m:
@@ -433,7 +438,9 @@ def panel_scan(botlog):
                                  "gold": last.get("gold"), "killed": bool(o.get("killed")),
                                  "lowest_boss_life_pct": min(boss_life) if boss_life else None})
                 boss_life = []
-    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last, "first_hp_drink_life_pct": first_hp,
+    if pause_open is not None:          # still paused at the end of the log
+        paused_min += max(0, last.get("age", 0) - pause_open)
+    return {"paused_min": paused_min, "b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last, "first_hp_drink_life_pct": first_hp,
             "boss": boss, "killtime": killtime}
 
 
@@ -462,6 +469,7 @@ def panel_row(label, botlog):
                 "drinks_by_rule": dict(sorted(x["drink_rules"].items()))}
     r["first_hp_drink_life_pct"] = s["first_hp_drink_life_pct"]
     r["pauses"] = s["pauses"]
+    r["paused_min"] = s["paused_min"]
     r["andariel_attempts"] = s["attempts"]
     r.update(boss_metrics(s))
     r["andariel_first"] = s["attempts"][0] if s["attempts"] else None
@@ -545,6 +553,12 @@ def panel_table(rows):
         gs = "noexit0=%s stallinv=%s refused<2=%s" % (g["stallroot_zero_mode_no_exit"], g["stall_invariant_count"], g["threatobs_refused_per_vh_lt_2"])
         L.append("%-40s %6s %-22s %-34s %-14s %6s %s" % (r["arm"][-40:], r["log_age"], ps[:22], at[:34], "%d (%s)" % (r["kitgate"]["trips"], _f(r["kitgate"]["per_game_min"], 3)),
                  r["win"]["yields"] + r["cum"]["yields"], gs))
+    if any(r["pauses"] for r in rows):  # only when an arm paused, so a table without a pause is unchanged
+        L.append("")
+        L.append("death-rate pauses: count, game minutes from the pause line to the resume line or the end of the log (a frozen arm is a defect)")
+        for r in rows:
+            if r["pauses"]:
+                L.append("%-40s pauses=%d paused_min=%d" % (r["arm"][-40:], len(r["pauses"]), r["paused_min"]))
     L.append("")
     L.append("boss runs per arm (JSON `boss run` lines): runs/killed/stage-retreats; observer kills (combat kill boss=true); MISMATCH when killed != observer")
     for r in rows:

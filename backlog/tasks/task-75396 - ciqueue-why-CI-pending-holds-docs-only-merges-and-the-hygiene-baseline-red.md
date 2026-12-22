@@ -1,7 +1,7 @@
 ---
 id: TASK-75396
 title: 'ciqueue: why CI pending holds docs-only merges, and the hygiene-baseline red'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:40:00Z'

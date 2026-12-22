@@ -36,12 +36,12 @@ func goldRig(t *testing.T, gold, clvl int) (*rig, *d2dGold) {
 
 // FIXBANK drill D3.s2: a partial deposit on a controller that cannot type reaches the stash through MoveGold.
 func TestFixBankPartialDepositViaMoveGold(t *testing.T) {
-	r, c := goldRig(t, 2000, 5) // keep line 550 at clvl 5
+	r, c := goldRig(t, 2000, 5) // keep line 500 at clvl 5
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Gold: true})
 	if err != nil || rep.Errors != 0 {
 		t.Fatalf("%v %+v", err, rep.Steps)
 	}
-	if r.W.Player.StashGold != 1450 || len(c.moves) != 1 {
+	if r.W.Player.StashGold != 1500 || len(c.moves) != 1 {
 		t.Fatalf("stash %d purse %d moves %v", r.W.Player.StashGold, r.W.Player.Gold, c.moves)
 	}
 }

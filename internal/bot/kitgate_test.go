@@ -1,9 +1,11 @@
 package bot
 
 import (
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 // avoidSpy records what the gate hands the navigator.
@@ -124,5 +126,45 @@ func TestKitCountsPackPotions(t *testing.T) {
 	s, _ = g.w.snapshot()
 	if g.r.kitMissing(s) {
 		t.Fatal("a healing potion in the pack is the kit: the belt fill will place it")
+	}
+}
+
+// Card kitcountmp: mana potions in the pack count toward the kit like healing ones (belt plus pack, supply.Count.Mana).
+// Pack mana 4 with an empty mana belt makes no mana kit trip; no mana anywhere still does. Sorceress and Paladin.
+func TestKitCountsPackMana(t *testing.T) {
+	for _, tc := range []struct {
+		class       d2.Class
+		build       string
+		level, pack int
+		wantMissing bool
+	}{
+		{d2.Sorceress, "sorceress_normal30", 20, 4, false}, {d2.Sorceress, "sorceress_normal30", 20, 0, true},
+		{d2.Paladin, "paladin_hammerdin_endgame90", 40, 4, false}, {d2.Paladin, "paladin_hammerdin_endgame90", 40, 0, true},
+	} {
+		g := newRig(t, func(c *Config, _ *Deps, _ *env.Tuning) { c.LevelerBuild = tc.build })
+		g.w.set(func(w *world) { w.level, w.area, w.gold0, w.class = tc.level, 4, 900, tc.class })
+		g.w.belt(100, 101)
+		g.w.set(func(w *world) {
+			for i := 0; i < tc.pack; i++ {
+				w.items = append(w.items, d2.Unit{ID: uint32(200 + i), Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContInventory}})
+			}
+		})
+		s, _ := g.w.snapshot()
+		k, known := g.r.kitRead(s)
+		if !known {
+			t.Fatalf("%v: kit unknown", tc.class)
+		}
+		if k.minMP == 0 {
+			t.Fatalf("%v clvl %d: no mana minimum, the test proves nothing", tc.class, tc.level)
+		}
+		got := false
+		for _, m := range k.missing() {
+			if strings.HasPrefix(m, "mana") {
+				got = true
+			}
+		}
+		if got != tc.wantMissing {
+			t.Errorf("%v pack mana %d: mana missing %v, want %v (kit %+v)", tc.class, tc.pack, got, tc.wantMissing, k)
+		}
 	}
 }
