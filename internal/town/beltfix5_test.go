@@ -33,15 +33,15 @@ func withdrawRig(t *testing.T, purse, bank, clvl int, fullBelt bool) (*rig, *wit
 }
 
 // BELTFIX5, Gate 1 20261103-0338 (clvl 11, minute line 332): 0 healing potions, 6 gold in the pack, 1418 in the stash.
-// The stash is reachable: the pack goes back to the keep line (300 + 50 x clvl = 850) and the shop buys the potions.
+// The stash is reachable: the pack goes back to the keep line (charlvl x 100 = 1100 since TASK-75319) and the shop buys the potions.
 func TestWithdrawForTheKitWhenNoHealingPotion(t *testing.T) {
 	r, c := withdrawRig(t, 6, 1418, 11, false) // empty belt, no potion in the pack
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Gold: true})
 	if err != nil || rep.Errors != 0 {
 		t.Fatalf("%v %+v", err, rep.Steps)
 	}
-	if len(c.moves) != 1 || c.moves[0] != -844 {
-		t.Fatalf("moves %v, want one withdrawal of 844", c.moves)
+	if len(c.moves) != 1 || c.moves[0] != -1094 {
+		t.Fatalf("moves %v, want one withdrawal of 1094", c.moves)
 	}
 	if len(rep.Bought) == 0 {
 		t.Fatalf("nothing bought after the withdrawal: %+v", rep.Steps)

@@ -1,7 +1,7 @@
 ---
 id: TASK-75434
 title: 'bossgold: a boss run does not start or restart with a purse below one potion and one portal scroll'
-status: In Progress
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:47:00Z'
@@ -17,14 +17,13 @@ no_milestone: "bot lane fix on the necrogate follow-up"
 lane: next
 verify: live
 verified: U
-result: 'merged, not verified live: KillBoss holds a restart (needs_gold_farm) when the belt has no healing and gold plus stash is under resource.kitPotionGold + kitTPGold; offline tests on Sorceress, Paladin, Necromancer'
-evidence: 'go test -p 1 -run TestBossRestartHold|TestKillBossRestartHeld ./internal/bot; branch agent/goalgold'
-branch: agent/goalgold
+result: 'not started: card only, proposed by belthprootcause; not verified live'
+partial: true
+partial_reason: 'card only, no worker has taken it'
 live_check: 'a necro Andariel arm shows no boss decision with potions 0 and gold below 60'
 owns:
   - "internal/bot/bossgold.go"
   - "internal/bot/bossgold_test.go"
-  - "internal/bot/task.go"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +36,6 @@ Why: docs/probes/belthp-rootcause-2026-12-22.md. 11 of 12 zero-potion boss decis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 offline test on Sorceress and Necromancer: the staging/restart check holds with a hold (needs_gold_farm) when gold < healing price + TP price and the belt has no healing
+- [ ] #1 offline test on Sorceress and Necromancer: the staging/restart check holds with a hold (needs_gold_farm) when gold < healing price + TP price and the belt has no healing
 - [ ] #2 Live check: a necro Andariel arm shows no boss decision with potions 0 and gold below 60 (live check)
 <!-- AC:END -->

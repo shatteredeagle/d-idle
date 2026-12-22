@@ -18,6 +18,9 @@ import (
 // corpseTownMaxAge: a pending corpse pickup older than this is dropped (the game was lost, the hero was moved on).
 const corpseTownMaxAge = 15 * time.Minute
 
+// corpseFreshRetries: how often a refused fresh game is retried before the pickup is given up.
+const corpseFreshRetries = 3
+
 // corpseLoadGrace: a corpse click that finds nothing in the first seconds of the new game is not a try: the corpse unit may not
 // have loaded yet (idea 1 of docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md; Kolbot polls 2.5 s, UNVERIFIED for
 // d2d). Game seconds on the bot clock, like every decision cadence (gclock). corpseLoadPoll is the wait between two looks.
@@ -113,12 +116,27 @@ func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why stri
 		r.corpseTown.deathAt = lr.Time
 	}
 	r.obMu.Unlock()
-	if err := r.startFreshGame(ctx, s); err != nil {
-		r.e.Log.Warn("corpse: the fresh game failed", "err", err)
+	started, err := r.corpseFreshGame(ctx, s)
+	if err != nil || !started {
+		r.e.Log.Warn("corpse: the fresh game failed", "err", err, "refused", !started)
 		r.corpseTown.clear()
 		if first {
 			r.resetFirstFallback("fresh game failed")
 		}
+	}
+}
+
+// corpseFreshGame starts the fresh game of the pickup. A refusal by the guard (one in flight, or the last ended under
+// freshDebounce ago) is not a start: the pickup stays pending, no try is spent (tries only move in corpseTownStep, which
+// does not run meanwhile), and the start is retried after the wait, a few times at most.
+func (r *Runner) corpseFreshGame(ctx context.Context, s *d2.Snapshot) (bool, error) {
+	for i := 0; ; i++ {
+		started, err := r.tryFreshGameDiff(ctx, difficultyName(s.Player.Difficulty))
+		if started || err != nil || i >= corpseFreshRetries || ctx.Err() != nil {
+			return started, err
+		}
+		r.e.Log.Info("corpse: the fresh game was refused, waiting to retry", "wait", freshDebounce)
+		r.pause(ctx, freshDebounce)
 	}
 }
 

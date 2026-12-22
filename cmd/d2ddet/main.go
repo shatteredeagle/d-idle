@@ -218,6 +218,8 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "wirecheck":
+		os.Exit(wirecheckMain(os.Args[2:], os.Stdout, os.Stderr))
 	case "compare":
 		fs := flag.NewFlagSet("compare", flag.ExitOnError)
 		nctx := fs.Int("context", 6, "records of context around the divergence")
