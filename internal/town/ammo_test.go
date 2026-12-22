@@ -185,3 +185,39 @@ func TestAmmoChoreRebuysGoneThrownStack(t *testing.T) {
 		t.Errorf("panels %v cursor %v", w.UI, w.Cursor)
 	}
 }
+
+// Card amaquiver: the ammo trip reason is raised at or below 40 percent of a full stack and is not gold-gated; a class
+// without a launcher raises none. Two builds: the bow Amazon (Short Bow, Arrows 350) and the default Sorceress.
+func TestAmmoTripAtFortyPercentWithoutGold(t *testing.T) {
+	geartest.Need(t)
+	ammoTrip := func(cls d2.Class, qty int, withBow bool) bool {
+		r := earlyRig(t, cls, 8)
+		w := r.W
+		for i := 0; i < 4; i++ {
+			w.Add("hp1", d2.ContBelt, i, 0)
+		}
+		w.Add("mp1", d2.ContBelt, 3, 0)
+		w.Add("tsc", d2.ContInventory, 9, 3)
+		if withBow {
+			w.Add("sbw", d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
+			q := w.Add("aqv", d2.ContEquipment, 0, 0)
+			q.Item.Body = d2.BodyLHand
+			w.Stats[q.Addr] = d2.Stats{70: int32(qty)}
+		}
+		w.Player.Gold = 5 // below TripMinGold: a gold-gated reason stays quiet
+		s, _ := w.Snapshot()
+		ok, why := r.T.NeedsTrip(s)
+		return ok && why == "ammo low"
+	}
+	for _, c := range []struct {
+		qty  int
+		want bool
+	}{{141, false}, {140, true}, {20, true}} {
+		if got := ammoTrip(d2.Amazon, c.qty, true); got != c.want {
+			t.Errorf("Amazon with %d arrows: ammo reason %v want %v", c.qty, got, c.want)
+		}
+	}
+	if ammoTrip(d2.Sorceress, 0, false) {
+		t.Error("Sorceress without a launcher raised an ammo trip")
+	}
+}

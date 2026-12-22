@@ -47,9 +47,10 @@ func AmmoFor(launcher string) (Base, string, bool) {
 	return Base{}, "", false
 }
 
-// LowAmmo is the quantity at or below which the bot should restock. U policy, not game data: a quiver is "low" at 20%
-// of its stack (Arrows 350 -> 70, Bolts 250 -> 50); V live consumption was about 0.7 arrow per kill (350 -> 339 after 15
-// kills, smoke-amazon finding 3), so 70 arrows is roughly 100 kills of margin. A thrown stack is low at a third (Javelin
+// LowAmmo is the quantity at or below which the bot should restock. A quiver is "low" at 40% of its stack (Arrows
+// 350 -> 140, Bolts 250 -> 100): SoloLeveling restocks at 40 percent (S, TownOverrides.js:1299-1351, RepairPercent
+// Config.js:328; card amaquiver); it was 20% before. V live consumption was about 0.7 arrow per kill (350 -> 339 after 15
+// kills, smoke-amazon finding 3). A thrown stack is low at a third (Javelin
 // 60 -> 20): javelins also lose durability (V: start Javelin durability 2) and recovery from the ground is untested (U).
 func LowAmmo(e Equipped) (int, bool) {
 	switch {
@@ -58,7 +59,7 @@ func LowAmmo(e Equipped) (int, bool) {
 		if !ok {
 			return 0, false
 		}
-		return b.MaxStack / 5, true
+		return b.MaxStack * 2 / 5, true
 	case e.Thrower():
 		b, _ := BaseByCode(e.Weapon)
 		if b.MaxStack == 0 {

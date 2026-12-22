@@ -1,7 +1,7 @@
 ---
 id: TASK-75303
 title: 'amaquiver: restock arrows at 40 percent and skip the trip budget for ammo'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
@@ -16,12 +16,11 @@ size: S
 ordinal: 69175000
 card: "amaquiver"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/amaquiver
 lane: next
 verified: U
-result: "not started: card only"
-partial: true
-partial_reason: 'card filed, work not started'
+result: "merged offline, not verified live: LowAmmo for a launcher is 40 percent of a full stack (data: gear.AmmoFor stack size), the ammo trip reason is no longer gold-gated (chores.go); thrown stacks keep a third; tests: gear TestAmmo/TestRestock (bow and crossbow), town TestAmmoTripAtFortyPercentWithoutGold (Amazon plus Sorceress)"
+evidence: "go test -count=1 -p 1 ./internal/gear ./internal/town"
 live_check: "lane-lab: earned Amazon run (card slclassrecert-data) with the ammo reason in the journal; quiver-empty events 0."
 owns:
   - "internal/gear/ammo.go"
@@ -53,7 +52,7 @@ Done when: both tests above pass, `gofmt -l` is empty and `go vet ./internal/gea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `go test -count=1 -p 1 ./internal/gear -run 'Ammo|Restock'` passes: `LowAmmo` (internal/gear/ammo.go:50, 20 percent today) is 40 percent of a full stack, and an Amazon with no quiver equipped gets a Restock purchase; tested for a bow row and one other launcher row (javelin or crossbow).
-- [ ] #2 `go test -count=1 -p 1 ./internal/town -run 'Ammo|Chores'` passes: the `ammo` chore reason (internal/town/chores.go:125-127, `ammoPlan` at :129-131) is raised at or below 40 percent without the trip-budget or gold gate; a class without a launcher (Sorceress) raises none.
+- [x] #1 `go test -count=1 -p 1 ./internal/gear -run 'Ammo|Restock'` passes: `LowAmmo` (internal/gear/ammo.go:50, 20 percent today) is 40 percent of a full stack, and an Amazon with no quiver equipped gets a Restock purchase; tested for a bow row and one other launcher row (javelin or crossbow).
+- [x] #2 `go test -count=1 -p 1 ./internal/town -run 'Ammo|Chores'` passes: the `ammo` chore reason (internal/town/chores.go:125-127, `ammoPlan` at :129-131) is raised at or below 40 percent without the trip-budget or gold gate; a class without a launcher (Sorceress) raises none.
 - [ ] #3 Live check (lane-lab): earned Amazon run (card slclassrecert-data) with the ammo reason in the journal; quiver-empty events 0.
 <!-- AC:END -->
