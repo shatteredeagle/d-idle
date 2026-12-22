@@ -11,11 +11,13 @@ labels:
   - lane-hero
 dependencies:
   - TASK-75309
+  - TASK-75306
 priority: low
+size: S
 ordinal: 69185000
 card: "amakite"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/board-1221k
 lane: next
 verified: U
 result: "not started: card only"
@@ -44,11 +46,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Files: `internal/combat/classdata/profiles.json` (Amazon row, data) and `internal/combat/fight.go` only if the kite block cannot express 'always on'. Dependencies: TASK-75309 (earned Amazon row) and TASK-75306 (profiles.json owner order: drustartband-hero 75307 -> slpal-holyfire 75306 -> amakite 75313 -> necro-dim-curse 75315).
+
+Done when: both checks pass; the arm on the earned Amazon recert row (damage per kill, deaths per 100 kills) stays open.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): arm on the earned Amazon recert row.
+- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run 'Kite|Amazon'` passes: the Amazon profile gets a `kite` block (Dodge range 5 from clvl 1, 10 from clvl 7, at any life, internal/combat/classdata/profiles.json) and the fight loop (`internal/combat/fight.go`) keeps distance at 100 percent life for the Amazon in a fake fight; the same test for the Sorceress shows the kite stays at the 60 percent life rule.
+- [ ] #2 `go vet ./internal/combat` is clean and the golden rotations test is unchanged.
+- [ ] #3 Live check (lane-lab): arm on the earned Amazon recert row.
 <!-- AC:END -->

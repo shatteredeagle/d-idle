@@ -275,7 +275,6 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | amaquiver | proposed | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
-| barbduals | proposed | - | `internal/gear/gear.go`<br>`internal/gear/score.go`<br>`internal/gear/dualwield_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
@@ -294,7 +293,6 @@
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
 | causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
-| cfg3wire | proposed | - | `tools/ci/check.sh` | - |
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
@@ -303,6 +301,8 @@
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
+| barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/dualwire_test.go`<br>`backlog/tasks/task-75203 - *.md`<br>`backlog/tasks/task-75208 - *.md`<br>`backlog/tasks/task-75212 - *.md`<br>`backlog/tasks/task-75311 - *.md`<br>`backlog/tasks/task-75325 - *.md` | - |
+| slband-sltables | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -349,14 +349,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 492337fe21 12-21 22:31 `Merge agent/board-1221l: Merge branch 'main' into board-1221l` (board-1221l)
+- 0b98805fe7 12-21 22:29 `Merge branch 'main' into board-1221l` (-)
+- bba6dfb6da 12-21 22:16 `Merge agent/barbduals: Merge branch 'main' into barbduals` (barbduals)
+- 8cb7f89f40 12-21 22:15 `Merge branch 'main' into barbduals` (-)
+- 2ceaf76f3e 12-21 21:56 `Merge agent/slband-ratchet: slband-ratchet: card branch key` (slband-ratchet)
+- 1728b9a55a 12-21 21:32 `Merge agent/board-1221k: Merge branch 'main' into board-1221k` (board-1221k)
+- 04b14be781 12-21 21:30 `Merge branch 'main' into board-1221k` (-)
 - 1399e1cf8d 12-21 21:14 `Merge agent/cfg3wire: Merge branch 'main' into cfg3wire` (cfg3wire)
 - 690b587a18 12-21 21:11 `Merge branch 'main' into cfg3wire` (-)
 - 0c6d1dca6e 12-21 21:02 `Merge agent/lockcap: Merge branch 'main' into lockcap` (lockcap)
-- 3ec7c2d964 12-21 21:00 `Merge branch 'main' into lockcap` (-)
-- 5bc92e3511 12-21 20:58 `Merge agent/agentsptr: agentsptr: card branch key` (agentsptr)
-- f7d5ebdd99 12-21 18:17 `Merge agent/beltgrade: Merge branch 'main' into beltgrade` (beltgrade)
-- e5fba82cab 12-21 18:15 `Merge branch 'main' into beltgrade` (-)
-- 57a40986b1 12-21 18:02 `Merge agent/stallroot2: stallroot2: result` (stallroot2)
-- 74296a8c90 12-21 17:41 `Merge agent/beltmp: Merge branch 'main' into beltmp` (beltmp)
-- 6676d9ab86 12-21 17:39 `Merge branch 'main' into beltmp` (-)
 <!-- statusgen:end -->

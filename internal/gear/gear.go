@@ -449,3 +449,38 @@ func MainAttackAt(build string, clvl int) (MainAttack, error) {
 	}
 	return MainAttack{}, fmt.Errorf("gear: build %s has no main attack at clvl %d", build, clvl)
 }
+
+// NeedsPair reports whether the build's main attack at clvl needs a weapon in both hands (skills.txt itypeb, V run
+// decomp80: Double Swing, Frenzy, Double Throw). The rule comes from the build's main_attack row and the skill table,
+// so no class or skill name sits in Go.
+func NeedsPair(build string, clvl int) bool {
+	m, err := MainAttackAt(build, clvl)
+	if err != nil {
+		return false
+	}
+	r, ok := skillReq(m.Skill)
+	return ok && len(r.ItypeB) > 0
+}
+
+// SecondWeapon picks the item to wear in the off-hand so the build's main attack is castable: the first of pack (base
+// codes, best first) that makes SkillHandsOK true next to the worn main-hand weapon, instead of a shield or an empty
+// hand. "" means keep what is worn: the build does not need a pair, the main hand is a two-hander or empty, the pair
+// is already complete, or no pack item fits (a shield stays when no second weapon exists).
+func SecondWeapon(build string, clvl int, e Equipped, pack []string) string {
+	if !NeedsPair(build, clvl) || e.Weapon == "" || load().Bases[e.Weapon].TwoHanded {
+		return ""
+	}
+	m, _ := MainAttackAt(build, clvl)
+	if ok, _ := SkillHandsOK(m.Skill, e); ok {
+		return ""
+	}
+	for _, c := range pack {
+		if b, ok := load().Bases[c]; !ok || b.TwoHanded || b.Stackable {
+			continue
+		}
+		if ok, _ := SkillHandsOK(m.Skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
+			return c
+		}
+	}
+	return ""
+}

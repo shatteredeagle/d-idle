@@ -1,10 +1,11 @@
 ---
 id: TASK-75305
 title: 'barbduals: Barbarian wears a second one-hand weapon in the off-hand'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
+updated_date: '2026-12-22T03:39:00Z'
 labels:
   - bot
   - feature
@@ -12,14 +13,16 @@ labels:
 dependencies: []
 priority: low
 ordinal: 69177000
+size: M
 card: "barbduals"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/barbduals
 lane: next
 verified: U
-result: "not started: card only"
+evidence: "go test -count=1 -p 1 ./internal/gear -run DualWield; go vet ./internal/gear; GOOS=windows go vet ./internal/gear"
+result: "merged, not verified live: gear.NeedsPair and gear.SecondWeapon (internal/gear/gear.go) pick a second one-hand weapon for the off-hand when the build main_attack skill has itypeb (data: plandata build main_attack + skills.txt gear.json, no class name in Go); G1 (does SoloLeveling dual wield) is U, equip map allows it; the leveler (internal/leveler/score.go ChooseGear, lane bot) is not wired yet, a follow-up bot card"
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'policy function and tests done; leveler wiring and live check open'
 live_check: "lane-lab: earned Barbarian run; share of ticks with Double Swing usable."
 owns:
   - "internal/gear/gear.go"
@@ -46,11 +49,14 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 
 Any leveler wiring (`internal/leveler/**`, lane bot) is a separate bot card after this one if needed.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: First step before any code: read what the SoloLeveling Barbarian wields at clvl 12 (docs/probes/sololeveling-rowbyrow-barbarian-2026-12-21.md rows B7, G1; decomp80 note in the description). If SoloLeveling never holds two weapons, stop and say so in the card result instead of changing the policy. Files: `internal/gear/gear.go`, `internal/gear/score.go`.
+
+Done when: the tests pass and `go vet ./internal/gear` is clean, or the result says G1 answered no and nothing was changed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable.
+- [x] #1 `go test -count=1 -p 1 ./internal/gear -run DualWield` passes (extend `internal/gear/dualwield_test.go`, it already exists with `fakeTables`): a Barbarian holding two one-hand melee weapons wears the second in the off-hand instead of a shield, `gear.SkillUsable("Double Swing", e)` (internal/gear/gear.go:222) returns true afterwards, and a shield is kept when no second weapon exists.
+- [x] #2 The same test for a Paladin (shield class) shows the policy does nothing there; no class name in Go (the rule is read from the build's `main_attack` needing two weapons, `tables.go:584`).
+- [ ] #3 Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable.
 <!-- AC:END -->

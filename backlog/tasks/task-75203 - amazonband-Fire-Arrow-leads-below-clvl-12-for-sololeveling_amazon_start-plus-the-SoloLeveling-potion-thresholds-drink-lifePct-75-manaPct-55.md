@@ -10,7 +10,8 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-14
-dependencies: []
+dependencies:
+  - TASK-75315
 priority: high
 ordinal: 69116000
 card: "amazonband"
