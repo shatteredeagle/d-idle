@@ -300,6 +300,7 @@
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
+| andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
@@ -368,6 +369,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b903d243d8 12-22 12:06 `Merge agent/andygate: Merge branch 'main' into andygate` (andygate)
+- 069cb9d821 12-22 12:03 `Merge branch 'main' into andygate` (-)
 - 3b8dcd90da 12-22 11:52 `Merge agent/act2entryrow: Merge branch 'main' into act2entryrow` (act2entryrow)
 - fcaca90ba4 12-22 11:48 `Merge branch 'main' into act2entryrow` (-)
 - 1c2f056b11 12-22 11:47 `Merge agent/pvpdeath6: Merge branch 'main' into pvpdeath6` (pvpdeath6)
@@ -376,6 +379,4 @@
 - eae5a90bbc 12-22 11:38 `Merge agent/drinkevents: Merge branch 'main' into drinkevents` (drinkevents)
 - 7c02a560df 12-22 11:34 `Merge remote-tracking branch 'origin/main' into agent/pvpdeath6` (-)
 - b398328acb 12-22 11:34 `Merge branch 'main' into palrepl` (-)
-- 258dde2901 12-22 11:34 `Merge branch 'main' into drinkevents` (-)
-- 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
 <!-- statusgen:end -->

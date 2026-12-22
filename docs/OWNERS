@@ -237,6 +237,7 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -472,6 +473,8 @@ internal/plandata/actgates_test.go  credit-runner  necroandygate
 internal/plandata/actgates_test.go  credit-runner  slgate-none
 internal/plandata/admission.json  credit-runner  act2arrivalrow
 internal/plandata/admission.json  credit-runner  act2slfloors
+internal/plandata/admission.json  credit-runner  andygate
+internal/plandata/admission_test.go  credit-runner  andygate
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necroslstart
