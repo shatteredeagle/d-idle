@@ -548,6 +548,7 @@ tools/backlog/hygiene.py  credit-runner  epichyg
 tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_hygiene.py  credit-runner  epichyg
+tools/backlog/test_new_task.py  credit-runner  startstamp
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
