@@ -1,7 +1,7 @@
 ---
 id: TASK-75128
 title: 'fkline: one fork line with upstream main, the runner and its two fixes'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
@@ -10,8 +10,7 @@ labels:
   - d2d-measure
   - lane-lab
 milestone: m-8
-dependencies:
-  - TASK-75127
+dependencies: []
 priority: medium
 ordinal: 69055000
 card: "fkline"
@@ -28,6 +27,7 @@ owns:
 exclusive:
   - "fork-branch:didle/line-20261219"
 contracts: []
+remaining: "AC 3 test_mpq fails on the read-only lab data dir and AC 5 dxwirelive (TASK-75127, now Done) shows 17 differing blocks on the fork line; fork work, exclusive fork-branch:didle/line-20261219. (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
 ---
 
 ## Description
