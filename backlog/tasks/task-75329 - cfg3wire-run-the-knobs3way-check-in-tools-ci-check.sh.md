@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69198000
 card: "cfg3wire"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
+branch: agent/cfg3wire
 lane: next
 verify: live
 verified: U
