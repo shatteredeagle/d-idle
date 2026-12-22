@@ -14,7 +14,7 @@ priority: low
 ordinal: 69234000
 card: "alsomain"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/alsomain
 lane: next
 verify: live
 verified: U
@@ -24,6 +24,7 @@ partial_reason: "worker card created, job not finished: non-live boxes open unti
 live_check: "worker host: preflight a branch while main has a known-bad card and read the line"
 owns:
   - "tools/ci/check.sh"
+  - "tools/ci/check_alsomain_test.sh"
 exclusive: []
 contracts: []
 ---
