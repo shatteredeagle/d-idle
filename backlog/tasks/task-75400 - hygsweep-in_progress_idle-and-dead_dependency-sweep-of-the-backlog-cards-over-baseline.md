@@ -1,10 +1,13 @@
 ---
 id: TASK-75400
-title: 'hygsweep: in_progress_idle and dead_dependency sweep of the backlog cards over baseline'
-status: Proposed
+title: >-
+  hygsweep: in_progress_idle and dead_dependency sweep of the backlog cards over
+  baseline
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:06:00Z'
+updated_date: '2026-12-22T18:57:00Z'
 labels:
   - docs
   - chore
