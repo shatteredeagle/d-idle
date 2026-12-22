@@ -16,16 +16,20 @@ size: S
 ordinal: 69179000
 card: "drustartband-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/drustartband-hero
 lane: next
 verified: U
-result: "not started: card only"
-partial: true
-partial_reason: 'card filed, work not started'
+result: "merged, not verified live: own profile row druid/fire_sl (Molten Boulder first clvl 6 to 12, Eruption from 13) for sololeveling_druid_start; default fire row unchanged; ratchet gap line removed; offline tests only"
 live_check: "lane-lab: one arm group, kill time per pack."
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/druidstartband_test.go"
+  - "internal/combat/bandratchet_test.go"
+  - "internal/combat/testdata/drinksource.golden.txt"
+  - "internal/combat/testdata/tablerotations.golden.txt"
+  - "internal/plandata/build-sololeveling_druid_start.json"
 exclusive: []
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata; go vet ./internal/combat; GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate"
 contracts: []
 ---
 
@@ -51,7 +55,7 @@ Done when: tests pass, the ratchet test's Druid gap line is removed (coordinate 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run 'BandRatchet|DruidStart'` passes: for the table `sololeveling_druid_start` the profile attack at clvl 6 to 12 is Molten Boulder first and from clvl 13 Eruption (SoloLeveling order, DRU 8), checked with `pr.AttackNames` like internal/combat/novaband_test.go; the Druid default (`druid_fire_normal30`) attack list is unchanged (golden).
-- [ ] #2 The profile used by `sololeveling_druid_start` is a separate row (`class druid`, a new `build` value of its own) so the default `druid/fire` row (profiles.json index 16) keeps its bands; there is NO profile id `fire_sl` today (V grep, profiles.json), create the row or pick the existing `build` the table's `combat` field names.
+- [x] #1 `go test -count=1 -p 1 ./internal/combat -run 'BandRatchet|DruidStart'` passes: for the table `sololeveling_druid_start` the profile attack at clvl 6 to 12 is Molten Boulder first and from clvl 13 Eruption (SoloLeveling order, DRU 8), checked with `pr.AttackNames` like internal/combat/novaband_test.go; the Druid default (`druid_fire_normal30`) attack list is unchanged (golden).
+- [x] #2 The profile used by `sololeveling_druid_start` is a separate row (`class druid`, a new `build` value of its own) so the default `druid/fire` row (profiles.json index 16) keeps its bands; there is NO profile id `fire_sl` today (V grep, profiles.json), create the row or pick the existing `build` the table's `combat` field names.
 - [ ] #3 Live check (lane-lab): one arm group, kill time per pack.
 <!-- AC:END -->

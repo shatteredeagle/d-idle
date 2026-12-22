@@ -134,7 +134,6 @@ func TestBandRatchetCoversClasses(t *testing.T) {
 // slKnownGaps keys are "build|skill", values name the closing card ("none" = no card filed yet).
 var slKnownGaps = map[string]string{
 	"sololeveling_barbarian_start|Double Swing":       "plan swings Double Swing from clvl 6, profile band starts at 18: TASK-75208",
-	"sololeveling_druid_start|Molten Boulder":         "SL casts Molten Boulder first at clvl 6 to 12, our band lists Firestorm first (audit B3): TASK-75307",
 	"sololeveling_amazon_javazon|Power Strike":        "no Power Strike band in the lightningfury profile: none",
 	"sololeveling_amazon_javazon|Charged Strike":      "no Charged Strike band in the lightningfury profile: none",
 	"sololeveling_amazon_leveling|Jab":                "no Jab band in the profile: none",
