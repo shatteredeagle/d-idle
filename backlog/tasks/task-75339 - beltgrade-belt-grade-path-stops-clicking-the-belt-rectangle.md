@@ -43,5 +43,5 @@ Why: on d2d a click on the belt rectangle lifts the worn belt, so the grade swap
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 grade swap skipped where the input cannot lift a belt potion (Sorceress and Paladin test)
-- [x] #2 Live check: lane-lab arm group: no more 'belt grade: could not move a potion out' lines; belt grade lines per arm drop to ~0 (live check)
+- [ ] #2 Live check: lane-lab arm group: no more 'belt grade: could not move a potion out' lines; belt grade lines per arm drop to ~0 (live check)
 <!-- AC:END -->

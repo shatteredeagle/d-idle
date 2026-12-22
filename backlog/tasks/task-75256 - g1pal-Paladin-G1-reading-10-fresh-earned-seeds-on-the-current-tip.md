@@ -9,8 +9,7 @@ labels:
   - bot
   - d2d-measure
   - lane-lab
-dependencies:
-  - TASK-75255
+dependencies: []
 priority: high
 ordinal: 69136000
 card: "g1pal"
