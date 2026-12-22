@@ -18,9 +18,9 @@ The premise "0 potions with gold available" is false for 11 of the 12 zero-potio
 
 ## Cause chain
 
-1. The board gate asks 1 potion and no gold (`internal/plandata/actgates.json:14-20`, slgate-none, owner decision D1), so the boss script starts with a near-empty purse (V).
+1. The board gate asks 1 potion and no gold (`internal/plandata/actgates.json` necromancer row line 20, slgate-none, owner decision D1), so the boss script starts with a near-empty purse (V).
 2. Every staged retreat is a portal round trip: a scroll per trip, `trip n/4` per run (`boss decision` lines). Restarts after "cancelled from outside" rebuild the runner and the count (S, TASK-75428).
-3. The "emergency" trip fires on `Belt.HP == 0` (`internal/bot/goal.go:540-551` resource trip, `:553-559` kit trip, `:578-587` healing floor). It is a no-potion trip, not a life-critical one, and with 25 gold the shop buys nothing (`internal/town/shop.go:239-285`, `broke`).
+3. The "emergency" trip fires on `Belt.HP == 0` (`internal/bot/goal.go:561` resource trip, `:569` kit trip, `:593` healing floor). It is a no-potion trip, not a life-critical one, and with 25 gold the shop buys nothing (`internal/town/shop.go:239-285`, `broke`).
 4. So the run loops: no gold, no potion, retreat, trip, no purchase, die or time out, restart.
 
 ## Existing cards against it (V = read in the diff or card, nothing here ran live)
@@ -28,12 +28,12 @@ The premise "0 potions with gold available" is false for 11 of the 12 zero-potio
 | card | covers | verdict |
 |---|---|---|
 | 75351 manasupply (agent/manasupply, unmerged) | kit gate counts pack mana, class data carries spare mana | mana only (S: its card); moves a classtraits row (CFG for a changed row) |
-| 75393 kitcountmp (agent/kitcountmp, unmerged) | `kitRead` counts pack mana (`internal/bot/kitgate.go:51-60`) | mana only, no effect on healing or gold |
+| 75393 kitcountmp (agent/kitcountmp, unmerged) | `kitRead` counts pack mana (`internal/bot/kitgate.go` kitRead, MP from the belt only on main) | mana only, no effect on healing or gold |
 | 75319 slsmall-town (agent/slsmall-town, unmerged, CFG: release/gates.json) | heal/stash thresholds at SoloLeveling values | stash withdrawal 100 per clvl may help the broke visits; stash gold reads 0 in 2863 so it buys nothing here (V line 200564) |
 | 75337 beltmp (merged) | belt repair frees a mana column | no |
 | 75268 manatripgate (merged) | mana trip on the SoloLeveling rule | no |
 | actgates slgate-none | board gate 1 potion | the cause of step 1, deliberately (D1) |
-| 75389 necrogate (merged) | `pullMinPotions` 1 to 4 (S: `internal/boss/encounters.json:32` reads 1 for the first row, check which row); `carryAntidotes` already 8 | at 25 gold the door check cannot be met, so it turns the empty kit into a hold only if the hold is gold-aware (U) |
+| 75389 necrogate (merged) | `pullMinPotions` 1 to 4 (V `internal/boss/encounters.json:151` necromancer row reads 4 on main; arm 2863 ran before it); `carryAntidotes` already 8 | at 25 gold the door check cannot be met, so it turns the empty kit into a hold only if the hold is gold-aware (U) |
 | 75428 tripcancel (agent/tripcancel, unmerged) | stops the guard cancelling a run while the staging portal is open | fixes the restart reset, not the purse |
 
 ## Not covered: filed as card `bossgold` (TASK-75434)

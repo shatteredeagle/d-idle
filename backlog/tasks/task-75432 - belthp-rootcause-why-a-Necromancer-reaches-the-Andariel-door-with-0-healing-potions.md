@@ -17,8 +17,8 @@ no_milestone: "probe on the necrogate follow-up"
 branch: agent/beltrootcause
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "root cause read from the 2863 bot log: 11 of 12 zero-potion boss decisions had gold under 50, a gold-starved retreat loop; fix card bossgold (75434) filed; not verified live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a necro Andariel arm after the fix card shows zero boss decisions with potions 0 while gold >= one potion price"
@@ -27,6 +27,7 @@ owns:
   - "docs/probes/belthp-rootcause-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: bot.log.zst of arm 2863 scripted read; docs/probes/belthp-rootcause-2026-12-22.md
 ---
 
 ## Description
