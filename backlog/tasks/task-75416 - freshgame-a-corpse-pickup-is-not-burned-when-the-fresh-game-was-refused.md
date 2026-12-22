@@ -17,9 +17,9 @@ no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommend
 branch: agent/freshgame
 lane: next
 verify: live
-verified: U
-result: "merged, not verified live: a refused fresh game (in flight or ended under 5 s ago) keeps the corpse pickup pending with 0 tries and is retried after the wait (3 times at most); offline tests, 2 classes"
-evidence: "go test -p 1 -run TestCorpseResetRetriesRefusedFreshGame ./internal/bot"
+verified: offline
+result: "merged, not verified live: a refused fresh game keeps the corpse pickup pending with 0 tries and retries after the wait"
+evidence: go test -short -p 1 ./internal/bot ok; TestCorpseResetRetriesRefusedFreshGame; preflight-local clean
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned run: no 'fresh game ignored' followed by a pickup that gives up (not seen in the 2026-12-18 logs)"
