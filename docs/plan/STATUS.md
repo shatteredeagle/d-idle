@@ -331,6 +331,8 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
+| bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -377,6 +379,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
+- bf2181779f 12-22 15:23 `Merge branch 'main' into beltrootcause` (-)
 - ab571dfb55 12-22 15:15 `Merge agent/dxlabcut2: dxlabcut: tick AC2 (8 scenarios equal old vs new), refresh partial reason` (dxlabcut2)
 - d84e9b8f67 12-22 15:14 `Merge agent/leverfreeze: leverfreeze: decisions.md line for the 2026-12-20 lever freeze (card lanedec-freeze, TASK-75254)` (leverfreeze)
 - 40dbb4027d 12-22 15:14 `Merge agent/fabletrack2: fabletrack2: re-audit of the 15 boxes on origin/main (tick #15, rewrite MISSING lines)` (fabletrack2)
@@ -385,6 +389,4 @@
 - 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
 - b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
 - 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
-- a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
-- 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
 <!-- statusgen:end -->
