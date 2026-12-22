@@ -1816,6 +1816,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "doorbench.andariel.sorceress.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "doorbench.andariel.paladin.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "act2entry.sorceress.from-earned-save": {
    "tier": "T4",
    "source": "map",
