@@ -9,6 +9,7 @@ labels:
   - bot
   - bug
   - gate
+  - merged-not-verified
 milestone: m-0
 dependencies: []
 priority: low
