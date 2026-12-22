@@ -569,8 +569,6 @@ tools/backlog/test_hygiene.py  credit-runner  epichyg
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
-tools/ci/check.sh  credit-runner  gatemarkers
-tools/ci/check_nogo_test.sh  credit-runner  gatemarkers
 tools/ci/literalcount-baseline.json  credit-runner  litwide
 tools/ci/literalcount.py  credit-runner  litwide
 tools/ci/test_literalcount.py  credit-runner  litwide
@@ -579,8 +577,6 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
-tools/didle-gate-check.sh  credit-runner  gatemarkers
-tools/didle-gate-check_test.sh  credit-runner  gatemarkers
 tools/idle-report.sh  credit-runner  queuefeeder
 tools/idle-report_test.sh  credit-runner  queuefeeder
 tools/lanes/imports-allow.txt  credit-runner  laneimports

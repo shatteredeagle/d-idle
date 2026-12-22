@@ -317,7 +317,6 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh`<br>`tools/ci/check_nogo_test.sh`<br>`tools/didle-gate-check_test.sh` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
