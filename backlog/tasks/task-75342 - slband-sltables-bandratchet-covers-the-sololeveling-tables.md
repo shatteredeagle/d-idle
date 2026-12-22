@@ -15,11 +15,12 @@ priority: low
 ordinal: 69207000
 card: "slband-sltables"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221l
+branch: agent/slband-sltables
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: bandratchet_test.go TestBandRatchetSL walks the 32 build-sololeveling_*.json tables (card said 34, the directory holds 32), derives the plan attack from rows (most points among attack-kind skills) plus one audit override (druid_start Molten Boulder 6-12), 17 gaps listed in slKnownGaps; Barbarian Double Swing TASK-75208 and Druid Molten Boulder TASK-75307 named; no data change"
+evidence: "go test -p 1 -count=1 ./internal/combat; go vet ./internal/combat"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: metric of the card read on the next arm group"
@@ -37,7 +38,7 @@ Extends TASK-75304 (bandratchet_test.go, merged or about to) to the sololeveling
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 bandratchet_test.go also walks every internal/plandata/build-sololeveling_*.json (none has main_attack), takes the plan attack per clvl from the source named in the description, and compares it to the profile bands named by the file's combat key; unmatched pairs sit in knownGaps with the closing card
-- [ ] #2 knownGaps has entries for Barbarian Double Swing (TASK-75208) and Druid Firestorm vs Molten Boulder (TASK-75307); the test fails when a gap now agrees or a new gap appears; two builds of different classes run (AGENTS.md Build flexibility)
+- [x] #1 bandratchet_test.go also walks every internal/plandata/build-sololeveling_*.json (none has main_attack), takes the plan attack per clvl from the source named in the description, and compares it to the profile bands named by the file's combat key; unmatched pairs sit in knownGaps with the closing card
+- [x] #2 knownGaps has entries for Barbarian Double Swing (TASK-75208) and Druid Firestorm vs Molten Boulder (TASK-75307); the test fails when a gap now agrees or a new gap appears; two builds of different classes run (AGENTS.md Build flexibility)
 - [ ] #3 Live check: lane-lab: metric of the card read on the next arm group (live check)
 <!-- AC:END -->
