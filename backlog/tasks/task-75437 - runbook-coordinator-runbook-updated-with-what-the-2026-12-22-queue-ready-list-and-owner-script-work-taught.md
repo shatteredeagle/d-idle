@@ -1,10 +1,13 @@
 ---
 id: TASK-75437
-title: 'runbook: coordinator-runbook updated with what the 2026-12-22 queue, ready-list and owner-script work taught'
-status: Proposed
+title: >-
+  runbook: coordinator-runbook updated with what the 2026-12-22 queue,
+  ready-list and owner-script work taught
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:04:00Z'
+updated_date: '2026-12-22T20:51:00Z'
 labels:
   - docs
   - chore
