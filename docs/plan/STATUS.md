@@ -293,7 +293,6 @@
 | manasupply | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitmana_test.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`docs/probes/mana-supply-2026-12-22.md` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
-| stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |

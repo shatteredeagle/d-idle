@@ -635,8 +635,6 @@ tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  credit-runner  act2row2
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
-tools/provingground/stopread.sh  credit-runner  stopread
-tools/provingground/stopread_test.sh  credit-runner  stopread
 tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
