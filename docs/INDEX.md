@@ -1524,6 +1524,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [detmb-prep.md](probes/detmb-prep.md): detmb prep: the two d2d binaries for the monster-block hash check (status: prep record for TASK-74979 (card detmb). Written 2026-12-17. No fork code or patch text here.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
 - [dmgunits-paladin-2026-12-18.md](probes/dmgunits-paladin-2026-12-18.md): dmgunits: six Paladin pairs (2026-12-18, card dmgresult) (status: result record. Numbers are lane-lab's report (R) unless tagged V (read by the writer in the lab run dir...)
+- [doorbench-2026-12-22.md](probes/doorbench-2026-12-22.md): Andariel door bench: rows and batch driver (card doorbench) (status: current. Rows and driver only; the variants are card doorbench-variants. Not run live yet (box open on the...)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
 - [drill-zip-2026-11-14.md](probes/drill-zip-2026-11-14.md): Friend pack 0.1.1 drilled on the user's original install zip (2026-11-14) (status: RUN 2026-11-14 on the worker host. Tags: V = run and output seen, S = read in the source or docs, U = not...)
 
