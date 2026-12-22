@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - T4
+  - merged-not-verified
 milestone: m-22
 dependencies: []
 priority: low

@@ -13,6 +13,7 @@ labels:
   - bot
   - feature
   - dark
+  - merged-not-verified
 milestone: m-5
 dependencies:
   - TASK-1204

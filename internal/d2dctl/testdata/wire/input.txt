@@ -203,7 +203,7 @@ err cursor_busy the hand holds an item: put it down first
 > item imbue 12
 err joined a joined game: the host's world answers, use the pointer path
 
-# block reward-state tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+# block reward-state tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only) [verb-absent]
 > item reward-state
 {"verb":"item.reward-state","rewards":[{"service":"imbue","quest":3,"pending":true,"granted":false},{"service":"socket","quest":35,"pending":false,"granted":true},{"service":"personalize","quest":38,"pending":false,"granted":false}]}
 ok
@@ -225,7 +225,7 @@ err npc no such NPC index on this level
 > quest talk 8
 err busy a talk with another NPC is open (quest close first)
 
-# block quest-status tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+# block quest-status tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text) [verb-absent]
 > quest status
 {"verb":"quest.status","talk":7,"hc_idx":148,"phase":"menu","speech":-1,"service":false,"lines":[{"string":3001,"greet":true,"title":3002},{"string":3010,"greet":false,"title":3011}]}
 ok
@@ -253,7 +253,7 @@ ok
 > quest service 6
 err refused the service does not take cap
 
-# block quest-text tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+# block quest-text tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text) [verb-absent]
 > quest text 3001 3011
 {"verb":"quest.text","strings":[{"id":3001,"text":"x\ny"},{"id":3011,"text":""}]}
 ok

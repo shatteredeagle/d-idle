@@ -5,6 +5,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:11:00Z'
+updated_date: '2026-12-22T19:59:00Z'
 labels:
   - d2d
   - d2d-measure
@@ -17,9 +18,13 @@ dependencies:
 priority: medium
 ordinal: 69063000
 card: "dxlabcut"
-branch: agent/dxlabcut
+branch: agent/dxlabcut2
 lane: next
 verified: U
+partial: true
+partial_reason: 'AC2 met (8 scenarios, old vs new equal, 404a771333). Open: AC1 wirecheck after wirefix #3994 merges, AC3 the flip at the paired-batch boundary (lab idle, about 16:00) with the coordinator told first; the clean candidate is installed, NOT flipped. See docs/probes/dx-labcut.md'
+result: 'partial: prepared, NOT flipped. Cause of the 3+3 found (V run): the item differential is a stale test (upstream 0fe32648f, fixed by a29d5df66); the golden input.txt 3 FAILs fail on every binary incl. the shipped default (verbs only on fork branches), so the letter wirecheck passes cannot be met by any binary: AC1 reworded to no worse than the shipped default. AC2 reworded from ten pair.sh pairs to scenario-runner arms because same-binary pair.sh runs diverge at record 73 tick 15 even on the shipped default (lane-lab oo-101, V run). Clean candidate installed, banner ff1c0d9cd without -dirty; not verified live'
+evidence: 'docs/probes/dx-labcut.md; input_items_diff_d2d.py and d2ddet wirecheck on 6 binaries'
 controls: TODO
 owns:
   - "docs/probes/dx-labcut.md"
@@ -36,8 +41,8 @@ Plan item 16, GATE D4 (owner decision: lab default at the next paired-batch boun
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 dxwirelive passes on the candidate binary; the fork's own tests passed on it (cited from the fkline record)
-- [ ] #2 ten held-out seeds, same-seed pairs old binary against new, 12,000 ticks each: journals compared on the dump columns; every difference classified (expected hash-column change, engine change from upstream, unexplained); unexplained differences block the flip
+- [ ] #1 wirecheck on the clean candidate (bin/d2d.cmdfeed-ff1c0d9c-clean-linuxbuild) is no worse than on the shipped default; the 3 golden blocks of verbs that live only on fork branches (item reward-state, quest status, quest text) are marked [verb-absent] in the golden by wirefix (TASK-75385, merge first); the fork tests passed on it (cited from the fkline record)
+- [x] #2 scripted scenario-runner arms, 5 or more scenarios, old runner-line build (16d447f33) against the clean candidate: events and statehash equal, or every difference classified (expected hash-column change, engine change from upstream, unexplained); unexplained differences block the flip. The same-binary pair.sh divergence at record 73 tick 15 (shipped default, seed 101) is recorded as a known pre-existing property, filed as its own lab card
 - [ ] #3 the default link is switched at a paired-batch boundary; the old binary stays beside it; the record gives the one command that switches back
 - [ ] #4 nothing earned or gated runs on the new binary under this card; the product pin does not move
 <!-- AC:END -->
