@@ -1,10 +1,11 @@
 ---
 id: TASK-75340
 title: 'pvpdeath3: pvp-death pack on upstream main (r3), presubmit and ctest'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T02:29:00Z'
+updated_date: '2026-12-22T04:18:00Z'
 labels:
   - docs
   - upstream-pr
