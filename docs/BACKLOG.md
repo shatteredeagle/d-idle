@@ -2584,6 +2584,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - pvpdeath7: posted line for the CodeRabbit round on PR 1228 (TASK-75391, merged 2026-12-22, acceptance 1 of 1): posted: line added for fork commit 0ed89ed3d (pet owner classified at death, pin test) and thread reply on PR 1228; not verified live <!--sg:agent/pvpdeath7-->
 - necrogate: Necromancer Andariel row stages with an empty kit (TASK-75389, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/necrogate-->
 - g1pal: Paladin G1 reading, 10 fresh earned seeds on the current tip (TASK-75256, merged 2026-12-22, acceptance 1 of 2): 10 of 10 fresh Paladin seeds killed Andariel earned on one pin (origin/main cf5d8010d9, stallroot3 included, no knobs, row level.fresh-andariel-b-recert, engine e882f88b): kills 10 of 10 (gate 8 of 10 ... <!--sg:agent/lab-cards-2026-12-22-->
+- forkcad: fork-sync cadence rules 1 and 2 become every 5 days, hard cap 7 (TASK-75345, merged 2026-12-22, acceptance 0 of 1): card filed only; the work is for the owning lane, nothing verified live <!--sg:agent/forkcards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

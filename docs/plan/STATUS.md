@@ -300,6 +300,8 @@
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
+| forkcad | proposed | - | `docs/process/fork-sync-cadence.md` | - |
+| forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
@@ -367,14 +369,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b70fa73dc2 12-22 12:51 `Merge agent/forkcards: Merge branch 'main' into forkcards` (forkcards)
 - d43bde6494 12-22 12:50 `Merge agent/lab-cards-2026-12-22: Merge branch 'main' into lab-cards-2026-12-22` (lab-cards-2026-12-22)
 - a0a0b9f42f 12-22 12:50 `Merge agent/necrogate: Merge branch 'main' into necrogate` (necrogate)
+- 2ba2954e8c 12-22 12:42 `Merge branch 'main' into forkcards` (-)
 - 122537dcc4 12-22 12:42 `Merge branch 'main' into lab-cards-2026-12-22` (-)
 - 2f5792de5f 12-22 12:42 `Merge branch 'main' into necrogate` (-)
 - 7030d2b202 12-22 12:25 `Merge agent/pvpdeath7: Merge branch 'main' into pvpdeath7` (pvpdeath7)
 - 8fc9bf819e 12-22 12:23 `Merge branch 'main' into pvpdeath7` (-)
 - 28a3cf8b52 12-22 12:19 `Merge agent/bossrunmetric: Merge branch 'main' into bossrunmetric` (bossrunmetric)
 - 59e9460fd3 12-22 12:19 `Merge agent/stoponfight: Merge branch 'main' into stoponfight` (stoponfight)
-- 71981073e5 12-22 12:16 `Merge branch 'main' into bossrunmetric` (-)
-- 408c53c4fd 12-22 12:16 `Merge branch 'main' into stoponfight` (-)
 <!-- statusgen:end -->
