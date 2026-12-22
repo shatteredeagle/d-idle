@@ -193,7 +193,6 @@
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
-| dxwirelive | proposed | - | `tools/d2ddet/wirecheck.sh`<br>`cmd/d2ddet/wirecheck.go`<br>`cmd/d2ddet/wirecheck_test.go`<br>`docs/probes/dx-wirelive.md` | - |
 | fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |

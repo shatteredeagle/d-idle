@@ -1,10 +1,11 @@
 ---
 id: TASK-75127
 title: 'dxwirelive: the golden files against a real binary'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
+updated_date: '2026-12-22T04:05:00Z'
 labels:
   - d2d
   - d2d-measure

@@ -163,8 +163,6 @@ cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
-cmd/d2ddet/wirecheck.go  credit-runner  dxwirelive
-cmd/d2ddet/wirecheck_test.go  credit-runner  dxwirelive
 cmd/d2drill/portal_copy.go  credit-runner  bossrun-cancel-race
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -244,7 +242,6 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
-docs/probes/dx-wirelive.md  credit-runner  dxwirelive
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -510,7 +507,6 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
-tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
