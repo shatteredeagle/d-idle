@@ -318,6 +318,7 @@
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
+| decisions1222 | proposed | - | `docs/decisions.md`<br>`docs/adr/0020-proving-ground-and-stat-skill-agency.md`<br>`release/gates.json`<br>`docs/process/gate-evidence-plan-2026-12-10.md`<br>`docs/upstream/pr-body-corrections-2026-12-22.md` | - |
 | drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | act1endrow | proposed | - | `data/questboard/act1-earned.json` | - |
@@ -374,7 +375,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a34c206a9b 12-22 13:11 `Merge agent/decisions-1222: Merge branch 'main' into decisions-1222` (decisions-1222)
 - c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
+- 4de1127892 12-22 13:04 `Merge branch 'main' into decisions-1222` (-)
 - edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
 - 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
@@ -382,6 +385,4 @@
 - ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
 - 2fd205d4b0 12-22 12:54 `Merge branch 'main' into skpevidence` (-)
 - 569368217e 12-22 12:54 `Merge branch 'main' into trigcheck` (-)
-- 4a626ada6e 12-22 12:54 `Merge branch 'main' into procmeasure` (-)
-- af95f6abdd 12-22 12:54 `Merge branch 'main' into fkverbfiles` (-)
 <!-- statusgen:end -->
