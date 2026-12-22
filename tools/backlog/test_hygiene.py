@@ -62,6 +62,20 @@ class Hygiene(unittest.TestCase):
         self.assertEqual(res["verify_old_unchecked"], ["TASK-1"])
         self.assertEqual(res["verify_all_ticked"], ["TASK-2"])
 
+    def test_verify_all_ticked_live_row_exemption(self):
+        hdr = "| Card | Box | What | How | Seen |\n|---|---|---|---|---|\n"
+        c = (1, card(1, status="Verify", boxes=(1, 1)))
+        def run(rows):
+            (self.r / "docs").mkdir(exist_ok=True)
+            (self.r / "docs" / "live-checks.md").write_text(hdr + rows)
+            res = self.run_(c)
+            return hygiene.compute(hygiene.load(self.r), RULES, {"touched": lambda t: None, "idle": lambda t: False}, NOW, hygiene.live_open(self.r))["verify_all_ticked"]
+        self.assertEqual(run("| TASK-1 c1 | - | x | y | open |\n"), [])
+        self.assertEqual(run("| TASK-1 c1 | #2 | x | y | open |\n"), [])
+        self.assertEqual(run(""), ["TASK-1"])
+        self.assertEqual(run("| TASK-1 c1 | - | x | y | 2026-12-22, owner |\n"), ["TASK-1"])
+        self.assertEqual(run("| TASK-2 c2 | - | x | y | open |\n"), ["TASK-1"])
+
     def test_done_unticked(self):
         res = self.run_((1, card(1, status="Done", boxes=(1, 0))), (2, card(2, status="Done", boxes=(1, 0), extra="partial: true\n")),
                         (3, card(3, status="Done", boxes=(1, 1))))

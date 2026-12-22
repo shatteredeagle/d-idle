@@ -69,8 +69,20 @@ def load(repo):
         fm = cardcheck.parse(t["path"]) or {}
         labels = fm["_lists"].get("labels", []) if fm else []
         t.update(labels=labels, lane=fm.get("lane", ""), lane_note=fm.get("lane_note", ""), live_check=fm.get("live_check", ""),
-                 controls=fm.get("controls", ""), partial=fm.get("partial", "").lower() == "true", has_owns="owns" in (fm.get("_lists") or {}) or "owns" in fm)
+                 controls=fm.get("controls", ""), card=fm.get("card", "").strip("'\" "), partial=fm.get("partial", "").lower() == "true", has_owns="owns" in (fm.get("_lists") or {}) or "owns" in fm)
         out.append(t)
+    return out
+
+
+def live_open(root):
+    """Labels ('TASK-n card') with an open row in docs/live-checks.md (ops auto_done.py live_rows writes them; the last column says open)."""
+    p = Path(root) / "docs" / "live-checks.md"
+    out = set()
+    if p.exists():
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            c = [x.strip() for x in ln.strip().strip("|").split("|")]
+            if ln.startswith("|") and len(c) >= 5 and c[0].startswith("TASK-") and c[-1] == "open":
+                out.add(c[0])
     return out
 
 
@@ -86,7 +98,7 @@ def lane_of_owns(owns, rules):
     return {lanes_check.match(o, rules)[0] for o in owns} & set(lanes_check.CODE + ("core",))
 
 
-def compute(tasks, rules, ref_fns, now=None):
+def compute(tasks, rules, ref_fns, now=None, live=()):
     """-> {metric: [TASK-N, ...]}. ref_fns: touched(t) -> days since the card file changed or None; idle(t) -> bool for In Progress."""
     now = now or time.time()
     res = {k: [] for k, _ in METRICS}
@@ -117,7 +129,7 @@ def compute(tasks, rules, ref_fns, now=None):
             a = card_age(t, now)
             if a is not None and a > VERIFY_DAYS and not (t["live_check"] or t["controls"]):
                 res["verify_old_unchecked"].append(i)
-            if t["total"] and t["ticked"] == t["total"]:
+            if t["total"] and t["ticked"] == t["total"] and "%s %s" % (i, t.get("card", "")) not in live:  # a live-checks row keeps a play-change card in Verify on purpose
                 res["verify_all_ticked"].append(i)
         if st == "Done" and t["total"] > t["ticked"] and not t["partial"]:
             res["done_unticked"].append(i)
@@ -173,7 +185,7 @@ def report(repo, ref=None, now=None, root=None, hist=None):
     ref = resolve(repo, hist or ref) or "HEAD"
     lanes_tsv = root / "tools" / "lanes" / "lanes.tsv"
     rules, _ = lanes_check.load(str(lanes_tsv)) if lanes_tsv.exists() else ([], [])
-    return compute(load(root), rules, git_fns(repo, ref, now, root), now)
+    return compute(load(root), rules, git_fns(repo, ref, now, root), now, live_open(root))
 
 
 def base_report(repo, vs, now=None, hist=None):
