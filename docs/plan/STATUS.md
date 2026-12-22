@@ -320,7 +320,6 @@
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
 | stoponfight | proposed | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json` | - |
 | bossrunmetric | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | pvpdeath7 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
