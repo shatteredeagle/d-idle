@@ -22,6 +22,8 @@ owns:
   - "tools/ci/test_docs_hygiene.py"
 exclusive: []
 contracts: []
+result: "docs_hygiene.py skips ORPHAN_SKIP_PREFIXES (soaks, probes, upstream, ui briefs); orphan WARNs 136 -> 67; verified offline, not live"
+evidence: "python3 -I tools/ci/test_docs_hygiene.py and test_docs_hygiene_statusdiff.py OK; docs_hygiene.py before/after"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ Warnings only; not an owner priority. Evidence: docs/process/orphan-docs-2026-12
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/ci/docs_hygiene.py skips an orphan path-prefix list (soaks, probes, upstream, ui redesign briefs: 69 of the 135 WARNs) with a test; research, process, proposed contracts and top-level fix notes stay checked
+- [x] #1 tools/ci/docs_hygiene.py skips an orphan path-prefix list (soaks, probes, upstream, ui redesign briefs: 69 of the 135 WARNs) with a test; research, process, proposed contracts and top-level fix notes stay checked
 <!-- AC:END -->
