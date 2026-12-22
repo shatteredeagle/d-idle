@@ -387,6 +387,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		in.Hostile = len(hs) > 0
 	}
 	a := leaveTimeDecide(in, Decide(in))
+	f.noteLeaveFall(in)
 	if a == DrinkLife || a == DrinkRejuv || a == DrinkMana {
 		rule, src := drinkRuleOf(in, a)
 		f.noteDrinkWhy(a, rule, src)

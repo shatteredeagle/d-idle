@@ -199,6 +199,42 @@ func leaveFall(in SafetyInput, a SafetyAction) SafetyAction {
 	return SafetyNone
 }
 
+// LeaveFallNote reports a crowd verdict that leaveFall replaced: from is what the rules chose, to the rung that came
+// instead. Pure; it exists so Fighter can log the change without Decide doing any I/O (card leavefallog).
+func LeaveFallNote(in SafetyInput) (from, to SafetyAction, ok bool) {
+	from = meleeCastGuard(in, decideBase(in))
+	if from != CrowdAbandon && from != CrowdRetreat {
+		return from, from, false
+	}
+	to = leaveFall(in, from)
+	return from, to, to != from
+}
+
+// leaveFallGap is the least time between two leave-fall lines with the same from and to.
+const leaveFallGap = 3 * time.Second
+
+// noteLeaveFall writes one 'leave-fall' line when leaveFall changed the crowd verdict (log only). Call it with the
+// input Decide saw.
+func (f *Fighter) noteLeaveFall(in SafetyInput) {
+	from, to, ok := LeaveFallNote(in)
+	if !ok {
+		return
+	}
+	k := "leaveFall/" + from.String() + "/" + to.String()
+	now := f.now()
+	f.diagMu.Lock()
+	if at, seen := f.evidAt[k]; seen && now.Sub(at) < leaveFallGap {
+		f.diagMu.Unlock()
+		return
+	}
+	if f.evidAt == nil {
+		f.evidAt = map[string]time.Time{}
+	}
+	f.evidAt[k] = now
+	f.diagMu.Unlock()
+	f.info("leave-fall", "from", from.String(), "to", to.String(), "canRetreat", in.CanRetreat, "hasPortal", in.HasPortal)
+}
+
 // meleeCastGuard replaces a town portal cast that is too exposed (cards fixportalmelee, portalguard). A hit does NOT
 // interrupt the cast (V run, decomp28 Q5); the cast and the walk into the portal take game time during which the
 // attackers keep hitting (soak 2 death: scroll spent, character died). Too exposed is resource.CastGuard: the count
