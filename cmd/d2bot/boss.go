@@ -32,12 +32,13 @@ import (
 var poisonCloudMissiles = []string{"poisonexplosioncloud", "poisonjavcloud", "queenpoisoncloud", "corpsepoisoncloud", "primepoisoncloud", "andypoisonbolt"}
 
 type bossGame struct {
-	e   *env.Env
-	db  *data.DB
-	cat combat.Catalog
-	f   *combat.Fighter
-	nv  *nav.Navigator
-	lt  *loot.Looter
+	e      *env.Env
+	steady boss.Steady
+	db     *data.DB
+	cat    combat.Catalog
+	f      *combat.Fighter
+	nv     *nav.Navigator
+	lt     *loot.Looter
 	// toTown is the Townsman's ToTown (reuses an open portal); loot walks use the navigator.
 	toTown func(ctx context.Context) error
 	// townIntent tells the runner why the hero is about to enter town (Runner.NoteTownIntent); nil in tests without one.
@@ -64,7 +65,9 @@ func newBossGame(e *env.Env, db *data.DB, f *combat.Fighter, nv *nav.Navigator, 
 
 // ---- World ----
 
-func (g *bossGame) Now() time.Time { return g.e.Clock.Now() }
+// Now is the env clock through boss.Steady: the boss results subtract two readings, and a clock that changes source
+// between them (wall and lockstep) must not leak into Result.Elapsed.
+func (g *bossGame) Now() time.Time { return g.steady.Now(g.e.Clock.Now) }
 
 func (g *bossGame) Sleep(ctx context.Context, d time.Duration) error {
 	if err := ctx.Err(); err != nil {
