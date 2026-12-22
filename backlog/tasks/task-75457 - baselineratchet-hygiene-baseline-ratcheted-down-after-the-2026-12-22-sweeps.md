@@ -21,6 +21,8 @@ owns:
   - "tools/backlog/hygiene-baseline.json"
 exclusive: []
 contracts: []
+result: "baseline ratcheted: no_lane_label 17->0, dead_dependency 32->30, in_progress_idle 10->3, others unchanged (verify_all_ticked 99); verified offline by hygiene.py --check; not a play change"
+evidence: "python3 -I tools/backlog/hygiene.py --check on this branch vs origin/main 080edf79d8; commands in the commit"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ Coordinator step (docs/backlog-howto.md hygiene: only the coordinator re-ratchet
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/backlog/hygiene-baseline.json records no_lane_label 0, dead_dependency 30, in_progress_idle 3 (measured on origin/main 080edf79d8, verify_all_ticked 99 unchanged); python3 -I tools/backlog/hygiene.py --check passes
+- [x] #1 tools/backlog/hygiene-baseline.json records no_lane_label 0, dead_dependency 30, in_progress_idle 3 (measured on origin/main 080edf79d8, verify_all_ticked 99 unchanged); python3 -I tools/backlog/hygiene.py --check passes
 <!-- AC:END -->
