@@ -2610,6 +2610,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips checks silently (TASK-75406, merged 2026-12-22, acceptance 0 of 4): not started: card only <!--sg:agent/gapcards-->
 - jnllean-lab: scenario runs set D2DCTL_JOURNAL_FULL=1, d2ddet checks CheckComparable (TASK-75397, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/labpatches-->
 - catafarm: Sorceress Catacombs 1-3 farm band, deaths at clvl 15+ (TASK-75421, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/deathcards-->
+- fkcmdfeed: input and item verbs go through one command feeder (TASK-75134, merged 2026-12-22, acceptance 3 of 4): partial: fork tip ff1c0d9cd pushed (branch dx-cmdfeed); cmd_feed.hpp holds every Command of families 9 and 10; ctest of 11 verb tests passes; differential and golden input identical to the parent but not green (3 diffs, 3 fails) ... <!--sg:agent/fkcmdfeed-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

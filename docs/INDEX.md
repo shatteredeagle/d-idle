@@ -1542,6 +1542,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkhash8.md](probes/dx-fkhash8.md): dx-fkhash8: the state hash covers the upstream members the line merge skipped (status: current, 2026-12-22 (card fkhash8, TASK-75384). Follow-up of fkline (TASK-75128). Fork code and the fork...)
 - [dx-fkjournal.md](probes/dx-fkjournal.md): dx-fkjournal: the combat journal sits on upstream's event sites (status: written 2026-12-22 (card fkjournal, TASK-75133; plan item 20 of...)
