@@ -318,6 +318,8 @@
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | kitgaterecheck | proposed | - | `docs/probes/kitgate-recheck-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
+| jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
+| effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
@@ -377,6 +379,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44549cae9f 12-22 14:02 `Merge agent/labpatches: Merge branch 'main' into labpatches` (labpatches)
+- 1ded5f3283 12-22 13:57 `Merge branch 'main' into labpatches` (-)
 - 00409b9689 12-22 13:54 `Merge agent/gapcards: Merge branch 'main' into gapcards` (gapcards)
 - 190b601dd6 12-22 13:54 `Merge agent/act1floors: Merge branch 'main' into act1floors` (act1floors)
 - de74f75b8d 12-22 13:54 `Merge agent/cgdecision: Merge branch 'main' into cgdecision` (cgdecision)
@@ -385,6 +389,4 @@
 - 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
 - ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
-- ebc6d77872 12-22 13:43 `Merge branch 'main' into gapcards` (-)
-- 6a106f7c05 12-22 13:42 `Merge branch 'main' into act1floors` (-)
 <!-- statusgen:end -->
