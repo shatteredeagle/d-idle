@@ -46,6 +46,44 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into board-1222b <!--sg:agent/board-1222b-->
+- Merge branch 'main' into crowdtripdec <!--sg:agent/crowdtripdec-->
+- Merge branch 'main' into orphanexcl <!--sg:agent/orphanexcl-->
+- Merge branch 'main' into goalgold <!--sg:agent/goalgold-->
+- Merge branch 'main' into ctlsite <!--sg:agent/ctlsite-->
+- Merge branch 'main' into feederdry <!--sg:agent/feederdry-->
+- obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate <!--sg:agent/obscards-->
+- lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248 <!--sg:agent/lab-cards-2026-12-22c-->
+- Merge branch 'main' into detfloor73 <!--sg:agent/detfloor73-->
+- verifyrows3b: card branch key <!--sg:agent/verifyrows3b-->
+- Merge branch 'main' into act2row2 <!--sg:agent/act2row2-->
+- Merge branch 'main' into tripcancel <!--sg:agent/tripcancel-->
+- Merge branch 'main' into slsmall-town <!--sg:agent/slsmall-town-->
+- Merge branch 'main' into manasupply <!--sg:agent/manasupply-->
+- Merge branch 'main' into verifyrows3 <!--sg:agent/verifyrows3-->
+- Merge branch 'main' into gatemarkers <!--sg:agent/gatemarkers-->
+- Merge branch 'main' into startstamp <!--sg:agent/startstamp-->
+- Merge branch 'main' into beltskip <!--sg:agent/beltskip-->
+- Merge branch 'main' into economystall <!--sg:agent/economystall-->
+- Merge branch 'main' into dxlabcut4 <!--sg:agent/dxlabcut4-->
+- Merge branch 'main' into labtexts <!--sg:agent/labtexts-->
+- Merge branch 'main' into epichyg <!--sg:agent/epichyg-->
+- Merge branch 'main' into freshgame <!--sg:agent/freshgame-->
+- Merge branch 'main' into beltlift <!--sg:agent/beltlift-->
+- Merge branch 'main' into stopread <!--sg:agent/stopread-->
+- Merge branch 'main' into silentsorc-lab <!--sg:agent/silentsorc-lab-->
+- Merge branch 'main' into dldate <!--sg:agent/dldate-->
+- Merge branch 'main' into jnllean <!--sg:agent/jnllean-->
+- Merge branch 'main' into followcards <!--sg:agent/followcards-->
+- Merge branch 'main' into shopsecondweapon <!--sg:agent/shopsecondweapon-->
+- Merge branch 'main' into drillwinvet <!--sg:agent/drillwinvet-->
+- Merge branch 'main' into wirefix <!--sg:agent/wirefix-->
+- Merge branch 'main' into amazonassassin <!--sg:agent/amazonassassin-->
+- Merge branch 'main' into fkfollow2 <!--sg:agent/fkfollow2-->
+- Merge branch 'main' into classchain <!--sg:agent/classchain-->
+- Merge branch 'main' into darkcand <!--sg:agent/darkcand-->
+- Merge branch 'main' into cheatsrespec <!--sg:agent/cheatsrespec-->
+- Merge branch 'main' into kitcountmp <!--sg:agent/kitcountmp-->
 - Merge branch 'main' into orphandocs <!--sg:agent/orphandocs-->
 - Merge branch 'main' into runbook <!--sg:agent/runbook-->
 - Merge branch 'main' into necrodamage <!--sg:agent/necrodamage-->

@@ -1,0 +1,42 @@
+---
+id: TASK-75469
+title: 'bossready-ui: act meter and boss readiness line on the Live quest strip'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-22T23:26:00Z'
+labels:
+  - watch
+  - feature
+  - lane-ui
+milestone: m-19
+dependencies:
+  - TASK-75468
+priority: medium
+ordinal: 69252000
+card: "bossready-ui"
+branch: agent/board-1222b
+result: 'not started: card only'
+partial: true
+partial_reason: "card only, work not started; stays open after the board batch merges"
+lane: next
+verified: U
+owns:
+  - "ui/lib/panels/quest_strip.dart"
+  - "ui/lib/panels/quests.dart"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: quests.dart:485 and :576 show 'Act N - why' with no number, so the path to the act boss is invisible (ux-review-2026-12-03 D2). Done when: the Live quest strip shows quests done of six for the act and a readiness line for the boss from the bossready-api field.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The Live quest strip shows an act meter (quests done of the act's total) ending in the boss
+- [ ] #2 A readiness line in player words shows the boss floor and the hero's gap from the bossready-api field; it degrades to the existing 'why' text when the field is absent
+- [ ] #3 Widget test and goldens updated; tools/ci/ui-gates.sh passes
+<!-- AC:END -->

@@ -1,10 +1,13 @@
 ---
 id: TASK-75436
-title: 'orphandocs: the 135 orphan-docs WARNs in docs hygiene have a one-line fix or a reasoned exclusion list'
-status: Proposed
+title: >-
+  orphandocs: the 135 orphan-docs WARNs in docs hygiene have a one-line fix or a
+  reasoned exclusion list
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:03:00Z'
+updated_date: '2026-12-22T20:51:00Z'
 labels:
   - ops
   - chore

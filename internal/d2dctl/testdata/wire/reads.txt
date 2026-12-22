@@ -133,7 +133,7 @@ gld	18 Gold	3723	976	#5	50.1	45.9
 lgl	Superior Leather Gloves	4507	408	#6	47.9	33.9
 ok
 
-# block items tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/i1.txt (items, first 2 entries with tooltips); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+# block items tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/i1.txt (items, first 2 entries with tooltips); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded [superseded]
 > items
 [sst loc=1 slot=4 q=2 panel=0 id=1 size=1x3 at=0,0]
   Short Staff
@@ -169,7 +169,7 @@ err unknown verb caps
 > debug level
 ok 4 38.62 38.62 80 80 1000 1000
 
-# block debug-players tag=V source=V payload from a recorded lab run, docs/probes/cainl1/testdata/b1.txt; the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+# block debug-players tag=V source=V payload from a recorded lab run, docs/probes/cainl1/testdata/b1.txt; the status line is rebuilt (the transcript prints the client err value), binary hash not recorded [superseded]
 > debug players
 1	Drilly	21.03	59.54	-1	-1	0
 ok
@@ -183,7 +183,7 @@ ok
 > debug portals
 ok
 
-# block debug-presets tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/s1.txt (first 6 object rows and the last 2 room rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+# block debug-presets tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/s1.txt (first 6 object rows and the last 2 room rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded [superseded]
 > debug presets
 0	30	44.5	44.5	0	Tree of Inifuss
 1	54	48.9	43.3	0	Dead Rogue
@@ -205,7 +205,7 @@ ok
 5	38.7	53.3	chest	0	-	NU
 ok
 
-# block debug-objectlist tag=U source=invented from the ParseObjectRow comment (index class x y operate_fn mode hidden locked name, plus a room row); no recording in the repo
+# block debug-objectlist tag=U source=invented from the ParseObjectRow comment (index class x y operate_fn mode hidden locked name, plus a room row); no recording in the repo [superseded]
 > debug objectlist
 0	30	44.5	44.5	12	NU	0	0	Tree of Inifuss
 1	139	49.3	41.9	5	NU	0	1	Chest
@@ -258,7 +258,7 @@ err unknown debug verb
 1	88	14.00	9.50	0.00	0.00	0.00	-1	-1	5	0	shamanexp
 ok
 
-# block debug-grid tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/e1.txt (debug grid 5; the transcript kept one row); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+# block debug-grid tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/e1.txt (debug grid 5; the transcript kept one row); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded [superseded]
 > debug grid 5
 #######################################################################################################################################################################################################################
 ok
@@ -275,7 +275,7 @@ ok 1
 > debug itemat 6
 ok 433 329
 
-# block debug-itemat-missing tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/j1.txt (debug itemat 9: no such item); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+# block debug-itemat-missing tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/j1.txt (debug itemat 9: no such item); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded [superseded]
 > debug itemat 9
 err no such item
 
@@ -284,7 +284,7 @@ err no such item
 1	30.70	13.70	4
 ok
 
-# block debug-states tag=S source=docs/primitives.md P10 and docs/forkdbg.md (reply after cmd skill 40: absorb= maxlife= maxmana= def= buffs=)
+# block debug-states tag=S source=docs/primitives.md P10 and docs/forkdbg.md (reply after cmd skill 40: absorb= maxlife= maxmana= def= buffs=) [superseded]
 > debug states
 ok absorb=0 maxlife=40 maxmana=35 def=7 buffs=40:1,
 
@@ -296,7 +296,7 @@ err unknown debug verb
 > debug attack
 ok dmg=2-4 ar=80 def=6 block=0 dr=0%+0 mdr=0 res=0/0/0/0 cb=0
 
-# block debug-passives tag=U source=invented: the reply is KV (stat=value[/itype]); no recording in the repo
+# block debug-passives tag=U source=invented: the reply is KV (stat=value[/itype]); no recording in the repo [superseded]
 > debug passives
 ok 16=12/4 79=5
 

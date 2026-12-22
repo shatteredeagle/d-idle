@@ -15,13 +15,13 @@ priority: medium
 ordinal: 69150000
 card: "leavefall"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/leavefall
+branch: agent/lab-cards-2026-12-22c
 lane: next
 ship: on
 evidence: "go test -count=1 -p 1 ./internal/combat/... ./internal/resource/... (TestLeaveFall, TestLeaveFallNoRepeat, TestPotionlessRetreatThenPortal); go vet; GOOS=windows go vet ./internal/combat"
 verified: U
 live_check: "lane-lab reads: no repeated unexecuted leave verdicts in the next arm group; deaths per arm not above control"
-result: "merged, not verified live. A leave verdict that cannot run (cast refused by the portal guard of any mode, no step away) is no longer returned; crowdDecide, the arrival rule and the softcore potionless abandon fall to drink, step away or fight on in the same look. No new knob."
+result: "merged, not verified live. A leave verdict that cannot run (cast refused by the portal guard of any mode, no step away) is no longer returned; crowdDecide, the arrival rule and the softcore potionless abandon fall to drink, step away or fight on in the same look. No new knob. lane-lab group read 2026-12-22 on the old-pin lightning arms (row level.fresh-andariel-sorc-b-recert, pin acbdbb7324, seeds 6113 6114 6116, ages 2175/2043/2194, no pauses; raw panel and counters in the lab group read file): no leave-fall or next-rung log counter exists in these logs (0 lines in all three arms): no live evidence for this card from this group; needs a log line or counter from the worker."
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/fighter.go"

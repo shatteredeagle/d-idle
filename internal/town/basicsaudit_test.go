@@ -152,12 +152,12 @@ func TestAuditS8S9RepairThreshold(t *testing.T) {
 	}
 }
 
-// S11 (gap G6 closed by BASICSFIX, flipped on purpose): the surplus above the keep line (300 + 50 x clvl = 550 at
-// clvl 5) is banked BEFORE the shop: 950 banked (was 40), the shop spends from the 550 left.
+// S11 (gap G6 closed by BASICSFIX, flipped on purpose): the surplus above the keep line (charlvl x 100 = 500 at
+// clvl 5, SoloLeveling) is banked BEFORE the shop: 1000 banked (was 40), the shop spends from the 500 left.
 func TestAuditS11KeepLineAtClvl5(t *testing.T) {
 	r := audit(t, 1500, 5, true)
 	rep := run(t, r)
-	if r.W.Player.StashGold != 950 {
+	if r.W.Player.StashGold != 1000 {
 		t.Fatalf("gold %d bank %d bought %v", rep.GoldAfter, r.W.Player.StashGold, rep.Bought)
 	}
 }
@@ -177,7 +177,7 @@ func TestAuditS12SpareGoesToTheBelt(t *testing.T) {
 // S10 (gap G4 closed by BASICSFIX, flipped on purpose): a repair that does not confirm is attempted once; the next
 // visit does not retry until durability changed or gold grew (repairLatch 0 restores the retry on every visit).
 func TestAuditS10FailedRepairIsLatched(t *testing.T) {
-	r := audit(t, 200, 1, true)            // the sim button is not at town.RepairAll: the click changes nothing, as a failed repair
+	r := audit(t, 190, 1, true)            // 190 is the kit floor, so the bank step deposits nothing; the sim button is not at town.RepairAll: the click changes nothing, as a failed repair
 	r.W.Add("tsc", d2.ContInventory, 9, 3) // a held scroll: the D3 order would otherwise buy one at gold 200
 	for _, u := range r.W.Items {
 		if u.Item.Where == d2.ContEquipment {

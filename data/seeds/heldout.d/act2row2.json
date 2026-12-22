@@ -1,0 +1,12 @@
+{
+ "act2row2_paladin": {
+  "key": "act2row2",
+  "decided": "2026-12-22 (coordinator brief, card act2row2)",
+  "registered_before_any_run": true,
+  "claim": "Earned Paladin recert setup continued past the Andariel kill through Warriv to Lut Gholein (row level.fresh-andariel-b-recert-act2b): the first row's seeds 6168 and 6169 are spent; 6170 and 6171 are Sorceress spares of andyrecert.json, so two new Paladin seeds are registered here",
+  "seeds": {
+   "paladin-b-recert-act2b": [6210, 6211]
+  },
+  "judge": "runner asserts of results.json (boss_killed, saved word 7 bit 0, milestone act2 0x2001 and Entered Lut Gholein log lines, no Act 2 death), ledger run_label Earned, writes after start 0"
+ }
+}

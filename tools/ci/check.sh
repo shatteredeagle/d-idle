@@ -5,6 +5,9 @@ set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
+skipped=0
+skip() { echo "SKIPPED: $* (go is not on PATH)"; skipped=$((skipped + 1)); }
+summary() { [ "$skipped" = 0 ] || echo "$skipped check(s) SKIPPED: go is not on PATH, the result is partial"; }
 
 # Scope (R1 #4b, tools/ci/checkscope.py): `light` skips only the checker self-tests and the generators env matrix, when the diff touches
 # none of tools/, data/seeds, ui/tools, .github, lanes. Unsure or main means `full`. FULL_CHECKS=1 forces full.
@@ -85,6 +88,7 @@ selftest tools/lanes/test_check.py
 # --- areas manifest vs lane manifest (tools/areas/areas.tsv against tools/lanes/lanes.tsv; red main 2026-12 areavault-knobs): an area line may not put a path in another lane than lanes.tsv does; every bot package has an area. tools/ci/test_areascheck.sh proves a mismatch fails. ---
 if command -v go >/dev/null 2>&1; then
   if ! out=$(go test -count=1 ./tools/areas -run 'TestManifestIsWellFormed|TestEveryBotPackageHasAnArea' 2>&1); then bad "areas manifest vs lanes.tsv (tools/areas):"$'\n'"$out"; fi
+else skip "areas manifest vs lanes.tsv"
 fi
 
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
@@ -165,6 +169,7 @@ if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config 
 if command -v go >/dev/null 2>&1; then
   if ! out=$(tools/ci/windows-check.sh 2>&1); then bad "windows-check (GOOS=windows vet / test compile):"$'\n'"$out"; fi
   selftest tools/ci/test_windows_check.py
+else skip "windows-check (GOOS=windows vet / test compile)"
 fi
 # --- dated gates that trip in the next 72 h (WARN only, never a FAIL; tools/darklaunch/expiring.py) ---
 python3 -I tools/darklaunch/expiring.py || true
@@ -174,7 +179,7 @@ selftest tools/darklaunch/test_expiring.py
 selftest ui/tools/test_wirecheck.py
 if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.py:"$'\n'"$out"; fi
 
-[ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
+[ "${1:-}" = "--hygiene-only" ] && { summary; [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
 # --- gofmt ---
 out=$(gofmt -l $(git ls-files -co --exclude-standard '*.go') 2>&1)
@@ -186,5 +191,6 @@ go vet ./... || bad "go vet"
 # Opt-in (CROSSBUILD=1): windows+darwin vet/build of the shipped binaries; the full matrix is the ci.yml crossbuild job.
 if [ "${CROSSBUILD:-}" = 1 ]; then tools/ci/crossbuild.sh --quick || fail=1; fi
 
+summary
 [ $fail = 0 ] && echo "check ok"
 exit $fail
