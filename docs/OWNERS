@@ -498,6 +498,7 @@ tools/darklaunch/test_check.py  credit-runner  dldate
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
+tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass

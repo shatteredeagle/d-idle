@@ -319,6 +319,7 @@
 | skpevidence | proposed | - | `backlog/tasks/` | - |
 | ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
 | hygsweep | proposed | - | `backlog/tasks/` | - |
+| necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -365,6 +366,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- 03e0de8f81 12-22 13:42 `Merge branch 'main' into necrokitread` (-)
 - 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
 - 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 - 7a7d8811b2 12-22 13:37 `Merge agent/hygsweep: Merge branch 'main' into hygsweep` (hygsweep)
@@ -373,6 +376,4 @@
 - 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
 - d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
 - cb74ec1742 12-22 13:18 `Merge branch 'main' into fkjournal` (-)
-- 91cdc9e89c 12-22 13:18 `Merge branch 'main' into dxshipcheck` (-)
-- 26c9e590b9 12-22 13:18 `Merge branch 'main' into hygsweep` (-)
 <!-- statusgen:end -->
