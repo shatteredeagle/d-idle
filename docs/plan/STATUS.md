@@ -335,6 +335,7 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
+| beltskip | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfill.go`<br>`internal/town/beltskip_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
@@ -395,7 +396,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
 - f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
+- 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
 - aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
 - 2b4fc5fad9 12-22 16:57 `Merge agent/dxlabcut4: Merge branch 'main' into dxlabcut4` (dxlabcut4)
 - 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
@@ -403,6 +406,4 @@
 - 2a419937ec 12-22 16:55 `Merge branch 'main' into labtexts` (-)
 - 4c34455ae3 12-22 16:40 `Merge agent/epichyg: Merge branch 'main' into epichyg` (epichyg)
 - 14b2587429 12-22 16:40 `Merge agent/freshgame: Merge branch 'main' into freshgame` (freshgame)
-- 9f83aea37d 12-22 16:39 `Merge agent/beltlift: Merge branch 'main' into beltlift` (beltlift)
-- 6bae8023a9 12-22 16:32 `Merge branch 'main' into epichyg` (-)
 <!-- statusgen:end -->

@@ -522,8 +522,11 @@ internal/task/gate.go  credit-runner  slantidote8
 internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
+internal/town/beltfill.go  credit-runner  beltskip
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
+internal/town/beltrepair.go  credit-runner  beltskip
+internal/town/beltskip_test.go  credit-runner  beltskip
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
@@ -531,6 +534,7 @@ internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+internal/town/town.go  credit-runner  beltskip
 internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/pprofapi.go  credit-runner  pprofroutes
 internal/watch/pprofapi_test.go  credit-runner  pprofroutes
