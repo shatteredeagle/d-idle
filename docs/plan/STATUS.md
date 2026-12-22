@@ -320,7 +320,6 @@
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| stoponfight | proposed | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json` | - |
 | bossrunmetric | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | pvpdeath7 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
