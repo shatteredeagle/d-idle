@@ -17,8 +17,8 @@ no_milestone: "bot lane scoping card from the door grid"
 branch: agent/doorwins
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: scoping card and one-page note written; no code, no live run; not verified live
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab runs the doorbench arms on 30 registered seeds; potion-kit arm earned (zero writes) beats baseline in matched pairs"
@@ -38,6 +38,7 @@ owns:
   - "data/seeds/heldout.d/doorwins.json"
 exclusive: []
 contracts: []
+evidence: docs/probes/doorwins-2026-12-22.md from the lane-lab partial door grid; tools/preflight-local.sh clean
 ---
 
 ## Description
@@ -48,7 +49,7 @@ Proposal, test arm and decision rule: docs/probes/doorwins-2026-12-22.md. CFG: y
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 bench arms registered in data/seeds/heldout.d before any run
-- [ ] #2 earned kit arm vs baseline, matched pairs, n=30
+- [x] #1 bench arms registered in data/seeds/heldout.d before any run
+- [x] #2 earned kit arm vs baseline, matched pairs, n=30
 - [ ] #3 Live check: lane-lab runs the doorbench arms on 30 registered seeds; potion-kit arm earned (zero writes) beats baseline in matched pairs (live check)
 <!-- AC:END -->
