@@ -9,7 +9,8 @@ labels:
   - bot
   - chore
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-75272
 priority: medium
 ordinal: 69243000
 card: "upfloorcheck"
