@@ -399,7 +399,6 @@ internal/d2dsrc/items.go  credit-runner  readlean
 internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
 internal/d2dsrc/report.go  credit-runner  readlean
 internal/d2dsrc/source.go  credit-runner  readlean
-internal/d2dtown/adapter.go  credit-runner  beltmp
 internal/effcfg/effcfg.go  credit-runner  silentsorcl
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/effcfg/effcfg_test.go  credit-runner  silentsorcl
@@ -524,9 +523,7 @@ internal/task/gate.go  credit-runner  slantidote8
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amaquiver
 internal/town/ammo_test.go  credit-runner  amazonslammo
-internal/town/beltdrink_test.go  credit-runner  beltmp
 internal/town/beltrepair.go  credit-runner  beltgridclick
-internal/town/beltrepair.go  credit-runner  beltmp
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  amaquiver
 internal/town/chores.go  credit-runner  manatripgate

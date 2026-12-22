@@ -297,7 +297,6 @@
 | portalwire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/portalwire_test.go` | - |
 | censusdocs | proposed | - | `docs/invariants.md`<br>`docs/splits.md`<br>`docs/campaign.md` | - |
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
-| beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
 | forkcad | proposed | - | `docs/process/fork-sync-cadence.md` | - |
