@@ -1,10 +1,13 @@
 ---
 id: TASK-75423
-title: 'verifyrows: the five all-ticked merged Verify cards get live-checks rows or Done by the livepolicy rule'
-status: Proposed
+title: >-
+  verifyrows: the five all-ticked merged Verify cards get live-checks rows or
+  Done by the livepolicy rule
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:42:00Z'
+updated_date: '2026-12-22T19:19:00Z'
 labels:
   - docs
   - chore
