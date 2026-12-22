@@ -1,10 +1,11 @@
 ---
 id: TASK-75344
 title: 'bossrun-elapsed-clock: boss run elapsed 4h9m51s for a 90 s run'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T03:48:00Z'
+updated_date: '2026-12-22T04:48:00Z'
 labels:
   - bot
   - bug

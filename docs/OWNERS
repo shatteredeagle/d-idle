@@ -141,11 +141,9 @@ backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
-backlog/tasks/task-75341 - *.md  credit-runner  bossrun-elapsed-clock
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
-cmd/d2bot/boss.go  credit-runner  bossrun-elapsed-clock
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
@@ -286,8 +284,6 @@ internal/boss/lines_test.go  credit-runner  necrodoor
 internal/boss/lines_test.go  credit-runner  sorcdoor
 internal/boss/preantidote_test.go  credit-runner  slantidote8
 internal/boss/restock_test.go  credit-runner  slantidote8
-internal/boss/run.go  credit-runner  bossrun-elapsed-clock
-internal/boss/run_elapsed_test.go  credit-runner  bossrun-elapsed-clock
 internal/boss/yield_test.go  credit-runner  necrodoor
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
