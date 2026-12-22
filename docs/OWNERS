@@ -198,6 +198,7 @@ data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/doorbench.json  credit-runner  doorbench
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
+data/seeds/heldout.d/palrepl.json  live-agent  palrepl
 data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
@@ -246,7 +247,6 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/doorbench-2026-12-22.md  credit-runner  doorbench
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
-docs/probes/dx-fkhash8.md  credit-runner  fkhash8
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
 docs/probes/dx-fkline.md  credit-runner  fkline
 docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
@@ -357,10 +357,14 @@ internal/combat/classdata/profiles.json  credit-runner  necroband
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
+internal/combat/drinklog.go  credit-runner  drinkevents
+internal/combat/drinklog_test.go  credit-runner  drinkevents
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  causefields-portal
+internal/combat/fighter.go  credit-runner  drinkevents
 internal/combat/necroband_test.go  credit-runner  necroband
+internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
@@ -499,6 +503,7 @@ internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorreconcile
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorbench
 internal/scenario/scenario.go  credit-runner  doorreconcile
 internal/scenario/scenario.go  credit-runner  doorstage
@@ -572,6 +577,9 @@ tools/provingground/doorbench_test.sh  credit-runner  doorreconcile
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/setup-banked.tsv  credit-runner  doorbench
+tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
+tools/provingground/rowmetrics.py  credit-runner  drinkevents
+tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
@@ -597,6 +605,7 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  doorbench
+tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/stopread.sh  credit-runner  stopread
 tools/provingground/stopread_test.sh  credit-runner  stopread
 ui/lib/app.dart  credit-runner  uiarthero2
