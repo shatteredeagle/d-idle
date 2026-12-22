@@ -421,3 +421,42 @@ func TestOfficialRowsDeclareReadMinionsFromTheProfile(t *testing.T) {
 		t.Errorf("the check must cover a minion class and a plain caster, saw %v", seen)
 	}
 }
+
+func TestLossStopFirstFightLoss(t *testing.T) {
+	t0 := time.Unix(1000, 0)
+	for _, c := range []struct{ name, boss, line, want string }{
+		{"death sorc", "Andariel", `{"msg":"character died","area":37,"killer":"Andariel","vtMs":1020000}`, "death"},
+		{"park paladin", "andariel", `{"msg":"quest board: parked sisters_to_the_slaughter/andariel","chunk":"sisters_to_the_slaughter/andariel","vtMs":1020000}`, "park"},
+	} {
+		k := newLossStop(c.boss, 90)
+		k.Feed([]byte(`{"msg":"tick","vtMs":1000000}`), t0)
+		if k.Feed([]byte(`{"msg":"quest board: parked other_quest/izual","vtMs":1005000}`), t0) || k.lost != "" {
+			t.Fatalf("%s: another chunk's park is not the loss", c.name)
+		}
+		if k.Feed([]byte(c.line), t0) || k.lost != c.want {
+			t.Fatalf("%s: lost %q, want %q (the line itself does not stop)", c.name, k.lost, c.want)
+		}
+		if k.Feed([]byte(`{"msg":"tick","vtMs":1109000}`), t0.Add(time.Second)) {
+			t.Fatalf("%s: inside the grace", c.name)
+		}
+		if !k.Feed([]byte(`{"msg":"tick","vtMs":1110000}`), t0.Add(2*time.Second)) {
+			t.Fatalf("%s: the grace after the loss stops the run", c.name)
+		}
+		if k.Feed([]byte(`{"msg":"character died","vtMs":1200000}`), t0) {
+			t.Fatalf("%s: fires once", c.name)
+		}
+	}
+	// the plain row ignores a death: the run goes on to the cap
+	k := ks("Andariel")
+	k.Feed([]byte(`{"msg":"character died","vtMs":10}`), t0)
+	if k.lost != "" || k.due(t0.Add(time.Hour)) {
+		t.Fatal("boss_killed alone must not stop on a death")
+	}
+	// a kill before any loss is a kill
+	k = newLossStop("Andariel", 90)
+	k.Feed([]byte(`{"msg":"combat kill","monster":"Andariel","vtMs":1000}`), t0)
+	k.Feed([]byte(`{"msg":"character died","vtMs":2000}`), t0)
+	if k.lost != "" {
+		t.Fatal("a death after the kill is not a first-fight loss")
+	}
+}

@@ -406,7 +406,8 @@ type Budget struct {
 	WallMin    int     `json:"wall_min,omitempty"`
 	// StopOn ends the run by itself on an event instead of at the virtual budget: "boss_killed" stops the bot StopGraceS
 	// virtual seconds (default 90) after the boss_killed assert's kill line and the run is judged (official.go). The virtual
-	// budget stays the cap; the wall minutes only the VOID cap.
+	// budget stays the cap; the wall minutes only the VOID cap. "boss_killed_or_death" (from_save rows, card stoponfight) also
+	// ends the run StopGraceS after the first player death or first board park of the boss chunk: a first-fight loss.
 	StopOn     string `json:"stop_on,omitempty"`
 	StopGraceS int    `json:"stop_grace_s,omitempty"`
 }
