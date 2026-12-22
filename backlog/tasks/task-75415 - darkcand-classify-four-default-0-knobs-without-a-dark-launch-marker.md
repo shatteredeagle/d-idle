@@ -14,11 +14,11 @@ priority: low
 ordinal: 69235000
 card: "darkcand"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/darkcand
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "Doc docs/probes/darkcand-2026-12-22.md: none of the four is a dark-launch candidate: repeatSiteEscalate by-design off, recoveryEndOnKit and vaultAll player options, towerNeedsMerc legacy switch (delete proposal). No default changed. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none beyond review of the doc by the coordinator"
@@ -36,7 +36,7 @@ Project review Q2-6 (low): the dark-launch check only sees knobs with the marker
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 for bot.repeatSiteEscalate, resource.recoveryEndOnKit, route.towerNeedsMerc and loot.vaultAll: dark launch or player option, with the file and line of the default and its readers (V)
-- [ ] #2 per knob one proposed action (add the marker and a data/darklaunch row, document as player option, or delete as dead) written as text; no knob default changes
+- [x] #1 for bot.repeatSiteEscalate, resource.recoveryEndOnKit, route.towerNeedsMerc and loot.vaultAll: dark launch or player option, with the file and line of the default and its readers (V)
+- [x] #2 per knob one proposed action (add the marker and a data/darklaunch row, document as player option, or delete as dead) written as text; no knob default changes
 - [ ] #3 Live check: none beyond review of the doc by the coordinator (live check)
 <!-- AC:END -->
