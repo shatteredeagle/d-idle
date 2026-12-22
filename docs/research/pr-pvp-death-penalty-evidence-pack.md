@@ -2,7 +2,7 @@
 
 > status: current, 2026-12-22 (card pvpdeath5, TASK-75350: phase 5 below, the two-player gate; card pvpdeath4, TASK-75347; phase 4 applies the independent verifier's r3 fixes; phases 1 to 3 kept as history, their "fix not written" lines are superseded). Opened 2026-12-17 by card pvpdeath, TASK-74987, Sonnet. Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
 
-PROOF: complete (phase 6: six mutants, claim 0 and pr_guard V run on the r4 bytes; was: incomplete after phase 5: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
+PROOF: complete (phase 6: six mutants V run on the r4 bytes (hunk-identical on r5, tip `7d0ff3054`), claim 0 and pr_guard V run on r4 and r5; was: incomplete after phase 5: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
 
 Reason (phase 4): the fix exists (fork branch `fid/pvp-death-exp-r4`, private remote), claim 0 and parent counts are V run, pr_guard / presubmit / ctest are done (phase 3), the independent verifier gave GO WITH FIXES ([pr-pvp-death-penalty-verifier-r3.md](pr-pvp-death-penalty-verifier-r3.md)) and its fixes are applied below. Still open: the two-player "nothing else moved" gate (U whether the scenario loader places a second hero) and a free slot under the cap of three open PRs. (The phase 1 wording "the d2d fix is not written" and section 5's heading are history.)
 
@@ -173,7 +173,7 @@ Claim wording: unchanged (player or player's monster). The minimal single-player
 
 ## Phase 6 (2026-12-22, card pvpdeath6, TASK-75365, V run in the emulator, nice 19, -j4, one job at a time)
 
-Bytes: fork branch `fid/pvp-death-exp-r4`, tip `ffd5ffccf` (3 commits on upstream main `acc0a953c`, fetched this run), built in a throwaway detached worktree (Release, `D2_WERROR=OFF`), each mutant a temporary one-line edit of the `player_unit_killer` line in `World::death_penalty`, never committed, restored after each (0 dirty files), nothing pushed. Method as phase 2: 120,000 cases, killer kinds 0..4, differing rows per kind (`death_penalty.py game` vs `test_death_penalty --death-penalty`), purse column masked for kinds 2 and 3 only (kinds 0, 1, 4 compare all seven columns), mutant runs on seed 1, the unchanged control on seeds 1 and 7; "aborts" is the pins (`test_death_penalty` with no argument) returning nonzero.
+Bytes: fork branch `fid/pvp-death-exp-r4`, tip `ffd5ffccf` (3 commits on upstream main `84a40e88c`; upstream main has since moved to `acc0a953c`, see the r5 block below), built in a throwaway detached worktree (Release, `D2_WERROR=OFF`), each mutant a temporary one-line edit of the `player_unit_killer` line in `World::death_penalty`, never committed, restored after each (0 dirty files), nothing pushed. Method as phase 2: 120,000 cases, killer kinds 0..4, differing rows per kind (`death_penalty.py game` vs `test_death_penalty --death-penalty`), purse column masked for kinds 2 and 3 only (kinds 0, 1, 4 compare all seven columns), mutant runs on seed 1, the unchanged control on seeds 1 and 7; "aborts" is the pins (`test_death_penalty` with no argument) returning nonzero.
 
 | Run | Kind 0 | Kind 1 | Kind 2 | Kind 3 | Kind 4 | Pins |
 |---|---|---|---|---|---|---|
@@ -191,3 +191,13 @@ All six counts equal the phase 2 counts on the r2 bytes (including kind 4 compar
 Not rerun on r4: `presubmit --quick` (phase 3, V run on r3: baseline-only FAIL; r4 adds one docstring-only commit to a Python oracle file, U that it changes nothing there, I expect 1 FAIL).
 
 PROOF: complete (claim 0 on r4 seeds 1 and 7, six mutants abort on the r4 bytes, pr_guard 0/0, presubmit baseline-only FAIL (r3, phase 3), verifier r3 fixes closed (phase 4), two-player gate done (phase 5)). Not part of the verdict: a free slot under the cap of three open PRs.
+
+### r5: the same three commits on upstream main `acc0a953c` (#1218 rite-exp merged), card pvpdeath6, V run
+
+Fork branch `fid/pvp-death-exp-r5` (private remote only, never the GitHub fork), tip `7d0ff3054`: cherry-picks of `4e3dc15c6` -> `535e2fb6b`, `caea603c6` -> `bb1e9c240`, `ffd5ffccf` -> `7d0ff3054`; owner noreply identity, `Agent: Claude Code`, no Claude trailer. One conflict, the `tools/emu/README.md` death-penalty row (upstream added the Rite of Passage and corpse-award rows next to it): resolved by keeping both. `git range-diff 84a40e88c..ffd5ffccf upstream/main..HEAD`: commits 1 and 3 identical (`=`), commit 2 differs only in the README context; `travel.cpp` and `test_death_penalty.cpp` hunks are identical, so the six mutants are hunk-identical to the r4 run above (V, range-diff) and were not rerun on r5.
+
+On the r5 bytes (rebuilt, Release, nice 19, -j4, one job; the 1-minute load was 32 when the job began, 36 during it, above the 30 rule: noted): claim 0 seeds 1 and 7, kinds 0..4, 120,000 cases each, rows differing 0 in all 10 runs (purse masked for kinds 2 and 3 only); pins pass; `ctest -R '^test_death_penalty$'` passed; `pr_guard upstream/main` 0 FAIL, 0 WARN. The r4 mutant table above stays the evidence for the claim hunk.
+
+Beside #1218's award path (V read, `travel.cpp`): the new code is in `World::take_corpse_items` (`corpse.exp != 0` -> `rules::gain_exp`, 0x57fbb6), not in `death_penalty`. It needs no killer test of its own: a death by a player or a player's monster now leaves `exp_lost` 0, `make_corpse` is told 0, so `corpse.exp` is 0 and the award does not run, which is game.exe's result (the corpse is told nothing, stat 13 stays 0). No other caller of the experience block (L7).
+
+PROOF: complete on r5 (tip `7d0ff3054`), same conditions as above.
