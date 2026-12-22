@@ -319,7 +319,6 @@
 | kitgaterecheck | proposed | - | `docs/probes/kitgate-recheck-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | skpevidence | proposed | - | `backlog/tasks/` | - |
-| ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
 | hygsweep | proposed | - | `backlog/tasks/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
