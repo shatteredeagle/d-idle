@@ -2223,6 +2223,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - panel2: fixed-age pre-boss panel in one command (TASK-75247, merged 2026-12-22, acceptance 2 of 3): merged, not verified live: `python3 -I tools/provingground/rowmetrics.py --panel DIR...` (a run, arm or night folder; .bot.log, .gz or .zst by stream) prints per arm the build cast (top 3 by engage attack lines), window age 300..600 and cumulative age to 300: ... <!--sg:agent/lab-cards-2026-12-22c-->
 - agent/obscards: obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate (merged 2026-12-22) <!--sg:agent/obscards-->
 - feederdry: queue-feeder --dry-run is cheap (list and skip logic only, no preflight) (TASK-75435, merged 2026-12-22, acceptance 1 of 2): dry-run skips preflight and mergeq; real add still preflights; test covers both (offline, not verified live) <!--sg:agent/feederdry-->
+- ctlsite: resolve the journal call-site label once per pc (TASK-75252, merged 2026-12-22, acceptance 1 of 2): merged, not verified live. Label symbolised once per pc (cache); site() 2555 -> ~430 ns/op (go test -bench, same box). CPU profile share not measured. Touches site() only ... <!--sg:agent/ctlsite-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
