@@ -29,8 +29,6 @@ owns:
   - "internal/scenario/doorbench.go"
   - "internal/scenario/doorbench_test.go"
   - "tools/lanes/lanes.tsv"
-  - "data/doorbench/"
-  - "backlog/tasks/task-75374*"
 exclusive: []
 contracts: []
 ---
