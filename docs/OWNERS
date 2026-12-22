@@ -217,6 +217,7 @@ docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/deathspiral.md  credit-runner  deathspiraldoc
 docs/decisions.md  credit-runner  decisions1222
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -295,6 +296,7 @@ internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
 internal/boss/encclass_test.go  credit-runner  necrogate
 internal/boss/encounters.json  credit-runner  act2thawing
+internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor
 internal/boss/encounters.json  credit-runner  necrogate
@@ -336,6 +338,7 @@ internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/routeguard.go  credit-runner  stallroot2
+internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
@@ -428,6 +431,7 @@ internal/env/tuning_respec.go  credit-runner  census2-bot
 internal/env/tuning_route.go  credit-runner  census1-bot
 internal/env/tuning_route.go  credit-runner  census2-bot
 internal/env/tuning_route.go  credit-runner  census3b
+internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
@@ -464,6 +468,7 @@ internal/plandata/actgates_test.go  credit-runner  slgate-none
 internal/plandata/admission.json  credit-runner  act2arrivalrow
 internal/plandata/admission.json  credit-runner  act2slfloors
 internal/plandata/admission.json  credit-runner  andygate
+internal/plandata/admission.json  credit-runner  upfloorcheck
 internal/plandata/admission.json  live-agent  cave1
 internal/plandata/admission.json  live-agent  monasteryfloors
 internal/plandata/admission_test.go  credit-runner  andygate
@@ -509,6 +514,7 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/gate.go  credit-runner  slantidote8
+internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift

@@ -340,7 +340,11 @@
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
 | fkfollow2 | in-progress | - | `docs/probes/dx-fkfollow2.md` | - |
+| towernomerc | proposed | - | `internal/env/tuning_route.go`<br>`internal/task/route.go`<br>`internal/bot/routeguard.go` | - |
+| andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
 | classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
+| upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
+| deathspiraldoc | proposed | - | `docs/deathspiral.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -387,6 +391,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3e34072bf 12-22 16:17 `Merge agent/followcards: Merge branch 'main' into followcards` (followcards)
+- 3ce20f4c01 12-22 16:15 `Merge branch 'main' into followcards` (-)
 - 35cae08f8e 12-22 16:08 `Merge agent/shopsecondweapon: Merge branch 'main' into shopsecondweapon` (shopsecondweapon)
 - c1d040c109 12-22 16:07 `Merge agent/drillwinvet: Merge branch 'main' into drillwinvet` (drillwinvet)
 - e2ddbe7820 12-22 16:07 `Merge agent/wirefix: Merge branch 'main' into wirefix` (wirefix)
@@ -395,6 +401,4 @@
 - 2f049c0ee3 12-22 15:59 `Merge branch 'main' into drillwinvet` (-)
 - bf03e8bc0a 12-22 15:58 `Merge branch 'main' into wirefix` (-)
 - 96c0d20d6b 12-22 15:58 `Merge branch 'main' into amazonassassin` (-)
-- 8bc93e58e3 12-22 15:57 `Merge agent/fkfollow2: Merge branch 'main' into fkfollow2` (fkfollow2)
-- a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
 <!-- statusgen:end -->
