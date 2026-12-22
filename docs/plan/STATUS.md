@@ -317,6 +317,7 @@
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/lines_test.go`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
+| queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
@@ -378,14 +379,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
 - 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
 - a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
+- 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
 - ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 - fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 - 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
 - 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 - cdc0dae628 12-22 14:21 `Merge agent/silentsorc-ship: Merge branch 'main' into silentsorc-ship` (silentsorc-ship)
 - 52ab35fab1 12-22 14:19 `Merge branch 'main' into silentsorc-ship` (-)
-- 0ce061e8b0 12-22 14:05 `Merge branch 'main' into necrokit` (-)
-- 23e62c4a19 12-22 14:05 `Merge branch 'main' into planmerged` (-)
 <!-- statusgen:end -->

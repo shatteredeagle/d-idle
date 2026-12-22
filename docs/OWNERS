@@ -265,6 +265,7 @@ docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
+docs/process/queue-feeder.md  credit-runner  queuefeeder
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
@@ -529,6 +530,8 @@ tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/darklaunch/check.py  credit-runner  dldate
 tools/darklaunch/test_check.py  credit-runner  dldate
 tools/didle-gate-check.sh  credit-runner  gatemarkers
+tools/idle-report.sh  credit-runner  queuefeeder
+tools/idle-report_test.sh  credit-runner  queuefeeder
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
@@ -568,6 +571,8 @@ tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/stopread.sh  credit-runner  stopread
 tools/provingground/stopread_test.sh  credit-runner  stopread
+tools/queue-feeder.sh  credit-runner  queuefeeder
+tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
