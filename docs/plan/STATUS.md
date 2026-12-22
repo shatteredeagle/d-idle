@@ -379,14 +379,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
 - b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
 - 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
 - a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
+- 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
 - 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
 - ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 - fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 - 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
 - 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
-- cdc0dae628 12-22 14:21 `Merge agent/silentsorc-ship: Merge branch 'main' into silentsorc-ship` (silentsorc-ship)
-- 52ab35fab1 12-22 14:19 `Merge branch 'main' into silentsorc-ship` (-)
 <!-- statusgen:end -->
