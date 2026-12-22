@@ -1,7 +1,7 @@
 ---
 id: TASK-74987
 title: 'pvpdeath: game.exe skips the death experience penalty when a player or player-owned monster kills; d2d still takes it (one claim, candidate pack)'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:21:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-18 01:06'
+remaining: "AC 2 pack-inventory row (shared file this card does not own; proposed row is in the pack, sections 7 and 8). (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
 ---
 
 ## Description

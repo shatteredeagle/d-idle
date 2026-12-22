@@ -13,7 +13,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.path.join("tools", "ci", "literalcount-baseline.json")
-PKGS = ("internal/combat", "internal/power")
+PKGS = ("internal/combat", "internal/power", "internal/bot", "internal/town", "internal/loot", "internal/merc", "internal/resource")
 CLASS_SRC = os.path.join("internal", "d2", "player.go")
 SKILL_SRC = os.path.join("data", "capabilities", "capabilities.json")
 
