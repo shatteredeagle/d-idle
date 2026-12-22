@@ -348,6 +348,7 @@
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
+| crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -394,6 +395,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
+- 548914c27b 12-22 18:38 `Merge branch 'main' into crowdtripdec` (-)
 - 2210fc50f4 12-22 18:25 `Merge agent/orphanexcl: Merge branch 'main' into orphanexcl` (orphanexcl)
 - 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
 - dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
@@ -402,6 +405,4 @@
 - 458e8722d1 12-22 18:18 `Merge branch 'main' into goalgold` (-)
 - 6692543d2d 12-22 18:18 `Merge branch 'main' into ctlsite` (-)
 - c4c52bcf31 12-22 18:18 `Merge branch 'main' into feederdry` (-)
-- 7abca74c04 12-22 18:07 `Merge agent/obscards: obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate` (obscards)
-- aa2938aa55 12-22 18:07 `Merge agent/lab-cards-2026-12-22c: lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248` (lab-cards-2026-12-22c)
 <!-- statusgen:end -->
