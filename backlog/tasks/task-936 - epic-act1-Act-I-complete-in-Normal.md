@@ -20,6 +20,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+live_check: "Live end to end (AC #3): a fresh hero with writes after start 0 completes Act I in Normal on a hidden instance; the run record is cited in docs/epics/epic-act1.md"
 updated_date: '2026-12-20 23:50'
 ---
 

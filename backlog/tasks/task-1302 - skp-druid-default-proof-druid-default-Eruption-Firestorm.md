@@ -18,7 +18,7 @@ card: "skp-druid-default"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for druid/default; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.druid-fire-cheated seed 11 (druid_fire_normal30, CHEATED, 1 seed, GREEN; the default variant is the -v2 table, S): Firestorm 1117 and Eruption 502 kills; docs/probes/skill-proof-druid-2026-12-01.md"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
