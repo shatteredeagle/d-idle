@@ -20,11 +20,12 @@ verify: live
 verified: offline
 result: "merged, not verified live: rows level.fresh-andariel-amazon-b and -assassin-b (Earned, no setup writes, stop_on boss_killed) in amazonassassin.json; seeds 6210-6239 registered"
 live_check: "d2scenario validate passes and one earned Amazon and one Assassin run starts"
-controls: TODO
+controls: "same pin, no knobs, fresh hero, registered seeds"
 owns:
   - "tools/provingground/scenarios/amazonassassin.json"
   - "data/seeds/heldout.d/amazonassassin.json"
   - "internal/scenario/amazonassassin_rows_test.go"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 evidence: python3 -I data/seeds/check.py; go run ./cmd/d2scenario validate (423 scenarios ok); go test -p 1 -run AmazonAssassin ./internal/scenario
