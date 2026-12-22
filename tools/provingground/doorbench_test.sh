@@ -40,6 +40,18 @@ echo "$out" | grep -qE '^baseline +ALL KEYS +4 +1 +1/3 +1 ' && ok "summary: 4 ru
 # resume: a second batch calls the runner for nothing that has an rc line; the void/timeout folders are done too
 : > "$T/calls"; env "$D" batch --keys sorc-earned-before-andariel-2730 --seeds 4 >/dev/null 2>&1; [ ! -s "$T/calls" ] && ok "second batch skips finished runs" || bad "resume: $(cat "$T/calls")"
 env "$D" summary --json | python3 -I -c 'import json,sys; a=json.load(sys.stdin); assert a[0]["variant"]=="baseline" and a[0]["kills"]==1' && ok "summary --json" || bad "summary json"
+# first-fight loss (stop_on boss_killed_or_death): the runner's official.stopped_on makes the line died even with no death line in the log
+for c in Sorceress Paladin; do
+  rd=$T/loss-$c; mkdir -p "$rd/out/r"; printf 'row doorbench.andariel.x class %s seed 7509 key k-%s variant baseline\nrc 3\n' "$c" "$c" > "$rd/RUN.txt"
+  printf '{"results":[{"status":"RED","virtual_min":7.5,"asserts":[{"kind":"boss_killed","ok":false}],"official":{"stopped_on":"first_fight_loss (park) + 90 s"}}]}\n' > "$rd/out/r/results.json"
+  echo '{"msg":"minute","area":37,"hpMinPct":55}' > "$rd/out/r/bot.log"
+  python3 -I "$here/doorbench.py" record "$rd" | grep -q $'\tbaseline\t7509\tdied\t0\t1\t100\t7.5\tRED\t3$' && ok "first-fight loss ($c): died, deaths 1, kill 0" || bad "loss $c: $(python3 -I "$here/doorbench.py" record "$rd")"
+done
+python3 -I - "$repo" <<'P' && ok "door rows end on boss_killed_or_death" || bad "door rows stop_on"
+import json, sys
+for s in json.load(open(sys.argv[1] + "/tools/provingground/scenarios/doorbench.json"))["scenarios"]:
+    assert s["budget"]["stop_on"] == "boss_killed_or_death", s["id"]
+P
 # both classes: the Paladin run uses its own template row
 env "$D" run pal-earned-before-andariel-2628 Paladin baseline 7501 >/dev/null 2>&1; grep -q 'doorbench.andariel.paladin.door.baseline Paladin 7501 "from_save": "pal-earned-before-andariel-2628"' "$T/calls" && ok "Paladin row" || bad "paladin: $(cat "$T/calls")"
 # the committed rows: every variant is in variants.json and the row's matrix seeds are the registered block
