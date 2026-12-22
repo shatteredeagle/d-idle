@@ -378,6 +378,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
+- 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 - cdc0dae628 12-22 14:21 `Merge agent/silentsorc-ship: Merge branch 'main' into silentsorc-ship` (silentsorc-ship)
 - 52ab35fab1 12-22 14:19 `Merge branch 'main' into silentsorc-ship` (-)
 - 633adbd1ca 12-22 14:05 `Merge branch 'main' into silentsorc-ship` (-)
@@ -386,6 +388,4 @@
 - 1f9f92d9f5 12-22 14:02 `Merge agent/deathcards: Merge branch 'main' into deathcards` (deathcards)
 - 44549cae9f 12-22 14:02 `Merge agent/labpatches: Merge branch 'main' into labpatches` (labpatches)
 - 82158fff2f 12-22 13:57 `Merge branch 'main' into verifyrows` (-)
-- c1bdcc1bd4 12-22 13:57 `Merge branch 'main' into fkcmdfeed` (-)
-- 22a0922364 12-22 13:57 `Merge branch 'main' into deathcards` (-)
 <!-- statusgen:end -->
