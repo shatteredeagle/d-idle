@@ -1377,6 +1377,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-plan-2026-12-22.md](probes/act1-plan-2026-12-22.md): Act 1 epic plan (TASK-936), boxes against offline, lab and blocked (2026-12-22) (status: current, docs only, read from `origin/main` `6f5c65921e` (card act1plan, TASK-75371). No game, no Go,...)
 - [act1-ready-amazon-2026-12-20.md](probes/act1-ready-amazon-2026-12-20.md): Act 1 readiness audit: Amazon (2026-12-20) (status: research, docs only. Read-only audit on origin/main `3a56f49d83`: no code edit, no run, no game. Owner...)
 - [act1-ready-assassin-2026-12-20.md](probes/act1-ready-assassin-2026-12-20.md): Act 1 readiness audit: Assassin, 2026-12-20 (status: read-only offline audit (no code, no run, no game). Owner 2026-12-20: "get all classes ready for Act 1"....)
 - [act1-ready-barbarian-2026-12-20.md](probes/act1-ready-barbarian-2026-12-20.md): Act 1 readiness audit: Barbarian (2026-12-20) (status: current. Read-only audit (no code edit, no run, no game). Owner 2026-12-20: "get all classes ready for Act...)

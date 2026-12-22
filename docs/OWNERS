@@ -227,6 +227,7 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/act1-plan-2026-12-22.md  credit-runner  act1plan
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -242,7 +243,6 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
-docs/probes/fork-rebase-20261221-tests.md  credit-runner  fkrebasetests
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -519,7 +519,9 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  slgate-none
+tools/backlog/hygiene.py  credit-runner  hygexempt
 tools/backlog/plan.py  credit-runner  planmerged
+tools/backlog/test_hygiene.py  credit-runner  hygexempt
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/literalcount-baseline.json  credit-runner  litwide
