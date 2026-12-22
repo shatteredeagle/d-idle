@@ -51,7 +51,7 @@ func pickTrapTarget(hs []Target, traps []d2.Unit, elem data.DamageType, rng int)
 	return best, found
 }
 
-// assassinTick lays one trap per tick (trap.go: planTrap). The trap skills are not in the profile attack list (a
+// assassinTick lays up to trapBurstMax traps per tick (trap.go: planTrapBurst). The trap skills are not in the profile attack list (a
 // ground cast per tick would burn mana): the census and the cast memory say what already stands. true = acted.
 func (f *Fighter) assassinTick(ctx context.Context, snap *d2.Snapshot) (bool, error) {
 	p := snap.Player
@@ -71,29 +71,33 @@ func (f *Fighter) assassinTick(ctx context.Context, snap *d2.Snapshot) (bool, er
 		corpses = Corpses(snap, f.cat, me, 30, f.takenCorpses(snap.Player.Area)) // the corpse reservation is shared (aimcorpse.go)
 	}
 	ready := func(sp SkillSpec) bool { return f.skillUsable(p, sp) }
-	pl, ok := planTrap(f.profileFor(p).Traps, me, known, p.Mana, hs, corpses, standing, f.trap.pending(now), f.cat, ready)
-	if !ok {
-		return false, nil
-	}
-	if pl.tg != nil && f.aimRow(p, pl.sp.Name) != nil {
-		// traps on the point aim path: a row re-aims the pack lay point; a refusal (mode 2) skips the lay this tick
-		at, ok := f.aimFor(snap, pl.sp, *pl.tg, hs, true)
-		if !ok {
-			return false, nil
+	plans := planTrapBurst(f.profileFor(p).Traps, me, known, p.Mana, hs, corpses, standing, f.trap.pending(now), f.cat, ready)
+	laid := 0
+	for _, pl := range plans {
+		if pl.tg != nil && f.aimRow(p, pl.sp.Name) != nil {
+			// traps on the point aim path: a row re-aims the pack lay point; a refusal (mode 2) skips the lay
+			at, ok := f.aimFor(snap, pl.sp, *pl.tg, hs, true)
+			if !ok {
+				break
+			}
+			if f.upkeepMode() == 2 {
+				pl.at = at
+			}
 		}
-		if f.upkeepMode() == 2 {
-			pl.at = at
+		if err := f.cast(snap, pl.sp, pl.at); err != nil {
+			return laid > 0, err
+		}
+		if pl.target == "corpse" {
+			f.takeCorpse(corpseAt(corpses, pl.at))
+		}
+		f.trap.laid = append(f.trap.laid, trapLay{skill: pl.sp.Name, at: now, x: pl.at.X, y: pl.at.Y})
+		f.info("trap", "skill", pl.sp.Name, "target", pl.target, "dist", int(pl.dist), "standing", len(standing))
+		laid++
+		if err := f.sleep(ctx, ms(f.tune().CastGapMs)); err != nil {
+			return true, err
 		}
 	}
-	if err := f.cast(snap, pl.sp, pl.at); err != nil {
-		return false, err
-	}
-	if pl.target == "corpse" {
-		f.takeCorpse(corpseAt(corpses, pl.at))
-	}
-	f.trap.laid = append(f.trap.laid, trapLay{skill: pl.sp.Name, at: now, x: pl.at.X, y: pl.at.Y})
-	f.info("trap", "skill", pl.sp.Name, "target", pl.target, "dist", int(pl.dist), "standing", len(standing))
-	return true, f.sleep(ctx, ms(f.tune().CastGapMs))
+	return laid > 0, nil
 }
 
 // KeepShadow casts the first usable skill of the profile's afterFight minion groups (the shadows) when no shadow
