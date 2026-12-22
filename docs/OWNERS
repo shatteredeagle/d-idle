@@ -588,8 +588,6 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
-tools/darklaunch/check.py  credit-runner  dldate
-tools/darklaunch/test_check.py  credit-runner  dldate
 tools/didle-gate-check.sh  credit-runner  gatemarkers
 tools/didle-gate-check_test.sh  credit-runner  gatemarkers
 tools/idle-report.sh  credit-runner  queuefeeder
