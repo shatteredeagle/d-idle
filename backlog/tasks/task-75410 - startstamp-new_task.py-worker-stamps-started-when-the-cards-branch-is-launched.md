@@ -1,10 +1,13 @@
 ---
 id: TASK-75410
-title: 'startstamp: new_task.py --worker stamps started: when the card''s branch is launched'
-status: Proposed
+title: >-
+  startstamp: new_task.py --worker stamps started: when the card's branch is
+  launched
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:23:00Z'
+updated_date: '2026-12-22T23:17:00Z'
 labels:
   - ops
   - chore

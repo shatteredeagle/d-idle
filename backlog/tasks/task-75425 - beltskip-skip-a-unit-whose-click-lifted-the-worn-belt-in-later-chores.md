@@ -1,10 +1,11 @@
 ---
 id: TASK-75425
 title: 'beltskip: skip a unit whose click lifted the worn belt in later chores'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:47:00Z'
+updated_date: '2026-12-22T23:16:00Z'
 labels:
   - bot
   - bot-fix
