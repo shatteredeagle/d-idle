@@ -257,6 +257,7 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
+docs/process/coordinator-runbook.md  credit-runner  runbook
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
