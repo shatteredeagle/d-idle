@@ -25,6 +25,8 @@ owns:
 exclusive:
   - "fork-branch:dx-journal"
 contracts: []
+result: "partial: fork tip eaf4dd564 pushed (branch dx-journal); 8 hooks at the event sites; combat_reads_d2d and runner tests pass; events equal to the parent on 5 scenarios; AC2 open: golden reads still 17 blocks differ as at the parent, miss/block/refuse/missile_hit not exercised by the 5 scenarios; not verified live"
+evidence: "docs/probes/dx-fkjournal.md; git ls-remote of the private remote; ctest -R combat_reads_d2d etc; scenario-run --events cmp x5"
 ---
 
 ## Description
@@ -35,8 +37,8 @@ Plan item 20, 8 h, after fkline. FORK WORK (see fkline). Sonnet; Opus singly aft
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 journal notes are taken where main raises its attack and kill events (one hook per event kind, listed), not at the fork's old call sites; ring and verbs in fork-only files
+- [x] #1 journal notes are taken where main raises its attack and kill events (one hook per event kind, listed), not at the fork's old call sites; ring and verbs in fork-only files
 - [ ] #2 debug combatlog, minions and skillstate replies pass the golden reads file; the fork's journal tests pass; five same-seed scripted runs give equal events output
-- [ ] #3 the record lists which of cast, hit, miss, block, refuse, hurt upstream's Event variant already has (input for the upstream offer)
-- [ ] #4 same-day push to the fork's private remote; commit cited only after git ls-remote
+- [x] #3 the record lists which of cast, hit, miss, block, refuse, hurt upstream's Event variant already has (input for the upstream offer)
+- [x] #4 same-day push to the fork's private remote; commit cited only after git ls-remote
 <!-- AC:END -->
