@@ -274,7 +274,7 @@
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
-| slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
+| slsmall-town | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/tuning_town_sl_test.go`<br>`internal/town/basicsaudit_test.go`<br>`internal/town/beltfix5_test.go`<br>`internal/town/fixbank_test.go`<br>`internal/town/purse_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/town_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
@@ -398,7 +398,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
 - a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
+- e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
 - 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
 - 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
 - 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
@@ -406,6 +408,4 @@
 - f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
 - 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
 - f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
-- 5e639b1911 12-22 17:00 `Merge remote-tracking branch 'origin/main' into agent/manasupply` (-)
-- fda5d0b0e5 12-22 16:59 `Merge branch 'main' into gatemarkers` (-)
 <!-- statusgen:end -->
