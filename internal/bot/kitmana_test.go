@@ -41,3 +41,37 @@ func TestKitManaMinimumIsCappedByTheBeltPlan(t *testing.T) {
 		}
 	}
 }
+
+// Companion of kitcountmp's TestKitCountsPackMana (Sorceress, Paladin): same rule, two caster classes. V (lab SXO3010, 2026-12-21: kitgate-trip "mana potions 0/1" on a visit that left mana in the pack): the chores trip counts
+// belt plus pack mana (tripReasons), the kit gate counted the belt only, so every spare mana potion in the pack made a trip.
+// The kit now counts the pack the way it counts healing. Two builds.
+func TestKitCountsPackManaTwoCasters(t *testing.T) {
+	for _, tc := range []struct {
+		class d2.Class
+		level int
+	}{{d2.Sorceress, 20}, {d2.Necromancer, 20}} {
+		g := newRig(t)
+		g.w.set(func(w *world) { w.level, w.area, w.gold0, w.class = tc.level, 4, 900, tc.class })
+		g.w.belt(100, 101)
+		g.w.set(func(w *world) {
+			w.items = append(w.items, d2.Unit{ID: 300, Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContInventory}})
+		})
+		s, _ := g.w.snapshot()
+		k, _ := g.r.kitRead(s)
+		if k.MP != 0 || k.minMP == 0 {
+			t.Fatalf("%v: no mana anywhere must miss mana, got MP %d minMP %d", tc.class, k.MP, k.minMP)
+		}
+		g.w.set(func(w *world) {
+			for i := uint32(0); i < 2; i++ { // kitMinMP is 2 here
+				w.items = append(w.items, d2.Unit{ID: 301 + i, Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContInventory}})
+			}
+		})
+		s, _ = g.w.snapshot()
+		k, _ = g.r.kitRead(s)
+		for _, m := range k.missing() {
+			if len(m) > 4 && m[:4] == "mana" {
+				t.Errorf("%v: a mana potion in the pack still reads as %q", tc.class, m)
+			}
+		}
+	}
+}
