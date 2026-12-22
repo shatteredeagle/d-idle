@@ -168,6 +168,7 @@ cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
+cmd/d2splits/main.go  credit-runner  splitsledger
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
@@ -513,6 +514,8 @@ internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
 internal/setup/steps.go  credit-runner  silentsorcs
+internal/splits/snap/promote.go  credit-runner  splitsledger
+internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2summfloor

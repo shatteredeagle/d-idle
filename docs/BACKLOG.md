@@ -2593,6 +2593,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - skpevidence: give the 21 skp-* proof cards a real evidence line (TASK-75394, merged 2026-12-22, acceptance 0 of 1) <!--sg:agent/skpevidence-->
 - act1endrow: earned Paladin Andariel kills as the Act 1 verdict data (TASK-75376, merged 2026-12-22, acceptance 2 of 3): Docs and data only: six earned Paladin Andariel kills recorded (V, lab run dirs); Act 2 entry NOT recorded by the row, needed assert stated. Not verified live. <!--sg:agent/act1docs-->
 - decisions1222: record the owner decisions of 2026-12-22 (TASK-75369, merged 2026-12-22, acceptance 2 of 3): Docs only, not verified live. Owner decisions of 2026-12-22 a to h recorded; G1 title reworded; ADR 0020 status line; two PR body drafts (nothing posted). <!--sg:agent/decisions-1222-->
+- splitsledger: d2splits promote reads Earned provenance from out/ledger.jsonl (TASK-75383, merged 2026-12-22, acceptance 3 of 4): merged, not verified live: promote -ledger reads run_label Earned and writes_after_start 0 from out/ledger.jsonl; promote -stopped-ledger is the separate, differently labelled path for stopped (VOID) door snapshots; offline tests only <!--sg:agent/splitsledger-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -327,6 +327,7 @@
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | g1paldoc | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
+| splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | skpevidence | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -375,14 +376,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 290befdb81 12-22 13:11 `Merge agent/splitsledger: Merge branch 'main' into splitsledger` (splitsledger)
 - a34c206a9b 12-22 13:11 `Merge agent/decisions-1222: Merge branch 'main' into decisions-1222` (decisions-1222)
 - c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
+- a8bbf52f9d 12-22 13:04 `Merge branch 'main' into splitsledger` (-)
 - 4de1127892 12-22 13:04 `Merge branch 'main' into decisions-1222` (-)
 - edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
 - 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
 - c257b97fa9 12-22 13:01 `Merge agent/procmeasure: Merge branch 'main' into procmeasure` (procmeasure)
 - ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
-- 2fd205d4b0 12-22 12:54 `Merge branch 'main' into skpevidence` (-)
-- 569368217e 12-22 12:54 `Merge branch 'main' into trigcheck` (-)
 <!-- statusgen:end -->
