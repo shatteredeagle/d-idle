@@ -294,7 +294,7 @@ def _win(age):
 
 
 def _new_bucket():
-    return {"lifeLost": 0, "kills": 0, "deaths": 0, "hp": 0, "mp": 0, "scrolls": 0, "refused": 0, "yields": 0, "areas": {}}
+    return {"lifeLost": 0, "kills": 0, "deaths": 0, "hp": 0, "mp": 0, "scrolls": 0, "refused": 0, "yields": 0, "areas": {}, "drinks": {}, "drink_rules": {}}
 
 
 def panel_scan(botlog):
@@ -302,6 +302,7 @@ def panel_scan(botlog):
     edge = {"cum": None, "win": None}   # last minute row inside each window
     skills, inv, pauses, attempts, kg = {}, {}, [], [], []
     last = {}
+    first_hp = None                     # life percent of the first hp drink of the log (card drinkevents)
     prev_k = prev_d = 0                 # kills and deaths of the previous minute row, for deltas
     boss_life = []                      # Andariel `boss decision` bossLife values since the last attempt
     with _open_log(botlog) as f:
@@ -325,6 +326,20 @@ def panel_scan(botlog):
                 m = SKILL_RE.search(line)
                 if m:
                     skills[m.group(1)] = skills.get(m.group(1), 0) + 1
+            elif '"msg":"potion: drank"' in line:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                k, lp = o.get("kind", "?"), o.get("life_pct")
+                if k == "hp" and first_hp is None and isinstance(lp, int):
+                    first_hp = lp
+                w = _win(age)
+                if w and isinstance(lp, int):
+                    bins = b[w]["drinks"].setdefault(k, {})
+                    bins[lp // 5 * 5] = bins.get(lp // 5 * 5, 0) + 1
+                    rk = "%s/%s/%s" % (k, o.get("rule", "?"), o.get("source", "?"))
+                    b[w]["drink_rules"][rk] = b[w]["drink_rules"].get(rk, 0) + 1
             elif '"msg":"shop: bought"' in line:
                 w = _win(age)
                 try:
@@ -376,7 +391,7 @@ def panel_scan(botlog):
                                  "gold": last.get("gold"), "killed": bool(o.get("killed")),
                                  "lowest_boss_life_pct": min(boss_life) if boss_life else None})
                 boss_life = []
-    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last}
+    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last, "first_hp_drink_life_pct": first_hp}
 
 
 def _rate(n, minutes):
@@ -398,7 +413,11 @@ def panel_row(label, botlog):
                 "scrolls_per_vh": _rate(x["scrolls"], mins), "deaths": x["deaths"],
                 "deaths_by_area": dict(sorted(x["areas"].items(), key=lambda kv: -kv[1])),
                 "clvl": e.get("clvl"), "gold": e.get("gold"), "yields": x["yields"], "portal_refused": x["refused"],
-                "portal_refused_per_vh": _rate(x["refused"], mins)}
+                "portal_refused_per_vh": _rate(x["refused"], mins),
+                "drinks": {k: {"n": sum(v.values()), "per_vh": _rate(sum(v.values()), mins),
+                               "by_life_pct_bin": {str(i): v[i] for i in sorted(v)}} for k, v in sorted(x["drinks"].items())},
+                "drinks_by_rule": dict(sorted(x["drink_rules"].items()))}
+    r["first_hp_drink_life_pct"] = s["first_hp_drink_life_pct"]
     r["pauses"] = s["pauses"]
     r["andariel_attempts"] = s["attempts"]
     r["andariel_first"] = s["attempts"][0] if s["attempts"] else None
@@ -444,6 +463,18 @@ def panel_table(rows):
                      _f(x["healing_per_vh"], 1), _f(x["mana_per_vh"], 1), _f(x["scrolls_per_vh"], 1), x["deaths"], _f(x["clvl"]),
                      ", ".join("%s %d" % kv for kv in x["deaths_by_area"].items()) or "-"))
         L.append("")
+    L.append("drinks (potion: drank lines) per kind, binned by life percent before the drink (5 percent steps; bin 70 = 70..74)")
+    for w in ("win", "cum"):
+        for r in rows:
+            x = r[w]
+            for k, d in x["drinks"].items():
+                L.append("%-4s %-40s %-3s n=%-5d per_vh=%-6s %s" % (w, r["arm"][-40:], k, d["n"], _f(d["per_vh"], 1),
+                         " ".join("%s:%d" % kv for kv in d["by_life_pct_bin"].items())))
+            if x["drinks_by_rule"]:
+                L.append("%-4s %-40s rules %s" % (w, r["arm"][-40:], ", ".join("%s=%d" % kv for kv in x["drinks_by_rule"].items())))
+        L.append("")
+    L.append("first hp drink at life pct: " + ", ".join("%s=%s" % (r["arm"][-40:], _f(r["first_hp_drink_life_pct"])) for r in rows))
+    L.append("")
     L.append("pause, first Andariel attempt, kitgate, yields, gates")
     L.append("%-40s %6s %-22s %-34s %-14s %6s %s" % ("arm", "age", "pause age/deaths/vs600", "Andariel age clvl maxlife gold bosslow%", "kitgate (/min)", "yield", "gates"))
     for r in rows:
