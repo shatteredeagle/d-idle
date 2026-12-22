@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-api
 milestone: m-19
-dependencies:
-  - TASK-75471
+dependencies: []
 priority: medium
 ordinal: 69255000
 card: "notifyapi"
