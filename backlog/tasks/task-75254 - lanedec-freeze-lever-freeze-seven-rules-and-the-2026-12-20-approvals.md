@@ -14,14 +14,15 @@ priority: high
 ordinal: 69145000
 card: "lanedec-freeze"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1220k
+branch: agent/leverfreeze
+allow-adr: true
 lane: next
-verified: U
-result: "DECIDED by the owner 2026-12-20 (relayed by the coordinator): NOW set and the seven-rule lever freeze approved (text in docs/research/lever-freeze-2026-12-20.md); Sorceress experiment approved (sorcexp); A5 arbiter shadow retired from the tick (shadowout); A3 the four arm-baseline knobs dropped from new arms (cfg3way, cfg3waychk). decisions.md line: the coordinator files it separately."
-partial: true
-partial_reason: "the decisions.md line is filed by the coordinator"
+verified: offline
+evidence: "docs/decisions.md last line (2026-12-20 lever freeze); docs/research/lever-freeze-2026-12-20.md"
+result: "DECIDED by the owner 2026-12-20 (relayed by the coordinator): NOW set and the seven-rule lever freeze approved (text in docs/research/lever-freeze-2026-12-20.md); Sorceress experiment approved (sorcexp); A5 arbiter shadow retired from the tick (shadowout); A3 the four arm-baseline knobs dropped from new arms (cfg3way, cfg3waychk). decisions.md line filed 2026-12-22 on agent/leverfreeze. Not verified live (docs only)."
 owns:
   - "docs/research/lever-freeze-2026-12-20.md"
+  - "docs/decisions.md"
 exclusive: []
 contracts: []
 ---
@@ -35,5 +36,5 @@ Consumer: every card that adds or changes a knob (lane-bot, lane-hero, lane-lab)
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The seven freeze rules of R3 section 5.5 are recorded in docs/research/lever-freeze-2026-12-20.md and in result:
-- [ ] #2 The coordinator files the docs/decisions.md line separately (this card does not set allow-adr)
+- [x] #2 The docs/decisions.md line is filed (branch agent/leverfreeze, brief of the coordinator 2026-12-22 names decisions.md for this card)
 <!-- AC:END -->
