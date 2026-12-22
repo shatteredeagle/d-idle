@@ -272,7 +272,7 @@
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
-| amaquiver | proposed | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go` | - |
+| amaquiver | in-progress | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go`<br>`internal/town/ammo_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
@@ -315,7 +315,6 @@
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
-| fablegaps | proposed | - | `docs/probes/fable-gaps-2026-12-22.md`<br>`backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -362,6 +361,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
+- 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
 - 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
 - 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
 - 7af63cd543 12-22 09:04 `Merge agent/pvpdeath5: Merge branch 'main' into pvpdeath5` (pvpdeath5)
@@ -370,6 +371,4 @@
 - 348b127033 12-22 08:48 `Merge branch 'main' into stallroot3` (-)
 - c094e49611 12-22 08:40 `Merge agent/cfg3arm: Merge branch 'main' into cfg3arm` (cfg3arm)
 - 1bceb4d065 12-22 08:38 `Merge branch 'main' into cfg3arm` (-)
-- 31f43c1f28 12-22 08:33 `Merge agent/laneimports: Merge branch 'main' into laneimports` (laneimports)
-- 4b85f220f4 12-22 08:31 `Merge branch 'main' into laneimports` (-)
 <!-- statusgen:end -->
