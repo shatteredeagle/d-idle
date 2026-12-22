@@ -1,7 +1,7 @@
 ---
 id: TASK-75391
 title: 'pvpdeath7: posted line for the CodeRabbit round on PR 1228'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:19:00Z'

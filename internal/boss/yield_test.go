@@ -126,10 +126,10 @@ func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
 	}
 }
 
-// Card necrodoor: the door check passes with one potion for the Necromancer and for a class served by the unscoped row (Amazon),
+// Card necrodoor/necrokit: the door line is 4 potions for the Necromancer, 1 for a class served by the unscoped row (Amazon),
 // and still sends the Paladin (6) back to town.
 func TestRestockVisitDoorLineNecroAmazon(t *testing.T) {
-	for class, need := range map[string]int{"necromancer": 1, "amazon": 1, "paladin": 6} {
+	for class, need := range map[string]int{"necromancer": 4, "amazon": 1, "paladin": 6} {
 		for _, pots := range []int{0, 1, 3, 6} {
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots

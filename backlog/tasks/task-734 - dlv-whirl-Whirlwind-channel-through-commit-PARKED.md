@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - parked
+  - merged-not-verified
 milestone: m-17
 dependencies: []
 priority: medium

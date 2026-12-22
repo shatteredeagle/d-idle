@@ -18,7 +18,7 @@ card: "skp-barbarian-frenzy"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for barbarian/frenzy; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.barbarian-frenzy-cheated seed 11 (CHEATED, 1 seed, writes after start 0): Double Swing 1136, Battle Orders 204; Frenzy 0 casts (blocked); docs/probes/skill-proof-barbarian-2026-12-01.md"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
