@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/probes/postponed-triggers-2026-12-22.md: 9 rows, none fired (arm-based rows 1,3,4 have no data on the new tip, no counting script for 1 and 4); crowdTripBreakMin removal date 2027-01-03 by git merge date (brief says 01-05). Offline, not verified live."
-evidence: "git log ef7de74410; grep ^status of cards 1598-1600, 75352, 75353; find ~/d2d-lab newer than 2026-12-21 for bot.log (empty)"
+evidence: "git log ef7de74410; grep ^status of cards 1598-1600, 75352, 75353; find in the lab data dir newer than 2026-12-21 for bot.log (empty)"
 ---
 
 ## Description
