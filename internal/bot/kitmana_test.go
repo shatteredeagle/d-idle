@@ -42,10 +42,10 @@ func TestKitManaMinimumIsCappedByTheBeltPlan(t *testing.T) {
 	}
 }
 
-// V (lab SXO3010, 2026-12-21: kitgate-trip "mana potions 0/1" on a visit that left mana in the pack): the chores trip counts
+// Companion of kitcountmp's TestKitCountsPackMana (Sorceress, Paladin): same rule, two caster classes. V (lab SXO3010, 2026-12-21: kitgate-trip "mana potions 0/1" on a visit that left mana in the pack): the chores trip counts
 // belt plus pack mana (tripReasons), the kit gate counted the belt only, so every spare mana potion in the pack made a trip.
 // The kit now counts the pack the way it counts healing. Two builds.
-func TestKitCountsPackMana(t *testing.T) {
+func TestKitCountsPackManaTwoCasters(t *testing.T) {
 	for _, tc := range []struct {
 		class d2.Class
 		level int

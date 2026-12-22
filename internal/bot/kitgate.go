@@ -7,7 +7,6 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/resource"
-	"d2lod-bot/internal/supply"
 )
 
 // KITGATE (docs/kitgate.md): a recovering character that lacks the kit (no healing potion in the belt, or no town
@@ -46,9 +45,6 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	}
 	if r.packIsStock(s) {
 		k.HP += in.Belt.PackHP + in.Belt.PackRV
-		if c, ok := r.supplyCount(s); ok {
-			k.MP += c.Pack[supply.MP] // the town chores count belt and pack mana (tripReasons), so does the kit gate: a spare in the pack is no trip
-		}
 	}
 	// Mana counts belt plus pack like the shop and the route guard (supply.Count.Mana): a hero whose belt repair cannot
 	// free a mana column would otherwise make a kit trip the shop answers "not needed" (card kitcountmp). The one counter
