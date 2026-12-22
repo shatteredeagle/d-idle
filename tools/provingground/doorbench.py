@@ -169,7 +169,7 @@ def cmd_record(args):
         status, vmin = r.get("status", "VOID"), float(r.get("virtual_min") or 0)
         for a in r.get("asserts") or []:
             if a.get("kind") == "boss_killed":
-                boss = a.get("pass", a.get("ok"))
+                boss = a.get("ok")
     logs = sorted(glob.glob(os.path.join(d, "out", "**", "*bot.log*"), recursive=True))
     killed, died, low = parse_log(logs[0]) if logs else (False, False, -1)
     if boss is not None:

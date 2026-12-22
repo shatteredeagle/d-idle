@@ -17,8 +17,8 @@ card: "doorbench"
 branch: agent/doorbench-rows
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged: door bench template rows (Sorceress, Paladin), registered seeds 7500-7539, variants.json (baseline), doorbench.sh batch driver with fake-runner test; not run live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "run doorbench.sh on the worker host for one doorbench-* key x baseline x 2 seeds at nice 19 and read the summary"
@@ -41,9 +41,12 @@ owns:
   - "data/doorbench/"
   - "internal/scenario/scenario.go"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/doorbench.py"
   - "docs/probes/doorbench-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: tools/provingground/doorbench_test.sh all ok; go test -p 1 ./internal/scenario ./cmd/d2scenario; d2scenario run -dry-run on a generated row
 ---
 
 ## Description
@@ -54,9 +57,9 @@ Why: owner idea, a door bench so a variant is tested on hero saves taken at the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scenario rows arena.andariel.<class>.doorbench (field variant) with 10 registered seeds per variant
-- [ ] #2 tools/provingground/doorbench.sh: keys x variants x seeds, 4-6 parallel, result line per run, summary per variant
-- [ ] #3 driver test with a fake runner passes
-- [ ] #4 data/doorbench/variants.json schema with the baseline variant only
+- [x] #1 scenario rows arena.andariel.<class>.doorbench (field variant) with 10 registered seeds per variant
+- [x] #2 tools/provingground/doorbench.sh: keys x variants x seeds, 4-6 parallel, result line per run, summary per variant
+- [x] #3 driver test with a fake runner passes
+- [x] #4 data/doorbench/variants.json schema with the baseline variant only
 - [ ] #5 Live check: run doorbench.sh on the worker host for one doorbench-* key x baseline x 2 seeds at nice 19 and read the summary (live check)
 <!-- AC:END -->
