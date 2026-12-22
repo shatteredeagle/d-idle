@@ -233,3 +233,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75344 bossrun-elapsed-clock | #3 | Live check: a boss run whose logged elapsed matches its duration (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75343 bossrun-cancel-race | #2 | Live check: an Andariel boss run in a fresh bot log has no 'd2d portal: context dead, not clicking' line and no 'open portal did not lead to town err context canceled' | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75343 bossrun-cancel-race | #3 | Live check: an Andariel boss run with no 'd2d portal: context dead, not clicking' line (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75342 slband-sltables | #3 | Live check: lane-lab: metric of the card read on the next arm group (live check) | live drill on the sandbox, fresh hero, per the card result | open |
