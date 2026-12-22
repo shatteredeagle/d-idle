@@ -27,7 +27,7 @@ controls:
   - "2 measured event: first Andariel fight ends (boss_killed_or_death); else VOID"
   - "3 hero: earned before_andariel Sorceress 2730 clone, Paladin 2628 control; no stage writes except the CHEATED ceiling arm"
   - "4 kit: earned-kit arm buys through the real supply path; potions-high arm is CHEATED bench-only"
-  - "5 seeds: 7500-7509 matched, plus 30 new seeds 7600-7629 in data/seeds/heldout.d/doorwins.json, registered first"
+  - "5 seeds: 7500-7509 matched, plus 30 new seeds 7700-7729 in data/seeds/heldout.d/doorwins.json, registered first"
   - "6 code: one main commit and bot_sha256 for all arms, engine e882f88b or newer, equal across arms"
   - "7 clock: virtual budget of the doorbench row, wall cap VOID only"
   - "8 judge: runner verdict from the committed doorbench row, stop_on boss_killed_or_death"
