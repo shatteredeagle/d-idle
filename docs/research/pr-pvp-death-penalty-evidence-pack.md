@@ -2,7 +2,7 @@
 
 > status: current, 2026-12-22 (card pvpdeath5, TASK-75350: phase 5 below, the two-player gate; card pvpdeath4, TASK-75347; phase 4 applies the independent verifier's r3 fixes; phases 1 to 3 kept as history, their "fix not written" lines are superseded). Opened 2026-12-17 by card pvpdeath, TASK-74987, Sonnet. Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
 
-PROOF: incomplete (phase 6: mutants not rerun on r4, paused; phase 5 below: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
+PROOF: complete (phase 6: six mutants, claim 0 and pr_guard V run on the r4 bytes; was: incomplete after phase 5: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
 
 Reason (phase 4): the fix exists (fork branch `fid/pvp-death-exp-r4`, private remote), claim 0 and parent counts are V run, pr_guard / presubmit / ctest are done (phase 3), the independent verifier gave GO WITH FIXES ([pr-pvp-death-penalty-verifier-r3.md](pr-pvp-death-penalty-verifier-r3.md)) and its fixes are applied below. Still open: the two-player "nothing else moved" gate (U whether the scenario loader places a second hero) and a free slot under the cap of three open PRs. (The phase 1 wording "the d2d fix is not written" and section 5's heading are history.)
 
@@ -171,10 +171,23 @@ Twice per binary and scenario, run 1 equals run 2 (12 runs, rc 0). The oracle on
 
 Claim wording: unchanged (player or player's monster). The minimal single-player gate is not needed to narrow it; the two-player gate exists. PROOF stays `incomplete` only for the PR slot and the optional mutant rerun on the r4 bytes (coordinator's call).
 
-## Phase 6 (2026-12-22, card pvpdeath6, TASK-75365): paused, mutants not rerun on r4
+## Phase 6 (2026-12-22, card pvpdeath6, TASK-75365, V run in the emulator, nice 19, -j4, one job at a time)
 
-Status: paused on the coordinator's word (the fork regression and the key-line builds get the serial build slots first). No mutant, claim 0 rerun or pr_guard rerun on the r4 bytes was done by this card; every phase 2 and phase 3 number above stands as written (mutants V run on r2 bytes, U on r4).
+Bytes: fork branch `fid/pvp-death-exp-r4`, tip `ffd5ffccf` (3 commits on upstream main `acc0a953c`, fetched this run), built in a throwaway detached worktree (Release, `D2_WERROR=OFF`), each mutant a temporary one-line edit of the `player_unit_killer` line in `World::death_penalty`, never committed, restored after each (0 dirty files), nothing pushed. Method as phase 2: 120,000 cases, killer kinds 0..4, differing rows per kind (`death_penalty.py game` vs `test_death_penalty --death-penalty`), purse column masked for kinds 2 and 3 only (kinds 0, 1, 4 compare all seven columns), mutant runs on seed 1, the unchanged control on seeds 1 and 7; "aborts" is the pins (`test_death_penalty` with no argument) returning nonzero.
 
-Prepared and verified to run (V run, small cases only): a throwaway detached worktree of `fid/pvp-death-exp-r4` (tip `ffd5ffccf`, built `test_death_penalty` and `mpq-cat` with ccache, Release, WERROR off), the game side of the oracle needs `D2_MPQ_DIR` pointing at a folder with `bin/game.exe` plus the MPQs and costs about 1 ms per case (120,000 cases about 2 minutes per kind and seed). The game side output does not depend on the d2d build, so it is computed once per seed and kind and reused for the control and all six mutants. Mutants are one-line edits of the `player_unit_killer` line in `World::death_penalty`: mA player test only, mB owner test only, mC any monster killer skips, mD the dying player excluded (the gold flag), mE no skip, mF owner test inverted. Compare: purse column masked for kinds 2 and 3 only; kinds 0, 1, 4 all columns.
+| Run | Kind 0 | Kind 1 | Kind 2 | Kind 3 | Kind 4 | Pins |
+|---|---|---|---|---|---|---|
+| control r4, seed 1 | 0 | 0 | 0 | 0 | 0 | pass (rc 0) |
+| control r4, seed 7 | 0 | 0 | 0 | 0 | 0 | |
+| mA player test only | 0 | 0 | 0 | 70,172 | 0 | abort |
+| mB owner test only | 0 | 0 | 70,172 | 0 | 70,172 | abort |
+| mC skip for any monster killer (`kind == 1`) | 0 | 70,172 | 70,172 | 0 | 70,172 | abort |
+| mD dying player excluded as the gold flag does | 0 | 0 | 0 | 0 | 70,172 | abort |
+| mE no skip (the parent rule) | 0 | 0 | 70,172 | 70,172 | 70,172 | abort |
+| mF owner test inverted | 0 | 70,172 | 0 | 70,172 | 0 | abort |
 
-Still open for `PROOF: complete`: the six mutants, claim 0 (seeds 1 and 7) and `pr_guard` on the r4 bytes, the free PR slot.
+All six counts equal the phase 2 counts on the r2 bytes (including kind 4 compared on all columns). A first mC form (`kind == 0 || kind == 1`, skip for every killer) was also run: 0, 70,172, 0, 0, 0 and the pins abort; it is a different mutant than phase 2's mC and is not in the table. Other runs on r4 bytes: `pr_guard` (`tools/pr_guard.py upstream/main`) 0 FAIL, 0 WARN; `ctest -R '^test_death_penalty$'` passed (after rebuilding the restored source: the first ctest ran the stale mutant binary and aborted, which is the pins doing their job).
+
+Not rerun on r4: `presubmit --quick` (phase 3, V run on r3: baseline-only FAIL; r4 adds one docstring-only commit to a Python oracle file, U that it changes nothing there, I expect 1 FAIL).
+
+PROOF: complete (claim 0 on r4 seeds 1 and 7, six mutants abort on the r4 bytes, pr_guard 0/0, presubmit baseline-only FAIL (r3, phase 3), verifier r3 fixes closed (phase 4), two-player gate done (phase 5)). Not part of the verdict: a free slot under the cap of three open PRs.

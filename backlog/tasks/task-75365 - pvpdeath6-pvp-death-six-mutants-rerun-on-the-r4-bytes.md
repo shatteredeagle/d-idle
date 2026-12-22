@@ -16,7 +16,7 @@ no_milestone: "decomp lane card"
 branch: agent/pvpdeath6
 lane: next
 verified: U
-result: "paused by the coordinator before any mutant ran: mutants, claim 0 and pr_guard not rerun on the r4 bytes; harness prepared and checked on small cases; not verified live"
+result: "six mutants mA..mF all abort the pins on the r4 bytes (counts equal phase 2), claim 0 seeds 1 and 7 = 0, pr_guard 0/0, ctest passed; PROOF complete; V run in the emulator, not verified live"
 evidence: "docs/research/pr-pvp-death-penalty-evidence-pack.md phase 6"
 owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
@@ -32,7 +32,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 six mutants mA..mF run on fid/pvp-death-exp-r4 bytes, each aborts the pins
-- [ ] #2 claim 0 and pr_guard rerun on the r4 bytes
-- [ ] #3 pack updated, PROOF verdict stated
+- [x] #1 six mutants mA..mF run on fid/pvp-death-exp-r4 bytes, each aborts the pins
+- [x] #2 claim 0 and pr_guard rerun on the r4 bytes
+- [x] #3 pack updated, PROOF verdict stated
 <!-- AC:END -->
