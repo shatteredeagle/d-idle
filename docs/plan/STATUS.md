@@ -351,6 +351,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5bc92e3511 12-21 20:58 `Merge agent/agentsptr: agentsptr: card branch key` (agentsptr)
 - f7d5ebdd99 12-21 18:17 `Merge agent/beltgrade: Merge branch 'main' into beltgrade` (beltgrade)
 - e5fba82cab 12-21 18:15 `Merge branch 'main' into beltgrade` (-)
 - 57a40986b1 12-21 18:02 `Merge agent/stallroot2: stallroot2: result` (stallroot2)
@@ -360,5 +361,4 @@
 - 50593a0911 12-21 17:24 `Merge branch 'main' into goalpatch` (-)
 - 52469fbcf3 12-21 17:15 `Merge agent/censusdocs: Merge branch 'main' into censusdocs` (censusdocs)
 - a538971e4c 12-21 17:14 `Merge origin/main into goalpatch` (-)
-- 771324d251 12-21 17:13 `Merge branch 'main' into censusdocs` (-)
 <!-- statusgen:end -->
