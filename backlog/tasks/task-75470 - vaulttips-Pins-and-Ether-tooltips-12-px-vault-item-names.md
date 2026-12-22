@@ -14,7 +14,7 @@ dependencies: []
 priority: low
 ordinal: 69253000
 card: "vaulttips"
-branch: agent/vaulttips
+branch: agent/board-1222b
 lane: next
 verified: U
 owns:

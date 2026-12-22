@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69251000
 card: "bossready-api"
-branch: agent/bossready-api
+branch: agent/board-1222b
 lane: next
 verified: U
 owns:
