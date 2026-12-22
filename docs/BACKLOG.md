@@ -2546,6 +2546,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agentsptr: AGENTS pointer to worker cards and runbook baseline line (TASK-75327, merged 2026-12-21, acceptance 2 of 3): AGENTS.md carries the worker-card pointer; runbook line now says the hygiene check is a delta against the base ref and the baseline file is warn-only; not verified live <!--sg:agent/agentsptr-->
 - lockcap: age cap and needs-you line for an unjudgeable merge lock (TASK-75326, merged 2026-12-21, acceptance 2 of 3): design note and exact patch spec for mergeq.py (private ops repo, not applied) with 8 test cases; live check open <!--sg:agent/lockcap-->
 - cfg3wire: run the knobs3way check in tools/ci/check.sh (TASK-75329, merged 2026-12-21, acceptance 2 of 3): merged, not verified live: check.py runs knobs3way_check.py and its test after the cfgpin lines; main passes, a seeded bad arm exits 1 <!--sg:agent/cfg3wire-->
+- andyledger: andyrecert.py report adds best Andariel life percent and Andariel attempts per seed (TASK-74613, merged 2026-12-21, acceptance 0 of 2): not started: card sharpened by board-1221k, work not started <!--sg:agent/board-1221k-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
