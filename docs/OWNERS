@@ -198,6 +198,7 @@ data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/doorbench.json  credit-runner  doorbench
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
+data/seeds/heldout.d/palrepl.json  live-agent  palrepl
 data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
@@ -503,6 +504,7 @@ internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorreconcile
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorbench
 internal/scenario/scenario.go  credit-runner  doorreconcile
 internal/scenario/scenario.go  credit-runner  doorstage
@@ -576,6 +578,7 @@ tools/provingground/doorbench_test.sh  credit-runner  doorreconcile
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/setup-banked.tsv  credit-runner  doorbench
+tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
@@ -603,6 +606,7 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  doorbench
+tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/stopread.sh  credit-runner  stopread
 tools/provingground/stopread_test.sh  credit-runner  stopread
 ui/lib/app.dart  credit-runner  uiarthero2

@@ -269,7 +269,7 @@
 | slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
-| palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
+| palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/palrepl.json`<br>`internal/scenario/palrepl_test.go`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | amaquiver | in-progress | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go`<br>`internal/town/ammo_test.go` | - |
@@ -368,7 +368,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3eee5676ab 12-22 11:38 `Merge agent/palrepl: Merge branch 'main' into palrepl` (palrepl)
 - eae5a90bbc 12-22 11:38 `Merge agent/drinkevents: Merge branch 'main' into drinkevents` (drinkevents)
+- b398328acb 12-22 11:34 `Merge branch 'main' into palrepl` (-)
 - 258dde2901 12-22 11:34 `Merge branch 'main' into drinkevents` (-)
 - 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
 - 6fbc0bb206 12-22 11:22 `Merge branch 'main' into fkhash8` (-)
@@ -376,6 +378,4 @@
 - 62c7a44b4e 12-22 11:14 `Merge branch 'main' into doorreconcile` (-)
 - 7d31a84c70 12-22 11:07 `Merge agent/fkdevctlopt: Merge branch 'main' into fkdevctlopt` (fkdevctlopt)
 - bae099a09f 12-22 11:05 `Merge branch 'main' into fkdevctlopt` (-)
-- 48fbeede7c 12-22 10:47 `Merge agent/observeonce: Merge branch 'main' into observeonce` (observeonce)
-- 1fad6c02fb 12-22 10:45 `Merge branch 'main' into observeonce` (-)
 <!-- statusgen:end -->
