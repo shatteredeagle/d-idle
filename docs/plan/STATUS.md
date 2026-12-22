@@ -363,6 +363,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c1c245876 12-22 10:08 `Merge agent/silentsorc-bot: Merge branch 'main' into silentsorc-bot` (silentsorc-bot)
+- ce7849d9a8 12-22 10:06 `Merge branch 'main' into silentsorc-bot` (-)
 - 9e8aba8e97 12-22 10:04 `Merge agent/act1plan: Merge branch 'main' into act1plan` (act1plan)
 - 7a4967d2e7 12-22 10:02 `Merge branch 'main' into act1plan` (-)
 - ee0fdb7d2c 12-22 09:54 `Merge agent/hygexempt: Merge branch 'main' into hygexempt` (hygexempt)
@@ -371,6 +373,4 @@
 - 3052658b1f 12-22 09:42 `Merge branch 'main' into fkrebasetests` (-)
 - d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
 - 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
-- 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
-- 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
 <!-- statusgen:end -->
