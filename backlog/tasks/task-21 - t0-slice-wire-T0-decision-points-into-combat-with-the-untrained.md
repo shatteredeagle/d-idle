@@ -12,6 +12,7 @@ labels:
   - ladder
   - T0
   - parked
+  - merged-not-verified
 milestone: m-17
 dependencies: []
 priority: low

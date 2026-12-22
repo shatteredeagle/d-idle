@@ -9,6 +9,7 @@ updated_date: '2026-11-24T17:14:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 milestone: m-23
 dependencies: []
 priority: medium

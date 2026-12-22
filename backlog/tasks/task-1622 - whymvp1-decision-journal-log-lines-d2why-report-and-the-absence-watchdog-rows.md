@@ -13,6 +13,7 @@ labels:
   - feature
   - unverified-live
   - lane-bot
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 733000

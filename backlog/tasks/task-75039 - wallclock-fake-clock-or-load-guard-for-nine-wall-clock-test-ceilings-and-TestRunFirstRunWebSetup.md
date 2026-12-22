@@ -12,6 +12,7 @@ labels:
   - bot
   - chore
   - lane-bot
+  - merged-not-verified
 milestone: m-10
 dependencies: []
 priority: medium

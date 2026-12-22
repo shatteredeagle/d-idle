@@ -9,6 +9,7 @@ updated_date: '2026-11-15T16:33:00Z'
 labels:
   - d2d
   - oracle
+  - merged-not-verified
 milestone: m-18
 dependencies: []
 priority: medium

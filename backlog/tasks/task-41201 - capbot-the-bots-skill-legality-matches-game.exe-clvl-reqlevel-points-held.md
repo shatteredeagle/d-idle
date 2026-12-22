@@ -8,6 +8,7 @@ created_date: '2026-12-10T20:33:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 36901000
