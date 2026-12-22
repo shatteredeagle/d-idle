@@ -328,6 +328,7 @@
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | skpevidence | proposed | - | `backlog/tasks/` | - |
+| ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -374,6 +375,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
+- 48e5531b65 12-22 13:18 `Merge branch 'main' into ciqueue` (-)
 - e03cc0b012 12-22 13:12 `Merge agent/litwide: Merge branch 'main' into litwide` (litwide)
 - 290befdb81 12-22 13:11 `Merge agent/splitsledger: Merge branch 'main' into splitsledger` (splitsledger)
 - a34c206a9b 12-22 13:11 `Merge agent/decisions-1222: Merge branch 'main' into decisions-1222` (decisions-1222)
@@ -382,6 +385,4 @@
 - a8bbf52f9d 12-22 13:04 `Merge branch 'main' into splitsledger` (-)
 - 4de1127892 12-22 13:04 `Merge branch 'main' into decisions-1222` (-)
 - edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
-- 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
-- 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
 <!-- statusgen:end -->
