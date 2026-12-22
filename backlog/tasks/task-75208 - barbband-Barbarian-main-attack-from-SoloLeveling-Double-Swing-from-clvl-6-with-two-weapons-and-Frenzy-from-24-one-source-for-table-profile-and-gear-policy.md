@@ -10,7 +10,8 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-14
-dependencies: []
+dependencies:
+  - TASK-75203
 priority: high
 ordinal: 69121000
 card: "barbband"
