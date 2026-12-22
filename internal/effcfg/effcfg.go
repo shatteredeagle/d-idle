@@ -52,7 +52,7 @@ const (
 type Input struct {
 	Mode       string
 	Row        string // scenario id for ModeScenario
-	Class      string // class name for a scenario's setup ("" = sorceress)
+	Class      string // class name for a scenario's setup ("" = the row's first matrix class; none is an error)
 	Repo       string // repository root (release/fork-pins.json, the scenario dir); "" = the working directory
 	StateDir   string // optional instance state dir: its tuning.json (dashboard edits) is layered over the preset and config, as the bot does
 	ConfigFile string // optional bot config JSON (its "tuning" and "profile" are layered); "" = none
@@ -175,8 +175,11 @@ func Resolve(in Input) (Config, error) {
 				return c, fmt.Errorf("effcfg: no scenario row %q", in.Row)
 			}
 			class := in.Class
+			if class == "" && len(s.Matrix.Classes) > 0 {
+				class = s.Matrix.Classes[0] // the fast tier's class
+			}
 			if class == "" {
-				class = "Sorceress"
+				return c, fmt.Errorf("effcfg: row %s: no class (none given and the row's matrix lists none); there is no default class", s.ID)
 			}
 			su, err := scenario.BuildSetup(s, class, 1)
 			if err != nil {

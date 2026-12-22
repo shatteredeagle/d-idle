@@ -1,10 +1,13 @@
 ---
 id: TASK-75406
-title: 'gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips checks silently'
-status: Proposed
+title: >-
+  gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips
+  checks silently
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:22:00Z'
+updated_date: '2026-12-22T23:17:00Z'
 labels:
   - ops
   - bug
@@ -14,19 +17,22 @@ priority: medium
 ordinal: 69232000
 card: "gatemarkers"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/gatemarkers
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "didle-gate-check.sh: a null-marker gate is PARTIAL unless its row says mode exists-ok; check.sh prints a SKIPPED line per go-only check (areas, windows) and a count in the summary. Not verified live (live box open)."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "worker host: run tools/didle-gate-check.sh and see G6 and G8 as PARTIAL until a ship-lane card sets their markers (release/gates.json is not in this card)"
 owns:
   - "tools/didle-gate-check.sh"
   - "tools/ci/check.sh"
+  - "tools/ci/check_nogo_test.sh"
+  - "tools/didle-gate-check_test.sh"
 exclusive: []
 contracts: []
+evidence: bash tools/didle-gate-check_test.sh; bash tools/ci/check_nogo_test.sh
 ---
 
 ## Description
@@ -37,8 +43,8 @@ Project review 2026-12-18 Q3-5 (V by reading): gates G6 and G8 have marker null 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 didle-gate-check.sh reports PARTIAL, not MET, for a gate whose marker is null unless the gate row says mode exists-ok
-- [ ] #2 check.sh prints one visible SKIPPED line (and counts it in the summary) when go is not on PATH, instead of skipping the areas test and Windows check silently
-- [ ] #3 tests for both with a fake gates.json and a PATH without go
+- [x] #1 didle-gate-check.sh reports PARTIAL, not MET, for a gate whose marker is null unless the gate row says mode exists-ok
+- [x] #2 check.sh prints one visible SKIPPED line (and counts it in the summary) when go is not on PATH, instead of skipping the areas test and Windows check silently
+- [x] #3 tests for both with a fake gates.json and a PATH without go
 - [ ] #4 Live check: worker host: run tools/didle-gate-check.sh and see G6 and G8 as PARTIAL until a ship-lane card sets their markers (release/gates.json is not in this card) (live check)
 <!-- AC:END -->

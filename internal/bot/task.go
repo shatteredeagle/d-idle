@@ -778,6 +778,10 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 		defer func() { r.countOwnExit(name, n, ret, context.Cause(ctx)) }()
 	}
 	if td := r.d.Task; td != nil && td.Boss != nil {
+		if hold := r.bossRestartHold(name, r.latest()); hold != nil {
+			r.holdRefused(hold)
+			return hold
+		}
 		// At most one start per bossRestartGap and name: an aborted run (no kill) must not be restarted by the next
 		// tick, 181 such starts of about 1 s each were logged in 87 minutes.
 		if last, ok := r.bossStart[name]; ok {
