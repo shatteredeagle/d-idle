@@ -14,7 +14,7 @@ priority: high
 ordinal: 69162000
 card: "fabletrack"
 no_milestone: "architecture review 2026-12-20 (owner order 2026-12-21: drive it until all of it is implemented)"
-branch: agent/board-1221g
+branch: agent/fabletrack-1222
 lane: now
 partial: true
 partial_reason: "tracker card, stays open until every item of the review is implemented"
