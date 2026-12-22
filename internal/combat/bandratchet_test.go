@@ -2,12 +2,15 @@ package combat
 
 import (
 	"encoding/json"
+	"io/fs"
 	"slices"
 	"sort"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/gear"
+	"d2lod-bot/internal/plandata"
 )
 
 // Card slband-ratchet (TASK-75304): for every plan table with a main_attack, the skill the plan attacks with at a
@@ -114,5 +117,164 @@ func TestBandRatchetCoversClasses(t *testing.T) {
 	}
 	if _, err := LookupProfile(d2.Barbarian, "no_such_build"); err == nil {
 		t.Error("unknown build did not error")
+	}
+}
+
+// Card slband-sltables (TASK-75342): the 32 build-sololeveling_*.json files have no main_attack, so the plan attack
+// is derived from their rows (nothing is added to the data). At each clvl the plan attack is the attack-kind skill
+// (bolt, ground, melee or charged in the class skill table, not blocked) holding the most points bought up to that
+// clvl; a tie goes to the skill bought first. The profile named by the file's combat key must list it in the band
+// active when exactly the skills with points are known. S: "most points" is a stand-in for SoloLeveling's own
+// attack choice (its per-phase AttackSkill config is in docs/probes/sololeveling-rowbyrow-*), so a gap here is a
+// question for the closing card, not a verdict. Quest rows count like any other row.
+//
+// V (read in this branch): the gap keys were measured with `go test ./internal/combat -run TestBandRatchetSL`; the
+// reason texts after the key are U (the skill is in no active band, why was not traced) except the two with a card.
+
+// slKnownGaps keys are "build|skill", values name the closing card ("none" = no card filed yet).
+var slKnownGaps = map[string]string{
+	"sololeveling_barbarian_start|Double Swing":       "plan swings Double Swing from clvl 6, profile band starts at 18: TASK-75208",
+	"sololeveling_druid_start|Molten Boulder":         "SL casts Molten Boulder first at clvl 6 to 12, our band lists Firestorm first (audit B3): TASK-75307",
+	"sololeveling_amazon_javazon|Power Strike":        "no Power Strike band in the lightningfury profile: none",
+	"sololeveling_amazon_javazon|Charged Strike":      "no Charged Strike band in the lightningfury profile: none",
+	"sololeveling_amazon_leveling|Jab":                "no Jab band in the profile: none",
+	"sololeveling_amazon_leveling|Power Strike":       "no Power Strike band in the profile: none",
+	"sololeveling_amazon_leveling|Charged Strike":     "no Charged Strike band in the profile: none",
+	"sololeveling_assassin_start|Wake of Fire Sentry": "sentry traps are not attack bands: none",
+	"sololeveling_barbarian_frenzy|Bash":              "frenzy profile has no Bash band at clvl 6: none",
+	"sololeveling_druid_fury|Feral Rage":              "no Feral Rage band in the fury profile: none",
+	"sololeveling_druid_rabies|Feral Rage":            "no Feral Rage band in the rabies profile: none",
+	"sololeveling_druid_rabies|Rabies":                "no Rabies band in the rabies profile: none",
+	"sololeveling_necromancer_bone|Corpse Explosion":  "same profile gap as the main_attack walk: necroband TASK-75217",
+	"sololeveling_necromancer_poison|Poison Dagger":   "no Poison Dagger band in the poison profile: none",
+	"sololeveling_paladin_start|Sacrifice":            "no Sacrifice band in the start profile: none",
+	"sololeveling_sorceress_blizzballer|Fire Ball":    "no Fire Ball band in the profile: none",
+	"sololeveling_sorceress_cold|Ice Blast":           "no Ice Blast band below the profile's Blizzard start: none",
+	"sololeveling_sorceress_start|Blizzard":           "Blizzard band starts at clvl 26, plan from 28 (profile unknown at this clvl): none",
+}
+
+// slAuditAttack are plan attacks the rows cannot show (SoloLeveling's per-phase AttackSkill choice, read in the
+// audit docs, S): build -> clvl range -> skill that must be FIRST in the active band's known attack list.
+var slAuditAttack = []struct {
+	build       string
+	from, until int
+	skill       string
+}{
+	{"sololeveling_druid_start", 6, 12, "Molten Boulder"}, // docs/probes/sololeveling-rowbyrow-druid-2026-12-21.md B3
+}
+
+type slRow struct {
+	Clvl   int `json:"clvl"`
+	Skills []struct {
+		Skill  string `json:"skill"`
+		Points int    `json:"points"`
+	} `json:"skills"`
+}
+
+// slGaps returns "build|skill" -> first clvl where the derived plan attack is in no active band, the classes seen
+// and the number of files walked.
+func slGaps(t *testing.T) (map[string]int, map[string]bool, int) {
+	t.Helper()
+	files, err := fs.Glob(plandata.FS, "build-sololeveling_*.json")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no sololeveling tables: %v", err)
+	}
+	db := loadClassData()
+	gaps := map[string]int{}
+	classes := map[string]bool{}
+	for _, f := range files {
+		raw, err := plandata.FS.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var b struct {
+			Build  string  `json:"build"`
+			Class  string  `json:"class"`
+			Combat string  `json:"combat"`
+			Rows   []slRow `json:"rows"`
+		}
+		if err := json.Unmarshal(raw, &b); err != nil {
+			t.Fatalf("%s: %v", f, err)
+		}
+		if strings.Contains(string(raw), `"main_attack"`) {
+			t.Errorf("%s has main_attack now: TestBandRatchet walks it, drop it from this walk", f)
+		}
+		i := slices.IndexFunc(allClasses, func(c d2.Class) bool { return classKey(c) == b.Class })
+		if i < 0 {
+			t.Fatalf("%s: unknown class %q", f, b.Class)
+		}
+		pr, err := LookupProfile(allClasses[i], Build(b.Combat))
+		if err != nil {
+			t.Fatalf("%s: %v", f, err)
+		}
+		classes[b.Class] = true
+		pts := map[string]int{}
+		var order []string
+		next := 0
+		for clvl := 1; clvl <= 90; clvl++ {
+			for next < len(b.Rows) && b.Rows[next].Clvl <= clvl {
+				for _, s := range b.Rows[next].Skills {
+					if pts[s.Skill] == 0 {
+						order = append(order, s.Skill)
+					}
+					pts[s.Skill] += s.Points
+				}
+				next++
+			}
+			for _, a := range slAuditAttack {
+				if a.build != b.Build || clvl < a.from || clvl > a.until {
+					continue
+				}
+				got := pr.AttackNames(clvl, func(n string) bool { return pts[n] > 0 })
+				got = slices.DeleteFunc(got, func(n string) bool { return pts[n] == 0 })
+				if k := b.Build + "|" + a.skill; len(got) == 0 || got[0] != a.skill {
+					if _, seen := gaps[k]; !seen {
+						gaps[k] = clvl
+					}
+				}
+			}
+			best := ""
+			for _, n := range order {
+				m, ok := db.skills[n]
+				if !ok || Blocked(n) || (m.Kind != KindBolt && m.Kind != KindGround && m.Kind != KindMelee && m.Kind != KindCharged) {
+					continue
+				}
+				if best == "" || pts[n] > pts[best] {
+					best = n
+				}
+			}
+			if best == "" {
+				continue
+			}
+			got := pr.AttackNames(clvl, func(n string) bool { return pts[n] > 0 })
+			if k := b.Build + "|" + best; !slices.Contains(got, best) {
+				if _, seen := gaps[k]; !seen {
+					gaps[k] = clvl
+				}
+			}
+		}
+	}
+	return gaps, classes, len(files)
+}
+
+func TestBandRatchetSL(t *testing.T) {
+	gaps, classes, n := slGaps(t)
+	if n != 32 || len(classes) != 7 {
+		t.Errorf("walk covers %d files and %d classes, want 32 files (the card says 34, the directory holds 32) and 7 classes", n, len(classes))
+	}
+	var keys []string
+	for k := range gaps {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		if _, ok := slKnownGaps[k]; !ok {
+			t.Errorf("SL plan attack %s (from clvl %d) is in no profile band; fix the profile or list it in slKnownGaps with its card", k, gaps[k])
+		}
+	}
+	for k, why := range slKnownGaps {
+		if _, ok := gaps[k]; !ok {
+			t.Errorf("slKnownGaps entry %q now agrees with its profile (%s): delete the line", k, why)
+		}
 	}
 }
