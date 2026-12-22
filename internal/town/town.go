@@ -52,6 +52,7 @@ var (
 type Town struct {
 	overPlanLogged  bool            // the belt-over-plan line was written (once per Town)
 	gradeSkipLogged bool            // the belt-grade-skipped line was written in this FillBelt call
+	beltLifts       bool            // a belt box click lifted the worn belt (d2d): beltToPack is not tried again this game (beltskip)
 	pulled          map[uint32]bool // belt potions beltgrade already pulled out for order (once each)
 	mover           invdesk.Mover   // verb-first item actions (nil: clicks only)
 	e               *env.Env
