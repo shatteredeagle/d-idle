@@ -365,14 +365,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
 - 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 - 7a7d8811b2 12-22 13:37 `Merge agent/hygsweep: Merge branch 'main' into hygsweep` (hygsweep)
 - 6931f0fb59 12-22 13:37 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 2b54895275 12-22 13:37 `Merge agent/sloutofmana: Merge branch 'main' into sloutofmana` (sloutofmana)
 - 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
 - d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
+- cb74ec1742 12-22 13:18 `Merge branch 'main' into fkjournal` (-)
 - 91cdc9e89c 12-22 13:18 `Merge branch 'main' into dxshipcheck` (-)
 - 26c9e590b9 12-22 13:18 `Merge branch 'main' into hygsweep` (-)
-- 24d5385415 12-22 13:18 `Merge branch 'main' into skpevidence` (-)
-- fdf1a892d8 12-22 13:18 `Merge branch 'main' into sloutofmana` (-)
 <!-- statusgen:end -->
