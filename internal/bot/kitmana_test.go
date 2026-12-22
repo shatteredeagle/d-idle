@@ -62,7 +62,9 @@ func TestKitCountsPackMana(t *testing.T) {
 			t.Fatalf("%v: no mana anywhere must miss mana, got MP %d minMP %d", tc.class, k.MP, k.minMP)
 		}
 		g.w.set(func(w *world) {
-			w.items = append(w.items, d2.Unit{ID: 301, Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContInventory}})
+			for i := uint32(0); i < 2; i++ { // kitMinMP is 2 here
+				w.items = append(w.items, d2.Unit{ID: 301 + i, Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContInventory}})
+			}
 		})
 		s, _ = g.w.snapshot()
 		k, _ = g.r.kitRead(s)
