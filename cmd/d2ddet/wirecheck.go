@@ -35,13 +35,6 @@ import (
 	"d2lod-bot/internal/d2dctl"
 )
 
-func init() {
-	// main.go does not know the subcommand (its card does not own it); route here before main runs.
-	if len(os.Args) > 1 && os.Args[1] == "wirecheck" {
-		os.Exit(wirecheckMain(os.Args[2:], os.Stdout, os.Stderr))
-	}
-}
-
 // defaultFlags is the engine start flag set per golden file when the file has no header (S: from the gates column of
 // data/d2dverbs/verbs.json and internal/scenario/d2dargs.go).
 var defaultFlags = map[string][]string{
