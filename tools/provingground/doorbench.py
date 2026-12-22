@@ -52,7 +52,7 @@ def seed_block(variant):
     if variant not in vs:
         die("NO-GO: variant %r is not in %s (known: %s)" % (variant, VARIANTS, ", ".join(sorted(vs))))
     reg = load(SEEDS).get("doorbench_andariel", {})
-    block = vs[variant].get("seed_block", "")
+    block = vs[variant].get("seed_block", "")  # the loader of internal/scenario requires it; a missing one is NO-GO below
     seeds = reg.get("seeds", {}).get(block)
     if not reg.get("registered_before_any_run") or not seeds:
         die("NO-GO: variant %r names seed block %r that %s does not register" % (variant, block, SEEDS))
@@ -85,8 +85,22 @@ def cmd_plan(args):
         key, cls = key_class(item)
         for v in [x for x in vs.split(",") if x]:
             block = seed_block(v)
+            only = variants()[v].get("classes")
+            if only and cls not in only:
+                print("doorbench: plan skips %s for %s (variant is only for %s)" % (v, key, ", ".join(only)), file=sys.stderr)
+                continue
             for s in (block[:n] if n else block):
                 print(key, cls, v, s)
+
+
+def apply_variant(row, variant):
+    """The one applier is Go (scenario.DoorVariants.Apply through `d2scenario door-apply`), so the driver and its tests cannot drift from it.
+    DB_APPLY overrides the command (a prebuilt d2scenario on the worker host)."""
+    cmd = os.environ.get("DB_APPLY", "go run ./cmd/d2scenario").split() + ["door-apply", "-variants", VARIANTS, variant]
+    p = subprocess.run(cmd, input=json.dumps(row), capture_output=True, text=True, cwd=REPO)
+    if p.returncode != 0:
+        die("NO-GO: variant %s: %s" % (variant, p.stderr.strip() or "door-apply failed"))
+    return json.loads(p.stdout)
 
 
 def cmd_row(args):
@@ -97,14 +111,14 @@ def cmd_row(args):
         die("NO-GO: seed %d is not in the registered block of variant %r" % (seed, variant))
     f = load(ROWS)
     rows = {s["id"]: s for s in f["scenarios"]}
-    rid = "doorbench.andariel.%s.%s" % (cls.lower(), variant)
-    row = rows.get(rid)
-    if row is None:  # a variant without a row of its own runs the baseline template
-        row = json.loads(json.dumps(rows.get("doorbench.andariel.%s.baseline" % cls.lower()) or die("no template row for %s" % cls)))
-        row["id"] = rid
-    row["variant"] = variant
-    row["pre"]["from_save"] = key
+    base = "doorbench.andariel." + cls.lower()
+    row = rows.get(base + "." + variant) or rows.get(base + ".baseline") or die("no template row for %s" % cls)
+    row = json.loads(json.dumps(row))
+    row["id"] = base
+    row["pre"]["from_save"] = key  # before the applier: a stage write on a from_save row sets pre.bench_stage
     row["matrix"] = {"classes": [cls], "seeds": [seed]}
+    row = apply_variant(row, variant)
+    rid = row["id"]
     f["scenarios"] = [row]
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "doorbench.json"), "w") as o:

@@ -121,6 +121,9 @@ type Pre struct {
 	Level int    `json:"level,omitempty"`
 	// FromSave starts the hero from an earned save of this milestone instead of setup verbs (earned.go; the run is EARNED).
 	FromSave string `json:"from_save,omitempty"`
+	// BenchStage lets a from_save row also write the door bench stage (belt, pack, merc; doorbench.go). Only the door bench rows
+	// set it: the row is CHEATED and bench-only (never Earned, never counted toward a gate; the label is Unverified).
+	BenchStage bool `json:"bench_stage,omitempty"`
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`

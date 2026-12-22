@@ -237,11 +237,14 @@ func (s Scenario) validateFromSave() error {
 	if !validID(p.FromSave) {
 		return fmt.Errorf("%s %q: not a milestone id", at, p.FromSave)
 	}
+	if p.BenchStage && !(strings.Contains(s.Provenance, "BENCH-ONLY") && strings.Contains(s.Provenance, "CHEATED")) {
+		return fmt.Errorf("%s with bench_stage: provenance must say BENCH-ONLY CHEATED", at)
+	}
 	var writes []string
 	for name, set := range map[string]bool{
 		"level": p.Level > 0, "gold": p.Gold > 0, "stash": p.Stash > 0, "difficulty": p.Difficulty != "" && p.Difficulty != "normal", "waypoints": len(p.Waypoints) > 0,
-		"quests": len(p.Quests) > 0, "save_edit": p.SaveEdit != nil, "items": len(p.Items) > 0, "belt": len(p.Belt) > 0, "merc": p.Merc != nil, "merc_level": p.MercLevel > 0,
-		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0, "pack": len(p.Pack) > 0, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
+		"quests": len(p.Quests) > 0, "save_edit": p.SaveEdit != nil, "items": len(p.Items) > 0, "belt": len(p.Belt) > 0 && !p.BenchStage, "merc": p.Merc != nil && !p.BenchStage, "merc_level": p.MercLevel > 0 && !p.BenchStage,
+		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0, "pack": len(p.Pack) > 0 && !p.BenchStage, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
 		"spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0,
 	} {
 		if set {
@@ -255,7 +258,7 @@ func (s Scenario) validateFromSave() error {
 	if p.Start == StartField {
 		return fmt.Errorf("%s with start field: a field start needs the warp, which makes the run CHEATED (design 6.3)", at)
 	}
-	if cheatedWord.MatchString(s.Provenance) {
+	if cheatedWord.MatchString(s.Provenance) && !p.BenchStage {
 		return fmt.Errorf("%s: provenance names CHEATED or IMPOSSIBLE; an earned-save scenario is EARNED", at)
 	}
 	return nil
@@ -279,6 +282,12 @@ func (s Scenario) CheckProvenance() error {
 		}
 		if tag == SetupGate && !strings.Contains(s.Provenance, SetupGate) {
 			return fmt.Errorf("scenario %s (%s): the setup is SETUP-GATE (gate profile %s) but provenance does not say SETUP-GATE", s.ID, c, s.Pre.GateProfile)
+		}
+		if s.Pre.BenchStage && s.Pre.FromSave != "" {
+			if tag != SetupCheated {
+				return fmt.Errorf("scenario %s (%s): bench_stage must build a CHEATED setup, got %s", s.ID, c, tag)
+			}
+			continue
 		}
 		if s.Pre.FromSave != "" && tag != SetupEarned && !(tag == SetupEquipped && s.Pre.GearTier != "") {
 			return fmt.Errorf("scenario %s (%s): from_save but the setup is %s", s.ID, c, tag)
