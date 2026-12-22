@@ -313,6 +313,7 @@
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
+| wirefix | in-progress | - | `cmd/d2ddet`<br>`internal/d2dctl/testdata/wire`<br>`docs/probes/dx-wirelive.md` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/lines_test.go`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
@@ -384,7 +385,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2ddbe7820 12-22 16:07 `Merge agent/wirefix: Merge branch 'main' into wirefix` (wirefix)
 - a67150712a 12-22 16:07 `Merge agent/amazonassassin: Merge branch 'main' into amazonassassin` (amazonassassin)
+- bf03e8bc0a 12-22 15:58 `Merge branch 'main' into wirefix` (-)
 - 96c0d20d6b 12-22 15:58 `Merge branch 'main' into amazonassassin` (-)
 - 8bc93e58e3 12-22 15:57 `Merge agent/fkfollow2: Merge branch 'main' into fkfollow2` (fkfollow2)
 - a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
@@ -392,6 +395,4 @@
 - 280d64306c 12-22 15:56 `Merge agent/cheatsrespec: Merge branch 'main' into cheatsrespec` (cheatsrespec)
 - 637a1df672 12-22 15:51 `Merge branch 'main' into fkfollow2` (-)
 - 547d68330f 12-22 15:51 `Merge branch 'main' into classchain` (-)
-- aed6e4d7ac 12-22 15:51 `Merge branch 'main' into darkcand` (-)
-- 90ec73b354 12-22 15:51 `Merge branch 'main' into cheatsrespec` (-)
 <!-- statusgen:end -->
