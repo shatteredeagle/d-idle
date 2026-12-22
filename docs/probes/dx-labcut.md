@@ -91,3 +91,46 @@ Smoke (V run, `tools/d2ddet/wirecheck.sh`, exit 1 for both): candidate 17 blocks
 
 ## Known property: same-binary pair.sh runs diverge (V, lane-lab 2026-12-22)
 Old against old on the shipped default (`d2d.line20261209-e882f88b-linuxbuild`, seed 101, 12000 ticks, two serial runs under load 20 to 35): commands-only DIFFERENT at command index 2430; FULL=1 DIVERGE at record 73 (tick 15, `state` reply 6bbc563226a3 against 993f9dade566, the reply differs for the same command); journals 66781 and 64881 lines. The same symptom was recorded for the earlier determinism run of 2026-12-17 (record 73, tick 15). Cause U (load or wall clock, the d2bot.det start-up, or the shipped line itself). Consequence: AC2 is based on the scripted scenario-runner arms, not on pair.sh pairs; the cause is a separate lab card (diagnosis: quiet-box run of 100 ticks, then the field that differs). Output: ~/.cache/dxlabcut-ac2/oo-101.out.
+
+## AC2 scenario-runner arms (2026-12-22, lane dxlabsr)
+
+All V by the commands below, worker host, nice 19, through `tools/agentrun.sh dxlabsr`. Fork checkout read only (no branch, no `bin/` change, `d2d.current` untouched).
+
+Binaries:
+- NEW = the clean candidate, fork `dx-cmdfeed` `ff1c0d9cd`: `bin/d2d.cmdfeed-ff1c0d9c-clean-linuxbuild` (sha256 `a04d14a4...`, same as `build-cmdfeed-clean/apps/d2d/d2d`; banner `Git hash: ff1c0d9cd`). `scenario-run` was a separate target and not yet built there: `ninja -C build-cmdfeed-clean -j4 scenario-run` (nice 19, 1-min load 29 at start), result `build-cmdfeed-clean/tools/scenario-run/scenario-run` (sha256 `a04d...` is the d2d; the runner's own prefix is `60613234`).
+- OLD = `build-line-20261219/tools/scenario-run/scenario-run` (sha256 prefix `89ef73a9`). Its banner says `039748532`, not `16d447f33`: the stamp is taken at configure time and is stale. The content is the `16d447f33` state: its `statehash.cpp.o` is byte-identical (sha256 `b8ba14de33...`, size 242576) to the one in `build-journal`, `build-verbfiles` and the new `build-cmdfeed-clean`, and the object was built 11:11:07, 27 s before commit `16d447f33` (the fkhash8 statehash change, which `039748532..16d447f33` adds). So OLD and NEW hash the same members (V, cmp of objects). The banner mismatch is a note for the record, not a difference in the code under test.
+- Extra reference arm (not the AC arm) = `build-line-old` (older line build, statehash object 247128 bytes, built 09:28, tip not recorded here, U): a build from before fkhash8, to show the hash-column change is visible when it is there.
+
+Scenarios (8; data `D2_MPQ_DIR` = the lab data dir; files under the lab dir `sr-work/`): `p5-out/p5a.json`, `p5-out/p5b.json`, `p5-out/p5a_seed4.json` (sr-p5 proof), `gate2-scn/mb-missile.json`, `gate2-scn/mb-bow.json`, `gate-out/x-dc-andariel.json`, `gate-scn/mb-andariel.json`, `gate-scn/mb-bosses.json`.
+
+Command (per scenario, binary, repeat 1 and 2; script `run.sh` in the agent's cache dir):
+
+    D2_MPQ_DIR=<lab data dir> nice -n 19 <scenario-run> <scenario.json> --events <k>.<old|new>.<1|2>.ev > <k>.<old|new>.<1|2>.raw
+    grep -E '^(H |events |done )' <raw> > <out>      # the H lines (tick, fnv, sha256, rounded, monsters), the events digest, done tick; the raw file also has timestamps
+
+Comparisons: `cmp` of the `.ev` files and of the filtered `.out` files; `sha256sum` of the `.ev`.
+
+Results (V; all 32 runs exit 0):
+
+| scenario | ticks | H lines | event lines | events sha256 prefix (old1 old2 new1 new2) | old1=old2 | new1=new2 | old=new (events, H lines) |
+|---|---|---|---|---|---|---|---|
+| p5a | 3300 | 132 | 51 | `6e638655` x4 | yes | yes | equal, 0 of 132 differ |
+| p5b | 3300 | 132 | 70 | `e49b1e9e` x4 | yes | yes | equal, 0 of 132 |
+| p5a_seed4 | 3300 | 132 | 37 | `c03f8122` x4 | yes | yes | equal, 0 of 132 |
+| mb-missile | 3320 | 166 | 195 | `de8e7830` x4 | yes | yes | equal, 0 of 166 |
+| mb-bow | 3320 | 166 | 212 | `e7fe0579` x4 | yes | yes | equal, 0 of 166 |
+| x-dc-andariel | 1000 | 50 | 6 | `21b8b404` x4 | yes | yes | equal, 0 of 50 |
+| mb-andariel | 600 | 30 | 44 | `ea3a201e` x4 | yes | yes | equal, 0 of 30 |
+| mb-bosses | 600 | 30 | 47 | `ad4d89cb` x4 | yes | yes | equal, 0 of 30 |
+
+The p5a and p5b event digests equal the ones recorded in sr-p5-proof.md (`6e638655...`, `e49b1e9e...`) (S, same values).
+
+Classification of every difference:
+- old against new (OLD = `16d447f33` content, NEW = `ff1c0d9cd`): none. Events files, H lines (all four columns), events digest and done tick are byte-equal for all 8 scenarios. Expected, because the candidate's commits over `16d447f33` (`b4e94518a` verbfiles, `eaf4dd564` journal, `ff1c0d9cd` cmdfeed) are fork-only files, and the statehash object is identical.
+- new against new, old against old (repeat): none.
+- Extra arm, pre-fkhash8 build against NEW: events files equal for 6 of 8 (p5a, p5b, p5a_seed4, mb-missile, x-dc-andariel, mb-andariel); every H line differs in the sha256 and rounded columns (132/132, 166/166, 50/50, 30/30; the first fnv column and monsters column are equal for the six) = the expected hash-column change of fkhash8 (`16d447f33`), class (i). `mb-bow` (215 against 212 event lines) and `mb-bosses` (46 against 47) differ in the events too, and there the first column differs as well: an engine difference between that older build and the line tip, class (ii) by construction (an older line build; not classified further, U, and not part of AC2 because OLD for AC2 is `16d447f33`). 
+- Unexplained differences between OLD and NEW: none.
+
+Limits (stated plainly): (1) the scenarios cover cast, hit, hurt, kill and missile events (see dx-fkjournal.md); the kinds miss, block, refuse are not shown to occur in these files (U, same gap as there). (2) These arms run the scenario runner, not the d2d verb path of the lab game (`pair.sh` is not used; see the known property above). (3) The old/new `d2d` binaries were not run; only their scenario-runner builds (same fork tree, same libraries). (4) `build-line-20261219` is a build whose banner hash is stale (see above); the statement "content is 16d447f33" rests on the object cmp and the build time, not on the banner.
+
+AC2 reading: the scripted arms are equal old against new and new against new on 8 scenarios, with no unexplained difference. Whether this meets AC2 as the owner meant it (the ten pair runs were replaced by these arms) is the coordinator's decision; the AC box is not ticked here.
