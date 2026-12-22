@@ -323,7 +323,6 @@
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
 | act1floors | proposed | - | `docs/probes/act1-floors-2026-12-22.md` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
-| codegraphdoc | proposed | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
