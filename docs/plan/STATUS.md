@@ -391,6 +391,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9f83aea37d 12-22 16:39 `Merge agent/beltlift: Merge branch 'main' into beltlift` (beltlift)
+- e83f64ed23 12-22 16:32 `Merge branch 'main' into beltlift` (-)
 - 1a96c1d14f 12-22 16:25 `Merge agent/stopread: Merge branch 'main' into stopread` (stopread)
 - b18c204664 12-22 16:25 `Merge agent/silentsorc-lab: Merge branch 'main' into silentsorc-lab` (silentsorc-lab)
 - d55cc44e69 12-22 16:25 `Merge agent/dldate: Merge branch 'main' into dldate` (dldate)
@@ -399,6 +401,4 @@
 - 73a6cfa300 12-22 16:18 `Merge branch 'main' into silentsorc-lab` (-)
 - f9fbfae194 12-22 16:18 `Merge branch 'main' into dldate` (-)
 - cf7a252b7c 12-22 16:18 `Merge branch 'main' into jnllean` (-)
-- c3e34072bf 12-22 16:17 `Merge agent/followcards: Merge branch 'main' into followcards` (followcards)
-- 3ce20f4c01 12-22 16:15 `Merge branch 'main' into followcards` (-)
 <!-- statusgen:end -->
