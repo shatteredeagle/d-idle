@@ -49,6 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1291 | 1047 | 4 | 0 | 121 | 0 | 80 | 81% | 2026-12-22 | 266 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| m-18 Upstream PRs (decomp) | 160 | 158 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-22 | 1 | TASK-75340 pvpdeath3 |
 | m-10 Backlog and merge tooling | 107 | 99 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-21 | 15 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-14 Proving Ground and lab | 239 | 175 | 2 | 0 | 21 | 0 | 38 | 73% | 2026-12-21 | 135 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
 | m-8 Fork and upstream sync | 41 | 26 | 0 | 0 | 0 | 0 | 15 | 63% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
@@ -65,7 +66,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-16 Quests and navigation | 148 | 117 | 0 | 0 | 26 | 0 | 2 | 79% | 2026-12-16 | 32 | TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |
-| m-18 Upstream PRs (decomp) | 159 | 158 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-12 | 1 | - |
 | m-25 Fidelity gates | 32 | 26 | 0 | 0 | 0 | 0 | 0 | 81% | 2026-12-11 | 7 | - |
 | m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
 | m-5 Vault tabs | 43 | 38 | 0 | 0 | 2 | 0 | 1 | 88% | 2026-12-10 | 2 | TASK-1333 fam-vaulttabs |
