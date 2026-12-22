@@ -1,0 +1,152 @@
+package scenario
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const doorVariantsFile = "../../data/doorbench/variants.json"
+
+func doorBase(t *testing.T) Scenario {
+	t.Helper()
+	f, err := LoadFile("../../tools/provingground/scenarios/earnedsave.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range f.Scenarios {
+		if s.ID == "arena.andariel.sorceress.from-earned-save" {
+			return s
+		}
+	}
+	t.Fatal("earned save row not found")
+	return Scenario{}
+}
+
+func TestDoorVariantsFile(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.FromSlash("../../docs/knobs.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, dv := range v.Variants {
+		for k := range dv.Knobs { // lever freeze: a variant may only set a knob that exists
+			if !strings.Contains(string(b), "| "+k+" |") {
+				t.Errorf("variant %s: knob %s is not in docs/knobs.md", name, k)
+			}
+		}
+	}
+	for _, n := range []string{"stage-line-35", "merc-off"} {
+		if v.Variants[n].Blocked == "" {
+			t.Errorf("%s should be blocked until a knob or op exists", n)
+		}
+	}
+}
+
+// Two builds: the fire table the row plays and the Nova table; both must stay valid for the class (Validate).
+func TestDoorApplyBuildTwoBuilds(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	base := doorBase(t)
+	for name, want := range map[string]string{"fireball": "sorceress_leveling_vitfirst", "nova": "sololeveling_sorceress_blova"} {
+		s, err := v.Apply(base, name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if s.Trigger.Build != want || s.ID != base.ID+".door."+name {
+			t.Errorf("%s: build %q id %q", name, s.Trigger.Build, s.ID)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		if s.Pre.FromSave != base.Pre.FromSave || strings.Contains(s.Provenance, "CHEATED") {
+			t.Errorf("%s: a build variant must keep the earned save and the provenance", name)
+		}
+	}
+	if base.Trigger.Build != "sorceress_leveling_vitfirst" {
+		t.Error("Apply changed the base row")
+	}
+}
+
+func TestDoorApplyKnobsMergeAndDoNotAlias(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "retreat-off", "drink-early")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Trigger.Knobs["boss.retreat"] != float64(0) && s.Trigger.Knobs["boss.retreat"] != 0 {
+		t.Errorf("boss.retreat = %v", s.Trigger.Knobs["boss.retreat"])
+	}
+	if s.Trigger.Knobs["leveler.gearScore"] == nil || s.Trigger.Knobs["boss.drinkPct"] == nil {
+		t.Errorf("knobs not merged over the row's: %v", s.Trigger.Knobs)
+	}
+	if _, ok := base.Trigger.Knobs["boss.drinkPct"]; ok || base.Trigger.Knobs["boss.retreat"] != 1 && base.Trigger.Knobs["boss.retreat"] != float64(1) {
+		t.Errorf("base knobs were changed: %v", base.Trigger.Knobs)
+	}
+	if err := s.Validate(); err != nil {
+		t.Error(err)
+	}
+	if _, err := v.Apply(base, "retreat-on", "retreat-off"); err == nil {
+		t.Error("two variants for one knob must be refused")
+	}
+}
+
+// A stage write is a SETUP write. On a fresh-hero row (a second class table, not the earned save) it validates and is
+// tagged CHEATED; on the from_save row Validate refuses it by name today: that is the gap named in the card.
+func TestDoorApplyStage(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "potions-high", "merc-on")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Pre.Belt) != 8 || len(s.Pre.Pack) != 2 || s.Pre.Merc == nil || *s.Pre.Merc != 0 || s.Pre.MercLevel != 18 {
+		t.Errorf("stage not written: %+v", s.Pre)
+	}
+	err = s.Validate()
+	if err == nil || !strings.Contains(err.Error(), "belt") || !strings.Contains(err.Error(), "merc") {
+		t.Errorf("from_save with stage writes should be refused naming belt and merc, got %v", err)
+	}
+	if !strings.Contains(s.Provenance, "BENCH-ONLY CHEATED") {
+		t.Error("stage row must say CHEATED in its provenance")
+	}
+	if len(base.Pre.Belt) != 0 || base.Pre.Merc != nil {
+		t.Error("Apply changed the base row")
+	}
+	// the same variant on a verb-built hero (no from_save) is a valid CHEATED setup
+	free := base
+	free.Pre.FromSave, free.Pre.Level = "", 18
+	s, err = v.Apply(free, "potions-low")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Validate(); err != nil {
+		t.Error(err)
+	}
+	if _, err := v.Apply(base, "potions-low", "potions-high"); err == nil {
+		t.Error("two potion variants must clash")
+	}
+}
+
+func TestDoorApplyRefusesBlockedAndUnknown(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	for _, n := range []string{"merc-off", "stage-line-35", "stage-line-60"} {
+		if _, err := v.Apply(base, n); err == nil || !strings.Contains(err.Error(), n) || !strings.Contains(err.Error(), "blocked") {
+			t.Errorf("%s: %v", n, err)
+		}
+	}
+	if _, err := v.Apply(base, "nope"); err == nil {
+		t.Error("unknown variant")
+	}
+	if _, err := v.Apply(base); err == nil {
+		t.Error("no variant")
+	}
+}
