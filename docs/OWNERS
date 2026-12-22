@@ -510,8 +510,6 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
-tools/provingground/run.sh  credit-runner  cfg3arm
-tools/provingground/run_knobs3way_test.sh  credit-runner  cfg3arm
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
