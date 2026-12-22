@@ -19,7 +19,7 @@ lane: next
 verified: U
 result: "docs only, not verified live: table docs/probes/fable-gaps-2026-12-22.md (133 rows) and 14 cards filed (75352 to 75364, 75366); statuses read from origin/main and the ops repo, counts by keyword script"
 evidence: "tools/preflight-local.sh and python3 -I tools/backlog/check.py clean on branch agent/fablegaps"
-controls: TODO
+controls: "free: read-only table of review recommendations; no run, no hero, no measurement; every status cites a file, card or git command"
 owns:
   - "docs/probes/fable-gaps-2026-12-22.md"
   - "backlog/tasks/"
