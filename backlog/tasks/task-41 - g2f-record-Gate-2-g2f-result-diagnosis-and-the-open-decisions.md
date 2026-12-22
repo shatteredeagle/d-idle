@@ -9,6 +9,7 @@ labels:
   - ops
   - chore
   - gate
+  - merged-not-verified
 milestone: m-0
 dependencies: []
 priority: high

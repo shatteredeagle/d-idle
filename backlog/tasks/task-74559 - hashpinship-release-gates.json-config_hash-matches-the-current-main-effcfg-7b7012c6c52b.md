@@ -20,7 +20,7 @@ no_milestone: "owner order 2026-12-15"
 branch: agent/hashpin
 lane: next
 verified: U
-evidence: "merged via queue #3340 (commit bbe0fbe, 2026-12-15); verified live"
+evidence: "merged via queue #3340 (commit bbe0fbe, 2026-12-15); not verified live"
 owns:
   - "release/gates.json"
 exclusive: []
