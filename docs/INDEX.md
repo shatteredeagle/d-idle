@@ -30,7 +30,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0017-direction-fun-first-2026-11-07.md](adr/0017-direction-fun-first-2026-11-07.md): 0017: Direction for the next two weeks: find the fun first
 - [0018-fun-loop-expedition-ledger-2026-11-07.md](adr/0018-fun-loop-expedition-ledger-2026-11-07.md): 0018: d.idle's loop is the Expedition Ledger; Act 1 content is the Codex; carry-over is a Hall of Fame first (status: item 6 amended 2026-11-30 (user): skills are never locked by quests, bosses or finds (Skills.txt level and...)
 - [0019-pacts-and-unlocks-2026-11-07.md](adr/0019-pacts-and-unlocks-2026-11-07.md): 0019: Pacts are opt-in challenge rules with meta rewards; information and watch features unlock progressively
-- [0020-proving-ground-and-stat-skill-agency.md](adr/0020-proving-ground-and-stat-skill-agency.md): 0020: Proving Ground first; the player spends every point; intent arbiter; class order
+- [0020-proving-ground-and-stat-skill-agency.md](adr/0020-proving-ground-and-stat-skill-agency.md): 0020: Proving Ground first; the player spends every point; intent arbiter; class order (status: the arbiter shadow it describes is retired (shadowout merged; owner 2026-12-22); the current docs are...)
 - [0021-input-rule-verb-key-click.md](adr/0021-input-rule-verb-key-click.md): 0021: Input rule: verb, then key, then verified click
 - [0022-hero-knowledge-reads-never-cheat.md](adr/0022-hero-knowledge-reads-never-cheat.md): 0022: Hero knowledge: engine facts exposed as reads never make a run CHEATED
 - [0023-fidelity-by-rule-differentials.md](adr/0023-fidelity-by-rule-differentials.md): 0023: Fidelity acceptance: per-rule differentials replace the A:B verdict; no play on Game.exe
@@ -285,7 +285,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ab-design.md](ab-design.md): A/B protocol for bot changes on d2d (change m2-abdesign) (status: current. Tags: V = computed from committed data with `tools/ab/paired.py`, U = inference. Contract:...)
 - [ab-merc.md](ab-merc.md): abmerc: paired A/B of the merc revive reserve (late-start variant) (status: harness proven by a dry run (2026-11-06); the full 16-run A/B has NOT been run. Design: docs/ab-design.md...)
 - [act-plan.md](act-plan.md): Act plan: per-class recommended levels (TASK-250, card actplan) (status: current. Replaces the hard-coded "level up to 17" Andariel hold (ADR 0011 interim 15 / 17).)
-- [act1check.md](act1check.md): Act 1 check: log lines and report section
+- [act1check.md](act1check.md): Act 1 check: log lines and report section (status: refreshed 2026-12-22 (card act1epicdoc). Quest kinds follow `data/questboard/act1.json`: only...)
 - [act2.md](act2.md): Normal Act 2 (agent ACT2, offline)
 - [act3.md](act3.md): Normal Act 3 plan (agent ACT3PLAN, docs only) - also holds the shared work list for Acts 3-5 (status: OFFLINE PLAN: never run live; 250+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
 - [act4.md](act4.md): Normal Act 4 plan (agent ACT3PLAN, docs only) (status: OFFLINE PLAN: never run live; 400+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
@@ -522,7 +522,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `epics/`
 
-- [epic-act1.md](epics/epic-act1.md): epic-act1: Act I complete in Normal (status: PARTLY STALE 2026-12-12: the Blockers list below is from 2026-11-25 and no longer the real REDs (Andariel...)
+- [epic-act1.md](epics/epic-act1.md): epic-act1: Act I complete in Normal (status: REFRESHED 2026-12-22 (card act1epicdoc). Blockers and Status below match `data/questboard/act1.json` and...)
 - [epic-act2.md](epics/epic-act2.md): epic-act2: Act II complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)
 - [epic-act3.md](epics/epic-act3.md): epic-act3: Act III complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)
 - [epic-act4.md](epics/epic-act4.md): epic-act4: Act IV complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)
@@ -1037,6 +1037,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [offline-decomp21-2026-11-14.md](upstream/offline-decomp21-2026-11-14.md): Offline upstream work, 2026-11-14 (card decomp21, TASK-440, Sonnet) (status: current. Two pipeline items taken to "ready for the verifier" while the worker host was off limits (no...)
 - [pack-inventory-2026-12-17.md](upstream/pack-inventory-2026-12-17.md): Upstream pack inventory, 2026-12-17: every draft and decomp finding against the PR contract (status: current (card packinv, TASK-74897, 2026-12-17; corrected by card packinv2, TASK-74961, same day: the cairn...)
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
+- [pr-body-corrections-2026-12-22.md](upstream/pr-body-corrections-2026-12-22.md): Corrected bodies for two merged upstream PRs (DRAFT, not posted) (status: DRAFT, nothing posted. Owner 2026-12-22 allowed correcting the two public PR bodies (rows SR-2 and SR-5 of...)
 - [pr-queue.md](upstream/pr-queue.md): Upstream PR queue (d2d fidelity fixes against game.exe 1.14d) (status: current, 2026-11-11 (card TASK-332, agent prprep). Audit of every local candidate against upstream main...)
 - [pr921-modding-review-DRAFT.md](upstream/pr921-modding-review-DRAFT.md): DRAFT review of psi29a/d2decomped#921 (modding and automation design), NOT POSTED (status: draft for the user's go (card pr921, TASK-1519). Nothing is posted, commented or reviewed on GitHub. Tags:...)
 - [prfix7-p04-r3-2026-11-15.md](upstream/prfix7-p04-r3-2026-11-15.md): P04 r3: the first verifier's required changes applied (2026-11-15, card prfix7, TASK-509) (status: current. Private fork branch `fid/hitrec-interrupt-r3` (private remote only, never force-pushed): oracle...)
@@ -1170,6 +1171,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
+- [codegraph-verdict-2026-12-22.md](process/codegraph-verdict-2026-12-22.md): codegraph verdict, 2026-12-22 (status: tally of the codegraph measurement (cards TASK-75261 pilot, TASK-75277 deploy); proposes one decision...)
 - [coderabbit-prescan.md](process/coderabbit-prescan.md): CodeRabbit pre-scan runbook (d-idle repo and the d2decomped fork) (status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs...)
 - [combat-reads.md](process/combat-reads.md): Combat read verbs (dlv-reads, TASK-721) (status: current 2026-11-21. Fork side (private forge, branch didle/combat-reads-20261121, tip 81b191a94) built and...)
 - [contracts-after-openspec.md](process/contracts-after-openspec.md): Contracts after OpenSpec: design (status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5...)
@@ -1280,6 +1282,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [public-split.md](process/public-split.md): Public split: rules going forward (change `pubsplit`) (status: cut done 2026-10-31: GitHub `main` is primary; the the private forge steps below are the historical plan.)
 - [queue-changes-2026-12-21.md](process/queue-changes-2026-12-21.md): Merge queue changes, 2026-12-21 (procq) (status: current. Source: the process review R1 of 2026-12-21 (items 1, 4a, 6, 8). The code is in the private ops...)
 - [queue-failed-triage-2026-12-10.md](process/queue-failed-triage-2026-12-10.md): Failed merge queue entries: triage 2026-12-10 (status: point-in-time triage; the queue itself (`tools/mergeq.sh list`) is the live source.)
+- [queue-feeder.md](process/queue-feeder.md): Queue feeder and idle report (status: current (card queuefeeder, TASK-75395). Offline only; the live check (box 4 of the card) is the owner's.)
 - [queuespeed.md](process/queuespeed.md): Queue speed changes (TASK-312) (status: current. Source: docs/research/merge-queue-profile-2026-11-11.md. Code lives in the ops repo...)
 - [quiet-worker-gaming-mode.md](process/quiet-worker-gaming-mode.md): Gaming mode for the worker host (options A and D of the quiet-worker analysis) (status: current. Follows `docs/process/quiet-worker-options-2026-12-11.md` (owner decision 2026-12-11).)
 - [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
@@ -1377,6 +1380,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-floors-2026-12-22.md](probes/act1-floors-2026-12-22.md): Act 1 floors, leg by leg and class by class (2026-12-22) (status: current, docs and data audit for TASK-936 box 5 (card act1floors, TASK-75407). Read-only on code, nothing...)
 - [act1-plan-2026-12-22.md](probes/act1-plan-2026-12-22.md): Act 1 epic plan (TASK-936), boxes against offline, lab and blocked (2026-12-22) (status: current, docs only, read from `origin/main` `6f5c65921e` (card act1plan, TASK-75371). No game, no Go,...)
 - [act1-ready-amazon-2026-12-20.md](probes/act1-ready-amazon-2026-12-20.md): Act 1 readiness audit: Amazon (2026-12-20) (status: research, docs only. Read-only audit on origin/main `3a56f49d83`: no code edit, no run, no game. Owner...)
 - [act1-ready-assassin-2026-12-20.md](probes/act1-ready-assassin-2026-12-20.md): Act 1 readiness audit: Assassin, 2026-12-20 (status: read-only offline audit (no code, no run, no game). Owner 2026-12-20: "get all classes ready for Act 1"....)
@@ -1516,6 +1520,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [darklaunch-ready-arbiter-2026-12-03.md](probes/darklaunch-ready-arbiter-2026-12-03.md): Are the arbiter control switches ready to be default-on? (card readyarb, 2026-12-03) (status: current. TEST AND REPORT only: no default was changed. Tags: V = read this run from logs, results.json and...)
 - [darklaunch-ready-combat-2026-12-03.md](probes/darklaunch-ready-combat-2026-12-03.md): Dark-launch readiness test, four combat switches (2026-12-03) (status: current (card readycombat, TASK-1603; docs, scenario data and one stats script; no code, no default and no...)
 - [darklaunch-ready-town-quests-vault-2026-12-03.md](probes/darklaunch-ready-town-quests-vault-2026-12-03.md): Dark-launch readiness test: town.plan, quests.stepExec, loot.vaultTabs, items.advisor (card readytown,... (status: current (TASK-1602). Test and report only: no default, knob row or data file was changed. Owner approved...)
+- [deathcards-2026-12-22.md](probes/deathcards-2026-12-22.md): Death-by-area cards: catafarm, cave1 (2026-12-22) (status: current, docs only (cards catafarm TASK-75421, cave1 TASK-75422). Read-only on code and data; nothing ran,...)
 - [deathsum-2026-12-16.md](probes/deathsum-2026-12-16.md): deathsum: what kills the Paladin before Andariel (seeds 6108 and 6109, 2026-12-16) (status: research note, docs only, nothing run in the game. Card TASK-74685 (agent deathsum). Consumer: the next...)
 - [delivery-upkeep-scenario-2026-12-04.md](probes/delivery-upkeep-scenario-2026-12-04.md): combat.deliveryUpkeep, buffs-stay-up scenario on the Mac lab (2026-12-04) (status: current (card dlcheck, owner hold on the graduation of branch agent/dlgrad1, TASK-1657). Tags: V = read in...)
 - [den-of-evil-arm-2026-12-12.md](probes/den-of-evil-arm-2026-12-12.md): Den of Evil paired arm: plan for the night slots (2026-12-12) (status: proposal, docs only, nothing run. Card den-of-evil-arm. Owner decides. Tags: V = read in a repo file...)
@@ -1538,10 +1543,13 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkhash8.md](probes/dx-fkhash8.md): dx-fkhash8: the state hash covers the upstream members the line merge skipped (status: current, 2026-12-22 (card fkhash8, TASK-75384). Follow-up of fkline (TASK-75128). Fork code and the fork...)
+- [dx-fkjournal.md](probes/dx-fkjournal.md): dx-fkjournal: the combat journal sits on upstream's event sites (status: written 2026-12-22 (card fkjournal, TASK-75133; plan item 20 of...)
 - [dx-fkline.md](probes/dx-fkline.md): dx-fkline: one fork line with upstream main, the runner and its two fixes (status: written 2026-12-22 (card fkline, TASK-75128; plan item 11 of ../research/devctl-exit-plan-2026-12-19.md,...)
 - [dx-fkverbfiles.md](probes/dx-fkverbfiles.md): dx-fkverbfiles: the fork's verbs live in fork-only files (status: written 2026-12-22 (card fkverbfiles, TASK-75130; plan item 13 of...)
+- [dx-labcut.md](probes/dx-labcut.md): dx-labcut: moving the lab default binary to the scenario-runner line (prepared, NOT flipped) (status: prepared 2026-12-22 (card dxlabcut, TASK-75136, plan item 16, gate D4 of...)
 - [dx-shipcheck.md](probes/dx-shipcheck.md): dx-shipcheck: where the d2d control socket lives and who can reach it in a shipped build (status: record of card dxshipcheck (TASK-75132, plan item 15, risk R7 of...)
 - [dx-toolsweep.md](probes/dx-toolsweep.md): dx-toolsweep: every tool that opens the d2d control socket or builds d2d arguments itself (status: record of card dxtoolsweep (plan item 4, docs/research/devctl-exit-plan-2026-12-19.md section 5.1; owner...)
 - [dx-wirelive.md](probes/dx-wirelive.md): dx-wirelive: the golden wire files against a real headless d2d (status: first run 2026-12-21 (card dxwirelive, TASK-75127). Tags: V verified by the run below, S secondary, U...)
@@ -1659,6 +1667,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
 - [kitbuy-gold-2026-12-18.md](probes/kitbuy-gold-2026-12-18.md): kitbuy-gold: field-entry-no-kit lines with gold >= 100 (analysis, 2026-12-18)
+- [kitgate-recheck-2026-12-22.md](probes/kitgate-recheck-2026-12-22.md): Kitgate pack-mana recheck (2026-12-22) (status: probe, docs only. Re-checks the draft "what the mana trip buys" (2026-12-21, three Sorceress arms, pin...)
 - [kolbotlane2-2026-12.md](probes/kolbotlane2-2026-12.md): kolbotlane2 no-regression arena (TASK-2300), 2026-12-05
 - [lab-night-commands-2026-11-27.md](probes/lab-night-commands-2026-11-27.md): Lab night commands, 2026-11-27 (23:00 to 07:00 EST): corrected, paste-ready (status: current (docs only; card nightcheck, no game, no lab run). Corrects and extends...)
 - [lab-night-plan-2026-11-27.md](probes/lab-night-plan-2026-11-27.md): Lab night plan, 2026-11-27 (23:00 to 07:00 EST) (status: current (docs only; no game, no lab run made by this card). Tags: V = read in the repo at origin/main...)
@@ -1706,6 +1715,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merc-alive-wiring-2026-12-11.md](probes/merc-alive-wiring-2026-12-11.md): task.MercAlive wiring audit (2026-12-11) (status: research note, docs only. Tags: V = read in the cited file on origin/main (bc1eab84d) or the cited branch,...)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
+- [mergeq-ci-pending-2026-12-22.md](probes/mergeq-ci-pending-2026-12-22.md): Why "CI of main is pending" holds docs-only branches, 2026-12-22 (status: current, 2026-12-22. Read-only look at the merge queue worker (ops checkout `tools/mergeq.py`,...)
 - [meshif-pr-verification-2026-12-10.md](probes/meshif-pr-verification-2026-12-10.md): Meshif boat landing PR candidate: independent verification (2026-12-10) (status: current (card meshverify, task-52900, Opus verifier, docs plus one emulator script). Subject: card prnext...)
 - [milestone-map-2026-11-29.md](probes/milestone-map-2026-11-29.md): Milestone map 2026-11-29 (TASK-1251) (status: current. The code is the source: `tools/backlog/milestone_map.py` (rules) and...)
 - [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)

@@ -18,7 +18,7 @@ card: "skp-druid-fire"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for druid/fire; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.druid-fire-cheated seed 11 (CHEATED, 1 seed, GREEN): Firestorm 1117 and Eruption 502 kills, Molten Boulder 0; docs/probes/skill-proof-druid-2026-12-01.md"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

@@ -6,13 +6,15 @@ import (
 	"io/fs"
 	"sort"
 	"strings"
+
+	"d2lod-bot/internal/plandata"
 )
 
 // The class list comes from the plan tables (internal/plandata build-*.json), not from a literal (decision F11,
 // TASK-145). A class is offered when it has a normal30 leveling table (build name contains "normal30"). The Sorceress
 // got hers with TASK-144 (sorcnormal30); a class whose only table is a fallback one (build-fallback-*.json) is still
-// offered, marked as such. A class with neither is not offered. A table with no "class" key is the Sorceress's, as in
-// leveler.ParseBuild.
+// offered, marked as such. A class with neither is not offered. A table with no "class" key is an error that names
+// the file (no silent Sorceress default).
 const (
 	tableNormal30 = "normal30"
 	tableFallback = "fallback"
@@ -34,7 +36,7 @@ func planTables(fsys fs.FS) (map[string]string, error) {
 	out := map[string]string{}
 	for _, e := range ents {
 		n := e.Name()
-		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") {
+		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") || n == plandata.CatalogFile { // the catalog is not a table
 			continue
 		}
 		raw, err := fs.ReadFile(fsys, n)
@@ -47,7 +49,7 @@ func planTables(fsys fs.FS) (map[string]string, error) {
 		}
 		class := strings.ToLower(h.Class)
 		if class == "" {
-			class = "sorceress"
+			return nil, fmt.Errorf("plan table %s has no class header", n)
 		}
 		switch {
 		case strings.Contains(h.Build, tableNormal30):

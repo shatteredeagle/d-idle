@@ -1,7 +1,7 @@
 ---
 id: TASK-51800
 title: 'mercplayer: merc is the player''s until the Andariel kill (claim order, auto_merc unlock, purse guard)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:30:00Z'
@@ -18,8 +18,7 @@ branch: agent/w-mercplayer
 lane: next
 ship: on
 result: "Cards 1, 5, 6 and the claim row of docs/research/merc-player-managed-spec-2026-12-10.md. Offline only (not verified live). merc.auto 0 in the app preset: no claim, hire, rehire, revive or gold-farm detour by the bot; the free Rogue is the players order (needs row merc:claim, POST /api/merc/claim); auto_merc unlock at the Andariel kill on Normal lays merc.auto 1 and merc.revivePursePct 50. Tests (Sorceress and Paladin; fail on old code at runtime): TestMercAutoOffNothingActsByItself (revived by itself with merc.auto 0), TestMercAutoOffNoHireByItself (hired by itself), TestAutoReviveStaysWithinThePurseShare (750 of 1000 gold is over half the purse: merc revived). App config hash bd1ab4ff086a to 26cb66757375. Skipped (need the hire window reader or later cards): merc:dead and merc:hire rows, player Hire route, tapper, buy-best hire."
-evidence: "needs row merc:claim on /api/glance"
-verified: U
+evidence: "needs row merc:claim on /api/glance; hygsweep 2026-12-22: the work is on main as part of TASK-52400 (agent/w-mercplayer2 merge 8fa24eca4d), branch agent/w-mercplayer is gone, live check carried by TASK-52400 (Verify)"
 owns:
   - "internal/bot/"
   - "internal/merc/"
@@ -49,6 +48,7 @@ contracts: []
 knob:
   - "merc.auto"
   - "merc.revivePursePct"
+verified: offline
 ---
 
 ## Description

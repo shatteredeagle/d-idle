@@ -20,6 +20,10 @@ card: "dxlabcut"
 branch: agent/dxlabcut
 lane: next
 verified: U
+partial: true
+partial_reason: 'the pair run needs a night window and the owner D4 confirmation; AC1 cannot pass in its letter on any line binary (golden input.txt is ahead of the line); see docs/probes/dx-labcut.md'
+result: 'partial: prepared, NOT flipped. Cause of the 3+3 found (V run): the item differential is a stale test (upstream 0fe32648f, fixed by a29d5df66, 0 differences with it on the candidate); the golden input.txt 3 FAIL also occur on the shipped default (quest and reward-state verbs are not on the line). AC1 to AC3 need lab runs and the owner D4; AC4 true by construction. Not verified live.'
+evidence: 'docs/probes/dx-labcut.md; input_items_diff_d2d.py and d2ddet wirecheck on 6 binaries'
 controls: TODO
 owns:
   - "docs/probes/dx-labcut.md"
