@@ -302,6 +302,7 @@
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
+| pvpdeath5 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md`<br>`docs/upstream/bodies/pvp-death-penalty-body.md`<br>`docs/probes/sr-gate-pvp-death-exp.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -348,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7af63cd543 12-22 09:04 `Merge agent/pvpdeath5: Merge branch 'main' into pvpdeath5` (pvpdeath5)
+- 4eb9dace33 12-22 09:03 `Merge branch 'main' into pvpdeath5` (-)
 - 9c40f1ff5e 12-22 08:50 `Merge agent/stallroot3: Merge branch 'main' into stallroot3` (stallroot3)
 - 348b127033 12-22 08:48 `Merge branch 'main' into stallroot3` (-)
 - c094e49611 12-22 08:40 `Merge agent/cfg3arm: Merge branch 'main' into cfg3arm` (cfg3arm)
@@ -356,6 +359,4 @@
 - 4b85f220f4 12-22 08:31 `Merge branch 'main' into laneimports` (-)
 - 57df6a2b61 12-22 00:53 `Merge agent/pvpdeath4: Merge branch 'main' into pvpdeath4` (pvpdeath4)
 - 37d421a308 12-22 00:51 `Merge branch 'main' into pvpdeath4` (-)
-- e8f967167d 12-22 00:37 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
-- 1877b54fb0 12-22 00:34 `Merge branch 'main' into pvpdeath3` (-)
 <!-- statusgen:end -->
