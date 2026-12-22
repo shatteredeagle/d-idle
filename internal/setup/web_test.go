@@ -122,7 +122,7 @@ func TestWebEndToEnd(t *testing.T) {
 	if c, b := do("PUT", "/api/setup/inputs", `{"charName":"Wizbot","cdKey":"AAAA-BBBB-CCCC"}`); c != 400 {
 		t.Fatalf("cdKey accepted: %d %s", c, b)
 	}
-	if c, b := do("PUT", "/api/setup/inputs", `{"charName":"Wizbot"}`); c != 200 {
+	if c, b := do("PUT", "/api/setup/inputs", `{"charName":"Wizbot","charClass":"sorceress"}`); c != 200 {
 		t.Fatal(c, b)
 	}
 	if c, b := do("POST", "/api/setup/start", ""); c != 202 {

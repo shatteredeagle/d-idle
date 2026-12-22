@@ -3,7 +3,7 @@ id: TASK-75350
 title: >-
   pvpdeath5: pvp-death two-player gate (scenario runner loader extended, base vs
   fix)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:46:00Z'

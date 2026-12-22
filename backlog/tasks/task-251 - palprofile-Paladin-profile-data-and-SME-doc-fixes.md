@@ -9,6 +9,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
+  - merged-not-verified
 milestone: m-4
 dependencies: []
 priority: low

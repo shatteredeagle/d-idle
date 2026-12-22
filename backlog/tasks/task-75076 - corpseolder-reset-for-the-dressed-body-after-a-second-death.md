@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
+  - merged-not-verified
 milestone: m-21
 dependencies:
   - TASK-75075

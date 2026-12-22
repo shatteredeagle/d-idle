@@ -238,6 +238,12 @@ func TestClasses(t *testing.T) {
 	if err != nil || len(cls) != 1 || cls[0].ID != "amazon" || def != "amazon" {
 		t.Fatalf("%v %q %v", cls, def, err)
 	}
+	for _, c := range []string{"sorceress", "necromancer"} {
+		two := fstest.MapFS{"build-a.json": {Data: []byte(`{"class":"` + c + `"}`)}, "build-b.json": {Data: []byte(`{"build":"x"}`)}}
+		if _, _, err := LoadClasses(two); err == nil || !strings.Contains(err.Error(), "build-b.json") {
+			t.Errorf("%s plus a classless table: %v", c, err)
+		}
+	}
 	if _, _, err := LoadClasses(fstest.MapFS{}); err == nil {
 		t.Error("no tables, no error")
 	}
