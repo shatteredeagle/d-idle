@@ -320,7 +320,6 @@
 | queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
-| amazonassassinrows | proposed | - | `tools/provingground/scenarios/amazonassassin.json`<br>`data/seeds/heldout.d/amazonassassin.json`<br>`internal/scenario/amazonassassin_rows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | shopsecondweapon | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/dualwire_test.go` | - |

@@ -253,3 +253,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75437 runbook | #2 | Live check: a fresh coordinator session reads it and finds the queue knobs, owner scripts and ready-list rules (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75436 orphandocs | #2 | Live check: tools/ci/docs_hygiene.py reports fewer orphan WARNs on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75446 deathspiraldoc | #2 | Live check: none needed: docs wording only (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75399 amazonassassinrows | #4 | Live check: d2scenario validate passes and one earned Amazon and one Assassin run starts (live check) | live drill on the sandbox, fresh hero, per the card result | open |
