@@ -121,3 +121,34 @@ func TestDryAreaGetsAFreshGameRightAway(t *testing.T) {
 		}
 	}
 }
+
+// A refused fresh game (one in flight, or the last ended 3 s ago) is not a try: the corpse pickup stays pending with 0
+// tries, the start is retried after the wait, and exactly one game starts. Two classes.
+func TestCorpseResetRetriesRefusedFreshGame(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
+		for _, inflight := range []bool{true, false} {
+			g := farmLoopRig(t, class, 50)
+			g.r.d.Cycler = fakeCycler{g.w}
+			g.r.d.CorpseTake = &fakeTaker{g: g}
+			g.w.set(func(w *world) { w.area = 1 }) // in town: no way home to walk
+			g.r.poll()
+			if inflight {
+				g.r.freshBusy.Store(true)
+				go func() {
+					g.clock.Sleep(freshDebounce / 2)
+					g.r.freshBusy.Store(false)
+				}()
+			} else {
+				g.r.freshEnd.Store(g.clock.Now().Add(-3 * time.Second).UnixNano())
+			}
+			g.r.resetForCorpse(context.Background(), g.r.latest(), "test", false, 0)
+			pending, _, _, tries := g.r.corpseTown.get()
+			if !pending || tries != 0 {
+				t.Errorf("%v inflight=%v: pending %v tries %d, want pending with 0 tries", class, inflight, pending, tries)
+			}
+			if n := g.w.count("newgame"); n != 1 {
+				t.Errorf("%v inflight=%v: %d new games, want 1", class, inflight, n)
+			}
+		}
+	}
+}
