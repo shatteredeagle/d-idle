@@ -1,10 +1,11 @@
 ---
 id: TASK-75384
 title: 'fkhash8: state hash covers the 8 upstream struct members'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:22:00Z'
+updated_date: '2026-12-22T16:45:00Z'
 labels:
   - d2d
   - d2d-measure

@@ -247,7 +247,6 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/doorbench-2026-12-22.md  credit-runner  doorbench
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
-docs/probes/dx-fkhash8.md  credit-runner  fkhash8
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
 docs/probes/dx-fkline.md  credit-runner  fkline
 docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
