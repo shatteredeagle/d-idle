@@ -1,10 +1,11 @@
 ---
 id: TASK-75370
 title: 'fkrebasetests: fork rebase 20261221 test failures, root cause and patches'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:32:00Z'
+updated_date: '2026-12-22T14:59:00Z'
 labels:
   - d2d
   - probe
