@@ -15,7 +15,7 @@ priority: high
 ordinal: 69136000
 card: "g1pal"
 no_milestone: "gate reading for the G1 rule card g1rule"
-branch: agent/board-1220m
+branch: agent/lab-cards-2026-12-22
 lane: next
 verified: U
 partial: true

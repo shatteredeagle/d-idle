@@ -15,7 +15,7 @@ priority: medium
 ordinal: 69205000
 card: beltgrade2
 no_milestone: "worker card: no initiative milestone fits the branch prefix"
-branch: agent/beltgrade
+branch: agent/lab-cards-2026-12-22
 lane: next
 ship: on
 evidence: "go test ./internal/town ./internal/d2dtown (TestBeltGradeSkippedWhereNoPotionCanBeLifted, Sorceress+Paladin) LIVE READ 2026-12-22 (lane-lab): \"belt grade: could not move\" K3011 92, N3011 (pin d72a4124f4, before beltgrade2) 110, O3010 0, O6111 0, QD6111 0, QD6112 0 on pins 468f301b1e and 1b56ac3dd7."

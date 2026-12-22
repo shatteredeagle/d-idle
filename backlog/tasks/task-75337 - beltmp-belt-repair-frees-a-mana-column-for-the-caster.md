@@ -15,7 +15,7 @@ priority: high
 ordinal: 69204000
 card: "beltmp"
 no_milestone: "worker card: no initiative milestone fits the branch prefix"
-branch: agent/beltmp
+branch: agent/lab-cards-2026-12-22
 lane: next
 ship: on
 evidence: "go test -p 1 ./internal/town/... ./internal/d2dtown/ (TestBeltRepairDrinksSurplusColumnForMana) LIVE READ 2026-12-22 (lane-lab, bot logs of the arm run dirs): \"belt layout: could not move\" K3011 (pin cfb6f20197) 2332, N3011 0, O3010/O6111 0, QD6111/QD6112 0; \"no column for mp\" 2332 -> 69/179/217/188; \"kit trip cap reached\" K3011 649 -> N3011 0, O6111 0, QD6111 0, QD6112 7, O3010 32 (stock size, age 764+); deaths not above control not re-judged here (Q/O reads sent to the coordinator)."
