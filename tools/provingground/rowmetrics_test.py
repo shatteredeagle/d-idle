@@ -24,10 +24,15 @@ def attack(skill):
     return {"msg": "journal", "ev": "engage", "code": "attack", "skill": skill}
 
 
+def drank(kind, life, rule, source):
+    return {"msg": "potion: drank", "kind": kind, "life_pct": life, "mana_pct": 50, "rule": rule, "source": source, "from": "belt"}
+
+
 def log_lines():
     L = []
     L += [attack("Fire Bolt")] * 5 + [attack("Fire Ball")] * 3 + [attack("Attack")] * 2 + [attack("Static Field")]
     L.append(minute(100, 8, 100, 0, 50))
+    L.append(drank("hp", 72, "life-line", "runner"))
     L.append({"msg": "shop: bought", "item": "Minor Healing Potion", "price": 30})
     L.append({"msg": "shop: bought", "item": "Minor Mana Potion", "price": 30})
     L.append({"msg": "shop: bought", "item": "Tome of Town Portal", "price": 450})   # a tome is not a scroll
@@ -37,6 +42,10 @@ def log_lines():
     L.append(minute(301, 10, 405, 1, 10))
     L.append({"msg": "shop: bought", "item": "Light Healing Potion", "price": 50})
     L.append({"msg": "shop: bought", "item": "Light Healing Potion", "price": 50})
+    L.append(drank("hp", 74, "life-line", "runner"))
+    L.append(drank("hp", 71, "life-line", "runner"))
+    L.append(drank("hp", 33, "crowd", "crowd"))
+    L.append(drank("mp", 20, "mana-line", "runner"))
     L.append({"msg": "shop: bought", "item": "Light Mana Potion", "price": 50})
     for _ in range(10):
         L.append({"msg": "shop: bought", "item": "Scroll of Town Portal", "price": 100})
@@ -125,6 +134,30 @@ class Panel(unittest.TestCase):
         self.assertEqual(r["gates"]["stallroot_zero_mode_no_exit"], False)
         self.assertEqual(r["gates"]["threatobs_refused_per_vh_lt_2"], True)
         self.assertIsNone(r["gates"]["leavefall_repeat_verdicts_down_80pct"])
+
+    def test_drinks_binned_by_life(self):
+        r = self.row()
+        w, c = r["win"], r["cum"]
+        self.assertEqual(w["drinks"]["hp"], {"n": 3, "per_vh": 0.6, "by_life_pct_bin": {"30": 1, "70": 2}})
+        self.assertEqual(w["drinks"]["mp"]["by_life_pct_bin"], {"20": 1})
+        self.assertEqual(w["drinks_by_rule"], {"hp/crowd/crowd": 1, "hp/life-line/runner": 2, "mp/mana-line/runner": 1})
+        self.assertEqual(c["drinks"]["hp"], {"n": 1, "per_vh": 0.2, "by_life_pct_bin": {"70": 1}})
+        self.assertEqual(r["first_hp_drink_life_pct"], 72)
+        rc, out, err = run(os.path.join(self.d, "night"))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("70:2", out)
+
+    def test_two_builds_have_own_rows(self):
+        # a Sorceress arm drinking at the 75 line and a Paladin arm that never drinks: separate rows, no bleed
+        night = os.path.join(self.d, "night")
+        write(os.path.join(night, "SORC", "level.x-1", "out", "a.bot.log"), log_lines())
+        write(os.path.join(night, "PAL", "level.x-1", "out", "a.bot.log"), [minute(100, 8, 100, 0, 50), minute(301, 10, 400, 0, 5)])
+        rc, out, err = run(night, "--json")
+        self.assertEqual(rc, 0, err)
+        rows = {r["arm"].split("/")[1]: r for r in json.loads(out)}
+        self.assertEqual(rows["SORC"]["first_hp_drink_life_pct"], 72)
+        self.assertEqual(rows["PAL"]["win"]["drinks"], {})
+        self.assertIsNone(rows["PAL"]["first_hp_drink_life_pct"])
 
     @unittest.skipUnless(shutil.which("zstd"), "no zstd")
     def test_zst_same_as_plain(self):
