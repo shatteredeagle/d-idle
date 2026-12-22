@@ -14,16 +14,20 @@ priority: high
 ordinal: 69172000
 card: "palrepl"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/palrepl
 lane: next
 verified: U
-result: "not started: card only"
+result: "AC1 done offline: row level.fresh-andariel-b-palrepl (tools/provingground/scenarios/palrepl.json), seeds registered in data/seeds/heldout.d/palrepl.json, tiers.json and setup-banked.tsv rows, unit test TestPalreplRow; no default changed. AC2 (lane-lab 5-seed live run) not run: not verified live."
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'AC1 offline done; AC2 live box is lane-lab'
 live_check: "lane-lab: 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `writes after start: 0`."
 controls: TODO
 owns:
   - "tools/provingground/scenarios/palrepl.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "data/seeds/heldout.d/palrepl.json"
+  - "internal/scenario/palrepl_test.go"
   - "docs/probes/palrepl-2026-12-21.md"
 exclusive: []
 contracts: []
@@ -51,6 +55,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
 - [ ] #2 Live check (lane-lab): 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `writes after start: 0`.
 <!-- AC:END -->

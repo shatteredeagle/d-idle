@@ -4,7 +4,7 @@
 
 `World::death_penalty` now decides that first, with game.exe's test (the killer's kind is a player, or `Fight::pet_owner` finds an owner), and runs the experience block only when it is not. The gold half and its own flag are unchanged.
 
-Two commits on upstream main, on top of the merged death-corpse oracle (`tools/emu/death_penalty.py`, `tests/game/test_death_penalty.cpp`): the oracle's killer kinds, then the claim (the rule and one pin per killer kind).
+Three commits on upstream main `acc0a953c` (branch `fid/pvp-death-exp-r5`), on top of the merged death-corpse oracle (`tools/emu/death_penalty.py`, `tests/game/test_death_penalty.cpp`): the oracle's killer kinds, then the claim (the rule and one pin per killer kind), then a docstring fix in the oracle.
 
 ## Evidence from game.exe 1.14d
 
@@ -31,7 +31,7 @@ The game side is game.exe's own `FUN_00535ab0` under the emulator; the killer is
 
 Kind 4 matches on all seven columns. For kinds 2 and 3 only the purse column is left out of the compare (`cut -d' ' -f1,3-7` on both files); the check is that on those kinds the purse difference equals the pile in every differing row (75,483 of 100,000 rows on seed 3, 0 unexplained, V run by the independent verifier). The reason: the oracle hooks `FUN_00535510`, which in game.exe takes the dropped gold off the purse, so the game side keeps the whole purse; the gold lost and the pile, which the same compare keeps, agree. In game.exe the corpse is told nothing in all 360,000 deaths of kinds 2 to 4; d2d told it a share in 62,315 per 120,000.
 
-Mutants of the one decision (one text change each, test rebuilt, pins run, compare of seed 1): skip only for a player 70,172 differ (kind 3), only for a player-owned monster 70,172 (kinds 2 and 4), for any monster killer 70,172 (kinds 1, 2, 4), the dying player excluded as the gold flag does 70,172 (kind 4), no skip (the parent) 70,172 (kinds 2, 3, 4), owner test inverted 70,172 (kinds 1 and 3); each aborts the pins. The control passes. These mutant counts were run on the r2 bytes; the claim hunk of r3 is the same text (UNVERIFIED on r3, not rerun).
+Mutants of the one decision (one text change each, test rebuilt, pins run, compare of seed 1): skip only for a player 70,172 differ (kind 3), only for a player-owned monster 70,172 (kinds 2 and 4), for any monster killer 70,172 (kinds 1, 2, 4), the dying player excluded as the gold flag does 70,172 (kind 4), no skip (the parent) 70,172 (kinds 2, 3, 4), owner test inverted 70,172 (kinds 1 and 3); each aborts the pins. The control passes. The mutants were rerun on the r4 bytes with the same counts; the claim and test hunks of the branch above are identical to r4 (`git range-diff`), the control and the claim-0 compare were rerun on these bytes.
 
 ## Limits
 
