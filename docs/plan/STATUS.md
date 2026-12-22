@@ -343,7 +343,6 @@
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
-| verifyrows3 | proposed | - | `backlog/tasks/` | - |
 | detfloor73plan | proposed | - | `docs/probes/detfloor73-plan.md`<br>`docs/decomp-queue.md` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |

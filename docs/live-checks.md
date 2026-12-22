@@ -261,3 +261,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75425 beltskip | #3 | Live check: a belt chore log shows no repeated lift of the same unit (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75410 startstamp | #3 | Live check: worker host: create a throwaway card and read the started line (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75406 gatemarkers | #4 | Live check: worker host: run tools/didle-gate-check.sh and see G6 and G8 as PARTIAL until a ship-lane card sets their markers (release/gates.json is not in this card) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75456 verifyrows3 | #2 | Live check: hygiene.py verify_all_ticked is at most 99 on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
