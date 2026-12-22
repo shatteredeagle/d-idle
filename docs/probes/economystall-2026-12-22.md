@@ -20,3 +20,6 @@ The hero was not stuck by an economy refusal. The runner PAUSED ITSELF and nothi
 
 ## Live checklist (not run)
 Re-run arm SXB6115 (seed 6115, pin acbdbb7324 plus this change, knob set) and look for `self pause ended by timeout; trying again` after the pause line, then a non-Paused state.
+
+## Owner decision 2026-12-22
+The death-rate pause stays default 0 (`bot.deathPauseResumeMin`, wait for a human); no default change, so the "smallest fix" in (d) above is withdrawn. Lab arms set `bot.deathPauseResumeMin=30` themselves. Lab note: tools/provingground/arms.txt:10 lists the knob as `dropped` (owner A3, not in new arms) and :14 carries it only in the legacy arm `legacy-rkk`; a new arm that sets it needs an `allow bot.deathPauseResumeMin` line (arms.txt:3 syntax) or a row that declares it (V, file read; the lab lane decides). Card econstall now adds `paused_min` to `rowmetrics.py --panel` (minute lines with step=Paused) so an arm read counts a frozen hero as a defect; `pauses` (rowmetrics.py:405) already lists pause events but not their length.
