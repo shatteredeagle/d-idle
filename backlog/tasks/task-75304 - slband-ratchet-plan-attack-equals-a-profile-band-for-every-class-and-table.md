@@ -15,12 +15,12 @@ size: S
 ordinal: 69176000
 card: "slband-ratchet"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/slband-ratchet
 lane: next
 verified: U
 result: "test merged, not verified live: TestBandRatchet walks the 19 main_attack builds (7 classes); 14 plan/profile gaps listed in knownGaps with reasons; barbband and drustartband-hero pairs do not appear in main_attack builds (they live in sololeveling tables)"
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'live box open: lane-lab metric read after the closing cards merge'
 live_check: "lane-lab: metric of the card read on the next arm group"
 owns:
   - "internal/combat/bandratchet_test.go"
