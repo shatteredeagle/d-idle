@@ -349,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
+- 0ffcddaef7 12-21 23:59 `Merge branch 'main' into bossrun-cancel-race` (-)
 - 340f02036b 12-21 23:41 `Merge agent/barbduals-wire: Merge branch 'main' into barbduals-wire` (barbduals-wire)
 - d8328bcb9f 12-21 23:38 `Merge branch 'main' into barbduals-wire` (-)
 - 725391e526 12-21 23:24 `Merge agent/bossrun-elapsed-clock: Merge branch 'main' into bossrun-elapsed-clock` (bossrun-elapsed-clock)
@@ -357,6 +359,4 @@
 - 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
 - 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
 - 91428ad901 12-21 22:44 `Merge branch 'main' into dxwirelive` (-)
-- b7d6f1f220 12-21 22:41 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
-- e584a28c28 12-21 22:39 `Merge branch 'main' into pvpdeath3` (-)
 <!-- statusgen:end -->
