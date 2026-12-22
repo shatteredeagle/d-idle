@@ -376,14 +376,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6931f0fb59 12-22 13:37 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 2b54895275 12-22 13:37 `Merge agent/sloutofmana: Merge branch 'main' into sloutofmana` (sloutofmana)
 - 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
 - d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
+- 24d5385415 12-22 13:18 `Merge branch 'main' into skpevidence` (-)
 - fdf1a892d8 12-22 13:18 `Merge branch 'main' into sloutofmana` (-)
 - 0f0c9b9662 12-22 13:18 `Merge branch 'main' into sorcfloors` (-)
 - 48e5531b65 12-22 13:18 `Merge branch 'main' into ciqueue` (-)
 - e03cc0b012 12-22 13:12 `Merge agent/litwide: Merge branch 'main' into litwide` (litwide)
 - 290befdb81 12-22 13:11 `Merge agent/splitsledger: Merge branch 'main' into splitsledger` (splitsledger)
-- a34c206a9b 12-22 13:11 `Merge agent/decisions-1222: Merge branch 'main' into decisions-1222` (decisions-1222)
-- c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
 <!-- statusgen:end -->
