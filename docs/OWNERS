@@ -245,6 +245,7 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
+docs/probes/g1-paladin-current-tip-2026-12.md  credit-runner  g1paldoc
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens

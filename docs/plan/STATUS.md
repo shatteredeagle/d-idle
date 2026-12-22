@@ -322,6 +322,7 @@
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| g1paldoc | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -369,14 +370,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d307f4dbd2 12-22 12:51 `Merge agent/g1paldoc: Merge branch 'main' into g1paldoc` (g1paldoc)
 - 2714e7816d 12-22 12:51 `Merge agent/fabletrack-1222: Merge branch 'main' into fabletrack-1222` (fabletrack-1222)
 - b70fa73dc2 12-22 12:51 `Merge agent/forkcards: Merge branch 'main' into forkcards` (forkcards)
 - d43bde6494 12-22 12:50 `Merge agent/lab-cards-2026-12-22: Merge branch 'main' into lab-cards-2026-12-22` (lab-cards-2026-12-22)
 - a0a0b9f42f 12-22 12:50 `Merge agent/necrogate: Merge branch 'main' into necrogate` (necrogate)
+- acd11f768d 12-22 12:43 `Merge branch 'main' into g1paldoc` (-)
 - 1178929646 12-22 12:43 `Merge branch 'main' into fabletrack-1222` (-)
 - 2ba2954e8c 12-22 12:42 `Merge branch 'main' into forkcards` (-)
 - 122537dcc4 12-22 12:42 `Merge branch 'main' into lab-cards-2026-12-22` (-)
 - 2f5792de5f 12-22 12:42 `Merge branch 'main' into necrogate` (-)
-- 7030d2b202 12-22 12:25 `Merge agent/pvpdeath7: Merge branch 'main' into pvpdeath7` (pvpdeath7)
-- 8fc9bf819e 12-22 12:23 `Merge branch 'main' into pvpdeath7` (-)
 <!-- statusgen:end -->
