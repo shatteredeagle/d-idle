@@ -1,5 +1,7 @@
 # Act 1 check: log lines and report section
 
+> status: refreshed 2026-12-22 (card act1epicdoc). Quest kinds follow `data/questboard/act1.json`: only `sisters_to_the_slaughter` (Andariel) gates `act1_done`; Smith, Tools, Countess, Cain, Den and Blood Raven are optional. Row 5 (Act 2 entered, area 40 and word 7) is not recorded by the earned `level.fresh-andariel-b-recert` row, which stops 90 s after the kill (`data/questboard/act1-earned.json`). State and blockers: `docs/epics/epic-act1.md`.
+
 Logging and reporting only; no behaviour change (a test compares the reader's view with and without a logger).
 Contract: `docs/contracts/act1-campaign.md` ("Act 1 cleared record", 14 rows, tiers T1 save file, T2 memory, T3 proxy).
 
