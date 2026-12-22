@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69232000
 card: "kitcountmp"
 no_milestone: "bot fix from the kitgaterecheck probe, no initiative"
-branch: agent/kitgaterecheck
+branch: agent/kitcountmp
 lane: next
 verify: live
 verified: U
