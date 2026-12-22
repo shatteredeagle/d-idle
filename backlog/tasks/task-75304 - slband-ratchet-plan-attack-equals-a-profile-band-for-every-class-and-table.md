@@ -11,10 +11,11 @@ labels:
   - lane-hero
 dependencies: []
 priority: medium
+size: S
 ordinal: 69176000
 card: "slband-ratchet"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/board-1221k
 lane: next
 verified: U
 result: "not started: card only"
@@ -42,11 +43,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: New file `internal/combat/bandratchet_test.go`; copy the helper pattern of `internal/combat/novaband_test.go` (`tableBought`, `LookupProfile`, `pr.AttackNames`). Test only: no data or code change.
+
+Done when: the test is committed, `go vet ./internal/combat` is clean, the live box is a lane-lab read after the closing cards merge.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): metric of the card read on the next arm group
+- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run TestBandRatchet` passes: for every `internal/plandata/build-*.json` with a `main_attack`, the plan attack at each clvl (`gear.MainAttackAt`) is a band of the class profile (`LookupProfile`) or the pair is in a `knownGaps` map; covers all five classes (the two-build rule is met by the five classes).
+- [ ] #2 The test FAILS when a known gap is removed from `knownGaps` while it still disagrees (summoner Corpse Explosion vs one Teeth band, Barbarian Double Swing, Druid Firestorm vs Molten Boulder) and FAILS when a gap in the map now agrees, so each fix must delete its line; each map entry names the closing card (necroband TASK-75217, barbband TASK-75208, drustartband-hero TASK-75307).
+- [ ] #3 Live check (lane-lab): metric of the card read on the next arm group
 <!-- AC:END -->
