@@ -1,0 +1,41 @@
+---
+id: TASK-75456
+title: 'verifyrows3: TASK-75254 and 75359 Verify to Done (docs and tooling, not play)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-22T22:04:00Z'
+labels:
+  - docs
+  - chore
+  - lane-ops
+dependencies: []
+priority: medium
+ordinal: 69247000
+card: "verifyrows3"
+no_milestone: "coordinator 2026-12-22 baseline prep"
+branch: agent/verifyrows3
+lane: next
+verify: live
+verified: U
+result: "TASK-75254 (decisions.md line for the lever freeze: docs) and TASK-75359 (setup wizard and bundle wizard error on a missing class: tooling, no bot play change) moved Verify to Done by the TASK-75325 rule; not verified live."
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "hygiene.py verify_all_ticked is at most 99 on main after merge"
+owns:
+  - "backlog/tasks/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 TASK-75254 (lanedec-freeze decisions line) and TASK-75359 (silentsorc-ship setup wizard class error) are Done: neither is a play change under the TASK-75325 rule; reasons in result
+- [ ] #2 Live check: hygiene.py verify_all_ticked is at most 99 on main after merge (live check)
+<!-- AC:END -->

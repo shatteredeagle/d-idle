@@ -14,11 +14,11 @@ priority: low
 ordinal: 69238000
 card: "cheatsrespec"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/cheatsrespec
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "docs/cheats.md carries the sentence; claim re-read in code (V); no code, not live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none"
@@ -36,7 +36,7 @@ Project review 2026-12-18 section on write verbs: one edge, worth one sentence i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one sentence in docs/cheats.md: internal/d2dctl/respec.go falls back to the fork verb debug respec, needs capability hero.respec, which the packaged engine flags do not include, and measured runs refuse it
-- [ ] #2 capability and refusal lines re-read in the code (V) before the sentence is written
-- [ ] #3 Live check: none (live check)
+- [x] #1 one sentence in docs/cheats.md: internal/d2dctl/respec.go falls back to the fork verb debug respec, needs capability hero.respec, which the packaged engine flags do not include, and measured runs refuse it
+- [x] #2 capability and refusal lines re-read in the code (V) before the sentence is written
+- [x] #3 Live check: none (live check)
 <!-- AC:END -->
