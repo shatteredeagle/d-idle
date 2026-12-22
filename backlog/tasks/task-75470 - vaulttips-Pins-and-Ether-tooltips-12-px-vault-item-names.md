@@ -14,7 +14,7 @@ dependencies: []
 priority: low
 ordinal: 69253000
 card: "vaulttips"
-branch: agent/board-1222b
+branch: agent/vaulttips
 result: 'blocked, no code change: the native vault has no Pins or Ether label to attach a tooltip to (V3 described the old web page), and cell names already use t.type(small) = 12 px (tokens.json); not verified live'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
