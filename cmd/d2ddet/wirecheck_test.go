@@ -42,7 +42,7 @@ func fakeEngine(dir string) int {
 		for _, b := range bs {
 			if strings.Contains(b.name, "free-running") {
 				free[b.req] = b.reply
-			} else if _, ok := replies[b.req]; !ok {
+			} else if _, ok := replies[b.req]; !ok && !strings.Contains(b.source, absentMark) {
 				replies[b.req] = b.reply
 			}
 		}
@@ -77,8 +77,8 @@ func fakeEngine(dir string) int {
 
 func TestParseGoldenFiles(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join(goldenDir, "*.txt"))
-	if len(files) != 4 {
-		t.Fatalf("want 4 golden files, got %v", files)
+	if len(files) != 5 {
+		t.Fatalf("want 5 golden files, got %v", files)
 	}
 	for _, f := range files {
 		fh, err := os.Open(f)
@@ -216,5 +216,26 @@ func TestStateMismatchIsNotAFailure(t *testing.T) {
 	rs := checkFile(context.Background(), do, wheader{}, blocks)
 	if len(rs) != 1 || rs[0].verdict != "state" {
 		t.Fatalf("%+v", rs)
+	}
+}
+
+func TestAbsentAndSupersededMarks(t *testing.T) {
+	blocks := []wblock{
+		{name: "hash", req: "hash", source: "x " + absentMark, reply: []string{"fnv=1", "ok"}},
+		{name: "events", req: "events since 0", source: "x " + absentMark, reply: []string{"ok"}},
+		{name: "old", req: "debug players", source: "x " + supersededMark, reply: []string{"a=1", "ok"}},
+	}
+	do := func(_ context.Context, line string) ([]string, string, bool, error) {
+		if line == "events since 0" {
+			return nil, "", false, nil // a binary that has the verb after all
+		}
+		return nil, "unknown verb 'hash'", true, nil
+	}
+	rs := checkFile(context.Background(), do, wheader{}, blocks)
+	want := []string{"note", "FAIL", "skip"}
+	for i, w := range want {
+		if rs[i].verdict != w {
+			t.Errorf("%s: %s, want %s", rs[i].block, rs[i].verdict, w)
+		}
 	}
 }

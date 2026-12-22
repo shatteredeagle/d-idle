@@ -14,14 +14,15 @@ priority: medium
 ordinal: 69135000
 card: "stalldump"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/lab-cards-2026-12-21b
+branch: agent/stalldumpclose
 lane: next
 verify: live
 partial: true
 partial_reason: "card filed, work not started (board batch only adds the card)"
 verified: U
 controls: TODO
-result: "dumps read for A3009 and G3011, root cause = broke town refusal loop (see report ~/.cache/tick/stalldump-report-2026-12-21.md; dumps under <arm>/pprof/stall-*). Acting goroutine top frames: net.Conn.Read, bufio.ReadSlice, d2dctl.readRaw client.go:392, readReply client.go:360, exchange1 client.go:334, exchange client.go:317, Do client.go:220, Step verbs.go:523, d2dinput.Pacer.Sleep pacer.go:124, then bot waitIn fieldpause.go:29 <- handleRefused outcome.go:200 <- do loop.go:502 <- travel goal.go:1404; refusal: no town portal for the underground_passage road. Criterion 1 NOT fully met: the second dump 30 s later fell into shutdown (A3009) or was never taken (G3011, empty status reads), B3011 had no dump (no mode-no-exit hit), d2dtrace counters not read; sidecar v2b (dump on campaign-stall and on 30 virtual min with no kill or xp change, dump 2 at +5 s, status never empty) is live for the J arms and new arms, not yet proven by an episode. Verified live: dumps are from real Earned-label arms; not a merged-build claim."
+result: "docs/probes/stalldump-2026-12-20.md read from the files of arms SXQD6110, SXO6110, SXQN6110 (earlier arms A3009 and G3011: see the probe doc). Verified from files, not a merged-build claim: all three arms are Unverified lab arms. Hero alive in all three. Acting goroutine is the Runner in the refusal loop (handleRefused outcome.go:201 -> waitIn, a Step reply wait, and the re-pick target0 goal.go:1177 -> starveArea -> guardedAreas -> beyondClosedRoad/Route), reason: route guard, no town portal for the underground_passage road; the stallroot3 fix names this. Criterion 1 NOT met: the two dumps are 5 s apart (not 30), the status files are truncated at about 609 bytes, the d2dtrace counters are the periodic 30 s lines (no sidecar before/after pair), and the SXQN dumps precede the first mode-no-exit hit by about 3 min. Earlier arms A3009 and G3011: dumps read, second dump fell into shutdown or was never taken; root cause same refusal loop."
+evidence: "zstd -dc of each arm out/*.bot.log.zst (mode-no-exit, d2dtrace, minute lines), pprof/stall-goroutine1-* and 2-*, pprof/stall-status-* under the night-2026-12-18-L arm dirs; tables in docs/probes/stalldump-2026-12-20.md"
 owns:
   - "docs/probes/stalldump-2026-12-20.md"
 exclusive: []

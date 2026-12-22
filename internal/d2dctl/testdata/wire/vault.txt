@@ -104,7 +104,7 @@ ok
 > caps
 err unknown verb caps
 
-# block item-decode tag=S source=internal/d2dctl/vault_verbs_test.go TestParseDecodeLine (decode was=<0|1> then the view fields; V by fork test tests/itemdecode_d2d.py per vault_verbs.go)
+# block item-decode tag=S source=internal/d2dctl/vault_verbs_test.go TestParseDecodeLine (decode was=<0|1> then the view fields; V by fork test tests/itemdecode_d2d.py per vault_verbs.go) [superseded]
 > item decode aabbccdd11
 decode was=0 code=wsp q=4 ilvl=30 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=34/44 qty=-1 pre=12 suf=40 rare=0,0 aff=12.40. set=-1 uniq=-1 rw=-1 nprops=2 props=7:0:20;93:0:10; children=0
 ok
@@ -157,12 +157,12 @@ err room: 9000 asked, the stash has room for 10 (2499990 of 2500000)
 > debug creditgold 600 s-3
 err measured run: creditgold is refused
 
-# block item-price tag=S source=internal/d2dctl/credit_test.go ParsePriceLine ("npc=Akara sell=87 sell_id=530 was=0"); the price prefix per credit.go
+# block item-price tag=S source=internal/d2dctl/credit_test.go ParsePriceLine ("npc=Akara sell=87 sell_id=530 was=0"); the price prefix per credit.go [superseded]
 > item price aabbccdd11
 price npc=Akara sell=87 sell_id=530 was=0
 ok
 
-# block item-price-npc tag=S source=as item-price, with the npc argument
+# block item-price-npc tag=S source=as item-price, with the npc argument [superseded]
 > item price aabbccdd11 Akara
 price npc=Akara sell=87 sell_id=530 was=0
 ok

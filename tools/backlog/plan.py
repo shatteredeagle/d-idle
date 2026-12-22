@@ -36,12 +36,15 @@ def load(repo):
         if not fm or fm.get("status") in ("Done", "Verify"):
             continue
         L = fm["_lists"]
+        text = f.read_text()
         lane = fm.get("lane") or {"In Progress": "now", "Queued": "now", "Deferred": "parked"}.get(fm.get("status"), "next")
         out.append(dict(
             id=fm.get("id", "").upper(), card=fm.get("card") or fm.get("title", "").split(":", 1)[0].strip(),
             title=fm.get("title", "").split(":", 1)[-1].strip(), status=fm.get("status", ""), lane=lane,
             explicit="lane" in fm, prio=fm.get("priority", "medium"), owner=",".join(L.get("assignee", [])) or "-",
             due=fm.get("due", ""), epic=fm.get("epic", ""), note=fm.get("lane_note", ""), deps=[d.upper() for d in L.get("dependencies", [])],
+            boxes=len(re.findall(r"^\s*- \[[ xX]\]", text, re.M)),
+            umbrella=bool(re.search(r"\bumbrella\b", text, re.I)) or "umbrella" in L.get("labels", []),
             owns=L.get("owns", []), branch=fm.get("branch", ""), updated=str(fm.get("updated_date") or fm.get("created_date", ""))[:10]))
     return out
 
@@ -74,6 +77,21 @@ def merged_on_ref(t, subjects):
     return False
 
 
+def card_only_merge(repo, ref, t):
+    """True when every merge commit on `ref` that names the card changed only backlog/ files (the card itself, no work)."""
+    pats = [t["branch"] or ("agent/" + t["card"] if t["card"] else ""), t["id"].replace("TASK-", "task-")]
+    found = False
+    for line in git(repo, "log", "--merges", "--format=%H %s", ref).splitlines():
+        h, _, subj = line.partition(" ")
+        if not any(p and re.search(r"(merge .*\b|\b)" + re.escape(p.lower()) + r"\b", subj.lower()) for p in pats):
+            continue
+        found = True
+        files = git(repo, "diff", "--name-only", h + "^1", h).splitlines()
+        if not files or any(not f.startswith("backlog/") for f in files):
+            return False
+    return found
+
+
 def build(repo, today, days=14, ref="origin/main", lane=None, epic=None):
     repo = Path(repo)
     if not git(repo, "rev-parse", "--verify", "-q", ref).strip():
@@ -93,6 +111,8 @@ def build(repo, today, days=14, ref="origin/main", lane=None, epic=None):
     subjects = merge_subjects(repo, ref)
     for t in sorted(tasks, key=key):
         if t["eff"] == "next" and t["status"] != "In Progress" and merged_on_ref(t, subjects):
+            if t["boxes"] == 0 or t["umbrella"] or card_only_merge(repo, ref, t):
+                continue
             t["eff"] = "merged"
         sec[t["eff"]].append(t)
         if t["due"] and t["due"] < today.isoformat():

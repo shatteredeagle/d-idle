@@ -11,6 +11,7 @@ updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15004200
