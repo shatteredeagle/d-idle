@@ -320,6 +320,7 @@
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | amazonassassinrows | proposed | - | `tools/provingground/scenarios/amazonassassin.json`<br>`data/seeds/heldout.d/amazonassassin.json`<br>`internal/scenario/amazonassassin_rows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
+| drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
@@ -385,14 +386,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c1d040c109 12-22 16:07 `Merge agent/drillwinvet: Merge branch 'main' into drillwinvet` (drillwinvet)
 - e2ddbe7820 12-22 16:07 `Merge agent/wirefix: Merge branch 'main' into wirefix` (wirefix)
 - a67150712a 12-22 16:07 `Merge agent/amazonassassin: Merge branch 'main' into amazonassassin` (amazonassassin)
+- 2f049c0ee3 12-22 15:59 `Merge branch 'main' into drillwinvet` (-)
 - bf03e8bc0a 12-22 15:58 `Merge branch 'main' into wirefix` (-)
 - 96c0d20d6b 12-22 15:58 `Merge branch 'main' into amazonassassin` (-)
 - 8bc93e58e3 12-22 15:57 `Merge agent/fkfollow2: Merge branch 'main' into fkfollow2` (fkfollow2)
 - a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
 - 5c8e6e0e8a 12-22 15:56 `Merge agent/darkcand: Merge branch 'main' into darkcand` (darkcand)
 - 280d64306c 12-22 15:56 `Merge agent/cheatsrespec: Merge branch 'main' into cheatsrespec` (cheatsrespec)
-- 637a1df672 12-22 15:51 `Merge branch 'main' into fkfollow2` (-)
-- 547d68330f 12-22 15:51 `Merge branch 'main' into classchain` (-)
 <!-- statusgen:end -->
