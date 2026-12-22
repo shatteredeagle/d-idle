@@ -391,14 +391,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a96c1d14f 12-22 16:25 `Merge agent/stopread: Merge branch 'main' into stopread` (stopread)
 - b18c204664 12-22 16:25 `Merge agent/silentsorc-lab: Merge branch 'main' into silentsorc-lab` (silentsorc-lab)
 - d55cc44e69 12-22 16:25 `Merge agent/dldate: Merge branch 'main' into dldate` (dldate)
 - b29296c848 12-22 16:25 `Merge agent/jnllean: Merge branch 'main' into jnllean` (jnllean)
+- af73ca0699 12-22 16:18 `Merge branch 'main' into stopread` (-)
 - 73a6cfa300 12-22 16:18 `Merge branch 'main' into silentsorc-lab` (-)
 - f9fbfae194 12-22 16:18 `Merge branch 'main' into dldate` (-)
 - cf7a252b7c 12-22 16:18 `Merge branch 'main' into jnllean` (-)
 - c3e34072bf 12-22 16:17 `Merge agent/followcards: Merge branch 'main' into followcards` (followcards)
 - 3ce20f4c01 12-22 16:15 `Merge branch 'main' into followcards` (-)
-- 35cae08f8e 12-22 16:08 `Merge agent/shopsecondweapon: Merge branch 'main' into shopsecondweapon` (shopsecondweapon)
-- c1d040c109 12-22 16:07 `Merge agent/drillwinvet: Merge branch 'main' into drillwinvet` (drillwinvet)
 <!-- statusgen:end -->
