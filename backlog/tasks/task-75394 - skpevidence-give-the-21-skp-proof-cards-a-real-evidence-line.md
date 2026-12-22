@@ -1,10 +1,11 @@
 ---
 id: TASK-75394
 title: 'skpevidence: give the 21 skp-* proof cards a real evidence line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:37:00Z'
+updated_date: '2026-12-22T18:57:00Z'
 labels:
   - docs
   - chore

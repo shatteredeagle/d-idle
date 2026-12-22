@@ -1171,6 +1171,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
+- [codegraph-verdict-2026-12-22.md](process/codegraph-verdict-2026-12-22.md): codegraph verdict, 2026-12-22 (status: tally of the codegraph measurement (cards TASK-75261 pilot, TASK-75277 deploy); proposes one decision...)
 - [coderabbit-prescan.md](process/coderabbit-prescan.md): CodeRabbit pre-scan runbook (d-idle repo and the d2decomped fork) (status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs...)
 - [combat-reads.md](process/combat-reads.md): Combat read verbs (dlv-reads, TASK-721) (status: current 2026-11-21. Fork side (private forge, branch didle/combat-reads-20261121, tip 81b191a94) built and...)
 - [contracts-after-openspec.md](process/contracts-after-openspec.md): Contracts after OpenSpec: design (status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5...)
@@ -1378,6 +1379,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-floors-2026-12-22.md](probes/act1-floors-2026-12-22.md): Act 1 floors, leg by leg and class by class (2026-12-22) (status: current, docs and data audit for TASK-936 box 5 (card act1floors, TASK-75407). Read-only on code, nothing...)
 - [act1-plan-2026-12-22.md](probes/act1-plan-2026-12-22.md): Act 1 epic plan (TASK-936), boxes against offline, lab and blocked (2026-12-22) (status: current, docs only, read from `origin/main` `6f5c65921e` (card act1plan, TASK-75371). No game, no Go,...)
 - [act1-ready-amazon-2026-12-20.md](probes/act1-ready-amazon-2026-12-20.md): Act 1 readiness audit: Amazon (2026-12-20) (status: research, docs only. Read-only audit on origin/main `3a56f49d83`: no code edit, no run, no game. Owner...)
 - [act1-ready-assassin-2026-12-20.md](probes/act1-ready-assassin-2026-12-20.md): Act 1 readiness audit: Assassin, 2026-12-20 (status: read-only offline audit (no code, no run, no game). Owner 2026-12-20: "get all classes ready for Act 1"....)
@@ -1517,6 +1519,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [darklaunch-ready-arbiter-2026-12-03.md](probes/darklaunch-ready-arbiter-2026-12-03.md): Are the arbiter control switches ready to be default-on? (card readyarb, 2026-12-03) (status: current. TEST AND REPORT only: no default was changed. Tags: V = read this run from logs, results.json and...)
 - [darklaunch-ready-combat-2026-12-03.md](probes/darklaunch-ready-combat-2026-12-03.md): Dark-launch readiness test, four combat switches (2026-12-03) (status: current (card readycombat, TASK-1603; docs, scenario data and one stats script; no code, no default and no...)
 - [darklaunch-ready-town-quests-vault-2026-12-03.md](probes/darklaunch-ready-town-quests-vault-2026-12-03.md): Dark-launch readiness test: town.plan, quests.stepExec, loot.vaultTabs, items.advisor (card readytown,... (status: current (TASK-1602). Test and report only: no default, knob row or data file was changed. Owner approved...)
+- [deathcards-2026-12-22.md](probes/deathcards-2026-12-22.md): Death-by-area cards: catafarm, cave1 (2026-12-22) (status: current, docs only (cards catafarm TASK-75421, cave1 TASK-75422). Read-only on code and data; nothing ran,...)
 - [deathsum-2026-12-16.md](probes/deathsum-2026-12-16.md): deathsum: what kills the Paladin before Andariel (seeds 6108 and 6109, 2026-12-16) (status: research note, docs only, nothing run in the game. Card TASK-74685 (agent deathsum). Consumer: the next...)
 - [delivery-upkeep-scenario-2026-12-04.md](probes/delivery-upkeep-scenario-2026-12-04.md): combat.deliveryUpkeep, buffs-stay-up scenario on the Mac lab (2026-12-04) (status: current (card dlcheck, owner hold on the graduation of branch agent/dlgrad1, TASK-1657). Tags: V = read in...)
 - [den-of-evil-arm-2026-12-12.md](probes/den-of-evil-arm-2026-12-12.md): Den of Evil paired arm: plan for the night slots (2026-12-12) (status: proposal, docs only, nothing run. Card den-of-evil-arm. Owner decides. Tags: V = read in a repo file...)
@@ -1539,6 +1542,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkhash8.md](probes/dx-fkhash8.md): dx-fkhash8: the state hash covers the upstream members the line merge skipped (status: current, 2026-12-22 (card fkhash8, TASK-75384). Follow-up of fkline (TASK-75128). Fork code and the fork...)
 - [dx-fkjournal.md](probes/dx-fkjournal.md): dx-fkjournal: the combat journal sits on upstream's event sites (status: written 2026-12-22 (card fkjournal, TASK-75133; plan item 20 of...)
@@ -1661,6 +1665,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
 - [kitbuy-gold-2026-12-18.md](probes/kitbuy-gold-2026-12-18.md): kitbuy-gold: field-entry-no-kit lines with gold >= 100 (analysis, 2026-12-18)
+- [kitgate-recheck-2026-12-22.md](probes/kitgate-recheck-2026-12-22.md): Kitgate pack-mana recheck (2026-12-22) (status: probe, docs only. Re-checks the draft "what the mana trip buys" (2026-12-21, three Sorceress arms, pin...)
 - [kolbotlane2-2026-12.md](probes/kolbotlane2-2026-12.md): kolbotlane2 no-regression arena (TASK-2300), 2026-12-05
 - [lab-night-commands-2026-11-27.md](probes/lab-night-commands-2026-11-27.md): Lab night commands, 2026-11-27 (23:00 to 07:00 EST): corrected, paste-ready (status: current (docs only; card nightcheck, no game, no lab run). Corrects and extends...)
 - [lab-night-plan-2026-11-27.md](probes/lab-night-plan-2026-11-27.md): Lab night plan, 2026-11-27 (23:00 to 07:00 EST) (status: current (docs only; no game, no lab run made by this card). Tags: V = read in the repo at origin/main...)
