@@ -8,9 +8,12 @@ package main
 //
 //	d2ddet wirecheck -bin d2d -golden internal/d2dctl/testdata/wire [-data DIR] [-verbs data/d2dverbs/verbs.json] [-file reads.txt]
 //
-// Optional header line in a golden file (not present in the files of 2026-12-21; the table below is the default):
+// Optional header line in a golden file (the table below is the default):
 //
-//	# wirecheck: flags=--lockstep,--lab-verbs safe-on-fresh-hero
+//	# wirecheck: flags=--lockstep,--lab-verbs safe-on-fresh-hero   (recorded.txt carries one since card wirefix)
+//
+// A block whose source= text carries [verb-absent] documents a verb the lab binary lacks: it passes (as a note) only while the
+// binary still refuses it. [superseded] marks a block a client test pins; the recorded block in recorded.txt replaces it.
 //
 // Exit 0 only when every checked block passes; 1 when a checked block differs; 2 for usage or an engine that did not start.
 // A block that is not sent (a write, or a verb the binary was not started with a flag for) is listed as skipped, never as pass.
@@ -42,6 +45,7 @@ var defaultFlags = map[string][]string{
 	"reads.txt":    {"--lab-verbs", "--read-combat"},
 	"input.txt":    {"--lab-verbs", "--item-verbs"},
 	"vault.txt":    {"--lab-verbs", "--vault-verbs", "--item-verbs"},
+	"recorded.txt": {"--lab-verbs", "--read-combat", "--item-verbs", "--vault-verbs"},
 }
 
 // allFlags starts the engine for the verb-map probe: every gate of verbs.json.
@@ -302,6 +306,13 @@ func needsOtherEngine(name string) string {
 	return ""
 }
 
+// Marks in a block's source= text: the verb is missing from the lab binary (the block documents another build, so it is
+// not faked: the binary must still refuse it), or a recorded block elsewhere replaces it and a client test pins it.
+const (
+	absentMark     = "[verb-absent]"
+	supersededMark = "[superseded]"
+)
+
 func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []result {
 	var out []result
 	for _, b := range blocks {
@@ -309,10 +320,22 @@ func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []res
 			out = append(out, result{b.name, b.req, "skip", "write verb, file not marked safe-on-fresh-hero"})
 			continue
 		}
+		if strings.Contains(b.source, supersededMark) {
+			out = append(out, result{b.name, b.req, "skip", "pinned by a client test; the recorded block of recorded*.txt replaces it"})
+			continue
+		}
 		lines, status, isErr, err := do(ctx, b.req)
 		if err != nil {
 			out = append(out, result{b.name, b.req, "FAIL", "transport: " + err.Error()})
 			break
+		}
+		if strings.Contains(b.source, absentMark) {
+			if isErr {
+				out = append(out, result{b.name, b.req, "note", "absent in this binary as documented: " + trunc(status)})
+			} else {
+				out = append(out, result{b.name, b.req, "FAIL", "marked " + absentMark + " but the binary answered ok"})
+			}
+			continue
 		}
 		if d := needsOtherEngine(b.name); d != "" {
 			out = append(out, result{b.name, b.req, "skip", d})
