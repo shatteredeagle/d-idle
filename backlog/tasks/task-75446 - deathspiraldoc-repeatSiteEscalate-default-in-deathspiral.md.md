@@ -16,15 +16,14 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/followcards
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: docs/deathspiral.md now says repeatSiteEscalate default 0 (deathrules); docs only
 live_check: "none needed: docs wording only"
 owns:
   - "docs/deathspiral.md"
 exclusive: []
 contracts: []
+evidence: tuning_bot.go Default 0, deathrule.go:74 returns base when <=0
 ---
 
 ## Description
@@ -35,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/deathspiral.md states bot.repeatSiteEscalate default 0 (V: internal/env/tuning_bot.go, internal/bot/deathrule.go:74)
+- [x] #1 docs/deathspiral.md states bot.repeatSiteEscalate default 0 (V: internal/env/tuning_bot.go, internal/bot/deathrule.go:74)
 - [ ] #2 Live check: none needed: docs wording only (live check)
 <!-- AC:END -->
