@@ -507,9 +507,14 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		}
 	}
 	var kw *killWatch
-	if s.Budget.StopOn == scenario.StopOnBossKilled {
+	var ks *killStop
+	if s.Budget.StopsOnBoss() {
 		boss, _ := s.BossAssert()
-		kw = newKillWatch(trace, newKillStop(boss.Code, s.Budget.StopGrace()), stopBot)
+		ks = newKillStop(boss.Code, s.Budget.StopGrace())
+		if s.Budget.StopOn == scenario.StopOnBossKilledOrDeath {
+			ks = newLossStop(boss.Code, s.Budget.StopGrace())
+		}
+		kw = newKillWatch(trace, ks, stopBot)
 		kw.Start()
 	}
 	var cs *clvlStop
@@ -575,10 +580,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 			res.VirtualMin = res.Leveling.MinToTarget
 		}
 	}
-	if s.Budget.StopOn == scenario.StopOnBossKilled || seeded.Entry != nil {
+	if s.Budget.StopsOnBoss() || seeded.Entry != nil {
 		res.Official = &scenario.OfficialRecord{Entry: seeded.Entry}
 		if bossStopped {
 			res.Official.StoppedOn = fmt.Sprintf("%s + %d s", s.Budget.StopOn, s.Budget.StopGrace())
+			if ks != nil && ks.lost != "" { // a lost first fight, not a kill: tools/provingground/doorbench.py record reads this
+				res.Official.StoppedOn = fmt.Sprintf("%s (%s) + %d s", scenario.FirstFightLoss, ks.lost, s.Budget.StopGrace())
+			}
 		}
 	}
 

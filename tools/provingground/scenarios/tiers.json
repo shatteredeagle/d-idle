@@ -1816,16 +1816,6 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
-  "doorbench.andariel.sorceress.baseline": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "doorbench.andariel.paladin.baseline": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
   "act2entry.sorceress.from-earned-save": {
    "tier": "T4",
    "source": "map",
@@ -1871,7 +1861,7 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
-  "level.fresh-andariel-b-palrepl": {
+  "level.fresh-andariel-b-recert-act2": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
@@ -2075,6 +2065,21 @@
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
+  },
+  "doorbench.andariel.sorceress.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "doorbench.andariel.paladin.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-palrepl": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
   }
  }
 }

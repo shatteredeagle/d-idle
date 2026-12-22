@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pvpdeath7 <!--sg:agent/pvpdeath7-->
+- Merge branch 'main' into bossrunmetric <!--sg:agent/bossrunmetric-->
+- Merge branch 'main' into stoponfight <!--sg:agent/stoponfight-->
+- Merge branch 'main' into andygate <!--sg:agent/andygate-->
+- Merge branch 'main' into act2entryrow <!--sg:agent/act2entryrow-->
 - Merge branch 'main' into pvpdeath6 <!--sg:agent/pvpdeath6-->
 - Merge branch 'main' into palrepl <!--sg:agent/palrepl-->
 - Merge branch 'main' into drinkevents <!--sg:agent/drinkevents-->

@@ -177,9 +177,11 @@ def cmd_record(args):
     cls, seed, key, variant = m.groups()
     rc = re.search(r"^rc (\d+)", run, re.M)
     res = glob.glob(os.path.join(d, "out", "**", "results.json"), recursive=True)
-    status, vmin, boss = "VOID", 0.0, None
+    status, vmin, boss, lost = "VOID", 0.0, None, False
     if res:
         r = (load(res[0]).get("results") or [{}])[0]
+        # stop_on boss_killed_or_death: the runner ended the run after the first death or park (internal/scenario FirstFightLoss)
+        lost = str((r.get("official") or {}).get("stopped_on", "")).startswith("first_fight_loss")
         status, vmin = r.get("status", "VOID"), float(r.get("virtual_min") or 0)
         for a in r.get("asserts") or []:
             if a.get("kind") == "boss_killed":
@@ -188,9 +190,11 @@ def cmd_record(args):
     killed, died, low = parse_log(logs[0]) if logs else (False, False, -1)
     if boss is not None:
         killed = bool(boss)  # the runner's verdict wins over the log read
+    if lost:
+        killed, died = False, True  # a first-fight loss is a death for the bench, whatever the log read or a kill in the grace says
     end = "killed" if killed else "died" if died else "void" if status in ("VOID", "BLOCKED") or not res else "timeout"
-    lost = (100 - low) if low >= 0 else ""
-    print("\t".join(map(str, [key, cls, variant, seed, end, int(killed), int(died), lost, "%.1f" % vmin, status, rc.group(1) if rc else "-"])))
+    lost_pct = (100 - low) if low >= 0 else ""
+    print("\t".join(map(str, [key, cls, variant, seed, end, int(killed), int(died), 100 if lost else lost_pct, "%.1f" % vmin, status, rc.group(1) if rc else "-"])))
 
 
 COLS = ["key", "class", "variant", "seed", "end", "kill", "death", "life_lost", "virtual_min", "status", "rc"]

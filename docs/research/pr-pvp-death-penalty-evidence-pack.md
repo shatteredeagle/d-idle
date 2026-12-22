@@ -4,6 +4,7 @@
 
 PROOF: complete (phase 6: six mutants V run on the r4 bytes (hunk-identical on r5, tip `7d0ff3054`), claim 0 and pr_guard V run on r4 and r5; was: incomplete after phase 5: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
 posted: 2026-12-22 as psi29a/d2decomped#1228 (branch fid/pvp-death-exp-r5, tip 7d0ff3054; opened under the standing go; body docs/upstream/bodies/pvp-death-penalty-body.md plus the Agent: Claude Code line)
+posted: 2026-12-22 CodeRabbit comment 5020581202 (travel.cpp pet_owner after a portal): real, fixed in 0ed89ed3d (Striker::player_owned set in Fight::die, read by World::death_penalty; test_death_penalty pins it), branch tip 0ed89ed3d on the private remote and ghfork, replied on the thread
 
 Reason (phase 4): the fix exists (fork branch `fid/pvp-death-exp-r4`, private remote), claim 0 and parent counts are V run, pr_guard / presubmit / ctest are done (phase 3), the independent verifier gave GO WITH FIXES ([pr-pvp-death-penalty-verifier-r3.md](pr-pvp-death-penalty-verifier-r3.md)) and its fixes are applied below. Still open: the two-player "nothing else moved" gate (U whether the scenario loader places a second hero) and a free slot under the cap of three open PRs. (The phase 1 wording "the d2d fix is not written" and section 5's heading are history.)
 

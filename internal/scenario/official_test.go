@@ -416,3 +416,38 @@ func TestBossDeathAnyKiller(t *testing.T) {
 		}
 	}
 }
+
+func lossRow(class string) Scenario {
+	s := officialRow(class, "T10")
+	s.ID = "doorbench.andariel." + strings.ToLower(class)
+	s.Budget.StopOn = StopOnBossKilledOrDeath
+	return s
+}
+
+func TestStopOnBossKilledOrDeathValidates(t *testing.T) {
+	for _, c := range []string{"Sorceress", "Paladin"} {
+		s := lossRow(c)
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", c, err)
+		}
+		if !s.Budget.StopsOnBoss() {
+			t.Errorf("%s: StopsOnBoss", c)
+		}
+		s.Budget.StopGraceS = 30
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s with grace: %v", c, err)
+		}
+	}
+	cases := map[string]func(*Scenario){
+		"no from_save":   func(s *Scenario) { s.Pre.FromSave = "" },
+		"no boss assert": func(s *Scenario) { s.Assert = s.Assert[:1] },
+		"official row":   func(s *Scenario) { s.ID = "official.paladin-andariel" },
+	}
+	for name, mut := range cases {
+		s := lossRow("Paladin")
+		mut(&s)
+		if err := s.Validate(); err == nil {
+			t.Errorf("%s: want an error", name)
+		}
+	}
+}
