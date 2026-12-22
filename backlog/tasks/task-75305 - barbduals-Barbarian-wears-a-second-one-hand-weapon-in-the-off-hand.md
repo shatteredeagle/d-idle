@@ -15,7 +15,7 @@ size: M
 ordinal: 69177000
 card: "barbduals"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/barbduals
 lane: next
 verified: U
 evidence: "go test -count=1 -p 1 ./internal/gear -run DualWield; go vet ./internal/gear; GOOS=windows go vet ./internal/gear"
