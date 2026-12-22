@@ -18,7 +18,7 @@ card: "skp-assassin-default"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for assassin/default; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.assassin-fireblast-cheated seed 11 (CHEATED, 1 seed, GREEN): Fire Trauma 982 kills, Quickness 44 buff lines; docs/probes/skill-proof-assassin-paladin-2026-12-01.md section 1"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
