@@ -17,8 +17,6 @@ ordinal: 616000
 card: "skp-sorceress-blizzard"
 branch: agent/skillmatrix
 lane: later
-ship: on
-evidence: "scenario rows for sorceress/blizzard; GREEN in 2 of 3 zero-write runs"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

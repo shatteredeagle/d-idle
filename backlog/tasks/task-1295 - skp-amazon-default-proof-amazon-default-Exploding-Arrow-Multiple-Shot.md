@@ -18,7 +18,7 @@ card: "skp-amazon-default"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for amazon/default; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.amazon-bow-cheated seed 11 (amazon_bow_normal30, CHEATED, 1 seed): Exploding Arrow 4 and Multiple Shot 2 casts at kills; docs/probes/skill-proof-round2-2026-12-01.md section 2"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
