@@ -318,6 +318,7 @@
 | queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
+| amazonassassinrows | proposed | - | `tools/provingground/scenarios/amazonassassin.json`<br>`data/seeds/heldout.d/amazonassassin.json`<br>`internal/scenario/amazonassassin_rows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
@@ -383,6 +384,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a67150712a 12-22 16:07 `Merge agent/amazonassassin: Merge branch 'main' into amazonassassin` (amazonassassin)
+- 96c0d20d6b 12-22 15:58 `Merge branch 'main' into amazonassassin` (-)
 - 8bc93e58e3 12-22 15:57 `Merge agent/fkfollow2: Merge branch 'main' into fkfollow2` (fkfollow2)
 - a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
 - 5c8e6e0e8a 12-22 15:56 `Merge agent/darkcand: Merge branch 'main' into darkcand` (darkcand)
@@ -391,6 +394,4 @@
 - 547d68330f 12-22 15:51 `Merge branch 'main' into classchain` (-)
 - aed6e4d7ac 12-22 15:51 `Merge branch 'main' into darkcand` (-)
 - 90ec73b354 12-22 15:51 `Merge branch 'main' into cheatsrespec` (-)
-- 437a025452 12-22 15:35 `Merge agent/kitcountmp: Merge branch 'main' into kitcountmp` (kitcountmp)
-- 5b6a689987 12-22 15:33 `Merge branch 'main' into kitcountmp` (-)
 <!-- statusgen:end -->
