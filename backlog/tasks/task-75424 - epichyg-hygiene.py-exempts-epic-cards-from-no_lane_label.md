@@ -1,0 +1,42 @@
+---
+id: TASK-75424
+title: 'epichyg: hygiene.py exempts epic cards from no_lane_label'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-22T18:42:00Z'
+labels:
+  - ops
+  - chore
+  - lane-ops
+dependencies: []
+priority: low
+ordinal: 69232000
+card: "epichyg"
+no_milestone: "coordinator decision 2026-12-22 (epics carry no lane-*, docs/backlog-howto.md)"
+branch: agent/epichyg
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge"
+owns:
+  - "tools/backlog/hygiene.py"
+  - "tools/backlog/test_hygiene.py"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 hygiene.py no_lane_label skips epic cards (how epics are identified: card key or label epic; read the code), with a test for epic and non-epic
+- [ ] #2 Live check: hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge (live check)
+<!-- AC:END -->
