@@ -199,12 +199,33 @@ type killStop struct {
 	killWall time.Time
 	killed   bool
 	fired    bool
+	orLoss   bool   // stop_on boss_killed_or_death: the first death or park of the boss chunk starts the grace too
+	lost     string // "death" or "park" once the first fight was lost
 }
 
 var vtMsRe = regexp.MustCompile(`"vtMs":(\d+)`)
 
 func newKillStop(boss string, graceS int) *killStop {
 	return &killStop{boss: strings.ToLower(boss), graceMs: int64(graceS) * 1000, wallWait: time.Duration(graceS) * 3 * time.Second}
+}
+
+// newLossStop is newKillStop that also fires on the first player death or board park of the boss chunk (boss_killed_or_death).
+func newLossStop(boss string, graceS int) *killStop {
+	k := newKillStop(boss, graceS)
+	k.orLoss = true
+	return k
+}
+
+// lossKind names the first-fight loss a log line shows: the player's death, or the board parking the boss's chunk (the
+// tapper then quits, V by the 7502 door run: died twice, parked, no more taps).
+func (k *killStop) lossKind(line []byte) string {
+	switch {
+	case bytes.Contains(line, []byte(`"msg":"character died"`)):
+		return "death"
+	case bytes.Contains(line, []byte(`"msg":"quest board: parked `)) && bytes.Contains(bytes.ToLower(line), []byte("/"+k.boss+`"`)):
+		return "park"
+	}
+	return ""
 }
 
 // Feed reads one log line; now is the wall time of the read. It reports true once, when the run should stop.
@@ -216,8 +237,13 @@ func (k *killStop) Feed(line []byte, now time.Time) bool {
 		}
 	}
 	if !k.killed {
-		if scenario.IsBossDeathLine(line, k.boss) {
+		switch {
+		case scenario.IsBossDeathLine(line, k.boss):
 			k.killed, k.killVt, k.killWall = true, k.lastVt, now
+		case k.orLoss:
+			if w := k.lossKind(line); w != "" {
+				k.killed, k.lost, k.killVt, k.killWall = true, w, k.lastVt, now
+			}
 		}
 		return false
 	}
