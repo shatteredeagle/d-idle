@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -273,5 +274,64 @@ func TestD2DPortalDiesAfterClickNoRetry(t *testing.T) {
 		if len(w.clicks) != 1 {
 			t.Fatalf("mode %d: clicks %v, want exactly one", mode, w.clicks)
 		}
+	}
+}
+
+// bossrun-cancel-race: the guard's trip-due cancel in the tick of the boss runner's own portal cast no longer kills the
+// click. Any other cause (a drink, stop) still does, so the cut-cast retry (bot/portalretry.go) is unchanged.
+func TestD2DPortalTripDueCancelStillClicks(t *testing.T) {
+	tripDue := errors.New(tripDueText)
+	for _, build := range []string{"sorceress", "paladin"} { // the click path is class-free; the second pass reads another hero's pack
+		t.Run(build, func(t *testing.T) {
+			w, _, run := newPortalWorld(7)
+			ctx, cancel := context.WithCancelCause(t.Context())
+			cancel(tripDue) // same tick: dead before the first look
+			tctx, release := tripTolerant(ctx)
+			defer release()
+			if err := run(tctx); err != nil {
+				t.Fatalf("err %v, want the click to complete", err)
+			}
+			if len(w.clicks) != 1 {
+				t.Fatalf("clicks %v, want one", w.clicks)
+			}
+		})
+	}
+}
+
+func TestD2DPortalTripDueMidCastStillClicks(t *testing.T) {
+	w, _, run := newPortalWorld(7)
+	ctx, cancel := context.WithCancelCause(t.Context())
+	w.onClick = func(w *portalWorld, id uint32) {
+		cancel(errors.New(tripDueText)) // the guard fires right after the click
+		w.spend(id)
+		w.portal = true
+	}
+	tctx, release := tripTolerant(ctx)
+	defer release()
+	if err := run(tctx); err != nil {
+		t.Fatalf("err %v, want the portal to be seen", err)
+	}
+}
+
+func TestD2DPortalOtherCancelsStillStop(t *testing.T) {
+	for _, cause := range []string{"bot: stop requested", "bot: character died"} {
+		w, _, run := newPortalWorld(7)
+		ctx, cancel := context.WithCancelCause(t.Context())
+		cancel(errors.New(cause))
+		tctx, release := tripTolerant(ctx)
+		err := run(tctx)
+		release()
+		if err == nil || len(w.clicks) != 0 {
+			t.Fatalf("%s: err %v clicks %v, want a cancel and no click", cause, err, w.clicks)
+		}
+	}
+	// a cancel that lands mid-call is passed on too
+	w, _, run := newPortalWorld(7)
+	ctx, cancel := context.WithCancelCause(t.Context())
+	tctx, release := tripTolerant(ctx)
+	defer release()
+	w.onClick = func(w *portalWorld, id uint32) { cancel(errors.New("bot: stop requested")); <-tctx.Done(); w.spend(id) }
+	if err := run(tctx); err == nil || !strings.Contains(err.Error(), "cut after the click") {
+		t.Fatalf("err %v, want portalCut", err)
 	}
 }
