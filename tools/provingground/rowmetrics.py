@@ -297,6 +297,33 @@ def _new_bucket():
     return {"lifeLost": 0, "kills": 0, "deaths": 0, "hp": 0, "mp": 0, "scrolls": 0, "refused": 0, "yields": 0, "areas": {}, "drinks": {}, "drink_rules": {}}
 
 
+def _new_boss():
+    return {"runs": 0, "killed": 0, "retreats": 0, "obs_kills": 0}
+
+
+def _field(line, key):
+    """Value of `key` in a slog JSON line or in a text line (`key=value`, value ends at the next ` word=`)."""
+    if line.lstrip().startswith("{"):
+        try:
+            v = json.loads(line).get(key)
+        except ValueError:
+            return None
+        return v
+    m = re.search(r"\b%s=(.*?)(?= \w+=|$)" % re.escape(key), line)
+    return m.group(1).strip() if m else None
+
+
+def _boss_kill(line):
+    """Monster of an observer `combat kill` line flagged boss (text `boss=true` or JSON "boss":true), else None."""
+    if _field(line, "boss") not in (True, "true"):
+        return None
+    return _field(line, "monster")
+
+
+def _kill_monster(line):
+    return _field(line, "monster")
+
+
 def panel_scan(botlog):
     b = {"cum": _new_bucket(), "win": _new_bucket()}
     edge = {"cum": None, "win": None}   # last minute row inside each window
@@ -304,6 +331,7 @@ def panel_scan(botlog):
     last = {}
     first_hp = None                     # life percent of the first hp drink of the log (card drinkevents)
     prev_k = prev_d = 0                 # kills and deaths of the previous minute row, for deltas
+    boss, killtime = {}, {}             # per boss: boss run lines (JSON), observer boss kills; killtime lines per monster
     boss_life = []                      # Andariel `boss decision` bossLife values since the last attempt
     with _open_log(botlog) as f:
         for line in f:
@@ -375,6 +403,14 @@ def panel_scan(botlog):
                     inv.setdefault(m.group(1), []).append(age)
             elif '"msg":"paused after too many deaths"' in line:
                 pauses.append({"age": age, "deaths": last.get("deaths"), "after_600": age > PANEL_CUT[1]})
+            elif '"msg":"combat kill"' in line or line.startswith("combat kill ") or " combat kill " in line or 'msg="combat kill"' in line:
+                m = _boss_kill(line)
+                if m:
+                    boss.setdefault(m, _new_boss())["obs_kills"] += 1
+            elif '"msg":"killtime"' in line or "killtime " in line:
+                m = _kill_monster(line)
+                if m:
+                    killtime[m] = killtime.get(m, 0) + 1
             elif '"msg":"boss decision"' in line and '"boss":"Andariel"' in line:
                 try:
                     bl = json.loads(line).get("bossLife", -1)
@@ -382,16 +418,23 @@ def panel_scan(botlog):
                     continue
                 if isinstance(bl, (int, float)) and bl >= 0:
                     boss_life.append(bl)
-            elif '"msg":"boss run"' in line and '"boss":"Andariel"' in line:
+            elif '"msg":"boss run"' in line:
                 try:
                     o = json.loads(line)
                 except ValueError:
+                    continue
+                e = boss.setdefault(str(o.get("boss", "?")), _new_boss())
+                e["runs"] += 1
+                e["killed"] += 1 if o.get("killed") else 0
+                e["retreats"] += 1 if "stage-retreat" in str(o.get("phases", "")) else 0
+                if o.get("boss") != "Andariel":
                     continue
                 attempts.append({"age": age, "clvl": last.get("clvl"), "life": last.get("life"), "maxLife": last.get("maxLife"),
                                  "gold": last.get("gold"), "killed": bool(o.get("killed")),
                                  "lowest_boss_life_pct": min(boss_life) if boss_life else None})
                 boss_life = []
-    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last, "first_hp_drink_life_pct": first_hp}
+    return {"b": b, "edge": edge, "skills": skills, "inv": inv, "pauses": pauses, "attempts": attempts, "kitgate": kg, "last": last, "first_hp_drink_life_pct": first_hp,
+            "boss": boss, "killtime": killtime}
 
 
 def _rate(n, minutes):
@@ -420,6 +463,7 @@ def panel_row(label, botlog):
     r["first_hp_drink_life_pct"] = s["first_hp_drink_life_pct"]
     r["pauses"] = s["pauses"]
     r["andariel_attempts"] = s["attempts"]
+    r.update(boss_metrics(s))
     r["andariel_first"] = s["attempts"][0] if s["attempts"] else None
     r["kitgate"] = {"trips": len(s["kitgate"]), "per_game_min": round(len(s["kitgate"]) / end, 4) if end else None}
     r["invariants"] = {k: len(v) for k, v in sorted(s["inv"].items())}
@@ -431,6 +475,22 @@ def panel_row(label, botlog):
                   "threatobs_refused_per_vh_lt_2": None if refused is None else refused < 2,
                   "leavefall_repeat_verdicts_down_80pct": None, "manatripgate_trips_returning_less_lt_25pct": None}
     return r
+
+
+def boss_metrics(s):
+    """boss_runs, boss_runs_killed, boss_stage_retreats per boss from the JSON `boss run` lines, plus the observer text
+    form (`combat kill boss=true ... monster=X`, `killtime ... monster=X`) that results.json asserts, and a mismatch flag."""
+    # boss=true also flags uniques and champions; only bosses with a `boss run` line are compared, the rest is one count
+    b = {n: v for n, v in s["boss"].items() if v["runs"]}
+    other = sum(v["obs_kills"] for n, v in s["boss"].items() if not v["runs"])
+    names = sorted(b)
+    obs = {n: b[n]["obs_kills"] for n in names}
+    kt = {n: s["killtime"].get(n, 0) for n in names}
+    mism = sorted(n for n in names if b[n]["killed"] != obs[n])
+    return {"boss_runs": {n: b[n]["runs"] for n in names}, "boss_runs_killed": {n: b[n]["killed"] for n in names},
+            "boss_stage_retreats": {n: b[n]["retreats"] for n in names},
+            "boss_observer_kills": obs, "boss_killtime_lines": kt, "boss_kill_mismatch": mism,
+            "boss_flag_kills_without_run": other}
 
 
 def panel_logs(paths):
@@ -485,6 +545,12 @@ def panel_table(rows):
         gs = "noexit0=%s stallinv=%s refused<2=%s" % (g["stallroot_zero_mode_no_exit"], g["stall_invariant_count"], g["threatobs_refused_per_vh_lt_2"])
         L.append("%-40s %6s %-22s %-34s %-14s %6s %s" % (r["arm"][-40:], r["log_age"], ps[:22], at[:34], "%d (%s)" % (r["kitgate"]["trips"], _f(r["kitgate"]["per_game_min"], 3)),
                  r["win"]["yields"] + r["cum"]["yields"], gs))
+    L.append("")
+    L.append("boss runs per arm (JSON `boss run` lines): runs/killed/stage-retreats; observer kills (combat kill boss=true); MISMATCH when killed != observer")
+    for r in rows:
+        bs = ["%s %d/%d/%d obs=%d%s" % (n, r["boss_runs"][n], r["boss_runs_killed"][n], r["boss_stage_retreats"][n], r["boss_observer_kills"][n],
+              " MISMATCH" if n in r["boss_kill_mismatch"] else "") for n in r["boss_runs"]]
+        L.append("%-40s %s" % (r["arm"][-40:], "; ".join(bs) or "no boss run"))
     return "\n".join(L) + "\n"
 
 

@@ -183,5 +183,58 @@ class Panel(unittest.TestCase):
         self.assertIsNone(r["andariel_first"])
 
 
+def necro_lines():
+    """Necromancer-like arm: 22 boss runs (21 Blood Raven incl. 1 kill, 1 Andariel), 3 with stage-retreat. Shapes copied from a real night."""
+    L = [minute(100, 8, 100, 0, 50)]
+    for i in range(22):
+        boss = "Andariel" if i == 21 else "Blood Raven"
+        ph = "stage,outer-clear,stage-retreat" if i < 3 else "outer-clear,locate,attack,hazard:adds"
+        L.append({"time": "2026-12-22T09:54:51-05:00", "level": "INFO", "msg": "boss run", "inst": "pg-x", "boss": boss, "killed": i == 5,
+                  "loot": 0, "phases": ph, "notes": "", "elapsed": "24s", "err": None})
+    L.append({"msg": "combat kill", "inst": "pg-x", "monster": "Blood Raven", "class": 156, "boss": True, "xp": 796})
+    L.append({"msg": "combat kill", "inst": "pg-x", "monster": "Fallen", "class": 1, "boss": False, "xp": 5})
+    L.append({"msg": "killtime", "inst": "pg-x", "monster": "Blood Raven", "total": 59.1})
+    return L
+
+
+class BossRuns(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
+
+    def rows(self):
+        write(os.path.join(self.d, "n", "SORC", "out", "a.bot.log"), log_lines())
+        write(os.path.join(self.d, "n", "NECRO", "out", "a.bot.log"), necro_lines())
+        # text form of the observer lines, as results.json asserts them
+        with open(os.path.join(self.d, "n", "NECRO", "out", "a.bot.log"), "a") as f:
+            f.write("level=INFO msg=\"combat kill\" boss=true class=156 inst=pg-x last_skill=Bone Spear monster=Andariel path=board xp=796\n")
+            f.write("combat kill boss=true class=156 inst=pg-x last_skill=Bone Spear monster=Andariel path=board since_cast_ms=480 xp=796\n")
+        rc, out, err = run(os.path.join(self.d, "n"), "--json")
+        self.assertEqual(rc, 0, err)
+        return {r["arm"].split("/")[1]: r for r in json.loads(out)}, out
+
+    def test_counts(self):
+        rows, _ = self.rows()
+        n = rows["NECRO"]
+        self.assertEqual(n["boss_runs"], {"Andariel": 1, "Blood Raven": 21})
+        self.assertEqual(n["boss_runs_killed"], {"Andariel": 0, "Blood Raven": 1})
+        self.assertEqual(n["boss_stage_retreats"], {"Andariel": 0, "Blood Raven": 3})
+        self.assertEqual(sum(n["boss_runs"].values()), 22)
+        self.assertEqual(n["boss_observer_kills"], {"Andariel": 2, "Blood Raven": 1})
+        self.assertEqual(n["boss_killtime_lines"]["Blood Raven"], 1)
+        self.assertEqual(n["boss_kill_mismatch"], ["Andariel"])      # observer saw 2 kills, the runs say 0
+
+    def test_zero_run_arm_and_table(self):
+        rows, _ = self.rows()
+        s = rows["SORC"]    # log_lines holds one Andariel run, not killed: a real zero-kill row
+        self.assertEqual((s["boss_runs"], s["boss_runs_killed"]), ({"Andariel": 1}, {"Andariel": 0}))
+        write(os.path.join(self.d, "z", "out", "a.bot.log"), [minute(50, 5, 20, 0, 40)])
+        r = json.loads(run(os.path.join(self.d, "z"), "--json")[1])[0]
+        self.assertEqual((r["boss_runs"], r["boss_kill_mismatch"]), ({}, []))
+        out = run(os.path.join(self.d, "n"))[1]
+        self.assertIn("Blood Raven 21/1/3 obs=1", out)
+        self.assertIn("Andariel 1/0/0 obs=2 MISMATCH", out)
+
+
 if __name__ == "__main__":
     unittest.main()
