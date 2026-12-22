@@ -1,10 +1,11 @@
 ---
 id: TASK-75347
 title: 'pvpdeath4: pvp-death pack applies verifier r3 fixes 1-7'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T05:35:00Z'
+updated_date: '2026-12-22T06:07:00Z'
 labels:
   - docs
   - upstream-pr
