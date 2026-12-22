@@ -12,6 +12,7 @@ labels:
   - bot
   - bug
   - lane-bot
+  - merged-not-verified
 milestone: m-19
 dependencies: []
 priority: high

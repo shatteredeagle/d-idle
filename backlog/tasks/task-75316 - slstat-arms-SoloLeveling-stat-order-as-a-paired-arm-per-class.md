@@ -9,8 +9,7 @@ labels:
   - ops
   - probe
   - lane-lab
-dependencies:
-  - TASK-75309
+dependencies: []
 priority: low
 size: M
 ordinal: 69188000
@@ -26,6 +25,7 @@ live_check: "lane-lab: paired arm per class."
 controls: "1 claim: SoloLeveling stat order changes life at clvl 12, 17 and 18 and deaths against our default stats, per class | 2 measured event: life at clvl 12, 17, 18 from the journal, deaths per run | 3 hero: fresh hero per class, earned | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: the audits say arm first, do not change the table; any default change is a later card"
 owns:
   - "tools/provingground/scenarios/slstat.json"
+  - "data/seeds/heldout.d/slstat.json"
 exclusive: []
 contracts: []
 ---
@@ -46,6 +46,9 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 Worker notes: New scenario file only; tables already exist (`internal/plandata/build-sololeveling_<class>_start.json`). Depends on the earned class rows of TASK-75309.
 
 Done when: the smoke line is printed and the file committed; the paired arms are the live box.
+
+Rescope 2026-12-22: owns gains data/seeds/heldout.d/slstat.json (the seeds the criteria register had no owned file); dependency TASK-75309 dropped. AC 1 and 2 are a new scenario file and need no earned class row (V: acceptance text above names only `slstat.json` and the tables under internal/plandata/). The Amazon and Assassin SoloLeveling-start rows now exist as `level.fresh-andariel-amazon-b` and `level.fresh-andariel-assassin-b` (card TASK-75399, branch agent/amazonassassin, tip 51b1fb3084, tools/provingground/scenarios/amazonassassin.json, seeds 6210-6239); the Druid and Barbarian rows come from the rescoped TASK-75309. Needed for the LIVE box only: TASK-75399 merged for Amazon and Assassin, TASK-75309 for Druid and Barbarian; the control arm (our default table) is this card's own row per class. Pair seeds must be registered here, not borrowed from those rows. Sources: task-75399, task-75309 (this commit).
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
