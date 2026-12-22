@@ -6,6 +6,8 @@ import (
 	"io/fs"
 	"sort"
 	"strings"
+
+	"d2lod-bot/internal/plandata"
 )
 
 // The class list comes from the plan tables (internal/plandata build-*.json), not from a literal (decision F11,
@@ -34,7 +36,7 @@ func planTables(fsys fs.FS) (map[string]string, error) {
 	out := map[string]string{}
 	for _, e := range ents {
 		n := e.Name()
-		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") {
+		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") || n == plandata.CatalogFile { // the catalog is not a table
 			continue
 		}
 		raw, err := fs.ReadFile(fsys, n)

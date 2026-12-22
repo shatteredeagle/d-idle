@@ -400,6 +400,11 @@ func TestCharacterStepNeedsClass(t *testing.T) {
 	d := NewDeps(NewEnv())
 	d.Config = func(s *State) (launch.Config, error) { return launch.Config{Root: s.DataDir}, nil }
 	d.CreateCharacter = func(ctx context.Context, c launch.Config, n, cl string) error { got = append(got, cl); return nil }
+	w, err := New(filepath.Join(t.TempDir(), "setup.json"), NewSteps(d))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := &Run{w: w}
 	var step StepDef
 	for _, st := range NewSteps(d) {
 		if st.ID == StepCharacter {
@@ -409,12 +414,12 @@ func TestCharacterStepNeedsClass(t *testing.T) {
 	if step.Do == nil {
 		t.Fatal("no character step")
 	}
-	err := step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot"}}, &Run{})
+	err = step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot"}}, r)
 	if err == nil || !strings.Contains(err.Error(), "no class") {
 		t.Fatalf("empty class: %v", err)
 	}
 	for _, c := range []string{"sorceress", "necromancer"} {
-		if err := step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot", CharClass: c}}, &Run{}); err != nil {
+		if err := step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot", CharClass: c}}, r); err != nil {
 			t.Fatalf("%s: %v", c, err)
 		}
 	}

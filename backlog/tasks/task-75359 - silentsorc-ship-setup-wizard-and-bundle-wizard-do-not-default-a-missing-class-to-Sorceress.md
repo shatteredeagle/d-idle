@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69218000
 card: "silentsorcs"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/silentsorcs
+branch: agent/silentsorc-ship
 lane: next
 verified: U
 result: "A plan table without a class header is an error naming the file (d2dsetup planTables, didlebundle planClassIDs); the create-character step errors on an empty class and the web hold also waits for a class. Tests with sorceress and necromancer/amazon. Merged, not verified live (offline unit tests only)."
@@ -26,6 +26,7 @@ owns:
   - "internal/setup/setup_test.go"
   - "cmd/d2dsetup/wizardclass_test.go"
   - "cmd/didlebundle/wizard_test.go"
+  - "internal/setup/web_test.go"
 exclusive: []
 contracts: []
 ---

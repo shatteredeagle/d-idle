@@ -76,7 +76,7 @@ func planClassIDs(plan fs.FS) (map[string]bool, error) {
 	have := map[string]bool{}
 	for _, e := range ents {
 		n := e.Name()
-		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") {
+		if !strings.HasPrefix(n, "build-") || !strings.HasSuffix(n, ".json") || n == plandata.CatalogFile { // the catalog is not a table
 			continue
 		}
 		raw, err := fs.ReadFile(plan, n)
