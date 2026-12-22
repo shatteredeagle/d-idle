@@ -245,7 +245,6 @@
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
-| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
@@ -298,7 +297,6 @@
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
-| silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go`<br>`internal/setup/setup_test.go`<br>`cmd/d2dsetup/wizardclass_test.go`<br>`cmd/didlebundle/wizard_test.go`<br>`internal/setup/web_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
@@ -333,6 +331,12 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
+| belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
+| bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
+| orphandocs | proposed | - | `tools/backlog/docs_hygiene_allow.txt`<br>`docs/process/orphan-docs-2026-12-22.md` | - |
+| runbook | proposed | - | `docs/process/coordinator-runbook.md` | - |
+| dumpinstr | proposed | - | `tools/provingground/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -379,14 +383,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
-- b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
-- 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
-- a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
-- 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
-- 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
-- ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
-- fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
-- 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
-- 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
+- bbd327a8d0 12-22 15:31 `Merge agent/orphandocs: Merge branch 'main' into orphandocs` (orphandocs)
+- 9ba0babc6a 12-22 15:31 `Merge agent/runbook: Merge branch 'main' into runbook` (runbook)
+- e755a64cfc 12-22 15:31 `Merge agent/necrodamage: Merge branch 'main' into necrodamage` (necrodamage)
+- cd961002dd 12-22 15:30 `Merge agent/dumpinstr: Merge branch 'main' into dumpinstr` (dumpinstr)
+- 929485eb97 12-22 15:30 `Merge agent/stalldumpclose: Merge branch 'main' into stalldumpclose` (stalldumpclose)
+- e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
+- f2b7e5ff15 12-22 15:23 `Merge branch 'main' into orphandocs` (-)
+- 77e3d5b929 12-22 15:23 `Merge branch 'main' into runbook` (-)
+- e0cbff50d8 12-22 15:23 `Merge branch 'main' into necrodamage` (-)
+- bcc88a0a72 12-22 15:23 `Merge branch 'main' into dumpinstr` (-)
 <!-- statusgen:end -->

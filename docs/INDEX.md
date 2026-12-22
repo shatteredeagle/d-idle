@@ -1178,7 +1178,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [coordinator-efficiency.md](process/coordinator-efficiency.md): Coordinator efficiency checklist (status: current (TASK-310; source: docs/research/project-review-2026-11-10.md section 6 and...)
 - [coordinator-handoff-2026-12-10.md](process/coordinator-handoff-2026-12-10.md): Coordinator handoff, 2026-12-10 evening (d.idle autonomous coordinator) (status: written 18:30 EST 2026-12-10 for a fresh session or the watchdog copy. Distilled from the running log...)
 - [coordinator-handoff-2026-12-11.md](process/coordinator-handoff-2026-12-11.md): Coordinator handoff, 2026-12-11 (d.idle autonomous coordinator, restart at 04:00 EST) (status: written about 04:15 EST 2026-12-11 after the coordinator session restarted at 04:00 and lost its agents....)
-- [coordinator-runbook.md](process/coordinator-runbook.md): Coordinator runbook (status: current, first revision of the lane layout (ADR 0044, owner 2026-12-14). Source:...)
+- [coordinator-runbook.md](process/coordinator-runbook.md): Coordinator runbook (status: current, first revision of the lane layout (ADR 0044, owner 2026-12-14), extended 2026-12-22 (queue knobs,...)
 - [credit.md](process/credit.md): Credit for work carried upstream (status: current (card creditkit, approved by the maintainer 2026-11-02).)
 - [cut-0.1.7-commands-2026-12-10.md](process/cut-0.1.7-commands-2026-12-10.md): 0.1.7 stable cut: owner command list (2026-12-10) (status: command list, nothing in it was run by the agent beyond the checks marked V. Plan:...)
 - [cut-0.1.7-evidence-collection-2026-12-10.md](process/cut-0.1.7-evidence-collection-2026-12-10.md): 0.1.7 cut: evidence collection checklist (2026-12-10) (status: checklist for the coordinator, 2026-12-11 morning; nothing in it was run by the author. Tags: V = read in...)
@@ -1262,6 +1262,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [openspec-reference.md](process/openspec-reference.md): OpenSpec reference (SME notes for setting it up and writing its documents) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [openspec-removal-plan.md](process/openspec-removal-plan.md): OpenSpec removal plan (proposal for the user), revised for Backlog.md (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [oracle-rerun-night-2026-12-11.md](process/oracle-rerun-night-2026-12-11.md): Night rerun of two game.exe oracles (imbue, Council), 2026-12-11 (status: plan, 2026-12-11 (card oraclenight). Docs only: nothing was started, no oracle was run, nothing was pushed...)
+- [orphan-docs-2026-12-22.md](process/orphan-docs-2026-12-22.md): Orphan docs WARNs, 2026-12-22 (card TASK-75436)
 - [outside-prs.md](process/outside-prs.md): Outside pull requests: the proposed review gate (status: policy text APPROVED by the maintainer 2026-11-01 (card communitywork); its proposed repository settings...)
 - [owner-decision-brief-2026-12-12.md](process/owner-decision-brief-2026-12-12.md): Owner decision brief for the morning of 2026-12-12 (status: current, docs only, nothing run. Written 2026-12-11 evening from the repo docs and the coordinator log....)
 - [paladin-recert-plan-2026-12-11.md](process/paladin-recert-plan-2026-12-11.md): Paladin G1 recert plan for the 0.1.8 release candidate (2026-12-11) (status: current, docs only, nothing run, nothing started. Classic 1.14d, engine d2d (not D2R). Tags: V = read in...)
@@ -1468,6 +1469,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
 - [beltgrade-2026-12-06.md](probes/beltgrade-2026-12-06.md): beltgrade: best healing grade in the belt (card beltgrade, 2026-12-06)
+- [belthp-rootcause-2026-12-22.md](probes/belthp-rootcause-2026-12-22.md): Why a Necromancer reaches the Andariel door with 0 healing potions (2026-12-22)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)
@@ -1941,6 +1943,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sr-r3-levels.md](probes/sr-r3-levels.md): sr-r3-levels: several outdoor levels with live rooms, walk order under ASLR (status: current, 2026-12-19 (card srr3levels, TASK-75116). Answers Fable review F3 / plan risk R3 (the Fable...)
 - [sr-sessiontick.md](probes/sr-sessiontick.md): sr-sessiontick: no K2 throw without a scenario; T5 through the socket (status: current, 2026-12-19 (card srsessiontick, TASK-75115). Fixes review finding F8 of...)
 - [sr-state-tokens.md](probes/sr-state-tokens.md): The wall-dependent tokens of the d2d `state` reply (status: current, 2026-12-19 (card statemask, TASK-75110, with journalloud TASK-75111 on the same branch). Answers...)
+- [stalldump-2026-12-20.md](probes/stalldump-2026-12-20.md): stalldump: goroutine dumps on the 1,216 s stall episodes (TASK-75244)
 - [stalls-2026-12-05.md](probes/stalls-2026-12-05.md): Stalls: nested and pinned fights, detector before and after (cards 2240, 2241) (status: current. Tags V (command shown), U unverified.)
 - [standin-soak-tonight-2026-12-10.md](probes/standin-soak-tonight-2026-12-10.md): Stand-in soak, run E, night of 2026-12-10 (launch sheet) (status: plan, nothing started by this card. Tags: V = checked today in the named file or command, U = not checked....)
 - [standin-soaks-h6-stall-2026-12-11.md](probes/standin-soaks-h6-stall-2026-12-11.md): Stand-in soaks E and G: h6 Blood Raven stall, code cause and gate options (card h6stall, 2026-12-11) (status: addendum to `docs/probes/soak-h6-blood-raven-2026-12-11.md` (card h6diag, the main diagnosis; read it...)
@@ -2143,6 +2146,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [BACKLOG-2026-10-30.md](archive/BACKLOG-2026-10-30.md): Archived 2026-10-31 (doctrim): the backlog as of 2026-10-30 evening, before the trim. Done items were not...
 - [BACKLOG-merged-2026-11-02.md](archive/BACKLOG-merged-2026-11-02.md): BACKLOG lines merged in 2026-11 (part 2) (status: continuation of BACKLOG-merged-2026-11.md; generated, do not edit.)
 - [BACKLOG-merged-2026-11.md](archive/BACKLOG-merged-2026-11.md): BACKLOG lines merged in 2026-11 (status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.)
+- [BACKLOG-merged-2026-12.md](archive/BACKLOG-merged-2026-12.md): BACKLOG lines merged in 2026-12 (status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.)
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)
