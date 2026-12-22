@@ -26,11 +26,6 @@ live_check: "lane-lab: fresh Barbarian wears two one-hand weapons from clvl 6 an
 owns:
   - "internal/leveler/score.go"
   - "internal/leveler/dualwire_test.go"
-  - "backlog/tasks/task-75203 - *.md"
-  - "backlog/tasks/task-75208 - *.md"
-  - "backlog/tasks/task-75212 - *.md"
-  - "backlog/tasks/task-75311 - *.md"
-  - "backlog/tasks/task-75325 - *.md"
 exclusive: []
 contracts: []
 ---
