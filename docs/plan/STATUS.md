@@ -300,7 +300,6 @@
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
-| pvpdeath3 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md`<br>`docs/upstream/bodies/pvp-death-penalty-body.md` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/dualwire_test.go` | - |
 | slband-sltables | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | bossrun-cancel-race | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
