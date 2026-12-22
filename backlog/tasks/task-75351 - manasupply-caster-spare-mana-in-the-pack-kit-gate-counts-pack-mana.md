@@ -26,6 +26,7 @@ live_check: "fresh sololeveling_sorceress_start arm, zero writes after start: ki
 owns:
   - "internal/bot/kitgate.go"
   - "internal/bot/kitmana_test.go"
+  - "internal/bot/packbuffer_test.go"
   - "internal/d2/classtraits.json"
   - "internal/d2/classtraits_test.go"
   - "docs/probes/mana-supply-2026-12-22.md"
