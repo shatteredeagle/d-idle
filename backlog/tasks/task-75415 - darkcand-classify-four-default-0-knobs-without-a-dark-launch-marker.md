@@ -17,8 +17,8 @@ no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommend
 branch: agent/darkcand
 lane: next
 verify: live
-verified: U
-result: "Doc docs/probes/darkcand-2026-12-22.md: none of the four is a dark-launch candidate: repeatSiteEscalate by-design off, recoveryEndOnKit and vaultAll player options, towerNeedsMerc legacy switch (delete proposal). No default changed. Not verified live."
+verified: offline
+result: "Doc docs/probes/darkcand-2026-12-22.md: none of the four is a dark-launch candidate; repeatSiteEscalate by-design off, recoveryEndOnKit and vaultAll player options, towerNeedsMerc legacy switch (delete proposal). No default changed. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none beyond review of the doc by the coordinator"
@@ -26,6 +26,7 @@ owns:
   - "docs/probes/darkcand-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: git log -S and file reads; tools/preflight-local.sh clean
 ---
 
 ## Description
