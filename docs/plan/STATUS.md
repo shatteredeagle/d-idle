@@ -395,7 +395,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
 - 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
+- 495fe61917 12-22 18:38 `Merge branch 'main' into economystall` (-)
 - 548914c27b 12-22 18:38 `Merge branch 'main' into crowdtripdec` (-)
 - 2210fc50f4 12-22 18:25 `Merge agent/orphanexcl: Merge branch 'main' into orphanexcl` (orphanexcl)
 - 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
@@ -403,6 +405,4 @@
 - dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
 - 628731c8fe 12-22 18:18 `Merge branch 'main' into orphanexcl` (-)
 - 458e8722d1 12-22 18:18 `Merge branch 'main' into goalgold` (-)
-- 6692543d2d 12-22 18:18 `Merge branch 'main' into ctlsite` (-)
-- c4c52bcf31 12-22 18:18 `Merge branch 'main' into feederdry` (-)
 <!-- statusgen:end -->
