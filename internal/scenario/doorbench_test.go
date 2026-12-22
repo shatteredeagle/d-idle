@@ -110,9 +110,14 @@ func TestDoorApplyStage(t *testing.T) {
 	if len(s.Pre.Belt) != 8 || len(s.Pre.Pack) != 2 || s.Pre.Merc == nil || *s.Pre.Merc != 0 || s.Pre.MercLevel != 18 {
 		t.Errorf("stage not written: %+v", s.Pre)
 	}
-	err = s.Validate()
-	if err == nil || !strings.Contains(err.Error(), "belt") || !strings.Contains(err.Error(), "merc") {
-		t.Errorf("from_save with stage writes should be refused naming belt and merc, got %v", err)
+	if !s.Pre.BenchStage {
+		t.Error("a staged from_save row must set pre.bench_stage")
+	}
+	if err := s.Validate(); err != nil {
+		t.Errorf("bench stage on a from_save row: %v", err)
+	}
+	if err := s.CheckProvenance(); err != nil {
+		t.Error(err)
 	}
 	if !strings.Contains(s.Provenance, "BENCH-ONLY CHEATED") {
 		t.Error("stage row must say CHEATED in its provenance")
@@ -148,5 +153,40 @@ func TestDoorApplyRefusesBlockedAndUnknown(t *testing.T) {
 	}
 	if _, err := v.Apply(base); err == nil {
 		t.Error("no variant")
+	}
+}
+
+// The exemption is the door bench's alone: a normal earned row with the same writes is still refused, the bench row builds
+// a CHEATED setup (so its label is Unverified) for two classes, and bench_stage needs the provenance words.
+func TestBenchStageExemptionIsNarrow(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "potions-high", "merc-on")
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain := s
+	plain.Pre.BenchStage = false
+	if err := plain.Validate(); err == nil || !strings.Contains(err.Error(), "belt") || !strings.Contains(err.Error(), "merc") {
+		t.Errorf("an earned row with stage writes must stay refused, got %v", err)
+	}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		su, err := BuildSetup(s, class, 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tag := SetupTag(su.Tags); tag != SetupCheated {
+			t.Errorf("%s: bench row tag %s, want CHEATED", class, tag)
+		}
+	}
+	noWords := s
+	noWords.Provenance = "earned snapshot"
+	if err := noWords.Validate(); err == nil {
+		t.Error("bench_stage without BENCH-ONLY CHEATED provenance passed")
+	}
+	other := s
+	other.Pre.Level = 20
+	if err := other.Validate(); err == nil || !strings.Contains(err.Error(), "level") {
+		t.Errorf("bench_stage must not allow other writes, got %v", err)
 	}
 }

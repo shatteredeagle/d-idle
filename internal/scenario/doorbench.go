@@ -86,9 +86,8 @@ func (v DoorVariants) Names() []string {
 
 // Apply returns a copy of base with the named variants applied in order (one variant per switch group; two variants that
 // set the same build, knob or stage field are an error, so a row never hides which one won). The row id gains
-// ".door.<names joined by dots>". Apply does not validate: a stage write on a from_save row is refused by Scenario.Validate (the earned
-// rule), which the caller must see (docs/probes, card doorvariants: the bench needs a relaxed rule or a setup-equipped
-// save; until then only build and knob variants are runnable on a from_save row).
+// ".door.<names joined by dots>". Apply does not validate: a stage write on a from_save row sets pre.bench_stage, the one earned-rule
+// exemption (earned.go): the row is CHEATED and bench-only, so its label is Unverified.
 func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 	if len(names) == 0 {
 		return Scenario{}, fmt.Errorf("doorbench: no variant named")
@@ -135,6 +134,7 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 	s.Pre = pre
 	s.ID = base.ID + ".door." + strings.Join(names, ".")
 	if len(stages) > 0 {
+		s.Pre.BenchStage = s.Pre.FromSave != ""
 		s.Provenance = strings.TrimSpace(base.Provenance) + " BENCH-ONLY CHEATED: door variant " + strings.Join(stages, ", ") + " writes hero state at the door (potions or merc, SETUP); never evidence about play, only a comparison between variants of the same snapshot."
 	}
 	return s, nil
