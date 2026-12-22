@@ -19,7 +19,7 @@ card: "skp-paladin-hammerdin"
 branch: agent/skillmatrix
 lane: later
 ship: on
-evidence: "scenario rows for paladin/hammerdin; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.paladin-hammerdin-guide-cheated seed 11 (CHEATED, 1 seed): Blessed Hammer 827 and Smite 153 kills, Concentration 1 aura line; docs/probes/skill-proof-assassin-paladin-2026-12-01.md section 2"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
