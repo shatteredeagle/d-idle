@@ -413,9 +413,7 @@ internal/d2/classtraits_test.go  credit-runner  manasupply
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
-internal/d2dctl/journal.go  credit-runner  jnllean
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
-internal/d2dctl/journal_test.go  credit-runner  jnllean
 internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
