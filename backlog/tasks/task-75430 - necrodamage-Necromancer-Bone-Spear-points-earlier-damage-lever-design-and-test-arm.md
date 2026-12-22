@@ -18,7 +18,7 @@ branch: agent/necrodamage
 lane: next
 verify: live
 verified: U
-result: "design only, nothing edited: table change proposed on the card, not verified live"
+result: "design only, no table edited: Bone Spear one level earlier (CE at 13, BS at 18, rank 3 at clvl 20 vs 2), CFG yes, held until the CFG chain merged; not verified live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a necro Andariel arm shows bossLife at the stage retreat below the control"
@@ -26,6 +26,7 @@ owns:
   - "internal/plandata/build-sololeveling_necromancer_start.json"
 exclusive: []
 contracts: []
+evidence: read build-sololeveling_necromancer_start.json, capabilities.json, effcfg.go tablesHash, necrogate and row-by-row probes; tools/preflight-local.sh clean
 ---
 
 ## Description
