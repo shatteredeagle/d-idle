@@ -15,12 +15,12 @@ size: S
 ordinal: 69176000
 card: "slband-ratchet"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/slband-ratchet
 lane: next
 verified: U
-result: "not started: card only"
+result: "test merged, not verified live: TestBandRatchet walks the 19 main_attack builds (7 classes); 14 plan/profile gaps listed in knownGaps with reasons; barbband and drustartband-hero pairs do not appear in main_attack builds (they live in sololeveling tables)"
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'live box open: lane-lab metric read after the closing cards merge'
 live_check: "lane-lab: metric of the card read on the next arm group"
 owns:
   - "internal/combat/bandratchet_test.go"
@@ -50,7 +50,7 @@ Done when: the test is committed, `go vet ./internal/combat` is clean, the live 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run TestBandRatchet` passes: for every `internal/plandata/build-*.json` with a `main_attack`, the plan attack at each clvl (`gear.MainAttackAt`) is a band of the class profile (`LookupProfile`) or the pair is in a `knownGaps` map; covers all five classes (the two-build rule is met by the five classes).
-- [ ] #2 The test FAILS when a known gap is removed from `knownGaps` while it still disagrees (summoner Corpse Explosion vs one Teeth band, Barbarian Double Swing, Druid Firestorm vs Molten Boulder) and FAILS when a gap in the map now agrees, so each fix must delete its line; each map entry names the closing card (necroband TASK-75217, barbband TASK-75208, drustartband-hero TASK-75307).
+- [x] #1 `go test -count=1 -p 1 ./internal/combat -run TestBandRatchet` passes: for every `internal/plandata/build-*.json` with a `main_attack`, the plan attack at each clvl (`gear.MainAttackAt`) is a band of the class profile (`LookupProfile`) or the pair is in a `knownGaps` map; covers all five classes (the two-build rule is met by the five classes).
+- [x] #2 The test FAILS when a known gap is removed from `knownGaps` while it still disagrees (summoner Corpse Explosion vs one Teeth band, Barbarian Double Swing, Druid Firestorm vs Molten Boulder) and FAILS when a gap in the map now agrees, so each fix must delete its line; each map entry names the closing card (necroband TASK-75217, barbband TASK-75208, drustartband-hero TASK-75307).
 - [ ] #3 Live check (lane-lab): metric of the card read on the next arm group
 <!-- AC:END -->
