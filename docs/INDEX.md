@@ -1661,6 +1661,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
 - [kitbuy-gold-2026-12-18.md](probes/kitbuy-gold-2026-12-18.md): kitbuy-gold: field-entry-no-kit lines with gold >= 100 (analysis, 2026-12-18)
+- [kitgate-recheck-2026-12-22.md](probes/kitgate-recheck-2026-12-22.md): Kitgate pack-mana recheck (2026-12-22) (status: probe, docs only. Re-checks the draft "what the mana trip buys" (2026-12-21, three Sorceress arms, pin...)
 - [kolbotlane2-2026-12.md](probes/kolbotlane2-2026-12.md): kolbotlane2 no-regression arena (TASK-2300), 2026-12-05
 - [lab-night-commands-2026-11-27.md](probes/lab-night-commands-2026-11-27.md): Lab night commands, 2026-11-27 (23:00 to 07:00 EST): corrected, paste-ready (status: current (docs only; card nightcheck, no game, no lab run). Corrects and extends...)
 - [lab-night-plan-2026-11-27.md](probes/lab-night-plan-2026-11-27.md): Lab night plan, 2026-11-27 (23:00 to 07:00 EST) (status: current (docs only; no game, no lab run made by this card). Tags: V = read in the repo at origin/main...)

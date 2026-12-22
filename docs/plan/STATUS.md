@@ -316,6 +316,8 @@
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
+| kitgaterecheck | proposed | - | `docs/probes/kitgate-recheck-2026-12-22.md` | - |
+| kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | skpevidence | proposed | - | `backlog/tasks/` | - |
 | ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
 | hygsweep | proposed | - | `backlog/tasks/` | - |
@@ -367,14 +369,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
 - ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- 4841b5f4f7 12-22 13:42 `Merge branch 'main' into kitgaterecheck` (-)
 - 2967f24fb7 12-22 13:42 `Merge branch 'main' into pvpdeath8` (-)
 - 03e0de8f81 12-22 13:42 `Merge branch 'main' into necrokitread` (-)
 - 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
 - 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 - 7a7d8811b2 12-22 13:37 `Merge agent/hygsweep: Merge branch 'main' into hygsweep` (hygsweep)
 - 6931f0fb59 12-22 13:37 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
-- 2b54895275 12-22 13:37 `Merge agent/sloutofmana: Merge branch 'main' into sloutofmana` (sloutofmana)
-- 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
 <!-- statusgen:end -->

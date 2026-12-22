@@ -2602,6 +2602,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fkjournal: the combat journal sits on upstream''s event sites (TASK-75133, merged 2026-12-22, acceptance 3 of 4): partial: fork tip eaf4dd564 pushed (branch dx-journal); 8 hooks at the event sites; combat_reads_d2d and runner tests pass; events equal to the parent on 5 scenarios ... <!--sg:agent/fkjournal-->
 - necrokitlive: read the Necromancer kit at the first Andariel boss decision (TASK-75402, merged 2026-12-22, acceptance 0 of 2): not started: card only <!--sg:agent/necrokitread-->
 - pvpdeath8: posted line for the second CodeRabbit round on PR 1228 (TASK-75405, merged 2026-12-22, acceptance 1 of 1): posted: line added for fork commit 850d5628e (gold keeps the penalty-time owner lookup, pin test) and thread reply on PR 1228; not verified live <!--sg:agent/pvpdeath8-->
+- kitgaterecheck: re-verify the mana-trip draft claims against current main (TASK-75392, merged 2026-12-22, acceptance 1 of 2): docs only: draft re-checked against main 5a8a026f1b; claim 3a (kit gate ignores pack mana) survives, card kitcountmp filed; no live run <!--sg:agent/kitgaterecheck-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

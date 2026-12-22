@@ -239,6 +239,7 @@ docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
+docs/probes/kitgate-recheck-2026-12-22.md  credit-runner  kitgaterecheck
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mergeq-ci-pending-2026-12-22.md  credit-runner  ciqueue
 docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
@@ -293,6 +294,8 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/goal.go  credit-runner  goalpatch
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
+internal/bot/kitgate.go  credit-runner  kitcountmp
+internal/bot/kitgate_test.go  credit-runner  kitcountmp
 internal/bot/observe.go  credit-runner  observeonce
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/observe_test.go  credit-runner  observeonce
