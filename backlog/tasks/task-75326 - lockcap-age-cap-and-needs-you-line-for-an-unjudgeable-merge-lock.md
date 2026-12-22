@@ -1,10 +1,11 @@
 ---
 id: TASK-75326
 title: 'lockcap: age cap and needs-you line for an unjudgeable merge lock'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:15:00Z'
+updated_date: '2026-12-22T02:10:00Z'
 labels:
   - ops
   - chore
@@ -14,11 +15,12 @@ priority: medium
 ordinal: 69195000
 card: "lockcap"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
+branch: agent/lockcap
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "design note and exact patch spec for mergeq.py (private ops repo, not applied) with 8 test cases; live check open"
+evidence: "docs/process/mergeq-lock-age-cap-2026-12-21.md; code read in the ops checkout (mergeq.py lock_owner_dead, clear_dead_lock, _needs_you)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a merge lock older than the cap with an unjudgeable owner produces one needs-you line naming owner text, pid and pgid members, within one worker cycle"
@@ -36,7 +38,7 @@ A merge lock the worker cannot judge stays forever with no alert (REVIEW-procq-2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Design note: lock states the worker cannot judge (legacy lock without pid file, foreign namespace or host, unreadable /proc, dead owner with lingering pgid member), age cap (45 min, tunable), once-only log
-- [ ] #2 Exact patch spec for mergeq.py lock_owner_dead and the needs-you line (private ops repo; not applied here), with the test cases to add
+- [x] #1 Design note: lock states the worker cannot judge (legacy lock without pid file, foreign namespace or host, unreadable /proc, dead owner with lingering pgid member), age cap (45 min, tunable), once-only log
+- [x] #2 Exact patch spec for mergeq.py lock_owner_dead and the needs-you line (private ops repo; not applied here), with the test cases to add
 - [ ] #3 Live check: a merge lock older than the cap with an unjudgeable owner produces one needs-you line naming owner text, pid and pgid members, within one worker cycle (live check)
 <!-- AC:END -->

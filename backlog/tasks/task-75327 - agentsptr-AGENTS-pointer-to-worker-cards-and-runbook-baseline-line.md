@@ -1,10 +1,11 @@
 ---
 id: TASK-75327
 title: 'agentsptr: AGENTS pointer to worker cards and runbook baseline line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:16:00Z'
+updated_date: '2026-12-22T02:04:00Z'
 labels:
   - docs
   - chore
