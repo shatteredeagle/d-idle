@@ -1,10 +1,11 @@
 ---
 id: TASK-75382
 title: 'g1paldoc: probe doc table of the 10 earned Paladin Andariel kills (g1pal AC 2)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:06:00Z'
+updated_date: '2026-12-22T18:18:00Z'
 labels:
   - docs
   - probe
