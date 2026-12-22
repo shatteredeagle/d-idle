@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69196000
 card: "agentsptr"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
+branch: agent/agentsptr
 lane: next
 verify: live
 verified: U
