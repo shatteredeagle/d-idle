@@ -14,10 +14,13 @@ priority: medium
 ordinal: 69240000
 card: "bossgold"
 no_milestone: "bot lane fix on the necrogate follow-up"
-branch: agent/beltrootcause
 lane: next
 verify: live
 verified: U
+result: 'not started: card only, proposed by belthprootcause; not verified live'
+partial: true
+partial_reason: 'card only, no worker has taken it'
+live_check: 'a necro Andariel arm shows no boss decision with potions 0 and gold below 60'
 owns:
   - "internal/bot/bossgold.go"
   - "internal/bot/bossgold_test.go"
@@ -34,4 +37,5 @@ Why: docs/probes/belthp-rootcause-2026-12-22.md. 11 of 12 zero-potion boss decis
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 offline test on Sorceress and Necromancer: the staging/restart check holds with a hold (needs_gold_farm) when gold < healing price + TP price and the belt has no healing
+- [ ] #2 Live check: a necro Andariel arm shows no boss decision with potions 0 and gold below 60 (live check)
 <!-- AC:END -->

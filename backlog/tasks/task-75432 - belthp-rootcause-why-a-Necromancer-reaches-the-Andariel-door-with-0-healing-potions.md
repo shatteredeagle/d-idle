@@ -25,6 +25,7 @@ live_check: "a necro Andariel arm after the fix card shows zero boss decisions w
 controls: TODO
 owns:
   - "docs/probes/belthp-rootcause-2026-12-22.md"
+  - "backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md"
 exclusive: []
 contracts: []
 evidence: bot.log.zst of arm 2863 scripted read; docs/probes/belthp-rootcause-2026-12-22.md
