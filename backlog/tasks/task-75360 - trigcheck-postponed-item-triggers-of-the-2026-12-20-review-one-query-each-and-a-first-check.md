@@ -37,5 +37,5 @@ R3 4.2 and TASK-75278 box 14: IMPLEMENTATION.md does not exist, so the trigger l
 - [x] #1 One table row per POSTPONED item of R3-final.md 4.2 (9 rows): the trigger text, the exact command or file that measures it today, its current value, and whether it fired
 - [x] #2 Each row with a fired trigger names the card to file; the doc says who re-runs it and when (the weekly hygiene tick)
 - [x] #3 No row is answered from memory: each value cites the command run
-- [x] #4 The table also carries the removal date of the one knob the freeze exempted (`bot.crowdTripBreakMin`, merged 2026-12-22, so 2027-01-05): by that date it is a constant or the card is reverted
+- [x] #4 The table also carries the removal date of the one knob the freeze exempted (`bot.crowdTripBreakMin`, merged 2026-12-20 (git ef7de74410), so 2027-01-03; decision card at the 2026-12-28 tick): by that date it is a constant or the card is reverted
 <!-- AC:END -->
