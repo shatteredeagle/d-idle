@@ -334,7 +334,6 @@
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
-| orphandocs | proposed | - | `tools/backlog/docs_hygiene_allow.txt`<br>`docs/process/orphan-docs-2026-12-22.md` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |

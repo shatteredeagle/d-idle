@@ -251,3 +251,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75394 skpevidence | - | 11 skp proof cards (1296 1297 1299 1301 1305 1306 1307 1310 1311 1312 1313) have no Proving Ground run to cite | lab lane runs each proof card scenario with zero writes after start, then the card gets its evidence: line | open |
 | TASK-75429 verifyrows2 | #2 | Live check: hygiene.py verify_all_ticked is at most 99 on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75437 runbook | #2 | Live check: a fresh coordinator session reads it and finds the queue knobs, owner scripts and ready-list rules (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75436 orphandocs | #2 | Live check: tools/ci/docs_hygiene.py reports fewer orphan WARNs on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
