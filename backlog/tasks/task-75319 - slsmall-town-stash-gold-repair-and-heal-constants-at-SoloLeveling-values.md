@@ -1,7 +1,7 @@
 ---
 id: TASK-75319
 title: 'slsmall-town: stash gold, repair and heal constants at SoloLeveling values'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:13:00Z'
