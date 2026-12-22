@@ -354,6 +354,7 @@
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | verifyrows3 | proposed | - | `backlog/tasks/` | - |
+| detfloor73plan | proposed | - | `docs/probes/detfloor73-plan.md`<br>`docs/decomp-queue.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -400,7 +401,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1b1a5808db 12-22 18:06 `Merge agent/detfloor73: Merge branch 'main' into detfloor73` (detfloor73)
 - f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
+- 388ce15198 12-22 18:02 `Merge branch 'main' into detfloor73` (-)
 - e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
 - 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
 - f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
@@ -408,6 +411,4 @@
 - 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
 - 4ef8fba556 12-22 17:16 `Merge branch 'main' into tripcancel` (-)
 - e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
-- 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
-- 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
 <!-- statusgen:end -->

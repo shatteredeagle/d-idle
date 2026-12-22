@@ -224,6 +224,7 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  decisions1222
+docs/decomp-queue.md  credit-runner  detfloor73plan
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -257,6 +258,7 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
+docs/probes/detfloor73-plan.md  credit-runner  detfloor73plan
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkfollow2.md  credit-runner  fkfollow2
