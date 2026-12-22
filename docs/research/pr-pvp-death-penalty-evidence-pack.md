@@ -1,8 +1,8 @@
 # PR candidate evidence pack: no experience penalty when a player or a player's monster kills (candidate, phase 1)
 
-> status: current, 2026-12-22 (card pvpdeath4, TASK-75347; phase 4 below applies the independent verifier's r3 fixes; phases 1 to 3 kept as history, their "fix not written" lines are superseded). Opened 2026-12-17 by card pvpdeath, TASK-74987, Sonnet. Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
+> status: current, 2026-12-22 (card pvpdeath5, TASK-75350: phase 5 below, the two-player gate; card pvpdeath4, TASK-75347; phase 4 applies the independent verifier's r3 fixes; phases 1 to 3 kept as history, their "fix not written" lines are superseded). Opened 2026-12-17 by card pvpdeath, TASK-74987, Sonnet. Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
 
-PROOF: incomplete (phase 4 below: verifier r3 GO WITH FIXES, fixes applied; the minimal nothing-else-moved run is recorded in phase 4, the two-player gate and a free PR slot are open)
+PROOF: incomplete (phase 5 below: the two-player gate is V run, base vs fix; open: a free PR slot and, if the verdict must say V run on the r4 bytes, the six mutants)
 
 Reason (phase 4): the fix exists (fork branch `fid/pvp-death-exp-r4`, private remote), claim 0 and parent counts are V run, pr_guard / presubmit / ctest are done (phase 3), the independent verifier gave GO WITH FIXES ([pr-pvp-death-penalty-verifier-r3.md](pr-pvp-death-penalty-verifier-r3.md)) and its fixes are applied below. Still open: the two-player "nothing else moved" gate (U whether the scenario loader places a second hero) and a free slot under the cap of three open PRs. (The phase 1 wording "the d2d fix is not written" and section 5's heading are history.)
 
@@ -156,3 +156,17 @@ Mutants: the six mutant counts of phase 2 were run on the r2 bytes; the r3 and r
 Result: for all five files the `H` lines with every section digest, the event file and the `done` line are identical between base and fix, and run 1 equals run 2 on each binary (10 file-binary pairs, rc 0). The event file hashes equal the ones recorded in the sr-gate record for `dc-band` (`45cbb041...`, 4 events, the zombie kill) and `mb-controls` (`39471d00...`, 28 events). So a death by an ownerless monster (killer kind 1) and a run with no death move nothing; this is the expected result, since no kind 0 or pet killer arises in a single-player scenario. Limits: it does not exercise a player or pet killer (the two-player gate stays open: U whether the loader places a second hero), one host, one build per binary, Release, the world tier only. Whether this minimal form is enough for the contract's "nothing else moved" is the coordinator's decision; until then `PROOF: incomplete` stands.
 
 Still open: the two-player gate (or the coordinator accepting the minimal form), a free slot under the cap of three open PRs, and a rerun of the six mutants if the verdict must say V run on r4 bytes.
+
+## Phase 5 (2026-12-22, card pvpdeath5, TASK-75350: the two-player "nothing else moved" gate, V run)
+
+Record: [../probes/sr-gate-pvp-death-exp.md](../probes/sr-gate-pvp-death-exp.md). Answer to the phase 4 open item: the scenario loader could not place a second hero (nor a hostile relation, a player target or a skill level); four gate-only additions on private fork branches `gate-pvp5-fix` (`c1ac9c302`) and `gate-pvp5-base` (`aabfad9bd`) close it (ops `join` and `hostile`, `unit_type` on `skill`, the `S` read-out; no game rule changed; N1 to N9 in the record).
+
+| Killer | Victim experience base | fix | Everything else |
+|---|---|---|---|
+| kind 2, a player (Fire Bolt) | 7879 to 7876 | 7879 | `H` equal before the death; after it only `players` differs (`pl.unit`, `pl.own`); events equal |
+| kind 3, a player's pet (Spirit Wolf, 20 hurts by the wolf) | 7879 to 7876 | 7879 | same |
+| kind 1, 12 zombies (control) | 7879 to 7876 | 7879 to 7876 | every `H` line, event file identical |
+
+Twice per binary and scenario, run 1 equals run 2 (12 runs, rc 0). The oracle on the same input (game.exe's `FUN_00535ab0`, `death_penalty.py game`, kinds 0 to 4): 7876 for kinds 0 and 1, 7879 for kinds 2 to 4. Limits stated in the record: the hostile relation is set by the loader, not by the game's declare path (town, level 9); the player killer is a spell, because a melee swing of a player on a player never lands in the world tier (N6, U); one host, Release, world tier, one seed per file.
+
+Claim wording: unchanged (player or player's monster). The minimal single-player gate is not needed to narrow it; the two-player gate exists. PROOF stays `incomplete` only for the PR slot and the optional mutant rerun on the r4 bytes (coordinator's call).

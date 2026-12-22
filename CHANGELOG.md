@@ -46,6 +46,13 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into silentsorc-bot <!--sg:agent/silentsorc-bot-->
+- Merge branch 'main' into act1plan <!--sg:agent/act1plan-->
+- Merge branch 'main' into hygexempt <!--sg:agent/hygexempt-->
+- Merge branch 'main' into fkrebasetests <!--sg:agent/fkrebasetests-->
+- Merge branch 'main' into amaquiver <!--sg:agent/amaquiver-->
+- Merge branch 'main' into fablegaps <!--sg:agent/fablegaps-->
+- Merge branch 'main' into pvpdeath5 <!--sg:agent/pvpdeath5-->
 - Merge branch 'main' into stallroot3 <!--sg:agent/stallroot3-->
 - Merge branch 'main' into cfg3arm <!--sg:agent/cfg3arm-->
 - Merge branch 'main' into laneimports <!--sg:agent/laneimports-->
