@@ -1,0 +1,285 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "level.slstat-pal-control",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on our default table paladin-normal30, earned Andariel run, zero setup writes (control for the SoloLeveling stat order arm)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     7800,
+     7801,
+     7802,
+     7803,
+     7804,
+     7805,
+     7806,
+     7807,
+     7808,
+     7809,
+     7810,
+     7811
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "paladin-normal30"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (paladin-normal30), arm = sololeveling_paladin_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slstat-pal-sl",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table sololeveling_paladin_start (its stat order), earned Andariel run, zero setup writes (arm)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     7800,
+     7801,
+     7802,
+     7803,
+     7804,
+     7805,
+     7806,
+     7807,
+     7808,
+     7809,
+     7810,
+     7811
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (paladin-normal30), arm = sololeveling_paladin_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slstat-sorc-control",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on our default table sorceress_normal30, earned Andariel run, zero setup writes (control for the SoloLeveling stat order arm)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     7820,
+     7821,
+     7822,
+     7823,
+     7824,
+     7825,
+     7826,
+     7827,
+     7828,
+     7829,
+     7830,
+     7831
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sorceress_normal30"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (sorceress_normal30), arm = sololeveling_sorceress_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slstat-sorc-sl",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling start table sololeveling_sorceress_start (its stat order), earned Andariel run, zero setup writes (arm)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     7820,
+     7821,
+     7822,
+     7823,
+     7824,
+     7825,
+     7826,
+     7827,
+     7828,
+     7829,
+     7830,
+     7831
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (sorceress_normal30), arm = sololeveling_sorceress_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  }
+ ]
+}
