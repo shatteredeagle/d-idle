@@ -335,6 +335,7 @@
 | cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
+| verifyrows | proposed | - | `backlog/tasks/`<br>`docs/live-checks.md` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -382,14 +383,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86a62f4956 12-22 14:03 `Merge agent/verifyrows: Merge branch 'main' into verifyrows` (verifyrows)
 - 16bdef180b 12-22 14:03 `Merge agent/fkcmdfeed: Merge branch 'main' into fkcmdfeed` (fkcmdfeed)
 - 1f9f92d9f5 12-22 14:02 `Merge agent/deathcards: Merge branch 'main' into deathcards` (deathcards)
 - 44549cae9f 12-22 14:02 `Merge agent/labpatches: Merge branch 'main' into labpatches` (labpatches)
+- 82158fff2f 12-22 13:57 `Merge branch 'main' into verifyrows` (-)
 - c1bdcc1bd4 12-22 13:57 `Merge branch 'main' into fkcmdfeed` (-)
 - 22a0922364 12-22 13:57 `Merge branch 'main' into deathcards` (-)
 - 1ded5f3283 12-22 13:57 `Merge branch 'main' into labpatches` (-)
 - 00409b9689 12-22 13:54 `Merge agent/gapcards: Merge branch 'main' into gapcards` (gapcards)
 - 190b601dd6 12-22 13:54 `Merge agent/act1floors: Merge branch 'main' into act1floors` (act1floors)
-- de74f75b8d 12-22 13:54 `Merge agent/cgdecision: Merge branch 'main' into cgdecision` (cgdecision)
-- 3051845473 12-22 13:54 `Merge agent/codegraphdoc: Merge branch 'main' into codegraphdoc` (codegraphdoc)
 <!-- statusgen:end -->
