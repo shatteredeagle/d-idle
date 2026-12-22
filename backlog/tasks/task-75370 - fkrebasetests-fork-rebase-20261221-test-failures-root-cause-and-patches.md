@@ -8,6 +8,7 @@ created_date: '2026-12-22T14:32:00Z'
 labels:
   - d2d
   - probe
+  - lane-ops
 dependencies: []
 priority: medium
 ordinal: 69226000
