@@ -4,7 +4,7 @@
 
 `World::death_penalty` now decides that first, with game.exe's test (the killer's kind is a player, or `Fight::pet_owner` finds an owner), and runs the experience block only when it is not. The gold half and its own flag are unchanged.
 
-Two commits on top of the death-corpse oracle (`tools/emu/death_penalty.py`, `tests/game/test_death_penalty.cpp`, PR "death corpse"): the oracle's killer kinds, then the claim (the rule and one pin per killer kind).
+Two commits on upstream main, on top of the merged death-corpse oracle (`tools/emu/death_penalty.py`, `tests/game/test_death_penalty.cpp`): the oracle's killer kinds, then the claim (the rule and one pin per killer kind).
 
 ## Evidence from game.exe 1.14d
 
@@ -62,7 +62,7 @@ for k in 2 3 4; do diff <(cut -d' ' -f1,3-7 game_k$k.tsv) <(cut -d' ' -f1,3-7 d2
 ## Checklist
 
 - [x] `python3 tools/pr_guard.py` 0 / 0
-- [ ] `python3 tools/presubmit.py --quick`: NOT RUN YET (deferred for lab load); expected: 1 FAIL, the baseline gcc test_d2s error, as on main
+- [x] `python3 tools/presubmit.py --quick --base upstream/main`: 1 FAIL, the baseline gcc `test_d2s.cpp:425` array-bounds error (same on main), 2 WARN (siblings: unit kinds, answered in this body; build skipped by --quick); `ctest -R test_death_penalty` passes. The full ninja run also failed `apps/d2d/ui.cpp.o` (not touched by this change; same gcc, not examined further)
 - [x] each commit builds alone
 
 ---
