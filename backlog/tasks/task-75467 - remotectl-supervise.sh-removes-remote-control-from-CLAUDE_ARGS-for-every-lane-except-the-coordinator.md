@@ -17,8 +17,8 @@ no_milestone: "coordinator 2026-12-22: lane-lab inherited CLAUDE_ARGS=--remote-c
 branch: agent/remotectl
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: supervise.sh effective_args removes --remote-control <s> and --remote-control=<s> for every lane except the coordinator; supervise_test.sh has two new cases (fails on the old script, V); not verified live.
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner restarts a non-coordinator lane from a shell that has CLAUDE_ARGS=--remote-control: the lane session does not appear as a second coordinator in the app"
@@ -28,6 +28,7 @@ owns:
   - "tools/lanes/supervise_test.sh"
 exclusive: []
 contracts: []
+evidence: "bash tools/lanes/supervise_test.sh: ok; same test fails on the old script"
 ---
 
 ## Description
@@ -38,6 +39,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 supervise.sh effective_args drops --remote-control <s> and --remote-control=<s> for every lane except coordinator; supervise_test.sh covers a lane with CLAUDE_ARGS set (fails on the old script)
+- [x] #1 supervise.sh effective_args drops --remote-control <s> and --remote-control=<s> for every lane except coordinator; supervise_test.sh covers a lane with CLAUDE_ARGS set (fails on the old script)
 - [ ] #2 Live check: owner restarts a non-coordinator lane from a shell that has CLAUDE_ARGS=--remote-control: the lane session does not appear as a second coordinator in the app (live check)
 <!-- AC:END -->
