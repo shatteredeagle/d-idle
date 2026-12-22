@@ -315,6 +315,7 @@
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
+| fkrebasetests | proposed | - | `docs/probes/fork-rebase-20261221-tests.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -361,6 +362,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0af9bcd77d 12-22 09:44 `Merge agent/fkrebasetests: Merge branch 'main' into fkrebasetests` (fkrebasetests)
+- 3052658b1f 12-22 09:42 `Merge branch 'main' into fkrebasetests` (-)
 - d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
 - 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
 - 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
@@ -369,6 +372,4 @@
 - 4eb9dace33 12-22 09:03 `Merge branch 'main' into pvpdeath5` (-)
 - 9c40f1ff5e 12-22 08:50 `Merge agent/stallroot3: Merge branch 'main' into stallroot3` (stallroot3)
 - 348b127033 12-22 08:48 `Merge branch 'main' into stallroot3` (-)
-- c094e49611 12-22 08:40 `Merge agent/cfg3arm: Merge branch 'main' into cfg3arm` (cfg3arm)
-- 1bceb4d065 12-22 08:38 `Merge branch 'main' into cfg3arm` (-)
 <!-- statusgen:end -->
