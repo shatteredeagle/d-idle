@@ -21,7 +21,7 @@ verified: U
 result: "doc written: 10 of 10 earned Paladin Andariel kills on pin cf5d8010d9 with per-seed table and the hash question explained (scenario-mode row hash vs effcfg --app pin, G1 does not require equal). Read from run dirs on the worker host, not a new live run."
 partial: false
 live_check: "none: reads run dirs of the worker host, no game"
-controls: TODO
+controls: "n/a: docs-only table, no run"
 owns:
   - "docs/probes/g1-paladin-current-tip-2026-12.md"
 exclusive: []
