@@ -245,7 +245,6 @@
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
-| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md`<br>`docs/decisions.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |

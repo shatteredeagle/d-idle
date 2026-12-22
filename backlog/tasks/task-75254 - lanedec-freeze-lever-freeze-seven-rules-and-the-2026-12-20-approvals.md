@@ -1,10 +1,11 @@
 ---
 id: TASK-75254
 title: 'lanedec-freeze: lever freeze, seven rules, and the 2026-12-20 approvals'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:42:00Z'
+updated_date: '2026-12-22T20:23:00Z'
 labels:
   - docs
   - research

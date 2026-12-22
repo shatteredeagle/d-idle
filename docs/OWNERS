@@ -205,7 +205,6 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  decisions1222
-docs/decisions.md  credit-runner  lanedec-freeze
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -268,7 +267,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
 docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
