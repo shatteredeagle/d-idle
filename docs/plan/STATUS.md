@@ -400,6 +400,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
 - e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
 - 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
 - f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
@@ -409,5 +410,4 @@
 - e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
 - 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
 - 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
-- 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
 <!-- statusgen:end -->
