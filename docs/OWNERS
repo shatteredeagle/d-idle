@@ -187,6 +187,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/doorbench/variants.json  credit-runner  doorladder
 data/doorbench/variants.json  credit-runner  doorvariants
 data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -526,6 +527,7 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/doorbench.go  credit-runner  doorstage
 internal/scenario/doorbench.go  credit-runner  doorvariants
+internal/scenario/doorbench_test.go  credit-runner  doorladder
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage

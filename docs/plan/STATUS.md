@@ -341,6 +341,7 @@
 | andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
 | classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
+| doorladder | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench_test.go` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
@@ -400,6 +401,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
+- 4ff0210f41 12-22 18:49 `Merge branch 'main' into doorladder` (-)
 - 4e91932300 12-22 18:49 `Merge agent/board-1222b: Merge branch 'main' into board-1222b` (board-1222b)
 - 7ac12a18eb 12-22 18:47 `Merge branch 'main' into board-1222b` (-)
 - 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
@@ -408,6 +411,4 @@
 - 548914c27b 12-22 18:38 `Merge branch 'main' into crowdtripdec` (-)
 - 2210fc50f4 12-22 18:25 `Merge agent/orphanexcl: Merge branch 'main' into orphanexcl` (orphanexcl)
 - 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
-- dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
-- dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
 <!-- statusgen:end -->
