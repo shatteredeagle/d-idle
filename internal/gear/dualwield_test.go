@@ -65,3 +65,44 @@ func TestSkillUsableNeedsBothHands(t *testing.T) {
 		t.Errorf("message %q", why)
 	}
 }
+
+// TestDualWieldSecondWeapon runs the off-hand policy for two builds: the Barbarian (main attack Double Swing from clvl 18, needs
+// a pair) and the Paladin (Smite, a shield skill, needs none). The build rows are the real plandata ones.
+func TestDualWieldSecondWeapon(t *testing.T) {
+	fakeTables(t)
+	tab.Skills["Double Swing"] = skillRow{Class: "bar", ItypeA: []string{"mele"}, ItypeB: []string{"mele"}}
+	tab.Skills["Bash"] = skillRow{Class: "bar", ItypeA: []string{"mele"}}
+	tab.Skills["Smite"] = skillRow{Class: "pal", ItypeA: []string{"shld"}}
+	tab.Skills["Blessed Hammer"] = skillRow{Class: "pal"}
+	const barb, pal = "barbarian_melee_normal30", "paladin_hammerdin_endgame90"
+	cases := []struct {
+		name  string
+		build string
+		clvl  int
+		e     Equipped
+		pack  []string
+		want  string
+	}{
+		{"barb wears second axe over shield", barb, 20, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"buc", "hax"}, "hax"},
+		{"barb empty hand", barb, 20, Equipped{Weapon: "ssd"}, []string{"hax"}, "hax"},
+		{"barb keeps shield with no second weapon", barb, 20, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"buc", "sbw"}, ""},
+		{"barb skips a two-hander", barb, 20, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"2hs"}, ""},
+		{"barb pair already worn", barb, 20, Equipped{Weapon: "ssd", Offhand: "hax"}, []string{"ssd"}, ""},
+		{"barb two-hander main hand", barb, 20, Equipped{Weapon: "2hs"}, []string{"hax"}, ""},
+		{"barb Bash level keeps the shield", barb, 10, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"hax"}, ""},
+		{"paladin does nothing", pal, 30, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"hax"}, ""},
+		{"paladin Smite level does nothing", pal, 5, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"hax"}, ""},
+	}
+	for _, c := range cases {
+		if got := SecondWeapon(c.build, c.clvl, c.e, c.pack); got != c.want {
+			t.Errorf("%s: got %q want %q", c.name, got, c.want)
+		}
+	}
+	e := Equipped{Weapon: "ssd", Offhand: SecondWeapon(barb, 20, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"hax"})}
+	if ok, why := SkillUsable("Double Swing", e); !ok {
+		t.Errorf("Double Swing unusable after the swap: %s", why)
+	}
+	if NeedsPair("no_such_build", 20) {
+		t.Error("unknown build must not need a pair")
+	}
+}
