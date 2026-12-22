@@ -363,6 +363,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d31a84c70 12-22 11:07 `Merge agent/fkdevctlopt: Merge branch 'main' into fkdevctlopt` (fkdevctlopt)
+- bae099a09f 12-22 11:05 `Merge branch 'main' into fkdevctlopt` (-)
 - 48fbeede7c 12-22 10:47 `Merge agent/observeonce: Merge branch 'main' into observeonce` (observeonce)
 - 1fad6c02fb 12-22 10:45 `Merge branch 'main' into observeonce` (-)
 - 787592e893 12-22 10:34 `Merge agent/doorbench-rows: Merge branch 'main' into doorbench-rows` (doorbench-rows)
@@ -371,6 +373,4 @@
 - 547a323b3c 12-22 10:21 `Merge branch 'main' into fkline` (-)
 - 2c1c245876 12-22 10:08 `Merge agent/silentsorc-bot: Merge branch 'main' into silentsorc-bot` (silentsorc-bot)
 - ce7849d9a8 12-22 10:06 `Merge branch 'main' into silentsorc-bot` (-)
-- 9e8aba8e97 12-22 10:04 `Merge agent/act1plan: Merge branch 'main' into act1plan` (act1plan)
-- 7a4967d2e7 12-22 10:02 `Merge branch 'main' into act1plan` (-)
 <!-- statusgen:end -->
