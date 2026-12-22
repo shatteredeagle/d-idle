@@ -17,7 +17,7 @@ branch: agent/sorcfloors
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "closed by owner decision 2026-12-22: keep slgate-none, Fix B declined; Fix A runs as lab card agent/tapsafe (tap.go); design note kept, no code"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a Sorceress recert arm shows no Andariel attempt below the gate level"
@@ -42,7 +42,7 @@ Findings (V = read in the code at origin/main d902c725a2):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Design note answers where the gate lives and why the scenario path skips it
-- [ ] #2 Decision recorded: which knob or plan row changes, and who owns tap.go
-- [ ] #3 Live check: a Sorceress recert arm shows no Andariel attempt below the gate level (live check)
+- [x] #1 Design note answers where the gate lives and why the scenario path skips it
+- [x] #2 Decision recorded (owner 2026-12-22 via coordinator: keep slgate-none; Fix B declined: no Sorceress gate level 18, no antidote field, no andarielGateFromPlan flip; Fix A = lab lane tap.go card tapsafe). Decision recorded: which knob or plan row changes, and who owns tap.go
+- [ ] #3 (moved to the tapsafe card, lab lane) Live check: a Sorceress recert arm shows no Andariel attempt below the gate level (live check)
 <!-- AC:END -->
