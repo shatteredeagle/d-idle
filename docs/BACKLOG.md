@@ -2208,6 +2208,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - freshgame: a corpse pickup is not burned when the fresh game was refused (TASK-75416, merged 2026-12-22, acceptance 2 of 3): merged, not verified live: a refused fresh game keeps the corpse pickup pending with 0 tries and retries after the wait <!--sg:agent/freshgame-->
 - epichyg: hygiene.py exempts epic cards from no_lane_label (TASK-75424, merged 2026-12-22, acceptance 1 of 2): hygiene.py no_lane_label skips epic-* cards (card key convention); test added; count 17 -> 0 (936, 945 and the rest were epics). Offline. <!--sg:agent/epichyg-->
 - firebladeprobe: Assassin Fire Blast cast-range probe at 8, 12, 15 (TASK-75448, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/labtexts-->
+- dxlabcut: the lab default binary moves to the scenario-runner line (TASK-75136, merged 2026-12-22, acceptance 2 of 4): partial: prepared, NOT flipped. Cause of the 3+3 found (V run): the item differential is a stale test (upstream 0fe32648f, fixed by a29d5df66); the golden input.txt 3 FAILs fail on every binary incl. ... <!--sg:agent/dxlabcut4-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

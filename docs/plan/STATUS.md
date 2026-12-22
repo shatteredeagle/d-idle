@@ -393,7 +393,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2b4fc5fad9 12-22 16:57 `Merge agent/dxlabcut4: Merge branch 'main' into dxlabcut4` (dxlabcut4)
 - 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
+- e8ed7c3d72 12-22 16:55 `Merge branch 'main' into dxlabcut4` (-)
 - 2a419937ec 12-22 16:55 `Merge branch 'main' into labtexts` (-)
 - 4c34455ae3 12-22 16:40 `Merge agent/epichyg: Merge branch 'main' into epichyg` (epichyg)
 - 14b2587429 12-22 16:40 `Merge agent/freshgame: Merge branch 'main' into freshgame` (freshgame)
@@ -401,6 +403,4 @@
 - 6bae8023a9 12-22 16:32 `Merge branch 'main' into epichyg` (-)
 - 652b77dc3a 12-22 16:32 `Merge branch 'main' into freshgame` (-)
 - e83f64ed23 12-22 16:32 `Merge branch 'main' into beltlift` (-)
-- 1a96c1d14f 12-22 16:25 `Merge agent/stopread: Merge branch 'main' into stopread` (stopread)
-- b18c204664 12-22 16:25 `Merge agent/silentsorc-lab: Merge branch 'main' into silentsorc-lab` (silentsorc-lab)
 <!-- statusgen:end -->
