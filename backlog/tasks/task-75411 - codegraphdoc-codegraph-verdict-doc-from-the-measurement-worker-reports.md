@@ -17,15 +17,14 @@ no_milestone: "coordinator ready list 2026-12-22"
 branch: agent/codegraphdoc
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "verdict doc written: tally of pilot and deploy measurements, coordinator summary checked (71 s init not matched: 42.6 to 47 s measured; no repo record of use on elapsed-clock, sltables, doorbench), decision card text proposed (keep as optional helper); offline, not verified live"
 live_check: "owner reads the verdict and says keep or drop the helper"
 owns:
   - "docs/process/codegraph-verdict-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: docs/process/codegraph-verdict-2026-12-22.md from docs/research/codegraph-pilot-2026-12-21.md, codegraph-deploy-2026-12-21.md, docs/agents/codegraph.md
 ---
 
 ## Description
@@ -36,6 +35,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/process/codegraph-verdict-2026-12-22.md tallies the codegraph measurement (useful, not useful, init cost) with V/S/U tags and proposes a decision card (keep as optional helper)
+- [x] #1 docs/process/codegraph-verdict-2026-12-22.md tallies the codegraph measurement (useful, not useful, init cost) with V/S/U tags and proposes a decision card (keep as optional helper)
 - [ ] #2 Live check: owner reads the verdict and says keep or drop the helper (live check)
 <!-- AC:END -->
