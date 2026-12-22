@@ -8,6 +8,7 @@ created_date: '2026-12-22T05:35:00Z'
 labels:
   - docs
   - upstream-pr
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
