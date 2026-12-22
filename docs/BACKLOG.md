@@ -2225,6 +2225,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - feederdry: queue-feeder --dry-run is cheap (list and skip logic only, no preflight) (TASK-75435, merged 2026-12-22, acceptance 1 of 2): dry-run skips preflight and mergeq; real add still preflights; test covers both (offline, not verified live) <!--sg:agent/feederdry-->
 - ctlsite: resolve the journal call-site label once per pc (TASK-75252, merged 2026-12-22, acceptance 1 of 2): merged, not verified live. Label symbolised once per pc (cache); site() 2555 -> ~430 ns/op (go test -bench, same box). CPU profile share not measured. Touches site() only ... <!--sg:agent/ctlsite-->
 - agent/goalgold: Merge branch 'main' into goalgold (merged 2026-12-22) <!--sg:agent/goalgold-->
+- orphanexcl: docs_hygiene.py excludes record groups (soaks, probes, upstream, ui briefs) from the orphan WARN (TASK-75439, merged 2026-12-22, acceptance 1 of 1): docs_hygiene.py skips ORPHAN_SKIP_PREFIXES (soaks, probes, upstream, ui briefs); orphan WARNs 136 -> 67; verified offline, not live <!--sg:agent/orphanexcl-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
