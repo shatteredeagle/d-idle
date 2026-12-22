@@ -72,7 +72,7 @@ The first five commands are in `lanes/coordinator/CLAUDE.md`. The owner is reach
 
 ## Backlog hygiene
 
-`python3 -I tools/backlog/hygiene.py` (read-only, about 10 s) counts the open cards without a lane label, with a wrong lane, Verify cards that are stale or fully ticked, dead dependency roots, idle In Progress cards and the rest (docs/process/backlog-hygiene.md). Per tick: run it; when a count rose, find the cards with `--json`, send each to its lane and never let a branch add debt (CI fails a worse count against `tools/backlog/hygiene-baseline.json`). Weekly: ratchet the baseline down with `--write-baseline` (counts only fall) and report the counts to the owner.
+`python3 -I tools/backlog/hygiene.py` (read-only, about 10 s) counts the open cards without a lane label, with a wrong lane, Verify cards that are stale or fully ticked, dead dependency roots, idle In Progress cards and the rest (docs/process/backlog-hygiene.md). Per tick: run it; when a count rose, find the cards with `--json`, send each to its lane and never let a branch add debt (CI compares the branch with its base ref, a delta, and fails only a worse count; the committed `tools/backlog/hygiene-baseline.json` is a warn-only reference, `--check-baseline`, workflow hygiene-baseline.yml). Weekly: ratchet the baseline down with `--write-baseline` (counts only fall) and report the counts to the owner.
 
 ## Reconcile after merges
 
