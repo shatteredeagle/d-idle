@@ -1866,6 +1866,26 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.slmerc-pal-control": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.slmerc-pal-nohire": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.slmerc-sorc-control": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.slmerc-sorc-nohire": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-sorc-b-recert": {
    "tier": "T4",
    "source": "map",
