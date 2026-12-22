@@ -350,6 +350,7 @@
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| verifyrows3 | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -396,6 +397,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
+- 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
 - 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
 - f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
 - 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
@@ -404,6 +407,4 @@
 - 2256096190 12-22 16:59 `Merge branch 'main' into startstamp` (-)
 - 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
 - aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
-- 2b4fc5fad9 12-22 16:57 `Merge agent/dxlabcut4: Merge branch 'main' into dxlabcut4` (dxlabcut4)
-- 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
 <!-- statusgen:end -->
