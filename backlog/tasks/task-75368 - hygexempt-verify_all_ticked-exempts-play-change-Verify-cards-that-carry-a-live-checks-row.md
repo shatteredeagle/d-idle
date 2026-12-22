@@ -18,7 +18,8 @@ branch: agent/hygexempt
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: verify_all_ticked skips a Verify card with an open docs/live-checks.md row (label TASK-n card); 3 cases tested"
+evidence: "python3 -I tools/backlog/test_hygiene.py: 23 tests OK"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "after the ops merge, a play-change merge leaves a Verify card with a docs/live-checks.md row and the hygiene delta gate does not skip its flip"
@@ -37,6 +38,6 @@ Policy TASK-75325: all-ticked play-change merges stay Verify with a live-checks 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 hygiene.py verify_all_ticked skips a Verify card whose docs/live-checks.md has an open row for it (label TASK-n card); tests in test_hygiene.py cover with and without the row
+- [x] #1 hygiene.py verify_all_ticked skips a Verify card whose docs/live-checks.md has an open row for it (label TASK-n card); tests in test_hygiene.py cover with and without the row
 - [ ] #2 Live check: after the ops merge, a play-change merge leaves a Verify card with a docs/live-checks.md row and the hygiene delta gate does not skip its flip (live check)
 <!-- AC:END -->
