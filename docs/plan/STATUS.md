@@ -320,6 +320,7 @@
 | ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
 | hygsweep | proposed | - | `backlog/tasks/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
+| pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -366,7 +367,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- 2967f24fb7 12-22 13:42 `Merge branch 'main' into pvpdeath8` (-)
 - 03e0de8f81 12-22 13:42 `Merge branch 'main' into necrokitread` (-)
 - 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
 - 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
@@ -374,6 +377,4 @@
 - 6931f0fb59 12-22 13:37 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 2b54895275 12-22 13:37 `Merge agent/sloutofmana: Merge branch 'main' into sloutofmana` (sloutofmana)
 - 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
-- d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
-- cb74ec1742 12-22 13:18 `Merge branch 'main' into fkjournal` (-)
 <!-- statusgen:end -->
