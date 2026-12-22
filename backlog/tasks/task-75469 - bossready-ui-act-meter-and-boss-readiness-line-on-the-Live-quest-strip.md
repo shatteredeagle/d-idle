@@ -16,6 +16,8 @@ priority: medium
 ordinal: 69252000
 card: "bossready-ui"
 branch: agent/board-1222b
+partial: true
+partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
 verified: U
 owns:

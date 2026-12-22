@@ -15,6 +15,8 @@ priority: low
 ordinal: 69253000
 card: "vaulttips"
 branch: agent/board-1222b
+partial: true
+partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
 verified: U
 owns:
