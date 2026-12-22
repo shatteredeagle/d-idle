@@ -321,7 +321,6 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
-| act1floors | proposed | - | `docs/probes/act1-floors-2026-12-22.md` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |

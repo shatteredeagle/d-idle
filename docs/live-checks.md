@@ -246,3 +246,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75400 hygsweep | #3 | Live check: tools/backlog/hygiene.py --check-baseline shows in_progress_idle <= 10 and dead_dependency <= 32 on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75392 kitgaterecheck | #2 | Live check: none: docs only, claims checked against code on main (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75411 codegraphdoc | #2 | Live check: owner reads the verdict and says keep or drop the helper (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75407 act1floors | #3 | Live check: none: docs and data audit only, nothing ran; floors are not exercised live (live check) | live drill on the sandbox, fresh hero, per the card result | open |
