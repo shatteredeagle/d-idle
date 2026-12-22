@@ -350,6 +350,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
+- 91428ad901 12-21 22:44 `Merge branch 'main' into dxwirelive` (-)
 - b7d6f1f220 12-21 22:41 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
 - e584a28c28 12-21 22:39 `Merge branch 'main' into pvpdeath3` (-)
 - 492337fe21 12-21 22:31 `Merge agent/board-1221l: Merge branch 'main' into board-1221l` (board-1221l)
@@ -358,6 +360,4 @@
 - 8cb7f89f40 12-21 22:15 `Merge branch 'main' into barbduals` (-)
 - 2ceaf76f3e 12-21 21:56 `Merge agent/slband-ratchet: slband-ratchet: card branch key` (slband-ratchet)
 - 1728b9a55a 12-21 21:32 `Merge agent/board-1221k: Merge branch 'main' into board-1221k` (board-1221k)
-- 04b14be781 12-21 21:30 `Merge branch 'main' into board-1221k` (-)
-- 1399e1cf8d 12-21 21:14 `Merge agent/cfg3wire: Merge branch 'main' into cfg3wire` (cfg3wire)
 <!-- statusgen:end -->
