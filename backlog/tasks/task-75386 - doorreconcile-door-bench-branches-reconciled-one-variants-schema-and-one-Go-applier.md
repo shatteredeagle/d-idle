@@ -1,10 +1,13 @@
 ---
 id: TASK-75386
-title: 'doorreconcile: door bench branches reconciled, one variants schema and one Go applier'
-status: Proposed
+title: >-
+  doorreconcile: door bench branches reconciled, one variants schema and one Go
+  applier
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:39:00Z'
+updated_date: '2026-12-22T17:41:00Z'
 labels:
   - bot
   - chore

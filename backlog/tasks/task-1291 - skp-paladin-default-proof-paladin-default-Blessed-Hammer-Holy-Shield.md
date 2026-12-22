@@ -17,7 +17,7 @@ card: "skp-paladin-default"
 branch: agent/skillmatrix
 lane: next
 ship: on
-evidence: "scenario rows for paladin/default; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.paladin-hammerdin-guide-cheated seed 11 (CHEATED, mechanics only, 1 seed): Blessed Hammer 827 kills; Holy Shield not learned; docs/probes/skill-proof-assassin-paladin-2026-12-01.md section 2 and docs/probes/paladin-default-proof-2026-11-29.md"
 verify: live
 result: "NOT proven live by this card: Blessed Hammer is covered by the running paladinlate clone row (loadout.paladin-example-clone, not on main) so no duplicate run; Holy Shield dead on default (not in the plan table, only hammerdin), recommend block via skb-paladin-dead; Thorns and Charge unchanged. No promotion rows, no live run, writes after start: n/a. See docs/probes/paladin-default-proof-2026-11-29.md"
 owns:

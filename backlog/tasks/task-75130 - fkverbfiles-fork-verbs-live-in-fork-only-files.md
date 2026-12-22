@@ -18,6 +18,10 @@ card: "fkverbfiles"
 branch: agent/fkverbfiles
 lane: next
 verified: U
+partial: true
+partial_reason: 'AC2 dxwirelive not run on the commit; verb ctest 19/19 passed'
+result: 'partial: verbs moved to fork-only files, one registration call per family, hunks in upstream files 209 to 185 (apps/d2d 85 to 61); ctest 19/19 in the fork build; dxwirelive not run (AC2 open); verified in emulator ctest, not live'
+evidence: 'docs/probes/dx-fkverbfiles.md; git ls-remote showed b4e94518a on dx-verbfiles; ctest logs build-verbfiles.ctest*.log'
 controls: TODO
 owns:
   - "docs/probes/dx-fkverbfiles.md"
@@ -34,7 +38,7 @@ Plan item 13, NOW, 6 h. FORK WORK (see fkline): record only in this repo. Full t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 every verb the fork adds is defined in a file upstream does not have, registered through one call per family; the record gives before and after the number of hunks the fork carries in upstream-owned files (git diff --stat against the merge base, counted by script)
+- [x] #1 every verb the fork adds is defined in a file upstream does not have, registered through one call per family; the record gives before and after the number of hunks the fork carries in upstream-owned files (git diff --stat against the merge base, counted by script)
 - [ ] #2 wire unchanged: dxwirelive passes, fork verb tests pass; no behaviour change
-- [ ] #3 same-day push to the fork's private remote; commit cited only after git ls-remote
+- [x] #3 same-day push to the fork's private remote; commit cited only after git ls-remote
 <!-- AC:END -->
