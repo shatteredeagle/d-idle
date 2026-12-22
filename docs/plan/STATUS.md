@@ -323,6 +323,7 @@
 | hygsweep | proposed | - | `backlog/tasks/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| codegraphdoc | proposed | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -370,14 +371,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3051845473 12-22 13:54 `Merge agent/codegraphdoc: Merge branch 'main' into codegraphdoc` (codegraphdoc)
 - b3d4bbe46b 12-22 13:53 `Merge agent/epics: Merge branch 'main' into epics` (epics)
 - 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
 - ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- cd3b81c09f 12-22 13:42 `Merge branch 'main' into codegraphdoc` (-)
 - 566f709b4a 12-22 13:42 `Merge branch 'main' into epics` (-)
 - 4841b5f4f7 12-22 13:42 `Merge branch 'main' into kitgaterecheck` (-)
 - 2967f24fb7 12-22 13:42 `Merge branch 'main' into pvpdeath8` (-)
 - 03e0de8f81 12-22 13:42 `Merge branch 'main' into necrokitread` (-)
-- 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
-- 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 <!-- statusgen:end -->
