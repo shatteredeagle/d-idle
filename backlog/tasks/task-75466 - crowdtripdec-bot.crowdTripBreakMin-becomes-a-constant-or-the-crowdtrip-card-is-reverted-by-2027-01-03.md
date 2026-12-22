@@ -22,6 +22,9 @@ owns:
   - "docs/probes/postponed-triggers-2026-12-22.md"
 exclusive: []
 contracts: []
+result: "card only: decision due 2026-12-28 tick, removal date 2027-01-03; nothing decided or built; not verified live"
+partial: true
+partial_reason: "decision card: waits for the 2026-12-28 weekly tick and the bot lane"
 ---
 
 ## Description
