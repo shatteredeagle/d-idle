@@ -1,10 +1,13 @@
 ---
 id: TASK-75355
-title: 'dldate: a past review_by is a warning in the branch gate and a failure only in a daily check'
-status: Proposed
+title: >-
+  dldate: a past review_by is a warning in the branch gate and a failure only in
+  a daily check
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:56:00Z'
+updated_date: '2026-12-22T23:16:00Z'
 labels:
   - ops
   - chore

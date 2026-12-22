@@ -1,10 +1,11 @@
 ---
 id: TASK-75363
 title: 'jnllean: lean command journal mode for scenario runs (pure-read verbs skipped)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:01:00Z'
+updated_date: '2026-12-22T23:15:00Z'
 labels:
   - d2d
   - feature
