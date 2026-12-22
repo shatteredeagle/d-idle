@@ -25,6 +25,7 @@ live_check: "worker host: create a throwaway card and read the started line"
 owns:
   - "tools/backlog/new_task.py"
   - "tools/backlog/finish.py"
+  - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
 evidence: "python3 -I tools/backlog/test_new_task.py and test_finish.py: ok"
