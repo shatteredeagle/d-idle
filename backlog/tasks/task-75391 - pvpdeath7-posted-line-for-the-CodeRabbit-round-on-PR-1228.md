@@ -5,6 +5,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:19:00Z'
+updated_date: '2026-12-22T17:21:00Z'
 labels:
   - docs
   - upstream-pr
@@ -17,6 +18,8 @@ no_milestone: "decomp lane card"
 branch: agent/pvpdeath7
 lane: next
 verified: U
+result: "posted: line added for fork commit 0ed89ed3d (pet owner classified at death, pin test) and thread reply on PR 1228; not verified live"
+evidence: "ctest -R death_penalty pass on fork; reply discussion_r5021041721 on PR 1228"
 owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
 exclusive: []
@@ -31,5 +34,5 @@ Why: CodeRabbit comment 5020581202 on PR 1228 was real; fixed on fid/pvp-death-e
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 posted: line for fork commit 0ed89ed3d and the thread reply on PR 1228
+- [x] #1 posted: line for fork commit 0ed89ed3d and the thread reply on PR 1228
 <!-- AC:END -->
