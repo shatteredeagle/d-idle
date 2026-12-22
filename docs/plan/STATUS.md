@@ -379,7 +379,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 929485eb97 12-22 15:30 `Merge agent/stalldumpclose: Merge branch 'main' into stalldumpclose` (stalldumpclose)
 - e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
+- 009c31e677 12-22 15:23 `Merge branch 'main' into stalldumpclose` (-)
 - bf2181779f 12-22 15:23 `Merge branch 'main' into beltrootcause` (-)
 - ab571dfb55 12-22 15:15 `Merge agent/dxlabcut2: dxlabcut: tick AC2 (8 scenarios equal old vs new), refresh partial reason` (dxlabcut2)
 - d84e9b8f67 12-22 15:14 `Merge agent/leverfreeze: leverfreeze: decisions.md line for the 2026-12-20 lever freeze (card lanedec-freeze, TASK-75254)` (leverfreeze)
@@ -387,6 +389,4 @@
 - 1ccc7a8d94 12-22 15:14 `Merge agent/verifyrows2: verifyrows2: 75396 and 75405 Done, 75394 live-checks row` (verifyrows2)
 - 3d60416090 12-22 15:14 `Merge agent/lab-cards-2026-12-22b: lab: evidence line for TASK-21500 necro-b read` (lab-cards-2026-12-22b)
 - 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
-- b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
-- 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
 <!-- statusgen:end -->
