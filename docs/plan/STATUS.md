@@ -290,6 +290,7 @@
 | forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
+| manasupply | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitmana_test.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`docs/probes/mana-supply-2026-12-22.md` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
 | stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
@@ -397,14 +398,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
+- 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
 - 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
 - 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
 - 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
 - f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
 - 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
 - f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
+- 5e639b1911 12-22 17:00 `Merge remote-tracking branch 'origin/main' into agent/manasupply` (-)
 - fda5d0b0e5 12-22 16:59 `Merge branch 'main' into gatemarkers` (-)
-- 2256096190 12-22 16:59 `Merge branch 'main' into startstamp` (-)
-- 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
-- aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
 <!-- statusgen:end -->

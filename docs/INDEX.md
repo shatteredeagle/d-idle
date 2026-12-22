@@ -1715,6 +1715,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [main-after-group1-final-2026-12-11.md](probes/main-after-group1-final-2026-12-11.md): Whole-main verification, final (2026-12-11) (status: current (card aftg1b). Supersedes the numbers of `main-after-group1-2026-12-11.md` (branch agent/aftg1). V...)
 - [main-race-mini-2026-12-11.md](probes/main-race-mini-2026-12-11.md): Whole-repo vet, test and race run on the Mac mini, 2026-12-11
 - [mana-kit-fit-2026-12-04.md](probes/mana-kit-fit-2026-12-04.md): route.manaKitFit criteria run, Mac lab, 2026-12-04 (card dlmana2) (status: RESULT IN after the wiring fix (section 4): the flat floor is gone with the knob on, but the criteria are...)
+- [mana-supply-2026-12-22.md](probes/mana-supply-2026-12-22.md): Mana supply, what still starves it (2026-12-22, card manasupply, TASK-75351)
 - [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [manifest-014-compat-2026-12-08.md](probes/manifest-014-compat-2026-12-08.md): 0.1.4 client vs a one-manifest release with a darwin asset (2026-12-08)
 - [merc-alive-wiring-2026-12-11.md](probes/merc-alive-wiring-2026-12-11.md): task.MercAlive wiring audit (2026-12-11) (status: research note, docs only. Tags: V = read in the cited file on origin/main (bc1eab84d) or the cited branch,...)
