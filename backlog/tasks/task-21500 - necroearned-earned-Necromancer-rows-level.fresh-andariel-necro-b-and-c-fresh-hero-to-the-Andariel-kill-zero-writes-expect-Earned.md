@@ -25,6 +25,7 @@ owns:
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
   - "data/seeds/heldout.d/necroearned.json"
+evidence: "andyrecert.sh run level.fresh-andariel-necro-b Necromancer <seed> for 2860 to 2863 on pin cf5d8010d9; results.json asserts no_writes ok and boss_killed ok; ledger run_label Earned writes_after_start 0; python3 -I tools/provingground/andyrecert.py report"
 result: "Two earned Necromancer rows in levelfresh.json: level.fresh-andariel-necro-b (sololeveling_necromancer_start, seeds 2860-2865) and -c (necromancer_summoner_normal30, seeds 2866-2871), leveler.gearScore 1, needs read.minions, expect_label Earned (d2scenario validate ok), registered in data/seeds/heldout.d/necroearned.json, tiers T4, setup golden regenerated. No kit_extra or setup (earned). reachcheck: summoner_normal30 no flags; sololeveling_necromancer_start flags only act2_duriel_lair (life 192 vs 220 at clvl 26, met clvl 31; beyond Andariel). Not run live. LIVE READ 2026-12-22 (lane-lab, row necro-b only, pin cf5d8010d9, no knobs, effcfg hash f03b01837e15, writes after start 0, all four Earned, verdict GREEN): 4 of 4 seeds killed Andariel: seed 2860 2060 vmin 144 min wall 6 deaths 9 boss runs; 2861 3162 vmin 273 min 8 deaths 23 runs; 2862 1353 vmin 109 min 9 deaths 22 runs; 2863 2655 vmin 194 min 20 deaths 56 runs; each arm one boss run killed:true. necro-c (summoner table) not run, so the AC 3 box stays open."
 exclusive: []
 contracts: []
