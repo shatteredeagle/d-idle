@@ -316,6 +316,7 @@
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | hygexempt | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
+| drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | doorbench | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/seeds/heldout.d/doorbench.json`<br>`data/doorbench/`<br>`internal/scenario/scenario.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/doorbench.py`<br>`docs/probes/doorbench-2026-12-22.md` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
@@ -367,6 +368,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eae5a90bbc 12-22 11:38 `Merge agent/drinkevents: Merge branch 'main' into drinkevents` (drinkevents)
+- 258dde2901 12-22 11:34 `Merge branch 'main' into drinkevents` (-)
 - 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
 - 6fbc0bb206 12-22 11:22 `Merge branch 'main' into fkhash8` (-)
 - 72da77f981 12-22 11:19 `Merge agent/doorreconcile: Merge branch 'main' into doorreconcile` (doorreconcile)
@@ -375,6 +378,4 @@
 - bae099a09f 12-22 11:05 `Merge branch 'main' into fkdevctlopt` (-)
 - 48fbeede7c 12-22 10:47 `Merge agent/observeonce: Merge branch 'main' into observeonce` (observeonce)
 - 1fad6c02fb 12-22 10:45 `Merge branch 'main' into observeonce` (-)
-- d2b0e53a3a 12-22 10:38 `doorreconcile: merge doorbench-rows; one variants schema (didle.doorbench.variants/1, seed_block, classes), Go door-apply used by the driver` (-)
-- 787592e893 12-22 10:34 `Merge agent/doorbench-rows: Merge branch 'main' into doorbench-rows` (doorbench-rows)
 <!-- statusgen:end -->
