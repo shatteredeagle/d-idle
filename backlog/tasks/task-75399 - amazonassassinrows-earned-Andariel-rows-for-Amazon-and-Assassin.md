@@ -17,10 +17,8 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/amazonassassin
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "merged, not verified live: rows level.fresh-andariel-amazon-b and -assassin-b (Earned, no setup writes, stop_on boss_killed) in amazonassassin.json; seeds 6210-6239 registered"
 live_check: "d2scenario validate passes and one earned Amazon and one Assassin run starts"
 controls: TODO
 owns:
@@ -29,6 +27,7 @@ owns:
   - "internal/scenario/amazonassassin_rows_test.go"
 exclusive: []
 contracts: []
+evidence: python3 -I data/seeds/check.py; go run ./cmd/d2scenario validate (423 scenarios ok); go test -p 1 -run AmazonAssassin ./internal/scenario
 ---
 
 ## Description
@@ -39,8 +38,8 @@ Clones of level.fresh-andariel-necro-b for Amazon and Assassin (fresh hero, Solo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seeds registered in data/seeds/heldout.d/amazonassassin.json before any run, check.py green
-- [ ] #2 Rows level.fresh-andariel-amazon-b and -assassin-b load, name the Start tables, validate green
-- [ ] #3 Two-class row-shape test green
+- [x] #1 Seeds registered in data/seeds/heldout.d/amazonassassin.json before any run, check.py green
+- [x] #2 Rows level.fresh-andariel-amazon-b and -assassin-b load, name the Start tables, validate green
+- [x] #3 Two-class row-shape test green
 - [ ] #4 Live check: d2scenario validate passes and one earned Amazon and one Assassin run starts (live check)
 <!-- AC:END -->
