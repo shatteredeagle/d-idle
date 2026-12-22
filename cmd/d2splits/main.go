@@ -3,7 +3,7 @@
 //	d2splits compare [-baseline NAME] [-diff N] [-json] [-label L] NAME=results.json|RUN.bot.log[,...] ...
 //	d2splits snapshot -run R -split S -class C -hero H -label L -save DIR [-root DIR] [-clvl N -min N -lag N -seed N -fork H -commit H -resumed R/S]
 //	d2splits restore [-root DIR] [-log FILE] KEY INSTANCE SAVEDIR
-//	d2splits promote [-root DIR] [-corpus DIR] -results results.json KEY CORPUSKEY
+//	d2splits promote [-root DIR] [-corpus DIR] (-results results.json | -ledger out/ledger.jsonl) KEY CORPUSKEY
 //	d2splits prune [-root DIR] [-keep N] [-days N] [-n]
 package main
 
@@ -285,13 +285,14 @@ func cmdPromote(args []string, w io.Writer) error {
 	root := fs.String("root", coldRoot(), "snapshot root")
 	corpus := fs.String("corpus", os.Getenv(scenario.HeroCorpusEnv), "hero corpus (default $PG_HERO_CORPUS)")
 	results := fs.String("results", "", "results.json of the run the snapshot came from (writes after start and the EARNED tag are read from it)")
+	ledger := fs.String("ledger", "", "out/ledger.jsonl of the run, instead of -results (run_label Earned and writes_after_start 0 are read from it)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() != 2 {
-		return fmt.Errorf("usage: promote [-root DIR] [-corpus DIR] -results results.json KEY CORPUSKEY")
+		return fmt.Errorf("usage: promote [-root DIR] [-corpus DIR] -results results.json|-ledger out/ledger.jsonl KEY CORPUSKEY")
 	}
-	p, err := snap.Promote(*root, fs.Arg(0), *corpus, fs.Arg(1), *results)
+	p, err := snap.PromoteFrom(*root, fs.Arg(0), *corpus, fs.Arg(1), snap.Provenance{Results: *results, Ledger: *ledger})
 	if err != nil {
 		return err
 	}

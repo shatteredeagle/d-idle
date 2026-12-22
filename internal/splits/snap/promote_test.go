@@ -107,3 +107,70 @@ func TestPromoteRefusals(t *testing.T) {
 		t.Error("promoted a snapshot whose file changed")
 	}
 }
+
+func writeLedger(t *testing.T, lines ...string) string {
+	p := filepath.Join(t.TempDir(), "ledger.jsonl")
+	if err := os.WriteFile(p, []byte(strings.Join(lines, "\n")+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func ledgerLine(m Meta, id, setup, label, tags, writes string) string {
+	return fmt.Sprintf(`{"v":1,"scenario":%q,"class":%q,"seed":%d,"setup":%q,"setup_tags":%s,"run_label":%q%s}`, id, m.Class, m.Seed, setup, tags, label, writes)
+}
+
+func TestPromoteLedger(t *testing.T) {
+	const id = "level.fresh-andariel-b"
+	w0 := `,"writes_after_start":0`
+	cases := []struct {
+		name  string
+		lines func(m Meta) []string
+		want  string // "" = accepted
+	}{
+		{"earned zero writes", func(m Meta) []string { return []string{ledgerLine(m, id, "EARNED", "Earned", `["EARNED"]`, w0)} }, ""},
+		{"cheated", func(m Meta) []string {
+			return []string{ledgerLine(m, id, "CHEATED", "Unverified", `["CHEATED"]`, w0)}
+		}, "not a played hero"},
+		{"write after start", func(m Meta) []string {
+			return []string{ledgerLine(m, id, "EARNED", "Unverified", `["EARNED"]`, `,"writes_after_start":2`)}
+		}, "writes after start: 2"},
+		{"count not recorded", func(m Meta) []string { return []string{ledgerLine(m, id, "EARNED", "Earned", `["EARNED"]`, ``)} }, "records no writes_after_start"},
+		{"unverified label", func(m Meta) []string { return []string{ledgerLine(m, id, "EARNED", "Unverified", `["EARNED"]`, w0)} }, "run_label"},
+		{"no label", func(m Meta) []string { return []string{ledgerLine(m, id, "EARNED", "", `["EARNED"]`, w0)} }, "run_label"},
+		{"dirty tree", func(m Meta) []string {
+			return []string{strings.Replace(ledgerLine(m, id, "EARNED", "Earned", `["EARNED"]`, w0), `"v":1`, `"v":1,"bot_dirty":true`, 1)}
+		}, "dirty"},
+		{"other run only", func(m Meta) []string { return []string{ledgerLine(m, "other", "EARNED", "Earned", `["EARNED"]`, w0)} }, "not in the ledger"},
+		{"one bad line among good", func(m Meta) []string {
+			return []string{ledgerLine(m, id, "EARNED", "Earned", `["EARNED"]`, w0), ledgerLine(m, id, "EARNED", "Earned", `["EARNED"]`, `,"writes_after_start":1`)}
+		}, "writes after start: 1"},
+	}
+	for _, c := range cases {
+		root, m, man := earnedSnap(t, "Sorceress", "EARNED")
+		corpus := t.TempDir()
+		_, err := PromoteFrom(root, man.Key, corpus, "k", Provenance{Ledger: writeLedger(t, c.lines(m)...)})
+		if c.want == "" {
+			if err != nil {
+				t.Errorf("%s: %v", c.name, err)
+			}
+			continue
+		}
+		if err == nil || !strings.Contains(err.Error(), c.want) {
+			t.Errorf("%s: got %v, want %q", c.name, err, c.want)
+		}
+		if ents, _ := os.ReadDir(corpus); len(ents) != 0 {
+			t.Errorf("%s: left files in the corpus", c.name)
+		}
+	}
+	root, _, man := earnedSnap(t, "Sorceress", "EARNED")
+	if _, err := PromoteFrom(root, man.Key, t.TempDir(), "k", Provenance{Ledger: filepath.Join(t.TempDir(), "none.jsonl")}); err == nil || !strings.Contains(err.Error(), "no ledger") {
+		t.Errorf("missing ledger: %v", err)
+	}
+	if _, err := PromoteFrom(root, man.Key, t.TempDir(), "k", Provenance{Ledger: "x", Results: "y"}); err == nil || !strings.Contains(err.Error(), "not both") {
+		t.Errorf("both: %v", err)
+	}
+	if _, err := PromoteFrom(root, man.Key, t.TempDir(), "k", Provenance{}); err == nil || !strings.Contains(err.Error(), "required") {
+		t.Errorf("neither: %v", err)
+	}
+}

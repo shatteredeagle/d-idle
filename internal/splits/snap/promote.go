@@ -47,6 +47,16 @@ func (p Promoted) Row() string {
 // setup tag and `writes_after_start` recorded as 0 (a missing value is refused, not read as zero). Never overwrites,
 // never writes inside a git work tree.
 func Promote(snapRoot, key, corpus, destKey, resultsPath string) (Promoted, error) {
+	return PromoteFrom(snapRoot, key, corpus, destKey, Provenance{Results: resultsPath})
+}
+
+// Provenance says where the source run's label and write count are read from: results.json or the run's
+// out/ledger.jsonl (for an arm that was stopped, or ended, without a results file). Exactly one is set. The ledger path
+// applies the same criteria (Earned label, EARNED setup, no cheated or gear tag, writes_after_start recorded and 0).
+type Provenance struct{ Results, Ledger string }
+
+// PromoteFrom is Promote with the provenance source chosen by the caller.
+func PromoteFrom(snapRoot, key, corpus, destKey string, prov Provenance) (Promoted, error) {
 	fail := func(f string, a ...any) (Promoted, error) {
 		return Promoted{}, fmt.Errorf("promote %s: %s", key, fmt.Sprintf(f, a...))
 	}
@@ -81,8 +91,17 @@ func Promote(snapRoot, key, corpus, destKey, resultsPath string) (Promoted, erro
 			return fail("%s no longer matches its recorded hash (%v)", f.Name, err)
 		}
 	}
-	if err := checkRun(man, resultsPath); err != nil {
-		return fail("%v", err)
+	var err2 error
+	switch {
+	case prov.Results != "" && prov.Ledger != "":
+		err2 = fmt.Errorf("give either -results or -ledger, not both")
+	case prov.Ledger != "":
+		err2 = checkLedger(man, prov.Ledger)
+	default:
+		err2 = checkRun(man, prov.Results)
+	}
+	if err2 != nil {
+		return fail("%v", err2)
 	}
 	dir := filepath.Join(corpus, destKey)
 	if _, err := os.Stat(dir); err == nil {
@@ -153,4 +172,48 @@ func checkRun(man Manifest, path string) error {
 		return nil
 	}
 	return fmt.Errorf("run %s is not in %s", man.Run, path)
+}
+
+// checkLedger is checkRun's twin for a run that has only out/ledger.jsonl. Every ledger line of the run (scenario,
+// class and seed match the snapshot's run id) must be Earned with zero recorded writes after the start; the label is
+// the runner's own (run_label), which already folds in the judgment, the registered seed, the clean tree and the
+// commit on origin/main. A missing file, a run with no line, an unlabelled old line or an unrecorded count is refused.
+func checkLedger(man Manifest, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return fmt.Errorf("the source run's ledger: %v (no ledger, no provenance)", err)
+	}
+	defer f.Close()
+	recs, err := scenario.ReadLedger(f)
+	if err != nil {
+		return fmt.Errorf("%s: %v", path, err)
+	}
+	n := 0
+	for _, l := range recs {
+		if !strings.EqualFold(fmt.Sprintf("%s_%s_%d", l.Scenario, l.Class, l.Seed), man.Run) {
+			continue
+		}
+		n++
+		for _, t := range l.SetupTags {
+			if strings.EqualFold(t, scenario.SetupCheated) || strings.EqualFold(t, scenario.SetupImpossible) || scenario.IsGearTag(t) {
+				return fmt.Errorf("ledger line of %s carries the tag %q: not a played hero", man.Run, t)
+			}
+		}
+		switch {
+		case !strings.EqualFold(l.Setup, scenario.SetupEarned):
+			return fmt.Errorf("ledger line of %s has setup %q: not EARNED", man.Run, l.Setup)
+		case l.WritesN == nil:
+			return fmt.Errorf("ledger line of %s records no writes_after_start: refused, not read as 0", man.Run)
+		case *l.WritesN != 0:
+			return fmt.Errorf("ledger line of %s has writes after start: %d (CHEATED, never counts)", man.Run, *l.WritesN)
+		case l.RunLabel != scenario.RunEarned:
+			return fmt.Errorf("ledger line of %s has run_label %q, not %s", man.Run, l.RunLabel, scenario.RunEarned)
+		case l.BotDirty:
+			return fmt.Errorf("ledger line of %s ran on a dirty bot tree", man.Run)
+		}
+	}
+	if n == 0 {
+		return fmt.Errorf("run %s is not in the ledger %s", man.Run, path)
+	}
+	return nil
 }
