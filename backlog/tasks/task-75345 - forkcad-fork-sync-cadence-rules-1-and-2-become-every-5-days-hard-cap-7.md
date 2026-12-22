@@ -5,9 +5,11 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-22T05:12:00Z'
+updated_date: '2026-12-22T05:24:00Z'
 labels:
   - docs
   - chore
+  - lane-ops
 dependencies: []
 priority: medium
 ordinal: 69210000
