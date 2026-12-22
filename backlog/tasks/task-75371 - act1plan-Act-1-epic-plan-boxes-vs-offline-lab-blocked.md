@@ -21,7 +21,7 @@ verify: live
 verified: offline
 result: "plan written, not verified live: docs/probes/act1-plan-2026-12-22.md classifies 7 boxes and 3 blockers, ranks 3 cards; Paladin 6/6 claim not found on main (U)"
 live_check: "docs only; no live run"
-controls: TODO
+controls: "free: docs-only evaluation, no measurement run"
 owns:
   - "docs/probes/act1-plan-2026-12-22.md"
 exclusive: []
