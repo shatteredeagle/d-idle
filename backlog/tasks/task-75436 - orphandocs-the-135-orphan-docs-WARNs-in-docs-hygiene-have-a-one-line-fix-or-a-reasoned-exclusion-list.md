@@ -17,8 +17,8 @@ no_milestone: "coordinator refill 2026-12-22"
 branch: agent/orphandocs
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "analysis written: INDEX regen cannot fix (check excludes INDEX); no orphan allow mechanism exists, so no rows added; patch proposed. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "tools/ci/docs_hygiene.py reports fewer orphan WARNs on main after merge"
@@ -27,6 +27,7 @@ owns:
   - "docs/process/orphan-docs-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: python3 -I tools/ci/docs_hygiene.py (135 before and after); check_orphans called directly for the full list
 ---
 
 ## Description
@@ -37,6 +38,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/process/orphan-docs-2026-12-22.md says what the 135 orphans are (by directory, V counts), whether INDEX regeneration or an allow-list line fixes them, and the allow-list rows added only for docs that are meant to be unlinked
+- [x] #1 docs/process/orphan-docs-2026-12-22.md says what the 135 orphans are (by directory, V counts), whether INDEX regeneration or an allow-list line fixes them, and the allow-list rows added only for docs that are meant to be unlinked
 - [ ] #2 Live check: tools/ci/docs_hygiene.py reports fewer orphan WARNs on main after merge (live check)
 <!-- AC:END -->
