@@ -48,6 +48,35 @@ class T(unittest.TestCase):
         ps = check.problems([item(review_by="2026-11-30")], KNOBS, TODAY)
         self.assertTrue(any("past" in p for p in ps))
 
+    def test_stale_row_is_a_warning_when_asked(self):
+        warns = []
+        self.assertEqual(check.problems([item(review_by="2026-11-30")], KNOBS, TODAY, warns), [])
+        self.assertEqual(len(warns), 1)
+        self.assertIn("past", warns[0])
+
+    def test_stale_row_main_modes(self):
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t, True)
+        d = os.path.join(t, "darklaunch")
+        os.mkdir(d)
+        L.write_row(d, design(review_by="2026-11-30"))
+        knobs = os.path.join(t, "knobs.md")
+        with open(knobs, "w") as f:
+            f.write("| a.b | 0 | x [dark-launch] |\n")
+        cap = os.path.join(t, "cap.json")
+        with open(cap, "w") as f:
+            json.dump({"cap": 5, "ratchet_by": "2026-12-31"}, f)
+        argv = ["--ledger", d, "--knobs", knobs, "--cap", cap, "--base-ledger", d, "--today", "2026-12-10"]
+        orig = check.branch_touches_ledger
+        try:
+            check.branch_touches_ledger = lambda: False
+            self.assertEqual(check.main(argv), 0)  # WARN only
+            self.assertEqual(check.main(argv + ["--strict"]), 1)  # daily job keeps the FAIL
+            check.branch_touches_ledger = lambda: True
+            self.assertEqual(check.main(argv), 1)  # the branch touches the ledger
+        finally:
+            check.branch_touches_ledger = orig
+
     def test_stale_row_with_status_change_passes(self):
         self.assertEqual(check.problems([item(review_by="2026-11-30", status="retired")], KNOBS, TODAY), [])
 

@@ -15,7 +15,7 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
 
 --worker writes the keys a worker card always needs (docs/backlog-howto.md, "For agents"): `branch:`, `verify: live`, ONE unticked
 live-check box (after the --ac boxes) and a `live_check:` line from --live (required), `partial: true` with the standard partial_reason,
-`result: 'not started: card only'`, and, when the branch prefix names no milestone and none is passed, `no_milestone:` with a standard
+`result: 'not started: card only'`, `started: YYYY-MM-DD` (the creation day; finish.py refuses a result older than it without --note), and, when the branch prefix names no milestone and none is passed, `no_milestone:` with a standard
 reason. tools/backlog/finish.py <n> then fills it at the end of the job. Without --worker nothing of this is written.
 
 The id is the next free number across this checkout, origin/main and every other worktree, reserved under the git common dir
@@ -35,6 +35,7 @@ docs/backlog-howto.md and enforced by check.py. --component and --kind are requi
 description no longer carries a `Size:` line (owner decision 2026-12-03).
 """
 import argparse
+import datetime
 import re
 import subprocess
 import sys
@@ -126,7 +127,7 @@ WORKER_NO_MS = "worker card: no initiative milestone fits the branch prefix"
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None, started=None):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
@@ -138,6 +139,7 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
     out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
     if worker_live:
         out += [f"result: {dq(WORKER_RESULT)}", "partial: true", f"partial_reason: {dq(WORKER_PARTIAL)}", f"live_check: {dq(worker_live)}"]
+        out.append(f"started: {started or datetime.date.today().isoformat()}")
     if controls:
         out.append("controls: TODO")  # skeleton: fill the 10 lines of docs/process/variable-control.md before the card closes
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
@@ -205,7 +207,7 @@ def resolve_milestone(want, branch, ms_dir):
                   + ", ".join(f"{i} {t}" for i, t in names.items()))
 
 
-def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None, alloc=taskids.allocate):
+def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None, alloc=taskids.allocate, today=datetime.date.today):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("title")
     ap.add_argument("--card", required=True)
@@ -303,7 +305,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
                                                                        no_ms, "live" if a.worker else a.verify, a.wireframe, fixes=a.fixes,
-                                                                       worker_live=(a.live.strip() if a.worker else None),
+                                                                       worker_live=(a.live.strip() if a.worker else None), started=today().isoformat(),
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
