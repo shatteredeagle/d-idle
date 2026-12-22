@@ -66,6 +66,15 @@ func (r *runnerRef) noteTownIntent(emitter, cause string) {
 	}
 }
 
+// noteStagePortal tells the runner the boss script's staging portal is open; no-op before it exists.
+func (r *runnerRef) noteStagePortal(open bool) {
+	if r != nil {
+		if run := r.p.Load(); run != nil {
+			run.NoteStagePortal(open)
+		}
+	}
+}
+
 // beat stamps the runner's watchdog heartbeat (a finished sub-step of a long restart); no-op before the runner exists.
 func (r *runnerRef) beat() {
 	if r != nil {
@@ -163,6 +172,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	ta := townAdapter{t: tw, e: e, mv: nv}
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
 	bg.townIntent = ref.noteTownIntent
+	bg.stagePortal = ref.noteStagePortal
 	bg.stage = &stageKit{cast: tw.OpenPortal, town: ta}
 	br := newBossRunner(bg)
 	bh.Task.Boss = bossKill(br, e.Log.Info)

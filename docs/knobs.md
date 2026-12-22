@@ -115,7 +115,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.crowdAbandonQuestN | 40 | 0..60 | count | 60 | 0 | Like crowdAbandonN, but while a quest chunk the player started runs and the hero's readiness for it is not too hard: the hero fights the crowd instead of leaving. 0 = use crowdAbandonN. The drink, portal and chicken lines still apply. |
 | combat.arrivalRowOff | 0 | 0..1 | 0/1 | 1 | 1 | 1 switches the crowd-on-arrival rule off (admission.json arrival: the hero leaves by portal at once when a listed Act 2 dungeon shows its arrival crowd). Default 0 = on. For drills that test the quest step and not survival; a played hero keeps the rule. |
 | combat.potionGapMs | 1000 | 900..3000 | ms | 3000 | 7 | Minimum time between healing or mana potions. |
-| combat.potionEmergencyPct | 30 | 10..50 | % | 10 | 2 | Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5). |
+| combat.potionEmergencyPct | 30 | 10..50 | % | 10 | 3 | Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5). |
 | combat.rejuvGapMs | 300 | 250..1500 | ms | 1500 | 3 | Minimum time between rejuvenation potions. |
 | combat.reactionMs | 120 | 40..700 | ms | 700 | 1 | Delay before the bot acts on a survival event. |
 | combat.pollMs | 60 | 30..400 | ms | 400 | 15 | How often the fight loop looks at the game. |
@@ -163,8 +163,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| town.healBelowLifePct | 70 | 10..100 | % | 10 | 1 | Visit the healer in town when life is below this. |
-| town.healBelowManaPct | 30 | 0..100 | % | 0 | 1 | Visit the healer when mana is below this; 0 disables. |
+| town.healBelowLifePct | 99 | 10..100 | % | 10 | 1 | Visit the healer in town when life is below this. |
+| town.healBelowManaPct | 99 | 0..100 | % | 0 | 1 | Visit the healer when mana is below this; 0 disables. |
 | town.tripMinHPPotions | 2 | 0..8 | count | 0 | 1 | Go to town when fewer healing potions remain (belt and pack). |
 | town.tripMinMPPotions | 1 | 0..8 | count | 0 | 2 | Go to town when fewer mana potions remain (only if the belt plan has a mana column). |
 | town.tripBeltColumnPct | 50 | 0..100 | % | 0 | 2 | Go to town when a planned belt column is filled below this. |
@@ -185,8 +185,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.minGoldReserve | 100 | 0..1e+04 | gold | 1e+04 | 5 | Optional purchases never spend below this. |
 | town.keyTarget | 0 | 0..12 | count | 0 | 6 | Keys to hold; 0 never buys keys. |
 | town.repairBelowPct | 30 | 0..90 | % | 0 | 3 | Repair when any equipped item is below this durability. |
-| town.stashGoldBase | 300 | 0..2e+04 | gold | 2e+04 | 3 | Deposit inventory gold above this plus level times stashGoldPerLvl. Death takes ALL carried gold (LIVE G1 attempt 12: 1125 to 0), so keep little. |
-| town.stashGoldPerLvl | 50 | 0..2e+04 | gold/lvl | 2e+04 | 3 | Deposit inventory gold above stashGoldBase plus level times this. |
+| town.stashGoldBase | 0 | 0..2e+04 | gold | 2e+04 | 3 | Deposit inventory gold above this plus level times stashGoldPerLvl. Death takes ALL carried gold (LIVE G1 attempt 12: 1125 to 0), so keep little. |
+| town.stashGoldPerLvl | 100 | 0..2e+04 | gold/lvl | 2e+04 | 3 | Deposit inventory gold above stashGoldBase plus level times this. |
 | town.beltBuyLevel | 10 | 0..40 | clvl | 0 | 4 | From this level on a town visit buys the cheapest belt with more potion slots than the worn one (after the potion kit, never below the gold reserve plus a minimal kit). 0 = never. docs/sme/potion-policy.md. |
 | town.sellJunk | 1 | 0..1 | bool | 0 | 2 | 1 sells items the pickit rates as sell; 0 keeps them. |
 | town.rebuyGearTier | 1 | 0..3 | tier | 0 | 1 | After a death: 0 potions only, 1 weapon and body armor, 2 also helm/boots/gloves/belt, 3 also shield. |

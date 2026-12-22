@@ -274,7 +274,7 @@
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
 | slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
-| slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
+| slsmall-town | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/tuning_town_sl_test.go`<br>`internal/town/basicsaudit_test.go`<br>`internal/town/beltfix5_test.go`<br>`internal/town/fixbank_test.go`<br>`internal/town/purse_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/town_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
@@ -290,6 +290,7 @@
 | forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
+| manasupply | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitmana_test.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`docs/probes/mana-supply-2026-12-22.md` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
 | stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
@@ -337,8 +338,10 @@
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
 | beltskip | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfill.go`<br>`internal/town/beltskip_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| tripcancel | proposed | - | `internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/journal.go`<br>`internal/bot/stagehold.go`<br>`internal/bot/stagehold_test.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
+| act2row2 | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2row2.json` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
 | fkfollow2 | in-progress | - | `docs/probes/dx-fkfollow2.md` | - |
@@ -397,14 +400,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
+- 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
+- f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
+- a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
+- 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
+- 4ef8fba556 12-22 17:16 `Merge branch 'main' into tripcancel` (-)
+- e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
+- 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
 - 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
 - 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
-- 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
-- f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
-- 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
-- f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
-- fda5d0b0e5 12-22 16:59 `Merge branch 'main' into gatemarkers` (-)
-- 2256096190 12-22 16:59 `Merge branch 'main' into startstamp` (-)
-- 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
-- aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
 <!-- statusgen:end -->
