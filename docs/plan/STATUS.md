@@ -302,7 +302,6 @@
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
 | slband-sltables | proposed | - | `internal/combat/bandratchet_test.go` | - |
-| bossrun-cancel-race | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

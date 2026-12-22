@@ -149,8 +149,6 @@ cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
-cmd/d2bot/d2dwire.go  credit-runner  bossrun-cancel-race
-cmd/d2bot/d2dwire_test.go  credit-runner  bossrun-cancel-race
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/questwire.go  credit-runner  mercplayer
@@ -161,7 +159,6 @@ cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
-cmd/d2drill/portal_copy.go  credit-runner  bossrun-cancel-race
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile

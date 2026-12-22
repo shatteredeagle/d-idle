@@ -231,3 +231,5 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75305 barbduals | #3 | Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable. | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75344 bossrun-elapsed-clock | #2 | Live check: a boss run line shows elapsed consistent with the run's duration (no hours for a 90 s run) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75344 bossrun-elapsed-clock | #3 | Live check: a boss run whose logged elapsed matches its duration (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75343 bossrun-cancel-race | #2 | Live check: an Andariel boss run in a fresh bot log has no 'd2d portal: context dead, not clicking' line and no 'open portal did not lead to town err context canceled' | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75343 bossrun-cancel-race | #3 | Live check: an Andariel boss run with no 'd2d portal: context dead, not clicking' line (live check) | live drill on the sandbox, fresh hero, per the card result | open |
