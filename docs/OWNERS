@@ -461,6 +461,7 @@ internal/plandata/build-sololeveling_amazon_witchyzon.json  credit-runner  amazo
 internal/plandata/build-sololeveling_assassin_start.json  credit-runner  assassinmana
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstartband
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartband-bot
+internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necrodamage
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/farmband.json  live-agent  catafarm

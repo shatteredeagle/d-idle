@@ -331,6 +331,7 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
@@ -380,14 +381,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e755a64cfc 12-22 15:31 `Merge agent/necrodamage: Merge branch 'main' into necrodamage` (necrodamage)
 - cd961002dd 12-22 15:30 `Merge agent/dumpinstr: Merge branch 'main' into dumpinstr` (dumpinstr)
 - 929485eb97 12-22 15:30 `Merge agent/stalldumpclose: Merge branch 'main' into stalldumpclose` (stalldumpclose)
 - e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
+- e0cbff50d8 12-22 15:23 `Merge branch 'main' into necrodamage` (-)
 - bcc88a0a72 12-22 15:23 `Merge branch 'main' into dumpinstr` (-)
 - 009c31e677 12-22 15:23 `Merge branch 'main' into stalldumpclose` (-)
 - bf2181779f 12-22 15:23 `Merge branch 'main' into beltrootcause` (-)
 - ab571dfb55 12-22 15:15 `Merge agent/dxlabcut2: dxlabcut: tick AC2 (8 scenarios equal old vs new), refresh partial reason` (dxlabcut2)
 - d84e9b8f67 12-22 15:14 `Merge agent/leverfreeze: leverfreeze: decisions.md line for the 2026-12-20 lever freeze (card lanedec-freeze, TASK-75254)` (leverfreeze)
-- 40dbb4027d 12-22 15:14 `Merge agent/fabletrack2: fabletrack2: re-audit of the 15 boxes on origin/main (tick #15, rewrite MISSING lines)` (fabletrack2)
-- 1ccc7a8d94 12-22 15:14 `Merge agent/verifyrows2: verifyrows2: 75396 and 75405 Done, 75394 live-checks row` (verifyrows2)
 <!-- statusgen:end -->
