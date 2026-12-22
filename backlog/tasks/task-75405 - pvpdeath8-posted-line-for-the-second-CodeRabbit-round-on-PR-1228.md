@@ -1,10 +1,11 @@
 ---
 id: TASK-75405
 title: 'pvpdeath8: posted line for the second CodeRabbit round on PR 1228'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:12:00Z'
+updated_date: '2026-12-22T19:17:00Z'
 labels:
   - docs
   - upstream-pr

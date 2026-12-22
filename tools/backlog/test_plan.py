@@ -10,9 +10,12 @@ import plan  # noqa: E402
 TODAY = date(2026, 11, 25)
 
 
-def card(n, name, status="Proposed", extra="", prio="medium"):
+BOX = "\n## Acceptance Criteria\n- [ ] #1 live check\n"
+
+
+def card(n, name, status="Proposed", extra="", prio="medium", box=True):
     return (f"---\nid: TASK-{n}\ntitle: \"{name}: x\"\nstatus: {status}\nassignee:\n  - credit-runner\nlabels:\n  - bot\n  - feature\n"
-            f"priority: {prio}\ncard: \"{name}\"\nowns:\n  - zz/{name}\n{extra}---\n")
+            f"priority: {prio}\ncard: \"{name}\"\nowns:\n  - zz/{name}\n{extra}---\n{BOX if box else ''}")
 
 
 class T(unittest.TestCase):
@@ -72,6 +75,31 @@ class T(unittest.TestCase):
             self.assertEqual(self.ids(s, "next"), ["open"])
             self.assertEqual(sorted(self.ids(s, "merged")), ["mergedone", "viaid"])
             self.assertIn("MERGED, OPEN BOXES", "\n".join(plan.render(s, [])))
+
+    def test_merged_skips_boxless_umbrella_and_card_only(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            def g(*a):
+                subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+            t = Path(d) / "backlog" / "tasks"
+            t.mkdir(parents=True)
+            (t / "task-1 - x.md").write_text(card(1, "real", extra="branch: agent/real\n"))
+            (t / "task-2 - x.md").write_text(card(2, "nobox", extra="branch: agent/nobox\n", box=False))
+            (t / "task-3 - x.md").write_text(card(3, "umb", extra="branch: agent/umb\nevidence: umbrella card\n"))
+            (t / "task-4 - x.md").write_text(card(4, "cardonly", extra="branch: agent/cardonly\n"))
+            g("init", "-q", "-b", "main")
+            g("add", "."); g("commit", "-q", "-m", "base")
+            for n in ("real", "nobox", "umb"):
+                g("checkout", "-q", "-b", "agent/" + n)
+                (Path(d) / (n + ".go")).write_text(n)
+                g("add", "."); g("commit", "-q", "-m", "work")
+                g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "agent/" + n, "-m", "Merge agent/" + n)
+            g("checkout", "-q", "-b", "agent/cardonly")
+            (t / "task-4 - x.md").write_text(card(4, "cardonly", extra="branch: agent/cardonly\nresult: x\n"))
+            g("add", "."); g("commit", "-q", "-m", "card")
+            g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "agent/cardonly", "-m", "Merge agent/cardonly")
+            s = plan.build(d, TODAY, ref="main")
+            self.assertEqual(self.ids(s, "merged"), ["real"])
 
 
 if __name__ == "__main__":

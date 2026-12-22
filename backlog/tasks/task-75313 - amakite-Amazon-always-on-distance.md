@@ -10,7 +10,6 @@ labels:
   - feature
   - lane-hero
 dependencies:
-  - TASK-75309
   - TASK-75306
 priority: low
 size: S
@@ -49,6 +48,9 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 Worker notes: Files: `internal/combat/classdata/profiles.json` (Amazon row, data) and `internal/combat/fight.go` only if the kite block cannot express 'always on'. Dependencies: TASK-75309 (earned Amazon row) and TASK-75306 (profiles.json owner order: drustartband-hero 75307 -> slpal-holyfire 75306 -> amakite 75313 -> necro-dim-curse 75315).
 
 Done when: both checks pass; the arm on the earned Amazon recert row (damage per kill, deaths per 100 kills) stays open.
+
+Rescope 2026-12-22: dependency TASK-75309 replaced by a soft link to TASK-75399, not a frontmatter dependency (the card is not on this base yet; start when it has merged for the live arm) (earned Amazon row `level.fresh-andariel-amazon-b`, amazonassassin.json, tip 51b1fb3084, seeds 6210-6239 for the live arm: the arm runs on that row with and without the kite block, seeds from its registered ranges plus spares). TASK-75306 stays: it is the profiles.json owner order (Description above), not a data dependency. The offline part (AC 1, 2) needs neither row. Sources: task-75399, this card's Worker notes.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
