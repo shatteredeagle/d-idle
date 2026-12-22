@@ -1,10 +1,11 @@
 ---
 id: TASK-75371
 title: 'act1plan: Act 1 epic plan, boxes vs offline/lab/blocked'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:50:00Z'
+updated_date: '2026-12-22T15:19:00Z'
 labels:
   - bot
   - probe
