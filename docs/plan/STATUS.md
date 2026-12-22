@@ -401,6 +401,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aa2938aa55 12-22 18:07 `Merge agent/lab-cards-2026-12-22c: lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248` (lab-cards-2026-12-22c)
 - 1b1a5808db 12-22 18:06 `Merge agent/detfloor73: Merge branch 'main' into detfloor73` (detfloor73)
 - f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
 - 388ce15198 12-22 18:02 `Merge branch 'main' into detfloor73` (-)
@@ -410,5 +411,4 @@
 - a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
 - 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
 - 4ef8fba556 12-22 17:16 `Merge branch 'main' into tripcancel` (-)
-- e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
 <!-- statusgen:end -->
