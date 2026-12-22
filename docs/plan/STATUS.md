@@ -370,14 +370,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
 - c257b97fa9 12-22 13:01 `Merge agent/procmeasure: Merge branch 'main' into procmeasure` (procmeasure)
 - ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
+- 569368217e 12-22 12:54 `Merge branch 'main' into trigcheck` (-)
 - 4a626ada6e 12-22 12:54 `Merge branch 'main' into procmeasure` (-)
 - af95f6abdd 12-22 12:54 `Merge branch 'main' into fkverbfiles` (-)
 - d307f4dbd2 12-22 12:51 `Merge agent/g1paldoc: Merge branch 'main' into g1paldoc` (g1paldoc)
 - 2714e7816d 12-22 12:51 `Merge agent/fabletrack-1222: Merge branch 'main' into fabletrack-1222` (fabletrack-1222)
 - b70fa73dc2 12-22 12:51 `Merge agent/forkcards: Merge branch 'main' into forkcards` (forkcards)
 - d43bde6494 12-22 12:50 `Merge agent/lab-cards-2026-12-22: Merge branch 'main' into lab-cards-2026-12-22` (lab-cards-2026-12-22)
-- a0a0b9f42f 12-22 12:50 `Merge agent/necrogate: Merge branch 'main' into necrogate` (necrogate)
-- acd11f768d 12-22 12:43 `Merge branch 'main' into g1paldoc` (-)
 <!-- statusgen:end -->
