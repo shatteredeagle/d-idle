@@ -48,10 +48,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1347 | 1049 | 0 | 0 | 139 | 0 | 120 | 78% | 2026-12-22 | 351 | TASK-1873 act2xp, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-8 Fork and upstream sync | 42 | 27 | 0 | 0 | 1 | 0 | 14 | 64% | 2026-12-22 | 37 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
+| (none) no milestone | 1373 | 1054 | 2 | 0 | 145 | 0 | 133 | 77% | 2026-12-22 | 370 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| m-8 Fork and upstream sync | 43 | 28 | 1 | 0 | 0 | 0 | 14 | 65% | 2026-12-22 | 33 | TASK-75385 wirefix, TASK-75128 fkline, TASK-75132 dxshipcheck |
 | m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 136 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
-| m-18 Upstream PRs (decomp) | 162 | 159 | 0 | 0 | 3 | 0 | 0 | 98% | 2026-12-22 | 1 | - |
+| m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 11 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-10 Backlog and merge tooling | 107 | 99 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-21 | 12 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

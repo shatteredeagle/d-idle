@@ -337,3 +337,43 @@ func TestGearLayerFollowsPreset(t *testing.T) {
 		t.Errorf("app default: %+v", k)
 	}
 }
+
+// A row with no given class takes its first matrix class; with none at all it is an error naming the row, never a
+// Sorceress.
+func TestScenarioRowClassFallback(t *testing.T) {
+	scs, err := scenario.LoadDir(filepath.Join(repo, "tools", "provingground", "scenarios"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	get := func(string) string { return "" }
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		var rows []scenario.Scenario
+		for _, s := range scs {
+			if s.ID == "vault.reveal-gold" {
+				s.Matrix.Classes = []string{class}
+				rows = append(rows, s)
+			}
+		}
+		if _, err := Resolve(Input{Mode: ModeScenario, Row: "vault.reveal-gold", Repo: repo, Scenarios: rows, Getenv: get}); err != nil {
+			t.Errorf("%s: first matrix class not used: %v", class, err)
+		}
+		rows[0].Matrix.Classes = nil
+		_, err := Resolve(Input{Mode: ModeScenario, Row: "vault.reveal-gold", Repo: repo, Scenarios: rows, Getenv: get})
+		if err == nil || !strings.Contains(err.Error(), "vault.reveal-gold") || !strings.Contains(err.Error(), "no class") {
+			t.Errorf("%s: classless row: err = %v", class, err)
+		}
+	}
+}
+
+// Every shipped scenario row resolves a class (its matrix names one).
+func TestEveryScenarioRowHasClass(t *testing.T) {
+	scs, err := scenario.LoadDir(filepath.Join(repo, "tools", "provingground", "scenarios"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range scs {
+		if len(s.Matrix.Classes) == 0 {
+			t.Errorf("row %s lists no matrix class", s.ID)
+		}
+	}
+}

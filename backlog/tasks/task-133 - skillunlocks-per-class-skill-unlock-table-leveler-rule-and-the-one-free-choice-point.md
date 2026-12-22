@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - ladder
+  - merged-not-verified
 milestone: m-4
 dependencies:
   - TASK-130

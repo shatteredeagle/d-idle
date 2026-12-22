@@ -8,6 +8,7 @@ created_date: '2026-11-27T19:46:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: medium

@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
+  - merged-not-verified
 milestone: m-16
 dependencies: []
 priority: medium

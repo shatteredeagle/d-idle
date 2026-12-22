@@ -11,6 +11,7 @@ updated_date: '2026-11-28T08:47:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: high

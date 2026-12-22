@@ -1,10 +1,11 @@
 ---
 id: TASK-75392
 title: 'kitgaterecheck: re-verify the mana-trip draft claims against current main'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:28:00Z'
+updated_date: '2026-12-22T19:18:00Z'
 labels:
   - docs
   - research
