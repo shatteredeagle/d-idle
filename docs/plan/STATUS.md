@@ -349,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1399e1cf8d 12-21 21:14 `Merge agent/cfg3wire: Merge branch 'main' into cfg3wire` (cfg3wire)
+- 690b587a18 12-21 21:11 `Merge branch 'main' into cfg3wire` (-)
 - 0c6d1dca6e 12-21 21:02 `Merge agent/lockcap: Merge branch 'main' into lockcap` (lockcap)
 - 3ec7c2d964 12-21 21:00 `Merge branch 'main' into lockcap` (-)
 - 5bc92e3511 12-21 20:58 `Merge agent/agentsptr: agentsptr: card branch key` (agentsptr)
@@ -357,6 +359,4 @@
 - 57a40986b1 12-21 18:02 `Merge agent/stallroot2: stallroot2: result` (stallroot2)
 - 74296a8c90 12-21 17:41 `Merge agent/beltmp: Merge branch 'main' into beltmp` (beltmp)
 - 6676d9ab86 12-21 17:39 `Merge branch 'main' into beltmp` (-)
-- 70ba99e30a 12-21 17:26 `Merge agent/goalpatch: Merge branch 'main' into goalpatch` (goalpatch)
-- 50593a0911 12-21 17:24 `Merge branch 'main' into goalpatch` (-)
 <!-- statusgen:end -->
