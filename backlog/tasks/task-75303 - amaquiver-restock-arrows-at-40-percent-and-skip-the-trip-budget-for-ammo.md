@@ -26,6 +26,7 @@ owns:
   - "internal/gear/ammo.go"
   - "internal/gear/gear_test.go"
   - "internal/town/chores.go"
+  - "internal/town/ammo_test.go"
 exclusive: []
 contracts: []
 ---
