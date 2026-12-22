@@ -349,6 +349,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ac12e70976 12-22 00:26 `Merge agent/slband-sltables: slband-sltables: band ratchet walks the sololeveling tables (TASK-75342)` (slband-sltables)
 - c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
 - 0ffcddaef7 12-21 23:59 `Merge branch 'main' into bossrun-cancel-race` (-)
 - 340f02036b 12-21 23:41 `Merge agent/barbduals-wire: Merge branch 'main' into barbduals-wire` (barbduals-wire)
@@ -358,5 +359,4 @@
 - d931fe9b5b 12-21 23:02 `Merge agent/board-1221m: Merge branch 'main' into board-1221m` (board-1221m)
 - 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
 - 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
-- 91428ad901 12-21 22:44 `Merge branch 'main' into dxwirelive` (-)
 <!-- statusgen:end -->
