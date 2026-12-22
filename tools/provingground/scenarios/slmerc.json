@@ -1,0 +1,287 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "level.slmerc-pal-control",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin, SoloLeveling start table, earned Andariel run, free Act 1 Rogue claimed (shipped policy, control); zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     7600,
+     7601,
+     7602,
+     7603,
+     7604,
+     7605,
+     7606,
+     7607,
+     7608,
+     7609,
+     7610,
+     7611
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slmerc-arm (TASK-75317). Paired arm on the same setup, build, taps and knobs as level.fresh-andariel-b-recert; the only difference between the two slmerc rows of a class is merc.enabled (control keeps the shipped 1, the arm lays 0 so the bot never claims the free Blood Raven Rogue, V internal/bot/mercclaim.go: rogueErrandDue and MercClaimOffer test Merc.Enabled; revive and the Act 2 hire are also off then, but merc.autoHire 0 already leaves hiring to the player, so the arm reads 'no merc before the player acts'). U: merc.enabled 0 also stops the merc revive/status policy, a wider cut than 'no Act 1 hire' alone; no narrower knob exists today (lever freeze R3 5.5: no new knob). Seeds 12 per class (10 plus 2 spares), the same in both arms, registered in data/seeds/heldout.d/slmerc.json before any run. Metric: gold at clvl 15, revive spend, Andariel kills from the journal. Direction only; no default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slmerc-pal-nohire",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin, SoloLeveling start table, earned Andariel run, no Act 1 hire: the free Rogue is never claimed (merc.enabled 0); zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     7600,
+     7601,
+     7602,
+     7603,
+     7604,
+     7605,
+     7606,
+     7607,
+     7608,
+     7609,
+     7610,
+     7611
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "merc.enabled": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slmerc-arm (TASK-75317). Paired arm on the same setup, build, taps and knobs as level.fresh-andariel-b-recert; the only difference between the two slmerc rows of a class is merc.enabled (control keeps the shipped 1, the arm lays 0 so the bot never claims the free Blood Raven Rogue, V internal/bot/mercclaim.go: rogueErrandDue and MercClaimOffer test Merc.Enabled; revive and the Act 2 hire are also off then, but merc.autoHire 0 already leaves hiring to the player, so the arm reads 'no merc before the player acts'). U: merc.enabled 0 also stops the merc revive/status policy, a wider cut than 'no Act 1 hire' alone; no narrower knob exists today (lever freeze R3 5.5: no new knob). Seeds 12 per class (10 plus 2 spares), the same in both arms, registered in data/seeds/heldout.d/slmerc.json before any run. Metric: gold at clvl 15, revive spend, Andariel kills from the journal. Direction only; no default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slmerc-sorc-control",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress, SoloLeveling start table, earned Andariel run, free Act 1 Rogue claimed (shipped policy, control); zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     7620,
+     7621,
+     7622,
+     7623,
+     7624,
+     7625,
+     7626,
+     7627,
+     7628,
+     7629,
+     7630,
+     7631
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slmerc-arm (TASK-75317). Paired arm on the same setup, build, taps and knobs as level.fresh-andariel-sorc-b-recert; the only difference between the two slmerc rows of a class is merc.enabled (control keeps the shipped 1, the arm lays 0 so the bot never claims the free Blood Raven Rogue, V internal/bot/mercclaim.go: rogueErrandDue and MercClaimOffer test Merc.Enabled; revive and the Act 2 hire are also off then, but merc.autoHire 0 already leaves hiring to the player, so the arm reads 'no merc before the player acts'). U: merc.enabled 0 also stops the merc revive/status policy, a wider cut than 'no Act 1 hire' alone; no narrower knob exists today (lever freeze R3 5.5: no new knob). Seeds 12 per class (10 plus 2 spares), the same in both arms, registered in data/seeds/heldout.d/slmerc.json before any run. Metric: gold at clvl 15, revive spend, Andariel kills from the journal. Direction only; no default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.slmerc-sorc-nohire",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress, SoloLeveling start table, earned Andariel run, no Act 1 hire: the free Rogue is never claimed (merc.enabled 0); zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     7620,
+     7621,
+     7622,
+     7623,
+     7624,
+     7625,
+     7626,
+     7627,
+     7628,
+     7629,
+     7630,
+     7631
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "merc.enabled": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slmerc-arm (TASK-75317). Paired arm on the same setup, build, taps and knobs as level.fresh-andariel-sorc-b-recert; the only difference between the two slmerc rows of a class is merc.enabled (control keeps the shipped 1, the arm lays 0 so the bot never claims the free Blood Raven Rogue, V internal/bot/mercclaim.go: rogueErrandDue and MercClaimOffer test Merc.Enabled; revive and the Act 2 hire are also off then, but merc.autoHire 0 already leaves hiring to the player, so the arm reads 'no merc before the player acts'). U: merc.enabled 0 also stops the merc revive/status policy, a wider cut than 'no Act 1 hire' alone; no narrower knob exists today (lever freeze R3 5.5: no new knob). Seeds 12 per class (10 plus 2 spares), the same in both arms, registered in data/seeds/heldout.d/slmerc.json before any run. Metric: gold at clvl 15, revive spend, Andariel kills from the journal. Direction only; no default change. Not a gate row, not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  }
+ ]
+}
