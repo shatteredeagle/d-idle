@@ -193,7 +193,7 @@
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
-| fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
+| fkline | in-progress | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
@@ -269,7 +269,7 @@
 | slclassrecert-launch | proposed | - | `tools/provingground/andyrecert.py` | - |
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
-| palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
+| palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/palrepl.json`<br>`internal/scenario/palrepl_test.go`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | amaquiver | in-progress | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go`<br>`internal/town/ammo_test.go` | - |
@@ -314,9 +314,14 @@
 | evfix | proposed | - | `backlog/tasks/` | - |
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
+| pvpdeath6 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md`<br>`docs/upstream/bodies/pvp-death-penalty-body.md` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | hygexempt | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
-| act1plan | proposed | - | `docs/probes/act1-plan-2026-12-22.md` | - |
+| drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
+| doorbench | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/seeds/heldout.d/doorbench.json`<br>`data/doorbench/`<br>`internal/scenario/scenario.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/doorbench.py`<br>`docs/probes/doorbench-2026-12-22.md` | - |
+| doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
+| doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
+| doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -363,14 +368,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9e8aba8e97 12-22 10:04 `Merge agent/act1plan: Merge branch 'main' into act1plan` (act1plan)
-- 7a4967d2e7 12-22 10:02 `Merge branch 'main' into act1plan` (-)
-- ee0fdb7d2c 12-22 09:54 `Merge agent/hygexempt: Merge branch 'main' into hygexempt` (hygexempt)
-- 6660b4162b 12-22 09:51 `Merge branch 'main' into hygexempt` (-)
-- 0af9bcd77d 12-22 09:44 `Merge agent/fkrebasetests: Merge branch 'main' into fkrebasetests` (fkrebasetests)
-- 3052658b1f 12-22 09:42 `Merge branch 'main' into fkrebasetests` (-)
-- d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
-- 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
-- 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
-- 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
+- 1c2f056b11 12-22 11:47 `Merge agent/pvpdeath6: Merge branch 'main' into pvpdeath6` (pvpdeath6)
+- 14727f9945 12-22 11:46 `Merge branch 'main' into pvpdeath6` (-)
+- 3eee5676ab 12-22 11:38 `Merge agent/palrepl: Merge branch 'main' into palrepl` (palrepl)
+- eae5a90bbc 12-22 11:38 `Merge agent/drinkevents: Merge branch 'main' into drinkevents` (drinkevents)
+- 7c02a560df 12-22 11:34 `Merge remote-tracking branch 'origin/main' into agent/pvpdeath6` (-)
+- b398328acb 12-22 11:34 `Merge branch 'main' into palrepl` (-)
+- 258dde2901 12-22 11:34 `Merge branch 'main' into drinkevents` (-)
+- 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
+- 6fbc0bb206 12-22 11:22 `Merge branch 'main' into fkhash8` (-)
+- 72da77f981 12-22 11:19 `Merge agent/doorreconcile: Merge branch 'main' into doorreconcile` (doorreconcile)
 <!-- statusgen:end -->

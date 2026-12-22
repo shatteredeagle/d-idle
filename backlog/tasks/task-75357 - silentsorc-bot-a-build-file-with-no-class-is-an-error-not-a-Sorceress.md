@@ -14,14 +14,18 @@ priority: medium
 ordinal: 69216000
 card: "silentsorcb"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/silentsorcb
 lane: next
-verified: U
+verified: offline
+verify: live
+live_check: "d2bot starts with each shipped build file and reaches the build table without a class error"
+branch: agent/silentsorc-bot
 owns:
   - "internal/leveler/build.go"
   - "internal/leveler/build_test.go"
 exclusive: []
 contracts: []
+result: ParseBuild errors naming the build when class is empty (no Sorceress default); merged, not verified live
+evidence: go test -p 1 ./internal/leveler; short tests of bot agency reach plandata points buildfile pass; TestParseBuildNeedsClass, TestEveryBuildFileHasClass
 ---
 
 ## Description
@@ -32,6 +36,7 @@ Project review Q2-3 and AGENTS.md Build flexibility (never fall back silently to
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/leveler/build.go no longer sets class sorceress for an empty class: LoadBuild returns an error that names the build
-- [ ] #2 Test: empty class errors for the default Sorceress file and a Paladin file; every build file in the repo still loads
+- [x] #1 internal/leveler/build.go no longer sets class sorceress for an empty class: LoadBuild returns an error that names the build
+- [x] #2 Test: empty class errors for the default Sorceress file and a Paladin file; every build file in the repo still loads
+- [ ] #3 Live: an earned run loads every shipped build file (checked offline by TestEveryBuildFileHasClass; live proof left to the lab)
 <!-- AC:END -->

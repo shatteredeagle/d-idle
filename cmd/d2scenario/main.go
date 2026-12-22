@@ -28,6 +28,8 @@ func main() {
 		err = cmdList(args, os.Stdout)
 	case "validate":
 		err = cmdValidate(args, os.Stdout)
+	case "door-apply":
+		err = cmdDoorApply(args, os.Stdin, os.Stdout)
 	case "setup-golden":
 		err = cmdSetupGolden(args, os.Stdout)
 	case "smoke":

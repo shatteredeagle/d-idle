@@ -176,6 +176,8 @@ type observer struct {
 	activity string
 	goalID   string
 	lastSnap *d2.Snapshot
+	seenSnap *d2.Snapshot // the snapshot the last observe ran on: the same pointer again is not a new look
+	reused   int          // looks that reused seenSnap since the last minute line
 
 	lastSafety   SafetyAction
 	lastSafetyAt time.Time
@@ -616,7 +618,17 @@ func (r *Runner) observe(s *d2.Snapshot, now time.Time) {
 		}
 	}
 
+	// The same snapshot again has nothing new to diff: observeKills would read it as a second look and confirm an XP
+	// fall against itself. The time-driven part above (heartbeats, status, minute line) still ran.
+	again := s == o.seenSnap
+	o.seenSnap = s
+	if again {
+		o.reused++
+	}
 	if !dead && !first {
+		if again {
+			return
+		}
 		r.observeKills(s, now)
 		r.observeItems(s, now)
 	} else {
@@ -1218,6 +1230,12 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 // minuteLine writes the once-a-minute structured summary that cmd/d2soak ParseMinuteLines reads (msg "minute"; keep the
 // key names in step with it). Caller holds obMu. restarts counts game entries after the first, rung is the failsafe
 // ladder step reached since the last real progress.
+func (o *observer) takeReused() int {
+	n := o.reused
+	o.reused = 0
+	return n
+}
+
 func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	o := &r.ob
 	if o.splits != nil {
@@ -1249,7 +1267,7 @@ func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp, "hastp", r.hasTPRaw(s),
 		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "age", gameAgeMin(now, o.inGameAt), "riskXP", o.xpAtRiskLocked(r.d.SavedExp), "savesInPlace", o.savesInPlace, "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
 		"state", group, "rstate", rstate, "life", p.Life, "maxLife", p.MaxLife, "mp", p.Mana, "maxMana", p.MaxMana, "table", r.buildName(p), "invPct", invPct, "dmgTaken", o.hp.dmg, "hpMinPct", o.takeHPMin(), "lifeLost", lifeLost, "hitsTaken", hitsTaken, "hpPolls", hpPolls, "armor", combat.ArmorState(p), "goldPickup", o.goldPickupMin,
-		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals)}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
+		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals), "reusedLooks", o.takeReused()}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
 	o.goldPickupMin = 0
 	r.noteGoldNextMinute(p.Gold, now)
 }
