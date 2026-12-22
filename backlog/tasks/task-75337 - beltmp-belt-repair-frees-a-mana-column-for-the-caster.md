@@ -1,11 +1,11 @@
 ---
 id: TASK-75337
 title: 'beltmp: belt repair frees a mana column for the caster'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:22:00Z'
-updated_date: '2026-12-21T22:23:00Z'
+updated_date: '2026-12-22T18:18:00Z'
 labels:
   - bot
   - bot-fix
