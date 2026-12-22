@@ -17,7 +17,9 @@ no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommend
 branch: agent/planmerged
 lane: next
 verified: offline
-result: "plan.py now drops from MERGED, OPEN BOXES the cards with zero boxes, umbrella cards (word umbrella in the card or label umbrella) and cards whose merge commits changed only backlog/ files; python3 tools/backlog/test_plan.py OK (new test per rule). AC2 not done: the 21 skp-* cards ship on and check.py requires a non-empty evidence line (clearing it gave 21 findings), and the skp cards are outside this card owns, so the lines stay; the card needs an owner decision (e.g. ship: dark or a placeholder-evidence rule). Verified offline only."
+partial: true
+partial_reason: "21 skp-* cards still need evidence: lines; filed as follow-up card"
+result: "plan.py now drops from MERGED, OPEN BOXES the cards with zero boxes, umbrella cards (word umbrella in the card or label umbrella) and cards whose merge commits changed only backlog/ files; python3 tools/backlog/test_plan.py OK (new test per rule). AC2 not done (partial): the 21 skp-* cards ship on and check.py requires a non-empty evidence line, and they are outside this card owns; follow-up card filed. Verified offline only."
 evidence: "python3 tools/backlog/test_plan.py; python3 tools/backlog/plan.py --lane merged"
 owns:
   - "tools/backlog/plan.py"
@@ -35,5 +37,5 @@ Project review Q1-7 (TASK-75027): prefilled evidence reads as a result and the p
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 plan.py MERGED, OPEN BOXES skips cards with zero boxes, umbrella cards and cards whose only commit is the card itself; test per rule
-- [x] #2 The 21 prefilled skp-* evidence lines are cleared (or the card result names why not)
+- [ ] #2 The 21 prefilled skp-* evidence lines are cleared (or the card result names why not)
 <!-- AC:END -->
