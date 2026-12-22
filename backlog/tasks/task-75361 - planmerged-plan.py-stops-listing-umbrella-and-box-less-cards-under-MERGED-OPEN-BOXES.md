@@ -17,7 +17,7 @@ no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommend
 branch: agent/planmerged
 lane: next
 verified: offline
-result: "plan.py now drops from MERGED, OPEN BOXES the cards with zero boxes, umbrella cards (word umbrella in the card or label umbrella) and cards whose merge commits changed only backlog/ files; 46 -> fewer listed on the live board; python3 tools/backlog/test_plan.py OK (new test per rule). AC2 not done: the 21 skp-* cards ship on and check.py requires a non-empty evidence line (clearing it gave 21 findings), and the skp cards are outside this card owns, so the lines stay; the card needs an owner decision (e.g. ship: dark or a placeholder-evidence rule). Verified offline only."
+result: "plan.py now drops from MERGED, OPEN BOXES the cards with zero boxes, umbrella cards (word umbrella in the card or label umbrella) and cards whose merge commits changed only backlog/ files; python3 tools/backlog/test_plan.py OK (new test per rule). AC2 not done: the 21 skp-* cards ship on and check.py requires a non-empty evidence line (clearing it gave 21 findings), and the skp cards are outside this card owns, so the lines stay; the card needs an owner decision (e.g. ship: dark or a placeholder-evidence rule). Verified offline only."
 evidence: "python3 tools/backlog/test_plan.py; python3 tools/backlog/plan.py --lane merged"
 owns:
   - "tools/backlog/plan.py"
