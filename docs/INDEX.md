@@ -285,7 +285,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ab-design.md](ab-design.md): A/B protocol for bot changes on d2d (change m2-abdesign) (status: current. Tags: V = computed from committed data with `tools/ab/paired.py`, U = inference. Contract:...)
 - [ab-merc.md](ab-merc.md): abmerc: paired A/B of the merc revive reserve (late-start variant) (status: harness proven by a dry run (2026-11-06); the full 16-run A/B has NOT been run. Design: docs/ab-design.md...)
 - [act-plan.md](act-plan.md): Act plan: per-class recommended levels (TASK-250, card actplan) (status: current. Replaces the hard-coded "level up to 17" Andariel hold (ADR 0011 interim 15 / 17).)
-- [act1check.md](act1check.md): Act 1 check: log lines and report section
+- [act1check.md](act1check.md): Act 1 check: log lines and report section (status: refreshed 2026-12-22 (card act1epicdoc). Quest kinds follow `data/questboard/act1.json`: only...)
 - [act2.md](act2.md): Normal Act 2 (agent ACT2, offline)
 - [act3.md](act3.md): Normal Act 3 plan (agent ACT3PLAN, docs only) - also holds the shared work list for Acts 3-5 (status: OFFLINE PLAN: never run live; 250+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
 - [act4.md](act4.md): Normal Act 4 plan (agent ACT3PLAN, docs only) (status: OFFLINE PLAN: never run live; 400+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
@@ -522,7 +522,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `epics/`
 
-- [epic-act1.md](epics/epic-act1.md): epic-act1: Act I complete in Normal (status: PARTLY STALE 2026-12-12: the Blockers list below is from 2026-11-25 and no longer the real REDs (Andariel...)
+- [epic-act1.md](epics/epic-act1.md): epic-act1: Act I complete in Normal (status: REFRESHED 2026-12-22 (card act1epicdoc). Blockers and Status below match `data/questboard/act1.json` and...)
 - [epic-act2.md](epics/epic-act2.md): epic-act2: Act II complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)
 - [epic-act3.md](epics/epic-act3.md): epic-act3: Act III complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)
 - [epic-act4.md](epics/epic-act4.md): epic-act4: Act IV complete in Normal (status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups...)

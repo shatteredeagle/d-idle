@@ -183,6 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/doorbench/variants.json  credit-runner  doorvariants
+data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
@@ -192,8 +193,11 @@ data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
+data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
+data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
 data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
+docs/act1check.md  credit-runner  act1epicdoc
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/campaign.md  credit-runner  censusdocs
@@ -205,6 +209,7 @@ docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
+docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin

@@ -320,6 +320,9 @@
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
+| act1endrow | proposed | - | `data/questboard/act1-earned.json` | - |
+| act1epicdoc | proposed | - | `docs/epics/epic-act1.md`<br>`docs/act1check.md` | - |
+| act1rowrefresh | proposed | - | `data/stepgrounds/verdicts/step.act1.json`<br>`data/stepgrounds/verdicts/drill.tools.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | g1paldoc | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
@@ -371,6 +374,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
+- edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
 - 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
 - c257b97fa9 12-22 13:01 `Merge agent/procmeasure: Merge branch 'main' into procmeasure` (procmeasure)
@@ -379,6 +384,4 @@
 - 569368217e 12-22 12:54 `Merge branch 'main' into trigcheck` (-)
 - 4a626ada6e 12-22 12:54 `Merge branch 'main' into procmeasure` (-)
 - af95f6abdd 12-22 12:54 `Merge branch 'main' into fkverbfiles` (-)
-- d307f4dbd2 12-22 12:51 `Merge agent/g1paldoc: Merge branch 'main' into g1paldoc` (g1paldoc)
-- 2714e7816d 12-22 12:51 `Merge agent/fabletrack-1222: Merge branch 'main' into fabletrack-1222` (fabletrack-1222)
 <!-- statusgen:end -->
