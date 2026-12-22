@@ -3,6 +3,7 @@ package bot
 import (
 	"reflect"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
@@ -58,5 +59,40 @@ func BenchmarkFriendCatMemo(b *testing.B) {
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
 		combat.Friendlies(snap, r.friendCat())
+	}
+}
+
+// One snapshot observed twice is one look: a fall in xp is confirmed only by a second read, never by the same
+// pointer again. A fresh snapshot with the same value confirms it. Two classes.
+func TestObserveReusedSnapshotDoesNotConfirmXPFall(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := newRig(t)
+		g.w.set(func(w *world) { w.class = class; w.exp = 5000 })
+		now := time.Unix(1000, 0)
+		g.observeAt(now)
+		g.observeAt(now.Add(time.Second))
+		g.w.set(func(w *world) { w.exp = 100 })
+		s, _ := g.w.snapshot()
+		observe := func(at time.Time) {
+			g.r.obMu.Lock()
+			g.r.observe(s, at)
+			g.r.obMu.Unlock()
+		}
+		observe(now.Add(2 * time.Second))
+		observe(now.Add(3 * time.Second)) // the same pointer: no confirmation
+		g.r.obMu.Lock()
+		lost, reused := g.r.ob.xpLost, g.r.ob.reused
+		g.r.obMu.Unlock()
+		if lost != 0 || reused != 1 {
+			t.Fatalf("%v: lost %d reused %d, want 0 and 1", class, lost, reused)
+		}
+		g.observeAt(now.Add(4 * time.Second)) // a new snapshot with the same value confirms
+		g.r.obMu.Lock()
+		lost = g.r.ob.xpLost
+		n := g.r.ob.takeReused()
+		g.r.obMu.Unlock()
+		if lost != 4900 || n != 1 {
+			t.Fatalf("%v: after a fresh look lost %d reused %d, want 4900 and 1", class, lost, n)
+		}
 	}
 }
