@@ -376,14 +376,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e03cc0b012 12-22 13:12 `Merge agent/litwide: Merge branch 'main' into litwide` (litwide)
 - 290befdb81 12-22 13:11 `Merge agent/splitsledger: Merge branch 'main' into splitsledger` (splitsledger)
 - a34c206a9b 12-22 13:11 `Merge agent/decisions-1222: Merge branch 'main' into decisions-1222` (decisions-1222)
 - c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
+- cfe5221aa0 12-22 13:04 `Merge branch 'main' into litwide` (-)
 - a8bbf52f9d 12-22 13:04 `Merge branch 'main' into splitsledger` (-)
 - 4de1127892 12-22 13:04 `Merge branch 'main' into decisions-1222` (-)
 - edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
 - 3b53d61e17 12-22 13:02 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
 - 7df3efc7f8 12-22 13:01 `Merge agent/trigcheck: Merge branch 'main' into trigcheck` (trigcheck)
-- c257b97fa9 12-22 13:01 `Merge agent/procmeasure: Merge branch 'main' into procmeasure` (procmeasure)
-- ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
 <!-- statusgen:end -->
