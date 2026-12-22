@@ -109,6 +109,11 @@ func (f *Fighter) drinkFromPack(ctx context.Context, snap *d2.Snapshot, kind Pot
 				f.noteDrunk(kind, 0, 0)
 			}
 			f.info("potion: pack drink", "kind", kind.String(), "tier", f.cat.Item(it.Class).Tier, "life", snap.Player.Life, "max", snap.Player.MaxLife)
+			act := DrinkLife
+			if kind == PotionRejuv {
+				act = DrinkRejuv
+			}
+			f.logDrank(ctx, act, kind, snap.Player, "pack")
 			f.emit(goals.Event{Type: goals.EvPotion, Potion: kind.String(),
 				Message: "Drank a " + kind.String() + " potion from the pack at " + strconv.Itoa(pct(snap.Player.Life, snap.Player.MaxLife)) + "% life"})
 			return nil
