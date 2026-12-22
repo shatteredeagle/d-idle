@@ -35,7 +35,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why the Fire Ball Sorceress farms Catacombs 1-3 at clvl 15+ and dies there. CFG (plandata tables_hash feeds the effcfg config hash, internal/effcfg/effcfg.go:89,410; the bump of release/gates.json config_hash is ship lane, the coordinator does it at merge; this card changes farmband.json only).
 
-Evidence (lane-lab death-by-area read, relayed in ~/.cache/tick/ready/lane-bot.md item 17; the raw table script ~/.cache/tick/deaths_by_area.py was not re-run here, so the counts are U, shares not rates): 510 Sorceress deaths over 25 arms; Fire Ball arms (312): Catacombs 1 110, Cave 1 59, Catacombs 2 48, Catacombs 3 37, Cathedral 25; Catacombs 1-3 = 43% of all deaths, nearly all at clvl 15+. Older V base: docs/probes/sorceress-deaths-2026-12-18.md (Catacombs 1/2/3: 14/13/16 of 230; life 112 to 116 at clvl 14 to 17; killers 3+ levels under the hero; 176 of 230 entered the death zone at 90 percent life or more).
+Evidence (V, re-run 2026-12-22 with `python3 -I ~/.cache/tick/deaths_by_area.py` over the 25 arms of ~/.cache/andyrecert/night-2026-12-18-L/): 510 Sorceress deaths; Catacombs 1-3 at clvl 15+ = 221 over all Sorceress arms (123+54+44, 43%; all of them clvl 15+); in the Fire Ball arms alone (312) 195 (Catacombs 1 110, 2 48, 3 37), with Cave 1 59 and Cathedral 25; Cathedral plus Catacombs 1-4 = 78% of all. Counts are shares, not rates (no game-minutes column). Older V base: docs/probes/sorceress-deaths-2026-12-18.md (Catacombs 1/2/3: 14/13/16 of 230; life 112 to 116 at clvl 14 to 17; killers 3+ levels under the hero; 176 of 230 entered the death zone at 90 percent life or more).
 
 Diagnosis (V by file read, origin/main 94cb6b28f4):
 - The row: Normal sorceress band id catacombs, areas [36,35,34] (Catacombs 3, 2, 1), minLevel 13, maxLevel 21, tag V, internal/plandata/farmband.json:725 (sorceress block :657, family list :17-18). Its why: Catacombs 3 and 2 pay about 600 XP/min at clvl 15-20 (internal/levelplan/areaxp.csv V).
@@ -48,6 +48,8 @@ Proposed data change (U numbers; pick one after the per-visit table; Sorceress A
 - B: cut maxLevel 21 to 17 and let caster_pit2_late (18-21, minLife 140) take over; weak, deaths start at clvl 15.
 - C: areas [36,35] only (34 is still crossed in transit); only if the per-visit table shows farming deaths in Catacombs 1.
 Recommendation: A as an arm on one seed set against the 2026-12-18 base of 14.8 deaths per 100 game minutes in the Monastery/Catacombs. Nova arms die in the Cathedral (91) and Catacombs 4 (62): not this card (road floors, see monasteryfloors scope in the report).
+
+Test arm (for lane-lab, after the fix merged): Fire Ball Sorceress, default Normal start, registered seeds `sorc-b-recert` 6110 to 6119 in data/seeds/heldout.d/andyrecert.json (the QD arms SXQD6110-6112 of the base ran on 6110-6112; spares in the same file), treatment arm and control arm (same seeds, same host, current main) in one batch. Read: deaths per area per arm vs the control arm (areas 34, 35, 36 at clvl 15+, deaths per 100 game minutes via the death summary lines, same script ~/.cache/tick/deaths_by_area.py), plus boss_killed and writes after start 0. Gate on start: this card must NOT start code until the CFG chain (manasupply TASK-1792, slsmall-town TASK-75319, census3h TASK-75352, drustartband-hero TASK-75307) has merged.
 
 Hard constraint: no Sorceress quest gate level, no antidote field, no boss.andarielGateFromPlan flip.
 Verify live: an earned arm (zero writes after start); until then result says merged, not verified live.

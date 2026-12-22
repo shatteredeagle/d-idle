@@ -1,9 +1,9 @@
 # Death-by-area cards: catafarm, cave1 (2026-12-22)
 
-> status: current, docs only (cards catafarm TASK-75421, cave1 TASK-75422). Read-only on code and data; nothing ran, no game. Source `origin/main` 94cb6b28f4 opened by hand. Tags: V = read in the named file; U = not shown, or a number relayed from the lab read and not re-run (`~/.cache/tick/deaths_by_area.py` was not run here).
+> status: current, docs only (cards catafarm TASK-75421, cave1 TASK-75422). Read-only on code and data; nothing ran, no game. Source `origin/main` 94cb6b28f4 opened by hand. Tags: V = read in the named file or produced by the command below; U = not shown. The lab numbers were re-run here (2026-12-22, read-only, no game).
 
-## Input (U, relayed by the lab lane)
-510 Sorceress deaths over 25 arms. Cathedral plus Catacombs 1-4 = 78%. Fire Ball arms (312): Catacombs 1 110, Cave 1 59, Catacombs 2 48, Catacombs 3 37, Cathedral 25. Nova arms (198): Cathedral 91, Catacombs 4 62. Cave 1: 48 of 60 at clvl 1-9. The per-visit and per-kit fields are not in the table.
+## Input (V: `python3 -I ~/.cache/tick/deaths_by_area.py` (run 2026-12-22 on 94cb6b28f4's worktree, reads the 25 arms of `~/.cache/andyrecert/night-2026-12-18-L/`))
+Output: 510 Sorceress deaths over 25 arms (K 4, L 4, M 3, N 3, O 5, QD 3, QN 3). Cathedral 116 + Catacombs 1 123 + 2 54 + 3 44 + 4 62 = 399 = 78%. Catacombs 1-3 at clvl 15+ = 123 + 54 + 44 = 221 over ALL Sorceress arms (43% of 510; every one of them clvl 15+); in the Fire Ball rows alone (K-O, QD; 312 deaths) it is 110 + 48 + 37 = 195, Cave 1 59, Cathedral 25, Stony Field 11. Nova row (QN, 198): Cathedral 91, Catacombs 4 62, Catacombs 1 13, 3 7, 2 6, Inner Cloister 5. Cave 1: 60 deaths, 48 at clvl 1-9, 12 at 10-14. Correction: the "Fire Ball farming Catacombs 1-3 = 221" figure is the all-Sorceress count; the Fire-only count is 195. The per-visit and per-kit fields are not in the table (U).
 
 ## catafarm
 - Row: Normal sorceress band `catacombs`, areas [36,35,34], clvl 13-21, ungated (`internal/plandata/farmband.json:725`, V). The gated Pit and Tamoe rows are `fallback` and run only when the Catacombs are guard-closed (`farmband.json:4`, `internal/bot/plan_farmband.go:92-129`, V). Life 112 to 116 at clvl 14 to 17 (V, `sorceress-deaths-2026-12-18.md`) never moves the hero off it.

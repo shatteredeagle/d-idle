@@ -36,7 +36,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why the Fire Ball Sorceress dies in Cave Level 1 at clvl 1-9 (48 of 60 Cave 1 deaths) and what data can stop it. CFG (admission.json and farmband.json are plandata, tables_hash feeds the effcfg config hash, internal/effcfg/effcfg.go:89,410; the release/gates.json config_hash bump is ship lane, done at merge).
 
-Evidence: lane-lab death-by-area read, ~/.cache/tick/ready/lane-bot.md item 17 (script ~/.cache/tick/deaths_by_area.py not re-run here, counts U): Cave 1 = 12% of 510 Sorceress deaths, 59 in the Fire Ball arms, 48 of 60 at clvl 1-9. Cave 1 monsters are weak (monster level 2, Levels.txt trace, internal/bot/recoveryxp.go:18 V), so these are kit-less or low-life deaths, not a hard area. U: the lab table has no per-death kit or life field.
+Evidence (V, re-run 2026-12-22 with `python3 -I ~/.cache/tick/deaths_by_area.py` over the 25 arms of ~/.cache/andyrecert/night-2026-12-18-L/): Cave 1 = 60 of 510 Sorceress deaths (12%), 59 of them in the Fire Ball arms, 48 of 60 at clvl 1-9 and 12 at 10-14. Cave 1 monsters are weak (monster level 2, Levels.txt trace, internal/bot/recoveryxp.go:18 V), so these are kit-less or low-life deaths, not a hard area. U: the lab table has no per-death kit or life field.
 
 Which rules send a clvl 1-9 hero there (V by file read, origin/main 94cb6b28f4):
 1. Plan: Normal sorceress band caves, areas [9,13], clvl 6-9 (internal/plandata/farmband.json:681, tag S, "filler when Cold Plains is cleared", Cave 1 385 XP/min vs Stony Field 627); the shipped row progression-normal.json:42 (Cave Level 1, enter 6, leave 9); levelplan-normal.json:16 (v3, not active for the Sorceress). Covers clvl 6-9 only.
@@ -48,6 +48,8 @@ Available mitigation, data only (U numbers, to be set from the lab arm; Sorceres
 - B: raise the sorceress caves band minLevel 6 to 8 (farmband.json:681) so Stony Field (8-12, :692) and Cold Plains cover 5-8; costs 385 vs 627 XP/min only at clvl 6-7.
 - C (needs a code card, not this one): drop 9 and 13 from safeTier/recoveryXPTier (broke.go:37, recoveryxp.go:14).
 Recommendation: A then verify with an earned arm on the Fire Ball Sorceress seeds that died here; if recovery deaths persist (admit may be exempt on Try/Trip/CorpseRun, admit.go:103), open C.
+
+Test arm (for lane-lab, after the fix merged): Fire Ball Sorceress, default Normal start, registered seeds `sorc-b-recert` 6110 to 6119 in data/seeds/heldout.d/andyrecert.json (base arms SXQD6110-6112 and the K-O group ran on registered or sibling seeds; spares in the same file), treatment and control (same seeds, same host, current main) in one batch. Read: deaths in Cave Level 1 and Cave Level 2 (areas 9 and 13) at clvl 1-9 per arm vs the control arm, by the clvl band of the death summary line (script ~/.cache/tick/deaths_by_area.py), plus time to clvl 10 so the XP cost of the floor shows, and writes after start 0. Gate on start: this card must NOT start code until the CFG chain (manasupply TASK-1792, slsmall-town TASK-75319, census3h TASK-75352, drustartband-hero TASK-75307) has merged.
 
 Verify live: an earned arm (zero writes after start), deaths in areas 9 and 13 at clvl 1-9 per 100 game minutes; until then result says merged, not verified live.
 <!-- SECTION:DESCRIPTION:END -->
