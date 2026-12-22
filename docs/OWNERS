@@ -563,12 +563,9 @@ release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
 release/gates.json  credit-runner  slsmall-town
-tools/backlog/finish.py  credit-runner  startstamp
 tools/backlog/hygiene.py  credit-runner  epichyg
-tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_hygiene.py  credit-runner  epichyg
-tools/backlog/test_new_task.py  credit-runner  startstamp
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain

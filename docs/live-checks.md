@@ -259,3 +259,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75363 jnllean | #4 | Live check: a Paladin scenario run in lean mode: journalWrites equals the full-mode count and d2ddet compare refuses a lean against a full journal (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75354 stopread | #4 | Live check: one lightning group stops its arms at game minute 600 and the sentinel arm runs on; the card result quotes the arm-hours saved (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75425 beltskip | #3 | Live check: a belt chore log shows no repeated lift of the same unit (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75410 startstamp | #3 | Live check: worker host: create a throwaway card and read the started line (live check) | live drill on the sandbox, fresh hero, per the card result | open |
