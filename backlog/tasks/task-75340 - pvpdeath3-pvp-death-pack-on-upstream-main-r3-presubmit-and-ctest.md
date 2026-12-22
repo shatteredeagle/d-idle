@@ -23,6 +23,7 @@ evidence: "emulator compare; presubmit --quick; ctest -R test_death_penalty; too
 owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
   - "docs/upstream/bodies/pvp-death-penalty-body.md"
+  - "docs/research/pr-pvp-death-penalty-verifier-r3.md"
 exclusive: []
 contracts: []
 ---
