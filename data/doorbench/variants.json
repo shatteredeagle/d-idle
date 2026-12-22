@@ -1,0 +1,13 @@
+{
+ "version": "didle.doorbench.variants/1",
+ "doc": "One entry per variant of the Andariel door bench (docs/probes/doorbench-2026-12-22.md). The scenario row field `variant` and the driver column of tools/provingground/doorbench.sh name a key of `variants`. Another card (doorbench-variants) adds entries and the code that reads `knobs`; this file only fixes the schema.",
+ "variants": {
+  "baseline": {
+   "title": "No change: the shipped line as the control hero played it",
+   "seed_block": "baseline",
+   "knobs": {},
+   "changes": "nothing",
+   "added_by": "doorbench"
+  }
+ }
+}

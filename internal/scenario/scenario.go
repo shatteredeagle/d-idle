@@ -82,6 +82,9 @@ type Scenario struct {
 	// (field start only; lab soak, never a gate row; docs/probes/faultsoak-design-2026-11-26.md). The soak driver may override it.
 	Faults string `json:"faults,omitempty"`
 	Notes  string `json:"notes,omitempty"`
+	// Variant names the door bench variant of the row (key of data/doorbench/variants.json, card doorbench); empty for every
+	// other row. Only the door bench driver and the code of the variants read it.
+	Variant string `json:"variant,omitempty"`
 	// Witness names the known-bad state this row was seen RED on (a commit or an arm), so the row is known to be able to
 	// fail (review 2026-12-04 finding 9; `d2scenario witness` lists the rows without one, report-only).
 	Witness *Witness `json:"witness,omitempty"`

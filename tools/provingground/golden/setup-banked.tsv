@@ -112,6 +112,8 @@ cube.gems-from-tab	Paladin	20	95	19	-	-	0	dcce81edcb76
 cube.gems-from-tab	Sorceress	20	95	19	-	-	0	93a80890bb10
 difficulty.nightmare-start	Paladin	10	45	9	-	-	0	3c1014c5019e
 difficulty.nightmare-start	Sorceress	10	45	9	-	-	0	4bd3ad529497
+doorbench.andariel.paladin.baseline	Paladin	1	0	0	-	-	0	513f81cb2ec7
+doorbench.andariel.sorceress.baseline	Sorceress	1	0	0	-	-	0	ab0deb5596c1
 drill.act1.kill-to-sail	Paladin	21	100	20	-	-	0	44a8f9f50f35
 drill.act1.kill-to-sail	Sorceress	21	100	20	-	-	0	2afa769e3add
 drill.act1.sail	Paladin	24	115	23	-	-	0	df3ac0172651
