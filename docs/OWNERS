@@ -143,6 +143,7 @@ backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
+backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md  credit-runner  belthprootcause
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -154,8 +155,6 @@ cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
-cmd/d2dsetup/wizardclass.go  credit-runner  silentsorcs
-cmd/d2dsetup/wizardclass_test.go  credit-runner  silentsorcs
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
@@ -169,8 +168,6 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
-cmd/didlebundle/wizard.go  credit-runner  silentsorcs
-cmd/didlebundle/wizard_test.go  credit-runner  silentsorcs
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
@@ -236,6 +233,7 @@ docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleande
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
+docs/probes/belthp-rootcause-2026-12-22.md  credit-runner  belthprootcause
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
@@ -259,11 +257,13 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
+docs/process/coordinator-runbook.md  credit-runner  runbook
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/process/orphan-docs-2026-12-22.md  credit-runner  orphandocs
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/process/queue-feeder.md  credit-runner  queuefeeder
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
@@ -271,7 +271,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/lever-freeze-2026-12-20.md  credit-runner  lanedec-freeze
 docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
@@ -301,6 +300,8 @@ internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
+internal/bot/bossgold.go  credit-runner  bossgold
+internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
@@ -462,6 +463,7 @@ internal/plandata/build-sololeveling_amazon_witchyzon.json  credit-runner  amazo
 internal/plandata/build-sololeveling_assassin_start.json  credit-runner  assassinmana
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstartband
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartband-bot
+internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necrodamage
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/farmband.json  live-agent  catafarm
@@ -484,9 +486,6 @@ internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
-internal/setup/setup_test.go  credit-runner  silentsorcs
-internal/setup/steps.go  credit-runner  silentsorcs
-internal/setup/web_test.go  credit-runner  silentsorcs
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -512,6 +511,7 @@ release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
+tools/backlog/docs_hygiene_allow.txt  credit-runner  orphandocs
 tools/backlog/finish.py  credit-runner  startstamp
 tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
@@ -536,6 +536,7 @@ tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/probes/necrokitlive.md  live-agent  necrokitlive
+tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass

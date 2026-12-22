@@ -48,8 +48,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1354 | 1052 | 1 | 0 | 141 | 0 | 121 | 78% | 2026-12-22 | 359 | TASK-75361 planmerged, TASK-1873 act2xp, TASK-2001 priorartprocess |
-| m-8 Fork and upstream sync | 42 | 28 | 0 | 0 | 0 | 0 | 14 | 67% | 2026-12-22 | 34 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
+| (none) no milestone | 1361 | 1054 | 1 | 0 | 142 | 0 | 125 | 77% | 2026-12-22 | 369 | TASK-75361 planmerged, TASK-1873 act2xp, TASK-2001 priorartprocess |
+| m-8 Fork and upstream sync | 42 | 28 | 0 | 0 | 0 | 0 | 14 | 67% | 2026-12-22 | 33 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 136 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 11 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
