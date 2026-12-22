@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - lane-bot
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 2430000
