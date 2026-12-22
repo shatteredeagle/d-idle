@@ -300,7 +300,7 @@
 | silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go`<br>`internal/setup/setup_test.go`<br>`cmd/d2dsetup/wizardclass_test.go`<br>`cmd/didlebundle/wizard_test.go`<br>`internal/setup/web_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
-| planmerged | proposed | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
+| planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
@@ -378,14 +378,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
+- fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 - 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
 - 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 - cdc0dae628 12-22 14:21 `Merge agent/silentsorc-ship: Merge branch 'main' into silentsorc-ship` (silentsorc-ship)
 - 52ab35fab1 12-22 14:19 `Merge branch 'main' into silentsorc-ship` (-)
+- 23e62c4a19 12-22 14:05 `Merge branch 'main' into planmerged` (-)
 - 633adbd1ca 12-22 14:05 `Merge branch 'main' into silentsorc-ship` (-)
 - 86a62f4956 12-22 14:03 `Merge agent/verifyrows: Merge branch 'main' into verifyrows` (verifyrows)
 - 16bdef180b 12-22 14:03 `Merge agent/fkcmdfeed: Merge branch 'main' into fkcmdfeed` (fkcmdfeed)
-- 1f9f92d9f5 12-22 14:02 `Merge agent/deathcards: Merge branch 'main' into deathcards` (deathcards)
-- 44549cae9f 12-22 14:02 `Merge agent/labpatches: Merge branch 'main' into labpatches` (labpatches)
-- 82158fff2f 12-22 13:57 `Merge branch 'main' into verifyrows` (-)
 <!-- statusgen:end -->
