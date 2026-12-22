@@ -193,6 +193,7 @@ deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/act1check.md  credit-runner  act1epicdoc
 docs/adr/0020-proving-ground-and-stat-skill-agency.md  credit-runner  decisions1222
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
+docs/agents/codegraph.md  user  cgdecision
 docs/campaign.md  credit-runner  censusdocs
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
