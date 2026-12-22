@@ -46,6 +46,30 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pvpdeath7 <!--sg:agent/pvpdeath7-->
+- Merge branch 'main' into bossrunmetric <!--sg:agent/bossrunmetric-->
+- Merge branch 'main' into stoponfight <!--sg:agent/stoponfight-->
+- Merge branch 'main' into andygate <!--sg:agent/andygate-->
+- Merge branch 'main' into act2entryrow <!--sg:agent/act2entryrow-->
+- Merge branch 'main' into pvpdeath6 <!--sg:agent/pvpdeath6-->
+- Merge branch 'main' into palrepl <!--sg:agent/palrepl-->
+- Merge branch 'main' into drinkevents <!--sg:agent/drinkevents-->
+- Merge branch 'main' into fkhash8 <!--sg:agent/fkhash8-->
+- Merge branch 'main' into doorreconcile <!--sg:agent/doorreconcile-->
+- Merge branch 'main' into fkdevctlopt <!--sg:agent/fkdevctlopt-->
+- Merge branch 'main' into observeonce <!--sg:agent/observeonce-->
+- Merge branch 'main' into doorbench-rows <!--sg:agent/doorbench-rows-->
+- Merge branch 'main' into fkline <!--sg:agent/fkline-->
+- Merge branch 'main' into silentsorc-bot <!--sg:agent/silentsorc-bot-->
+- Merge branch 'main' into act1plan <!--sg:agent/act1plan-->
+- Merge branch 'main' into hygexempt <!--sg:agent/hygexempt-->
+- Merge branch 'main' into fkrebasetests <!--sg:agent/fkrebasetests-->
+- Merge branch 'main' into amaquiver <!--sg:agent/amaquiver-->
+- Merge branch 'main' into fablegaps <!--sg:agent/fablegaps-->
+- Merge branch 'main' into pvpdeath5 <!--sg:agent/pvpdeath5-->
+- Merge branch 'main' into stallroot3 <!--sg:agent/stallroot3-->
+- Merge branch 'main' into cfg3arm <!--sg:agent/cfg3arm-->
+- Merge branch 'main' into laneimports <!--sg:agent/laneimports-->
 - Merge branch 'main' into pvpdeath4 <!--sg:agent/pvpdeath4-->
 - slband-sltables: band ratchet walks the sololeveling tables (TASK-75342) <!--sg:agent/slband-sltables-->
 - Merge branch 'main' into bossrun-cancel-race <!--sg:agent/bossrun-cancel-race-->
