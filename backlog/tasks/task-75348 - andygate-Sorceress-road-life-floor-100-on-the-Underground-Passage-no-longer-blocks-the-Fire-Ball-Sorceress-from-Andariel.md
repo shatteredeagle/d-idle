@@ -1,6 +1,6 @@
 ---
 id: TASK-75348
-title: 'andygate: Sorceress road life floor 100 on the Underground Passage lower it so the Fire Ball Sorceress reaches Andariel'
+title: 'andygate: lower the Sorceress Underground Passage life floor so the Fire Ball Sorceress reaches Andariel'
 status: Proposed
 assignee:
   - credit-runner

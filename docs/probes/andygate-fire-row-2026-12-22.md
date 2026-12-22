@@ -25,7 +25,7 @@ So the zero is "Andariel never reached", not "reached and not decided": no `boss
 
 ## 3. What is not claimed
 
-- That lowering the floor makes the Fire hero KILL Andariel: a 60-life hero may die in the Catacombs (admission.json says the floor came from RK6186, waived heroes with 138 max life died there, S `internal/admit/admit.go:155`). The card only removes the stop; the live box measures the first decision.
+- That lowering the floor makes the Fire hero KILL Andariel: a 60-life hero may die in the Catacombs (admission.json says the floor came from RK6186, waived heroes with 138 max life died there, S `internal/admit/admit.go:151-153`). The card only removes the stop; the live box measures the first decision.
 - Phase B is a separate problem (potion economy of a 26-death hero) and not in the card.
 
 ## 4. Smallest fix (card task-75348)
