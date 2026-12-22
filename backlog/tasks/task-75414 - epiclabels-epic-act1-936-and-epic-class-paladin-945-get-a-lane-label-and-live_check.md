@@ -17,15 +17,16 @@ no_milestone: "coordinator ready list 2026-12-22"
 branch: agent/epics
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "partial: live_check added to TASK-936 and TASK-945 (both cards). Lane labels NOT added: docs/backlog-howto.md Code lanes says epic cards carry no lane label (owner decision 2026-12-17), and TASK-936/945 are in hygiene no_lane_label, not the scheme metric; the coordinator must decide (exempt epics in hygiene, or label them)."
 partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "hygiene.py scheme metric no longer lists TASK-936/945 after merge"
+partial_reason: "AC 1 needs the coordinator decision on lane labels for epics (owner rule: epics carry none); the live check stays open after merge"
+live_check: "hygiene.py no_lane_label metric no longer lists TASK-936/945 after merge (they are not in the scheme metric)"
 owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+evidence: "python3 -I tools/backlog/hygiene.py: no_lane_label lists TASK-936 and TASK-945; scheme metric does not; python3 -I tools/backlog/check.py: 0 findings"
 ---
 
 ## Description
