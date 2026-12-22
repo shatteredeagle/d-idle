@@ -321,6 +321,7 @@
 | doorbench | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/seeds/heldout.d/doorbench.json`<br>`data/doorbench/`<br>`internal/scenario/scenario.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/doorbench.py`<br>`docs/probes/doorbench-2026-12-22.md` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
+| act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -368,6 +369,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b8dcd90da 12-22 11:52 `Merge agent/act2entryrow: Merge branch 'main' into act2entryrow` (act2entryrow)
+- fcaca90ba4 12-22 11:48 `Merge branch 'main' into act2entryrow` (-)
 - 1c2f056b11 12-22 11:47 `Merge agent/pvpdeath6: Merge branch 'main' into pvpdeath6` (pvpdeath6)
 - 14727f9945 12-22 11:46 `Merge branch 'main' into pvpdeath6` (-)
 - 3eee5676ab 12-22 11:38 `Merge agent/palrepl: Merge branch 'main' into palrepl` (palrepl)
@@ -376,6 +379,4 @@
 - b398328acb 12-22 11:34 `Merge branch 'main' into palrepl` (-)
 - 258dde2901 12-22 11:34 `Merge branch 'main' into drinkevents` (-)
 - 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
-- 6fbc0bb206 12-22 11:22 `Merge branch 'main' into fkhash8` (-)
-- 72da77f981 12-22 11:19 `Merge agent/doorreconcile: Merge branch 'main' into doorreconcile` (doorreconcile)
 <!-- statusgen:end -->
