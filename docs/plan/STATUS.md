@@ -380,6 +380,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 40dbb4027d 12-22 15:14 `Merge agent/fabletrack2: fabletrack2: re-audit of the 15 boxes on origin/main (tick #15, rewrite MISSING lines)` (fabletrack2)
 - 1ccc7a8d94 12-22 15:14 `Merge agent/verifyrows2: verifyrows2: 75396 and 75405 Done, 75394 live-checks row` (verifyrows2)
 - 3d60416090 12-22 15:14 `Merge agent/lab-cards-2026-12-22b: lab: evidence line for TASK-21500 necro-b read` (lab-cards-2026-12-22b)
 - 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
@@ -389,5 +390,4 @@
 - 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
 - 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
 - ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
-- fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 <!-- statusgen:end -->
