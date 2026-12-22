@@ -1,24 +1,36 @@
 {
  "total": {
-  "class": 35,
-  "skill": 112
+  "class": 84,
+  "skill": 100
  },
  "files": {
-  "internal/combat/affix.go": {
+  "internal/bot/actgate.go": {
    "class": 0,
    "skill": 1
+  },
+  "internal/bot/mode.go": {
+   "class": 2,
+   "skill": 0
+  },
+  "internal/bot/plan.go": {
+   "class": 2,
+   "skill": 0
+  },
+  "internal/bot/plan_gate.go": {
+   "class": 0,
+   "skill": 1
+  },
+  "internal/bot/routeguard.go": {
+   "class": 4,
+   "skill": 0
+  },
+  "internal/bot/task.go": {
+   "class": 3,
+   "skill": 0
   },
   "internal/combat/assassin.go": {
    "class": 0,
    "skill": 1
-  },
-  "internal/combat/castfirst.go": {
-   "class": 0,
-   "skill": 1
-  },
-  "internal/combat/castgap.go": {
-   "class": 0,
-   "skill": 23
   },
   "internal/combat/castlog.go": {
    "class": 0,
@@ -32,13 +44,9 @@
    "class": 2,
    "skill": 14
   },
-  "internal/combat/fight.go": {
-   "class": 0,
-   "skill": 2
-  },
   "internal/combat/gearcheck.go": {
    "class": 1,
-   "skill": 1
+   "skill": 0
   },
   "internal/combat/necro.go": {
    "class": 1,
@@ -58,7 +66,7 @@
   },
   "internal/combat/skills.go": {
    "class": 3,
-   "skill": 1
+   "skill": 0
   },
   "internal/combat/telekey.go": {
    "class": 0,
@@ -68,9 +76,53 @@
    "class": 0,
    "skill": 1
   },
+  "internal/loot/pickup.go": {
+   "class": 1,
+   "skill": 0
+  },
+  "internal/merc/auraplan.go": {
+   "class": 0,
+   "skill": 3
+  },
+  "internal/merc/policy.go": {
+   "class": 8,
+   "skill": 5
+  },
   "internal/power/archetype.go": {
    "class": 0,
    "skill": 1
+  },
+  "internal/resource/earlygear.go": {
+   "class": 4,
+   "skill": 0
+  },
+  "internal/resource/sim.go": {
+   "class": 4,
+   "skill": 3
+  },
+  "internal/resource/swing.go": {
+   "class": 2,
+   "skill": 0
+  },
+  "internal/town/ammo.go": {
+   "class": 1,
+   "skill": 0
+  },
+  "internal/town/merc.go": {
+   "class": 0,
+   "skill": 4
+  },
+  "internal/town/panel/panel.go": {
+   "class": 14,
+   "skill": 0
+  },
+  "internal/town/rebuy.go": {
+   "class": 2,
+   "skill": 0
+  },
+  "internal/town/sim/sim.go": {
+   "class": 2,
+   "skill": 0
   }
  }
 }
