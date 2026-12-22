@@ -348,6 +348,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bba6dfb6da 12-21 22:16 `Merge agent/barbduals: Merge branch 'main' into barbduals` (barbduals)
+- 8cb7f89f40 12-21 22:15 `Merge branch 'main' into barbduals` (-)
+- 2ceaf76f3e 12-21 21:56 `Merge agent/slband-ratchet: slband-ratchet: card branch key` (slband-ratchet)
 - 1728b9a55a 12-21 21:32 `Merge agent/board-1221k: Merge branch 'main' into board-1221k` (board-1221k)
 - 04b14be781 12-21 21:30 `Merge branch 'main' into board-1221k` (-)
 - 1399e1cf8d 12-21 21:14 `Merge agent/cfg3wire: Merge branch 'main' into cfg3wire` (cfg3wire)
@@ -355,7 +358,4 @@
 - 0c6d1dca6e 12-21 21:02 `Merge agent/lockcap: Merge branch 'main' into lockcap` (lockcap)
 - 3ec7c2d964 12-21 21:00 `Merge branch 'main' into lockcap` (-)
 - 5bc92e3511 12-21 20:58 `Merge agent/agentsptr: agentsptr: card branch key` (agentsptr)
-- f7d5ebdd99 12-21 18:17 `Merge agent/beltgrade: Merge branch 'main' into beltgrade` (beltgrade)
-- e5fba82cab 12-21 18:15 `Merge branch 'main' into beltgrade` (-)
-- 57a40986b1 12-21 18:02 `Merge agent/stallroot2: stallroot2: result` (stallroot2)
 <!-- statusgen:end -->
