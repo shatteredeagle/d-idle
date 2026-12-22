@@ -114,8 +114,9 @@ func (l *Leveler) cand(p *d2.Player, u d2.Unit) Cand {
 // SwapsFor returns what Equip would do for a snapshot (no clicks).
 func (l *Leveler) SwapsFor(s *d2.Snapshot) []Swap {
 	eq, pack := l.gearState(s)
+	build, clvl := l.pairBuild(s)
 	for {
-		sws := ChooseGear(eq, pack)
+		sws := ChooseGearFor(build, clvl, eq, pack)
 		bad := -1
 		for _, sw := range sws {
 			if l.isBadSlot(sw.Item.Unit.ID, sw.Item.Unit.Class, sw.Slot, s.Player.Level) {
@@ -447,4 +448,16 @@ func (l *Leveler) giveBack(ctx context.Context, h *hand.Hand, u d2.Unit, slot in
 		}
 	}
 	return fmt.Errorf("item %d did not reach slot %s", u.ID, slotName[slot])
+}
+
+// pairBuild names the build table (the gear package's key) and level for the dual-wield rule; "" when unknown.
+func (l *Leveler) pairBuild(s *d2.Snapshot) (string, int) {
+	if s == nil || s.Player == nil {
+		return "", 0
+	}
+	b, err := l.buildFor(s.Player)
+	if err != nil || b == nil {
+		return "", 0
+	}
+	return b.Name, s.Player.Level
 }
