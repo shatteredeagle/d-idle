@@ -18,7 +18,8 @@ branch: agent/manasupply
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: the kit gate counts pack mana and Sorceress/Necromancer/Druid carry 4-6 spare mana in the pack (data rows); offline tests only, live arm open"
+evidence: "go test -p 1 ./internal/d2 ./internal/bot ./internal/town/...; TestKitCountsPackMana, TestPackBufferFor"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "fresh sololeveling_sorceress_start arm, zero writes after start: kit trips per game hour and out-of-mana back-offs vs the SXO3010 baseline (342 trips in 60 game h)"
@@ -40,7 +41,7 @@ Owner: fix the potion/mana supply first. Why: docs/probes/mana-supply-2026-12-22
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 kit gate counts pack mana (two builds tested)
-- [ ] #2 caster rows carry spare mana (data), tests green
+- [x] #1 kit gate counts pack mana (two builds tested)
+- [x] #2 caster rows carry spare mana (data), tests green
 - [ ] #3 Live check: fresh sololeveling_sorceress_start arm, zero writes after start: kit trips per game hour and out-of-mana back-offs vs the SXO3010 baseline (342 trips in 60 game h) (live check)
 <!-- AC:END -->
