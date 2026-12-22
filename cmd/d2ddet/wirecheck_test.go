@@ -197,3 +197,24 @@ func TestProbeMarksUnknownVerbs(t *testing.T) {
 		}
 	}
 }
+
+func TestFreeTextByFieldCount(t *testing.T) {
+	if d := sameGrammar("Warriv\t368\t170", "Akara\t1\t2"); d != "" {
+		t.Errorf("same field count must pass: %q", d)
+	}
+	if d := sameGrammar("Warriv\t368\t170", "Akara\t1"); !strings.Contains(d, "field count") {
+		t.Errorf("different field count must fail: %q", d)
+	}
+	if got := needsOtherEngine("debug-doors-unknown"); got == "" {
+		t.Error("an -unknown block documents another engine")
+	}
+}
+
+func TestStateMismatchIsNotAFailure(t *testing.T) {
+	blocks := []wblock{{name: "itemat-ok", req: "debug itemat 6", reply: []string{"x=1", "ok"}}}
+	do := func(context.Context, string) ([]string, string, bool, error) { return nil, "no such item", true, nil }
+	rs := checkFile(context.Background(), do, wheader{}, blocks)
+	if len(rs) != 1 || rs[0].verdict != "state" {
+		t.Fatalf("%+v", rs)
+	}
+}

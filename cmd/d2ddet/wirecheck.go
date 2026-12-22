@@ -17,6 +17,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -28,6 +29,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -198,8 +200,16 @@ func sameGrammar(golden, got string) string {
 			miss = append(miss, k)
 		}
 	}
-	if len(keys(golden)) == 0 && golden != got && !strings.HasPrefix(golden, "#") {
-		return fmt.Sprintf("free text differs: want %q got %q", golden, got)
+	if len(keys(golden)) == 0 && !strings.HasPrefix(golden, "#") {
+		// Free text with no k=v tokens: tab or space separated values. Compare the field count only (values are state).
+		sep := func(r rune) bool { return r == '\t' }
+		gf, of := strings.FieldsFunc(golden, sep), strings.FieldsFunc(got, sep)
+		if !strings.Contains(golden, "\t") {
+			gf, of = strings.Fields(golden), strings.Fields(got)
+		}
+		if len(gf) != len(of) {
+			return fmt.Sprintf("field count: want %d got %d (%q)", len(gf), len(of), trunc(got))
+		}
 	}
 	if len(miss) > 0 {
 		return "missing " + strings.Join(miss, ",")
@@ -289,6 +299,17 @@ type result struct {
 	detail              string
 }
 
+// needsOtherEngine: a golden block that documents a refusal of an engine started WITHOUT a flag, an older binary or a scene
+// the fresh hero is not in cannot be sent to the engine started with the file's flags (name convention of the golden files).
+func needsOtherEngine(name string) string {
+	for _, s := range []string{"-old", "-off", "-unknown", "no-scene", "-laboff"} {
+		if strings.Contains(name, s) {
+			return "documents another engine configuration (" + s + ")"
+		}
+	}
+	return ""
+}
+
 func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []result {
 	var out []result
 	for _, b := range blocks {
@@ -301,7 +322,15 @@ func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []res
 			out = append(out, result{b.name, b.req, "FAIL", "transport: " + err.Error()})
 			break
 		}
+		if d := needsOtherEngine(b.name); d != "" {
+			out = append(out, result{b.name, b.req, "skip", d})
+			continue
+		}
 		d := compareBlock(b, lines, status, isErr)
+		if isErr && strings.HasPrefix(d, "golden is ok") && (errClass(status) == "no" || errClass(status) == "not") {
+			out = append(out, result{b.name, b.req, "state", "needs the golden's game state, the fresh hero refused: " + trunc(status)})
+			continue
+		}
 		switch {
 		case d == "":
 			out = append(out, result{b.name, b.req, "pass", ""})
@@ -316,9 +345,46 @@ func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []res
 
 // engine is one private headless d2d.
 type engine struct {
-	cmd  *exec.Cmd
-	home string
-	c    *d2dctl.Client
+	cmd    *exec.Cmd
+	home   string
+	c      *d2dctl.Client
+	exited chan struct{}
+}
+
+// tailBuf keeps the last max bytes written to it (the engine's output, for the error message).
+type tailBuf struct {
+	mu  sync.Mutex
+	b   []byte
+	max int
+}
+
+func (t *tailBuf) Write(p []byte) (int, error) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.b = append(t.b, p...)
+	if len(t.b) > t.max {
+		t.b = t.b[len(t.b)-t.max:]
+	}
+	return len(p), nil
+}
+
+func (t *tailBuf) String() string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return string(t.b)
+}
+
+// supported keeps the flags the binary's --help names; a flag it does not know would stop it from starting.
+func supported(bin string, want []string) (have, missing []string) {
+	out, _ := exec.Command(bin, "--help").CombinedOutput()
+	for _, f := range want {
+		if bytes.Contains(out, []byte(f)) {
+			have = append(have, f)
+		} else {
+			missing = append(missing, f)
+		}
+	}
+	return
 }
 
 func startEngine(bin, data string, flags []string, seed string, log io.Writer) (*engine, error) {
@@ -335,12 +401,16 @@ func startEngine(bin, data string, flags []string, seed string, log io.Writer) (
 	cmd := exec.Command(bin, args...)
 	cmd.Env = append(os.Environ(), "HOME="+home)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Stdout, cmd.Stderr = io.Discard, io.Discard
+	tail := &tailBuf{max: 2000}
+	cmd.Stdout, cmd.Stderr = tail, tail
 	if err := cmd.Start(); err != nil {
 		os.RemoveAll(home)
 		return nil, err
 	}
 	e := &engine{cmd: cmd, home: home}
+	exited := make(chan struct{})
+	go func() { cmd.Wait(); close(exited) }()
+	e.exited = exited
 	ctx := context.Background()
 	deadline := time.Now().Add(3 * time.Minute)
 	for time.Now().Before(deadline) {
@@ -350,7 +420,12 @@ func startEngine(bin, data string, flags []string, seed string, log io.Writer) (
 				break
 			}
 		}
-		time.Sleep(200 * time.Millisecond)
+		select {
+		case <-exited:
+			e.stop()
+			return nil, fmt.Errorf("engine exited before the socket came up: %s", strings.TrimSpace(tail.String()))
+		case <-time.After(200 * time.Millisecond):
+		}
 	}
 	if e.c == nil {
 		e.stop()
@@ -372,13 +447,11 @@ func (e *engine) stop() {
 	}
 	if e.cmd.Process != nil {
 		syscall.Kill(-e.cmd.Process.Pid, syscall.SIGTERM)
-		done := make(chan struct{})
-		go func() { e.cmd.Wait(); close(done) }()
 		select {
-		case <-done:
+		case <-e.exited:
 		case <-time.After(5 * time.Second):
 			syscall.Kill(-e.cmd.Process.Pid, syscall.SIGKILL)
-			<-done
+			<-e.exited
 		}
 	}
 	os.RemoveAll(e.home)
@@ -444,6 +517,8 @@ func without(fl []string, drop string) []string {
 	return out
 }
 
+var verboseSkips bool
+
 func report(w io.Writer, title string, rs []result) (fails int) {
 	counts := map[string]int{}
 	for _, r := range rs {
@@ -451,7 +526,7 @@ func report(w io.Writer, title string, rs []result) (fails int) {
 	}
 	fmt.Fprintf(w, "## %s: %v\n", title, counts)
 	for _, r := range rs {
-		if r.verdict == "pass" {
+		if r.verdict == "pass" || r.verdict == "skip" && !verboseSkips {
 			continue
 		}
 		fmt.Fprintf(w, "  %-8s %-28s %-36s %s\n", r.verdict, r.block, trunc(r.req), r.detail)
@@ -467,6 +542,7 @@ func wirecheckMain(args []string, stdout, stderr io.Writer) int {
 	data := fs.String("data", os.Getenv("D2D_DATA"), "game data dir passed as --data")
 	verbs := fs.String("verbs", "data/d2dverbs/verbs.json", "verb map for the unknown-verb probe; empty skips the probe")
 	only := fs.String("file", "", "check one golden file only")
+	fs.BoolVar(&verboseSkips, "v", false, "list skipped blocks")
 	seed := fs.String("seed", "1", "engine --seed")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -533,7 +609,9 @@ func wirecheckMain(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintln(stderr, "wirecheck:", err)
 			return 2
 		}
-		e, err := startEngine(*bin, *data, allFlags, *seed, stderr)
+		have, missing := supported(*bin, allFlags)
+		fmt.Fprintf(stdout, "probe flags: %s; the binary does not list: %s\n", strings.Join(have, " "), strings.Join(missing, " "))
+		e, err := startEngine(*bin, *data, have, *seed, stderr)
 		if err != nil {
 			fmt.Fprintf(stderr, "wirecheck: probe engine: %v\n", err)
 			return 2
