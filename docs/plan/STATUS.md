@@ -379,6 +379,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3d60416090 12-22 15:14 `Merge agent/lab-cards-2026-12-22b: lab: evidence line for TASK-21500 necro-b read` (lab-cards-2026-12-22b)
 - 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
 - b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
 - 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
@@ -388,5 +389,4 @@
 - ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 - fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 - 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
-- 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 <!-- statusgen:end -->
