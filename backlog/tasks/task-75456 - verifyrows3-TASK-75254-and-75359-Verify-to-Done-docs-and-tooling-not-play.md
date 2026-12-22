@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69247000
 card: "verifyrows3"
 no_milestone: "coordinator 2026-12-22 baseline prep"
-branch: agent/verifyrows3
+branch: agent/verifyrows3b
 lane: next
 verify: live
 verified: offline
