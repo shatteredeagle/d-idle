@@ -17,7 +17,7 @@ card: "skp-sorceress-cold"
 branch: agent/skp1292
 lane: next
 ship: on
-evidence: "scenario rows for sorceress/cold; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.sorceress-example-early seeds 11-13 (earned, writes after start 0): Ice Blast and Frost Nova GREEN 3 of 3, Glacial Spike and Teleport not reached; docs/probes/sorceress-proof-2026-11-29.md sections 6, 8 and 10"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

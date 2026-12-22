@@ -17,8 +17,6 @@ ordinal: 601000
 card: "skp-amazon-javelin"
 branch: agent/skillmatrix
 lane: parked
-ship: on
-evidence: "scenario rows for amazon/javelin; GREEN in 2 of 3 zero-write runs"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

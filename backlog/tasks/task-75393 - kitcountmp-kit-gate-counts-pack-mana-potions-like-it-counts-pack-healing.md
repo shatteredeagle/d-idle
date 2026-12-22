@@ -22,12 +22,12 @@ result: "kitRead counts belt plus pack mana via supply.Count.Mana (6 lines, no s
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab arm group: kitgate-trip lines whose reason is mana potions 0/N while the pack holds mana (minute row packMP>0) drop to 0; needs_potions kit trip cap reached per arm not above control; deaths per arm not above control"
-evidence: "go test -p 1 ./internal/bot -run Kit (TestKitCountsPackMana fails without the change); full package on the worker host"
 owns:
   - "internal/bot/kitgate.go"
   - "internal/bot/kitgate_test.go"
 exclusive: []
 contracts: []
+evidence: "go test -p 1 ./internal/bot -run Kit (TestKitCountsPackMana fails without the change); full package on the worker host"
 ---
 
 ## Description
