@@ -2581,6 +2581,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - andygate: lower the Sorceress Underground Passage life floor so the Fire Ball Sorceress reaches Andariel (TASK-75348, merged 2026-12-22, acceptance 0 of 4): not started: card only <!--sg:agent/andygate-->
 - stoponfight: door bench ends a lost first fight (stop_on boss_killed_or_death) (TASK-75388, merged 2026-12-22, acceptance 2 of 3): merged, not verified live: runner stop_on boss_killed_or_death (first death or board park of the boss chunk + stop_grace_s), doorbench.py record writes died, door rows switched; offline tests only <!--sg:agent/stoponfight-->
 - bossrunmetric: rowmetrics counts boss runs from the JSON boss run line (TASK-75390, merged 2026-12-22, acceptance 2 of 3): merged offline; panel counts boss runs, kills, stage-retreats per boss from the JSON boss run line and flags observer mismatch; live panel check open <!--sg:agent/bossrunmetric-->
+- pvpdeath7: posted line for the CodeRabbit round on PR 1228 (TASK-75391, merged 2026-12-22, acceptance 1 of 1): posted: line added for fork commit 0ed89ed3d (pet owner classified at death, pin test) and thread reply on PR 1228; not verified live <!--sg:agent/pvpdeath7-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
