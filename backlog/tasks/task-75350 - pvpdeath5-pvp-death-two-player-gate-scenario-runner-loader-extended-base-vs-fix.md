@@ -17,6 +17,8 @@ card: "pvpdeath5"
 branch: agent/pvpdeath5
 lane: next
 verified: U
+result: "two-player gate V run: Fire Bolt and Spirit Wolf kills lose experience in base (7879 to 7876), none in fix; zombie control identical; fork branches gate-pvp5-fix c1ac9c302 and gate-pvp5-base aabfad9bd private; not verified live; PROOF stays incomplete for the PR slot"
+evidence: "scenario-run base vs fix x2 on 3 files, docs/probes/sr-gate-pvp-death-exp.md; tools/preflight-local.sh"
 owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
   - "docs/upstream/bodies/pvp-death-penalty-body.md"
@@ -33,7 +35,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 loader answer: second hero, hostile, player killer, pet killer (kinds 2 and 3) placed in the scenario runner; scenarios written
-- [ ] #2 base vs fix run twice each: kind 2 and 3 no loss in fix, kind 1 identical; fork branches pushed private
-- [ ] #3 pack, body and probe doc updated; claim wording stated
+- [x] #1 loader answer: second hero, hostile, player killer, pet killer (kinds 2 and 3) placed in the scenario runner; scenarios written
+- [x] #2 base vs fix run twice each: kind 2 and 3 no loss in fix, kind 1 identical; fork branches pushed private
+- [x] #3 pack, body and probe doc updated; claim wording stated
 <!-- AC:END -->
