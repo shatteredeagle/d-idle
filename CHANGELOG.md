@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate <!--sg:agent/obscards-->
 - lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248 <!--sg:agent/lab-cards-2026-12-22c-->
 - Merge branch 'main' into detfloor73 <!--sg:agent/detfloor73-->
 - verifyrows3b: card branch key <!--sg:agent/verifyrows3b-->

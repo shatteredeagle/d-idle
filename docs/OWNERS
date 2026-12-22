@@ -396,10 +396,15 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  causefields-portal
 internal/combat/fighter.go  credit-runner  drinkevents
+internal/combat/fighter.go  credit-runner  obsdps
+internal/combat/leavefalllog_test.go  credit-runner  leavefallog
 internal/combat/necroband_test.go  credit-runner  necroband
+internal/combat/obslog.go  credit-runner  obsdps
+internal/combat/obslog_test.go  credit-runner  obsdps
 internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
+internal/combat/safety.go  credit-runner  leavefallog
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/d2/  credit-runner  missilekind
@@ -552,9 +557,11 @@ internal/town/beltrepair.go  credit-runner  beltskip
 internal/town/beltskip_test.go  credit-runner  beltskip
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
+internal/town/chores.go  credit-runner  manatriplog
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/fixbank_test.go  credit-runner  slsmall-town
 internal/town/manarestock_test.go  credit-runner  manatripgate
+internal/town/manatriplog_test.go  credit-runner  manatriplog
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/purse_test.go  credit-runner  slsmall-town
 internal/town/seed_test.go  credit-runner  slsmall-town
