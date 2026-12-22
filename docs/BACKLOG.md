@@ -2607,6 +2607,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - codegraphdoc: codegraph verdict doc from the measurement worker reports (TASK-75411, merged 2026-12-22, acceptance 1 of 2): verdict doc written: tally of pilot and deploy measurements, coordinator summary checked (71 s init not matched: 42.6 to 47 s measured; no repo record of use on elapsed-clock, sltables, doorbench), decision card text proposed (keep as optional helper) ... <!--sg:agent/codegraphdoc-->
 - cgdecision: codegraph kept as an optional read-only helper (decision card) (TASK-75419, merged 2026-12-22, acceptance 0 of 4): card only: decision proposal, nothing decided or built; not verified live <!--sg:agent/cgdecision-->
 - act1floors: Act 1 leg-by-leg floor table per class (TASK-75407, merged 2026-12-22, acceptance 2 of 3): Doc docs/probes/act1-floors-2026-12-22.md: leg x class floor table (Paladin, Sorceress, Necromancer, family rows), potion floors, 8 gaps as proposed cards; docs only, not verified live <!--sg:agent/act1floors-->
+- gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips checks silently (TASK-75406, merged 2026-12-22, acceptance 0 of 4): not started: card only <!--sg:agent/gapcards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -323,9 +323,16 @@
 | hygsweep | proposed | - | `backlog/tasks/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
 | act1floors | proposed | - | `docs/probes/act1-floors-2026-12-22.md` | - |
+| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
 | codegraphdoc | proposed | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
+| alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
+| darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
+| freshgame | proposed | - | `internal/bot/farmreset.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/freshgame_test.go` | - |
+| beltlift | proposed | - | `internal/town/beltlift_test.go` | - |
+| cheatsrespec | proposed | - | `docs/cheats.md` | - |
 | cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -373,6 +380,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 00409b9689 12-22 13:54 `Merge agent/gapcards: Merge branch 'main' into gapcards` (gapcards)
 - 190b601dd6 12-22 13:54 `Merge agent/act1floors: Merge branch 'main' into act1floors` (act1floors)
 - de74f75b8d 12-22 13:54 `Merge agent/cgdecision: Merge branch 'main' into cgdecision` (cgdecision)
 - 3051845473 12-22 13:54 `Merge agent/codegraphdoc: Merge branch 'main' into codegraphdoc` (codegraphdoc)
@@ -380,7 +388,6 @@
 - 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
 - ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- ebc6d77872 12-22 13:43 `Merge branch 'main' into gapcards` (-)
 - 6a106f7c05 12-22 13:42 `Merge branch 'main' into act1floors` (-)
-- ff51cd29c5 12-22 13:42 `Merge branch 'main' into cgdecision` (-)
-- cd3b81c09f 12-22 13:42 `Merge branch 'main' into codegraphdoc` (-)
 <!-- statusgen:end -->

@@ -195,6 +195,7 @@ docs/adr/0020-proving-ground-and-stat-skill-agency.md  credit-runner  decisions1
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/agents/codegraph.md  user  cgdecision
 docs/campaign.md  credit-runner  censusdocs
+docs/cheats.md  credit-runner  cheatsrespec
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
@@ -233,6 +234,7 @@ docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanpropos
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
+docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
@@ -292,9 +294,12 @@ internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
+internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
+internal/bot/farmreset.go  credit-runner  freshgame
 internal/bot/fieldpause.go  credit-runner  stallroot2
+internal/bot/freshgame_test.go  credit-runner  freshgame
 internal/bot/goal.go  credit-runner  goalpatch
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
@@ -474,6 +479,7 @@ internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/gate.go  credit-runner  slantidote8
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
+internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
@@ -490,9 +496,13 @@ release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
+tools/backlog/finish.py  credit-runner  startstamp
+tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  alsomain
+tools/ci/check.sh  credit-runner  gatemarkers
 tools/ci/literalcount-baseline.json  credit-runner  litwide
 tools/ci/literalcount.py  credit-runner  litwide
 tools/ci/test_literalcount.py  credit-runner  litwide
@@ -503,6 +513,7 @@ tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/darklaunch/check.py  credit-runner  dldate
 tools/darklaunch/test_check.py  credit-runner  dldate
+tools/didle-gate-check.sh  credit-runner  gatemarkers
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
