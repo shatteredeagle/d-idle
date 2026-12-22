@@ -39,6 +39,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 TASK-75319, 75351, 75433 (merged, live box open, not verified live) are Verify with one docs/live-checks.md row each; TASK-75428 (only a live box, 0 ticked) stays as auto-done leaves it; cause recorded: mergeq _ci_green does not accept ci 'red (fixed by ...)' by design (test_superseded_counts_as_green_for_auto_done)
+- [x] #1 TASK-75319, 75351, 75433 (merged, live box open, not verified live) are Verify with one docs/live-checks.md row each; TASK-75428 (only a live box, 0 ticked) stays as auto-done leaves it; cause recorded: mergeq _ci_green does not accept ci 'red (fixed by ...)' by design (test_superseded_counts_as_green_for_auto_done)
 - [ ] #2 Live check: hygiene.py verify_all_ticked unchanged and the three cards show Verify on the board (live check)
 <!-- AC:END -->
