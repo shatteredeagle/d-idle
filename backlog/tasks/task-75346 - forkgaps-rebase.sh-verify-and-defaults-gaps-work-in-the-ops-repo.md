@@ -18,6 +18,9 @@ no_milestone: "found in round 20261221"
 branch: agent/forkcards
 lane: next
 verified: U
+result: "card filed only; the work is for the owning lane, nothing verified live"
+partial: true
+partial_reason: "filed for the commons/ops lane to do; boxes tick when that lane lands the change"
 owns:
   - "docs/process/fork-sync-cadence.md"
 exclusive: []
