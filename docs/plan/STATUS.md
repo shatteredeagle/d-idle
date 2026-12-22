@@ -323,8 +323,8 @@
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | shopsecondweapon | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/dualwire_test.go` | - |
-| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
-| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
+| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh`<br>`tools/ci/check_nogo_test.sh`<br>`tools/didle-gate-check_test.sh` | - |
+| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
@@ -335,6 +335,7 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
+| beltskip | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/town.go`<br>`internal/town/beltfill.go`<br>`internal/town/beltskip_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
@@ -347,6 +348,8 @@
 | upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
+| econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
+| econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -393,14 +396,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
+- f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
+- 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
+- f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
+- fda5d0b0e5 12-22 16:59 `Merge branch 'main' into gatemarkers` (-)
+- 2256096190 12-22 16:59 `Merge branch 'main' into startstamp` (-)
+- 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
+- aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
 - 2b4fc5fad9 12-22 16:57 `Merge agent/dxlabcut4: Merge branch 'main' into dxlabcut4` (dxlabcut4)
 - 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
-- e8ed7c3d72 12-22 16:55 `Merge branch 'main' into dxlabcut4` (-)
-- 2a419937ec 12-22 16:55 `Merge branch 'main' into labtexts` (-)
-- 4c34455ae3 12-22 16:40 `Merge agent/epichyg: Merge branch 'main' into epichyg` (epichyg)
-- 14b2587429 12-22 16:40 `Merge agent/freshgame: Merge branch 'main' into freshgame` (freshgame)
-- 9f83aea37d 12-22 16:39 `Merge agent/beltlift: Merge branch 'main' into beltlift` (beltlift)
-- 6bae8023a9 12-22 16:32 `Merge branch 'main' into epichyg` (-)
-- 652b77dc3a 12-22 16:32 `Merge branch 'main' into freshgame` (-)
-- e83f64ed23 12-22 16:32 `Merge branch 'main' into beltlift` (-)
 <!-- statusgen:end -->

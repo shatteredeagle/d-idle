@@ -418,9 +418,14 @@ func (t *Town) clearBeltFull(why string) {
 	}
 }
 
-// ForgetBelt drops the sticky belt-full mark. The runner calls it when a new game starts: a refusal from the last game
-// says nothing about this one (F1: the mark survived every save-and-exit).
-func (t *Town) ForgetBelt() { t.clearBeltFull("new game") }
+// ForgetBelt drops the sticky belt-full mark, the worn-belt lift mark (beltskip) and the pulled set (unit ids are per game).
+// The runner calls it when a new game starts (forgetGame, goal.go): a refusal from the last game says nothing about this
+// one (F1: the mark survived every save-and-exit).
+func (t *Town) ForgetBelt() {
+	t.clearBeltFull("new game")
+	t.beltLifts = false
+	t.pulled = nil
+}
 
 // beltCellPoint is the centre of the first empty belt cell inside the belt slot rectangle: columns left to right, row 0
 // at the bottom (U: the geometry of the belt box is not verified live; the whole-box centre used before hit an occupied
