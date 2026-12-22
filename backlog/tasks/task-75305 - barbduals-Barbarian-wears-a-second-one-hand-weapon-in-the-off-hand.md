@@ -18,9 +18,10 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/board-1221k
 lane: next
 verified: U
-result: "not started: card only"
+evidence: "go test -count=1 -p 1 ./internal/gear -run DualWield; go vet ./internal/gear; GOOS=windows go vet ./internal/gear"
+result: "merged, not verified live: gear.NeedsPair and gear.SecondWeapon (internal/gear/gear.go) pick a second one-hand weapon for the off-hand when the build main_attack skill has itypeb (data: plandata build main_attack + skills.txt gear.json, no class name in Go); G1 (does SoloLeveling dual wield) is U, equip map allows it; the leveler (internal/leveler/score.go ChooseGear, lane bot) is not wired yet, a follow-up bot card"
 partial: true
-partial_reason: 'card filed, work not started'
+partial_reason: 'policy function and tests done; leveler wiring and live check open'
 live_check: "lane-lab: earned Barbarian run; share of ticks with Double Swing usable."
 owns:
   - "internal/gear/gear.go"
@@ -54,7 +55,7 @@ Done when: the tests pass and `go vet ./internal/gear` is clean, or the result s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `go test -count=1 -p 1 ./internal/gear -run DualWield` passes (extend `internal/gear/dualwield_test.go`, it already exists with `fakeTables`): a Barbarian holding two one-hand melee weapons wears the second in the off-hand instead of a shield, `gear.SkillUsable("Double Swing", e)` (internal/gear/gear.go:222) returns true afterwards, and a shield is kept when no second weapon exists.
-- [ ] #2 The same test for a Paladin (shield class) shows the policy does nothing there; no class name in Go (the rule is read from the build's `main_attack` needing two weapons, `tables.go:584`).
+- [x] #1 `go test -count=1 -p 1 ./internal/gear -run DualWield` passes (extend `internal/gear/dualwield_test.go`, it already exists with `fakeTables`): a Barbarian holding two one-hand melee weapons wears the second in the off-hand instead of a shield, `gear.SkillUsable("Double Swing", e)` (internal/gear/gear.go:222) returns true afterwards, and a shield is kept when no second weapon exists.
+- [x] #2 The same test for a Paladin (shield class) shows the policy does nothing there; no class name in Go (the rule is read from the build's `main_attack` needing two weapons, `tables.go:584`).
 - [ ] #3 Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable.
 <!-- AC:END -->
