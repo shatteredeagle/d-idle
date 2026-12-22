@@ -341,6 +341,7 @@
 | tripcancel | proposed | - | `internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/journal.go`<br>`internal/bot/stagehold.go`<br>`internal/bot/stagehold_test.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
+| act2row2 | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2row2.json` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
 | fkfollow2 | in-progress | - | `docs/probes/dx-fkfollow2.md` | - |
@@ -399,14 +400,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
 - 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
 - f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
 - a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
+- 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
 - 4ef8fba556 12-22 17:16 `Merge branch 'main' into tripcancel` (-)
 - e79eb4bb86 12-22 17:16 `Merge branch 'main' into slsmall-town` (-)
 - 32ae67d10e 12-22 17:16 `Merge branch 'main' into manasupply` (-)
 - 6eed818e6f 12-22 17:16 `Merge agent/verifyrows3: Merge branch 'main' into verifyrows3` (verifyrows3)
 - 06679d54e0 12-22 17:13 `Merge branch 'main' into verifyrows3` (-)
-- 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
-- f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
 <!-- statusgen:end -->

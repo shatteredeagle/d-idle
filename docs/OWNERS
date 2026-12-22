@@ -193,6 +193,7 @@ data/doorbench/variants.json  credit-runner  doorvariants
 data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
+data/seeds/heldout.d/act2row2.json  credit-runner  act2row2
 data/seeds/heldout.d/amazonassassin.json  credit-runner  amazonassassinrows
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
@@ -603,6 +604,7 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2row2
 tools/provingground/golden/setup-banked.tsv  credit-runner  amazonassassinrows
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
@@ -616,6 +618,7 @@ tools/provingground/scenarios/amazonassassin.json  credit-runner  amazonassassin
 tools/provingground/scenarios/barbdruidrows.json  live-agent  slclassrecert-data
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  act2entryrow
+tools/provingground/scenarios/levelfresh.json  credit-runner  act2row2
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
@@ -635,6 +638,7 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  credit-runner  act2row2
 tools/provingground/scenarios/tiers.json  credit-runner  amazonassassinrows
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
