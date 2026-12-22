@@ -255,3 +255,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75446 deathspiraldoc | #2 | Live check: none needed: docs wording only (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75399 amazonassassinrows | #4 | Live check: d2scenario validate passes and one earned Amazon and one Assassin run starts (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75385 wirefix | #5 | Live check: tools/d2ddet/wirecheck.sh on the worker host against the lab default binary, exit code 0 or the remaining blocks listed as classified (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75404 shopsecondweapon | #3 | Live check: a Barbarian clvl 18 shop visit buys a second one-hand weapon (live check) | live drill on the sandbox, fresh hero, per the card result | open |

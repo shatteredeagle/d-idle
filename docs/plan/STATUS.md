@@ -321,7 +321,6 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| shopsecondweapon | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/dualwire_test.go` | - |
 | gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh`<br>`tools/ci/check_nogo_test.sh`<br>`tools/didle-gate-check_test.sh` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |

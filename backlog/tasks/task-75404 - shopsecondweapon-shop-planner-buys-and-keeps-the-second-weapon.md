@@ -1,10 +1,11 @@
 ---
 id: TASK-75404
 title: 'shopsecondweapon: shop planner buys and keeps the second weapon'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:11:00Z'
+updated_date: '2026-12-22T23:15:00Z'
 labels:
   - bot
   - feature
