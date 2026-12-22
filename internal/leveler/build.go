@@ -55,7 +55,7 @@ type Build struct {
 	// RespecSteps are the free-respec steps the data can act on (at most one per difficulty): only a step with a `to`
 	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-2026-11-30.md).
 	RespecSteps []RespecStep
-	// Class is the class this table is for ("sorceress" when the file says nothing, which keeps the old files valid).
+	// Class is the class this table is for (lower case; ParseBuild rejects a file without one).
 	Class string
 	// Hotkeys is the build's hotkey plan for the combat agent; the leveler never presses it.
 	Hotkeys []Hotkey
@@ -142,7 +142,7 @@ func ParseBuild(b []byte) (*Build, error) {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
 	if out.Class == "" {
-		out.Class = "sorceress"
+		return nil, fmt.Errorf("build %q has no \"class\" key (a build file names its class; there is no default)", rb.Build)
 	}
 	if err := parseRespec(&rb, out); err != nil {
 		return nil, err
