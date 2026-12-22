@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+live_check: "Live (AC #6): a fresh-hero Normal run with writes after start 0 reaches the end of Act N; N and the real clvl are recorded in docs/epics/epic-class-paladin.md"
 updated_date: '2026-12-20 23:50'
 ---
 
