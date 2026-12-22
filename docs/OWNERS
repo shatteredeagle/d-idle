@@ -487,6 +487,7 @@ internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/gate.go  credit-runner  slantidote8
 internal/town/  credit-runner  census2bh
+internal/town/ammo_test.go  credit-runner  amaquiver
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltdrink_test.go  credit-runner  beltmp
 internal/town/beltrepair.go  credit-runner  beltgridclick
