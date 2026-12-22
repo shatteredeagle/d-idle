@@ -316,9 +316,21 @@
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
-| skpevidence | proposed | - | `backlog/tasks/` | - |
-| ciqueue | proposed | - | `docs/probes/mergeq-ci-pending-2026-12-22.md` | - |
-| hygsweep | proposed | - | `backlog/tasks/` | - |
+| kitgaterecheck | proposed | - | `docs/probes/kitgate-recheck-2026-12-22.md` | - |
+| kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
+| necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
+| pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
+| act1floors | proposed | - | `docs/probes/act1-floors-2026-12-22.md` | - |
+| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
+| codegraphdoc | proposed | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
+| alsomain | proposed | - | `tools/ci/check.sh` | - |
+| epiclabels | proposed | - | `backlog/tasks/` | - |
+| darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
+| freshgame | proposed | - | `internal/bot/farmreset.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/freshgame_test.go` | - |
+| beltlift | proposed | - | `internal/town/beltlift_test.go` | - |
+| cheatsrespec | proposed | - | `docs/cheats.md` | - |
+| cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -365,14 +377,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 90506f108e 12-22 13:38 `Merge agent/fkjournal: Merge branch 'main' into fkjournal` (fkjournal)
-- 357220a57b 12-22 13:37 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
-- 7a7d8811b2 12-22 13:37 `Merge agent/hygsweep: Merge branch 'main' into hygsweep` (hygsweep)
-- 6931f0fb59 12-22 13:37 `Merge agent/skpevidence: Merge branch 'main' into skpevidence` (skpevidence)
-- 2b54895275 12-22 13:37 `Merge agent/sloutofmana: Merge branch 'main' into sloutofmana` (sloutofmana)
-- 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
-- d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
-- cb74ec1742 12-22 13:18 `Merge branch 'main' into fkjournal` (-)
-- 91cdc9e89c 12-22 13:18 `Merge branch 'main' into dxshipcheck` (-)
-- 26c9e590b9 12-22 13:18 `Merge branch 'main' into hygsweep` (-)
+- 00409b9689 12-22 13:54 `Merge agent/gapcards: Merge branch 'main' into gapcards` (gapcards)
+- 190b601dd6 12-22 13:54 `Merge agent/act1floors: Merge branch 'main' into act1floors` (act1floors)
+- de74f75b8d 12-22 13:54 `Merge agent/cgdecision: Merge branch 'main' into cgdecision` (cgdecision)
+- 3051845473 12-22 13:54 `Merge agent/codegraphdoc: Merge branch 'main' into codegraphdoc` (codegraphdoc)
+- b3d4bbe46b 12-22 13:53 `Merge agent/epics: Merge branch 'main' into epics` (epics)
+- 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
+- ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
+- 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- ebc6d77872 12-22 13:43 `Merge branch 'main' into gapcards` (-)
+- 6a106f7c05 12-22 13:42 `Merge branch 'main' into act1floors` (-)
 <!-- statusgen:end -->

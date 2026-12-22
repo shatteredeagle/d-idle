@@ -1171,6 +1171,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
+- [codegraph-verdict-2026-12-22.md](process/codegraph-verdict-2026-12-22.md): codegraph verdict, 2026-12-22 (status: tally of the codegraph measurement (cards TASK-75261 pilot, TASK-75277 deploy); proposes one decision...)
 - [coderabbit-prescan.md](process/coderabbit-prescan.md): CodeRabbit pre-scan runbook (d-idle repo and the d2decomped fork) (status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs...)
 - [combat-reads.md](process/combat-reads.md): Combat read verbs (dlv-reads, TASK-721) (status: current 2026-11-21. Fork side (private forge, branch didle/combat-reads-20261121, tip 81b191a94) built and...)
 - [contracts-after-openspec.md](process/contracts-after-openspec.md): Contracts after OpenSpec: design (status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5...)
@@ -1378,6 +1379,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-floors-2026-12-22.md](probes/act1-floors-2026-12-22.md): Act 1 floors, leg by leg and class by class (2026-12-22) (status: current, docs and data audit for TASK-936 box 5 (card act1floors, TASK-75407). Read-only on code, nothing...)
 - [act1-plan-2026-12-22.md](probes/act1-plan-2026-12-22.md): Act 1 epic plan (TASK-936), boxes against offline, lab and blocked (2026-12-22) (status: current, docs only, read from `origin/main` `6f5c65921e` (card act1plan, TASK-75371). No game, no Go,...)
 - [act1-ready-amazon-2026-12-20.md](probes/act1-ready-amazon-2026-12-20.md): Act 1 readiness audit: Amazon (2026-12-20) (status: research, docs only. Read-only audit on origin/main `3a56f49d83`: no code edit, no run, no game. Owner...)
 - [act1-ready-assassin-2026-12-20.md](probes/act1-ready-assassin-2026-12-20.md): Act 1 readiness audit: Assassin, 2026-12-20 (status: read-only offline audit (no code, no run, no game). Owner 2026-12-20: "get all classes ready for Act 1"....)
@@ -1661,6 +1663,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
 - [kitbuy-gold-2026-12-18.md](probes/kitbuy-gold-2026-12-18.md): kitbuy-gold: field-entry-no-kit lines with gold >= 100 (analysis, 2026-12-18)
+- [kitgate-recheck-2026-12-22.md](probes/kitgate-recheck-2026-12-22.md): Kitgate pack-mana recheck (2026-12-22) (status: probe, docs only. Re-checks the draft "what the mana trip buys" (2026-12-21, three Sorceress arms, pin...)
 - [kolbotlane2-2026-12.md](probes/kolbotlane2-2026-12.md): kolbotlane2 no-regression arena (TASK-2300), 2026-12-05
 - [lab-night-commands-2026-11-27.md](probes/lab-night-commands-2026-11-27.md): Lab night commands, 2026-11-27 (23:00 to 07:00 EST): corrected, paste-ready (status: current (docs only; card nightcheck, no game, no lab run). Corrects and extends...)
 - [lab-night-plan-2026-11-27.md](probes/lab-night-plan-2026-11-27.md): Lab night plan, 2026-11-27 (23:00 to 07:00 EST) (status: current (docs only; no game, no lab run made by this card). Tags: V = read in the repo at origin/main...)
