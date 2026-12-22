@@ -285,6 +285,7 @@ docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
+docs/process/queue-feeder.md  credit-runner  feederdry
 docs/process/queue-feeder.md  credit-runner  queuefeeder
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
@@ -621,7 +622,9 @@ tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  credit-runner  act2row2
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
+tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
+tools/queue-feeder_test.sh  credit-runner  feederdry
 tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiclient
