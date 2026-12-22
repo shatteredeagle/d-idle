@@ -152,10 +152,14 @@ backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md  credit-runner  belthprootcause
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/behaviors.go  credit-runner  tripcancel
+cmd/d2bot/boss.go  credit-runner  tripcancel
+cmd/d2bot/bossstage.go  credit-runner  tripcancel
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/d2dwire.go  credit-runner  tripcancel
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
@@ -333,10 +337,12 @@ internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/journal.go  credit-runner  tripcancel
 internal/bot/kitgate.go  credit-runner  kitcountmp
 internal/bot/kitgate.go  credit-runner  manasupply
 internal/bot/kitgate_test.go  credit-runner  kitcountmp
 internal/bot/kitmana_test.go  credit-runner  manasupply
+internal/bot/loop.go  credit-runner  tripcancel
 internal/bot/observe.go  credit-runner  observeonce
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/observe_test.go  credit-runner  observeonce
@@ -350,8 +356,11 @@ internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/routeguard.go  credit-runner  stallroot2
 internal/bot/routeguard.go  credit-runner  towernomerc
+internal/bot/runner.go  credit-runner  tripcancel
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
+internal/bot/stagehold.go  credit-runner  tripcancel
+internal/bot/stagehold_test.go  credit-runner  tripcancel
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/stallroot3_test.go  credit-runner  stallroot3
