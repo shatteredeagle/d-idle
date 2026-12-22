@@ -292,7 +292,6 @@
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
 | causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
-| cfg3arm | proposed | - | `tools/provingground/run.sh`<br>`tools/provingground/run_knobs3way_test.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | portalwire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/portalwire_test.go` | - |
@@ -301,6 +300,21 @@
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
+| stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
+| census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
+| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
+| stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
+| dldate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py` | - |
+| litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
+| silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
+| silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
+| silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go` | - |
+| trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
+| planmerged | proposed | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
+| evfix | proposed | - | `backlog/tasks/` | - |
+| jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
+| observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
+| procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -347,14 +361,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
+- 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
+- 7af63cd543 12-22 09:04 `Merge agent/pvpdeath5: Merge branch 'main' into pvpdeath5` (pvpdeath5)
+- 4eb9dace33 12-22 09:03 `Merge branch 'main' into pvpdeath5` (-)
+- 9c40f1ff5e 12-22 08:50 `Merge agent/stallroot3: Merge branch 'main' into stallroot3` (stallroot3)
+- 348b127033 12-22 08:48 `Merge branch 'main' into stallroot3` (-)
 - c094e49611 12-22 08:40 `Merge agent/cfg3arm: Merge branch 'main' into cfg3arm` (cfg3arm)
 - 1bceb4d065 12-22 08:38 `Merge branch 'main' into cfg3arm` (-)
 - 31f43c1f28 12-22 08:33 `Merge agent/laneimports: Merge branch 'main' into laneimports` (laneimports)
 - 4b85f220f4 12-22 08:31 `Merge branch 'main' into laneimports` (-)
-- 57df6a2b61 12-22 00:53 `Merge agent/pvpdeath4: Merge branch 'main' into pvpdeath4` (pvpdeath4)
-- 37d421a308 12-22 00:51 `Merge branch 'main' into pvpdeath4` (-)
-- e8f967167d 12-22 00:37 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
-- 1877b54fb0 12-22 00:34 `Merge branch 'main' into pvpdeath3` (-)
-- ac12e70976 12-22 00:26 `Merge agent/slband-sltables: slband-sltables: band ratchet walks the sololeveling tables (TASK-75342)` (slband-sltables)
-- c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
 <!-- statusgen:end -->
