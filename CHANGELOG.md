@@ -46,6 +46,22 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into fkfollow2 <!--sg:agent/fkfollow2-->
+- Merge branch 'main' into classchain <!--sg:agent/classchain-->
+- Merge branch 'main' into darkcand <!--sg:agent/darkcand-->
+- Merge branch 'main' into cheatsrespec <!--sg:agent/cheatsrespec-->
+- Merge branch 'main' into kitcountmp <!--sg:agent/kitcountmp-->
+- Merge branch 'main' into orphandocs <!--sg:agent/orphandocs-->
+- Merge branch 'main' into runbook <!--sg:agent/runbook-->
+- Merge branch 'main' into necrodamage <!--sg:agent/necrodamage-->
+- Merge branch 'main' into dumpinstr <!--sg:agent/dumpinstr-->
+- Merge branch 'main' into stalldumpclose <!--sg:agent/stalldumpclose-->
+- Merge branch 'main' into beltrootcause <!--sg:agent/beltrootcause-->
+- dxlabcut: tick AC2 (8 scenarios equal old vs new), refresh partial reason <!--sg:agent/dxlabcut2-->
+- leverfreeze: decisions.md line for the 2026-12-20 lever freeze (card lanedec-freeze, TASK-75254) <!--sg:agent/leverfreeze-->
+- fabletrack2: re-audit of the 15 boxes on origin/main (tick #15, rewrite MISSING lines) <!--sg:agent/fabletrack2-->
+- verifyrows2: 75396 and 75405 Done, 75394 live-checks row <!--sg:agent/verifyrows2-->
+- lab: evidence line for TASK-21500 necro-b read <!--sg:agent/lab-cards-2026-12-22b-->
 - Merge branch 'main' into evfix <!--sg:agent/evfix-->
 - Merge branch 'main' into queuefeeder <!--sg:agent/queuefeeder-->
 - Merge branch 'main' into necrokit <!--sg:agent/necrokit-->

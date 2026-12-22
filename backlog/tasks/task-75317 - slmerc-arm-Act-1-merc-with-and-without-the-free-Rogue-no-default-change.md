@@ -9,8 +9,7 @@ labels:
   - ops
   - probe
   - lane-lab
-dependencies:
-  - TASK-75309
+dependencies: []
 priority: low
 size: S
 ordinal: 69189000
@@ -26,6 +25,7 @@ live_check: "lane-lab: one paired arm."
 controls: "1 claim: without the free Rogue the hero ends clvl 15 with different gold, revive spend and Andariel kills | 2 measured event: gold at clvl 15, revive spend, Andariel kills from the journal | 3 hero: fresh Paladin and Sorceress (the earned rows), earned | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: direction only, no default change from this card; the paired reading goes into the probe doc"
 owns:
   - "tools/provingground/scenarios/slmerc.json"
+  - "data/seeds/heldout.d/slmerc.json"
 exclusive: []
 contracts: []
 ---
@@ -46,6 +46,9 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 Worker notes: New scenario file only. Depends on TASK-75309 for the class rows.
 
 Done when: the smoke line is printed and the file committed; the paired arm is the live box.
+
+Rescope 2026-12-22: owns gains data/seeds/heldout.d/slmerc.json (the seeds the criteria register had no owned file); dependency TASK-75309 dropped; nothing in this card needs a new class row. Its own controls line names "fresh Paladin and Sorceress (the earned rows)", and both exist: `level.fresh-andariel-b-recert` (Paladin, seeds 6100-6109) and `level.fresh-andariel-sorc-b-recert` in tools/provingground/scenarios/levelfresh.json (V: grep of the row ids on main; Paladin earned kills 6140, 6141, 6199 per TASK-75309's text). Fully startable now. Sources: levelfresh.json, task-75309.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
