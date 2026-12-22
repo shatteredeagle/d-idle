@@ -5,6 +5,8 @@ decision-makers: user (popup answers on the Fable design review, 2026-11-19)
 ---
 # 0020: Proving Ground first; the player spends every point; intent arbiter; class order
 
+> status: the arbiter shadow it describes is retired (shadowout merged; owner 2026-12-22); the current docs are [docs/decisions.md](../decisions.md) (Current truth) and [docs/bot.md](../bot.md).
+
 Amends [ADR 0018](0018-fun-loop-expedition-ledger-2026-11-07.md) item 6 (skills unlock by quest or find, one free-choice point) on who spends skill points. Builds on [ADR 0016](0016-automation-ladder.md) and [ADR 0017](0017-direction-fun-first-2026-11-07.md) without changing their text. Does NOT amend [ADR 0015](0015-goals-acceptance-on-game-exe.md): its A:B acceptance framing stands until Q7 is decided.
 
 Source: the Fable design review, branch `agent/fablereview` (docs/design/fable-review-2026-11-19/, mergeq #967): [00-summary](../design/fable-review-2026-11-19/00-summary.md), [04-stat-skill-agency](../design/fable-review-2026-11-19/04-stat-skill-agency.md), [05-architecture-and-overhaul-options](../design/fable-review-2026-11-19/05-architecture-and-overhaul-options.md), [06-roadmap](../design/fable-review-2026-11-19/06-roadmap.md) section 7 (questions Q1 to Q13). Review claims are tagged V/S/U there; this ADR records only the user's choices.

@@ -1,10 +1,11 @@
 ---
 id: TASK-75390
 title: 'bossrunmetric: rowmetrics counts boss runs from the JSON boss run line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:01:00Z'
+updated_date: '2026-12-22T17:42:00Z'
 labels:
   - ops
   - bug
