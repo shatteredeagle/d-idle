@@ -300,11 +300,9 @@
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
-| pvpdeath3 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md`<br>`docs/upstream/bodies/pvp-death-penalty-body.md` | - |
-| barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/dualwire_test.go` | - |
+| barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
 | slband-sltables | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | bossrun-cancel-race | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
-| bossrun-elapsed-clock | proposed | - | `backlog/tasks/task-75341 - *.md`<br>`internal/boss/run.go`<br>`internal/boss/run_elapsed_test.go`<br>`cmd/d2bot/boss.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -351,14 +349,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 340f02036b 12-21 23:41 `Merge agent/barbduals-wire: Merge branch 'main' into barbduals-wire` (barbduals-wire)
+- d8328bcb9f 12-21 23:38 `Merge branch 'main' into barbduals-wire` (-)
+- 725391e526 12-21 23:24 `Merge agent/bossrun-elapsed-clock: Merge branch 'main' into bossrun-elapsed-clock` (bossrun-elapsed-clock)
+- 10acfe06a9 12-21 23:21 `Merge branch 'main' into bossrun-elapsed-clock` (-)
 - d931fe9b5b 12-21 23:02 `Merge agent/board-1221m: Merge branch 'main' into board-1221m` (board-1221m)
 - 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
 - 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
 - 91428ad901 12-21 22:44 `Merge branch 'main' into dxwirelive` (-)
 - b7d6f1f220 12-21 22:41 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
 - e584a28c28 12-21 22:39 `Merge branch 'main' into pvpdeath3` (-)
-- 492337fe21 12-21 22:31 `Merge agent/board-1221l: Merge branch 'main' into board-1221l` (board-1221l)
-- 0b98805fe7 12-21 22:29 `Merge branch 'main' into board-1221l` (-)
-- bba6dfb6da 12-21 22:16 `Merge agent/barbduals: Merge branch 'main' into barbduals` (barbduals)
-- 8cb7f89f40 12-21 22:15 `Merge branch 'main' into barbduals` (-)
 <!-- statusgen:end -->

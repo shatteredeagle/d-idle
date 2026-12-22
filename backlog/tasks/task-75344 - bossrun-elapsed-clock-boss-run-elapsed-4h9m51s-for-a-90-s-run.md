@@ -1,10 +1,11 @@
 ---
 id: TASK-75344
 title: 'bossrun-elapsed-clock: boss run elapsed 4h9m51s for a 90 s run'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T03:48:00Z'
+updated_date: '2026-12-22T04:48:00Z'
 labels:
   - bot
   - bug
@@ -14,11 +15,12 @@ priority: low
 ordinal: 69209000
 card: "bossrun-elapsed-clock"
 no_milestone: "defect from QN6110 night run 2026-12-18"
-branch: agent/board-1221m
+branch: agent/bossrun-elapsed-clock
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: boss.Steady (internal/boss/run.go) wraps bossGame.Now so a clock source switch (wall/lockstep, pause) no longer reaches Result.Elapsed; exact source of the 4h9m jump is U; unit tests TestSteady*"
+evidence: "go test -p 1 ./internal/boss ./cmd/d2bot; GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a boss run whose logged elapsed matches its duration"
@@ -39,7 +41,7 @@ Evidence (V, read in the log): QN6110 night-2026-12-18-L bot logs, 'boss run' li
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Test with the fake clock: res.Elapsed equals the same clock source as the run start (t0), also when the clock is scaled or jumps
+- [x] #1 Test with the fake clock: res.Elapsed equals the same clock source as the run start (t0), also when the clock is scaled or jumps
 - [ ] #2 Live check: a boss run line shows elapsed consistent with the run's duration (no hours for a 90 s run)
 - [ ] #3 Live check: a boss run whose logged elapsed matches its duration (live check)
 <!-- AC:END -->

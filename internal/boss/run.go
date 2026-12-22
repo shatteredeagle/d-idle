@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/nav"
@@ -109,6 +110,37 @@ type runner struct {
 	heroPct   int        // hero life percent at the last view seen by seeHero; valid when heroSeen
 	heroSeen  bool
 	yielded   bool // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
+}
+
+// MaxClockStep is the largest gap between two consecutive Steady reads that is taken as game time. The boss loop reads
+// the clock every tick (slices of seconds, one travel or explore call at most a few minutes), so a bigger step, or a step
+// backwards, is the clock source changing under the run (wall to lockstep virtual time or back, a paused clock resuming,
+// a rescaled clock) and not time that passed in the fight (card bossrun-elapsed-clock: 4h9m51s logged for a 90 s run; U
+// which source switch it was, the offline fix makes every switch harmless).
+const MaxClockStep = 30 * time.Minute
+
+// Steady turns a clock that may change source mid-run into one that never jumps: a step backwards or beyond
+// MaxClockStep counts as zero time, so a difference of two readings is real elapsed time and stays on one source.
+type Steady struct {
+	mu  sync.Mutex
+	raw time.Time // last raw reading, zero before the first
+	out time.Time // the value handed out last
+}
+
+// Now reads the clock through now (the world's Now).
+func (s *Steady) Now(now func() time.Time) time.Time {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r := now()
+	if s.raw.IsZero() {
+		s.raw, s.out = r, r
+		return r
+	}
+	if d := r.Sub(s.raw); d > 0 && d <= MaxClockStep {
+		s.out = s.out.Add(d)
+	}
+	s.raw = r
+	return s.out
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.

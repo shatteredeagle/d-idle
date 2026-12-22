@@ -66,6 +66,7 @@ var slotName = hand.SlotNames
 type Cand struct {
 	Unit      d2.Unit
 	Name      string
+	Code      string // base item code (gear package key), "" when unknown
 	Score     float64
 	Slots     []int // body locations it can go to
 	TwoHanded bool
@@ -150,6 +151,7 @@ func Candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats) Cand {
 	}
 	b := db.Items[u.Class]
 	c.Name = b.Name
+	c.Code = b.Code
 	if b.Display != "" {
 		c.Name = b.Display
 	}
@@ -369,7 +371,69 @@ const (
 // ChooseGear picks the equip swaps. eq holds what is worn by body location, pack the candidates (pack items and,
 // for shopping, vendor stock). It never plans a two-handed weapon over a worn shield, and never a shield over a
 // two-handed weapon, so no swap needs a second unequip. Swaps come out in slot order, one per slot (rings: up to two).
-func ChooseGear(eq map[int]Cand, pack []Cand) []Swap {
+func ChooseGear(eq map[int]Cand, pack []Cand) []Swap { return ChooseGearFor("", 0, eq, pack) }
+
+// ChooseGearFor is ChooseGear plus the dual-wield rule: when the build's main attack at clvl needs a weapon in both
+// hands (gear.SecondWeapon, data in the build's main_attack row and skills.txt), the left hand takes the one-hand
+// weapon it names instead of the shield or the empty hand. An empty build or a build with no pair need changes nothing.
+func ChooseGearFor(build string, clvl int, eq map[int]Cand, pack []Cand) []Swap {
+	out := chooseGear(eq, pack)
+	if build == "" {
+		return out
+	}
+	return pairOffhand(build, clvl, eq, pack, out)
+}
+
+// pairOffhand rewrites the left-hand swap of out so a pair-needing main attack is castable.
+func pairOffhand(build string, clvl int, eq map[int]Cand, pack []Cand, out []Swap) []Swap {
+	if !gear.NeedsPair(build, clvl) {
+		return out
+	}
+	main, off := eq[d2.BodyRHand], eq[d2.BodyLHand]
+	for i := range out {
+		switch out[i].Slot {
+		case d2.BodyRHand:
+			main = out[i].Item
+		case d2.BodyLHand:
+			off = out[i].Item
+		}
+	}
+	var cands []Cand
+	for _, c := range pack {
+		if c.Usable && c.Code != "" && c.Unit.ID != main.Unit.ID && !c.TwoHanded {
+			cands = append(cands, c)
+		}
+	}
+	sort.SliceStable(cands, func(i, j int) bool { return cands[i].Score > cands[j].Score })
+	codes := make([]string, len(cands))
+	for i, c := range cands {
+		codes[i] = c.Code
+	}
+	code := gear.SecondWeapon(build, clvl, gear.Equipped{Weapon: main.Code, Offhand: off.Code}, codes)
+	if code == "" {
+		return out
+	}
+	var pick Cand
+	for _, c := range cands {
+		if c.Code == code {
+			pick = c
+			break
+		}
+	}
+	var old *Cand
+	if c, ok := eq[d2.BodyLHand]; ok {
+		old = &c
+	}
+	kept := out[:0:0]
+	for _, sw := range out {
+		if sw.Slot != d2.BodyLHand {
+			kept = append(kept, sw)
+		}
+	}
+	return append(kept, Swap{Item: pick, Slot: d2.BodyLHand, Gain: pick.Score, Old: old})
+}
+
+func chooseGear(eq map[int]Cand, pack []Cand) []Swap {
 	var out []Swap
 	better := func(n Cand, old *Cand) (float64, bool) {
 		if !n.Usable {
