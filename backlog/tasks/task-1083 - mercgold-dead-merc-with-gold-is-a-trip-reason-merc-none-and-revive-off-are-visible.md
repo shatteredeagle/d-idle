@@ -13,6 +13,7 @@ labels:
   - bug
   - unverified-live
   - lane-bot
+  - merged-not-verified
 milestone: m-15
 dependencies: []
 priority: medium

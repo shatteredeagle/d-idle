@@ -11,6 +11,7 @@ updated_date: '2026-11-29T20:09:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-9
 dependencies:
   - TASK-1284

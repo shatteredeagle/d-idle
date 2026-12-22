@@ -85,7 +85,6 @@
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | castlen | deferred | - | `internal/combat/castgap.go`<br>`internal/combat/castgap_test.go`<br>`internal/combat/classdata/basic.json`<br>`docs/fixcastgap.md` | - |
 | sorcstatic | deferred | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
-| respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | necroneeds | deferred | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go` | - |
 | necroarena | deferred | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
@@ -96,7 +95,6 @@
 | goldfloor | deferred | - | `internal/loot/goldfloor.go`<br>`internal/loot/goldfloor_test.go` | - |
 | antidotestack | deferred | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
-| bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | affixrows | deferred | - | `internal/danger/affixrows.json`<br>`internal/danger/affixrows_test.go` | - |
 | earlyrules | deferred | - | `internal/combat/classdata/earlyrules.json`<br>`docs/research/earlyrules-2026-12-05.md` | - |
 | andgateladder | deferred | - | `docs/research/andariel-gate-ladder-2026-12.md` | - |
@@ -107,7 +105,6 @@
 | gaspotions | deferred | - | `docs/research/gas-potion-leveling-2026-12.md` | - |
 | townchip | deferred | - | `docs/research/andariel-chip-retreat-2026-12.md` | - |
 | bloodpool | deferred | - | `docs/research/andariel-terrain-kite-2026-12.md` | - |
-| elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
 | kolbotsorccaps | deferred | - | `data/capabilities/proven.json` | - |
 | kolbotsorcmeasure | deferred | - | `docs/probes/kolbot-sorceress-arena-2026-12.md` | - |
 | kolbotdruid | deferred | - | `internal/combat/aim.go`<br>`internal/combat/aim_test.go` | - |
@@ -148,7 +145,6 @@
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | w-dualwield | deferred | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |
 | w-barb019 | deferred | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md` | - |
-| mercplayer | in-progress | - | `internal/bot/`<br>`internal/merc/`<br>`internal/task/`<br>`internal/automation/`<br>`internal/quest/baaldone.go`<br>`internal/apppreset/`<br>`internal/effcfg/effcfg_test.go`<br>`internal/env/tuning_merc.go`<br>`internal/watch/mercapi.go`<br>`cmd/d2bot/`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/golden/`<br>`docs/automation-unlocks.md`<br>`docs/merc-wire.md`<br>`docs/merc-revive.md`<br>`docs/knobs.md`<br>`internal/questboard/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md` | - |
 | w-act3b | deferred | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | abmerc | deferred | - | `tools/ab/prep`<br>`tools/ab/mercrun.sh`<br>`tools/ab/mercab.sh`<br>`tools/ab/mercan.py`<br>`tools/ab/test_mercan.py`<br>`docs/ab-merc.md`<br>`docs/ab-design.md`<br>`docs/backlog-howto.md` | - |
 | w-barb019c | deferred | - | `internal/agency`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md`<br>`backlog/tasks/task-49900 - w-barb019-Barbarian-0.1.9-data-card-farmband-family-Frenzy-kit-gate-row.md` | - |
@@ -176,24 +172,17 @@
 | assfade | deferred | - | `internal/plandata/` | - |
 | tablewire | deferred | - | `internal/leveler/build.go`<br>`internal/gear/gear.go`<br>`internal/buildlint/allowlist.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/buildfile/share_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/leveler/palzeal_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
-| pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | fid-xp-award | deferred | - | `docs/probes/fid/fid-xp-award.md` | - |
-| d2botcpu | in-progress | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
-| readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
-| srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
-| fkline | in-progress | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
@@ -272,7 +261,6 @@
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/palrepl.json`<br>`internal/scenario/palrepl_test.go`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
-| amaquiver | in-progress | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go`<br>`internal/town/ammo_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
@@ -297,9 +285,10 @@
 | portalwire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/portalwire_test.go` | - |
 | censusdocs | proposed | - | `docs/invariants.md`<br>`docs/splits.md`<br>`docs/campaign.md` | - |
 | goalpatch | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
-| beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
+| forkcad | proposed | - | `docs/process/fork-sync-cadence.md` | - |
+| forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
@@ -309,23 +298,41 @@
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
-| silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go` | - |
+| silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go`<br>`internal/setup/setup_test.go`<br>`cmd/d2dsetup/wizardclass_test.go`<br>`cmd/didlebundle/wizard_test.go`<br>`internal/setup/web_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
-| planmerged | proposed | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
+| planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
-| hygexempt | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
+| decisions1222 | proposed | - | `docs/decisions.md`<br>`docs/adr/0020-proving-ground-and-stat-skill-agency.md`<br>`release/gates.json`<br>`docs/process/gate-evidence-plan-2026-12-10.md`<br>`docs/upstream/pr-body-corrections-2026-12-22.md` | - |
 | drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
-| doorbench | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/seeds/heldout.d/doorbench.json`<br>`data/doorbench/`<br>`internal/scenario/scenario.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/doorbench.py`<br>`docs/probes/doorbench-2026-12-22.md` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
+| sorcfloors | proposed | - | `backlog/tasks/` | - |
+| act1endrow | proposed | - | `data/questboard/act1-earned.json` | - |
+| act1epicdoc | proposed | - | `docs/epics/epic-act1.md`<br>`docs/act1check.md` | - |
+| act1rowrefresh | proposed | - | `data/stepgrounds/verdicts/step.act1.json`<br>`data/stepgrounds/verdicts/drill.tools.json` | - |
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
-| stoponfight | proposed | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json` | - |
-| bossrunmetric | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
-| pvpdeath7 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
+| necrogate | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/lines_test.go`<br>`docs/probes/necrogate-2026-12-22.md` | - |
+| kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
+| queuefeeder | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`tools/idle-report.sh`<br>`tools/idle-report_test.sh`<br>`docs/process/queue-feeder.md` | - |
+| jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
+| effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
+| necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
+| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
+| startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py` | - |
+| alsomain | proposed | - | `tools/ci/check.sh` | - |
+| epiclabels | proposed | - | `backlog/tasks/` | - |
+| darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
+| freshgame | proposed | - | `internal/bot/farmreset.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/freshgame_test.go` | - |
+| beltlift | proposed | - | `internal/town/beltlift_test.go` | - |
+| cheatsrespec | proposed | - | `docs/cheats.md` | - |
+| cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
+| catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
+| monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -372,14 +379,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7030d2b202 12-22 12:25 `Merge agent/pvpdeath7: Merge branch 'main' into pvpdeath7` (pvpdeath7)
-- 8fc9bf819e 12-22 12:23 `Merge branch 'main' into pvpdeath7` (-)
-- 28a3cf8b52 12-22 12:19 `Merge agent/bossrunmetric: Merge branch 'main' into bossrunmetric` (bossrunmetric)
-- 59e9460fd3 12-22 12:19 `Merge agent/stoponfight: Merge branch 'main' into stoponfight` (stoponfight)
-- 71981073e5 12-22 12:16 `Merge branch 'main' into bossrunmetric` (-)
-- 408c53c4fd 12-22 12:16 `Merge branch 'main' into stoponfight` (-)
-- b903d243d8 12-22 12:06 `Merge agent/andygate: Merge branch 'main' into andygate` (andygate)
-- 069cb9d821 12-22 12:03 `Merge branch 'main' into andygate` (-)
-- 3b8dcd90da 12-22 11:52 `Merge agent/act2entryrow: Merge branch 'main' into act2entryrow` (act2entryrow)
-- fcaca90ba4 12-22 11:48 `Merge branch 'main' into act2entryrow` (-)
+- 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
+- b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
+- 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
+- a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
+- 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
+- 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
+- ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
+- fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
+- 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
+- 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 <!-- statusgen:end -->

@@ -1,10 +1,13 @@
 ---
 id: TASK-75368
-title: 'hygexempt: verify_all_ticked exempts play-change Verify cards that carry a live-checks row'
-status: Proposed
+title: >-
+  hygexempt: verify_all_ticked exempts play-change Verify cards that carry a
+  live-checks row
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:24:00Z'
+updated_date: '2026-12-22T17:41:00Z'
 labels:
   - ops
   - chore

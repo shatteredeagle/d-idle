@@ -3,7 +3,7 @@ id: TASK-75367
 title: >-
   fablegaps: one table of every Fable review recommendation, its card and what
   blocks it
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:03:00Z'
