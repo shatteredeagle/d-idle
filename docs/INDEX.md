@@ -1524,6 +1524,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [detmb-prep.md](probes/detmb-prep.md): detmb prep: the two d2d binaries for the monster-block hash check (status: prep record for TASK-74979 (card detmb). Written 2026-12-17. No fork code or patch text here.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
 - [dmgunits-paladin-2026-12-18.md](probes/dmgunits-paladin-2026-12-18.md): dmgunits: six Paladin pairs (2026-12-18, card dmgresult) (status: result record. Numbers are lane-lab's report (R) unless tagged V (read by the writer in the lab run dir...)
+- [doorbench-2026-12-22.md](probes/doorbench-2026-12-22.md): Andariel door bench: rows and batch driver (card doorbench) (status: current. Rows and driver only; the variants are card doorbench-variants. Not run live yet (box open on the...)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
 - [drill-zip-2026-11-14.md](probes/drill-zip-2026-11-14.md): Friend pack 0.1.1 drilled on the user's original install zip (2026-11-14) (status: RUN 2026-11-14 on the worker host. Tags: V = run and output seen, S = read in the source or docs, U = not...)
 
@@ -1536,6 +1537,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkline.md](probes/dx-fkline.md): dx-fkline: one fork line with upstream main, the runner and its two fixes (status: written 2026-12-22 (card fkline, TASK-75128; plan item 11 of ../research/devctl-exit-plan-2026-12-19.md,...)
 - [dx-shipcheck.md](probes/dx-shipcheck.md): dx-shipcheck: where the d2d control socket lives and who can reach it in a shipped build (status: record of card dxshipcheck (TASK-75132, plan item 15, risk R7 of...)
 - [dx-toolsweep.md](probes/dx-toolsweep.md): dx-toolsweep: every tool that opens the d2d control socket or builds d2d arguments itself (status: record of card dxtoolsweep (plan item 4, docs/research/devctl-exit-plan-2026-12-19.md section 5.1; owner...)
