@@ -293,7 +293,6 @@
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
-| lockcap | proposed | - | `docs/process/mergeq-lock-age-cap-2026-12-21.md` | - |
 | causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
 | cfg3wire | proposed | - | `tools/ci/check.sh` | - |
 | cfg3arm | proposed | - | `tools/provingground/run.sh` | - |

@@ -254,7 +254,6 @@ docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
-docs/process/mergeq-lock-age-cap-2026-12-21.md  credit-runner  lockcap
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc

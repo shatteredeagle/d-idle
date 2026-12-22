@@ -1,10 +1,11 @@
 ---
 id: TASK-75326
 title: 'lockcap: age cap and needs-you line for an unjudgeable merge lock'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:15:00Z'
+updated_date: '2026-12-22T02:10:00Z'
 labels:
   - ops
   - chore
