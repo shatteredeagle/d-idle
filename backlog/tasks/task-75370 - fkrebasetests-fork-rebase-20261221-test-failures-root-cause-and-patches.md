@@ -16,6 +16,7 @@ no_milestone: "docs note for a fork rebase round"
 branch: agent/fkrebasetests
 lane: next
 verified: U
+controls: "free: docs note; the cited runs are fork test differentials, not gate or baseline evidence"
 
 owns:
   - "docs/probes/fork-rebase-20261221-tests.md"
