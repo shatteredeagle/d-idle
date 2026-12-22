@@ -348,7 +348,7 @@ func NewSteps(d *Deps) []StepDef {
 		{
 			ID: StepCharacter, Title: "Create the first throwaway test character",
 			Hold: func(s *State) string {
-				if s.CharName == "" {
+				if s.CharName == "" || s.CharClass == "" {
 					return "choose a character name and class"
 				}
 				return ""
@@ -375,7 +375,7 @@ func NewSteps(d *Deps) []StepDef {
 				}
 				class := s.CharClass
 				if class == "" {
-					class = "sorceress"
+					return errors.New("create character step: no class chosen (charClass is empty)")
 				}
 				if _, ok := launch.ClassClick[class]; !ok {
 					return fmt.Errorf("unknown class %q", class)

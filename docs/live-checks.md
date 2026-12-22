@@ -244,3 +244,7 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75337 beltmp | - | lane-lab arm group: no more belt layout: could not move a potion out lines; belt mp column filled after town; kit trip cap reached (needs_potions) per arm drops from ~50 to near 0; deaths per arm not  | earned run on the shipping engine, writes after start: 0 | open |
 | TASK-75382 g1paldoc | #2 | Live check: none: reads run dirs of the worker host, no game (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75400 hygsweep | #3 | Live check: tools/backlog/hygiene.py --check-baseline shows in_progress_idle <= 10 and dead_dependency <= 32 on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75392 kitgaterecheck | #2 | Live check: none: docs only, claims checked against code on main (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75411 codegraphdoc | #2 | Live check: owner reads the verdict and says keep or drop the helper (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75407 act1floors | #3 | Live check: none: docs and data audit only, nothing ran; floors are not exercised live (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75423 verifyrows | #2 | Live check: hygiene.py verify_all_ticked is at most 99 on main after merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
