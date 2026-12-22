@@ -367,7 +367,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d43bde6494 12-22 12:50 `Merge agent/lab-cards-2026-12-22: Merge branch 'main' into lab-cards-2026-12-22` (lab-cards-2026-12-22)
 - a0a0b9f42f 12-22 12:50 `Merge agent/necrogate: Merge branch 'main' into necrogate` (necrogate)
+- 122537dcc4 12-22 12:42 `Merge branch 'main' into lab-cards-2026-12-22` (-)
 - 2f5792de5f 12-22 12:42 `Merge branch 'main' into necrogate` (-)
 - 7030d2b202 12-22 12:25 `Merge agent/pvpdeath7: Merge branch 'main' into pvpdeath7` (pvpdeath7)
 - 8fc9bf819e 12-22 12:23 `Merge branch 'main' into pvpdeath7` (-)
@@ -375,6 +377,4 @@
 - 59e9460fd3 12-22 12:19 `Merge agent/stoponfight: Merge branch 'main' into stoponfight` (stoponfight)
 - 71981073e5 12-22 12:16 `Merge branch 'main' into bossrunmetric` (-)
 - 408c53c4fd 12-22 12:16 `Merge branch 'main' into stoponfight` (-)
-- b903d243d8 12-22 12:06 `Merge agent/andygate: Merge branch 'main' into andygate` (andygate)
-- 069cb9d821 12-22 12:03 `Merge branch 'main' into andygate` (-)
 <!-- statusgen:end -->
