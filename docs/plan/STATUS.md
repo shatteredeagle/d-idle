@@ -296,7 +296,6 @@
 | stopread | proposed | - | `tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
-| silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |

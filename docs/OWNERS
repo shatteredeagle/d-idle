@@ -418,8 +418,6 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
-internal/effcfg/effcfg.go  credit-runner  silentsorcl
-internal/effcfg/effcfg_test.go  credit-runner  silentsorcl
 internal/env/retired_*.go  credit-runner  census2bh
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
