@@ -1,10 +1,13 @@
 ---
 id: TASK-75429
-title: 'verifyrows2: three more all-ticked Verify cards (75394, 75396, 75405) closed or given live-checks rows'
-status: Proposed
+title: >-
+  verifyrows2: three more all-ticked Verify cards (75394, 75396, 75405) closed
+  or given live-checks rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:45:00Z'
+updated_date: '2026-12-22T20:23:00Z'
 labels:
   - docs
   - chore
