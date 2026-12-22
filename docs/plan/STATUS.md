@@ -245,7 +245,7 @@
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
-| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
+| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md`<br>`docs/decisions.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
@@ -380,6 +380,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d84e9b8f67 12-22 15:14 `Merge agent/leverfreeze: leverfreeze: decisions.md line for the 2026-12-20 lever freeze (card lanedec-freeze, TASK-75254)` (leverfreeze)
 - 40dbb4027d 12-22 15:14 `Merge agent/fabletrack2: fabletrack2: re-audit of the 15 boxes on origin/main (tick #15, rewrite MISSING lines)` (fabletrack2)
 - 1ccc7a8d94 12-22 15:14 `Merge agent/verifyrows2: verifyrows2: 75396 and 75405 Done, 75394 live-checks row` (verifyrows2)
 - 3d60416090 12-22 15:14 `Merge agent/lab-cards-2026-12-22b: lab: evidence line for TASK-21500 necro-b read` (lab-cards-2026-12-22b)
@@ -389,5 +390,4 @@
 - a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
 - 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
 - 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
-- ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 <!-- statusgen:end -->
