@@ -10,7 +10,6 @@ labels:
   - probe
   - lane-lab
 dependencies:
-  - TASK-75309
   - TASK-75217
 priority: medium
 size: L
@@ -28,6 +27,7 @@ controls: "1 claim: on earned runs the SoloLeveling Start table kills Andariel m
 owns:
   - "tools/provingground/scenarios/slnecroab.json"
   - "docs/probes/necro-ab-2026-12-21.md"
+  - "data/seeds/heldout.d/slnecroab.json"
 exclusive: []
 contracts: []
 ---
@@ -50,6 +50,9 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 Worker notes: Owner decision D3: default stays the summoner table until this earned A/B reads. Files: the scenario file and the probe doc only. Depends on TASK-75309 (earned Necromancer rows) and TASK-75217 (necroband, so the summoner bands are fixed first); the lab lead runs it, not a worker.
 
 Done when: the smoke line is printed and the probe doc holds the table; or the doc says the runs could not start and why.
+
+Rescope 2026-12-22: owns gains data/seeds/heldout.d/slnecroab.json (the seeds the criteria register had no owned file); dependency TASK-75309 dropped: the two Necromancer rows it wanted already exist in tools/provingground/scenarios/levelfresh.json (V): `level.fresh-andariel-necro-b` (build sololeveling_necromancer_start, Earned, seeds 2860-2865) and `level.fresh-andariel-necro-c` (necromancer_summoner_normal30, Earned, seeds 2866-2871). They have 6 seeds per arm, not the 8 plus 2 spares this card needs, so AC 1 registers its own seed set in `slnecroab.json` rows (same build keys and knobs as those two rows) rather than waiting for 75309. TASK-75217 stays: summoner bands first (Worker notes). Sources: levelfresh.json, task-75309.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -12,6 +12,7 @@ labels:
   - ops
   - chore
   - lane-bot
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000

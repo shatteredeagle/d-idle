@@ -269,15 +269,22 @@ func (r *Runner) startFreshGame(ctx context.Context, s *d2.Snapshot) error {
 
 // startFreshGameDiff is startFreshGame for a goal's own difficulty (noTarget): same guard, record and forget.
 func (r *Runner) startFreshGameDiff(ctx context.Context, diff string) error {
+	_, err := r.tryFreshGameDiff(ctx, diff)
+	return err
+}
+
+// tryFreshGameDiff is startFreshGameDiff that also says whether a game was started: false with a nil error means the
+// guard refused it (one in flight, or the last ended under freshDebounce ago).
+func (r *Runner) tryFreshGameDiff(ctx context.Context, diff string) (bool, error) {
 	if !r.freshBusy.CompareAndSwap(false, true) {
 		r.e.Log.Info("fresh game already in flight: this request is a no-op")
-		return nil
+		return false, nil
 	}
 	defer r.freshBusy.Store(false)
 	// the least time between the end of one fresh game and the start of the next (a real one costs 15 s)
 	if last := r.freshEnd.Load(); last != 0 && r.e.Clock.Now().Sub(time.Unix(0, last)) < freshDebounce {
 		r.e.Log.Warn("fresh game ignored: the last one ended moments ago", "debounce", freshDebounce)
-		return nil
+		return false, nil
 	}
 	defer func() { r.freshEnd.Store(r.e.Clock.Now().UnixNano()) }()
 	r.loop.farm.fresh = append(r.loop.farm.fresh, r.e.Clock.Now())
@@ -289,5 +296,5 @@ func (r *Runner) startFreshGameDiff(ctx context.Context, diff string) error {
 		// after 38 fresh games) and syncGames cannot forget: the cleared set belongs to the old game.
 		r.forgetGame()
 	}
-	return err
+	return true, err
 }

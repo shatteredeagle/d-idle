@@ -1,10 +1,11 @@
 ---
 id: TASK-75407
 title: 'act1floors: Act 1 leg-by-leg floor table per class'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:23:00Z'
+updated_date: '2026-12-22T19:18:00Z'
 labels:
   - docs
   - probe
