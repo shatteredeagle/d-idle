@@ -18,7 +18,7 @@ card: "skp-necromancer-summoner"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for necromancer/summoner; GREEN in 2 of 3 zero-write runs"
+evidence: "runs: loadout.necromancer-summoner-cheated seed 11, round 2 RED and round 3 BLOCKED on the census only (CHEATED, 1 seed): Teeth 587, Bone Armor 17 buff lines; docs/probes/skill-proof-round2-2026-12-01.md section 3 and skill-proof-round3-2026-12-01.md"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

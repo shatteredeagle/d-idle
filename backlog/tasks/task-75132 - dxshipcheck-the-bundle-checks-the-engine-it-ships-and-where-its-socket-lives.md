@@ -11,7 +11,6 @@ labels:
   - lane-ship
 milestone: m-8
 dependencies:
-  - TASK-75127
   - TASK-75166
   - TASK-75167
 priority: high
@@ -21,7 +20,7 @@ branch: agent/dxshipcheck
 lane: later
 verified: U
 partial: true
-partial_reason: "box 1 (launcher caps check refusing when a shipped verb is missing) waits for dxwirelive (TASK-75127) to say what a deployed binary answers; box 2's wiring is carried by shipwire (TASK-75166, launcher) and d2botsock (TASK-75167, d2bot); the container part is merged. Re-scoped by backlog cleanup 2026-12-20"
+partial_reason: "box 1 (launcher caps check refusing when a shipped verb is missing) is no longer blocked on dxwirelive (TASK-75127, Done); it is open work for the launcher owner. Box 2 wiring is carried by shipwire (TASK-75166, launcher, Proposed) and d2botsock (TASK-75167, d2bot, Proposed); the container part is merged. hygsweep dropped its dependency on this card. Text refreshed 2026-12-22"
 owns:
   - "cmd/didlebundle/enginecheck.go"
   - "cmd/didlebundle/enginecheck_test.go"
