@@ -75,10 +75,10 @@ type TownTuning struct {
 
 func DefaultTownTuning() TownTuning {
 	return TownTuning{
-		HealBelowLifePct: 70, HealBelowManaPct: 30,
+		HealBelowLifePct: 99, HealBelowManaPct: 99,
 		TripMinHPPotions: 2, TripMinMPPotions: 1, TripBeltColumnPct: 50, TripPackUsedPct: 80, TripRepairPct: 20,
 		BeltFillPct: 100, TPScrollTarget: 2, TPTomeTarget: 7, LooseScrollKeep: 2, TPReserve: 2, TPTomeMinGold: 450, IDScrollTarget: 2, MinGoldReserve: 100, KeyTarget: 0,
-		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
+		RepairBelowPct: 30, StashGoldBase: 0, StashGoldPerLvl: 100, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
 		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, BeltTrigger: 1, MPCapEarly: 0, MPCapLevel: 0, PotionSpendPct: 70, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
 		TPFirstLevel: 0, TPScrollPotions: 2, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, EquipKindFails: 2,
