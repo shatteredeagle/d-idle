@@ -17,16 +17,15 @@ no_milestone: "coordinator decision 2026-12-22 (epics carry no lane-*, docs/back
 branch: agent/epichyg
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: hygiene.py no_lane_label skips epic-* cards (card key convention); test added; count 17 -> 0 (936, 945 and the rest were epics). Offline.
 live_check: "hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge"
 owns:
   - "tools/backlog/hygiene.py"
   - "tools/backlog/test_hygiene.py"
 exclusive: []
 contracts: []
+evidence: python3 -I tools/backlog/test_hygiene.py OK (24); hygiene.py shows no_lane_label 0
 ---
 
 ## Description
@@ -37,6 +36,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 hygiene.py no_lane_label skips epic cards (how epics are identified: card key or label epic; read the code), with a test for epic and non-epic
+- [x] #1 hygiene.py no_lane_label skips epic cards (how epics are identified: card key or label epic; read the code), with a test for epic and non-epic
 - [ ] #2 Live check: hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge (live check)
 <!-- AC:END -->
