@@ -17,8 +17,6 @@ ordinal: 606000
 card: "skp-barbarian-warcry"
 branch: agent/skillmatrix
 lane: parked
-ship: on
-evidence: "scenario rows for barbarian/warcry; GREEN in 2 of 3 zero-write runs"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

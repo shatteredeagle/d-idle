@@ -1,7 +1,7 @@
 ---
 id: TASK-75303
 title: 'amaquiver: restock arrows at 40 percent and skip the trip budget for ammo'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
