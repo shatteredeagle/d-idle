@@ -30,7 +30,6 @@ import (
 	"sort"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"d2lod-bot/internal/d2dctl"
@@ -400,7 +399,6 @@ func startEngine(bin, data string, flags []string, seed string, log io.Writer) (
 	}
 	cmd := exec.Command(bin, args...)
 	cmd.Env = append(os.Environ(), "HOME="+home)
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	tail := &tailBuf{max: 2000}
 	cmd.Stdout, cmd.Stderr = tail, tail
 	if err := cmd.Start(); err != nil {
@@ -446,11 +444,13 @@ func (e *engine) stop() {
 		e.c.Close()
 	}
 	if e.cmd.Process != nil {
-		syscall.Kill(-e.cmd.Process.Pid, syscall.SIGTERM)
+		if e.cmd.Process.Signal(os.Interrupt) != nil {
+			e.cmd.Process.Kill()
+		}
 		select {
 		case <-e.exited:
 		case <-time.After(5 * time.Second):
-			syscall.Kill(-e.cmd.Process.Pid, syscall.SIGKILL)
+			e.cmd.Process.Kill()
 			<-e.exited
 		}
 	}
