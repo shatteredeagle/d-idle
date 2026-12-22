@@ -66,8 +66,8 @@ func LoadClasses(plan fs.FS) ([]Class, string, error) {
 	return out, def, nil
 }
 
-// planClassIDs lists the classes named by build-*.json headers; a table without a class key is the Sorceress's (as in
-// cmd/d2dsetup/wizardclass.go).
+// planClassIDs lists the classes named by build-*.json headers; a table without a class key is an error that names the
+// file (as in cmd/d2dsetup/wizardclass.go).
 func planClassIDs(plan fs.FS) (map[string]bool, error) {
 	ents, err := fs.ReadDir(plan, ".")
 	if err != nil {
@@ -91,7 +91,7 @@ func planClassIDs(plan fs.FS) (map[string]bool, error) {
 		}
 		c := strings.ToLower(h.Class)
 		if c == "" {
-			c = "sorceress"
+			return nil, fmt.Errorf("plan table %s has no class header", n)
 		}
 		have[c] = true
 	}

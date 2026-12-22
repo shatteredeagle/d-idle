@@ -373,6 +373,13 @@ func gameDirMode(t *testing.T, withPatch bool) {
 	if err := w.SetInputs(Inputs{CharName: "Wizbot"}); err != nil {
 		t.Fatal(err)
 	}
+	// a name without a class still holds: no default class
+	if err := w.Run(context.Background()); err != nil || created || w.View().Done {
+		t.Fatalf("ran without a class: %v created=%v", err, created)
+	}
+	if err := w.SetInputs(Inputs{CharClass: "necromancer"}); err != nil {
+		t.Fatal(err)
+	}
 	if err := w.Run(context.Background()); err != nil {
 		t.Fatalf("%v\n%v", err, w.View().Log)
 	}
@@ -384,6 +391,35 @@ func gameDirMode(t *testing.T, withPatch bool) {
 		if (s.ID == StepInstallD2 || s.ID == StepInstallLo) && s.Status != StepSkipped {
 			t.Errorf("%s should be skipped", s.ID)
 		}
+	}
+}
+
+// The create step names the missing class instead of clicking the Sorceress; two classes reach the creator as given.
+func TestCharacterStepNeedsClass(t *testing.T) {
+	var got []string
+	d := NewDeps(NewEnv())
+	d.Config = func(s *State) (launch.Config, error) { return launch.Config{Root: s.DataDir}, nil }
+	d.CreateCharacter = func(ctx context.Context, c launch.Config, n, cl string) error { got = append(got, cl); return nil }
+	var step StepDef
+	for _, st := range NewSteps(d) {
+		if st.ID == StepCharacter {
+			step = st
+		}
+	}
+	if step.Do == nil {
+		t.Fatal("no character step")
+	}
+	err := step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot"}}, &Run{})
+	if err == nil || !strings.Contains(err.Error(), "no class") {
+		t.Fatalf("empty class: %v", err)
+	}
+	for _, c := range []string{"sorceress", "necromancer"} {
+		if err := step.Do(context.Background(), &State{Inputs: Inputs{CharName: "Wizbot", CharClass: c}}, &Run{}); err != nil {
+			t.Fatalf("%s: %v", c, err)
+		}
+	}
+	if strings.Join(got, ",") != "sorceress,necromancer" {
+		t.Fatalf("created %v", got)
 	}
 }
 
