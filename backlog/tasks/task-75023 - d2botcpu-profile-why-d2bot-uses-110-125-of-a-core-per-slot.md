@@ -1,7 +1,7 @@
 ---
 id: TASK-75023
 title: 'd2botcpu: profile why d2bot uses 110-125% of a core per slot'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-18T05:23:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-18 07:17'
+remaining: "AC 1 pprof of an idle and a fighting slot and AC 2 cheap hot spots, both need a running lab slot with D2BOT_PPROF_HTTP=1. (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
 ---
 
 ## Description

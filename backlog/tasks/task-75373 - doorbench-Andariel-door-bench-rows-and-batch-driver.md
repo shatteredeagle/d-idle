@@ -1,10 +1,11 @@
 ---
 id: TASK-75373
 title: 'doorbench: Andariel door bench rows and batch driver'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:54:00Z'
+updated_date: '2026-12-22T17:41:00Z'
 labels:
   - bot
   - drill

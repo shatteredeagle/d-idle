@@ -18,8 +18,6 @@ ordinal: 615000
 card: "skp-paladin-hammerdinzeal"
 branch: agent/skillmatrix
 lane: later
-ship: on
-evidence: "scenario rows for paladin/hammerdin_zeal; GREEN in 2 of 3 zero-write runs"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

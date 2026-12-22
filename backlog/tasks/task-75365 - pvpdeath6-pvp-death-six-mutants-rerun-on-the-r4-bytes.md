@@ -1,7 +1,7 @@
 ---
 id: TASK-75365
 title: 'pvpdeath6: pvp-death six mutants rerun on the r4 bytes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:02:00Z'
