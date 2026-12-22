@@ -272,6 +272,7 @@ docs/probes/mana-supply-2026-12-22.md  credit-runner  manasupply
 docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
 docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
 docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
+docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
@@ -285,6 +286,7 @@ docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
+docs/process/queue-feeder.md  credit-runner  feederdry
 docs/process/queue-feeder.md  credit-runner  queuefeeder
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
@@ -410,6 +412,7 @@ internal/d2/classtraits_test.go  credit-runner  manasupply
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
+internal/d2dctl/journal_site_internal_test.go  credit-runner  ctlsite
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
 internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
@@ -566,8 +569,10 @@ tools/backlog/test_hygiene.py  credit-runner  epichyg
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
+tools/ci/docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/literalcount-baseline.json  credit-runner  litwide
 tools/ci/literalcount.py  credit-runner  litwide
+tools/ci/test_docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/test_literalcount.py  credit-runner  litwide
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
@@ -621,7 +626,9 @@ tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  credit-runner  act2row2
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
+tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
+tools/queue-feeder_test.sh  credit-runner  feederdry
 tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiclient

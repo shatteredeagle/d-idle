@@ -243,7 +243,7 @@
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
-| ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
+| ctlsite | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_site_internal_test.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
@@ -333,7 +333,9 @@
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
 | act2row2 | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2row2.json` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
+| feederdry | proposed | - | `tools/queue-feeder.sh`<br>`tools/queue-feeder_test.sh`<br>`docs/process/queue-feeder.md` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
+| orphanexcl | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene.py` | - |
 | fkfollow2 | in-progress | - | `docs/probes/dx-fkfollow2.md` | - |
 | towernomerc | proposed | - | `internal/env/tuning_route.go`<br>`internal/task/route.go`<br>`internal/bot/routeguard.go` | - |
 | andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
@@ -346,6 +348,7 @@
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
+| crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -392,14 +395,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7abca74c04 12-22 18:07 `Merge agent/obscards: obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate` (obscards)
-- aa2938aa55 12-22 18:07 `Merge agent/lab-cards-2026-12-22c: lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248` (lab-cards-2026-12-22c)
-- 1b1a5808db 12-22 18:06 `Merge agent/detfloor73: Merge branch 'main' into detfloor73` (detfloor73)
-- f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
-- 388ce15198 12-22 18:02 `Merge branch 'main' into detfloor73` (-)
-- e744a5b979 12-22 17:26 `Merge agent/act2row2: Merge branch 'main' into act2row2` (act2row2)
-- 409de0ebc6 12-22 17:26 `Merge agent/tripcancel: Merge branch 'main' into tripcancel` (tripcancel)
-- f367f09a7a 12-22 17:25 `Merge agent/slsmall-town: Merge branch 'main' into slsmall-town` (slsmall-town)
-- a9172b94e6 12-22 17:25 `Merge agent/manasupply: Merge branch 'main' into manasupply` (manasupply)
-- 50f8c83f7f 12-22 17:16 `Merge branch 'main' into act2row2` (-)
+- 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
+- 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
+- 495fe61917 12-22 18:38 `Merge branch 'main' into economystall` (-)
+- 548914c27b 12-22 18:38 `Merge branch 'main' into crowdtripdec` (-)
+- 2210fc50f4 12-22 18:25 `Merge agent/orphanexcl: Merge branch 'main' into orphanexcl` (orphanexcl)
+- 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
+- dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
+- dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
+- 628731c8fe 12-22 18:18 `Merge branch 'main' into orphanexcl` (-)
+- 458e8722d1 12-22 18:18 `Merge branch 'main' into goalgold` (-)
 <!-- statusgen:end -->
