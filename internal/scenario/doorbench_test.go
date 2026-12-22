@@ -190,3 +190,54 @@ func TestBenchStageExemptionIsNarrow(t *testing.T) {
 		t.Errorf("bench_stage must not allow other writes, got %v", err)
 	}
 }
+
+// The committed door bench rows (Sorceress and Paladin) with every runnable variant: the row validates, its provenance
+// passes, blocked variants are refused by name, and every variant runs the registered baseline seed block.
+func TestDoorVariantsOnCommittedRows(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := LoadFile("../../tools/provingground/scenarios/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seeds, err := os.ReadFile("../../data/seeds/heldout.d/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, dv := range v.Variants {
+		if !strings.Contains(string(seeds), `"`+dv.SeedBlock+`"`) {
+			t.Errorf("variant %s: seed block %q is not in the seed register", name, dv.SeedBlock)
+		}
+		for _, row := range f.Scenarios {
+			row.Pre.FromSave = "doorbench-test-key"
+			s, err := v.Apply(row, name)
+			if !dv.AllowsClasses(row.Matrix.Classes) {
+				if err == nil || !strings.Contains(err.Error(), "only for") {
+					t.Errorf("%s %s: wrong-class variant not refused: %v", row.ID, name, err)
+				}
+				continue
+			}
+			if dv.Blocked != "" {
+				if err == nil || !strings.Contains(err.Error(), "blocked") {
+					t.Errorf("%s %s: blocked variant not refused: %v", row.ID, name, err)
+				}
+				continue
+			}
+			if err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+				continue
+			}
+			if err := s.Validate(); err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+			}
+			if err := s.CheckProvenance(); err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+			}
+			if dv.Stage != nil && s.ExpectLabel != "Unverified" {
+				t.Errorf("%s %s: staged row label %q, want Unverified", row.ID, name, s.ExpectLabel)
+			}
+		}
+	}
+}

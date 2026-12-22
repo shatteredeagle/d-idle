@@ -1377,6 +1377,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-plan-2026-12-22.md](probes/act1-plan-2026-12-22.md): Act 1 epic plan (TASK-936), boxes against offline, lab and blocked (2026-12-22) (status: current, docs only, read from `origin/main` `6f5c65921e` (card act1plan, TASK-75371). No game, no Go,...)
 - [act1-ready-amazon-2026-12-20.md](probes/act1-ready-amazon-2026-12-20.md): Act 1 readiness audit: Amazon (2026-12-20) (status: research, docs only. Read-only audit on origin/main `3a56f49d83`: no code edit, no run, no game. Owner...)
 - [act1-ready-assassin-2026-12-20.md](probes/act1-ready-assassin-2026-12-20.md): Act 1 readiness audit: Assassin, 2026-12-20 (status: read-only offline audit (no code, no run, no game). Owner 2026-12-20: "get all classes ready for Act 1"....)
 - [act1-ready-barbarian-2026-12-20.md](probes/act1-ready-barbarian-2026-12-20.md): Act 1 readiness audit: Barbarian (2026-12-20) (status: current. Read-only audit (no code edit, no run, no game). Owner 2026-12-20: "get all classes ready for Act...)
@@ -1535,6 +1536,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dx-fkline.md](probes/dx-fkline.md): dx-fkline: one fork line with upstream main, the runner and its two fixes (status: written 2026-12-22 (card fkline, TASK-75128; plan item 11 of ../research/devctl-exit-plan-2026-12-19.md,...)
 - [dx-shipcheck.md](probes/dx-shipcheck.md): dx-shipcheck: where the d2d control socket lives and who can reach it in a shipped build (status: record of card dxshipcheck (TASK-75132, plan item 15, risk R7 of...)
 - [dx-toolsweep.md](probes/dx-toolsweep.md): dx-toolsweep: every tool that opens the d2d control socket or builds d2d arguments itself (status: record of card dxtoolsweep (plan item 4, docs/research/devctl-exit-plan-2026-12-19.md section 5.1; owner...)
 - [dx-wirelive.md](probes/dx-wirelive.md): dx-wirelive: the golden wire files against a real headless d2d (status: first run 2026-12-21 (card dxwirelive, TASK-75127). Tags: V verified by the run below, S secondary, U...)

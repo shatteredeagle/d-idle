@@ -10,7 +10,10 @@ import (
 )
 
 // DoorVariantsVersion is the version string of data/doorbench/variants.json.
-const DoorVariantsVersion = "didle.doorbench-variants/1"
+const DoorVariantsVersion = "didle.doorbench.variants/1"
+
+// DoorSeedBlock is the one seed block every door variant uses.
+const DoorSeedBlock = "baseline"
 
 // DoorVariants is data/doorbench/variants.json: the switches of the Andariel door bench (card doorvariants), one row of
 // the bench replayed with one variant applied. No variant adds a knob (lever freeze, owner 2026-12-20): a variant only
@@ -30,6 +33,11 @@ type DoorVariant struct {
 	Knobs map[string]any `json:"knobs,omitempty"`
 	// Stage is the hero state written at the door (potions, merc): SETUP, so the row is CHEATED and bench-only.
 	Stage *DoorStage `json:"stage,omitempty"`
+	// SeedBlock names the block of data/seeds/heldout.d/doorbench.json the variant runs. Every variant names "baseline" so
+	// two variants of one key are same-seed pairs.
+	SeedBlock string `json:"seed_block"`
+	// Classes, when set, limits the variant to rows of those matrix classes (a build is one class's plan table).
+	Classes []string `json:"classes,omitempty"`
 	// Blocked says why no existing knob or setup op can do this variant; Apply refuses it.
 	Blocked string `json:"blocked,omitempty"`
 }
@@ -64,6 +72,9 @@ func LoadDoorVariants(path string) (DoorVariants, error) {
 		if !validID(name) {
 			return DoorVariants{}, fmt.Errorf("%s: variant name %q", path, name)
 		}
+		if dv.SeedBlock != DoorSeedBlock {
+			return DoorVariants{}, fmt.Errorf("%s: variant %s seed_block %q, want %q (same-seed pairs)", path, name, dv.SeedBlock, DoorSeedBlock)
+		}
 		if dv.Blocked != "" && (dv.Build != "" || len(dv.Knobs) > 0 || dv.Stage != nil) {
 			return DoorVariants{}, fmt.Errorf("%s: variant %s is blocked and also sets fields", path, name)
 		}
@@ -72,6 +83,23 @@ func LoadDoorVariants(path string) (DoorVariants, error) {
 		}
 	}
 	return v, nil
+}
+
+// AllowsClasses reports whether every given class is one the variant may run on (no Classes list: all).
+func (dv DoorVariant) AllowsClasses(classes []string) bool {
+	if len(dv.Classes) == 0 {
+		return true
+	}
+	for _, c := range classes {
+		ok := false
+		for _, a := range dv.Classes {
+			ok = ok || a == c
+		}
+		if !ok {
+			return false
+		}
+	}
+	return true
 }
 
 // Names lists the variant names, sorted.
@@ -109,6 +137,9 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 		if dv.Blocked != "" {
 			return Scenario{}, fmt.Errorf("doorbench: variant %s is blocked: %s", n, dv.Blocked)
 		}
+		if !dv.AllowsClasses(base.Matrix.Classes) {
+			return Scenario{}, fmt.Errorf("doorbench: variant %s is only for %s, row %s is %s", n, strings.Join(dv.Classes, ", "), base.ID, strings.Join(base.Matrix.Classes, ", "))
+		}
 		if dv.Build != "" {
 			if build != "" && build != dv.Build {
 				return Scenario{}, fmt.Errorf("doorbench: variants set two builds (%s and %s)", build, dv.Build)
@@ -133,8 +164,10 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 	}
 	s.Pre = pre
 	s.ID = base.ID + ".door." + strings.Join(names, ".")
+	s.Variant = strings.Join(names, ".")
 	if len(stages) > 0 {
 		s.Pre.BenchStage = s.Pre.FromSave != ""
+		s.ExpectLabel = "Unverified"
 		s.Provenance = strings.TrimSpace(base.Provenance) + " BENCH-ONLY CHEATED: door variant " + strings.Join(stages, ", ") + " writes hero state at the door (potions or merc, SETUP); never evidence about play, only a comparison between variants of the same snapshot."
 	}
 	return s, nil

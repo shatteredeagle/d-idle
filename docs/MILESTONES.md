@@ -48,11 +48,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1311 | 1048 | 5 | 0 | 126 | 0 | 93 | 80% | 2026-12-22 | 307 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1312 | 1048 | 5 | 0 | 127 | 0 | 93 | 80% | 2026-12-22 | 307 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-18 Upstream PRs (decomp) | 162 | 159 | 0 | 0 | 3 | 0 | 0 | 98% | 2026-12-22 | 1 | - |
 | m-10 Backlog and merge tooling | 107 | 99 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-21 | 12 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-14 Proving Ground and lab | 239 | 175 | 2 | 0 | 21 | 0 | 38 | 73% | 2026-12-21 | 135 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
-| m-8 Fork and upstream sync | 41 | 27 | 0 | 0 | 0 | 0 | 14 | 66% | 2026-12-20 | 49 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75128 fkline |
+| m-8 Fork and upstream sync | 41 | 27 | 1 | 0 | 0 | 0 | 13 | 66% | 2026-12-20 | 44 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
 | m-21 Bot core and arbiter | 217 | 186 | 1 | 0 | 24 | 0 | 2 | 86% | 2026-12-19 | 20 | TASK-75060 readlean, TASK-973 arbmig, TASK-990 ckptlive |

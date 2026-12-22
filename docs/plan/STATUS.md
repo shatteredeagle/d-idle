@@ -193,7 +193,7 @@
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
-| fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
+| fkline | in-progress | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
@@ -362,14 +362,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6693a72f37 12-22 10:23 `Merge agent/fkline: Merge branch 'main' into fkline` (fkline)
+- 547a323b3c 12-22 10:21 `Merge branch 'main' into fkline` (-)
+- 2c1c245876 12-22 10:08 `Merge agent/silentsorc-bot: Merge branch 'main' into silentsorc-bot` (silentsorc-bot)
+- ce7849d9a8 12-22 10:06 `Merge branch 'main' into silentsorc-bot` (-)
+- 9e8aba8e97 12-22 10:04 `Merge agent/act1plan: Merge branch 'main' into act1plan` (act1plan)
+- 7a4967d2e7 12-22 10:02 `Merge branch 'main' into act1plan` (-)
 - ee0fdb7d2c 12-22 09:54 `Merge agent/hygexempt: Merge branch 'main' into hygexempt` (hygexempt)
 - 6660b4162b 12-22 09:51 `Merge branch 'main' into hygexempt` (-)
 - 0af9bcd77d 12-22 09:44 `Merge agent/fkrebasetests: Merge branch 'main' into fkrebasetests` (fkrebasetests)
 - 3052658b1f 12-22 09:42 `Merge branch 'main' into fkrebasetests` (-)
-- d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
-- 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
-- 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
-- 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
-- 7af63cd543 12-22 09:04 `Merge agent/pvpdeath5: Merge branch 'main' into pvpdeath5` (pvpdeath5)
-- 4eb9dace33 12-22 09:03 `Merge branch 'main' into pvpdeath5` (-)
 <!-- statusgen:end -->
