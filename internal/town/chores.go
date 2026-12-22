@@ -127,7 +127,7 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		add(true, "tsc", "no town portal scroll")
 	}
 	if e, ok := t.gearOf(s); ok && e.Launcher() && len(gear.Restock(e)) > 0 {
-		add(true, "ammo", "ammo low")
+		add(false, "ammo", "ammo low") // not gold-gated: an empty quiver is a dead hero (card amaquiver)
 	}
 	if lay, err := t.layout(s); err == nil {
 		if pct := t.h.Occupancy(inv, d2.ContInventory, lay.Inventory).UsedPct(); pct >= tn.TripPackUsedPct {
