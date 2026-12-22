@@ -26,6 +26,7 @@ owns:
   - "data/seeds/heldout.d/amazonassassin.json"
   - "internal/scenario/amazonassassin_rows_test.go"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive: []
 contracts: []
 evidence: python3 -I data/seeds/check.py; go run ./cmd/d2scenario validate (423 scenarios ok); go test -p 1 -run AmazonAssassin ./internal/scenario
