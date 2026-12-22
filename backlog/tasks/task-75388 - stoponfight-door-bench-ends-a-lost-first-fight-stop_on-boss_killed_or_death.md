@@ -1,10 +1,11 @@
 ---
 id: TASK-75388
 title: 'stoponfight: door bench ends a lost first fight (stop_on boss_killed_or_death)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T16:31:00Z'
+updated_date: '2026-12-22T17:42:00Z'
 labels:
   - bot
   - feature
