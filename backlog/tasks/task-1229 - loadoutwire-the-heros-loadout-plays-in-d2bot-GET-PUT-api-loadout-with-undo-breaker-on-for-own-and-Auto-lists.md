@@ -12,6 +12,7 @@ labels:
   - bot
   - feature
   - T0
+  - merged-not-verified
 milestone: m-6
 dependencies:
   - TASK-1227

@@ -12,6 +12,7 @@ labels:
   - bot
   - bug
   - lane-bot
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 802046
