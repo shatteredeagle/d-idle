@@ -237,6 +237,8 @@ docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanpropos
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
+docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
+docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
@@ -275,6 +277,8 @@ docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath8
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
 docs/watch-api.md  credit-runner  pprofroutes
+internal/admit/admit_test.go  live-agent  cave1
+internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
@@ -442,6 +446,8 @@ internal/plandata/actgates_test.go  credit-runner  slgate-none
 internal/plandata/admission.json  credit-runner  act2arrivalrow
 internal/plandata/admission.json  credit-runner  act2slfloors
 internal/plandata/admission.json  credit-runner  andygate
+internal/plandata/admission.json  live-agent  cave1
+internal/plandata/admission.json  live-agent  monasteryfloors
 internal/plandata/admission_test.go  credit-runner  andygate
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
@@ -456,6 +462,10 @@ internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstart
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartband-bot
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
+internal/plandata/farmband.json  live-agent  catafarm
+internal/plandata/farmband.json  live-agent  cave1
+internal/plandata/farmband_test.go  live-agent  catafarm
+internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
