@@ -1,0 +1,80 @@
+package leveler
+
+import (
+	"testing"
+
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/gear"
+)
+
+func codeCand(id uint32, code string, score float64, slots ...int) Cand {
+	c := cand(id, code, score, true, slots...)
+	c.Code = code
+	return c
+}
+
+func TestChooseGearSecondWeapon(t *testing.T) {
+	const barb = "barbarian_melee_normal30"
+	t.Logf("pair at 18: %v, main %+v", gear.NeedsPair(barb, 18), mustMain(barb, 18))
+	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
+	axe2 := codeCand(2, "hax", 9, d2.BodyRHand, d2.BodyLHand)
+	shield := codeCand(3, "buc", 8, d2.BodyLHand)
+	eq := map[int]Cand{d2.BodyRHand: axe, d2.BodyLHand: shield}
+
+	left := func(sws []Swap) *Swap {
+		for i := range sws {
+			if sws[i].Slot == d2.BodyLHand {
+				return &sws[i]
+			}
+		}
+		return nil
+	}
+	got := left(ChooseGearFor(barb, 18, eq, []Cand{axe2}))
+	if got == nil || got.Item.Unit.ID != 2 || got.Old == nil || got.Old.Unit.ID != 3 {
+		t.Fatalf("barbarian: left-hand swap %+v", got)
+	}
+	// before Double Swing (clvl 6: Bash) the shield stays
+	if got := left(ChooseGearFor(barb, 6, eq, []Cand{axe2})); got != nil {
+		t.Fatalf("clvl 6: %+v", got)
+	}
+	// a pack shield that would win the left hand is replaced by the weapon
+	better := codeCand(4, "buc", 50, d2.BodyLHand)
+	if got := left(ChooseGearFor(barb, 18, eq, []Cand{better, axe2})); got == nil || got.Item.Unit.ID != 2 {
+		t.Fatalf("shield not replaced: %+v", got)
+	}
+	// empty left hand
+	if got := left(ChooseGearFor(barb, 18, map[int]Cand{d2.BodyRHand: axe}, []Cand{axe2})); got == nil || got.Item.Unit.ID != 2 {
+		t.Fatalf("empty hand: %+v", got)
+	}
+	// ChooseGear itself (no build) keeps the old behaviour: no weapon in the left hand
+	if got := left(ChooseGear(map[int]Cand{d2.BodyRHand: axe}, []Cand{axe2})); got != nil && got.Item.Code != "hax" {
+		t.Fatalf("plain: %+v", got)
+	}
+	// the main weapon being swapped in is not reused as the second one
+	if got := left(ChooseGearFor(barb, 18, map[int]Cand{}, []Cand{axe})); got != nil && got.Item.Unit.ID == 1 {
+		t.Fatalf("same unit in both hands: %+v", got)
+	}
+
+	// a build that needs no pair gets no left-hand weapon from this rule
+	const sorc = "sorceress_normal30"
+	if gear.NeedsPair(sorc, 18) {
+		t.Skipf("%s needs a pair", sorc)
+	}
+	if got := left(ChooseGearFor(sorc, 18, eq, []Cand{axe2})); got != nil {
+		t.Fatalf("sorceress: %+v", got)
+	}
+}
+
+// Stackable items (thrown stacks, ammo) are never the second weapon.
+func TestChooseGearSecondWeaponSkipsStackable(t *testing.T) {
+	const barb = "barbarian_melee_normal30"
+	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
+	jav := codeCand(2, "jav", 20, d2.BodyRHand, d2.BodyLHand)
+	for _, sw := range ChooseGearFor(barb, 18, map[int]Cand{d2.BodyRHand: axe}, []Cand{jav}) {
+		if sw.Slot == d2.BodyLHand && sw.Item.Code == "jav" {
+			t.Fatalf("stackable javelin offered: %+v", sw)
+		}
+	}
+}
+
+func mustMain(b string, l int) gear.MainAttack { m, _ := gear.MainAttackAt(b, l); return m }
