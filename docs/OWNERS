@@ -257,13 +257,11 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
-docs/process/coordinator-runbook.md  credit-runner  runbook
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
-docs/process/orphan-docs-2026-12-22.md  credit-runner  orphandocs
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/process/queue-feeder.md  credit-runner  queuefeeder
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
@@ -511,7 +509,6 @@ release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
-tools/backlog/docs_hygiene_allow.txt  credit-runner  orphandocs
 tools/backlog/finish.py  credit-runner  startstamp
 tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
