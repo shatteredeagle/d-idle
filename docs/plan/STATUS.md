@@ -323,7 +323,7 @@
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | shopsecondweapon | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/dualwire_test.go` | - |
-| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh` | - |
+| gatemarkers | proposed | - | `tools/didle-gate-check.sh`<br>`tools/ci/check.sh`<br>`tools/ci/check_nogo_test.sh`<br>`tools/didle-gate-check_test.sh` | - |
 | startstamp | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py` | - |
 | alsomain | proposed | - | `tools/ci/check.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
@@ -396,14 +396,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81666c9a54 12-22 17:07 `Merge agent/gatemarkers: Merge branch 'main' into gatemarkers` (gatemarkers)
 - f07b8f5c2c 12-22 17:07 `Merge agent/startstamp: Merge branch 'main' into startstamp` (startstamp)
 - 5cdbabfc2f 12-22 17:06 `Merge agent/beltskip: Merge branch 'main' into beltskip` (beltskip)
 - f9033ac9f0 12-22 17:06 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
+- fda5d0b0e5 12-22 16:59 `Merge branch 'main' into gatemarkers` (-)
 - 2256096190 12-22 16:59 `Merge branch 'main' into startstamp` (-)
 - 54190cf046 12-22 16:58 `Merge branch 'main' into beltskip` (-)
 - aaa31933cf 12-22 16:58 `Merge branch 'main' into economystall` (-)
 - 2b4fc5fad9 12-22 16:57 `Merge agent/dxlabcut4: Merge branch 'main' into dxlabcut4` (dxlabcut4)
 - 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
-- e8ed7c3d72 12-22 16:55 `Merge branch 'main' into dxlabcut4` (-)
-- 2a419937ec 12-22 16:55 `Merge branch 'main' into labtexts` (-)
 <!-- statusgen:end -->
