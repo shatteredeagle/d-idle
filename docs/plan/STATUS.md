@@ -275,7 +275,6 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | amaquiver | proposed | - | `internal/gear/ammo.go`<br>`internal/gear/gear_test.go`<br>`internal/town/chores.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
-| barbduals | proposed | - | `internal/gear/gear.go`<br>`internal/gear/score.go`<br>`internal/gear/dualwield_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |

@@ -1,18 +1,19 @@
 ---
 id: TASK-75305
 title: 'barbduals: Barbarian wears a second one-hand weapon in the off-hand'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
+updated_date: '2026-12-22T03:39:00Z'
 labels:
   - bot
   - feature
   - lane-hero
 dependencies: []
 priority: low
-size: M
 ordinal: 69177000
+size: M
 card: "barbduals"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/barbduals

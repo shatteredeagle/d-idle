@@ -412,11 +412,8 @@ internal/env/tuning_town.go  credit-runner  census1-hero
 internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  slsmall-town
 internal/gear/ammo.go  credit-runner  amaquiver
-internal/gear/dualwield_test.go  credit-runner  barbduals
-internal/gear/gear.go  credit-runner  barbduals
 internal/gear/gear.go  credit-runner  necroslstart
 internal/gear/gear_test.go  credit-runner  amaquiver
-internal/gear/score.go  credit-runner  barbduals
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
