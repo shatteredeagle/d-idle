@@ -345,6 +345,8 @@
 | andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
 | classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
+| firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
+| earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -391,6 +393,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6317da9553 12-22 16:57 `Merge agent/labtexts: Merge branch 'main' into labtexts` (labtexts)
+- 2a419937ec 12-22 16:55 `Merge branch 'main' into labtexts` (-)
 - 4c34455ae3 12-22 16:40 `Merge agent/epichyg: Merge branch 'main' into epichyg` (epichyg)
 - 14b2587429 12-22 16:40 `Merge agent/freshgame: Merge branch 'main' into freshgame` (freshgame)
 - 9f83aea37d 12-22 16:39 `Merge agent/beltlift: Merge branch 'main' into beltlift` (beltlift)
@@ -399,6 +403,4 @@
 - e83f64ed23 12-22 16:32 `Merge branch 'main' into beltlift` (-)
 - 1a96c1d14f 12-22 16:25 `Merge agent/stopread: Merge branch 'main' into stopread` (stopread)
 - b18c204664 12-22 16:25 `Merge agent/silentsorc-lab: Merge branch 'main' into silentsorc-lab` (silentsorc-lab)
-- d55cc44e69 12-22 16:25 `Merge agent/dldate: Merge branch 'main' into dldate` (dldate)
-- b29296c848 12-22 16:25 `Merge agent/jnllean: Merge branch 'main' into jnllean` (jnllean)
 <!-- statusgen:end -->
