@@ -18,7 +18,8 @@ branch: agent/board-1221j
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: check.py runs knobs3way_check.py and its test after the cfgpin lines; main passes, a seeded bad arm exits 1"
+evidence: "python3 -I tools/ci/knobs3way_check.py rc 0 on main; with a seeded arm line (undeclared knob) rc 1; test_knobs3way_check.py rc 0"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "the next 5 queue preflights run the knobs3way check and a seeded bad arm makes tools/ci/check.sh fail"
@@ -36,7 +37,7 @@ The knobs3way check (cards cfg3way, cfg3waychk) exists but nothing runs it in CI
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After the cfgpin lines in tools/ci/check.sh add: python3 -I tools/ci/knobs3way_check.py || fail=1  and  python3 -I tools/ci/test_knobs3way_check.py >/dev/null 2>&1 || bad 'tools/ci/test_knobs3way_check.py'
-- [ ] #2 Proof: tools/ci/check.sh fails on a seeded bad arm and passes on main
+- [x] #1 After the cfgpin lines in tools/ci/check.sh add: python3 -I tools/ci/knobs3way_check.py || fail=1  and  python3 -I tools/ci/test_knobs3way_check.py >/dev/null 2>&1 || bad 'tools/ci/test_knobs3way_check.py'
+- [x] #2 Proof: tools/ci/check.sh fails on a seeded bad arm and passes on main
 - [ ] #3 Live check: the next 5 queue preflights run the knobs3way check and a seeded bad arm makes tools/ci/check.sh fail (live check)
 <!-- AC:END -->
