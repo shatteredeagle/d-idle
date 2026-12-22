@@ -1,0 +1,55 @@
+#!/bin/bash
+# Offline test of doorbench.sh with a fake runner (card doorbench). No game, nothing started beyond the fake script.
+set -u
+here=$(cd "$(dirname "$0")" && pwd); D=$here/doorbench.sh; repo=$(cd "$here/../.." && pwd)
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; fails=0
+ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
+pin=$(sed -n 's/.*"commit": *"\([0-9a-f]\{8\}\).*/\1/p' "$repo/release/fork-pins.json" | head -1)
+: > "$T/d2d.$pin"; chmod +x "$T/d2d.$pin"
+# fake run.sh: reads -dir -id -class -seed -out; odd seed = kill (boss_killed ok), seed 7502 = death, seed 7503 = no results (void)
+cat > "$T/fakerun" <<'F'
+#!/bin/bash
+while [ $# -gt 0 ]; do case $1 in -dir) dir=$2;; -id) id=$2;; -class) cls=$2;; -seed) seed=$2;; -out) out=$2;; esac; shift; done
+echo "$id $cls $seed $(grep -o '"from_save": *"[^"]*"' "$dir/doorbench.json") $(grep -o '"variant": *"[^"]*"' "$dir/doorbench.json")" >> "$FAKE_CALLS"
+[ "$seed" = 7503 ] && exit 1
+mkdir -p "$out/r"; k=false; [ $((seed % 2)) = 1 ] && k=true
+printf '{"version":"x","results":[{"status":"%s","virtual_min":%s,"asserts":[{"kind":"boss_killed","ok":%s}]}]}\n' "$([ $k = true ] && echo GREEN || echo RED)" "$((seed % 10 + 50))" "$k" > "$out/r/results.json"
+{ echo '{"msg":"minute","area":37,"hpMinPct":40}'; echo '{"msg":"minute","area":37,"hpMinPct":70}'; echo '{"msg":"minute","area":3,"hpMinPct":5}'
+  [ "$seed" = 7502 ] && echo '{"msg":"character died"}'; } > "$out/r/bot.log"
+exit $([ $k = true ] && echo 0 || echo 3)
+F
+chmod +x "$T/fakerun"
+env() { DB_OUT=$T/out PG_D2D_BIN=$T/d2d.$pin DB_RUN_CMD=$T/fakerun FAKE_CALLS=$T/calls "$@"; }
+out=$("$D" plan --seeds 2); [ "$(echo "$out" | wc -l)" = 4 ] && echo "$out" | head -1 | grep -q 'sorc-earned-before-andariel-2730 Sorceress baseline 7500' && ok "plan: 2 control keys x baseline x 2 seeds" || bad "plan: $out"
+out=$("$D" plan --keys doorbench-x=Sorceress,pal-earned-before-andariel-2628); [ "$(echo "$out" | wc -l)" = 20 ] && ok "plan: explicit key class, default 10 seeds" || bad "plan keys: $out"
+out=$("$D" plan --keys doorbench-x 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'class unknown' && ok "key without a class is refused" || bad "no class: $rc $out"
+out=$("$D" plan --keys foo=Necromancer 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'no door bench template row' && ok "class without a template row refused (no silent Sorceress)" || bad "necro: $rc $out"
+out=$("$D" plan --variants nosuch 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: variant' && ok "unknown variant: NO-GO" || bad "variant: $rc $out"
+# seed outside the registered block, and an unregistered register
+out=$(env "$D" run sorc-earned-before-andariel-2730 Sorceress baseline 7777 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: seed 7777' && [ ! -e "$T/calls" ] && ok "seed outside the block: NO-GO, runner never called" || bad "7777: $rc $out"
+out=$(PG_D2D_BIN=/x/d2d.deadbeef "$D" run a Sorceress baseline 7500 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'must be a build of the shipped engine' && ok "engine that is not the pin refused" || bad "engine: $rc $out"
+out=$(DB_PAR=7 env "$D" batch --seeds 1 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'DB_PAR must be 1 to 6' && ok "DB_PAR 7 refused" || bad "par: $rc $out"
+# batch: baseline x one key x seeds 7500-7503: 7500 even no-kill, 7501 kill, 7502 died, 7503 void
+out=$(DB_PAR=4 env "$D" batch --keys sorc-earned-before-andariel-2730 --seeds 4 2>&1); rc=$?
+[ $rc = 0 ] && [ "$(wc -l < "$T/calls")" = 4 ] && grep -q 'doorbench.andariel.sorceress.door.baseline Sorceress 7501 "from_save": "sorc-earned-before-andariel-2730" "variant": "baseline"' "$T/calls" && ok "batch: 4 runs, the row carries the key and the variant" || bad "batch: $rc $(cat "$T/calls") $out"
+[ "$(wc -l < "$T/out/results.tsv")" = 4 ] && ok "one result line per run" || bad "results.tsv: $(cat "$T/out/results.tsv")"
+grep -q $'^sorc-earned-before-andariel-2730\tSorceress\tbaseline\t7501\tkilled\t1\t0\t60\t51.0' "$T/out/results.tsv" && ok "kill line: life lost 60 (lowest 40 in the lair, area 3 ignored)" || bad "kill line: $(cat "$T/out/results.tsv")"
+grep -q $'\t7502\tdied\t0\t1\t100\t' "$T/out/results.tsv" && ok "death line: died, life lost 100" || bad "death line"
+grep -q $'\t7503\tvoid\t' "$T/out/results.tsv" && grep -q $'\t7500\ttimeout\t' "$T/out/results.tsv" && ok "no result file = void; red without a kill = timeout" || bad "void/timeout lines"
+echo "$out" | grep -qE '^baseline +ALL KEYS +4 +1 +1/3 +1 ' && ok "summary: 4 runs, 1 void, 1 kill of 3 judged, 1 death" || bad "summary: $out"
+# resume: a second batch calls the runner for nothing that has an rc line; the void/timeout folders are done too
+: > "$T/calls"; env "$D" batch --keys sorc-earned-before-andariel-2730 --seeds 4 >/dev/null 2>&1; [ ! -s "$T/calls" ] && ok "second batch skips finished runs" || bad "resume: $(cat "$T/calls")"
+env "$D" summary --json | python3 -I -c 'import json,sys; a=json.load(sys.stdin); assert a[0]["variant"]=="baseline" and a[0]["kills"]==1' && ok "summary --json" || bad "summary json"
+# both classes: the Paladin run uses its own template row
+env "$D" run pal-earned-before-andariel-2628 Paladin baseline 7501 >/dev/null 2>&1; grep -q 'doorbench.andariel.paladin.door.baseline Paladin 7501 "from_save": "pal-earned-before-andariel-2628"' "$T/calls" && ok "Paladin row" || bad "paladin: $(cat "$T/calls")"
+# the committed rows: every variant is in variants.json and the row's matrix seeds are the registered block
+python3 -I - "$repo" <<'P' && ok "committed rows: variant known, matrix seeds = registered block" || bad "committed rows"
+import json, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]
+reg = json.load(open(r + "/data/seeds/heldout.d/doorbench.json"))["doorbench_andariel"]["seeds"]
+for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"]:
+    assert s["variant"] in v and s["matrix"]["seeds"] == reg[v[s["variant"]]["seed_block"]], s["id"]
+    assert s["trigger"]["knobs"].get("leveler.gearScore") == 1, s["id"]
+P
+[ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }

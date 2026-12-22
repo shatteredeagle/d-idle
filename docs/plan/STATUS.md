@@ -193,7 +193,7 @@
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
-| fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
+| fkline | in-progress | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
@@ -315,7 +315,12 @@
 | jnllean | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
-| fkrebasetests | proposed | - | `docs/probes/fork-rebase-20261221-tests.md` | - |
+| hygexempt | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
+| doorbench | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/seeds/heldout.d/doorbench.json`<br>`data/doorbench/`<br>`internal/scenario/scenario.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/doorbench.py`<br>`docs/probes/doorbench-2026-12-22.md` | - |
+| doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
+| doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
+| fkhash8 | proposed | - | `docs/probes/dx-fkhash8.md` | `fork-branch:didle/line-20261219` |
+| doorreconcile | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`cmd/d2scenario/main.go`<br>`cmd/d2scenario/doorapply.go`<br>`cmd/d2scenario/doorapply_test.go`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`tools/lanes/lanes.tsv`<br>`backlog/tasks/task-75374*`<br>`backlog/tasks/task-75379*` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -362,14 +367,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0af9bcd77d 12-22 09:44 `Merge agent/fkrebasetests: Merge branch 'main' into fkrebasetests` (fkrebasetests)
-- 3052658b1f 12-22 09:42 `Merge branch 'main' into fkrebasetests` (-)
-- d099d74215 12-22 09:37 `Merge agent/amaquiver: Merge branch 'main' into amaquiver` (amaquiver)
-- 2349f319ee 12-22 09:35 `Merge branch 'main' into amaquiver` (-)
-- 83aee15bd9 12-22 09:20 `Merge agent/fablegaps: Merge branch 'main' into fablegaps` (fablegaps)
-- 00a5088fe4 12-22 09:18 `Merge branch 'main' into fablegaps` (-)
-- 7af63cd543 12-22 09:04 `Merge agent/pvpdeath5: Merge branch 'main' into pvpdeath5` (pvpdeath5)
-- 4eb9dace33 12-22 09:03 `Merge branch 'main' into pvpdeath5` (-)
-- 9c40f1ff5e 12-22 08:50 `Merge agent/stallroot3: Merge branch 'main' into stallroot3` (stallroot3)
-- 348b127033 12-22 08:48 `Merge branch 'main' into stallroot3` (-)
+- 66f32ab63f 12-22 11:33 `Merge agent/fkhash8: Merge branch 'main' into fkhash8` (fkhash8)
+- 6fbc0bb206 12-22 11:22 `Merge branch 'main' into fkhash8` (-)
+- 72da77f981 12-22 11:19 `Merge agent/doorreconcile: Merge branch 'main' into doorreconcile` (doorreconcile)
+- 62c7a44b4e 12-22 11:14 `Merge branch 'main' into doorreconcile` (-)
+- 7d31a84c70 12-22 11:07 `Merge agent/fkdevctlopt: Merge branch 'main' into fkdevctlopt` (fkdevctlopt)
+- bae099a09f 12-22 11:05 `Merge branch 'main' into fkdevctlopt` (-)
+- 48fbeede7c 12-22 10:47 `Merge agent/observeonce: Merge branch 'main' into observeonce` (observeonce)
+- 1fad6c02fb 12-22 10:45 `Merge branch 'main' into observeonce` (-)
+- d2b0e53a3a 12-22 10:38 `doorreconcile: merge doorbench-rows; one variants schema (didle.doorbench.variants/1, seed_block, classes), Go door-apply used by the driver` (-)
+- 787592e893 12-22 10:34 `Merge agent/doorbench-rows: Merge branch 'main' into doorbench-rows` (doorbench-rows)
 <!-- statusgen:end -->
