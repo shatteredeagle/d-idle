@@ -245,10 +245,12 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
+docs/probes/g1-paladin-current-tip-2026-12.md  credit-runner  g1paldoc
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
+docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
 docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
@@ -259,6 +261,8 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
+docs/process/fork-sync-cadence.md  credit-runner  forkcad
+docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
@@ -285,6 +289,7 @@ internal/boss/cure_test.go  credit-runner  slantidote8
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor
+internal/boss/encounters.json  credit-runner  necrogate
 internal/boss/encounters.json  credit-runner  slantidote8
 internal/boss/encounters.json  credit-runner  sorcdoor
 internal/boss/lines_test.go  credit-runner  necrodoor
