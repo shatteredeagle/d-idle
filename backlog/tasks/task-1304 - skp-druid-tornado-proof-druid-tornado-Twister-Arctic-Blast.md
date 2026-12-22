@@ -18,7 +18,7 @@ card: "skp-druid-tornado"
 branch: agent/skillmatrix
 lane: parked
 ship: on
-evidence: "scenario rows for druid/tornado; GREEN in 2 of 3 zero-write runs"
+evidence: "run: loadout.druid-tornado-cheated seed 11 (CHEATED, 1 seed, RED on own assertions): Tornado 858 and Arctic Blast 270 kills, Twister 0; docs/probes/skill-proof-druid-2026-12-01.md"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

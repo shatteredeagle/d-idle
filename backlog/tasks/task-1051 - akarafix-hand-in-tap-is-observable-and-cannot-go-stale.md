@@ -9,6 +9,7 @@ updated_date: '2026-11-27T19:03:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 milestone: m-15
 dependencies: []
 priority: medium

@@ -1,0 +1,88 @@
+{
+ "_doc": "Earned Paladin Andariel kills of the G1 recert arm, read from the lab run directories (tag V: ledger.jsonl and results.json of each run dir, read 2026-12-22). Act 2 entry (contract act1-campaign row 5: dump area 40, word 7) is NOT recorded: the row level.fresh-andariel-b-recert stops at boss_killed + 90 s, so the act2 milestone never fires. One earned row proves epic-act1 box 3 only after the lab row also asserts quest word 7 (act1_done) and area 40. Coordinator facts not read here: 9 of 10 Paladin kills.",
+ "row": "level.fresh-andariel-b-recert",
+ "pin": "cf5d8010d9352142e44f02bc4995ae483e54feff",
+ "engine": "e882f88b",
+ "tag": "V",
+ "runs": [
+  {
+   "seed": 6120,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 201.5,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  },
+  {
+   "seed": 6121,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 217.9,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  },
+  {
+   "seed": 6122,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 210.6,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  },
+  {
+   "seed": 6123,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 282.1,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  },
+  {
+   "seed": 6140,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 192.3,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  },
+  {
+   "seed": 6141,
+   "class": "Paladin",
+   "verdict": "GREEN",
+   "setup": "EARNED",
+   "writes_after_start": 0,
+   "virtual_min": 169.2,
+   "boss_killed": true,
+   "no_writes": true,
+   "stopped_on": "boss_killed + 90 s",
+   "act2_entry": "not recorded"
+  }
+ ],
+ "needed_assert": {
+  "kind": "quest_bits",
+  "quest": "act1_done",
+  "word": 7,
+  "also": "area 40 after sail_east",
+  "owner_lane": "lab (scenario row), card act1rowrefresh follow-up"
+ }
+}

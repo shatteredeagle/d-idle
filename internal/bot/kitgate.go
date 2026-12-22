@@ -46,6 +46,12 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	if r.packIsStock(s) {
 		k.HP += in.Belt.PackHP + in.Belt.PackRV
 	}
+	// Mana counts belt plus pack like the shop and the route guard (supply.Count.Mana): a hero whose belt repair cannot
+	// free a mana column would otherwise make a kit trip the shop answers "not needed" (card kitcountmp). The one counter
+	// is read here instead of widening resource.Belt.
+	if c, ok := r.supplyCount(s); ok {
+		k.MP = c.Mana()
+	}
 	if r.e.Tune.Town.BeltTrigger > 0 { // treatment: a healing potion, not a count, is the kit (town.beltTrigger)
 		k.minHP = min(k.minHP, 1)
 	}

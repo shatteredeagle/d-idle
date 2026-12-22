@@ -17,8 +17,6 @@ ordinal: 610000
 card: "skp-necromancer-default"
 branch: agent/skillmatrix
 lane: parked
-ship: on
-evidence: "scenario rows for necromancer/default; GREEN in 2 of 3 zero-write runs"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"
