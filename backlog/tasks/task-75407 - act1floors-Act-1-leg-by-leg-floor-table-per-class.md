@@ -19,7 +19,7 @@ lane: next
 epic: epic-act1
 verify: live
 verified: U
-result: "not started: card only"
+result: "Doc docs/probes/act1-floors-2026-12-22.md: leg x class floor table (Paladin, Sorceress, Necromancer, family rows), potion floors, 8 gaps as proposed cards; docs only, not verified live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none: docs and data audit only, nothing ran; floors are not exercised live"
@@ -28,6 +28,7 @@ owns:
   - "docs/probes/act1-floors-2026-12-22.md"
 exclusive: []
 contracts: []
+evidence: read-only audit of plandata, task/gate.go, route.go, env tuning, boss encounters, supply profiles; nothing ran
 ---
 
 ## Description
@@ -38,7 +39,7 @@ Why: TASK-936 box 5 wants readiness and danger floors for every dangerous Act 1 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/act1-floors-2026-12-22.md has the leg x class floor table with file:line sources and V/S/U tags
-- [ ] #2 Potion floors and a GAPS list (each gap a proposed card with lane, owns, CFG) are in the doc; Sorceress gate is recorded as none by owner decision
+- [x] #1 docs/probes/act1-floors-2026-12-22.md has the leg x class floor table with file:line sources and V/S/U tags
+- [x] #2 Potion floors and a GAPS list (each gap a proposed card with lane, owns, CFG) are in the doc; Sorceress gate is recorded as none by owner decision
 - [ ] #3 Live check: none: docs and data audit only, nothing ran; floors are not exercised live (live check)
 <!-- AC:END -->
