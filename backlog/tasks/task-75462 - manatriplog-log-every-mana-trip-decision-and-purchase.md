@@ -18,7 +18,8 @@ branch: agent/manatriplog
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: NeedsTrip logs 'mana trip: planner fires' (key mp); shopVisit logs 'mana trip: bought N (belt M)' with pack, gold, clvl; log only, no behaviour change"
+evidence: "go test -p 1 ./internal/town (TestManaTripLogLine, Sorceress and Barbarian)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an arm log shows 'mana trip: bought N (belt M)' per trip"
@@ -38,6 +39,6 @@ Fable tracker 75268: no mana-trip lines in arm logs. Log only, not CFG. Hero lan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One slog line 'mana trip' when the planner fires the mana trip and when the purchase completes (bought, belt, pack, gold, clvl); no behaviour change
+- [x] #1 One slog line 'mana trip' when the planner fires the mana trip and when the purchase completes (bought, belt, pack, gold, clvl); no behaviour change
 - [ ] #2 Live check: an arm log shows 'mana trip: bought N (belt M)' per trip (live check)
 <!-- AC:END -->
