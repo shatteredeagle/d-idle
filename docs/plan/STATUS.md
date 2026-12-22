@@ -393,14 +393,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
 - dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
 - dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
+- 458e8722d1 12-22 18:18 `Merge branch 'main' into goalgold` (-)
 - 6692543d2d 12-22 18:18 `Merge branch 'main' into ctlsite` (-)
 - c4c52bcf31 12-22 18:18 `Merge branch 'main' into feederdry` (-)
 - 7abca74c04 12-22 18:07 `Merge agent/obscards: obscards: three log-only instrumentation cards for Fable items threatobs, leavefall, manatripgate` (obscards)
 - aa2938aa55 12-22 18:07 `Merge agent/lab-cards-2026-12-22c: lab: lightning group read and shadowout CPU evidence on cards 75247 75265 75267 75268 75248` (lab-cards-2026-12-22c)
 - 1b1a5808db 12-22 18:06 `Merge agent/detfloor73: Merge branch 'main' into detfloor73` (detfloor73)
 - f70392fee0 12-22 18:06 `Merge agent/verifyrows3b: verifyrows3b: card branch key` (verifyrows3b)
-- 388ce15198 12-22 18:02 `Merge branch 'main' into detfloor73` (-)
-- 546eb0d816 12-22 17:43 `Merge branch 'main' into ctlsite` (-)
 <!-- statusgen:end -->
