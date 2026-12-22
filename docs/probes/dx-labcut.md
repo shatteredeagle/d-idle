@@ -1,0 +1,77 @@
+# dx-labcut: moving the lab default binary to the scenario-runner line (prepared, NOT flipped)
+
+> status: prepared 2026-12-22 (card dxlabcut, TASK-75136, plan item 16, gate D4 of [../research/devctl-exit-plan-2026-12-19.md](../research/devctl-exit-plan-2026-12-19.md)). NOT flipped: `d2d.current` was not moved or edited; no pair run, no game, no earned run. Tags: V = read from a command run on the worker host this day (named), S = shown by an existing record, U = unverified. Fork code is not in this repo (GPL); this file is the record. Inputs: dx-fkcmdfeed.md (branch `agent/fkcmdfeed`, not yet on main), [dx-fkjournal.md](dx-fkjournal.md), [dx-fkverbfiles.md](dx-fkverbfiles.md), [dx-fkline.md](dx-fkline.md), [dx-wirelive.md](dx-wirelive.md).
+
+## 1. The "3 + 3" problem: cause found
+
+The fkcmdfeed record had two checks that were not green on the candidate (`dx-cmdfeed` tip `ff1c0d9cd`) and were identical at its parent `dx-journal`: `tests/input_items_diff_d2d.py` with 3 differences of 19 steps, and the golden `input.txt` with 3 FAIL. They are two separate causes, both older than the card, neither an engine regression of the fork's commits.
+
+### 1a. The item differential: a stale test, cause upstream commit `0fe32648f` (V)
+
+Every run below: `python3 -I <fork>/wt-cmdfeed/tests/input_items_diff_d2d.py <d2d>`, `D2_MPQ_DIR` = the lab data dir, nice 19, through `tools/agentrun.sh dxlabcut`, one engine at a time (the script's own sessions).
+
+| Binary (build, tip, sha256 prefix) | Line state | Differences of 19 |
+|---|---|---|
+| `bin/d2d.current` = `d2d.line20261209-e882f88b-linuxbuild` (`a176430d`) | the shipped lab default | **0** |
+| `bin/d2d.didle-rebase-20261221-94f590c9-linuxbuild` | rebase on upstream main, tip `94f590c99` (its own tree has the newer script) | 3 |
+| `build-line-20261219` (tip `16d447f33`, `44eef49a`) | the line tip | 3 |
+| `build-verbfiles` (`b4e94518a`) | dx-verbfiles | 3 |
+| `build-journal` (`eaf4dd564`) | dx-journal | 3 |
+| `build-cmdfeed` (`ff1c0d9cd`, `77c08e02`) | the candidate | 3 |
+
+So the first binary where it appears is the line tip build `16d447f33` (the scenario-runner line after upstream's `564b44792`); the shipped `e882f88b` build is clean. The three differences are always the same: `gold deposit 300 (pointer path)`, `gold refusal: more than carried` and `move pack to stash 2,2`, each in `dump_player`, `dump_stats` and `gold`.
+
+Cause (V read + V run): upstream commit `0fe32648f` (2026-12-19, "stash: the deposit box opens with all the gold carried (0x454150)", `gold_box_starts_full(mode)` true for mode 3) is an ancestor of `16d447f33` and not of `e882f88b` (V, `git merge-base --is-ancestor` in the fork checkout). The script's pointer path clicks the carried-gold coin and types `300`; with the box now pre-filled with all carried gold the text is appended to it (the click path deposits a different amount than the message path), so the carried/bank gold differs; the next step (the refusal) and the stash move are judged on the same gold digest and inherit it. The fork's rebase branch already fixed the test: commit `a29d5df66` adds ten `key Backspace` before the text ("the box opens holding all the carried gold (upstream 0fe32648f)"; also on the same line, `e3b366a32` made the input_verbs2 script need an NPC menu dismissal). That commit is on `didle/rebase-20261221` only, not on the `dx-*` chain.
+
+Proof (V run): the same script with that one line (`a29d5df66`, copied from the rebase tree) run on `build-cmdfeed` and on `build-line-20261219`: **`steps: 19  differences: 0`** for both. So the verdict of fkcmdfeed AC2 becomes 0 differences once the script has the Backspace line; the engine and the feeder are equal to the click path.
+
+Consequence: the two earlier "3 = 3" results were the test, not the engines. The fix belongs in the fork's `tests/` (one line, `a29d5df66` already exists); a `proposed-input_items_diff-backspace.patch` with the same line sits in the lab dir. U: other tests the same upstream commit may stale (`input_verbs2_diff_d2d.py`, fixed by the same commit; not run here).
+
+### 1b. The golden `input.txt`: 3 FAIL, present on the shipped binary too (V)
+
+`tools/d2ddet/wirecheck.sh`-equivalent (`d2ddet wirecheck -bin <d2d> -golden internal/d2dctl/testdata/wire -file input.txt`, `D2D_DATA` = the lab data dir) on: the shipped default (`a176430d`), the rebase binary, `build-line-20261219`, `build-verbfiles`, `build-journal`, `build-cmdfeed`: every run prints `input.txt: pass 14, FAIL 3, note 1, state 1, skip 59`, exit 1. The 3 FAIL are always `item reward-state` (the binary answers the usage list of `item`), `quest status` and `quest text` (`err unknown verb 'quest'`).
+
+Cause (V): the golden file is ahead of the lab binary. `1f136abb4` (item reward-state) and `b5e2e924c` (quest verbs) are on the fork branches `didle/item-verbs` / `didle/quest-verbs` only: neither is an ancestor of `e882f88b`, `16d447f33`, `dx-cmdfeed` or `didle/rebase-20261221` (V, `git merge-base --is-ancestor`). So there is no "first binary where it appears": it appears on the shipped lab default, which is what `dx-wirelive.md` already recorded (14 / 3, S). Not a regression at any step.
+
+What this means for AC1: "dxwirelive passes on the candidate" cannot be reached by any binary on the line today, the shipped one included. Options for the owner (U, decision): (a) judge AC1 as "no worse than the shipped default" (the same 3 here; the whole-set count in dx-fkline is 17 against 18, S), (b) merge the quest and reward-state verbs into the line first (a fork card), (c) mark those three blocks as not-on-this-line in the golden file (a bot-repo card, `internal/d2dctl/testdata/wire/input.txt`). This card does not choose.
+
+## 2. Commands for lane-lab (not run; each needs the worker host)
+
+Standing: one engine at a time, nice 19, `tools/agentrun.sh <agent> --ttl N --`, 1-minute load checked first (`labrun <worker host> -- top -bn2 -d1`), no `d2d.current` change.
+
+AC1 (dxwirelive on the candidate), from a worktree of this repo on main, candidate = the line tip build that carries the verbs of the family (today `build-cmdfeed/apps/d2d/d2d`, sha256 `77c08e0269ca...`; pick the final line tip at flip time):
+
+    labrun <worker host> -- tools/agentrun.sh dxlabcut --ttl 900 -- tools/d2ddet/wirecheck.sh <lab dir>/fork/build-cmdfeed/apps/d2d/d2d
+    # compare with the shipped default, same command with no argument (default link); record both counts
+    # fork's own tests (S, cite): dx-fkline.md (1035 of 1052 on 039748532), dx-fkcmdfeed.md (11 ctest names, 100 percent); re-run the item differential with the Backspace line:
+    D2_MPQ_DIR=<lab data dir> nice -n 19 python3 -I <lab dir>/fork/wt-didle-rebase-20261221/tests/input_items_diff_d2d.py <candidate>   # expect: steps: 19  differences: 0
+
+AC2 (ten same-seed pairs, old against new, 12,000 ticks). The pair tool is `tools/d2ddet/pair.sh` (commands-only verdict, `FULL=1` prints the full `d2ddet compare`), with the d2ddetfloor rules (TASK-75114: a journal with no command or a strict prefix of the other is REFUSED, exit 3). It runs one binary twice; an old-against-new comparison is two sets with the same seed and the same bot binary, one per `D2D_BIN`, then `pair.sh --compare`. In the det dir on the worker host (`<lab dir>/det`, bot built by `tools/d2ddet/build.sh`):
+
+    for S in <ten held-out seeds>; do
+      D2D_BIN=<old> ./pair.sh old-$S d2bot.det $S 12000 20m 1     # one journal: the old binary
+      D2D_BIN=<new> ./pair.sh new-$S d2bot.det $S 12000 20m 1
+      ./pair.sh --compare old-$S-A.jnl new-$S-A.jnl               # commands only; exit 0 same, 1 differs, 3 refused
+      FULL=1 ./pair.sh --compare old-$S-A.jnl new-$S-A.jnl        # full journal incl. reply digests, to classify a difference
+    done
+
+Seeds: the ten held-out seeds of the release rule are named in `data/seeds/heldout.json` (`release_rule`, 10 seeds per class; U: this card needs seeds that are not spent for tuning: take the file's list, do not invent). Old = the shipped default build (`d2d.line20261209-e882f88b-linuxbuild`), new = the candidate. Same-binary determinism has to be shown first (a pair of the old with itself must be exit 0, S: dx-fkjournal / d2ddetfloor); a difference between old and new is classified into (i) the expected hash-column change (the statehash members upstream `564b44792` added, commit `16d447f33`; a reply digest or `hash` read differs, commands do not), (ii) an engine change from upstream (the rebase window `e882f88b..16d447f33` is 3602 commits; `0fe32648f`, `e3b366a32` already named above change the pointer flow and the NPC greeting), (iii) unexplained. Any unexplained blocks the flip. U: the card says "dump columns"; there is no verb named so in `pair.sh`, the closest are the journal's reply columns under `FULL=1`; the lab lane decides the column set and records it.
+
+AC3 (the flip, at a paired-batch boundary, nothing running on the lab binary):
+
+    # dry run, prints the rollback and changes nothing (tools/night.sh in the bot repo; NIGHT_ENGINE names the build in bin/)
+    NIGHT_ENGINE=<new build name under bin/> tools/night.sh flip --dry
+    # the flip (owner's go), then the rollback is one line from <lab dir>/fork/bin:
+    NIGHT_ENGINE=<new build name> tools/night.sh flip --go
+    ln -sfn d2d.line20261209-e882f88b-linuxbuild <lab dir>/fork/bin/d2d.current     # rollback (V: today's link target)
+
+The candidate must first be installed as `bin/d2d.<name>-linuxbuild` plus its `.txt` (sha256, tip) like the others in that directory (U: not done; the cmdfeed build lives in `build-cmdfeed` only). The old build stays beside it.
+
+AC4: nothing earned or gated runs on the new binary under this card; `release/fork-pins.json` (the product pin) is not touched.
+
+## 3. NOT flipped (V)
+
+`readlink <lab dir>/fork/bin/d2d.current` at write time: `d2d.line20261209-e882f88b-linuxbuild`. This card moved nothing: ACs 1 to 3 stay open (AC1 unreachable in its letter, see 1b), AC4 is true by construction. Card state: partial; reason: the pair run needs a night window, the owner's D4 confirmation and a decision on 1b.
+
+## 4. Record of this run
+Binaries and runs of section 1 were made on the worker host through `tools/agentrun.sh dxlabcut`; the fork checkout was read only (no commit, no branch move, no `bin/` change); the 1-minute load was 40 to 48 during the runs (differentials only, no build). Not run: the full wire set, any pair, any scenario digest, a build.
