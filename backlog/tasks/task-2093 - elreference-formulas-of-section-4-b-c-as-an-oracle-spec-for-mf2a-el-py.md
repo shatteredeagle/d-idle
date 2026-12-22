@@ -1,7 +1,7 @@
 ---
 id: TASK-2093
 title: 'elreference: formulas of section 4 b, c as an oracle spec for `mf2a_el.py`'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -25,6 +25,7 @@ partial_reason: "AC2 (review by the emulator owner) is a later human review"
 result: "Oracle spec written: docs/research/priorart/el-rows-reference.md (F1 to F8, worked examples, source file:line, differences X1 to X8 against mh_rows.py and monster_hit.py). mf2a_el.py does not exist yet, so the comparison is against the plan and the existing helpers. Read-only evidence (V read), nothing run; verified: U."
 evidence: "read of D2MOO MonsterMode.cpp, SUnitDmg.cpp, MonsterTbls.cpp, d2-recon damage.md and delivery.md; no emulator or game run"
 contracts: []
+remaining: "AC 2 review by the emulator owner (a human review). (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1661
 title: 'respecdriver: leveling as a sequence of builds, scheduled Normal respec with a game driver'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-04T20:02:00Z'
@@ -47,6 +47,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
+remaining: "AC 3 (class tables as a sequence early build, respec, main build); the verb and driver are merged dark, the sequence tables are not. (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
 ---
 
 ## Description
