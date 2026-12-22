@@ -292,7 +292,7 @@
 | procsmoke | proposed | - | `backlog/tasks/` | - |
 | livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
 | causefields-portal | proposed | - | `internal/combat/portal.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/fighter.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go` | - |
-| cfg3arm | proposed | - | `tools/provingground/run.sh` | - |
+| cfg3arm | proposed | - | `tools/provingground/run.sh`<br>`tools/provingground/run_knobs3way_test.sh` | - |
 | census2bh | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/retired_*.go`<br>`internal/combat/`<br>`internal/town/`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | necrodoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | portalwire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/portalwire_test.go` | - |
@@ -347,6 +347,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c094e49611 12-22 08:40 `Merge agent/cfg3arm: Merge branch 'main' into cfg3arm` (cfg3arm)
+- 1bceb4d065 12-22 08:38 `Merge branch 'main' into cfg3arm` (-)
 - 31f43c1f28 12-22 08:33 `Merge agent/laneimports: Merge branch 'main' into laneimports` (laneimports)
 - 4b85f220f4 12-22 08:31 `Merge branch 'main' into laneimports` (-)
 - 57df6a2b61 12-22 00:53 `Merge agent/pvpdeath4: Merge branch 'main' into pvpdeath4` (pvpdeath4)
@@ -355,6 +357,4 @@
 - 1877b54fb0 12-22 00:34 `Merge branch 'main' into pvpdeath3` (-)
 - ac12e70976 12-22 00:26 `Merge agent/slband-sltables: slband-sltables: band ratchet walks the sololeveling tables (TASK-75342)` (slband-sltables)
 - c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
-- 0ffcddaef7 12-21 23:59 `Merge branch 'main' into bossrun-cancel-race` (-)
-- 340f02036b 12-21 23:41 `Merge agent/barbduals-wire: Merge branch 'main' into barbduals-wire` (barbduals-wire)
 <!-- statusgen:end -->
