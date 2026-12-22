@@ -110,6 +110,7 @@ func site() string {
 type Journal struct {
 	Every int             // ticks between checkpoints (0: no checkpoints)
 	Skip  map[string]bool // verbs (first word) not recorded
+	Lean  bool            // lean mode: successful pure-read exchanges (LeanRead) are not recorded either
 
 	// Raw, when non-nil, gets the full text of every reply to the verbs in RawVerbs (first word), one block per
 	// exchange: "@ tick line" then the payload lines. For finding WHICH field of a reply differs between two runs
@@ -163,14 +164,85 @@ var optionalVerb = map[string]bool{"hash": true}
 // DefaultSkip are the verbs the journal leaves out.
 var DefaultSkip = map[string]bool{"ping": true, "info": true, "clock": true, "screenshot": true}
 
+// LeanRequested reports whether D2DCTL_JOURNAL_MODE=lean asks for the lean journal. D2DCTL_JOURNAL_FULL=1 overrides it:
+// a determinism run and the scenario runner's -journal flag set it, because a lean journal records fewer exchanges and
+// must never be compared with a full one. Lean is opt-in; unset, the journal is byte-for-byte what it always was.
+func LeanRequested() bool {
+	return os.Getenv("D2DCTL_JOURNAL_MODE") == "lean" && os.Getenv("D2DCTL_JOURNAL_FULL") != "1"
+}
+
+// leanReads are the first words of verbs that only ever read, when sent bare (or, for dump, with section names).
+// leanDebugReads are the `debug <sub>` reads (V cmd/d2scenario debugWrites comment: the bot sends these and none
+// writes; "debug states" reads only without a further word). Anything not listed, an unknown verb included, is
+// recorded: the list is the only place a verb gets skipped, and it must stay conservative.
+var (
+	leanReads      = map[string]bool{"state": true, "monsters": true, "npcs": true, "ground": true, "items": true, "menu": true, "caps": true, "labels": true, "hash": true}
+	leanDebugReads = map[string]bool{"level": true, "levelmap": true, "levelmonsters": true, "presets": true, "objects": true,
+		"objectlist": true, "warps": true, "warptriggers": true, "doors": true, "portals": true, "players": true, "missiles": true,
+		"grid": true, "blocked": true, "itemat": true, "corpses": true, "states": true, "passives": true, "combatlog": true,
+		"minions": true, "skillstate": true, "layout": true, "nearby": true}
+)
+
+// LeanRead reports whether the command (its fields) is on the explicit pure-read list.
+func LeanRead(f []string) bool {
+	switch {
+	case f[0] == "dump":
+		return true
+	case f[0] == "debug" && len(f) >= 2:
+		if f[1] == "states" {
+			return len(f) == 2
+		}
+		return leanDebugReads[f[1]]
+	}
+	return len(f) == 1 && leanReads[f[0]]
+}
+
+// JournalMode reads the mode from a journal's header line: "lean" or "full".
+func JournalMode(path string) (string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	line, err := bufio.NewReader(f).ReadString('\n')
+	if err != nil && line == "" {
+		return "", fmt.Errorf("journal %s: no header line", path)
+	}
+	if strings.Contains(line, " mode=lean") {
+		return "lean", nil
+	}
+	return "full", nil
+}
+
+// CheckComparable refuses two journals of different modes (a lean one lacks the read records the other has, so a
+// compare would report a divergence at the first skipped read).
+func CheckComparable(a, b string) error {
+	ma, err := JournalMode(a)
+	if err != nil {
+		return err
+	}
+	mb, err := JournalMode(b)
+	if err != nil {
+		return err
+	}
+	if ma != mb {
+		return fmt.Errorf("journal modes differ (%s is %s, %s is %s): a lean journal skips pure-read records, compare lean with lean and full with full", a, ma, b, mb)
+	}
+	return nil
+}
+
 // OpenJournal starts recording to path (truncated). every is the checkpoint interval in ticks.
 func (c *Client) OpenJournal(path string, every int) error {
 	f, err := os.Create(path)
 	if err != nil {
 		return err
 	}
-	j := &Journal{Every: every, Skip: DefaultSkip, f: f, w: bufio.NewWriter(f)}
-	j.emit("# d2dctl journal v1 every=%d verbs=%s\n", every, strings.Join(CheckpointVerbs, ";"))
+	j := &Journal{Every: every, Skip: DefaultSkip, Lean: LeanRequested(), f: f, w: bufio.NewWriter(f)}
+	hdr := fmt.Sprintf("# d2dctl journal v1 every=%d verbs=%s", every, strings.Join(CheckpointVerbs, ";"))
+	if j.Lean {
+		hdr += " mode=lean"
+	}
+	j.emit("%s\n", hdr)
 	c.mu.Lock()
 	c.jr = j
 	c.mu.Unlock()
@@ -302,6 +374,9 @@ func (j *Journal) note(line string, rep *Reply, err error) (checkpoint bool) {
 		}
 	}
 	if j.Skip[f[0]] {
+		return checkpoint
+	}
+	if j.Lean && err == nil && LeanRead(f) {
 		return checkpoint
 	}
 	var r string

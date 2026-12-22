@@ -93,6 +93,9 @@ func (a stagedActs) OpenPortal(ctx context.Context) error {
 		return err
 	}
 	a.k.area, a.k.antidotes = area, anti
+	if a.g.stagePortal != nil {
+		a.g.stagePortal(true)
+	}
 	return nil
 }
 
