@@ -187,7 +187,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
-data/doorbench/  credit-runner  doorbench
 data/doorbench/variants.json  credit-runner  doorreconcile
 data/doorbench/variants.json  credit-runner  doorvariants
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -196,7 +195,6 @@ data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/andyrecert.json  live-agent  slclassrecert-data
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
-data/seeds/heldout.d/doorbench.json  credit-runner  doorbench
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
@@ -246,7 +244,6 @@ docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanpropos
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
-docs/probes/doorbench-2026-12-22.md  credit-runner  doorbench
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
@@ -510,7 +507,6 @@ internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorreconcile
 internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
-internal/scenario/scenario.go  credit-runner  doorbench
 internal/scenario/scenario.go  credit-runner  doorreconcile
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorreconcile
@@ -573,17 +569,13 @@ tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
-tools/provingground/doorbench.py  credit-runner  doorbench
 tools/provingground/doorbench.py  credit-runner  doorreconcile
 tools/provingground/doorbench.py  credit-runner  stoponfight
-tools/provingground/doorbench.sh  credit-runner  doorbench
-tools/provingground/doorbench_test.sh  credit-runner  doorbench
 tools/provingground/doorbench_test.sh  credit-runner  doorreconcile
 tools/provingground/doorbench_test.sh  credit-runner  stoponfight
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
-tools/provingground/golden/setup-banked.tsv  credit-runner  doorbench
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/rowmetrics.py  credit-runner  bossrunmetric
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
@@ -592,7 +584,6 @@ tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
-tools/provingground/scenarios/doorbench.json  credit-runner  doorbench
 tools/provingground/scenarios/doorbench.json  credit-runner  stoponfight
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  act2entryrow
@@ -616,7 +607,6 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
-tools/provingground/scenarios/tiers.json  credit-runner  doorbench
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/stopread.sh  credit-runner  stopread
 tools/provingground/stopread_test.sh  credit-runner  stopread
