@@ -21,6 +21,7 @@ import (
 	"d2lod-bot/internal/d2dtown"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/gclock"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/launch"
@@ -166,6 +167,8 @@ type d2dTown struct {
 }
 
 func (t d2dTown) ToTown(ctx context.Context) error {
+	ctx, release := tripTolerant(ctx)
+	defer release()
 	cancelled := false
 	if s, err := t.e.Snapshot(); err == nil && s.Player != nil && !s.Player.InTown() && t.portal != nil {
 		open, nearest := false, -1
@@ -297,6 +300,35 @@ func busyPMode(m int) bool {
 var errPlayerDead = errors.New("d2d portal: the player is dead, the click cannot work")
 
 func deadPMode(m int) bool { return m == 0 || m == 17 }
+
+// tripDueText is the cause text of the guard's "a town trip is due" cancel (bot.errTripDue, unexported: pinned by the
+// wire test of the bot package only as far as its text; U that nobody rewords it, an export would remove the copy).
+const tripDueText = "bot: town trip due"
+
+// tripToTownMax bounds a ToTown that no longer follows its parent context (portal tries, walk-in, area wait).
+const tripToTownMax = 60 * time.Second
+
+// tripTolerant makes ToTown ignore the guard's trip-due cancel: ToTown IS that trip, and the guard raising it in the
+// tick the boss runner's own retreat cast the portal killed the click ("d2d portal: context dead, not clicking" then
+// "open portal did not lead to town", QN6110 night 2026-12-18, V in the bot log: cause "bot: town trip due" each time).
+// Every other cancel (drink, stop, death, new goal) still ends ToTown at once, and the returned context is bounded.
+func tripTolerant(ctx context.Context) (context.Context, func()) {
+	tripDue := func(c context.Context) bool {
+		cause := context.Cause(c)
+		return cause != nil && cause.Error() == tripDueText
+	}
+	if c := ctx.Err(); c != nil && !tripDue(ctx) {
+		return ctx, func() {}
+	}
+	dctx, cancel := gclock.WithTimeoutCause(context.WithoutCancel(ctx), tripToTownMax, errors.New("d2d town: trip timed out"))
+	dctx, cancelC := context.WithCancelCause(dctx)
+	stop := context.AfterFunc(ctx, func() {
+		if !tripDue(ctx) {
+			cancelC(context.Cause(ctx))
+		}
+	})
+	return dctx, func() { stop(); cancelC(nil); cancel() }
+}
 
 func portalDead(ctx context.Context) error {
 	return fmt.Errorf("d2d portal: cancelled, nothing clicked (%v): %w", context.Cause(ctx), town.ErrPortalCancelled)

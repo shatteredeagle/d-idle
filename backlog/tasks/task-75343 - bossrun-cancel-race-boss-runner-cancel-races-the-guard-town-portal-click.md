@@ -14,11 +14,12 @@ priority: medium
 ordinal: 69208000
 card: "bossrun-cancel-race"
 no_milestone: "defect from QN6110 night run 2026-12-18"
-branch: agent/board-1221m
+branch: agent/bossrun-cancel-race
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged-not-verified-live: d2dTown.ToTown now ignores the guard's trip-due cancel (tripTolerant, cmd/d2bot/d2dwire.go); every other cause still stops it; unit tests pass, the Andariel live check is open"
+evidence: "go test -p 1 ./cmd/d2bot -run Portal; GOOS=windows go vet ./cmd/d2bot"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Andariel boss run with no 'd2d portal: context dead, not clicking' line"
@@ -38,7 +39,7 @@ Evidence (V, read in the log): ~/.cache/andyrecert/night-2026-12-18-L/SXQN6110/l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unit test with a fake clock and context: when the boss runner context is cancelled in the same tick, the guard's town-portal click still completes (or is cleanly retried), no portalDead return before the click
+- [x] #1 Unit test with a fake clock and context: when the boss runner context is cancelled in the same tick, the guard's town-portal click still completes (or is cleanly retried), no portalDead return before the click
 - [ ] #2 Live check: an Andariel boss run in a fresh bot log has no 'd2d portal: context dead, not clicking' line and no 'open portal did not lead to town err context canceled'
 - [ ] #3 Live check: an Andariel boss run with no 'd2d portal: context dead, not clicking' line (live check)
 <!-- AC:END -->
