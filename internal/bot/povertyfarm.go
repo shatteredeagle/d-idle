@@ -214,11 +214,18 @@ func (r *Runner) recoveryPoorExclude(s *d2.Snapshot, diff string, ex map[int]boo
 }
 
 // allPlanSteps are the progression rows and every class plan's steps of diff: a class plan (the Paladin's Act 2 slices)
-// has areas the progression rows lack, and the poverty and home-reach rules must see them too.
+// has areas the progression rows lack, and the poverty and home-reach rules must see them too. The hero-gated farm-band rows
+// (Plan.Gated, e.g. Pit Level 2) are listed as well: Plan.Pick adds them when the hero meets their gates, so an exclusion
+// built from this list that skipped them let a broke hero be sent behind the closed road (card stallroot3).
 func (r *Runner) allPlanSteps(diff string) []Step {
 	steps := append([]Step(nil), r.d.Plan.Steps[diff]...)
 	for _, cs := range r.d.Plan.ClassSteps[diff] {
 		steps = append(steps, cs...)
+	}
+	for _, gs := range r.d.Plan.Gated[diff] {
+		for _, g := range gs {
+			steps = append(steps, g.Step)
+		}
 	}
 	return steps
 }
