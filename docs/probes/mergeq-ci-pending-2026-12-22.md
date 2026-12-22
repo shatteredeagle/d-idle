@@ -15,3 +15,9 @@
 ## hygiene-baseline red on every push (30 s)
 - V: run 51122603577 fails with exit 1 after printing "WORSE hygiene verify_all_ticked: 104 > baseline 99" and "WORSE hygiene dead_dependency: 33 > baseline 32". The step is labelled warn-only but exits 1, and the queue already treats it as "other workflow red, not holding the queue".
 - Cause: the committed hygiene baseline is below today's real counts (cards drift up as work merges). Fix is to re-baseline (`tools/backlog` hygiene baseline refresh, owner or coordinator decision) or to make the step exit 0 while the baseline is a reference only. `.github/workflows/*.yml` changes are applied by the owner (lane rule), so the workflow option is an owner step.
+
+## Which cards raised the hygiene counts since the baseline (V: `hygiene.report` on 8604296b20, the baseline commit of 12-21, against origin/main of 12-22)
+- verify_all_ticked 99 -> 104: new TASK-75347 (pvpdeath4), 75350, 75365 (pvpdeath6), 75367 (fablegaps), 75384 (fkhash8). All are merged cards with every box ticked that sit in Verify; none left Verify. The `merged-not-verified` relabel (evfix, TASK-75362, not merged yet) is NOT the cause: the labels do not feed this metric (U: only checked that the five ids above are the difference, not the metric code path for labels).
+- dead_dependency 32 -> 33: new TASK-75128 (fkline) and 75132 (dxshipcheck), gone TASK-75127.
+- in_progress_idle 10 -> 12: new TASK-75128 and 75303 (amaquiver).
+- TASK-75368 (hygexempt, merged d902c725a2) makes verify_all_ticked skip play-change Verify cards that carry a live-checks row (S: card text), so the count should fall as those five get rows in docs/live-checks.md (U: not re-run after hygexempt).
