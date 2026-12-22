@@ -2230,6 +2230,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - bossready-api: boss readiness floor and gap on /api/quests rows (TASK-75468, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/board-1222b-->
 - doorladder: potion-ladder stage variants kit-hp4 .. kit-mid-hp3 in the door bench (TASK-75445, merged 2026-12-22, acceptance 2 of 3): Six kit-* variants added (stage only, baseline seed block, CHEATED bench-only); unit test and door-apply smoke green offline; merged, not verified live <!--sg:agent/doorladder-->
 - slmerc-arm: Act 1 merc with and without the free Rogue (no default change) (TASK-75317, merged 2026-12-22, acceptance 2 of 3): offline done, merged not verified live: 4 rows (Paladin and Sorceress, control and merc.enabled 0 arm), 12 seeds per class registered, smoke and validate green; the paired live arm is not run <!--sg:agent/slmerc-->
+- doorwins: what wins at the Andariel door for the Sorceress (kit first, switches second) (TASK-75447, merged 2026-12-22, acceptance 2 of 3): scoping card and one-page note written; no code, no live run; not verified live <!--sg:agent/doorwins-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

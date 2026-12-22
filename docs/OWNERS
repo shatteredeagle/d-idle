@@ -197,6 +197,7 @@ data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbdruidrows.json  live-agent  slclassrecert-data
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
+data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
@@ -257,6 +258,7 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
+docs/probes/doorwins-2026-12-22.md  credit-runner  doorwins
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkfollow2.md  credit-runner  fkfollow2
