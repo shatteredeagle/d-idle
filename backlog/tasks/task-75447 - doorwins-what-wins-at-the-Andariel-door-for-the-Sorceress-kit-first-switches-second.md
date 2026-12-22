@@ -35,6 +35,7 @@ controls:
   - "10 rule: earned-kit wins >= 8 more pairs than it loses at n=30 and >= 12 first-fight wins; else drink-early and retreat get 30 seeds each"
 owns:
   - "docs/probes/doorwins-2026-12-22.md"
+  - "data/seeds/heldout.d/doorwins.json"
 exclusive: []
 contracts: []
 ---
