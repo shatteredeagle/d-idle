@@ -1,0 +1,60 @@
+{
+ "doorbench_andariel": {
+  "key": "doorbench",
+  "decided": "2026-12-22 (coordinator brief, card doorbench)",
+  "registered_before_any_run": true,
+  "claim": "Andariel door bench: a hero saved at the Andariel door (earned before_andariel snapshots, zero setup writes) is run n=10 per variant from the same save; the variant is the only factor, the kill of Andariel (boss_killed) is the measured event. Comparison of variants is direction evidence at n=10 per cell (docs/process/variable-control.md section 2.2).",
+  "seeds": {
+   "baseline": [
+    7500,
+    7501,
+    7502,
+    7503,
+    7504,
+    7505,
+    7506,
+    7507,
+    7508,
+    7509
+   ],
+   "slot2": [
+    7510,
+    7511,
+    7512,
+    7513,
+    7514,
+    7515,
+    7516,
+    7517,
+    7518,
+    7519
+   ],
+   "slot3": [
+    7520,
+    7521,
+    7522,
+    7523,
+    7524,
+    7525,
+    7526,
+    7527,
+    7528,
+    7529
+   ],
+   "slot4": [
+    7530,
+    7531,
+    7532,
+    7533,
+    7534,
+    7535,
+    7536,
+    7537,
+    7538,
+    7539
+   ]
+  },
+  "note": "slot2 to slot4 are reserved blocks for the next variants (data/doorbench/variants.json names the block of each variant); registered now, before any run, so a later variant needs no new registration.",
+  "judge": "runner boss_killed assert of results.json, ledger run_label, writes after start 0; tools/provingground/doorbench.sh summary"
+ }
+}
