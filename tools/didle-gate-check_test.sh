@@ -10,22 +10,23 @@ cat > release/gates.json <<'J'
 {"schema":1,"soaked_version":"0.1.6","gates":[
  {"id":"G1","title":"a","files":["docs/probes/a-*.md"],"marker":"^GATE G1: MET"},
  {"id":"G2","title":"b","files":["docs/probes/b-{soaked}-rc-bound-*.md","docs/probes/b-{soaked}-standin-*.md"],"marker":"^GATE G2: MET"},
- {"id":"G8","title":"notes","files":["docs/releases/{version}.md"],"marker":null}]}
+ {"id":"G8","title":"notes","files":["docs/releases/{version}.md"],"marker":null},
+ {"id":"G9","title":"ok","files":["docs/releases/ok-{version}.md"],"marker":null,"mode":"exists-ok"}]}
 J
 run() { bash "$s" didle-v0.1.7 >out 2>err; echo $? > rc; }
 want() { [ "$(cat rc)" = "$1" ] || { echo "FAIL: exit $(cat rc), want $1 ($2)"; cat out err; fail=1; }; }
 line() { grep -Eq "$1" out || { echo "FAIL: output lacks /$1/"; cat out; fail=1; }; }
 
-mkrel stable; run; want 1 "all missing, stable"; line '^G1 +MISSING'; line '^G8 +MISSING'
+mkrel stable; run; want 1 "all missing, stable"; line '^G1 +MISSING'; line '^G8 +MISSING'; line '^G9 +MISSING'
 mkrel rc; run; want 0 "all missing, rc only warns"; grep -q warning err || { echo "FAIL: no warning"; fail=1; }
-echo "GATE G1: MET" > docs/probes/a-1.md; : > docs/releases/0.1.7.md; : > docs/probes/b-0.1.6-rc-bound-x.md
-mkrel stable; run; want 0 "partial passes"; line '^G1 +MET'; line '^G2 +PARTIAL'; line '^G8 +MET'
+echo "GATE G1: MET" > docs/probes/a-1.md; : > docs/releases/0.1.7.md; : > docs/releases/ok-0.1.7.md; : > docs/probes/b-0.1.6-rc-bound-x.md
+mkrel stable; run; want 0 "partial passes"; line '^G1 +MET'; line '^G2 +PARTIAL'; line '^G8 +PARTIAL'; line '^G9 +MET'  # null marker: a file alone is PARTIAL; mode exists-ok is MET
 echo "GATE G2: MET" > docs/probes/b-0.1.6-rc-bound-x.md; run; line '^G2 +PARTIAL'  # the stand-in write-up is still missing
-echo "GATE G2: MET" > docs/probes/b-0.1.6-standin-y.md; run; want 0 "all met"; line '^G2 +MET'; line 'missing=0 partial=0'
+echo "GATE G2: MET" > docs/probes/b-0.1.6-standin-y.md; run; want 0 "all met"; line '^G2 +MET'; line 'missing=0 partial=1'  # G8 stays PARTIAL
 echo "no marker" > docs/probes/b-0.1.6-standin-y.md; run; line '^G2 +PARTIAL'; echo "GATE G2: MET" > docs/probes/b-0.1.6-standin-y.md
 echo "x" > docs/probes/b-0.1.6-other.md; run; line '^G2 +MET'; rm docs/probes/b-0.1.6-other.md
 echo "no marker" > docs/probes/a-2.md; run; line '^G1 +PARTIAL'
-rm docs/releases/0.1.7.md; run; want 1 "notes missing, stable"
+rm docs/releases/0.1.7.md; run; want 1 "notes missing, stable"; line '^G8 +MISSING'; : > docs/releases/0.1.7.md
 bash "$s" didle-v0.1.8 >out 2>err; [ $? = 2 ] || { echo "FAIL: tag/version mismatch not refused"; fail=1; }
 bash "$s" nonsense >out 2>err; [ $? = 2 ] || { echo "FAIL: bad tag accepted"; fail=1; }
 
@@ -41,7 +42,7 @@ unset SHIP_DIGEST
 
 # the real data parses and the workflow runs both checks
 cd "$root"
-jq -e '(.gates[]|select(.id=="G5").files)==["docs/probes/update-drill-real-*.md"] and (.gates[]|select(.id=="G2").files|all(test("rc-bound|standin")))' release/gates.json >/dev/null || { echo "FAIL: G2/G5 globs not narrowed"; fail=1; }
+jq -e '(.gates[]|select(.id=="G5").files|length==1 and (.[0]|test("^docs/probes/update-drill-real-[0-9.]*-?\\*\\.md$"))) and (.gates[]|select(.id=="G2").files|all(test("rc-bound|standin")))' release/gates.json >/dev/null || { echo "FAIL: G2/G5 globs not narrowed"; fail=1; }
 jq -e '.ship_digest_blocking == false' release/gates.json >/dev/null || { echo "FAIL: ship_digest_blocking must be false in 0.1.8"; fail=1; }
 jq -e '.config_hash and (.gates | length == 8)' release/gates.json >/dev/null || { echo "FAIL: release/gates.json shape"; fail=1; }
 jq -e '.gates[] | select(.id=="G4") | (.files[0] | test("windows-smoke")) and (.files | length == 1)' release/gates.json >/dev/null || { echo "FAIL: G4 must need the Windows smoke only"; fail=1; }
