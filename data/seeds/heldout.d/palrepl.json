@@ -1,0 +1,10 @@
+{
+ "palrepl_paladin": {
+  "key": "palrepl",
+  "decided": "2026-12-21 (owner decision D4, card palrepl TASK-75299)",
+  "registered_before_any_run": true,
+  "claim": "One earned replication on the current tip of the two SoloLeveling kills (6140, 6141): fresh Paladin, sololeveling_paladin_start, scenario knobs leveler.gearScore 1 and quests.andarielGateLevel 0 only (row level.fresh-andariel-b-palrepl), writes after start 0. Pass: at least 2 of the 5 seeds are Earned Andariel kills.",
+  "seeds": {"paladin": [6146, 6147, 6160, 6161, 6162]},
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED"
+ }
+}
