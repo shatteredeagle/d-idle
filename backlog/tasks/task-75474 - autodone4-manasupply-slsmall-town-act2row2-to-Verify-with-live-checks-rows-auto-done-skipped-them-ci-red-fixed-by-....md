@@ -18,7 +18,7 @@ branch: agent/autodone4
 lane: next
 verify: live
 verified: offline
-result: "TASK-75319, 75351 and 75433 (merged, live box open) set Proposed to Verify with one docs/live-checks.md row each; TASK-75428 (only a live box, nothing ticked) left as auto-done leaves it. Cause: their merge heads went red and were fixed forward (queue ci 'red (fixed by 34f10084b)') and mergeq _ci_green does not count that by design (test_superseded_counts_as_green_for_auto_done), so auto-done never ran. Not verified live."
+result: "TASK-75319, 75351 and 75433 (merged, live box open) set Proposed to Verify with one docs/live-checks.md row each; TASK-75428 (only a live box, nothing ticked) also set to Verify with a row (coordinator 18:45). Cause: their merge heads went red and were fixed forward (queue ci 'red (fixed by 34f10084b)') and mergeq _ci_green does not count that by design (test_superseded_counts_as_green_for_auto_done), so auto-done never ran. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "hygiene.py verify_all_ticked unchanged and the three cards show Verify on the board"
