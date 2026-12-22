@@ -129,7 +129,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/ci.yml  credit-runner  uici-required
 .gitignore  credit-runner  codegraphdeploy
 .mcp.json  credit-runner  codegraphdeploy
-AGENTS.md  credit-runner  agentsptr
 AGENTS.md  credit-runner  codegraphdeploy
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -253,10 +252,8 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  respecdriver
-docs/process/coordinator-runbook.md  credit-runner  agentsptr
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
-docs/process/mergeq-lock-age-cap-2026-12-21.md  credit-runner  lockcap
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/questboard.md  credit-runner  mercplayer
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
