@@ -235,3 +235,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75343 bossrun-cancel-race | #3 | Live check: an Andariel boss run with no 'd2d portal: context dead, not clicking' line (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75342 slband-sltables | #3 | Live check: lane-lab: metric of the card read on the next arm group (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75330 cfg3arm | #3 | Live check: the next 3 Proving Ground arm starts print the knobs3way check result before the run, and a bad arm does not start (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75371 act1plan | #2 | Live check: docs only; no live run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
