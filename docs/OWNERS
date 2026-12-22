@@ -217,7 +217,6 @@ docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnllean-lab
-docs/deathspiral.md  credit-runner  deathspiraldoc
 docs/decisions.md  credit-runner  decisions1222
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -260,6 +259,8 @@ docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  wirefix
+docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
+docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -272,6 +273,7 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
+docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/gate-evidence-plan-2026-12-10.md  credit-runner  decisions1222
@@ -535,8 +537,10 @@ release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp
+tools/backlog/hygiene.py  credit-runner  epichyg
 tools/backlog/new_task.py  credit-runner  startstamp
 tools/backlog/plan.py  credit-runner  planmerged
+tools/backlog/test_hygiene.py  credit-runner  epichyg
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain

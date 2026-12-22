@@ -134,3 +134,41 @@ Classification of every difference:
 Limits (stated plainly): (1) the scenarios cover cast, hit, hurt, kill and missile events (see dx-fkjournal.md); the kinds miss, block, refuse are not shown to occur in these files (U, same gap as there). (2) These arms run the scenario runner, not the d2d verb path of the lab game (`pair.sh` is not used; see the known property above). (3) The old/new `d2d` binaries were not run; only their scenario-runner builds (same fork tree, same libraries). (4) `build-line-20261219` is a build whose banner hash is stale (see above); the statement "content is 16d447f33" rests on the object cmp and the build time, not on the banner.
 
 AC2 reading: the scripted arms are equal old against new and new against new on 8 scenarios, with no unexplained difference. Whether this meets AC2 as the owner meant it (the ten pair runs were replaced by these arms) is the coordinator's decision; the AC box is not ticked here.
+
+## AC1 after wirefix (card dxlabcut4, 2026-12-22)
+
+Runs (V run, worker host, nice 19, one headless engine at a time, private HOME, no `bin/` change): `tools/d2ddet/wirecheck.sh <bin>` on the shipped default (exit 0, all blocks pass) and on the runner line tip build (`build-line-20261219`, 16d447f33), `dx-verbfiles`, `dx-journal` and the clean candidate `bin/d2d.cmdfeed-ff1c0d9c-clean-linuxbuild` (each exit 1, the SAME 3 FAIL blocks). The chain adds nothing; the difference is runner line against shipped line.
+
+### What "line 7" of `items-recorded` is (V run)
+
+`line 7` is the 8th payload line of the `items` reply, the golden expects a `[sst loc=.. ...]`/`[hp1 ...]` header there (the first potion). On the runner line the Short Staff of the fresh Sorceress has ONE MORE tooltip line, `  +50% Damage to Undead`, after `+1 to Fire Bolt (Sorceress Only)`, so line 7 is a tooltip line, not a header. Header lines are identical; only the tooltip of the starting wand or staff grows by one line. Raw replies of both binaries for Sorceress (class 4), Paladin (class 2) and Necromancer (class 1), seed 1, flags `--lab-verbs --read-combat --item-verbs --vault-verbs`, are kept off-repo in `~/.cache/dxlabcut-items/{shipped,candidate}-{sorc,pal,necro}.txt` (README there). Diff, all three heroes: Sorceress +1 line, Necromancer (Wand) +1 line, Paladin (Short Sword) no difference. Header field set `loc,slot,q,panel,id,size,at`: unchanged on all three, ids and positions equal.
+
+### Cause (V read, git log)
+
+Upstream commit `571b627a2` (Dec 20, "items: a blunt weapon's hover shows +50% Damage to Undead (FUN_004e48b0)", `components/game/items/item_text.cpp`): the line is added under the properties unless the item's own stat 122 is set; it follows game.exe's hover text. It is an ancestor of `didle/line-20261219` and `didle/rebase-20261221`, not of the shipped `e882f88bd` (V, `git merge-base --is-ancestor`, `git branch --contains`). So it is an engine change from upstream toward game.exe, not a wire regression. (Side note, V run: the candidate `state` line also gained `clock=` (devctl, `762219f65`, Dec 8) and its `radial_skill` is 0 where the shipped is -1 on a fresh hero; keyed reads ignore both, they are not among the failing blocks.)
+
+### Parser verdict (V read, V run)
+
+`internal/d2dctl/parse.go ParseItems` opens an item on a line that starts with `[` and ends with `]` and appends every other line to `Tooltip` (trimmed); it never matches tooltip text. The only consumers of `Tooltip` are `internal/d2dsrc/tooltips.go` (cached by item id, display text) and the d2bot tip display (`cmd/d2bot/d2dbackend.go`); no rule parses a mod line. A throwaway replay (not committed, deleted; the lane-bot unit test is the durable one) of the six raw replies: 7, 7, 8 items, 0 bad lines, all seven header keys present, shipped against candidate tooltip lines 16/17 (Sorceress), 16/17 (Necromancer), 20/20 (Paladin). `go test -p 1 ./internal/d2dctl`: ok. Verdict: the bot copes on all three heroes; the flip does not need a parser card.
+
+Proposal for the owning lane (test text only, not applied): a table test in `internal/d2dctl` that reads the six files, calls `ParseItems` on the payload lines, and asserts for each: `len(bad)==0`, every header has the keys loc, slot, q, panel, id, size, at, equal item ids and codes between shipped and candidate, and `len(candidate.Tooltip) - len(shipped.Tooltip)` is 0 or 1 with the extra line equal to `+50% Damage to Undead`.
+
+### Classification of the 3 FAIL blocks
+
+| Block | Candidate answer | Class | Why |
+|---|---|---|---|
+| lockstep.txt `hash` | answers ok | expected | the verb exists only on the runner line (scenario runner P3, `dd14df49f`); the golden marks it [verb-absent] because it is true for the shipped binary only |
+| lockstep.txt `events-since-0` | answers ok | expected | same family (`dd14df49f`, `dc9ebd242` journal events) |
+| recorded.txt `items-recorded` | extra tooltip line | engine change from upstream (`571b627a2`) | grammar-only diff in the comparer; parser safe (above) |
+
+No wire regression among the three.
+
+### Proposed marker semantics (proposal text for a card to the owner of cmd/d2ddet and the golden files; not applied here)
+
+- Rename the intent of `[verb-absent]` to `[verb-absent-on-shipped]`: the block expects `err unknown verb` on the shipped default and, when the binary answers ok, the check reports `note: verb present (runner line)` instead of FAIL. A binary that has the verb must still pass the block's own reply grammar only if the block also carries a recorded counterpart; otherwise it is a note.
+- In `recorded.txt` add a `[line-reply]` note to `items-recorded`: "tooltip lines may carry one extra `+50% Damage to Undead` after the staff or wand properties on builds that contain upstream 571b627a2; compare the headers by key and the tooltip lines by count only (tooltip free text is not a golden)". In `sameGrammar` terms: a line that is not a header is checked for its leading-space shape, not for the golden line at the same index (today `gpay[i]` is compared with `lines[i]`, so an inserted line shifts all later lines).
+- With both, the runner line passes wirecheck except the input.txt blocks of verbs that live only on fork branches (separate, section 1b).
+
+### AC1 verdict
+
+All 3 diffs are classified (2 expected, 1 engine change from upstream), no wire regression, parser safe on Sorceress, Paladin and Necromancer. AC1 is reworded in the card (no worse than the shipped default, every difference classified) and ticked. The flip stays safe from the wire and parser side; AC3 still needs the owner and the paired-batch boundary.
