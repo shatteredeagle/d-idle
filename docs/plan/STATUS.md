@@ -315,7 +315,7 @@
 | doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
-| necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
+| necrogate | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/lines_test.go`<br>`docs/probes/necrogate-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
@@ -378,14 +378,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
 - a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
+- ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 - fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
 - 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
 - 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
 - cdc0dae628 12-22 14:21 `Merge agent/silentsorc-ship: Merge branch 'main' into silentsorc-ship` (silentsorc-ship)
 - 52ab35fab1 12-22 14:19 `Merge branch 'main' into silentsorc-ship` (-)
+- 0ce061e8b0 12-22 14:05 `Merge branch 'main' into necrokit` (-)
 - 23e62c4a19 12-22 14:05 `Merge branch 'main' into planmerged` (-)
-- 633adbd1ca 12-22 14:05 `Merge branch 'main' into silentsorc-ship` (-)
-- 86a62f4956 12-22 14:03 `Merge agent/verifyrows: Merge branch 'main' into verifyrows` (verifyrows)
-- 16bdef180b 12-22 14:03 `Merge agent/fkcmdfeed: Merge branch 'main' into fkcmdfeed` (fkcmdfeed)
 <!-- statusgen:end -->
