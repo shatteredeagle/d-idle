@@ -391,7 +391,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d55cc44e69 12-22 16:25 `Merge agent/dldate: Merge branch 'main' into dldate` (dldate)
 - b29296c848 12-22 16:25 `Merge agent/jnllean: Merge branch 'main' into jnllean` (jnllean)
+- f9fbfae194 12-22 16:18 `Merge branch 'main' into dldate` (-)
 - cf7a252b7c 12-22 16:18 `Merge branch 'main' into jnllean` (-)
 - c3e34072bf 12-22 16:17 `Merge agent/followcards: Merge branch 'main' into followcards` (followcards)
 - 3ce20f4c01 12-22 16:15 `Merge branch 'main' into followcards` (-)
@@ -399,6 +401,4 @@
 - c1d040c109 12-22 16:07 `Merge agent/drillwinvet: Merge branch 'main' into drillwinvet` (drillwinvet)
 - e2ddbe7820 12-22 16:07 `Merge agent/wirefix: Merge branch 'main' into wirefix` (wirefix)
 - a67150712a 12-22 16:07 `Merge agent/amazonassassin: Merge branch 'main' into amazonassassin` (amazonassassin)
-- 922fedc5ea 12-22 15:59 `Merge branch 'main' into shopsecondweapon` (-)
-- 2f049c0ee3 12-22 15:59 `Merge branch 'main' into drillwinvet` (-)
 <!-- statusgen:end -->
