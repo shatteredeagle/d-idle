@@ -14,17 +14,20 @@ priority: medium
 ordinal: 69228000
 card: "act2entryrow"
 no_milestone: "worker card: no initiative milestone fits the branch prefix"
-branch: agent/act2entry
+branch: agent/act2entryrow
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged offline, not verified live: new row level.fresh-andariel-b-recert-act2 (seeds 6168, 6169) taps act1_done after the kill, stops kill + 600 s, asserts quest word 7 set 0x2001, Entered Lut Gholein, no death, no_writes; the old row is untouched. Dry-run and setup golden green."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Paladin run shows the Act 2 entry assert GREEN with writes after start: 0"
 controls: TODO
+evidence: "go run ./cmd/d2scenario run -dry-run -id level.fresh-andariel-b-recert-act2 (2 runs, seeds 6168 6169); go test -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write adds one row with the same hash as the old row"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +40,6 @@ Why: no earned row records Act 2 entry (rows stop at boss_killed + 90 s), so epi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the earned Paladin row (level.fresh-andariel-b-recert) keeps running after boss_killed and asserts quest word 7 and area 40 (Act 2 entry), zero writes after start
+- [x] #1 the earned Paladin row (level.fresh-andariel-b-recert) (new row level.fresh-andariel-b-recert-act2, old row unchanged) keeps running after boss_killed and asserts quest word 7 and area 40 (Act 2 entry), zero writes after start
 - [ ] #2 Live check: an earned Paladin run shows the Act 2 entry assert GREEN with writes after start: 0 (live check)
 <!-- AC:END -->
