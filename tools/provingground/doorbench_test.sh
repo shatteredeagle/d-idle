@@ -31,7 +31,7 @@ out=$(PG_D2D_BIN=/x/d2d.deadbeef "$D" run a Sorceress baseline 7500 2>&1); rc=$?
 out=$(DB_PAR=7 env "$D" batch --seeds 1 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'DB_PAR must be 1 to 6' && ok "DB_PAR 7 refused" || bad "par: $rc $out"
 # batch: baseline x one key x seeds 7500-7503: 7500 even no-kill, 7501 kill, 7502 died, 7503 void
 out=$(DB_PAR=4 env "$D" batch --keys sorc-earned-before-andariel-2730 --seeds 4 2>&1); rc=$?
-[ $rc = 0 ] && [ "$(wc -l < "$T/calls")" = 4 ] && grep -q 'doorbench.andariel.sorceress.baseline Sorceress 7501 "from_save": "sorc-earned-before-andariel-2730" "variant": "baseline"' "$T/calls" && ok "batch: 4 runs, the row carries the key and the variant" || bad "batch: $rc $(cat "$T/calls") $out"
+[ $rc = 0 ] && [ "$(wc -l < "$T/calls")" = 4 ] && grep -q 'doorbench.andariel.sorceress.door.baseline Sorceress 7501 "from_save": "sorc-earned-before-andariel-2730" "variant": "baseline"' "$T/calls" && ok "batch: 4 runs, the row carries the key and the variant" || bad "batch: $rc $(cat "$T/calls") $out"
 [ "$(wc -l < "$T/out/results.tsv")" = 4 ] && ok "one result line per run" || bad "results.tsv: $(cat "$T/out/results.tsv")"
 grep -q $'^sorc-earned-before-andariel-2730\tSorceress\tbaseline\t7501\tkilled\t1\t0\t60\t51.0' "$T/out/results.tsv" && ok "kill line: life lost 60 (lowest 40 in the lair, area 3 ignored)" || bad "kill line: $(cat "$T/out/results.tsv")"
 grep -q $'\t7502\tdied\t0\t1\t100\t' "$T/out/results.tsv" && ok "death line: died, life lost 100" || bad "death line"
@@ -41,7 +41,7 @@ echo "$out" | grep -qE '^baseline +ALL KEYS +4 +1 +1/3 +1 ' && ok "summary: 4 ru
 : > "$T/calls"; env "$D" batch --keys sorc-earned-before-andariel-2730 --seeds 4 >/dev/null 2>&1; [ ! -s "$T/calls" ] && ok "second batch skips finished runs" || bad "resume: $(cat "$T/calls")"
 env "$D" summary --json | python3 -I -c 'import json,sys; a=json.load(sys.stdin); assert a[0]["variant"]=="baseline" and a[0]["kills"]==1' && ok "summary --json" || bad "summary json"
 # both classes: the Paladin run uses its own template row
-env "$D" run pal-earned-before-andariel-2628 Paladin baseline 7501 >/dev/null 2>&1; grep -q 'doorbench.andariel.paladin.baseline Paladin 7501 "from_save": "pal-earned-before-andariel-2628"' "$T/calls" && ok "Paladin row" || bad "paladin: $(cat "$T/calls")"
+env "$D" run pal-earned-before-andariel-2628 Paladin baseline 7501 >/dev/null 2>&1; grep -q 'doorbench.andariel.paladin.door.baseline Paladin 7501 "from_save": "pal-earned-before-andariel-2628"' "$T/calls" && ok "Paladin row" || bad "paladin: $(cat "$T/calls")"
 # the committed rows: every variant is in variants.json and the row's matrix seeds are the registered block
 python3 -I - "$repo" <<'P' && ok "committed rows: variant known, matrix seeds = registered block" || bad "committed rows"
 import json, sys
