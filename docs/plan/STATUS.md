@@ -349,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8f967167d 12-22 00:37 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
+- 1877b54fb0 12-22 00:34 `Merge branch 'main' into pvpdeath3` (-)
 - ac12e70976 12-22 00:26 `Merge agent/slband-sltables: slband-sltables: band ratchet walks the sololeveling tables (TASK-75342)` (slband-sltables)
 - c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
 - 0ffcddaef7 12-21 23:59 `Merge branch 'main' into bossrun-cancel-race` (-)
@@ -357,6 +359,4 @@
 - 725391e526 12-21 23:24 `Merge agent/bossrun-elapsed-clock: Merge branch 'main' into bossrun-elapsed-clock` (bossrun-elapsed-clock)
 - 10acfe06a9 12-21 23:21 `Merge branch 'main' into bossrun-elapsed-clock` (-)
 - d931fe9b5b 12-21 23:02 `Merge agent/board-1221m: Merge branch 'main' into board-1221m` (board-1221m)
-- 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
-- 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
 <!-- statusgen:end -->
