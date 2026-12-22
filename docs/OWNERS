@@ -165,6 +165,7 @@ cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2dsetup/wizardclass.go  credit-runner  silentsorcs
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
+cmd/d2scenario/  credit-runner  stoponfight
 cmd/d2scenario/doorapply.go  credit-runner  doorreconcile
 cmd/d2scenario/doorapply_test.go  credit-runner  doorreconcile
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
@@ -495,6 +496,7 @@ internal/questboard/  credit-runner  mercplayer
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/  credit-runner  stoponfight
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -574,9 +576,11 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/doorbench.py  credit-runner  doorbench
 tools/provingground/doorbench.py  credit-runner  doorreconcile
+tools/provingground/doorbench.py  credit-runner  stoponfight
 tools/provingground/doorbench.sh  credit-runner  doorbench
 tools/provingground/doorbench_test.sh  credit-runner  doorbench
 tools/provingground/doorbench_test.sh  credit-runner  doorreconcile
+tools/provingground/doorbench_test.sh  credit-runner  stoponfight
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
@@ -588,6 +592,7 @@ tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/doorbench.json  credit-runner  doorbench
+tools/provingground/scenarios/doorbench.json  credit-runner  stoponfight
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  act2entryrow
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
