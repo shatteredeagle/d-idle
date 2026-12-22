@@ -28,6 +28,7 @@ owns:
   - "internal/combat/testdata/drinksource.golden.txt"
   - "internal/combat/testdata/tablerotations.golden.txt"
   - "internal/plandata/build-sololeveling_druid_start.json"
+  - "release/gates.json"
 exclusive: []
 evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata; go vet ./internal/combat; GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate"
 contracts: []
