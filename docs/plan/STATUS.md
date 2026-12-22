@@ -323,6 +323,7 @@
 | hygsweep | proposed | - | `backlog/tasks/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
 | pvpdeath8 | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| act1floors | proposed | - | `docs/probes/act1-floors-2026-12-22.md` | - |
 | codegraphdoc | proposed | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
@@ -372,14 +373,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 190b601dd6 12-22 13:54 `Merge agent/act1floors: Merge branch 'main' into act1floors` (act1floors)
 - de74f75b8d 12-22 13:54 `Merge agent/cgdecision: Merge branch 'main' into cgdecision` (cgdecision)
 - 3051845473 12-22 13:54 `Merge agent/codegraphdoc: Merge branch 'main' into codegraphdoc` (codegraphdoc)
 - b3d4bbe46b 12-22 13:53 `Merge agent/epics: Merge branch 'main' into epics` (epics)
 - 050cd94c2a 12-22 13:53 `Merge agent/kitgaterecheck: Merge branch 'main' into kitgaterecheck` (kitgaterecheck)
 - ae513c6a93 12-22 13:53 `Merge agent/pvpdeath8: Merge branch 'main' into pvpdeath8` (pvpdeath8)
 - 5e57d30b29 12-22 13:53 `Merge agent/necrokitread: Merge branch 'main' into necrokitread` (necrokitread)
+- 6a106f7c05 12-22 13:42 `Merge branch 'main' into act1floors` (-)
 - ff51cd29c5 12-22 13:42 `Merge branch 'main' into cgdecision` (-)
 - cd3b81c09f 12-22 13:42 `Merge branch 'main' into codegraphdoc` (-)
-- 566f709b4a 12-22 13:42 `Merge branch 'main' into epics` (-)
-- 4841b5f4f7 12-22 13:42 `Merge branch 'main' into kitgaterecheck` (-)
 <!-- statusgen:end -->
