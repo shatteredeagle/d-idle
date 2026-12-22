@@ -416,6 +416,7 @@ internal/gear/gear_test.go  credit-runner  amaquiver
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
+internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  credit-runner  barbduals-wire
