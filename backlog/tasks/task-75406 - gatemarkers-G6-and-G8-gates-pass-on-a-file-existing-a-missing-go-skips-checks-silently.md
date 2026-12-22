@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69232000
 card: "gatemarkers"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/gatemarkers
 lane: next
 verify: live
 verified: U
