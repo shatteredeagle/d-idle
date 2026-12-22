@@ -245,7 +245,6 @@
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
-| lanedec-freeze | proposed | - | `docs/research/lever-freeze-2026-12-20.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
@@ -265,15 +264,15 @@
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
-| slclassrecert-data | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/andyrecert.json` | - |
+| slclassrecert-data | proposed | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
 | sorckite-arm | proposed | - | `tools/provingground/scenarios/slsorckite.json` | - |
 | sloutofmana | proposed | - | `internal/env/tuning_resource.go`<br>`internal/combat/classdata/earlyrules.json` | - |
 | amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
-| necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md` | - |
+| necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json` | - |
-| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
+| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
+| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
@@ -298,7 +297,6 @@
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | silentsorcl | proposed | - | `internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
-| silentsorcs | proposed | - | `cmd/d2dsetup/wizardclass.go`<br>`cmd/didlebundle/wizard.go`<br>`internal/setup/steps.go`<br>`internal/setup/setup_test.go`<br>`cmd/d2dsetup/wizardclass_test.go`<br>`cmd/didlebundle/wizard_test.go`<br>`internal/setup/web_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
@@ -333,6 +331,12 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
+| belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
+| bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
+| dumpinstr | proposed | - | `tools/provingground/` | - |
+| fkfollow2 | in-progress | - | `docs/probes/dx-fkfollow2.md` | - |
+| classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -379,14 +383,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
-- b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
-- 08f2c88177 12-22 14:36 `Merge agent/necrokit: Merge branch 'main' into necrokit` (necrokit)
-- a5e1b6da1f 12-22 14:35 `Merge agent/planmerged: Merge branch 'main' into planmerged` (planmerged)
-- 758a9757bb 12-22 14:28 `Merge branch 'main' into evfix` (-)
-- 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
-- ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
-- fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
-- 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
-- 3dae4167b7 12-22 14:25 `Merge branch 'main' into dxlabcut` (-)
+- 8bc93e58e3 12-22 15:57 `Merge agent/fkfollow2: Merge branch 'main' into fkfollow2` (fkfollow2)
+- a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
+- 5c8e6e0e8a 12-22 15:56 `Merge agent/darkcand: Merge branch 'main' into darkcand` (darkcand)
+- 280d64306c 12-22 15:56 `Merge agent/cheatsrespec: Merge branch 'main' into cheatsrespec` (cheatsrespec)
+- 637a1df672 12-22 15:51 `Merge branch 'main' into fkfollow2` (-)
+- 547d68330f 12-22 15:51 `Merge branch 'main' into classchain` (-)
+- aed6e4d7ac 12-22 15:51 `Merge branch 'main' into darkcand` (-)
+- 90ec73b354 12-22 15:51 `Merge branch 'main' into cheatsrespec` (-)
+- 437a025452 12-22 15:35 `Merge agent/kitcountmp: Merge branch 'main' into kitcountmp` (kitcountmp)
+- 5b6a689987 12-22 15:33 `Merge branch 'main' into kitcountmp` (-)
 <!-- statusgen:end -->
