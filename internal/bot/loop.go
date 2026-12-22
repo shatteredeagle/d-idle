@@ -1366,6 +1366,10 @@ func (r *Runner) tripDueNow(snap *d2.Snapshot, st State) bool {
 	if !due {
 		return false
 	}
+	if emergency && r.stagePortalHeld(snap) {
+		r.logBossTripHeld(snap, ChorePlan{Potions: true}, "stage-portal")
+		return false
+	}
 	cause := preRoutineTrip
 	if emergency {
 		cause = preEmergTrip
