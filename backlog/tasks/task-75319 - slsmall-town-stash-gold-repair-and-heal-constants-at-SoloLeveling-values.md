@@ -23,6 +23,15 @@ live_check: "lane-lab: one paired arm."
 evidence: \"go test -count=1 -p 1 ./internal/env ./internal/town ./internal/bot ./tools/knobdump; go run ./tools/knobdump -write\"
 owns:
   - "internal/env/tuning_town.go"
+  - "internal/env/tuning_town_sl_test.go"
+  - "internal/town/basicsaudit_test.go"
+  - "internal/town/beltfix5_test.go"
+  - "internal/town/fixbank_test.go"
+  - "internal/town/purse_test.go"
+  - "internal/town/seed_test.go"
+  - "internal/town/town_test.go"
+  - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
