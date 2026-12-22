@@ -3,7 +3,7 @@
 //	d2splits compare [-baseline NAME] [-diff N] [-json] [-label L] NAME=results.json|RUN.bot.log[,...] ...
 //	d2splits snapshot -run R -split S -class C -hero H -label L -save DIR [-root DIR] [-clvl N -min N -lag N -seed N -fork H -commit H -resumed R/S]
 //	d2splits restore [-root DIR] [-log FILE] KEY INSTANCE SAVEDIR
-//	d2splits promote [-root DIR] [-corpus DIR] (-results results.json | -ledger out/ledger.jsonl) KEY CORPUSKEY
+//	d2splits promote [-root DIR] [-corpus DIR] (-results results.json | -ledger out/ledger.jsonl | -stopped-ledger out/ledger.jsonl [-cheats FILE]) KEY CORPUSKEY
 //	d2splits prune [-root DIR] [-keep N] [-days N] [-n]
 package main
 
@@ -286,15 +286,21 @@ func cmdPromote(args []string, w io.Writer) error {
 	corpus := fs.String("corpus", os.Getenv(scenario.HeroCorpusEnv), "hero corpus (default $PG_HERO_CORPUS)")
 	results := fs.String("results", "", "results.json of the run the snapshot came from (writes after start and the EARNED tag are read from it)")
 	ledger := fs.String("ledger", "", "out/ledger.jsonl of the run, instead of -results (run_label Earned and writes_after_start 0 are read from it)")
+	stopped := fs.String("stopped-ledger", "", "out/ledger.jsonl of a run STOPPED before a measured event (door snapshot): a separate path, label \""+snap.StoppedLabel+"\", never gate evidence")
+	cheats := fs.String("cheats", "", "with -stopped-ledger: the run's <run>.cheats.jsonl (default: beside the ledger or one folder up)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() != 2 {
-		return fmt.Errorf("usage: promote [-root DIR] [-corpus DIR] -results results.json|-ledger out/ledger.jsonl KEY CORPUSKEY")
+		return fmt.Errorf("usage: promote [-root DIR] [-corpus DIR] -results results.json|-ledger out/ledger.jsonl|-stopped-ledger out/ledger.jsonl [-cheats FILE] KEY CORPUSKEY")
 	}
-	p, err := snap.PromoteFrom(*root, fs.Arg(0), *corpus, fs.Arg(1), snap.Provenance{Results: *results, Ledger: *ledger})
+	p, err := snap.PromoteFrom(*root, fs.Arg(0), *corpus, fs.Arg(1), snap.Provenance{Results: *results, Ledger: *ledger, Stopped: *stopped, Cheats: *cheats})
 	if err != nil {
 		return err
+	}
+	if *stopped != "" {
+		fmt.Fprintf(w, "promoted %s to %s (%s, clvl %d), label: %s\n%s\nuse pre.from_save: %s with PG_HERO_CORPUS=%s\n", p.From, p.Dir, p.Class, p.Clvl, snap.StoppedLabel, snap.StoppedNote, p.Key, *corpus)
+		return nil
 	}
 	fmt.Fprintf(w, "promoted %s to %s (%s, clvl %d, EARNED, writes after start 0)\nuse pre.from_save: %s with PG_HERO_CORPUS=%s\nrow for docs/probes/test-characters.md:\n%s\n", p.From, p.Dir, p.Class, p.Clvl, p.Key, *corpus, p.Row())
 	return nil
