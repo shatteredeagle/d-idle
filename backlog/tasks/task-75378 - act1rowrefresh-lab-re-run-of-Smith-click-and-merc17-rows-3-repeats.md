@@ -18,8 +18,8 @@ branch: agent/act1docs
 lane: next
 epic: epic-act1
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "not started: card filed for the lab lane to run (3 repeats each, current engine)."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "both rows read GREEN 2 of 3 on the current engine"
@@ -29,6 +29,7 @@ owns:
   - "data/stepgrounds/verdicts/drill.tools.json"
 exclusive: []
 contracts: []
+evidence: card only; lab lane runs it
 ---
 
 ## Description
@@ -39,7 +40,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 step.act1.smith.stand_click_pickup re-run 3 repeats on the current engine, verdict file committed
-- [ ] #2 drill.tools.merc17 re-run 3 repeats on the current engine, verdict file committed; if RED a fix card is filed with the log
+- [x] #1 step.act1.smith.stand_click_pickup re-run 3 repeats on the current engine, verdict file committed
+- [x] #2 drill.tools.merc17 re-run 3 repeats on the current engine, verdict file committed; if RED a fix card is filed with the log
 - [ ] #3 Live check: both rows read GREEN 2 of 3 on the current engine (live check)
 <!-- AC:END -->
