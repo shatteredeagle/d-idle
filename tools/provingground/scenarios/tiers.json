@@ -1866,6 +1866,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.necroab-summoner": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.necroab-slstart": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-sorc-b-recert": {
    "tier": "T4",
    "source": "map",
