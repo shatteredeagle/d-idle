@@ -264,15 +264,15 @@
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
-| slclassrecert-data | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/andyrecert.json` | - |
+| slclassrecert-data | proposed | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
 | sorckite-arm | proposed | - | `tools/provingground/scenarios/slsorckite.json` | - |
 | sloutofmana | proposed | - | `internal/env/tuning_resource.go`<br>`internal/combat/classdata/earlyrules.json` | - |
 | amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
-| necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md` | - |
+| necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json` | - |
-| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json` | - |
+| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
+| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
@@ -335,6 +335,7 @@
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
 | dumpinstr | proposed | - | `tools/provingground/` | - |
+| classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -381,14 +382,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a1a0932427 12-22 15:56 `Merge agent/classchain: Merge branch 'main' into classchain` (classchain)
 - 5c8e6e0e8a 12-22 15:56 `Merge agent/darkcand: Merge branch 'main' into darkcand` (darkcand)
 - 280d64306c 12-22 15:56 `Merge agent/cheatsrespec: Merge branch 'main' into cheatsrespec` (cheatsrespec)
+- 547d68330f 12-22 15:51 `Merge branch 'main' into classchain` (-)
 - aed6e4d7ac 12-22 15:51 `Merge branch 'main' into darkcand` (-)
 - 90ec73b354 12-22 15:51 `Merge branch 'main' into cheatsrespec` (-)
 - 437a025452 12-22 15:35 `Merge agent/kitcountmp: Merge branch 'main' into kitcountmp` (kitcountmp)
 - 5b6a689987 12-22 15:33 `Merge branch 'main' into kitcountmp` (-)
 - bbd327a8d0 12-22 15:31 `Merge agent/orphandocs: Merge branch 'main' into orphandocs` (orphandocs)
 - 9ba0babc6a 12-22 15:31 `Merge agent/runbook: Merge branch 'main' into runbook` (runbook)
-- e755a64cfc 12-22 15:31 `Merge agent/necrodamage: Merge branch 'main' into necrodamage` (necrodamage)
-- cd961002dd 12-22 15:30 `Merge agent/dumpinstr: Merge branch 'main' into dumpinstr` (dumpinstr)
 <!-- statusgen:end -->
