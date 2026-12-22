@@ -320,6 +320,7 @@
 | decisions1222 | proposed | - | `docs/decisions.md`<br>`docs/adr/0020-proving-ground-and-stat-skill-agency.md`<br>`release/gates.json`<br>`docs/process/gate-evidence-plan-2026-12-10.md`<br>`docs/upstream/pr-body-corrections-2026-12-22.md` | - |
 | drinkevents | proposed | - | `internal/combat/drinklog.go`<br>`internal/combat/drinklog_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink.go`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | doorvariants | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json` | - |
+| sorcfloors | proposed | - | `backlog/tasks/` | - |
 | act1endrow | proposed | - | `data/questboard/act1-earned.json` | - |
 | act1epicdoc | proposed | - | `docs/epics/epic-act1.md`<br>`docs/act1check.md` | - |
 | act1rowrefresh | proposed | - | `data/stepgrounds/verdicts/step.act1.json`<br>`data/stepgrounds/verdicts/drill.tools.json` | - |
@@ -375,7 +376,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 71494625b6 12-22 13:36 `Merge agent/sorcfloors: Merge branch 'main' into sorcfloors` (sorcfloors)
 - d31d18ffc8 12-22 13:36 `Merge agent/ciqueue: Merge branch 'main' into ciqueue` (ciqueue)
+- 0f0c9b9662 12-22 13:18 `Merge branch 'main' into sorcfloors` (-)
 - 48e5531b65 12-22 13:18 `Merge branch 'main' into ciqueue` (-)
 - e03cc0b012 12-22 13:12 `Merge agent/litwide: Merge branch 'main' into litwide` (litwide)
 - 290befdb81 12-22 13:11 `Merge agent/splitsledger: Merge branch 'main' into splitsledger` (splitsledger)
@@ -383,6 +386,4 @@
 - c240b9d5c8 12-22 13:11 `Merge agent/act1docs: Merge branch 'main' into act1docs` (act1docs)
 - cfe5221aa0 12-22 13:04 `Merge branch 'main' into litwide` (-)
 - a8bbf52f9d 12-22 13:04 `Merge branch 'main' into splitsledger` (-)
-- 4de1127892 12-22 13:04 `Merge branch 'main' into decisions-1222` (-)
-- edae08aa3b 12-22 13:04 `Merge branch 'main' into act1docs` (-)
 <!-- statusgen:end -->
