@@ -22,6 +22,8 @@ owns:
   - "tools/lanes/imports_test.go"
   - "tools/lanes/imports-allow.txt"
 exclusive: []
+result: "Offline test tools/lanes/imports_test.go (go list, lane per package from lanes.tsv, layering core < hero/bot < api < lab; ship and ops import core only) with the 10 edges in imports-allow.txt as a shrink-only ratchet. Not verified live (nothing to verify live); merged, test green on this branch."
+evidence: "go test -count=1 -p 1 ./tools/lanes; adding internal/logx importing internal/watch fails naming both packages; a stale allow line fails."
 contracts: []
 ---
 
@@ -33,7 +35,7 @@ Why: the layering core < bot < api holds for all but 10 import edges today; a te
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The test passes on main with exactly the allow-listed edges
-- [ ] #2 Adding an import of internal/watch to a core package makes it fail and name both packages
-- [ ] #3 A stale allow line fails the test
+- [x] #1 The test passes on main with exactly the allow-listed edges
+- [x] #2 Adding an import of internal/watch to a core package makes it fail and name both packages
+- [x] #3 A stale allow line fails the test
 <!-- AC:END -->

@@ -96,10 +96,11 @@ func TestAmmo(t *testing.T) {
 		low  int
 		isLo bool
 	}{
-		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 350}, 70, false},
-		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 70}, 70, true},
-		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 51}, 50, false},
-		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 50}, 50, true},
+		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 350}, 140, false},
+		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 141}, 140, false},
+		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 140}, 140, true},
+		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 101}, 100, false},
+		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 100}, 100, true},
 		{Equipped{Weapon: "jav", WeaponQty: 21}, 20, false},
 		{Equipped{Weapon: "jav", WeaponQty: 20}, 20, true},
 	} {
@@ -130,6 +131,10 @@ func TestRestock(t *testing.T) {
 	}{
 		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 300}, ""},
 		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 10}, "aqv"},
+		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 140}, "aqv"},
+		{Equipped{Weapon: "hbw", Offhand: "aqv", OffhandQty: 141}, ""},
+		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 100}, "cqv"},
+		{Equipped{Weapon: "mxb", Offhand: "cqv", OffhandQty: 101}, ""},
 		{Equipped{Weapon: "hbw", Offhand: "buc"}, "aqv"},
 		{Equipped{Weapon: "hbw", Offhand: "cqv", OffhandQty: 99}, "aqv"},
 		{Equipped{Weapon: "mxb"}, "cqv"},
