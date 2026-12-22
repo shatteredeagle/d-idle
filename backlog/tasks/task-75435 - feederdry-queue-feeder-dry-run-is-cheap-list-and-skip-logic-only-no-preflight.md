@@ -17,8 +17,8 @@ no_milestone: "coordinator 2026-12-22: dry-run exceeded 110 s because it runs a 
 branch: agent/feederdry
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: dry-run skips preflight and mergeq; real add still preflights; test covers both (offline, not verified live)
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner runs tools/queue-feeder.sh --dry-run: finishes in seconds and prints the branch it would add"
@@ -28,6 +28,7 @@ owns:
   - "docs/process/queue-feeder.md"
 exclusive: []
 contracts: []
+evidence: bash tools/queue-feeder_test.sh; bash tools/idle-report_test.sh
 ---
 
 ## Description
@@ -38,6 +39,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/queue-feeder.sh --dry-run reads the list and skip files and logs what it would add or skip, with NO preflight and NO mergeq call; dirty-worktree check may stay (cheap); the preflight runs only on a real add; shell test proves --dry-run does not call QF_PREFLIGHT; docs/process/queue-feeder.md says so
+- [x] #1 tools/queue-feeder.sh --dry-run reads the list and skip files and logs what it would add or skip, with NO preflight and NO mergeq call; dirty-worktree check may stay (cheap); the preflight runs only on a real add; shell test proves --dry-run does not call QF_PREFLIGHT; docs/process/queue-feeder.md says so
 - [ ] #2 Live check: owner runs tools/queue-feeder.sh --dry-run: finishes in seconds and prints the branch it would add (live check)
 <!-- AC:END -->
