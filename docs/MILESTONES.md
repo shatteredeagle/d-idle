@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1370 | 1054 | 2 | 0 | 144 | 0 | 131 | 77% | 2026-12-22 | 376 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| (none) no milestone | 1370 | 1054 | 2 | 0 | 144 | 0 | 131 | 77% | 2026-12-22 | 373 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
 | m-8 Fork and upstream sync | 43 | 28 | 1 | 0 | 0 | 0 | 14 | 65% | 2026-12-22 | 34 | TASK-75385 wirefix, TASK-75128 fkline, TASK-75132 dxshipcheck |
 | m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 136 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
