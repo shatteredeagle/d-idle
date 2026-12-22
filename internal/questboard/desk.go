@@ -227,15 +227,16 @@ type OfferView struct {
 
 // QuestRow is one quest of the difficulty with its chunks (the board sheet).
 type QuestRow struct {
-	ID     string     `json:"id"`
-	Title  string     `json:"title"`
-	Act    int        `json:"act"`
-	Boss   string     `json:"boss,omitempty"` // the act boss of a quest the board starts by itself behind an act gate (autoStart "ready"): the page words its readiness
-	State  State      `json:"state"`
-	Auto   bool       `json:"auto"`
-	AutoOK bool       `json:"autoOk"` // false: the data says this quest always needs the player (hazard); the toggle is greyed
-	Chunks []ChunkRow `json:"chunks"`
-	Paid   []Pay      `json:"paid,omitempty"` // the Ether the quest and its chunks booked so far (shown under the reward line)
+	ID        string     `json:"id"`
+	Title     string     `json:"title"`
+	Act       int        `json:"act"`
+	BossReady *BossReady `json:"bossReady,omitempty"` // the boss's recommended and floor levels and the hero's gap (bossready.go); absent without a level table
+	Boss      string     `json:"boss,omitempty"`      // the act boss of a quest the board starts by itself behind an act gate (autoStart "ready"): the page words its readiness
+	State     State      `json:"state"`
+	Auto      bool       `json:"auto"`
+	AutoOK    bool       `json:"autoOk"` // false: the data says this quest always needs the player (hazard); the toggle is greyed
+	Chunks    []ChunkRow `json:"chunks"`
+	Paid      []Pay      `json:"paid,omitempty"` // the Ether the quest and its chunks booked so far (shown under the reward line)
 }
 
 // ChunkRow is one part of a quest.
@@ -464,6 +465,7 @@ func (d *Desk) build() View {
 		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready" || q.AutoStart == "firstKill" || (q.AutoStart == "allowed" && x.autoAll()), AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
 		if q.AutoStart == "ready" {
 			row.Boss = q.Boss
+			row.BossReady = bossReadyOf(q.Boss, class, level)
 		}
 		for _, cv := range qv.Chunks {
 			c, cerr := d.b.Chunk(qv.ID, cv.ID)

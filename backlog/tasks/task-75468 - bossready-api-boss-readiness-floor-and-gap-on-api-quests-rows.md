@@ -15,16 +15,20 @@ priority: medium
 ordinal: 69251000
 card: "bossready-api"
 branch: agent/board-1222b
-result: 'not started: card only'
-partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
+result: 'merged, not verified live: QuestRow.bossReady (level, recommended, floor, merc variants, gaps) served from plandata.BossLevels; the handler is internal/watch plus questboard, not internal/api, so owns was widened'
 lane: next
 verified: U
+evidence: "go test -p 1 ./internal/questboard ./internal/watch; goldens quests/next-* and contract app-quests-* regenerated, additions only"
 owns:
   - "internal/api/"
+  - "internal/questboard/bossready.go"
+  - "internal/questboard/bossready_test.go"
+  - "internal/questboard/desk.go"
+  - "internal/watch/testdata/"
   - "docs/contracts/backend-contract.md"
 exclusive: []
-contracts: []
+contracts:
+  - backend-contract
 ---
 
 ## Description
@@ -35,7 +39,7 @@ Why: the Live screen cannot show how far the hero is from the act boss (ux-revie
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A new additive field on /api/quests boss rows serves the recommended level or resist floor (from the ADR 0011 floors and the boss table) and the hero's gap, and is documented in docs/contracts/backend-contract.md
-- [ ] #2 A Go test covers the field for the default Sorceress and one other class or build, and a boss with no floor returns the field absent or empty, not a guess
-- [ ] #3 No existing /api/quests field changes name, type or meaning (golden or contract check unchanged)
+- [x] #1 A new additive field on /api/quests boss rows serves the recommended level or resist floor (from the ADR 0011 floors and the boss table) and the hero's gap, and is documented in docs/contracts/backend-contract.md
+- [x] #2 A Go test covers the field for the default Sorceress and one other class or build, and a boss with no floor returns the field absent or empty, not a guess
+- [x] #3 No existing /api/quests field changes name, type or meaning (golden or contract check unchanged)
 <!-- AC:END -->
