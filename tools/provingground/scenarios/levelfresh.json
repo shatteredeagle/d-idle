@@ -2780,6 +2780,84 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-b-recert-act2",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin, same earned recert setup as level.fresh-andariel-b-recert, continues past the Andariel kill through Warriv to Act 2 (Lut Gholein), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     6168,
+     6169
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,act1_done",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card act2entryrow (TASK-75380; docs/probes/act1-plan-2026-12-22.md box 3, data/questboard/act1-earned.json needed_assert). Same setup, build, knobs and seed discipline as level.fresh-andariel-b-recert (that row stays untouched, so the earlier kills stay comparable); differences: tap_quest also taps act1_done (the sail_east hand-in at Warriv) and the run ends 600 virtual s (the schedule maximum) after the kill line instead of 90, so the bot has time to walk to Warriv and land. Seeds 6168 and 6169 are in the paladin-b-recert spare list of data/seeds/heldout.d/andyrecert.json (registered before any run). Not a G1 row: tools/provingground/andyrecert.py and tiers do not count it toward the 8 of 10; it reads the end of the Andariel to Act 2 path only. U: whether 600 s covers kill, loot, town portal and the boat is not measured (the old runs stopped 90 s after the kill); a VOID/RED run that misses the landing is a finding, raise the grace only with the owner's go for a longer cap. Offline: dry-run only.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 7,
+     "set": 8193,
+     "why": "V docs/research/decomp67-act-hop-2026-12-10.md: Warriv's hop sets quest 7 bits 0 and 13 (0x2001) when the caravan lands; word 7 is never set by the kill, so this is the earned proof of Act 2 entry (quest word)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "area 40 reached: the area change is logged at landing (the bot may leave town afterwards, so area_is on the end state would be wrong; same reasoning as the Kurast Docktown rows)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death on the way to the boat"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-b-recert",
    "expect_label": "Earned",
    "title": "Fresh Sorceress on the SoloLeveling start table (Charged Bolt from clvl 2; was sololeveling_sorceress_leveling until 2026-12-17, see docs/research/sorc-firebolt-vs-chargedbolt-2026-12-17.md) plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",

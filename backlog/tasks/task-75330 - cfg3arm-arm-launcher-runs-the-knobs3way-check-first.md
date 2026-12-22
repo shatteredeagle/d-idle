@@ -1,10 +1,11 @@
 ---
 id: TASK-75330
 title: 'cfg3arm: arm launcher runs the knobs3way check first'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:17:00Z'
+updated_date: '2026-12-22T14:16:00Z'
 labels:
   - ops
   - chore
