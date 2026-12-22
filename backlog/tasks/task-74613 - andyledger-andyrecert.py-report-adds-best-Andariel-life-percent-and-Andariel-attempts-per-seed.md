@@ -15,7 +15,10 @@ priority: medium
 size: S
 ordinal: 68864000
 card: "andyledger"
-branch: agent/andyledger
+branch: agent/board-1221k
+result: "not started: card sharpened by board-1221k, work not started"
+partial: true
+partial_reason: "card sharpened, work not started"
 lane: next
 verified: U
 owns:

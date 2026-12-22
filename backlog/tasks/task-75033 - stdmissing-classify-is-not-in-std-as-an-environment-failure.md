@@ -15,7 +15,10 @@ priority: high
 size: S
 ordinal: 69005000
 card: "stdmissing"
-branch: agent/stdmissing
+branch: agent/board-1221k
+result: "not started: card sharpened by board-1221k, work not started"
+partial: true
+partial_reason: "card sharpened, work not started"
 lane: next
 verified: U
 lane_note: "scope (backlog cleanup 2026-12-20): wingate.py lives in the private ops repo (tools/wingate.py, tests tools/test_gatelogs.py already recognise the line), not in tools/ci/; the classify and retry change is an ops-repo commit, this repo's part is tools/ci/windows-check.sh and its test"

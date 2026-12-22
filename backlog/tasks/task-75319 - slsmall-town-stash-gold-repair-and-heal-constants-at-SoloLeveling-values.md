@@ -15,7 +15,7 @@ size: S
 ordinal: 69191000
 card: "slsmall-town"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/board-1221k
 lane: next
 verified: U
 result: "not started: card only"

@@ -16,7 +16,7 @@ size: S
 ordinal: 69205000
 card: "stallroot2"
 no_milestone: "Fable review R3 card 3 follow-up (second stall root); coordinator 2026-12-21 23:00"
-branch: agent/stallroot2
+branch: agent/board-1221k
 lane: next
 ship: on
 evidence: go test -count=1 -p 1 -short ./internal/bot ./internal/env ./internal/task on the worker host; TestBrokeHeroIsNotOfferedAreasBehindTheClosedRoad fails without the fix (picks Black Marsh, walk refused) and passes with it
