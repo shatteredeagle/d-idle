@@ -1,10 +1,11 @@
 ---
 id: TASK-75342
 title: 'slband-sltables: bandratchet covers the sololeveling tables'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T03:06:00Z'
+updated_date: '2026-12-22T05:50:00Z'
 labels:
   - bot
   - chore

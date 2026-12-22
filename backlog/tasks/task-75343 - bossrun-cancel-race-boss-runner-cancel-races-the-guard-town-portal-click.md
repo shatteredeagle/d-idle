@@ -1,10 +1,11 @@
 ---
 id: TASK-75343
 title: 'bossrun-cancel-race: boss runner cancel races the guard town-portal click'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T03:47:00Z'
+updated_date: '2026-12-22T05:50:00Z'
 labels:
   - bot
   - bug

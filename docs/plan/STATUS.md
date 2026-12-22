@@ -301,8 +301,6 @@
 | beltmp | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltdrink_test.go`<br>`internal/d2dtown/adapter.go` | - |
 | stallroot2 | proposed | - | `internal/bot/outcome.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fieldpause.go`<br>`internal/bot/earlyroute.go`<br>`internal/bot/stall.go`<br>`internal/bot/observe.go`<br>`internal/bot/stallroot2_test.go` | - |
 | barbduals-wire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/dualwire_test.go` | - |
-| slband-sltables | proposed | - | `internal/combat/bandratchet_test.go` | - |
-| bossrun-cancel-race | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -349,6 +347,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8f967167d 12-22 00:37 `Merge agent/pvpdeath3: Merge branch 'main' into pvpdeath3` (pvpdeath3)
+- 1877b54fb0 12-22 00:34 `Merge branch 'main' into pvpdeath3` (-)
 - ac12e70976 12-22 00:26 `Merge agent/slband-sltables: slband-sltables: band ratchet walks the sololeveling tables (TASK-75342)` (slband-sltables)
 - c0299f09b3 12-22 00:02 `Merge agent/bossrun-cancel-race: Merge branch 'main' into bossrun-cancel-race` (bossrun-cancel-race)
 - 0ffcddaef7 12-21 23:59 `Merge branch 'main' into bossrun-cancel-race` (-)
@@ -357,6 +357,4 @@
 - 725391e526 12-21 23:24 `Merge agent/bossrun-elapsed-clock: Merge branch 'main' into bossrun-elapsed-clock` (bossrun-elapsed-clock)
 - 10acfe06a9 12-21 23:21 `Merge branch 'main' into bossrun-elapsed-clock` (-)
 - d931fe9b5b 12-21 23:02 `Merge agent/board-1221m: Merge branch 'main' into board-1221m` (board-1221m)
-- 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
-- 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
 <!-- statusgen:end -->
