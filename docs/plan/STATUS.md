@@ -383,6 +383,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 437a025452 12-22 15:35 `Merge agent/kitcountmp: Merge branch 'main' into kitcountmp` (kitcountmp)
+- 5b6a689987 12-22 15:33 `Merge branch 'main' into kitcountmp` (-)
 - bbd327a8d0 12-22 15:31 `Merge agent/orphandocs: Merge branch 'main' into orphandocs` (orphandocs)
 - 9ba0babc6a 12-22 15:31 `Merge agent/runbook: Merge branch 'main' into runbook` (runbook)
 - e755a64cfc 12-22 15:31 `Merge agent/necrodamage: Merge branch 'main' into necrodamage` (necrodamage)
@@ -391,6 +393,4 @@
 - e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
 - f2b7e5ff15 12-22 15:23 `Merge branch 'main' into orphandocs` (-)
 - 77e3d5b929 12-22 15:23 `Merge branch 'main' into runbook` (-)
-- e0cbff50d8 12-22 15:23 `Merge branch 'main' into necrodamage` (-)
-- bcc88a0a72 12-22 15:23 `Merge branch 'main' into dumpinstr` (-)
 <!-- statusgen:end -->
