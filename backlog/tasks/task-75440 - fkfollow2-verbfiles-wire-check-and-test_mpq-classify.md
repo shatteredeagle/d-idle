@@ -17,7 +17,7 @@ no_milestone: "decomp lane card"
 branch: agent/fkfollow2
 lane: next
 verified: U
-controls: none
+controls: "free: headless wire grammar check and a unit test, no hero, no seeds, no measured run; claim is equality of two binaries on the golden set (V run), builds named in the doc"
 owns:
   - "docs/probes/dx-fkfollow2.md"
 exclusive: []
