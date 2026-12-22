@@ -19,11 +19,11 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/board-1221k
 lane: waiting-owner
 verified: U
-result: "not started: card only"
+result: "not started: card only; owner decision 2026-12-21: both arms first (Arm D vs Arm N, paired seeds, group Q, pin 1b56ac3dd7), reference build decided on the numbers"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: one arm, kite off vs control."
-lane_note: "QUESTION for the owner: Which Sorceress reference build is the target, Arm D (Fire Ball, shipped) or Arm N (Nova, SoloLeveling)? The owner's A6 question (decision 2026-12-21 sxdec) was deferred until the J arms read; this arm only means something against the chosen reference."
+lane_note: "OWNER DECIDED 2026-12-21: run both arms first (Arm D Fire Ball level.fresh-andariel-sorc-b vs Arm N Nova level.fresh-andariel-sorc-b-recert, paired seeds, group Q, pin 1b56ac3dd7), then decide the reference build on the numbers; this arm waits for that reading. Earlier question was: Which Sorceress reference build is the target, Arm D (Fire Ball, shipped) or Arm N (Nova, SoloLeveling)? The owner's A6 question (decision 2026-12-21 sxdec) was deferred until the J arms read; this arm only means something against the chosen reference."
 controls: "1 claim: kite off changes casts per fight, deaths per hour and minutes to clvl 16 on the chosen Sorceress reference build | 2 measured event: casts per fight, deaths per hour, game minutes to clvl 16 | 3 hero: fresh Sorceress, the build the owner picks (Arm D or Arm N) | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: direction only, no default change from this card; the paired reading goes into the probe doc"
 owns:
   - "tools/provingground/scenarios/slsorckite.json"
