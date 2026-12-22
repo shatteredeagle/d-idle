@@ -334,6 +334,7 @@
 | cgdecision | proposed | - | `docs/agents/codegraph.md` | - |
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
+| epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
@@ -391,14 +392,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c34455ae3 12-22 16:40 `Merge agent/epichyg: Merge branch 'main' into epichyg` (epichyg)
 - 14b2587429 12-22 16:40 `Merge agent/freshgame: Merge branch 'main' into freshgame` (freshgame)
 - 9f83aea37d 12-22 16:39 `Merge agent/beltlift: Merge branch 'main' into beltlift` (beltlift)
+- 6bae8023a9 12-22 16:32 `Merge branch 'main' into epichyg` (-)
 - 652b77dc3a 12-22 16:32 `Merge branch 'main' into freshgame` (-)
 - e83f64ed23 12-22 16:32 `Merge branch 'main' into beltlift` (-)
 - 1a96c1d14f 12-22 16:25 `Merge agent/stopread: Merge branch 'main' into stopread` (stopread)
 - b18c204664 12-22 16:25 `Merge agent/silentsorc-lab: Merge branch 'main' into silentsorc-lab` (silentsorc-lab)
 - d55cc44e69 12-22 16:25 `Merge agent/dldate: Merge branch 'main' into dldate` (dldate)
 - b29296c848 12-22 16:25 `Merge agent/jnllean: Merge branch 'main' into jnllean` (jnllean)
-- af73ca0699 12-22 16:18 `Merge branch 'main' into stopread` (-)
-- 73a6cfa300 12-22 16:18 `Merge branch 'main' into silentsorc-lab` (-)
 <!-- statusgen:end -->

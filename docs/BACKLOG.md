@@ -2206,6 +2206,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - stopread: lab arm groups stop at the decision read, one sentinel arm runs to the cap (TASK-75354, merged 2026-12-22, acceptance 3 of 4): merged, not verified live: tools/provingground/stopread.sh (read ARMDIR, group GROUPDIR with a SENTINEL arm and arm-hours saved, checklist SPEC.json) and stopread_test.sh (bash, fake results.json per case, 17 checks ok; shellcheck not installed). ... <!--sg:agent/stopread-->
 - beltlift: pin how often the belt item is lifted and put back in one chore (TASK-75417, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/beltlift-->
 - freshgame: a corpse pickup is not burned when the fresh game was refused (TASK-75416, merged 2026-12-22, acceptance 2 of 3): merged, not verified live: a refused fresh game keeps the corpse pickup pending with 0 tries and retries after the wait <!--sg:agent/freshgame-->
+- epichyg: hygiene.py exempts epic cards from no_lane_label (TASK-75424, merged 2026-12-22, acceptance 1 of 2): hygiene.py no_lane_label skips epic-* cards (card key convention); test added; count 17 -> 0 (936, 945 and the rest were epics). Offline. <!--sg:agent/epichyg-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
