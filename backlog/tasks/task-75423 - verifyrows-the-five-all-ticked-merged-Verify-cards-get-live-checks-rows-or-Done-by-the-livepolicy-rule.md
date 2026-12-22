@@ -18,7 +18,7 @@ branch: agent/verifyrows
 lane: next
 verify: live
 verified: offline
-result: "docs only, not verified live: TASK-75347, 75350, 75365 (pvpdeath4/5/6: upstream PR evidence pack docs and fork headless runs), 75367 (fablegaps: docs table) and 75384 (fkhash8: fork state-hash, headless mutation cases) are not play changes (no internal/bot, combat, nav, town, pickit, plan or game edits), so by the TASK-75325 rule they move Verify to Done, no live-checks row; hygiene verify_all_ticked 105 to 100 on origin/main cc6d4559de"
+result: "docs only, not verified live: TASK-75347, 75350, 75365, 75391 (pvpdeath7: posted line for PR 1228, evidence/doc card) (pvpdeath4/5/6: upstream PR evidence pack docs and fork headless runs), 75367 (fablegaps: docs table) and 75384 (fkhash8: fork state-hash, headless mutation cases) are not play changes (no internal/bot, combat, nav, town, pickit, plan or game edits), so by the TASK-75325 rule they move Verify to Done, no live-checks row; hygiene verify_all_ticked 105 to 100 on origin/main cc6d4559de"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "hygiene.py verify_all_ticked is at most 99 on main after merge"
