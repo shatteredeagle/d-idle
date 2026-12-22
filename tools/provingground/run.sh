@@ -16,6 +16,13 @@ if [ "$(uname -s)" = Darwin ]; then # no /proc (card maclab): free + inactive + 
 	avail=$(vm_stat | awk '/page size of/{ps=$8} /^Pages (free|inactive|speculative):/{n+=$NF+0} END{print int(n*ps/1048576)}')
 else avail=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); fi
 if [ -z "$dry" ] && [ "${avail:-0}" -lt "${PG_MIN_MB:-2500}" ]; then echo "provingground: only ${avail} MB available, need ${PG_MIN_MB:-2500}" >&2; exit 75; fi
+# card cfg3arm: an arm must not carry an undeclared knob into a run (3-way knob check, tools/provingground/knobs3way.sh).
+# Not for -dry-run (it only prints the result). PG_KNOBS3WAY is a test seam.
+k3=${PG_KNOBS3WAY:-$here/knobs3way.sh}
+if k3out=$("$k3" check 2>&1); then echo "provingground: knobs3way check ok"; else
+	k3rc=$?; echo "provingground: knobs3way check FAILED (exit $k3rc)"; echo "$k3out" >&2
+	[ -z "$dry" ] && [ "$k3rc" -eq 1 ] && exit 1
+fi
 W=${PG_DIR:-/data/d2d-lab/provingground}; mkdir -p "$W/bin"
 go build -o "$W/bin/d2scenario" ./cmd/d2scenario || exit 1
 go build -o "$W/bin/d2ddet" ./cmd/d2ddet || exit 1 # determinism-run compares journals with it
