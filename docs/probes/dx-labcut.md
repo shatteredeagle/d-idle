@@ -75,3 +75,16 @@ AC4: nothing earned or gated runs on the new binary under this card; `release/fo
 
 ## 4. Record of this run
 Binaries and runs of section 1 were made on the worker host through `tools/agentrun.sh dxlabcut`; the fork checkout was read only (no commit, no branch move, no `bin/` change); the 1-minute load was 40 to 48 during the runs (differentials only, no build). Not run: the full wire set, any pair, any scenario digest, a build.
+
+## Clean candidate build (2026-12-22, card dxlabcut3)
+
+The earlier `build-cmdfeed` binary carried a dirty stamp (banner `geaf4dd564-dirty`, stamped at configure time), so it is **superseded, no evidence**: nothing measured on it counts. Its sha256 is `77c08e0269ca074edb4953623eed79cd38a24414b4e60a3f0c67accd922a58b5` (`bin/d2d.cmdfeed-ff1c0d9c-linuxbuild`, kept untouched).
+
+Clean rebuild (V run, worker host): worktree `wt-cmdfeed` clean at `ff1c0d9cd` (`dx-cmdfeed`); new dir `build-cmdfeed-clean`, Release, `D2D_CHECK_HEADERS=OFF`, `D2D_WERROR=OFF` (the first configure left Werror on and GCC 16 stopped on `ui.cpp`; the old cache had it off), target `d2d` only. `d2d --help` prints `d2d v0.18.0-gff1c0d9cd`, `Git hash: ff1c0d9cd`, `Branch: dx-cmdfeed`, no `-dirty`.
+
+| Binary | sha256 |
+|---|---|
+| clean candidate `bin/d2d.cmdfeed-ff1c0d9c-clean-linuxbuild` | `a04d14a4dd952f7e61ae8e014e20777af34bc10339f490f095aa12357ab2d081` |
+| shipped default `bin/d2d.line20261209-e882f88b-linuxbuild` | `a176430d25274ac4c25e217487b42dc084632654c10d268bfd80c5e6947d294a` |
+
+Smoke (V run, `tools/d2ddet/wirecheck.sh`, exit 1 for both): candidate 17 blocks differ, shipped default 18. Failing blocks, candidate: input.txt `reward-state`, `quest-status`, `quest-text`; lockstep.txt `lockstep-on`, `events-since-0`, `step-free-running`; reads.txt `items`, `debug-players`, `debug-presets`, `debug-objectlist`, `debug-grid`, `debug-itemat-missing`, `debug-states`, `debug-passives`; vault.txt `item-decode`, `item-price`, `item-price-npc`. The shipped default fails the same blocks plus `hash` (lockstep.txt), and `events-since-0` fails there as an unknown verb instead of a field count. The golden files are ahead of both lab binaries (see the cause above), so these are not regressions of the candidate.
