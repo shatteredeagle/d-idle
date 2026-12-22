@@ -350,6 +350,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 725391e526 12-21 23:24 `Merge agent/bossrun-elapsed-clock: Merge branch 'main' into bossrun-elapsed-clock` (bossrun-elapsed-clock)
+- 10acfe06a9 12-21 23:21 `Merge branch 'main' into bossrun-elapsed-clock` (-)
 - d931fe9b5b 12-21 23:02 `Merge agent/board-1221m: Merge branch 'main' into board-1221m` (board-1221m)
 - 53fec1343a 12-21 23:00 `Merge branch 'main' into board-1221m` (-)
 - 9d3b9b3a14 12-21 22:47 `Merge agent/dxwirelive: Merge branch 'main' into dxwirelive` (dxwirelive)
@@ -358,6 +360,4 @@
 - e584a28c28 12-21 22:39 `Merge branch 'main' into pvpdeath3` (-)
 - 492337fe21 12-21 22:31 `Merge agent/board-1221l: Merge branch 'main' into board-1221l` (board-1221l)
 - 0b98805fe7 12-21 22:29 `Merge branch 'main' into board-1221l` (-)
-- bba6dfb6da 12-21 22:16 `Merge agent/barbduals: Merge branch 'main' into barbduals` (barbduals)
-- 8cb7f89f40 12-21 22:15 `Merge branch 'main' into barbduals` (-)
 <!-- statusgen:end -->
