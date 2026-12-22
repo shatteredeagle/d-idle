@@ -31,7 +31,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-CFG (data row). From the Act 1 floors audit GAP 2 (docs/probes/act1-floors-2026-12-22.md on agent/act2row2): the Underground Passage / Dark Wood 180 max-life floor may block a clvl 7-14 Paladin (U: not measured). HARD CONSTRAINT: slgate-none stays (no Sorceress gate level, no antidote field, no andarielGateFromPlan flip). Must not start code before the CFG chain (manasupply, slsmall-town, census3h, drustartband-hero) has merged.
+CFG (data row). From the Act 1 floors audit GAP 2 (docs/probes/act1-floors-2026-12-22.md on main (merged from agent/act1floors)): the Underground Passage / Dark Wood 180 max-life floor may block a clvl 7-14 Paladin (U: not measured). HARD CONSTRAINT: slgate-none stays (no Sorceress gate level, no antidote field, no andarielGateFromPlan flip). Must not start code before the CFG chain (manasupply, slsmall-town, census3h, drustartband-hero) has merged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

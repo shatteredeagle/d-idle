@@ -31,7 +31,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-CFG (data row). From the Act 1 floors audit docs/probes/act1-floors-2026-12-22.md GAP 3 (on agent/act2row2). HARD CONSTRAINT: slgate-none stays (no Sorceress gate level, no antidote field, no andarielGateFromPlan flip). Which number the live board path reads is U. Must not start code before the CFG chain (manasupply, slsmall-town, census3h, drustartband-hero) has merged.
+CFG (data row). From the Act 1 floors audit docs/probes/act1-floors-2026-12-22.md GAP 3 (on main (merged from agent/act1floors)). HARD CONSTRAINT: slgate-none stays (no Sorceress gate level, no antidote field, no andarielGateFromPlan flip). Which number the live board path reads is U. Must not start code before the CFG chain (manasupply, slsmall-town, census3h, drustartband-hero) has merged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
