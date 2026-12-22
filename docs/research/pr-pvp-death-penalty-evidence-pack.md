@@ -2,7 +2,7 @@
 
 > status: current, 2026-12-17 (card pvpdeath, TASK-74987, Sonnet; phase 1: claim, chain, differential and parent counts; no d2d fix written). Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
 
-PROOF: incomplete
+PROOF: incomplete (phase 3 below: rebased, counts rerun, presubmit and ctest done; verifier and two-player gate open)
 
 Reason: the claim and its parent counts are proved on the oracle; the d2d fix is not written, so there is no "claim 0" run; no independent verifier, no pr_guard / presubmit / ctest of a fix branch, no "nothing else moved" gate (needs two players in the scenario runner: U). Section 7 lists what is missing.
 
@@ -118,3 +118,17 @@ Kinds: 0 none, 1 ownerless monster, 2 another player, 3 player-owned monster, 4 
 **Deferred (lab load; resume when the 5-minute load is under 20 or after 09:00 on 2026-12-18):** `presubmit --quick` on the claim branch (expect 1 FAIL, the baseline gcc `test_d2s` error) and the death-penalty ctest target.
 
 **Still missing for `PROOF: complete`:** (1) the two items above; (2) the independent Opus verifier report; (3) the two-player gate in the scenario runner (whether the loader can place a second hero is U; the lab card draft in this pack covers it); (4) #1143 merged, then a rebase onto upstream main with the three commits dropped and the counts rerun; (5) a free slot in the cap of three open PRs. `PROOF: incomplete`.
+
+## Phase 3 (2026-12-22, card pvpdeath3, V run in the emulator, nice 19, one job at a time)
+
+**Fork branch** `fid/pvp-death-exp-r3` (private remote only), two commits on upstream main `84a40e88c` (after #1143 merged): the oracle killer kinds (`4e3dc15c6`) and the claim (`caea603c6`). Cherry-picked from `4387e4e0f` and `ed5db0bad` with no conflict; owner noreply identity, `Agent: Claude Code`, no Claude trailer. The three death-corpse commits are dropped.
+
+**Claim 0** (rebuilt `test_death_penalty` on r3; `death_penalty.py game` vs `--death-penalty` with the purse column masked for kinds 2 to 4): seeds 1 and 7, killer kinds 0..4, 120,000 cases each, rows differing 0 in all 10 runs.
+
+**Parent** (r3 with `travel.cpp` restored to upstream main, test rebuilt, seed 1, purse column masked): kinds 2, 3, 4 differ in 70,172 rows each (same as phase 2). Kinds 0 and 1 not rerun on the parent (U; 0 in phase 2).
+
+**Checks.** `pr_guard` against upstream main: 0 FAIL, 0 WARN. `presubmit --quick --base upstream/main`: 1 FAIL (the baseline gcc `test_d2s.cpp:425` array-bounds error), 2 WARN (siblings: unit kinds, answered in the PR body; build skipped by --quick). `ctest -R '^test_death_penalty$'`: passed. The full ninja build also failed `apps/d2d/ui.cpp.o` (untouched file, cause not examined: U). Pins: the death-penalty ctest covers them.
+
+**Not rerun on r3 (load on the worker host):** the six mutants (phase 2 results stand for the same decision text, V run on r2; U for r3 byte identity of the hunk, `git cherry-pick` applied it clean).
+
+**Still missing for `PROOF: complete`:** independent Opus verifier on r3 (own harness); the two-player gate in the scenario runner (U whether the loader places a second hero); free PR slot. `PROOF: incomplete`.
