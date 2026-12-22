@@ -4,7 +4,8 @@
 #   didle-gate-check.sh TAG [GATES_JSON] [RELEASE_JSON]     (run from the repo root; evidence paths are relative to it)
 # Prints one line per gate: ID STATE title, STATE = MET | PARTIAL | MISSING. Exit 1 when channel is stable and any gate is
 # MISSING (PARTIAL passes with a warning); an rc channel only warns. Exit 2 on bad usage or input.
-# A gate is MET when every pattern matches a file and each matched file holds the gate's marker line (no marker: existing is enough).
+# A gate is MET when every pattern matches a file and each matched file holds the gate's marker line. A gate with a null marker
+# is PARTIAL even when its files exist (a file alone proves nothing) unless its row says "mode": "exists-ok".
 # Also prints the ship digest line (report-only WARN on a mismatch with gates.json ship_digest).
 # Test: tools/didle-gate-check_test.sh.
 set -eu
@@ -23,7 +24,7 @@ missing=0; partial=0
 echo "gate table for $tag (channel $channel)"
 for i in $(seq 0 $((n - 1))); do
   id=$(jq -r ".gates[$i].id" "$gates"); title=$(jq -r ".gates[$i].title" "$gates")
-  marker=$(jq -r ".gates[$i].marker // empty" "$gates")
+  marker=$(jq -r ".gates[$i].marker // empty" "$gates"); mode=$(jq -r ".gates[$i].mode // empty" "$gates")
   found=0; bare=0; gap=0; npat=0
   while IFS= read -r pat; do
     [ -n "$pat" ] || continue
@@ -32,7 +33,7 @@ for i in $(seq 0 $((n - 1))); do
     for f in $pat; do
       [ -f "$f" ] || continue
       hits=$((hits + 1))
-      if [ -z "$marker" ] || grep -Eq -e "$marker" "$f"; then found=$((found + 1)); else bare=$((bare + 1)); fi
+      if { [ -z "$marker" ] && [ "$mode" = exists-ok ]; } || { [ -n "$marker" ] && grep -Eq -e "$marker" "$f"; }; then found=$((found + 1)); else bare=$((bare + 1)); fi
     done
     [ "$hits" -gt 0 ] || gap=$((gap + 1))
   done < <(jq -r ".gates[$i].files[]" "$gates")

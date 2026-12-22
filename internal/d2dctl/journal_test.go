@@ -268,3 +268,106 @@ func TestJournalSkipsUnjournaledContext(t *testing.T) {
 		t.Fatalf("wire lines %d, want 4", got)
 	}
 }
+
+// Lean mode skips only the explicit pure reads, keeps every write, unknown verb and checkpoint, and says so in the
+// header; the default journal has no mode token.
+func TestJournalLeanMode(t *testing.T) {
+	if os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1" {
+		t.Skip("caller chain")
+	}
+	old := d2dctl.CheckpointVerbs
+	d2dctl.CheckpointVerbs = []string{"monsters", "ground"}
+	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
+
+	run := func(mode, full string) string {
+		t.Setenv("D2DCTL_JOURNAL_MODE", mode)
+		t.Setenv("D2DCTL_JOURNAL_FULL", full)
+		_, c := start(t, fake.Options{})
+		path := filepath.Join(t.TempDir(), "j")
+		if err := c.OpenJournal(path, 100); err != nil {
+			t.Fatal(err)
+		}
+		_, _ = c.Monsters(ctx())
+		_, _ = c.Step(ctx(), 60)
+		_, _ = c.Do(ctx(), "debug nosuch") // unknown verb: always recorded
+		_, _ = c.Do(ctx(), "debug give x") // write-shaped, not on the list
+		_, _ = c.Step(ctx(), 60)           // checkpoint
+		if err := c.CloseJournal(); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(path)
+		return string(b)
+	}
+	full := run("", "")
+	lean := run("lean", "")
+	forced := run("lean", "1")
+	if forced != full {
+		t.Errorf("D2DCTL_JOURNAL_FULL=1 must give the full journal:\n%s", forced)
+	}
+	if !strings.HasPrefix(lean, "# d2dctl journal v1 every=100 verbs=monsters;ground mode=lean\n") || strings.Contains(full, "mode=") {
+		t.Errorf("headers: lean %q full %q", strings.SplitN(lean, "\n", 2)[0], strings.SplitN(full, "\n", 2)[0])
+	}
+	if strings.Contains(lean, "\tmonsters\t") || !strings.Contains(full, ">\t0\tmonsters\t") {
+		t.Errorf("monsters read must be skipped in lean only:\n%s", lean)
+	}
+	for _, k := range []string{"step 60", "debug nosuch", "debug give x", "C\t120\t"} {
+		if !strings.Contains(lean, k) {
+			t.Errorf("lean lost %q:\n%s", k, lean)
+		}
+	}
+	// same non-read records in both
+	strip := func(s string) []string {
+		var o []string
+		for _, l := range strings.Split(s, "\n")[1:] {
+			if !strings.Contains(l, "\tmonsters\t") && l != "" {
+				o = append(o, l)
+			}
+		}
+		return o
+	}
+	if strings.Join(strip(full), "\n") != strings.Join(strip(lean), "\n") {
+		t.Errorf("lean differs beyond the skipped reads:\n%s\n---\n%s", full, lean)
+	}
+}
+
+func TestLeanReadList(t *testing.T) {
+	for _, c := range []string{"state", "dump player,stats", "debug level", "debug states", "debug presets 3"} {
+		if !d2dctl.LeanRead(strings.Fields(c)) {
+			t.Errorf("%q should be lean-skipped", c)
+		}
+	}
+	for _, c := range []string{"step 5", "debug states set 1", "debug give x", "debug", "ground take", "cmd move 1 2", "menu choose 1", "mystery", "debug quest list"} {
+		if d2dctl.LeanRead(strings.Fields(c)) {
+			t.Errorf("%q must be recorded", c)
+		}
+	}
+}
+
+func TestCheckComparable(t *testing.T) {
+	d := t.TempDir()
+	w := func(n, h string) string {
+		p := filepath.Join(d, n)
+		_ = os.WriteFile(p, []byte(h+"\n>\t0\tstep 1\ttick=1\n"), 0o644)
+		return p
+	}
+	full1, full2 := w("f1", "# d2dctl journal v1 every=100 verbs=a"), w("f2", "# d2dctl journal v1 every=100 verbs=a")
+	lean := w("l", "# d2dctl journal v1 every=100 verbs=a mode=lean")
+	if err := d2dctl.CheckComparable(full1, full2); err != nil {
+		t.Error(err)
+	}
+	if err := d2dctl.CheckComparable(full1, lean); err == nil || !strings.Contains(err.Error(), "lean") {
+		t.Errorf("lean vs full must be refused: %v", err)
+	}
+}
+
+// No write verb the scenario runner counts (cmd/d2scenario isWriteVerb) may be lean-skipped, so journalWrites gives the
+// same count on a full journal and on its lean form (U for recorded journals: the live check).
+func TestLeanKeepsEveryWriteVerb(t *testing.T) {
+	for _, c := range []string{"debug act 1", "debug hit 1", "debug merc hire", "debug give x", "debug durability", "debug belt clear",
+		"debug unequip", "debug spawn", "debug pin", "debug paygold 5", "debug quest set 1", "debug quest 2 bit 3", "item create x",
+		"item equipdirect 1", "item unequipdirect 1", "vault creditgold 5", "vault paygold 5", "debug creditgold 5"} {
+		if d2dctl.LeanRead(strings.Fields(c)) {
+			t.Errorf("write %q is lean-skipped", c)
+		}
+	}
+}

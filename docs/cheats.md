@@ -106,6 +106,8 @@ binary as of 2026-10-31 (the patches live in the private fork, never in this rep
 | `debug wp <i>\|all\|level <id>` | waypoint bits | |
 | `debug goto <level>`, `debug quest <q>`, `debug die`, `debug difficulty`, `debug warp` | position, quest bits, death, difficulty | as the fork's usage line says |
 
+`debug respec [skills|stats|both]` is the fork verb behind the respec fallback (`internal/d2dctl/respec.go`): it is inert unless the fork lists the capability `hero.respec` in `caps` (`cmd/d2bot/respecd2d.go`), the packaged engine flags (`internal/apppreset`, `D2DArgs`) never include `--respec-verb`, and a measured run refuses it (`ErrRespecMeasured`); V, read in code 2026-12-22.
+
 ## What works, memory cheats (VERIFIED LIVE unless noted)
 Mechanism: `/proc/pid/mem` write (needs the ptrace right `tools/live.sh` grants). In single player the process holds TWO copies of
 the player UnitAny: the client's (global `PlayerUnit`, RVA 0x3A6A70, also in the "server table" 0x3A5E70 that internal/d2 reads;

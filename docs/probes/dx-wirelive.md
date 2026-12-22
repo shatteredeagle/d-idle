@@ -55,3 +55,23 @@ Every verb of `data/d2dverbs/verbs.json` was sent with one bogus argument. 114 a
   prepared state).
 - Not verified: write verbs, any state-dependent reply (monsters, ground, menu, portals, warps, doors, corpses came back empty on a fresh hero), the
   `--lockstep` write refusals, the sandbox image's binary (this run is the lab default only).
+
+## Second run: card wirefix (TASK-75385, 2026-12-22)
+Same binary and hash (V). Command: `labrun <worker host> -- tools/agentrun.sh wirefix --ttl 900 -- tools/d2ddet/wirecheck.sh`; exit code 0 (V, the script's own line
+`exit code: 0`). `d2ddet wirecheck` is now a real subcommand in `cmd/d2ddet/main.go` (the init hook is gone).
+
+How the 18 differing blocks were settled (the d2dctl tests pin the old replies and the card may not edit them, so a block is replaced in place only where a test stays green):
+| class | blocks | what changed |
+|---|---|---|
+| replaced in place by the recorded reply, tag V | `lockstep-on`, `step-free-running` | recorded text of this binary |
+| `[superseded]` (a client test pins the old reply; the recorded block lives in the new `recorded.txt`, V) | `items`, `debug players`, `debug presets`, `debug objectlist`, `debug itemat 9`, `debug states`, `debug passives`, `debug grid 5`, `item decode`, `item price`, `item price ... Akara` | the old block is skipped by wirecheck and keeps its tag |
+| `[verb-absent]` (this binary lacks the verb; not faked: wirecheck passes it as a note only while the binary refuses it) | `hash`, `events-since-0`, `item reward-state`, `quest status`, `quest text` | marker in the source= text |
+
+`recorded.txt` (19 blocks, header `safe-on-fresh-hero`, one private engine with all four lab flags) also holds the first recorded replies of the write verbs
+`item create` (stash, pack, duplicate key, short hex), `vault stats`, `item decode` and `item price` on a real item (the `hp1` bytes of the fresh hero's own
+`item full` line, so the binary accepts them; `item price` needs the lower case npc id `akara`). All V, same run.
+Differences the recorded blocks show against the old goldens (V): `debug players` has an 8th field (level); `debug presets` and `debug objectlist` rows have an
+empty name for plain objects and the hero's town, not the Act 1 wilderness; `debug states` answers a payload line then `ok`, not `ok k=v`; `debug passives`
+answers a bare `ok` on a fresh hero; `debug itemat 9` says `not in the inventory panel`; `debug grid` is 206 rows of `#` and `.`.
+Still unreached (U): every other write verb of input.txt and vault.txt (52 and 59 blocks skipped: they need a prepared state: monsters, a corpse, a shop, a quest),
+and state-dependent reads that stay `note` on a fresh hero (monsters, ground, menu, portals, warps, doors, missiles, corpses).
