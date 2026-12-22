@@ -109,7 +109,8 @@ def compute(tasks, rules, ref_fns, now=None, live=()):
         lane_labels = [x for x in t["labels"] if x.startswith("lane-")]
         if st != "Done":
             if not lane_labels:
-                res["no_lane_label"].append(i)
+                if not t["card"].startswith("epic-"):  # epics are lane-agnostic (docs/backlog-howto.md, owner 2026-12-17)
+                    res["no_lane_label"].append(i)
             elif t["owns"]:
                 lanes = lane_of_owns(t["owns"], rules)
                 if lanes and not {x[5:] for x in lane_labels} & lanes:

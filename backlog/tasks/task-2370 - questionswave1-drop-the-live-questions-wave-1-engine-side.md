@@ -11,6 +11,7 @@ labels:
   - feature
   - ladder
   - lane-bot
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 745370

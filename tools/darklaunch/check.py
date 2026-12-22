@@ -90,6 +90,21 @@ def base_ledger(root=ROOT):
         return None
 
 
+def branch_touches_ledger(root=ROOT):
+    """True when the branch changes anything under data/darklaunch/ (against the merge base with origin/main, working
+    tree included). When git has no answer, True: the gate then stays as strict as before."""
+    import subprocess
+
+    def git(*a):
+        return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, check=True).stdout
+
+    try:
+        base = git("merge-base", "HEAD", "origin/main").strip()
+        return bool(git("diff", "--name-only", base, "--", "data/darklaunch/", "data/darklaunch.json").strip())
+    except (subprocess.CalledProcessError, OSError):
+        return True
+
+
 def layout_problems(src, legacy):
     """The directory form: per-file rules, and the old one-file ledger must stay gone."""
     if not os.path.isdir(src):
@@ -101,7 +116,8 @@ def layout_problems(src, legacy):
     return out
 
 
-def problems(items, knobs, today):
+def problems(items, knobs, today, warns=None):
+    """FAIL lines. A past review_by goes to `warns` instead when a list is given (branch gate, ledger untouched)."""
     out = []
     names = set()
     for i, it in enumerate(items):
@@ -133,7 +149,8 @@ def problems(items, knobs, today):
             out.extend(f"{n}: {m}" for m in new_row_problems(it))
         if it["status"] in L.OPEN:
             if due is not None and due < today:
-                out.append(f"{n}: review-by {it['review_by']} is past ({it['status']}): enable, extend with a new date and reason, or retire")
+                msg = f"{n}: review-by {it['review_by']} is past ({it['status']}): enable, extend with a new date and reason, or retire"
+                (out if warns is None else warns).append(msg)
             if n not in knobs:
                 out.append(f"{n}: not a knob in docs/knobs.md (renamed or deleted?): retire the row")
     for k, (default, row) in knobs.items():
@@ -165,12 +182,17 @@ def main(argv=None):
     ap.add_argument("--cap", default=os.path.join(ROOT, "data", "darklaunch-cap.json"))
     ap.add_argument("--base-ledger", default=None, help="ledger JSON of the merge base (default: git merge-base with origin/main)")
     ap.add_argument("--today", default=None)
+    ap.add_argument("--strict", action="store_true", help="daily check: a past review_by FAILs whatever the branch touches")
     ap.add_argument("--events", default=os.environ.get("DARKLAUNCH_EVENTS"), help="JSON map {event: YYYY-MM-DD} of review events that happened")
     a = ap.parse_args(argv)
     today = L.parse_date(a.today) if a.today else utc_today()
     ps = layout_problems(a.ledger, os.path.join(os.path.dirname(os.path.abspath(a.ledger)), "darklaunch.json"))
     items = L.load_ledger(a.ledger)
-    ps += problems(items, L.knob_rows(a.knobs), today)
+    # A date alone must not red every branch: a past review_by only FAILs in --strict or when the branch touches the ledger.
+    warns = None if a.strict or branch_touches_ledger() else []
+    ps += problems(items, L.knob_rows(a.knobs), today, warns)
+    for w in warns or []:
+        print("WARN darklaunch:", w)
     base = L.load_ledger(a.base_ledger) if a.base_ledger else base_ledger()
     cap = L.load_cap(a.cap)
     ps += cap_problems(items, cap, base, today)
