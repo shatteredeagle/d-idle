@@ -129,7 +129,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.castGapMs | 650 | 250..1200 | ms | 1200 | 13 | Minimum time between two casts. |
 | combat.castMarginMs | 90 | 0..400 | ms | 400 | 1 | Added to the cast length (in 40 ms ticks, plus one dispatch tick) for the per-skill gap; 90 ms keeps the early Sorceress bolts at the old 650. |
 | combat.castFCR | 0 | 0..200 | % | 0 | 3 | Faster cast rate the per-skill gap assumes; 0 is safe for any gear, a real value shortens the gap of the slow skills. |
-| combat.lowManaWaitMs | 700 | 300..3000 | ms | 3000 | 1 | Pause when out of mana. |
 | combat.staticCasts | 4 | 0..8 | count | 0 | 1 | Static Field casts that open an elite or boss fight. |
 | combat.staticCastsBR | 0 | 0..8 | count | 8 | 1 | Static Field casts that open the Blood Raven fight; 0 keeps the mana for the attack skill (Charged Bolt for the Sorceress). |
 | combat.staticFloorNorm | 25 | 10..60 | % | 60 | 1 | Target life percent below which Static Field is not cast. |
@@ -520,7 +519,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.economyManaPct | 40 | 10..70 | % | 10 | 1 | Below this mana percent the cheapest attack skill is used. |
 | resource.meleeMinLifePct | 50 | 30..80 | % | 30 | 4 | Life percent needed for the melee fallback when out of mana. |
 | resource.meleeMaxPack | 3 | 1..6 | count | 6 | 3 | Largest hostile count the melee fallback accepts. |
-| resource.lowManaWaitMs | 700 | 300..2000 | ms | 2000 | 2 | Wait when out of mana and nothing else is possible. |
+| resource.lowManaWaitMs | 700 | 300..2000 | ms | 2000 | 3 | Wait when out of mana and nothing else is possible. |
 | resource.waitMaxSec | 8 | 2..30 | s | 30 | local var | Longest stretch of waiting for mana inside a fight before retreating. |
 | resource.backoffMaxSteps | 8 | 0..30 | steps | 30 | 2 | Consecutive out-of-mana back-off steps before a weak caster swings its weapon instead of running on (any pack size, danger below 3, life above the melee line). 0 = never. |
 | resource.idleBasicClvl | 12 | 0..30 | clvl | 30 | 4 | Below this character level a caster that is out of mana, holds no mana potion and has a weapon swings it instead of waiting for mana (any pack size, danger below 2, life above the melee line; Kolbot-SoloPlay issue 31). 0 = off. |
@@ -533,7 +532,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.tripHPMin | 1 | 0..4 | count | 0 | 2 | Town trip when healing potions are at or below this. |
 | resource.tripMPMin | 0 | 0..4 | count | 0 | 1 | Town trip (casters) when mana potions are at or below this. |
 | resource.tripMinGold | 60 | 30..300 | gold | 30 | 3 | Below this gold a potion trip is futile. |
-| resource.futileStep | 100 | 30..500 | gold | 30 | 1 | After a trip that could not fix a need, gold must grow this much before the next. |
 | resource.tripTownSec | 90 | 0..300 | s | 0 | 2 | A mana-starved caster that can still swing (melee class, free attack, or below idleBasicClvl) goes to town for mana only when resting to its cast budget would take longer than this; a trip costs about this much farming time plus a portal scroll. Earned act 1 trips card: the clvl 8 Sorceress replay spent half an hour in town on 23 starved trips. 0 = old rule (trip as soon as the rest exceeds restMaxSec). |
 | resource.tripHealPct | 50 | 25..80 | % | 25 | 5 | Life percent below which a character that cannot regenerate goes to town for free healing. |
 | resource.healPortalPct | 35 | 0..60 | % | 0 | 2 | A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3. |
