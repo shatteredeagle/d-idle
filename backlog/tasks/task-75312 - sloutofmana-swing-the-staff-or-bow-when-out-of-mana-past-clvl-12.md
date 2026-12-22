@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75310
 priority: low
+size: S
 ordinal: 69184000
 card: "sloutofmana"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -44,11 +45,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Files: `internal/env/tuning_resource.go` (knob default stays; do not add a knob), `internal/combat/classdata/earlyrules.json`. Dependency TASK-75310 (one change per arm group: merge after the mana arm group reads).
+
+Done when: the tests above pass and `go vet` of the three packages is clean; the paired arm is the live box.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): paired arm after the mana arm group reads (one change per arm group).
+- [ ] #1 `go test -count=1 -p 1 ./internal/env ./internal/resource ./internal/combat` passes with `idleBasicClvl` 28 (default 12, internal/resource/tuning.go:101, `d.IdleBasicClvl`; set in the caster class rows of `internal/combat/classdata/earlyrules.json`) and the 'no mana potion in belt' condition dropped for those rows: a test with an out-of-mana Sorceress at clvl 20 holding a mana potion chooses the basic attack, and with the potion AND mana it casts.
+- [ ] #2 The same test for a melee class row shows no change (class row only, no new knob, freeze rule 3).
+- [ ] #3 Live check (lane-lab): paired arm after the mana arm group reads (one change per arm group).
 <!-- AC:END -->

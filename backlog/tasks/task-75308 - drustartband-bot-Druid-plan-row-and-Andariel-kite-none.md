@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75307
 priority: low
+size: S
 ordinal: 69180000
 card: "drustartband-bot"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -44,11 +45,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Files: `internal/boss/encounters.json`, `internal/plandata/build-sololeveling_druid_start.json`. The Andariel kite is in the encounter row, not in Go.
+
+Done when: tests pass and `go vet ./internal/boss ./internal/plandata` is clean; the earned Druid run (after slclassrecert-data) stays open.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): earned Druid run after slclassrecert-data.
+- [ ] #1 `go test -count=1 -p 1 ./internal/boss ./internal/plandata` passes: `internal/boss/encounters.json` has an Andariel row for the Druid with the kite set to none (copy the Sorceress row as a start, U) and a test asserts the Druid row has no life-percent kite while the Sorceress row is unchanged.
+- [ ] #2 `internal/plandata/build-sololeveling_druid_start.json` skill rows put Molten Boulder first per drustartband-hero (same order as TASK-75307's bands); the existing plandata tests (`skillpoints_test.go`) pass.
+- [ ] #3 Live check (lane-lab): earned Druid run after slclassrecert-data.
 <!-- AC:END -->

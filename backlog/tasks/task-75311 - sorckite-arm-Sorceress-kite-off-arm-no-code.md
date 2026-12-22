@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75310
 priority: low
+size: S
 ordinal: 69183000
 card: "sorckite-arm"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -23,7 +24,7 @@ partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: one arm, kite off vs control."
 lane_note: "QUESTION for the owner: Which Sorceress reference build is the target, Arm D (Fire Ball, shipped) or Arm N (Nova, SoloLeveling)? The owner's A6 question (decision 2026-12-21 sxdec) was deferred until the J arms read; this arm only means something against the chosen reference."
-controls: TODO
+controls: "1 claim: kite off changes casts per fight, deaths per hour and minutes to clvl 16 on the chosen Sorceress reference build | 2 measured event: casts per fight, deaths per hour, game minutes to clvl 16 | 3 hero: fresh Sorceress, the build the owner picks (Arm D or Arm N) | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: direction only, no default change from this card; the paired reading goes into the probe doc"
 owns:
   - "tools/provingground/scenarios/slsorckite.json"
 exclusive: []
@@ -45,11 +46,14 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 
 Waiting on the A6 reference-build decision (synthesis section 3, deferred list); do not start before the owner answers.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: New scenario file only, no code. Blocked on the owner question in `lane_note`.
+
+Done when: the smoke line is printed and the file committed; the arm run is the live box.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
-- [ ] #2 Live check (lane-lab): one arm, kite off vs control.
+- [ ] #1 `go run ./cmd/d2scenario smoke` ends with `smoke: static N scenarios, prep 4, ledger 4, blocked 0` with the new `tools/provingground/scenarios/slsorckite.json` present: control row and one treatment row that sets `combat.kiteEnabled` 0 (knob exists, internal/env/tuning_combat.go:207), nothing else differs.
+- [ ] #2 The card stays blocked (lane waiting-owner) until the owner answers the A6 reference-build question; the worker does not start before that is recorded on this card's `result:`.
+- [ ] #3 Live check (lane-lab): one arm, kite off vs control.
 <!-- AC:END -->

@@ -11,7 +11,9 @@ labels:
   - lane-hero
 dependencies:
   - TASK-75314
+  - TASK-75313
 priority: low
+size: S
 ordinal: 69187000
 card: "necro-dim-curse"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -43,11 +45,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: File: `internal/combat/classdata/profiles.json` (Necromancer rows only). Order: after TASK-75313 (profiles.json owners are chained 75307 -> 75306 -> 75313 -> 75315) and after the A/B card TASK-75314 reads.
+
+Done when: tests pass and `go vet ./internal/combat` is clean; the paired arm on the Necromancer row stays open.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): paired arm on the Necromancer row.
+- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run 'Curse|Necro'` passes: the Necromancer profile Dim Vision row has `when: any` on every non-boss (profiles.json `Dim Vision` rows at lines 822, 947, 1079 and 1674; change the profile `necromancer/summoner` (index 11) that `necromancer_summoner_normal30` plays, and the default `necromancer` profile if it is the one the table resolves to, no other) and a boss gets Amplify Damage before Iron Maiden; a test asserts the cast order for a boss and a non-boss.
+- [ ] #2 Read `docs/process/necromancer-support.md` first; the Paladin and Sorceress profiles are unchanged (golden rotations test).
+- [ ] #3 Live check (lane-lab): paired arm on the Necromancer row.
 <!-- AC:END -->

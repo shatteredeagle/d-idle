@@ -9,8 +9,10 @@ labels:
   - bot
   - bot-fix
   - lane-hero
-dependencies: []
+dependencies:
+  - TASK-75268
 priority: medium
+size: S
 ordinal: 69175000
 card: "amaquiver"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -44,11 +46,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Files: `internal/gear/ammo.go` (`LowAmmo`, `Restock`), `internal/town/chores.go` (`add(true, "ammo", ...)` and `ammoPlan`). `internal/town/chores.go` is also owned by card manatripgate (TASK-75268): this card depends on it, start after it merges so the two never conflict. Do not add a knob: change the constant.
+
+Done when: both tests above pass, `gofmt -l` is empty and `go vet ./internal/gear ./internal/town` is clean; the live box (quiver-empty events 0 on an earned Amazon run) stays open for the lab.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): earned Amazon run (card slclassrecert-data) with the ammo reason in the journal; quiver-empty events 0.
+- [ ] #1 `go test -count=1 -p 1 ./internal/gear -run 'Ammo|Restock'` passes: `LowAmmo` (internal/gear/ammo.go:50, 20 percent today) is 40 percent of a full stack, and an Amazon with no quiver equipped gets a Restock purchase; tested for a bow row and one other launcher row (javelin or crossbow).
+- [ ] #2 `go test -count=1 -p 1 ./internal/town -run 'Ammo|Chores'` passes: the `ammo` chore reason (internal/town/chores.go:125-127, `ammoPlan` at :129-131) is raised at or below 40 percent without the trip-budget or gold gate; a class without a launcher (Sorceress) raises none.
+- [ ] #3 Live check (lane-lab): earned Amazon run (card slclassrecert-data) with the ammo reason in the journal; quiver-empty events 0.
 <!-- AC:END -->

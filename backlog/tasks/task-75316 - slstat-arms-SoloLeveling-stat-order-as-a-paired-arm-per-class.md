@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75309
 priority: low
+size: M
 ordinal: 69188000
 card: "slstat-arms"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -22,7 +23,7 @@ result: "not started: card only"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: paired arm per class."
-controls: TODO
+controls: "1 claim: SoloLeveling stat order changes life at clvl 12, 17 and 18 and deaths against our default stats, per class | 2 measured event: life at clvl 12, 17, 18 from the journal, deaths per run | 3 hero: fresh hero per class, earned | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: the audits say arm first, do not change the table; any default change is a later card"
 owns:
   - "tools/provingground/scenarios/slstat.json"
 exclusive: []
@@ -42,11 +43,14 @@ Lever freeze (R3 5.5, owner 2026-12-20): no new knob; data rows and code changes
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: New scenario file only; tables already exist (`internal/plandata/build-sololeveling_<class>_start.json`). Depends on the earned class rows of TASK-75309.
+
+Done when: the smoke line is printed and the file committed; the paired arms are the live box.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
-- [ ] #2 Live check (lane-lab): paired arm per class.
+- [ ] #1 `go run ./cmd/d2scenario smoke` ends with `smoke: static N scenarios, prep 4, ledger 4, blocked 0` with `tools/provingground/scenarios/slstat.json` present: per class (Druid, Barbarian, Assassin, Amazon) one control row (our default table) and one row on `sololeveling_<class>_start` stats, nothing else differing.
+- [ ] #2 No table is edited: `git diff --stat` of the branch lists only `slstat.json`.
+- [ ] #3 Live check (lane-lab): paired arm per class.
 <!-- AC:END -->

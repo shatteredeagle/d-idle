@@ -11,6 +11,7 @@ labels:
   - lane-hero
 dependencies: []
 priority: low
+size: M
 ordinal: 69177000
 card: "barbduals"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -46,11 +47,14 @@ Review line: 2027-01-04 (14 days after filing): read the metric; if it did not m
 
 Any leveler wiring (`internal/leveler/**`, lane bot) is a separate bot card after this one if needed.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: First step before any code: read what the SoloLeveling Barbarian wields at clvl 12 (docs/probes/sololeveling-rowbyrow-barbarian-2026-12-21.md rows B7, G1; decomp80 note in the description). If SoloLeveling never holds two weapons, stop and say so in the card result instead of changing the policy. Files: `internal/gear/gear.go`, `internal/gear/score.go`.
+
+Done when: the tests pass and `go vet ./internal/gear` is clean, or the result says G1 answered no and nothing was changed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable.
+- [ ] #1 `go test -count=1 -p 1 ./internal/gear -run DualWield` passes (extend `internal/gear/dualwield_test.go`, it already exists with `fakeTables`): a Barbarian holding two one-hand melee weapons wears the second in the off-hand instead of a shield, `gear.SkillUsable("Double Swing", e)` (internal/gear/gear.go:222) returns true afterwards, and a shield is kept when no second weapon exists.
+- [ ] #2 The same test for a Paladin (shield class) shows the policy does nothing there; no class name in Go (the rule is read from the build's `main_attack` needing two weapons, `tables.go:584`).
+- [ ] #3 Live check (lane-lab): earned Barbarian run; share of ticks with Double Swing usable.
 <!-- AC:END -->

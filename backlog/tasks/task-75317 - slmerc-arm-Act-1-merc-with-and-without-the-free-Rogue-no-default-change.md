@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75309
 priority: low
+size: S
 ordinal: 69189000
 card: "slmerc-arm"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -22,7 +23,7 @@ result: "not started: card only"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: one paired arm."
-controls: TODO
+controls: "1 claim: without the free Rogue the hero ends clvl 15 with different gold, revive spend and Andariel kills | 2 measured event: gold at clvl 15, revive spend, Andariel kills from the journal | 3 hero: fresh Paladin and Sorceress (the earned rows), earned | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 10 per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: direction only, no default change from this card; the paired reading goes into the probe doc"
 owns:
   - "tools/provingground/scenarios/slmerc.json"
 exclusive: []
@@ -42,11 +43,14 @@ Lever freeze (R3 5.5, owner 2026-12-20): no new knob; data rows and code changes
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: New scenario file only. Depends on TASK-75309 for the class rows.
+
+Done when: the smoke line is printed and the file committed; the paired arm is the live box.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
-- [ ] #2 Live check (lane-lab): one paired arm.
+- [ ] #1 `go run ./cmd/d2scenario smoke` ends with `smoke: static N scenarios, prep 4, ledger 4, blocked 0` with `tools/provingground/scenarios/slmerc.json` present: control (free Rogue claimed, the shipped policy, owner decision 2026-12-14) and one arm with no Act 1 hire, nothing else differing.
+- [ ] #2 No default changes: the branch diff lists only `slmerc.json`.
+- [ ] #3 Live check (lane-lab): one paired arm.
 <!-- AC:END -->

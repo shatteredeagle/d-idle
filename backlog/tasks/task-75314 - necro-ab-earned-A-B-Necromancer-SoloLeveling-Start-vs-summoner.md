@@ -13,6 +13,7 @@ dependencies:
   - TASK-75309
   - TASK-75217
 priority: medium
+size: L
 ordinal: 69186000
 card: "necro-ab"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -23,7 +24,7 @@ result: "not started: card only"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: 8 or more seeds per arm, earned label."
-controls: TODO
+controls: "1 claim: on earned runs the SoloLeveling Start table kills Andariel more often than the summoner default | 2 measured event: boss_killed per run, deaths per run, clvl at first Andariel attempt | 3 hero: fresh Necromancer per run, arm A vs arm B, earned | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: 8 or more per arm plus 2 spares registered in data/seeds/heldout.d before the first run, the same seeds in every arm | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: CHEATED arena history (summoner 7 of 7, SL Start 0 of 8) is direction only; the decision to change the default is the owner's after the reading"
 owns:
   - "tools/provingground/scenarios/slnecroab.json"
   - "docs/probes/necro-ab-2026-12-21.md"
@@ -46,11 +47,14 @@ Lever freeze (R3 5.5, owner 2026-12-20): no new knob; data rows and code changes
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Owner decision D3: default stays the summoner table until this earned A/B reads. Files: the scenario file and the probe doc only. Depends on TASK-75309 (earned Necromancer rows) and TASK-75217 (necroband, so the summoner bands are fixed first); the lab lead runs it, not a worker.
+
+Done when: the smoke line is printed and the probe doc holds the table; or the doc says the runs could not start and why.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes
-- [ ] #2 Live check (lane-lab): 8 or more seeds per arm, earned label.
+- [ ] #1 `go run ./cmd/d2scenario smoke` ends with `smoke: static N scenarios, prep 4, ledger 4, blocked 0` with `tools/provingground/scenarios/slnecroab.json` present: arm A `necromancer_summoner_normal30` (shipped default), arm B `sololeveling_necromancer_start`, same pin and seeds, 8 or more seeds per arm registered before any run.
+- [ ] #2 `docs/probes/necro-ab-2026-12-21.md` records per arm: Andariel kill rate, deaths per run, clvl at first attempt, `writes after start: 0`, run label Earned for every counted run; a run with a write or a dirty tree is listed as Unverified and not counted.
+- [ ] #3 Live check (lane-lab): 8 or more seeds per arm, earned label.
 <!-- AC:END -->

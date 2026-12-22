@@ -12,6 +12,7 @@ labels:
 dependencies:
   - TASK-75304
 priority: low
+size: S
 ordinal: 69179000
 card: "drustartband-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
@@ -43,11 +44,14 @@ Behaviour change: the test runs against two builds (the default Sorceress and on
 
 Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
 
-Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+Worker notes: Files: `internal/combat/classdata/profiles.json` (new Druid row) and a test file `internal/combat/druidstartband_test.go` (add it; owns lists only profiles.json, so the worker adds the test path to the card's owns in the same commit). Dependency TASK-75304 (ratchet test, to remove the Druid known gap).
+
+Done when: tests pass, the ratchet test's Druid gap line is removed (coordinate with TASK-75304's merge), `go vet ./internal/combat` is clean; the live arm (kill time per pack) stays open.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): one arm group, kill time per pack.
+- [ ] #1 `go test -count=1 -p 1 ./internal/combat -run 'BandRatchet|DruidStart'` passes: for the table `sololeveling_druid_start` the profile attack at clvl 6 to 12 is Molten Boulder first and from clvl 13 Eruption (SoloLeveling order, DRU 8), checked with `pr.AttackNames` like internal/combat/novaband_test.go; the Druid default (`druid_fire_normal30`) attack list is unchanged (golden).
+- [ ] #2 The profile used by `sololeveling_druid_start` is a separate row (`class druid`, a new `build` value of its own) so the default `druid/fire` row (profiles.json index 16) keeps its bands; there is NO profile id `fire_sl` today (V grep, profiles.json), create the row or pick the existing `build` the table's `combat` field names.
+- [ ] #3 Live check (lane-lab): one arm group, kill time per pack.
 <!-- AC:END -->
