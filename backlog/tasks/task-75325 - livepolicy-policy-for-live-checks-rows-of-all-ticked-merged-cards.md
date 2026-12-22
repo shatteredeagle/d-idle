@@ -16,10 +16,10 @@ card: "livepolicy"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
 branch: agent/board-1221j
 lane: waiting-owner
-lane_note: "QUESTION to the owner: play-change cards without a live box stay Verify and get a live-checks row, all other all-ticked cards close Done: OK?"
+lane_note: "OWNER DECIDED 2026-12-21: play-change merged cards (bot, combat, nav, town, pickit, plan, game) stay Verify with a docs/live-checks.md row; all other all-ticked cards close Done. The policy doc does not exist yet, so AC #1 stays open until it is written."
 verify: live
 verified: U
-result: "not started: card only"
+result: "not started: card only; owner decision 2026-12-21 recorded in lane_note (play-change merged cards stay Verify with a live-checks row, all other all-ticked cards close Done); policy doc not written"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "the next 5 queue merges of all-ticked play-change cards each leave a docs/live-checks.md row (or stay Verify), per the owner's decided rule"
