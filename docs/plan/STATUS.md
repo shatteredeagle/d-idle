@@ -370,6 +370,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca6cdb156a 12-22 13:01 `Merge agent/fkverbfiles: Merge branch 'main' into fkverbfiles` (fkverbfiles)
+- af95f6abdd 12-22 12:54 `Merge branch 'main' into fkverbfiles` (-)
 - d307f4dbd2 12-22 12:51 `Merge agent/g1paldoc: Merge branch 'main' into g1paldoc` (g1paldoc)
 - 2714e7816d 12-22 12:51 `Merge agent/fabletrack-1222: Merge branch 'main' into fabletrack-1222` (fabletrack-1222)
 - b70fa73dc2 12-22 12:51 `Merge agent/forkcards: Merge branch 'main' into forkcards` (forkcards)
@@ -378,6 +380,4 @@
 - acd11f768d 12-22 12:43 `Merge branch 'main' into g1paldoc` (-)
 - 1178929646 12-22 12:43 `Merge branch 'main' into fabletrack-1222` (-)
 - 2ba2954e8c 12-22 12:42 `Merge branch 'main' into forkcards` (-)
-- 122537dcc4 12-22 12:42 `Merge branch 'main' into lab-cards-2026-12-22` (-)
-- 2f5792de5f 12-22 12:42 `Merge branch 'main' into necrogate` (-)
 <!-- statusgen:end -->
