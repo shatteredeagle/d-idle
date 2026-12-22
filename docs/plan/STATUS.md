@@ -333,6 +333,7 @@
 | catafarm | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| verifyrows2 | proposed | - | `backlog/tasks/`<br>`docs/live-checks.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -379,6 +380,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ccc7a8d94 12-22 15:14 `Merge agent/verifyrows2: verifyrows2: 75396 and 75405 Done, 75394 live-checks row` (verifyrows2)
 - 3d60416090 12-22 15:14 `Merge agent/lab-cards-2026-12-22b: lab: evidence line for TASK-21500 necro-b read` (lab-cards-2026-12-22b)
 - 9b090922dc 12-22 14:36 `Merge agent/evfix: Merge branch 'main' into evfix` (evfix)
 - b26fdff3aa 12-22 14:36 `Merge agent/queuefeeder: Merge branch 'main' into queuefeeder` (queuefeeder)
@@ -388,5 +390,4 @@
 - 76b4bbf7a7 12-22 14:28 `Merge branch 'main' into queuefeeder` (-)
 - ea767eb43c 12-22 14:28 `Merge branch 'main' into necrokit` (-)
 - fc6383806f 12-22 14:28 `Merge branch 'main' into planmerged` (-)
-- 8032b1c572 12-22 14:27 `Merge agent/dxlabcut: Merge branch 'main' into dxlabcut` (dxlabcut)
 <!-- statusgen:end -->
