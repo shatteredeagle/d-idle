@@ -381,7 +381,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5c8e6e0e8a 12-22 15:56 `Merge agent/darkcand: Merge branch 'main' into darkcand` (darkcand)
 - 280d64306c 12-22 15:56 `Merge agent/cheatsrespec: Merge branch 'main' into cheatsrespec` (cheatsrespec)
+- aed6e4d7ac 12-22 15:51 `Merge branch 'main' into darkcand` (-)
 - 90ec73b354 12-22 15:51 `Merge branch 'main' into cheatsrespec` (-)
 - 437a025452 12-22 15:35 `Merge agent/kitcountmp: Merge branch 'main' into kitcountmp` (kitcountmp)
 - 5b6a689987 12-22 15:33 `Merge branch 'main' into kitcountmp` (-)
@@ -389,6 +391,4 @@
 - 9ba0babc6a 12-22 15:31 `Merge agent/runbook: Merge branch 'main' into runbook` (runbook)
 - e755a64cfc 12-22 15:31 `Merge agent/necrodamage: Merge branch 'main' into necrodamage` (necrodamage)
 - cd961002dd 12-22 15:30 `Merge agent/dumpinstr: Merge branch 'main' into dumpinstr` (dumpinstr)
-- 929485eb97 12-22 15:30 `Merge agent/stalldumpclose: Merge branch 'main' into stalldumpclose` (stalldumpclose)
-- e185826bdf 12-22 15:30 `Merge agent/beltrootcause: Merge branch 'main' into beltrootcause` (beltrootcause)
 <!-- statusgen:end -->
