@@ -316,7 +316,6 @@
 | act2entryrow | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | splitsledger | proposed | - | `internal/splits/snap/promote.go`<br>`internal/splits/snap/promote_test.go`<br>`cmd/d2splits/main.go` | - |
 | necrogate | proposed | - | `internal/boss/encounters.json`<br>`docs/probes/necrogate-2026-12-22.md` | - |
-| kitgaterecheck | proposed | - | `docs/probes/kitgate-recheck-2026-12-22.md` | - |
 | kitcountmp | proposed | - | `internal/bot/kitgate.go`<br>`internal/bot/kitgate_test.go` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
