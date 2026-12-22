@@ -62,6 +62,15 @@ func TestBeltChoreSkipsAUnitThatLiftedTheWornBelt(t *testing.T) {
 			if again := onBelt(n1); again != 0 {
 				t.Fatalf("second chore: %d clicks on the belt rectangle, want 0 (unit already known)", again)
 			}
+			// a new game: the runner calls ForgetBelt, the next chore tries the belt rectangle again
+			r.T.ForgetBelt()
+			n2 := len(r.W.Clicks)
+			if _, err := r.T.FillBelt(context.Background()); err != nil {
+				t.Logf("fill: %v", err)
+			}
+			if third := onBelt(n2); third == 0 || third > 2 {
+				t.Fatalf("chore after ForgetBelt: %d clicks on the belt rectangle, want 1 or 2", third)
+			}
 			if s := mustSnap(t, r); s.Inventory.Cursor != nil || s.Inventory.Equipped(d2.BodyBelt) == nil {
 				t.Fatal("the worn belt is not back in its slot")
 			}

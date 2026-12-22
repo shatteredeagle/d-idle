@@ -18,11 +18,12 @@ branch: agent/beltskip
 lane: next
 verify: live
 verified: offline
-result: "merged, not verified live: a belt box click that lifted the worn belt sets Town.beltLifts (backend-wide, one rectangle for every box); beltToPack and the grade-swap candidates skip it in later chores. Sim Sorceress and Paladin: first chore unchanged, second FillBelt 0 clicks on the belt rectangle. No knob."
+result: "merged, not verified live: a belt box click that lifted the worn belt sets Town.beltLifts (one rectangle for every box); beltToPack and the grade-swap candidates skip it in later chores until ForgetBelt (called by the runner's forgetGame on every new game, goal.go:257) clears it with t.pulled. Sim Sorceress and Paladin: first chore unchanged, second FillBelt 0 clicks, one after ForgetBelt clicks again. No knob."
 live_check: "a belt chore log shows no repeated lift of the same unit"
 owns:
   - "internal/town/beltrepair.go"
   - "internal/town/town.go"
+  - "internal/town/beltfill.go"
   - "internal/town/beltskip_test.go"
 exclusive: []
 contracts: []
