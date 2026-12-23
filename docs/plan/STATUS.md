@@ -271,7 +271,7 @@
 | amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
 | necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
+| slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json`<br>`internal/scenario/slstat_test.go`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go`<br>`internal/combat/trap_test.go`<br>`internal/combat/assassin.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
@@ -396,14 +396,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0eb685b70b 12-22 19:31 `Merge agent/slstat: Merge branch 'main' into slstat` (slstat)
+- 3d1437c2a2 12-22 19:28 `Merge branch 'main' into slstat` (-)
 - e599046a61 12-22 19:27 `Merge agent/board-1222c: Merge branch 'main' into board-1222c` (board-1222c)
 - c1cd4a22aa 12-22 19:25 `Merge branch 'main' into board-1222c` (-)
 - cbf319c05d 12-22 19:25 `Merge agent/uiarthero2close: Merge branch 'main' into uiarthero2close` (uiarthero2close)
 - eed642103f 12-22 19:23 `Merge branch 'main' into uiarthero2close` (-)
+- ec44747134 12-22 19:09 `Merge branch 'main' into slstat` (-)
 - da584cf457 12-22 19:06 `Merge agent/vaulttips: Merge branch 'main' into vaulttips` (vaulttips)
 - 14a6c704a4 12-22 19:06 `Merge agent/autodone4: Merge branch 'main' into autodone4` (autodone4)
 - 162ad54c98 12-22 19:04 `Merge branch 'main' into vaulttips` (-)
-- 45a921cc06 12-22 19:04 `Merge branch 'main' into autodone4` (-)
-- ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
-- f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
 <!-- statusgen:end -->
