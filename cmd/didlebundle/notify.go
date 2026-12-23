@@ -2,10 +2,13 @@ package main
 
 import (
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+
+	"d2lod-bot/internal/didleupdate"
 )
 
 // Desktop notifications from the launcher (slice didlebg of docs/research/tray-monitoring-plan-2026-12-02.md). No
@@ -26,12 +29,13 @@ var NoticeKinds = []NoticeKind{
 	{"update-ready", true, true, "an update is downloaded and waits to be applied"},
 	{"hero-died", true, true, "the hero died"},
 	{"needs-attention", true, true, "the hero has a question or a task for you"},
+	{"vault-full", true, true, "the vault is full (nothing more fits in the stash)"},
 	{"game-files", false, true, "the Diablo II folder is missing files or is not 1.14d"},
 }
 
-// retiredKinds are kinds an older didle.json may still name; they are ignored, not an error. vault-full was listed
-// but never sent (the dashboard API has no stash-full event); dropped 2026-12-03.
-var retiredKinds = map[string]bool{"vault-full": true}
+// retiredKinds are kinds an older didle.json may still name; they are ignored, not an error. None today: vault-full
+// was retired 2026-12-03 and came back (default on, owner decision 2026-12-22) with the glance field vaultFull.
+var retiredKinds = map[string]bool{}
 
 func noticeKind(id string) (NoticeKind, bool) {
 	for _, k := range NoticeKinds {
@@ -233,4 +237,19 @@ func clip(s string, n int) string {
 		r = append(r[:n-1], '…')
 	}
 	return string(r)
+}
+
+// setNotifyEvent stores one per-kind value in the "notify" object of file and clears the master switch (as
+// `didle notify on|off KIND` does). It goes through didleupdate.SetNotifyEvent, the writer the dashboard's notify desk
+// (didleupdate.NotifyDesk) uses too: one persistence path.
+func setNotifyEvent(file, kind string, on bool) error {
+	if _, ok := noticeKind(kind); !ok {
+		return fmt.Errorf("%q is not a notification kind; the choices are %s", kind, noticeIDs())
+	}
+	return didleupdate.SetNotifyEvent(filepath.Dir(file), kind, on)
+}
+
+// newNotifyDesk is the desk for the dashboard process, on dataDir/didle.json.
+func newNotifyDesk(dataDir string) didleupdate.NotifyDesk {
+	return didleupdate.NewNotifyDesk(filepath.Join(dataDir, "didle.json"))
 }
