@@ -16,10 +16,11 @@ size: L
 ordinal: 69186000
 card: "necro-ab"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/necroab
 lane: next
 verified: U
-result: "not started: card only"
+result: "offline part done, merged, not verified live: slnecroab.json (level.necroab-summoner, level.necroab-slstart, seeds 7900-7911 = 10 + 2 spares, same in both arms, registered in data/seeds/heldout.d/slnecroab.json), row-shape test, tiers.json rows, setup golden. Live arm waits for TASK-75217 (necroband): not on origin/main when checked 2026-12-22. No default or gates.json change."
+evidence: "go run ./cmd/d2scenario validate (425 scenarios ok); setup-golden -write; go test -p 1 ./internal/scenario ok; data/seeds/check.py ok"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: 8 or more seeds per arm, earned label."
@@ -28,6 +29,9 @@ owns:
   - "tools/provingground/scenarios/slnecroab.json"
   - "docs/probes/necro-ab-2026-12-21.md"
   - "data/seeds/heldout.d/slnecroab.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "internal/scenario/slnecroab_test.go"
 exclusive: []
 contracts: []
 ---

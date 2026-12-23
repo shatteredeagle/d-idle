@@ -51,12 +51,12 @@ ok
 > lockstep
 err usage: lockstep on|off
 
-# block hash tag=U source=docs/probes/sr-p4-driver.md says only "hash twice equal (tick=99)"; field names from sr-p3-hash.md (fnv, sha256, rounded) [verb-absent]
+# block hash tag=U source=docs/probes/sr-p4-driver.md says only "hash twice equal (tick=99)"; field names from sr-p3-hash.md (fnv, sha256, rounded) [verb-absent-on-shipped]
 > hash
 tick=99 fnv=0123456789abcdef sha256=00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff rounded=fedcba9876543210
 ok
 
-# block events-since-0 tag=U source=docs/probes/sr-p4-driver.md (19 event lines for "events since 0"); line layout invented [verb-absent]
+# block events-since-0 tag=U source=docs/probes/sr-p4-driver.md (19 event lines for "events since 0"); line layout invented [verb-absent-on-shipped]
 > events since 0
 tick=3 kind=spawn unit=12
 tick=7 kind=hit unit=12 dmg=9

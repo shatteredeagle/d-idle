@@ -1,18 +1,19 @@
 ---
 id: TASK-75317
 title: 'slmerc-arm: Act 1 merc with and without the free Rogue (no default change)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:13:00Z'
+updated_date: '2026-12-23T00:22:00Z'
 labels:
   - ops
   - probe
   - lane-lab
 dependencies: []
 priority: low
-size: S
 ordinal: 69189000
+size: S
 card: "slmerc-arm"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slmerc

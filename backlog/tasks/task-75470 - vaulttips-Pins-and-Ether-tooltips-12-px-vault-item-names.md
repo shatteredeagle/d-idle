@@ -14,12 +14,13 @@ dependencies: []
 priority: low
 ordinal: 69253000
 card: "vaulttips"
-branch: agent/board-1222b
-result: 'not started: card only'
+branch: agent/vaulttips
+result: 'blocked, no code change: the native vault has no Pins or Ether label to attach a tooltip to (V3 described the old web page), and cell names already use t.type(small) = 12 px (tokens.json); not verified live'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
 verified: U
+evidence: 'grep -in pins|ether ui/lib: no label; ui/lib/panels/vault.dart _NoArt base = t.type(small); ui/assets tokens type.small = 12; data/models.dart parses capacity.count/capacity only, not pins/pinLimit or upgrade'
 owns:
   - "ui/lib/panels/vault.dart"
 exclusive: []
