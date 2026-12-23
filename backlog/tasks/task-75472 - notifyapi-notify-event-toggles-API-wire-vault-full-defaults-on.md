@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69255000
 card: "notifyapi"
-branch: agent/board-1222b
+branch: agent/notifyapi
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 result: 'api half done, merged not verified live: GET/POST /api/notify (NotifyDesk interface, 503 off when unbound) and additive glance vaultFull. The didle.json writer, the vault-full notice kind (default ON) and the launcher trigger are card notifyship.'
