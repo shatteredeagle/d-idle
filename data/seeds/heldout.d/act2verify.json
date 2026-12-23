@@ -1,0 +1,23 @@
+{
+ "act2verify_r1": {
+  "key": "act2verify",
+  "decided": "2026-12-23 (coordinator brief, card act2rows1; plan docs/research/act2-verification-plan-2026-12-23.md section 6)",
+  "registered_before_any_run": true,
+  "claim": "Earned Act 2 rung R1 (entered Act 2 and Radament done): Paladin from the earned act2_entry save (pal-earned-act2-entry) and Sorceress fresh on the SoloLeveling start build; fresh seeds, nothing spent. The Sorceress control row from the vitfirst entry save reuses the Sorceress seeds and is never R1 evidence.",
+  "seeds": {
+   "paladin-act2v-r1-from-earned-save": [
+    6700,
+    6701,
+    6702,
+    6703
+   ],
+   "sorc-act2v-r1-fresh": [
+    6704,
+    6705,
+    6706,
+    6707
+   ]
+  },
+  "judge": "runner asserts of results.json (boss_killed Radament, farm gate cleared:radament=done log line, no Act 2 death), ledger run_label Earned, writes after start 0"
+ }
+}

@@ -355,7 +355,6 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -372,14 +371,45 @@
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
-| amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
-| amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
-| tsd4pack | proposed | - | `docs/research/pr-timedstate-d4-evidence-pack.md`<br>`tools/emu/tsd4_fight.py`<br>`tools/emu/tsd4_lentab.py` | - |
-| hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
+| slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
+| slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
+| gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
+| slshop | proposed | - | `internal/town/shop.go` | - |
+| slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
+| slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
+| slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
+| slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
+| slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
+| paldoor | proposed | - | `internal/boss/encounters.json` | - |
+| slpaldrink | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/drinkrule.go` | - |
+| slmercgear | proposed | - | `internal/merc/gear.go` | - |
+| sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slapproach | proposed | - | `internal/boss/encounters.json` | - |
+| slpotlock | proposed | - | `tools/provingground/scenarios/slpotlock.json` | - |
+| slportal35 | proposed | - | `tools/provingground/scenarios/slportal35.json` | - |
+| slbrokefarms | proposed | - | `internal/plandata/farm-runs.json`<br>`internal/plandata/progression-normal.json` | - |
+| slresupkeep | proposed | - | `internal/town/chores.go`<br>`internal/supply/profiles.json` | - |
+| slrunewords | proposed | - | `internal/advisor/advisor.go`<br>`internal/town/runewords.go` | - |
+| slprecast | proposed | - | `internal/combat/skillrows.go` | - |
+| slcharms | proposed | - | `internal/gearscore/charms.go`<br>`internal/gearscore/weights.json` | - |
+| slchoreorder | proposed | - | `internal/town/chores.go` | - |
+| slcountessclear | proposed | - | `internal/plandata/progression-normal.json` | - |
+| slearlygrind | proposed | - | `internal/plandata/progression-normal.json` | - |
+| slstamina | proposed | - | `internal/town/chores.go` | - |
+| slmercwatch | proposed | - | `docs/research/slmercwatch-2026-12-23.md` | - |
+| slmercswap | proposed | - | `internal/plandata/act2plan.json` | - |
+| sltombsfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slchicken10 | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/fighter.go` | - |
+| sldiffauto | proposed | - | `internal/diffready/diffready.go`<br>`internal/diffready/difficulty_ready.json` | - |
+| slimbue | proposed | - | `internal/town/imbue.go` | - |
+| slgamble | proposed | - | `internal/town/gamble.go` | - |
+| slcubing | proposed | - | `internal/cubejobs/jobs.go` | - |
+| sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,14 +456,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
-- b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
-- 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
-- 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
-- 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
-- 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
-- dd0b4659ad 12-23 10:18 `Merge agent/potionpackbelt2: Merge branch 'main' into potionpackbelt2` (potionpackbelt2)
-- 2a8f5f9ea5 12-23 10:14 `Merge branch 'main' into potionpackbelt2` (-)
-- cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
-- 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
+- c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
+- f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
+- e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
+- 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
+- bce069ccb7 12-23 12:09 `Merge agent/slcards: Merge branch 'main' into slcards` (slcards)
+- 6d32c05f61 12-23 12:06 `Merge branch 'main' into slcards` (-)
+- bd556eca0f 12-23 12:05 `Merge agent/dolab: dolab: lane label` (dolab)
+- 39dab0f134 12-23 11:45 `Merge branch 'main' into act2rows1` (-)
+- 6909671b8e 12-23 11:40 `Merge branch 'main' into runjanitor2` (-)
+- df0883504d 12-23 11:28 `Merge branch 'main' into act2rows1` (-)
 <!-- statusgen:end -->

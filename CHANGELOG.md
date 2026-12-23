@@ -46,6 +46,14 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into runjanitor2 <!--sg:agent/runjanitor2-->
+- Merge branch 'main' into act2rows1 <!--sg:agent/act2rows1-->
+- Merge branch 'main' into slcards <!--sg:agent/slcards-->
+- dolab: lane label <!--sg:agent/dolab-->
+- Merge branch 'main' into runjanitor <!--sg:agent/runjanitor-->
+- Merge branch 'main' into sl-audit <!--sg:agent/sl-audit-->
+- Merge branch 'main' into ladder1 <!--sg:agent/ladder1-->
+- Merge branch 'main' into upstream15 <!--sg:agent/upstream15-->
 - Merge branch 'main' into r4taunt <!--sg:agent/r4taunt-->
 - Merge branch 'main' into tsd4pack <!--sg:agent/tsd4pack-->
 - Merge branch 'main' into hirepack <!--sg:agent/hirepack-->

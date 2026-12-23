@@ -1,0 +1,41 @@
+---
+id: TASK-75590
+title: 'slshopleveler: leveler PlanBuys rates vendor stock by tier (M6)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-23T16:24:00Z'
+labels:
+  - bot
+  - feature
+  - lane-bot
+dependencies:
+  - TASK-75589
+priority: high
+ordinal: 69311000
+card: "slshopleveler"
+no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
+branch: agent/slshopleveler
+lane: next
+partial: true
+partial_reason: "card only, nothing built yet"
+result: "not started: card only"
+verified: U
+owns:
+  - "internal/leveler/shop.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Tier 1. Audit docs/research/sololeveling-alignment-audit-2026-12-23.md, section 2.2 G4, M6.
+Second lane of M6 (owner decision 2026-12-23 item 2): the leveler's `PlanBuys` rates vendor stock with the gear score and the SoloLeveling reserve (10 000 / 20 000 / 30 000), no early-vendor-gear block for bot-decided gear.
+Done when: PlanBuys picks a tier-better item over the reserve line, tests on two builds.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 PlanBuys honours the tier reserve, two-build test
+<!-- AC:END -->
