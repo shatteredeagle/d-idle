@@ -380,6 +380,7 @@
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
 | amazonrebuy | proposed | - | `internal/town/rebuy.go` | - |
+| rebaseswitch | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,6 +427,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 624b10d84f 12-23 04:36 `Merge agent/rebaseswitch: rebaseswitch: card result, evidence, controls` (rebaseswitch)
 - 4f2a098543 12-23 04:20 `Merge agent/gsderiveskill: Merge branch 'main' into gsderiveskill` (gsderiveskill)
 - 81329b7b5c 12-23 04:18 `Merge branch 'main' into gsderiveskill` (-)
 - 970022f529 12-23 04:10 `Merge agent/amazonlauncher: Merge branch 'main' into amazonlauncher` (amazonlauncher)
@@ -435,5 +437,4 @@
 - 9751fddda2 12-23 03:48 `Merge agent/runsuffix2: Merge branch 'main' into runsuffix2` (runsuffix2)
 - e4aad40616 12-23 03:45 `Merge branch 'main' into gsmargin` (-)
 - b97415c8db 12-23 03:45 `Merge branch 'main' into runsuffix2` (-)
-- 8423d5a9a5 12-23 03:44 `Merge agent/rebasetests: Merge branch 'main' into rebasetests` (rebasetests)
 <!-- statusgen:end -->
