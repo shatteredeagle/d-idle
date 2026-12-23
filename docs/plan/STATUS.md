@@ -354,7 +354,7 @@
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
-| bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
+| bossready-api | proposed | - | `internal/api/`<br>`internal/questboard/bossready.go`<br>`internal/questboard/bossready_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/testdata/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
@@ -395,7 +395,7 @@
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
-- contract [backend-contract](../contracts/backend-contract.md): 42 requirements
+- contract [backend-contract](../contracts/backend-contract.md): 43 requirements
 - contract [bot-loop](../contracts/bot-loop.md): 6 requirements
 - contract [combat-loop](../contracts/combat-loop.md): 12 requirements
 - contract [d2d-farm](../contracts/d2d-farm.md): 8 requirements
@@ -415,14 +415,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
 - 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
 - 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
+- 189d306593 12-22 21:19 `Merge branch 'main' into bossready-api` (-)
 - fcbb6bae19 12-22 21:19 `Merge branch 'main' into manatriplog` (-)
 - cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 - bd6fd0248a 12-22 21:18 `Merge agent/board-1222d: Merge branch 'main' into board-1222d` (board-1222d)
 - 9683786553 12-22 21:16 `Merge branch 'main' into board-1222d` (-)
 - 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
 - 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
-- 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
-- 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
 <!-- statusgen:end -->
