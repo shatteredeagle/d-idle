@@ -18,6 +18,7 @@ branch: agent/upstream15
 lane: next
 epic: epic-scenariorunner
 verified: U
+evidence: "git grep and git show on upstream main 4c5eb09ce (worker host), gh pr view 855 GET; tools/preflight-local.sh"
 result: "doc written (mapping, split, PR ladder, advice on #855); docs only, nothing built, run or posted; every number from a record is S, not re-run"
 owns:
   - "docs/research/upstream-1-5-scenario-runner-plan.md"
