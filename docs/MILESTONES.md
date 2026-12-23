@@ -54,10 +54,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 108 | 99 | 0 | 0 | 3 | 0 | 6 | 92% | 2026-12-22 | 12 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
+| m-21 Bot core and arbiter | 218 | 186 | 0 | 0 | 24 | 0 | 4 | 85% | 2026-12-22 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 11 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-21 Bot core and arbiter | 217 | 186 | 0 | 0 | 24 | 0 | 3 | 86% | 2026-12-19 | 20 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |

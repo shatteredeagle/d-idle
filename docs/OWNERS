@@ -473,6 +473,7 @@ internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
+internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/merc/auraplan.go  credit-runner  palmercprayer

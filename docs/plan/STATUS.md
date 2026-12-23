@@ -350,6 +350,7 @@
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
+| fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
@@ -405,6 +406,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
+- bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
 - cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
 - d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
 - 307ef90c37 12-22 20:50 `Merge agent/cgdeploy: Merge branch 'main' into cgdeploy` (cgdeploy)
@@ -413,6 +416,4 @@
 - 31a153d00d 12-22 20:50 `Merge agent/alsomain: Merge branch 'main' into alsomain` (alsomain)
 - 71b4cbe680 12-22 20:40 `Merge branch 'main' into cgdeploy` (-)
 - 954da0a85b 12-22 20:40 `Merge branch 'main' into tsd4` (-)
-- 66a9a9f9b5 12-22 20:40 `Merge branch 'main' into board-baseline` (-)
-- 57d30e8eff 12-22 20:40 `Merge branch 'main' into alsomain` (-)
 <!-- statusgen:end -->
