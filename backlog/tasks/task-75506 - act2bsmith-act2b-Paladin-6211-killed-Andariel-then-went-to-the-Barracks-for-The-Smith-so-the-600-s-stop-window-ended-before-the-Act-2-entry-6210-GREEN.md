@@ -38,3 +38,8 @@ Why: row level.fresh-andariel-b-recert-act2b went RED on seed 6211 although Anda
 - [ ] #1 decision recorded: widen the row window or change the quest order
 - [ ] #2 act2b seeds 6210 and 6211 both GREEN with writes after start 0
 <!-- AC:END -->
+
+## Proposed window (lab numbers, virtual time from the bot journal vtMs; not a decision)
+- 6211 (RED): Andariel run closed at vt 12289.7 s; The Smith (tools_of_the_trade/malus) ran 12344.1 to 12876.9 s, so it closed 587 s after the kill; the 600 s window ended 13 s later, before the Act 2 trip.
+- 6210 (GREEN): Andariel closed at 10630.1 s; the Smith ran 226 s (gave_up) and closed 237.7 s after the kill; 'Entered Lut Gholein' / milestone act2 at 182.9 vmin = 10974 s, 344 s after the kill, so the trip itself took about 107 s after the Smith closed.
+- The Smith took 226 s in 6210 and 532 s in 6211. Estimated need for 6211 = 587 s + about 107 s trip = about 700 s after the kill. 2x that = 1400 s; proposed row window: boss_killed + 1500 s (was 600 s). The tail is the Smith (one sample each, U beyond two seeds).
