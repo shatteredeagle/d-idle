@@ -339,7 +339,6 @@
 | doorwins | proposed | - | `docs/probes/doorwins-2026-12-22.md`<br>`data/seeds/heldout.d/doorwins.json` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
-| econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |

@@ -262,7 +262,6 @@ docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
-docs/probes/economystall-2026-12-22.md  credit-runner  econstall
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
@@ -577,9 +576,7 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
-tools/provingground/rowmetrics.py  credit-runner  econstall
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
-tools/provingground/rowmetrics_test.py  credit-runner  econstall
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/barbdruidrows.json  live-agent  slclassrecert-data
