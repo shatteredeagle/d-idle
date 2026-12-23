@@ -42,7 +42,8 @@ class QuestStep {
 /// The words of the quest strip: what runs now (strip/running), else the first offer, else why there is none.
 class QuestBoard {
   QuestBoard(Map<String, dynamic> j)
-    : enabled = j['enabled'] as bool? ?? false,
+    : raw = j,
+      enabled = j['enabled'] as bool? ?? false,
       reason = j['reason'] as String? ?? '',
       mode = j['mode'] as String? ?? '',
       meterLine = ((j['meter'] as Map?)?['line']) as String? ?? '',
@@ -59,6 +60,9 @@ class QuestBoard {
         for (final n in (j['needs'] as List? ?? const []))
           NeedRow(n as Map<String, dynamic>),
       ];
+
+  /// The whole /api/quests reply, so the strip can read the quest rows (act meter, bossReady) without a second model.
+  final Map<String, dynamic> raw;
   final bool enabled;
   final String reason, mode, meterLine, offerTitle, offerWord;
   final QuestRun? strip;
