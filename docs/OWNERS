@@ -130,6 +130,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .gitignore  credit-runner  codegraphdeploy
 .mcp.json  credit-runner  codegraphdeploy
 AGENTS.md  credit-runner  codegraphdeploy
+AGENTS.md  credit-runner  decomp5
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -218,12 +219,14 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/contracts/town-basics.md  credit-runner  manatripgate
+docs/contracts/upstream-pr.md  credit-runner  decomp5
 docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  decisions1222
+docs/decisions.md  credit-runner  decomp5
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -599,6 +602,7 @@ internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/pprofapi.go  credit-runner  pprofroutes
 internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
+lanes/decomp/CLAUDE.md  credit-runner  decomp5
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  census3h
