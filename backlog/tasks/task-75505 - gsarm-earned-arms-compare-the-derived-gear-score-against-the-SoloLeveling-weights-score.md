@@ -14,15 +14,19 @@ dependencies: []
 priority: medium
 ordinal: 69281000
 card: "gsarm"
-branch: agent/hygfix-1223b
+branch: agent/gsarm
 partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+partial_reason: "rows only; the earned arm runs and the agreement/swap report (AC2) are lane-lab work; stays open"
+result: 'merged, not verified live; rows level.fresh-andariel-sorc-b-gs2 (seeds 6112-6116) and level.fresh-andariel-amazon-b-gs2 (seeds 6214-6217) added; arms run by lane-lab'
+evidence: 'go run ./cmd/d2scenario validate (438 scenarios ok); go test -p 1 ./internal/scenario/ ./cmd/d2scenario/; setup-golden -write'
 lane: next
 verify: live
 verified: U
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/amazonassassin.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
@@ -35,6 +39,6 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Derived-score arm rows exist for two classes with the seeds of the existing arms
+- [x] #1 Derived-score arm rows exist for two classes with the seeds of the existing arms
 - [ ] #2 An earned run per row reports writes after start: 0, agreement and swap counts, or the result says not verified live
 <!-- AC:END -->

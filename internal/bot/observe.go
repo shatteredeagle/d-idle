@@ -1404,6 +1404,7 @@ func (r *Runner) tpDiag(s *d2.Snapshot) (tp, tpBuy int) {
 		tp, tpBuy = d.TPCount(s), d.TakeTPBought()
 	}
 	r.tpBuyMin = tpBuy
+	r.tpBossBought.Add(int32(tpBuy))
 	return tp, tpBuy
 }
 
