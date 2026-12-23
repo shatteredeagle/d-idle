@@ -2288,6 +2288,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - qsmeasure: record measured seconds before and after each queuespeed trim activation (TASK-75508, merged 2026-12-23, acceptance 0 of 1): not started: card only <!--sg:agent/qsmeasure-->
 - gscorpus: fixed item-pair corpus and agreement report for every sololeveling_* weights build (TASK-75496, merged 2026-12-23, acceptance 3 of 3): merged, not verified live; baseline agreement 97.1% over 1798 decisive pairs (32 builds, 54-57 decisive each, 192 excluded as unmapped; disagreements: resist cap 175 vs ours, negative resist clamp) <!--sg:agent/gscorpus-->
 - pfstamp: preflight-local.sh writes a pass stamp for the exact tip (queuespeed n7) (TASK-75510, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/pfstamp-->
+- amazonboss: Amazon 6210 board boss runs retreated twice, then the hero died to Andariel and the corpse run''s leveler path killed it (VOID) (TASK-75511, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/labbugs2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

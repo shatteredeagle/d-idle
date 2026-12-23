@@ -332,6 +332,7 @@ internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
+internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/denshuttle_test.go  credit-runner  census3b
 internal/bot/earlyroute.go  credit-runner  archetypesrc
@@ -495,6 +496,7 @@ internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
+internal/nav/gatedoor.go  live-agent  sorcdoor1
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors

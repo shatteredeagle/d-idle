@@ -375,6 +375,8 @@
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
+| amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
+| sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -421,7 +423,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
 - 0b516a9a6d 12-23 01:53 `Merge agent/pfstamp: Merge branch 'main' into pfstamp` (pfstamp)
+- 3beb811634 12-23 01:51 `Merge branch 'main' into labbugs2` (-)
 - dce3ae4b55 12-23 01:51 `Merge branch 'main' into pfstamp` (-)
 - 6805939438 12-23 01:46 `Merge agent/gscorpus: Merge branch 'main' into gscorpus` (gscorpus)
 - 3b08043150 12-23 01:44 `Merge branch 'main' into gscorpus` (-)
@@ -429,6 +433,4 @@
 - 3e7201564e 12-23 01:42 `Merge agent/hygdocsonly: Merge branch 'main' into hygdocsonly` (hygdocsonly)
 - ddd706157f 12-23 01:39 `Merge branch 'main' into qsmeasure` (-)
 - 562b1e050c 12-23 01:39 `Merge branch 'main' into hygdocsonly` (-)
-- aa433c6b87 12-23 01:35 `Merge agent/gssrcfix: Merge branch 'main' into gssrcfix` (gssrcfix)
-- 3632f123df 12-23 01:31 `Merge branch 'main' into gssrcfix` (-)
 <!-- statusgen:end -->
