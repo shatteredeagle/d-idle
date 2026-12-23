@@ -362,7 +362,6 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gscorpus | in-progress | - | `internal/gearscore/` | - |
-| gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
 | gssrcfixbot | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/gearscore_scenarios_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/gearscore/corpus_test.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
 | gsderiverate | proposed | - | `internal/gearscore/` | - |

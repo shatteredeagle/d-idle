@@ -486,7 +486,6 @@ internal/gearscore/  credit-runner  gsderiverate
 internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl
-internal/gearscore/SOURCES.md  credit-runner  gssrcfix
 internal/gearscore/SOURCES.md  credit-runner  gssrcfixbot
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/corpus_test.go  credit-runner  gssrcfixbot
