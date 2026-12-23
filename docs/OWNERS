@@ -375,8 +375,6 @@ internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/stallroot3_test.go  credit-runner  stallroot3
 internal/bot/task.go  credit-runner  andyhold
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/bot/tripreturn.go  credit-runner  returnfieldwalk
-internal/bot/tripreturn_walk_test.go  credit-runner  returnfieldwalk
 internal/combat/  credit-runner  census2bh
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
