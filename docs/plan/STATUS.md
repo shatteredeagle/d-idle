@@ -412,6 +412,7 @@
 | slcubing | proposed | - | `internal/cubejobs/jobs.go` | - |
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
+| verifyl2 | proposed | - | `docs/upstream/verifier-ladder2-2026-12-23.md` | - |
 | act2fix1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -459,14 +460,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- deeef05fa7 12-23 13:22 `Merge agent/verifyl2: Merge branch 'main' into verifyl2` (verifyl2)
 - b05ab9fff6 12-23 13:22 `Merge agent/verifyl1: Merge branch 'main' into verifyl1` (verifyl1)
 - e5b9f50316 12-23 13:22 `Merge agent/ladder2b: Merge branch 'main' into ladder2b` (ladder2b)
 - 291447e960 12-23 13:22 `Merge agent/ladder1b: Merge branch 'main' into ladder1b` (ladder1b)
+- 9c18d40c1c 12-23 13:17 `Merge branch 'main' into verifyl2` (-)
 - 1fa016535b 12-23 13:16 `Merge branch 'main' into verifyl1` (-)
 - 58368ddede 12-23 13:16 `Merge branch 'main' into ladder2b` (-)
 - a90f610cd3 12-23 13:16 `Merge branch 'main' into ladder1b` (-)
 - 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
 - 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
-- 1f59751098 12-23 12:56 `Merge branch 'main' into coldjnldoc` (-)
-- 24d55232db 12-23 12:38 `Merge branch 'main' into coldjnldoc` (-)
 <!-- statusgen:end -->
