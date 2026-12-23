@@ -1,5 +1,5 @@
 ---
-id: TASK-75477
+id: TASK-75490
 title: "sldecision: bot emulates SoloLeveling for every class, gear weights and builds"
 status: Done
 assignee:
@@ -18,6 +18,7 @@ branch: agent/board-1222d
 result: "Owner decision 2026-12-22 (AskUserQuestion popup, relayed by the coordinator): the bot emulates SoloLeveling for EVERY class, both the gear weights and the builds. Supersedes D3 of the 2026-12-21 sldec decision (docs/decisions.md, 'D3 the Necromancer default stays the summoner table until an earned A/B against SoloLeveling's Teeth and Bone Spear') for the earned Act 1 rows; the 2026-12-21 D4 (Paladin default flip after ONE earned replication) is unchanged."
 evidence: "owner answer relayed by the coordinator 2026-12-22; docs/decisions.md index line"
 lane: next
+allow-adr: true
 verified: offline
 owns:
   - "backlog/tasks/"

@@ -11,7 +11,7 @@ labels:
   - lane-hero
 milestone: m-14
 dependencies:
-  - TASK-75477
+  - TASK-75490
 priority: medium
 ordinal: 69265000
 card: "gstiers"

@@ -11,7 +11,7 @@ labels:
   - lane-lab
 milestone: m-14
 dependencies:
-  - TASK-75477
+  - TASK-75490
 priority: medium
 ordinal: 69266000
 card: "gsrows"
