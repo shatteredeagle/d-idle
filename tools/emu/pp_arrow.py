@@ -10,7 +10,7 @@ missile's death 0x5ae1a5). Hooked, not the claim: the owner (FUN_00552fd0), host
 getters 0x625480 / 0x625500 / setter 0x627260 (one dict), the ToHit roll 0x57d9b0 (its outcome is the trace's),
 the state store, the event 0x5c0c30, the damage roll 0x5a89a0 (counts the hit), 0x5adcd0 (apply), the death 0x620bb0.
 
-Trace lines:  C tag row nunits charges owner_pierce   (a new missile of that row, owner stat 0xa6 = owner_pierce)
+Trace lines:  C tag row (spaces in a name as ~) nunits charges owner_pierce   (a new missile of that row, owner stat 0xa6 = owner_pierce)
               X unit tohit                            (the missile touches unit `unit`; tohit 0 / 1 = the roll's outcome, ignored by a row with no ToHit)
 Output:       S tag i unit=u struck=0|1 hit=0|1|- dead=0|1 left=n
   struck: the filter passed and FUN_005adf10 ran; hit: it dealt the damage (0x5a89a0 ran); dead: the missile was ended
@@ -19,7 +19,7 @@ Output:       S tag i unit=u struck=0|1 hit=0|1|- dead=0|1 left=n
 import sys
 
 import emu
-from drops import Oracle, txt_rows
+from drops import txt_rows
 from unicorn.x86_const import UC_X86_REG_EDX
 
 BASE_FRAME = 1000
@@ -28,8 +28,7 @@ ROW_COLS = ("LastCollide", "Explosion", "Pierce")
 
 class Game:
     def __init__(self):
-        o = Oracle()
-        e = self.e = o.e
+        e = self.e = emu.Emu()
         self.rows_txt = {r["Missile"]: r for r in txt_rows(e, "Missiles") if r.get("Missile")}
         self.tables = e.alloc(0x1000)
         e.w32(0x744304, self.tables)
@@ -119,18 +118,17 @@ class Game:
 
 def main():
     g = Game()
-    tag, i, has_tohit = None, 0, 0
+    tag, i = None, 0
     print("# masks LastCollide/Explosion/Pierce", *g.masks, file=sys.stderr)
     for line in open(sys.argv[1]):
         f = line.split()
         if not f: continue
         if f[0] == "C":
             tag, i = f[1], 0
-            g.case(f[2], int(f[3]), int(f[4]), int(f[5]))
-            has_tohit = int(g.rows_txt[f[2]].get("ToHit") or 0)
+            g.case(f[2].replace("~", " "), int(f[3]), int(f[4]), int(f[5]))
         elif f[0] == "X" and not g.over:
             struck, hits, dead, left = g.contact(int(f[1]), int(f[2]))
-            print(f"S{tag} {i} unit={f[1]} struck={struck} hit={hits if has_tohit or struck else '-'} dead={dead} left={left}")
+            print(f"S{tag} {i} unit={f[1]} struck={struck} hit={hits if struck else '-'} dead={dead} left={left}")
             i += 1
             if dead: g.over = True
 

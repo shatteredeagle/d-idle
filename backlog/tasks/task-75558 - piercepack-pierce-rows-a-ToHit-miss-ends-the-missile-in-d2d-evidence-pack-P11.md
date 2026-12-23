@@ -17,11 +17,11 @@ no_milestone: "decomp lane, outside the milestones"
 branch: agent/piercepack
 lane: next
 verified: U
+result: 'see pack'
 owns:
   - "docs/research/pr-pierce-evidence-pack.md"
   - "tools/emu/pp_rows.py"
   - "tools/emu/pp_arrow.py"
-  - "tools/emu/pp_gen.py"
   - "tools/emu/pp_run.sh"
 exclusive: []
 contracts: []
@@ -35,7 +35,7 @@ P11: pierce rows and the last-unit rule are already upstream (c335bb4fb); the To
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Verdict on pierce rows vs game.exe written (V run)
-- [ ] #2 d2d-real differential before/after, mutants, pr_guard
-- [ ] #3 Pack docs/research/pr-pierce-evidence-pack.md with honest PROOF status
+- [x] #1 Verdict on pierce rows vs game.exe written (V run)
+- [x] #2 d2d-real differential before/after, mutants, pr_guard
+- [x] #3 Pack docs/research/pr-pierce-evidence-pack.md with honest PROOF status
 <!-- AC:END -->
