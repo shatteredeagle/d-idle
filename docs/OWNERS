@@ -162,6 +162,7 @@ cmd/d2bot/notifywire.go  credit-runner  notifywire
 cmd/d2bot/notifywire_test.go  credit-runner  notifywire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
+cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
@@ -415,6 +416,7 @@ internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal_site_internal_test.go  credit-runner  ctlsite
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
 internal/d2dctl/testdata/  credit-runner  itemsreply
+internal/d2dctl/testdata/wire  credit-runner  goldenmark
 internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
