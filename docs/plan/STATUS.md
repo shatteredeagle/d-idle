@@ -263,7 +263,7 @@
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/druidstartband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`release/gates.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
-| slclassrecert-data | proposed | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
+| slclassrecert-data | deferred | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
 | sorckite-arm | proposed | - | `tools/provingground/scenarios/slsorckite.json` | - |
 | sloutofmana | proposed | - | `internal/env/tuning_resource.go`<br>`internal/combat/classdata/earlyrules.json` | - |
@@ -350,9 +350,7 @@
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
-| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyui | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
@@ -367,7 +365,6 @@
 | gsmana | proposed | - | `internal/gearscore/` | - |
 | gsmargin | proposed | - | `internal/power/`<br>`internal/gearscore/margin.go`<br>`internal/leveler/gearmargin.go`<br>`internal/leveler/gearmargin_test.go` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| act2bsmith | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | stopgracecap | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`docs/official-rows.md` | - |
@@ -427,6 +424,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 114596af13 12-23 04:48 `Merge agent/board-1223b: board-1223b: parked lane/label for the deferred card, drop met dependencies` (board-1223b)
 - 624b10d84f 12-23 04:36 `Merge agent/rebaseswitch: rebaseswitch: card result, evidence, controls` (rebaseswitch)
 - 4f2a098543 12-23 04:20 `Merge agent/gsderiveskill: Merge branch 'main' into gsderiveskill` (gsderiveskill)
 - 81329b7b5c 12-23 04:18 `Merge branch 'main' into gsderiveskill` (-)
@@ -436,5 +434,4 @@
 - 24233a452f 12-23 03:48 `Merge agent/gsmargin: Merge branch 'main' into gsmargin` (gsmargin)
 - 9751fddda2 12-23 03:48 `Merge agent/runsuffix2: Merge branch 'main' into runsuffix2` (runsuffix2)
 - e4aad40616 12-23 03:45 `Merge branch 'main' into gsmargin` (-)
-- b97415c8db 12-23 03:45 `Merge branch 'main' into runsuffix2` (-)
 <!-- statusgen:end -->
