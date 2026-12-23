@@ -218,7 +218,6 @@ docs/cheats.md  credit-runner  cheatsrespec
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
-docs/contracts/town-basics.md  credit-runner  manatripgate
 docs/contracts/upstream-pr.md  credit-runner  decomp5
 docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
@@ -261,7 +260,6 @@ docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
 docs/probes/doorwins-2026-12-22.md  credit-runner  doorwins
-docs/probes/druidlev-cause-2026-12-23.md  live-agent  druidlev
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkfollow2.md  credit-runner  fkfollow2
@@ -282,12 +280,10 @@ docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
 docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
 docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
-docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
-docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -413,11 +409,8 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  causefields-portal
 internal/combat/fighter.go  credit-runner  drinkevents
-internal/combat/fighter.go  credit-runner  obsdps
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/necroband_test.go  credit-runner  necroband
-internal/combat/obslog.go  credit-runner  obsdps
-internal/combat/obslog_test.go  credit-runner  obsdps
 internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
@@ -590,9 +583,6 @@ internal/town/backtofield_stale_test.go  credit-runner  backfieldhero
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/chores.go  credit-runner  manatripgate
-internal/town/chores_test.go  credit-runner  manatripgate
-internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
