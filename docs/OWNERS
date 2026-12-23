@@ -217,7 +217,6 @@ docs/cheats.md  credit-runner  cheatsrespec
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
-docs/contracts/town-basics.md  credit-runner  manatripgate
 docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
@@ -258,7 +257,6 @@ docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
 docs/probes/doorwins-2026-12-22.md  credit-runner  doorwins
-docs/probes/druidlev-cause-2026-12-23.md  live-agent  druidlev
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkfollow2.md  credit-runner  fkfollow2
@@ -279,12 +277,10 @@ docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
 docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
 docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
-docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
-docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -299,6 +295,7 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
+docs/research/pr-hire-list-evidence-pack.md  credit-runner  hirepack
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
@@ -311,6 +308,7 @@ internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
+internal/boss/darkonecrowd_test.go  credit-runner  darkonecrowd
 internal/boss/encclass_test.go  credit-runner  necrogate
 internal/boss/encounter.go  credit-runner  amazonretreatloop
 internal/boss/encounter_test.go  credit-runner  amazonretreatloop
@@ -409,11 +407,8 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  causefields-portal
 internal/combat/fighter.go  credit-runner  drinkevents
-internal/combat/fighter.go  credit-runner  obsdps
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/necroband_test.go  credit-runner  necroband
-internal/combat/obslog.go  credit-runner  obsdps
-internal/combat/obslog_test.go  credit-runner  obsdps
 internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
@@ -500,8 +495,6 @@ internal/leveler/gearscore.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
-internal/loot/potionplan.go  credit-runner  potiontier
-internal/loot/potionplan_test.go  credit-runner  potiontier
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -583,16 +576,17 @@ internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/backtofield_stale_test.go  credit-runner  backfieldhero
+internal/town/beltfill.go  credit-runner  potionpackbelt
+internal/town/beltgrade_test.go  credit-runner  potionpackbelt
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
+internal/town/beltrepair.go  credit-runner  potionpackbelt
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/chores.go  credit-runner  manatripgate
-internal/town/chores_test.go  credit-runner  manatripgate
-internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+internal/town/town.go  credit-runner  potionpackbelt
 internal/town/town_test.go  credit-runner  backfieldhero
 internal/town/trip.go  credit-runner  backfieldhero
 internal/watch/herostrip_test.go  credit-runner  slgate-none
@@ -634,6 +628,10 @@ tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
+tools/emu/hp_compare.py  credit-runner  hirepack
+tools/emu/hp_order.py  credit-runner  hirepack
+tools/emu/hp_recs.py  credit-runner  hirepack
+tools/emu/hp_run.sh  credit-runner  hirepack
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
@@ -653,6 +651,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  gsarm
 tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
@@ -660,6 +659,7 @@ tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/amazonassassin.json  credit-runner  gsarm
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
@@ -686,6 +686,7 @@ tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  credit-runner  gsarm
 tools/provingground/scenarios/tiers.json  credit-runner  gsrows
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl

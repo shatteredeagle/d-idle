@@ -1,7 +1,7 @@
 ---
 id: TASK-75268
 title: 'manatripgate: mana trip fires on the SoloLeveling rule, old 60 gold gate deleted'
-status: Proposed
+status: "Verify"
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:56:00Z'
@@ -15,14 +15,14 @@ priority: medium
 ordinal: 69153000
 card: "manatripgate"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/lab-cards-2026-12-22c
+branch: "agent/board-1223c"
 lane: next
 ship: on
 evidence: "go test -count=1 -p 1 ./internal/town (TestManaTripIsTheEmptyBeltRule, Sorceress, Paladin, Barbarian); live: panel2 reading not done"
 live_check: "one lightning group on panel2, 14 days: trips per vh, scroll gold bought per vh, share of scroll trips returning less than a scroll (43 percent now); deaths per arm not above control"
-verified: U
 partial: true
-partial_reason: "criterion 3 is the live reading on one lightning group (panel2, 14 days); code and offline tests done"
+partial_reason: "box 3 is the live reading on one lightning group (panel2, 14 days); code and offline tests merged"
+verified: U
 result: "merged, not verified live. Premise verified: chores.go mana trip was count based (belt+pack below max(tripMinMPPotions 1, MPFirst 2 raised for ManaNeed>=2 at clvl>=8 and gold>=60, old chores.go:99-108) plus a belt-column trip; no 500 gold, clvl 3 or tome clause. With town.beltTrigger 1 (default) it now fires only on zero mana in belt and pack, clvl>=3, gold>500, tome (SoloLeveling MiscOverrides.js:310,328-343); MPFirst raise, 60 gold clause and mp belt-column trip deleted; no new knob. Kit gate in internal/bot/kitgate.go already min 1 (bot lane, untouched). lane-lab group read 2026-12-22 on the old-pin lightning arms (row level.fresh-andariel-sorc-b-recert, pin acbdbb7324, seeds 6113 6114 6116, ages 2175/2043/2194, no pauses; raw panel and counters in the lab group read file): no mana-trip counter or 'kit trip cap reached' line in these three arms (0 lines): no live evidence for this card from this group."
 owns:
   - "internal/town/chores.go"
@@ -31,6 +31,7 @@ owns:
   - "docs/contracts/town-basics.md"
 exclusive: []
 contracts: []
+verify: "live"
 ---
 
 ## Description

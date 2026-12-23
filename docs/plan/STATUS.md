@@ -240,14 +240,12 @@
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
 | beltgridclick | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltslot_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
-| stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
 | detpair | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | ctlsite | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_site_internal_test.go` | - |
 | sorcexp | proposed | - | `docs/probes/sorcexp-2026-12-20.md` | - |
 | g1pal | proposed | - | `docs/probes/g1-paladin-current-tip-2026-12.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
-| manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`internal/town/manarestock_test.go`<br>`docs/contracts/town-basics.md` | - |
 | census1-hero | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go` | - |
 | codegraphdeploy | proposed | - | `.gitignore`<br>`.mcp.json`<br>`AGENTS.md`<br>`docs/agents/codegraph.md`<br>`docs/research/codegraph-deploy-2026-12-21.md` | - |
 | fabletrack | proposed | - | `backlog/tasks/` | - |
@@ -288,7 +286,6 @@
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`internal/combat/resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`internal/env/retired_combat_lowManaWaitMs.go`<br>`internal/env/retired_resource_futileStep.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
-| trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | planmerged | in-progress | - | `tools/backlog/plan.py`<br>`tools/backlog/test_plan.py` | - |
 | evfix | proposed | - | `backlog/tasks/` | - |
 | observeonce | proposed | - | `internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
@@ -343,7 +340,6 @@
 | armspause | proposed | - | `tools/provingground/arms.txt`<br>`tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
 | baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | tsd4 | proposed | - | `docs/research/timedstate-d4-gate.md`<br>`tools/emu/tsd4_put.py`<br>`tools/emu/tsd4_rows.py` | - |
-| obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
 | cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
@@ -359,7 +355,7 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -368,7 +364,6 @@
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
-| druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
@@ -378,11 +373,12 @@
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
-| darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
+| darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
+| potionpackbelt | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
+| hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -429,14 +425,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 50942d269e 12-23 09:21 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
-- acc6b2ebe4 12-23 09:19 `Merge branch 'main' into fabletrack3` (-)
-- 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
-- 75b0c0e859 12-23 09:02 `Merge branch 'main' into bosskitbudget` (-)
-- 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
-- 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
-- 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
-- 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
-- d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
-- 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
+- 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
+- 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
+- dd0b4659ad 12-23 10:18 `Merge agent/potionpackbelt2: Merge branch 'main' into potionpackbelt2` (potionpackbelt2)
+- 2a8f5f9ea5 12-23 10:14 `Merge branch 'main' into potionpackbelt2` (-)
+- cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
+- 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
+- 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
+- 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
+- 54cbba917c 12-23 09:43 `Merge branch 'main' into board-1223c` (-)
+- ccb96c9382 12-23 09:43 `Merge branch 'main' into potionpackbelt` (-)
 <!-- statusgen:end -->

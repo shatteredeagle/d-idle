@@ -1,7 +1,7 @@
 ---
 id: TASK-75527
 title: 'druidlev: after a failed board boss run the leveler enters the boss floor via ''Go to Catacombs level 4 / Level up to 18'' and kills Andariel on the leveler path (Druid 6283 VOID); study first'
-status: Proposed
+status: "Done"
 assignee:
   - live-agent
 created_date: '2026-12-23T09:54:00Z'
@@ -14,16 +14,15 @@ priority: medium
 ordinal: 69290000
 card: "druidlev"
 no_milestone: "study of a VOID in an earned lab run, sibling of amazonboss"
-branch: agent/druidleveler
+branch: "agent/board-1223c"
 lane: next
-verified: U
-partial: true
-partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+verified: "offline"
+result: "study done by the sibling card druidlevstudy (TASK-75528, merged): docs/probes/druidlev-cause-2026-12-23.md names why the board run retreated (3 potions spent by the 75 percent drink line in 44 s, staging portal skipped with one scroll, crowd-retreat) and how the leveler reached the boss floor (stale standing portal after a walk home), with ranked fix cards in section 7; no code edited, not verified live"
 owns:
   - "docs/probes/druidlev-cause-2026-12-23.md"
 exclusive: []
 contracts: []
+evidence: "docs/probes/druidlev-cause-2026-12-23.md (merge agent/druidlevstudy; streamed zstdcat of the Druid 6283 bot log, file:line in the doc); card text agent/druidleveler merged as study card"
 ---
 
 ## Description
@@ -34,6 +33,6 @@ Why: Druid earned row level.fresh-andariel-dru-b seed 6283 (pin main 7641ac7689,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 study doc names why the board run retreated (potions/crowd) with log evidence
-- [ ] #2 study doc answers whether the level-up step should enter the boss floor after a failed board run, with a card proposal
+- [x] #1 study doc names why the board run retreated (potions/crowd) with log evidence
+- [x] #2 study doc answers whether the level-up step should enter the boss floor after a failed board run, with a card proposal
 <!-- AC:END -->

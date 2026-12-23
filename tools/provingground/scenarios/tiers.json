@@ -1816,6 +1816,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.fresh-andariel-sorc-b-gs2": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "arena.andariel.sorceress.from-earned-save": {
    "tier": "T4",
    "source": "map",
@@ -2102,6 +2107,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-amazon-b": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-amazon-b-gs2": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

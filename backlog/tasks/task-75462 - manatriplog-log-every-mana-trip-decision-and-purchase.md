@@ -1,7 +1,7 @@
 ---
 id: TASK-75462
 title: 'manatriplog: log every mana trip decision and purchase'
-status: Verify
+status: "Verify"
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:48:00Z'
@@ -15,15 +15,13 @@ priority: medium
 ordinal: 69250000
 card: "manatriplog"
 no_milestone: "instrumentation of card manatripgate 75268"
-branch: agent/manatriplog
+branch: "agent/board-1223c"
 lane: next
 verify: live
 verified: U
 result: "merged, not verified live: NeedsTrip logs 'mana trip: planner fires' (key mp); shopVisit logs 'mana trip: bought N (belt M)' with pack, gold, clvl; log only, no behaviour change"
 evidence: "go test -p 1 ./internal/town (TestManaTripLogLine, Sorceress and Barbarian)"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "an arm log shows 'mana trip: bought N (belt M)' per trip"
+live_check: "an earned run logs 'mana trip: bought N (belt M)' per trip"
 started: 2026-12-22
 owns:
   - "internal/town/chores.go"
