@@ -377,6 +377,13 @@
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
+| amazonrowline | proposed | - | `internal/boss/encounters.json` | - |
+| amazonbowup | proposed | - | `internal/gear/score.go`<br>`internal/gear/score_test.go` | - |
+| bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
+| amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go` | - |
+| potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
+| darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
+| bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -423,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3a967cf3da 12-23 08:12 `Merge agent/amazoncards: Merge branch 'main' into amazoncards` (amazoncards)
+- 690cd507f2 12-23 08:11 `Merge branch 'main' into amazoncards` (-)
 - d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 - e134789961 12-23 07:59 `Merge branch 'main' into amazonstudy2` (-)
 - ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
@@ -431,6 +440,4 @@
 - e732f65ba1 12-23 07:49 `Merge branch 'main' into hygfix-1223b` (-)
 - 0617e6a2a3 12-23 07:44 `Merge agent/gscombine: Merge branch 'main' into gscombine` (gscombine)
 - a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
-- 0337bd96c0 12-23 07:38 `Merge remote-tracking branch 'origin/main' into agent/gscombine` (-)
-- 2fd2f44725 12-23 07:38 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
 <!-- statusgen:end -->

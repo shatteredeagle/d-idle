@@ -251,6 +251,7 @@ docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanpropos
 docs/probes/backlog-cleanup-proposed2-2026-12-20.md  credit-runner  bcleanproposed2
 docs/probes/backlog-cleanup-verify1-2026-12-20.md  credit-runner  bcleanverify1
 docs/probes/belthp-rootcause-2026-12-22.md  credit-runner  belthprootcause
+docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
@@ -311,8 +312,12 @@ internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
 internal/boss/encclass_test.go  credit-runner  necrogate
+internal/boss/encounter.go  credit-runner  amazonretreatloop
+internal/boss/encounter_test.go  credit-runner  amazonretreatloop
 internal/boss/encounters.json  credit-runner  act2thawing
+internal/boss/encounters.json  credit-runner  amazonrowline
 internal/boss/encounters.json  credit-runner  andydoorpotions
+internal/boss/encounters.json  credit-runner  darkonecrowd
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor
 internal/boss/encounters.json  credit-runner  necrogate
@@ -334,6 +339,8 @@ internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
+internal/bot/bosskit.go  credit-runner  bosskitbudget
+internal/bot/bosskit_test.go  credit-runner  bosskitbudget
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
@@ -469,6 +476,8 @@ internal/env/tuning_town.go  credit-runner  census3h
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  necroslstart
+internal/gear/score.go  credit-runner  amazonbowup
+internal/gear/score_test.go  credit-runner  amazonbowup
 internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gswtsl
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
@@ -485,6 +494,8 @@ internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
+internal/loot/potionplan.go  credit-runner  potiontier
+internal/loot/potionplan_test.go  credit-runner  potiontier
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
