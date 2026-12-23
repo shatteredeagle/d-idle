@@ -349,6 +349,7 @@
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
+| notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -395,6 +396,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e599046a61 12-22 19:27 `Merge agent/board-1222c: Merge branch 'main' into board-1222c` (board-1222c)
+- c1cd4a22aa 12-22 19:25 `Merge branch 'main' into board-1222c` (-)
 - cbf319c05d 12-22 19:25 `Merge agent/uiarthero2close: Merge branch 'main' into uiarthero2close` (uiarthero2close)
 - eed642103f 12-22 19:23 `Merge branch 'main' into uiarthero2close` (-)
 - da584cf457 12-22 19:06 `Merge agent/vaulttips: Merge branch 'main' into vaulttips` (vaulttips)
@@ -403,6 +406,4 @@
 - 45a921cc06 12-22 19:04 `Merge branch 'main' into autodone4` (-)
 - ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
 - f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
-- b8c2da18b8 12-22 18:57 `Merge agent/slmerc: Merge branch 'main' into slmerc` (slmerc)
-- 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
 <!-- statusgen:end -->
