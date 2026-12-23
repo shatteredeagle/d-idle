@@ -493,7 +493,6 @@ internal/leveler/equip.go  credit-runner  amazonlauncher
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/gearmargin.go  credit-runner  gsmargin
 internal/leveler/gearmargin_test.go  credit-runner  gsmargin
-internal/leveler/gearscore_unknown_test.go  credit-runner  fixred-gearstate
 internal/leveler/score.go  credit-runner  amazonlauncher
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
