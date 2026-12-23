@@ -153,11 +153,13 @@ backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
+cmd/d2bot/d2dbackend.go  credit-runner  notifyassign
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/ladder.go  credit-runner  notifywire
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
+cmd/d2bot/notifyassign_test.go  credit-runner  notifyassign
 cmd/d2bot/notifywire.go  credit-runner  notifywire
 cmd/d2bot/notifywire_test.go  credit-runner  notifywire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
@@ -166,6 +168,7 @@ cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
+cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -204,6 +207,7 @@ data/seeds/heldout.d/barbdruidrows.json  live-agent  slclassrecert-data
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
+data/seeds/heldout.d/gsseeds.json  credit-runner  gsseeds
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
@@ -269,6 +273,7 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
+docs/probes/dx-wirelive.md  credit-runner  dxlabcut
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
@@ -477,7 +482,9 @@ internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/equip.go  credit-runner  gsunknown
 internal/leveler/equip_test.go  credit-runner  gsunknown
+internal/leveler/gearscore.go  credit-runner  gsadapter
 internal/leveler/gearscore.go  credit-runner  gsunknown
+internal/leveler/gearscore_adapter_test.go  credit-runner  gsadapter
 internal/leveler/gearscore_unknown_test.go  credit-runner  gsunknown
 internal/leveler/playerequip.go  credit-runner  gsunknown
 internal/leveler/playerequip_test.go  credit-runner  gsunknown
@@ -599,6 +606,7 @@ tools/codegraph-init.sh  credit-runner  cgdeploy
 tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
+tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
@@ -616,6 +624,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
@@ -648,6 +657,7 @@ tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  credit-runner  gsrows
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
