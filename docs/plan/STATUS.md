@@ -313,7 +313,7 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| alsomain | proposed | - | `tools/ci/check.sh` | - |
+| alsomain | proposed | - | `tools/ci/check.sh`<br>`tools/ci/check_alsomain_test.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
 | freshgame | proposed | - | `internal/bot/farmreset.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/freshgame_test.go` | - |
@@ -401,6 +401,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 31a153d00d 12-22 20:50 `Merge agent/alsomain: Merge branch 'main' into alsomain` (alsomain)
+- 57d30e8eff 12-22 20:40 `Merge branch 'main' into alsomain` (-)
 - a4a89faf26 12-22 20:35 `Merge agent/goldenmark: Merge branch 'main' into goldenmark` (goldenmark)
 - 6143d65e36 12-22 20:33 `Merge branch 'main' into goldenmark` (-)
 - d870876cd5 12-22 20:25 `Merge agent/necroband: necroband: remove the two Corpse Explosion main-attack debt entries the new summoner band retires (merge gate failure 4058)` (necroband)
@@ -409,6 +411,4 @@
 - be7e7fd4cb 12-22 19:59 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
 - 5591db0d41 12-22 19:57 `Merge branch 'main' into notifywire` (-)
 - fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
-- 58d439531a 12-22 19:50 `Merge branch 'main' into itemsreply` (-)
-- aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
 <!-- statusgen:end -->
