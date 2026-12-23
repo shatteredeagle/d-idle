@@ -438,6 +438,69 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-sorc-b-gs2",
+   "expect_label": "Earned",
+   "title": "Derived gear score arm, leveler.gearScore 2: Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     6112,
+     6113,
+     6114,
+     6115,
+     6116
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "quests.andarielGateLevel": 0,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 2
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gsarm (TASK-75505): derived gear score arm, twin of level.fresh-andariel-sorc-b (same build, setup, driver and knobs, only leveler.gearScore 2 instead of 1). Control row level.fresh-andariel-sorc-b (gearScore 1) runs the same seeds 6112 to 6116 (registered in data/seeds/heldout.d/andyrecert.json sorc-b-recert) on the same tip and engine pin. Not verified live (U); the arms are run by lane-lab. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-b-chicken",
    "expect_label": "Earned",
    "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (prior-art potion and chicken lines)",
