@@ -18,6 +18,7 @@ branch: agent/patchwire
 lane: next
 result: "DefaultPatchSource pinned from internal/launch; DownloadPatch wraps launch.Fetch; launcher sets D2_PATCH_INSTALLER; fake-server tests only; NOT verified live (no real download, d2d env inheritance unproven) Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check real download and d2d reading the installer (not done)."
 evidence: "TestDownloadPatch*, TestPlanHandsPatchToD2d in cmd/didlebundle"
+live_check: "live run of the launcher with the patch option on, on a lab host: success = real 1.14d installer downloaded (hash ok) and d2d reads it through D2_PATCH_INSTALLER (row in docs/live-checks.md)"
 owns:
   - "cmd/didlebundle/patchwire.go"
   - "cmd/didlebundle/patchwire_test.go"
