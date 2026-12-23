@@ -1,10 +1,11 @@
 ---
 id: TASK-75708
 title: 'verifypp: independent verifier for the pierce-miss candidate (TASK-75558)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T20:09:00Z'
+updated_date: '2026-12-23T20:49:00Z'
 labels:
   - docs
   - readonly

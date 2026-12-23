@@ -412,7 +412,6 @@
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
 | jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
-| verifypp | proposed | - | `docs/upstream/verifier-pierce-2026-12-23.md` | - |
 | act2fix2 | proposed | - | `internal/scenario/state.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario_test.go`<br>`tools/provingground/scenarios/act2verify.json` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | pierceclose | proposed | - | `docs/research/pr-pierce-evidence-pack.md`<br>`docs/probes/r5pierce-corrected-expectation.md`<br>`docs/emu-image.md` | - |
