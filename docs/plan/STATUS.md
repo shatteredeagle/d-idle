@@ -378,7 +378,6 @@
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
 | amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
-| board-baseline2 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
