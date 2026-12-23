@@ -596,11 +596,13 @@ tools/backlog/test_new_task.py  credit-runner  startstamp2
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
+tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/check_alsomain_test.sh  credit-runner  alsomain
 tools/ci/docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/knobs3way_check.py  credit-runner  armspause
 tools/ci/literalcount-baseline.json  credit-runner  litwide
 tools/ci/literalcount.py  credit-runner  litwide
+tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/ci/test_docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/test_generators_env.py  credit-runner  cloneleak
 tools/ci/test_knobs3way_check.py  credit-runner  armspause
