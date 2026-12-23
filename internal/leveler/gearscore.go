@@ -14,6 +14,42 @@ import (
 // not identified) are rated from their base alone: defense of armor, damage of weapons, belt columns. U: the margin
 // constants were tuned for scoreOf; they are kept unchanged for this experiment.
 
+// Stat ids of the SoloLeveling terms. V: ids and names checked against the game's itemstatcost table by
+// TestGearStatIDsMatchTable (runs where the tables are installed); the skill sub-index encodings are noted at use.
+const (
+	stToHit       = 19  // tohit (attack rating)
+	stToBlock     = 20  // toblock
+	stMinDmg      = 21  // mindamage
+	stMaxDmg      = 22  // maxdamage
+	stManaRecov   = 26  // manarecovery (the item stat is 27; both are summed)
+	stManaRecovB  = 27  // manarecoverybonus
+	stDmgRedFlat  = 34  // normal_damage_reduction
+	stMagRedFlat  = 35  // magic_damage_reduction
+	stDmgResPct   = 36  // damageresist
+	stMagResPct   = 37  // magicresist
+	stPoisMin     = 57  // poisonmindam, weighed 125/256 like SoloLeveling
+	stLifeLeech   = 60  // lifedrainmindam
+	stManaLeech   = 62  // manadrainmindam
+	stHPRegen     = 74  // hpregen
+	stIAS         = 93  // item_fasterattackrate
+	stFHR         = 99  // item_fastergethitrate
+	stFBR         = 102 // item_fasterblockrate (counted with block, as SoloLeveling does)
+	stSingleSkill = 107 // item_singleskill, sub index = skill id
+	stDemonDmg    = 121 // item_demondamage_percent
+	stUndeadDmg   = 122 // item_undeaddamage_percent
+	stOpenWounds  = 135 // item_openwounds
+	stCrushing    = 136 // item_crushingblow
+	stDeadly      = 141 // item_deadlystrike
+	stCBF         = 153 // item_cannotbefrozen
+)
+
+// Elemental damage min/max ids: fire 48-49, light 50-51, magic 52-53, cold 54-55 (SoloLeveling sums all eight).
+var eleDmgStats = [8]int{48, 49, 50, 51, 52, 53, 54, 55}
+
+// Absorb percent stats of fire, light, magic and cold. The flat absorb stats (143..149 odd) are not summed:
+// SoloLeveling weighs only the percent ones (DT:326) and the flat values are on another scale.
+var absorbPctStats = [4]int{142, 144, 146, 148}
+
 func (l *Leveler) gearScoreOn() bool {
 	return l.e != nil && l.e.Tune != nil && l.e.Tune.Leveler.GearScore > 0
 }
@@ -23,8 +59,92 @@ var bodyGearSlot = map[int]string{
 	d2.BodyRRing: "ring", d2.BodyLRing: "ring", d2.BodyBelt: "belt", d2.BodyFeet: "boots", d2.BodyGloves: "gloves",
 }
 
+// heroBuild is what the scorer needs of the hero's build: the plan build id (empty: the class default row) and the
+// skills the active table buys points in, which stand in for SoloLeveling's wanted and useful skills (data: the table).
+type heroBuild struct {
+	id    string       // gearscore build id, "" when the active table is not one the weights know
+	class int          // class id, the sub index of the class skill stat
+	tab   int          // skill tab (0..2) holding most of the table's points, -1 when unknown
+	keys  map[int]bool // skill ids the table buys
+}
+
+// buildInfo reads the active build table of p. Any failure (no table, no skill data) leaves the class default without
+// key or tab skills: the gear choice never depends on it. The table's Name is the gearscore build id when the weights
+// list it (the sololeveling_* tables); a table the weights do not list (one of our own, or a SoloLeveling table
+// without a weights row yet) scores as the class default instead of erroring the whole gear decision.
+func (l *Leveler) buildInfo(p *d2.Player, w *gearscore.Weights) heroBuild {
+	gb := heroBuild{class: int(p.Class), tab: -1}
+	if l.builds == nil { // a Leveler not made by New has no tables
+		return gb
+	}
+	b, err := l.buildFor(p)
+	if err != nil || b == nil {
+		return gb
+	}
+	if _, ok := w.Builds[b.Name]; ok {
+		gb.id = b.Name
+	}
+	if l.e.Data == nil {
+		return gb
+	}
+	var pages [4]int
+	gb.keys = map[int]bool{}
+	for _, r := range b.Rows {
+		for _, sp := range r.Skills {
+			if sk := l.e.Data.SkillByName(sp.Skill); sk != nil {
+				gb.keys[sk.ID] = true
+				if sk.Page >= 1 && sk.Page <= 3 {
+					pages[sk.Page] += sp.Points
+				}
+			}
+		}
+	}
+	best := 0
+	for pg := 1; pg <= 3; pg++ {
+		if pages[pg] > best {
+			best, gb.tab = pages[pg], pg-1
+		}
+	}
+	return gb
+}
+
+// fillStats sets the SoloLeveling terms from an identified item's stat list.
+func fillStats(it *gearscore.Item, st d2.Stats, gb heroBuild) {
+	g := func(id int) int { return int(st.Get(id)) }
+	it.AddStr, it.AddDex, it.MagicFind = g(d2.StatStrength), g(d2.StatDexterity), g(d2.StatMagicFind)
+	it.FHR, it.FRW = g(stFHR), g(stFRW)
+	it.Block = g(stToBlock) + g(stFBR)
+	it.CannotBeFrozen = g(stCBF) > 0
+	it.FCR, it.IAS = g(stFCR), g(stIAS)
+	it.HPRegen, it.ManaRegen = g(stHPRegen), g(stManaRecovB)+g(stManaRecov)
+	it.MinDmg, it.MaxDmg = g(stMinDmg), g(stMaxDmg)
+	for _, id := range eleDmgStats {
+		it.EleDmg += float64(g(id))
+	}
+	it.EleDmg += float64(g(stPoisMin)) * 125 / 256
+	it.AttackRating = g(stToHit)
+	it.CrushingBlow, it.OpenWounds, it.DeadlyStrike = g(stCrushing), g(stOpenWounds), g(stDeadly)
+	it.DmgToUndead, it.DmgToDemons = g(stUndeadDmg), g(stDemonDmg)
+	it.LifeLeech, it.ManaLeech = g(stLifeLeech), g(stManaLeech)
+	for _, id := range absorbPctStats {
+		it.Absorb += g(id)
+	}
+	it.DmgReduction, it.DmgResistPct = g(stDmgRedFlat), g(stDmgResPct)
+	it.MagicReduction, it.MagicResistPct = g(stMagRedFlat), g(stMagResPct)
+	it.AllSkills = g(stAllSkills)
+	// Class skills: sub index = class id (statdesc descfunc 13). Tab skills: sub index = tab + 8 * class (statdesc
+	// descfunc 14, U). Only the hero's own class and build tab count.
+	it.ClassSkills = int(st[uint32(gb.class)<<16|stClassSkills])
+	if gb.tab >= 0 {
+		it.TabSkills = int(st[uint32(gb.class*8+gb.tab)<<16|stTabSkills])
+	}
+	for sub := range gb.keys {
+		it.KeySkills += int(st[uint32(sub)<<16|stSingleSkill])
+	}
+}
+
 // gearItem converts a candidate to the scorer's item for body location slot; ok is false for what it cannot rate.
-func (l *Leveler) gearItem(c Cand, slot int) (gearscore.Item, bool) {
+func (l *Leveler) gearItem(c Cand, slot int, gb heroBuild) (gearscore.Item, bool) {
 	name, ok := bodyGearSlot[slot]
 	u := c.Unit
 	if !ok || u.Item == nil || l.e.Data == nil || u.Class < 0 || u.Class >= len(l.e.Data.Items) {
@@ -53,14 +173,15 @@ func (l *Leveler) gearItem(c Cand, slot int) (gearscore.Item, bool) {
 	if ident {
 		it.Life, it.Mana = int(c.st.Get(stMaxLife))/256, int(c.st.Get(stMaxMana))/256
 		it.Resist = [4]int{int(c.st.Get(stFireRes)), int(c.st.Get(stColdRes)), int(c.st.Get(stLightRes)), int(c.st.Get(stPoisRes))}
+		fillStats(&it, c.st, gb)
 	}
 	return it, true
 }
 
-func heroOf(p *d2.Player) gearscore.Hero {
+func heroOf(p *d2.Player, build string) gearscore.Hero {
 	mr := min(p.MaxResist.Fire, p.MaxResist.Cold, p.MaxResist.Lightning, p.MaxResist.Poison)
 	return gearscore.Hero{Class: p.Class.String(), Level: p.Level, Str: p.Strength, Dex: p.Dexterity, Difficulty: int(p.Difficulty),
-		Resist: [4]int{p.Resist.Fire, p.Resist.Cold, p.Resist.Lightning, p.Resist.Poison}, MaxResBonus: mr}
+		Resist: [4]int{p.Resist.Fire, p.Resist.Cold, p.Resist.Lightning, p.Resist.Poison}, MaxResBonus: mr, Build: build}
 }
 
 // rescoreGear replaces Score of the worn items (eq, rated as what the slot adds on top of the rest of the gear) and of
@@ -75,12 +196,18 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 	if err != nil {
 		return fmt.Errorf("leveler: gear score weights: %w", err)
 	}
-	h := heroOf(p)
+	gb := l.buildInfo(p, w)
+	h := heroOf(p, gb.id)
+	for _, c := range eq { // the worn gear already gives cannot-be-frozen
+		if c.st != nil && c.st.Get(stCBF) > 0 && c.Unit.Item != nil && c.Unit.Item.Identified() {
+			h.CannotBeFrozen = true
+		}
+	}
 	for slot, c := range eq {
 		if c.Score == pinnedScore {
 			continue
 		}
-		it, ok := l.gearItem(c, slot)
+		it, ok := l.gearItem(c, slot, gb)
 		if !ok {
 			continue
 		}
@@ -95,13 +222,13 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 		if len(c.Slots) == 0 {
 			continue
 		}
-		it, ok := l.gearItem(c, c.Slots[0])
+		it, ok := l.gearItem(c, c.Slots[0], gb)
 		if !ok {
 			continue
 		}
 		var rep *gearscore.Item
 		if old, ok := eq[c.Slots[0]]; ok {
-			if oi, ok := l.gearItem(old, c.Slots[0]); ok {
+			if oi, ok := l.gearItem(old, c.Slots[0], gb); ok {
 				rep = &oi
 			}
 		}

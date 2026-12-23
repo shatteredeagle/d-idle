@@ -52,14 +52,15 @@ func cmdNotify(d deps, dataDir string, args []string) int {
 				fmt.Fprintf(d.Stderr, "didle: %q is not a notification kind; the choices are %s\n", args[1], noticeIDs())
 				return exitSetup
 			}
-			if set.Notify.Events == nil {
-				set.Notify.Events = map[string]bool{}
+			if err := setNotifyEvent(file, k.ID, on); err != nil {
+				fmt.Fprintf(d.Stderr, "didle: cannot save the settings: %v\n", err)
+				return exitFail
 			}
-			set.Notify.Events[k.ID] = on
-			set.Notify.Off = false
 			if on && !k.Wired {
 				fmt.Fprintf(d.Stderr, "didle: note: nothing sends %s yet (%s)\n", k.ID, k.Desc)
 			}
+			fmt.Fprintln(d.Stdout, "didle: saved; a running didle uses it from its next start")
+			return exitOK
 		}
 		if err := SaveSettings(file, set); err != nil {
 			fmt.Fprintf(d.Stderr, "didle: cannot save the settings: %v\n", err)
