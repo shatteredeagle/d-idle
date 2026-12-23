@@ -1833,6 +1833,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postponed-triggers-2026-12-22.md](probes/postponed-triggers-2026-12-22.md): Postponed-item triggers of R3-final 4.2, first check, 2026-12-22 (status: current, 2026-12-22. Card `trigcheck` (TASK-75360), tracker TASK-75278 box 14. Home of the trigger list...)
 - [potgrade-2026-12-06.md](probes/potgrade-2026-12-06.md): potgrade: in-fight belt refill and potion grade (card potgrade, 2026-12-06)
 - [potion-open-questions-2026-12-11.md](probes/potion-open-questions-2026-12-11.md): Potion study: two open questions (2026-12-11) (status: research note, docs only, nothing run live. Follows...)
+- [potiontier-study-2026-12-23.md](probes/potiontier-study-2026-12-23.md): potiontier study: why the clvl 19 Amazon (seed 6212) bought only Minor Healing (2026-12-23) (status: current. Card potiontier (TASK-75547), study only, no code changed. Source finding:...)
 - [potpack-2026-12.md](probes/potpack-2026-12.md): potpack: class and level rows for the pack potion stock (TASK-2022) (status: current. Rows are `env.PackStockRows` in `internal/env/tuning_loot.go`; read by `Looter.potionBuffer`...)
 - [potsupply-2026-12-06.md](probes/potsupply-2026-12-06.md): potsupply: pack potion drink window (card potsupply, 2026-12-06)
 - [process-remeasure-2026-12-29.md](probes/process-remeasure-2026-12-29.md): Process re-measure, days 8 to 14 (2026-12-29 to 2027-01-04) (status: SKELETON, prepared 2026-12-22 (TASK-75366, card procmeasure). The measurement window has NOT started:...)

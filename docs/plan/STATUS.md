@@ -359,7 +359,7 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -376,13 +376,14 @@
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
-| bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
+| bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
-| darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
+| darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
+| labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
+| decomp5 | proposed | - | `AGENTS.md`<br>`docs/decisions.md`<br>`docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -429,14 +430,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
-- 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
-- 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
-- 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
-- d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
-- 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
-- 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
-- 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
-- 22b24e805c 12-23 08:22 `Merge agent/amazonrowline: amazonrowline: Amazon scoped Andariel row back to 45/60` (amazonrowline)
-- bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
+- c9afb40649 12-23 09:37 `Merge agent/decomp5: Merge branch 'main' into decomp5` (decomp5)
+- c36bd16653 12-23 09:34 `Merge branch 'main' into decomp5` (-)
+- 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
+- d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
+- b00bec532f 12-23 09:30 `Merge branch 'main' into potiontier` (-)
+- 51fdbaa879 12-23 09:30 `Merge branch 'main' into labsidecar` (-)
+- 22d72962b2 12-23 09:24 `Merge agent/darkonecrowd: Merge branch 'main' into darkonecrowd` (darkonecrowd)
+- 5764782af8 12-23 09:24 `Merge agent/gsarm: Merge branch 'main' into gsarm` (gsarm)
+- eeccbdc437 12-23 09:21 `Merge branch 'main' into darkonecrowd` (-)
+- 2afc640257 12-23 09:21 `Merge branch 'main' into gsarm` (-)
 <!-- statusgen:end -->
