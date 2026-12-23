@@ -325,6 +325,7 @@
 | cave1 | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/admit/admit_test.go` | - |
 | epichyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py` | - |
 | monasteryfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`docs/probes/deathcards-2026-12-22.md` | - |
+| startstamp2 | proposed | - | `tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py` | - |
 | necrodamage | proposed | - | `internal/plandata/build-sololeveling_necromancer_start.json` | - |
 | belthprootcause | proposed | - | `docs/probes/belthp-rootcause-2026-12-22.md`<br>`backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md` | - |
 | bossgold | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go` | - |
@@ -398,14 +399,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
 - 0e97b2917a 12-22 19:44 `Merge agent/armspause: Merge branch 'main' into armspause` (armspause)
 - 2b3154573c 12-22 19:44 `Merge agent/hashclassdata: Merge branch 'main' into hashclassdata` (hashclassdata)
 - c244b41c9f 12-22 19:44 `Merge agent/necroab: Merge branch 'main' into necroab` (necroab)
+- 3e8944d113 12-22 19:37 `Merge branch 'main' into startstamp2` (-)
 - 4430fb1167 12-22 19:37 `Merge branch 'main' into armspause` (-)
 - 87361facbd 12-22 19:37 `Merge branch 'main' into hashclassdata` (-)
 - 6cde6ad146 12-22 19:37 `Merge branch 'main' into necroab` (-)
 - 0eb685b70b 12-22 19:31 `Merge agent/slstat: Merge branch 'main' into slstat` (slstat)
 - 3d1437c2a2 12-22 19:28 `Merge branch 'main' into slstat` (-)
-- e599046a61 12-22 19:27 `Merge agent/board-1222c: Merge branch 'main' into board-1222c` (board-1222c)
-- c1cd4a22aa 12-22 19:25 `Merge branch 'main' into board-1222c` (-)
 <!-- statusgen:end -->
