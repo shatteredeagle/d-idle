@@ -166,6 +166,22 @@ class Panel(unittest.TestCase):
         b = self.row("PLAIN", zst=True)
         self.assertEqual(a, b)
 
+    def test_paused_min_two_arms(self):
+        def arm(name, extra):
+            write(os.path.join(self.d, "n", name, "level.x-1", "out", "level.x_S_1.bot.log"), extra)
+        mins = lambda a: {"msg": "minute", "age": a, "clvl": 13, "kills": 1, "deaths": 1, "gold": 0, "xp": 1}
+        arm("A_resumed", [mins(450), {"msg": "paused after too many deaths"}, mins(451), mins(480),
+                          {"msg": "self pause ended by timeout; trying again"}, mins(481), mins(500)])
+        arm("B_to_end", [mins(450), {"msg": "paused after too many deaths"}, mins(451), mins(700)])
+        arm("C_none", [mins(450), mins(500)])
+        rc, out, err = run(os.path.join(self.d, "n"), "--json")
+        self.assertEqual(rc, 0, err)
+        r = {x["arm"].split("/")[1]: x for x in json.loads(out)}
+        self.assertEqual({k: r[k]["paused_min"] for k in r}, {"A_resumed": 30, "B_to_end": 250, "C_none": 0})
+        rc, out, _ = run(os.path.join(self.d, "n"))
+        self.assertRegex(out, r"A_resumed/level.x-1\s+pauses=1 paused_min=30")
+        self.assertEqual(out.count("pauses="), 2)
+
     def test_table_and_no_log(self):
         write(os.path.join(self.d, "r", "out", "x.bot.log"), log_lines())
         rc, out, _ = run(os.path.join(self.d, "r"))

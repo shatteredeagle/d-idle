@@ -14,11 +14,12 @@ priority: low
 ordinal: 69236000
 card: "freshgame"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/gapcards
+branch: agent/freshgame
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: a refused fresh game keeps the corpse pickup pending with 0 tries and retries after the wait"
+evidence: go test -short -p 1 ./internal/bot ok; TestCorpseResetRetriesRefusedFreshGame; preflight-local clean
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned run: no 'fresh game ignored' followed by a pickup that gives up (not seen in the 2026-12-18 logs)"
@@ -38,7 +39,7 @@ fbrecover review section 5, L1 (U, not seen in logs): farmreset.go:272-281 retur
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 when startFreshGameDiff returns nil because a game is in flight or ended under 5 s ago, resetForCorpse keeps the pickup pending without spending a try, and retries after the wait
-- [ ] #2 test with a fake clock for both branches (in flight, ended 3 s ago)
+- [x] #1 when startFreshGameDiff returns nil because a game is in flight or ended under 5 s ago, resetForCorpse keeps the pickup pending without spending a try, and retries after the wait
+- [x] #2 test with a fake clock for both branches (in flight, ended 3 s ago)
 - [ ] #3 Live check: earned run: no 'fresh game ignored' followed by a pickup that gives up (not seen in the 2026-12-18 logs) (live check)
 <!-- AC:END -->

@@ -2,6 +2,8 @@
 
 > status: current, 2026-10-31 (agent DECOMPBELT created it; the user started the lane: "start decomp lane"). The coordinator keeps the ranks and the status column; workers add a result line to their item.
 
+> 2026-12-22: no unposted pack passes `docs/contracts/upstream-pr.md`; 15 packs merged or posted; timedstate D1..D3, D5..D7 merged upstream (the 2026-12-17 inventory is stale); D4 is under a cheap gate (`docs/research/timedstate-d4-gate.md`, branch agent/tsd4); shrine D4, hire list P12 and pierce rows P11 are U / no deviation; the runner follow-up is tooling, not a fidelity claim; open PR slots: 2 of 3 free (PR #855 is the only one open).
+
 The decomp lane answers one kind of question: **"is d2d (or our bot's assumption) right about game.exe?"** It is driven by BOT NEEDS, not by coverage. A question becomes a trace in game.exe 1.14d (disassembly with `tools/emu/disasm.py`, the unicorn oracle in `tools/emu/*.py`), compared with d2d's code and with our bot's model.
 
 ## Rules

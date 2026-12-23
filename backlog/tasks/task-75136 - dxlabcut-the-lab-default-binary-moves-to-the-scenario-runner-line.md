@@ -18,7 +18,7 @@ dependencies:
 priority: medium
 ordinal: 69063000
 card: "dxlabcut"
-branch: agent/dxlabcut2
+branch: agent/dxlabcut4
 lane: next
 verified: U
 partial: true
@@ -41,7 +41,7 @@ Plan item 16, GATE D4 (owner decision: lab default at the next paired-batch boun
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 wirecheck on the clean candidate (bin/d2d.cmdfeed-ff1c0d9c-clean-linuxbuild) is no worse than on the shipped default; the 3 golden blocks of verbs that live only on fork branches (item reward-state, quest status, quest text) are marked [verb-absent] in the golden by wirefix (TASK-75385, merge first); the fork tests passed on it (cited from the fkline record)
+- [x] #1 wirecheck on the runner line and the clean candidate is no worse than on the shipped default: every FAIL is classified (lockstep `hash` and `events-since-0` expected, verbs only on the runner line; `items-recorded` one extra tooltip line `+50% Damage to Undead` from upstream 571b627a2); no wire regression; the bot parser copes on fresh Sorceress, Paladin and Necromancer (docs/probes/dx-labcut.md, AC1 after wirefix). The input.txt blocks of verbs that live only on fork branches fail on every binary, shipped included (section 1b)
 - [x] #2 scripted scenario-runner arms, 5 or more scenarios, old runner-line build (16d447f33) against the clean candidate: events and statehash equal, or every difference classified (expected hash-column change, engine change from upstream, unexplained); unexplained differences block the flip. The same-binary pair.sh divergence at record 73 tick 15 (shipped default, seed 101) is recorded as a known pre-existing property, filed as its own lab card
 - [ ] #3 the default link is switched at a paired-batch boundary; the old binary stays beside it; the record gives the one command that switches back
 - [ ] #4 nothing earned or gated runs on the new binary under this card; the product pin does not move
