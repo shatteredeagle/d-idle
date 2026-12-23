@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cd1cad65b0 12-23 04:57 `Merge agent/gsderiverate: Merge branch 'main' into gsderiverate` (gsderiverate)
+- e7749573eb 12-23 04:55 `Merge branch 'main' into gsderiverate` (-)
 - 114596af13 12-23 04:48 `Merge agent/board-1223b: board-1223b: parked lane/label for the deferred card, drop met dependencies` (board-1223b)
 - 624b10d84f 12-23 04:36 `Merge agent/rebaseswitch: rebaseswitch: card result, evidence, controls` (rebaseswitch)
 - 4f2a098543 12-23 04:20 `Merge agent/gsderiveskill: Merge branch 'main' into gsderiveskill` (gsderiveskill)
@@ -431,6 +433,4 @@
 - 8c7beebe10 12-23 04:08 `Merge branch 'main' into amazonlauncher` (-)
 - d380858e34 12-23 03:52 `Merge origin/main into amazonlauncher; config_hash 91c76e41246d` (-)
 - 24233a452f 12-23 03:48 `Merge agent/gsmargin: Merge branch 'main' into gsmargin` (gsmargin)
-- 9751fddda2 12-23 03:48 `Merge agent/runsuffix2: Merge branch 'main' into runsuffix2` (runsuffix2)
-- e4aad40616 12-23 03:45 `Merge branch 'main' into gsmargin` (-)
 <!-- statusgen:end -->
