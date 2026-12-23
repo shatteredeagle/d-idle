@@ -28,6 +28,7 @@ owns:
   - "internal/bot/goal.go"
   - "internal/bot/amazonrebuybot_test.go"
   - "internal/town/rebuy.go"
+  - "cmd/d2bot/townforward.go"
 exclusive: []
 contracts: []
 ---
