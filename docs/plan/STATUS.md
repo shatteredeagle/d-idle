@@ -383,6 +383,7 @@
 | returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
 | amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |
 | amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
+| andyhold | proposed | - | `internal/task/executor.go`<br>`internal/task/andyhold_test.go`<br>`internal/questboard/questboard.go`<br>`internal/task/kind.go`<br>`internal/bot/task.go`<br>`internal/bot/actgate.go`<br>`internal/bot/andyhold_test.go` | - |
 | savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
 | tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
@@ -432,6 +433,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 06c2417cec 12-23 02:56 `Merge agent/andyhold: Merge branch 'main' into andyhold` (andyhold)
+- e6a623b5df 12-23 02:54 `Merge branch 'main' into andyhold` (-)
 - 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
 - ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
 - 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
@@ -440,6 +443,4 @@
 - 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
 - b013ea0c85 12-23 02:34 `Merge agent/returnfieldwalk: Merge branch 'main' into returnfieldwalk` (returnfieldwalk)
 - 6c58bbed0d 12-23 02:29 `Merge branch 'main' into savepointforget` (-)
-- bcf2588a6b 12-23 02:29 `Merge branch 'main' into amazonandyrow` (-)
-- c12a6aa804 12-23 02:29 `Merge branch 'main' into returnfieldwalk` (-)
 <!-- statusgen:end -->
