@@ -1,10 +1,13 @@
 ---
 id: TASK-75532
-title: 'amazonrebuybot: rebuyDue also sends a non-naked hero whose weapon cannot use the build''s skills, only when the earned auto-equip unlock is on'
-status: Proposed
+title: >-
+  amazonrebuybot: rebuyDue also sends a non-naked hero whose weapon cannot use
+  the build's skills, only when the earned auto-equip unlock is on
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:14:00Z'
+updated_date: '2026-12-23T12:38:00Z'
 labels:
   - bot
   - bot-fix
