@@ -26,6 +26,7 @@ owns:
   - "internal/leveler/gearscore_scenarios_test.go"
   - "internal/gearscore/weights.json"
   - "internal/gearscore/SOURCES.md"
+  - "internal/gearscore/corpus_test.go"
 exclusive: []
 contracts: []
 ---

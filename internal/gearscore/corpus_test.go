@@ -161,7 +161,11 @@ func (r BuildReport) Percent() float64 {
 func (c *Corpus) Agreement(w *Weights, sc PairScorer) ([]BuildReport, error) {
 	ids := make([]string, 0, len(w.Builds))
 	for id := range w.Builds {
-		ids = append(ids, id)
+		// our own tables carry explicit weights rows mapped to the class kind (card gssrcfixbot): not SoloLeveling builds,
+		// so they are not part of the agreement with SoloLeveling.
+		if strings.HasPrefix(id, "sololeveling_") {
+			ids = append(ids, id)
+		}
 	}
 	sort.Strings(ids)
 	var out []BuildReport
