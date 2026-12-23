@@ -61,6 +61,10 @@ echo "$O" | grep -q 'claude -n .* --remote-control .* --flag-a --flag-b' || fail
 O=$(CLAUDE_ARGS="--remote-control mine --flag-a" "$S" start --dry-run coordinator); [ "$(n "$O")" = 1 ] || fail "duplicated flag: $O"
 O=$("$S" start --dry-run lab); [ "$(n "$O")" = 0 ] || fail "lab got --remote-control: $O"
 O=$(LANESUP_NO_RC=1 "$S" start --dry-run coordinator); [ "$(n "$O")" = 0 ] || fail "opt-out ignored: $O"
+O=$(CLAUDE_ARGS="--remote-control didle-coordinator --flag-a" "$S" start --dry-run lab); [ "$(n "$O")" = 0 ] || fail "lab kept an inherited --remote-control: $O"
+echo "$O" | grep "session: " | grep -q -e "--flag-a" || fail "lab lost its other flag: $O"
+echo "$O" | grep "session: " | grep -q "didle-coordinator" && fail "lab kept the session name: $O"
+O=$(CLAUDE_ARGS="--flag-a --remote-control=x --flag-b" "$S" start --dry-run lab); [ "$(n "$O")" = 0 ] || fail "lab kept --remote-control=x: $O"
 
 # coordinator boot prompt recreates the crons
 "$S" start --dry-run coordinator | grep -q 'weekly crons' || fail "coordinator prompt lacks crons"

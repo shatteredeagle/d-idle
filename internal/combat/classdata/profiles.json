@@ -985,6 +985,14 @@
    "build": "summoner",
    "bands": [
     {
+     "requires": "Corpse Explosion",
+     "attack": [
+      "Teeth",
+      "Corpse Explosion",
+      "Attack"
+     ]
+    },
+    {
      "attack": [
       "Teeth",
       "Attack"

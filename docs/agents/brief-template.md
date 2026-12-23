@@ -18,6 +18,8 @@ Fill one line each; leave out a line that does not apply.
 11. Report length: under 250 words unless stated.
 12. Trailers: `Claude-Session: <url>`, `Change: <card>`. Rules: `~/code/d2lod-bot/docs/agents/rules-short.md`.
 
+If the agent used codegraph (docs/agents/codegraph.md) it writes `codegraph: <query> -> <answer> -> matched grep? y/n` in its card result or report.
+
 Do not ask for shared-file lines (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS): the merge generates them from the task card, so line 3 (the task) must name a card whose title, `result:` and acceptance boxes the agent keeps true. A line 12 `Change:` trailer is optional.
 
 ## Brief size budget
