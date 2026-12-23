@@ -59,7 +59,10 @@ func (l *Leveler) CheckPlayerEquip(s *d2.Snapshot, id uint32, body int) (name st
 		return name, &itemreq.Error{Err: fmt.Errorf("%s: %w", name, ErrNoSlot),
 			Reasons: []itemreq.Reason{{Code: itemreq.Slot, Text: ErrNoSlot.Error()}}}
 	}
-	eq, _ := l.gearState(s)
+	eq, _, err := l.gearState(s)
+	if err != nil {
+		return name, err
+	}
 	other := map[int]int{d2.BodyRHand: d2.BodyLHand, d2.BodyLHand: d2.BodyRHand}[body]
 	if o, has := eq[other]; has && other != 0 && (c.TwoHanded || o.TwoHanded) {
 		return name, &itemreq.Error{Err: ErrOffHand, Reasons: []itemreq.Reason{{Code: itemreq.TwoHand, Text: ErrOffHand.Error()}}}
@@ -95,7 +98,10 @@ func (l *Leveler) PlayerEquip(ctx context.Context, id uint32, body int) error {
 	c := l.cand(s.Player, u)
 	c.Usable = true
 	sw := Swap{Item: c, Slot: body}
-	eq, _ := l.gearState(s)
+	eq, _, err := l.gearState(s)
+	if err != nil {
+		return err
+	}
 	if o, ok := eq[body]; ok {
 		sw.Old = &o
 	}
