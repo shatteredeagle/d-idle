@@ -291,13 +291,14 @@ docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/process/queue-feeder.md  credit-runner  feederdry
 docs/process/queue-feeder.md  credit-runner  queuefeeder
-docs/research/act2-verification-plan-2026-12-23.md  credit-runner  act2verifyplan
+docs/process/run-retention.md  credit-runner  runjanitor
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
+docs/research/sololeveling-alignment-audit-2026-12-23.md  credit-runner  slaudit
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
