@@ -431,6 +431,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
+- d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
 - 1a56c1a67c 12-23 02:35 `Merge agent/savepointforget: Merge branch 'main' into savepointforget` (savepointforget)
 - 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
 - b013ea0c85 12-23 02:34 `Merge agent/returnfieldwalk: Merge branch 'main' into returnfieldwalk` (returnfieldwalk)
@@ -439,6 +441,4 @@
 - c12a6aa804 12-23 02:29 `Merge branch 'main' into returnfieldwalk` (-)
 - b4dda2bcde 12-23 02:28 `Merge agent/tapcap: Merge branch 'main' into tapcap` (tapcap)
 - 0b272f4e19 12-23 02:26 `Merge branch 'main' into tapcap` (-)
-- ee629c84c8 12-23 02:26 `Merge agent/sorcdoor1study: Merge branch 'main' into sorcdoor1study` (sorcdoor1study)
-- b5aec75943 12-23 02:24 `Merge branch 'main' into sorcdoor1study` (-)
 <!-- statusgen:end -->
