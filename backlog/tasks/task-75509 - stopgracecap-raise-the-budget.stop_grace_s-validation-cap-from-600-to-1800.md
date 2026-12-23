@@ -9,13 +9,12 @@ labels:
   - bot
   - feature
   - lane-lab
-dependencies:
-  - TASK-75506
+dependencies: []
 priority: medium
 ordinal: 69283000
 card: "stopgracecap"
 no_milestone: "unblocks act2bwindow 75506"
-branch: agent/stopgracecap
+branch: agent/hygfix-1223
 lane: next
 verified: offline
 result: 'merged, not verified live: budget.stop_grace_s cap 600 -> 1800 (MaxStopGraceS), error text 0 to 1800, TestStopGraceCap (1800 ok, 1801 and -1 rejected); no data row changed (act2bwindow 75506 does that); setup hashes unaffected'
