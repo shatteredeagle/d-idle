@@ -657,6 +657,8 @@ tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/andyrecert.sh  live-agent  runsuffix
+tools/provingground/andyrecert_test.py  live-agent  runsuffix
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
