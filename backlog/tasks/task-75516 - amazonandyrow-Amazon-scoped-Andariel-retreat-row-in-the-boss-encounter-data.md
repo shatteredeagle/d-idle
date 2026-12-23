@@ -18,7 +18,8 @@ branch: agent/amazonandyrow
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: Amazon-scoped Andariel row (retreatPct 60, noPotionRetreatPct 70, both U), data only; effcfg config_hash unchanged (f107771bd2a4), no gates.json bump"
+evidence: "go test -p 1 ./internal/boss (TestAmazonAndarielRow); go run ./cmd/effcfg --app --check hash f107771bd2a4 before and after"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon 6210 rerun: the Andariel board run no longer retreats at 47% with an empty belt"
@@ -26,6 +27,7 @@ started: 2026-12-23
 owns:
   - "internal/boss/encounters.json"
   - "internal/boss/amazonandyrow_test.go"
+  - "internal/boss/encclass_test.go"
 exclusive: []
 contracts: []
 ---
@@ -38,7 +40,7 @@ docs/probes/amazonboss-cause-2026-12-23.md (V): the unscoped Andariel row has re
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 an Amazon-scoped Andariel row in internal/boss/encounters.json with its own retreatPct (data, no Go class check); the unscoped row and every other class keep their values (golden or test on two classes)
-- [ ] #2 effcfg --app --check reported: moves config_hash or not; CFG goes alone after drustartband-hero
+- [x] #1 an Amazon-scoped Andariel row in internal/boss/encounters.json with its own retreatPct (data, no Go class check); the unscoped row and every other class keep their values (golden or test on two classes)
+- [x] #2 effcfg --app --check reported: moves config_hash or not; CFG goes alone after drustartband-hero
 - [ ] #3 Live check: an earned Amazon 6210 rerun: the Andariel board run no longer retreats at 47% with an empty belt (live check)
 <!-- AC:END -->
