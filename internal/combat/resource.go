@@ -363,7 +363,7 @@ func (f *Fighter) lowMana(ctx context.Context, snap *d2.Snapshot, tg Target, ord
 			}
 		}
 	}
-	return SkillSpec{}, false, f.sleep(ctx, ms(f.tune().LowManaWaitMs))
+	return SkillSpec{}, false, f.sleep(ctx, ms(f.e.Tune.Resource.LowManaWaitMs))
 }
 
 // poverty is the bot's poverty verdict as the fight loop needs it.

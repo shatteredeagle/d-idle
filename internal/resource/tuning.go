@@ -108,7 +108,6 @@ func Knobs() []env.Knob {
 		k("tripHPMin", "Trip at healing potions", "count", "Town trip when healing potions are at or below this.", d.TripHPMin, 0, 4, true),
 		k("tripMPMin", "Trip at mana potions", "count", "Town trip (casters) when mana potions are at or below this.", d.TripMPMin, 0, 4, true),
 		k("tripMinGold", "Restock trip min gold", "gold", "Below this gold a potion trip is futile.", d.TripMinGold, 30, 300, true),
-		k("futileStep", "Futile trip gold step", "gold", "After a trip that could not fix a need, gold must grow this much before the next.", d.FutileStep, 30, 500, true),
 		k("tripTownSec", "Starved trip beats rest above", "s", "A mana-starved caster that can still swing (melee class, free attack, or below idleBasicClvl) goes to town for mana only when resting to its cast budget would take longer than this; a trip costs about this much farming time plus a portal scroll. Earned act 1 trips card: the clvl 8 Sorceress replay spent half an hour in town on 23 starved trips. 0 = old rule (trip as soon as the rest exceeds restMaxSec).", d.TripTownSec, 0, 300, true),
 		k("tripHealPct", "Free heal trip below", "%", "Life percent below which a character that cannot regenerate goes to town for free healing.", d.TripHealPct, 25, 80, true),
 		k("healPortalPct", "Heal-only portal below", "%", "A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3.", d.HealPortalPct, 0, 60, true),
@@ -173,7 +172,7 @@ func Knobs() []env.Knob {
 // FromEnv builds the policy tuning from the shared tuning: the own knobs from Resource, the potion thresholds from
 // Combat so they stay single-sourced (docs/resource.md).
 func FromEnv(t env.Tuning) Tuning {
-	r, c := t.Resource, t.Combat
+	r, c := t.Resource, t.Combat // FutileStep comes from the Town tuning (one source)
 	return Tuning{
 		RestStartManaPct: r.RestStartManaPct, CastsPerMonster: r.CastsPerMonster, RestMaxSec: r.RestMaxSec,
 		EngageLifePct: r.EngageLifePct, MinEngageLifePct: r.MinEngageLifePct, RetreatDanger: r.RetreatDanger, HPReserve: r.HPReserve,
@@ -181,7 +180,7 @@ func FromEnv(t env.Tuning) Tuning {
 		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps, IdleBasicClvl: r.IdleBasicClvl,
 		DrinkLifePct: c.DrinkLifePct, DrinkRejuvPct: c.DrinkRejuvPct, DrinkRejuvBossPct: c.DrinkRejuvBossPct, ChampionEarlyPct: c.ChampionEarlyPct, ChickenPct: c.ChickenPct, ChickenHell: c.ChickenHellPct, DrinkManaPct: c.DrinkManaPct,
 		PoorGold: r.PoorGold, ReserveGold: r.ReserveGold, PotionGoldPct: r.PotionGoldPct, HPFirst: r.HPFirst, MPFirst: r.MPFirst,
-		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct, TripTownSec: r.TripTownSec,
+		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: t.Town.FutileGoldStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct, TripTownSec: r.TripTownSec,
 		MercDeadPack: r.MercDeadPack,
 		FleeLifePct:  r.FleeLifePct, KitTPGold: r.KitTPGold, KitPotionGold: r.KitPotionGold, PovertyMargin: r.PovertyMargin, PovertyLevels: r.PovertyLevels,
 		RetreatBelt: r.RetreatBelt, RetreatCountPack: r.RetreatCountPack, ManaPaysCasts: r.ManaPaysCasts, MinFieldBeltPct: r.MinFieldBeltPct,

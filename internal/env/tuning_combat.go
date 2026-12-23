@@ -77,7 +77,6 @@ type CombatTuning struct {
 	// (internal/combat/castgap.go).
 	CastMarginMs    int
 	CastFCR         int // faster cast rate the gap assumes (0 is the safe worst case: more FCR only shortens a cast)
-	LowManaWaitMs   int // wait this long when out of mana and no potion is worth drinking
 	StaticCasts     int // Static Field casts opening an elite / boss fight
 	StaticCastsBR   int // the same for Blood Raven (0: her 50 percent resists make it a waste of mana, U)
 	StaticFloorNorm int // do not Static Field targets below this life % (Normal)
@@ -132,7 +131,7 @@ func DefaultCombatTuning() CombatTuning {
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
-		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, LowManaWaitMs: 700, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
+		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
 		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
 		SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
@@ -197,7 +196,6 @@ func combatKnobs() []Knob {
 		k("castGapMs", "Cast gap", "ms", "Minimum time between two casts.", float64(d.CastGapMs), 250, 1200, false),
 		k("castMarginMs", "Cast gap margin", "ms", "Added to the cast length (in 40 ms ticks, plus one dispatch tick) for the per-skill gap; 90 ms keeps the early Sorceress bolts at the old 650.", float64(d.CastMarginMs), 0, 400, false),
 		k("castFCR", "Assumed faster cast rate", "%", "Faster cast rate the per-skill gap assumes; 0 is safe for any gear, a real value shortens the gap of the slow skills.", float64(d.CastFCR), 0, 200, true),
-		k("lowManaWaitMs", "Out-of-mana wait", "ms", "Pause when out of mana.", float64(d.LowManaWaitMs), 300, 3000, false),
 		k("staticCasts", "Static Field casts", "count", "Static Field casts that open an elite or boss fight.", float64(d.StaticCasts), 0, 8, true),
 		k("staticCastsBR", "Static Field casts (Blood Raven)", "count", "Static Field casts that open the Blood Raven fight; 0 keeps the mana for the attack skill (Charged Bolt for the Sorceress).", float64(d.StaticCastsBR), 0, 8, false),
 		k("staticFloorNorm", "Static Field floor (Normal)", "%", "Target life percent below which Static Field is not cast.", float64(d.StaticFloorNorm), 10, 60, false),
