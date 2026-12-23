@@ -1,10 +1,11 @@
 ---
 id: TASK-75562
 title: 'runjanitor: retention janitor for lab run directories (report-only first)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:54:00Z'
+updated_date: '2026-12-23T16:35:00Z'
 labels:
   - ops
   - chore
