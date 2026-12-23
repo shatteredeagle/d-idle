@@ -372,7 +372,6 @@
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
 | amazonlauncher | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/amazonlauncher_test.go`<br>`internal/leveler/equip.go`<br>`internal/gear/gear.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/plandata/build-sololeveling_amazon_start.json`<br>`release/gates.json`<br>`internal/plandata/build-sololeveling_amazon_witchyzon.json`<br>`internal/plandata/build-sololeveling_amazon_javazon.json`<br>`internal/plandata/build-sololeveling_amazon_leveling.json` | - |
-| runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
 | amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
