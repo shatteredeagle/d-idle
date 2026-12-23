@@ -418,6 +418,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aa433c6b87 12-23 01:35 `Merge agent/gssrcfix: Merge branch 'main' into gssrcfix` (gssrcfix)
+- 3632f123df 12-23 01:31 `Merge branch 'main' into gssrcfix` (-)
 - 5270910a52 12-23 01:15 `Merge agent/census3b: Merge branch 'main' into census3b` (census3b)
 - e4a61a24b2 12-23 01:11 `Merge branch 'main' into census3b` (-)
 - 12421b697c 12-23 01:10 `Merge agent/act2bwindow: Merge branch 'main' into act2bwindow` (act2bwindow)
@@ -426,6 +428,4 @@
 - 244b960b6b 12-23 01:01 `Merge branch 'main' into safetybands` (-)
 - f3f9aae274 12-23 00:57 `Merge agent/board-1223a: Merge branch 'main' into board-1223a` (board-1223a)
 - f67dd9112b 12-23 00:55 `Merge branch 'main' into board-1223a` (-)
-- 2c54ee1d9b 12-23 00:48 `Merge agent/slstudy: Merge branch 'main' into slstudy` (slstudy)
-- 9ac5ed7ab7 12-23 00:46 `Merge branch 'main' into slstudy` (-)
 <!-- statusgen:end -->
