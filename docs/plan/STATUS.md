@@ -407,14 +407,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
 - 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
 - 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
+- b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
 - 4d2428a1b8 12-22 20:59 `Merge branch 'main' into cloneleak` (-)
 - bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
 - cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
 - d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
 - 307ef90c37 12-22 20:50 `Merge agent/cgdeploy: Merge branch 'main' into cgdeploy` (cgdeploy)
 - 6065b15625 12-22 20:50 `Merge agent/tsd4: Merge branch 'main' into tsd4` (tsd4)
-- 89d681c162 12-22 20:50 `Merge agent/board-baseline: Merge branch 'main' into board-baseline` (board-baseline)
-- 31a153d00d 12-22 20:50 `Merge agent/alsomain: Merge branch 'main' into alsomain` (alsomain)
 <!-- statusgen:end -->
