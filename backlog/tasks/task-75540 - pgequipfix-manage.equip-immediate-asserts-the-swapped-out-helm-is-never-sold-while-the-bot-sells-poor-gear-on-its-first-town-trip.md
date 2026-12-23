@@ -21,6 +21,10 @@ owns:
   - "tools/provingground/scenarios/manage.json"
 exclusive: []
 contracts: []
+result: "card filed only, nothing changed in the scenario or the bot; cause verified live from the bot logs of runs 20261223-014820 (GREEN) and 20261223-045604 (RED), see docs/probes/fork-rebase-20261221-switch.md"
+evidence: "bot.log lines: GREEN town chores failed (repair not confirmed, panels still open) no sale; RED sell: sold 1 sold; same current binary GREEN in tier, RED solo"
+partial: true
+partial_reason: "filed card: the scenario fix is the open work (both boxes)"
 ---
 
 ## Description
