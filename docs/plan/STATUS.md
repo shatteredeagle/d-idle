@@ -374,7 +374,6 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
-| ladder1 | proposed | - | `docs/research/pr-ladder1-determinism-tests-evidence-pack.md` | - |
 | runjanitor | proposed | - | `docs/process/run-retention.md` | - |
 | slaudit | in-progress | - | `docs/research/sololeveling-alignment-audit-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
