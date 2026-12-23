@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 50942d269e 12-23 09:21 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
+- acc6b2ebe4 12-23 09:19 `Merge branch 'main' into fabletrack3` (-)
 - 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
 - 75b0c0e859 12-23 09:02 `Merge branch 'main' into bosskitbudget` (-)
 - 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
@@ -437,6 +439,4 @@
 - 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
 - d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
 - 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
-- 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
-- 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
 <!-- statusgen:end -->
