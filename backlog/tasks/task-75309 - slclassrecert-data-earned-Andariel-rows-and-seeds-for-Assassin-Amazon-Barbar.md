@@ -9,6 +9,7 @@ labels:
   - ops
   - probe
   - lane-lab
+  - parked
 dependencies: []
 priority: high
 size: M
@@ -16,7 +17,7 @@ ordinal: 69181000
 card: "slclassrecert-data"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/board-1223b
-lane: next
+lane: parked
 verified: U
 result: "superseded, nothing built here: rows by gsrows (TASK-75481) and seeds by gsseeds (TASK-75494), both merged; the live box moves to the earned runs of those rows"
 partial: true

@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-ui
 milestone: m-19
-dependencies:
-  - TASK-75468
+dependencies: []
 priority: medium
 ordinal: 69252000
 card: "bossready-ui"

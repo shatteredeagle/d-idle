@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-ui
 milestone: m-19
-dependencies:
-  - TASK-75472
+dependencies: []
 priority: medium
 ordinal: 69256000
 card: "notifyui"
