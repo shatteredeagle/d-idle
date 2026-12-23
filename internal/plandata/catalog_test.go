@@ -176,7 +176,9 @@ func TestDefaultForClassEveryClass(t *testing.T) {
 	}
 	for _, class := range []string{"sorceress", "paladin", "Necromancer", "amazon", "assassin", "barbarian", "druid"} {
 		b, err := cat.DefaultForClass(class)
-		if err != nil || b.Group != "" || !strings.EqualFold(b.Class, class) {
+		// sldecision 2026-12-22: the SoloLeveling build (a community order) is the default of every class but the Paladin.
+		wantSL := !strings.EqualFold(class, "paladin")
+		if err != nil || (b.Group != "") != wantSL || strings.HasPrefix(b.ID, "sololeveling_") != wantSL || !strings.EqualFold(b.Class, class) {
 			t.Errorf("%s: %v %+v", class, err, b)
 		}
 	}
@@ -188,10 +190,13 @@ func TestDefaultForClassEveryClass(t *testing.T) {
 func TestClassDefaultValidation(t *testing.T) {
 	two := []Build{{ID: "a", Class: "x", ClassDefault: true}, {ID: "b", Class: "x", ClassDefault: true}}
 	none := []Build{{ID: "a", Class: "x"}}
-	comm := []Build{{ID: "a", Class: "x", Group: GroupCommunity, ClassDefault: true}}
-	for name, bs := range map[string][]Build{"two": two, "none": none, "community": comm} {
+	for name, bs := range map[string][]Build{"two": two, "none": none} {
 		if validateClassDefaults(bs) == nil {
 			t.Errorf("%s: want an error", name)
 		}
+	}
+	// a community order may be the default (the SoloLeveling builds), a vetted class still needs exactly one
+	if err := validateClassDefaults([]Build{{ID: "a", Class: "x", Group: GroupCommunity, ClassDefault: true}}); err != nil {
+		t.Errorf("community default: %v", err)
 	}
 }
