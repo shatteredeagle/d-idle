@@ -41,6 +41,8 @@ const (
 	stCrushing    = 136 // item_crushingblow
 	stDeadly      = 141 // item_deadlystrike
 	stCBF         = 153 // item_cannotbefrozen
+	stHPPerLevel  = 216 // item_hp_perlevel (SoloLeveling DT:302, divided by 2048 and multiplied by the character level)
+	stMPPerLevel  = 217 // item_mana_perlevel (DT:303)
 )
 
 // Elemental damage min/max ids: fire 48-49, light 50-51, magic 52-53, cold 54-55 (SoloLeveling sums all eight).
@@ -66,26 +68,27 @@ type heroBuild struct {
 	class int          // class id, the sub index of the class skill stat
 	tab   int          // skill tab (0..2) holding most of the table's points, -1 when unknown
 	keys  map[int]bool // skill ids the table buys
+	level int          // character level, for the per-level life and mana stats
 }
 
 // buildInfo reads the active build table of p. Any failure (no table, no skill data) leaves the class default without
-// key or tab skills: the gear choice never depends on it. The table's Name is the gearscore build id when the weights
-// list it (the sololeveling_* tables); a table the weights do not list (one of our own, or a SoloLeveling table
-// without a weights row yet) scores as the class default instead of erroring the whole gear decision.
-func (l *Leveler) buildInfo(p *d2.Player, w *gearscore.Weights) heroBuild {
-	gb := heroBuild{class: int(p.Class), tab: -1}
+// key or tab skills (the class default row). The table's Name is the gearscore build id; a table the weights do not
+// list is an error naming it (build flexibility: never score as another build).
+func (l *Leveler) buildInfo(p *d2.Player, w *gearscore.Weights) (heroBuild, error) {
+	gb := heroBuild{class: int(p.Class), tab: -1, level: p.Level}
 	if l.builds == nil { // a Leveler not made by New has no tables
-		return gb
+		return gb, nil
 	}
 	b, err := l.buildFor(p)
 	if err != nil || b == nil {
-		return gb
+		return gb, nil
 	}
-	if _, ok := w.Builds[b.Name]; ok {
-		gb.id = b.Name
+	if _, ok := w.Builds[b.Name]; !ok {
+		return gb, fmt.Errorf("leveler: gear score: build table %q has no row in the gear weights", b.Name)
 	}
+	gb.id = b.Name
 	if l.e.Data == nil {
-		return gb
+		return gb, nil
 	}
 	var pages [4]int
 	gb.keys = map[int]bool{}
@@ -105,7 +108,7 @@ func (l *Leveler) buildInfo(p *d2.Player, w *gearscore.Weights) heroBuild {
 			best, gb.tab = pages[pg], pg-1
 		}
 	}
-	return gb
+	return gb, nil
 }
 
 // fillStats sets the SoloLeveling terms from an identified item's stat list.
@@ -171,7 +174,10 @@ func (l *Leveler) gearItem(c Cand, slot int, gb heroBuild) (gearscore.Item, bool
 		}
 	}
 	if ident {
-		it.Life, it.Mana = int(c.st.Get(stMaxLife))/256, int(c.st.Get(stMaxMana))/256
+		// SoloLeveling DT:302-303: HP = vitality + maxhp + hp_perlevel / 2048 * level, mana likewise with energy. U: the
+		// per-level stat is stored times 256 like maxhp, so the 2048 divisor is taken as SoloLeveling has it.
+		it.Life = int(c.st.Get(d2.StatVitality)) + int(c.st.Get(stMaxLife))/256 + int(c.st.Get(stHPPerLevel))*gb.level/2048
+		it.Mana = int(c.st.Get(d2.StatEnergy)) + int(c.st.Get(stMaxMana))/256 + int(c.st.Get(stMPPerLevel))*gb.level/2048
 		it.Resist = [4]int{int(c.st.Get(stFireRes)), int(c.st.Get(stColdRes)), int(c.st.Get(stLightRes)), int(c.st.Get(stPoisRes))}
 		fillStats(&it, c.st, gb)
 	}
@@ -196,7 +202,10 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 	if err != nil {
 		return fmt.Errorf("leveler: gear score weights: %w", err)
 	}
-	gb := l.buildInfo(p, w)
+	gb, err := l.buildInfo(p, w)
+	if err != nil {
+		return err
+	}
 	h := heroOf(p, gb.id)
 	for _, c := range eq { // the worn gear already gives cannot-be-frozen
 		if c.st != nil && c.st.Get(stCBF) > 0 && c.Unit.Item != nil && c.Unit.Item.Identified() {

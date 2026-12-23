@@ -30,6 +30,8 @@ const (
 	// (censored: it did not reach the level), never VOID.
 	StopOnLevel       = "level_at_least"
 	DefaultStopGraceS = 90
+	// MaxStopGraceS is the validation cap of budget.stop_grace_s (virtual seconds).
+	MaxStopGraceS = 1800
 	// Void is a run without the measured event (no boss decision, aborted start, harness or signal stop, wall cap): neither
 	// a pass nor a fail. The same seed is run again with the same code; a VOID run never spends a seed.
 	Void = "VOID"
@@ -125,8 +127,8 @@ func (s Scenario) validateOfficial() error {
 		}
 		return nil
 	}
-	if s.Budget.StopGraceS < 0 || s.Budget.StopGraceS > 600 || s.Budget.StopGraceS > 0 && s.Budget.StopOn == "" {
-		return fmt.Errorf("%s: budget.stop_grace_s %d (0 to 600, and only with stop_on)", at, s.Budget.StopGraceS)
+	if s.Budget.StopGraceS < 0 || s.Budget.StopGraceS > MaxStopGraceS || s.Budget.StopGraceS > 0 && s.Budget.StopOn == "" {
+		return fmt.Errorf("%s: budget.stop_grace_s %d (0 to %d, and only with stop_on)", at, s.Budget.StopGraceS, MaxStopGraceS)
 	}
 	boss, hasBoss := s.BossAssert()
 	if s.Budget.StopOn == StopOnBossKilled && !hasBoss {

@@ -174,7 +174,9 @@ cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/tap.go  credit-runner  tapgate
+cmd/d2scenario/tap.go  live-agent  tapcap
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
+cmd/d2scenario/tap_test.go  live-agent  tapcap
 cmd/d2splits/main.go  credit-runner  splitsledger
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
@@ -240,6 +242,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
+docs/official-rows.md  credit-runner  stopgracecap
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -247,6 +250,8 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
+docs/probes/amazoncast-cause-2026-12-23.md  credit-runner  amazoncastbug
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -280,6 +285,7 @@ docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
+docs/probes/sorcdoor1-cause-2026-12-23.md  credit-runner  sorcdoor1study
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
@@ -332,6 +338,7 @@ internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
+internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/denshuttle_test.go  credit-runner  census3b
 internal/bot/earlyroute.go  credit-runner  archetypesrc
@@ -479,7 +486,10 @@ internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl
 internal/gearscore/SOURCES.md  credit-runner  gssrcfix
+internal/gearscore/SOURCES.md  credit-runner  gssrcfixbot
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
+internal/gearscore/corpus_test.go  credit-runner  gssrcfixbot
+internal/gearscore/weights.json  credit-runner  gssrcfixbot
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
@@ -488,6 +498,9 @@ internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/gearscore.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_adapter_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_scenarios_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_test.go  credit-runner  gssrcfixbot
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/merc/auraplan.go  credit-runner  palmercprayer
@@ -495,6 +508,7 @@ internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
+internal/nav/gatedoor.go  live-agent  sorcdoor1
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors
@@ -555,6 +569,8 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  stopgracecap
+internal/scenario/official_test.go  credit-runner  stopgracecap
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
@@ -626,6 +642,8 @@ tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/lanes/supervise.sh  credit-runner  remotectl
 tools/lanes/supervise_test.sh  credit-runner  remotectl
+tools/preflight-local.sh  credit-runner  pfstamp
+tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
