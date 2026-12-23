@@ -50,6 +50,7 @@ def run(e, index, mode):
     hooks = ((0x535f10, rec_of, 1), (0x625480, lambda _e: clvl[0], 3), (0x576330, make, 5), (0x6295b0, stack_max, 1),
              (0x627260, set_stat, 4), (0x575ff0, names_of, 3), (0x536cb0, lambda _e: scratch, 1))
     saved = {a: bytes(e.mu.mem_read(a, 5)) for a, _, _ in hooks}
+    slots_before = len(e.slots)
     for a, fn, n in hooks: e.hook(a, fn, n)
     try:
         for level, diff in JOBS:
@@ -79,8 +80,9 @@ def run(e, index, mode):
                 out.append(f"{s:08x} {level} {diff} {second}: {' '.join(second_asks)} || {lst} | {e.r32(proxy + 8):08x}")
     finally:
         for a, code in saved.items():
-            e.mu.write(a, code) if hasattr(e.mu, "write") else e.mu.mem_write(a, code)
+            e.mu.mem_write(a, code)
             e.mu.ctl_remove_cache(a, a + 5)
+        for key in list(e.slots)[slots_before:]: del e.slots[key]      # the stub area is small: give the slots back
     return "\n".join(out)
 
 
