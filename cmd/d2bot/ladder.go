@@ -113,6 +113,7 @@ type ladderOptions struct {
 	playcap       watch.PlayCapDesk    // the play-time cap (playcapwire.go); nil: none (a measured run)
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
+	notify        watch.NotifyDesk     // the notify toggles (notifywire.go); nil: no routes
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
 	gameDir       string               // the folder with the game's .mpq files, for GET /api/setup/gamecheck ("" = none set)
 	characters    watch.CharactersDesk // the Character Select backend (charwire.go, docs/charselect.md); nil: no routes (the Game.exe backend is not wired yet)
@@ -371,6 +372,7 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.Labels = watch.NewLabelsAPI()
 			rig.Fun.Labels.Bind(l.labels)
 		}
+		rig.Fun.Notify = notifyAPI(l.notify)
 		if l.reset != nil {
 			rig.Fun.Reset = watch.NewResetAPI()
 			rig.Fun.Reset.Bind(l.reset)

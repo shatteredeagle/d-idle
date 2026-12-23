@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../live/live_api.dart';
 import '../theme/tokens.dart';
+import 'quests.dart';
 
 String humanStep(String s) => s.replaceAll('_', ' ');
 
@@ -16,8 +17,16 @@ String stateWord(String s) => switch (s) {
 };
 
 class QuestStrip extends StatelessWidget {
-  const QuestStrip({super.key, required this.board, this.error = ''});
+  const QuestStrip({
+    super.key,
+    required this.board,
+    this.error = '',
+    this.quests,
+  });
   final QuestBoard? board;
+
+  /// The quest rows of the same /api/quests reply (card bossready-ui); null keeps the strip as it was, no meter.
+  final QuestsView? quests;
   final String error;
 
   @override
@@ -86,6 +95,13 @@ class QuestStrip extends StatelessWidget {
       lines.add(Text(msg, style: dim));
       label = msg;
     }
+    final act = b != null && b.enabled
+        ? _ActMeter.of(quests, b.strip?.quest)
+        : null;
+    if (act != null) {
+      lines.addAll([SizedBox(height: t.space('x2')), act.build(t, dim)]);
+      label = '$label. ${act.words}';
+    }
     return Semantics(
       container: true,
       label: 'Quest strip. $label',
@@ -141,6 +157,72 @@ class _Steps extends StatelessWidget {
               ),
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// Quests done of the act's total, one segment each, the boss last; and the boss readiness line (card bossready-ui).
+class _ActMeter {
+  _ActMeter(this.act, this.rows);
+  final int act;
+  final List<QItem> rows;
+
+  /// The act of the running quest, else the first unfinished quest; null with no rows to count.
+  static _ActMeter? of(QuestsView? v, String? runningTitle) {
+    if (v == null || v.quests.isEmpty) return null;
+    QItem? q;
+    if (runningTitle != null && runningTitle.isNotEmpty) {
+      q = v.quests.where((x) => x.title == runningTitle).firstOrNull;
+    }
+    q ??= v.quests
+        .where((x) => !x.finished && !x.id.endsWith('_done'))
+        .firstOrNull;
+    if (q == null || q.act == 0) return null;
+    final rows = v.actQuests(q.act);
+    return rows.isEmpty ? null : _ActMeter(q.act, rows);
+  }
+
+  int get done => rows.where((r) => r.finished).length;
+  QItem? get bossRow => rows.where((r) => r.boss.isNotEmpty).firstOrNull;
+  String? get bossLine {
+    final b = bossRow;
+    final r = b?.bossReady;
+    if (b == null || r == null || b.finished) return null;
+    final id = b.boss.replaceAll('_', ' ');
+    return r.line('${id[0].toUpperCase()}${id.substring(1)}');
+  }
+
+  String get words =>
+      'Act $act: $done of ${rows.length} quests done${bossLine == null ? '' : '. $bossLine'}';
+
+  Widget build(Tokens t, TextStyle dim) {
+    final b = bossRow;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            for (final r in rows)
+              Expanded(
+                child: Container(
+                  height: 6,
+                  margin: EdgeInsets.only(right: t.space('x1')),
+                  decoration: BoxDecoration(
+                    color: r.finished ? t.color('good') : t.color('line'),
+                    border: identical(r, b)
+                        ? Border.all(color: t.color('gold'))
+                        : null,
+                    borderRadius: BorderRadius.circular(t.radius('sm')),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        SizedBox(height: t.space('x1')),
+        Text('Act $act: $done of ${rows.length} quests done', style: dim),
+        // Absent bossReady: the line is simply not drawn, the row's own "why" text stays in the Quests panel.
+        if (bossLine != null) Text(bossLine!, style: dim),
       ],
     );
   }

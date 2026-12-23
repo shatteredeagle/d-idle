@@ -21,7 +21,7 @@ type EquipReport struct {
 }
 
 // gearState splits the snapshot's items into worn items and pack candidates.
-func (l *Leveler) gearState(s *d2.Snapshot) (eq map[int]Cand, pack []Cand) {
+func (l *Leveler) gearState(s *d2.Snapshot) (eq map[int]Cand, pack []Cand, err error) {
 	eq = map[int]Cand{}
 	alt := map[int]Cand{}
 	// On an empty weapon set (the `w` swap, hand/weaponset.go) the gear sits at body 11/12: judge candidates against it
@@ -61,7 +61,7 @@ func (l *Leveler) gearState(s *d2.Snapshot) (eq map[int]Cand, pack []Cand) {
 		}
 	}
 	if l.gearScoreOn() {
-		l.rescoreGear(s.Player, eq, pack)
+		err = l.rescoreGear(s.Player, eq, pack)
 	}
 	// A broken item (durability 0) adds nothing in game.exe: no defence, no damage bonus. Rated at its full base it was
 	// never replaced, and with repair the player's call (docs/repair.md) the earned Paladin of seed 2601 wore a whole
@@ -111,9 +111,22 @@ func (l *Leveler) cand(p *d2.Player, u d2.Unit) Cand {
 	return Candidate(l.e.Data, p, u, st)
 }
 
-// SwapsFor returns what Equip would do for a snapshot (no clicks).
+// SwapsFor returns what Equip would do for a snapshot (no clicks). It has no error path (display and counting
+// callers): a gear score error is logged and no swap is planned; Equip itself returns the error.
 func (l *Leveler) SwapsFor(s *d2.Snapshot) []Swap {
-	eq, pack := l.gearState(s)
+	sws, err := l.swapsFor(s)
+	if err != nil {
+		l.e.Log.Warn("leveler: no swaps planned", "err", err)
+		return nil
+	}
+	return sws
+}
+
+func (l *Leveler) swapsFor(s *d2.Snapshot) ([]Swap, error) {
+	eq, pack, err := l.gearState(s)
+	if err != nil {
+		return nil, err
+	}
 	build, clvl := l.pairBuild(s)
 	for {
 		sws := ChooseGearFor(build, clvl, eq, pack)
@@ -125,7 +138,7 @@ func (l *Leveler) SwapsFor(s *d2.Snapshot) []Swap {
 			}
 		}
 		if bad < 0 {
-			return sws
+			return sws, nil
 		}
 		pack = append(pack[:bad:bad], pack[bad+1:]...) // drop the item that failed here and plan again without it
 	}
@@ -181,7 +194,11 @@ func (l *Leveler) Equip(ctx context.Context) (rep EquipReport) {
 			rep.Err = ErrBusy
 			return
 		}
-		sw := l.SwapsFor(s)
+		sw, err := l.swapsFor(s)
+		if err != nil {
+			rep.Err = err
+			return
+		}
 		if s.Player != nil {
 			kept := sw[:0]
 			for _, x := range sw {

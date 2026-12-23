@@ -1,10 +1,11 @@
 ---
 id: TASK-75468
 title: 'bossready-api: boss readiness floor and gap on /api/quests rows'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:25:00Z'
+updated_date: '2026-12-23T02:52:00Z'
 labels:
   - bot
   - feature
