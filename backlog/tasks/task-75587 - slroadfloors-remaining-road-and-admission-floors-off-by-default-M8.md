@@ -1,10 +1,11 @@
 ---
 id: TASK-75587
 title: 'slroadfloors: remaining road and admission floors off by default (M8)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:23:00Z'
+updated_date: '2026-12-23T20:37:00Z'
 labels:
   - bot
   - feature
