@@ -309,13 +309,10 @@ internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/boss/  credit-runner  census2-bot
-internal/boss/amazonandyrow_test.go  credit-runner  amazonandyrow
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
-internal/boss/encclass_test.go  credit-runner  amazonandyrow
 internal/boss/encclass_test.go  credit-runner  necrogate
 internal/boss/encounters.json  credit-runner  act2thawing
-internal/boss/encounters.json  credit-runner  amazonandyrow
 internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor

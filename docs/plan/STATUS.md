@@ -375,7 +375,6 @@
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
-| amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |
 | andyhold | proposed | - | `internal/task/executor.go`<br>`internal/task/andyhold_test.go`<br>`internal/questboard/questboard.go`<br>`internal/task/kind.go`<br>`internal/bot/task.go`<br>`internal/bot/actgate.go`<br>`internal/bot/andyhold_test.go` | - |
 | savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
 | tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
