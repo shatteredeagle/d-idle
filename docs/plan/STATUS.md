@@ -426,6 +426,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca42091422 12-23 02:22 `Merge agent/act2bwindow3: Merge branch 'main' into act2bwindow3` (act2bwindow3)
+- 4bef741cf3 12-23 02:18 `Merge branch 'main' into act2bwindow3` (-)
 - 7b3c704e34 12-23 02:12 `Merge agent/gssrcfixbot: Merge branch 'main' into gssrcfixbot` (gssrcfixbot)
 - 04cf848678 12-23 02:10 `Merge branch 'main' into gssrcfixbot` (-)
 - 6f4bf51980 12-23 02:08 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
@@ -434,6 +436,4 @@
 - df154b1d07 12-23 02:06 `Merge branch 'main' into amazonbossstudy` (-)
 - 3373eabc96 12-23 01:58 `Merge agent/stopgracecap: Merge branch 'main' into stopgracecap` (stopgracecap)
 - ac69a305d4 12-23 01:56 `Merge remote-tracking branch 'origin/main' into agent/gssrcfixbot` (-)
-- 98158c2361 12-23 01:56 `Merge branch 'main' into stopgracecap` (-)
-- c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
 <!-- statusgen:end -->
