@@ -456,14 +456,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
+- f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
 - e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
 - 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
 - bce069ccb7 12-23 12:09 `Merge agent/slcards: Merge branch 'main' into slcards` (slcards)
 - 6d32c05f61 12-23 12:06 `Merge branch 'main' into slcards` (-)
 - bd556eca0f 12-23 12:05 `Merge agent/dolab: dolab: lane label` (dolab)
 - 39dab0f134 12-23 11:45 `Merge branch 'main' into act2rows1` (-)
+- 6909671b8e 12-23 11:40 `Merge branch 'main' into runjanitor2` (-)
 - df0883504d 12-23 11:28 `Merge branch 'main' into act2rows1` (-)
-- 67b82a49fd 12-23 11:24 `Merge agent/runjanitor: Merge branch 'main' into runjanitor` (runjanitor)
-- 775caee43f 12-23 11:24 `Merge agent/sl-audit: Merge branch 'main' into sl-audit` (sl-audit)
-- e1faeddedd 12-23 11:19 `Merge branch 'main' into runjanitor` (-)
 <!-- statusgen:end -->
