@@ -49,6 +49,10 @@ type ManaPlan struct {
 	HaveMana, HaveRecovery int
 }
 
+// StatManaAfterKill is the item stat id of mana after each kill (item_manaafterkill, ItemStatCost row 138, read into
+// Item.ManaAfterKill by the caller's stat mapping; U: id from the known D2 stat list, not read from the table here).
+const StatManaAfterKill = 138
+
 // TicksPerSecond is the game's frame rate (V: the 25 frames per second of the animation tables).
 const TicksPerSecond = 25.0
 

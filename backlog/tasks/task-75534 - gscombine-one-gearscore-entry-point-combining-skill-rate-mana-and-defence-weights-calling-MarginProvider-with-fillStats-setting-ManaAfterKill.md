@@ -14,11 +14,11 @@ priority: medium
 ordinal: 69292000
 card: "gscombine"
 no_milestone: "hero gap 1 of the gswire study"
-branch: agent/gsderivecards
+branch: agent/gscombine
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live; agreement 83.0% (420 of 506 decisive pairs) over the 9 sololeveling_* sor/pal builds with test data, defence path on the test margin model (derive_defense.go): hammerdin 82.1, smiter 86.0, paladin_start 86.0, blizzballer 83.9, blova 83.9, sor_cold 83.9, sor_leveling 83.9, meteorb 83.9, sor_start 73.2. Other classes not derivable offline (no test skill data). Bot half left: fillStats must set it.ManaAfterKill = g(gearscore.StatManaAfterKill) (138, U not read from the table here), plus the margin provider, models and plans in leveler gearwire."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "n/a offline: the derived score of the fixed corpus pairs agrees with the weights score at least as before"
@@ -39,7 +39,7 @@ Source: docs/probes/gswire-study-2026-12-23.md (agent/gswire 6eaf228868, V file:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 an exported entry point (name your own, e.g. Derived.Score) combines the SkillModel, RateModel and ManaModel weights and the defence terms and calls MarginProvider for the margin term; no import of internal/power or internal/bot; error on an unknown class or table (AGENTS.md); two-class tests with fakes
-- [ ] #2 fillStats sets Item.ManaAfterKill from the item stat (verify the stat id against the itemstatcost table, V) so derive_mana.go:161 reads it; the agreement report on internal/gearscore/testdata/corpus.json still passes
+- [x] #1 an exported entry point (name your own, e.g. Derived.Score) combines the SkillModel, RateModel and ManaModel weights and the defence terms and calls MarginProvider for the margin term; no import of internal/power or internal/bot; error on an unknown class or table (AGENTS.md); two-class tests with fakes
+- [ ] #2 (hero half done: const gearscore.StatManaAfterKill=138; fillStats is in internal/leveler, bot lane, not edited) fillStats sets Item.ManaAfterKill from the item stat (verify the stat id against the itemstatcost table, V) so derive_mana.go:161 reads it; the agreement report on internal/gearscore/testdata/corpus.json still passes
 - [ ] #3 Live check: n/a offline: the derived score of the fixed corpus pairs agrees with the weights score at least as before (live check)
 <!-- AC:END -->
