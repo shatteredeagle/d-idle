@@ -1,0 +1,253 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "act2v.paladin.r1.from-earned-save",
+   "expect_label": "Earned",
+   "title": "Act 2 R1: Paladin starts from her own earned act2_entry save (Lut Gholein, Andariel dead), plays on and completes Radament (kill and hand-in to Atma), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     6700,
+     6701,
+     6702,
+     6703
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-earned-act2-entry"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "acts": [
+     1,
+     2
+    ],
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "radament",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 3000,
+    "wall_min": 420,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 1200
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set pal-earned-act2-entry (hero Pglevelfrep2628, clvl 18, lab-played, sha256 set 1d1599da9b10, writes after start 0), staged by pre.from_save. Build sololeveling_paladin_start as the row that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
+   "notes": "Card act2rows1 (plan docs/research/act2-verification-plan-2026-12-23.md sections 2, 6; owner decisions 2026-12-23: a class moved into Act 2 = earned run enters Act 2 and completes Radament, rung R1). Seeds 6700 to 6703 registered in data/seeds/heldout.d/act2verify.json before any run. The tapper taps radament only (Act 1 is done in the save). stop_grace_s 1200 after the Radament kill covers the walk out of the Sewers and the hand-in to Atma (one sample none, U). Budget 3000 vmin / 420 wall min as card 75181. Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Radament",
+     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "cleared:radament=done",
+     "min": 1,
+     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
+     "max": 0,
+     "why": "no death in Act 2 areas (40 to 74) after landing"
+    }
+   ]
+  },
+  {
+   "id": "act2v.sorceress.r1.fresh",
+   "expect_label": "Earned",
+   "title": "Act 2 R1: fresh Sorceress on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     6704,
+     6705,
+     6706,
+     6707
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "acts": [
+     1,
+     2
+    ],
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1,
+     "quests.andarielGateLevel": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,act1_done,radament",
+    "build": "sololeveling_sorceress_start"
+   },
+   "budget": {
+    "virtual_min": 6000,
+    "wall_min": 900,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 1800
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card act2rows1 (plan section 6, owner decision 2026-12-23: do not use the vitfirst entry save for owner-facing R1 evidence, emulate SoloLeveling builds). Same build and knobs as level.fresh-andariel-sorc-b-recert (build sololeveling_sorceress_start; sololeveling_sorceress_leveling was its name until 2026-12-17, see that row), plus acts [1,2], act1_done and radament taps, quests.autoRetryNoCap 1. Seeds 6704 to 6707 registered in data/seeds/heldout.d/act2verify.json before any run. Budget 6000 vmin / 900 wall min (Act 1 recert cap 4000 plus Act 2; U, no measured Sorceress Act 2 sample). stop_grace_s 1800 (the schedule maximum) covers Radament's lair, the walk out and the hand-in. Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Radament",
+     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "Act 1 kill of the same earned run (R0 path)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "cleared:radament=done",
+     "min": 1,
+     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
+     "max": 0,
+     "why": "no death in Act 2 areas (40 to 74) after landing"
+    }
+   ]
+  },
+  {
+   "id": "act2v.sorceress.r1.from-vitfirst-save",
+   "expect_label": "Earned",
+   "title": "CONTROL, our own build, not R1 evidence: Sorceress starts from her earned act2_entry save (played on sorceress_leveling_vitfirst), plays on and completes Radament, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     6704,
+     6705,
+     6706,
+     6707
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "sorc-earned-act2-entry"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "acts": [
+     1,
+     2
+    ],
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "radament",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 3000,
+    "wall_min": 420,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 1200
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set sorc-earned-act2-entry (hero Pglevelfres2730, clvl 18, lab-played, sha256 set cb6b8fb49c99, writes after start 0), staged by pre.from_save. Played on our own build sorceress_leveling_vitfirst, not a SoloLeveling build.",
+   "notes": "Card act2rows1. CONTROL only (owner decision 2026-12-23: the old build is not an allowed disagreement, so this row is never R1 evidence for the Sorceress; the fresh row act2v.sorceress.r1.fresh is). It shares seeds 6704 to 6707 with the fresh row (same registration; run only after the fresh row's four seeds, never counted toward the R1 rate). Cheap Act 2 only run, same budget as the Paladin save row. Wording is UNVERIFIED until the first run (U).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Radament",
+     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "cleared:radament=done",
+     "min": 1,
+     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
+     "max": 0,
+     "why": "no death in Act 2 areas (40 to 74) after landing"
+    }
+   ]
+  }
+ ]
+}
