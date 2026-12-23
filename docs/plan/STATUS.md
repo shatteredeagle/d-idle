@@ -376,6 +376,7 @@
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
 | gsmanadata | proposed | - | `docs/probes/gsmanadata-study-2026-12-23.md` | - |
 | gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
+| rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -422,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 685e73516a 12-23 07:07 `Merge agent/rebasepga: Merge branch 'main' into rebasepga` (rebasepga)
+- f4cc7d1398 12-23 07:03 `Merge branch 'main' into rebasepga` (-)
 - 4284d652b9 12-23 06:52 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
 - 6fb5fa8aba 12-23 06:52 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
 - f2a63a12f1 12-23 06:49 `Merge branch 'main' into gsderivecards` (-)
@@ -430,6 +433,4 @@
 - c81830d94e 12-23 05:36 `Merge agent/backfieldhero: Merge branch 'main' into backfieldhero` (backfieldhero)
 - 7f92abe39c 12-23 05:35 `Merge branch 'main' into backfieldhero` (-)
 - 5f7ea0cf96 12-23 05:32 `Merge remote-tracking branch 'origin/main' into agent/backfieldhero` (-)
-- 3544875dac 12-23 05:27 `Merge agent/gsmana: Merge branch 'main' into gsmana` (gsmana)
-- fccee7943c 12-23 05:26 `Merge branch 'main' into gsmana` (-)
 <!-- statusgen:end -->

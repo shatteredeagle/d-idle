@@ -268,6 +268,7 @@ docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxlabcut
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
+docs/probes/fork-rebase-20261221-switch.md  credit-runner  rebasepga
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/gsmanadata-study-2026-12-23.md  credit-runner  gsmanadata
 docs/probes/gswire-study-2026-12-23.md  credit-runner  gswire
