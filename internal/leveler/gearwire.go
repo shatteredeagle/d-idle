@@ -60,6 +60,11 @@ func newLevelerModels(db *data.DB) (*levelerModels, error) {
 
 func (m *levelerModels) class(name string) (*data.CharClass, error) {
 	c := m.db.ClassByName(name)
+	for _, cc := range m.db.Classes { // gearscore hands over the class code ("sor") as well as the name
+		if c == nil && strings.EqualFold(cc.Code, name) {
+			c = cc
+		}
+	}
 	if c == nil {
 		return nil, fmt.Errorf("leveler: derived gear score: unknown class %q in charstats", name)
 	}
@@ -80,6 +85,13 @@ func (m *levelerModels) skill(class, name string) (*data.Skill, error) {
 // Offence is the damage of one use (power.SkillData.Estimate PerUse). A weapon skill with no weapon read, or a skill
 // the data gives no damage, is ErrNoDamage.
 func (m *levelerModels) Offence(class, skill string, level int, synergyPoints float64) (float64, error) {
+	if _, err := m.sd.Skill(skill); err != nil {
+		// a skill of the game that the damage data does not list (an aura, a buff, a passive) deals no damage in it
+		if _, e2 := m.skill(class, skill); e2 != nil {
+			return 0, e2
+		}
+		return 0, fmt.Errorf("%w: %v", gearscore.ErrNoDamage, err)
+	}
 	o, err := m.sd.Estimate(class, power.Attack{Skill: skill, Level: level, SynergyPoints: synergyPoints, WeaponClass: m.wclass, WSM: m.wsm, WeaponAvg: m.weaponAvg})
 	if err != nil {
 		if strings.Contains(err.Error(), "deals no damage") {

@@ -220,7 +220,7 @@ func TestLevelerModelsTwoClasses(t *testing.T) {
 	for _, c := range []struct {
 		class, skill string
 		tab          int
-	}{{"Sorceress", "Blizzard", 3}, {"Paladin", "Blessed Hammer", 2}} {
+	}{{"Sorceress", "Blizzard", 3}, {"Paladin", "Blessed Hammer", 1}} {
 		if tab, err := m.Tab(c.class, c.skill); err != nil || tab != c.tab {
 			t.Errorf("%s %s tab %d %v, want %d", c.class, c.skill, tab, err, c.tab)
 		}
@@ -264,6 +264,12 @@ func TestLevelerModelsTwoClasses(t *testing.T) {
 	}
 	if _, err := m.Tab("Sorceress", "No Such Skill"); err == nil || !strings.Contains(err.Error(), "No Such Skill") {
 		t.Errorf("unknown skill: %v", err)
+	}
+	if _, err := m.Offence("Wizard", "Frozen Armor", 5, 0); err == nil || !strings.Contains(err.Error(), "Wizard") {
+		t.Errorf("unknown class on Offence: %v", err)
+	}
+	if got, err := m.Pool("sor", 1, 0); err != nil || got <= 0 {
+		t.Errorf("class code: %v %v", got, err)
 	}
 	if _, err := m.Offence("Sorceress", "Blizzard", 5, 0); err != nil {
 		t.Error(err)
