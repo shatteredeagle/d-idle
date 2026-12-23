@@ -18,7 +18,8 @@ branch: agent/savepointforget
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: savePointStep now calls forgetGame after the relaunch (savepoint.go); goal.go untouched; effcfg hash unchanged f107771bd2a4"
+evidence: "go test -p 1 ./internal/bot ok; TestSavePointForgetsClearedAreas failed before the fix (Sorceress, Paladin), passes after"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned arm log: relaunchBy savepoint count no longer paired with an extra newgame within one minute"
@@ -39,7 +40,7 @@ Study (V code, U exact sequence): 215 of 249 savepoints are followed within one 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 after a savepoint relaunch the runner calls forgetGame (or takes the fresh game as the save) so the second Save and Exit does not happen; test on two classes
-- [ ] #2 effcfg --app --check reported (code only: expected no move); goal.go touched only if needed (hot file, one branch today)
+- [x] #1 after a savepoint relaunch the runner calls forgetGame (or takes the fresh game as the save) so the second Save and Exit does not happen; test on two classes
+- [x] #2 effcfg --app --check reported (code only: expected no move); goal.go touched only if needed (hot file, one branch today)
 - [ ] #3 Live check: an earned arm log: relaunchBy savepoint count no longer paired with an extra newgame within one minute (live check)
 <!-- AC:END -->
