@@ -257,6 +257,7 @@ docs/probes/darkcand-2026-12-22.md  credit-runner  darkcand
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/deathcards-2026-12-22.md  live-agent  monasteryfloors
 docs/probes/doorwins-2026-12-22.md  credit-runner  doorwins
+docs/probes/druidlev-cause-2026-12-23.md  credit-runner  druidlevstudy
 docs/probes/druidlev-cause-2026-12-23.md  live-agent  druidlev
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
@@ -585,6 +586,7 @@ internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rebuy.go  credit-runner  amazonrebuy
+internal/town/rebuy_weapon_test.go  credit-runner  amazonrebuy
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/watch/herostrip_test.go  credit-runner  slgate-none
