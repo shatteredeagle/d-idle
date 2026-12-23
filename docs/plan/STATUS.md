@@ -378,7 +378,7 @@
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
-| potionpackbelt | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
+| potionpackbelt | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dd0b4659ad 12-23 10:18 `Merge agent/potionpackbelt2: Merge branch 'main' into potionpackbelt2` (potionpackbelt2)
+- 2a8f5f9ea5 12-23 10:14 `Merge branch 'main' into potionpackbelt2` (-)
 - cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
 - 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
 - 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
@@ -433,6 +435,4 @@
 - ccb96c9382 12-23 09:43 `Merge branch 'main' into potionpackbelt` (-)
 - c9afb40649 12-23 09:37 `Merge agent/decomp5: Merge branch 'main' into decomp5` (decomp5)
 - c36bd16653 12-23 09:34 `Merge branch 'main' into decomp5` (-)
-- 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
-- d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
 <!-- statusgen:end -->
