@@ -288,3 +288,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75538 fixred-gearstate | #2 | Live check: main CI test job on the merge of this branch passes (internal/leveler no longer panics without tables) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75307 drustartband-hero | #3 | Live check (lane-lab): one arm group, kill time per pack. | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75521 amazonlauncher | #3 | Live check: an earned Amazon rerun logs Magic Arrow or Exploding Arrow hits and the equipment lines show a bow or crossbow in the main hand (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75525 amazonrebuy | #3 | Live check: an earned Amazon run whose hero wields a melee weapon buys a bow without dying first (live check) | live drill on the sandbox, fresh hero, per the card result | open |

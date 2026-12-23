@@ -370,7 +370,6 @@
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
-| amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |

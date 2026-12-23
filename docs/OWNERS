@@ -572,8 +572,6 @@ internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
-internal/town/rebuy.go  credit-runner  amazonrebuy
-internal/town/rebuy_weapon_test.go  credit-runner  amazonrebuy
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/town_test.go  credit-runner  backfieldhero
