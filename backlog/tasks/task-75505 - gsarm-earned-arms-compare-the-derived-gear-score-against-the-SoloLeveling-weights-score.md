@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69281000
 card: "gsarm"
-branch: agent/hygfix-1223b
+branch: agent/gsarm
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 result: 'not started: card only'
@@ -23,6 +23,9 @@ verify: live
 verified: U
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/amazonassassin.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
