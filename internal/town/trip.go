@@ -338,7 +338,7 @@ var ErrWrongLevel = errors.New("town: portal led to another level")
 // retreat); nothing was spent. The bot retries it once after a bounded wait (bot.portalRetryWaitSec).
 var ErrPortalCancelled = errors.New("town: portal cast cancelled before the click")
 
-// ErrPortalStale: BackToField refused a standing town portal known to lead to another level than the wanted portal-only one.
+// ErrPortalStale: BackToField refused a standing town portal known to lead to another level than the wanted one (callers walk instead).
 var ErrPortalStale = errors.New("town: standing portal leads elsewhere")
 
 // ErrNoWayHome: BackToField refused a return to a level the hero cannot leave again (no walk home, no waypoint on it) while
@@ -380,11 +380,12 @@ func (t *Town) BackToField(ctx context.Context, levelNo int) error {
 	if !data.IsTown(s.Player.Area) {
 		return fmt.Errorf("town: BackToField called outside town (area %d)", s.Player.Area)
 	}
-	// A level only a portal object leads to (Tristram) is not reached by the town portal that stands in town unless it was
-	// cast there: after a walk home (a cancelled cast, no scroll) the standing portal is the stale one of an earlier trip and
-	// took the hero to the Dark Wood (Proving Ground cain.chain stamp 201758). Fail fast and leave the way in to the caller.
-	if data.PortalOnly(levelNo) && t.portalFrom != 0 && t.portalFrom != levelNo {
-		return fmt.Errorf("%w: level %d is entered only by its own portal, the standing town portal leads to %d", ErrPortalStale, levelNo, t.portalFrom)
+	// The standing town portal leads to the level the last trip to town started in (portalFrom). When that is not the wanted
+	// level the portal is stale: after a walk home (cancelled cast, no scroll) it took the hero to the Dark Wood (Proving
+	// Ground cain.chain stamp 201758, portal-only Tristram) and to area 37 for a wanted 9, six times, the last on Andariel's
+	// floor (druidlev study SXDR6283, V). Fail fast without clicking it; the caller walks.
+	if t.portalFrom != 0 && t.portalFrom != levelNo {
+		return fmt.Errorf("%w: wanted level %d, the standing town portal leads to %d", ErrPortalStale, levelNo, t.portalFrom)
 	}
 	if err := t.noWayHome(s, levelNo); err != nil {
 		return err

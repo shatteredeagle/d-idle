@@ -293,7 +293,7 @@ func TestBackToFieldPortalToOtherLevel(t *testing.T) {
 	w.PortalLevel = 3
 	r.Mv.Calls = nil
 	start := r.Env.Clock.Now()
-	err := r.T.BackToField(ctx, 26)
+	err := r.T.BackToField(ctx, 2) // the recorded source matches, the game leads elsewhere
 	if !errors.Is(err, town.ErrWrongLevel) || w.Player.Area != 3 {
 		t.Fatalf("got %v area %d", err, w.Player.Area)
 	}

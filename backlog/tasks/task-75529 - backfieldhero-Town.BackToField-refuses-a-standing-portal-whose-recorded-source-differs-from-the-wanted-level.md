@@ -16,9 +16,10 @@ card: "backfieldhero"
 no_milestone: "from the druidlev study, ranked fix 1 (hero half)"
 branch: agent/backfieldhero
 lane: next
+evidence: "go test -p 1 ./internal/town ok (TestBackToFieldRefusesStandingPortalFromOtherLevel, MatchingPortalStillTaken; Sorceress+Druid); effcfg --app --check 91c76e41246d"
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: BackToField returns ErrPortalStale (no click) when the recorded portalFrom differs from the wanted level, any level; hash 91c76e41246d unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home"
@@ -38,7 +39,7 @@ Source: docs/probes/druidlev-cause-2026-12-23.md (agent/druidlevstudy f3cc15c43f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 BackToField (internal/town/trip.go:386) refuses a standing portal whose recorded source area differs from the wanted level, for every level (not only portal-only ones), returning an error the caller treats as 'walk instead'; test on two classes
-- [ ] #2 effcfg --app --check reported (expected no move)
+- [x] #1 BackToField (internal/town/trip.go:386) refuses a standing portal whose recorded source area differs from the wanted level, for every level (not only portal-only ones), returning an error the caller treats as 'walk instead'; test on two classes
+- [x] #2 effcfg --app --check reported (expected no move)
 - [ ] #3 Live check: an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home (live check)
 <!-- AC:END -->
