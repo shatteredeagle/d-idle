@@ -375,7 +375,6 @@
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
-| tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |

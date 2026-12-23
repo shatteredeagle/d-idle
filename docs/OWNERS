@@ -173,9 +173,7 @@ cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/tap.go  credit-runner  tapgate
-cmd/d2scenario/tap.go  live-agent  tapcap
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
-cmd/d2scenario/tap_test.go  live-agent  tapcap
 cmd/d2splits/main.go  credit-runner  splitsledger
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
