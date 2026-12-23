@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/town/hand"
 	"d2lod-bot/internal/town/panel"
 )
@@ -108,7 +109,11 @@ func (l *Leveler) cand(p *d2.Player, u d2.Unit) Cand {
 	if u.Item != nil && u.Item.Identified() && l.e.Read != nil {
 		st, _ = l.e.Read.UnitStats(u.Addr)
 	}
-	return Candidate(l.e.Data, p, u, st)
+	want := false // the build lookup is only worth it for a weapon
+	if db := l.e.Data; db != nil && u.Class >= 0 && u.Class < len(db.Items) && db.Items[u.Class].Kind == data.KindWeapon {
+		want = l.wantsLauncher(p)
+	}
+	return candidate(l.e.Data, p, u, st, want)
 }
 
 // SwapsFor returns what Equip would do for a snapshot (no clicks). It has no error path (display and counting
@@ -477,4 +482,14 @@ func (l *Leveler) pairBuild(s *d2.Snapshot) (string, int) {
 		return "", 0
 	}
 	return b.Name, s.Player.Level
+}
+
+// wantsLauncher reports whether the player's build shoots arrows or bolts: its table declares the "bow" ammo path
+// (data, build.go), so no class or skill name is tested here. False when no build can be resolved.
+func (l *Leveler) wantsLauncher(p *d2.Player) bool {
+	if l == nil || l.e == nil || p == nil {
+		return false
+	}
+	b, err := l.buildFor(p)
+	return err == nil && b != nil && b.Ammo == "bow"
 }
