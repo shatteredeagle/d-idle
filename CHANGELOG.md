@@ -46,6 +46,16 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into gsmanafile2 <!--sg:agent/gsmanafile2-->
+- Merge branch 'main' into gsarmlog <!--sg:agent/gsarmlog-->
+- Merge branch 'main' into gstablesskip <!--sg:agent/gstablesskip-->
+- Merge branch 'main' into amazonrebuybot <!--sg:agent/amazonrebuybot-->
+- Merge branch 'main' into gsderivedef <!--sg:agent/gsderivedef-->
+- Merge branch 'main' into gsmanafile <!--sg:agent/gsmanafile-->
+- Merge branch 'main' into pgequipfix <!--sg:agent/pgequipfix-->
+- Merge branch 'main' into rebasepga <!--sg:agent/rebasepga-->
+- Merge branch 'main' into gsderivecards <!--sg:agent/gsderivecards-->
+- Merge branch 'main' into gswire <!--sg:agent/gswire-->
 - fixred-gearstate: leveler unknown-class gear tests skip without game tables <!--sg:agent/fixred-gearstate-->
 - Merge branch 'main' into backfieldhero <!--sg:agent/backfieldhero-->
 - Merge branch 'main' into gsmana <!--sg:agent/gsmana-->

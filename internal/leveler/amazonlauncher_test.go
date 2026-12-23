@@ -1,6 +1,7 @@
 package leveler
 
 import (
+	"d2lod-bot/internal/gear"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -34,6 +35,9 @@ func TestWantsLauncherFollowsTheBuildData(t *testing.T) {
 // A launcher has a slot, and outscores a melee weapon with more damage, only when the build wants one; without it the
 // old rule holds (a Short Bow has no slot, a Sorceress keeps her staff and wand logic).
 func TestLauncherSlotAndPreferenceNeedTheBuild(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err) // CI has no game tables (card gstablesskip)
+	}
 	db := realDB(t)
 	idx := map[string]int{}
 	for i, b := range db.Items {
