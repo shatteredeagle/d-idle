@@ -232,12 +232,12 @@ func (w *Weights) role(h Hero) (Role, error) {
 // climb from the hero's total minus the replaced piece; everything else is the piece's own value, so Score(a) and
 // Score(b) for the same hero and slot compare directly. A piece the hero cannot wear scores 0.
 func (w *Weights) Score(it Item, h Hero, replaced *Item) (Result, error) {
-	return w.score(it, h, replaced, nil, nil, nil)
+	return w.score(it, h, replaced, nil, nil, nil, nil)
 }
 
 // score is Score; a non-nil sk replaces the four skill weights (derive_skills.go) and a non-nil rt replaces the FCR and
-// IAS terms (derive_rates.go); a non-nil mn replaces the max mana and mana recovery terms (derive_mana.go).
-func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *RateWeights, mn *ManaWeights) (Result, error) {
+// IAS terms (derive_rates.go); a non-nil mn replaces the max mana and mana recovery terms (derive_mana.go); a non-nil df replaces the life, defence, block, belt and resist terms (derive_defense.go).
+func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *RateWeights, mn *ManaWeights, df *DefenseWeights) (Result, error) {
 	role, err := w.role(h)
 	if err != nil {
 		return Result{}, err
@@ -258,14 +258,20 @@ func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *R
 		r.Notes = append(r.Notes, "runeword: scored by the stats given, base sockets not counted")
 	}
 	f := func(n int) float64 { return float64(n) }
-	sc := role.Life*f(it.Life) + role.Defense*f(it.Defense)
+	sc := 0.0
+	if df == nil {
+		sc = role.Life*f(it.Life) + role.Defense*f(it.Defense)
+	}
 	if mn != nil {
 		sc += mn.Value(it)
 	} else {
 		sc += role.Mana * f(it.Mana)
 	}
 	sc += role.Str*f(it.AddStr) + role.Dex*f(it.AddDex) + role.MagicFind*f(it.MagicFind) + role.FHR*f(it.FHR) +
-		role.FRW*f(it.FRW) + role.Block*f(it.Block)
+		role.FRW*f(it.FRW)
+	if df == nil {
+		sc += role.Block * f(it.Block)
+	}
 	if it.CannotBeFrozen && !h.CannotBeFrozen {
 		sc += role.CBF
 	}
@@ -301,6 +307,14 @@ func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *R
 	r.Score = sc
 	if it.Slot == "weapon" {
 		r.Score += role.Damage * it.AvgDamage
+	}
+	if df != nil {
+		d, err := df.Value(h, it, replaced)
+		if err != nil {
+			return Result{}, err
+		}
+		r.Score += d
+		return r, nil
 	}
 	if it.Slot == "belt" {
 		r.Score += role.BeltColumn * float64(it.BeltColumns)
