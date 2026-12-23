@@ -8,7 +8,7 @@ Every lab arm leaves snapshots, saves and a profile in the lab run cache on the 
 
 | Run class | Keep whole | After that | Keeps |
 |---|---|---|---|
-| GREEN (`results.json` status GREEN) | 48 h (`RJ_GREEN_H`) | delete the `snaps`, `snapshots`, `saves`, `save`, `pg`, `pprof` dirs; compress a plain `*.bot.log` to `.zst` | `results.json`, `ARM.txt`, `effcfg.json`, `bot.log.zst`, the journal, everything else under `out/` |
+| GREEN (`results.json` status GREEN) | 48 h (`RJ_GREEN_H`) | delete the `snaps`, `snapshots`, `saves`, `save`, `pg`, `pprof` dirs; compress a plain `*.bot.log` and `*.jnl` to `.zst` (`.gz` if zstd is missing) and remove the plain file; an arm with an open handle is skipped, so a running journal stays plain | `results.json`, `ARM.txt`, `effcfg.json`, `bot.log.zst`, the compressed journal `.jnl.zst`, everything else under `out/` |
 | RED, VOID or BLOCKED | 7 days (`RJ_RED_DAYS`) | one archive `<night>/<arm>.tar.zst` replaces the dir | the archive for 30 days (`RJ_ARCHIVE_DAYS`), then it is only LISTED for the owner, never deleted by the script |
 | Unknown (no `results.json`, PENDING or any other status, mixed statuses in one arm) | always, never deleted | listed with its age in days; after 14 days (`RJ_UNKNOWN_DAYS`) the needs-you item `run-unknown-old` lists them, closed when the list is empty | everything |
 | Any class with an open handle (a process cwd or fd under the dir, read from `/proc`) | always | skip | everything |
@@ -25,7 +25,7 @@ Only the glob `<root>/night-*/*/` (one arm dir each) under `RJ_ROOT` (default th
 
 `tools/runjanitor.sh` (same as `--report`) changes nothing. Lines, one per action:
 
-- `green <arm>: N heavy dir(s), M plain bot.log, frees ~X GB` : what `--apply` would delete or compress. The compress part is an estimate of 80 percent (U); the heavy dirs are measured with `du`.
+- `green <arm>: N heavy dir(s), M plain bot.log/jnl, frees ~X GB` : what `--apply` would delete or compress. The compress part is an estimate of 80 percent (U); the heavy dirs are measured with `du`.
 - `red <arm>: archive and delete original, frees up to X GB` : an upper bound; the archive keeps some of it.
 - `keep unknown (<why>) ... age Nd` and the `unknown arms older than 14d` line (also the needs-you item), `skip open handle`, `skip symlink`: never acted on.
 - `LIST for owner (archive older than 30d)`: the owner deletes these by hand if wanted.
