@@ -210,6 +210,8 @@ data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/act1check.md  credit-runner  act1epicdoc
 docs/adr/0020-proving-ground-and-stat-skill-agency.md  credit-runner  decisions1222
+docs/agents/brief-template.md  credit-runner  cgdeploy
+docs/agents/codegraph.md  credit-runner  cgdeploy
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/agents/codegraph.md  user  cgdecision
 docs/campaign.md  credit-runner  censusdocs
@@ -298,6 +300,7 @@ docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
+docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
 docs/watch-api.md  credit-runner  pprofroutes
@@ -560,6 +563,7 @@ release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp2
+tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
 tools/backlog/hygiene.py  credit-runner  epichyg
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_hygiene.py  credit-runner  epichyg
@@ -567,6 +571,7 @@ tools/backlog/test_new_task.py  credit-runner  startstamp2
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
+tools/ci/check_alsomain_test.sh  credit-runner  alsomain
 tools/ci/docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/knobs3way_check.py  credit-runner  armspause
 tools/ci/literalcount-baseline.json  credit-runner  litwide
@@ -577,8 +582,14 @@ tools/ci/test_literalcount.py  credit-runner  litwide
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
+tools/codegraph-count.sh  credit-runner  cgdeploy
+tools/codegraph-count_test.sh  credit-runner  cgdeploy
+tools/codegraph-init.sh  credit-runner  cgdeploy
+tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
+tools/emu/tsd4_put.py  credit-runner  tsd4
+tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
 tools/idle-report_test.sh  credit-runner  queuefeeder
 tools/lanes/imports-allow.txt  credit-runner  laneimports
