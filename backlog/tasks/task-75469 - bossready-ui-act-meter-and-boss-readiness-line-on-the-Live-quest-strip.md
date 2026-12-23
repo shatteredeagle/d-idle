@@ -15,8 +15,8 @@ dependencies:
 priority: medium
 ordinal: 69252000
 card: "bossready-ui"
-branch: agent/board-1222b
-result: 'not started: card only'
+branch: agent/bossreadyui
+result: 'Live quest strip shows act meter and boss readiness line from bossReady; meter only when absent. Needs a small patch outside owns to go live (QuestBoard.raw, live.dart passes quests:). Not verified live; goldens not regenerated (Linux).'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
@@ -24,8 +24,10 @@ verified: U
 owns:
   - "ui/lib/panels/quest_strip.dart"
   - "ui/lib/panels/quests.dart"
+  - "ui/test/quest_strip_act_test.dart"
 exclusive: []
 contracts: []
+evidence: 'flutter test quest_strip_act_test quests_test live_test: 28 passed; flutter analyze clean'
 ---
 
 ## Description
@@ -36,7 +38,7 @@ Why: quests.dart:485 and :576 show 'Act N - why' with no number, so the path to 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Live quest strip shows an act meter (quests done of the act's total) ending in the boss
-- [ ] #2 A readiness line in player words shows the boss floor and the hero's gap from the bossready-api field; it degrades to the existing 'why' text when the field is absent
+- [x] #1 The Live quest strip shows an act meter (quests done of the act's total) ending in the boss
+- [x] #2 A readiness line in player words shows the boss floor and the hero's gap from the bossready-api field; it degrades to the existing 'why' text when the field is absent
 - [ ] #3 Widget test and goldens updated; tools/ci/ui-gates.sh passes
 <!-- AC:END -->
