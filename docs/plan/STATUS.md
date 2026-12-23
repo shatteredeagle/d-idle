@@ -376,7 +376,6 @@
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
-| amazonrowline | in-progress | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go` | - |
 | amazonbowup | proposed | - | `internal/town/rebuy.go`<br>`internal/town/amazonbowup_test.go`<br>`internal/loot/loot.go`<br>`internal/loot/wear.go`<br>`internal/loot/loot_test.go`<br>`docs/probes/amazonbowup-cause-2026-12-23.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
