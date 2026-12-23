@@ -296,7 +296,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/pr-hire-list-evidence-pack.md  credit-runner  hirepack
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/research/upstream-1-5-scenario-runner-plan.md  credit-runner  upstream15
@@ -617,10 +616,6 @@ tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
-tools/emu/hp_compare.py  credit-runner  hirepack
-tools/emu/hp_order.py  credit-runner  hirepack
-tools/emu/hp_recs.py  credit-runner  hirepack
-tools/emu/hp_run.sh  credit-runner  hirepack
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder

@@ -373,7 +373,6 @@
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
-| hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | upstream15 | proposed | - | `docs/research/upstream-1-5-scenario-runner-plan.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
