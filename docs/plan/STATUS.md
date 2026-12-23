@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
+- 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
 - 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
 - 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
 - 54cbba917c 12-23 09:43 `Merge branch 'main' into board-1223c` (-)
@@ -433,6 +435,4 @@
 - c36bd16653 12-23 09:34 `Merge branch 'main' into decomp5` (-)
 - 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
 - d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
-- b00bec532f 12-23 09:30 `Merge branch 'main' into potiontier` (-)
-- 51fdbaa879 12-23 09:30 `Merge branch 'main' into labsidecar` (-)
 <!-- statusgen:end -->
