@@ -212,5 +212,5 @@ func (w *Weights) DerivedSkillWeights(m SkillModel, plan SkillPlan) (SkillWeight
 
 // ScoreWithSkills is Score with the four skill weights replaced by sw; every other term is SoloLeveling's.
 func (w *Weights) ScoreWithSkills(it Item, h Hero, replaced *Item, sw SkillWeights) (Result, error) {
-	return w.score(it, h, replaced, &sw, nil, nil)
+	return w.score(it, h, replaced, &sw, nil, nil, nil)
 }

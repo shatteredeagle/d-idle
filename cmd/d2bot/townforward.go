@@ -30,6 +30,9 @@ func (a townAdapter) MarkOf(u d2.Unit) string       { return a.t.MarkOf(u) }
 // SellableCount is the town's own count of what its sell chore would sell (the bot's poverty advice reads it).
 func (a townAdapter) SellableCount(s *d2.Snapshot) int { return a.t.SellableCount(s) }
 
+// WeaponUnfit is the build's main attack the worn weapon cannot use, or "" (goal.go weaponJudge, the weapon rebuy trip).
+func (a townAdapter) WeaponUnfit(s *d2.Snapshot) string { return a.t.WeaponUnfit(s) }
+
 // The merc wrapper forwards the same parts to the Townsman it wraps (absent on the inner one: the zero answer that
 // makes the runner skip the feature, as without the wrapper).
 
@@ -91,3 +94,10 @@ func (t *mercTown) FillBelt(ctx context.Context) (int, error) {
 
 // TakePortalCancelled forwards the town's "the portal cast was cancelled before the click" flag (bot/portalretry.go).
 func (a townAdapter) TakePortalCancelled() bool { return a.t.TakePortalCancelled() }
+
+func (t *mercTown) WeaponUnfit(s *d2.Snapshot) string {
+	if w, ok := t.Townsman.(interface{ WeaponUnfit(*d2.Snapshot) string }); ok {
+		return w.WeaponUnfit(s)
+	}
+	return ""
+}

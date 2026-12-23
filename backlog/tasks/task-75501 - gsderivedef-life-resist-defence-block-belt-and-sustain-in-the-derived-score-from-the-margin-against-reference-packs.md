@@ -16,10 +16,11 @@ dependencies:
 priority: medium
 ordinal: 69278000
 card: "gsderivedef"
-branch: agent/board-1223a
+branch: agent/gsderivedef
 partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+partial_reason: "life, resist, defence, block and belt column done; Sustain (life regen, leech) not in this card; real provider not wired (later bot card)"
+result: 'merged, not verified live; agreement 90.3% over all 31 sololeveling_* builds (89.3 to 91.2% per build, 1798 decisive pairs, fake hand-set MarginProvider); derived path internal/gearscore/derive_defense.go (DerivedDefenseWeights, ScoreWithDefense, DefenseUnit 196.7 U), Score unchanged; disagreements: resist/block against flat MF, FHR, socket terms (U, ours may be right), our cap 75 and negative resist against SoloLeveling 175 and clamp (V, intended departure), block/defence worth under the hand-set heroes (U)'
+evidence: 'nice -n 19 go test -p 1 ./internal/gearscore/ ok; go vet and GOOS=windows go vet ok; go test -run DerivedDefenseAgreement -v prints the per-build table'
 lane: next
 verified: U
 owns:
@@ -36,6 +37,6 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each listed term comes from the margin model; the hand constants for these terms are gone from the derived scorer
-- [ ] #2 Two builds of different classes tested; agreement report per sololeveling_* build against the gscorpus corpus
+- [x] #1 Each listed term comes from the margin model; the hand constants for these terms are gone from the derived scorer
+- [x] #2 Two builds of different classes tested; agreement report per sololeveling_* build against the gscorpus corpus
 <!-- AC:END -->

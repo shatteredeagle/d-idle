@@ -458,18 +458,38 @@ func (r *Runner) questRewardPending(s *d2.Snapshot) bool {
 func (r *Runner) rebuyDue(s *d2.Snapshot) (ChorePlan, bool) {
 	l := &r.loop
 	v := r.gearVerdict(s)
+	reason := v.Reason
 	if !v.CanRebuy {
-		if !v.Naked {
-			l.rebuyBar = 0
+		// A worn weapon the build's main attack cannot use is a rebuy too, but only where the bot decides gear.
+		if skill := r.unfitWeapon(s); !v.Naked && skill != "" && s.Player.Gold >= gearRebuyGold {
+			reason = "worn weapon cannot use " + skill
+		} else {
+			if !v.Naked {
+				l.rebuyBar = 0
+			}
+			return ChorePlan{}, false
 		}
-		return ChorePlan{}, false
 	}
 	if s.Player.Gold < l.rebuyBar {
 		return ChorePlan{}, false
 	}
-	plan := r.fullChores("gear rebuy: " + v.Reason)
+	plan := r.fullChores("gear rebuy: " + reason)
 	plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
 	return plan, true
+}
+
+// weaponJudge is the optional Townsman half of the weapon rebuy: the build's main attack a worn weapon cannot use, or "".
+type weaponJudge interface {
+	WeaponUnfit(s *d2.Snapshot) string
+}
+
+// unfitWeapon is weaponJudge behind the gear policy: with the player deciding gear (the default) it is always "".
+func (r *Runner) unfitWeapon(s *d2.Snapshot) string {
+	j, ok := r.d.Town.(weaponJudge)
+	if !ok || !r.e.Tune.Resource.BotDecidesGear() {
+		return ""
+	}
+	return j.WeaponUnfit(s)
 }
 
 // noteRebuyTrip raises the rebuy bar once a gear rebuy trip has really begun.
