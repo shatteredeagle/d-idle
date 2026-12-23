@@ -1,10 +1,11 @@
 ---
 id: TASK-75561
 title: 'ladder2: upstream PR2 frame clock source + stepping pack, #855 draft'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:51:00Z'
+updated_date: '2026-12-23T17:45:00Z'
 labels:
   - d2d
   - upstream-pr

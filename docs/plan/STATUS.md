@@ -374,7 +374,6 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
-| ladder2 | proposed | - | `docs/research/pr-ladder2-frame-clock-evidence-pack.md` | - |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
