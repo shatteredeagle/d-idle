@@ -21,6 +21,8 @@ lane: next
 verified: U
 owns:
   - "internal/leveler/gearscore.go"
+  - "internal/leveler/gearscore_adapter_test.go"
+  - "internal/leveler/gearscore_test.go"
 exclusive: []
 contracts: []
 ---
