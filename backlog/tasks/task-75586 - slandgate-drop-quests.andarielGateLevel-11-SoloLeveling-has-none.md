@@ -16,13 +16,17 @@ card: "slandgate"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slandgate
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: quests.andarielGateLevel defaults 0 (the data row, level none); config_hash 428b3543027c"
 verified: U
 owns:
   - "internal/env/tuning_quests.go"
   - "internal/plandata/actgates.json"
+  - "docs/knobs.md"
+  - "internal/bot/actgate_test.go"
+  - "internal/bot/andykit_test.go"
+  - "internal/bot/kitplan_test.go"
+  - "release/gates.json"
+evidence: "go test -short -p 1 internal/env internal/plandata internal/bot internal/scenario tools/knobdump (CI-equivalent env); TestActGateAndarielLevelKnob, TestActGateAndarielLevelDefaultIsNone, TestActGateMetLiftsTheMarginWall, TestBossKitIsShoppedFromSixteenAtTheDefaultGate on Paladin and Sorceress; go run ./cmd/effcfg --app --check"
 exclusive: []
 contracts: []
 ---
@@ -37,5 +41,5 @@ Done when: `quests.andarielGateLevel` default 0, docs/knobs.md source updated, t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `quests.andarielGateLevel` default 0 with a test on two builds (Sorceress and one other)
+- [x] #1 `quests.andarielGateLevel` default 0 with a test on two builds (Sorceress and one other)
 <!-- AC:END -->

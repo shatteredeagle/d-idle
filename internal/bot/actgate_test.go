@@ -20,7 +20,8 @@ import (
 func TestActGateCapsASafeBossWord(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
-			g, _, _ := smBoardRig(t, class, nil)
+			// knob 11: an explicit level gate (the default is none since card slandgate)
+			g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.AndarielGateLevel = 11 })
 			g.w.set(func(w *world) { w.level, w.maxL, w.life = 8, 1400, 1400 })
 			g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
 				h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
@@ -110,10 +111,11 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 			for _, tc := range []struct {
 				name  string
 				level int
+				knob  int // quests.andarielGateLevel; 0 (default since card slandgate) is the row, level none
 				want  questboard.Word
-			}{{"gate met", 20, questboard.ReadyRisky}, {"under gate", 10, questboard.ReadyTooHard}} {
+			}{{"gate met", 20, 0, questboard.ReadyRisky}, {"default no level gate", 10, 0, questboard.ReadyRisky}, {"under gate", 10, 11, questboard.ReadyTooHard}} {
 				t.Run(class.String()+"/"+mc.name+"/"+tc.name, func(t *testing.T) {
-					g, _, _ := smBoardRig(t, class, nil)
+					g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.AndarielGateLevel = tc.knob })
 					g.w.set(func(w *world) { w.level, w.maxL, w.life = tc.level, 1400, 1400 })
 					g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
 					dbg := &bytes.Buffer{}
@@ -170,7 +172,7 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 // (18) by default and meets it at knob 11, for a melee and a caster class; the default path (knob 0) is the row.
 func TestActGateAndarielLevelKnob(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		for _, knob := range []int{0, 11, 12} {
+		for _, knob := range []int{0, 11, 12} { // 11: the pre-slandgate default, now an explicit override
 			t.Run(class.String()+"/"+strconv.Itoa(knob), func(t *testing.T) {
 				g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.AndarielGateLevel = knob })
 				g.w.set(func(w *world) { w.level, w.maxL, w.life = 11, 1400, 1400 })
@@ -202,9 +204,9 @@ func TestActGateAndarielLevelKnob(t *testing.T) {
 	}
 }
 
-// Card deathrules R4 (owner decision 2026-12-11): at the DEFAULT tuning the Andariel gate no longer asks clvl 18; a clvl 11 hero
-// meets the level item, for a melee and a caster class.
-func TestActGateAndarielLevelDefaultIsEleven(t *testing.T) {
+// Card slandgate (owner decision 2026-12-23): at the DEFAULT tuning (quests.andarielGateLevel 0, the data row, level none) the
+// Andariel gate asks no level at all, even of a clvl 10 hero, for a melee and a caster class. The old board floor 11 is knob 11.
+func TestActGateAndarielLevelDefaultIsNone(t *testing.T) {
 	for _, tc := range []struct {
 		class d2.Class
 		clvl  int
@@ -233,8 +235,8 @@ func TestActGateAndarielLevelDefaultIsEleven(t *testing.T) {
 			for _, r := range rd.Reasons {
 				short = short || r.Code == "gate_level"
 			}
-			if want := clvl < 11; short != want {
-				t.Fatalf("clvl %d: gate_level short = %v, want %v: %+v", clvl, short, want, rd.Reasons)
+			if short {
+				t.Fatalf("clvl %d: gate_level short = %v, want false: %+v", clvl, short, rd.Reasons)
 			}
 		})
 	}
