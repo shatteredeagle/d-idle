@@ -1,7 +1,7 @@
 ---
 id: TASK-75496
 title: 'gscorpus: fixed item-pair corpus and agreement report for every sololeveling_* weights build'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:47:00Z'
@@ -14,10 +14,9 @@ dependencies: []
 priority: medium
 ordinal: 69273000
 card: "gscorpus"
-branch: agent/board-1223a
-partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+branch: agent/gscorpus
+result: 'merged, not verified live; baseline agreement 97.1% over 1798 decisive pairs (32 builds, 54-57 decisive each, 192 excluded as unmapped; disagreements: resist cap 175 vs ours, negative resist clamp)'
+evidence: 'nice -n 19 go test -p 1 -v -run Corpus ./internal/gearscore prints the table; corpus internal/gearscore/testdata/corpus.json, hand model typed from DynamicTiers.js lines cited per pair'
 lane: next
 verified: U
 owns:
@@ -34,7 +33,7 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A corpus file covers every shipped sololeveling_* build with at least one pair per slot the weights score
-- [ ] #2 A test or tool prints the agreement rate and the disagreement list per build for any scorer function passed in; the SoloLeveling arm scores 100 percent against itself
-- [ ] #3 Excluded pairs (unmapped terms) are counted per build in the report
+- [x] #1 A corpus file covers every shipped sololeveling_* build with at least one pair per slot the weights score
+- [x] #2 A test or tool prints the agreement rate and the disagreement list per build for any scorer function passed in; the SoloLeveling arm scores 100 percent against itself
+- [x] #3 Excluded pairs (unmapped terms) are counted per build in the report
 <!-- AC:END -->

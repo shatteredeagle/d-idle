@@ -287,7 +287,7 @@
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`internal/combat/resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`internal/env/retired_combat_lowManaWaitMs.go`<br>`internal/env/retired_resource_futileStep.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
-| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
+| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md`<br>`internal/bot/goal.go`<br>`internal/bot/denshuttle_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/env/retired_resource_potionTripMinGold.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
@@ -362,7 +362,7 @@
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
-| gscorpus | proposed | - | `internal/gearscore/` | - |
+| gscorpus | in-progress | - | `internal/gearscore/` | - |
 | gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
 | gssrcfixbot | proposed | - | `internal/leveler/gearscore.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
@@ -372,6 +372,11 @@
 | gsmargin | proposed | - | `internal/power/` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | act2bsmith | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
+| hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
+| qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
+| pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
+| amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
+| sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -418,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 12421b697c 12-23 01:10 `Merge agent/act2bwindow: Merge branch 'main' into act2bwindow` (act2bwindow)
-- 763e02e6f7 12-23 01:08 `Merge branch 'main' into act2bwindow` (-)
-- 93fb4470fe 12-23 01:03 `Merge agent/safetybands: Merge branch 'main' into safetybands` (safetybands)
-- 244b960b6b 12-23 01:01 `Merge branch 'main' into safetybands` (-)
-- f3f9aae274 12-23 00:57 `Merge agent/board-1223a: Merge branch 'main' into board-1223a` (board-1223a)
-- f67dd9112b 12-23 00:55 `Merge branch 'main' into board-1223a` (-)
-- 2c54ee1d9b 12-23 00:48 `Merge agent/slstudy: Merge branch 'main' into slstudy` (slstudy)
-- 9ac5ed7ab7 12-23 00:46 `Merge branch 'main' into slstudy` (-)
-- 59c26dd4e1 12-23 00:34 `Merge agent/census3h: Merge branch 'main' into census3h` (census3h)
-- b6ec378a7f 12-23 00:30 `Merge branch 'main' into census3h` (-)
+- c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
+- 0b516a9a6d 12-23 01:53 `Merge agent/pfstamp: Merge branch 'main' into pfstamp` (pfstamp)
+- 3beb811634 12-23 01:51 `Merge branch 'main' into labbugs2` (-)
+- dce3ae4b55 12-23 01:51 `Merge branch 'main' into pfstamp` (-)
+- 6805939438 12-23 01:46 `Merge agent/gscorpus: Merge branch 'main' into gscorpus` (gscorpus)
+- 3b08043150 12-23 01:44 `Merge branch 'main' into gscorpus` (-)
+- bb251b2c49 12-23 01:42 `Merge agent/qsmeasure: Merge branch 'main' into qsmeasure` (qsmeasure)
+- 3e7201564e 12-23 01:42 `Merge agent/hygdocsonly: Merge branch 'main' into hygdocsonly` (hygdocsonly)
+- ddd706157f 12-23 01:39 `Merge branch 'main' into qsmeasure` (-)
+- 562b1e050c 12-23 01:39 `Merge branch 'main' into hygdocsonly` (-)
 <!-- statusgen:end -->

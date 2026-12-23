@@ -110,8 +110,8 @@ func TestFullKitAndPotionPriceKnobs(t *testing.T) {
 			g.r.poll()
 			s := g.r.latest()
 			c := &g.r.e.Tune.Campaign
-			if c.FullKitPotions != 4 || g.r.e.Tune.Resource.PotionTripMinGold != 30 || g.r.e.Tune.Resource.GearGateLevel != 5 {
-				t.Fatalf("defaults moved: %d %d %d", c.FullKitPotions, g.r.e.Tune.Resource.PotionTripMinGold, g.r.e.Tune.Resource.GearGateLevel)
+			if c.FullKitPotions != 4 || g.r.e.Tune.Resource.KitPotionGold != 30 || g.r.e.Tune.Resource.GearGateLevel != 5 {
+				t.Fatalf("defaults moved: %d %d %d", c.FullKitPotions, g.r.e.Tune.Resource.KitPotionGold, g.r.e.Tune.Resource.GearGateLevel)
 			}
 			base := g.r.fullKit(s)
 			c.FullKitPotions = 6
