@@ -201,8 +201,10 @@ func TargetsDone(asserts []Assert, quests map[int]uint16) (done, unknown []strin
 	for _, a := range asserts {
 		switch a.Kind {
 		case AQuestBits:
-			if a.Set != 0 && quests[a.Record]&a.Set == a.Set {
+			if a.Set != 0 && quests[a.Record]&a.Set == a.Set && (a.SetAny == 0 || quests[a.Record]&a.SetAny != 0) {
 				done = append(done, fmt.Sprintf("quest record %d already has bits 0x%x", a.Record, a.Set))
+			} else if a.Set == 0 && a.SetAny != 0 && quests[a.Record]&a.SetAny != 0 {
+				done = append(done, fmt.Sprintf("quest record %d already has one of bits 0x%x", a.Record, a.SetAny))
 			}
 		case ABossKilled:
 			b, ok := bosses[strings.ToLower(a.Code)]
