@@ -26,6 +26,9 @@ const (
 	wSuperior   = 1.15
 	wCasterBase = 8.0
 	wWeaponDmg  = 0.4
+	// wLauncher lifts a bow or crossbow above every melee weapon for a build that shoots: its skills need a launcher in
+	// the main hand (gear.SkillUsable), so a Scepter with more damage is worth less than a Short Bow (amazoncast probe).
+	wLauncher   = 1000
 	wAllSkills  = 40.0
 	wClassSkill = 30.0
 	wTabSkill   = 25.0
@@ -89,7 +92,10 @@ type Cand struct {
 }
 
 // slotsFor maps a base item to the body locations it can be worn at; nil for non-equipment.
-func slotsFor(db *data.DB, b *data.ItemBase) []int {
+//
+// launcher is true when the character's build shoots with a bow or crossbow (its "ammo" path is "bow", build.go); only
+// then does a launcher have a slot. Every other class and build keeps the old rule: a missile weapon has none.
+func slotsFor(db *data.DB, b *data.ItemBase, launcher bool) []int {
 	switch {
 	case b.Kind == data.KindMisc:
 		switch {
@@ -112,7 +118,7 @@ func slotsFor(db *data.DB, b *data.ItemBase) []int {
 	case db.IsA(b.Type, "shld"):
 		return []int{d2.BodyLHand}
 	case b.Kind == data.KindWeapon && db.IsA(b.Type, "weap"):
-		if db.IsA(b.Type, "miss") { // bows, crossbows, javelins: a Sorceress has no use for them
+		if db.IsA(b.Type, "miss") && !launcher { // bows, crossbows, javelins: a Sorceress has no use for them
 			return nil
 		}
 		return []int{d2.BodyRHand}
@@ -143,6 +149,11 @@ func classOf(db *data.DB, typ string, seen map[string]bool) string {
 
 // Candidate rates one item unit for player p. st is the item's stat list (nil when unreadable or unidentified).
 func Candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats) Cand {
+	return candidate(db, p, u, st, false)
+}
+
+// candidate is Candidate for a character whose build wants a launcher (Leveler.cand reads that from the build).
+func candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats, wantLauncher bool) Cand {
 	c := Cand{Unit: u}
 	if u.Item == nil || db == nil || u.Class < 0 || u.Class >= len(db.Items) {
 		c.Why = "unknown item"
@@ -156,7 +167,7 @@ func Candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats) Cand {
 		c.Name = b.Display
 	}
 	c.Ranged = gear.Equipped{Weapon: b.Code}.Launcher() || gear.IsA(b.Type, "bowq") || gear.IsA(b.Type, "xboq")
-	c.Slots = slotsFor(db, b)
+	c.Slots = slotsFor(db, b, wantLauncher)
 	c.Req, c.Reasons = itemReasons(db, p, u, b, st, c.Slots)
 	if len(c.Reasons) > 0 {
 		c.Why = c.Reasons[0].Text
@@ -184,6 +195,9 @@ func Candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats) Cand {
 	}
 	c.st = st
 	c.Score = scoreOf(db, pref, b, it, st, ctxFor(p, it, st))
+	if wantLauncher && c.Ranged && b.Kind == data.KindWeapon {
+		c.Score += wLauncher
+	}
 	c.Price = estimatePrice(b, it, st)
 	return c
 }

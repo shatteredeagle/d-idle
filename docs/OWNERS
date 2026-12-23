@@ -372,6 +372,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassin.go  credit-runner  assassin-range-trap
 internal/combat/assassinband_test.go  credit-runner  assassinmana
+internal/combat/bandratchet_test.go  credit-runner  amazonlauncher
 internal/combat/bandratchet_test.go  credit-runner  drustartband-hero
 internal/combat/bandratchet_test.go  credit-runner  necroband
 internal/combat/bandratchet_test.go  credit-runner  slband-ratchet
@@ -469,6 +470,7 @@ internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  census3h
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
+internal/gear/gear.go  credit-runner  amazonlauncher
 internal/gear/gear.go  credit-runner  necroslstart
 internal/gearscore/  credit-runner  gsderivedef
 internal/gearscore/  credit-runner  gsderiverate
@@ -479,13 +481,16 @@ internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/margin.go  credit-runner  gsmargin
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
+internal/leveler/amazonlauncher_test.go  credit-runner  amazonlauncher
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
+internal/leveler/equip.go  credit-runner  amazonlauncher
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/gearmargin.go  credit-runner  gsmargin
 internal/leveler/gearmargin_test.go  credit-runner  gsmargin
+internal/leveler/score.go  credit-runner  amazonlauncher
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
@@ -519,10 +524,14 @@ internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
 internal/plandata/build-catalog.json  credit-runner  slbuildsdata
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necroslstart
+internal/plandata/build-sololeveling_amazon_javazon.json  credit-runner  amazonlauncher
 internal/plandata/build-sololeveling_amazon_javazon.json  credit-runner  amazonslammo
+internal/plandata/build-sololeveling_amazon_leveling.json  credit-runner  amazonlauncher
 internal/plandata/build-sololeveling_amazon_leveling.json  credit-runner  amazonslammo
 internal/plandata/build-sololeveling_amazon_start.json  credit-runner  amazonband
+internal/plandata/build-sololeveling_amazon_start.json  credit-runner  amazonlauncher
 internal/plandata/build-sololeveling_amazon_start.json  credit-runner  amazonslammo
+internal/plandata/build-sololeveling_amazon_witchyzon.json  credit-runner  amazonlauncher
 internal/plandata/build-sololeveling_amazon_witchyzon.json  credit-runner  amazonslammo
 internal/plandata/build-sololeveling_assassin_start.json  credit-runner  assassinmana
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstartband
@@ -583,6 +592,7 @@ internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/pprofapi.go  credit-runner  pprofroutes
 internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
+release/gates.json  credit-runner  amazonlauncher
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  census3h
