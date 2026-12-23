@@ -1,10 +1,11 @@
 ---
 id: TASK-75462
 title: 'manatriplog: log every mana trip decision and purchase'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:48:00Z'
+updated_date: '2026-12-23T02:52:00Z'
 labels:
   - bot
   - chore

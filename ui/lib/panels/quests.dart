@@ -90,12 +90,58 @@ class QChunk {
   final QAction? action;
 }
 
+/// The additive `bossReady` object of a boss row (card bossready-api, TASK-75468): levels only, no resist floor. Null
+/// when the server left it out; a missing number is never guessed.
+class BossReady {
+  BossReady._(
+    this.level,
+    this.recommended,
+    this.recommendedMerc,
+    this.floor,
+    this.floorMerc,
+    this.gap,
+    this.gapMerc,
+  );
+  final int level, recommended, recommendedMerc, floor, floorMerc, gap, gapMerc;
+
+  static BossReady? from(Object? o) {
+    if (o is! Map) return null;
+    int? n(String k) => (o[k] as num?)?.toInt();
+    final rec = n('recommended'), flo = n('floor'), gap = n('gap');
+    if (rec == null || flo == null || gap == null) return null;
+    return BossReady._(
+      n('level') ?? 0,
+      rec,
+      n('recommendedMerc') ?? rec,
+      flo,
+      n('floorMerc') ?? flo,
+      gap,
+      n('gapMerc') ?? gap,
+    );
+  }
+
+  /// Player words. U (unverified wording): the UI does not know whether the merc lives, so both gaps are named.
+  String line(String boss) {
+    final lead = '$boss: aim for level $recommended ($floor is the least)';
+    if (gap <= 0) return '$lead. You are there.';
+    String lv(int n) => n == 1 ? '1 level' : '$n levels';
+    final merc = gapMerc < gap
+        ? gapMerc <= 0
+              ? ', none with your mercenary'
+              : ', ${lv(gapMerc)} with your mercenary'
+        : '';
+    return '$lead. You are ${lv(gap)} short$merc.';
+  }
+}
+
 class QItem {
   QItem(Map<String, dynamic> j)
     : id = j['id'] as String? ?? '',
       title = j['title'] as String? ?? '',
       act = (j['act'] as num?)?.toInt() ?? 0,
       state = j['state'] as String? ?? '',
+      boss = j['boss'] as String? ?? '',
+      bossReady = BossReady.from(j['bossReady']),
       auto = j['auto'] as bool? ?? false,
       autoOk = j['autoOk'] as bool? ?? false,
       chunks = [
@@ -104,6 +150,10 @@ class QItem {
       ];
   final String id, title, state;
   final int act;
+
+  /// The act boss this row kills (empty for other rows) and its readiness, when the server served one.
+  final String boss;
+  final BossReady? bossReady;
 
   /// The player's opt-in to have the board start this quest by itself when safe, and whether the data allows it (V
   /// questboard.QuestRow Auto, AutoOK).
@@ -156,6 +206,12 @@ class QuestsView {
   final String reason, caption, stripQuest, npc;
   final int stepNo, stepCount;
   final List<QItem> quests;
+
+  /// The quests of [act] that count on the meter: the act's own quests, not the "sail east" hop to the next one.
+  List<QItem> actQuests(int act) => [
+    for (final q in quests)
+      if (q.act == act && !q.id.endsWith('_done')) q,
+  ];
 }
 
 enum QuestsState { loading, ok, error }

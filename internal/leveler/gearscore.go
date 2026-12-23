@@ -1,6 +1,8 @@
 package leveler
 
 import (
+	"fmt"
+
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/gearscore"
@@ -63,15 +65,15 @@ func heroOf(p *d2.Player) gearscore.Hero {
 
 // rescoreGear replaces Score of the worn items (eq, rated as what the slot adds on top of the rest of the gear) and of
 // cands (rated as replacing what is worn in their first slot) with the gear score. A pinned slot keeps its score, an
-// item or class the weights do not know keeps scoreOf (never silently: the error is logged once per call).
-func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) {
+// item the weights cannot read keeps scoreOf. A class the weights do not know is an error naming it (build flexibility:
+// no silent fallback); on an error the scores already replaced stay and the caller must not go on with mixed scores.
+func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error {
 	if p == nil {
-		return
+		return nil
 	}
 	w, err := gearscore.Default()
 	if err != nil {
-		l.e.Log.Warn("leveler: gear score weights", "err", err)
-		return
+		return fmt.Errorf("leveler: gear score weights: %w", err)
 	}
 	h := heroOf(p)
 	for slot, c := range eq {
@@ -84,8 +86,7 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) {
 		}
 		r, err := w.Score(it, h, &it)
 		if err != nil {
-			l.e.Log.Warn("leveler: gear score", "err", err)
-			return
+			return fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
 		}
 		c.Score = r.Score
 		eq[slot] = c
@@ -106,9 +107,9 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) {
 		}
 		r, err := w.Score(it, h, rep)
 		if err != nil {
-			l.e.Log.Warn("leveler: gear score", "err", err)
-			return
+			return fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
 		}
 		cands[i].Score = r.Score
 	}
+	return nil
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-75461
 title: 'leavefallog: log each leave-fall to the next rung'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:48:00Z'
+updated_date: '2026-12-23T02:52:00Z'
 labels:
   - bot
   - chore

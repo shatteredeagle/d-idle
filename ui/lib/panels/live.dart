@@ -18,6 +18,7 @@ import '../state/pause_model.dart';
 import 'health_strip.dart';
 import 'whyline.dart' show worstOf;
 import 'quest_strip.dart';
+import 'quests.dart' show QuestsView;
 
 String agoWord(double s) => s < 5
     ? 'now'
@@ -175,7 +176,11 @@ class LivePanel extends StatelessWidget {
       HealthStrip(health: health),
       gap,
       if (progress != null) ...[progress!, gap],
-      QuestStrip(board: vm.board, error: vm.boardError),
+      QuestStrip(
+        board: vm.board,
+        error: vm.boardError,
+        quests: vm.board == null ? null : QuestsView(vm.board!.raw),
+      ),
       if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
       if (vm.actionMsg.isNotEmpty) ...[
         SizedBox(height: t.space('x1')),

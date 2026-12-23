@@ -347,28 +347,25 @@
 | baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | tsd4 | proposed | - | `docs/research/timedstate-d4-gate.md`<br>`tools/emu/tsd4_put.py`<br>`tools/emu/tsd4_rows.py` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
-| leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go`<br>`internal/combat/fighter.go` | - |
-| manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
 | cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
-| bossready-api | proposed | - | `internal/api/`<br>`internal/questboard/bossready.go`<br>`internal/questboard/bossready_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/testdata/`<br>`docs/contracts/backend-contract.md` | - |
-| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
+| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyapi | proposed | - | `internal/watch/notifyapi.go`<br>`internal/watch/notifyapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/glance.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/testdata/`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
-| gsunknown | proposed | - | `internal/leveler/gearscore.go` | - |
+| gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
+| bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -415,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3cdce33f1 12-22 22:16 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
+- 4b99d92e1c 12-22 22:14 `Merge branch 'main' into notifywire` (-)
+- e86bffc9db 12-22 22:05 `Merge agent/gsunknown: Merge branch 'main' into gsunknown` (gsunknown)
+- a4ed74bfc2 12-22 22:01 `Merge branch 'main' into gsunknown` (-)
+- ce1ead6a36 12-22 21:57 `Merge agent/bossreadyui: Merge branch 'main' into bossreadyui` (bossreadyui)
+- aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
+- 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
+- a6b0fbbce3 12-22 21:45 `Merge branch 'main' into bossreadydoc` (-)
 - dc64fc1d17 12-22 21:37 `Merge agent/potiondrink2b: Merge branch 'main' into potiondrink2b` (potiondrink2b)
 - 563481758f 12-22 21:35 `Merge branch 'main' into potiondrink2b` (-)
-- 39d779e743 12-22 21:25 `Merge agent/notifyapi: Merge branch 'main' into notifyapi` (notifyapi)
-- 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
-- 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
-- 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
-- be6905b574 12-22 21:19 `Merge branch 'main' into notifyapi` (-)
-- 189d306593 12-22 21:19 `Merge branch 'main' into bossready-api` (-)
-- fcbb6bae19 12-22 21:19 `Merge branch 'main' into manatriplog` (-)
-- cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 <!-- statusgen:end -->
