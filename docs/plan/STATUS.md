@@ -375,6 +375,7 @@
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | ladder1 | proposed | - | `docs/research/pr-ladder1-determinism-tests-evidence-pack.md` | - |
+| runjanitor | proposed | - | `docs/process/run-retention.md` | - |
 | slaudit | in-progress | - | `docs/research/sololeveling-alignment-audit-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -422,7 +423,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 67b82a49fd 12-23 11:24 `Merge agent/runjanitor: Merge branch 'main' into runjanitor` (runjanitor)
 - 775caee43f 12-23 11:24 `Merge agent/sl-audit: Merge branch 'main' into sl-audit` (sl-audit)
+- e1faeddedd 12-23 11:19 `Merge branch 'main' into runjanitor` (-)
 - 687049c7ee 12-23 11:19 `Merge branch 'main' into sl-audit` (-)
 - 4200c43e61 12-23 11:19 `Merge agent/ladder1: Merge branch 'main' into ladder1` (ladder1)
 - 02d1936f3f 12-23 11:14 `Merge branch 'main' into ladder1` (-)
@@ -430,6 +433,4 @@
 - b323f21bf4 12-23 11:02 `Merge branch 'main' into act2plan` (-)
 - a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
 - 04553a8d82 12-23 10:47 `Merge branch 'main' into upstream15` (-)
-- 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
-- b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
 <!-- statusgen:end -->
