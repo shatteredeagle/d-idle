@@ -412,6 +412,7 @@
 | slgamble | proposed | - | `internal/town/gamble.go` | - |
 | slcubing | proposed | - | `internal/cubejobs/jobs.go` | - |
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
+| jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | verifyl2 | proposed | - | `docs/upstream/verifier-ladder2-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -460,6 +461,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6dd2ed2d97 12-23 13:43 `Merge agent/jnlcap: Merge branch 'main' into jnlcap` (jnlcap)
+- 1cfd56b060 12-23 13:39 `Merge branch 'main' into jnlcap` (-)
 - 6f84ef7296 12-23 13:37 `Merge agent/r5pierce: Merge branch 'main' into r5pierce` (r5pierce)
 - deb581a015 12-23 13:35 `Merge branch 'main' into r5pierce` (-)
 - c48d76fd7a 12-23 13:29 `Merge agent/piercepack: Merge branch 'main' into piercepack` (piercepack)
@@ -468,6 +471,4 @@
 - b05ab9fff6 12-23 13:22 `Merge agent/verifyl1: Merge branch 'main' into verifyl1` (verifyl1)
 - e5b9f50316 12-23 13:22 `Merge agent/ladder2b: Merge branch 'main' into ladder2b` (ladder2b)
 - 291447e960 12-23 13:22 `Merge agent/ladder1b: Merge branch 'main' into ladder1b` (ladder1b)
-- 9c18d40c1c 12-23 13:17 `Merge branch 'main' into verifyl2` (-)
-- 1fa016535b 12-23 13:16 `Merge branch 'main' into verifyl1` (-)
 <!-- statusgen:end -->
