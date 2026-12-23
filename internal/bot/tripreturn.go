@@ -2,8 +2,19 @@ package bot
 
 import (
 	"context"
+	"errors"
 	"fmt"
 )
+
+// walkRefusedTooWeak: the walk was refused by a guard whose need is too_weak (level, gear). Taking the portal after that
+// only puts the hero where the guard just said it must not be (Amazon 6210: Andariel's room after ten emergency trips).
+func walkRefusedTooWeak(err error) bool {
+	var ref *Refused
+	if errors.As(err, &ref) {
+		return ref.Need == "too_weak"
+	}
+	return errors.Is(err, errAreaGated) && needOf("", err.Error()) == "too_weak"
+}
 
 // portalLandsBurned: the town portal leads to where the last scroll was read, not to the zone the trip returns to. When
 // the two differ and the landing zone is not allowed or a stale pack stands there, the portal would drop it into the
@@ -41,6 +52,10 @@ func (r *Runner) returnToField(ctx context.Context, level int, redirected bool) 
 		r.e.Log.Info("back to field: portal lands in a burned zone, walking instead", "area", level, "name", r.areaName(level))
 		err := r.travelTo(ctx, level)
 		if err == nil || ctx.Err() != nil {
+			return err
+		}
+		if walkRefusedTooWeak(err) {
+			r.e.Log.Info("back to field: walk refused too_weak, not taking the portal", "area", level, "name", r.areaName(level), "err", err)
 			return err
 		}
 		r.e.Log.Warn("back to field: walk failed, taking the portal", "err", err)

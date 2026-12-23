@@ -364,7 +364,7 @@
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gscorpus | in-progress | - | `internal/gearscore/` | - |
 | gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
-| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go` | - |
+| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/gearscore_scenarios_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/gearscore/corpus_test.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
 | gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
@@ -378,6 +378,14 @@
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
+| sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
+| amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
+| returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
+| amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |
+| amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
+| savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
+| tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -424,14 +432,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 3373eabc96 12-23 01:58 `Merge agent/stopgracecap: Merge branch 'main' into stopgracecap` (stopgracecap)
-- 98158c2361 12-23 01:56 `Merge branch 'main' into stopgracecap` (-)
-- c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
-- 0b516a9a6d 12-23 01:53 `Merge agent/pfstamp: Merge branch 'main' into pfstamp` (pfstamp)
-- 3beb811634 12-23 01:51 `Merge branch 'main' into labbugs2` (-)
-- dce3ae4b55 12-23 01:51 `Merge branch 'main' into pfstamp` (-)
-- 6805939438 12-23 01:46 `Merge agent/gscorpus: Merge branch 'main' into gscorpus` (gscorpus)
-- 3b08043150 12-23 01:44 `Merge branch 'main' into gscorpus` (-)
-- bb251b2c49 12-23 01:42 `Merge agent/qsmeasure: Merge branch 'main' into qsmeasure` (qsmeasure)
-- 3e7201564e 12-23 01:42 `Merge agent/hygdocsonly: Merge branch 'main' into hygdocsonly` (hygdocsonly)
+- 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
+- ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
+- 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
+- d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
+- 1a56c1a67c 12-23 02:35 `Merge agent/savepointforget: Merge branch 'main' into savepointforget` (savepointforget)
+- 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
+- b013ea0c85 12-23 02:34 `Merge agent/returnfieldwalk: Merge branch 'main' into returnfieldwalk` (returnfieldwalk)
+- 6c58bbed0d 12-23 02:29 `Merge branch 'main' into savepointforget` (-)
+- bcf2588a6b 12-23 02:29 `Merge branch 'main' into amazonandyrow` (-)
+- c12a6aa804 12-23 02:29 `Merge branch 'main' into returnfieldwalk` (-)
 <!-- statusgen:end -->
