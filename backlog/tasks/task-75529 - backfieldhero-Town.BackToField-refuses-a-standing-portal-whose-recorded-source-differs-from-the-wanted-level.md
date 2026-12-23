@@ -27,6 +27,7 @@ started: 2026-12-23
 owns:
   - "internal/town/trip.go"
   - "internal/town/backtofield_stale_test.go"
+  - "internal/town/town_test.go"
 exclusive: []
 contracts: []
 ---
