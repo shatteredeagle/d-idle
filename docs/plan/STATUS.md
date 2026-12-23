@@ -378,6 +378,7 @@
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
+| sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
 | amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -426,6 +427,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee629c84c8 12-23 02:26 `Merge agent/sorcdoor1study: Merge branch 'main' into sorcdoor1study` (sorcdoor1study)
+- b5aec75943 12-23 02:24 `Merge branch 'main' into sorcdoor1study` (-)
 - ca42091422 12-23 02:22 `Merge agent/act2bwindow3: Merge branch 'main' into act2bwindow3` (act2bwindow3)
 - 4bef741cf3 12-23 02:18 `Merge branch 'main' into act2bwindow3` (-)
 - 7b3c704e34 12-23 02:12 `Merge agent/gssrcfixbot: Merge branch 'main' into gssrcfixbot` (gssrcfixbot)
@@ -434,6 +437,4 @@
 - f7585355f6 12-23 02:08 `Merge agent/amazonbossstudy: Merge branch 'main' into amazonbossstudy` (amazonbossstudy)
 - 1c45a7bd7a 12-23 02:06 `Merge branch 'main' into amazoncastbug` (-)
 - df154b1d07 12-23 02:06 `Merge branch 'main' into amazonbossstudy` (-)
-- 3373eabc96 12-23 01:58 `Merge agent/stopgracecap: Merge branch 'main' into stopgracecap` (stopgracecap)
-- ac69a305d4 12-23 01:56 `Merge remote-tracking branch 'origin/main' into agent/gssrcfixbot` (-)
 <!-- statusgen:end -->

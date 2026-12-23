@@ -283,6 +283,7 @@ docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
+docs/probes/sorcdoor1-cause-2026-12-23.md  credit-runner  sorcdoor1study
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
