@@ -1,10 +1,13 @@
 ---
 id: TASK-75475
-title: 'notifyship: notify settings writer, vault-full on by default, edge-triggered monitor'
-status: Proposed
+title: >-
+  notifyship: notify settings writer, vault-full on by default, edge-triggered
+  monitor
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T00:06:00Z'
+updated_date: '2026-12-23T04:35:00Z'
 labels:
   - bot
   - feature

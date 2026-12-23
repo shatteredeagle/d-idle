@@ -155,17 +155,15 @@ cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
-cmd/d2bot/ladder.go  credit-runner  notifywire
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
-cmd/d2bot/notifywire.go  credit-runner  notifywire
-cmd/d2bot/notifywire_test.go  credit-runner  notifywire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
+cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -180,10 +178,6 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
-cmd/didlebundle/monitor.go  credit-runner  notifyship
-cmd/didlebundle/notify.go  credit-runner  notifyship
-cmd/didlebundle/notifycmd.go  credit-runner  notifyship
-cmd/didlebundle/settings.go  credit-runner  notifyship
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
@@ -269,6 +263,7 @@ docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
+docs/probes/dx-wirelive.md  credit-runner  dxlabcut
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
@@ -425,7 +420,6 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
-internal/didleupdate/autocheck.go  credit-runner  notifyship
 internal/env/retired_*.go  credit-runner  census2bh
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
@@ -475,15 +469,7 @@ internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
-internal/leveler/equip.go  credit-runner  gsunknown
-internal/leveler/equip_test.go  credit-runner  gsunknown
-internal/leveler/gearscore.go  credit-runner  gsunknown
-internal/leveler/gearscore_unknown_test.go  credit-runner  gsunknown
-internal/leveler/playerequip.go  credit-runner  gsunknown
-internal/leveler/playerequip_test.go  credit-runner  gsunknown
 internal/leveler/score.go  credit-runner  barbduals-wire
-internal/leveler/shop.go  credit-runner  gsunknown
-internal/leveler/shop_test.go  credit-runner  gsunknown
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
@@ -599,6 +585,7 @@ tools/codegraph-init.sh  credit-runner  cgdeploy
 tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
+tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
@@ -616,6 +603,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
@@ -648,6 +636,7 @@ tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  credit-runner  gsrows
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data

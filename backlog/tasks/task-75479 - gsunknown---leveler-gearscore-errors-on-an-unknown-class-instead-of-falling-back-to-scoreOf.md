@@ -1,10 +1,13 @@
 ---
 id: TASK-75479
-title: "gsunknown: leveler gearscore errors on an unknown class instead of falling back to scoreOf"
-status: Proposed
+title: >-
+  gsunknown: leveler gearscore errors on an unknown class instead of falling
+  back to scoreOf
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T01:52:00Z'
+updated_date: '2026-12-23T04:34:00Z'
 labels:
   - bot
   - chore
