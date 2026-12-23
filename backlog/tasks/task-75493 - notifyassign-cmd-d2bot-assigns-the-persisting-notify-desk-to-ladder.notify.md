@@ -18,7 +18,8 @@ branch: agent/notifyassign
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: d2dbackend assigns didleupdate.NewNotifyDesk(<o.data>/didle.json) to ladder.notify when o.data is set (nil otherwise: routes absent); offline test passes"
+evidence: "go vet + go test -p 1 ./cmd/d2bot ok; GOOS=windows go vet ./cmd/d2bot ./internal/didleupdate ok"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "GET /api/notify on a running bot answers 200 with the events and a POST survives a restart (didle.json notify object)"
@@ -38,7 +39,7 @@ Coordinator order 2026-12-22 (option b): an unsaved toggle is worse than no rout
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 d2dbackend.go next to o.ladder.labels: o.ladder.notify = didleupdate.NewNotifyDesk(filepath.Join(dataDir, "didle.json")) (dataDir as the launcher resolves it; if d2bot has no data dir, a nil desk and say so in the report)
-- [ ] #2 test: the ladder gets a desk satisfying watch.NotifyDesk, SetEvent rejects an unknown kind, and the memNotifyDesk default stays for tests only
+- [x] #1 d2dbackend.go next to o.ladder.labels: o.ladder.notify = didleupdate.NewNotifyDesk(filepath.Join(dataDir, "didle.json")) (dataDir as the launcher resolves it; if d2bot has no data dir, a nil desk and say so in the report)
+- [x] #2 test: the ladder gets a desk satisfying watch.NotifyDesk, SetEvent rejects an unknown kind, and the memNotifyDesk default stays for tests only
 - [ ] #3 Live check: GET /api/notify on a running bot answers 200 with the events and a POST survives a restart (didle.json notify object) (live check)
 <!-- AC:END -->
