@@ -30,6 +30,8 @@ owns:
   - "release/features.json"
   - "docs/automation-unlocks.md"
   - "docs/knobs.md"
+  - "tools/provingground/scenarios/apppreset.json"
+  - "internal/automation/automation_test.go"
   - "cmd/d2bot/automation_test.go"
   - "cmd/d2bot/automation_baal_synth_test.go"
 exclusive: []
