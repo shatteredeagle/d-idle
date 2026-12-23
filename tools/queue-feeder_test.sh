@@ -22,6 +22,7 @@ M
 cat > "$T/pre" <<'M'
 #!/bin/bash
 [ "$(basename "$PWD")" = wt-badpre ] && { echo "preflight: 1 failure"; exit 1; }
+echo "$PWD" >> "$FAKE_DIR/precalls"
 echo "preflight clean"
 M
 chmod +x "$T/mergeq" "$T/pre"
@@ -31,13 +32,15 @@ run() { (cd "$R" && "$R/tools/queue-feeder.sh" --list "$T/list" --skip "$T/skip"
 touch "$T/skip"
 
 run --dry-run >/dev/null; [ ! -s "$T/calls" ] && ok "dry run adds nothing" || bad "dry run called mergeq"
+[ ! -s "$T/precalls" ] && ok "dry run does not run the preflight" || bad "dry run called QF_PREFLIGHT"
 grep -q "DRY-RUN would add agent/good" "$T/log" && ok "dry run names the branch" || bad "dry run line"
 grep -q "HOLD agent/dirty: worktree .* is dirty" "$T/log" && ok "dirty worktree held" || bad "dirty not held"
-grep -q "HOLD agent/badpre: preflight not clean" "$T/log" && ok "failed preflight held" || bad "preflight not held"
 grep -q "HOLD agent/lost: no worktree" "$T/log" && ok "missing worktree held" || bad "lost"
 grep -q tapsafe "$T/log" && bad "tapsafe was touched" || ok "builtin skip list honoured"
 
 run --once >/dev/null; rc=$?
+grep -q "HOLD agent/badpre: preflight not clean" "$T/log" && ok "real mode holds a failed preflight" || bad "preflight not held"
+[ -s "$T/precalls" ] && ok "real mode runs the preflight" || bad "real mode skipped the preflight"
 [ "$rc" = 0 ] && [ "$(grep -c '^add ' "$T/calls")" = 1 ] && grep -q '^add agent/good' "$T/calls" && ok "--once adds exactly the first clean branch" || bad "once: rc $rc, calls: $(cat "$T/calls")"
 grep -q "agent/good	merged" "$T/state" && ok "merged recorded in the state file" || bad "state: $(cat "$T/state")"
 : > "$T/calls"; run >/dev/null; [ ! -s "$T/calls" ] && ok "merged branch is not added again" || bad "re-added"
