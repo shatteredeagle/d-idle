@@ -15,7 +15,7 @@ priority: medium
 ordinal: 69306000
 card: "ladder2"
 no_milestone: "decomp lane, outside the coordinator queue"
-branch: agent/ladder2
+branch: agent/ladder2b
 lane: next
 verified: U
 owns:
