@@ -65,7 +65,9 @@ How the 18 differing blocks were settled (the d2dctl tests pin the old replies a
 |---|---|---|
 | replaced in place by the recorded reply, tag V | `lockstep-on`, `step-free-running` | recorded text of this binary |
 | `[superseded]` (a client test pins the old reply; the recorded block lives in the new `recorded.txt`, V) | `items`, `debug players`, `debug presets`, `debug objectlist`, `debug itemat 9`, `debug states`, `debug passives`, `debug grid 5`, `item decode`, `item price`, `item price ... Akara` | the old block is skipped by wirecheck and keeps its tag |
-| `[verb-absent]` (this binary lacks the verb; not faked: wirecheck passes it as a note only while the binary refuses it) | `hash`, `events-since-0`, `item reward-state`, `quest status`, `quest text` | marker in the source= text |
+| `[verb-absent]` (this binary lacks the verb; not faked: wirecheck passes it as a note only while the binary refuses it) | `item reward-state`, `quest status`, `quest text` | marker in the source= text |
+| `[verb-absent-on-shipped]` (goldenmark, 2026-12-22: the verb exists only on the runner line; passes as a note when the binary refuses it and when it answers ok, values not compared) | `hash`, `events-since-0` | marker in the source= text |
+| `[line-reply]` (goldenmark: the payload carries free-text tooltip lines that differ between builds; `[` header lines compared by grammar and count, indented lines ignored) | `items-recorded` | marker in the source= text |
 
 `recorded.txt` (19 blocks, header `safe-on-fresh-hero`, one private engine with all four lab flags) also holds the first recorded replies of the write verbs
 `item create` (stash, pack, duplicate key, short hex), `vault stats`, `item decode` and `item price` on a real item (the `hp1` bytes of the fresh hero's own
