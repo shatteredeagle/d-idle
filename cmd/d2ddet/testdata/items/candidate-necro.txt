@@ -1,0 +1,25 @@
+[wnd loc=1 slot=4 q=2 panel=0 id=8 size=1x2 at=0,0]
+  Wand
+  One-Hand Damage: 2 to 4
+  Durability: 15 of 15
+  Staff Class - Fast Attack Speed
+  +1 to Skeleton Mastery (Necromancer Only)
+  +1 to Raise Skeleton (Necromancer Only)
+  +50% Damage to Undead
+[hp1 loc=2 slot=0 q=2 panel=0 id=9 size=1x1 at=0,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=10 size=1x1 at=1,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=11 size=1x1 at=2,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=12 size=1x1 at=3,0]
+  Minor Healing Potion
+  Points: 30
+[tsc loc=0 slot=0 q=2 panel=1 id=13 size=1x1 at=9,3]
+  Scroll of Town Portal
+[isc loc=0 slot=0 q=2 panel=1 id=14 size=1x1 at=9,2]
+  Scroll of Identify
+ok

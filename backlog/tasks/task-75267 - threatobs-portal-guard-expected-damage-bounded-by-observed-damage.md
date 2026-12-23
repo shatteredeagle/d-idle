@@ -16,12 +16,12 @@ priority: medium
 ordinal: 69152000
 card: "threatobs"
 no_milestone: "architecture review NOW set (owner approved 2026-12-20)"
-branch: agent/threatobs
+branch: agent/lab-cards-2026-12-22c
 lane: next
 ship: on
 evidence: go test -count=1 -p 1 ./internal/combat/... ./internal/resource/... (TestCastGuardObservedBound, TestHitTrail, TestPortalGuardObservedBoundTwoBuilds)
 verified: U
-result: "merged, not verified live: the cast guard estimate is capped by the life actually lost over the last 5 s once a hit was seen (resource.HitTrail, CastGuard.ObsDps); the static estimate is the prior before the first hit; no new knob, castGuardMode 0..3 unchanged; applied on the fighter safety path"
+result: "merged, not verified live: the cast guard estimate is capped by the life actually lost over the last 5 s once a hit was seen (resource.HitTrail, CastGuard.ObsDps); the static estimate is the prior before the first hit; no new knob, castGuardMode 0..3 unchanged; applied on the fighter safety path lane-lab group read 2026-12-22 on the old-pin lightning arms (row level.fresh-andariel-sorc-b-recert, pin acbdbb7324, seeds 6113 6114 6116, ages 2175/2043/2194, no pauses; raw panel and counters in the lab group read file): 'portal cast refused' lines 138/172/59 (one arm per count); expected damage in them median 59/57/48, p90 102/98/71, max 234/306/79 at life 18-76; no refusal near the old 17,691 expected-damage case; no observed-damage (ObsDps) log counter exists (0 lines), so the bound is read from the refusal text only. The AC 3 box is for the coordinator to tick."
 live_check: "lane-lab: refused portal casts per vh under 2 in the next arm group; deaths per arm not above control"
 owns:
   - "internal/combat/fighter.go"
