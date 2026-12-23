@@ -14,12 +14,12 @@ priority: medium
 ordinal: 69282000
 card: "act2bsmith"
 no_milestone: "found by an earned lab run of the act2b row"
-branch: agent/act2bwindow
+branch: agent/act2bwindow3
 lane: next
 verified: U
 partial: true
 partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+result: "merged, not verified live; window 600 -> 1500 s (U: one sample each); lane-lab reruns 6211"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
@@ -35,7 +35,7 @@ Why: row level.fresh-andariel-b-recert-act2b went RED on seed 6211 although Anda
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 decision recorded: widen the row window or change the quest order
+- [x] #1 decision recorded: widen the row window or change the quest order
 - [ ] #2 act2b seeds 6210 and 6211 both GREEN with writes after start 0
 <!-- AC:END -->
 
