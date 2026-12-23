@@ -1,10 +1,11 @@
 ---
 id: TASK-75701
 title: 'dolab: DigitalOcean lab feasibility research'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:40:00Z'
+updated_date: '2026-12-23T17:12:00Z'
 labels:
   - docs
   - research
