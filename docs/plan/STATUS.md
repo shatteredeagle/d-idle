@@ -286,7 +286,7 @@
 | forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
-| census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
+| census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`internal/combat/resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`internal/env/retired_combat_lowManaWaitMs.go`<br>`internal/env/retired_resource_futileStep.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
 | census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
@@ -409,14 +409,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 59c26dd4e1 12-23 00:34 `Merge agent/census3h: Merge branch 'main' into census3h` (census3h)
+- b6ec378a7f 12-23 00:30 `Merge branch 'main' into census3h` (-)
 - cddfed803e 12-23 00:23 `Merge agent/slbuildsrows: Merge branch 'main' into slbuildsrows` (slbuildsrows)
 - c723a1fca6 12-23 00:19 `Merge branch 'main' into slbuildsrows` (-)
+- 8957d709b6 12-23 00:18 `Merge origin/main into census3h; config_hash ad7fa5271125` (-)
 - 0aa41e8776 12-23 00:17 `Merge agent/stdmissing: Merge branch 'main' into stdmissing` (stdmissing)
 - b1cc9460a4 12-23 00:14 `Merge branch 'main' into stdmissing` (-)
 - 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
 - 3ea02dceb6 12-22 23:59 `Merge branch 'main' into queuespeed2` (-)
 - 4f0582369d 12-22 23:50 `Merge agent/slbuildsdata: Merge branch 'main' into slbuildsdata` (slbuildsdata)
-- 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
-- cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
-- e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
 <!-- statusgen:end -->

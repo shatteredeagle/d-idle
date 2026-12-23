@@ -159,6 +159,7 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
+cmd/d2bot/resource_test.go  credit-runner  census3h
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
@@ -400,6 +401,7 @@ internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
+internal/combat/resource.go  credit-runner  census3h
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  necroband
 internal/combat/trap.go  credit-runner  assassin-range-trap
@@ -425,6 +427,8 @@ internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyGoAtFloor.go  credit-runner  census1-bot
+internal/env/retired_combat_lowManaWaitMs.go  credit-runner  census3h
+internal/env/retired_resource_futileStep.go  credit-runner  census3h
 internal/env/tuning.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning.go  credit-runner  census3b
@@ -522,8 +526,10 @@ internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/resource/tuning.go  credit-runner  census3h
 internal/scenario/barbdruidrows_test.go  live-agent  slclassrecert-data
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
@@ -561,6 +567,7 @@ internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
+release/gates.json  credit-runner  census3h
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slbuildsdata
 release/gates.json  credit-runner  slgate-none
