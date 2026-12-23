@@ -19,6 +19,7 @@ branch: agent/gsderiverate
 result: 'merged, not verified live; agreement of the derived FCR/IAS terms vs SoloLeveling 95.6% over 31 shipped builds (1611 of 1685 decisive pairs); per build 83.9% (necromancer_poison) to 98.2%; below 90%: necromancer_poison 83.9, druid_start 89.3, druid_elemental 89.3, sorceress_start 89.3; barbarian_singer not derivable (no damage skill with a rate, errors naming it); default Score unchanged; config hash 91c76e41246d unchanged'
 lane: next
 verified: U
+evidence: 'nice -n 19 go test -p 1 ./internal/gearscore/... ok; go vet and GOOS=windows go vet ./internal/gearscore ok; go test -p 1 -run RatesAgreement -v ./internal/gearscore (95.6 percent); effcfg --app --check hash 91c76e41246d unchanged'
 owns:
   - "internal/gearscore/"
 exclusive: []
