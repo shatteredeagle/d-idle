@@ -18,7 +18,8 @@ branch: agent/returnfieldwalk
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: returnToField returns a too_weak walk refusal as the trip result instead of taking the portal; other walk failures keep the portal; effcfg hash unchanged (f107771bd2a4)"
+evidence: "go test -p 1 ./internal/bot ok; TestReturnToFieldTooWeakWalkDoesNotPortal, TestReturnToFieldOtherWalkFailureStillPortals (Sorceress, Paladin); effcfg --app --check ok"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon 6210 rerun: no 'back to field: walk failed, taking the portal' into a boss room after a too_weak refusal; Andariel killed only by a board run or the run fails"
@@ -38,7 +39,7 @@ Cause V in docs/probes/amazonboss-cause-2026-12-23.md (branch agent/amazonbossst
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 returnToField does not fall back to the town portal when the walk was refused as too_weak (return the refusal as the trip result); other walk failures keep today's portal fallback; test on two classes
-- [ ] #2 effcfg --app --check reported: moves config_hash or not (code only: expected no)
+- [x] #1 returnToField does not fall back to the town portal when the walk was refused as too_weak (return the refusal as the trip result); other walk failures keep today's portal fallback; test on two classes
+- [x] #2 effcfg --app --check reported: moves config_hash or not (code only: expected no)
 - [ ] #3 Live check: an earned Amazon 6210 rerun: no 'back to field: walk failed, taking the portal' into a boss room after a too_weak refusal; Andariel killed only by a board run or the run fails (live check)
 <!-- AC:END -->
