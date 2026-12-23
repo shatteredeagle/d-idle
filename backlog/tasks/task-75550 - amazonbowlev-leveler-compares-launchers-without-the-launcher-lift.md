@@ -18,7 +18,8 @@ branch: agent/amazonbowlev
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live. Two launchers compare without the lift (Cand.Lift); rescoreGear adds it back; a worn launcher is replaced only by another launcher. config_hash 91c76e41246d unchanged."
+evidence: "the worker host go test -short ./internal/leveler ./internal/gearscore ok; effcfg --app hash before and after 91c76e41246d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon run logs a leveler weapon swap to a better bow before the first board run"
