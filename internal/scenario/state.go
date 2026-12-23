@@ -133,14 +133,16 @@ type Assert struct {
 	Record int      `json:"record,omitempty"`
 	Set    uint16   `json:"set,omitempty"`
 	Clear  uint16   `json:"clear,omitempty"`
-	Area   int      `json:"area,omitempty"`
-	Skill  int      `json:"skill,omitempty"` // right_skill_is, left_skill_is: skills.txt id
-	Areas  []int    `json:"areas,omitempty"`
-	Class  int      `json:"class,omitempty"`
-	State  string   `json:"state,omitempty"`
-	Min    int      `json:"min,omitempty"`
-	Max    *int     `json:"max,omitempty"`
-	Why    string   `json:"why,omitempty"`
+	// SetAny (quest_bits): at least one of these bits must be set (any-of, next to Set which is all-of). Done is bit 0 OR bit 15.
+	SetAny uint16 `json:"set_any,omitempty"`
+	Area   int    `json:"area,omitempty"`
+	Skill  int    `json:"skill,omitempty"` // right_skill_is, left_skill_is: skills.txt id
+	Areas  []int  `json:"areas,omitempty"`
+	Class  int    `json:"class,omitempty"`
+	State  string `json:"state,omitempty"`
+	Min    int    `json:"min,omitempty"`
+	Max    *int   `json:"max,omitempty"`
+	Why    string `json:"why,omitempty"`
 	// OnlyClass limits the assertion to one class of the matrix (other classes skip it); any kind.
 	OnlyClass string `json:"only_class,omitempty"`
 	// AtLevel (skill_points): the hero must be exactly at this character level when observed, else the fact is UNOBSERVED
@@ -183,8 +185,8 @@ func (a Assert) Validate() error {
 			return fmt.Errorf("belt_at_least needs code (hp, mp or rv) and min")
 		}
 	case AQuestBits:
-		if a.Set == 0 && a.Clear == 0 {
-			return fmt.Errorf("quest_bits needs set or clear")
+		if a.Set == 0 && a.Clear == 0 && a.SetAny == 0 {
+			return fmt.Errorf("quest_bits needs set, set_any or clear")
 		}
 	case AAreaIs:
 		if a.Area == 0 {
@@ -322,10 +324,13 @@ func evalOne(a Assert, st State) AssertResult {
 	case AQuestBits:
 		w, ok := st.Quests[a.Record]
 		want := fmt.Sprintf("record %d set 0x%04x clear 0x%04x", a.Record, a.Set, a.Clear)
+		if a.SetAny != 0 {
+			want += fmt.Sprintf(" any of 0x%04x", a.SetAny)
+		}
 		if !ok {
 			return unobs(want, fmt.Sprintf("quest record %d", a.Record))
 		}
-		return AssertResult{OK: w&a.Set == a.Set && w&a.Clear == 0, Want: want, Got: fmt.Sprintf("0x%04x", w)}
+		return AssertResult{OK: w&a.Set == a.Set && w&a.Clear == 0 && (a.SetAny == 0 || w&a.SetAny != 0), Want: want, Got: fmt.Sprintf("0x%04x", w)}
 	case AAreaIs:
 		if st.Area == nil {
 			return unobs(fmt.Sprintf("area %d", a.Area), "area")
