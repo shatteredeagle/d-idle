@@ -1,10 +1,11 @@
 ---
 id: TASK-75550
 title: 'amazonbowlev: leveler compares launchers without the launcher lift'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T13:32:00Z'
+updated_date: '2026-12-23T15:59:00Z'
 labels:
   - bot
   - bot-fix
