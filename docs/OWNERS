@@ -174,7 +174,9 @@ cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/tap.go  credit-runner  tapgate
+cmd/d2scenario/tap.go  live-agent  tapcap
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
+cmd/d2scenario/tap_test.go  live-agent  tapcap
 cmd/d2splits/main.go  credit-runner  splitsledger
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
@@ -248,6 +250,8 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
+docs/probes/amazoncast-cause-2026-12-23.md  credit-runner  amazoncastbug
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -281,6 +285,7 @@ docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
+docs/probes/sorcdoor1-cause-2026-12-23.md  credit-runner  sorcdoor1study
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/stalldump-2026-12-20.md  credit-runner  stalldump
@@ -481,7 +486,10 @@ internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl
 internal/gearscore/SOURCES.md  credit-runner  gssrcfix
+internal/gearscore/SOURCES.md  credit-runner  gssrcfixbot
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
+internal/gearscore/corpus_test.go  credit-runner  gssrcfixbot
+internal/gearscore/weights.json  credit-runner  gssrcfixbot
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
@@ -490,6 +498,9 @@ internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/gearscore.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_adapter_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_scenarios_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_test.go  credit-runner  gssrcfixbot
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/merc/auraplan.go  credit-runner  palmercprayer
