@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8423d5a9a5 12-23 03:44 `Merge agent/rebasetests: Merge branch 'main' into rebasetests` (rebasetests)
+- d55e469459 12-23 03:43 `Merge branch 'main' into rebasetests` (-)
 - c37f283693 12-23 03:35 `Merge agent/drustartband-hero: Merge branch 'main' into drustartband-hero` (drustartband-hero)
 - 0604440d23 12-23 03:32 `Merge branch 'main' into drustartband-hero` (-)
 - 0f6411879b 12-23 03:13 `Merge agent/amazonherocards: Merge branch 'main' into amazonherocards` (amazonherocards)
@@ -433,6 +435,4 @@
 - 06c2417cec 12-23 02:56 `Merge agent/andyhold: Merge branch 'main' into andyhold` (andyhold)
 - 6756952144 12-23 02:54 `Merge branch 'main' into tapcap2` (-)
 - e6a623b5df 12-23 02:54 `Merge branch 'main' into andyhold` (-)
-- 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
-- ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
 <!-- statusgen:end -->
