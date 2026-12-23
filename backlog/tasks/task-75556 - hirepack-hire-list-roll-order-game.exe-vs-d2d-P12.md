@@ -1,10 +1,11 @@
 ---
 id: TASK-75556
 title: 'hirepack: hire list roll order, game.exe vs d2d (P12)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T14:34:00Z'
+updated_date: '2026-12-23T16:01:00Z'
 labels:
   - docs
   - research

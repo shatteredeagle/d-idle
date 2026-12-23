@@ -1,10 +1,11 @@
 ---
 id: TASK-75559
 title: 'upstream15: scenario runner 1.5 plan (mapping, split, PR ladder, #855 advice)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:35:00Z'
+updated_date: '2026-12-23T16:01:00Z'
 labels:
   - docs
   - research

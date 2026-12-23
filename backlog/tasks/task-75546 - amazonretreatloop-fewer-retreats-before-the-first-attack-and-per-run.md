@@ -1,10 +1,11 @@
 ---
 id: TASK-75546
 title: 'amazonretreatloop: fewer retreats before the first attack and per run'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T13:00:00Z'
+updated_date: '2026-12-23T15:59:00Z'
 labels:
   - bot
   - bot-fix
