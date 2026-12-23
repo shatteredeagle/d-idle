@@ -377,7 +377,6 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
-| labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
 | potionpackbelt | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
 | hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
