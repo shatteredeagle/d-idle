@@ -27,6 +27,7 @@ live_check: "an earned Amazon arm has fewer Catacombs 4 door deaths than the 9 o
 started: 2026-12-23
 owns:
   - "internal/boss/encounters.json"
+  - "internal/boss/darkonecrowd_test.go"
 exclusive: []
 contracts: []
 ---
