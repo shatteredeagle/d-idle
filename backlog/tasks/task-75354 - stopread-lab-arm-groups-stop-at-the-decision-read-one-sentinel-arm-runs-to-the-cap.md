@@ -1,10 +1,13 @@
 ---
 id: TASK-75354
-title: 'stopread: lab arm groups stop at the decision read, one sentinel arm runs to the cap'
-status: Proposed
+title: >-
+  stopread: lab arm groups stop at the decision read, one sentinel arm runs to
+  the cap
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:56:00Z'
+updated_date: '2026-12-22T23:16:00Z'
 labels:
   - ops
   - chore

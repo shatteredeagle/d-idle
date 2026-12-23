@@ -43,6 +43,8 @@ type bossGame struct {
 	toTown func(ctx context.Context) error
 	// townIntent tells the runner why the hero is about to enter town (Runner.NoteTownIntent); nil in tests without one.
 	townIntent func(emitter, cause string)
+	// stagePortal tells the runner the staging portal is open or gone (Runner.NoteStagePortal); nil in tests without one.
+	stagePortal func(open bool)
 
 	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
 	pinned     pinState  // consecutive Attack slices that ended near one spot

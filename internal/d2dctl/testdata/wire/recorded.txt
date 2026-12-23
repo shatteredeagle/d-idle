@@ -4,7 +4,7 @@
 # debug grid: the real reply is 206 rows of # and . (a 285 column window); two rows are kept, the first and the first one that starts with a dot.
 # wirecheck: flags=--lab-verbs,--read-combat,--item-verbs,--vault-verbs safe-on-fresh-hero
 
-# block items-recorded tag=V source=recorded 2026-12-22 from the lab default binary d2d.line20261209-e882f88b (line didle/rebase-20261208, sha256 a176430d25274ac4c25e217487b42dc084632654c10d268bfd80c5e6947d294a), fresh Sorceress seed 1, engine flags --lab-verbs --read-combat --item-verbs --vault-verbs, order as in this file (cmd/d2ddet wirecheck, docs/probes/dx-wirelive.md)
+# block items-recorded tag=V source=recorded 2026-12-22 from the lab default binary d2d.line20261209-e882f88b (line didle/rebase-20261208, sha256 a176430d25274ac4c25e217487b42dc084632654c10d268bfd80c5e6947d294a), fresh Sorceress seed 1, engine flags --lab-verbs --read-combat --item-verbs --vault-verbs, order as in this file (cmd/d2ddet wirecheck, docs/probes/dx-wirelive.md) [line-reply]
 > items
 [sst loc=1 slot=4 q=2 panel=0 id=8 size=1x3 at=0,0]
   Short Staff
