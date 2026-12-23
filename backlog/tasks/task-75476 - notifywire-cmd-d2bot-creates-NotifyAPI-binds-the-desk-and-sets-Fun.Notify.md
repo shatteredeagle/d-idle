@@ -18,7 +18,8 @@ branch: agent/notifywire
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: ladder.notify desk field, notifyAPI() binds it to Fun.Notify (nil desk: no route), in-memory default desk memNotifyDesk (all three events ON) in notifywire.go; not yet assigned in d2dbackend.go (not owned), persistence is notifyship"
+evidence: "go vet ./cmd/d2bot; nice -n 19 go test -p 1 ./cmd/d2bot (ok); TestNotifyWire, TestMemNotifyDeskDefaultsOn"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "GET /api/notify on a running bot answers 200 with the three events (not 503 off) once a desk is bound"
@@ -39,7 +40,7 @@ Depends on TASK-75472 notifyapi (agent/notifyapi, internal/watch/notifyapi.go: N
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ladder.go: a notify watch.NotifyDesk field; when set, rig.Fun.Notify = watch.NewNotifyAPI() and Bind(desk); nil desk leaves Fun.Notify nil (routes absent, as for the other desks)
-- [ ] #2 test with a fake NotifyDesk: GET answers the three events default on, POST kind/on reaches SetEvent; nil desk: no route
+- [x] #1 ladder.go: a notify watch.NotifyDesk field; when set, rig.Fun.Notify = watch.NewNotifyAPI() and Bind(desk); nil desk leaves Fun.Notify nil (routes absent, as for the other desks)
+- [x] #2 test with a fake NotifyDesk: GET answers the three events default on, POST kind/on reaches SetEvent; nil desk: no route
 - [ ] #3 Live check: GET /api/notify on a running bot answers 200 with the three events (not 503 off) once a desk is bound (live check)
 <!-- AC:END -->
