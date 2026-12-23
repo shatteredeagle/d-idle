@@ -272,7 +272,6 @@
 | necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
-| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json`<br>`internal/scenario/slmerc_test.go`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go`<br>`internal/combat/trap_test.go`<br>`internal/combat/assassin.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |

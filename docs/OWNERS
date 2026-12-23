@@ -196,7 +196,6 @@ data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
-data/seeds/heldout.d/slmerc.json  live-agent  slmerc-arm
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/seeds/heldout.d/slstat.json  live-agent  slstat-arms
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
@@ -519,7 +518,6 @@ internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
-internal/scenario/slmerc_test.go  live-agent  slmerc-arm
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -578,7 +576,6 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
-tools/provingground/golden/setup-banked.tsv  live-agent  slmerc-arm
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics.py  credit-runner  econstall
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
@@ -601,7 +598,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/palrepl.json  live-agent  palrepl
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
-tools/provingground/scenarios/slmerc.json  live-agent  slmerc-arm
 tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
@@ -609,7 +605,6 @@ tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
-tools/provingground/scenarios/tiers.json  live-agent  slmerc-arm
 tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  feederdry

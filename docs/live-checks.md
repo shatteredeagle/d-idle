@@ -267,3 +267,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75433 act2row2 | #3 | Live check: an earned Paladin run of level.fresh-andariel-b-recert-act2b (seeds 6210, 6211) is GREEN with writes after start: 0 (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75428 tripcancel | #1 | Live check: a necro Andariel arm shows fewer 'cancelled from outside ... town trip due' lines per attempt (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75445 doorladder | #3 | Live check: lane-lab: the ladder grid runs and door_table.py lists the six kit-* rows (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75317 slmerc-arm | #3 | Live check (lane-lab): one paired arm. | live drill on the sandbox, fresh hero, per the card result | open |
