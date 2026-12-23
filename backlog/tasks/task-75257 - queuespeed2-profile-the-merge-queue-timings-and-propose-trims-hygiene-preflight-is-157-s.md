@@ -14,11 +14,10 @@ priority: medium
 ordinal: 69135000
 card: "queuespeed2"
 no_milestone: "follow-up of TASK-312 queuespeed"
-branch: agent/board-1220n
+branch: agent/queuespeed2
 lane: next
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "Profile doc written: 24 h stage timings from result.timings (50 timed items of 158 merged), existing trims a/b/e state, 8 proposed trims with seconds saved, all marked needs owner go; nothing applied; not verified live (docs only)"
+evidence: "read the queue record and worker env on the worker host (read-only); docs/research/merge-queue-profile-2026-12-20.md"
 verified: U
 owns:
   - "docs/research/merge-queue-profile-2026-12-20.md"
@@ -34,5 +33,5 @@ Why: TASK-312 goal (median gap under 90 s) not met: docs-only merges 2026-12-20 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 timings of the last 24 h read from result.timings (mergeq list); trims proposed with expected seconds saved; none applied without owner go
+- [x] #1 timings of the last 24 h read from result.timings (mergeq list); trims proposed with expected seconds saved; none applied without owner go
 <!-- AC:END -->
