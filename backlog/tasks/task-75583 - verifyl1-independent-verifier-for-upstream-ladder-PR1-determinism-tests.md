@@ -17,6 +17,8 @@ no_milestone: "decomp lane card"
 branch: agent/verifyl1
 lane: next
 verified: U
+result: "verifier verdict GO WITH FIXES for ladder1 PR1 (3 wording fixes: Why overstates, CI limit, coarse-clock blind spot); 9 new mutants, control split, overlap, 20/20 runs; V on the worker host, not verified live (no game)"
+evidence: "docs/upstream/verifier-ladder1-2026-12-23.md"
 owns:
   - "docs/upstream/verifier-ladder1-2026-12-23.md"
 exclusive: []
@@ -31,8 +33,8 @@ Why: contract upstream-pr requires an independent verifier before a go. Done whe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 control seed, overlap, pipes and exit codes attacked with own runs
-- [ ] #2 at least two new mutant classes run and reported
-- [ ] #3 Windows _popen quoting read, 20-run flakiness check
-- [ ] #4 verdict GO / GO WITH FIXES / NO-GO with numbered findings in the report
+- [x] #1 control seed, overlap, pipes and exit codes attacked with own runs
+- [x] #2 at least two new mutant classes run and reported
+- [x] #3 Windows _popen quoting read, 20-run flakiness check
+- [x] #4 verdict GO / GO WITH FIXES / NO-GO with numbered findings in the report
 <!-- AC:END -->
