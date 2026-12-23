@@ -17,6 +17,9 @@ no_milestone: "bug found by an earned lab run, belongs to the Act 1 earned-kill 
 branch: agent/potiondrink2
 lane: next
 verified: U
+partial: true
+partial_reason: "card filed, work not started (lab lane files bug cards only)"
+result: "not started: card only"
 owns:
   - "internal/bot/invariants.go"
   - "internal/combat/fighter.go"
