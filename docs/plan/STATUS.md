@@ -371,7 +371,6 @@
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
-| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md`<br>`internal/leveler/gearwire.go`<br>`internal/leveler/gearwire_test.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/env/tuning_leveler.go`<br>`docs/knobs.md` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
 | gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |

@@ -292,3 +292,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75532 amazonrebuybot | #3 | Live check: an earned Amazon run whose hero wields a melee weapon makes a gear rebuy trip and buys a launcher (auto-equip unlock on) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75537 gsmanafile | #3 | Live check: n/a offline: the ManaModel adapter of gswire reads it and errors naming the table when a row is missing (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75535 gsmanadata | #3 | Live check: n/a: doc only (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75533 gswire | #3 | Live check: a gsarm earned arm with leveler.gearScore=2 logs derived gear decisions next to the weights score (live check) | live drill on the sandbox, fresh hero, per the card result | open |
