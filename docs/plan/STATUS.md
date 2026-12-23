@@ -359,7 +359,6 @@
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
-| gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
