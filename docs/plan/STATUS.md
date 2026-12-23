@@ -359,7 +359,7 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -378,11 +378,12 @@
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
-| darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
+| potiontier | proposed | - | `docs/probes/potiontier-study-2026-12-23.md` | - |
+| darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
+| labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -429,14 +430,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
+- d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
+- b00bec532f 12-23 09:30 `Merge branch 'main' into potiontier` (-)
+- 51fdbaa879 12-23 09:30 `Merge branch 'main' into labsidecar` (-)
+- 22d72962b2 12-23 09:24 `Merge agent/darkonecrowd: Merge branch 'main' into darkonecrowd` (darkonecrowd)
+- 5764782af8 12-23 09:24 `Merge agent/gsarm: Merge branch 'main' into gsarm` (gsarm)
+- eeccbdc437 12-23 09:21 `Merge branch 'main' into darkonecrowd` (-)
+- 2afc640257 12-23 09:21 `Merge branch 'main' into gsarm` (-)
 - 50942d269e 12-23 09:21 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
 - acc6b2ebe4 12-23 09:19 `Merge branch 'main' into fabletrack3` (-)
-- 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
-- 75b0c0e859 12-23 09:02 `Merge branch 'main' into bosskitbudget` (-)
-- 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
-- 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
-- 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
-- 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
-- d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
-- 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
 <!-- statusgen:end -->
