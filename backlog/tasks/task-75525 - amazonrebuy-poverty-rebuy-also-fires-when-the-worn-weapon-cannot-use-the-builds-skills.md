@@ -1,10 +1,13 @@
 ---
 id: TASK-75525
-title: 'amazonrebuy: poverty rebuy also fires when the worn weapon cannot use the build''s skills'
-status: Proposed
+title: >-
+  amazonrebuy: poverty rebuy also fires when the worn weapon cannot use the
+  build's skills
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T07:43:00Z'
+updated_date: '2026-12-23T12:03:00Z'
 labels:
   - bot
   - bot-fix

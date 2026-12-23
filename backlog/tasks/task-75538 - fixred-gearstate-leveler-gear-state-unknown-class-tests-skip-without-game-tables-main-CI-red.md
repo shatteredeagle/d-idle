@@ -1,10 +1,13 @@
 ---
 id: TASK-75538
-title: 'fixred-gearstate: leveler gear-state unknown-class tests skip without game tables (main CI red)'
-status: Proposed
+title: >-
+  fixred-gearstate: leveler gear-state unknown-class tests skip without game
+  tables (main CI red)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:25:00Z'
+updated_date: '2026-12-23T11:49:00Z'
 labels:
   - bot
   - bug
