@@ -8,7 +8,7 @@ created_date: '2026-12-23T17:03:00Z'
 labels:
   - d2d
   - chore
-  - lane-lab
+  - lane-core
 dependencies: []
 priority: high
 ordinal: 69307000
