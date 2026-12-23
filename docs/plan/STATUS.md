@@ -287,7 +287,7 @@
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`internal/combat/resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`internal/env/retired_combat_lowManaWaitMs.go`<br>`internal/env/retired_resource_futileStep.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
-| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md` | - |
+| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md`<br>`internal/bot/goal.go`<br>`internal/bot/denshuttle_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/env/retired_resource_potionTripMinGold.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
@@ -418,6 +418,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5270910a52 12-23 01:15 `Merge agent/census3b: Merge branch 'main' into census3b` (census3b)
+- e4a61a24b2 12-23 01:11 `Merge branch 'main' into census3b` (-)
 - 12421b697c 12-23 01:10 `Merge agent/act2bwindow: Merge branch 'main' into act2bwindow` (act2bwindow)
 - 763e02e6f7 12-23 01:08 `Merge branch 'main' into act2bwindow` (-)
 - 93fb4470fe 12-23 01:03 `Merge agent/safetybands: Merge branch 'main' into safetybands` (safetybands)
@@ -426,6 +428,4 @@
 - f67dd9112b 12-23 00:55 `Merge branch 'main' into board-1223a` (-)
 - 2c54ee1d9b 12-23 00:48 `Merge agent/slstudy: Merge branch 'main' into slstudy` (slstudy)
 - 9ac5ed7ab7 12-23 00:46 `Merge branch 'main' into slstudy` (-)
-- 59c26dd4e1 12-23 00:34 `Merge agent/census3h: Merge branch 'main' into census3h` (census3h)
-- b6ec378a7f 12-23 00:30 `Merge branch 'main' into census3h` (-)
 <!-- statusgen:end -->
