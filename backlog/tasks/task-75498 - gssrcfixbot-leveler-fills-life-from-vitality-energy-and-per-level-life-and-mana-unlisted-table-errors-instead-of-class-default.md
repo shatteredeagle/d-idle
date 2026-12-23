@@ -1,10 +1,13 @@
 ---
 id: TASK-75498
-title: 'gssrcfixbot: leveler fills life from vitality, energy and per-level life and mana; unlisted table errors instead of class default'
-status: Proposed
+title: >-
+  gssrcfixbot: leveler fills life from vitality, energy and per-level life and
+  mana; unlisted table errors instead of class default
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:48:00Z'
+updated_date: '2026-12-23T08:31:00Z'
 labels:
   - bot
   - feature

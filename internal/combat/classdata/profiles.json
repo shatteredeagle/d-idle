@@ -1576,6 +1576,101 @@
    }
   },
   {
+   "class": "druid",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "minions": {
+    "lifePct": 40,
+    "groups": [
+     {
+      "name": "spirit",
+      "skills": [
+       "Oak Sage",
+       "Heart of Wolverine",
+       "Spirit of Barbs"
+      ],
+      "exclusive": true
+     },
+     {
+      "name": "bear",
+      "skills": [
+       "Summon Grizzly"
+      ],
+      "max": 1,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "dire",
+      "skills": [
+       "Summon Fenris"
+      ],
+      "max": 3,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "wolf",
+      "skills": [
+       "Summon Spirit Wolf"
+      ],
+      "max": 5,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "raven",
+      "skills": [
+       "Raven"
+      ],
+      "max": 5,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     }
+    ]
+   },
+   "build": "fire_sl",
+   "source": "S SoloLeveling druid.StartBuild.js and Druid.SoloLeveling.js: Molten Boulder is the attack for clvl 6 to 12, Eruption from 13 (docs/probes/sololeveling-rowbyrow-druid-2026-12-21.md B3, read 2026-12-21; card drustartband-hero, TASK-75307). Own row so the default fire row keeps Firestorm first; U live kill time per pack",
+   "aims": [
+    {
+     "name": "Eruption",
+     "rule": "cluster",
+     "radius": 3,
+     "los": "walk",
+     "source": "U radius guessed from the Fissure vent spread; los walk because the vents rise from floor cells"
+    }
+   ],
+   "bands": [
+    {
+     "minLevel": 13,
+     "requires": "Eruption",
+     "attack": [
+      "Eruption",
+      "Molten Boulder",
+      "Firestorm",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Molten Boulder",
+      "Firestorm",
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Cyclone Armor"
+    ]
+   ],
+   "layout": {
+    "Firestorm": "f1",
+    "Molten Boulder": "f2",
+    "Eruption": "f3",
+    "Cyclone Armor": "f4",
+    "Oak Sage": "f5",
+    "Volcano": "f6",
+    "Raven": "f7",
+    "Summon Spirit Wolf": "f8"
+   }
+  },
+  {
    "class": "necromancer",
    "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [

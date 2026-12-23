@@ -1,10 +1,13 @@
 ---
 id: TASK-75518
-title: 'andyhold: a closed road makes the Andariel start a hold, not three strikes that park the chunk'
-status: Proposed
+title: >-
+  andyhold: a closed road makes the Andariel start a hold, not three strikes
+  that park the chunk
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T07:10:00Z'
+updated_date: '2026-12-23T08:32:00Z'
 labels:
   - bot
   - bot-fix

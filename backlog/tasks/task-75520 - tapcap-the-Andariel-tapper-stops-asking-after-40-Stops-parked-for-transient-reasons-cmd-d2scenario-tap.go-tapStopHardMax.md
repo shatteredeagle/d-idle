@@ -1,10 +1,13 @@
 ---
 id: TASK-75520
-title: 'tapcap: the Andariel tapper stops asking after 40 Stops parked for transient reasons (cmd/d2scenario/tap.go tapStopHardMax)'
-status: Proposed
+title: >-
+  tapcap: the Andariel tapper stops asking after 40 Stops parked for transient
+  reasons (cmd/d2scenario/tap.go tapStopHardMax)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T07:18:00Z'
+updated_date: '2026-12-23T08:32:00Z'
 labels:
   - bot
   - bug
