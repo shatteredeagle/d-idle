@@ -380,6 +380,7 @@
 | potionpackbelt | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
 | tsd4pack | proposed | - | `docs/research/pr-timedstate-d4-evidence-pack.md`<br>`tools/emu/tsd4_fight.py`<br>`tools/emu/tsd4_lentab.py` | - |
 | hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
+| r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,6 +427,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
+- b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
 - 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
 - 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
 - 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
@@ -434,6 +437,4 @@
 - 2a8f5f9ea5 12-23 10:14 `Merge branch 'main' into potionpackbelt2` (-)
 - cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
 - 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
-- 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
-- 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
 <!-- statusgen:end -->
