@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69251000
 card: "bossready-api"
-branch: agent/board-1222b
+branch: agent/bossready-api
 result: 'merged, not verified live: QuestRow.bossReady (level, recommended, floor, merc variants, gaps) served from plandata.BossLevels; the handler is internal/watch plus questboard, not internal/api, so owns was widened'
 lane: next
 verified: U
