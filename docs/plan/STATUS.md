@@ -359,7 +359,7 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5764782af8 12-23 09:24 `Merge agent/gsarm: Merge branch 'main' into gsarm` (gsarm)
+- 2afc640257 12-23 09:21 `Merge branch 'main' into gsarm` (-)
 - 50942d269e 12-23 09:21 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
 - acc6b2ebe4 12-23 09:19 `Merge branch 'main' into fabletrack3` (-)
 - 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
@@ -437,6 +439,4 @@
 - 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
 - 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
 - 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
-- d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
-- 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
 <!-- statusgen:end -->
