@@ -1,10 +1,13 @@
 ---
 id: TASK-75707
-title: 'act2fix1: act2verify R1 asserts: quest word 9 bit 0 instead of a log text that never exists, no death assert'
-status: Proposed
+title: >-
+  act2fix1: act2verify R1 asserts: quest word 9 bit 0 instead of a log text that
+  never exists, no death assert
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T18:03:00Z'
+updated_date: '2026-12-23T18:32:00Z'
 labels:
   - bot
   - bug
