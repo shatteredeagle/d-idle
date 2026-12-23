@@ -222,6 +222,7 @@ docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
+docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  decisions1222
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
@@ -441,8 +442,10 @@ internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/items_runnerline_test.go  credit-runner  itemsreply
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
+internal/d2dctl/journal.go  credit-runner  jnlcap
 internal/d2dctl/journal_site_internal_test.go  credit-runner  ctlsite
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
+internal/d2dctl/journal_test.go  credit-runner  jnlcap
 internal/d2dctl/testdata/  credit-runner  itemsreply
 internal/d2dctl/testdata/wire  credit-runner  goldenmark
 internal/d2denv/  credit-runner  jnllean-lab
