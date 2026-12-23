@@ -256,7 +256,7 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 		if err != nil {
 			return err
 		}
-		c.Score = sc
+		c.Score = sc + c.Lift // the gear score replaces the launcher lift: put it back
 		eq[slot] = c
 	}
 	for i, c := range cands {
@@ -277,7 +277,7 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 		if err != nil {
 			return err
 		}
-		cands[i].Score = sc
+		cands[i].Score = sc + c.Lift
 	}
 	return nil
 }
