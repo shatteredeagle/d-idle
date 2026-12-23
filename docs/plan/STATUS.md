@@ -370,6 +370,7 @@
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
 | gsmana | proposed | - | `internal/gearscore/` | - |
 | gsmargin | proposed | - | `internal/power/` | - |
+| safetybands | proposed | - | `docs/probes/safetybands-sl-vs-ours-2026-12-23.md` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -417,6 +418,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 93fb4470fe 12-23 01:03 `Merge agent/safetybands: Merge branch 'main' into safetybands` (safetybands)
+- 244b960b6b 12-23 01:01 `Merge branch 'main' into safetybands` (-)
 - f3f9aae274 12-23 00:57 `Merge agent/board-1223a: Merge branch 'main' into board-1223a` (board-1223a)
 - f67dd9112b 12-23 00:55 `Merge branch 'main' into board-1223a` (-)
 - 2c54ee1d9b 12-23 00:48 `Merge agent/slstudy: Merge branch 'main' into slstudy` (slstudy)
@@ -425,6 +428,4 @@
 - b6ec378a7f 12-23 00:30 `Merge branch 'main' into census3h` (-)
 - cddfed803e 12-23 00:23 `Merge agent/slbuildsrows: Merge branch 'main' into slbuildsrows` (slbuildsrows)
 - c723a1fca6 12-23 00:19 `Merge branch 'main' into slbuildsrows` (-)
-- 8957d709b6 12-23 00:18 `Merge origin/main into census3h; config_hash ad7fa5271125` (-)
-- 0aa41e8776 12-23 00:17 `Merge agent/stdmissing: Merge branch 'main' into stdmissing` (stdmissing)
 <!-- statusgen:end -->
