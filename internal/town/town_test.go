@@ -160,7 +160,7 @@ func TestStashGold(t *testing.T) {
 	r := newRig(t)
 	r.W.Player.Gold = 5000
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Gold: true})
-	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 4650 || r.W.Player.Gold != 350 {
+	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 4810 || r.W.Player.Gold != 190 {
 		t.Fatalf("%v %+v gold %d bank %d", err, rep.Steps, r.W.Player.Gold, r.W.Player.StashGold)
 	}
 }

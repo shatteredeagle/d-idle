@@ -100,6 +100,23 @@ class T(unittest.TestCase):
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
+    def test_worker_started_stamp_and_finish_refusal(self):
+        import datetime
+        import finish
+        k = new_task.render_keys("c", ["a"], [], [], worker_live="x", started="2026-12-22")
+        self.assertIn("\nstarted: 2026-12-22\n", k + "\n")
+        self.assertNotIn("started", new_task.render_keys("c", ["a"], [], []))
+        txt = ("---\nid: TASK-9\ntitle: x\nstarted: 2026-12-22\nresult: \"not started\"\n---\n\n## Acceptance Criteria\n<!-- AC:BEGIN -->\n"
+               "- [ ] #1 do\n- [ ] #2 Live check: y (live check)\n<!-- AC:END -->\n")
+        early = datetime.date(2026, 12, 21)
+        _, _, err = finish.finish(txt, "r", "e", "offline", False, None, None, early)
+        self.assertIn("later than today", err)
+        new, ticked, err = finish.finish(txt, "r", "e", "offline", False, None, "clock was off", early)
+        self.assertEqual((err, ticked), ("", [1]))
+        self.assertIn("finish_note: clock was off", new)
+        _, _, err = finish.finish(txt, "r", "e", "offline", False, None, None, datetime.date(2026, 12, 22))
+        self.assertEqual(err, "")
+
     def test_pick_branch(self):
         self.assertEqual(new_task.pick_branch("agent/x", "agent/y"), ("agent/x", ""))
         self.assertEqual(new_task.pick_branch(None, "agent/y"), ("agent/y", ""))

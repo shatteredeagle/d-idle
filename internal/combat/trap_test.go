@@ -136,3 +136,32 @@ func TestOtherClassesNoTrapTick(t *testing.T) {
 		t.Fatal("non-necro ran the necro tick")
 	}
 }
+
+func TestTrapBurstManaGate(t *testing.T) {
+	me := input.Point{X: 100, Y: 100}
+	sp := SkillSpec{Name: "Lightning Sentry", Level: 5, Cost: 20, Range: 15}
+	known := map[string]SkillSpec{sp.Name: sp}
+	ladder := []string{sp.Name}
+	mk := func(id uint32, x, y int) Target {
+		return Target{Unit: mon(id, 1, x, y), Name: "f", Dist: dist(100, 100, x, y), LifePct: 100}
+	}
+	// four packs of two (a lone hostile scores below zero), further apart than trapCover, so each needs its own trap
+	hs := []Target{mk(2, 108, 100), mk(3, 109, 101), mk(4, 100, 110), mk(5, 101, 111),
+		mk(6, 92, 100), mk(7, 91, 101), mk(8, 100, 90), mk(9, 101, 89)}
+	ready := func(SkillSpec) bool { return true }
+	run := func(mana int) int {
+		return len(planTrapBurst(ladder, me, known, mana, hs, nil, nil, nil, classCat(), ready))
+	}
+	if n := run(80); n != trapBurstMax {
+		t.Fatalf("enough mana: %d traps, want %d", n, trapBurstMax)
+	}
+	if n := run(79); n != 2 { // 20 per cast plus a reserve of one more cast for the last
+		t.Fatalf("mana for two: %d traps", n)
+	}
+	if n := run(59); n != 1 {
+		t.Fatalf("mana for one: %d traps", n)
+	}
+	if n := run(10); n != 0 {
+		t.Fatalf("no mana: %d traps", n)
+	}
+}
