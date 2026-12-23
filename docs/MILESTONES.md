@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1507 | 1085 | 2 | 0 | 191 | 0 | 189 | 72% | 2026-12-23 | 485 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| (none) no milestone | 1508 | 1085 | 2 | 0 | 191 | 0 | 190 | 72% | 2026-12-23 | 485 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
 | m-14 Proving Ground and lab | 259 | 187 | 0 | 0 | 23 | 0 | 46 | 72% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 215 | 0 | 0 | 16 | 0 | 7 | 90% | 2026-12-23 | 22 | TASK-74697 uiarthero2, TASK-74699 artserve, TASK-74321 planswitchdrill |
 | m-21 Bot core and arbiter | 219 | 186 | 0 | 0 | 25 | 0 | 4 | 85% | 2026-12-23 | 22 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
