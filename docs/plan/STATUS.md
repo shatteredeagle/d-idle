@@ -378,7 +378,7 @@
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
+| potiontier | proposed | - | `docs/probes/potiontier-study-2026-12-23.md` | - |
 | darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
@@ -430,7 +430,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
 - d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
+- b00bec532f 12-23 09:30 `Merge branch 'main' into potiontier` (-)
 - 51fdbaa879 12-23 09:30 `Merge branch 'main' into labsidecar` (-)
 - 22d72962b2 12-23 09:24 `Merge agent/darkonecrowd: Merge branch 'main' into darkonecrowd` (darkonecrowd)
 - 5764782af8 12-23 09:24 `Merge agent/gsarm: Merge branch 'main' into gsarm` (gsarm)
@@ -438,6 +440,4 @@
 - 2afc640257 12-23 09:21 `Merge branch 'main' into gsarm` (-)
 - 50942d269e 12-23 09:21 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
 - acc6b2ebe4 12-23 09:19 `Merge branch 'main' into fabletrack3` (-)
-- 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
-- 75b0c0e859 12-23 09:02 `Merge branch 'main' into bosskitbudget` (-)
 <!-- statusgen:end -->

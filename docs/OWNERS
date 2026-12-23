@@ -280,6 +280,7 @@ docs/probes/necrogate-2026-12-22.md  credit-runner  necrogate
 docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  trigcheck
+docs/probes/potiontier-study-2026-12-23.md  credit-runner  potiontier
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
@@ -501,8 +502,6 @@ internal/leveler/gearscore.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
-internal/loot/potionplan.go  credit-runner  potiontier
-internal/loot/potionplan_test.go  credit-runner  potiontier
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
