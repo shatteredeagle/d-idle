@@ -48,6 +48,19 @@ func AutoCheckTake(dataDir string, now time.Time) bool {
 // SetUpdateCheck writes update_check into data/didle.json and leaves every other key as it was (the launcher owns
 // the file; a running launcher reads it at its next start). An absent file is created with the key alone.
 func SetUpdateCheck(dataDir string, on bool) error {
+	return editDidleJSON(dataDir, func(obj map[string]json.RawMessage) error {
+		if on {
+			obj["update_check"] = json.RawMessage("true")
+		} else {
+			delete(obj, "update_check") // absent means off, as the launcher writes it (omitempty)
+		}
+		return nil
+	})
+}
+
+// editDidleJSON reads data/didle.json as a raw object (an absent file is an empty one), lets edit change it and
+// writes it back atomically, so every key the edit does not touch stays as it was.
+func editDidleJSON(dataDir string, edit func(map[string]json.RawMessage) error) error {
 	p := filepath.Join(dataDir, "didle.json")
 	obj := map[string]json.RawMessage{}
 	b, err := os.ReadFile(p)
@@ -60,10 +73,8 @@ func SetUpdateCheck(dataDir string, on bool) error {
 			return fmt.Errorf("%s is damaged: %v", p, err)
 		}
 	}
-	if on {
-		obj["update_check"] = json.RawMessage("true")
-	} else {
-		delete(obj, "update_check") // absent means off, as the launcher writes it (omitempty)
+	if err := edit(obj); err != nil {
+		return err
 	}
 	out, err := json.MarshalIndent(obj, "", "  ")
 	if err != nil {
@@ -77,4 +88,81 @@ func SetUpdateCheck(dataDir string, on bool) error {
 		return err
 	}
 	return os.Rename(tmp, p)
+}
+
+// The notify object of didle.json ({"off": bool, "events": {kind: bool}}, the launcher's NotifyPrefs) is edited
+// here so that the dashboard process (internal/watch.NotifyDesk) and `didle notify` share one writer.
+
+type notifyObj struct {
+	Off    bool            `json:"off,omitempty"`
+	Events map[string]bool `json:"events,omitempty"`
+}
+
+// NotifyDesk implements internal/watch.NotifyDesk on data/didle.json. Events returns only the stored values (a
+// missing kind is the default, ON, for the caller); the master switch "off" reads as every stored kind off.
+type NotifyDesk struct {
+	DataDir string
+	Kinds   []string // the kinds Events reports when the master switch is off
+}
+
+func (d NotifyDesk) Events() map[string]bool {
+	out := map[string]bool{}
+	b, err := os.ReadFile(filepath.Join(d.DataDir, "didle.json"))
+	if err != nil {
+		return out
+	}
+	var doc struct {
+		Notify *notifyObj `json:"notify"`
+	}
+	if json.Unmarshal(b, &doc) != nil || doc.Notify == nil {
+		return out
+	}
+	if doc.Notify.Off {
+		for _, k := range d.Kinds {
+			out[k] = false
+		}
+		return out
+	}
+	for k, v := range doc.Notify.Events {
+		out[k] = v
+	}
+	return out
+}
+
+func (d NotifyDesk) SetEvent(kind string, on bool) error {
+	known := len(d.Kinds) == 0
+	for _, k := range d.Kinds {
+		known = known || k == kind
+	}
+	if !known {
+		return fmt.Errorf("%q is not a notification kind", kind)
+	}
+	return SetNotifyEvent(d.DataDir, kind, on)
+}
+
+// SetNotifyEvent stores one per-kind value in the notify object and clears the master switch, leaving every other
+// key of didle.json as it was.
+func SetNotifyEvent(dataDir, kind string, on bool) error {
+	if kind == "" {
+		return errors.New("notify kind is empty")
+	}
+	return editDidleJSON(dataDir, func(obj map[string]json.RawMessage) error {
+		var n notifyObj
+		if raw, ok := obj["notify"]; ok {
+			if err := json.Unmarshal(raw, &n); err != nil {
+				return fmt.Errorf("notify in didle.json is damaged: %v", err)
+			}
+		}
+		if n.Events == nil {
+			n.Events = map[string]bool{}
+		}
+		n.Events[kind] = on
+		n.Off = false
+		raw, err := json.Marshal(n)
+		if err != nil {
+			return err
+		}
+		obj["notify"] = raw
+		return nil
+	})
 }
