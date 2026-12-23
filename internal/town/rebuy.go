@@ -12,6 +12,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/resource"
@@ -122,6 +123,16 @@ func (t *Town) reject(s *d2.Snapshot, g gearSlot, b *data.ItemBase) string {
 			return rejBuild
 		}
 	}
+	// A worn weapon the build's main attack cannot use is replaced only by one it can.
+	if g.slot == "rArm" && b.Kind == data.KindWeapon {
+		if skill := t.weaponUnfit(s); skill != "" {
+			if e, ok := t.gearOf(s); ok {
+				if ok, _ := gear.SkillHandsOK(skill, gear.Equipped{Weapon: b.Code, Offhand: e.Offhand}); !ok {
+					return rejBuild
+				}
+			}
+		}
+	}
 	// The Amazon's skills need a bow, crossbow or javelins (docs/sme/early-gear-policy.md); a melee weapon is no kit.
 	if g.slot == "rArm" && s.Player.Class == d2.Amazon && !(isType(db, b, "miss") || isType(db, b, "thro") || isType(db, b, "jave")) {
 		return rejBuild
@@ -136,6 +147,29 @@ func (t *Town) reject(s *d2.Snapshot, g gearSlot, b *data.ItemBase) string {
 		return rejLevel
 	}
 	return ""
+}
+
+// weaponUnfit returns the build's main attack when a weapon is worn that cannot use it (an Amazon bow build holding a
+// Scepter: every bow skill is dropped and she casts plain Attack, probe amazoncast-cause-2026-12-23 section 2e), else "".
+// The need is data: main_attack of the build table at this clvl (gear.MainAttackAt). An empty hand, no build, no
+// main_attack row or a skill with no weapon rule all give "" (the empty hand has its own rebuy). Ammo trouble is not a
+// weapon-choice problem and is left to the ammo chores.
+func (t *Town) weaponUnfit(s *d2.Snapshot) string {
+	if t.build == "" {
+		return ""
+	}
+	m, err := gear.MainAttackAt(t.build, s.Player.Level)
+	if err != nil || m.Skill == "" {
+		return ""
+	}
+	e, ok := t.gearOf(s)
+	if !ok || e.Weapon == "" {
+		return ""
+	}
+	if ok, _ := gear.SkillHandsOK(m.Skill, e); ok {
+		return ""
+	}
+	return m.Skill
 }
 
 // botGear says whether the bot may make equipment decisions (resource.gearDecisions = 1); by default the player does
@@ -177,7 +211,8 @@ func (t *Town) Rebuy(ctx context.Context, budget int) (RebuyReport, error) {
 	missing := func(s *d2.Snapshot, maxTier int) []gearSlot {
 		var todo []gearSlot
 		for _, g := range gearSlots {
-			if g.tier <= min(tier, maxTier) && t.slotWanted(s.Player, g) && !slotFilled(s.Inventory, g.body) {
+			if g.tier <= min(tier, maxTier) && t.slotWanted(s.Player, g) &&
+				(!slotFilled(s.Inventory, g.body) || g.slot == "rArm" && t.weaponUnfit(s) != "") {
 				todo = append(todo, g)
 			}
 		}
