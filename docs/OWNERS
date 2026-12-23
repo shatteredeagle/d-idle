@@ -237,6 +237,7 @@ docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3h
+docs/knobs.md  credit-runner  gswire
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -455,6 +456,7 @@ internal/env/tuning_ladder.go  credit-runner  census1-bot
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census1-bot
 internal/env/tuning_leveler.go  credit-runner  census2-bot
+internal/env/tuning_leveler.go  credit-runner  gswire
 internal/env/tuning_nav.go  credit-runner  census1-bot
 internal/env/tuning_nav.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  census1-bot
@@ -492,6 +494,10 @@ internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/gearscore.go  credit-runner  gswire
+internal/leveler/gearscore_adapter_test.go  credit-runner  gswire
+internal/leveler/gearwire.go  credit-runner  gswire
+internal/leveler/gearwire_test.go  credit-runner  gswire
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/loot/potionplan.go  credit-runner  potiontier

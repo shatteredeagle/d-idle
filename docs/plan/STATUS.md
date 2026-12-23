@@ -371,7 +371,7 @@
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
-| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md` | - |
+| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md`<br>`internal/leveler/gearwire.go`<br>`internal/leveler/gearwire_test.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/env/tuning_leveler.go`<br>`docs/knobs.md` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
 | gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
@@ -430,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
+- 703b090186 12-23 08:18 `Merge branch 'main' into gswire` (-)
 - 3a967cf3da 12-23 08:12 `Merge agent/amazoncards: Merge branch 'main' into amazoncards` (amazoncards)
 - 690cd507f2 12-23 08:11 `Merge branch 'main' into amazoncards` (-)
 - d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
@@ -438,6 +440,4 @@
 - 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
 - 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
 - e732f65ba1 12-23 07:49 `Merge branch 'main' into hygfix-1223b` (-)
-- 0617e6a2a3 12-23 07:44 `Merge agent/gscombine: Merge branch 'main' into gscombine` (gscombine)
-- a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
 <!-- statusgen:end -->
