@@ -358,6 +358,7 @@
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
+| potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -404,6 +405,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
+- d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
 - 307ef90c37 12-22 20:50 `Merge agent/cgdeploy: Merge branch 'main' into cgdeploy` (cgdeploy)
 - 6065b15625 12-22 20:50 `Merge agent/tsd4: Merge branch 'main' into tsd4` (tsd4)
 - 89d681c162 12-22 20:50 `Merge agent/board-baseline: Merge branch 'main' into board-baseline` (board-baseline)
@@ -412,6 +415,4 @@
 - 954da0a85b 12-22 20:40 `Merge branch 'main' into tsd4` (-)
 - 66a9a9f9b5 12-22 20:40 `Merge branch 'main' into board-baseline` (-)
 - 57d30e8eff 12-22 20:40 `Merge branch 'main' into alsomain` (-)
-- a4a89faf26 12-22 20:35 `Merge agent/goldenmark: Merge branch 'main' into goldenmark` (goldenmark)
-- 6143d65e36 12-22 20:33 `Merge branch 'main' into goldenmark` (-)
 <!-- statusgen:end -->
