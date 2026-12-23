@@ -359,7 +359,7 @@
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
+| slbuildsdata | proposed | - | `internal/plandata/build-catalog.json`<br>`internal/plandata/catalog.go`<br>`internal/plandata/catalog_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/leveler/sldefault_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`release/gates.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
@@ -410,7 +410,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f0582369d 12-22 23:50 `Merge agent/slbuildsdata: Merge branch 'main' into slbuildsdata` (slbuildsdata)
 - 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
+- cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
 - e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
 - 4516e97cdf 12-22 23:21 `Merge agent/d2dorphans: Merge branch 'main' into d2dorphans` (d2dorphans)
 - 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
@@ -418,6 +420,4 @@
 - e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
 - 27a85a922c 12-22 23:12 `Merge agent/notifyassign: Merge branch 'main' into notifyassign` (notifyassign)
 - 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
-- 2f54c395f7 12-22 23:08 `Merge agent/patchwire-card: Merge branch 'main' into patchwire-card` (patchwire-card)
-- 2649848546 12-22 23:06 `Merge branch 'main' into patchwire-card` (-)
 <!-- statusgen:end -->

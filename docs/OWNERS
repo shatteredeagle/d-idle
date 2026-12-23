@@ -151,6 +151,7 @@ backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md  credit-runner  belthprootcause
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/autoallocwire_test.go  credit-runner  slbuildsdata
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
@@ -463,6 +464,8 @@ internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  census3h
 internal/gear/gear.go  credit-runner  necroslstart
 internal/gearscore/  credit-runner  gswtsl
+internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
+internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
@@ -470,6 +473,7 @@ internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/score.go  credit-runner  barbduals-wire
+internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
@@ -510,6 +514,8 @@ internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartba
 internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necrodamage
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
+internal/plandata/catalog.go  credit-runner  slbuildsdata
+internal/plandata/catalog_test.go  credit-runner  slbuildsdata
 internal/plandata/farmband.json  live-agent  catafarm
 internal/plandata/farmband.json  live-agent  cave1
 internal/plandata/farmband_test.go  live-agent  catafarm
@@ -557,6 +563,7 @@ internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
+release/gates.json  credit-runner  slbuildsdata
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp2
 tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
