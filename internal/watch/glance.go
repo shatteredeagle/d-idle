@@ -54,6 +54,10 @@ type GlanceView struct {
 	// Stream is the server side of the game picture (rates since the last read); absent without -watch-video. A friend can
 	// screenshot it next to the page's own fps line.
 	Stream *StreamStats `json:"stream,omitempty"`
+
+	// VaultFull: the vault has no room left (the capacity meter's full level); absent while it has room. The launcher's
+	// vault-full notification watches this edge.
+	VaultFull bool `json:"vaultFull,omitempty"`
 	// Intake is the observed damage intake (docs/survival/ledger.md "Observed intake"); absent while no source is bound or
 	// before the first minute line. Additive: the cockpit turns it into light, moderate or heavy later.
 	Intake *GlanceIntake `json:"intake,omitempty"`
@@ -160,6 +164,8 @@ type glanceState struct {
 	mu  sync.Mutex
 	src GlanceSources
 	pts []glancePt
+
+	vaultFull func() bool
 }
 
 type glancePt struct {
@@ -170,6 +176,9 @@ type glancePt struct {
 }
 
 // SetGlanceSources binds the optional readers (nil fields stay unbound).
+// SetVaultFull binds the vault-full reader (VaultAPI.Full); nil stays unbound.
+func (h *Hub) SetVaultFull(f func() bool) { h.gl.mu.Lock(); h.gl.vaultFull = f; h.gl.mu.Unlock() }
+
 func (h *Hub) SetGlanceSources(s GlanceSources) { h.gl.mu.Lock(); h.gl.src = s; h.gl.mu.Unlock() }
 
 // sample records the point of this minute. The ring fills while somebody polls /api/glance (the band does every two
@@ -224,7 +233,7 @@ func (h *Hub) Glance() GlanceView {
 	now := h.cfg.Clock.Now()
 	h.gl.sample(now, hv)
 	h.gl.mu.Lock()
-	src := h.gl.src
+	src, vaultFull := h.gl.src, h.gl.vaultFull
 	h.gl.mu.Unlock()
 
 	v := GlanceView{Schema: glanceSchema, Seq: up.Seq, Needs: []GlanceNeed{}}
@@ -262,6 +271,7 @@ func (h *Hub) Glance() GlanceView {
 		st.Formats = h.streamFormats()
 		v.Stream = &st
 	}
+	v.VaultFull = vaultFull != nil && vaultFull()
 	v.Health = glanceHealth(hv, src)
 	v.Progress = h.glanceProgress(hv)
 	if src.QuestOn != nil {
