@@ -305,7 +305,7 @@ func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
 		build string
 	}{
 		{d2.Sorceress, "sololeveling_sorceress_leveling"},
-		{d2.Sorceress, "sololeveling_sorceress_start"},
+		{d2.Necromancer, "sololeveling_necromancer_bone"}, // the class default is now the start table (slbuildsdata)
 		{d2.Paladin, "sololeveling_paladin_start"},
 	} {
 		got, err := configuredDefaultPlan(cfgBuild(tc.build))(tc.class.String(), 1)

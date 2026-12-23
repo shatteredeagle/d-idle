@@ -14,14 +14,22 @@ dependencies: []
 priority: medium
 ordinal: 69267000
 card: "slbuildsdata"
-branch: agent/board-1222d
+branch: agent/slbuildsdata
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+result: "merged, not verified live: classDefault of Sorceress, Necromancer, Amazon, Assassin, Barbarian and Druid is the sololeveling_<class>_start build (Paladin untouched, D4); config_hash 685ac74c3abd -> 157ed4f0f070; weights rows added for sololeveling_druid_fury, _druid_rabies (melee) and _necromancer_bonefinal (caster), V read of BF line 7-8"
+evidence: "go test -p 1 ./internal/plandata ./internal/gearscore ./internal/leveler; go test -run 'Default|Catalog|ClassDefault|Plan' ./cmd/d2bot; go run ./cmd/effcfg --app --check"
 lane: next
 verified: U
 owns:
   - "internal/plandata/build-catalog.json"
+  - "internal/plandata/catalog.go"
+  - "internal/plandata/catalog_test.go"
+  - "internal/gearscore/weights.json"
+  - "internal/gearscore/SOURCES.md"
+  - "internal/leveler/sldefault_test.go"
+  - "cmd/d2bot/autoallocwire_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
@@ -34,6 +42,6 @@ Why: sldecision (2026-12-22) says the bot emulates SoloLeveling builds for every
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 classDefault of every class except Paladin names its sololeveling_* start or leveling build, tests for two classes pass
-- [ ] #2 Config hash change reported to the coordinator before queueing; Paladin untouched until D4 is read
+- [x] #1 classDefault of every class except Paladin names its sololeveling_* start or leveling build, tests for two classes pass
+- [x] #2 Config hash change reported to the coordinator before queueing; Paladin untouched until D4 is read
 <!-- AC:END -->

@@ -354,12 +354,12 @@
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
+| notifyui | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
+| slbuildsdata | proposed | - | `internal/plandata/build-catalog.json`<br>`internal/plandata/catalog.go`<br>`internal/plandata/catalog_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/leveler/sldefault_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`release/gates.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
@@ -410,14 +410,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
+- 3ea02dceb6 12-22 23:59 `Merge branch 'main' into queuespeed2` (-)
+- 4f0582369d 12-22 23:50 `Merge agent/slbuildsdata: Merge branch 'main' into slbuildsdata` (slbuildsdata)
+- 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
+- cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
+- e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
 - 4516e97cdf 12-22 23:21 `Merge agent/d2dorphans: Merge branch 'main' into d2dorphans` (d2dorphans)
 - 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
 - ed01236ec2 12-22 23:18 `Merge branch 'main' into d2dorphans` (-)
 - e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
-- 27a85a922c 12-22 23:12 `Merge agent/notifyassign: Merge branch 'main' into notifyassign` (notifyassign)
-- 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
-- 2f54c395f7 12-22 23:08 `Merge agent/patchwire-card: Merge branch 'main' into patchwire-card` (patchwire-card)
-- 2649848546 12-22 23:06 `Merge branch 'main' into patchwire-card` (-)
-- df68b7a3ce 12-22 23:04 `Merge agent/gsrows: Merge branch 'main' into gsrows` (gsrows)
-- 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
 <!-- statusgen:end -->
