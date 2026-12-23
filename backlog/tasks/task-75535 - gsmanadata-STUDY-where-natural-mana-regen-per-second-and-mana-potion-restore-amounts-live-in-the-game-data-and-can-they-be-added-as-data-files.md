@@ -18,10 +18,11 @@ branch: agent/gsderivecards
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "study doc committed (docs/probes/gsmanadata-study-2026-12-23.md); doc only, no code or data; not verified live (n/a)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "n/a: doc only"
+evidence: "doc read against file:line citations in the doc; no commands run (doc only)"
 started: 2026-12-23
 owns:
   - "docs/probes/gsmanadata-study-2026-12-23.md"
@@ -37,7 +38,7 @@ Source: docs/probes/gswire-study-2026-12-23.md (agent/gswire 6eaf228868, V file:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc says where natural mana regeneration per second (by energy, level, class) and mana potion restore amounts (minor/light/regular/greater/super, flat plus percent, per potion tick) live: the game tables (mpq data: ItemStatCost, Misc/potion rows, Skills), the prior art checkout (read-only), the fork data, with file and line; V or U, NO guessing
-- [ ] #2 doc says whether they can be added as data files in the repo (which file, which package, hashed or not) or are unavailable (then the adapter errors naming the table); no code or data edited
+- [x] #1 doc says where natural mana regeneration per second (by energy, level, class) and mana potion restore amounts (minor/light/regular/greater/super, flat plus percent, per potion tick) live: the game tables (mpq data: ItemStatCost, Misc/potion rows, Skills), the prior art checkout (read-only), the fork data, with file and line; V or U, NO guessing
+- [x] #2 doc says whether they can be added as data files in the repo (which file, which package, hashed or not) or are unavailable (then the adapter errors naming the table); no code or data edited
 - [ ] #3 Live check: n/a: doc only (live check)
 <!-- AC:END -->
