@@ -1,0 +1,26 @@
+{
+ "slnecroab": {
+  "key": "slnecroab",
+  "decided": "2026-12-22 (card necro-ab, TASK-75314; owner decision D3 2026-12-21)",
+  "registered_before_any_run": true,
+  "claim": "Paired arm: fresh earned Necromancer on the shipped summoner table (necromancer_summoner_normal30) against the SoloLeveling Start table (sololeveling_necromancer_start), same seeds in both arms, rows level.necroab-summoner and level.necroab-slstart. Metric: Andariel kill rate, deaths per run, clvl at first attempt. Direction only; no default change.",
+  "seeds": {
+   "necromancer": [
+    7900,
+    7901,
+    7902,
+    7903,
+    7904,
+    7905,
+    7906,
+    7907,
+    7908,
+    7909,
+    7910,
+    7911
+   ]
+  },
+  "spares": "the last two (7910, 7911) replace a VOID run, in order",
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED"
+ }
+}

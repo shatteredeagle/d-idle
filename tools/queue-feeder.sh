@@ -4,12 +4,12 @@
 #   tools/queue-feeder.sh [--list F] [--skip F] [--state F] [--log F] [--once] [--dry-run] [--watch]
 # List file: one agent/<name> per line, # comments. Skip file: one name or glob per line (built-in: tapsafe, catanav).
 # Per pass the first branch that is not merged, not in the state file (merged|failed), not skipped and not held is taken:
-#   1. its worktree must be clean (git status --porcelain) and its preflight must pass (default tools/preflight-local.sh, run inside the
+#   1. its worktree must be clean (git status --porcelain) and, on a real add only, its preflight must pass (default tools/preflight-local.sh, run inside the
 #      worktree); otherwise the branch is HELD for this run only (logged) and the next one is tried.
 #   2. $MERGEQ add BRANCH (default: tools/ops.sh run mergeq.sh; can take minutes: run in background, bounded by --add-timeout).
 #   3. poll $MERGEQ list --all until that entry is merged (state merged) or failed/dropped (state failed); --wait-max bounds the wait
 #      (exit 3, nothing else is added). A failed or timed-out entry stops nothing but is never retried by the feeder.
-# --once: handle one branch and exit. --dry-run: log what would be added, add nothing, exit after one pass.
+# --once: handle one branch and exit. --dry-run: log what would be added or skipped, add nothing, run NO preflight (cheap: list, skip, state and dirty checks only), exit after one pass.
 # Without --watch the feeder exits when no eligible branch is left; --watch re-reads the files every --poll seconds (agentrun --ttl bounds it).
 # Exit: 0 done, 2 usage, 3 wait timeout.  Env: MERGEQ, QF_PREFLIGHT (command run in the worktree), QF_MAIN (default main).
 set -u
@@ -77,10 +77,10 @@ feed() { # $1 = branch; return 0 handled (state recorded), 1 held, 3 wait timeou
 	w=$(worktree_of "$b")
 	[ -n "$w" ] || { say "HOLD $b: no worktree"; held="$held$b "; return 1; }
 	if [ -n "$(git -C "$w" status --porcelain 2>&1)" ]; then say "HOLD $b: worktree $w is dirty"; held="$held$b "; return 1; fi
+	if [ "$dry" = 1 ]; then say "DRY-RUN would add $b (preflight not run)"; held="$held$b "; return 0; fi
 	if ! (cd "$w" && $PRE) >"$dir/pre.out" 2>&1; then
 		say "HOLD $b: preflight not clean: $(tail -n 1 "$dir/pre.out" | cut -c1-160)"; held="$held$b "; return 1
 	fi
-	if [ "$dry" = 1 ]; then say "DRY-RUN would add $b"; held="$held$b "; return 0; fi
 	say "ADD $b"
 	( cd "$here" && exec $MERGEQ add "$b" ) >"$dir/add.out" 2>&1 &
 	pid=$!; t0=$(date +%s)

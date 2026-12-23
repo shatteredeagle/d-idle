@@ -1,0 +1,11 @@
+{
+ "slmerc": {
+  "key": "slmerc",
+  "decided": "2026-12-22 (card slmerc-arm, TASK-75317; owner decisions 2026-12-21)",
+  "registered_before_any_run": true,
+  "claim": "Paired arm: fresh earned Paladin and Sorceress with the free Act 1 Rogue claimed (control, shipped policy) against merc.enabled 0 (the free Rogue never claimed), same seeds in both arms, rows level.slmerc-pal-control, level.slmerc-pal-nohire, level.slmerc-sorc-control, level.slmerc-sorc-nohire. Metric: gold at clvl 15, revive spend, Andariel kills. Direction only; no default change.",
+  "seeds": {"paladin": [7600, 7601, 7602, 7603, 7604, 7605, 7606, 7607, 7608, 7609, 7610, 7611], "sorceress": [7620, 7621, 7622, 7623, 7624, 7625, 7626, 7627, 7628, 7629, 7630, 7631]},
+  "spares": "the last two of each list (7610, 7611 and 7630, 7631) replace a VOID run, in order",
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED"
+ }
+}

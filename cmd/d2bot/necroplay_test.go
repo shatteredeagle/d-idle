@@ -21,14 +21,12 @@ import (
 // literal of the trap driver; they are the profile's traps list now). A table without main_attack is not skipped: one of the skills it buys must be a keyed band attack
 // of its profile. mainAttackDebt is the ratchet of today's known gaps: a listed gap that is fixed must be removed.
 var mainAttackDebt = map[string]string{
-	"necromancer_summoner_endgame90/Corpse Explosion": "cast by the corpse driver (corpseAims), not a band attack",
-	"necromancer_summoner_normal30/Corpse Explosion":  "cast by the corpse driver (corpseAims), not a band attack",
-	"druid_tornado_endgame90/Raven":                   "a summon (minions block), the table lists it as the clvl 2-5 attack",
-	"sorceress_blizzard_endgame90/Ice Bolt":           "in the bands, but the blizzard layout has no key for it (all eight keys taken)",
-	"necromancer_summoner_sme/":                       "buys no direct attack: the army kills, the band falls through to Attack",
-	"sololeveling_barbarian_singer/":                  "their shout build: War Cry comes after Shout 20 and Battle Orders, so no attack skill is bought by clvl 30 and the band falls through to Attack",
-	"sololeveling_druid_fury/":                        "their werewolf build: Fury comes after Wearwolf 20, not reached by clvl 30, and our druid profiles have no shapeshift band",
-	"sololeveling_druid_rabies/":                      "their werewolf build: Rabies is a shapeshift attack and our druid profiles have no band for it",
+	"druid_tornado_endgame90/Raven":         "a summon (minions block), the table lists it as the clvl 2-5 attack",
+	"sorceress_blizzard_endgame90/Ice Bolt": "in the bands, but the blizzard layout has no key for it (all eight keys taken)",
+	"necromancer_summoner_sme/":             "buys no direct attack: the army kills, the band falls through to Attack",
+	"sololeveling_barbarian_singer/":        "their shout build: War Cry comes after Shout 20 and Battle Orders, so no attack skill is bought by clvl 30 and the band falls through to Attack",
+	"sololeveling_druid_fury/":              "their werewolf build: Fury comes after Wearwolf 20, not reached by clvl 30, and our druid profiles have no shapeshift band",
+	"sololeveling_druid_rabies/":            "their werewolf build: Rabies is a shapeshift attack and our druid profiles have no band for it",
 }
 
 func TestMainAttackSkillsHaveAKey(t *testing.T) {
