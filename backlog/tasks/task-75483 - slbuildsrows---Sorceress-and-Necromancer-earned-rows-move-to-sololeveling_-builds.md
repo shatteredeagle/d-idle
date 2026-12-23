@@ -11,7 +11,6 @@ labels:
   - lane-lab
 milestone: m-14
 dependencies:
-  - TASK-75490
   - TASK-75482
   - TASK-75481
 priority: medium

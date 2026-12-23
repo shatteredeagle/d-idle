@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-hero
 milestone: m-14
-dependencies:
-  - TASK-75490
+dependencies: []
 priority: medium
 ordinal: 69265000
 card: "gstiers"

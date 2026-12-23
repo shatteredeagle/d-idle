@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-bot
 milestone: m-14
-dependencies:
-  - TASK-75490
+dependencies: []
 priority: medium
 ordinal: 69267000
 card: "slbuildsdata"

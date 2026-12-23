@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-lab
 milestone: m-14
-dependencies:
-  - TASK-75490
+dependencies: []
 priority: medium
 ordinal: 69266000
 card: "gsrows"
