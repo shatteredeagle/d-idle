@@ -1,10 +1,13 @@
 ---
 id: TASK-75503
-title: 'gsmargin: expose the internal/power survival-margin delta of an item for the derived score'
-status: Proposed
+title: >-
+  gsmargin: expose the internal/power survival-margin delta of an item for the
+  derived score
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:50:00Z'
+updated_date: '2026-12-23T12:02:00Z'
 labels:
   - bot
   - feature

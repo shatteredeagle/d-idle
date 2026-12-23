@@ -481,7 +481,6 @@ internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/combine.go  credit-runner  gscombine
 internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
-internal/gearscore/margin.go  credit-runner  gsmargin
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  amazonlauncher
@@ -491,8 +490,6 @@ internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  amazonlauncher
 internal/leveler/equip.go  credit-runner  barbduals-wire
-internal/leveler/gearmargin.go  credit-runner  gsmargin
-internal/leveler/gearmargin_test.go  credit-runner  gsmargin
 internal/leveler/score.go  credit-runner  amazonlauncher
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
@@ -550,7 +547,6 @@ internal/plandata/farmband_test.go  live-agent  catafarm
 internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
-internal/power/  credit-runner  gsmargin
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt

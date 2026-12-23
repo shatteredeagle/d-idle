@@ -362,7 +362,6 @@
 | gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
 | gsmana | proposed | - | `internal/gearscore/` | - |
-| gsmargin | proposed | - | `internal/power/`<br>`internal/gearscore/margin.go`<br>`internal/leveler/gearmargin.go`<br>`internal/leveler/gearmargin_test.go` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
