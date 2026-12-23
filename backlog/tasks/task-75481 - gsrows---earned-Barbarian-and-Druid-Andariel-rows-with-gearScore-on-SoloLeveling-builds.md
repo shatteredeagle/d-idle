@@ -22,6 +22,8 @@ lane: next
 verified: U
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
