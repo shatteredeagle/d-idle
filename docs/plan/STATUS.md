@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cddfed803e 12-23 00:23 `Merge agent/slbuildsrows: Merge branch 'main' into slbuildsrows` (slbuildsrows)
+- c723a1fca6 12-23 00:19 `Merge branch 'main' into slbuildsrows` (-)
 - 0aa41e8776 12-23 00:17 `Merge agent/stdmissing: Merge branch 'main' into stdmissing` (stdmissing)
 - b1cc9460a4 12-23 00:14 `Merge branch 'main' into stdmissing` (-)
 - 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
@@ -417,6 +419,4 @@
 - 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
 - cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
 - e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
-- 315b7b4eb8 12-22 23:39 `Merge branch 'main' into stdmissing` (-)
-- 7fcc9a3fef 12-22 23:25 `Merge branch 'main' into stdmissing` (-)
 <!-- statusgen:end -->
