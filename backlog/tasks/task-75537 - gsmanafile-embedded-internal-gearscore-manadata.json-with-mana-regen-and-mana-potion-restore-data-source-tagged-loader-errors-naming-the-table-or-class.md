@@ -1,10 +1,13 @@
 ---
 id: TASK-75537
-title: 'gsmanafile: embedded internal/gearscore/manadata.json with mana regen and mana potion restore data, source-tagged, loader errors naming the table or class'
-status: Proposed
+title: >-
+  gsmanafile: embedded internal/gearscore/manadata.json with mana regen and mana
+  potion restore data, source-tagged, loader errors naming the table or class
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:06:00Z'
+updated_date: '2026-12-23T12:54:00Z'
 labels:
   - bot
   - feature
