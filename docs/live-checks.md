@@ -299,3 +299,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75553 potionpackbelt | #3 | Live check: an earned Amazon run shows a pack hp2 potion moved into the belt before the first board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75546 amazonretreatloop | #3 | Live check: an earned Amazon Andariel arm averages fewer than 1.6 retreats per board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75505 gsarm | #2 | An earned run per row reports writes after start: 0, agreement and swap counts, or the result says not verified live | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75548 darkonecrowd | #3 | Live check: an earned Amazon arm has fewer Catacombs 4 door deaths than the 9 of seed 6212 (live check) | live drill on the sandbox, fresh hero, per the card result | open |

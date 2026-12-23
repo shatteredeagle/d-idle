@@ -1,10 +1,11 @@
 ---
 id: TASK-75548
 title: 'darkonecrowd: outer clear with the kite on at the Catacombs lair door'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T13:01:00Z'
+updated_date: '2026-12-23T16:00:00Z'
 labels:
   - bot
   - bot-fix
