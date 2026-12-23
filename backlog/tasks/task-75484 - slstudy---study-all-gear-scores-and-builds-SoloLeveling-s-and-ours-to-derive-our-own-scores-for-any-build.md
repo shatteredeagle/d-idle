@@ -18,12 +18,11 @@ dependencies:
 priority: medium
 ordinal: 69269000
 card: "slstudy"
-branch: agent/board-1222d
-partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+branch: agent/slstudy
+result: 'design doc docs/research/gearscore-derivation-2026-12-23.md: SoloLeveling score structure, ours after gswtsl and gsadapter, a derivation method on internal/power, validation plan, 8 ranked cards; docs only, not verified live (nothing to run live)'
+evidence: 'read the SoloLeveling and prior-art sources and our code (appendix of the doc lists every file); python3 -I tools/backlog/check.py; tools/preflight-local.sh'
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/"
 exclusive: []
@@ -38,6 +37,6 @@ Why: after the align cards (gswtsl, slbuildsdata, slbuildsrows, gsrows) are on m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A design doc under docs/research/ compares SoloLeveling's and our gear scores and builds per class and proposes how to derive a score for any build, with sources cited and U/V tags
-- [ ] #2 No code or data changes
+- [x] #1 A design doc under docs/research/ compares SoloLeveling's and our gear scores and builds per class and proposes how to derive a score for any build, with sources cited and U/V tags
+- [x] #2 No code or data changes
 <!-- AC:END -->
