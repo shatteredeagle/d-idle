@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -51,6 +52,13 @@ type Encounter struct {
 	// above ChickenPct (card stageretreat; 25 of 25 RED retreat readings had her at 92 to 100 percent, and seed 6102 retreated at her
 	// 12 and 1 percent with the hero at 37). 0 = retreat as before.
 	NoRetreatBossPct int `json:"noRetreatBossPct,omitempty"`
+	// MaxPreAttackRetreats, above 0, caps the row's retreats taken before the first attack phase (the Dark One door crowd; card
+	// amazonretreatloop, 14 of 55 Amazon Andariel retreats). The next one falls to the script's own lines. 0 = no cap.
+	MaxPreAttackRetreats int `json:"maxPreAttackRetreats,omitempty"`
+	// RetreatNeedsProgress makes a retreat after the first need the boss seen lower than at the last retreat, or a crowd standing
+	// around the hero (she regenerated between trips: decisions read 98 to 100 percent after runs that left her at 29 to 51). A boss
+	// never seen at the last retreat does not block.
+	RetreatNeedsProgress bool `json:"retreatNeedsProgress,omitempty"`
 	// ChickenPct is the fighter's leave-game line for this fight, distinct from combat.chickenPct. It applies only while
 	// a staging portal is open, so leaving the game stays the last resort.
 	ChickenPct int `json:"chickenPct"`
@@ -134,6 +142,29 @@ func (e *Encounter) retreatLine(v View) int {
 		line = e.NoPotionRetreatPct
 	}
 	return line
+}
+
+// retreatHeld reports that the row's loop guards (MaxPreAttackRetreats, RetreatNeedsProgress) hold the retreat back now. crowd
+// is the number of hostiles around the hero at the radius of the row's crowd line.
+func (r *runner) retreatHeld(e *Encounter, crowd int) bool {
+	if e.CrowdN > 0 && crowd >= e.CrowdN {
+		return false // the crowd stands: the retreat is not a loop
+	}
+	if e.MaxPreAttackRetreats > 0 && r.trips >= e.MaxPreAttackRetreats && !slices.Contains(r.res.Phases, "attack") {
+		return true
+	}
+	if e.RetreatNeedsProgress && r.trips > 0 && r.lastRetreatBoss > 0 && r.st.Last.MaxLife > 0 && r.st.Last.LifePct+1 >= r.lastRetreatBoss {
+		return true
+	}
+	return false
+}
+
+// crowdN reads the crowd counter of the fighter's yield line (nil = no crowd known).
+func crowdN(crowd func(radius int) int, e *Encounter) int {
+	if crowd == nil {
+		return 0
+	}
+	return crowd(e.crowdRadius())
 }
 
 func (e *Encounter) crowdRadius() int {
@@ -581,7 +612,7 @@ func (r *runner) yieldLine(lifePct int, crowd func(radius int) int) bool {
 	if e.CrowdN > 0 && e.CrowdRetreatPct > line && crowd != nil && crowd(e.crowdRadius()) >= e.CrowdN {
 		line = e.CrowdRetreatPct
 	}
-	if lifePct < line && !r.bossNearlyDead(e, lifePct) {
+	if lifePct < line && !r.bossNearlyDead(e, lifePct) && !r.retreatHeld(e, crowdN(crowd, e)) {
 		r.yielded = true
 		return true
 	}
@@ -617,11 +648,19 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 		r.decide("hold", fmt.Sprintf("no retreat: boss under %d%%", e.NoRetreatBossPct), v)
 		return false, nil
 	}
+	if e.Retreat == "portal" && r.retreatHeld(e, e.crowdAround(v)) {
+		r.decide("hold", "retreat held: no progress on the boss since the last trip or the pre-attack cap", v)
+		return false, nil
+	}
 	switch e.Retreat {
 	case "portal":
 		sg, ok := r.a.(Stager)
 		if !ok || !r.portal || r.trips >= e.MaxTrips {
 			return false, nil
+		}
+		r.lastRetreatBoss = 0
+		if r.st.Last.MaxLife > 0 {
+			r.lastRetreatBoss = r.st.Last.LifePct + 1
 		}
 		r.trips++
 		r.phase("stage-retreat")

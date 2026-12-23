@@ -70,8 +70,13 @@ type Ctx struct {
 	Worn       map[int]int
 	WearBetter bool
 	TwoHander  bool
-	Str, Dex   int
-	Class      string
+	// WornLauncher is the ammo family ("bow", "xbow") and base damage of the launcher in hand; a pack-worthy bow of the
+	// same family with more damage is kept to be worn (town.launcherUpgrade). Empty when no launcher is worn or the
+	// player decides gear.
+	WornLauncher    string
+	WornLauncherDmg int
+	Str, Dex        int
+	Class           string
 }
 
 // Looter is the loot behaviour. Create with New; safe for one goroutine.
@@ -253,6 +258,12 @@ func (l *Looter) fillsEmptySlot(b *data.ItemBase, it *d2.Item, c Ctx) bool {
 	}
 	if c.WearBetter && b.Kind == data.KindArmor {
 		return l.wearsBetter(b, it, c)
+	}
+	if c.WornLauncher != "" && b.Kind == data.KindWeapon && LauncherFamily(db, b) == c.WornLauncher {
+		if ty.Class != "" && ty.Class != c.Class || b.ReqStr > c.Str || b.ReqDex > c.Dex || b.LevelReq > c.CLvl || it != nil && it.Quality == d2.QualityLow {
+			return false
+		}
+		return BaseDamage(b) >= c.WornLauncherDmg+MinLauncherGain
 	}
 	if !(c.NeedWeapon || c.NeedBody) {
 		return false
@@ -472,6 +483,13 @@ func (l *Looter) ctxFrom(s *d2.Snapshot) Ctx {
 				}
 				if u.Item.Body == d2.BodyRHand && b != nil && b.TwoHanded {
 					c.TwoHander = true
+				}
+			}
+		}
+		if l.e.Tune.Resource.BotDecidesGear() {
+			if w := inv.Equipped(d2.BodyRHand); w != nil {
+				if b := l.base(w.Class); LauncherFamily(l.e.Data, b) != "" {
+					c.WornLauncher, c.WornLauncherDmg = LauncherFamily(l.e.Data, b), BaseDamage(b)
 				}
 			}
 		}

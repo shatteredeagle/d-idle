@@ -371,16 +371,14 @@
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
-| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md`<br>`internal/leveler/gearwire.go`<br>`internal/leveler/gearwire_test.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/env/tuning_leveler.go`<br>`docs/knobs.md` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
 | gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
-| amazonrowline | in-progress | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go` | - |
-| amazonbowup | proposed | - | `internal/gear/score.go`<br>`internal/gear/score_test.go` | - |
+| amazonbowup | proposed | - | `internal/town/rebuy.go`<br>`internal/town/amazonbowup_test.go`<br>`internal/loot/loot.go`<br>`internal/loot/wear.go`<br>`internal/loot/loot_test.go`<br>`docs/probes/amazonbowup-cause-2026-12-23.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
-| amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go` | - |
+| amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
 | potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
 | darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
@@ -430,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
+- 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
+- 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
+- 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
 - 22b24e805c 12-23 08:22 `Merge agent/amazonrowline: amazonrowline: Amazon scoped Andariel row back to 45/60` (amazonrowline)
 - bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
 - 703b090186 12-23 08:18 `Merge branch 'main' into gswire` (-)
 - 3a967cf3da 12-23 08:12 `Merge agent/amazoncards: Merge branch 'main' into amazoncards` (amazoncards)
 - 690cd507f2 12-23 08:11 `Merge branch 'main' into amazoncards` (-)
 - d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
-- e134789961 12-23 07:59 `Merge branch 'main' into amazonstudy2` (-)
-- ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
-- 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
-- 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
 <!-- statusgen:end -->

@@ -1,10 +1,11 @@
 ---
 id: TASK-75543
 title: 'amazonrowline: Amazon scoped Andariel row back to the evidence line (45/60)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T12:59:00Z'
+updated_date: '2026-12-23T13:51:00Z'
 labels:
   - bot
   - bot-fix

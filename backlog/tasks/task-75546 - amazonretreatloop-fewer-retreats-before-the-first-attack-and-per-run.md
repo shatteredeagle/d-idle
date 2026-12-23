@@ -15,11 +15,12 @@ priority: medium
 ordinal: 69299000
 card: "amazonretreatloop"
 no_milestone: "follow-up cards of the amazonboss2 study (TASK-75542)"
-branch: agent/amazoncards
+branch: agent/amazonretreatloop
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: Amazon Andariel row gets maxPreAttackRetreats 2 and retreatNeedsProgress (new row fields, default off, other rows unchanged); config_hash unchanged 91c76e41246d (V effcfg --app after)"
+evidence: "go test -p 1 ./internal/boss TestRetreatLoopGuards (Amazon and Sorceress rows)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon Andariel arm averages fewer than 1.6 retreats per board run"
@@ -27,6 +28,8 @@ started: 2026-12-23
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounter_test.go"
+  - "internal/boss/run.go"
+  - "internal/boss/encounters.json"
 exclusive: []
 contracts: []
 ---
@@ -39,7 +42,7 @@ Why: docs/probes/amazonboss2-cause-2026-12-23.md finding 2 (55 retreat decisions
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 retreat cap and hp-progress rule with tests on two classes
-- [ ] #2 config_hash effect stated
+- [x] #1 retreat cap and hp-progress rule with tests on two classes
+- [x] #2 config_hash effect stated
 - [ ] #3 Live check: an earned Amazon Andariel arm averages fewer than 1.6 retreats per board run (live check)
 <!-- AC:END -->
