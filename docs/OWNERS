@@ -180,10 +180,6 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
-cmd/didlebundle/monitor.go  credit-runner  notifyship
-cmd/didlebundle/notify.go  credit-runner  notifyship
-cmd/didlebundle/notifycmd.go  credit-runner  notifyship
-cmd/didlebundle/settings.go  credit-runner  notifyship
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
@@ -427,7 +423,6 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
-internal/didleupdate/autocheck.go  credit-runner  notifyship
 internal/env/retired_*.go  credit-runner  census2bh
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
