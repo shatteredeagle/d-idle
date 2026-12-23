@@ -424,6 +424,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a934b08750 12-23 05:07 `Merge agent/hygfix-1223: Merge branch 'main' into hygfix-1223` (hygfix-1223)
+- 5e51d103d4 12-23 05:05 `Merge branch 'main' into hygfix-1223` (-)
 - f3ef2df6c3 12-23 05:05 `Merge agent/druidleveler: Merge branch 'main' into druidleveler` (druidleveler)
 - 4fff9ecd77 12-23 05:03 `Merge branch 'main' into druidleveler` (-)
 - cd1cad65b0 12-23 04:57 `Merge agent/gsderiverate: Merge branch 'main' into gsderiverate` (gsderiverate)
@@ -432,6 +434,4 @@
 - 624b10d84f 12-23 04:36 `Merge agent/rebaseswitch: rebaseswitch: card result, evidence, controls` (rebaseswitch)
 - 4f2a098543 12-23 04:20 `Merge agent/gsderiveskill: Merge branch 'main' into gsderiveskill` (gsderiveskill)
 - 81329b7b5c 12-23 04:18 `Merge branch 'main' into gsderiveskill` (-)
-- 970022f529 12-23 04:10 `Merge agent/amazonlauncher: Merge branch 'main' into amazonlauncher` (amazonlauncher)
-- 8c7beebe10 12-23 04:08 `Merge branch 'main' into amazonlauncher` (-)
 <!-- statusgen:end -->
