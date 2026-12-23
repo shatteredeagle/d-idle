@@ -240,6 +240,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
+docs/official-rows.md  credit-runner  stopgracecap
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -332,6 +333,7 @@ internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
+internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/denshuttle_test.go  credit-runner  census3b
 internal/bot/earlyroute.go  credit-runner  archetypesrc
@@ -495,6 +497,7 @@ internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
+internal/nav/gatedoor.go  live-agent  sorcdoor1
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors
@@ -555,6 +558,8 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  stopgracecap
+internal/scenario/official_test.go  credit-runner  stopgracecap
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
@@ -626,6 +631,8 @@ tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/lanes/supervise.sh  credit-runner  remotectl
 tools/lanes/supervise_test.sh  credit-runner  remotectl
+tools/preflight-local.sh  credit-runner  pfstamp
+tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
