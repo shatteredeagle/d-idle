@@ -414,6 +414,7 @@
 | jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | verifypp | proposed | - | `docs/upstream/verifier-pierce-2026-12-23.md` | - |
+| act2fix2 | proposed | - | `internal/scenario/state.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario_test.go`<br>`tools/provingground/scenarios/act2verify.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -460,6 +461,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a8f42e3bd3 12-23 15:34 `Merge agent/act2fix2: Merge branch 'main' into act2fix2` (act2fix2)
+- 1e8174a28d 12-23 15:30 `Merge branch 'main' into act2fix2` (-)
 - abaaa64b59 12-23 15:30 `Merge agent/r5pierce2: Merge branch 'main' into r5pierce2` (r5pierce2)
 - a7776deb80 12-23 15:28 `Merge branch 'main' into r5pierce2` (-)
 - c48f5f1d7a 12-23 15:27 `Merge agent/verifypp: Merge branch 'main' into verifypp` (verifypp)
@@ -468,6 +471,4 @@
 - afa0684829 12-23 14:33 `Merge branch 'main' into slroadfloors` (-)
 - 7361e8c257 12-23 13:47 `Merge agent/runjanitor3: Merge branch 'main' into runjanitor3` (runjanitor3)
 - f8788e11f3 12-23 13:44 `Merge branch 'main' into runjanitor3` (-)
-- 6dd2ed2d97 12-23 13:43 `Merge agent/jnlcap: Merge branch 'main' into jnlcap` (jnlcap)
-- 1cfd56b060 12-23 13:39 `Merge branch 'main' into jnlcap` (-)
 <!-- statusgen:end -->

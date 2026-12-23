@@ -605,14 +605,17 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  act2fix2
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/runlabel.go  credit-runner  gsarmlog
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_gearscore_test.go  credit-runner  gsarmlog
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  doorstage
+internal/scenario/scenario_test.go  credit-runner  act2fix2
 internal/scenario/setup.go  credit-runner  doorstage
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
+internal/scenario/state.go  credit-runner  act2fix2
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -707,6 +710,7 @@ tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/act2verify.json  credit-runner  act2fix2
 tools/provingground/scenarios/act2verify.json  live-agent  act2rows1
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
