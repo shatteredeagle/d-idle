@@ -2,6 +2,7 @@ package leveler_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -30,7 +31,7 @@ func TestGearScoreEquipTwoClasses(t *testing.T) {
 			}
 			plain := add("qui", 0)  // quilted armor
 			better := add("chn", 1) // chain mail: more defense
-			lv := leveler.New(r.Env, leveler.Options{Snapshot: w.Snapshot})
+			lv := leveler.New(r.Env, leveler.Options{Snapshot: w.Snapshot, Build: "sololeveling_" + strings.ToLower(cls.String()) + "_start"})
 			rep := lv.Equip(context.Background())
 			if rep.Err != nil {
 				t.Fatalf("%s knob %d: %v", cls, on, rep.Err)

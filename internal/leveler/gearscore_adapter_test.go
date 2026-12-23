@@ -32,7 +32,8 @@ func TestGearStatIDsMatchTable(t *testing.T) {
 		stTabSkills: "item_addskill_tab", stMF: "item_magicbonus", stStr: "strength", stDex: "dexterity",
 		142: "item_absorbfire_percent", 144: "item_absorblight_percent", 146: "item_absorbmagic_percent", 148: "item_absorbcold_percent",
 		48: "firemindam", 49: "firemaxdam", 50: "lightmindam", 51: "lightmaxdam", 52: "magicmindam", 53: "magicmaxdam",
-		54: "coldmindam", 55: "coldmaxdam",
+		54: "coldmindam", 55: "coldmaxdam", stHPPerLevel: "item_hp_perlevel", stMPPerLevel: "item_mana_perlevel",
+		d2.StatVitality: "vitality", d2.StatEnergy: "energy", stMaxLife: "maxhp", stMaxMana: "maxmana",
 	}
 	for id, n := range want {
 		if name[id] != n {
@@ -62,22 +63,22 @@ func scoreRing(t *testing.T, l *Leveler, cls d2.Class, c Cand) float64 {
 func TestGearAdapterFillsTermsTwoClasses(t *testing.T) {
 	geartest.Need(t)
 	r := sim.NewRig(t)
-	l := New(r.Env, Options{})
+	lSorc := New(r.Env, Options{Build: "sololeveling_sorceress_start"})
+	lBarb := New(r.Env, Options{Build: "sololeveling_barbarian_start"})
 	fcr := ringOf(t, r, d2.Stats{stFCR: 20})
 	leech := ringOf(t, r, d2.Stats{stLifeLeech: 6})
 	bare := ringOf(t, r, d2.Stats{})
 	sorc, barb := d2.Sorceress, d2.Barbarian
-	if s, b := scoreRing(t, l, sorc, fcr), scoreRing(t, l, barb, fcr); s <= b || b <= scoreRing(t, l, barb, bare) {
-		t.Errorf("FCR 20: sorceress %v barbarian %v bare %v: want sorceress > barbarian > bare", s, b, scoreRing(t, l, barb, bare))
+	if s, b := scoreRing(t, lSorc, sorc, fcr), scoreRing(t, lBarb, barb, fcr); s <= b || b <= scoreRing(t, lBarb, barb, bare) {
+		t.Errorf("FCR 20: sorceress %v barbarian %v bare %v: want sorceress > barbarian > bare", s, b, scoreRing(t, lBarb, barb, bare))
 	}
-	if s, b := scoreRing(t, l, sorc, leech), scoreRing(t, l, barb, leech); b <= s || s != scoreRing(t, l, sorc, bare) {
+	if s, b := scoreRing(t, lSorc, sorc, leech), scoreRing(t, lBarb, barb, leech); b <= s || s != scoreRing(t, lSorc, sorc, bare) {
 		t.Errorf("leech 6: sorceress %v barbarian %v: want barbarian > sorceress == bare", s, b)
 	}
 }
 
 // A sololeveling_* table passes its id as Hero.Build (a caster Paladin build and a melee one score the same ring
-// differently); a table the weights do not list (ours, or a SoloLeveling one without a row) scores as the class
-// default instead of failing the decision; the scorer errors naming an unknown build id.
+// differently); a table the weights do not list errors naming it; the scorer errors naming an unknown build id.
 func TestGearAdapterBuildID(t *testing.T) {
 	geartest.Need(t)
 	r := sim.NewRig(t)
@@ -92,8 +93,10 @@ func TestGearAdapterBuildID(t *testing.T) {
 	if smiter != start {
 		t.Errorf("smiter %v and the class default %v are both melee rows", smiter, start)
 	}
-	if got := score("paladin-normal30"); got != start {
-		t.Errorf("a table the weights do not list: %v, want the class default %v", got, start)
+	l := New(r.Env, Options{Build: "paladin-normal30"})
+	cands := []Cand{ringOf(t, r, leech)}
+	if err := l.rescoreGear(&d2.Player{Class: d2.Paladin, Level: 30}, nil, cands); err == nil || !strings.Contains(err.Error(), "paladin_normal30") {
+		t.Errorf("a table the weights do not list: want an error naming it, got %v", err)
 	}
 	h := heroOf(&d2.Player{Class: d2.Paladin}, "sololeveling_nope")
 	w, _ := gearscore.Default()
@@ -117,5 +120,30 @@ func TestGearAdapterKeySkills(t *testing.T) {
 	other := scoreRing(t, l, d2.Sorceress, ringOf(t, r, d2.Stats{uint32(db.SkillByName("Raise Skeleton").ID)<<16 | stSingleSkill: 2}))
 	if with <= bare || other != bare {
 		t.Errorf("key skill: bare %v bought %v unrelated %v", bare, with, other)
+	}
+}
+
+// Vitality, energy and the per-level stats reach life and mana as SoloLeveling adds them (DT:302-303): two classes,
+// each with its own sololeveling_* table, rate the same ring higher by the same amount.
+func TestGearAdapterLifeManaTerms(t *testing.T) {
+	geartest.Need(t)
+	r := sim.NewRig(t)
+	for _, c := range []struct {
+		cls   d2.Class
+		build string
+	}{{d2.Sorceress, "sololeveling_sorceress_start"}, {d2.Barbarian, "sololeveling_barbarian_start"}} {
+		l := New(r.Env, Options{Build: c.build})
+		score := func(st d2.Stats) float64 { return scoreRing(t, l, c.cls, ringOf(t, r, st)) }
+		bare := score(d2.Stats{})
+		if v, e, pl := score(d2.Stats{d2.StatVitality: 10}), score(d2.Stats{d2.StatEnergy: 10}), score(d2.Stats{stHPPerLevel: 2048}); v <= bare || e <= bare || pl <= bare {
+			t.Errorf("%s: vitality %v energy %v hp/level %v, bare %v: all must beat bare", c.build, v, e, pl, bare)
+		}
+		// hp/level 2048 at level 30 is +30 life, the same as 30 vitality; mana likewise.
+		if a, b := score(d2.Stats{stHPPerLevel: 2048}), score(d2.Stats{d2.StatVitality: 30}); a != b {
+			t.Errorf("%s: hp/level at level 30 %v != 30 vitality %v", c.build, a, b)
+		}
+		if a, b := score(d2.Stats{stMPPerLevel: 2048}), score(d2.Stats{d2.StatEnergy: 30}); a != b {
+			t.Errorf("%s: mana/level at level 30 %v != 30 energy %v", c.build, a, b)
+		}
 	}
 }
