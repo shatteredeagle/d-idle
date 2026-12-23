@@ -1,18 +1,19 @@
 ---
 id: TASK-75316
 title: 'slstat-arms: SoloLeveling stat order as a paired arm per class'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:12:00Z'
+updated_date: '2026-12-23T01:08:00Z'
 labels:
   - ops
   - probe
   - lane-lab
 dependencies: []
 priority: low
-size: M
 ordinal: 69188000
+size: M
 card: "slstat-arms"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slstat
