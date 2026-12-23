@@ -313,7 +313,7 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| alsomain | proposed | - | `tools/ci/check.sh` | - |
+| alsomain | proposed | - | `tools/ci/check.sh`<br>`tools/ci/check_alsomain_test.sh` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | darkcand | proposed | - | `docs/probes/darkcand-2026-12-22.md` | - |
 | freshgame | proposed | - | `internal/bot/farmreset.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/freshgame_test.go` | - |
@@ -344,10 +344,16 @@
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | hashclassdata | proposed | - | `docs/probes/hash-classdata-2026-12-22.md` | - |
 | armspause | proposed | - | `tools/provingground/arms.txt`<br>`tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
+| baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
+| tsd4 | proposed | - | `docs/research/timedstate-d4-gate.md`<br>`tools/emu/tsd4_put.py`<br>`tools/emu/tsd4_rows.py` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
+| cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
+| cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
+| fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
+| remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
 | bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
@@ -355,6 +361,7 @@
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
+| potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -401,14 +408,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- a4a89faf26 12-22 20:35 `Merge agent/goldenmark: Merge branch 'main' into goldenmark` (goldenmark)
-- 6143d65e36 12-22 20:33 `Merge branch 'main' into goldenmark` (-)
-- d870876cd5 12-22 20:25 `Merge agent/necroband: necroband: remove the two Corpse Explosion main-attack debt entries the new summoner band retires (merge gate failure 4058)` (necroband)
-- 5a2a32c56d 12-22 20:09 `Merge remote-tracking branch 'origin/main' into agent/necroband` (-)
-- 2401c9851d 12-22 20:00 `Merge branch 'main' into necroband` (-)
-- be7e7fd4cb 12-22 19:59 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
-- 5591db0d41 12-22 19:57 `Merge branch 'main' into notifywire` (-)
-- fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
-- 58d439531a 12-22 19:50 `Merge branch 'main' into itemsreply` (-)
-- aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
+- 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
+- 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
+- 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
+- 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
+- 69ce1ec7f5 12-22 20:59 `Merge branch 'main' into remotectl` (-)
+- b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
+- 4d2428a1b8 12-22 20:59 `Merge branch 'main' into cloneleak` (-)
+- bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
+- cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
+- d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
 <!-- statusgen:end -->

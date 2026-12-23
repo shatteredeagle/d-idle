@@ -1115,7 +1115,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [brief-template.md](agents/brief-template.md): Agent brief template (12 lines) (status: current (TASK-256, TASK-310; user approved the reading diet 2026-11-10; source:...)
 - [claude-tracing-guide.md](agents/claude-tracing-guide.md): Tracing claims about Diablo II 1.14d with Claude: a practical guide (status: current (card claudeguide, 2026-11-01). Written at the maintainer's request for people who use Claude...)
-- [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Numbers and tests:...)
+- [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Owner keep decision...)
 - [domain.md](agents/domain.md): Domain docs: single-context
 - [issue-tracker.md](agents/issue-tracker.md): Issue tracker: Backlog.md tasks (status: current since OpenSpec removal stage 4. Work is tracked as Backlog.md tasks...)
 - [rules-short.md](agents/rules-short.md): Agent rules, short (stable path; every brief links this file) (status: current (TASK-310). Replaces the per-session "overnight-rules" scratchpad file that was missing in later...)
