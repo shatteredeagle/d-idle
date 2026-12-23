@@ -229,9 +229,17 @@ func (w *Weights) role(h Hero) (Role, error) {
 // climb from the hero's total minus the replaced piece; everything else is the piece's own value, so Score(a) and
 // Score(b) for the same hero and slot compare directly. A piece the hero cannot wear scores 0.
 func (w *Weights) Score(it Item, h Hero, replaced *Item) (Result, error) {
+	return w.score(it, h, replaced, nil)
+}
+
+// score is Score; a non-nil sk replaces the four skill weights (the derived path, derive_skills.go).
+func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights) (Result, error) {
 	role, err := w.role(h)
 	if err != nil {
 		return Result{}, err
+	}
+	if sk != nil {
+		role.AllSkills, role.ClassSkills, role.TabSkills, role.KeySkills = sk.All, sk.Class, sk.Tab, sk.Key
 	}
 	if !slots[it.Slot] {
 		return Result{}, fmt.Errorf("gearscore: unknown slot %q", it.Slot)
