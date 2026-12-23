@@ -2334,6 +2334,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - gsarm: earned arms compare the derived gear score against the SoloLeveling-weights score (TASK-75505, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/hygfix-1223b-->
 - amazonboss2: Amazon 6212 made 34 Andariel board runs and killed none (15 deaths, clvl 19, 4000 vmin cap); study the breakdown (TASK-75542, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/amazonstudy2-->
 - amazonrowline: Amazon scoped Andariel row back to the evidence line (45/60) (TASK-75543, merged 2026-12-23, acceptance 0 of 3): not started: card only <!--sg:agent/amazoncards-->
+- amazonrowline: Amazon scoped Andariel row back to the evidence line (45/60) (TASK-75543, merged 2026-12-23, acceptance 2 of 3): merged, not verified live: Amazon-scoped Andariel row back to retreatPct 45 / noPotionRetreatPct 60 (the unscoped values; the 60/70 raise of amazonandyrow was a mistake, 44 of 55 retreats would not have fired under 45/60); data only ... <!--sg:agent/amazonrowline-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
