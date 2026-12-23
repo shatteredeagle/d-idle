@@ -19,7 +19,7 @@ GOOD = "package a\n\nfunc F() int { return 1 }\n"
 BAD = 'package a\n\nimport "syscall"\n\nfunc F() any { return &syscall.SysProcAttr{Setsid: true} }\n'
 
 
-def run(files, args=()):
+def run(files, args=(), fake_go=None):
     d = tempfile.mkdtemp()
     try:
         os.makedirs(os.path.join(d, ".github/workflows"))
@@ -33,6 +33,16 @@ def run(files, args=()):
             with open(os.path.join(d, name), "w") as f:
                 f.write(text)
         env = dict(os.environ, WINCHECK_DIR=d, WINCHECK_SKIP=os.path.join(d, "skip.txt"))
+        if fake_go:
+            # a fake go in front of PATH: list/env/vet behave as scripted, calls are counted in $WINCHECK_COUNT
+            bindir = os.path.join(d, "fakebin")
+            os.makedirs(bindir)
+            gp = os.path.join(bindir, "go")
+            with open(gp, "w") as f:
+                f.write(fake_go)
+            os.chmod(gp, 0o755)
+            env["PATH"] = bindir + os.pathsep + env["PATH"]
+            env["WINCHECK_COUNT"] = os.path.join(d, "vet.count")
         p = subprocess.run(["bash", SCRIPT, *args], capture_output=True, text=True, env=env)
         return p.returncode, p.stdout + p.stderr
     finally:
@@ -59,6 +69,35 @@ class WindowsCheck(unittest.TestCase):
     def test_explicit_package_checked(self):
         rc, out = run({"a/a.go": GOOD, "b/b.go": BAD.replace("package a", "package b")}, ["./b"])
         self.assertEqual(rc, 1, out)
+
+
+FAKE_GO = """#!/bin/sh
+case "$1" in
+list) echo m/a ;;
+env) if [ "$2" = GOROOT ]; then echo "$FAKE_GOROOT"; else echo 'GOOS="windows"'; fi ;;
+vet) echo x >> "$WINCHECK_COUNT"; echo "%s" >&2; exit 1 ;;
+*) exit 0 ;;
+esac
+"""
+
+
+@unittest.skipUnless(shutil.which("bash"), "bash not installed")
+class StdMissing(unittest.TestCase):
+    def test_not_in_std_is_environment_exit_with_dump_and_one_retry(self):
+        rc, out = run({"a/a.go": GOOD}, fake_go=FAKE_GO % "package slices is not in std")
+        self.assertEqual(rc, 3, out)
+        self.assertIn("ENVIRONMENT windows-check", out)
+        self.assertIn("--- go env", out)
+        self.assertIn("--- GOROOT listing", out)
+        self.assertIn("--- host load", out)
+        self.assertIn("retrying once", out)
+
+    def test_real_vet_error_stays_branch_failure_without_retry(self):
+        rc, out = run({"a/a.go": GOOD}, fake_go=FAKE_GO % "a/a.go:3:1: undefined: x")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL windows-check", out)
+        self.assertNotIn("ENVIRONMENT", out)
+        self.assertNotIn("retrying", out)
 
 
 if __name__ == "__main__":
