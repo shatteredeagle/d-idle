@@ -33,7 +33,7 @@ func TestGearStatIDsMatchTable(t *testing.T) {
 		142: "item_absorbfire_percent", 144: "item_absorblight_percent", 146: "item_absorbmagic_percent", 148: "item_absorbcold_percent",
 		48: "firemindam", 49: "firemaxdam", 50: "lightmindam", 51: "lightmaxdam", 52: "magicmindam", 53: "magicmaxdam",
 		54: "coldmindam", 55: "coldmaxdam", stHPPerLevel: "item_hp_perlevel", stMPPerLevel: "item_mana_perlevel",
-		d2.StatVitality: "vitality", d2.StatEnergy: "energy", stMaxLife: "maxhp", stMaxMana: "maxmana",
+		stManaAfterKill: "item_manaafterkill", d2.StatVitality: "vitality", d2.StatEnergy: "energy", stMaxLife: "maxhp", stMaxMana: "maxmana",
 	}
 	for id, n := range want {
 		if name[id] != n {
