@@ -1115,7 +1115,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [brief-template.md](agents/brief-template.md): Agent brief template (12 lines) (status: current (TASK-256, TASK-310; user approved the reading diet 2026-11-10; source:...)
 - [claude-tracing-guide.md](agents/claude-tracing-guide.md): Tracing claims about Diablo II 1.14d with Claude: a practical guide (status: current (card claudeguide, 2026-11-01). Written at the maintainer's request for people who use Claude...)
-- [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Numbers and tests:...)
+- [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Owner keep decision...)
 - [domain.md](agents/domain.md): Domain docs: single-context
 - [issue-tracker.md](agents/issue-tracker.md): Issue tracker: Backlog.md tasks (status: current since OpenSpec removal stage 4. Work is tracked as Backlog.md tasks...)
 - [rules-short.md](agents/rules-short.md): Agent rules, short (stable path; every brief links this file) (status: current (TASK-310). Replaces the per-session "overnight-rules" scratchpad file that was missing in later...)
@@ -1529,12 +1529,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [den-of-evil-arm-2026-12-12.md](probes/den-of-evil-arm-2026-12-12.md): Den of Evil paired arm: plan for the night slots (2026-12-12) (status: proposal, docs only, nothing run. Card den-of-evil-arm. Owner decides. Tags: V = read in a repo file...)
 - [deploy-cockpit-2026-11-15.md](probes/deploy-cockpit-2026-11-15.md): Deploy record: cockpit UI to the sandbox, 2026-11-15 (status: record. Task TASK-490. Tags: V = verified in this run (command named), U = not verified.)
 - [detdc-prep.md](probes/detdc-prep.md): detdc prep: the r3 d2d binary for the death-corpse hash check (status: prep record for TASK-74986 (card detdc). Written 2026-12-17. No fork code or patch text here.)
+- [detfloor73-plan.md](probes/detfloor73-plan.md): detfloor73: plan for the quiet-box probe of the record-73 divergence (status: plan, 2026-12-22 (card detfloor73plan). Docs only; nothing was run. Tags: V read = read in a file named...)
 - [detmb-monster-block-r4.md](probes/detmb-monster-block-r4.md): detmb: determinism of upstream main versus monster-block r4 (2026-12-17) (status: PARKED 2026-12-17, live-bot gate replaced by the scenario runner (docs/research/scenario-runner-build-plan.md))
 - [detmb-prep.md](probes/detmb-prep.md): detmb prep: the two d2d binaries for the monster-block hash check (status: prep record for TASK-74979 (card detmb). Written 2026-12-17. No fork code or patch text here.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
 - [dmgunits-paladin-2026-12-18.md](probes/dmgunits-paladin-2026-12-18.md): dmgunits: six Paladin pairs (2026-12-18, card dmgresult) (status: result record. Numbers are lane-lab's report (R) unless tagged V (read by the writer in the lab run dir...)
 - [doorbench-2026-12-22.md](probes/doorbench-2026-12-22.md): Andariel door bench: rows and batch driver (card doorbench) (status: current. Rows and driver only; the variants are card doorbench-variants. Not run live yet (box open on the...)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
+- [doorwins-2026-12-22.md](probes/doorwins-2026-12-22.md): What wins at the Andariel door for the Sorceress (scoping, 2026-12-22) (status: scoping note for card `doorwins` (TASK-75447). No code, no live run. Hard constraint: slgate-none stays...)
 - [drill-zip-2026-11-14.md](probes/drill-zip-2026-11-14.md): Friend pack 0.1.1 drilled on the user's original install zip (2026-11-14) (status: RUN 2026-11-14 on the worker host. Tags: V = run and output seen, S = read in the source or docs, U = not...)
 
 `probes/drills/`
@@ -1651,6 +1653,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [gridfix-2026-11-28.md](probes/gridfix-2026-11-28.md): Gridfix: out-of-grid goal under `nav.fullGrid`, Countess A/B and nav drill (2026-11-28) (status: current. Card gridfix (TASK-1196). Follows `docs/probes/nav-pair-proof-2026-11-28.md` (which found the...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [group1-main-validation-2026-12-11.md](probes/group1-main-validation-2026-12-11.md): Group 1 main validation, 2026-12-11
+- [hash-classdata-2026-12-22.md](probes/hash-classdata-2026-12-22.md): Config hash and classdata: proposal (CFG, proposal only) (status: PROPOSAL (card hashclassdata). CFG by nature: no code, no hash change, no `release/gates.json` edit until...)
 - [healer-stamina-2026-12-11.md](probes/healer-stamina-2026-12-11.md): Healer talk refills stamina in game.exe, not in d2d (decompnext, 2026-12-11) (status: result, card decompnext. Closes the "designed, not run" status of prnext6-scope. Tags: V read (disassembly...)
 - [healer-stamina-verification-2026-12-11.md](probes/healer-stamina-verification-2026-12-11.md): Healer stamina PR candidate: independent verification (healerverify, 2026-12-11) (status: result, card healerverify. Verifies `docs/probes/healer-stamina-2026-12-11.md` (on branch agent/decompnext...)
 - [held-integration-2026-12-10.md](probes/held-integration-2026-12-10.md): Held Group 1 branches: integration check (2026-12-10) (status: one-off check, offline. Scratch merge only; nothing here was queued. Tags: V = verified by running it.)

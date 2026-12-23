@@ -102,6 +102,126 @@
   "stage-line-60": {
    "blocked": "same as stage-line-35: retreatPct has no knob.",
    "seed_block": "baseline"
+  },
+  "kit-hp4": {
+   "note": "ladder: belt only, 4 healing",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4": {
+   "note": "ladder: belt 4 healing + 4 mana, no pack",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk4": {
+   "note": "ladder: belt 4+4 + pack 4 healing",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk8": {
+   "note": "ladder: belt 4+4 + pack 8 healing, no pack mana",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 8
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk4mp4": {
+   "note": "ladder: belt 4+4 + pack 4 healing + 4 mana",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 4
+     },
+     {
+      "code": "mp5",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-mid-hp3": {
+   "note": "ladder: tier-3 potions (Light/Greater) belt 4+4 + pack 4",
+   "stage": {
+    "belt": [
+     "hp3",
+     "hp3",
+     "hp3",
+     "hp3",
+     "mp3",
+     "mp3",
+     "mp3",
+     "mp3"
+    ],
+    "pack": [
+     {
+      "code": "hp3",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
   }
  }
 }

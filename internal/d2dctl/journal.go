@@ -23,12 +23,22 @@ var chainOn = os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1"
 
 const chainDepth = 6
 
-// site names the first caller outside d2dctl, as "pkg.Func:line" (with the chain, see chainOn).
-func site() string {
-	var pcs [32]uintptr
-	n := runtime.Callers(3, pcs[:])
-	frames := runtime.CallersFrames(pcs[:n])
-	var chain []string
+// siteCache maps a program counter to the labels of its (possibly inlined) frames outside d2dctl, innermost first.
+// Symbolising a pc is the expensive part of site; a pc always names the same frames, so it is done once.
+var (
+	siteMu    sync.RWMutex
+	siteCache = map[uintptr][]string{}
+	siteMiss  int // symbolisations done, for the test
+)
+
+func pcLabels(pc uintptr) []string {
+	siteMu.RLock()
+	l, ok := siteCache[pc]
+	siteMu.RUnlock()
+	if ok {
+		return l
+	}
+	frames := runtime.CallersFrames([]uintptr{pc})
 	for {
 		f, more := frames.Next()
 		if !strings.Contains(f.Function, "/d2dctl.") && f.Function != "" {
@@ -36,22 +46,45 @@ func site() string {
 			if i := strings.LastIndex(fn, "/"); i >= 0 {
 				fn = fn[i+1:]
 			}
-			s := fmt.Sprintf("%s:%d", fn, f.Line)
-			if !chainOn {
-				return s
-			}
-			if chain = append(chain, s); len(chain) == chainDepth {
-				break
-			}
+			l = append(l, fmt.Sprintf("%s:%d", fn, f.Line))
 		}
 		if !more {
 			break
 		}
 	}
-	if len(chain) == 0 {
-		return "?"
+	siteMu.Lock()
+	siteCache[pc] = l
+	siteMiss++
+	siteMu.Unlock()
+	return l
+}
+
+// site names the first caller outside d2dctl, as "pkg.Func:line" (with the chain, see chainOn). It walks a short
+// stack first and only the full one when that held no frame outside d2dctl.
+func site() string {
+	var pcs [32]uintptr
+	for _, size := range [...]int{8, len(pcs)} {
+		n := runtime.Callers(3, pcs[:size])
+		var chain []string
+	walk:
+		for _, pc := range pcs[:n] {
+			for _, s := range pcLabels(pc) {
+				if !chainOn {
+					return s
+				}
+				if chain = append(chain, s); len(chain) == chainDepth {
+					break walk
+				}
+			}
+		}
+		if len(chain) > 0 && (len(chain) == chainDepth || n < size) {
+			return strings.Join(chain, "<")
+		}
+		if n < size {
+			break
+		}
 	}
-	return strings.Join(chain, "<")
+	return "?"
 }
 
 // Journal records every command the client sends, in order, with the lockstep tick it was sent at and a hash of the

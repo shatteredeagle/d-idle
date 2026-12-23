@@ -1,7 +1,7 @@
 ---
 id: TASK-75433
 title: 'act2row2: Act 2 entry row act2b asserts the landing from the log and the saved word, deaths only in Act 2'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:47:00Z'
