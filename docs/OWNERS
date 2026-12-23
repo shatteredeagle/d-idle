@@ -477,6 +477,9 @@ internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/combine.go  credit-runner  gscombine
 internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
+internal/gearscore/manadata.go  credit-runner  gsmanafile
+internal/gearscore/manadata.json  credit-runner  gsmanafile
+internal/gearscore/manadata_test.go  credit-runner  gsmanafile
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
