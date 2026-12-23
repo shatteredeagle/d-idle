@@ -366,6 +366,7 @@
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
+| gsadapter | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -412,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dd103eca7b 12-22 22:42 `Merge agent/gsadapter: Merge branch 'main' into gsadapter` (gsadapter)
+- 20da3a5a24 12-22 22:40 `Merge branch 'main' into gsadapter` (-)
 - d2303e2d2c 12-22 22:36 `Merge agent/notifyship: Merge branch 'main' into notifyship` (notifyship)
 - c4e8ec6bc6 12-22 22:34 `Merge branch 'main' into notifyship` (-)
 - a7a08b280b 12-22 22:27 `Merge agent/gswtsl: Merge branch 'main' into gswtsl` (gswtsl)
@@ -420,6 +423,4 @@
 - 4b99d92e1c 12-22 22:14 `Merge branch 'main' into notifywire` (-)
 - e86bffc9db 12-22 22:05 `Merge agent/gsunknown: Merge branch 'main' into gsunknown` (gsunknown)
 - a4ed74bfc2 12-22 22:01 `Merge branch 'main' into gsunknown` (-)
-- ce1ead6a36 12-22 21:57 `Merge agent/bossreadyui: Merge branch 'main' into bossreadyui` (bossreadyui)
-- aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
 <!-- statusgen:end -->
