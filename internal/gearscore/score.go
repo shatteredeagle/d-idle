@@ -229,11 +229,12 @@ func (w *Weights) role(h Hero) (Role, error) {
 // climb from the hero's total minus the replaced piece; everything else is the piece's own value, so Score(a) and
 // Score(b) for the same hero and slot compare directly. A piece the hero cannot wear scores 0.
 func (w *Weights) Score(it Item, h Hero, replaced *Item) (Result, error) {
-	return w.score(it, h, replaced, nil)
+	return w.score(it, h, replaced, nil, nil)
 }
 
-// score is Score; a non-nil sk replaces the four skill weights (the derived path, derive_skills.go).
-func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights) (Result, error) {
+// score is Score; a non-nil sk replaces the four skill weights (derive_skills.go) and a non-nil rt replaces the FCR and
+// IAS terms (derive_rates.go).
+func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *RateWeights) (Result, error) {
 	role, err := w.role(h)
 	if err != nil {
 		return Result{}, err
@@ -260,7 +261,12 @@ func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights) (Resu
 	if it.CannotBeFrozen && !h.CannotBeFrozen {
 		sc += role.CBF
 	}
-	sc += role.FCR*f(it.FCR) + role.IAS*f(it.IAS) + role.HPRegen*f(it.HPRegen) + role.ManaRegen*f(it.ManaRegen)
+	if rt != nil {
+		sc += rt.Value(it.FCR, it.IAS)
+	} else {
+		sc += role.FCR*f(it.FCR) + role.IAS*f(it.IAS)
+	}
+	sc += role.HPRegen*f(it.HPRegen) + role.ManaRegen*f(it.ManaRegen)
 	if !it.Runeword {
 		sc += role.Socket * f(it.Sockets)
 	}

@@ -48,8 +48,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1427 | 1063 | 2 | 0 | 173 | 0 | 149 | 74% | 2026-12-23 | 410 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
-| m-14 Proving Ground and lab | 258 | 182 | 0 | 0 | 22 | 0 | 51 | 71% | 2026-12-23 | 146 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| (none) no milestone | 1429 | 1063 | 2 | 0 | 173 | 0 | 151 | 74% | 2026-12-23 | 413 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| m-14 Proving Ground and lab | 258 | 182 | 0 | 0 | 22 | 0 | 51 | 71% | 2026-12-23 | 144 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 215 | 0 | 0 | 16 | 0 | 7 | 90% | 2026-12-23 | 22 | TASK-74697 uiarthero2, TASK-74699 artserve, TASK-74321 planswitchdrill |
 | m-8 Fork and upstream sync | 43 | 28 | 0 | 0 | 1 | 0 | 14 | 65% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-10 Backlog and merge tooling | 108 | 99 | 0 | 0 | 3 | 0 | 6 | 92% | 2026-12-22 | 10 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
