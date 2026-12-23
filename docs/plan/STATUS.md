@@ -425,14 +425,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0617e6a2a3 12-23 07:44 `Merge agent/gscombine: Merge branch 'main' into gscombine` (gscombine)
+- a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
+- 0337bd96c0 12-23 07:38 `Merge remote-tracking branch 'origin/main' into agent/gscombine` (-)
 - 2fd2f44725 12-23 07:38 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
 - 1a0d506245 12-23 07:36 `Merge branch 'main' into gsderivecards` (-)
 - 74e06a629d 12-23 07:31 `Merge agent/gsmanafile2: Merge branch 'main' into gsmanafile2` (gsmanafile2)
 - 1e0294bb27 12-23 07:30 `Merge branch 'main' into gsmanafile2` (-)
 - 82e7dd50d2 12-23 07:28 `Merge agent/gsarmlog: Merge branch 'main' into gsarmlog` (gsarmlog)
+- a16dd9afff 12-23 07:27 `Merge branch 'main' into gscombine` (-)
 - d02c0c59d5 12-23 07:27 `Merge branch 'main' into gsarmlog` (-)
-- 9e474b271e 12-23 07:13 `Merge agent/gstablesskip: Merge branch 'main' into gstablesskip` (gstablesskip)
-- c7337f127a 12-23 07:13 `Merge agent/amazonrebuybot: Merge branch 'main' into amazonrebuybot` (amazonrebuybot)
-- d1e1691e07 12-23 07:13 `Merge agent/gsderivedef: Merge branch 'main' into gsderivedef` (gsderivedef)
-- 361cabc8d6 12-23 07:09 `Merge branch 'main' into gstablesskip` (-)
 <!-- statusgen:end -->
