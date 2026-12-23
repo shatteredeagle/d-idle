@@ -17,9 +17,10 @@ card: "gswtsl"
 branch: agent/board-1222d
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+result: 'merged, not verified live: weights.json now holds SoloLeveling per-class (caster flag, Assassin FCR/IAS override) and per-build rows from Kolbot-SoloPlay DynamicTiers.js, every number cited in internal/gearscore/SOURCES.md. Mapped (V): all 7 classes, 29 build ids. U: merc row, FRW always counted, belt column = 4 x 1.55, weapon base damage via AvgDamage, key skills 75, CTC/charged/final-gear/secondary not mapped. The leveler adapter still fills only life, mana, defense, resist, damage, belt, so FCR/IAS/leech/skills terms are inert until lane-bot extends internal/leveler/gearscore.go; Casters now weigh weapon base damage 0. Signature unchanged (Hero.Build optional).'
 lane: next
 verified: U
+evidence: 'go test -p 1 ./internal/gearscore/ ./internal/questboard/; tools/preflight-local.sh'
 owns:
   - "internal/gearscore/"
 exclusive: []
@@ -34,7 +35,7 @@ Why: the gear score weights in internal/gearscore/weights.json are our own start
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/gearscore/weights.json holds per-class weights taken from the named SoloLeveling files (file and line cited in the doc comment), data only; Item and Score gain the fields needed (FCR, IAS, leech, block, crushing blow, open wounds)
-- [ ] #2 Tests cover two classes (build-flexibility rule: the default Sorceress and one other) and an unknown class returns an error naming the class
-- [ ] #3 The stale header comment in score.go ('nothing in the bot calls it yet') is corrected
+- [x] #1 internal/gearscore/weights.json holds per-class weights taken from the named SoloLeveling files (file and line cited in the doc comment), data only; Item and Score gain the fields needed (FCR, IAS, leech, block, crushing blow, open wounds)
+- [x] #2 Tests cover two classes (build-flexibility rule: the default Sorceress and one other) and an unknown class returns an error naming the class
+- [x] #3 The stale header comment in score.go ('nothing in the bot calls it yet') is corrected
 <!-- AC:END -->
