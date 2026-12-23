@@ -2371,6 +2371,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - piercepack: pierce rows, a ToHit miss ends the missile in d2d (evidence pack P11) (TASK-75558, merged 2026-12-23, acceptance 3 of 3): P11 last-unit rule already upstream (c335bb4fb); NEW d2d deviation: a failed to-hit roll must not end a Pierce row missile (FUN_005adf10 0x5ae0c7). ... <!--sg:agent/piercepack-->
 - r5pierce: live drill R5, does an arrow that fails its to-hit roll keep flying in game.exe (pierce pack link R2) (TASK-75584, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/r5pierce-->
 - jnlcap: size cap for the d2dctl command journal of a running arm (lean from the start, auto-lean at a soft cap) (TASK-75703, merged 2026-12-23, acceptance 0 of 3): not started: card only <!--sg:agent/jnlcap-->
+- runjanitor: retention janitor for lab run directories (report-only first) (TASK-75562, merged 2026-12-23, acceptance 3 of 3): script (cold store archive root, 6 h journal rule, BLOCKED archived like RED, unknown listed and needs-you after 14 days), offline test, user timer (ops repo branch agent/runjanitor-ops, not installed) and docs/process/run-retention.md built ... <!--sg:agent/runjanitor3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
