@@ -340,6 +340,7 @@
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| hashclassdata | proposed | - | `docs/probes/hash-classdata-2026-12-22.md` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
@@ -396,7 +397,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2b3154573c 12-22 19:44 `Merge agent/hashclassdata: Merge branch 'main' into hashclassdata` (hashclassdata)
 - c244b41c9f 12-22 19:44 `Merge agent/necroab: Merge branch 'main' into necroab` (necroab)
+- 87361facbd 12-22 19:37 `Merge branch 'main' into hashclassdata` (-)
 - 6cde6ad146 12-22 19:37 `Merge branch 'main' into necroab` (-)
 - 0eb685b70b 12-22 19:31 `Merge agent/slstat: Merge branch 'main' into slstat` (slstat)
 - 3d1437c2a2 12-22 19:28 `Merge branch 'main' into slstat` (-)
@@ -404,6 +407,4 @@
 - c1cd4a22aa 12-22 19:25 `Merge branch 'main' into board-1222c` (-)
 - cbf319c05d 12-22 19:25 `Merge agent/uiarthero2close: Merge branch 'main' into uiarthero2close` (uiarthero2close)
 - eed642103f 12-22 19:23 `Merge branch 'main' into uiarthero2close` (-)
-- ec44747134 12-22 19:09 `Merge branch 'main' into slstat` (-)
-- da584cf457 12-22 19:06 `Merge agent/vaulttips: Merge branch 'main' into vaulttips` (vaulttips)
 <!-- statusgen:end -->
