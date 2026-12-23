@@ -16,7 +16,7 @@ dependencies:
 priority: medium
 ordinal: 69268000
 card: "slbuildsrows"
-branch: agent/board-1222d
+branch: agent/slbuildsrows
 partial: true
 partial_reason: "AC1 unmet by decision: rows stay as labelled controls; SL-build arena/door rows need a sorc-b earned save"
 result: 'scoped down 2026-12-22: rows kept as labelled controls (notes only); SL-build arena/door rows need a save earned by sorc-b (lab follow-up); merged, not verified live'
