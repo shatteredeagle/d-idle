@@ -249,11 +249,7 @@ func setNotifyEvent(file, kind string, on bool) error {
 	return didleupdate.SetNotifyEvent(filepath.Dir(file), kind, on)
 }
 
-// newNotifyDesk is the desk for the dashboard process (lane-bot binds it with watch.NotifyAPI.Bind).
+// newNotifyDesk is the desk for the dashboard process, on dataDir/didle.json.
 func newNotifyDesk(dataDir string) didleupdate.NotifyDesk {
-	var ids []string
-	for _, k := range NoticeKinds {
-		ids = append(ids, k.ID)
-	}
-	return didleupdate.NotifyDesk{DataDir: dataDir, Kinds: ids}
+	return didleupdate.NewNotifyDesk(filepath.Join(dataDir, "didle.json"))
 }

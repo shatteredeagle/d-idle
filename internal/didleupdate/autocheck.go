@@ -105,6 +105,16 @@ type NotifyDesk struct {
 	Kinds   []string // the kinds Events reports when the master switch is off
 }
 
+// notifyKinds are the kinds data/didle.json knows (the launcher's NoticeKinds); the master switch reads as all off.
+var notifyKinds = []string{"crash", "update-ready", "hero-died", "needs-attention", "vault-full", "game-files"}
+
+// NewNotifyDesk is the desk for GET/POST /api/notify (it satisfies internal/watch.NotifyDesk). didleJSONPath is the
+// path of data/didle.json (the launcher's file; the desk reads and edits its directory's didle.json, so pass
+// filepath.Join(dataDir, "didle.json")). cmd/d2bot binds it, so the bot and `didle notify` share one writer.
+func NewNotifyDesk(didleJSONPath string) NotifyDesk {
+	return NotifyDesk{DataDir: filepath.Dir(didleJSONPath), Kinds: notifyKinds}
+}
+
 func (d NotifyDesk) Events() map[string]bool {
 	out := map[string]bool{}
 	b, err := os.ReadFile(filepath.Join(d.DataDir, "didle.json"))
