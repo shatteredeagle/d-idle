@@ -175,6 +175,8 @@ type Fun struct {
 	Recall *RecallAPI
 	// Labels mounts GET and POST /api/labels (labelsapi.go); nil: no routes.
 	Labels *LabelsAPI
+	// Notify mounts GET and POST /api/notify (notifyapi.go); nil: no routes.
+	Notify *NotifyAPI
 	// Reset mounts GET and POST /api/reset (resetapi.go); nil: no routes.
 	Reset *ResetAPI
 	// Support mounts the support bundle routes (supportapi.go, docs/support-bundle.md); nil: no routes.
@@ -828,6 +830,9 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	if f.Labels != nil {
 		m.Handle(LabelsRoute, f.Labels.Handler())
 	}
+	if f.Notify != nil {
+		m.Handle(NotifyRoute, f.Notify.Handler())
+	}
 	if f.Reset != nil {
 		m.Handle(ResetRoute, f.Reset.Handler())
 	}
@@ -839,6 +844,7 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	}
 	if f.Vault != nil {
 		f.Hub.AddProbe(TopicVault, f.Vault.version)
+		f.Hub.SetVaultFull(f.Vault.Full)
 	}
 	if f.Alerts != nil {
 		f.Hub.AddProbe(TopicAlerts, func() string { return strconv.FormatUint(f.Alerts.Seq(), 10) })
@@ -1021,6 +1027,9 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 	}
 	if f.Labels != nil {
 		m.Handle(LabelsRoute, f.Labels.PostHandler(o))
+	}
+	if f.Notify != nil {
+		m.Handle(NotifyRoute, f.Notify.PostHandler(o))
 	}
 	if f.Reset != nil {
 		m.Handle(ResetRoute, f.Reset.PostHandler(o))

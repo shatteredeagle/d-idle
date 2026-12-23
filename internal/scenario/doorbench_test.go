@@ -1,0 +1,268 @@
+package scenario
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const doorVariantsFile = "../../data/doorbench/variants.json"
+
+func doorBase(t *testing.T) Scenario {
+	t.Helper()
+	f, err := LoadFile("../../tools/provingground/scenarios/earnedsave.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range f.Scenarios {
+		if s.ID == "arena.andariel.sorceress.from-earned-save" {
+			return s
+		}
+	}
+	t.Fatal("earned save row not found")
+	return Scenario{}
+}
+
+func TestDoorVariantsFile(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.FromSlash("../../docs/knobs.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, dv := range v.Variants {
+		for k := range dv.Knobs { // lever freeze: a variant may only set a knob that exists
+			if !strings.Contains(string(b), "| "+k+" |") {
+				t.Errorf("variant %s: knob %s is not in docs/knobs.md", name, k)
+			}
+		}
+	}
+	for _, n := range []string{"stage-line-35", "merc-off"} {
+		if v.Variants[n].Blocked == "" {
+			t.Errorf("%s should be blocked until a knob or op exists", n)
+		}
+	}
+}
+
+// Two builds: the fire table the row plays and the Nova table; both must stay valid for the class (Validate).
+func TestDoorApplyBuildTwoBuilds(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	base := doorBase(t)
+	for name, want := range map[string]string{"fireball": "sorceress_leveling_vitfirst", "nova": "sololeveling_sorceress_blova"} {
+		s, err := v.Apply(base, name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if s.Trigger.Build != want || s.ID != base.ID+".door."+name {
+			t.Errorf("%s: build %q id %q", name, s.Trigger.Build, s.ID)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		if s.Pre.FromSave != base.Pre.FromSave || strings.Contains(s.Provenance, "CHEATED") {
+			t.Errorf("%s: a build variant must keep the earned save and the provenance", name)
+		}
+	}
+	if base.Trigger.Build != "sorceress_leveling_vitfirst" {
+		t.Error("Apply changed the base row")
+	}
+}
+
+func TestDoorApplyKnobsMergeAndDoNotAlias(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "retreat-off", "drink-early")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Trigger.Knobs["boss.retreat"] != float64(0) && s.Trigger.Knobs["boss.retreat"] != 0 {
+		t.Errorf("boss.retreat = %v", s.Trigger.Knobs["boss.retreat"])
+	}
+	if s.Trigger.Knobs["leveler.gearScore"] == nil || s.Trigger.Knobs["boss.drinkPct"] == nil {
+		t.Errorf("knobs not merged over the row's: %v", s.Trigger.Knobs)
+	}
+	if _, ok := base.Trigger.Knobs["boss.drinkPct"]; ok || base.Trigger.Knobs["boss.retreat"] != 1 && base.Trigger.Knobs["boss.retreat"] != float64(1) {
+		t.Errorf("base knobs were changed: %v", base.Trigger.Knobs)
+	}
+	if err := s.Validate(); err != nil {
+		t.Error(err)
+	}
+	if _, err := v.Apply(base, "retreat-on", "retreat-off"); err == nil {
+		t.Error("two variants for one knob must be refused")
+	}
+}
+
+// A stage write is a SETUP write. On a fresh-hero row (a second class table, not the earned save) it validates and is
+// tagged CHEATED; on the from_save row Validate refuses it by name today: that is the gap named in the card.
+func TestDoorApplyStage(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "potions-high", "merc-on")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Pre.Belt) != 8 || len(s.Pre.Pack) != 2 || s.Pre.Merc == nil || *s.Pre.Merc != 0 || s.Pre.MercLevel != 18 {
+		t.Errorf("stage not written: %+v", s.Pre)
+	}
+	if !s.Pre.BenchStage {
+		t.Error("a staged from_save row must set pre.bench_stage")
+	}
+	if err := s.Validate(); err != nil {
+		t.Errorf("bench stage on a from_save row: %v", err)
+	}
+	if err := s.CheckProvenance(); err != nil {
+		t.Error(err)
+	}
+	if !strings.Contains(s.Provenance, "BENCH-ONLY CHEATED") {
+		t.Error("stage row must say CHEATED in its provenance")
+	}
+	if len(base.Pre.Belt) != 0 || base.Pre.Merc != nil {
+		t.Error("Apply changed the base row")
+	}
+	// the same variant on a verb-built hero (no from_save) is a valid CHEATED setup
+	free := base
+	free.Pre.FromSave, free.Pre.Level = "", 18
+	s, err = v.Apply(free, "potions-low")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Validate(); err != nil {
+		t.Error(err)
+	}
+	if _, err := v.Apply(base, "potions-low", "potions-high"); err == nil {
+		t.Error("two potion variants must clash")
+	}
+}
+
+// The potion-ladder variants (kit-*) are CHEATED bench-only stage rows; each must apply to the Sorceress row and validate.
+func TestDoorApplyKitLadder(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	for _, n := range []string{"kit-hp4", "kit-hp4mp4", "kit-hp4mp4-pk4", "kit-hp4mp4-pk8", "kit-hp4mp4-pk4mp4", "kit-mid-hp3"} {
+		s, err := v.Apply(base, n)
+		if err != nil {
+			t.Errorf("%s: %v", n, err)
+			continue
+		}
+		if len(s.Pre.Belt) == 0 || !s.Pre.BenchStage {
+			t.Errorf("%s: stage not written: %+v", n, s.Pre)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", n, err)
+		}
+		if err := s.CheckProvenance(); err != nil {
+			t.Errorf("%s: %v", n, err)
+		}
+		if !strings.Contains(s.Provenance, "BENCH-ONLY CHEATED") {
+			t.Errorf("%s: provenance must say CHEATED", n)
+		}
+	}
+}
+
+func TestDoorApplyRefusesBlockedAndUnknown(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	for _, n := range []string{"merc-off", "stage-line-35", "stage-line-60"} {
+		if _, err := v.Apply(base, n); err == nil || !strings.Contains(err.Error(), n) || !strings.Contains(err.Error(), "blocked") {
+			t.Errorf("%s: %v", n, err)
+		}
+	}
+	if _, err := v.Apply(base, "nope"); err == nil {
+		t.Error("unknown variant")
+	}
+	if _, err := v.Apply(base); err == nil {
+		t.Error("no variant")
+	}
+}
+
+// The exemption is the door bench's alone: a normal earned row with the same writes is still refused, the bench row builds
+// a CHEATED setup (so its label is Unverified) for two classes, and bench_stage needs the provenance words.
+func TestBenchStageExemptionIsNarrow(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	s, err := v.Apply(base, "potions-high", "merc-on")
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain := s
+	plain.Pre.BenchStage = false
+	if err := plain.Validate(); err == nil || !strings.Contains(err.Error(), "belt") || !strings.Contains(err.Error(), "merc") {
+		t.Errorf("an earned row with stage writes must stay refused, got %v", err)
+	}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		su, err := BuildSetup(s, class, 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tag := SetupTag(su.Tags); tag != SetupCheated {
+			t.Errorf("%s: bench row tag %s, want CHEATED", class, tag)
+		}
+	}
+	noWords := s
+	noWords.Provenance = "earned snapshot"
+	if err := noWords.Validate(); err == nil {
+		t.Error("bench_stage without BENCH-ONLY CHEATED provenance passed")
+	}
+	other := s
+	other.Pre.Level = 20
+	if err := other.Validate(); err == nil || !strings.Contains(err.Error(), "level") {
+		t.Errorf("bench_stage must not allow other writes, got %v", err)
+	}
+}
+
+// The committed door bench rows (Sorceress and Paladin) with every runnable variant: the row validates, its provenance
+// passes, blocked variants are refused by name, and every variant runs the registered baseline seed block.
+func TestDoorVariantsOnCommittedRows(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := LoadFile("../../tools/provingground/scenarios/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seeds, err := os.ReadFile("../../data/seeds/heldout.d/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, dv := range v.Variants {
+		if !strings.Contains(string(seeds), `"`+dv.SeedBlock+`"`) {
+			t.Errorf("variant %s: seed block %q is not in the seed register", name, dv.SeedBlock)
+		}
+		for _, row := range f.Scenarios {
+			row.Pre.FromSave = "doorbench-test-key"
+			s, err := v.Apply(row, name)
+			if !dv.AllowsClasses(row.Matrix.Classes) {
+				if err == nil || !strings.Contains(err.Error(), "only for") {
+					t.Errorf("%s %s: wrong-class variant not refused: %v", row.ID, name, err)
+				}
+				continue
+			}
+			if dv.Blocked != "" {
+				if err == nil || !strings.Contains(err.Error(), "blocked") {
+					t.Errorf("%s %s: blocked variant not refused: %v", row.ID, name, err)
+				}
+				continue
+			}
+			if err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+				continue
+			}
+			if err := s.Validate(); err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+			}
+			if err := s.CheckProvenance(); err != nil {
+				t.Errorf("%s %s: %v", row.ID, name, err)
+			}
+			if dv.Stage != nil && s.ExpectLabel != "Unverified" {
+				t.Errorf("%s %s: staged row label %q, want Unverified", row.ID, name, s.ExpectLabel)
+			}
+		}
+	}
+}

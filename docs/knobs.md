@@ -77,8 +77,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| combat.drinkLifePct | 55 | 35..80 | % | 35 | 18 | Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life. |
-| combat.drinkRejuvPct | 40 | 20..60 | % | 20 | 14 | Life percent that triggers a rejuvenation potion. Default 40 = SoloLeveling softcore UseRejuvHP (priorart/SoloLeveling/libs/config/Paladin.SoloLeveling.js line 103, same for every class); the old default was 35 (set it back here). |
+| combat.drinkLifePct | 55 | 35..80 | % | 35 | 19 | Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life. |
+| combat.drinkRejuvPct | 40 | 20..60 | % | 20 | 15 | Life percent that triggers a rejuvenation potion. Default 40 = SoloLeveling softcore UseRejuvHP (priorart/SoloLeveling/libs/config/Paladin.SoloLeveling.js line 103, same for every class); the old default was 35 (set it back here). |
 | combat.fightRefillN | 4 | 0..16 | potions | 0 | 2 | With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md. |
 | combat.packDrinkPct | 55 | 0..80 | % | 0 | 2 | Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md. |
 | combat.drinkRejuvBossPct | 50 | 0..70 | % | 0 | 0 | Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP. |
@@ -86,8 +86,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.championEarlyPct | 10 | 0..25 | pp | 0 | 0 | Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP. |
 | combat.portalEarlyPct | 40 | 0..70 | % | 0 | 7 | In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md. |
 | combat.leaveTime | 0 | 0..1 | bool | 0 | 2 | [dark-launch] 1 opens the town portal when the hero's life divided by its recent loss rate (the last 3 s) falls below the portal trip time plus a margin (profile safety leaveCastMs and leaveMarginMs; a profile without them is untouched), with a hostile in view, also on a walk; the curse retreat asks the cast guard first and drinks from the pack instead when the cast is exposed. The cast guard waiver is the one of bot.castGuardMode 3. 0 = the life percent lines alone (card leavetime, docs/probes/fable-review-fbsafety-2026-12-18.md finding 1). |
-| combat.chickenPct | 25 | 10..45 | % | 10 | 9 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
-| combat.chickenHellPct | 30 | 20..50 | % | 20 | 9 | Same as chicken, in Hell. |
+| combat.chickenPct | 25 | 10..45 | % | 10 | 10 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
+| combat.chickenHellPct | 30 | 20..50 | % | 20 | 10 | Same as chicken, in Hell. |
 | combat.drinkManaPct | 25 | 5..65 | % | 5 | 8 | Mana percent that triggers a mana potion. |
 | combat.townPotionMin | 2 | 0..4 | count | 0 | 2 | Healing potions left in the belt at which the bot wants a town trip. |
 | combat.crowdN | 8 | 0..20 | count | 20 | 18 | Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off. |
@@ -115,7 +115,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.crowdAbandonQuestN | 40 | 0..60 | count | 60 | 0 | Like crowdAbandonN, but while a quest chunk the player started runs and the hero's readiness for it is not too hard: the hero fights the crowd instead of leaving. 0 = use crowdAbandonN. The drink, portal and chicken lines still apply. |
 | combat.arrivalRowOff | 0 | 0..1 | 0/1 | 1 | 1 | 1 switches the crowd-on-arrival rule off (admission.json arrival: the hero leaves by portal at once when a listed Act 2 dungeon shows its arrival crowd). Default 0 = on. For drills that test the quest step and not survival; a played hero keeps the rule. |
 | combat.potionGapMs | 1000 | 900..3000 | ms | 3000 | 7 | Minimum time between healing or mana potions. |
-| combat.potionEmergencyPct | 30 | 10..50 | % | 10 | 2 | Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5). |
+| combat.potionEmergencyPct | 30 | 10..50 | % | 10 | 3 | Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5). |
 | combat.rejuvGapMs | 300 | 250..1500 | ms | 1500 | 3 | Minimum time between rejuvenation potions. |
 | combat.reactionMs | 120 | 40..700 | ms | 700 | 1 | Delay before the bot acts on a survival event. |
 | combat.pollMs | 60 | 30..400 | ms | 400 | 15 | How often the fight loop looks at the game. |
@@ -162,8 +162,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| town.healBelowLifePct | 70 | 10..100 | % | 10 | 1 | Visit the healer in town when life is below this. |
-| town.healBelowManaPct | 30 | 0..100 | % | 0 | 1 | Visit the healer when mana is below this; 0 disables. |
+| town.healBelowLifePct | 99 | 10..100 | % | 10 | 1 | Visit the healer in town when life is below this. |
+| town.healBelowManaPct | 99 | 0..100 | % | 0 | 1 | Visit the healer when mana is below this; 0 disables. |
 | town.tripMinHPPotions | 2 | 0..8 | count | 0 | 1 | Go to town when fewer healing potions remain (belt and pack). |
 | town.tripMinMPPotions | 1 | 0..8 | count | 0 | 2 | Go to town when fewer mana potions remain (only if the belt plan has a mana column). |
 | town.tripBeltColumnPct | 50 | 0..100 | % | 0 | 2 | Go to town when a planned belt column is filled below this. |
@@ -184,8 +184,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.minGoldReserve | 100 | 0..1e+04 | gold | 1e+04 | 5 | Optional purchases never spend below this. |
 | town.keyTarget | 0 | 0..12 | count | 0 | 6 | Keys to hold; 0 never buys keys. |
 | town.repairBelowPct | 30 | 0..90 | % | 0 | 3 | Repair when any equipped item is below this durability. |
-| town.stashGoldBase | 300 | 0..2e+04 | gold | 2e+04 | 3 | Deposit inventory gold above this plus level times stashGoldPerLvl. Death takes ALL carried gold (LIVE G1 attempt 12: 1125 to 0), so keep little. |
-| town.stashGoldPerLvl | 50 | 0..2e+04 | gold/lvl | 2e+04 | 3 | Deposit inventory gold above stashGoldBase plus level times this. |
+| town.stashGoldBase | 0 | 0..2e+04 | gold | 2e+04 | 3 | Deposit inventory gold above this plus level times stashGoldPerLvl. Death takes ALL carried gold (LIVE G1 attempt 12: 1125 to 0), so keep little. |
+| town.stashGoldPerLvl | 100 | 0..2e+04 | gold/lvl | 2e+04 | 3 | Deposit inventory gold above stashGoldBase plus level times this. |
 | town.beltBuyLevel | 10 | 0..40 | clvl | 0 | 4 | From this level on a town visit buys the cheapest belt with more potion slots than the worn one (after the potion kit, never below the gold reserve plus a minimal kit). 0 = never. docs/sme/potion-policy.md. |
 | town.sellJunk | 1 | 0..1 | bool | 0 | 2 | 1 sells items the pickit rates as sell; 0 keeps them. |
 | town.rebuyGearTier | 1 | 0..3 | tier | 0 | 1 | After a death: 0 potions only, 1 weapon and body armor, 2 also helm/boots/gloves/belt, 3 also shield. |

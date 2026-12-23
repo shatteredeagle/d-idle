@@ -93,11 +93,12 @@ func TestUnmetRequirementScoresZero(t *testing.T) {
 	})
 }
 
-func TestUnknownSocketsAndRunewordNoted(t *testing.T) {
+func TestSocketsScoredExceptOnRunewords(t *testing.T) {
 	eachClass(t, func(t *testing.T, w *Weights, h Hero) {
-		r, _ := w.Score(Item{Slot: "body", Life: 10, Sockets: 4, Runeword: true}, h, nil)
-		if r.Score != w.Roles[w.Classes[ClassOf(h)]].Life*10 || len(r.Notes) != 2 {
-			t.Fatalf("%+v", r)
+		plain, _ := w.Score(Item{Slot: "body", Life: 10, Sockets: 4}, h, nil)
+		rw, _ := w.Score(Item{Slot: "body", Life: 10, Sockets: 4, Runeword: true}, h, nil)
+		if plain.Score != rw.Score+40 || len(rw.Notes) != 1 {
+			t.Fatalf("plain %+v runeword %+v: want +10 per socket on the plain base only", plain, rw)
 		}
 	})
 }

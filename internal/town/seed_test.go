@@ -158,21 +158,21 @@ func TestNoManaAdviceForBarbarianAndAfterFutileVisit(t *testing.T) {
 func TestPartialGoldDeposit(t *testing.T) {
 	geartest.Need(t)
 	r := newRig(t)
-	r.W.Player.Gold = 5000 // level 1: keeps 300 + 50 = 350, deposits 4650 by typing
+	r.W.Player.Gold = 5000 // level 1: SoloLeveling keep 100 is under the kit floor 190 (BASICSFIX), deposits 4810 by typing
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Gold: true})
-	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 4650 || r.W.Player.Gold != 350 {
+	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 4810 || r.W.Player.Gold != 190 {
 		t.Fatalf("%v %+v gold %d bank %d", err, rep.Steps, r.W.Player.Gold, r.W.Player.StashGold)
 	}
 }
 
-// LIVE G1 attempt 12: 1125 gold at clvl 11 was all lost on death; that much must now be banked above the keep line.
+// LIVE G1 attempt 12: 1125 gold at clvl 11 was all lost on death; the keep line is now charlvl*100, so 1125 banks only 25 (SoloLeveling alignment, TASK-75319).
 func TestGoldBankedAtClvl11(t *testing.T) {
 	geartest.Need(t)
 	r := newRig(t)
 	r.W.Player.Level = 11
-	r.W.Player.Gold = 1125 // keep 300 + 11*50 = 850
+	r.W.Player.Gold = 1125 // keep 11*100 = 1100 (SoloLeveling charlvl * 100)
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Gold: true})
-	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 275 || r.W.Player.Gold != 850 {
+	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 25 || r.W.Player.Gold != 1100 {
 		t.Fatalf("%v %+v gold %d bank %d", err, rep.Steps, r.W.Player.Gold, r.W.Player.StashGold)
 	}
 }

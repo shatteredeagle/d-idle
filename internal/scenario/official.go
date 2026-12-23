@@ -19,6 +19,12 @@ const (
 	OfficialFile   = "official.json"
 	// StopOnBossKilled ends the run StopGraceS virtual seconds after the kill line of the row's boss_killed assert.
 	StopOnBossKilled = "boss_killed"
+	// StopOnBossKilledOrDeath is StopOnBossKilled that also ends the run StopGraceS after the first player death or the first
+	// board park of the boss chunk (card stoponfight: the door bench measures ONE fight from a saved hero, a lost first fight
+	// must not grind to the virtual cap). Needs a from_save start; never an official row.
+	StopOnBossKilledOrDeath = "boss_killed_or_death"
+	// FirstFightLoss prefixes OfficialRecord.StoppedOn when the run ended on that loss.
+	FirstFightLoss = "first_fight_loss"
 	// StopOnLevel ends the run the moment the bot log's minute line reads the clvl of the row's level_at_least assert (card
 	// levelfresh: the fresh-to-clvl leveling measurement). The virtual budget stays the cap; a run that hits it is RED
 	// (censored: it did not reach the level), never VOID.
@@ -63,6 +69,11 @@ func BossQuests() map[string]BossQuest {
 	return f.Bosses
 }
 
+// StopsOnBoss reports whether the run ends itself on the boss kill (stop_on boss_killed or boss_killed_or_death).
+func (b Budget) StopsOnBoss() bool {
+	return b.StopOn == StopOnBossKilled || b.StopOn == StopOnBossKilledOrDeath
+}
+
 // IsOfficial reports whether a scenario id is a certification row.
 func IsOfficial(id string) bool { return strings.HasPrefix(id, OfficialPrefix) }
 
@@ -99,8 +110,8 @@ func (s Scenario) validateOfficial() error {
 	if w := s.Witness; w != nil && (w.Commit == "") == (w.Arm == "") {
 		return fmt.Errorf("%s: witness needs exactly one of commit or arm", at)
 	}
-	if s.Budget.StopOn != "" && s.Budget.StopOn != StopOnBossKilled && s.Budget.StopOn != StopOnLevel {
-		return fmt.Errorf("%s: budget.stop_on %q (want %s or %s)", at, s.Budget.StopOn, StopOnBossKilled, StopOnLevel)
+	if s.Budget.StopOn != "" && s.Budget.StopOn != StopOnBossKilled && s.Budget.StopOn != StopOnBossKilledOrDeath && s.Budget.StopOn != StopOnLevel {
+		return fmt.Errorf("%s: budget.stop_on %q (want %s, %s or %s)", at, s.Budget.StopOn, StopOnBossKilled, StopOnBossKilledOrDeath, StopOnLevel)
 	}
 	if s.Budget.StopOn == StopOnLevel {
 		if _, ok := s.LevelAssert(); !ok {
@@ -120,6 +131,17 @@ func (s Scenario) validateOfficial() error {
 	boss, hasBoss := s.BossAssert()
 	if s.Budget.StopOn == StopOnBossKilled && !hasBoss {
 		return fmt.Errorf("%s: budget.stop_on boss_killed needs a boss_killed assertion", at)
+	}
+	if s.Budget.StopOn == StopOnBossKilledOrDeath {
+		if !hasBoss {
+			return fmt.Errorf("%s: budget.stop_on %s needs a boss_killed assertion", at, StopOnBossKilledOrDeath)
+		}
+		if s.Pre.FromSave == "" {
+			return fmt.Errorf("%s: budget.stop_on %s needs pre.from_save (one fight from a saved hero)", at, StopOnBossKilledOrDeath)
+		}
+		if IsOfficial(s.ID) {
+			return fmt.Errorf("%s: an official row ends on boss_killed", at)
+		}
 	}
 	if !IsOfficial(s.ID) || s.Pending() {
 		return nil

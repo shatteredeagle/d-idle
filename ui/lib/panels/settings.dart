@@ -80,6 +80,45 @@ class AutomationRow {
   final int have, need;
 }
 
+/// One desktop-notification event of GET/POST /api/notify (card notifyapi). The server's `label` wins; a missing one falls back
+/// to a plain-words name. A missing `on` reads as on (the contract default).
+class NotifyEvent {
+  NotifyEvent(Map<String, dynamic> j)
+    : id = j['id'] as String? ?? '',
+      label = j['label'] as String? ?? '',
+      on = j['on'] as bool? ?? true;
+  NotifyEvent._(this.id, this.label, this.on);
+  final String id, label;
+  final bool on;
+
+  NotifyEvent withOn(bool v) => NotifyEvent._(id, label, v);
+
+  String get title {
+    if (label.isNotEmpty) return label;
+    return switch (id) {
+      'hero-died' => 'When the hero dies',
+      'needs-attention' => 'When the hero needs you',
+      'vault-full' => 'When the vault is full',
+      _ => id,
+    };
+  }
+
+  /// The whole list of a reply; entries without an id are dropped, unknown ids are kept.
+  static List<NotifyEvent> list(Map<String, dynamic> j) => [
+    for (final e in (j['events'] as List? ?? const []))
+      if (e is Map<String, dynamic> && (e['id'] as String? ?? '').isNotEmpty)
+        NotifyEvent(e),
+  ];
+}
+
+/// The answer to a notify POST: the verdict plus the server's whole list (null when the reply carried none).
+class NotifyResult {
+  const NotifyResult(this.ok, this.message, this.events);
+  final bool ok;
+  final String message;
+  final List<NotifyEvent>? events;
+}
+
 class CheckResult {
   const CheckResult(this.ok, this.message);
   final bool ok;
@@ -103,6 +142,12 @@ abstract class SettingsApi {
 
   /// POST /api/automation/switch {id, on} (answer listener): 409 `locked` when the automation is not earned yet.
   Future<CheckResult> setAutomation(ConfigSummary cfg, String id, bool on);
+
+  /// GET /api/notify; 404 or 503 `off` (no desk bound, an older bot) is an [ApiError]: the section then says it is not available.
+  Future<List<NotifyEvent>> notifyEvents();
+
+  /// POST /api/notify {kind, on} (answer listener); the reply is the whole list after the write.
+  Future<NotifyResult> setNotify(ConfigSummary cfg, String kind, bool on);
 }
 
 class HttpSettingsApi implements SettingsApi {
@@ -151,6 +196,34 @@ class HttpSettingsApi implements SettingsApi {
       );
 
   @override
+  Future<List<NotifyEvent>> notifyEvents() async =>
+      NotifyEvent.list(await api.getJson('/api/notify'));
+
+  @override
+  Future<NotifyResult> setNotify(
+    ConfigSummary cfg,
+    String kind,
+    bool on,
+  ) async {
+    String raw = '';
+    final r = await _post(
+      cfg,
+      '/api/notify',
+      jsonEncode({'kind': kind, 'on': on}),
+      'change',
+      onBody: (b) => raw = b,
+    );
+    List<NotifyEvent>? events;
+    try {
+      final j = jsonDecode(raw);
+      if (j is Map<String, dynamic> && j['events'] is List) {
+        events = NotifyEvent.list(j);
+      }
+    } catch (_) {}
+    return NotifyResult(r.ok, r.message, events);
+  }
+
+  @override
   Future<CheckResult> checkNow(ConfigSummary cfg) =>
       _post(cfg, '/api/update/check', '{}', 'check');
 
@@ -166,8 +239,9 @@ class HttpSettingsApi implements SettingsApi {
     ConfigSummary cfg,
     String path,
     String json,
-    String what,
-  ) async {
+    String what, {
+    void Function(String body)? onBody,
+  }) async {
     final b = Uri.parse(api.base);
     final to = cfg.answerBase.isNotEmpty
         ? Uri.parse(cfg.answerBase)
@@ -187,6 +261,7 @@ class HttpSettingsApi implements SettingsApi {
       rq.write(json);
       final rs = await rq.close().timeout(const Duration(seconds: 30));
       final body = await rs.transform(utf8.decoder).join();
+      onBody?.call(body);
       if (rs.statusCode == 401 || rs.statusCode == 403) {
         return const CheckResult(false, 'Access token rejected');
       }
@@ -241,6 +316,13 @@ class SettingsModel extends ChangeNotifier {
   String? autoBusy;
   String autoLine = '';
 
+  /// Null until the first read, empty or null again when the bot has no notify desk (503 `off`, 404): the section then shows
+  /// [notifyOff] instead of switches.
+  List<NotifyEvent>? notify;
+  bool notifyOff = false;
+  String? notifyBusy;
+  String notifyLine = '';
+
   bool get canCheck => !checking && !(status?.busy ?? false) && config != null;
 
   Future<void> refresh() async {
@@ -271,6 +353,7 @@ class SettingsModel extends ChangeNotifier {
       updateError = 'Update status unavailable';
     }
     await _loadAutomations();
+    await _loadNotify();
     if (_disposed) return;
     load = SettingsLoad.ok;
     notifyListeners();
@@ -283,6 +366,55 @@ class SettingsModel extends ChangeNotifier {
       automations = null;
     }
   }
+
+  Future<void> _loadNotify() async {
+    try {
+      notify = await api.notifyEvents();
+      notifyOff = false;
+    } catch (_) {
+      notify = null;
+      notifyOff = true;
+    }
+  }
+
+  /// Flips one notify event. Optimistic, but the bot's reply list is the truth: on success the whole list is re-applied from
+  /// the reply, on a failure the switch goes back and a short line says why.
+  Future<void> setNotify(NotifyEvent e, bool on) async {
+    final cfg = config, before = notify;
+    if (notifyBusy != null || cfg == null || before == null) return;
+    if (!api.hasToken) {
+      notifyLine = 'Needs the access token before a switch can be sent.';
+      notifyListeners();
+      return;
+    }
+    notifyBusy = e.id;
+    notifyLine = '';
+    notify = [for (final x in before) x.id == e.id ? x.withOn(on) : x];
+    notifyListeners();
+    final r = await api.setNotify(cfg, e.id, on);
+    if (_disposed) return;
+    notifyBusy = null;
+    if (r.ok) {
+      final fresh = r.events;
+      if (fresh != null && fresh.isNotEmpty) {
+        notify = fresh;
+      } else {
+        await _loadNotify();
+        if (_disposed) return;
+      }
+    } else {
+      notify = before;
+      notifyLine = '${e.title}: not changed. ${_notifyWhy(r.message)}';
+    }
+    notifyListeners();
+  }
+
+  static String _notifyWhy(String m) => switch (m) {
+    'off' => 'Notifications are not available on this bot yet.',
+    'save' => 'The bot could not save it.',
+    'body' || '' => 'The bot did not accept it.',
+    _ => m,
+  };
 
   /// Flips one unlocked automation, then re-reads the list: the row shows what the bot holds, never the tap.
   Future<void> setAutomation(AutomationRow a, bool on) async {
@@ -449,6 +581,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
             ],
             if (m.automations != null && m.automations!.isNotEmpty)
               ..._automation(t),
+            ..._notifications(t),
             ..._display(t),
             ..._config(t),
             ..._about(t),
@@ -575,6 +708,38 @@ class _SettingsPanelState extends State<SettingsPanel> {
         ),
       ),
   ];
+
+  /// One switch per desktop-notification event, as the bot reports them. No desk on the bot is a calm line, not an error.
+  List<Widget> _notifications(Tokens t) {
+    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final ev = m.notify;
+    return [
+      _head('Notifications', t),
+      if (ev == null || ev.isEmpty)
+        Text(
+          m.notifyOff
+              ? 'Not available on this bot yet.'
+              : 'No notification events to show.',
+          key: const ValueKey('notify-off'),
+          style: dim,
+        )
+      else ...[
+        for (final e in ev) _NotifyRow(m: m, e: e, t: t),
+        if (m.notifyLine.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: t.space('x1')),
+            child: Text(
+              m.notifyLine,
+              key: const ValueKey('notify-line'),
+              style: TextStyle(
+                color: t.color('warn'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+      ],
+    ];
+  }
 
   List<Widget> _about(Tokens t) => [
     _head('About', t),
@@ -793,4 +958,42 @@ class _AutomationRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One notification event: its name, the state the bot holds (or the pending tap) and the button that flips it.
+class _NotifyRow extends StatelessWidget {
+  const _NotifyRow({required this.m, required this.e, required this.t});
+  final SettingsModel m;
+  final NotifyEvent e;
+  final Tokens t;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            e.title,
+            style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+          ),
+        ),
+        Text(
+          e.on ? 'On' : 'Off',
+          key: ValueKey('notify-state-${e.id}'),
+          style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+        ),
+        SizedBox(width: t.space('x3')),
+        PanelButton(
+          m.notifyBusy == e.id
+              ? 'Working...'
+              : e.on
+              ? 'Turn off'
+              : 'Turn on',
+          m.notifyBusy != null ? null : () => m.setNotify(e, !e.on),
+          key: ValueKey('notify-${e.id}'),
+          semanticLabel: '${e.on ? 'Turn off' : 'Turn on'} ${e.title}',
+        ),
+      ],
+    ),
+  );
 }

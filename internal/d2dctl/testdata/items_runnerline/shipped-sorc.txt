@@ -1,0 +1,24 @@
+[sst loc=1 slot=4 q=2 panel=0 id=8 size=1x3 at=0,0]
+  Short Staff
+  Two-Hand Damage: 1 to 5
+  Durability: 20 of 20
+  Staff Class - Fast Attack Speed
+  +1 to Ice Bolt (Sorceress Only)
+  +1 to Fire Bolt (Sorceress Only)
+[hp1 loc=2 slot=0 q=2 panel=0 id=9 size=1x1 at=0,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=10 size=1x1 at=1,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=11 size=1x1 at=2,0]
+  Minor Healing Potion
+  Points: 30
+[hp1 loc=2 slot=0 q=2 panel=0 id=12 size=1x1 at=3,0]
+  Minor Healing Potion
+  Points: 30
+[tsc loc=0 slot=0 q=2 panel=1 id=13 size=1x1 at=9,3]
+  Scroll of Town Portal
+[isc loc=0 slot=0 q=2 panel=1 id=14 size=1x1 at=9,2]
+  Scroll of Identify
+ok

@@ -4,7 +4,7 @@
     {
       "boss": "Andariel",
       "enabled": true,
-      "stage": {"area": 37, "at": "arrival", "note": "Catacombs Level 4 (area 37, V internal/plandata/areas.json): the stairs landing and the room before her throne room; the door crowd is cleared first (OuterClear). Exact world coordinate U, the landing is read at run time. Card necrodoor (2026-12-21): pullMinPotions 6 -> 1 so the door check equals the board gate (actgates.json potions 1 since owner decision D1); the 6 was written when the board gate was 6."},
+      "stage": {"area": 37, "at": "arrival", "note": "Catacombs Level 4 (area 37, V internal/plandata/areas.json): the stairs landing and the room before her throne room; the door crowd is cleared first (OuterClear). Exact world coordinate U, the landing is read at run time. Card necrodoor (2026-12-21): pullMinPotions 6 -> 1 so the door check equals the board gate (actgates.json potions 1 since owner decision D1); the 6 was written when the board gate was 6. Card necrokit (2026-12-22): pullMinPotions 1 -> 4 so the one restock visit tops the kit up before the pull (earned arm 2863 read potions 0 in 6 of 18 boss decisions; U whether it moves the kill, lowest boss life seen was 71 percent). preAntidotes and carryAntidotes were already 8 on main (V this file)."},
       "portalBeforePull": true,
       "retreat": "portal",
       "retreatPct": 45,
@@ -148,7 +148,7 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 1
+      "pullMinPotions": 4
     },
     {
       "boss": "The Smith",

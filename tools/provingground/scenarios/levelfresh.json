@@ -1303,6 +1303,130 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-bar-b",
+   "expect_label": "Earned",
+   "title": "Fresh Barbarian on the SoloLeveling start table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     6270,
+     6271,
+     6272,
+     6273
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_barbarian_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Barbarian made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gsrows (TASK-75481; clone of level.fresh-andariel-necro-b, same knobs incl. leveler.gearScore 1 and resource.gearDecisions 1, zero writes after the start). Arm b = trigger.build sololeveling_barbarian_start, the SoloLeveling Start phase default. Seeds 6270-6273 are placeholders and NOT registered: lane-lab registers them in data/seeds/heldout.d/ before any run. Not verified live (U): the Barbarian campaign bot may not clear Act 1 unaided; a RED or capped run is data. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-dru-b",
+   "expect_label": "Earned",
+   "title": "Fresh Druid on the SoloLeveling start table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Druid"
+    ],
+    "seeds": [
+     6280,
+     6281,
+     6282,
+     6283
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_druid_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Druid made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gsrows (TASK-75481; clone of level.fresh-andariel-necro-b, same knobs incl. leveler.gearScore 1 and resource.gearDecisions 1, zero writes after the start). Arm b = trigger.build sololeveling_druid_start, the SoloLeveling Start phase default. Seeds 6280-6283 are placeholders and NOT registered: lane-lab registers them in data/seeds/heldout.d/ before any run. Not verified live (U): the Druid campaign bot may not clear Act 1 unaided; a RED or capped run is data. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-necro-c",
    "expect_label": "Earned",
    "title": "Fresh Necromancer on the shipped summoner table plays the campaign to Andariel (gear score equip), zero setup writes",
@@ -2776,6 +2900,168 @@
      "kind": "boss_killed",
      "code": "Andariel",
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-recert-act2",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin, same earned recert setup as level.fresh-andariel-b-recert, continues past the Andariel kill through Warriv to Act 2 (Lut Gholein), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     6168,
+     6169
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,act1_done",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card act2entryrow (TASK-75380; docs/probes/act1-plan-2026-12-22.md box 3, data/questboard/act1-earned.json needed_assert). Same setup, build, knobs and seed discipline as level.fresh-andariel-b-recert (that row stays untouched, so the earlier kills stay comparable); differences: tap_quest also taps act1_done (the sail_east hand-in at Warriv) and the run ends 600 virtual s (the schedule maximum) after the kill line instead of 90, so the bot has time to walk to Warriv and land. Seeds 6168 and 6169 are in the paladin-b-recert spare list of data/seeds/heldout.d/andyrecert.json (registered before any run). Not a G1 row: tools/provingground/andyrecert.py and tiers do not count it toward the 8 of 10; it reads the end of the Andariel to Act 2 path only. U: whether 600 s covers kill, loot, town portal and the boat is not measured (the old runs stopped 90 s after the kill); a VOID/RED run that misses the landing is a finding, raise the grace only with the owner's go for a longer cap. Offline: dry-run only.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 7,
+     "set": 8193,
+     "why": "V docs/research/decomp67-act-hop-2026-12-10.md: Warriv's hop sets quest 7 bits 0 and 13 (0x2001) when the caravan lands; word 7 is never set by the kill, so this is the earned proof of Act 2 entry (quest word)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "area 40 reached: the area change is logged at landing (the bot may leave town afterwards, so area_is on the end state would be wrong; same reasoning as the Kurast Docktown rows)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death on the way to the boat"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-recert-act2b",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin, same earned recert setup as level.fresh-andariel-b-recert, continues past the Andariel kill through Warriv to Act 2 (Lut Gholein), zero setup writes; the landing is read from the bot log and the saved word",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     6210,
+     6211
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,act1_done",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card act2row2 (follow-up of TASK-75380). Fixes the two RED asserts of level.fresh-andariel-b-recert-act2 on its first run (seeds 6168 6169, pin e2f57ae9af, Earned, writes 0; that row stays untouched, its seeds are spent). (a) quest_bits: the end state is the observer reload of the SAVED hero, and the saved word 7 was 0x0001 in both runs while the bot's own memory read at the landing (log line `milestone name=act2 word=0x2001`, virtual 227.2 and 261.8) was 0x2001: V both run logs. So the hop DID set bits 0 and 13 in memory; bit 13 is not in the reloaded save. Why (not saved, or cleared by the later waypoint return to Dark Wood, area trail 40,5,1) is U. This row asserts what each source supports: the saved word has bit 0, the log carries the in-memory 0x2001 at the landing. (b) death assert: all deaths of both runs came BEFORE the kill (6168: 1 in area 28, 6169: 4; V logs), none in the 600 s grace, so `^character died` max 0 judged the leveling, not the boat path. It now counts only deaths in Act 2 areas (40 to 74): U that a death between the kill and the town portal in area 37 is not seen; no death logged in the kill-to-landing walk of either run. Seeds 6210 and 6211 are new Paladin seeds registered in data/seeds/heldout.d/act2row2.json before any run (6170 and 6171 are Sorceress spares of andyrecert.json; the Paladin spare list ends at 6169). Not a G1 row. Offline: dry-run only.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself 600 virtual s after this line); a run that hits the cap is RED and censored"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 7,
+     "set": 1,
+     "why": "V both runs of the act2 row: the saved word 7 (observer reload) carries bit 0 after the hop; bit 13 (0x2000) is not in the reloaded save (U why), so it is asserted from the log line below"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^milestone .*\\bname=act2\\b.*\\bword=0x2001\\b",
+     "min": 1,
+     "why": "V docs/research/decomp67-act-hop-2026-12-10.md and both act2 runs: the bot's memory read at the landing shows quest 7 = 0x2001 (bits 0 and 13), the earned proof that Warriv's hop wrote the word"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "area 40 reached: the area change is logged at landing (the bot may leave town afterwards, so area_is on the end state would be wrong; same reasoning as the Kurast Docktown rows)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
+     "max": 0,
+     "why": "no death in an Act 2 area during the grace after the landing (deaths before the kill are the leveling and are judged by the recert gate, not here)"
     }
    ]
   },

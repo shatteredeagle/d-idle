@@ -5,6 +5,9 @@ set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
+skipped=0
+skip() { echo "SKIPPED: $* (go is not on PATH)"; skipped=$((skipped + 1)); }
+summary() { [ "$skipped" = 0 ] || echo "$skipped check(s) SKIPPED: go is not on PATH, the result is partial"; }
 
 # Scope (R1 #4b, tools/ci/checkscope.py): `light` skips only the checker self-tests and the generators env matrix, when the diff touches
 # none of tools/, data/seeds, ui/tools, .github, lanes. Unsure or main means `full`. FULL_CHECKS=1 forces full.
@@ -15,6 +18,26 @@ python3 -I tools/ci/test_checkscope.py >/dev/null 2>&1 || bad "tools/ci/test_che
 
 # Files to inspect: tracked plus untracked-not-ignored (so it works before commit).
 files() { git ls-files -co --exclude-standard -z; }
+
+# A shared-state check (cardstate, docs hygiene, knob budget, counts) that fails may fail because main is already wrong, not this branch.
+# On failure only, rerun it in a throwaway detached worktree of origin/main and say which it is (card alsomain). ALSOMAIN_DIR (tests) names
+# an existing tree instead of creating one; ALSOMAIN_REF overrides the ref. No rerun when the check passes.
+main_tree=""
+main_cleanup() { [ -n "$main_tree" ] && [ -z "${ALSOMAIN_DIR:-}" ] && { git worktree remove --force "$main_tree" >/dev/null 2>&1; rm -rf "$main_tree"; }; main_tree=""; }
+trap main_cleanup EXIT
+shared() {
+  local name=$1; shift
+  "$@" && return 0
+  fail=1
+  if [ -z "$main_tree" ]; then
+    if [ -n "${ALSOMAIN_DIR:-}" ]; then main_tree=$ALSOMAIN_DIR
+    else
+      main_tree=$(mktemp -d) && git worktree add --detach -q "$main_tree" "${ALSOMAIN_REF:-origin/main}" >/dev/null 2>&1 || { echo "$name: could not check out main, cannot say whether it also fails there"; main_tree=""; return 1; }
+    fi
+  fi
+  if (cd "$main_tree" && "$@") >/dev/null 2>&1; then echo "$name: only on this branch (passes on main)"; else echo "$name: also fails on main"; fi
+  return 1
+}
 
 # --- hygiene: never ship Blizzard bytes or secrets (gotcha 67) ---
 while IFS= read -r -d '' f; do
@@ -45,7 +68,7 @@ python3 -I tools/backlog/cards_md.py --check || fail=1
 python3 -I tools/backlog/drift.py --summary || true
 
 # --- card state of this branch's cards (result filled, boxes ticked or partial; tools/backlog/cardstate.py): WARN, CARDSTATE_STRICT=1 fails ---
-python3 -I tools/backlog/cardstate.py || fail=1
+shared cardstate python3 -I tools/backlog/cardstate.py
 for t in test_cardstate test_new_task test_check test_drift test_board test_hygiene; do
   selftest tools/backlog/$t.py
 done
@@ -70,7 +93,7 @@ python3 -I tools/ci/runner_labels.py || fail=1
 selftest tools/ci/test_runner_labels.py
 
 # --- docs hygiene (docs/process/docs-hygiene.md): dead links and anchors, banner targets, stale generated blocks FAIL; overdue dark-launch rows and orphan docs WARN ---
-python3 -I tools/ci/docs_hygiene.py || fail=1
+shared docs_hygiene python3 -I tools/ci/docs_hygiene.py
 selftest tools/ci/test_docs_hygiene.py
 # generators byte-identical across git abbrev / TZ / locale / hash seed, and no env-dependent constructs in them (red main 2026-12-20)
 # light scope: only the lint half (57 s of env matrix skipped, checkscope.py); the matrix runs on main and when tools/, data/seeds, ui/tools or a generator changes
@@ -85,6 +108,7 @@ selftest tools/lanes/test_check.py
 # --- areas manifest vs lane manifest (tools/areas/areas.tsv against tools/lanes/lanes.tsv; red main 2026-12 areavault-knobs): an area line may not put a path in another lane than lanes.tsv does; every bot package has an area. tools/ci/test_areascheck.sh proves a mismatch fails. ---
 if command -v go >/dev/null 2>&1; then
   if ! out=$(go test -count=1 ./tools/areas -run 'TestManifestIsWellFormed|TestEveryBotPackageHasAnArea' 2>&1); then bad "areas manifest vs lanes.tsv (tools/areas):"$'\n'"$out"; fi
+else skip "areas manifest vs lanes.tsv"
 fi
 
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
@@ -107,15 +131,15 @@ python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1
 selftest tools/ci/test_ownscheck.py
 
 # --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; the evidence-row half fails; the knob count is reported only (--report) ---
-python3 -I tools/ci/knobbudget.py --report || fail=1
+shared knobbudget python3 -I tools/ci/knobbudget.py --report
 selftest tools/ci/test_knobbudget.py
 
 # --- input layer I6: pointer call sites outside the adapters may fall, never rise (docs/design/input-i5-i7.md) ---
-python3 -I tools/ci/pointercount.py || fail=1
+shared pointercount python3 -I tools/ci/pointercount.py
 selftest tools/ci/test_pointercount.py
 
 # --- combat engine: class and skill literals in internal/combat and internal/power may fall, never rise (card dlv-cleanup, DLVc) ---
-python3 -I tools/ci/literalcount.py || fail=1
+shared literalcount python3 -I tools/ci/literalcount.py
 selftest tools/ci/test_literalcount.py
 
 # --- no decompiled game code or game data tables (docs/process/gamecode-guard.md) ---
@@ -165,6 +189,7 @@ if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config 
 if command -v go >/dev/null 2>&1; then
   if ! out=$(tools/ci/windows-check.sh 2>&1); then bad "windows-check (GOOS=windows vet / test compile):"$'\n'"$out"; fi
   selftest tools/ci/test_windows_check.py
+else skip "windows-check (GOOS=windows vet / test compile)"
 fi
 # --- dated gates that trip in the next 72 h (WARN only, never a FAIL; tools/darklaunch/expiring.py) ---
 python3 -I tools/darklaunch/expiring.py || true
@@ -174,7 +199,7 @@ selftest tools/darklaunch/test_expiring.py
 selftest ui/tools/test_wirecheck.py
 if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.py:"$'\n'"$out"; fi
 
-[ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
+[ "${1:-}" = "--hygiene-only" ] && { summary; [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
 # --- gofmt ---
 out=$(gofmt -l $(git ls-files -co --exclude-standard '*.go') 2>&1)
@@ -186,5 +211,6 @@ go vet ./... || bad "go vet"
 # Opt-in (CROSSBUILD=1): windows+darwin vet/build of the shipped binaries; the full matrix is the ci.yml crossbuild job.
 if [ "${CROSSBUILD:-}" = 1 ]; then tools/ci/crossbuild.sh --quick || fail=1; fi
 
+summary
 [ $fail = 0 ] && echo "check ok"
 exit $fail

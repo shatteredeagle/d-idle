@@ -216,7 +216,9 @@ func ParseCatalog(raw []byte, fsys fs.FS) (*CatalogDoc, error) {
 	return &d, nil
 }
 
-// validateClassDefaults: a class with a vetted build has exactly one class default, and a community order is never one.
+// validateClassDefaults: a class with a vetted build has exactly one class default. A community order may be the
+// default (sldecision 2026-12-22: the SoloLeveling builds are the default for every class but the Paladin); it stays
+// folded in the build picker, the default only picks the plan table of a hero with none.
 func validateClassDefaults(builds []Build) error {
 	vetted, marked := map[string]bool{}, map[string]string{}
 	for _, b := range builds {
@@ -225,9 +227,6 @@ func validateClassDefaults(builds []Build) error {
 		}
 		if !b.ClassDefault {
 			continue
-		}
-		if b.Group != "" {
-			return fmt.Errorf("catalog: build %q is a community order and cannot be the class default", b.ID)
 		}
 		if prev := marked[b.Class]; prev != "" {
 			return fmt.Errorf("catalog: class %q has two defaults, %q and %q", b.Class, prev, b.ID)

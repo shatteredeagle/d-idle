@@ -8,9 +8,15 @@ package main
 //
 //	d2ddet wirecheck -bin d2d -golden internal/d2dctl/testdata/wire [-data DIR] [-verbs data/d2dverbs/verbs.json] [-file reads.txt]
 //
-// Optional header line in a golden file (not present in the files of 2026-12-21; the table below is the default):
+// Optional header line in a golden file (the table below is the default):
 //
-//	# wirecheck: flags=--lockstep,--lab-verbs safe-on-fresh-hero
+//	# wirecheck: flags=--lockstep,--lab-verbs safe-on-fresh-hero   (recorded.txt carries one since card wirefix)
+//
+// A block whose source= text carries [verb-absent] documents a verb the lab binary lacks: it passes (as a note) only while the
+// binary still refuses it. [verb-absent-on-shipped] is the same for a verb only the runner line has: it passes as a note when
+// the binary refuses it and when it answers ok (the values are invented, so an answer is not compared). [line-reply] marks a
+// block whose payload carries free text lines (tooltips) that differ between builds: the "[" header lines are compared by
+// grammar and by count, the indented lines are ignored. [superseded] marks a block a client test pins; the recorded block in recorded.txt replaces it.
 //
 // Exit 0 only when every checked block passes; 1 when a checked block differs; 2 for usage or an engine that did not start.
 // A block that is not sent (a write, or a verb the binary was not started with a flag for) is listed as skipped, never as pass.
@@ -35,13 +41,6 @@ import (
 	"d2lod-bot/internal/d2dctl"
 )
 
-func init() {
-	// main.go does not know the subcommand (its card does not own it); route here before main runs.
-	if len(os.Args) > 1 && os.Args[1] == "wirecheck" {
-		os.Exit(wirecheckMain(os.Args[2:], os.Stdout, os.Stderr))
-	}
-}
-
 // defaultFlags is the engine start flag set per golden file when the file has no header (S: from the gates column of
 // data/d2dverbs/verbs.json and internal/scenario/d2dargs.go).
 var defaultFlags = map[string][]string{
@@ -49,6 +48,7 @@ var defaultFlags = map[string][]string{
 	"reads.txt":    {"--lab-verbs", "--read-combat"},
 	"input.txt":    {"--lab-verbs", "--item-verbs"},
 	"vault.txt":    {"--lab-verbs", "--vault-verbs", "--item-verbs"},
+	"recorded.txt": {"--lab-verbs", "--read-combat", "--item-verbs", "--vault-verbs"},
 }
 
 // allFlags starts the engine for the verb-map probe: every gate of verbs.json.
@@ -245,6 +245,9 @@ func compareBlock(b wblock, lines []string, status string, isErr bool) string {
 			return "status rest: " + d
 		}
 	}
+	if strings.Contains(b.source, lineReplyMark) {
+		return compareHeaders(gpay, lines)
+	}
 	head := strings.Fields(b.req)[0]
 	if !listVerbs[head] {
 		if len(lines) != len(gpay) {
@@ -260,6 +263,28 @@ func compareBlock(b wblock, lines []string, status string, isErr bool) string {
 		g := gpay[min(i, len(gpay)-1)]
 		if d := sameGrammar(g, l); d != "" {
 			return fmt.Sprintf("line %d: %s", i, d)
+		}
+	}
+	return ""
+}
+
+// compareHeaders compares the "[" header lines of an items-style reply by grammar and count; indented tooltip lines are free text.
+func compareHeaders(gpay, lines []string) string {
+	hdrs := func(ls []string) (h []string) {
+		for _, l := range ls {
+			if strings.HasPrefix(l, "[") {
+				h = append(h, l)
+			}
+		}
+		return
+	}
+	g, got := hdrs(gpay), hdrs(lines)
+	if len(g) != len(got) {
+		return fmt.Sprintf("item header count: want %d got %d", len(g), len(got))
+	}
+	for i := range g {
+		if d := sameGrammar(g[i], got[i]); d != "" {
+			return fmt.Sprintf("item %d: %s", i, d)
 		}
 	}
 	return ""
@@ -309,6 +334,15 @@ func needsOtherEngine(name string) string {
 	return ""
 }
 
+// Marks in a block's source= text: the verb is missing from the lab binary (the block documents another build, so it is
+// not faked: the binary must still refuse it), or a recorded block elsewhere replaces it and a client test pins it.
+const (
+	absentMark     = "[verb-absent]"
+	absentShipMark = "[verb-absent-on-shipped]"
+	lineReplyMark  = "[line-reply]"
+	supersededMark = "[superseded]"
+)
+
 func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []result {
 	var out []result
 	for _, b := range blocks {
@@ -316,10 +350,30 @@ func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []res
 			out = append(out, result{b.name, b.req, "skip", "write verb, file not marked safe-on-fresh-hero"})
 			continue
 		}
+		if strings.Contains(b.source, supersededMark) {
+			out = append(out, result{b.name, b.req, "skip", "pinned by a client test; the recorded block of recorded*.txt replaces it"})
+			continue
+		}
 		lines, status, isErr, err := do(ctx, b.req)
 		if err != nil {
 			out = append(out, result{b.name, b.req, "FAIL", "transport: " + err.Error()})
 			break
+		}
+		if strings.Contains(b.source, absentShipMark) {
+			if isErr {
+				out = append(out, result{b.name, b.req, "note", "absent in the shipped binary as documented: " + trunc(status)})
+			} else {
+				out = append(out, result{b.name, b.req, "note", "answers ok: the runner line has the verb (not compared)"})
+			}
+			continue
+		}
+		if strings.Contains(b.source, absentMark) {
+			if isErr {
+				out = append(out, result{b.name, b.req, "note", "absent in this binary as documented: " + trunc(status)})
+			} else {
+				out = append(out, result{b.name, b.req, "FAIL", "marked " + absentMark + " but the binary answered ok"})
+			}
+			continue
 		}
 		if d := needsOtherEngine(b.name); d != "" {
 			out = append(out, result{b.name, b.req, "skip", d})

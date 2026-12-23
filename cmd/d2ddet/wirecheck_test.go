@@ -42,7 +42,7 @@ func fakeEngine(dir string) int {
 		for _, b := range bs {
 			if strings.Contains(b.name, "free-running") {
 				free[b.req] = b.reply
-			} else if _, ok := replies[b.req]; !ok {
+			} else if _, ok := replies[b.req]; !ok && !strings.Contains(b.source, absentMark) && !strings.Contains(b.source, absentShipMark) {
 				replies[b.req] = b.reply
 			}
 		}
@@ -77,8 +77,8 @@ func fakeEngine(dir string) int {
 
 func TestParseGoldenFiles(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join(goldenDir, "*.txt"))
-	if len(files) != 4 {
-		t.Fatalf("want 4 golden files, got %v", files)
+	if len(files) != 5 {
+		t.Fatalf("want 5 golden files, got %v", files)
 	}
 	for _, f := range files {
 		fh, err := os.Open(f)
@@ -216,5 +216,109 @@ func TestStateMismatchIsNotAFailure(t *testing.T) {
 	rs := checkFile(context.Background(), do, wheader{}, blocks)
 	if len(rs) != 1 || rs[0].verdict != "state" {
 		t.Fatalf("%+v", rs)
+	}
+}
+
+func TestAbsentAndSupersededMarks(t *testing.T) {
+	blocks := []wblock{
+		{name: "hash", req: "hash", source: "x " + absentMark, reply: []string{"fnv=1", "ok"}},
+		{name: "events", req: "events since 0", source: "x " + absentMark, reply: []string{"ok"}},
+		{name: "old", req: "debug players", source: "x " + supersededMark, reply: []string{"a=1", "ok"}},
+	}
+	do := func(_ context.Context, line string) ([]string, string, bool, error) {
+		if line == "events since 0" {
+			return nil, "", false, nil // a binary that has the verb after all
+		}
+		return nil, "unknown verb 'hash'", true, nil
+	}
+	rs := checkFile(context.Background(), do, wheader{}, blocks)
+	want := []string{"note", "FAIL", "skip"}
+	for i, w := range want {
+		if rs[i].verdict != w {
+			t.Errorf("%s: %s, want %s", rs[i].block, rs[i].verdict, w)
+		}
+	}
+}
+
+func TestAbsentOnShippedPassesBothWays(t *testing.T) {
+	b := []wblock{{name: "hash", req: "hash", source: "x " + absentShipMark, reply: []string{"fnv=1", "ok"}}}
+	refuse := func(context.Context, string) ([]string, string, bool, error) {
+		return nil, "unknown verb 'hash'", true, nil
+	}
+	answer := func(context.Context, string) ([]string, string, bool, error) {
+		return []string{"fnv=2 other=3"}, "", false, nil
+	}
+	for name, do := range map[string]doer{"refused": refuse, "answered": answer} {
+		rs := checkFile(context.Background(), do, wheader{}, b)
+		if len(rs) != 1 || rs[0].verdict != "note" {
+			t.Errorf("%s: %+v", name, rs)
+		}
+	}
+}
+
+// itemsBlock returns the items-recorded block of recorded.txt.
+func itemsBlock(t *testing.T) wblock {
+	t.Helper()
+	fh, err := os.Open(filepath.Join(goldenDir, "recorded.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer fh.Close()
+	_, bs, _ := parseWire(fh)
+	for _, b := range bs {
+		if b.name == "items-recorded" {
+			return b
+		}
+	}
+	t.Fatal("no items-recorded block")
+	return wblock{}
+}
+
+// Raw replies of the shipped binary and the runner line, one fresh hero per class (card dxlabcut4, 2026-12-22): the runner
+// line adds one tooltip line for the Sorceress and Necromancer weapon; the header fields and counts are the same.
+func TestItemsLineReplyAcrossBinariesAndClasses(t *testing.T) {
+	b := itemsBlock(t)
+	if !strings.Contains(b.source, lineReplyMark) {
+		t.Fatal("items-recorded lost its " + lineReplyMark + " marker")
+	}
+	read := func(name string) []string {
+		raw, err := os.ReadFile(filepath.Join("testdata/items", name+".txt"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		ls := strings.Split(strings.TrimRight(string(raw), "\n"), "\n")
+		if ls[len(ls)-1] != "ok" {
+			t.Fatalf("%s: no status line", name)
+		}
+		return ls[:len(ls)-1]
+	}
+	// The golden block is the Sorceress of the shipped binary; each class of the candidate is also held to the shipped reply
+	// of the same class (a Paladin carries one more item than the golden hero, which is not a difference of the binaries).
+	for _, c := range []string{"sorc", "pal", "necro"} {
+		ship, cand := read("shipped-"+c), read("candidate-"+c)
+		g := wblock{name: c, req: "items", source: lineReplyMark, reply: append(append([]string{}, ship...), "ok")}
+		if d := compareBlock(g, cand, "", false); d != "" {
+			t.Errorf("%s candidate vs shipped: %s", c, d)
+		}
+		if c != "pal" {
+			for _, ls := range [][]string{ship, cand} {
+				if d := compareBlock(b, ls, "", false); d != "" {
+					t.Errorf("%s vs golden: %s", c, d)
+				}
+			}
+		}
+	}
+	// Without the marker the extra tooltip line is a difference (a count or field mismatch); that is why the marker exists.
+	ls := append(read("candidate-sorc"), "ok")
+	b.source = strings.ReplaceAll(b.source, lineReplyMark, "")
+	if compareBlock(b, ls[:len(ls)-1], "", false) == "" {
+		t.Error("candidate reply passes without the marker; the fixture no longer shows the difference")
+	}
+	// A header that lost a key still fails with the marker.
+	b.source += lineReplyMark
+	bad := append([]string{}, ls[:len(ls)-1]...)
+	bad[0] = strings.Replace(bad[0], "slot=4 ", "", 1)
+	if compareBlock(b, bad, "", false) == "" {
+		t.Error("header with a missing key passed")
 	}
 }

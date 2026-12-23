@@ -11,7 +11,7 @@ Gate table today (V, `tools/didle-gate-check.sh didle-v0.1.6`): G1 MISSING, G2 P
 - A GATE line is a plain line at column 0 in the evidence file, for example `GATE G2: MET (...)`. It is written by the agent that wrote the evidence, only after the sentence's facts are true in that file. `GATE Gn: PARTIAL` lines are allowed and keep the gate PARTIAL (card gatelines adds them to the 0.1.6 probe docs, V task-27960 in its worktree; not merged when this was written).
 - The coordinator decides every change to `release/gates.json` (glob narrowing). Agents propose, never edit it.
 
-## 1. G1 Andariel kill, 8 of 10 seeds per class, shipping engine
+## 1. G1 Andariel kill, 8 of 10 seeds per class, bot-equipped, measured-run paths
 
 - Means: on the shipped engine (pin `e882f88bd`, V `release/fork-pins.json` per the runbook) a fresh hero of each class kills Andariel in at least 8 of 10 registered seeds, label Earned, writes after start 0.
 - Checker expects: `docs/probes/andariel-table-*.md` with the line `GATE G1: MET` (V gates.json). No such file exists.

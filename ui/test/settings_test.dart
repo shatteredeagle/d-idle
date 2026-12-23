@@ -81,6 +81,29 @@ class FakeSettingsApi implements SettingsApi {
     return autoResult;
   }
 
+  List<Map<String, dynamic>>? notifyRows;
+  final notifyCalls = <(String, bool)>[];
+  NotifyResult? notifyFail;
+  @override
+  Future<List<NotifyEvent>> notifyEvents() async {
+    final r = notifyRows;
+    if (r == null) {
+      throw const ApiError(ApiErrorKind.server, 'off', status: 503);
+    }
+    return NotifyEvent.list({'events': r});
+  }
+
+  @override
+  Future<NotifyResult> setNotify(ConfigSummary c, String kind, bool on) async {
+    notifyCalls.add((kind, on));
+    final f = notifyFail;
+    if (f != null) return f;
+    notifyRows = [
+      for (final r in notifyRows!) kind == r['id'] ? {...r, 'on': on} : r,
+    ];
+    return NotifyResult(true, '', NotifyEvent.list({'events': notifyRows}));
+  }
+
   @override
   Future<CheckResult> checkNow(ConfigSummary c) {
     checks++;
@@ -411,6 +434,73 @@ void main() {
       await tester.pumpAndSettle();
       expect(api.autoCalls, isEmpty);
       expect(text('access token'), findsWidgets);
+    });
+  });
+
+  group('notifications', () {
+    List<Map<String, dynamic>> rows() => [
+      {'id': 'hero-died', 'label': 'Hero died', 'on': true},
+      {'id': 'needs-attention', 'label': 'Needs attention', 'on': true},
+      {'id': 'vault-full', 'on': false, 'extra': 1},
+    ];
+    String shown(WidgetTester t, String id) =>
+        t.widget<Text>(find.byKey(ValueKey('notify-state-$id'))).data!;
+
+    testWidgets('no desk (503) is a calm line with no switches', (
+      tester,
+    ) async {
+      final api = FakeSettingsApi();
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      expect(text('Notifications'), findsOneWidget);
+      expect(find.byKey(const ValueKey('notify-off')), findsOneWidget);
+      expect(find.byKey(const ValueKey('notify-hero-died')), findsNothing);
+    });
+
+    testWidgets('one switch per event, server labels, fallback name', (
+      tester,
+    ) async {
+      final api = FakeSettingsApi()..notifyRows = rows();
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      expect(text('Hero died'), findsOneWidget);
+      expect(text('When the vault is full'), findsOneWidget);
+      expect(shown(tester, 'vault-full'), 'Off');
+    });
+
+    testWidgets('a tap posts kind and on, and shows the reply', (tester) async {
+      final api = FakeSettingsApi()..notifyRows = rows();
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('notify-hero-died')));
+      await tester.pumpAndSettle();
+      expect(api.notifyCalls, [('hero-died', false)]);
+      expect(shown(tester, 'hero-died'), 'Off');
+    });
+
+    testWidgets('a failed POST reverts and says why in plain words', (
+      tester,
+    ) async {
+      final api = FakeSettingsApi()
+        ..notifyRows = rows()
+        ..notifyFail = const NotifyResult(false, 'save', null);
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('notify-hero-died')));
+      await tester.pumpAndSettle();
+      expect(shown(tester, 'hero-died'), 'On');
+      expect(text('could not save'), findsOneWidget);
+    });
+
+    testWidgets('no token sends nothing', (tester) async {
+      final api = FakeSettingsApi()
+        ..notifyRows = rows()
+        ..token = false;
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('notify-hero-died')));
+      await tester.pumpAndSettle();
+      expect(api.notifyCalls, isEmpty);
     });
   });
 }

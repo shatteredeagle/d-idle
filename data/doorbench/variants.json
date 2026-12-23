@@ -1,0 +1,227 @@
+{
+ "version": "didle.doorbench.variants/1",
+ "note": "Variants of the Andariel door bench (card doorvariants): one earned clvl-18 snapshot replayed at her door, one switch group changed per variant. A variant is data: build (trigger.build, the plan table the bot plays from the door onwards), knobs (existing knobs only, merged over trigger.knobs; lever freeze 2026-12-20, no new knob) and stage (hero state writes at the door: SETUP, CHEATED, bench-only). A variant with a blocked reason names a switch no existing knob or setup op can do; Apply refuses it by name. Schema didle.doorbench.variants/1: name -> {note, build, knobs, stage, blocked, seed_block, classes}; classes (optional) limits a variant to the classes whose plan table it names (build variants are Sorceress tables). Every variant names seed_block baseline (seeds 7500-7509 of data/seeds/heldout.d/doorbench.json), so any two variants of one key are same-seed pairs.",
+ "variants": {
+  "baseline": {
+   "note": "the row as it stands: Fire Ball build (sorceress_leveling_vitfirst), snapshot kit, snapshot merc, encounter row stage line",
+   "seed_block": "baseline"
+  },
+  "fireball": {
+   "note": "main skill Fire Ball: the fire plan table (its attack bands are the Fire Ball bands); same as baseline today, kept so a Nova arm has a named twin",
+   "build": "sorceress_leveling_vitfirst",
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "nova": {
+   "note": "main skill Nova: the SoloLeveling Blova table (combat profile nova) from the door onwards. S: the snapshot hero holds Fire Ball points and few Nova points, so this measures the table's attack bands on that hero, not a respec",
+   "build": "sololeveling_sorceress_blova",
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "potions-low": {
+   "note": "thin kit at the door: four healing and two mana potions in the belt, nothing in the pack",
+   "stage": {
+    "belt": [
+     "hp3",
+     "hp3",
+     "hp3",
+     "hp3",
+     "mp3",
+     "mp3"
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "potions-high": {
+   "note": "full kit at the door: belt of healing and mana, plus a pack buffer",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 8
+     },
+     {
+      "code": "mp5",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "merc-on": {
+   "note": "a level-18 Act 1 Rogue (hireling id 0) hired at the door",
+   "stage": {
+    "merc": 0,
+    "merc_level": 18
+   },
+   "seed_block": "baseline"
+  },
+  "merc-off": {
+   "blocked": "no op removes a merc the snapshot holds: pre.merc is hire-only (nil means 'write nothing', not 'dismiss') and pre.save_edit has no merc field. Minimal patch: a `debug merc dismiss` setup verb or a SaveEdit field, or use a snapshot taken without a merc. U: whether the before-andariel snapshot holds a merc at all.",
+   "seed_block": "baseline"
+  },
+  "retreat-on": {
+   "note": "staged portal retreat on (the encounter row's retreatPct line)",
+   "knobs": {
+    "boss.retreat": 1
+   },
+   "seed_block": "baseline"
+  },
+  "retreat-off": {
+   "note": "no staged retreat: the shared chicken line and the safety town portal only (an unscoped Andariel row is not onByDefault, only the Paladin's is)",
+   "knobs": {
+    "boss.retreat": 0
+   },
+   "seed_block": "baseline"
+  },
+  "drink-early": {
+   "note": "retreat rule neighbour: a boss fight drinks a healing potion below 80 percent life (Kolbot SoloPlay's line) instead of the row's 60",
+   "knobs": {
+    "boss.drinkPct": 80
+   },
+   "seed_block": "baseline"
+  },
+  "stage-line-35": {
+   "blocked": "the stage line (retreatPct, 45 in internal/boss/encounters.json) is encounter-row data with no knob and no env override. Minimal patch: a per-run encounter override read from the bot tuning file (state/tuning.json), the only way a bench row can vary it; that is a new lever, so it waits for the freeze to lift or an owner go.",
+   "seed_block": "baseline"
+  },
+  "stage-line-60": {
+   "blocked": "same as stage-line-35: retreatPct has no knob.",
+   "seed_block": "baseline"
+  },
+  "kit-hp4": {
+   "note": "ladder: belt only, 4 healing",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4": {
+   "note": "ladder: belt 4 healing + 4 mana, no pack",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk4": {
+   "note": "ladder: belt 4+4 + pack 4 healing",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk8": {
+   "note": "ladder: belt 4+4 + pack 8 healing, no pack mana",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 8
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-hp4mp4-pk4mp4": {
+   "note": "ladder: belt 4+4 + pack 4 healing + 4 mana",
+   "stage": {
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5",
+     "mp5",
+     "mp5",
+     "mp5",
+     "mp5"
+    ],
+    "pack": [
+     {
+      "code": "hp5",
+      "count": 4
+     },
+     {
+      "code": "mp5",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  },
+  "kit-mid-hp3": {
+   "note": "ladder: tier-3 potions (Light/Greater) belt 4+4 + pack 4",
+   "stage": {
+    "belt": [
+     "hp3",
+     "hp3",
+     "hp3",
+     "hp3",
+     "mp3",
+     "mp3",
+     "mp3",
+     "mp3"
+    ],
+    "pack": [
+     {
+      "code": "hp3",
+      "count": 4
+     }
+    ]
+   },
+   "seed_block": "baseline"
+  }
+ }
+}

@@ -38,8 +38,9 @@ ok
 lockstep=0 scale=1 frame=100 stepped=0 game_ms=0 tick=0 pending=0 render_steps=0
 ok
 
-# block lockstep-on tag=S source=docs/d2d-fork.md section 3 (runtime switch; plain ok, as the fake answers)
+# block lockstep-on tag=V source=recorded 2026-12-22 from the lab default binary d2d.line20261209-e882f88b (line didle/rebase-20261208, sha256 a176430d25274ac4c25e217487b42dc084632654c10d268bfd80c5e6947d294a), fresh Sorceress seed 1, cmd/d2ddet wirecheck engine; docs/probes/dx-wirelive.md
 > lockstep on
+lockstep=1 scale=1 frame=61 stepped=54 game_ms=2160 tick=54 pending=0 render_steps=1
 ok
 
 # block lockstep-off tag=S source=docs/d2d-fork.md section 3
@@ -50,12 +51,12 @@ ok
 > lockstep
 err usage: lockstep on|off
 
-# block hash tag=U source=docs/probes/sr-p4-driver.md says only "hash twice equal (tick=99)"; field names from sr-p3-hash.md (fnv, sha256, rounded)
+# block hash tag=U source=docs/probes/sr-p4-driver.md says only "hash twice equal (tick=99)"; field names from sr-p3-hash.md (fnv, sha256, rounded) [verb-absent-on-shipped]
 > hash
 tick=99 fnv=0123456789abcdef sha256=00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff rounded=fedcba9876543210
 ok
 
-# block events-since-0 tag=U source=docs/probes/sr-p4-driver.md (19 event lines for "events since 0"); line layout invented
+# block events-since-0 tag=U source=docs/probes/sr-p4-driver.md (19 event lines for "events since 0"); line layout invented [verb-absent-on-shipped]
 > events since 0
 tick=3 kind=spawn unit=12
 tick=7 kind=hit unit=12 dmg=9
@@ -65,7 +66,7 @@ ok 2
 > frobnicate
 err unknown verb 'frobnicate'
 
-# block step-free-running tag=U source=guessed: the record does not say what step answers on a fork that is not in lockstep
+# block step-free-running tag=V source=recorded 2026-12-21 by the dxwirelive run (docs/probes/dx-wirelive.md, second engine started without --lockstep) from the lab default binary d2d.line20261209-e882f88b (sha256 a176430d25274ac4c25e217487b42dc084632654c10d268bfd80c5e6947d294a)
 > step 1
-err step needs lockstep
+err not in lockstep mode (lockstep on)
 
