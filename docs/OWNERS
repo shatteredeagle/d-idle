@@ -483,7 +483,10 @@ internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl
 internal/gearscore/SOURCES.md  credit-runner  gssrcfix
+internal/gearscore/SOURCES.md  credit-runner  gssrcfixbot
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
+internal/gearscore/corpus_test.go  credit-runner  gssrcfixbot
+internal/gearscore/weights.json  credit-runner  gssrcfixbot
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
@@ -492,6 +495,9 @@ internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
 internal/leveler/gearscore.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_adapter_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_scenarios_test.go  credit-runner  gssrcfixbot
+internal/leveler/gearscore_test.go  credit-runner  gssrcfixbot
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/merc/auraplan.go  credit-runner  palmercprayer

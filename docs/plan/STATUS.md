@@ -364,7 +364,7 @@
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gscorpus | in-progress | - | `internal/gearscore/` | - |
 | gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
-| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go` | - |
+| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/gearscore_scenarios_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/gearscore/corpus_test.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
 | gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
@@ -426,14 +426,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b3c704e34 12-23 02:12 `Merge agent/gssrcfixbot: Merge branch 'main' into gssrcfixbot` (gssrcfixbot)
+- 04cf848678 12-23 02:10 `Merge branch 'main' into gssrcfixbot` (-)
 - 6f4bf51980 12-23 02:08 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
 - f7585355f6 12-23 02:08 `Merge agent/amazonbossstudy: Merge branch 'main' into amazonbossstudy` (amazonbossstudy)
 - 1c45a7bd7a 12-23 02:06 `Merge branch 'main' into amazoncastbug` (-)
 - df154b1d07 12-23 02:06 `Merge branch 'main' into amazonbossstudy` (-)
 - 3373eabc96 12-23 01:58 `Merge agent/stopgracecap: Merge branch 'main' into stopgracecap` (stopgracecap)
+- ac69a305d4 12-23 01:56 `Merge remote-tracking branch 'origin/main' into agent/gssrcfixbot` (-)
 - 98158c2361 12-23 01:56 `Merge branch 'main' into stopgracecap` (-)
 - c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
-- 0b516a9a6d 12-23 01:53 `Merge agent/pfstamp: Merge branch 'main' into pfstamp` (pfstamp)
-- 3beb811634 12-23 01:51 `Merge branch 'main' into labbugs2` (-)
-- dce3ae4b55 12-23 01:51 `Merge branch 'main' into pfstamp` (-)
 <!-- statusgen:end -->
