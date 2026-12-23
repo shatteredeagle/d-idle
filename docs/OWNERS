@@ -560,6 +560,7 @@ release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp2
+tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
 tools/backlog/hygiene.py  credit-runner  epichyg
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_hygiene.py  credit-runner  epichyg

@@ -344,6 +344,7 @@
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | hashclassdata | proposed | - | `docs/probes/hash-classdata-2026-12-22.md` | - |
 | armspause | proposed | - | `tools/provingground/arms.txt`<br>`tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
+| baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
@@ -401,7 +402,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 89d681c162 12-22 20:50 `Merge agent/board-baseline: Merge branch 'main' into board-baseline` (board-baseline)
 - 31a153d00d 12-22 20:50 `Merge agent/alsomain: Merge branch 'main' into alsomain` (alsomain)
+- 66a9a9f9b5 12-22 20:40 `Merge branch 'main' into board-baseline` (-)
 - 57d30e8eff 12-22 20:40 `Merge branch 'main' into alsomain` (-)
 - a4a89faf26 12-22 20:35 `Merge agent/goldenmark: Merge branch 'main' into goldenmark` (goldenmark)
 - 6143d65e36 12-22 20:33 `Merge branch 'main' into goldenmark` (-)
@@ -409,6 +412,4 @@
 - 5a2a32c56d 12-22 20:09 `Merge remote-tracking branch 'origin/main' into agent/necroband` (-)
 - 2401c9851d 12-22 20:00 `Merge branch 'main' into necroband` (-)
 - be7e7fd4cb 12-22 19:59 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
-- 5591db0d41 12-22 19:57 `Merge branch 'main' into notifywire` (-)
-- fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
 <!-- statusgen:end -->
