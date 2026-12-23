@@ -357,7 +357,7 @@
 | bossready-api | proposed | - | `internal/api/`<br>`internal/questboard/bossready.go`<br>`internal/questboard/bossready_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/testdata/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
+| notifyapi | proposed | - | `internal/watch/notifyapi.go`<br>`internal/watch/notifyapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/glance.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/testdata/`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
@@ -415,14 +415,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 39d779e743 12-22 21:25 `Merge agent/notifyapi: Merge branch 'main' into notifyapi` (notifyapi)
 - 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
 - 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
 - 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
+- be6905b574 12-22 21:19 `Merge branch 'main' into notifyapi` (-)
 - 189d306593 12-22 21:19 `Merge branch 'main' into bossready-api` (-)
 - fcbb6bae19 12-22 21:19 `Merge branch 'main' into manatriplog` (-)
 - cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 - bd6fd0248a 12-22 21:18 `Merge agent/board-1222d: Merge branch 'main' into board-1222d` (board-1222d)
 - 9683786553 12-22 21:16 `Merge branch 'main' into board-1222d` (-)
-- 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
-- 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
 <!-- statusgen:end -->
