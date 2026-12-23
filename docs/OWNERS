@@ -471,7 +471,6 @@ internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  necroslstart
 internal/gearscore/  credit-runner  gsderivedef
-internal/gearscore/  credit-runner  gsderiverate
 internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl

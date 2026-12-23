@@ -359,7 +359,6 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
 | gsmana | proposed | - | `internal/gearscore/` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
