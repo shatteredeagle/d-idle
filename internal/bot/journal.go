@@ -41,6 +41,9 @@ type journalRT struct {
 // while a script runs and path=leveler otherwise (docs/journal.md). A fighter without the setter is left alone.
 func (r *Runner) setBossRun(on bool) {
 	r.bossRun.Store(on)
+	if !on {
+		r.bossPortal.Store(false)
+	}
 	if f, ok := r.d.Fighter.(interface{ SetBoard(bool) }); ok {
 		f.SetBoard(on)
 	}
