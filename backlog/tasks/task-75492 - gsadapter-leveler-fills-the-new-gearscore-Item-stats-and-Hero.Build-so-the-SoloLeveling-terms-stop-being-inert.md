@@ -18,7 +18,8 @@ branch: agent/gsadapter
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: gearItem fills the SoloLeveling terms from item stats, heroOf passes the active sololeveling_* table id as Hero.Build; tables the weights lack score as the class default"
+evidence: "go test -p 1 ./internal/leveler ./internal/gearscore (TestGearAdapter*, TestGearStatIDsMatchTable against the game tables); offline only"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned run's gear decision log shows a score that moved by a new term (FCR, IAS, leech, skills)"
@@ -38,7 +39,7 @@ Coordinator order 2026-12-22. Read ~/code/d2lod-wt/gswtsl/internal/gearscore/SOU
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gearItem fills every new gearscore.Item field the item stats carry (FHR, FRW, block, FCR, IAS, regen, min/max/ele damage, attack rating, crushing blow, open wounds, deadly strike, damage to undead/demons, leech, absorb, damage reduction, magic reduction, all/class/tab/key skills, cannot be frozen); the hero builder passes Hero.Build from the hero's plan build id
-- [ ] #2 tests on two classes: an item with FCR or leech scores differently for a caster and a melee build; a missing build id behaves as the class default and an unknown build errors naming it
+- [x] #1 gearItem fills every new gearscore.Item field the item stats carry (FHR, FRW, block, FCR, IAS, regen, min/max/ele damage, attack rating, crushing blow, open wounds, deadly strike, damage to undead/demons, leech, absorb, damage reduction, magic reduction, all/class/tab/key skills, cannot be frozen); the hero builder passes Hero.Build from the hero's plan build id
+- [x] #2 tests on two classes: an item with FCR or leech scores differently for a caster and a melee build; a missing build id behaves as the class default and an unknown build errors naming it
 - [ ] #3 Live check: an earned run's gear decision log shows a score that moved by a new term (FCR, IAS, leech, skills) (live check)
 <!-- AC:END -->
