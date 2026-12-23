@@ -211,7 +211,7 @@ func TestEarlyRouteClosesBelowTheLevelAndTheKit(t *testing.T) {
 		{d2.Sorceress, 8, 2, 120, ""},
 		{d2.Sorceress, 8, 3, 60, "life 100 needed"},
 	} {
-		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Route.RoadFloorsOff = 0 })
 		g.w.set(func(w *world) {
 			w.class, w.level, w.area, w.maxL, w.life = tc.class, tc.level, 3, tc.maxLife, tc.maxLife
 			var keep []d2.Unit
@@ -268,7 +268,7 @@ func TestFillEarlyHandsTheRoadToTheTaskLayer(t *testing.T) {
 			want        bool
 			kit         bool
 		}{{4, 200, true, true, false}, {8, 200, false, true, true}, {9, 200, true, false, false}} {
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Route.RoadFloorsOff = 0 })
 			g.w.set(func(w *world) {
 				w.class, w.level, w.area, w.maxL, w.life = class, tc.level, 3, tc.life, tc.life
 				var keep []d2.Unit

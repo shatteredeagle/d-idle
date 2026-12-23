@@ -16,13 +16,17 @@ card: "slroadfloors"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slroadfloors
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: route.roadFloorsOff now defaults to 1 (knob default and struct default in internal/env/tuning_route.go), so the level and max life floors of every admission road (Underground Passage, Act 2 dungeons, Catacombs) are off unless a run sets 0; kit rows still apply; effcfg config hash 91c76e41246d -> 28c698253c69 (release/gates.json config_hash needs the bump by the coordinator). admission.json and admit.go unchanged: the floors stay as the 0 arm. Unit-tested on Paladin and Sorceress."
+evidence: "go test -short -p 1 ./internal/bot ./internal/env ./internal/admit ./internal/plandata ./internal/combat ./internal/reach; go run ./cmd/effcfg --app --check (28c698253c69); go test ./tools/knobdump"
 verified: U
 owns:
   - "internal/plandata/admission.json"
   - "internal/admit/admit.go"
+  - "internal/env/tuning_route.go"
+  - "internal/bot/admission_test.go"
+  - "internal/bot/earlyroute_test.go"
+  - "internal/bot/kitplan_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +41,6 @@ Done when: default off, two-class test (Sorceress and a melee class).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Floors off by default, test on two classes
-- [ ] #2 docs/knobs.md source row reflects the new default
+- [x] #1 Floors off by default, test on two classes
+- [x] #2 docs/knobs.md source row reflects the new default
 <!-- AC:END -->
