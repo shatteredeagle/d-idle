@@ -1,10 +1,13 @@
 ---
 id: TASK-75474
-title: 'autodone4: manasupply, slsmall-town, act2row2 to Verify with live-checks rows (auto-done skipped them: ci ''red (fixed by ...)'')'
-status: Proposed
+title: >-
+  autodone4: manasupply, slsmall-town, act2row2 to Verify with live-checks rows
+  (auto-done skipped them: ci 'red (fixed by ...)')
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:45:00Z'
+updated_date: '2026-12-23T00:22:00Z'
 labels:
   - docs
   - chore

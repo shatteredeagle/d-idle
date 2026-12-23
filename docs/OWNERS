@@ -133,7 +133,6 @@ AGENTS.md  credit-runner  codegraphdeploy
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
-backlog/tasks/  credit-runner  autodone4
 backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
@@ -234,7 +233,6 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
-docs/live-checks.md  credit-runner  autodone4
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin

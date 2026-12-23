@@ -269,3 +269,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75445 doorladder | #3 | Live check: lane-lab: the ladder grid runs and door_table.py lists the six kit-* rows (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75317 slmerc-arm | #3 | Live check (lane-lab): one paired arm. | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75450 econstall | #4 | Live check: rowmetrics --panel on the SXB6115 log reports paused_min about 2690 (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75474 autodone4 | #2 | Live check: hygiene.py verify_all_ticked unchanged and the three cards show Verify on the board (live check) | live drill on the sandbox, fresh hero, per the card result | open |
