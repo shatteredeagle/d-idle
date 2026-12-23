@@ -1536,6 +1536,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dmgunits-paladin-2026-12-18.md](probes/dmgunits-paladin-2026-12-18.md): dmgunits: six Paladin pairs (2026-12-18, card dmgresult) (status: result record. Numbers are lane-lab's report (R) unless tagged V (read by the writer in the lab run dir...)
 - [doorbench-2026-12-22.md](probes/doorbench-2026-12-22.md): Andariel door bench: rows and batch driver (card doorbench) (status: current. Rows and driver only; the variants are card doorbench-variants. Not run live yet (box open on the...)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
+- [doorwins-2026-12-22.md](probes/doorwins-2026-12-22.md): What wins at the Andariel door for the Sorceress (scoping, 2026-12-22) (status: scoping note for card `doorwins` (TASK-75447). No code, no live run. Hard constraint: slgate-none stays...)
 - [drill-zip-2026-11-14.md](probes/drill-zip-2026-11-14.md): Friend pack 0.1.1 drilled on the user's original install zip (2026-11-14) (status: RUN 2026-11-14 on the worker host. Tags: V = run and output seen, S = read in the source or docs, U = not...)
 
 `probes/drills/`
