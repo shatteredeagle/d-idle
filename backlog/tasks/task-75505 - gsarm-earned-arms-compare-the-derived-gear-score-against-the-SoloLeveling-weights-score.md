@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-lab
 milestone: m-14
-dependencies:
-  - TASK-75501
+dependencies: []
 priority: medium
 ordinal: 69281000
 card: "gsarm"
