@@ -140,6 +140,31 @@ func TestDoorApplyStage(t *testing.T) {
 	}
 }
 
+// The potion-ladder variants (kit-*) are CHEATED bench-only stage rows; each must apply to the Sorceress row and validate.
+func TestDoorApplyKitLadder(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	base := doorBase(t)
+	for _, n := range []string{"kit-hp4", "kit-hp4mp4", "kit-hp4mp4-pk4", "kit-hp4mp4-pk8", "kit-hp4mp4-pk4mp4", "kit-mid-hp3"} {
+		s, err := v.Apply(base, n)
+		if err != nil {
+			t.Errorf("%s: %v", n, err)
+			continue
+		}
+		if len(s.Pre.Belt) == 0 || !s.Pre.BenchStage {
+			t.Errorf("%s: stage not written: %+v", n, s.Pre)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", n, err)
+		}
+		if err := s.CheckProvenance(); err != nil {
+			t.Errorf("%s: %v", n, err)
+		}
+		if !strings.Contains(s.Provenance, "BENCH-ONLY CHEATED") {
+			t.Errorf("%s: provenance must say CHEATED", n)
+		}
+	}
+}
+
 func TestDoorApplyRefusesBlockedAndUnknown(t *testing.T) {
 	v, _ := LoadDoorVariants(doorVariantsFile)
 	base := doorBase(t)

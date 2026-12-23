@@ -1,10 +1,11 @@
 ---
 id: TASK-75458
 title: 'detfloor73plan: decision tree for the quiet-box probe and the queue status'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:40:00Z'
+updated_date: '2026-12-22T23:17:00Z'
 labels:
   - docs
   - research
