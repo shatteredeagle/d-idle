@@ -1,10 +1,13 @@
 ---
 id: TASK-75558
-title: 'piercepack: pierce rows, a ToHit miss ends the missile in d2d (evidence pack P11)'
-status: Proposed
+title: >-
+  piercepack: pierce rows, a ToHit miss ends the missile in d2d (evidence pack
+  P11)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:14:00Z'
+updated_date: '2026-12-23T18:38:00Z'
 labels:
   - d2d
   - upstream-pr
