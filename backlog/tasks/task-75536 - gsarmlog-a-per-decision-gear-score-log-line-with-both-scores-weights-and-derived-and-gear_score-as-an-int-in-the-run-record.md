@@ -14,11 +14,11 @@ priority: medium
 ordinal: 69294000
 card: "gsarmlog"
 no_milestone: "tooling gap of the gswire study, for gsarm 75505"
-branch: agent/gsderivecards
+branch: agent/gsarmlog
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live. RunBasis.gear_score is now an int 0/1/2 (MarshalJSON/UnmarshalJSON in runlabel.go; old bool records parse, true=1, values outside 0..2 are refused; GearScoreValue() is the mode, GearScore bool stays the on/off view the label reads, so Earned/Verified logic is unchanged for nonzero). Consumers: internal/scenario/predict.go:42 and cmd/d2scenario/run.go:1518 (outside owns) still set only the bool, so the runner writes 1 for arm 2 until a follow-up there sets GearScoreMode from the knob value (needs a lab/cmd card); cmd/d2scenario/earnedrows_test.go reads the bool. docs/process/run-labels.md (lines 13, 28) says gearScore 1: read it as nonzero (outside owns). Per-decision both-scores log line (weights score and derived score, one per gear decision) is named only: bot lane, gswire step two, internal/leveler/gearscore.go. config_hash and scenario/setup goldens: not moved (validate ok 436 scenarios)."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a gsarm arm with leveler.gearScore=2 logs one line per gear decision with both scores and the run record tells arm 1 from arm 2"
@@ -38,7 +38,7 @@ Source: docs/probes/gswire-study-2026-12-23.md (agent/gswire 6eaf228868, V file:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/scenario/runlabel.go: gear_score becomes an int (0, 1, 2) in the run record, old records with a bool still parse (true -> 1) and the label logic keeps working; test
-- [ ] #2 a per-gear-decision log line with the weights score and the derived score is named (the leveler line lives in internal/leveler/gearscore.go: a bot-lane follow-up card gswire step two adds it; this card only names the field and fixes the record)
+- [x] #1 internal/scenario/runlabel.go: gear_score becomes an int (0, 1, 2) in the run record, old records with a bool still parse (true -> 1) and the label logic keeps working; test
+- [x] #2 a per-gear-decision log line with the weights score and the derived score is named (the leveler line lives in internal/leveler/gearscore.go: a bot-lane follow-up card gswire step two adds it; this card only names the field and fixes the record)
 - [ ] #3 Live check: a gsarm arm with leveler.gearScore=2 logs one line per gear decision with both scores and the run record tells arm 1 from arm 2 (live check)
 <!-- AC:END -->
