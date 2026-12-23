@@ -17,6 +17,9 @@ no_milestone: "harness fix card for the lab lane, filed by pierceclose"
 branch: agent/pierceclose
 lane: next
 verified: U
+partial: true
+partial_reason: "card filed for the lab lane, work not started"
+result: 'not started: card only (filed from branch agent/pierceclose; the lab lane takes it)'
 owns:
   - "tools/emu/pp_arrow.py"
 exclusive: []
