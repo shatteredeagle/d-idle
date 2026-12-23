@@ -14,12 +14,13 @@ priority: medium
 ordinal: 69286000
 card: "runsuffix"
 no_milestone: "lab tooling bug: a rerun of seed 6211 overwrote the earlier RED run's raw files"
-branch: agent/runsuffix
+branch: agent/runsuffix2
 lane: next
 verified: U
 partial: true
 partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+result: "merged, not verified live: a run into a non-empty ROW-SEED dir moves the old dir to ROW-SEED-rN, never overwrites; first run unchanged"
+evidence: "python3 -I tools/provingground/andyrecert_test.py (red before the fix, ok after); bash -n andyrecert.sh"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_test.py"
@@ -35,6 +36,6 @@ Why: on 2026-12-23 a rerun of act2b Paladin seed 6211 started into the output di
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 test: starting into a non-empty output dir is refused or renamed, the old dir stays intact
-- [ ] #2 a first run into an absent dir still works (golden unchanged)
+- [x] #1 test: starting into a non-empty output dir is refused or renamed, the old dir stays intact
+- [x] #2 a first run into an absent dir still works (golden unchanged)
 <!-- AC:END -->
