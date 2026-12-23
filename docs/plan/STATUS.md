@@ -374,6 +374,7 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| ladder2 | proposed | - | `docs/research/pr-ladder2-frame-clock-evidence-pack.md` | - |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
@@ -456,6 +457,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 926a81c2e4 12-23 12:35 `Merge agent/ladder2: Merge branch 'main' into ladder2` (ladder2)
+- 5912ee1e40 12-23 12:33 `Merge branch 'main' into ladder2` (-)
 - c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
 - f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
 - e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
@@ -464,6 +467,4 @@
 - 6d32c05f61 12-23 12:06 `Merge branch 'main' into slcards` (-)
 - bd556eca0f 12-23 12:05 `Merge agent/dolab: dolab: lane label` (dolab)
 - 39dab0f134 12-23 11:45 `Merge branch 'main' into act2rows1` (-)
-- 6909671b8e 12-23 11:40 `Merge branch 'main' into runjanitor2` (-)
-- df0883504d 12-23 11:28 `Merge branch 'main' into act2rows1` (-)
 <!-- statusgen:end -->
