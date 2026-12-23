@@ -382,6 +382,7 @@
 | potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
 | darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
+| gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -428,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
+- 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
 - d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
 - 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
 - 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
@@ -436,6 +439,4 @@
 - bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
 - 703b090186 12-23 08:18 `Merge branch 'main' into gswire` (-)
 - 3a967cf3da 12-23 08:12 `Merge agent/amazoncards: Merge branch 'main' into amazoncards` (amazoncards)
-- 690cd507f2 12-23 08:11 `Merge branch 'main' into amazoncards` (-)
-- d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 <!-- statusgen:end -->
