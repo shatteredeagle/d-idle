@@ -1,10 +1,13 @@
 ---
 id: TASK-75542
-title: 'amazonboss2: Amazon 6212 made 34 Andariel board runs and killed none (15 deaths, clvl 19, 4000 vmin cap); study the breakdown'
-status: Proposed
+title: >-
+  amazonboss2: Amazon 6212 made 34 Andariel board runs and killed none (15
+  deaths, clvl 19, 4000 vmin cap); study the breakdown
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T12:40:00Z'
+updated_date: '2026-12-23T13:01:00Z'
 labels:
   - bot
   - research
