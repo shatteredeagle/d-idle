@@ -14,14 +14,16 @@ dependencies: []
 priority: medium
 ordinal: 69264000
 card: "gsunknown"
-branch: agent/board-1222d
 partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+partial_reason: "rescoreGear returns the error; callers in equip.go and shop.go still ignore it (outside owns)"
+branch: agent/gsunknown
+result: 'merged, not verified live. rescoreGear returns an error naming the class; callers in equip.go and shop.go (outside owns) still ignore it, patch in the report'
+evidence: 'go test -p 1 ./internal/leveler (TestRescoreGearUnknownClass: Sorceress, Paladin, Class(99))'
 lane: next
 verified: U
 owns:
   - "internal/leveler/gearscore.go"
+  - "internal/leveler/gearscore_unknown_test.go"
 exclusive: []
 contracts: []
 ---
@@ -34,6 +36,6 @@ Why: internal/leveler/gearscore.go (about line 67) logs a warning and falls back
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An unknown class makes the leveler gear score path return an error naming the class, no scoreOf fallback
-- [ ] #2 Test for the unknown class and one known class other than the Sorceress
+- [x] #1 An unknown class makes the leveler gear score path return an error naming the class, no scoreOf fallback
+- [x] #2 Test for the unknown class and one known class other than the Sorceress
 <!-- AC:END -->
