@@ -10,12 +10,11 @@ labels:
   - feature
   - lane-bot
 milestone: m-14
-dependencies:
-  - TASK-75496
+dependencies: []
 priority: medium
 ordinal: 69280000
 card: "gsmargin"
-branch: agent/gsmargin
+branch: agent/hygfix-1223
 result: 'merged, not verified live; no consumer yet. power.Model.SwapMargin + GearDelta, gearscore.MarginProvider, leveler powerMargin adapter; knob leveler.gearScore untouched, effcfg hash f107771bd2a4 unchanged'
 evidence: 'go vet and go test -p 1 ./internal/power ./internal/gearscore ./internal/leveler green; go run ./cmd/effcfg --app --check hash f107771bd2a4'
 lane: next
