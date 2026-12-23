@@ -272,7 +272,6 @@
 | necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
-| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json`<br>`internal/scenario/slmerc_test.go`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go`<br>`internal/combat/trap_test.go`<br>`internal/combat/assassin.go` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
@@ -337,11 +336,9 @@
 | andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
 | classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
-| doorladder | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench_test.go` | - |
 | doorwins | proposed | - | `docs/probes/doorwins-2026-12-22.md`<br>`data/seeds/heldout.d/doorwins.json` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
-| econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
@@ -352,7 +349,7 @@
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
-| autodone4 | proposed | - | `backlog/tasks/`<br>`docs/live-checks.md` | - |
+| notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -399,14 +396,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e599046a61 12-22 19:27 `Merge agent/board-1222c: Merge branch 'main' into board-1222c` (board-1222c)
+- c1cd4a22aa 12-22 19:25 `Merge branch 'main' into board-1222c` (-)
+- cbf319c05d 12-22 19:25 `Merge agent/uiarthero2close: Merge branch 'main' into uiarthero2close` (uiarthero2close)
+- eed642103f 12-22 19:23 `Merge branch 'main' into uiarthero2close` (-)
 - da584cf457 12-22 19:06 `Merge agent/vaulttips: Merge branch 'main' into vaulttips` (vaulttips)
 - 14a6c704a4 12-22 19:06 `Merge agent/autodone4: Merge branch 'main' into autodone4` (autodone4)
 - 162ad54c98 12-22 19:04 `Merge branch 'main' into vaulttips` (-)
 - 45a921cc06 12-22 19:04 `Merge branch 'main' into autodone4` (-)
 - ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
 - f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
-- b8c2da18b8 12-22 18:57 `Merge agent/slmerc: Merge branch 'main' into slmerc` (slmerc)
-- 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
-- 6f5ad72ccc 12-22 18:50 `Merge branch 'main' into assassintrap` (-)
-- 014fa2d8e4 12-22 18:50 `Merge branch 'main' into doorwins` (-)
 <!-- statusgen:end -->

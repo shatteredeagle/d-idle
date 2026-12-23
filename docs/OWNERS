@@ -133,7 +133,6 @@ AGENTS.md  credit-runner  codegraphdeploy
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
-backlog/tasks/  credit-runner  autodone4
 backlog/tasks/  credit-runner  bcleandeferreddark
 backlog/tasks/  credit-runner  bcleanproposed1
 backlog/tasks/  credit-runner  bcleanproposed2
@@ -176,6 +175,10 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
+cmd/didlebundle/monitor.go  credit-runner  notifyship
+cmd/didlebundle/notify.go  credit-runner  notifyship
+cmd/didlebundle/notifycmd.go  credit-runner  notifyship
+cmd/didlebundle/settings.go  credit-runner  notifyship
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-paladin-hammerdin
@@ -184,7 +187,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
-data/doorbench/variants.json  credit-runner  doorladder
 data/doorbench/variants.json  credit-runner  doorvariants
 data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -197,7 +199,6 @@ data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
-data/seeds/heldout.d/slmerc.json  live-agent  slmerc-arm
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/seeds/heldout.d/slstat.json  live-agent  slstat-arms
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
@@ -236,7 +237,6 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
-docs/live-checks.md  credit-runner  autodone4
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -264,7 +264,6 @@ docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
-docs/probes/economystall-2026-12-22.md  credit-runner  econstall
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
@@ -412,6 +411,7 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
+internal/didleupdate/autocheck.go  credit-runner  notifyship
 internal/env/retired_*.go  credit-runner  census2bh
 internal/env/retired_bot_corpseMinValue.go  credit-runner  census1-bot
 internal/env/retired_campaign_journeyAskWaitMin.go  credit-runner  census1-bot
@@ -514,14 +514,12 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/doorbench.go  credit-runner  doorstage
 internal/scenario/doorbench.go  credit-runner  doorvariants
-internal/scenario/doorbench_test.go  credit-runner  doorladder
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
-internal/scenario/slmerc_test.go  live-agent  slmerc-arm
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -580,11 +578,8 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
-tools/provingground/golden/setup-banked.tsv  live-agent  slmerc-arm
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
-tools/provingground/rowmetrics.py  credit-runner  econstall
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
-tools/provingground/rowmetrics_test.py  credit-runner  econstall
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/barbdruidrows.json  live-agent  slclassrecert-data
@@ -603,7 +598,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/palrepl.json  live-agent  palrepl
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
-tools/provingground/scenarios/slmerc.json  live-agent  slmerc-arm
 tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
@@ -611,7 +605,6 @@ tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
-tools/provingground/scenarios/tiers.json  live-agent  slmerc-arm
 tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  feederdry
