@@ -52,3 +52,8 @@ Overrides: `D2_EMU_DIR`, `D2_GAME_DIR`, `D2_DATA`, `D2_PATCH_SRC`, `D2_UPSTREAM_
 Still on main with older /tmp names only in comments or docs (harmless). Anyone's job can `source $D2_EMU_DIR/env.sh` to get `D2_MPQ_DIR`, `D2_PATCH_INSTALLER`, `UP`, `EMU`, `PY`, `MPQCAT`, `GAMEEXE`.
 
 Verification record: `docs/research/emu-reverify-2026-11-14.md`.
+
+## Harness lesson: record and print the function return (2026-12-23)
+
+A differential harness must record and print the return value of every function it calls for real, and take "the end" of an object from that return or its caller, never from a hook that merely looks like one. `tools/emu/pp_arrow.py` dropped the return of FUN_005adf10 and counted 0x620bb0 (a unit-room getter with 774 call sites) as the missile's death, so the game side printed `dead=0` on every miss and gave 61.7k false diffs (verifier report docs/upstream/verifier-pierce-2026-12-23.md; fix card pierceharness). The fork copy `tools/emu/pierce_miss.py` has the same defect. V read + V run.
+

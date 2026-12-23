@@ -1,6 +1,7 @@
 # Evidence pack: fid/pierce-miss-r1, a failed to-hit roll leaves a Pierce row's missile flying (P11)
 
-> status: current (agent piercepack, 2026-12-23). Offline only (emulator on the worker host, no game, no live d2d). Nothing posted, branch on the private remote only. Standard: docs/process/upstream-pr-standard.md; contract docs/contracts/upstream-pr.md.
+> status: REFUTED (verifier NO-GO, 2026-12-23). The claim that game.exe does not end a missile after a failed to-hit roll is wrong: game.exe ends it (FUN_005adf10 returns 2, the caller then calls FUN_00555600). The pack's `dead` field read 0x620bb0, a unit-room getter, and the harness dropped the return value, so the 61.7k parent diffs are a harness artefact. Do not post fid/pierce-miss-r1. Details: docs/upstream/verifier-pierce-2026-12-23.md; follow-up: card pierceharness, corrected live expectation: docs/probes/r5pierce-corrected-expectation.md.
+> status (original, superseded by the line above): current (agent piercepack, 2026-12-23). Offline only (emulator on the worker host, no game, no live d2d). Nothing posted, branch on the private remote only. Standard: docs/process/upstream-pr-standard.md; contract docs/contracts/upstream-pr.md.
 
 ## Verdict
 
