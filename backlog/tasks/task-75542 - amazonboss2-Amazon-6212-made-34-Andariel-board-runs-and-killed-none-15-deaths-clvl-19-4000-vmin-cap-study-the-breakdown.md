@@ -19,7 +19,8 @@ lane: next
 verified: U
 partial: true
 partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+result: "study doc written (docs/probes/amazonboss2-cause-2026-12-23.md): per-run table of 34 board runs, cause ranked damage gap (Short Bow dmg 1-4) then retreat ping-pong then supply drain; offline log study, not verified live"
+evidence: "zstdcat of SXAM6212 bot.log.zst plus python pass over boss run, boss decision, boss view, character died, minute and shop lines; code reads in internal/boss; tools/preflight-local.sh last line in the report"
 owns:
   - "docs/probes/amazonboss2-cause-2026-12-23.md"
 exclusive: []
@@ -34,6 +35,6 @@ Why: Amazon earned row level.fresh-andariel-amazon-b seed 6212 (main 0b72b9007c,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 study doc gives the per-run table for the 34 board runs (outcome, Andariel hp% end, our life end, potions left) with log evidence
-- [ ] #2 study doc names the cause of 0 kills (retreat rule, potion supply, damage, resist) and proposes cards
+- [x] #1 study doc gives the per-run table for the 34 board runs (outcome, Andariel hp% end, our life end, potions left) with log evidence
+- [x] #2 study doc names the cause of 0 kills (retreat rule, potion supply, damage, resist) and proposes cards
 <!-- AC:END -->
