@@ -379,7 +379,6 @@
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
 | potionpackbelt | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
-| decomp5 | proposed | - | `AGENTS.md`<br>`docs/decisions.md`<br>`docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

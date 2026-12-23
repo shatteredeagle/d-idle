@@ -1,10 +1,13 @@
 ---
 id: TASK-75554
-title: 'decomp5: decomp lane upstream PR cap 3 -> 5, keep pulling, automatic CodeRabbit handling'
-status: Proposed
+title: >-
+  decomp5: decomp lane upstream PR cap 3 -> 5, keep pulling, automatic
+  CodeRabbit handling
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T14:24:00Z'
+updated_date: '2026-12-23T14:58:00Z'
 labels:
   - docs
   - chore
