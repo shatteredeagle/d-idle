@@ -291,7 +291,6 @@ docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/process/queue-feeder.md  credit-runner  feederdry
 docs/process/queue-feeder.md  credit-runner  queuefeeder
-docs/research/  user  slstudy
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
@@ -466,7 +465,13 @@ internal/env/tuning_town.go  credit-runner  census1-hero
 internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  census3h
 internal/gear/gear.go  credit-runner  necroslstart
+internal/gearscore/  credit-runner  gscorpus
+internal/gearscore/  credit-runner  gsderivedef
+internal/gearscore/  credit-runner  gsderiverate
+internal/gearscore/  credit-runner  gsderiveskill
+internal/gearscore/  credit-runner  gsmana
 internal/gearscore/  credit-runner  gswtsl
+internal/gearscore/SOURCES.md  credit-runner  gssrcfix
 internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
@@ -475,6 +480,7 @@ internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/gearscore.go  credit-runner  gssrcfixbot
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/merc/auraplan.go  credit-runner  palmercprayer
@@ -525,6 +531,7 @@ internal/plandata/farmband_test.go  live-agent  catafarm
 internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
+internal/power/  credit-runner  gsmargin
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt
@@ -628,6 +635,7 @@ tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  act2entryrow
+tools/provingground/scenarios/levelfresh.json  credit-runner  gsarm
 tools/provingground/scenarios/levelfresh.json  credit-runner  gsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
