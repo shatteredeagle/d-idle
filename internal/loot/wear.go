@@ -56,3 +56,28 @@ func WearSlot(db *data.DB, b *data.ItemBase) (body int, ok bool) {
 	}
 	return 0, false
 }
+
+// MinLauncherGain is the average base damage a bow or crossbow must add over the worn one to be worth a swap (Short Bow
+// 2 to Hunter's Bow 5; the ladder rises by 2 to 8 per step). Town and the pickit share it.
+const MinLauncherGain = 2
+
+// LauncherFamily names the ammo family of a bow or crossbow base ("bow" shoots arrows, "xbow" bolts), "" for anything else.
+func LauncherFamily(db *data.DB, b *data.ItemBase) string {
+	for _, f := range []string{"bow", "xbow"} {
+		if b != nil && db.IsA(b.Type, f) {
+			return f
+		}
+	}
+	return ""
+}
+
+// BaseDamage is the average damage of a weapon base (the two-handed row for a two-hander), 0 for anything else.
+func BaseDamage(b *data.ItemBase) int {
+	if b == nil || b.Kind != data.KindWeapon {
+		return 0
+	}
+	if b.TwoHanded {
+		return (b.TwoMinDam + b.TwoMaxDam) / 2
+	}
+	return (b.MinDam + b.MaxDam) / 2
+}
