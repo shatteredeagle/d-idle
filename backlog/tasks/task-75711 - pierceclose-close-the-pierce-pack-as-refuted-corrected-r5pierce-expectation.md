@@ -1,10 +1,11 @@
 ---
 id: TASK-75711
 title: 'pierceclose: close the pierce pack as refuted, corrected r5pierce expectation'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T20:25:00Z'
+updated_date: '2026-12-23T20:49:00Z'
 labels:
   - docs
   - research
