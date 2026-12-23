@@ -2281,6 +2281,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - slstudy: study all gear scores and builds, SoloLeveling's and ours, to derive our own scores for any build (TASK-75484, merged 2026-12-23, acceptance 2 of 2): design doc docs/research/gearscore-derivation-2026-12-23.md: SoloLeveling score structure, ours after gswtsl and gsadapter, a derivation method on internal/power, validation plan, 8 ranked cards; docs only, not verified live (nothing to run live) <!--sg:agent/slstudy-->
 - gscorpus: fixed item-pair corpus and agreement report for every sololeveling_* weights build (TASK-75496, merged 2026-12-23, acceptance 0 of 3): not started: card only <!--sg:agent/board-1223a-->
 - safetybands: STUDY ONLY, SoloLeveling safety thresholds per class versus ours, ranked change list (TASK-75504, merged 2026-12-23, acceptance 2 of 3): doc only; not verified live <!--sg:agent/safetybands-->
+- act2bsmith: act2b Paladin 6211 killed Andariel then went to the Barracks for The Smith, so the 600 s stop window ended before the Act 2 entry (6210 GREEN) (TASK-75506, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/act2bwindow-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
