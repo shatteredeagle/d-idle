@@ -468,6 +468,10 @@ func (e *Executor) run(ctx context.Context, w World, plan Plan, s Step, r Result
 		}
 		if f == nil {
 			f = &Fault{Kind: Classify(err), Why: err.Error()}
+			var he *heldErr
+			if f.Kind == KindDanger && errors.As(err, &he) {
+				f.Code, f.Hold = he.code, true
+			}
 		}
 		r.Err = err
 		return e.end(s, e.handleRunFault(plan, s, f, r))
@@ -662,7 +666,7 @@ func (e *Executor) handleRunFault(plan Plan, s Step, f *Fault, r Result) Result 
 		}
 		return r
 	case KindPrereq, KindResource, KindDanger:
-		if f.Kind == KindDanger && e.strike(plan.Group, "too weak for "+s.Title) {
+		if f.Kind == KindDanger && !f.Hold && e.strike(plan.Group, "too weak for "+s.Title) {
 			return e.block(plan, s, r, e.strikes[plan.Group].why)
 		}
 		return e.handleFault(plan, s, f, r)

@@ -380,8 +380,12 @@
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
-| amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
+| returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
+| amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |
+| andyhold | proposed | - | `internal/task/executor.go`<br>`internal/task/andyhold_test.go`<br>`internal/questboard/questboard.go`<br>`internal/task/kind.go`<br>`internal/bot/task.go`<br>`internal/bot/actgate.go`<br>`internal/bot/andyhold_test.go` | - |
+| savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
 | tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -428,14 +432,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b4dda2bcde 12-23 02:28 `Merge agent/tapcap: Merge branch 'main' into tapcap` (tapcap)
-- 0b272f4e19 12-23 02:26 `Merge branch 'main' into tapcap` (-)
-- ee629c84c8 12-23 02:26 `Merge agent/sorcdoor1study: Merge branch 'main' into sorcdoor1study` (sorcdoor1study)
-- b5aec75943 12-23 02:24 `Merge branch 'main' into sorcdoor1study` (-)
-- ca42091422 12-23 02:22 `Merge agent/act2bwindow3: Merge branch 'main' into act2bwindow3` (act2bwindow3)
-- 4bef741cf3 12-23 02:18 `Merge branch 'main' into act2bwindow3` (-)
-- 7b3c704e34 12-23 02:12 `Merge agent/gssrcfixbot: Merge branch 'main' into gssrcfixbot` (gssrcfixbot)
-- 04cf848678 12-23 02:10 `Merge branch 'main' into gssrcfixbot` (-)
-- 6f4bf51980 12-23 02:08 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
-- f7585355f6 12-23 02:08 `Merge agent/amazonbossstudy: Merge branch 'main' into amazonbossstudy` (amazonbossstudy)
+- 01ffd807b2 12-23 02:57 `Merge agent/tapcap2: Merge branch 'main' into tapcap2` (tapcap2)
+- 06c2417cec 12-23 02:56 `Merge agent/andyhold: Merge branch 'main' into andyhold` (andyhold)
+- 6756952144 12-23 02:54 `Merge branch 'main' into tapcap2` (-)
+- e6a623b5df 12-23 02:54 `Merge branch 'main' into andyhold` (-)
+- 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
+- ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
+- 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
+- d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
+- 1a56c1a67c 12-23 02:35 `Merge agent/savepointforget: Merge branch 'main' into savepointforget` (savepointforget)
+- 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
 <!-- statusgen:end -->

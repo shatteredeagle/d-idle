@@ -251,7 +251,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
-docs/probes/amazoncast-cause-2026-12-23.md  credit-runner  amazoncastbug
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -313,10 +312,13 @@ internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/boss/  credit-runner  census2-bot
+internal/boss/amazonandyrow_test.go  credit-runner  amazonandyrow
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
+internal/boss/encclass_test.go  credit-runner  amazonandyrow
 internal/boss/encclass_test.go  credit-runner  necrogate
 internal/boss/encounters.json  credit-runner  act2thawing
+internal/boss/encounters.json  credit-runner  amazonandyrow
 internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor
@@ -332,9 +334,11 @@ internal/boss/yield_test.go  credit-runner  necrodoor
 internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
+internal/bot/actgate.go  credit-runner  andyhold
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  census3b
 internal/bot/andplan_test.go  credit-runner  slgate-none
+internal/bot/andyhold_test.go  credit-runner  andyhold
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
@@ -348,6 +352,7 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
 internal/bot/goal.go  credit-runner  census3b
 internal/bot/goal.go  credit-runner  goalpatch
+internal/bot/goal.go  credit-runner  savepointforget
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
 internal/bot/invariants.go  credit-runner  econlinequiet
@@ -367,12 +372,17 @@ internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/routeguard.go  credit-runner  stallroot2
 internal/bot/routeguard.go  credit-runner  towernomerc
+internal/bot/savepoint.go  credit-runner  savepointforget
+internal/bot/savepointforget_test.go  credit-runner  savepointforget
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/stallroot3_test.go  credit-runner  stallroot3
+internal/bot/task.go  credit-runner  andyhold
 internal/bot/ticklog_test.go  credit-runner  shadowout
+internal/bot/tripreturn.go  credit-runner  returnfieldwalk
+internal/bot/tripreturn_walk_test.go  credit-runner  returnfieldwalk
 internal/combat/  credit-runner  census2bh
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
@@ -553,6 +563,7 @@ internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/power/  credit-runner  gsmargin
+internal/questboard/questboard.go  credit-runner  andyhold
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/onesource_test.go  credit-runner  census3b
 internal/resource/onesource_test.go  credit-runner  census3h
@@ -580,7 +591,10 @@ internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/task/andyhold_test.go  credit-runner  andyhold
+internal/task/executor.go  credit-runner  andyhold
 internal/task/gate.go  credit-runner  slantidote8
+internal/task/kind.go  credit-runner  andyhold
 internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
@@ -649,6 +663,8 @@ tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/andyrecert.sh  live-agent  runsuffix
+tools/provingground/andyrecert_test.py  live-agent  runsuffix
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
