@@ -8,7 +8,7 @@ created_date: '2026-12-23T14:26:00Z'
 labels:
   - d2d
   - upstream-pr
-  - lane-decomp
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 69304000
