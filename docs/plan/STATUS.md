@@ -399,7 +399,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da584cf457 12-22 19:06 `Merge agent/vaulttips: Merge branch 'main' into vaulttips` (vaulttips)
 - 14a6c704a4 12-22 19:06 `Merge agent/autodone4: Merge branch 'main' into autodone4` (autodone4)
+- 162ad54c98 12-22 19:04 `Merge branch 'main' into vaulttips` (-)
 - 45a921cc06 12-22 19:04 `Merge branch 'main' into autodone4` (-)
 - ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
 - f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
@@ -407,6 +409,4 @@
 - 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
 - 6f5ad72ccc 12-22 18:50 `Merge branch 'main' into assassintrap` (-)
 - 014fa2d8e4 12-22 18:50 `Merge branch 'main' into doorwins` (-)
-- e9a0a28dbc 12-22 18:49 `Merge branch 'main' into slmerc` (-)
-- 4ff0210f41 12-22 18:49 `Merge branch 'main' into doorladder` (-)
 <!-- statusgen:end -->
