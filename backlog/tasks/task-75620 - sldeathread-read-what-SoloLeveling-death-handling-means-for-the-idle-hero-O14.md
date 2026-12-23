@@ -31,6 +31,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Tier 3. Audit docs/research/sololeveling-alignment-audit-2026-12-23.md, section 4 O14, S13.
 Owner decision 2026-12-23 item 4 says ALIGN; SoloLeveling restarts the list after a death while our hero is kept (AGENTS.md CRUTCH and earned rules). Research only: write what an aligned death handling would change and what it would break; no code.
+Consumer: sldecisions2 (owner reads it before any death-handling change).
 Done when: doc with file and line, owner question if a conflict remains.
 <!-- SECTION:DESCRIPTION:END -->
 

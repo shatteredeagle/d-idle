@@ -31,6 +31,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Tier 3. Audit docs/research/sololeveling-alignment-audit-2026-12-23.md, section 2.3 T13, M31.
 Read first: SoloLeveling turns merc watch off during the boss fight (andariel.js:47, duriel.js:23-24). Find whether our bot can leave a boss fight for a merc revive. Card only for the code change if it can.
+Consumer: sldecisions2 (owner reads it for a code card).
 Done when: read recorded with file and line.
 <!-- SECTION:DESCRIPTION:END -->
 
