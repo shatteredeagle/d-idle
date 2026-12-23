@@ -520,6 +520,7 @@ internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
+internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/scenario/slstat_test.go  live-agent  slstat-arms
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
@@ -577,6 +578,7 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
 tools/provingground/golden/setup-banked.tsv  live-agent  slstat-arms
@@ -605,6 +607,7 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/slstat.json  live-agent  slstat-arms
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
 tools/provingground/scenarios/tiers.json  live-agent  slstat-arms
