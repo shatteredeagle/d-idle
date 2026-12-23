@@ -176,7 +176,7 @@ func TestSyntheticBaalUnlock(t *testing.T) {
 	if k := gateAt(t, dir, "Newbie", nil).Knobs(); k["quests.autoAll"] != 1 || k["loot.vaultTidyAuto"] != 1 || k["resource.gearDecisions"] != 0 {
 		t.Errorf("Newbie knobs %v", k)
 	}
-	if k := gateAt(t, dir, "SynPalNM", nil).Knobs(); k["resource.gearDecisions"] != 1 || k["leveler.gearScore"] != 1 {
+	if k := gateAt(t, dir, "SynPalNM", nil).Knobs(); k["resource.gearDecisions"] != 1 {
 		t.Errorf("SynPalNM knobs %v", k)
 	}
 }

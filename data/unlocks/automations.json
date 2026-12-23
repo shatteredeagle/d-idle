@@ -10,7 +10,7 @@
       "text": "The hero wears the better item by the gear score, buys gear and fills empty slots.",
       "unlock_text": "Kill Baal on Nightmare to unlock auto-equip",
       "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1},
-      "knobs": {"resource.gearDecisions": 1, "leveler.gearScore": 1}
+      "knobs": {"resource.gearDecisions": 1}
     },
     {
       "id": "auto_quests",

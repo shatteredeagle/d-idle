@@ -15,6 +15,7 @@ import (
 // belt, boots, gloves) and refuses the ids in w.EquipRefuse. Real item tables are needed (/tmp/d2mpq).
 func equipRig(t *testing.T, codes ...string) (*sim.Rig, *leveler.Leveler, []d2.Unit) {
 	r := sim.NewRig(t)
+	r.Env.Tune.Leveler.GearScore = 0 // these tests pin leveler.scoreOf; the gear score path is in gearscore_test.go
 	w := r.W
 	w.Player.Level = 6
 	w.Player.Strength, w.Player.Dexterity = 40, 30
