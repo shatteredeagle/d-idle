@@ -23,6 +23,7 @@ lane: next
 verified: U
 owns:
   - "docs/process/run-retention.md"
+  - "docs/probes/slgear-earned-2026-12-07.md"
 exclusive: []
 contracts: []
 ---
