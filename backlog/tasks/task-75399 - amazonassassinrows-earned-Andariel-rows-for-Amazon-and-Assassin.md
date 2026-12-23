@@ -1,10 +1,11 @@
 ---
 id: TASK-75399
 title: 'amazonassassinrows: earned Andariel rows for Amazon and Assassin'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:50:00Z'
+updated_date: '2026-12-22T23:15:00Z'
 labels:
   - bot
   - drill

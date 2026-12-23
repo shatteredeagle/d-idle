@@ -3,7 +3,7 @@ id: TASK-75359
 title: >-
   silentsorc-ship: setup wizard and bundle wizard do not default a missing class
   to Sorceress
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:58:00Z'

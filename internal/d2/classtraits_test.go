@@ -91,8 +91,8 @@ func TestMercAuraHireableInItsDifficulty(t *testing.T) {
 	}
 }
 
-// TestPackBufferFor: the buffer is data per class and level; an unknown class is an error. The casters carry none: the
-// lab rows (docs/probes/pack-buffer-2026-12-05.md) showed more Monastery Gate deaths with it.
+// TestPackBufferFor: the buffer is data per class and level; an unknown class is an error. The casters carry spare MANA
+// only (card manasupply, docs/probes/mana-supply-2026-12-22.md; the 2026-12-05 healing-and-mana buffer was withdrawn).
 func TestPackBufferFor(t *testing.T) {
 	cases := []struct {
 		name         string
@@ -100,8 +100,11 @@ func TestPackBufferFor(t *testing.T) {
 		clvl, mana   int
 		wantHP, want int
 	}{
-		{"sorceress carries none", Sorceress, 16, 35, 0, 0},
-		{"necromancer carries none", Necromancer, 20, 80, 0, 0},
+		{"sorceress clvl 4 has none yet", Sorceress, 4, 35, 0, 0},
+		{"sorceress carries spare mana, no healing", Sorceress, 16, 101, 0, 6},
+		{"sorceress small pool", Sorceress, 8, 35, 0, 4},
+		{"necromancer carries spare mana", Necromancer, 20, 80, 0, 4},
+		{"druid carries spare mana", Druid, 20, 80, 0, 4},
 		{"paladin clvl 4 has none yet", Paladin, 4, 60, 0, 0},
 		{"paladin clvl 10", Paladin, 10, 60, 2, 0},
 		{"paladin clvl 20 has more healing, no spare mana", Paladin, 20, 200, 4, 0},

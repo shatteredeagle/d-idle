@@ -18,16 +18,16 @@ OLD = "2020-01-01"
 
 
 def card(n, status="To Do", labels=("lane-ops",), owns=("tools/x.py",), deps=(), lane="next", title=None, boxes=(), note="",
-         updated=OLD, extra=""):
+         updated=OLD, extra="", key=None):
     ac = "\n".join("- [%s] #%d s" % ("x" if b else " ", i + 1) for i, b in enumerate(boxes))
     lab = "labels:\n" + "".join("  - %s\n" % x for x in labels) if labels else "labels: []\n"
     o = "owns:\n" + "".join('  - "%s"\n' % p for p in owns) if owns else "owns: []\n"
     d = "dependencies:\n" + "".join("  - TASK-%d\n" % x for x in deps) if deps else "dependencies: []\n"
     ln = ("lane: %s\n" % lane) if lane else ""
     nt = ('lane_note: "%s"\n' % note) if note else ""
-    return ("---\nid: TASK-%d\ntitle: \"%s\"\nstatus: %s\ncreated_date: '%s'\nupdated_date: '%s'\n%s%s%s%s%s%scard: \"c%d\"\n%s---\n\n"
+    return ("---\nid: TASK-%d\ntitle: \"%s\"\nstatus: %s\ncreated_date: '%s'\nupdated_date: '%s'\n%s%s%s%s%s%scard: \"%s\"\n%s---\n\n"
             "## Acceptance Criteria\n<!-- AC:BEGIN -->\n%s\n<!-- AC:END -->\n") % (
-        n, title or "c%d: what" % n, status, updated, updated, lab, d, o, ln, nt, "", n, extra, ac)
+        n, title or "c%d: what" % n, status, updated, updated, lab, d, o, ln, nt, "", key or "c%d" % n, extra, ac)
 
 
 class Hygiene(unittest.TestCase):
@@ -55,6 +55,10 @@ class Hygiene(unittest.TestCase):
         res = self.run_((1, card(1, labels=())), (2, card(2, labels=("lane-ui",))), (3, card(3, status="Done", labels=())))
         self.assertEqual(res["no_lane_label"], ["TASK-1"])
         self.assertEqual(res["lane_mismatch"], ["TASK-2"])
+
+    def test_epic_needs_no_lane_label(self):
+        res = self.run_((1, card(1, labels=(), key="epic-act1")), (2, card(2, labels=())))
+        self.assertEqual(res["no_lane_label"], ["TASK-2"])
 
     def test_verify_metrics(self):
         res = self.run_((1, card(1, status="Verify", boxes=(1, 0))), (2, card(2, status="Verify", boxes=(1, 1), extra='live_check: "run x"\n')),
