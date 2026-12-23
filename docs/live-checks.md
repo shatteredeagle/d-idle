@@ -275,3 +275,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75462 manatriplog | #2 | Live check: an arm log shows 'mana trip: bought N (belt M)' per trip (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75476 notifywire | #3 | Live check: GET /api/notify on a running bot answers 200 with the three events (not 503 off) once a desk is bound (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75492 gsadapter | #3 | Live check: an earned run's gear decision log shows a score that moved by a new term (FCR, IAS, leech, skills) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75493 notifyassign | #3 | Live check: GET /api/notify on a running bot answers 200 with the events and a POST survives a restart (didle.json notify object) (live check) | live drill on the sandbox, fresh hero, per the card result | open |

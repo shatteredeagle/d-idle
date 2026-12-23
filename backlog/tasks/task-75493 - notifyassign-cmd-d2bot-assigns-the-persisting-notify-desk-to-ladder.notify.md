@@ -1,10 +1,11 @@
 ---
 id: TASK-75493
 title: 'notifyassign: cmd/d2bot assigns the persisting notify desk to ladder.notify'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T03:04:00Z'
+updated_date: '2026-12-23T04:36:00Z'
 labels:
   - bot
   - feature

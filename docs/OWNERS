@@ -153,12 +153,10 @@ backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
-cmd/d2bot/d2dbackend.go  credit-runner  notifyassign
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
-cmd/d2bot/notifyassign_test.go  credit-runner  notifyassign
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet  credit-runner  goldenmark
