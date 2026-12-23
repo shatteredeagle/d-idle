@@ -97,11 +97,11 @@ func TestBeltOrdersWeakerPotionAboveTheBetterOne(t *testing.T) {
 	}
 }
 
-// Card beltgrade (lane-lab arms 2026-12-21): on d2d a click on the belt rectangle lifts the worn belt, so the grade swap
-// failed ("belt grade: could not move a potion out") on every visit. An input with a belt drink leaves a full belt of
-// lower grade alone: no click, no drink, no failure, for a Paladin and a Sorceress. The legacy input still swaps
-// (TestBeltTakesBestHealingGrade).
-func TestBeltGradeSkippedWhereNoPotionCanBeLifted(t *testing.T) {
+// Card potionpackbelt (was beltgrade, lane-lab arms 2026-12-21): on d2d a click on the belt rectangle lifts the worn belt, so
+// the grade swap cannot lift a potion. Where the input has a belt drink the weak front potion of each column is drunk and
+// the fill puts the better pack grade in: the Minor potions of a full belt give way to the Light ones from the pack, for a
+// Paladin and a Sorceress, with no click on the belt, and a second visit changes nothing.
+func TestBeltGradeDrinksFrontForPackGrade(t *testing.T) {
 	geartest.Need(t)
 	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(cls.String(), func(t *testing.T) {
@@ -121,13 +121,25 @@ func TestBeltGradeSkippedWhereNoPotionCanBeLifted(t *testing.T) {
 			}
 			r.W.Add("mp1", d2.ContBelt, 3, 0)
 			addPack(r, "hp2", 2)
-			if r.T.NeedsBeltFill(mustSnap(t, r)) {
-				t.Fatalf("a grade swap is not a belt need where no potion can be lifted: %v", beltBoxes(r))
+			if !r.T.NeedsBeltFill(mustSnap(t, r)) {
+				t.Fatalf("a better grade in the pack is a belt need: %v", beltBoxes(r))
 			}
 			n0 := len(r.W.Clicks)
-			rep, err := r.T.FillBelt(context.Background())
-			if err != nil || rep.Repaired != 0 || rep.Failed != 0 || len(di.drinks) != 0 || len(r.W.Clicks) != n0 {
-				t.Fatalf("rep %+v err %v drinks %v clicks %d", rep, err, di.drinks, len(r.W.Clicks)-n0)
+			if _, err := r.T.FillBelt(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+			hp2 := 0
+			for _, c := range beltBoxes(r) {
+				if strings.HasPrefix(c, "hp2") {
+					hp2++
+				}
+			}
+			if hp2 != 2 || len(di.drinks) != 2 || len(r.W.Clicks) != n0 {
+				t.Fatalf("belt %v drinks %v clicks %d, want two hp2, two drinks, no click", beltBoxes(r), di.drinks, len(r.W.Clicks)-n0)
+			}
+			nd := len(di.drinks)
+			if rep, err := r.T.FillBelt(context.Background()); err != nil || rep.Moved != 0 || len(di.drinks) != nd {
+				t.Errorf("second visit changed things: %+v err %v drinks %v", rep, err, di.drinks)
 			}
 		})
 	}
