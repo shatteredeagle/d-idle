@@ -66,11 +66,20 @@ set_target() { # NAME: sets NAME DIR SESSION HANDOFF AGENT and the state file pa
 	PIDF=$STATE/$NAME.pid; WSF=$STATE/$NAME.ws; PANEF=$STATE/$NAME.pane; LAUNCHES=$STATE/$NAME.launches
 	STOPF=$STATE/$NAME.stop; RESTARTF=$TICK/$NAME.restart; BOOTF=$STATE/$NAME.boot.txt
 }
-# Coordinator only: --remote-control <session> is prepended unless CLAUDE_ARGS has one; LANESUP_NO_RC=1 opts out (owner 2026-12-17).
+# Coordinator only: --remote-control <session> is prepended unless CLAUDE_ARGS has one; LANESUP_NO_RC=1 opts out (owner 2026-12-17). Other lanes: any --remote-control in CLAUDE_ARGS is removed (card remotectl 2026-12-22).
 effective_args() {
 	local a=${CLAUDE_ARGS:-}
 	if [ "$NAME" = coordinator ] && [ "${LANESUP_NO_RC:-0}" != 1 ]; then
 		case " $a " in *" --remote-control"*) ;; *) a="--remote-control $SESSION${a:+ $a}" ;; esac
+	elif [ "$NAME" != coordinator ]; then
+		# every other lane drops an inherited --remote-control <session> (or --remote-control=<session>): only the coordinator owns that session name
+		local t out="" skip=0
+		for t in $a; do
+			if [ $skip = 1 ]; then skip=0; continue; fi
+			case "$t" in --remote-control) skip=1; continue ;; --remote-control=*) continue ;; esac
+			out="${out:+$out }$t"
+		done
+		a=$out
 	fi
 	printf '%s' "$a"
 }
