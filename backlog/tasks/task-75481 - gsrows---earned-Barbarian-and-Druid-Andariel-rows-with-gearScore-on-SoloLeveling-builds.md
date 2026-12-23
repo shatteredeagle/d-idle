@@ -14,10 +14,10 @@ dependencies: []
 priority: medium
 ordinal: 69266000
 card: "gsrows"
-branch: agent/board-1222d
+branch: agent/gsrows
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+result: 'merged, not verified live; earned runs by lane-lab pending. Rows level.fresh-andariel-bar-b (sololeveling_barbarian_start) and -dru-b (sololeveling_druid_start) in levelfresh.json; tiers.json and setup-banked.tsv rows added (preflight needs them). Seeds 6270-6273 and 6280-6283 are placeholders, unregistered.'
 lane: next
 verified: U
 owns:
@@ -34,6 +34,6 @@ Why: no level.fresh-andariel-* row exists for Barbarian or Druid; the Act 1 earn
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 levelfresh.json has level.fresh-andariel-bar-b and -dru-b with leveler.gearScore 1, resource.gearDecisions 1 and the sololeveling_barbarian_start and sololeveling_druid_start builds
-- [ ] #2 Scenario data checks pass (Proving Ground setup golden files if touched)
+- [x] #1 levelfresh.json has level.fresh-andariel-bar-b and -dru-b with leveler.gearScore 1, resource.gearDecisions 1 and the sololeveling_barbarian_start and sololeveling_druid_start builds
+- [x] #2 Scenario data checks pass (Proving Ground setup golden files if touched)
 <!-- AC:END -->
