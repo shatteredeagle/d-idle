@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69274000
 card: "gssrcfix"
-branch: agent/board-1223a
+branch: agent/gssrcfix
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 result: 'SOURCES.md corrected: SL counts FRW and cannot-be-frozen only for a hero who CAN teleport (DT:283-292, canTele = !canTeleport, literal); Departures section added with V/U tags. Docs only, code half is gssrcfixbot.'
