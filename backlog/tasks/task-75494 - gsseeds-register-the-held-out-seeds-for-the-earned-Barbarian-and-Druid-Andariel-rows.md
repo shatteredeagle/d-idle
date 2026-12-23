@@ -1,10 +1,13 @@
 ---
 id: TASK-75494
-title: 'gsseeds: register the held-out seeds for the earned Barbarian and Druid Andariel rows'
-status: Proposed
+title: >-
+  gsseeds: register the held-out seeds for the earned Barbarian and Druid
+  Andariel rows
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T03:35:00Z'
+updated_date: '2026-12-23T04:35:00Z'
 labels:
   - bot
   - chore
