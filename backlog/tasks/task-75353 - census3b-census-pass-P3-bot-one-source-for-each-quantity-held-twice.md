@@ -1,10 +1,11 @@
 ---
 id: TASK-75353
 title: 'census3b: census pass P3 bot: one source for each quantity held twice'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:56:00Z'
+updated_date: '2026-12-23T08:30:00Z'
 labels:
   - bot
   - chore
