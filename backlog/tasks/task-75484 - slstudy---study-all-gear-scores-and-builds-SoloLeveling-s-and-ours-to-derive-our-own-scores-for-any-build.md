@@ -1,10 +1,13 @@
 ---
 id: TASK-75484
-title: "slstudy: study all gear scores and builds, SoloLeveling's and ours, to derive our own scores for any build"
-status: Proposed
+title: >-
+  slstudy: study all gear scores and builds, SoloLeveling's and ours, to derive
+  our own scores for any build
+status: Done
 assignee:
   - user
 created_date: '2026-12-23T01:57:00Z'
+updated_date: '2026-12-23T05:59:00Z'
 labels:
   - docs
   - research
