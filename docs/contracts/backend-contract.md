@@ -396,6 +396,17 @@ The d2d backend SHALL offer one call that detects lockstep and installs the paus
 - **WHEN** the call runs against a free-running d2d
 - **THEN** a later pause is a wall sleep that sends no step command and the deadline clock is the wall clock
 
+### Requirement: Boss rows of GET /api/quests carry their readiness levels
+A row of `quests[]` that names an act boss (`boss`) SHALL carry the additive object `bossReady` when the class row of `plandata.BossLevels` (the ADR 0011 floors as recalibrated 2026-11-24) and the hero's clvl are known: `level`, `recommended`, `recommendedMerc`, `floor`, `floorMerc` and the gaps `gap` and `gapMerc` (levels still to go to the recommended level without and with a living merc, 0 once reached, never negative). The object SHALL be absent, never guessed, for a boss without a level table, an unknown class or an unknown level. No resist floor is served: the source table has none. No existing field of the route changes. Not verified live (offline tests only). Source: card bossready-api (TASK-75468), ADR 0011, ux-review-2026-12-03 D2.
+
+#### Scenario: Sorceress below the recommended level
+- **WHEN** a clvl 12 Sorceress reads the Andariel row
+- **THEN** `bossReady` reads recommended 14, recommendedMerc 13, floor 11, floorMerc 10, gap 2, gapMerc 1
+
+#### Scenario: Boss without a level table
+- **WHEN** a boss row names a boss that has no `plandata.BossLevels` table
+- **THEN** the row has no `bossReady` field
+
 ## Pending deltas (not in force)
 - d2d-default-backend (open card, proposed; the user dropped and archived it 2026-11-04): its MODIFIED "Original game remains the acceptance target" and ADDED "Game.exe is frozen" are SUPERSEDED by the oracle wording above and are not folded; its "Leaving d2d is break glass" is replaced by "Leaving d2d is the user's decision".
 - The container-deferred delta (d2d-container-soak) targets soak-gates, not this spec; the container is deferred (docs/decisions.md Current truth) and the delta is not folded here.

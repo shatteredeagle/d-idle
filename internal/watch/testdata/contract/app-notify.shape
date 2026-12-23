@@ -1,0 +1,7 @@
+.events:array
+.events[].id:string
+.events[].label:string
+.events[].on:bool
+.events[]:object
+.ok:bool
+:object

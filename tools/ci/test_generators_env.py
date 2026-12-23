@@ -109,7 +109,7 @@ class T(unittest.TestCase):
     def test_matrix_identical(self):
         with tempfile.TemporaryDirectory() as d:
             clone = os.path.join(d, "clone")
-            r = subprocess.run(["git", "clone", "-q", "--no-hardlinks", REPO, clone], capture_output=True, text=True)
+            r = subprocess.run(["git", "clone", "-q", "--shared", REPO, clone], capture_output=True, text=True)
             if r.returncode:
                 self.skipTest("clone failed: " + r.stderr)
             base = None

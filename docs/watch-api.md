@@ -111,6 +111,12 @@ While a switch or create has left the game and the supervisor starts the next he
 
 `GET /api/update/status` is the `selfupdate.Status` body (snake_case keys: `state`, `running`, `last_check`, `check_enabled`, `kind`, ...). Contract 1.5 adds `channel`: `"stable"` or `"rc"`, the bundle updater's release channel (V `TestAdapterStatusChannel`); absent for the container updater. No data-directory field exists on purpose: it would put a home path on a LAN-reachable endpoint.
 
+## Notify toggles and vaultFull (card notifyapi, additive)
+
+`GET /api/notify` (viewer) and `POST /api/notify` (answer listener, token) read and write the three desktop-notification events: `hero-died`, `needs-attention`, `vault-full`. Reply: `{ok, events:[{id, label, on}]}` in that order. **Defaults: ALL THREE ON** (owner decision 2026-12-22, card notifydefaults); a kind the store has no value for reads as ON. `POST {kind, on}` needs both fields and a kind from the three (anything else, a missing `on` or an extra field is 400 `body`); it replies with the whole list after the write. A save failure is 500 `save`. Without a bound desk both methods answer 503 `off` (the labels route pattern). The desk (`watch.NotifyDesk`: `Events()` and `SetEvent(kind, on)`) persists the values; it is bound by the launcher side (card notifyship), which also sends the vault-full notice. V `TestNotifyDefaultsReadWriteAndGates`, golden `app-notify.shape`.
+
+`GET /api/glance` gains `vaultFull` (bool, `omitempty`: absent while the vault has room). It is true when the vault capacity meter of `GET /api/vault` reads `full` or `over` (`VaultAPI.Full`, the same `capacityOf` test, no second threshold) and is wired from `Fun.Vault`. V `TestGlanceVaultFull` (Sorceress and Paladin hubs). Not verified live.
+
 ## Hero build plan id (card apibuildcur, additive)
 
 `GET /api/hero/build` `state` gains `planId` and `planName`. `planId` is the plan table the hero follows (the name

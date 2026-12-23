@@ -1,6 +1,6 @@
 ---
 id: TASK-75472
-title: 'notifyapi: notify event toggles API, wire vault-full, defaults on'
+title: 'notifyapi: notify event toggles API and glance vaultFull (api half)'
 status: Proposed
 assignee:
   - credit-runner
@@ -14,17 +14,25 @@ dependencies: []
 priority: medium
 ordinal: 69255000
 card: "notifyapi"
-branch: agent/board-1222b
+branch: agent/notifyapi
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+result: 'api half done, merged not verified live: GET/POST /api/notify (NotifyDesk interface, 503 off when unbound) and additive glance vaultFull. The didle.json writer, the vault-full notice kind (default ON) and the launcher trigger are card notifyship.'
+evidence: 'go test -p 1 ./internal/watch (TestNotifyDefaultsReadWriteAndGates, TestGlanceVaultFull, TestContractShapesAppNotify, TestRouteTable)'
 lane: next
 verified: U
 owns:
-  - "internal/api/"
-  - "docs/contracts/backend-contract.md"
+  - "internal/watch/notifyapi.go"
+  - "internal/watch/notifyapi_test.go"
+  - "internal/watch/funwire.go"
+  - "internal/watch/glance.go"
+  - "internal/watch/vaultapi.go"
+  - "internal/watch/testdata/"
+  - "docs/watch-api.md"
+  - "docs/contracts/watch-api/"
 exclusive: []
-contracts: []
+contracts:
+  - "docs/contracts/watch-api/vq.md"
 ---
 
 ## Description
@@ -35,7 +43,7 @@ Why: owner decision 2026-12-22 (card notifydefaults): hero-died, needs-attention
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Read and write API for the notify event toggles (hero-died, needs-attention, vault-full); values persisted across restart; documented in docs/contracts/backend-contract.md
-- [ ] #2 The vault-full event is wired and fires when the vault fills
-- [ ] #3 All three default ON and the defaults are documented; tests cover read, write, persistence, defaults and the vault-full trigger; no existing field changes
+- [x] #1 GET/POST /api/notify read and write the three toggles (hero-died, needs-attention, vault-full) through a NotifyDesk interface (persistence hook; the writer is card notifyship); documented in docs/watch-api.md
+- [x] #2 Glance carries additive vaultFull from the vault capacity meter's full level (no second threshold), wired from Fun.Vault
+- [x] #3 Defaults ALL ON documented (owner 2026-12-22); tests cover read, write, unknown kind, defaults and vaultFull true/false on two builds; shape golden app-notify.shape and routes.tsv added; no existing field changes
 <!-- AC:END -->
