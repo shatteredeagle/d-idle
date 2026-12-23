@@ -380,6 +380,7 @@
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
+| returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
 | amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
 | tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -428,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b013ea0c85 12-23 02:34 `Merge agent/returnfieldwalk: Merge branch 'main' into returnfieldwalk` (returnfieldwalk)
+- c12a6aa804 12-23 02:29 `Merge branch 'main' into returnfieldwalk` (-)
 - b4dda2bcde 12-23 02:28 `Merge agent/tapcap: Merge branch 'main' into tapcap` (tapcap)
 - 0b272f4e19 12-23 02:26 `Merge branch 'main' into tapcap` (-)
 - ee629c84c8 12-23 02:26 `Merge agent/sorcdoor1study: Merge branch 'main' into sorcdoor1study` (sorcdoor1study)
@@ -436,6 +439,4 @@
 - 4bef741cf3 12-23 02:18 `Merge branch 'main' into act2bwindow3` (-)
 - 7b3c704e34 12-23 02:12 `Merge agent/gssrcfixbot: Merge branch 'main' into gssrcfixbot` (gssrcfixbot)
 - 04cf848678 12-23 02:10 `Merge branch 'main' into gssrcfixbot` (-)
-- 6f4bf51980 12-23 02:08 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
-- f7585355f6 12-23 02:08 `Merge agent/amazonbossstudy: Merge branch 'main' into amazonbossstudy` (amazonbossstudy)
 <!-- statusgen:end -->
