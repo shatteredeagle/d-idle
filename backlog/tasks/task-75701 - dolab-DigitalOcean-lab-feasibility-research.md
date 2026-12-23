@@ -8,6 +8,7 @@ created_date: '2026-12-23T16:40:00Z'
 labels:
   - docs
   - research
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 69307000
