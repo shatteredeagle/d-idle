@@ -352,7 +352,7 @@
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
-| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
+| bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce1ead6a36 12-22 21:57 `Merge agent/bossreadyui: Merge branch 'main' into bossreadyui` (bossreadyui)
+- aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
 - 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
 - a6b0fbbce3 12-22 21:45 `Merge branch 'main' into bossreadydoc` (-)
 - dc64fc1d17 12-22 21:37 `Merge agent/potiondrink2b: Merge branch 'main' into potiondrink2b` (potiondrink2b)
@@ -420,6 +422,4 @@
 - 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
 - 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
 - 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
-- be6905b574 12-22 21:19 `Merge branch 'main' into notifyapi` (-)
-- 189d306593 12-22 21:19 `Merge branch 'main' into bossready-api` (-)
 <!-- statusgen:end -->

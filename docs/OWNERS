@@ -649,11 +649,15 @@ tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  feederdry
 tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
+ui/lib/live/live_api.dart  credit-runner  bossready-ui
+ui/lib/panels/live.dart  credit-runner  bossready-ui
 ui/lib/panels/quest_strip.dart  credit-runner  bossready-ui
 ui/lib/panels/quests.dart  credit-runner  bossready-ui
 ui/lib/panels/settings.dart  credit-runner  notifyui
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/live_boss_ready_test.dart  credit-runner  bossready-ui
+ui/test/quest_strip_act_test.dart  credit-runner  bossready-ui
 ui/test/sse_test.dart  credit-runner  uiclient
 # END GENERATED OWNERS
