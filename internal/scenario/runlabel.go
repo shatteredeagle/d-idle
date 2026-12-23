@@ -35,7 +35,11 @@ type RunBasis struct {
 	// GearDecisions and GearScore are the effective equip policy: the bot decides gear (resource.gearDecisions) and rates
 	// items with the scored comparison of internal/gearscore (leveler.gearScore).
 	GearDecisions bool `json:"gear_decisions"`
-	GearScore     bool `json:"gear_score"`
+	GearScore     bool `json:"-"`
+	// GearScoreMode is the leveler.gearScore value (0 default equip, 1 SoloLeveling-weights score, 2 derived score). It is
+	// the record's gear_score field (an int; old records hold a bool, true reads 1). GearScore stays the on/off view the
+	// label reads; the runner sets only GearScore today (follow-up outside this card's owns: set the mode from the knob).
+	GearScoreMode int `json:"-"`
 	// SeedRegistered: the seed is listed in a block of data/seeds (heldout.json, heldout.d); the range alone does not count.
 	SeedRegistered bool `json:"seed_registered"`
 	TreeClean      bool `json:"tree_clean"`
@@ -164,7 +168,7 @@ func RunLabelOf(r Result) (label, why string) {
 			return un("a gear verb ran (%s): a declared kit is Verified, never Earned", t)
 		}
 	}
-	if !b.GearDecisions || !b.GearScore {
+	if !b.GearDecisions || b.GearScoreValue() == 0 {
 		return un("an earned hero needs the bot to equip by a scored comparison (%s and %s on)", KnobGearDecisions, KnobGearScore)
 	}
 	return RunEarned, ""
@@ -196,4 +200,59 @@ func LabelWhy(r Result) string {
 		d += " (" + strings.TrimSpace(why) + ")"
 	}
 	return d
+}
+
+// GearScoreValue is the gear_score mode: GearScoreMode, or 1 when only the bool is set.
+func (b *RunBasis) GearScoreValue() int {
+	if b.GearScoreMode != 0 {
+		return b.GearScoreMode
+	}
+	if b.GearScore {
+		return 1
+	}
+	return 0
+}
+
+type runBasisAlias RunBasis
+
+type runBasisWire struct {
+	*runBasisAlias
+	GearScore json.RawMessage `json:"gear_score"`
+}
+
+// MarshalJSON writes gear_score as the int 0/1/2.
+func (b RunBasis) MarshalJSON() ([]byte, error) {
+	a := runBasisAlias(b)
+	n, _ := json.Marshal(b.GearScoreValue())
+	return json.Marshal(runBasisWire{runBasisAlias: &a, GearScore: n})
+}
+
+// UnmarshalJSON reads gear_score as an int or, in old records, a bool (true is 1).
+func (b *RunBasis) UnmarshalJSON(data []byte) error {
+	a := runBasisAlias{}
+	w := runBasisWire{runBasisAlias: &a}
+	if err := json.Unmarshal(data, &w); err != nil {
+		return err
+	}
+	*b = RunBasis(a)
+	b.GearScore, b.GearScoreMode = false, 0
+	if len(w.GearScore) == 0 || string(w.GearScore) == "null" {
+		return nil
+	}
+	var n int
+	var t bool
+	switch {
+	case json.Unmarshal(w.GearScore, &n) == nil:
+	case json.Unmarshal(w.GearScore, &t) == nil:
+		if t {
+			n = 1
+		}
+	default:
+		return fmt.Errorf("gear_score: want an int 0..2 or a bool, got %s", w.GearScore)
+	}
+	if n < 0 || n > 2 {
+		return fmt.Errorf("gear_score: %d is not 0, 1 or 2", n)
+	}
+	b.GearScoreMode, b.GearScore = n, n > 0
+	return nil
 }
