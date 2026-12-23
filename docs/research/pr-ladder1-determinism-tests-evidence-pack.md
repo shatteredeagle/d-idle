@@ -92,3 +92,6 @@ The list below was the brief to the verifier.
 ## Proof-bar exception (owner 2026-12-23)
 
 For the 1.5 tooling ladder the proof is two-run identity plus N=5 parallel identical runs plus mutation tests, in place of a game.exe differential (`docs/contracts/upstream-pr.md`, first requirement). Recorded on the card `ladder1`.
+
+posted: 2026-12-23 PR opened https://github.com/psi29a/d2decomped/pull/1238 (fork branch ladder1/determinism-tests, tip 76afc9b98b) owner go: standing go + owner relay 2026-12-23 (coordinator)
+posted: 2026-12-23 CodeRabbit round on #1238: the two review comments fixed, pushed to the fork branch, replied and resolved; owner go: AskUserQuestion in the decomp lane session and his standing rule of the same day
