@@ -1,10 +1,13 @@
 ---
 id: TASK-75709
-title: 'act2fix2: quest_bits set_any (any-of mask), R1 rows accept quest word 9 bit 0 or bit 15'
-status: Proposed
+title: >-
+  act2fix2: quest_bits set_any (any-of mask), R1 rows accept quest word 9 bit 0
+  or bit 15
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T20:21:00Z'
+updated_date: '2026-12-23T20:49:00Z'
 labels:
   - bot
   - bug
