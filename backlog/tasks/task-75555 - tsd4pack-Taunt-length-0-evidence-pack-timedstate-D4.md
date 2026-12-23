@@ -1,10 +1,11 @@
 ---
 id: TASK-75555
 title: 'tsd4pack: Taunt length-0 evidence pack (timedstate D4)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T14:26:00Z'
+updated_date: '2026-12-23T15:50:00Z'
 labels:
   - d2d
   - upstream-pr

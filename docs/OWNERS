@@ -297,7 +297,6 @@ docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
 docs/research/pr-hire-list-evidence-pack.md  credit-runner  hirepack
-docs/research/pr-timedstate-d4-evidence-pack.md  credit-runner  tsd4pack
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/research/upstream-1-5-scenario-runner-plan.md  credit-runner  upstream15
@@ -631,8 +630,6 @@ tools/emu/hp_compare.py  credit-runner  hirepack
 tools/emu/hp_order.py  credit-runner  hirepack
 tools/emu/hp_recs.py  credit-runner  hirepack
 tools/emu/hp_run.sh  credit-runner  hirepack
-tools/emu/tsd4_fight.py  credit-runner  tsd4pack
-tools/emu/tsd4_lentab.py  credit-runner  tsd4pack
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
