@@ -349,6 +349,7 @@
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
 | leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
+| cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
@@ -403,14 +404,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 307ef90c37 12-22 20:50 `Merge agent/cgdeploy: Merge branch 'main' into cgdeploy` (cgdeploy)
 - 6065b15625 12-22 20:50 `Merge agent/tsd4: Merge branch 'main' into tsd4` (tsd4)
 - 89d681c162 12-22 20:50 `Merge agent/board-baseline: Merge branch 'main' into board-baseline` (board-baseline)
 - 31a153d00d 12-22 20:50 `Merge agent/alsomain: Merge branch 'main' into alsomain` (alsomain)
+- 71b4cbe680 12-22 20:40 `Merge branch 'main' into cgdeploy` (-)
 - 954da0a85b 12-22 20:40 `Merge branch 'main' into tsd4` (-)
 - 66a9a9f9b5 12-22 20:40 `Merge branch 'main' into board-baseline` (-)
 - 57d30e8eff 12-22 20:40 `Merge branch 'main' into alsomain` (-)
 - a4a89faf26 12-22 20:35 `Merge agent/goldenmark: Merge branch 'main' into goldenmark` (goldenmark)
 - 6143d65e36 12-22 20:33 `Merge branch 'main' into goldenmark` (-)
-- d870876cd5 12-22 20:25 `Merge agent/necroband: necroband: remove the two Corpse Explosion main-attack debt entries the new summoner band retires (merge gate failure 4058)` (necroband)
-- 5a2a32c56d 12-22 20:09 `Merge remote-tracking branch 'origin/main' into agent/necroband` (-)
 <!-- statusgen:end -->
