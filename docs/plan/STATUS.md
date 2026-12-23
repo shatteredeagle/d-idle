@@ -370,7 +370,6 @@
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
 | gsmana | proposed | - | `internal/gearscore/` | - |
 | gsmargin | proposed | - | `internal/power/` | - |
-| safetybands | proposed | - | `docs/probes/safetybands-sl-vs-ours-2026-12-23.md` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | act2bsmith | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
