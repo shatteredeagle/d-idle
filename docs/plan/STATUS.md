@@ -374,6 +374,7 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| piercepack | proposed | - | `docs/research/pr-pierce-evidence-pack.md`<br>`tools/emu/pp_rows.py`<br>`tools/emu/pp_arrow.py`<br>`tools/emu/pp_run.sh` | - |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | verifyl1 | proposed | - | `docs/upstream/verifier-ladder1-2026-12-23.md` | - |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
@@ -460,6 +461,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c48d76fd7a 12-23 13:29 `Merge agent/piercepack: Merge branch 'main' into piercepack` (piercepack)
+- 4da4da71fe 12-23 13:25 `Merge branch 'main' into piercepack` (-)
 - deeef05fa7 12-23 13:22 `Merge agent/verifyl2: Merge branch 'main' into verifyl2` (verifyl2)
 - b05ab9fff6 12-23 13:22 `Merge agent/verifyl1: Merge branch 'main' into verifyl1` (verifyl1)
 - e5b9f50316 12-23 13:22 `Merge agent/ladder2b: Merge branch 'main' into ladder2b` (ladder2b)
@@ -468,6 +471,4 @@
 - 1fa016535b 12-23 13:16 `Merge branch 'main' into verifyl1` (-)
 - 58368ddede 12-23 13:16 `Merge branch 'main' into ladder2b` (-)
 - a90f610cd3 12-23 13:16 `Merge branch 'main' into ladder1b` (-)
-- 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
-- 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
 <!-- statusgen:end -->
