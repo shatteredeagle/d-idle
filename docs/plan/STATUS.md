@@ -378,6 +378,7 @@
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | potionpackbelt | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltfill.go`<br>`internal/town/town.go`<br>`internal/town/beltgrade_test.go` | - |
+| tsd4pack | proposed | - | `docs/research/pr-timedstate-d4-evidence-pack.md`<br>`tools/emu/tsd4_fight.py`<br>`tools/emu/tsd4_lentab.py` | - |
 | hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -425,6 +426,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
+- 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
 - 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
 - 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
 - dd0b4659ad 12-23 10:18 `Merge agent/potionpackbelt2: Merge branch 'main' into potionpackbelt2` (potionpackbelt2)
@@ -433,6 +436,4 @@
 - 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
 - 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
 - 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
-- 54cbba917c 12-23 09:43 `Merge branch 'main' into board-1223c` (-)
-- ccb96c9382 12-23 09:43 `Merge branch 'main' into potionpackbelt` (-)
 <!-- statusgen:end -->
