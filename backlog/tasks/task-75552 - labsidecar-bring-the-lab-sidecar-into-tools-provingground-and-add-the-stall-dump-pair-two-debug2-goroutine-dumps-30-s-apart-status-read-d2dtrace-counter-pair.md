@@ -1,10 +1,14 @@
 ---
 id: TASK-75552
-title: 'labsidecar: bring the lab sidecar into tools/provingground and add the stall dump pair (two debug=2 goroutine dumps 30 s apart, status read, d2dtrace counter pair)'
-status: Proposed
+title: >-
+  labsidecar: bring the lab sidecar into tools/provingground and add the stall
+  dump pair (two debug=2 goroutine dumps 30 s apart, status read, d2dtrace
+  counter pair)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T14:10:00Z'
+updated_date: '2026-12-23T15:29:00Z'
 labels:
   - ops
   - chore

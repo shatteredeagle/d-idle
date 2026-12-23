@@ -355,7 +355,6 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/amazonassassin.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
@@ -372,13 +371,9 @@
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
-| amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
-| darkonecrowd | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/darkonecrowd_test.go` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
-| amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
-| labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
-| potionpackbelt | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
+| r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -425,14 +420,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
-- 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
-- 902b101ea7 12-23 09:47 `Merge agent/board-1223c: Merge branch 'main' into board-1223c` (board-1223c)
-- 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
-- 54cbba917c 12-23 09:43 `Merge branch 'main' into board-1223c` (-)
-- ccb96c9382 12-23 09:43 `Merge branch 'main' into potionpackbelt` (-)
-- c9afb40649 12-23 09:37 `Merge agent/decomp5: Merge branch 'main' into decomp5` (decomp5)
-- c36bd16653 12-23 09:34 `Merge branch 'main' into decomp5` (-)
-- 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
-- d61dae9939 12-23 09:32 `Merge agent/labsidecar: Merge branch 'main' into labsidecar` (labsidecar)
+- 67b82a49fd 12-23 11:24 `Merge agent/runjanitor: Merge branch 'main' into runjanitor` (runjanitor)
+- 775caee43f 12-23 11:24 `Merge agent/sl-audit: Merge branch 'main' into sl-audit` (sl-audit)
+- e1faeddedd 12-23 11:19 `Merge branch 'main' into runjanitor` (-)
+- 687049c7ee 12-23 11:19 `Merge branch 'main' into sl-audit` (-)
+- 4200c43e61 12-23 11:19 `Merge agent/ladder1: Merge branch 'main' into ladder1` (ladder1)
+- 02d1936f3f 12-23 11:14 `Merge branch 'main' into ladder1` (-)
+- ad56c38889 12-23 11:06 `Merge agent/act2plan: Merge branch 'main' into act2plan` (act2plan)
+- b323f21bf4 12-23 11:02 `Merge branch 'main' into act2plan` (-)
+- a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
+- 04553a8d82 12-23 10:47 `Merge branch 'main' into upstream15` (-)
 <!-- statusgen:end -->

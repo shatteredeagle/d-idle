@@ -1,10 +1,11 @@
 ---
 id: TASK-75553
 title: 'potionpackbelt: put the best pack potion tier into the belt'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T14:14:00Z'
+updated_date: '2026-12-23T15:44:00Z'
 labels:
   - bot
   - bot-fix
@@ -14,18 +15,21 @@ priority: medium
 ordinal: 69304000
 card: "potionpackbelt"
 no_milestone: "follow-up of the potiontier study (TASK-75547)"
-branch: agent/potionpackbelt
+branch: agent/potionpackbelt2
+evidence: "go test ./internal/town (CI-equivalent and normal), TestBeltGradeDrinksFrontForPackGrade Paladin+Sorceress, go vet, GOOS=windows go vet, effcfg --app --check 91c76e41246d"
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live; live check: a belt column filled with a looted higher tier. Cause: the grade swap (beltgrade) was skipped on d2d (no belt-potion lift), so a full belt of Minor never took pack hp2. Fix: on a belt-drink input the weak front potion of a column is drunk and the fill puts the better pack grade in (internal/town/beltrepair.go beltUpgrade, drinkUpgrade); no knob, config hash unchanged 91c76e41246d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon run shows a pack hp2 potion moved into the belt before the first board run"
 started: 2026-12-23
 owns:
-  - "internal/loot/potionplan.go"
-  - "internal/loot/potionplan_test.go"
+  - "internal/town/beltrepair.go"
+  - "internal/town/beltfill.go"
+  - "internal/town/town.go"
+  - "internal/town/beltgrade_test.go"
 exclusive: []
 contracts: []
 ---
@@ -38,7 +42,7 @@ Why: docs/probes/potiontier-study-2026-12-23.md (Akara stocks Minor only in Act 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 belt fill takes the best pack potion tier over a lower belt tier; tests on two classes
-- [ ] #2 config_hash effect stated
+- [x] #1 belt fill takes the best pack potion tier over a lower belt tier; tests on two classes
+- [x] #2 config_hash effect stated
 - [ ] #3 Live check: an earned Amazon run shows a pack hp2 potion moved into the belt before the first board run (live check)
 <!-- AC:END -->
