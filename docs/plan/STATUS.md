@@ -364,7 +364,6 @@
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
-| stopgracecap | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`docs/official-rows.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |

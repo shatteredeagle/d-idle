@@ -237,7 +237,6 @@ docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3h
-docs/official-rows.md  credit-runner  stopgracecap
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -550,8 +549,6 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
-internal/scenario/official.go  credit-runner  stopgracecap
-internal/scenario/official_test.go  credit-runner  stopgracecap
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/runlabel.go  credit-runner  gsarmlog
 internal/scenario/runlabel_gearscore_test.go  credit-runner  gsarmlog
