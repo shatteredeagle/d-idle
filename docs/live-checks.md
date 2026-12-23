@@ -297,3 +297,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75544 amazonbowup | #3 | Live check: an earned Amazon run shows zone entry dmg above 1-4 before the first board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75547 potiontier | #3 | Live check: an earned Amazon run buys Light Healing or better once the vendor stocks it (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75553 potionpackbelt | #3 | Live check: an earned Amazon run shows a pack hp2 potion moved into the belt before the first board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75546 amazonretreatloop | #3 | Live check: an earned Amazon Andariel arm averages fewer than 1.6 retreats per board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
