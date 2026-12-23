@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d1e1691e07 12-23 07:13 `Merge agent/gsderivedef: Merge branch 'main' into gsderivedef` (gsderivedef)
+- c5875fbd1a 12-23 07:09 `Merge branch 'main' into gsderivedef` (-)
 - 08dcb1eaa9 12-23 07:07 `Merge agent/gsmanafile: Merge branch 'main' into gsmanafile` (gsmanafile)
 - 926b227577 12-23 07:07 `Merge agent/pgequipfix: Merge branch 'main' into pgequipfix` (pgequipfix)
 - 685e73516a 12-23 07:07 `Merge agent/rebasepga: Merge branch 'main' into rebasepga` (rebasepga)
@@ -433,6 +435,4 @@
 - f4cc7d1398 12-23 07:03 `Merge branch 'main' into rebasepga` (-)
 - 4284d652b9 12-23 06:52 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
 - 6fb5fa8aba 12-23 06:52 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
-- f2a63a12f1 12-23 06:49 `Merge branch 'main' into gsderivecards` (-)
-- 79df917015 12-23 06:49 `Merge branch 'main' into gswire` (-)
 <!-- statusgen:end -->
