@@ -1,7 +1,7 @@
 ---
 id: TASK-75309
 title: 'slclassrecert-data: earned Andariel rows and seeds for Barbarian and Druid (rest done)'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-21T18:11:00Z'
@@ -15,14 +15,15 @@ size: M
 ordinal: 69181000
 card: "slclassrecert-data"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221k
+branch: agent/board-1223b
 lane: next
 verified: U
-result: "not started: card only (rescoped 2026-12-22 to Barbarian and Druid)"
+result: "superseded, nothing built here: rows by gsrows (TASK-75481) and seeds by gsseeds (TASK-75494), both merged; the live box moves to the earned runs of those rows"
 partial: true
 partial_reason: 'card filed, work not started'
 live_check: "lane-lab: one earned Barbarian and one earned Druid run starts, label Earned, `writes after start: 0`."
 controls: "1 claim: each class row can run one earned Andariel attempt to boss_killed or a classified fail; nothing about balance | 2 measured event: boss_killed assert or the failure class in the runner; `writes after start: 0` from `d2cheat ledger --since-run` | 3 hero: fresh hero per run, class of the row, the row's shipped build table | 4 gear: the table's own gear policy, no setup writes after the start | 5 seeds: registered before the first run in barbdruidrows.json (Barbarian and Druid, spares included) | 6 code: one pinned lab binary and bot commit for every arm, recorded in the run record | 7 clock: virtual game minutes, wall minutes are a VOID cap only, nice 19, slot admission of the lab host | 8 judge: the d2scenario runner and ledger.jsonl run_label, no hand stop | 9 can fail: the first arm can read worse than control, and a run with writes after start above 0 is Unverified | 10 decision rule: registration is the control; no pass threshold, a row that cannot start becomes a card"
+lane_note: "superseded 2026-12-23: the earned Barbarian and Druid Andariel rows are in levelfresh.json via gsrows (TASK-75481, merged) and their seeds via gsseeds (TASK-75494, merged); this card's separate barbdruidrows.json files were never made. Earned runs of those rows are lane-lab work under 75481."
 owns:
   - "tools/provingground/scenarios/barbdruidrows.json"
   - "data/seeds/heldout.d/barbdruidrows.json"
