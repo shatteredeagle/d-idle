@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
+- e732f65ba1 12-23 07:49 `Merge branch 'main' into hygfix-1223b` (-)
 - 0617e6a2a3 12-23 07:44 `Merge agent/gscombine: Merge branch 'main' into gscombine` (gscombine)
 - a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
 - 0337bd96c0 12-23 07:38 `Merge remote-tracking branch 'origin/main' into agent/gscombine` (-)
@@ -433,6 +435,4 @@
 - 74e06a629d 12-23 07:31 `Merge agent/gsmanafile2: Merge branch 'main' into gsmanafile2` (gsmanafile2)
 - 1e0294bb27 12-23 07:30 `Merge branch 'main' into gsmanafile2` (-)
 - 82e7dd50d2 12-23 07:28 `Merge agent/gsarmlog: Merge branch 'main' into gsarmlog` (gsarmlog)
-- a16dd9afff 12-23 07:27 `Merge branch 'main' into gscombine` (-)
-- d02c0c59d5 12-23 07:27 `Merge branch 'main' into gsarmlog` (-)
 <!-- statusgen:end -->
