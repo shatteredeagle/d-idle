@@ -1,10 +1,11 @@
 ---
 id: TASK-75358
 title: 'silentsorc-lab: a scenario row with no class is an error in effcfg'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:57:00Z'
+updated_date: '2026-12-22T23:16:00Z'
 labels:
   - ops
   - bug

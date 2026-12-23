@@ -1,10 +1,11 @@
 ---
 id: TASK-75385
 title: 'wirefix: replace the differing golden wire blocks, wire the wirecheck verb'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:23:00Z'
+updated_date: '2026-12-22T23:15:00Z'
 labels:
   - d2d
   - chore
