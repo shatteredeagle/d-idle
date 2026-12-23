@@ -1,10 +1,13 @@
 ---
 id: TASK-75492
-title: 'gsadapter: leveler fills the new gearscore Item stats and Hero.Build so the SoloLeveling terms stop being inert'
-status: Proposed
+title: >-
+  gsadapter: leveler fills the new gearscore Item stats and Hero.Build so the
+  SoloLeveling terms stop being inert
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T03:00:00Z'
+updated_date: '2026-12-23T04:35:00Z'
 labels:
   - bot
   - feature

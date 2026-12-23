@@ -1,10 +1,11 @@
 ---
 id: TASK-75476
 title: 'notifywire: cmd/d2bot creates NotifyAPI, binds the desk and sets Fun.Notify'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T00:15:00Z'
+updated_date: '2026-12-23T04:35:00Z'
 labels:
   - bot
   - feature

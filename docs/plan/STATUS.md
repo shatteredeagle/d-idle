@@ -355,20 +355,14 @@
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
-| notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
-| notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
-| gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
-| gsadapter | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go` | - |
-| notifyassign | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/notifyassign_test.go` | - |
-| gsseeds | proposed | - | `data/seeds/heldout.d/gsseeds.json` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
