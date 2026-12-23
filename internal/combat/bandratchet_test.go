@@ -23,8 +23,6 @@ import (
 
 // knownGaps keys are "build|skill"; the value says why and which card closes it ("none" = no card filed yet).
 var knownGaps = map[string]string{
-	"necromancer_summoner_normal30|Corpse Explosion":  "summoner profile has one Teeth band, no Corpse Explosion: necroband TASK-75217",
-	"necromancer_summoner_endgame90|Corpse Explosion": "same profile gap as summoner_normal30: necroband TASK-75217",
 
 	"amazon_bow_normal30|Throw":                          "Throw is the unarmed start, no profile band: none",
 	"amazon_javelin_normal30|Throw":                      "Throw is the unarmed start, no profile band: none",

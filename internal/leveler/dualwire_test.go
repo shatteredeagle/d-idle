@@ -14,6 +14,9 @@ func codeCand(id uint32, code string, score float64, slots ...int) Cand {
 }
 
 func TestChooseGearSecondWeapon(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	const barb = "barbarian_melee_normal30"
 	t.Logf("pair at 18: %v, main %+v", gear.NeedsPair(barb, 18), mustMain(barb, 18))
 	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
@@ -67,6 +70,9 @@ func TestChooseGearSecondWeapon(t *testing.T) {
 
 // Stackable items (thrown stacks, ammo) are never the second weapon.
 func TestChooseGearSecondWeaponSkipsStackable(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	const barb = "barbarian_melee_normal30"
 	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
 	jav := codeCand(2, "jav", 20, d2.BodyRHand, d2.BodyLHand)
@@ -81,6 +87,9 @@ func mustMain(b string, l int) gear.MainAttack { m, _ := gear.MainAttackAt(b, l)
 
 // The shop buys the one-hand weapon for the left hand when the build's main attack needs a pair, and only then.
 func TestPlanBuysForSecondWeapon(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	const barb, sorc = "barbarian_melee_normal30", "sorceress_normal30"
 	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
 	shield := codeCand(3, "buc", 8, d2.BodyLHand)

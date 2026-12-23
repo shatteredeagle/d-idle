@@ -1,0 +1,29 @@
+[ssd loc=1 slot=4 q=2 panel=0 id=9 size=1x3 at=0,0]
+  Short Sword
+  One-Hand Damage: 2 to 7
+  Durability: 24 of 24
+  Sword Class - Fast Attack Speed
+[buc loc=1 slot=5 q=2 panel=0 id=10 size=2x2 at=0,0]
+  Buckler
+  Defense: 4
+  Chance to Block: 30%
+  Smite Damage: 1 to 3
+  Durability: 12 of 12
+  Required Strength: 12
+[hp1 loc=2 slot=0 q=2 panel=0 id=11 size=1x1 at=0,0]
+  Minor Healing Potion
+  Points: 45
+[hp1 loc=2 slot=0 q=2 panel=0 id=12 size=1x1 at=1,0]
+  Minor Healing Potion
+  Points: 45
+[hp1 loc=2 slot=0 q=2 panel=0 id=13 size=1x1 at=2,0]
+  Minor Healing Potion
+  Points: 45
+[hp1 loc=2 slot=0 q=2 panel=0 id=14 size=1x1 at=3,0]
+  Minor Healing Potion
+  Points: 45
+[tsc loc=0 slot=0 q=2 panel=1 id=15 size=1x1 at=9,3]
+  Scroll of Town Portal
+[isc loc=0 slot=0 q=2 panel=1 id=16 size=1x1 at=9,2]
+  Scroll of Identify
+ok

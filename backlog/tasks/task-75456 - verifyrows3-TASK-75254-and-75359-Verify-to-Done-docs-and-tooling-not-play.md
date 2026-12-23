@@ -1,10 +1,11 @@
 ---
 id: TASK-75456
 title: 'verifyrows3: TASK-75254 and 75359 Verify to Done (docs and tooling, not play)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:04:00Z'
+updated_date: '2026-12-22T23:17:00Z'
 labels:
   - docs
   - chore
