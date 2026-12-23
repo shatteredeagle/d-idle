@@ -1,10 +1,11 @@
 ---
 id: TASK-75472
 title: 'notifyapi: notify event toggles API and glance vaultFull (api half)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:35:00Z'
+updated_date: '2026-12-23T02:53:00Z'
 labels:
   - bot
   - feature

@@ -136,6 +136,12 @@ The id comes from the stored choice (`state.build`), so no bot change is needed.
 
 `GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is served for every class page the tables or the override data can name: a `skilltree` tab override row (class, page, name; today Paladin page 1, "Combat Skills", owner decision 2026-12-16, in-game wording U) wins over the table text, which gives the other pages. It is absent only when neither names the page. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (`skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; on a failed check the tab names are left off and the rest is served).
 
+## Boss readiness on quest rows (card bossreadydoc, additive)
+
+A row of `GET /api/quests` `quests[]` for a quest the board starts by itself behind an act gate (`boss` is set, `autoStart` "ready") may carry `bossReady`, an object of seven ints (`omitempty` pointer, `questboard.BossReady`): `level` (the hero's clvl), `recommended` and `recommendedMerc` (the level a careful player has, without and with a living merc), `floor` and `floorMerc` (the lowest level the campaign starts the gate at, same split), `gap` and `gapMerc` (levels still to go to `recommended` and `recommendedMerc`; 0 once reached, never negative). The values come from `plandata.BossLevels(boss, class)` and the hero's clvl. There is no resist floor and none is served.
+
+The field is absent, never guessed, when `boss` is empty or the class or clvl is unknown (clvl 0), or the boss has no level table. Today only Andariel has a table (`plandata.GateAndariel`, all seven classes). The field is built from the hero's current level whatever the row's `state`, so a finished (done) boss row can still carry it: clients show readiness only for rows that are not done. Not verified live. V `internal/questboard/bossready.go`, `desk.go` (`QuestRow.BossReady`); contract `docs/contracts/backend-contract.md` (card bossready-api).
+
 ## Debug routes (card pprofroutes, additive)
 
 Mounted on the answer listener only when `D2BOT_PPROF_HTTP=1`; same Origin rule and token gate as the other write routes (401 without a token, 403 for a foreign Origin), `Cache-Control: no-store`. They never appear in the shape goldens.
