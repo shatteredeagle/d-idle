@@ -626,6 +626,8 @@ tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/lanes/supervise.sh  credit-runner  remotectl
 tools/lanes/supervise_test.sh  credit-runner  remotectl
+tools/preflight-local.sh  credit-runner  pfstamp
+tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
