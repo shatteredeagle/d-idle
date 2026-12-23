@@ -38,3 +38,19 @@ func TestLowManaWaitSingleSource(t *testing.T) {
 		}
 	}
 }
+
+// The potion price gate is held once, as resource.kitPotionGold (card census3b): the bot's potion-trip and buy gates read it too.
+func TestPotionGoldSingleSource(t *testing.T) {
+	for _, g := range []int{30, 45} {
+		e := env.DefaultTuning()
+		e.Resource.KitPotionGold = g
+		if got := FromEnv(e).KitPotionGold; got != g {
+			t.Errorf("KitPotionGold = %d, want %d", got, g)
+		}
+	}
+	for _, k := range env.Knobs() {
+		if k.Key == "resource.potionTripMinGold" {
+			t.Error("resource.potionTripMinGold is registered again")
+		}
+	}
+}

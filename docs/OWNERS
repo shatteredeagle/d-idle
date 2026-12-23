@@ -159,6 +159,7 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
+cmd/d2bot/resource_test.go  credit-runner  census3b
 cmd/d2bot/resource_test.go  credit-runner  census3h
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet  credit-runner  goldenmark
@@ -239,6 +240,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
+docs/official-rows.md  credit-runner  stopgracecap
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -296,6 +298,7 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
+docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
@@ -325,16 +328,20 @@ internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/andplan_test.go  credit-runner  census3b
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
+internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/corpsereset.go  credit-runner  freshgame
+internal/bot/denshuttle_test.go  credit-runner  census3b
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/farmreset.go  credit-runner  freshgame
 internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
+internal/bot/goal.go  credit-runner  census3b
 internal/bot/goal.go  credit-runner  goalpatch
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
@@ -428,6 +435,7 @@ internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bo
 internal/env/retired_campaign_journeyGoAtFloor.go  credit-runner  census1-bot
 internal/env/retired_combat_lowManaWaitMs.go  credit-runner  census3h
 internal/env/retired_resource_futileStep.go  credit-runner  census3h
+internal/env/retired_resource_potionTripMinGold.go  credit-runner  census3b
 internal/env/tuning.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning.go  credit-runner  census3b
@@ -451,6 +459,7 @@ internal/env/tuning_quests.go  credit-runner  census1-bot
 internal/env/tuning_quests.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  palsldefault
 internal/env/tuning_resource.go  credit-runner  census1-hero
+internal/env/tuning_resource.go  credit-runner  census3b
 internal/env/tuning_resource.go  credit-runner  census3h
 internal/env/tuning_resource.go  credit-runner  sloutofmana
 internal/env/tuning_respec.go  credit-runner  census1-bot
@@ -488,6 +497,7 @@ internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
+internal/nav/gatedoor.go  live-agent  sorcdoor1
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
 internal/plandata/act2floors_test.go  credit-runner  act2slfloors
@@ -533,9 +543,11 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/power/  credit-runner  gsmargin
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/onesource_test.go  credit-runner  census3b
 internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/resource/tuning.go  credit-runner  census3b
 internal/resource/tuning.go  credit-runner  census3h
 internal/scenario/barbdruidrows_test.go  live-agent  slclassrecert-data
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
@@ -546,6 +558,8 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  stopgracecap
+internal/scenario/official_test.go  credit-runner  stopgracecap
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
@@ -574,6 +588,7 @@ internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
+release/gates.json  credit-runner  census3b
 release/gates.json  credit-runner  census3h
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slbuildsdata
@@ -587,11 +602,13 @@ tools/backlog/test_new_task.py  credit-runner  startstamp2
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  alsomain
+tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/check_alsomain_test.sh  credit-runner  alsomain
 tools/ci/docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/knobs3way_check.py  credit-runner  armspause
 tools/ci/literalcount-baseline.json  credit-runner  litwide
 tools/ci/literalcount.py  credit-runner  litwide
+tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/ci/test_docs_hygiene.py  credit-runner  orphanexcl
 tools/ci/test_generators_env.py  credit-runner  cloneleak
 tools/ci/test_knobs3way_check.py  credit-runner  armspause
@@ -614,6 +631,8 @@ tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/lanes/supervise.sh  credit-runner  remotectl
 tools/lanes/supervise_test.sh  credit-runner  remotectl
+tools/preflight-local.sh  credit-runner  pfstamp
+tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
