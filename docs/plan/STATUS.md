@@ -369,6 +369,7 @@
 | gsadapter | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go` | - |
 | notifyassign | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/notifyassign_test.go` | - |
 | gsseeds | proposed | - | `data/seeds/heldout.d/gsseeds.json` | - |
+| d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -415,7 +416,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4516e97cdf 12-22 23:21 `Merge agent/d2dorphans: Merge branch 'main' into d2dorphans` (d2dorphans)
 - 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
+- ed01236ec2 12-22 23:18 `Merge branch 'main' into d2dorphans` (-)
 - e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
 - 27a85a922c 12-22 23:12 `Merge agent/notifyassign: Merge branch 'main' into notifyassign` (notifyassign)
 - 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
@@ -423,6 +426,4 @@
 - 2649848546 12-22 23:06 `Merge branch 'main' into patchwire-card` (-)
 - df68b7a3ce 12-22 23:04 `Merge agent/gsrows: Merge branch 'main' into gsrows` (gsrows)
 - 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
-- 6c8995c0a3 12-22 22:56 `Merge agent/gsseeds: Merge branch 'main' into gsseeds` (gsseeds)
-- a5a98abad0 12-22 22:53 `Merge branch 'main' into gsseeds` (-)
 <!-- statusgen:end -->

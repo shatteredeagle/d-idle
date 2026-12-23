@@ -168,6 +168,7 @@ cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
+cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -605,6 +606,7 @@ tools/codegraph-init.sh  credit-runner  cgdeploy
 tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
+tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
