@@ -10,6 +10,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"d2lod-bot/internal/watch"
 )
 
 type noteRec struct {
@@ -35,7 +37,7 @@ func testNotifier(goos string, p *NotifyPrefs) (*Notifier, *noteRec, *fclock) {
 
 func TestNoticeDefaults(t *testing.T) {
 	var nilPrefs *NotifyPrefs
-	for kind, want := range map[string]bool{"crash": true, "update-ready": true, "hero-died": true, "needs-attention": true, "vault-full": false, "game-files": false, "nope": false} {
+	for kind, want := range map[string]bool{"crash": true, "update-ready": true, "hero-died": true, "needs-attention": true, "vault-full": true, "game-files": false, "nope": false} {
 		if got := nilPrefs.Enabled(kind); got != want {
 			t.Errorf("default %s = %v", kind, got)
 		}
@@ -72,7 +74,7 @@ func TestSettingsNotifyRoundTrip(t *testing.T) {
 	}
 	old := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Events: map[string]bool{"vault-full": true}}}
 	if _, err := old.Validate(); err != nil {
-		t.Errorf("a retired kind in an old didle.json is refused: %v", err)
+		t.Errorf("a vault-full entry in an old didle.json is refused: %v", err)
 	}
 	bad := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Events: map[string]bool{"x": true}}}
 	if _, err := bad.Validate(); err == nil {
@@ -262,5 +264,92 @@ func TestNotifyCommand(t *testing.T) {
 	}
 	if rc, out, _ := run1("test"); rc != exitOK || !strings.Contains(out, "sent") || rec.n() != 1 {
 		t.Errorf("test: %d %s %v", rc, out, rec.calls)
+	}
+}
+
+func TestNotifyDeskDefaultsAndPersistence(t *testing.T) {
+	f := filepath.Join(t.TempDir(), "didle.json")
+	if err := SaveSettings(f, Settings{Game: "/g", Name: "Zapp"}); err != nil {
+		t.Fatal(err)
+	}
+	d := newNotifyDesk(filepath.Dir(f))
+	if len(d.Events()) != 0 {
+		t.Errorf("nothing stored should read as defaults: %v", d.Events())
+	}
+	var nilPrefs *NotifyPrefs
+	for _, k := range []string{"hero-died", "needs-attention", "vault-full"} {
+		if !nilPrefs.Enabled(k) {
+			t.Errorf("%s not on by default", k)
+		}
+	}
+	if err := d.SetEvent("vault-full", false); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok := d.Events()["vault-full"]; !ok || v {
+		t.Errorf("toggle lost: %v", d.Events())
+	}
+	set, err := LoadSettings(f)
+	if err != nil || set.Notify.Enabled("vault-full") || !set.Notify.Enabled("hero-died") || set.Game != "/g" {
+		t.Errorf("file: %+v %v", set, err)
+	}
+	if err := d.SetEvent("typo", true); err == nil {
+		t.Error("unknown kind accepted")
+	}
+}
+
+func TestNotifyOffVaultFullCLIAndLegacy(t *testing.T) {
+	dir := t.TempDir()
+	f := filepath.Join(dir, "didle.json")
+	if err := os.WriteFile(f, []byte(`{"schema":1,"game":"/g","name":"Zapp","notify":{"events":{"hero-died":false}}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	set, err := LoadSettings(f)
+	if err != nil || !set.Notify.Enabled("vault-full") || set.Notify.Enabled("hero-died") {
+		t.Fatalf("legacy file without vault-full must read ON: %+v %v", set.Notify, err)
+	}
+	var out, errb strings.Builder
+	d := deps{Stdout: &out, Stderr: &errb}
+	if code := cmdNotify(d, dir, []string{"off", "vault-full"}); code != exitOK {
+		t.Fatalf("code %d %s", code, errb.String())
+	}
+	set, _ = LoadSettings(f)
+	if set.Notify.Enabled("vault-full") || set.Notify.Enabled("hero-died") {
+		t.Errorf("after off vault-full: %+v", set.Notify)
+	}
+	if v := newNotifyDesk(dir).Events(); v["vault-full"] {
+		t.Errorf("desk disagrees with the CLI: %v", v)
+	}
+	if code := cmdNotify(d, dir, []string{"on", "vault-full"}); code != exitOK || !mustLoad(t, f).Notify.Enabled("vault-full") {
+		t.Errorf("on vault-full: %d", code)
+	}
+}
+
+func mustLoad(t *testing.T, f string) Settings {
+	t.Helper()
+	s, err := LoadSettings(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+var _ watch.NotifyDesk = newNotifyDesk("") // the desk satisfies the dashboard's interface
+
+func TestNotifyDeskMasterOffAndOtherKeysKept(t *testing.T) {
+	dir := t.TempDir()
+	f := filepath.Join(dir, "didle.json")
+	os.WriteFile(f, []byte(`{"schema":1,"game":"/g","name":"Zapp","update_check":true,"notify":{"off":true}}`), 0o600)
+	if v := newNotifyDesk(dir).Events(); v["hero-died"] || v["vault-full"] {
+		t.Errorf("master off: %v", v)
+	}
+	if err := newNotifyDesk(dir).SetEvent("hero-died", true); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(f)
+	if !strings.Contains(string(b), `"update_check": true`) || !strings.Contains(string(b), `"game": "/g"`) {
+		t.Errorf("other keys lost: %s", b)
+	}
+	if !mustLoad(t, f).Notify.Enabled("hero-died") {
+		t.Error("not switched on")
 	}
 }

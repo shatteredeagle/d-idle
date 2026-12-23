@@ -141,3 +141,51 @@ func TestProbeInfoRowsAreNotAttention(t *testing.T) {
 		}
 	}
 }
+
+func glanceVault(full bool) []byte {
+	if full {
+		return []byte(`{"sentence":{"word":"Active"},"needs":[],"vaultFull":true}`)
+	}
+	return []byte(`{"sentence":{"word":"Active"},"needs":[]}`)
+}
+
+func TestProbeVaultFullEdge(t *testing.T) {
+	body := glanceVault(false)
+	var err error
+	p, rec, _ := newProbe(t, &body, &err, nil) // nil prefs: the defaults, vault-full is on
+	ctx := context.Background()
+	p.once(ctx)
+	if rec.n() != 0 {
+		t.Fatalf("not full: %v", rec.calls)
+	}
+	body = glanceVault(true)
+	p.once(ctx)
+	p.once(ctx) // still full: no repeat
+	if rec.n() != 1 || !strings.Contains(rec.calls[0], "vault") {
+		t.Fatalf("one edge, one notice: %v", rec.calls)
+	}
+	err = errors.New("down") // a failed read keeps the state
+	p.once(ctx)
+	err = nil
+	p.once(ctx)
+	if rec.n() != 1 {
+		t.Fatalf("outage re-fired: %v", rec.calls)
+	}
+	body = glanceVault(false)
+	p.once(ctx) // re-arm
+	body = glanceVault(true)
+	p.once(ctx)
+	if rec.n() != 2 {
+		t.Fatalf("second fill must notify again: %v", rec.calls)
+	}
+}
+
+func TestProbeVaultFullOff(t *testing.T) {
+	body := glanceVault(true)
+	var err error
+	p, rec, _ := newProbe(t, &body, &err, &NotifyPrefs{Events: map[string]bool{"vault-full": false}})
+	p.once(context.Background())
+	if rec.n() != 0 {
+		t.Fatalf("switched off still sent: %v", rec.calls)
+	}
+}

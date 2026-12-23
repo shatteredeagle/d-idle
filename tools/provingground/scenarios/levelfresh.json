@@ -1303,6 +1303,130 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-bar-b",
+   "expect_label": "Earned",
+   "title": "Fresh Barbarian on the SoloLeveling start table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     6270,
+     6271,
+     6272,
+     6273
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_barbarian_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Barbarian made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gsrows (TASK-75481; clone of level.fresh-andariel-necro-b, same knobs incl. leveler.gearScore 1 and resource.gearDecisions 1, zero writes after the start). Arm b = trigger.build sololeveling_barbarian_start, the SoloLeveling Start phase default. Seeds 6270-6273 are placeholders and NOT registered: lane-lab registers them in data/seeds/heldout.d/ before any run. Not verified live (U): the Barbarian campaign bot may not clear Act 1 unaided; a RED or capped run is data. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-dru-b",
+   "expect_label": "Earned",
+   "title": "Fresh Druid on the SoloLeveling start table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Druid"
+    ],
+    "seeds": [
+     6280,
+     6281,
+     6282,
+     6283
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_druid_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Druid made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gsrows (TASK-75481; clone of level.fresh-andariel-necro-b, same knobs incl. leveler.gearScore 1 and resource.gearDecisions 1, zero writes after the start). Arm b = trigger.build sololeveling_druid_start, the SoloLeveling Start phase default. Seeds 6280-6283 are placeholders and NOT registered: lane-lab registers them in data/seeds/heldout.d/ before any run. Not verified live (U): the Druid campaign bot may not clear Act 1 unaided; a RED or capped run is data. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-necro-c",
    "expect_label": "Earned",
    "title": "Fresh Necromancer on the shipped summoner table plays the campaign to Andariel (gear score equip), zero setup writes",
