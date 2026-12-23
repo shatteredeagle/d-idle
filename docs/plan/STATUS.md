@@ -378,6 +378,8 @@
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
 | amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
+| backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
+| backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -424,6 +426,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c81830d94e 12-23 05:36 `Merge agent/backfieldhero: Merge branch 'main' into backfieldhero` (backfieldhero)
+- 7f92abe39c 12-23 05:35 `Merge branch 'main' into backfieldhero` (-)
+- 5f7ea0cf96 12-23 05:32 `Merge remote-tracking branch 'origin/main' into agent/backfieldhero` (-)
 - 3544875dac 12-23 05:27 `Merge agent/gsmana: Merge branch 'main' into gsmana` (gsmana)
 - fccee7943c 12-23 05:26 `Merge branch 'main' into gsmana` (-)
 - a127e10688 12-23 05:22 `Merge agent/board-baseline2: Merge branch 'main' into board-baseline2` (board-baseline2)
@@ -431,7 +436,4 @@
 - a96ad53066 12-23 05:14 `Merge agent/amazonrebuy: Merge branch 'main' into amazonrebuy` (amazonrebuy)
 - a091a1f6fe 12-23 05:12 `Merge branch 'main' into amazonrebuy` (-)
 - 7aafe9f02e 12-23 05:11 `Merge agent/druidlevstudy: Merge branch 'main' into druidlevstudy` (druidlevstudy)
-- a9ec64c986 12-23 05:09 `Merge branch 'main' into druidlevstudy` (-)
-- a934b08750 12-23 05:07 `Merge agent/hygfix-1223: Merge branch 'main' into hygfix-1223` (hygfix-1223)
-- 5e51d103d4 12-23 05:05 `Merge branch 'main' into hygfix-1223` (-)
 <!-- statusgen:end -->
