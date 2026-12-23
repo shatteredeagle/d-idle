@@ -17,7 +17,7 @@ priority: medium
 ordinal: 69306000
 card: "ladder1"
 no_milestone: "docs-only pack, fork branch outside this repo"
-branch: agent/ladder1
+branch: agent/ladder1b
 lane: next
 verified: U
 result: "Pack and fork branch ready (not verified live, offline tests): PR1 test_world_determinism_procs on fork branch ladder1/determinism-tests tip 3a31159313302ffd001f3ad5c2ad6bd1dfcbd919 (was ec6fec56db) (upstream main 4c5eb09ce); 5 processes + control, 3 mutants killed (one escapes the maintainers in-process test). PROOF-BAR EXCEPTION (owner 2026-12-23): two-run identity + N=5 parallel + mutation tests instead of a game.exe differential for the 1.5 tooling ladder. Verifier (Opus, verifyl1) GO WITH FIXES, fixes applied: fork tip 3a31159313302ffd001f3ad5c2ad6bd1dfcbd919 (amended, owner identity); Windows path untested."
