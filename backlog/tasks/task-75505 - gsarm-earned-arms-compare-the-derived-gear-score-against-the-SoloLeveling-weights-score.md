@@ -10,15 +10,11 @@ labels:
   - feature
   - lane-lab
 milestone: m-14
-dependencies:
-  - TASK-75500
-  - TASK-75502
-  - TASK-75501
-  - TASK-75503
+dependencies: []
 priority: medium
 ordinal: 69281000
 card: "gsarm"
-branch: agent/board-1223a
+branch: agent/hygfix-1223b
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 result: 'not started: card only'
