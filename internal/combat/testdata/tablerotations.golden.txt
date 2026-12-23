@@ -2558,35 +2558,35 @@ build-sololeveling_druid_rabies.json clvl 6: attack Attack; buffs ; auras
 build-sololeveling_druid_rabies.json clvl 7: attack Attack; buffs ; auras 
 build-sololeveling_druid_rabies.json clvl 8: attack Attack; buffs ; auras 
 build-sololeveling_druid_rabies.json clvl 9: attack Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 10: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 11: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 12: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 13: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 14: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 15: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 16: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 17: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 18: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 19: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 20: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 21: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 22: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 23: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 24: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 25: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 26: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 27: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 28: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 29: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 10: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 11: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 12: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 13: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 14: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 15: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 16: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 17: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 18: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 19: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 20: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 21: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 22: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 23: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 24: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 25: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 26: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 27: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 28: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 29: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
 build-sololeveling_druid_start.json clvl 2: attack Firestorm|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 30: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 30: attack Eruption|Molten Boulder|Firestorm|Attack; buffs ; auras 
 build-sololeveling_druid_start.json clvl 3: attack Firestorm|Attack; buffs ; auras 
 build-sololeveling_druid_start.json clvl 4: attack Firestorm|Attack; buffs ; auras 
 build-sololeveling_druid_start.json clvl 5: attack Firestorm|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 6: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 7: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 8: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
-build-sololeveling_druid_start.json clvl 9: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 6: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 7: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 8: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 9: attack Molten Boulder|Firestorm|Attack; buffs ; auras 
 build-sololeveling_druid_wind.json clvl 10: attack Arctic Blast|Attack; buffs ; auras 
 build-sololeveling_druid_wind.json clvl 11: attack Arctic Blast|Attack; buffs ; auras 
 build-sololeveling_druid_wind.json clvl 12: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 

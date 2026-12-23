@@ -580,6 +580,11 @@ func (a taskActs) tag(err error) error {
 		r.loop.task.err = err
 		return task.Wrap(task.KindFatal, err)
 	case errors.Is(err, errAreaGated):
+		// A closed road (level, life or merc floor) is a hold, not a strike "too weak for": the executor would park the quest
+		// after three refusals in a row, at the hop, before any step ran (card andyhold). Potions and the rest keep the old path.
+		if code, _, ok := transientRefusal(err.Error()); ok && code == "route_closed" {
+			return task.Hold(code, task.Wrap(task.KindDanger, err))
+		}
 		return task.Wrap(task.KindDanger, err)
 	}
 	if s := r.latest(); s != nil && isDead(s.Player) {

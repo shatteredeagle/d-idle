@@ -1,10 +1,13 @@
 ---
 id: TASK-75519
-title: 'savepointforget: forgetGame after a savepoint so the second Save and Exit relaunch disappears'
-status: Proposed
+title: >-
+  savepointforget: forgetGame after a savepoint so the second Save and Exit
+  relaunch disappears
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T07:11:00Z'
+updated_date: '2026-12-23T08:31:00Z'
 labels:
   - bot
   - bot-fix

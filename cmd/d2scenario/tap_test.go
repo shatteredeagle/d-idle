@@ -932,3 +932,68 @@ func TestTapperTakesTheFreeRogueRow(t *testing.T) {
 		t.Fatalf("posts %v taps %v", posts, tp.Taps)
 	}
 }
+
+// Card tapcap: 40 Stops parked on a readiness floor (the caster life-100 road of the ND6110 run) must not end the asking
+// for good: when the hero's level (the readiness signal) changes the hard cap is counted anew, and an unchanged hero stays
+// bounded by tapStopHardMax. Two classes (the tapper holds none).
+func TestTapperHardCapIsCountedPerHeroLevel(t *testing.T) {
+	for _, c := range []struct{ class, quest, chunk string }{
+		{"Sorceress", "sisters_to_the_slaughter", "andariel"},
+		{"Paladin", "seven_tombs", "duriel"},
+	} {
+		var mu sync.Mutex
+		level := 16
+		var view string
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			mu.Lock()
+			defer mu.Unlock()
+			switch {
+			case r.Method == http.MethodPost:
+				w.WriteHeader(202)
+			case r.URL.Path == "/api/hero":
+				fmt.Fprintf(w, `{"level":%d}`, level)
+			default:
+				io.WriteString(w, view)
+			}
+		}))
+		held := fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"too weak: life 100 needed"},"quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked"}]}]}`, c.quest, c.chunk, c.quest, c.chunk)
+		freed := fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","action":{"verb":"start"}}]}]}`, c.quest, c.chunk)
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", c.quest+",other", nil, &log)
+		step := func(v string, dv float64) string {
+			mu.Lock()
+			view = v
+			mu.Unlock()
+			tp.vnow += dv
+			tap, _, _ := tp.Step(context.Background())
+			return tap
+		}
+		k := c.quest + "/" + c.chunk
+		tp.vnow = 100
+		fill := func() {
+			for from := tp.stops[k]; tp.stops[k]-from < tapStopHardMax; {
+				step(held, 2*tapParkSkipS)
+				if tp.spent(k) {
+					step(freed, tapRearmEveryS+1) // first sight of the spent budget
+					step(freed, tapRearmEveryS+1) // re-armed by the wait
+				}
+			}
+		}
+		fill()
+		if tap := step(freed, 100*tapRearmEveryS); tap != "" {
+			t.Fatalf("%s: tapped past the hard cap at an unchanged level: %q", c.class, tap)
+		}
+		mu.Lock()
+		level = 17
+		mu.Unlock()
+		step(freed, 10) // sees the level change
+		if tap := step(freed, 2*tapParkSkipS); tap != "start "+c.chunk {
+			t.Fatalf("%s: level up after %d stops did not lift the cap: %q\n%s", c.class, tp.stops[k], tap, log.String())
+		}
+		fill() // the cap bounds the loop again at the new level
+		if tap := step(freed, 100*tapRearmEveryS); tap != "" {
+			t.Fatalf("%s: tapped past the second cap: %q", c.class, tap)
+		}
+		srv.Close()
+	}
+}

@@ -1,10 +1,13 @@
 ---
 id: TASK-75517
-title: 'amazoncastbug: Amazon 6210 run R cast only plain Attack (155400 hits, 1 Fire Arrow), older run cast Magic and Exploding Arrow'
-status: Proposed
+title: >-
+  amazoncastbug: Amazon 6210 run R cast only plain Attack (155400 hits, 1 Fire
+  Arrow), older run cast Magic and Exploding Arrow
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:47:00Z'
+updated_date: '2026-12-23T08:11:00Z'
 labels:
   - bot
   - bug

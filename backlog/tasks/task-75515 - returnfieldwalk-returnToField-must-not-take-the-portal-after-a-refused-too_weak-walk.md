@@ -1,10 +1,13 @@
 ---
 id: TASK-75515
-title: 'returnfieldwalk: returnToField must not take the portal after a refused too_weak walk'
-status: Proposed
+title: >-
+  returnfieldwalk: returnToField must not take the portal after a refused
+  too_weak walk
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:46:00Z'
+updated_date: '2026-12-23T08:31:00Z'
 labels:
   - bot
   - bot-fix
