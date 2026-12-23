@@ -18,7 +18,7 @@ branch: agent/gscombine
 lane: next
 verify: live
 verified: U
-result: "merged, not verified live; agreement 87.4% (442 of 506 decisive pairs) over the 9 sololeveling_* sor/pal builds with test data: hammerdin 85.7, smiter 89.5, paladin_start 91.2, blizzballer 89.3, blova 85.7, sor_cold 89.3, sor_leveling 89.3, meteorb 89.3, sor_start 76.8 (fake margin 0). Other classes not derivable offline (no test skill data). Bot half left: fillStats must set it.ManaAfterKill = g(gearscore.StatManaAfterKill) (138, U not read from the table here), plus the margin provider, models and plans in leveler gearwire."
+result: "merged, not verified live; agreement 83.0% (420 of 506 decisive pairs) over the 9 sololeveling_* sor/pal builds with test data, defence path on the test margin model (derive_defense.go): hammerdin 82.1, smiter 86.0, paladin_start 86.0, blizzballer 83.9, blova 83.9, sor_cold 83.9, sor_leveling 83.9, meteorb 83.9, sor_start 73.2. Other classes not derivable offline (no test skill data). Bot half left: fillStats must set it.ManaAfterKill = g(gearscore.StatManaAfterKill) (138, U not read from the table here), plus the margin provider, models and plans in leveler gearwire."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "n/a offline: the derived score of the fixed corpus pairs agrees with the weights score at least as before"

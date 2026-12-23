@@ -6,12 +6,9 @@ import (
 	"testing"
 )
 
-type fakeMargin struct {
-	m   float64
-	err error
-}
+type errMargin struct{ err error }
 
-func (f fakeMargin) ItemMargin(h Hero, it Item, worn *Item) (float64, error) { return f.m, f.err }
+func (f errMargin) ItemMargin(h Hero, it Item, worn *Item) (float64, error) { return 0, f.err }
 
 func combinedPlan(t *testing.T, jr *jsonRates, id string) (DerivedPlan, bool) {
 	t.Helper()
@@ -47,24 +44,25 @@ func TestDerivedCombinesTwoClasses(t *testing.T) {
 		}
 		n[w.Builds[id].Class]++
 		h := Hero{Class: plan.Skill.Class, Build: id, Level: 30, Str: 100, Dex: 100}
-		it := Item{Slot: "ring", FCR: 10, Mana: 30, ManaAfterKill: 2, AllSkills: 1}
+		it := Item{Slot: "ring", FCR: 10, Mana: 30, ManaAfterKill: 2, AllSkills: 1, Life: 40}
 		got, err := d.Score(it, h, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
 		// the combined score is the three derived replacements together
-		want, err := w.score(it, h, nil, &d.Skills, &d.Rates, &d.Mana)
+		want, err := w.score(it, h, nil, &d.Skills, &d.Rates, &d.Mana, nil)
 		if err != nil || got.Score != want.Score {
 			t.Fatalf("%s: combined %v want %v (%v)", id, got.Score, want.Score, err)
 		}
-		// margin is added on top, scaled
-		dm, err := w.NewDerived(m, plan, fakeMargin{m: 0.5}, true)
+		// with a provider the defence terms are the margin worth
+		dm, err := w.NewDerived(m, plan, newFakeMargin(), true)
 		if err != nil {
 			t.Fatal(err)
 		}
 		gm, err := dm.Score(it, h, nil)
-		if err != nil || gm.Score != got.Score+0.5*MarginUnit {
-			t.Fatalf("%s: with margin %v want %v (%v)", id, gm.Score, got.Score+0.5*MarginUnit, err)
+		wantM, err2 := w.score(it, h, nil, &dm.Skills, &dm.Rates, &dm.Mana, dm.Defense)
+		if err != nil || err2 != nil || gm.Score != wantM.Score || gm.Score == got.Score {
+			t.Fatalf("%s: with margin %v want %v (%v %v)", id, gm.Score, wantM.Score, err, err2)
 		}
 	}
 	if n["sor"] == 0 || n["pal"] == 0 {
@@ -99,7 +97,11 @@ func TestDerivedErrors(t *testing.T) {
 	if _, err := d.Score(Item{Slot: "ring"}, Hero{Class: plan.Skill.Class, Build: plan.Skill.Build, Level: 30}, nil); !errors.Is(err, ErrNoMargin) {
 		t.Fatalf("Score without margin must be ErrNoMargin, got %v", err)
 	}
-	d.Margin = fakeMargin{err: errors.New("no pack")}
+	df, err := w.DerivedDefenseWeights(errMargin{err: errors.New("no pack")}, plan.Skill.Class, plan.Skill.Build, DefenseUnit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d.Defense = &df
 	if _, err := d.Score(Item{Slot: "ring"}, Hero{Class: plan.Skill.Class, Build: plan.Skill.Build, Level: 30}, nil); err == nil || !strings.Contains(err.Error(), "no pack") {
 		t.Fatalf("margin error must pass through, got %v", err)
 	}
@@ -126,12 +128,12 @@ func TestScoreDefaultPathUnchangedByCombine(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := w.score(it, h, nil, nil, nil, nil); a.Score != b.Score {
+	if b, _ := w.score(it, h, nil, nil, nil, nil, nil); a.Score != b.Score {
 		t.Fatal("default path moved")
 	}
 }
 
-// TestDerivedCombinedAgreement is the corpus report of the combined scorer (fake margin 0) against the SoloLeveling
+// TestDerivedCombinedAgreement is the corpus report of the combined scorer (fake margin) against the SoloLeveling
 // labels, per build. The percentages go in the card result.
 func TestDerivedCombinedAgreement(t *testing.T) {
 	w, c := load(t), corpus(t)
@@ -147,7 +149,7 @@ func TestDerivedCombinedAgreement(t *testing.T) {
 		if !ok {
 			continue
 		}
-		dd, err := w.NewDerived(m, plan, fakeMargin{}, true)
+		dd, err := w.NewDerived(m, plan, newFakeMargin(), true)
 		if err != nil {
 			t.Logf("not derivable, excluded: %s: %v", id, err)
 			continue

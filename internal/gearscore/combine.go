@@ -1,26 +1,14 @@
 package gearscore
 
-import (
-	"errors"
-	"fmt"
-	"math"
-)
+import "errors"
 
 // The combined derived scorer (card gscombine, study docs/probes/gswire-study-2026-12-23.md section 0 gaps a and b).
-// One entry point folds the derived skill, rate and mana weights and the survival margin into one item score for one
+// One entry point folds the derived skill, rate, mana and defence (survival margin) weights into one item score for one
 // hero and build. Every other term is SoloLeveling's (Weights.score), so with no margin the result is exactly the
 // SoloLeveling arm plus the three derived replacements; owner decision 2026-12-23: the derived score must match
 // SoloLeveling first and may diverge only where earned runs show ours does better. All data comes in through the
 // SkillModel, RateModel, ManaModel and MarginProvider interfaces: this hero package imports no internal/power and no
 // bot or core package (coordinator decision 2026-12-23, option a). Weights.Score is unchanged.
-
-// ErrNoMargin is returned when the derived scorer needs the survival margin and has no MarginProvider.
-var ErrNoMargin = errors.New("gearscore: derived score needs a margin provider and has none")
-
-// MarginUnit is the score one unit of survival margin is worth (U: a placeholder calibration, the margin units are
-// those of the provider; a scale of 100 puts one full margin unit next to a few hundred points of defence terms. It
-// has no earned evidence yet, so a caller that wants the SoloLeveling-matching arm passes no margin provider).
-const MarginUnit = 100.0
 
 // DerivedModels are the three data sources of the derivation.
 type DerivedModels struct {
@@ -44,8 +32,11 @@ type Derived struct {
 	Skills SkillWeights
 	Rates  RateWeights
 	Mana   ManaWeights
-	Margin MarginProvider // nil: no margin term
-	// RequireMargin makes a missing Margin an error (ErrNoMargin) instead of a score without the term.
+	// Defense is the margin-derived defence path (derive_defense.go); nil keeps SoloLeveling's life, defence, block,
+	// belt and resist terms.
+	Defense *DefenseWeights
+	// RequireMargin makes a missing Defense an error (ErrNoMargin, derive_defense.go) instead of a score on
+	// SoloLeveling's defensive terms.
 	RequireMargin bool
 }
 
@@ -82,31 +73,26 @@ func (w *Weights) NewDerived(m DerivedModels, plan DerivedPlan, margin MarginPro
 	if err != nil {
 		return nil, err
 	}
-	return &Derived{W: w, Skills: sw, Rates: rw, Mana: mw, Margin: margin, RequireMargin: requireMargin}, nil
+	d := &Derived{W: w, Skills: sw, Rates: rw, Mana: mw, RequireMargin: requireMargin}
+	if margin != nil {
+		df, err := w.DerivedDefenseWeights(margin, plan.Skill.Class, plan.Skill.Build, DefenseUnit)
+		if err != nil {
+			return nil, err
+		}
+		d.Defense = &df
+	}
+	return d, nil
 }
 
 // Score is the combined derived worth of it worn by h in place of replaced (nil: empty slot). A piece the hero cannot
-// wear scores 0 with no margin term. The margin term is MarginUnit times the provider's margin of it over replaced; a
-// provider error is returned, never turned into 0.
+// wear scores 0. With Defense set the life, defence, block, belt and resist terms are the margin worth of derive_defense.go
+// (a provider error is returned, never turned into 0); without it they are SoloLeveling's.
 func (d *Derived) Score(it Item, h Hero, replaced *Item) (Result, error) {
 	if d == nil || d.W == nil {
 		return Result{}, errors.New("gearscore: derived scorer is not built")
 	}
-	if d.RequireMargin && d.Margin == nil {
+	if d.RequireMargin && d.Defense == nil {
 		return Result{}, ErrNoMargin
 	}
-	r, err := d.W.score(it, h, replaced, &d.Skills, &d.Rates, &d.Mana)
-	if err != nil || d.Margin == nil || it.ReqLvl > h.Level || it.ReqStr > h.Str || it.ReqDex > h.Dex {
-		return r, err
-	}
-	m, err := d.Margin.ItemMargin(h, it, replaced)
-	if err != nil {
-		return Result{}, fmt.Errorf("gearscore: derived margin of %s: %w", it.Slot, err)
-	}
-	if math.IsNaN(m) || math.IsInf(m, 0) {
-		return Result{}, fmt.Errorf("gearscore: derived margin of %s is %v", it.Slot, m)
-	}
-	r.Score += MarginUnit * m
-	r.Notes = append(r.Notes, fmt.Sprintf("margin %.3f x %.0f", m, MarginUnit))
-	return r, nil
+	return d.W.score(it, h, replaced, &d.Skills, &d.Rates, &d.Mana, d.Defense)
 }
