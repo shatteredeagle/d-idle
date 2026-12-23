@@ -20,6 +20,7 @@ import (
 	"d2lod-bot/internal/launch"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/task"
+	"d2lod-bot/internal/town"
 )
 
 // Run is the runner's goroutine: it blocks until ctx ends or a fatal error stops the bot (then it returns that error,
@@ -1544,7 +1545,7 @@ func (r *Runner) gotoDeathArea(ctx context.Context, area int) error {
 		}
 		return nil
 	}
-	if err := r.d.Town.BackToField(ctx, area); errors.Is(err, ErrPortalWrongLevel) {
+	if err := r.d.Town.BackToField(ctx, area); errors.Is(err, ErrPortalWrongLevel) || errors.Is(err, town.ErrPortalStale) {
 		// The town portal leads to where the last scroll was read, not to the corpse, and BackToField only knows
 		// single exits: walk the rest like the outbound trip did (waypoints, known exits, exploring), twice, since
 		// travelTo marks a dead edge and re-routes (LIVE G1 attempt 12: "no exit to that level: level 26 from 3").

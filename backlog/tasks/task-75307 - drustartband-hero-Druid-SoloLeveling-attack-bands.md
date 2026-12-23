@@ -1,10 +1,11 @@
 ---
 id: TASK-75307
 title: 'drustartband-hero: Druid SoloLeveling attack bands'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
+updated_date: '2026-12-23T12:02:00Z'
 labels:
   - bot
   - bot-fix
@@ -12,8 +13,8 @@ labels:
 dependencies:
   - TASK-75304
 priority: low
-size: S
 ordinal: 69179000
+size: S
 card: "drustartband-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/drustartband-hero

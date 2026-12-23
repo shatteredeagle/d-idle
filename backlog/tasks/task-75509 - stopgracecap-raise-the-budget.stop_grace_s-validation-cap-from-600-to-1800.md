@@ -1,10 +1,11 @@
 ---
 id: TASK-75509
 title: 'stopgracecap: raise the budget.stop_grace_s validation cap from 600 to 1800'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:24:00Z'
+updated_date: '2026-12-23T12:03:00Z'
 labels:
   - bot
   - feature
