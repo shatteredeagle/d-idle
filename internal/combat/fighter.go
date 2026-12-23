@@ -164,6 +164,7 @@ type Fighter struct {
 	leaveTrail       []lifeSample         // life samples of the last leaveWindow while combat.leaveTime is on
 	portalBackoff    time.Time            // no TownPortal safety action before this (diagMu)
 	packDrinkBackoff time.Time            // no pack drink before this (packdrink.go, diagMu)
+	obsLogged        bool                 // the obs dps line was written for this fight (obslog.go, diagMu)
 	evidAt           map[string]time.Time // last evidence line per rule and outcome (evidence.go, diagMu)
 }
 
@@ -396,6 +397,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
 	f.noteCastGuard(emitter, in, a)
+	f.noteObsDps(in)
 	f.noteEarlyPortal(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)

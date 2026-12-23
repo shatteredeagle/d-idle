@@ -32,6 +32,14 @@ SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 HEAD = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 HTML_ID = re.compile(r"""<a\s[^>]*?(?:name|id)=["']([^"']+)["']""", re.I)
 ALLOW_FILE = "tools/ci/docs_hygiene_allow.txt"
+# Record groups that are meant to stay unlinked (dated run records, drafts, finished briefs; no hub README
+# by design), so they are not orphan candidates. Research, process, proposed contracts and top-level notes stay checked.
+ORPHAN_SKIP_PREFIXES = (
+    "docs/soaks/",
+    "docs/probes/",
+    "docs/upstream/",
+    "docs/ui/redesign-2026-11-14/briefs/",
+)
 
 
 def git(root, *a):
@@ -220,7 +228,7 @@ def check_orphans(root, d, inbound, today, warns):
         if ln:
             recent.add(ln)
     cand = [f for f in d.files if f.startswith("docs/") and not f.startswith("docs/archive/") and f != "docs/INDEX.md"
-            and f not in recent and "/README.md" not in f[4:] and not f.endswith("/README.md")]
+            and f not in recent and not f.startswith(ORPHAN_SKIP_PREFIXES) and "/README.md" not in f[4:] and not f.endswith("/README.md")]
     if not cand:
         return []
     # path mentions (not only links) count as inbound; INDEX is excluded, it lists every doc

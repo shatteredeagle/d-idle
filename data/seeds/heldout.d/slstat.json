@@ -1,0 +1,40 @@
+{
+ "slstat": {
+  "key": "slstat",
+  "decided": "2026-12-22 (card slstat-arms, TASK-75316; owner decisions 2026-12-21)",
+  "registered_before_any_run": true,
+  "claim": "Paired arm: fresh earned Paladin and Sorceress on our default table (control) against the SoloLeveling start table (stat order), same seeds in both arms, rows level.slstat-pal-control, level.slstat-pal-sl, level.slstat-sorc-control, level.slstat-sorc-sl. Metric: life at clvl 12, 17, 18, deaths. Direction only; no default change. Amazon, Assassin, Barbarian, Druid arms later (control rows not on main).",
+  "seeds": {
+   "paladin": [
+    7800,
+    7801,
+    7802,
+    7803,
+    7804,
+    7805,
+    7806,
+    7807,
+    7808,
+    7809,
+    7810,
+    7811
+   ],
+   "sorceress": [
+    7820,
+    7821,
+    7822,
+    7823,
+    7824,
+    7825,
+    7826,
+    7827,
+    7828,
+    7829,
+    7830,
+    7831
+   ]
+  },
+  "spares": "the last two of each list (7810, 7811 and 7830, 7831) replace a VOID run, in order",
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED"
+ }
+}
