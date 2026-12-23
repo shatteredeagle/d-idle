@@ -121,3 +121,22 @@ func TestColumnAboveKeepsBeltSelection(t *testing.T) {
 		t.Fatalf("ColumnFor best: %d", c)
 	}
 }
+
+// Card potiondrink2: with a potion working and life falling faster than the potion gives, another drink is allowed above
+// the emergency line (two builds); a steady life still waits (TestNoSameTierRedrinkWhileWorking).
+func TestDrinkAllowedWhileWorkingAndLosing(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Assassin} {
+		h := newHarness(t, withEffectRule)
+		h.s.class = class
+		h.s.stock(itHP1, 0, 12)
+		for i, pct := range []float64{50, 44, 38, 33} { // 6 percent of the harness life per second, above the 4/s to 6/s healed
+			n := holdLife(t, h, pct, 1)
+			if i == 0 && n != 1 {
+				t.Fatalf("%v: first drink %d, want 1", class, n)
+			}
+		}
+		if n := countDrinks(h); n < 3 {
+			t.Errorf("%v: %d potions while losing life with an effect working, want 3 or more", class, n)
+		}
+	}
+}

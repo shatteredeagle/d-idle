@@ -409,6 +409,7 @@ internal/combat/obslog_test.go  credit-runner  obsdps
 internal/combat/packdrink.go  credit-runner  drinkevents
 internal/combat/portal.go  credit-runner  causefields-portal
 internal/combat/portalverb.go  credit-runner  causefields-portal
+internal/combat/potioneffect_test.go  live-agent  potiondrink2
 internal/combat/safety.go  credit-runner  leavefallog
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  necroband
