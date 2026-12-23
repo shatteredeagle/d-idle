@@ -1,0 +1,27 @@
+{
+ "schema": "gearscore-manadata/1",
+ "note": "Mana data for the gearscore ManaModel adapter. Tags: V = checked against a game table file by the author of the row, S = taken from a disassembly doc or trace of ours (cited in source), U = not checked. No row is V yet: the author read no table file (card gsmanafile). Unhashed: outside plandata.FS.",
+ "regen": {
+  "tag": "S",
+  "regen_column": 120,
+  "fps": 25,
+  "min_256ths_per_frame": 1,
+  "source": "CharStats.txt ManaRegen 120 for every class, game.exe FUN_005806f0 adds max(maxMana*256/(ManaRegen*fps), 1) 256ths a frame; rule in internal/resource/manamodel.go ManaPerFrame256 (docs/research/sk-mana-trace.md:13,64)"
+ },
+ "potions": {
+  "mp1": {"tag": "S", "mana": 20,  "frames": 128, "source": "misc.txt mp1 calc1/len via docs/probes/fid/fid-potions.md:14-20, sk-mana-trace.md:14,67"},
+  "mp2": {"tag": "S", "mana": 40,  "frames": 128, "source": "misc.txt mp2 calc1/len via docs/probes/fid/fid-potions.md:14-20, sk-mana-trace.md:14,67"},
+  "mp3": {"tag": "S", "mana": 80,  "frames": 128, "source": "misc.txt mp3 calc1/len via docs/probes/fid/fid-potions.md:14-20, sk-mana-trace.md:14,67"},
+  "mp4": {"tag": "S", "mana": 150, "frames": 128, "source": "misc.txt mp4 calc1/len via docs/probes/fid/fid-potions.md:14-20, sk-mana-trace.md:14,67"},
+  "mp5": {"tag": "S", "mana": 250, "frames": 128, "source": "misc.txt mp5 calc1/len via docs/probes/fid/fid-potions.md:14-20, sk-mana-trace.md:14,67"}
+ },
+ "classes": {
+  "Amazon":      {"tag": "S", "code": "ama", "potion_x100": 150, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Paladin":     {"tag": "S", "code": "pal", "potion_x100": 150, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Assassin":    {"tag": "S", "code": "ass", "potion_x100": 150, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Sorceress":   {"tag": "S", "code": "sor", "potion_x100": 200, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Necromancer": {"tag": "S", "code": "nec", "potion_x100": 200, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Druid":       {"tag": "S", "code": "dru", "potion_x100": 200, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"},
+  "Barbarian":   {"tag": "S", "code": "bar", "potion_x100": 100, "source": "FUN_0062a620 per docs/probes/fid/fid-potions.md:24-33"}
+ }
+}
