@@ -4,6 +4,7 @@
  "class": "amazon",
  "combat": "multishot",
  "ammo": "bow",
+ "tags": "V main_attack ranges and ammo path from the sololeveling table rows (card amazonlauncher), not measured live",
  "mana_heavy": false,
  "tier": "experimental",
  "unproven": true,
@@ -12,7 +13,7 @@
  "main_attack": [
   {"from_clvl": 1, "until_clvl": 1, "skill": "Throw", "weapon": "jave", "ammo": "self", "note": "start javelin stack until a bow and arrows are bought"},
   {"from_clvl": 2, "until_clvl": 5, "skill": "Magic Arrow", "weapon": "bow", "ammo": "bowq", "note": "free of mana; the table buys it at clvl 2"},
-  {"from_clvl": 6, "until_clvl": 99, "skill": "Multiple Shot", "weapon": "bow", "ammo": "bowq", "note": "Strafe (their final) arrives later; Multiple Shot is bought at clvl 6"}
+  {"from_clvl": 6, "until_clvl": 30, "skill": "Multiple Shot", "weapon": "bow", "ammo": "bowq", "note": "Strafe (their final) arrives later; Multiple Shot is bought at clvl 6"}
  ],
  "rows": [
   {

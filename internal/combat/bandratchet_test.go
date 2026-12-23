@@ -23,7 +23,12 @@ import (
 
 // knownGaps keys are "build|skill"; the value says why and which card closes it ("none" = no card filed yet).
 var knownGaps = map[string]string{
-
+	"sololeveling_amazon_javazon|Throw":                  "Throw is the unarmed start, no profile band; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
+	"sololeveling_amazon_leveling|Throw":                 "Throw is the unarmed start, no profile band; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
+	"sololeveling_amazon_start|Throw":                    "Throw is the unarmed start, no profile band; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
+	"sololeveling_amazon_witchyzon|Throw":                "Throw is the unarmed start, no profile band; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
+	"sololeveling_amazon_javazon|Lightning Bolt":         "bought at clvl 12, the profile band starts at clvl 14; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
+	"sololeveling_amazon_leveling|Lightning Bolt":        "bought at clvl 12, the profile band starts at clvl 14; card amazonlauncher: profile bands are hero data, see card TASK-75521 result",
 	"amazon_bow_normal30|Throw":                          "Throw is the unarmed start, no profile band: none",
 	"amazon_javelin_normal30|Throw":                      "Throw is the unarmed start, no profile band: none",
 	"druid_tornado_endgame90|Raven":                      "Raven is a summon, no profile attack band: none",
@@ -133,11 +138,6 @@ func TestBandRatchetCoversClasses(t *testing.T) {
 var slKnownGaps = map[string]string{
 	"sololeveling_barbarian_start|Double Swing":       "plan swings Double Swing from clvl 6, profile band starts at 18: TASK-75208",
 	"sololeveling_druid_start|Molten Boulder":         "SL casts Molten Boulder first at clvl 6 to 12, our band lists Firestorm first (audit B3): TASK-75307",
-	"sololeveling_amazon_javazon|Power Strike":        "no Power Strike band in the lightningfury profile: none",
-	"sololeveling_amazon_javazon|Charged Strike":      "no Charged Strike band in the lightningfury profile: none",
-	"sololeveling_amazon_leveling|Jab":                "no Jab band in the profile: none",
-	"sololeveling_amazon_leveling|Power Strike":       "no Power Strike band in the profile: none",
-	"sololeveling_amazon_leveling|Charged Strike":     "no Charged Strike band in the profile: none",
 	"sololeveling_assassin_start|Wake of Fire Sentry": "sentry traps are not attack bands: none",
 	"sololeveling_barbarian_frenzy|Bash":              "frenzy profile has no Bash band at clvl 6: none",
 	"sololeveling_druid_fury|Feral Rage":              "no Feral Rage band in the fury profile: none",
@@ -195,7 +195,9 @@ func slGaps(t *testing.T) (map[string]int, map[string]bool, int) {
 			t.Fatalf("%s: %v", f, err)
 		}
 		if strings.Contains(string(raw), `"main_attack"`) {
-			t.Errorf("%s has main_attack now: TestBandRatchet walks it, drop it from this walk", f)
+			// card amazonlauncher (one-time cross-lane exception, coordinator 2026-12-23): a table with main_attack is
+			// walked by TestBandRatchet, not by this derived-plan walk.
+			continue
 		}
 		i := slices.IndexFunc(allClasses, func(c d2.Class) bool { return classKey(c) == b.Class })
 		if i < 0 {
@@ -257,8 +259,9 @@ func slGaps(t *testing.T) (map[string]int, map[string]bool, int) {
 
 func TestBandRatchetSL(t *testing.T) {
 	gaps, classes, n := slGaps(t)
-	if n != 32 || len(classes) != 7 {
-		t.Errorf("walk covers %d files and %d classes, want 32 files (the card says 34, the directory holds 32) and 7 classes", n, len(classes))
+	// 32 files globbed but 6 classes walked: the four Amazon tables carry main_attack now (card amazonlauncher), TestBandRatchet walks them.
+	if n != 32 || len(classes) != 6 {
+		t.Errorf("walk covers %d files and %d classes, want 32 files (the card says 34, the directory holds 32) and 6 classes (Amazon is walked by TestBandRatchet)", n, len(classes))
 	}
 	var keys []string
 	for k := range gaps {

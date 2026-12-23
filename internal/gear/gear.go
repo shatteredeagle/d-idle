@@ -26,6 +26,7 @@ var buildNames = []string{
 	"necromancer_leveling_normal30", "necromancer_summoner_endgame90", "necromancer_summoner_normal30",
 	"paladin_hammerdin_endgame90", "paladin_hammerdin_zeal_endgame90",
 	"sorceress_blizzard_endgame90",
+	"sololeveling_amazon_javazon", "sololeveling_amazon_leveling", "sololeveling_amazon_start", "sololeveling_amazon_witchyzon", // card amazonlauncher (one-time cross-lane exception)
 }
 
 type typeRow struct {

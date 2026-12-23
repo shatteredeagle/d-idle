@@ -4,6 +4,7 @@
  "class": "amazon",
  "combat": "lightningfury",
  "ammo": "javelin",
+ "tags": "V main_attack ranges and ammo path from the sololeveling table rows (card amazonlauncher), not measured live",
  "mana_heavy": false,
  "tier": "experimental",
  "unproven": true,
@@ -12,7 +13,7 @@
  "main_attack": [
   {"from_clvl": 1, "until_clvl": 5, "skill": "Throw", "weapon": "jave", "ammo": "self", "note": "plain Throw until Jab at clvl 6"},
   {"from_clvl": 6, "until_clvl": 11, "skill": "Jab", "weapon": "jave", "ammo": "self", "note": "Jab with the javelin; Power Strike is the table's point sink but is in no combat band (hero lane)"},
-  {"from_clvl": 12, "until_clvl": 99, "skill": "Lightning Bolt", "weapon": "jave", "ammo": "self", "note": "bought at clvl 12; Poison Javelin when the target is lightning immune"}
+  {"from_clvl": 12, "until_clvl": 30, "skill": "Lightning Bolt", "weapon": "jave", "ammo": "self", "note": "bought at clvl 12; Poison Javelin when the target is lightning immune"}
  ],
  "rows": [
   {
