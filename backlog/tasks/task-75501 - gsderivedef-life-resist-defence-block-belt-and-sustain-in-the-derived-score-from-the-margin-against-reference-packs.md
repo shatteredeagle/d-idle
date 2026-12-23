@@ -1,10 +1,13 @@
 ---
 id: TASK-75501
-title: 'gsderivedef: life, resist, defence, block, belt and sustain in the derived score from the margin against reference packs'
-status: Proposed
+title: >-
+  gsderivedef: life, resist, defence, block, belt and sustain in the derived
+  score from the margin against reference packs
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:49:00Z'
+updated_date: '2026-12-23T12:38:00Z'
 labels:
   - bot
   - feature

@@ -359,7 +359,6 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsderivedef | proposed | - | `internal/gearscore/` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
