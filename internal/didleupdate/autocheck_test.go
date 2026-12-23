@@ -81,3 +81,17 @@ func TestAdapterSettingsRow(t *testing.T) {
 		t.Fatal("a build that cannot update must not keep the setting")
 	}
 }
+
+func TestNewNotifyDeskPath(t *testing.T) {
+	dir := t.TempDir()
+	d := NewNotifyDesk(filepath.Join(dir, "didle.json"))
+	if err := d.SetEvent("vault-full", false); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok := d.Events()["vault-full"]; !ok || v {
+		t.Errorf("%v", d.Events())
+	}
+	if d.SetEvent("typo", true) == nil {
+		t.Error("unknown kind")
+	}
+}
