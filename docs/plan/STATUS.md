@@ -261,7 +261,7 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/druidstartband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`release/gates.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
 | slclassrecert-data | proposed | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c37f283693 12-23 03:35 `Merge agent/drustartband-hero: Merge branch 'main' into drustartband-hero` (drustartband-hero)
+- 0604440d23 12-23 03:32 `Merge branch 'main' into drustartband-hero` (-)
 - 0f6411879b 12-23 03:13 `Merge agent/amazonherocards: Merge branch 'main' into amazonherocards` (amazonherocards)
 - 138ba7bdf4 12-23 03:11 `Merge branch 'main' into amazonherocards` (-)
 - 01ffd807b2 12-23 02:57 `Merge agent/tapcap2: Merge branch 'main' into tapcap2` (tapcap2)
@@ -433,6 +435,4 @@
 - e6a623b5df 12-23 02:54 `Merge branch 'main' into andyhold` (-)
 - 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
 - ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
-- 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
-- d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
 <!-- statusgen:end -->
