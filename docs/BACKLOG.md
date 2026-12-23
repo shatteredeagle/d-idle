@@ -2346,6 +2346,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - labsidecar: bring the lab sidecar into tools/provingground and add the stall dump pair (two debug=2 goroutine dumps 30 s apart, status read, d2dtrace counter pair) (TASK-75552, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/labsidecar-->
 - potiontier: the shop buys the best healing tier the vendor stocks (TASK-75547, merged 2026-12-23, acceptance 2 of 3): study done, no code change: Akara stocks only Minor Healing/Mana (1540 stock lines, V), pickPotion already takes the best tier in stock; merged, not verified live. ... <!--sg:agent/potiontier-->
 - decomp5: decomp lane upstream PR cap 3 -> 5, keep pulling, automatic CodeRabbit handling (TASK-75554, merged 2026-12-23, acceptance 1 of 1): cap 5 and the free-cycles and CodeRabbit rules written into AGENTS.md, the upstream-pr contract, the decomp lane file and decisions.md; docs only, not verified live <!--sg:agent/decomp5-->
+- potionpackbelt: put the best pack potion tier into the belt (TASK-75553, merged 2026-12-23, acceptance 0 of 3): not started: card only <!--sg:agent/potionpackbelt-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

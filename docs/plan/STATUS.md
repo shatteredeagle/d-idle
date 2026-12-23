@@ -383,6 +383,7 @@
 | amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | labsidecar | proposed | - | `tools/provingground/sidecar/pprof_sidecar2.py`<br>`tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/test_sidecar.py` | - |
+| potionpackbelt | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
 | decomp5 | proposed | - | `AGENTS.md`<br>`docs/decisions.md`<br>`docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -430,6 +431,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9fe1a4f92d 12-23 09:46 `Merge agent/potionpackbelt: Merge branch 'main' into potionpackbelt` (potionpackbelt)
+- ccb96c9382 12-23 09:43 `Merge branch 'main' into potionpackbelt` (-)
 - c9afb40649 12-23 09:37 `Merge agent/decomp5: Merge branch 'main' into decomp5` (decomp5)
 - c36bd16653 12-23 09:34 `Merge branch 'main' into decomp5` (-)
 - 6f826df0db 12-23 09:33 `Merge agent/potiontier: Merge branch 'main' into potiontier` (potiontier)
@@ -438,6 +441,4 @@
 - 51fdbaa879 12-23 09:30 `Merge branch 'main' into labsidecar` (-)
 - 22d72962b2 12-23 09:24 `Merge agent/darkonecrowd: Merge branch 'main' into darkonecrowd` (darkonecrowd)
 - 5764782af8 12-23 09:24 `Merge agent/gsarm: Merge branch 'main' into gsarm` (gsarm)
-- eeccbdc437 12-23 09:21 `Merge branch 'main' into darkonecrowd` (-)
-- 2afc640257 12-23 09:21 `Merge branch 'main' into gsarm` (-)
 <!-- statusgen:end -->

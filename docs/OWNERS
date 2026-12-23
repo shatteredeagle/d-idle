@@ -504,6 +504,8 @@ internal/leveler/gearscore.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
+internal/loot/potionplan.go  credit-runner  potionpackbelt
+internal/loot/potionplan_test.go  credit-runner  potionpackbelt
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
