@@ -1,7 +1,7 @@
 ---
 id: TASK-75506
 title: 'act2bsmith: act2b Paladin 6211 killed Andariel then went to the Barracks for The Smith, so the 600 s stop window ended before the Act 2 entry (6210 GREEN)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T05:59:00Z'
@@ -14,12 +14,11 @@ priority: medium
 ordinal: 69282000
 card: "act2bsmith"
 no_milestone: "found by an earned lab run of the act2b row"
-branch: agent/act2bwindow3
+branch: agent/board-1223b
 lane: next
-verified: U
-partial: true
-partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "merged, not verified live; window 600 -> 1500 s (U: one sample each); lane-lab reruns 6211"
+verified: live
+result: "verified live by lane-lab: act2b Paladin 6211 GREEN at 198.5 vmin and 6210 GREEN at 315.8 vmin (Earned, writes after start 0) on main 34dbb43e24; row window widened 600 -> 1500 s (agent/act2bwindow3) and validation cap raised 600 -> 1800 s (stopgracecap, TASK-75509)"
+evidence: "lane-lab earned runs act2b seeds 6211 (GREEN 198.5 vmin) and 6210 (GREEN 315.8 vmin), label Earned, writes after start 0, main 34dbb43e24"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
@@ -36,7 +35,7 @@ Why: row level.fresh-andariel-b-recert-act2b went RED on seed 6211 although Anda
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 decision recorded: widen the row window or change the quest order
-- [ ] #2 act2b seeds 6210 and 6211 both GREEN with writes after start 0
+- [x] #2 act2b seeds 6210 and 6211 both GREEN with writes after start 0
 <!-- AC:END -->
 
 ## Proposed window (lab numbers, virtual time from the bot journal vtMs; not a decision)
