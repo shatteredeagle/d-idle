@@ -226,10 +226,27 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 // the weakest belt potions first, at most BeltUpgradeMax. Each pair is belt grade < pack grade, so after the swap the
 // fill puts the better grade into the freed boxes and nothing is left to swap: it converges. Pure.
 func (t *Town) beltUpgrade(s *d2.Snapshot) []d2.Unit {
-	if t.cannotLiftBeltPotion() {
-		return nil
+	up := t.beltUpgradeWanted(s)
+	if !t.cannotLiftBeltPotion() {
+		return up
 	}
-	return t.beltUpgradeWanted(s)
+	// potionpackbelt: no lift here, but the front potion of a column can be drunk (belt drink verb), which frees its box for
+	// the better pack grade. Only column fronts qualify: a drink takes the lowest box, not a chosen one.
+	return slices.DeleteFunc(up, func(u d2.Unit) bool { return !beltColumnFront(s.Inventory, u) })
+}
+
+// beltColumnFront reports whether u sits in the lowest occupied box of its belt column (what the belt hotkey drinks).
+func beltColumnFront(inv *d2.Inventory, u d2.Unit) bool {
+	box := u.Item.GY*belt.Columns + u.Item.GX
+	for _, o := range inv.Container(d2.ContBelt) {
+		if o.Item == nil {
+			continue
+		}
+		if ob := o.Item.GY*belt.Columns + o.Item.GX; ob%belt.Columns == box%belt.Columns && ob < box {
+			return false
+		}
+	}
+	return true
 }
 
 // cannotLiftBeltPotion is true for the d2d input: it has a belt drink but no way to lift a chosen belt potion (a click on
@@ -312,6 +329,9 @@ func (t *Town) upgradeBelt(ctx context.Context, lay *panel.Layout, up []d2.Unit,
 		return 0
 	}
 	slots := belt.Read(t.e.Data, s.Inventory).Slots
+	if bd, ok := t.h.E.In.(beltDrinker); ok {
+		return t.drinkUpgrade(ctx, bd, up, rep)
+	}
 	t.e.Log.Info(fmt.Sprintf("belt grade: swapping %d belt potions for a better grade from the pack", len(up)), "slots", slots)
 	for _, u := range up {
 		if ctx.Err() != nil {
@@ -327,6 +347,38 @@ func (t *Town) upgradeBelt(ctx context.Context, lay *panel.Layout, up []d2.Unit,
 		}
 		moved++
 		rep.Repaired++
+	}
+	return moved
+}
+
+// drinkUpgrade is upgradeBelt for an input that cannot lift a belt potion (d2d): it drinks the weak front potion of the
+// column, re-reads and repeats while a better pack grade still has no free box, at most BeltUpgradeMax drinks in all and
+// each potion once (t.pulled). The fill that follows puts the better grade into the freed boxes. A Minor potion drunk at
+// full life costs a few gold; the stronger grade is the point (docs/probes/potiontier-study-2026-12-23.md).
+func (t *Town) drinkUpgrade(ctx context.Context, bd beltDrinker, up []d2.Unit, rep *BeltFillReport) int {
+	moved := 0
+	for len(up) > 0 && moved < t.tune().BeltUpgradeMax && ctx.Err() == nil {
+		if t.pulled == nil {
+			t.pulled = map[uint32]bool{}
+		}
+		u := up[0]
+		if t.pulled[u.ID] {
+			break
+		}
+		t.pulled[u.ID] = true
+		t.e.Log.Info("belt grade: drinking a weak belt potion for a better pack grade", "item", t.nameOf(u))
+		n, err := t.drinkColumn(ctx, bd, (u.Item.GY*belt.Columns+u.Item.GX)%belt.Columns, 1)
+		moved += n
+		rep.Repaired += n
+		if err != nil {
+			t.e.Log.Warn("belt grade: could not drink a potion out", "item", t.nameOf(u), "err", err)
+			break
+		}
+		s, err := t.current()
+		if err != nil {
+			break
+		}
+		up = t.beltUpgrade(s)
 	}
 	return moved
 }
