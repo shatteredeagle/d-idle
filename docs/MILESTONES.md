@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1395 | 1059 | 2 | 0 | 160 | 0 | 135 | 76% | 2026-12-23 | 387 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
 | m-19 Watch screen and UI | 239 | 212 | 0 | 0 | 14 | 0 | 12 | 89% | 2026-12-23 | 34 | TASK-74697 uiarthero2, TASK-74699 artserve, TASK-74321 planswitchdrill |
 | m-8 Fork and upstream sync | 43 | 28 | 0 | 0 | 1 | 0 | 14 | 65% | 2026-12-22 | 33 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
-| m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 136 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 11 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-10 Backlog and merge tooling | 107 | 99 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-21 | 12 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |

@@ -231,7 +231,7 @@
 | druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
 | necroslstart | proposed | - | `internal/gear/gear.go`<br>`internal/plandata/build-necromancer_summoner_normal30.json` | - |
 | necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
-| necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go` | - |
+| necroband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/necroband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`cmd/d2bot/necroplay_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | bcleanproposed1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed1-2026-12-20.md` | - |
@@ -400,6 +400,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d870876cd5 12-22 20:25 `Merge agent/necroband: necroband: remove the two Corpse Explosion main-attack debt entries the new summoner band retires (merge gate failure 4058)` (necroband)
+- 5a2a32c56d 12-22 20:09 `Merge remote-tracking branch 'origin/main' into agent/necroband` (-)
+- 2401c9851d 12-22 20:00 `Merge branch 'main' into necroband` (-)
 - be7e7fd4cb 12-22 19:59 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
 - 5591db0d41 12-22 19:57 `Merge branch 'main' into notifywire` (-)
 - fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
@@ -407,7 +410,4 @@
 - aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
 - 0e97b2917a 12-22 19:44 `Merge agent/armspause: Merge branch 'main' into armspause` (armspause)
 - 2b3154573c 12-22 19:44 `Merge agent/hashclassdata: Merge branch 'main' into hashclassdata` (hashclassdata)
-- c244b41c9f 12-22 19:44 `Merge agent/necroab: Merge branch 'main' into necroab` (necroab)
-- 3e8944d113 12-22 19:37 `Merge branch 'main' into startstamp2` (-)
-- 4430fb1167 12-22 19:37 `Merge branch 'main' into armspause` (-)
 <!-- statusgen:end -->
