@@ -1,10 +1,13 @@
 ---
 id: TASK-75450
-title: 'econstall: rowmetrics --panel counts paused minutes (a frozen Paused hero is a defect, lab tooling, not CFG)'
-status: Proposed
+title: >-
+  econstall: rowmetrics --panel counts paused minutes (a frozen Paused hero is a
+  defect, lab tooling, not CFG)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:37:00Z'
+updated_date: '2026-12-23T00:22:00Z'
 labels:
   - bot
   - bot-fix
