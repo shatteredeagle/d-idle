@@ -18,7 +18,7 @@ branch: agent/potiontier
 lane: next
 verify: live
 verified: U
-result: "study done, no code change: Akara stocks only Minor Healing/Mana (1540 stock lines, V), pickPotion already takes the best tier in stock; merged, not verified live"
+result: "study done, no code change: Akara stocks only Minor Healing/Mana (1540 stock lines, V), pickPotion already takes the best tier in stock; merged, not verified live. Parked (coordinator 2026-12-23): wiring potionact, since Act 2 cannot be reached before Andariel in the Act 1 rows. Act 1 lever is card potionpackbelt (TASK-75553)."
 evidence: "docs/probes/potiontier-study-2026-12-23.md; zstdcat of the seed 6212 bot log, grep shop: potion stock"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
