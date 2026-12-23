@@ -36,6 +36,7 @@ owns:
   - "internal/automation/automation_test.go"
   - "cmd/d2bot/automation_test.go"
   - "cmd/d2bot/automation_baal_synth_test.go"
+  - "internal/scenario/predict.go"
 exclusive: []
 contracts: []
 ---
