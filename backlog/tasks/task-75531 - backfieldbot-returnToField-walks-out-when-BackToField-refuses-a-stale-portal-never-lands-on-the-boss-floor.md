@@ -16,9 +16,10 @@ card: "backfieldbot"
 no_milestone: "from the druidlev study, bot companion of backfieldhero"
 branch: agent/backfieldhero
 lane: next
+evidence: "go test -p 1 ./internal/bot ./internal/town ok; backfieldbot_test.go (Sorceress+Paladin: stale walks, too_weak refusal, matching portal unchanged); effcfg --app --check 91c76e41246d"
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: returnToField walks (travelTo) on town.ErrPortalStale and returns a too_weak refusal without a portal retry; the corpse run (loop.go) walks on it too; cmd/d2bot bossstage keeps failing the trip on it (never a portal to the boss floor); hash 91c76e41246d unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Druid/Amazon rerun logs no landing on Andariel's floor outside a board run"
@@ -26,6 +27,7 @@ started: 2026-12-23
 owns:
   - "internal/bot/tripreturn.go"
   - "internal/bot/backfieldbot_test.go"
+  - "internal/bot/loop.go"
 exclusive: []
 contracts: []
 ---
@@ -44,7 +46,7 @@ Source: docs/probes/druidlev-cause-2026-12-23.md (agent/druidlevstudy f3cc15c43f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 when Town.BackToField refuses a stale or wrong-source portal (card backfieldhero) returnToField walks to the wanted field (travelTo) or ends the trip; it never takes a portal to a boss floor outside a board run; test on two classes
-- [ ] #2 effcfg --app --check reported (expected no move); depends on backfieldhero on main (text link)
+- [x] #1 when Town.BackToField refuses a stale or wrong-source portal (card backfieldhero) returnToField walks to the wanted field (travelTo) or ends the trip; it never takes a portal to a boss floor outside a board run; test on two classes
+- [x] #2 effcfg --app --check reported (expected no move); depends on backfieldhero on main (text link)
 - [ ] #3 Live check: an earned Druid/Amazon rerun logs no landing on Andariel's floor outside a board run (live check)
 <!-- AC:END -->

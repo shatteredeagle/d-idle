@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
+	"d2lod-bot/internal/town"
 )
 
 // walkRefusedTooWeak: the walk was refused by a guard whose need is too_weak (level, gear). Taking the portal after that
@@ -60,7 +62,21 @@ func (r *Runner) returnToField(ctx context.Context, level int, redirected bool) 
 		}
 		r.e.Log.Warn("back to field: walk failed, taking the portal", "err", err)
 	}
-	return r.d.Town.BackToField(ctx, level)
+	err := r.d.Town.BackToField(ctx, level)
+	if !errors.Is(err, town.ErrPortalStale) {
+		return err
+	}
+	// The standing town portal leads to another level than the wanted one (a walk home left it open; Druid SXDR6283: six
+	// stale landings, the last on Andariel's floor, card backfieldbot). Walk, never a portal. The refusal repeats only until
+	// the walk puts the hero in the field: the next trip to town by portal records its own source again.
+	r.e.Log.Info("back to field: the standing portal leads elsewhere, walking instead", "area", level, "name", r.areaName(level), "err", err)
+	if terr := r.travelTo(ctx, level); terr != nil {
+		if walkRefusedTooWeak(terr) {
+			r.e.Log.Info("back to field: walk refused too_weak after a stale portal", "area", level, "name", r.areaName(level), "err", terr)
+		}
+		return terr
+	}
+	return nil
 }
 
 // portalIntoGuard says why the town portal must not be taken back to zone level ("" = fine): the zone is the one the
