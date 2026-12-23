@@ -380,6 +380,7 @@
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
+| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,6 +427,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6fb5fa8aba 12-23 06:52 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
+- 79df917015 12-23 06:49 `Merge branch 'main' into gswire` (-)
 - 2eee3287aa 12-23 06:31 `Merge agent/fixred-gearstate: fixred-gearstate: leveler unknown-class gear tests skip without game tables` (fixred-gearstate)
 - c81830d94e 12-23 05:36 `Merge agent/backfieldhero: Merge branch 'main' into backfieldhero` (backfieldhero)
 - 7f92abe39c 12-23 05:35 `Merge branch 'main' into backfieldhero` (-)
@@ -434,6 +437,4 @@
 - fccee7943c 12-23 05:26 `Merge branch 'main' into gsmana` (-)
 - a127e10688 12-23 05:22 `Merge agent/board-baseline2: Merge branch 'main' into board-baseline2` (board-baseline2)
 - 1881e9c078 12-23 05:19 `Merge branch 'main' into board-baseline2` (-)
-- a96ad53066 12-23 05:14 `Merge agent/amazonrebuy: Merge branch 'main' into amazonrebuy` (amazonrebuy)
-- a091a1f6fe 12-23 05:12 `Merge branch 'main' into amazonrebuy` (-)
 <!-- statusgen:end -->
