@@ -313,10 +313,13 @@ internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/boss/  credit-runner  census2-bot
+internal/boss/amazonandyrow_test.go  credit-runner  amazonandyrow
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
+internal/boss/encclass_test.go  credit-runner  amazonandyrow
 internal/boss/encclass_test.go  credit-runner  necrogate
 internal/boss/encounters.json  credit-runner  act2thawing
+internal/boss/encounters.json  credit-runner  amazonandyrow
 internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  necrodoor
@@ -348,6 +351,7 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
 internal/bot/goal.go  credit-runner  census3b
 internal/bot/goal.go  credit-runner  goalpatch
+internal/bot/goal.go  credit-runner  savepointforget
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
 internal/bot/invariants.go  credit-runner  econlinequiet
@@ -367,12 +371,16 @@ internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/routeguard.go  credit-runner  stallroot2
 internal/bot/routeguard.go  credit-runner  towernomerc
+internal/bot/savepoint.go  credit-runner  savepointforget
+internal/bot/savepointforget_test.go  credit-runner  savepointforget
 internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/stallroot3_test.go  credit-runner  stallroot3
 internal/bot/ticklog_test.go  credit-runner  shadowout
+internal/bot/tripreturn.go  credit-runner  returnfieldwalk
+internal/bot/tripreturn_walk_test.go  credit-runner  returnfieldwalk
 internal/combat/  credit-runner  census2bh
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
@@ -649,6 +657,8 @@ tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/andyrecert.sh  live-agent  runsuffix
+tools/provingground/andyrecert_test.py  live-agent  runsuffix
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow

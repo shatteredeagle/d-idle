@@ -163,6 +163,9 @@ func (r *Runner) savePointStep(ctx context.Context, s *d2.Snapshot, c control) b
 		return true
 	}
 	r.syncTaskGame()
+	// The relaunch is a new game. d2d has no menu poll, so the observer's newGames does not move and syncGames cannot
+	// forget: the old cleared set made noTarget start a second game right after this one (215 of 249 save points, run ND6110).
+	r.forgetGame()
 	return true
 }
 
