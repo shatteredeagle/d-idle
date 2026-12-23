@@ -295,3 +295,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75533 gswire | #3 | Live check: a gsarm earned arm with leveler.gearScore=2 logs derived gear decisions next to the weights score (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75543 amazonrowline | #3 | Live check: an earned Amazon Andariel arm shows retreats later than 51-67 percent life and no more deaths per run than seed 6212 (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75544 amazonbowup | #3 | Live check: an earned Amazon run shows zone entry dmg above 1-4 before the first board run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75547 potiontier | #3 | Live check: an earned Amazon run buys Light Healing or better once the vendor stocks it (live check) | live drill on the sandbox, fresh hero, per the card result | open |

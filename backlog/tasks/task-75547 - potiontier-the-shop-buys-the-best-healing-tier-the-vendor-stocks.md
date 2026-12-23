@@ -1,10 +1,11 @@
 ---
 id: TASK-75547
 title: 'potiontier: the shop buys the best healing tier the vendor stocks'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T13:01:00Z'
+updated_date: '2026-12-23T14:43:00Z'
 labels:
   - bot
   - bot-fix
