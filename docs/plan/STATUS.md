@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
+- e134789961 12-23 07:59 `Merge branch 'main' into amazonstudy2` (-)
 - ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 - 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
 - 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
@@ -433,6 +435,4 @@
 - a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
 - 0337bd96c0 12-23 07:38 `Merge remote-tracking branch 'origin/main' into agent/gscombine` (-)
 - 2fd2f44725 12-23 07:38 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
-- 1a0d506245 12-23 07:36 `Merge branch 'main' into gsderivecards` (-)
-- 74e06a629d 12-23 07:31 `Merge agent/gsmanafile2: Merge branch 'main' into gsmanafile2` (gsmanafile2)
 <!-- statusgen:end -->
