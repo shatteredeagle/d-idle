@@ -16,7 +16,7 @@ priority: medium
 ordinal: 69252000
 card: "bossready-ui"
 branch: agent/bossreadyui
-result: 'Live quest strip shows act meter and boss readiness line from bossReady; meter only when absent. Needs a small patch outside owns to go live (QuestBoard.raw, live.dart passes quests:). Not verified live; goldens not regenerated (Linux).'
+result: 'Live quest strip shows act meter and boss readiness line from bossReady, wired through QuestBoard.raw and LivePanel; meter only when absent. Not verified live; goldens not regenerated (Linux), AC3 open.'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
@@ -25,9 +25,12 @@ owns:
   - "ui/lib/panels/quest_strip.dart"
   - "ui/lib/panels/quests.dart"
   - "ui/test/quest_strip_act_test.dart"
+  - "ui/lib/live/live_api.dart"
+  - "ui/lib/panels/live.dart"
+  - "ui/test/live_boss_ready_test.dart"
 exclusive: []
 contracts: []
-evidence: 'flutter test quest_strip_act_test quests_test live_test: 28 passed; flutter analyze clean'
+evidence: 'flutter test live_boss_ready quest_strip_act live quests live_view realbot: 44 passed; flutter analyze clean'
 ---
 
 ## Description
