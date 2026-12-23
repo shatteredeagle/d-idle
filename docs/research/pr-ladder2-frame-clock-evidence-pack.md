@@ -183,3 +183,6 @@ Re-run after the fixes (V run): `test_frame_clock`, `test_frame_clock_world`, `t
 ## Shared-file lines for the merger
 
 None (generated from the card).
+
+posted: 2026-12-23 PR opened https://github.com/psi29a/d2decomped/pull/1239 (fork branch ladder2-frame-clock, tip 524e2d0f0b) owner go: standing go + owner relay 2026-12-23 (coordinator)
+posted: 2026-12-23 PR1 comment on #855 (superseded by #1238 and #1239) https://github.com/psi29a/d2decomped/pull/855#issuecomment-8003309651 owner go: AskUserQuestion in the decomp lane session, text approved 2026-12-23
