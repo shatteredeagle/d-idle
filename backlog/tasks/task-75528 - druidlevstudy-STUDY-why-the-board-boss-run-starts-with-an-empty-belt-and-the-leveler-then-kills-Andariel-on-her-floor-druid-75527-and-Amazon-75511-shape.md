@@ -18,9 +18,10 @@ branch: agent/druidlevstudy
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "doc only; not verified live. Cause: the pull starts with 3 potions that the 75 percent drink line spends in 44 s; no staging portal (one scroll) so no staged retreat; the leveler kill comes from BackToField taking a stale standing portal after a walk home (landed on Andariel floor), not from the quest step."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+evidence: "streamed zstdcat|grep of the Druid 6283 bot log (415619 lines) and code reads, file:line in the doc; tools/preflight-local.sh last line in the report"
 live_check: "n/a: doc only; fix cards follow once the cause is V"
 started: 2026-12-23
 owns:
@@ -37,7 +38,7 @@ Coordinator order 2026-12-23. Same shape as Amazon 6210 (docs/probes/amazonboss-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc names why a board boss run starts and retreats with an empty belt (is the act gate / board readiness ignoring potions: file:line of the supply check, or of the missing one), V/U tagged with log counts
-- [ ] #2 doc says whether a failed board retreat should block the leveler from the boss floor for N minutes, which code path sends the leveler to Go to Catacombs level 4 (Level up to 18) and what it would take; ranked fixes with the owning lane; no code edited
+- [x] #1 doc names why a board boss run starts and retreats with an empty belt (is the act gate / board readiness ignoring potions: file:line of the supply check, or of the missing one), V/U tagged with log counts
+- [x] #2 doc says whether a failed board retreat should block the leveler from the boss floor for N minutes, which code path sends the leveler to Go to Catacombs level 4 (Level up to 18) and what it would take; ranked fixes with the owning lane; no code edited
 - [ ] #3 Live check: n/a: doc only; fix cards follow once the cause is V (live check)
 <!-- AC:END -->
