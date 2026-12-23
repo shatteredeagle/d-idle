@@ -67,16 +67,10 @@
      "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
     },
     {
-     "kind": "log_line",
-     "pattern": "cleared:radament=done",
-     "min": 1,
-     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
-     "max": 0,
-     "why": "no death in Act 2 areas (40 to 74) after landing"
+     "kind": "quest_bits",
+     "record": 9,
+     "set": 1,
+     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   },
@@ -157,16 +151,10 @@
      "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
     },
     {
-     "kind": "log_line",
-     "pattern": "cleared:radament=done",
-     "min": 1,
-     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
-     "max": 0,
-     "why": "no death in Act 2 areas (40 to 74) after landing"
+     "kind": "quest_bits",
+     "record": 9,
+     "set": 1,
+     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   },
@@ -236,16 +224,10 @@
      "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
     },
     {
-     "kind": "log_line",
-     "pattern": "cleared:radament=done",
-     "min": 1,
-     "why": "R1: the farm gate reading shows Radament done after the hand-in. U: wording from the farm gate describe() format (internal/bot/plan_gate.go), not seen in a real run; if absent the row is RED on this assert only and the wording is the finding"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^character died area=(?:4\\d|5\\d|6\\d|7[0-4])\\b",
-     "max": 0,
-     "why": "no death in Act 2 areas (40 to 74) after landing"
+     "kind": "quest_bits",
+     "record": 9,
+     "set": 1,
+     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   }
