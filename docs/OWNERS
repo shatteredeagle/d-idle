@@ -399,6 +399,7 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  causefields-portal
 internal/combat/fighter.go  credit-runner  drinkevents
+internal/combat/fighter.go  credit-runner  leavefallog
 internal/combat/fighter.go  credit-runner  obsdps
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/leavefalllog_test.go  credit-runner  leavefallog

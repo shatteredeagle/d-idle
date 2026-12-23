@@ -347,7 +347,7 @@
 | baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | tsd4 | proposed | - | `docs/research/timedstate-d4-gate.md`<br>`tools/emu/tsd4_put.py`<br>`tools/emu/tsd4_rows.py` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
-| leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go` | - |
+| leavefallog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/leavefalllog_test.go`<br>`internal/combat/fighter.go` | - |
 | manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
 | cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
@@ -415,6 +415,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
+- cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 - bd6fd0248a 12-22 21:18 `Merge agent/board-1222d: Merge branch 'main' into board-1222d` (board-1222d)
 - 9683786553 12-22 21:16 `Merge branch 'main' into board-1222d` (-)
 - 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
@@ -423,6 +425,4 @@
 - 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
 - 69ce1ec7f5 12-22 20:59 `Merge branch 'main' into remotectl` (-)
 - b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
-- 4d2428a1b8 12-22 20:59 `Merge branch 'main' into cloneleak` (-)
-- bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
 <!-- statusgen:end -->
