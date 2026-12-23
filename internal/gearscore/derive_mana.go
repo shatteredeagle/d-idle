@@ -169,5 +169,5 @@ func (mw ManaWeights) Value(it Item) float64 {
 // ScoreWithMana is Score with the max mana and mana recovery terms replaced by the derived worth (and energy,
 // per-level mana and mana after kill added); every other term is SoloLeveling's.
 func (w *Weights) ScoreWithMana(it Item, h Hero, replaced *Item, mw ManaWeights) (Result, error) {
-	return w.score(it, h, replaced, nil, nil, &mw)
+	return w.score(it, h, replaced, nil, nil, &mw, nil)
 }

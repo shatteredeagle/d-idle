@@ -161,6 +161,7 @@ cmd/d2bot/necroplay_test.go  credit-runner  necroband
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/resource_test.go  credit-runner  census3h
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
+cmd/d2bot/townforward.go  credit-runner  amazonrebuybot
 cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
@@ -268,6 +269,7 @@ docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxlabcut
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
+docs/probes/fork-rebase-20261221-switch.md  credit-runner  rebasepga
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/gsmanadata-study-2026-12-23.md  credit-runner  gsmanadata
 docs/probes/gswire-study-2026-12-23.md  credit-runner  gswire
@@ -328,6 +330,7 @@ internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/amazonrebuybot_test.go  credit-runner  amazonrebuybot
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/backfieldbot_test.go  credit-runner  backfieldbot
 internal/bot/boardmode.go  credit-runner  slpalholdwake
@@ -340,6 +343,7 @@ internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/farmreset.go  credit-runner  freshgame
 internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
+internal/bot/goal.go  credit-runner  amazonrebuybot
 internal/bot/goal.go  credit-runner  goalpatch
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
@@ -476,8 +480,12 @@ internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/combine.go  credit-runner  gscombine
 internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
+internal/gearscore/manadata.go  credit-runner  gsmanafile
+internal/gearscore/manadata.json  credit-runner  gsmanafile
+internal/gearscore/manadata_test.go  credit-runner  gsmanafile
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
+internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
@@ -571,6 +579,8 @@ internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/rebuy.go  credit-runner  amazonrebuybot
+internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/town_test.go  credit-runner  backfieldhero
@@ -658,6 +668,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-paladin-hammerdinzea
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/manage.json  credit-runner  pgequipfix
 tools/provingground/scenarios/necro.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/palrepl.json  live-agent  palrepl
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm

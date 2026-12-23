@@ -11,6 +11,9 @@ import (
 // Probe amazoncast-cause-2026-12-23: a bow-build Amazon wearing a melee weapon casts plain Attack. The poverty rebuy now
 // also replaces a worn weapon the build's main attack (table data) cannot use, but only with one that can.
 func weaponRig(t *testing.T, cls d2.Class, build, worn string, gold int) *rig {
+	if err := gear.Available(); err != nil {
+		t.Skip(err) // CI has no game tables (card gstablesskip)
+	}
 	r := earlyRig(t, cls, 14)
 	r.Env.Tune.Resource.GearDecisions = 1
 	r.W.Player.Gold = gold
