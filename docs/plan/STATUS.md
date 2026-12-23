@@ -354,7 +354,6 @@
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyapi | proposed | - | `internal/watch/notifyapi.go`<br>`internal/watch/notifyapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/glance.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/testdata/`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |

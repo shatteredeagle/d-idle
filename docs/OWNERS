@@ -222,7 +222,6 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/contracts/town-basics.md  credit-runner  manatripgate
-docs/contracts/watch-api/  credit-runner  notifyapi
 docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
@@ -306,7 +305,6 @@ docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
 docs/watch-api.md  credit-runner  bossreadydoc
-docs/watch-api.md  credit-runner  notifyapi
 docs/watch-api.md  credit-runner  pprofroutes
 internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
@@ -559,16 +557,10 @@ internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/watch/funwire.go  credit-runner  notifyapi
-internal/watch/glance.go  credit-runner  notifyapi
 internal/watch/herostrip_test.go  credit-runner  slgate-none
-internal/watch/notifyapi.go  credit-runner  notifyapi
-internal/watch/notifyapi_test.go  credit-runner  notifyapi
 internal/watch/pprofapi.go  credit-runner  pprofroutes
 internal/watch/pprofapi_test.go  credit-runner  pprofroutes
-internal/watch/testdata/  credit-runner  notifyapi
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
-internal/watch/vaultapi.go  credit-runner  notifyapi
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  decisions1222
