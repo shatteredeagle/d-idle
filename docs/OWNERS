@@ -486,12 +486,15 @@ internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
+internal/leveler/amazonbowlev_test.go  credit-runner  amazonbowlev
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/gearscore.go  credit-runner  amazonbowlev
+internal/leveler/score.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/loot/loot.go  credit-runner  amazonbowup

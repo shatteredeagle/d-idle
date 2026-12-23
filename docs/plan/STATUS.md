@@ -382,6 +382,7 @@
 | potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
 | darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
+| amazonbowlev | in-progress | - | `internal/leveler/score.go`<br>`internal/leveler/amazonbowlev_test.go`<br>`internal/leveler/gearscore.go` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -429,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
+- 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
 - 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
 - 26a3b81e9e 12-23 08:52 `Merge branch 'main' into gsmode` (-)
 - d83cd1f27a 12-23 08:46 `Merge agent/amazonretreatloop: Merge branch 'main' into amazonretreatloop` (amazonretreatloop)
@@ -437,6 +440,4 @@
 - 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
 - 22b24e805c 12-23 08:22 `Merge agent/amazonrowline: amazonrowline: Amazon scoped Andariel row back to 45/60` (amazonrowline)
 - bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
-- 703b090186 12-23 08:18 `Merge branch 'main' into gswire` (-)
-- 3a967cf3da 12-23 08:12 `Merge agent/amazoncards: Merge branch 'main' into amazoncards` (amazoncards)
 <!-- statusgen:end -->
