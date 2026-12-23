@@ -18,7 +18,8 @@ branch: agent/amazoncastbug
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "doc only; not verified live. Cause: the Amazon never wields a bow or crossbow (leveler slotsFor bans launchers, sololeveling_amazon_start has no main_attack, loot sells bows); run L only got a crossbow from a death-triggered poverty rebuy."
+evidence: "zstdcat greps of the R and L bot logs (counts in docs/probes/amazoncast-cause-2026-12-23.md); code read at file:line; tools/preflight-local.sh"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Amazon rerun logs Magic Arrow or Exploding Arrow skill hits, not only Attack"
@@ -37,6 +38,6 @@ U today. Run R (night-2026-12-23-R/SXAM6210): 155400 Attack hits, 1 Fire Arrow. 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cause named: why run R of seed 6210 cast only Attack (skill points, hotkeys, profile band, bow vs spear, requires) with log counts
+- [x] #1 cause named: why run R of seed 6210 cast only Attack (skill points, hotkeys, profile band, bow vs spear, requires) with log counts
 - [ ] #2 Live check: an earned Amazon rerun logs Magic Arrow or Exploding Arrow skill hits, not only Attack (live check)
 <!-- AC:END -->
