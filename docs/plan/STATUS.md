@@ -376,7 +376,7 @@
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
-| bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
+| bosskitbudget | proposed | - | `internal/bot/bossgold.go`<br>`internal/bot/bossgold_test.go`<br>`internal/bot/resource.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/task.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/encounters.json` | - |
 | potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
 | darkonecrowd | proposed | - | `internal/boss/encounters.json` | - |
@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0e40ff9718 12-23 09:06 `Merge agent/bosskitbudget: Merge branch 'main' into bosskitbudget` (bosskitbudget)
+- 75b0c0e859 12-23 09:02 `Merge branch 'main' into bosskitbudget` (-)
 - 4c6556862d 12-23 08:55 `Merge agent/amazonbowlev: Merge branch 'main' into amazonbowlev` (amazonbowlev)
 - 0cd56d565a 12-23 08:54 `Merge branch 'main' into amazonbowlev` (-)
 - 9f0a268f25 12-23 08:53 `Merge agent/gsmode: Merge branch 'main' into gsmode` (gsmode)
@@ -437,6 +439,4 @@
 - 7d4e0f15b6 12-23 08:43 `Merge branch 'main' into amazonretreatloop` (-)
 - 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
 - 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
-- 22b24e805c 12-23 08:22 `Merge agent/amazonrowline: amazonrowline: Amazon scoped Andariel row back to 45/60` (amazonrowline)
-- bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
 <!-- statusgen:end -->
