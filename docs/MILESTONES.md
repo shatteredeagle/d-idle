@@ -49,10 +49,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1401 | 1059 | 2 | 0 | 160 | 0 | 141 | 76% | 2026-12-23 | 392 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| m-14 Proving Ground and lab | 248 | 176 | 0 | 0 | 22 | 0 | 47 | 71% | 2026-12-23 | 149 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 212 | 0 | 0 | 14 | 0 | 12 | 89% | 2026-12-23 | 34 | TASK-74697 uiarthero2, TASK-74699 artserve, TASK-74321 planswitchdrill |
 | m-8 Fork and upstream sync | 43 | 28 | 0 | 0 | 1 | 0 | 14 | 65% | 2026-12-22 | 33 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-10 Backlog and merge tooling | 108 | 99 | 0 | 0 | 3 | 0 | 6 | 92% | 2026-12-22 | 12 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
-| m-14 Proving Ground and lab | 240 | 175 | 0 | 0 | 22 | 0 | 40 | 73% | 2026-12-22 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-18 Upstream PRs (decomp) | 162 | 161 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-22 | 1 | - |
 | m-21 Bot core and arbiter | 218 | 186 | 0 | 0 | 24 | 0 | 4 | 85% | 2026-12-22 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 11 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |

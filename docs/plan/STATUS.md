@@ -362,6 +362,13 @@
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go` | - |
+| gswtsl | proposed | - | `internal/gearscore/` | - |
+| gsunknown | proposed | - | `internal/leveler/gearscore.go` | - |
+| gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
+| gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
+| slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
+| slstudy | proposed | - | `docs/research/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -408,6 +415,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bd6fd0248a 12-22 21:18 `Merge agent/board-1222d: Merge branch 'main' into board-1222d` (board-1222d)
+- 9683786553 12-22 21:16 `Merge branch 'main' into board-1222d` (-)
 - 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
 - 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
 - 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
@@ -416,6 +425,4 @@
 - b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
 - 4d2428a1b8 12-22 20:59 `Merge branch 'main' into cloneleak` (-)
 - bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
-- cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
-- d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
 <!-- statusgen:end -->

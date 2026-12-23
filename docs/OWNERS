@@ -193,6 +193,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/doorbench/variants.json  credit-runner  doorvariants
+data/gearTiers/assassin.json  credit-runner  gstiers
+data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
@@ -294,6 +296,7 @@ docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/process/queue-changes-2026-12-21.md  live-agent  procq
 docs/process/queue-feeder.md  credit-runner  feederdry
 docs/process/queue-feeder.md  credit-runner  queuefeeder
+docs/research/  user  slstudy
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
@@ -469,12 +472,14 @@ internal/env/tuning_town.go  credit-runner  census1-hero
 internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  census3h
 internal/gear/gear.go  credit-runner  necroslstart
+internal/gearscore/  credit-runner  gswtsl
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/gearscore.go  credit-runner  gsunknown
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -503,6 +508,7 @@ internal/plandata/admission.json  live-agent  monasteryfloors
 internal/plandata/admission_test.go  credit-runner  andygate
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
+internal/plandata/build-catalog.json  credit-runner  slbuildsdata
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necroslstart
 internal/plandata/build-sololeveling_amazon_javazon.json  credit-runner  amazonslammo
 internal/plandata/build-sololeveling_amazon_leveling.json  credit-runner  amazonslammo
@@ -617,8 +623,12 @@ tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/barbdruidrows.json  live-agent  slclassrecert-data
+tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
+tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  act2entryrow
+tools/provingground/scenarios/levelfresh.json  credit-runner  gsrows
+tools/provingground/scenarios/levelfresh.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
@@ -630,6 +640,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-paladin-hammerdinzea
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/necro.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/palrepl.json  live-agent  palrepl
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab

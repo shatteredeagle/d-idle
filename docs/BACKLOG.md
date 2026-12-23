@@ -2254,6 +2254,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - cloneleak: test_generators_env clones with --shared so a killed run leaves a few KB, not 860 MB in /tmp (TASK-75464, merged 2026-12-22, acceptance 1 of 2): test_matrix_identical clones with --shared (alternates) instead of --no-hardlinks, so a killed run leaves a small clone; python3 -I tools/ci/test_generators_env.py: 3 tests OK (51 s); not verified live. <!--sg:agent/cloneleak-->
 - obsdps: log the observed damage rate of the portal guard once per boss fight (TASK-75460, merged 2026-12-22, acceptance 0 of 2): not started: card only <!--sg:agent/obsdps-->
 - remotectl: supervise.sh removes --remote-control from CLAUDE_ARGS for every lane except the coordinator (TASK-75467, merged 2026-12-22, acceptance 1 of 2): supervise.sh effective_args removes --remote-control <s> and --remote-control=<s> for every lane except the coordinator; supervise_test.sh has two new cases (fails on the old script, V); not verified live. <!--sg:agent/remotectl-->
+- gswtsl: per-class SoloLeveling gear weights in weights.json (TASK-75478, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/board-1222d-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
