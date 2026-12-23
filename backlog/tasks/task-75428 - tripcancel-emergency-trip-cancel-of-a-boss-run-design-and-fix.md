@@ -1,7 +1,7 @@
 ---
 id: TASK-75428
 title: 'tripcancel: emergency trip cancel of a boss run, design and fix'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:32:00Z'
