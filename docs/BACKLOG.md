@@ -2242,6 +2242,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - armspause: amended A3, bot.deathPauseResumeMin allowed in new lab arms (TASK-75455, merged 2026-12-22, acceptance 2 of 3): arms.txt allow line plus 8 arm lines, checker and tests updated; offline only, not verified live <!--sg:agent/armspause-->
 - startstamp2: finish.py compares a result''s date with the branch''s first commit and the evidence dates (TASK-75427, merged 2026-12-22, acceptance 1 of 2): finish.py refuses results/evidence dated before started: or the branch's first commit unless --note; offline, not live <!--sg:agent/startstamp2-->
 - itemsreply: bot copes with the runner-line items reply (+50% Damage to Undead tooltip line) (TASK-75451, merged 2026-12-22, acceptance 0 of 1): test only, not verified live: ParseItems copes with the runner-line items reply (sorc, pal, necro); only display code reads Tooltip <!--sg:agent/itemsreply-->
+- notifywire: cmd/d2bot creates NotifyAPI, binds the desk and sets Fun.Notify (TASK-75476, merged 2026-12-22, acceptance 0 of 3): not started: card only <!--sg:agent/notifywire-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

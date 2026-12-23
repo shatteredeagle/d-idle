@@ -354,6 +354,7 @@
 | notifyapi | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
+| notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -400,6 +401,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be7e7fd4cb 12-22 19:59 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
+- 5591db0d41 12-22 19:57 `Merge branch 'main' into notifywire` (-)
 - fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
 - 58d439531a 12-22 19:50 `Merge branch 'main' into itemsreply` (-)
 - aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
@@ -408,6 +411,4 @@
 - c244b41c9f 12-22 19:44 `Merge agent/necroab: Merge branch 'main' into necroab` (necroab)
 - 3e8944d113 12-22 19:37 `Merge branch 'main' into startstamp2` (-)
 - 4430fb1167 12-22 19:37 `Merge branch 'main' into armspause` (-)
-- 87361facbd 12-22 19:37 `Merge branch 'main' into hashclassdata` (-)
-- 6cde6ad146 12-22 19:37 `Merge branch 'main' into necroab` (-)
 <!-- statusgen:end -->
