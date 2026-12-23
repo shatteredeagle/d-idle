@@ -1,10 +1,11 @@
 ---
 id: TASK-75500
 title: 'gsderiverate: FCR and IAS by frame breakpoints in the derived score'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:49:00Z'
+updated_date: '2026-12-23T12:03:00Z'
 labels:
   - bot
   - feature

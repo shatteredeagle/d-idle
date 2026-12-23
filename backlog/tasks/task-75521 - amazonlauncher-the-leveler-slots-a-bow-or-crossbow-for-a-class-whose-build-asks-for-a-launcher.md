@@ -1,10 +1,13 @@
 ---
 id: TASK-75521
-title: 'amazonlauncher: the leveler slots a bow or crossbow for a class whose build asks for a launcher'
-status: Proposed
+title: >-
+  amazonlauncher: the leveler slots a bow or crossbow for a class whose build
+  asks for a launcher
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T07:39:00Z'
+updated_date: '2026-12-23T12:02:00Z'
 labels:
   - bot
   - bot-fix

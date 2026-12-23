@@ -1,10 +1,13 @@
 ---
 id: TASK-75502
-title: 'gsmana: mana pool and recovery in the derived score against the main attack''s mana per second'
-status: Proposed
+title: >-
+  gsmana: mana pool and recovery in the derived score against the main attack's
+  mana per second
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:50:00Z'
+updated_date: '2026-12-23T12:03:00Z'
 labels:
   - bot
   - feature
