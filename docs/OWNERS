@@ -240,6 +240,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3b
 docs/knobs.md  credit-runner  census3h
+docs/official-rows.md  credit-runner  stopgracecap
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -247,6 +248,8 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
+docs/probes/amazoncast-cause-2026-12-23.md  credit-runner  amazoncastbug
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -557,6 +560,8 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  stopgracecap
+internal/scenario/official_test.go  credit-runner  stopgracecap
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/scenario.go  credit-runner  doorstage
 internal/scenario/setup.go  credit-runner  doorstage
