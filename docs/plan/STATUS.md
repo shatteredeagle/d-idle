@@ -363,7 +363,6 @@
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
-| gsadapter | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go` | - |
 | notifyassign | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/notifyassign_test.go` | - |
 | gsseeds | proposed | - | `data/seeds/heldout.d/gsseeds.json` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
