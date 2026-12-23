@@ -340,6 +340,7 @@ internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/admission_test.go  credit-runner  slroadfloors
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/backfieldbot_test.go  credit-runner  backfieldbot
 internal/bot/boardmode.go  credit-runner  slpalholdwake
@@ -351,6 +352,7 @@ internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/corpsereset.go  credit-runner  freshgame
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
+internal/bot/earlyroute_test.go  credit-runner  slroadfloors
 internal/bot/farmreset.go  credit-runner  freshgame
 internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
@@ -362,6 +364,7 @@ internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/kitgate.go  credit-runner  kitcountmp
 internal/bot/kitgate_test.go  credit-runner  kitcountmp
+internal/bot/kitplan_test.go  credit-runner  slroadfloors
 internal/bot/loop.go  credit-runner  backfieldbot
 internal/bot/observe.go  credit-runner  bosskitbudget
 internal/bot/observe.go  credit-runner  observeonce
@@ -490,6 +493,7 @@ internal/env/tuning_respec.go  credit-runner  census2-bot
 internal/env/tuning_respec.go  credit-runner  slrespecon
 internal/env/tuning_route.go  credit-runner  census1-bot
 internal/env/tuning_route.go  credit-runner  census2-bot
+internal/env/tuning_route.go  credit-runner  slroadfloors
 internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
@@ -645,6 +649,7 @@ release/gates.json  credit-runner  census3h
 release/gates.json  credit-runner  decisions1222
 release/gates.json  credit-runner  slbuildsdata
 release/gates.json  credit-runner  slgate-none
+release/gates.json  credit-runner  slroadfloors
 tools/backlog/finish.py  credit-runner  startstamp2
 tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
 tools/backlog/hygiene.py  credit-runner  epichyg
