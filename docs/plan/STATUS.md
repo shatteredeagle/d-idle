@@ -386,6 +386,9 @@
 | savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
 | tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
+| amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
+| amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
+| amazonrebuy | proposed | - | `internal/town/rebuy.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -432,6 +435,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f6411879b 12-23 03:13 `Merge agent/amazonherocards: Merge branch 'main' into amazonherocards` (amazonherocards)
+- 138ba7bdf4 12-23 03:11 `Merge branch 'main' into amazonherocards` (-)
 - 01ffd807b2 12-23 02:57 `Merge agent/tapcap2: Merge branch 'main' into tapcap2` (tapcap2)
 - 06c2417cec 12-23 02:56 `Merge agent/andyhold: Merge branch 'main' into andyhold` (andyhold)
 - 6756952144 12-23 02:54 `Merge branch 'main' into tapcap2` (-)
@@ -440,6 +445,4 @@
 - ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
 - 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
 - d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
-- 1a56c1a67c 12-23 02:35 `Merge agent/savepointforget: Merge branch 'main' into savepointforget` (savepointforget)
-- 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
 <!-- statusgen:end -->

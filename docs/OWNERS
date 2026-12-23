@@ -488,6 +488,8 @@ internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/env/tuning_town.go  credit-runner  census2bh
 internal/env/tuning_town.go  credit-runner  census3h
+internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
+internal/gear/gear.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  necroslstart
 internal/gearscore/  credit-runner  gscorpus
 internal/gearscore/  credit-runner  gsderivedef
@@ -513,6 +515,7 @@ internal/leveler/gearscore_scenarios_test.go  credit-runner  gssrcfixbot
 internal/leveler/gearscore_test.go  credit-runner  gssrcfixbot
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
+internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
@@ -605,6 +608,7 @@ internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/rebuy.go  credit-runner  amazonrebuy
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/watch/herostrip_test.go  credit-runner  slgate-none
