@@ -602,3 +602,53 @@ func TestRetreatRuleDrinkThenRetreat(t *testing.T) {
 		}
 	}
 }
+
+// Card amazonretreatloop: the loop guards hold a retreat back before the first attack (cap) and while the boss shows no
+// progress since the last trip, unless a crowd stands. Rows without the fields behave as before. Two builds: the Amazon row
+// (guards on in the data) and the Sorceress row with the same guards set on a copy.
+func TestRetreatLoopGuards(t *testing.T) {
+	for _, c := range []struct {
+		class string
+		melee bool
+	}{{"amazon", false}, {"sorceress", false}} {
+		e, ok, err := pickEncounter(NameAndariel, Hero{Class: c.class, Melee: c.melee})
+		if !ok || err != nil {
+			t.Fatalf("%s: no row (%v)", c.class, err)
+		}
+		if c.class == "amazon" && (e.MaxPreAttackRetreats <= 0 || !e.RetreatNeedsProgress) {
+			t.Fatalf("amazon row lost its guards: %+v", e)
+		}
+		off := e
+		off.MaxPreAttackRetreats, off.RetreatNeedsProgress = 0, false
+		e.MaxPreAttackRetreats, e.RetreatNeedsProgress = 2, true
+		boss := func(pct int) Mon { return Mon{Mode: 1, MaxLife: 100, LifePct: pct} }
+		for _, k := range []struct {
+			name    string
+			trips   int
+			phases  []string
+			last    int // boss pct plus one at the last retreat, 0 = unseen
+			bossNow int
+			crowd   int
+			want    bool
+			wantOff bool
+		}{
+			{"first retreat", 0, nil, 0, 100, 0, false, false},
+			{"pre-attack cap reached", 2, []string{"stage"}, 0, 100, 0, true, false},
+			{"pre-attack cap, crowd stands", 2, []string{"stage"}, 0, 100, e.CrowdN, false, false},
+			{"after attack, no progress", 2, []string{"attack"}, 91, 90, 0, true, false},
+			{"after attack, progress", 2, []string{"attack"}, 91, 60, 0, false, false},
+			{"after attack, no progress, crowd", 2, []string{"attack"}, 91, 95, e.CrowdN, false, false},
+			{"after attack, boss unseen at last trip", 2, []string{"attack"}, 0, 100, 0, false, false},
+		} {
+			r := &runner{trips: k.trips, lastRetreatBoss: k.last}
+			r.res.Phases = k.phases
+			r.st.Last = boss(k.bossNow)
+			if got := r.retreatHeld(&e, k.crowd); got != k.want {
+				t.Errorf("%s %s: held %v, want %v", c.class, k.name, got, k.want)
+			}
+			if got := r.retreatHeld(&off, k.crowd); got {
+				t.Errorf("%s %s: row without the fields held a retreat", c.class, k.name)
+			}
+		}
+	}
+}
