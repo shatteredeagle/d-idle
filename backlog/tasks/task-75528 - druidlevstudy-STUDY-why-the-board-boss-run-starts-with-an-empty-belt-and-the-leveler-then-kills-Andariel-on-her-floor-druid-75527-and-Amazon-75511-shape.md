@@ -17,7 +17,7 @@ priority: medium
 ordinal: 69290000
 card: "druidlevstudy"
 no_milestone: "study first for lab card 75527 druidlev (agent/druidleveler 321ca5b9c2) and 75511 amazonboss"
-branch: agent/druidlevstudy
+branch: "agent/board-1223c"
 lane: next
 verify: live
 verified: U

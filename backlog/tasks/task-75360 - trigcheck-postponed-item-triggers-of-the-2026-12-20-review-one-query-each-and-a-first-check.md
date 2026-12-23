@@ -1,7 +1,7 @@
 ---
 id: TASK-75360
 title: 'trigcheck: postponed-item triggers of the 2026-12-20 review, one query each and a first check'
-status: Proposed
+status: "Done"
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:59:00Z'
@@ -14,10 +14,10 @@ priority: medium
 ordinal: 69219000
 card: "trigcheck"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
-branch: agent/trigcheck
+branch: "agent/board-1223c"
 lane: next
-verified: U
-controls: TODO
+verified: "offline"
+controls: "free: docs-only read of git and card files, no measured run"
 owns:
   - "docs/probes/postponed-triggers-2026-12-22.md"
 exclusive: []
