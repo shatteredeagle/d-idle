@@ -410,6 +410,8 @@
 | slgamble | proposed | - | `internal/town/gamble.go` | - |
 | slcubing | proposed | - | `internal/cubejobs/jobs.go` | - |
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
+| coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
+| act2fix1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -456,14 +458,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
+- 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
+- 1f59751098 12-23 12:56 `Merge branch 'main' into coldjnldoc` (-)
+- 24d55232db 12-23 12:38 `Merge branch 'main' into coldjnldoc` (-)
+- 926a81c2e4 12-23 12:35 `Merge agent/ladder2: Merge branch 'main' into ladder2` (ladder2)
+- 5912ee1e40 12-23 12:33 `Merge branch 'main' into ladder2` (-)
 - c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
 - f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
 - e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
 - 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
-- bce069ccb7 12-23 12:09 `Merge agent/slcards: Merge branch 'main' into slcards` (slcards)
-- 6d32c05f61 12-23 12:06 `Merge branch 'main' into slcards` (-)
-- bd556eca0f 12-23 12:05 `Merge agent/dolab: dolab: lane label` (dolab)
-- 39dab0f134 12-23 11:45 `Merge branch 'main' into act2rows1` (-)
-- 6909671b8e 12-23 11:40 `Merge branch 'main' into runjanitor2` (-)
-- df0883504d 12-23 11:28 `Merge branch 'main' into act2rows1` (-)
 <!-- statusgen:end -->
