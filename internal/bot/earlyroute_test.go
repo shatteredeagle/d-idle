@@ -27,7 +27,7 @@ func TestEarlyRoadKitIsAnEntryRule(t *testing.T) {
 			{lair1, 30, ""},
 			{lair1, 12, "needed for the act2_maggot_lair road"},
 		} {
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Route.RoadFloorsOff = 0 })
 			g.w.set(func(w *world) {
 				w.class, w.level, w.area, w.maxL, w.life = class, tc.level, tc.area, 1400, 1400
 				var keep []d2.Unit
@@ -110,13 +110,19 @@ func TestObjectiveKitRefusalWithoutPortalWalksHome(t *testing.T) {
 	}
 }
 
-// route.roadFloorsOff 1 lifts the level and life floors of the roads and keeps the kit; the default (0) keeps today's refusal.
+// route.roadFloorsOff 1 lifts the level and life floors of the roads and keeps the kit; the default is 1 since card slroadfloors (owner 2026-12-23); 0 keeps the old refusal.
 func TestRoadFloorsOffKnob(t *testing.T) {
 	const lair3 = 64
-	if env.DefaultRouteTuning().RoadFloorsOff != 0 {
-		t.Fatal("route.roadFloorsOff must default to 0")
+	if env.DefaultRouteTuning().RoadFloorsOff != 1 {
+		t.Fatal("route.roadFloorsOff must default to 1")
 	}
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+		g.w.set(func(w *world) { w.class, w.level, w.area, w.maxL, w.life = class, 3, 62, 60, 60 })
+		g.r.poll()
+		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); strings.Contains(got, "needed for the act2_maggot_lair road") {
+			t.Errorf("%v shipped default: %q, floors must be off", class, got)
+		}
 		for _, off := range []int{0, 1} {
 			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Route.RoadFloorsOff = off })
 			g.w.set(func(w *world) { w.class, w.level, w.area, w.maxL, w.life = class, 3, 62, 60, 60 })
@@ -136,6 +142,7 @@ func TestRoadFloorsOffKnob(t *testing.T) {
 func brokeRig(t *testing.T, class d2.Class, waiveMin, gold int, logs *strings.Builder) *rig {
 	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
 		tu.Route.EarlyRoute = 1
+		tu.Route.RoadFloorsOff = 0
 		tu.Route.BrokeWaiveMin = waiveMin
 	})
 	if logs != nil {
