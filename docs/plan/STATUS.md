@@ -261,7 +261,6 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/druidstartband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`release/gates.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
 | slclassrecert-data | deferred | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
