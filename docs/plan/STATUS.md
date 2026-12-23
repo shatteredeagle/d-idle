@@ -340,6 +340,7 @@
 | doorwins | proposed | - | `docs/probes/doorwins-2026-12-22.md`<br>`data/seeds/heldout.d/doorwins.json` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
+| itemsreply | proposed | - | `internal/d2dctl/items_runnerline_test.go`<br>`internal/d2dctl/testdata/` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | hashclassdata | proposed | - | `docs/probes/hash-classdata-2026-12-22.md` | - |
 | armspause | proposed | - | `tools/provingground/arms.txt`<br>`tools/ci/knobs3way_check.py`<br>`tools/ci/test_knobs3way_check.py` | - |
@@ -399,6 +400,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fbf98d25f0 12-22 19:52 `Merge agent/itemsreply: Merge branch 'main' into itemsreply` (itemsreply)
+- 58d439531a 12-22 19:50 `Merge branch 'main' into itemsreply` (-)
 - aa8ef8936e 12-22 19:44 `Merge agent/startstamp2: Merge branch 'main' into startstamp2` (startstamp2)
 - 0e97b2917a 12-22 19:44 `Merge agent/armspause: Merge branch 'main' into armspause` (armspause)
 - 2b3154573c 12-22 19:44 `Merge agent/hashclassdata: Merge branch 'main' into hashclassdata` (hashclassdata)
@@ -407,6 +410,4 @@
 - 4430fb1167 12-22 19:37 `Merge branch 'main' into armspause` (-)
 - 87361facbd 12-22 19:37 `Merge branch 'main' into hashclassdata` (-)
 - 6cde6ad146 12-22 19:37 `Merge branch 'main' into necroab` (-)
-- 0eb685b70b 12-22 19:31 `Merge agent/slstat: Merge branch 'main' into slstat` (slstat)
-- 3d1437c2a2 12-22 19:28 `Merge branch 'main' into slstat` (-)
 <!-- statusgen:end -->

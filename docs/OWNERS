@@ -404,10 +404,12 @@ internal/d2/classtraits.go  credit-runner  archetypesrc
 internal/d2/classtraits.json  credit-runner  necromerc
 internal/d2/classtraits.json  credit-runner  palmercprayer
 internal/d2dctl/client.go  credit-runner  ticksync1
+internal/d2dctl/items_runnerline_test.go  credit-runner  itemsreply
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal_site_internal_test.go  credit-runner  ctlsite
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
+internal/d2dctl/testdata/  credit-runner  itemsreply
 internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
