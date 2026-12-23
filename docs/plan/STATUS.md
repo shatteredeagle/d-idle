@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7a08b280b 12-22 22:27 `Merge agent/gswtsl: Merge branch 'main' into gswtsl` (gswtsl)
+- 45ca7e1a8b 12-22 22:25 `Merge branch 'main' into gswtsl` (-)
 - c3cdce33f1 12-22 22:16 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
 - 4b99d92e1c 12-22 22:14 `Merge branch 'main' into notifywire` (-)
 - e86bffc9db 12-22 22:05 `Merge agent/gsunknown: Merge branch 'main' into gsunknown` (gsunknown)
@@ -420,6 +422,4 @@
 - aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
 - 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
 - a6b0fbbce3 12-22 21:45 `Merge branch 'main' into bossreadydoc` (-)
-- dc64fc1d17 12-22 21:37 `Merge agent/potiondrink2b: Merge branch 'main' into potiondrink2b` (potiondrink2b)
-- 563481758f 12-22 21:35 `Merge branch 'main' into potiondrink2b` (-)
 <!-- statusgen:end -->
