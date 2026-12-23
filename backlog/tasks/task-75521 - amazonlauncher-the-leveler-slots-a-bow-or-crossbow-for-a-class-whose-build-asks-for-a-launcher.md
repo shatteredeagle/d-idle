@@ -30,6 +30,7 @@ owns:
   - "internal/gear/gear.go"
   - "internal/combat/bandratchet_test.go"
   - "internal/plandata/build-sololeveling_amazon_start.json"
+  - "release/gates.json"
   - "internal/plandata/build-sololeveling_amazon_witchyzon.json"
   - "internal/plandata/build-sololeveling_amazon_javazon.json"
   - "internal/plandata/build-sololeveling_amazon_leveling.json"
