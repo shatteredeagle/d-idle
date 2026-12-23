@@ -1,0 +1,44 @@
+---
+id: TASK-75529
+title: 'backfieldhero: Town.BackToField refuses a standing portal whose recorded source differs from the wanted level'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-23T10:09:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-hero
+dependencies: []
+priority: medium
+ordinal: 69291000
+card: "backfieldhero"
+no_milestone: "from the druidlev study, ranked fix 1 (hero half)"
+branch: agent/backfieldhero
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home"
+started: 2026-12-23
+owns:
+  - "internal/town/trip.go"
+  - "internal/town/backtofield_stale_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Source: docs/probes/druidlev-cause-2026-12-23.md (agent/druidlevstudy f3cc15c43f; V): Druid earned row SXDR6283 (VOID): after a walk home returnToField ran BackToField(9) and took a STALE standing town portal (id 805306369) that led to area 37 ('wanted 9, in 37'); six stale-portal landings in the run, the sixth on Andariel's floor, so the leveler killed Andariel path=leveler. returnfieldwalk (5c08489f61) does not cover it (no too_weak refusal). Keep the VOID judge (official.go:366). Open (U): whether the game keeps the town portal open after a walk home (same portal id in the unit table on two trips). Bot companion: card backfieldbot (trip-return walk-out when BackToField refuses).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 BackToField (internal/town/trip.go:386) refuses a standing portal whose recorded source area differs from the wanted level, for every level (not only portal-only ones), returning an error the caller treats as 'walk instead'; test on two classes
+- [ ] #2 effcfg --app --check reported (expected no move)
+- [ ] #3 Live check: an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home (live check)
+<!-- AC:END -->
