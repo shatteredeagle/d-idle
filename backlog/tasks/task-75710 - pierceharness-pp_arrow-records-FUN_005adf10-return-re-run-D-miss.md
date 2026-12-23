@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69344000
 card: "pierceharness"
 no_milestone: "harness fix card for the lab lane, filed by pierceclose"
-branch: agent/pierceharness
+branch: agent/pierceclose
 lane: next
 verified: U
 owns:
