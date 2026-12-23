@@ -420,14 +420,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 67b82a49fd 12-23 11:24 `Merge agent/runjanitor: Merge branch 'main' into runjanitor` (runjanitor)
+- 775caee43f 12-23 11:24 `Merge agent/sl-audit: Merge branch 'main' into sl-audit` (sl-audit)
+- e1faeddedd 12-23 11:19 `Merge branch 'main' into runjanitor` (-)
+- 687049c7ee 12-23 11:19 `Merge branch 'main' into sl-audit` (-)
+- 4200c43e61 12-23 11:19 `Merge agent/ladder1: Merge branch 'main' into ladder1` (ladder1)
+- 02d1936f3f 12-23 11:14 `Merge branch 'main' into ladder1` (-)
 - ad56c38889 12-23 11:06 `Merge agent/act2plan: Merge branch 'main' into act2plan` (act2plan)
 - b323f21bf4 12-23 11:02 `Merge branch 'main' into act2plan` (-)
 - a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
 - 04553a8d82 12-23 10:47 `Merge branch 'main' into upstream15` (-)
-- 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
-- b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
-- 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
-- 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
-- 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
-- 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
 <!-- statusgen:end -->
