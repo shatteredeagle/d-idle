@@ -374,6 +374,7 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| ladder1 | proposed | - | `docs/research/pr-ladder1-determinism-tests-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -420,6 +421,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4200c43e61 12-23 11:19 `Merge agent/ladder1: Merge branch 'main' into ladder1` (ladder1)
+- 02d1936f3f 12-23 11:14 `Merge branch 'main' into ladder1` (-)
 - ad56c38889 12-23 11:06 `Merge agent/act2plan: Merge branch 'main' into act2plan` (act2plan)
 - b323f21bf4 12-23 11:02 `Merge branch 'main' into act2plan` (-)
 - a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
@@ -428,6 +431,4 @@
 - b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
 - 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
 - 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
-- 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
-- 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
 <!-- statusgen:end -->
