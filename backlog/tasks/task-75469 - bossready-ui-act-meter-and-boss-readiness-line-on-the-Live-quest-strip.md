@@ -1,7 +1,7 @@
 ---
 id: TASK-75469
 title: 'bossready-ui: act meter and boss readiness line on the Live quest strip'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:26:00Z'
@@ -10,17 +10,17 @@ labels:
   - feature
   - lane-ui
 milestone: m-19
-dependencies:
-  - TASK-75468
+dependencies: []
 priority: medium
 ordinal: 69252000
 card: "bossready-ui"
-branch: agent/bossreadyui
+branch: agent/board-1223b
 result: 'Live quest strip shows act meter and boss readiness line from bossReady, wired through QuestBoard.raw and LivePanel; meter only when absent. Not verified live; goldens not regenerated (Linux), AC3 open.'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 lane: next
 verified: U
+verify: live
 owns:
   - "ui/lib/panels/quest_strip.dart"
   - "ui/lib/panels/quests.dart"

@@ -1,10 +1,11 @@
 ---
 id: TASK-75526
 title: 'rebaseswitch: switch plan for the fork rebase 20261221 (doc only, no switch)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T09:29:00Z'
+updated_date: '2026-12-23T09:51:00Z'
 labels:
   - d2d
   - probe

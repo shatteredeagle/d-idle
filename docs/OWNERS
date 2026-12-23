@@ -196,7 +196,6 @@ data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
-data/seeds/heldout.d/barbdruidrows.json  live-agent  slclassrecert-data
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
@@ -269,7 +268,6 @@ docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxlabcut
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
-docs/probes/fork-rebase-20261221-switch.md  credit-runner  rebaseswitch
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/hash-classdata-2026-12-22.md  credit-runner  hashclassdata
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
@@ -555,7 +553,6 @@ internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
 internal/resource/tuning.go  credit-runner  census3h
-internal/scenario/barbdruidrows_test.go  live-agent  slclassrecert-data
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -654,12 +651,10 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
 tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
-tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
 tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
-tools/provingground/scenarios/barbdruidrows.json  live-agent  slclassrecert-data
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
@@ -668,7 +663,6 @@ tools/provingground/scenarios/levelfresh.json  credit-runner  gsarm
 tools/provingground/scenarios/levelfresh.json  credit-runner  gsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
-tools/provingground/scenarios/levelfresh.json  live-agent  act2bsmith
 tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  barbrecert
@@ -687,25 +681,15 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
 tools/provingground/scenarios/tiers.json  credit-runner  gsrows
-tools/provingground/scenarios/tiers.json  live-agent  act2bsmith
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
-tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
 tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  feederdry
 tools/queue-feeder_test.sh  credit-runner  queuefeeder
 ui/lib/data/  credit-runner  uiclient
-ui/lib/live/live_api.dart  credit-runner  bossready-ui
-ui/lib/panels/live.dart  credit-runner  bossready-ui
-ui/lib/panels/quest_strip.dart  credit-runner  bossready-ui
-ui/lib/panels/quests.dart  credit-runner  bossready-ui
-ui/lib/panels/settings.dart  credit-runner  notifyui
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
-ui/test/live_boss_ready_test.dart  credit-runner  bossready-ui
-ui/test/quest_strip_act_test.dart  credit-runner  bossready-ui
-ui/test/settings_test.dart  credit-runner  notifyui
 ui/test/sse_test.dart  credit-runner  uiclient
 # END GENERATED OWNERS
