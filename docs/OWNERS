@@ -239,7 +239,6 @@ docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3h
-docs/knobs.md  credit-runner  slandgate
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -339,10 +338,8 @@ internal/boss/yield_test.go  credit-runner  necrodoor
 internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
-internal/bot/actgate_test.go  credit-runner  slandgate
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
-internal/bot/andykit_test.go  credit-runner  slandgate
 internal/bot/backfieldbot_test.go  credit-runner  backfieldbot
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
@@ -364,7 +361,6 @@ internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/kitgate.go  credit-runner  kitcountmp
 internal/bot/kitgate_test.go  credit-runner  kitcountmp
-internal/bot/kitplan_test.go  credit-runner  slandgate
 internal/bot/loop.go  credit-runner  backfieldbot
 internal/bot/observe.go  credit-runner  bosskitbudget
 internal/bot/observe.go  credit-runner  observeonce
@@ -484,7 +480,6 @@ internal/env/tuning_nav.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  census1-bot
 internal/env/tuning_quests.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  palsldefault
-internal/env/tuning_quests.go  credit-runner  slandgate
 internal/env/tuning_resource.go  credit-runner  census1-hero
 internal/env/tuning_resource.go  credit-runner  census3h
 internal/env/tuning_resource.go  credit-runner  sloutofmana
@@ -538,7 +533,6 @@ internal/plandata/actgates.json  credit-runner  amazongate
 internal/plandata/actgates.json  credit-runner  barbgate
 internal/plandata/actgates.json  credit-runner  druidandygate
 internal/plandata/actgates.json  credit-runner  necroandygate
-internal/plandata/actgates.json  credit-runner  slandgate
 internal/plandata/actgates.json  credit-runner  slgate-none
 internal/plandata/actgates_test.go  credit-runner  amazongate
 internal/plandata/actgates_test.go  credit-runner  barbgate
@@ -645,7 +639,6 @@ release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  census3h
 release/gates.json  credit-runner  decisions1222
-release/gates.json  credit-runner  slandgate
 release/gates.json  credit-runner  slbuildsdata
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp2

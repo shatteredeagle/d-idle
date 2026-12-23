@@ -1,10 +1,11 @@
 ---
 id: TASK-75586
 title: 'slandgate: drop quests.andarielGateLevel 11 (SoloLeveling has none)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:22:00Z'
+updated_date: '2026-12-23T22:27:00Z'
 labels:
   - bot
   - feature

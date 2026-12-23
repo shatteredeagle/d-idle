@@ -376,7 +376,6 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json`<br>`docs/knobs.md`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andykit_test.go`<br>`internal/bot/kitplan_test.go`<br>`release/gates.json` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
 | slshop | proposed | - | `internal/town/shop.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
