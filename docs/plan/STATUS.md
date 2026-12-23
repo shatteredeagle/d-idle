@@ -359,13 +359,15 @@
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
-| gsunknown | proposed | - | `internal/leveler/gearscore.go` | - |
+| gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
-| gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
+| gsadapter | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go` | - |
+| gsseeds | proposed | - | `data/seeds/heldout.d/gsseeds.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -412,14 +414,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ce1ead6a36 12-22 21:57 `Merge agent/bossreadyui: Merge branch 'main' into bossreadyui` (bossreadyui)
-- aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
-- 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
-- a6b0fbbce3 12-22 21:45 `Merge branch 'main' into bossreadydoc` (-)
-- dc64fc1d17 12-22 21:37 `Merge agent/potiondrink2b: Merge branch 'main' into potiondrink2b` (potiondrink2b)
-- 563481758f 12-22 21:35 `Merge branch 'main' into potiondrink2b` (-)
-- 39d779e743 12-22 21:25 `Merge agent/notifyapi: Merge branch 'main' into notifyapi` (notifyapi)
-- 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
-- 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
-- 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
+- df68b7a3ce 12-22 23:04 `Merge agent/gsrows: Merge branch 'main' into gsrows` (gsrows)
+- 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
+- 6c8995c0a3 12-22 22:56 `Merge agent/gsseeds: Merge branch 'main' into gsseeds` (gsseeds)
+- a5a98abad0 12-22 22:53 `Merge branch 'main' into gsseeds` (-)
+- dd103eca7b 12-22 22:42 `Merge agent/gsadapter: Merge branch 'main' into gsadapter` (gsadapter)
+- 20da3a5a24 12-22 22:40 `Merge branch 'main' into gsadapter` (-)
+- d2303e2d2c 12-22 22:36 `Merge agent/notifyship: Merge branch 'main' into notifyship` (notifyship)
+- c4e8ec6bc6 12-22 22:34 `Merge branch 'main' into notifyship` (-)
+- a7a08b280b 12-22 22:27 `Merge agent/gswtsl: Merge branch 'main' into gswtsl` (gswtsl)
+- 45ca7e1a8b 12-22 22:25 `Merge branch 'main' into gswtsl` (-)
 <!-- statusgen:end -->

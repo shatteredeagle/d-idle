@@ -14,14 +14,20 @@ dependencies: []
 priority: medium
 ordinal: 69264000
 card: "gsunknown"
-branch: agent/board-1222d
-partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+branch: agent/gsunknown
+result: 'merged, not verified live. An unknown class makes gearState, Equip, the shop and CheckPlayerEquip/PlayerEquip return an error naming it; SwapsFor (no error path) logs it and plans nothing'
+evidence: 'go test -p 1 ./internal/leveler (TestRescoreGearUnknownClass: Sorceress, Paladin, Class(99))'
 lane: next
 verified: U
 owns:
   - "internal/leveler/gearscore.go"
+  - "internal/leveler/gearscore_unknown_test.go"
+  - "internal/leveler/playerequip.go"
+  - "internal/leveler/playerequip_test.go"
+  - "internal/leveler/shop.go"
+  - "internal/leveler/shop_test.go"
+  - "internal/leveler/equip.go"
+  - "internal/leveler/equip_test.go"
 exclusive: []
 contracts: []
 ---
@@ -34,6 +40,6 @@ Why: internal/leveler/gearscore.go (about line 67) logs a warning and falls back
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An unknown class makes the leveler gear score path return an error naming the class, no scoreOf fallback
-- [ ] #2 Test for the unknown class and one known class other than the Sorceress
+- [x] #1 An unknown class makes the leveler gear score path return an error naming the class, no scoreOf fallback
+- [x] #2 Test for the unknown class and one known class other than the Sorceress
 <!-- AC:END -->

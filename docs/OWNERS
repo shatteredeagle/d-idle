@@ -204,6 +204,7 @@ data/seeds/heldout.d/barbdruidrows.json  live-agent  slclassrecert-data
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/doorwins.json  credit-runner  doorwins
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
+data/seeds/heldout.d/gsseeds.json  credit-runner  gsseeds
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/palrepl.json  live-agent  palrepl
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
@@ -475,8 +476,17 @@ internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/equip.go  credit-runner  gsunknown
+internal/leveler/equip_test.go  credit-runner  gsunknown
+internal/leveler/gearscore.go  credit-runner  gsadapter
 internal/leveler/gearscore.go  credit-runner  gsunknown
+internal/leveler/gearscore_adapter_test.go  credit-runner  gsadapter
+internal/leveler/gearscore_unknown_test.go  credit-runner  gsunknown
+internal/leveler/playerequip.go  credit-runner  gsunknown
+internal/leveler/playerequip_test.go  credit-runner  gsunknown
 internal/leveler/score.go  credit-runner  barbduals-wire
+internal/leveler/shop.go  credit-runner  gsunknown
+internal/leveler/shop_test.go  credit-runner  gsunknown
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
@@ -609,6 +619,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-banked.tsv  live-agent  palrepl
 tools/provingground/golden/setup-banked.tsv  live-agent  slclassrecert-data
@@ -641,6 +652,7 @@ tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  act2entryrow
+tools/provingground/scenarios/tiers.json  credit-runner  gsrows
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
 tools/provingground/scenarios/tiers.json  live-agent  slclassrecert-data
