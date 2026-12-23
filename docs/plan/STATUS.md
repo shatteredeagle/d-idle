@@ -369,6 +369,7 @@
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
+| bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -415,6 +416,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
+- a6b0fbbce3 12-22 21:45 `Merge branch 'main' into bossreadydoc` (-)
 - dc64fc1d17 12-22 21:37 `Merge agent/potiondrink2b: Merge branch 'main' into potiondrink2b` (potiondrink2b)
 - 563481758f 12-22 21:35 `Merge branch 'main' into potiondrink2b` (-)
 - 39d779e743 12-22 21:25 `Merge agent/notifyapi: Merge branch 'main' into notifyapi` (notifyapi)
@@ -423,6 +426,4 @@
 - 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
 - be6905b574 12-22 21:19 `Merge branch 'main' into notifyapi` (-)
 - 189d306593 12-22 21:19 `Merge branch 'main' into bossready-api` (-)
-- fcbb6bae19 12-22 21:19 `Merge branch 'main' into manatriplog` (-)
-- cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 <!-- statusgen:end -->
