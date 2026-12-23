@@ -18,8 +18,7 @@ branch: agent/obsdps
 lane: next
 verify: live
 verified: U
-result: "merged, not verified live: one 'combat obs dps' line per fight (observed, static, known, boss, life) from noteObsDps; log only, no behaviour change"
-evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat (TestObsDpsLine, caster and melee)"
+result: "not started: card only"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields"
@@ -40,6 +39,6 @@ Fable tracker 75267 has no observable proof in arm logs (lane-lab lightning grou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 One slog line 'obs dps' (observed dps, static estimate, known, boss) logged once per fight when the cast guard consults ObsDps; no behaviour change
+- [ ] #1 One slog line 'obs dps' (observed dps, static estimate, known, boss) logged once per fight when the cast guard consults ObsDps; no behaviour change
 - [ ] #2 Live check: an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields (live check)
 <!-- AC:END -->

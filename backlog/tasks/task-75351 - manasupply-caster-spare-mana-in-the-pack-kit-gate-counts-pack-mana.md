@@ -1,7 +1,7 @@
 ---
 id: TASK-75351
 title: 'manasupply: caster spare mana in the pack, kit gate counts pack mana'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:54:00Z'
