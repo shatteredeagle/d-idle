@@ -485,6 +485,7 @@ internal/gearscore/manadata.json  credit-runner  gsmanafile
 internal/gearscore/manadata_test.go  credit-runner  gsmanafile
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
+internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
@@ -579,6 +580,7 @@ internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rebuy.go  credit-runner  amazonrebuybot
+internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/town_test.go  credit-runner  backfieldhero
