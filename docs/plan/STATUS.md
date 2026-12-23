@@ -458,6 +458,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 291447e960 12-23 13:22 `Merge agent/ladder1b: Merge branch 'main' into ladder1b` (ladder1b)
+- a90f610cd3 12-23 13:16 `Merge branch 'main' into ladder1b` (-)
 - 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
 - 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
 - 1f59751098 12-23 12:56 `Merge branch 'main' into coldjnldoc` (-)
@@ -466,6 +468,4 @@
 - 5912ee1e40 12-23 12:33 `Merge branch 'main' into ladder2` (-)
 - c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
 - f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
-- e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
-- 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
 <!-- statusgen:end -->
