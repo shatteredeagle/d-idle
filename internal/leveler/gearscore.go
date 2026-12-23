@@ -43,6 +43,9 @@ const (
 	stCBF         = 153 // item_cannotbefrozen
 	stHPPerLevel  = 216 // item_hp_perlevel (SoloLeveling DT:302, divided by 2048 and multiplied by the character level)
 	stMPPerLevel  = 217 // item_mana_perlevel (DT:303)
+	// item_manaafterkill, read by the derived mana path only (gearscore.StatManaAfterKill). The id is asserted against
+	// the itemstatcost table by TestGearStatIDsMatchTable (V where the tables are installed, U on a box without them).
+	stManaAfterKill = gearscore.StatManaAfterKill
 )
 
 // Elemental damage min/max ids: fire 48-49, light 50-51, magic 52-53, cold 54-55 (SoloLeveling sums all eight).
@@ -54,6 +57,11 @@ var absorbPctStats = [4]int{142, 144, 146, 148}
 
 func (l *Leveler) gearScoreOn() bool {
 	return l.e != nil && l.e.Tune != nil && l.e.Tune.Leveler.GearScore > 0
+}
+
+// gearScoreDerived is leveler.gearScore 2: the derived score decides, the weights score is logged beside it (gearwire.go).
+func (l *Leveler) gearScoreDerived() bool {
+	return l.e != nil && l.e.Tune != nil && l.e.Tune.Leveler.GearScore >= 2
 }
 
 var bodyGearSlot = map[int]string{
@@ -134,6 +142,7 @@ func fillStats(it *gearscore.Item, st d2.Stats, gb heroBuild) {
 	}
 	it.DmgReduction, it.DmgResistPct = g(stDmgRedFlat), g(stDmgResPct)
 	it.MagicReduction, it.MagicResistPct = g(stMagRedFlat), g(stMagResPct)
+	it.ManaAfterKill = g(stManaAfterKill)
 	it.AllSkills = g(stAllSkills)
 	// Class skills: sub index = class id (statdesc descfunc 13). Tab skills: sub index = tab + 8 * class (statdesc
 	// descfunc 14, U). Only the hero's own class and build tab count.
@@ -212,6 +221,29 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 			h.CannotBeFrozen = true
 		}
 	}
+	var dv *derivedScorer
+	if l.gearScoreDerived() {
+		if dv, err = l.newDerivedScorer(p, w, gb, eq, nil); err != nil {
+			return fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
+		}
+	}
+	// rate is the score of it replacing rep in slot: the weights score, or at gearScore 2 the derived score, with one
+	// log line carrying both (gsarm reads it).
+	rate := func(role string, c Cand, slot int, it gearscore.Item, rep *gearscore.Item) (float64, error) {
+		r, err := w.Score(it, h, rep)
+		if err != nil {
+			return 0, fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
+		}
+		if dv == nil {
+			return r.Score, nil
+		}
+		d, err := dv.score(slot, it, h, rep)
+		if err != nil {
+			return 0, fmt.Errorf("leveler: derived gear score of %s: %w", p.Class, err)
+		}
+		l.logf("gearscore", "role", role, "slot", it.Slot, "item", c.Name, "id", c.Unit.ID, "weights", r.Score, "derived", d.Score)
+		return d.Score, nil
+	}
 	for slot, c := range eq {
 		if c.Score == pinnedScore {
 			continue
@@ -220,11 +252,11 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 		if !ok {
 			continue
 		}
-		r, err := w.Score(it, h, &it)
+		sc, err := rate("worn", c, slot, it, &it)
 		if err != nil {
-			return fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
+			return err
 		}
-		c.Score = r.Score
+		c.Score = sc
 		eq[slot] = c
 	}
 	for i, c := range cands {
@@ -241,11 +273,11 @@ func (l *Leveler) rescoreGear(p *d2.Player, eq map[int]Cand, cands []Cand) error
 				rep = &oi
 			}
 		}
-		r, err := w.Score(it, h, rep)
+		sc, err := rate("candidate", c, c.Slots[0], it, rep)
 		if err != nil {
-			return fmt.Errorf("leveler: gear score of %s: %w", p.Class, err)
+			return err
 		}
-		cands[i].Score = r.Score
+		cands[i].Score = sc
 	}
 	return nil
 }

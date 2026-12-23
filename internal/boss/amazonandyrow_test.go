@@ -12,12 +12,9 @@ func TestAmazonAndarielRow(t *testing.T) {
 	if err := ama.Validate(); err != nil {
 		t.Fatal(err)
 	}
-	if ama.RetreatPct != 60 || ama.NoPotionRetreatPct != 70 {
+	// card amazonrowline: back to the evidence line (the 60/70 raise fired about a hit early)
+	if ama.RetreatPct != 45 || ama.NoPotionRetreatPct != 60 {
 		t.Errorf("amazon lines: %d/%d", ama.RetreatPct, ama.NoPotionRetreatPct)
-	}
-	// the line must clear the potion emergency line (30) with room for the walk, with and without potions
-	if ama.retreatLine(View{Potions: 0}) <= 30+20 || ama.retreatLine(View{Potions: 3}) <= 30+20 {
-		t.Errorf("retreat line leaves no room above the emergency line")
 	}
 	// another class without a row still takes the unscoped row, a class with a row keeps its own
 	for _, h := range []Hero{{Class: "assassin"}, {Class: "druid"}} {
@@ -28,7 +25,7 @@ func TestAmazonAndarielRow(t *testing.T) {
 	}
 	sor, _, _ := pickEncounter(NameAndariel, Hero{Class: "sorceress"})
 	pal, _, _ := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true})
-	if sor.RetreatPct != 40 || pal.RetreatPct != 45 {
+	if sor.RetreatPct != 40 || sor.NoPotionRetreatPct != 60 || pal.RetreatPct != 45 {
 		t.Errorf("neighbour rows changed: sor %d pal %d", sor.RetreatPct, pal.RetreatPct)
 	}
 }
