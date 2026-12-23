@@ -17,7 +17,7 @@ card: "gsdefault"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/gsdefault
 lane: next
-result: "merged, not verified live: leveler.gearScore defaults 1 (bot-decided gear only); human lock unchanged (resource.gearDecisions 0, earned auto_equip unlock now carries only resource.gearDecisions). config_hash app 428b3543027c -> cdab31d3548a, lab bb56dbbe9593 -> 60d8df55b6a4"
+result: "merged, not verified live: leveler.gearScore defaults 1 (bot-decided gear only); human lock unchanged (resource.gearDecisions 0, earned auto_equip unlock now carries only resource.gearDecisions). config_hash app 428b3543027c -> 3bfa54b6a527, lab bb56dbbe9593 -> 60d8df55b6a4"
 evidence: "go test -short ./internal/leveler ./internal/effcfg ./internal/env ./tools/knobdump; TestGearScoreKnobDefaultOn, TestGearScoreDefaultEquipsBowAndArmor (Amazon sbw, Paladin chn); go run ./cmd/effcfg --app/--lab"
 verified: U
 owns:
@@ -30,6 +30,8 @@ owns:
   - "release/features.json"
   - "docs/automation-unlocks.md"
   - "docs/knobs.md"
+  - "release/gates.json"
+  - "tools/provingground/golden/setup-banked.tsv"
   - "tools/provingground/scenarios/apppreset.json"
   - "internal/automation/automation_test.go"
   - "cmd/d2bot/automation_test.go"
