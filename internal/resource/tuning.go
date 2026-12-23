@@ -60,7 +60,7 @@ type Tuning struct {
 	ManaPaysCasts    int
 	MinFieldBeltPct  int
 
-	GearGateLevel, PotionTripMinGold                                                        int
+	GearGateLevel                                                                           int
 	GearGateMode, GearRiskMedium, GearRiskHigh, GearDeathsHigh, EarlyGearMax, GearDecisions int
 	PointsApi, PointsDecisions                                                              int
 	TripBudget                                                                              int
@@ -122,7 +122,6 @@ func Knobs() []env.Knob {
 		k("minFieldBeltPct", "Min belt to leave town", "%", "Leave town for the field only with at least this percent of the planned healing potions (unless poor, then Blood Moor only). 0 = off.", d.MinFieldBeltPct, 0, 100, true),
 		k("gearGateMode", "Gear gate mode", "0/1", "0 = hard gate (no weapon, no body armor or no potions and no gold closes the field), 1 = graded risk model (docs/gear-gate.md).", d.GearGateMode, 0, 1, true),
 		k("gearGateLevel", "Gear gate: potions count from clvl", "clvl", "From this character level missing potions and gold count against the character in the gear gate (graded risk points, or the hard gate's destitute rule); below it a fresh hero is never gated on them (a fresh hero has no armor and few potions). Blocks: a clvl 5+ hero with no potion and no gold is gated to the safe field (and a death there is judged unfavorable). Prior art: Kolbot-SoloPlay C19 (potion check needs clvl above 2) and SoloLeveling D4 (trip from clvl 3), priorart-soloplay-gates-2026-12-08.md and priorart-sololeveling-gates-2026-12-08.md, both S. H08/gear gate in docs/research/gates-hardcoded-2026-12-08.md; the old constant 5.", d.GearGateLevel, 1, 30, true),
-		k("potionTripMinGold", "Potion buy / trip minimum gold", "gold", "Below this gold no potion is bought and no potion trip is raised (poverty and low-gold sell chores do not stock potions either). Blocks: a hero with less than a Minor Healing Potion's price never queues the potion step. The shop price is arithmetic (30, VERIFIED LIVE), but SoloPlay C18 buys nothing under 450 gold and C19 checks potions only above 1000 gold (priorart-soloplay-gates-2026-12-08.md, S); SoloLeveling D4 restocks above 500 gold. H08 in docs/research/gates-hardcoded-2026-12-08.md; the old constant 30.", d.PotionTripMinGold, 1, 1500, true),
 		k("gearRiskMedium", "Gear risk medium at", "points", "Risk points at which gear risk is medium (logged, rebuy priority).", d.GearRiskMedium, 1, 10, false),
 		k("gearRiskHigh", "Gear risk high at", "points", "Risk points at which gear risk is high and only the first field is open.", d.GearRiskHigh, 2, 20, false),
 		k("gearDeathsHigh", "Deaths that add gear risk", "deaths", "Deaths in the hour or in one area from which deaths add gear risk. Dying is normal: a few change nothing.", d.GearDeathsHigh, 2, 10, true),
@@ -184,8 +183,8 @@ func FromEnv(t env.Tuning) Tuning {
 		MercDeadPack: r.MercDeadPack,
 		FleeLifePct:  r.FleeLifePct, KitTPGold: r.KitTPGold, KitPotionGold: r.KitPotionGold, PovertyMargin: r.PovertyMargin, PovertyLevels: r.PovertyLevels,
 		RetreatBelt: r.RetreatBelt, RetreatCountPack: r.RetreatCountPack, ManaPaysCasts: r.ManaPaysCasts, MinFieldBeltPct: r.MinFieldBeltPct,
-		GearGateLevel: r.GearGateLevel, PotionTripMinGold: r.PotionTripMinGold,
-		GearGateMode: r.GearGateMode, GearRiskMedium: r.GearRiskMedium, GearRiskHigh: r.GearRiskHigh, GearDeathsHigh: r.GearDeathsHigh, EarlyGearMax: r.EarlyGearMax, GearDecisions: r.GearDecisions, PointsApi: r.PointsApi, PointsDecisions: r.PointsDecisions,
+		GearGateLevel: r.GearGateLevel,
+		GearGateMode:  r.GearGateMode, GearRiskMedium: r.GearRiskMedium, GearRiskHigh: r.GearRiskHigh, GearDeathsHigh: r.GearDeathsHigh, EarlyGearMax: r.EarlyGearMax, GearDecisions: r.GearDecisions, PointsApi: r.PointsApi, PointsDecisions: r.PointsDecisions,
 		TripBudget: r.TripBudget, TripWindowMin: r.TripWindowMin, TripGoldFloor: r.TripGoldFloor,
 		RecoveryOn: r.RecoveryOn, RecoveryKitGold: r.RecoveryKitGold, RecoveryTargetGold: r.RecoveryTargetGold,
 		RecoveryMaxMin: r.RecoveryMaxMin, RecoveryCooldownMin: r.RecoveryCooldownMin, RecoveryStallMin: r.RecoveryStallMin, RecoveryStallGold: r.RecoveryStallGold, RecoveryStallHoldMin: r.RecoveryStallHoldMin, RecoveryPotionFloor: r.RecoveryPotionFloor, RecoveryManaFloor: r.RecoveryManaFloor, RecoveryXPPick: r.RecoveryXPPick, RecoveryMaxAreaAbove: r.RecoveryMaxAreaAbove, RecoveryXPEarly: r.RecoveryXPEarly, RecoveryKitGate: r.RecoveryKitGate, KitGateLevel: r.KitGateLevel, KitMinHP: r.KitMinHP, KitMinMP: r.KitMinMP, KitTripCap: r.KitTripCap, PovertySellMin: r.PovertySellMin, RecoveryEndOnKit: r.RecoveryEndOnKit, BRAttempts: r.BRAttempts, BRLevelGap: r.BRLevelGap,
