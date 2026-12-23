@@ -587,7 +587,7 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 		// Recovery suppresses potion trips from the field (an empty purse buys nothing), not the visit already under way:
 		// in town with no healing potion and gold for one the shop opens (potionFloor caps it, the kit gold stays).
 		// Gate 1 20261103: left Rogue Encampment with 185 gold and 0 potions, 3 virtual minutes outside town unhealed.
-		if healing < threshold && kitGold >= r.e.Tune.Resource.PotionTripMinGold && !trip.Futile && (!broke || (p.InTown() && healing == 0)) {
+		if healing < threshold && kitGold >= r.e.Tune.Resource.KitPotionGold && !trip.Futile && (!broke || (p.InTown() && healing == 0)) {
 			plan.Potions = true
 			why = append(why, fmt.Sprintf("%d healing potions", healing))
 			emergency = healing == 0
@@ -620,11 +620,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 		// poor: junk is the quickest gold, sell it before anything else (one item is enough, the pack need not be full); also in town:
 		// Questy 2026-11-26 stood in the camp with 7 sellable items and 19 gold, and every visit skipped the sell chore
 		hard = true
-		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
+		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.KitPotionGold
 		why = append(why, fmt.Sprintf("poverty: %d items to sell, %d gold", sell, p.Gold))
 	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellableOnce(s), r.resInput(s).HasTP, t.SellMinItems, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		hard = true
-		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
+		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.KitPotionGold
 		why = append(why, fmt.Sprintf("%d items to sell, %d gold", r.sellableOnce(s), p.Gold))
 	}
 	if p.InTown() && (p.LifePct() < 100 || p.ManaPct() < 100) {
