@@ -18,7 +18,8 @@ branch: agent/andyhold
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: a closed-road refusal from the walk hop guard (errAreaGated, code route_closed) is tagged task.Hold in the bot tag(); the executor takes no strike and the board holds instead of parking; board readiness adds a route_closed reason (risky) while the walk to the boss area is refused at a hop. effcfg hash f107771bd2a4 unchanged."
+evidence: "go test -p 1 internal/task internal/questboard; go test internal/bot TestClosedRoadRefusalHoldsNotParks TestBoardReadinessNamesAClosedRoad TestActGate*; go run ./cmd/effcfg --app --check (f107771bd2a4)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Sorceress Andariel arm: a Start tap while the Underground Passage road is closed leaves the chunk held (not parked) and does not burn a Stop"
@@ -27,6 +28,10 @@ owns:
   - "internal/task/executor.go"
   - "internal/task/andyhold_test.go"
   - "internal/questboard/questboard.go"
+  - "internal/task/kind.go"
+  - "internal/bot/task.go"
+  - "internal/bot/actgate.go"
+  - "internal/bot/andyhold_test.go"
 exclusive: []
 contracts: []
 ---
@@ -39,7 +44,7 @@ Cause V in the study: the first step 'Go to Catacombs level 4' is refused by the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a to-catacombs refusal whose cause is route_closed (route guard, area not allowed now) is a hold: executor.go:664-667 does not count it as a strike 'too weak for' / does not park the group after MaxDeaths; gate.go:402 and boardrefusal.go already call it a hold: make the executor agree; other danger faults keep today's strikes
-- [ ] #2 board readiness for a chunk also includes the destination walk's first hop guard (not only the destination early road), so the chunk does not read 'ready, risky' while the first step is bound to fail; tests on two classes (Sorceress and Paladin refusal text from stallroot_test.go); effcfg --app --check reported (code only: expected no move)
+- [x] #1 a to-catacombs refusal whose cause is route_closed (route guard, area not allowed now) is a hold: executor.go:664-667 does not count it as a strike 'too weak for' / does not park the group after MaxDeaths; gate.go:402 and boardrefusal.go already call it a hold: make the executor agree; other danger faults keep today's strikes
+- [x] #2 board readiness for a chunk also includes the destination walk's first hop guard (not only the destination early road), so the chunk does not read 'ready, risky' while the first step is bound to fail; tests on two classes (Sorceress and Paladin refusal text from stallroot_test.go); effcfg --app --check reported (code only: expected no move)
 - [ ] #3 Live check: an earned Sorceress Andariel arm: a Start tap while the Underground Passage road is closed leaves the chunk held (not parked) and does not burn a Stop (live check)
 <!-- AC:END -->
