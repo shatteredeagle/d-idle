@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3544875dac 12-23 05:27 `Merge agent/gsmana: Merge branch 'main' into gsmana` (gsmana)
+- fccee7943c 12-23 05:26 `Merge branch 'main' into gsmana` (-)
 - a127e10688 12-23 05:22 `Merge agent/board-baseline2: Merge branch 'main' into board-baseline2` (board-baseline2)
 - 1881e9c078 12-23 05:19 `Merge branch 'main' into board-baseline2` (-)
 - a96ad53066 12-23 05:14 `Merge agent/amazonrebuy: Merge branch 'main' into amazonrebuy` (amazonrebuy)
@@ -433,6 +435,4 @@
 - a9ec64c986 12-23 05:09 `Merge branch 'main' into druidlevstudy` (-)
 - a934b08750 12-23 05:07 `Merge agent/hygfix-1223: Merge branch 'main' into hygfix-1223` (hygfix-1223)
 - 5e51d103d4 12-23 05:05 `Merge branch 'main' into hygfix-1223` (-)
-- f3ef2df6c3 12-23 05:05 `Merge agent/druidleveler: Merge branch 'main' into druidleveler` (druidleveler)
-- 4fff9ecd77 12-23 05:03 `Merge branch 'main' into druidleveler` (-)
 <!-- statusgen:end -->
