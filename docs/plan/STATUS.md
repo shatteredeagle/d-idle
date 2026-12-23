@@ -373,12 +373,10 @@
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
 | gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
-| gsmanadata | proposed | - | `docs/probes/gsmanadata-study-2026-12-23.md` | - |
 | gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
-| amazonboss2 | proposed | - | `docs/probes/amazonboss2-cause-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -425,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
+- e134789961 12-23 07:59 `Merge branch 'main' into amazonstudy2` (-)
 - ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 - 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
 - 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
@@ -433,6 +433,4 @@
 - a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
 - 0337bd96c0 12-23 07:38 `Merge remote-tracking branch 'origin/main' into agent/gscombine` (-)
 - 2fd2f44725 12-23 07:38 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
-- 1a0d506245 12-23 07:36 `Merge branch 'main' into gsderivecards` (-)
-- 74e06a629d 12-23 07:31 `Merge agent/gsmanafile2: Merge branch 'main' into gsmanafile2` (gsmanafile2)
 <!-- statusgen:end -->

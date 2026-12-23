@@ -1,10 +1,13 @@
 ---
 id: TASK-75535
-title: 'gsmanadata: STUDY, where natural mana regen per second and mana potion restore amounts live in the game data, and can they be added as data files'
-status: Proposed
+title: >-
+  gsmanadata: STUDY, where natural mana regen per second and mana potion restore
+  amounts live in the game data, and can they be added as data files
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:01:00Z'
+updated_date: '2026-12-23T13:10:00Z'
 labels:
   - docs
   - research
