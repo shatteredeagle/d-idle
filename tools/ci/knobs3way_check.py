@@ -2,7 +2,7 @@
 """CI check (card cfg3waychk): no checked-in arm carries a knob outside its scenario row, its declared list or the allow list.
 
 Runs tools/provingground/knobs3way.sh check over every arms file (tools/provingground/arms*.txt) and also asserts that
-the four knobs dropped by owner decision A3 (2026-12-20) are still on a `dropped` line, so deleting the line cannot
+the three knobs still dropped after the 2026-12-22 amendment of owner decision A3 (2026-12-20) are still on a `dropped` line, so deleting the line cannot
 silence the check. Exit 0 clean, 1 on a violation. Test seams: argv[1] = repo root, KNOBS3WAY_SH.
 """
 import glob
@@ -10,7 +10,7 @@ import os
 import subprocess
 import sys
 
-A3 = {"bot.castGuardMode", "route.brokeWaiveMin", "bot.deathPauseResumeMin", "quests.autoRetryNoCap"}
+A3 = {"bot.castGuardMode", "route.brokeWaiveMin", "quests.autoRetryNoCap"}  # bot.deathPauseResumeMin is allowed since 2026-12-22
 
 
 def main(argv):
