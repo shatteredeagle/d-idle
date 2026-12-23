@@ -559,10 +559,8 @@ internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  manatripgate
-internal/town/chores.go  credit-runner  manatriplog
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
-internal/town/manatriplog_test.go  credit-runner  manatriplog
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick

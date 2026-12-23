@@ -347,7 +347,6 @@
 | baselineratchet | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | tsd4 | proposed | - | `docs/research/timedstate-d4-gate.md`<br>`tools/emu/tsd4_put.py`<br>`tools/emu/tsd4_rows.py` | - |
 | obsdps | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/obslog.go`<br>`internal/combat/obslog_test.go` | - |
-| manatriplog | proposed | - | `internal/town/chores.go`<br>`internal/town/manatriplog_test.go` | - |
 | cgdeploy | proposed | - | `docs/agents/brief-template.md`<br>`docs/agents/codegraph.md`<br>`tools/codegraph-init.sh`<br>`tools/codegraph-init_test.sh`<br>`tools/codegraph-count.sh`<br>`tools/codegraph-count_test.sh` | - |
 | cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
