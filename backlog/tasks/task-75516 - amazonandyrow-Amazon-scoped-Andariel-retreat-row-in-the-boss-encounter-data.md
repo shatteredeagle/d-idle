@@ -1,10 +1,11 @@
 ---
 id: TASK-75516
 title: 'amazonandyrow: Amazon-scoped Andariel retreat row in the boss encounter data'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:46:00Z'
+updated_date: '2026-12-23T08:31:00Z'
 labels:
   - bot
   - bot-fix

@@ -261,7 +261,7 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/druidstartband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`release/gates.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
 | slclassrecert-data | proposed | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
@@ -287,7 +287,6 @@
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
 | stallroot3 | proposed | - | `internal/bot/povertyfarm.go`<br>`internal/bot/stallroot3_test.go` | - |
 | census3h | proposed | - | `internal/env/tuning_combat.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`internal/combat/resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`internal/env/retired_combat_lowManaWaitMs.go`<br>`internal/env/retired_resource_futileStep.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
-| census3b | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_nav.go`<br>`docs/knobs.md`<br>`internal/bot/goal.go`<br>`internal/bot/denshuttle_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/env/retired_resource_potionTripMinGold.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/onesource_test.go`<br>`cmd/d2bot/resource_test.go`<br>`release/gates.json` | - |
 | litwide | proposed | - | `tools/ci/literalcount.py`<br>`tools/ci/literalcount-baseline.json`<br>`tools/ci/test_literalcount.py` | - |
 | silentsorcb | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go` | - |
 | trigcheck | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
@@ -362,9 +361,6 @@
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
-| gscorpus | in-progress | - | `internal/gearscore/` | - |
-| gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
-| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_adapter_test.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/gearscore_scenarios_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/gearscore/corpus_test.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
 | gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
@@ -378,14 +374,11 @@
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
-| sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
-| returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
-| amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |
-| amazoncastbug | proposed | - | `docs/probes/amazoncast-cause-2026-12-23.md` | - |
-| savepointforget | proposed | - | `internal/bot/savepoint.go`<br>`internal/bot/goal.go`<br>`internal/bot/savepointforget_test.go` | - |
-| tapcap | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
+| amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
+| amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
+| amazonrebuy | proposed | - | `internal/town/rebuy.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -432,14 +425,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2cbbd078ab 12-23 02:52 `Merge agent/runsuffix: Merge branch 'main' into runsuffix` (runsuffix)
-- ab43054554 12-23 02:52 `Merge agent/amazoncastbug: Merge branch 'main' into amazoncastbug` (amazoncastbug)
-- 58364f1150 12-23 02:50 `Merge branch 'main' into runsuffix` (-)
-- d09a80fc12 12-23 02:50 `Merge branch 'main' into amazoncastbug` (-)
-- 1a56c1a67c 12-23 02:35 `Merge agent/savepointforget: Merge branch 'main' into savepointforget` (savepointforget)
-- 60951fae3f 12-23 02:34 `Merge agent/amazonandyrow: Merge branch 'main' into amazonandyrow` (amazonandyrow)
-- b013ea0c85 12-23 02:34 `Merge agent/returnfieldwalk: Merge branch 'main' into returnfieldwalk` (returnfieldwalk)
-- 6c58bbed0d 12-23 02:29 `Merge branch 'main' into savepointforget` (-)
-- bcf2588a6b 12-23 02:29 `Merge branch 'main' into amazonandyrow` (-)
-- c12a6aa804 12-23 02:29 `Merge branch 'main' into returnfieldwalk` (-)
+- 8423d5a9a5 12-23 03:44 `Merge agent/rebasetests: Merge branch 'main' into rebasetests` (rebasetests)
+- d55e469459 12-23 03:43 `Merge branch 'main' into rebasetests` (-)
+- c37f283693 12-23 03:35 `Merge agent/drustartband-hero: Merge branch 'main' into drustartband-hero` (drustartband-hero)
+- 0604440d23 12-23 03:32 `Merge branch 'main' into drustartband-hero` (-)
+- 0f6411879b 12-23 03:13 `Merge agent/amazonherocards: Merge branch 'main' into amazonherocards` (amazonherocards)
+- 138ba7bdf4 12-23 03:11 `Merge branch 'main' into amazonherocards` (-)
+- 01ffd807b2 12-23 02:57 `Merge agent/tapcap2: Merge branch 'main' into tapcap2` (tapcap2)
+- 06c2417cec 12-23 02:56 `Merge agent/andyhold: Merge branch 'main' into andyhold` (andyhold)
+- 6756952144 12-23 02:54 `Merge branch 'main' into tapcap2` (-)
+- e6a623b5df 12-23 02:54 `Merge branch 'main' into andyhold` (-)
 <!-- statusgen:end -->

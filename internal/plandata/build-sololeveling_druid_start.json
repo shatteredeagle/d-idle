@@ -2,7 +2,7 @@
  "build": "sololeveling_druid_start",
  "selector": "sololeveling_druid_start",
  "class": "druid",
- "combat": "fire",
+ "combat": "fire_sl",
  "mana_heavy": false,
  "tier": "experimental",
  "unproven": true,

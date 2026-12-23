@@ -230,6 +230,14 @@ druid/fire	resource-need	55	40	25
 druid/fire	invariants	55	-	-
 druid/fire	autopsy	55	-	-
 druid/fire	drill-retreat	55	-	-
+druid/fire_sl	fighter	75	40	-
+druid/fire_sl	guard	75	40	-
+druid/fire_sl	fighter-resource	75	40	55
+druid/fire_sl	runner-safety	55	40	25
+druid/fire_sl	resource-need	55	40	25
+druid/fire_sl	invariants	55	-	-
+druid/fire_sl	autopsy	55	-	-
+druid/fire_sl	drill-retreat	55	-	-
 druid/tornado	fighter	75	40	-
 druid/tornado	guard	75	40	-
 druid/tornado	fighter-resource	75	40	55

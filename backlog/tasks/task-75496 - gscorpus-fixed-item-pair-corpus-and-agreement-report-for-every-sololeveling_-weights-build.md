@@ -1,10 +1,13 @@
 ---
 id: TASK-75496
-title: 'gscorpus: fixed item-pair corpus and agreement report for every sololeveling_* weights build'
-status: In Progress
+title: >-
+  gscorpus: fixed item-pair corpus and agreement report for every sololeveling_*
+  weights build
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:47:00Z'
+updated_date: '2026-12-23T08:30:00Z'
 labels:
   - bot
   - feature
