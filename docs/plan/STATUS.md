@@ -375,7 +375,6 @@
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
-| verifyl1 | proposed | - | `docs/upstream/verifier-ladder1-2026-12-23.md` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
@@ -414,7 +413,6 @@
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
 | jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
-| verifyl2 | proposed | - | `docs/upstream/verifier-ladder2-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

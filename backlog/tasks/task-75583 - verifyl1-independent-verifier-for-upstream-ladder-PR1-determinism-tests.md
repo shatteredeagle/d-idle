@@ -1,10 +1,11 @@
 ---
 id: TASK-75583
 title: 'verifyl1: independent verifier for upstream ladder PR1 (determinism tests)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:17:00Z'
+updated_date: '2026-12-23T18:55:00Z'
 labels:
   - docs
   - upstream-pr

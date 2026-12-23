@@ -1,10 +1,11 @@
 ---
 id: TASK-75705
 title: 'verifyl2: independent verifier for upstream ladder PR2 (frame clock)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T17:39:00Z'
+updated_date: '2026-12-23T18:55:00Z'
 labels:
   - docs
   - readonly
