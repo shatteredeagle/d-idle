@@ -3,11 +3,17 @@
  "selector": "sololeveling_amazon_witchyzon",
  "class": "amazon",
  "combat": "multishot",
+ "ammo": "bow",
  "mana_heavy": false,
  "tier": "experimental",
  "unproven": true,
  "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
  "note": "OPT-IN VARIANT, never a default (card slbuilds, owner request 2026-12-06: every SoloLeveling build selectable). Strafe and Multiple Shot bow final build; Dodge, Avoid and Slow Missiles first. Their repo plays this list after the clvl 25 respec; this table applies it from clvl 2 as a what-if, which their repo never does (S). Combat profile multishot is the closest of ours to their attack skill (their attack for the phase is in docs/research/sololeveling-build-inventory-2026-12-06.md). PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/amazon.WitchyzonBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. This table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked), that a point no entry can take yet waits for the next level (a quest point keeps its quest tag), that an entry blocked only by a missing prerequisite skill buys that prerequisite first (one point, as our planner does), and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Magic Arrow 1, Cold Arrow 1, Multiple Shot 1, Guided Arrow 1, Strafe 1, Inner Sight 1, Critical Strike 1, Dodge 1, Slow Missiles 1, Avoid 1, Penetrate 1, Dopplezon 1, Evade 1, Valkyrie 1, Pierce 1, Strafe 20, Pierce 10, Penetrate 20, Valkyrie 20, Dodge 12, Avoid 7, Evade 12, Dopplezon 2. Stat targets: strength 89, vitality 100, dexterity all. The optional flag some source entries carry is ignored (all entries wanted). Points this table never reaches by clvl 30: Pierce (no points left by clvl 30); Strafe (4 of 20 points by clvl 30); Penetrate (6 of 20 points by clvl 30); Valkyrie (1 of 20 points by clvl 30); Avoid (1 of 7 points by clvl 30); Evade (1 of 12 points by clvl 30); Dopplezon (1 of 2 points by clvl 30). Unproven: no arena or soak run measured this table. Not verified live.",
+ "main_attack": [
+  {"from_clvl": 1, "until_clvl": 1, "skill": "Throw", "weapon": "jave", "ammo": "self", "note": "start javelin stack until a bow and arrows are bought"},
+  {"from_clvl": 2, "until_clvl": 5, "skill": "Magic Arrow", "weapon": "bow", "ammo": "bowq", "note": "free of mana; the table buys it at clvl 2"},
+  {"from_clvl": 6, "until_clvl": 99, "skill": "Multiple Shot", "weapon": "bow", "ammo": "bowq", "note": "Strafe (their final) arrives later; Multiple Shot is bought at clvl 6"}
+ ],
  "rows": [
   {
    "clvl": 2,

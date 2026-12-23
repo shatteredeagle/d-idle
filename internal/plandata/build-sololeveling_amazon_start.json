@@ -3,6 +3,7 @@
  "selector": "sololeveling_amazon_start",
  "class": "amazon",
  "combat": "amazon",
+ "ammo": "bow",
  "mana_heavy": false,
  "tier": "experimental",
  "unproven": true,
@@ -15,6 +16,11 @@
   "require": "documented only: the respec driver ships dark; this table is used for the pre-respec phase (rows to clvl 30 do not depend on a respec)",
   "refund_all": true
  },
+ "main_attack": [
+  {"from_clvl": 1, "until_clvl": 2, "skill": "Throw", "weapon": "jave", "ammo": "self", "note": "start javelin stack until a bow and arrows are bought"},
+  {"from_clvl": 3, "until_clvl": 11, "skill": "Fire Arrow", "weapon": "bow", "ammo": "bowq", "note": "SoloLeveling Start: Fire Arrow from clvl 3 (Magic Arrow only at 10)"},
+  {"from_clvl": 12, "until_clvl": 99, "skill": "Exploding Arrow", "weapon": "bow", "ammo": "bowq", "note": "Exploding Arrow from clvl 12; Fire Arrow is the cheap fallback"}
+ ],
  "rows": [
   {
    "clvl": 2,
