@@ -693,6 +693,9 @@ tools/provingground/scenarios/tiers.json  credit-runner  gsarm
 tools/provingground/scenarios/tiers.json  credit-runner  gsrows
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/scenarios/tiers.json  live-agent  palrepl
+tools/provingground/sidecar/pprof_sidecar2.py  live-agent  labsidecar
+tools/provingground/sidecar/start.sh  live-agent  labsidecar
+tools/provingground/sidecar/test_sidecar.py  live-agent  labsidecar
 tools/queue-feeder.sh  credit-runner  feederdry
 tools/queue-feeder.sh  credit-runner  queuefeeder
 tools/queue-feeder_test.sh  credit-runner  feederdry
