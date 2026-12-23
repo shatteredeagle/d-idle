@@ -354,7 +354,7 @@
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
-| notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
+| notifyui | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
@@ -410,6 +410,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
+- e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
 - 4516e97cdf 12-22 23:21 `Merge agent/d2dorphans: Merge branch 'main' into d2dorphans` (d2dorphans)
 - 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
 - ed01236ec2 12-22 23:18 `Merge branch 'main' into d2dorphans` (-)
@@ -418,6 +420,4 @@
 - 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
 - 2f54c395f7 12-22 23:08 `Merge agent/patchwire-card: Merge branch 'main' into patchwire-card` (patchwire-card)
 - 2649848546 12-22 23:06 `Merge branch 'main' into patchwire-card` (-)
-- df68b7a3ce 12-22 23:04 `Merge agent/gsrows: Merge branch 'main' into gsrows` (gsrows)
-- 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
 <!-- statusgen:end -->

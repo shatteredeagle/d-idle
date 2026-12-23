@@ -655,5 +655,6 @@ ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/live_boss_ready_test.dart  credit-runner  bossready-ui
 ui/test/quest_strip_act_test.dart  credit-runner  bossready-ui
+ui/test/settings_test.dart  credit-runner  notifyui
 ui/test/sse_test.dart  credit-runner  uiclient
 # END GENERATED OWNERS
