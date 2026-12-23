@@ -380,6 +380,7 @@
 | tsd4pack | proposed | - | `docs/research/pr-timedstate-d4-evidence-pack.md`<br>`tools/emu/tsd4_fight.py`<br>`tools/emu/tsd4_lentab.py` | - |
 | hirepack | proposed | - | `docs/research/pr-hire-list-evidence-pack.md`<br>`tools/emu/hp_recs.py`<br>`tools/emu/hp_order.py`<br>`tools/emu/hp_run.sh`<br>`tools/emu/hp_compare.py` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| upstream15 | proposed | - | `docs/research/upstream-1-5-scenario-runner-plan.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,6 +427,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
+- 04553a8d82 12-23 10:47 `Merge branch 'main' into upstream15` (-)
 - 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
 - b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
 - 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
@@ -434,6 +437,4 @@
 - 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
 - dd0b4659ad 12-23 10:18 `Merge agent/potionpackbelt2: Merge branch 'main' into potionpackbelt2` (potionpackbelt2)
 - 2a8f5f9ea5 12-23 10:14 `Merge branch 'main' into potionpackbelt2` (-)
-- cba85da36b 12-23 10:03 `Merge agent/labsidecar2: Merge branch 'main' into labsidecar2` (labsidecar2)
-- 1ad4fb74de 12-23 10:00 `Merge branch 'main' into labsidecar2` (-)
 <!-- statusgen:end -->
