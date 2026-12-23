@@ -15,6 +15,9 @@ ordinal: 69272000
 card: "d2dorphans"
 no_milestone: "found by lane-ops 2026-12-22 on the coordinator's orphan report"
 branch: agent/d2dorphans
+partial: true
+partial_reason: "card only: the work goes to the lab lane (owns are lab paths)"
+result: "not started: card only"
 lane: next
 verified: U
 owns:
