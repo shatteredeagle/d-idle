@@ -361,7 +361,7 @@
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
-| gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | slstudy | proposed | - | `docs/research/` | - |
@@ -414,6 +414,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- df68b7a3ce 12-22 23:04 `Merge agent/gsrows: Merge branch 'main' into gsrows` (gsrows)
+- 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
 - 6c8995c0a3 12-22 22:56 `Merge agent/gsseeds: Merge branch 'main' into gsseeds` (gsseeds)
 - a5a98abad0 12-22 22:53 `Merge branch 'main' into gsseeds` (-)
 - dd103eca7b 12-22 22:42 `Merge agent/gsadapter: Merge branch 'main' into gsadapter` (gsadapter)
@@ -422,6 +424,4 @@
 - c4e8ec6bc6 12-22 22:34 `Merge branch 'main' into notifyship` (-)
 - a7a08b280b 12-22 22:27 `Merge agent/gswtsl: Merge branch 'main' into gswtsl` (gswtsl)
 - 45ca7e1a8b 12-22 22:25 `Merge branch 'main' into gswtsl` (-)
-- c3cdce33f1 12-22 22:16 `Merge agent/notifywire: Merge branch 'main' into notifywire` (notifywire)
-- 4b99d92e1c 12-22 22:14 `Merge branch 'main' into notifywire` (-)
 <!-- statusgen:end -->
