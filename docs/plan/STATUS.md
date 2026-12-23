@@ -375,6 +375,7 @@
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
+| verifyl1 | proposed | - | `docs/upstream/verifier-ladder1-2026-12-23.md` | - |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
@@ -458,14 +459,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b05ab9fff6 12-23 13:22 `Merge agent/verifyl1: Merge branch 'main' into verifyl1` (verifyl1)
 - e5b9f50316 12-23 13:22 `Merge agent/ladder2b: Merge branch 'main' into ladder2b` (ladder2b)
 - 291447e960 12-23 13:22 `Merge agent/ladder1b: Merge branch 'main' into ladder1b` (ladder1b)
+- 1fa016535b 12-23 13:16 `Merge branch 'main' into verifyl1` (-)
 - 58368ddede 12-23 13:16 `Merge branch 'main' into ladder2b` (-)
 - a90f610cd3 12-23 13:16 `Merge branch 'main' into ladder1b` (-)
 - 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
 - 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
 - 1f59751098 12-23 12:56 `Merge branch 'main' into coldjnldoc` (-)
 - 24d55232db 12-23 12:38 `Merge branch 'main' into coldjnldoc` (-)
-- 926a81c2e4 12-23 12:35 `Merge agent/ladder2: Merge branch 'main' into ladder2` (ladder2)
-- 5912ee1e40 12-23 12:33 `Merge branch 'main' into ladder2` (-)
 <!-- statusgen:end -->

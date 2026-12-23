@@ -307,6 +307,7 @@ docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
+docs/upstream/verifier-ladder1-2026-12-23.md  credit-runner  verifyl1
 docs/watch-api.md  credit-runner  bossreadydoc
 docs/watch-api.md  credit-runner  pprofroutes
 internal/admit/admit.go  credit-runner  slroadfloors
