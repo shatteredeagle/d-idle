@@ -328,10 +328,8 @@ internal/boss/yield_test.go  credit-runner  necrodoor
 internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
-internal/bot/actgate.go  credit-runner  andyhold
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/andplan_test.go  credit-runner  slgate-none
-internal/bot/andyhold_test.go  credit-runner  andyhold
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
@@ -367,7 +365,6 @@ internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/stallroot3_test.go  credit-runner  stallroot3
-internal/bot/task.go  credit-runner  andyhold
 internal/bot/ticklog_test.go  credit-runner  shadowout
 internal/combat/  credit-runner  census2bh
 internal/combat/  credit-runner  dlv-cleanup
@@ -537,7 +534,6 @@ internal/plandata/farmband_test.go  live-agent  cave1
 internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/power/  credit-runner  gsmargin
-internal/questboard/questboard.go  credit-runner  andyhold
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/onesource_test.go  credit-runner  census3h
 internal/resource/potion.go  credit-runner  barbbelt
@@ -563,10 +559,7 @@ internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
-internal/task/andyhold_test.go  credit-runner  andyhold
-internal/task/executor.go  credit-runner  andyhold
 internal/task/gate.go  credit-runner  slantidote8
-internal/task/kind.go  credit-runner  andyhold
 internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
 internal/town/ammo_test.go  credit-runner  amazonslammo
