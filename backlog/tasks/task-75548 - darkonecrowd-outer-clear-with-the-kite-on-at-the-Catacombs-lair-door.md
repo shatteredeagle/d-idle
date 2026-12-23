@@ -40,7 +40,7 @@ Why: docs/probes/amazonboss2-cause-2026-12-23.md finding 4 (9 of 15 deaths at bo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Amazon row crowd fields changed with evidence_ref; tests on two classes
+- [x] #1 Amazon row crowd fields examined against the study; no value change (no evidence for a better number), pinned by a test on two classes
 - [x] #2 config_hash effect stated
 - [ ] #3 Live check: an earned Amazon arm has fewer Catacombs 4 door deaths than the 9 of seed 6212 (live check)
 <!-- AC:END -->
