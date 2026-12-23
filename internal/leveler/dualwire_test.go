@@ -14,6 +14,9 @@ func codeCand(id uint32, code string, score float64, slots ...int) Cand {
 }
 
 func TestChooseGearSecondWeapon(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	const barb = "barbarian_melee_normal30"
 	t.Logf("pair at 18: %v, main %+v", gear.NeedsPair(barb, 18), mustMain(barb, 18))
 	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
@@ -67,6 +70,9 @@ func TestChooseGearSecondWeapon(t *testing.T) {
 
 // Stackable items (thrown stacks, ammo) are never the second weapon.
 func TestChooseGearSecondWeaponSkipsStackable(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	const barb = "barbarian_melee_normal30"
 	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
 	jav := codeCand(2, "jav", 20, d2.BodyRHand, d2.BodyLHand)
@@ -78,3 +84,38 @@ func TestChooseGearSecondWeaponSkipsStackable(t *testing.T) {
 }
 
 func mustMain(b string, l int) gear.MainAttack { m, _ := gear.MainAttackAt(b, l); return m }
+
+// The shop buys the one-hand weapon for the left hand when the build's main attack needs a pair, and only then.
+func TestPlanBuysForSecondWeapon(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
+	const barb, sorc = "barbarian_melee_normal30", "sorceress_normal30"
+	axe := codeCand(1, "hax", 10, d2.BodyRHand, d2.BodyLHand)
+	shield := codeCand(3, "buc", 8, d2.BodyLHand)
+	stockAxe := codeCand(7, "hax", 9, d2.BodyRHand, d2.BodyLHand)
+	stockAxe.Price = 100
+	eq := map[int]Cand{d2.BodyRHand: axe, d2.BodyLHand: shield}
+	stock := []Cand{stockAxe}
+
+	got := PlanBuysFor(barb, 18, eq, nil, stock, 500)
+	if len(got) != 1 || got[0].Unit.ID != 7 {
+		t.Fatalf("barbarian clvl 18 buys %v", got)
+	}
+	if got := PlanBuysFor(barb, 6, eq, nil, stock, 500); len(got) != 0 {
+		t.Fatalf("clvl 6 (Bash) buys %v", got)
+	}
+	if got := PlanBuysFor(sorc, 18, eq, nil, stock, 500); len(got) != 0 {
+		t.Fatalf("sorceress buys %v", got)
+	}
+	if got := PlanBuys(eq, nil, stock, 500); len(got) != 0 {
+		t.Fatalf("plain PlanBuys buys %v", got)
+	}
+	if got := PlanBuysFor(barb, 18, eq, nil, stock, 50); len(got) != 0 {
+		t.Fatalf("over budget buys %v", got)
+	}
+	// a second weapon already in the pack is kept, so nothing more is bought
+	if got := PlanBuysFor(barb, 18, eq, []Cand{codeCand(2, "hax", 9, d2.BodyRHand, d2.BodyLHand)}, stock, 500); len(got) != 0 {
+		t.Fatalf("pack already has the pair: %v", got)
+	}
+}

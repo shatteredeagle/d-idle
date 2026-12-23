@@ -60,7 +60,7 @@ type Tuning struct {
 	ManaPaysCasts    int
 	MinFieldBeltPct  int
 
-	GearGateLevel, PotionTripMinGold                                                        int
+	GearGateLevel                                                                           int
 	GearGateMode, GearRiskMedium, GearRiskHigh, GearDeathsHigh, EarlyGearMax, GearDecisions int
 	PointsApi, PointsDecisions                                                              int
 	TripBudget                                                                              int
@@ -108,7 +108,6 @@ func Knobs() []env.Knob {
 		k("tripHPMin", "Trip at healing potions", "count", "Town trip when healing potions are at or below this.", d.TripHPMin, 0, 4, true),
 		k("tripMPMin", "Trip at mana potions", "count", "Town trip (casters) when mana potions are at or below this.", d.TripMPMin, 0, 4, true),
 		k("tripMinGold", "Restock trip min gold", "gold", "Below this gold a potion trip is futile.", d.TripMinGold, 30, 300, true),
-		k("futileStep", "Futile trip gold step", "gold", "After a trip that could not fix a need, gold must grow this much before the next.", d.FutileStep, 30, 500, true),
 		k("tripTownSec", "Starved trip beats rest above", "s", "A mana-starved caster that can still swing (melee class, free attack, or below idleBasicClvl) goes to town for mana only when resting to its cast budget would take longer than this; a trip costs about this much farming time plus a portal scroll. Earned act 1 trips card: the clvl 8 Sorceress replay spent half an hour in town on 23 starved trips. 0 = old rule (trip as soon as the rest exceeds restMaxSec).", d.TripTownSec, 0, 300, true),
 		k("tripHealPct", "Free heal trip below", "%", "Life percent below which a character that cannot regenerate goes to town for free healing.", d.TripHealPct, 25, 80, true),
 		k("healPortalPct", "Heal-only portal below", "%", "A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3.", d.HealPortalPct, 0, 60, true),
@@ -123,7 +122,6 @@ func Knobs() []env.Knob {
 		k("minFieldBeltPct", "Min belt to leave town", "%", "Leave town for the field only with at least this percent of the planned healing potions (unless poor, then Blood Moor only). 0 = off.", d.MinFieldBeltPct, 0, 100, true),
 		k("gearGateMode", "Gear gate mode", "0/1", "0 = hard gate (no weapon, no body armor or no potions and no gold closes the field), 1 = graded risk model (docs/gear-gate.md).", d.GearGateMode, 0, 1, true),
 		k("gearGateLevel", "Gear gate: potions count from clvl", "clvl", "From this character level missing potions and gold count against the character in the gear gate (graded risk points, or the hard gate's destitute rule); below it a fresh hero is never gated on them (a fresh hero has no armor and few potions). Blocks: a clvl 5+ hero with no potion and no gold is gated to the safe field (and a death there is judged unfavorable). Prior art: Kolbot-SoloPlay C19 (potion check needs clvl above 2) and SoloLeveling D4 (trip from clvl 3), priorart-soloplay-gates-2026-12-08.md and priorart-sololeveling-gates-2026-12-08.md, both S. H08/gear gate in docs/research/gates-hardcoded-2026-12-08.md; the old constant 5.", d.GearGateLevel, 1, 30, true),
-		k("potionTripMinGold", "Potion buy / trip minimum gold", "gold", "Below this gold no potion is bought and no potion trip is raised (poverty and low-gold sell chores do not stock potions either). Blocks: a hero with less than a Minor Healing Potion's price never queues the potion step. The shop price is arithmetic (30, VERIFIED LIVE), but SoloPlay C18 buys nothing under 450 gold and C19 checks potions only above 1000 gold (priorart-soloplay-gates-2026-12-08.md, S); SoloLeveling D4 restocks above 500 gold. H08 in docs/research/gates-hardcoded-2026-12-08.md; the old constant 30.", d.PotionTripMinGold, 1, 1500, true),
 		k("gearRiskMedium", "Gear risk medium at", "points", "Risk points at which gear risk is medium (logged, rebuy priority).", d.GearRiskMedium, 1, 10, false),
 		k("gearRiskHigh", "Gear risk high at", "points", "Risk points at which gear risk is high and only the first field is open.", d.GearRiskHigh, 2, 20, false),
 		k("gearDeathsHigh", "Deaths that add gear risk", "deaths", "Deaths in the hour or in one area from which deaths add gear risk. Dying is normal: a few change nothing.", d.GearDeathsHigh, 2, 10, true),
@@ -173,7 +171,7 @@ func Knobs() []env.Knob {
 // FromEnv builds the policy tuning from the shared tuning: the own knobs from Resource, the potion thresholds from
 // Combat so they stay single-sourced (docs/resource.md).
 func FromEnv(t env.Tuning) Tuning {
-	r, c := t.Resource, t.Combat
+	r, c := t.Resource, t.Combat // FutileStep comes from the Town tuning (one source)
 	return Tuning{
 		RestStartManaPct: r.RestStartManaPct, CastsPerMonster: r.CastsPerMonster, RestMaxSec: r.RestMaxSec,
 		EngageLifePct: r.EngageLifePct, MinEngageLifePct: r.MinEngageLifePct, RetreatDanger: r.RetreatDanger, HPReserve: r.HPReserve,
@@ -181,12 +179,12 @@ func FromEnv(t env.Tuning) Tuning {
 		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps, IdleBasicClvl: r.IdleBasicClvl,
 		DrinkLifePct: c.DrinkLifePct, DrinkRejuvPct: c.DrinkRejuvPct, DrinkRejuvBossPct: c.DrinkRejuvBossPct, ChampionEarlyPct: c.ChampionEarlyPct, ChickenPct: c.ChickenPct, ChickenHell: c.ChickenHellPct, DrinkManaPct: c.DrinkManaPct,
 		PoorGold: r.PoorGold, ReserveGold: r.ReserveGold, PotionGoldPct: r.PotionGoldPct, HPFirst: r.HPFirst, MPFirst: r.MPFirst,
-		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct, TripTownSec: r.TripTownSec,
+		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: t.Town.FutileGoldStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct, TripTownSec: r.TripTownSec,
 		MercDeadPack: r.MercDeadPack,
 		FleeLifePct:  r.FleeLifePct, KitTPGold: r.KitTPGold, KitPotionGold: r.KitPotionGold, PovertyMargin: r.PovertyMargin, PovertyLevels: r.PovertyLevels,
 		RetreatBelt: r.RetreatBelt, RetreatCountPack: r.RetreatCountPack, ManaPaysCasts: r.ManaPaysCasts, MinFieldBeltPct: r.MinFieldBeltPct,
-		GearGateLevel: r.GearGateLevel, PotionTripMinGold: r.PotionTripMinGold,
-		GearGateMode: r.GearGateMode, GearRiskMedium: r.GearRiskMedium, GearRiskHigh: r.GearRiskHigh, GearDeathsHigh: r.GearDeathsHigh, EarlyGearMax: r.EarlyGearMax, GearDecisions: r.GearDecisions, PointsApi: r.PointsApi, PointsDecisions: r.PointsDecisions,
+		GearGateLevel: r.GearGateLevel,
+		GearGateMode:  r.GearGateMode, GearRiskMedium: r.GearRiskMedium, GearRiskHigh: r.GearRiskHigh, GearDeathsHigh: r.GearDeathsHigh, EarlyGearMax: r.EarlyGearMax, GearDecisions: r.GearDecisions, PointsApi: r.PointsApi, PointsDecisions: r.PointsDecisions,
 		TripBudget: r.TripBudget, TripWindowMin: r.TripWindowMin, TripGoldFloor: r.TripGoldFloor,
 		RecoveryOn: r.RecoveryOn, RecoveryKitGold: r.RecoveryKitGold, RecoveryTargetGold: r.RecoveryTargetGold,
 		RecoveryMaxMin: r.RecoveryMaxMin, RecoveryCooldownMin: r.RecoveryCooldownMin, RecoveryStallMin: r.RecoveryStallMin, RecoveryStallGold: r.RecoveryStallGold, RecoveryStallHoldMin: r.RecoveryStallHoldMin, RecoveryPotionFloor: r.RecoveryPotionFloor, RecoveryManaFloor: r.RecoveryManaFloor, RecoveryXPPick: r.RecoveryXPPick, RecoveryMaxAreaAbove: r.RecoveryMaxAreaAbove, RecoveryXPEarly: r.RecoveryXPEarly, RecoveryKitGate: r.RecoveryKitGate, KitGateLevel: r.KitGateLevel, KitMinHP: r.KitMinHP, KitMinMP: r.KitMinMP, KitTripCap: r.KitTripCap, PovertySellMin: r.PovertySellMin, RecoveryEndOnKit: r.RecoveryEndOnKit, BRAttempts: r.BRAttempts, BRLevelGap: r.BRLevelGap,

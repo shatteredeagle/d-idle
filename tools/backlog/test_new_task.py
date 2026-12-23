@@ -100,6 +100,43 @@ class T(unittest.TestCase):
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
+    def test_worker_started_stamp_and_finish_refusal(self):
+        import datetime
+        import finish
+        k = new_task.render_keys("c", ["a"], [], [], worker_live="x", started="2026-12-22")
+        self.assertIn("\nstarted: 2026-12-22\n", k + "\n")
+        self.assertNotIn("started", new_task.render_keys("c", ["a"], [], []))
+        txt = ("---\nid: TASK-9\ntitle: x\nstarted: 2026-12-22\nresult: \"not started\"\n---\n\n## Acceptance Criteria\n<!-- AC:BEGIN -->\n"
+               "- [ ] #1 do\n- [ ] #2 Live check: y (live check)\n<!-- AC:END -->\n")
+        early = datetime.date(2026, 12, 21)
+        _, _, err = finish.finish(txt, "r", "e", "offline", False, None, None, early)
+        self.assertIn("later than today", err)
+        new, ticked, err = finish.finish(txt, "r", "e", "offline", False, None, "clock was off", early)
+        self.assertEqual((err, ticked), ("", [1]))
+        self.assertIn("finish_note: clock was off", new)
+        _, _, err = finish.finish(txt, "r", "e", "offline", False, None, None, datetime.date(2026, 12, 22))
+        self.assertEqual(err, "")
+
+    def test_finish_refuses_dates_before_start_or_first_commit(self):
+        import datetime
+        import finish
+        txt = ("---\nid: TASK-9\ntitle: x\nstarted: 2026-12-20\nresult: \"not started\"\n---\n\n## Acceptance Criteria\n<!-- AC:BEGIN -->\n"
+               "- [ ] #1 do\n- [ ] #2 Live check: y (live check)\n<!-- AC:END -->\n")
+        day = datetime.date(2026, 12, 22)
+        _, t, err = finish.finish(txt, "done 2026-12-19", "e", "offline", False, None, None, day)
+        self.assertIn("earlier than the card's start", err)
+        self.assertEqual(t, [])
+        _, _, err = finish.finish(txt, "r", "ran 2026-12-21", "offline", False, None, None, day, "2026-12-22")
+        self.assertIn("first commit (2026-12-22)", err)
+        _, _, err = finish.finish(txt, "r", "e", "offline", False, None, None, datetime.date(2026, 12, 21), "2026-12-22")
+        self.assertIn("earlier than the branch's first commit", err)
+        new, t, err = finish.finish(txt, "r", "ran 2026-12-21", "offline", False, None, "clock moved", day, "2026-12-22")
+        self.assertEqual((err, t), ("", [1]))
+        self.assertIn("finish_note: clock moved", new)
+        _, _, err = finish.finish(txt.replace("started: 2026-12-20\n", ""), "2026-01-01", "e", "offline", False, None, None, day)
+        self.assertEqual(err, "")
+        self.assertIsNone(finish.first_commit_day("/nonexistent", "agent/none"))
+
     def test_pick_branch(self):
         self.assertEqual(new_task.pick_branch("agent/x", "agent/y"), ("agent/x", ""))
         self.assertEqual(new_task.pick_branch(None, "agent/y"), ("agent/y", ""))

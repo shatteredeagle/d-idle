@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"d2lod-bot/internal/automation"
+	"d2lod-bot/internal/didleupdate"
 	"errors"
 	"flag"
 	"fmt"
@@ -485,6 +486,9 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.recall = recallDesk(runner)
 	if labels != nil {
 		o.ladder.labels = labels
+	}
+	if o.data != "" { // the same data root as the vaults; without it no routes, never a guessed didle.json path
+		o.ladder.notify = didleupdate.NewNotifyDesk(filepath.Join(o.data, "didle.json"))
 	}
 	o.ladder.reset = resetDesk(runner, ip.State())
 	var leave func(context.Context) error

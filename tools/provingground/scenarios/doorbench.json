@@ -1,0 +1,143 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "doorbench.andariel.sorceress.baseline",
+   "expect_label": "Earned",
+   "title": "Door bench, baseline variant: Sorceress from an earned before_andariel save (template row; the driver substitutes from_save and seed) and fights Andariel only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     7500,
+     7501,
+     7502,
+     7503,
+     7504,
+     7505,
+     7506,
+     7507,
+     7508,
+     7509
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "sorc-earned-before-andariel-2730"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 360,
+    "stop_on": "boss_killed_or_death",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: the hero is a byte-identical copy of a corpus set (pre.from_save; default here the control key sorc-earned-before-andariel-2730, a doorbench-* key replaces it per run through tools/provingground/doorbench.sh), staged by pre.from_save. Knob pin: the trigger block is a verbatim copy of the row arena.andariel.sorceress.from-earned-save that played the control hero (build sorceress_leveling_vitfirst, leveler.gearScore 1); a promoted doorbench-* key must come from an arm with the same pin or the row says so in its run record. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load.",
+   "notes": "Card doorbench (owner idea: stop re-running whole levelling arms). Template row of the door bench: the driver tools/provingground/doorbench.sh crosses keys x variants x seeds and rewrites pre.from_save, variant and the matrix per run; this committed row runs as is on the control key. Seeds 7500 to 7509 (variant baseline) registered in data/seeds/heldout.d/doorbench.json before any run. The variant field names a row of data/doorbench/variants.json; baseline changes nothing. Fight only, no levelling: the kill is the measured event (stop_on boss_killed_or_death: a death or a board park ends the run, a first-fight loss). Card slbuildsrows (2026-12-22): built on our own build (sorceress_leveling_vitfirst); SoloLeveling equivalent = sorc-b. An SL-build door bench needs a save earned by sorc-b (follow-up for lane-lab).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
+    }
+   ],
+   "variant": "baseline"
+  },
+  {
+   "id": "doorbench.andariel.paladin.baseline",
+   "expect_label": "Earned",
+   "title": "Door bench, baseline variant: Paladin from an earned before_andariel save (template row; the driver substitutes from_save and seed) and fights Andariel only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     7500,
+     7501,
+     7502,
+     7503,
+     7504,
+     7505,
+     7506,
+     7507,
+     7508,
+     7509
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-earned-before-andariel-2628"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 360,
+    "stop_on": "boss_killed_or_death",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: the hero is a byte-identical copy of a corpus set (pre.from_save; default here the control key pal-earned-before-andariel-2628, a doorbench-* key replaces it per run through tools/provingground/doorbench.sh), staged by pre.from_save. Knob pin: the trigger block is a verbatim copy of the row arena.andariel.paladin.from-earned-save that played the control hero (build sololeveling_paladin_start, leveler.gearScore 1); a promoted doorbench-* key must come from an arm with the same pin or the row says so in its run record. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load.",
+   "notes": "Card doorbench (owner idea: stop re-running whole levelling arms). Template row of the door bench: the driver tools/provingground/doorbench.sh crosses keys x variants x seeds and rewrites pre.from_save, variant and the matrix per run; this committed row runs as is on the control key. Seeds 7500 to 7509 (variant baseline) registered in data/seeds/heldout.d/doorbench.json before any run. The variant field names a row of data/doorbench/variants.json; baseline changes nothing. Fight only, no levelling: the kill is the measured event (stop_on boss_killed_or_death: a death or a board park ends the run, a first-fight loss).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
+    }
+   ],
+   "variant": "baseline"
+  }
+ ]
+}

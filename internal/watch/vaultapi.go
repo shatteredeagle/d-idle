@@ -557,6 +557,21 @@ type VaultUpgrade struct {
 	Max       int         `json:"max"`
 }
 
+// Full says the vault has no room left (capacity level full or over, the same test as the page's meter). False while no
+// desk or store is bound.
+func (a *VaultAPI) Full() bool {
+	d := a.desk()
+	if d == nil {
+		return false
+	}
+	st := d.store()
+	if st == nil {
+		return false
+	}
+	l := capacityOf(st.Status()).Level
+	return l == "full" || l == "over"
+}
+
 func capacityOf(st vault.Status) VaultCapacity {
 	c := VaultCapacity{Count: st.Count, Capacity: st.Capacity, Pins: st.Pins, PinLimit: st.PinLimit, Level: "ok"}
 	if st.Capacity > 0 {

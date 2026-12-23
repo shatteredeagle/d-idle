@@ -21,7 +21,8 @@ func TestPackBufferFromData(t *testing.T) {
 		pct    int
 		hp, mp int
 	}{
-		{"sorceress carries none (more gate deaths in the lab)", bufSnap(d2.Sorceress, 16, 35), 100, 0, 0},
+		{"sorceress carries spare mana only (card manasupply)", bufSnap(d2.Sorceress, 16, 35), 100, 0, 4},
+		{"sorceress below clvl 6 carries none", bufSnap(d2.Sorceress, 4, 35), 100, 0, 0},
 		{"barbarian clvl 20", bufSnap(d2.Barbarian, 20, 0), 100, 5, 0},
 		{"paladin at half size", bufSnap(d2.Paladin, 20, 60), 50, 2, 0},
 		{"paladin, knob off", bufSnap(d2.Paladin, 20, 60), 0, 0, 0},
@@ -71,7 +72,8 @@ func TestLowWaterBeforeTheGuard(t *testing.T) {
 		haveHP, haveMP int
 		wantTrip       bool
 	}{
-		{"sorceress has no buffer, so no buffer trip", d2.Sorceress, 900, 16, 6, 0, false},
+		{"sorceress, no mana anywhere: buffer trip", d2.Sorceress, 900, 16, 6, 0, true},
+		{"sorceress, spares in hand", d2.Sorceress, 900, 16, 6, 8, false},
 		{"paladin, healing down to 2 of 6, below the kit gate level", d2.Paladin, 900, 5, 2, 0, false},
 		{"paladin, no gold above the floor", d2.Paladin, 200, 16, 2, 0, false},
 		{"paladin, healing down to 4 of 6", d2.Paladin, 900, 16, 4, 0, true},

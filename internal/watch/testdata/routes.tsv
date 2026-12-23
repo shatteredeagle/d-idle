@@ -44,6 +44,7 @@ answer	POST	/api/lootrules/undo	token
 answer	POST	/api/merc/cancel	token
 answer	POST	/api/merc/claim	token
 answer	POST	/api/merc/revive	token
+answer	POST	/api/notify	token
 answer	POST	/api/onboarding	token
 answer	POST	/api/orderloop	token
 answer	POST	/api/orderqueue	token
@@ -150,6 +151,7 @@ view	GET	/api/lootrules/export	token
 view	GET	/api/lootrules/shadow	token
 view	GET	/api/merc	token
 view	GET	/api/notices	token
+view	GET	/api/notify	token
 view	GET	/api/onboarding	token
 view	GET	/api/orderloop	token
 view	GET	/api/orderqueue	token

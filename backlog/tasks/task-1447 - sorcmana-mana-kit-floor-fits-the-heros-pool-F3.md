@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - dark
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 677000

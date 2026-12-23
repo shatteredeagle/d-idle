@@ -37,8 +37,8 @@ func TestClassListFollowsPlanData(t *testing.T) {
 	if got := ids(tb); got != "necromancer:normal30" {
 		t.Fatalf("before: %s", got)
 	}
-	plan["build-sorc_fallback.json"] = planFile("lightning", "")                  // no class key: the Sorceress
-	plan["build-fallback-lightning-v2.json"] = planFile("lightning_chain_v2", "") // fallback by file name
+	plan["build-sorc_fallback.json"] = planFile("lightning", "sorceress")
+	plan["build-fallback-lightning-v2.json"] = planFile("lightning_chain_v2", "sorceress") // fallback by file name
 	plan["build-witch_normal30.json"] = planFile("witch_normal30", "witch")
 	tb, err = LoadTablesWith([]byte(smallTables), plan)
 	if err != nil {
@@ -55,6 +55,17 @@ func TestClassListFollowsPlanData(t *testing.T) {
 	}
 	if _, err := LoadTablesWith([]byte(smallTables), fstest.MapFS{}); err == nil {
 		t.Error("an empty plan accepted (default class has no table)")
+	}
+}
+
+// A plan table with no class header is an error that names the file, not a Sorceress table.
+func TestPlanTableWithoutClassIsError(t *testing.T) {
+	for _, class := range []string{"", "necromancer"} {
+		plan := fstest.MapFS{"build-x_normal30.json": planFile("x_normal30", ""), "build-y_normal30.json": planFile("y_normal30", class)}
+		_, err := planTables(plan)
+		if err == nil || !strings.Contains(err.Error(), "build-x_normal30.json") {
+			t.Fatalf("class %q: %v", class, err)
+		}
 	}
 }
 

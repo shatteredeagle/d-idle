@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"d2lod-bot/internal/d2"
@@ -127,7 +128,7 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		add(true, "tsc", "no town portal scroll")
 	}
 	if e, ok := t.gearOf(s); ok && e.Launcher() && len(gear.Restock(e)) > 0 {
-		add(true, "ammo", "ammo low")
+		add(false, "ammo", "ammo low") // not gold-gated: an empty quiver is a dead hero (card amaquiver)
 	}
 	if lay, err := t.layout(s); err == nil {
 		if pct := t.h.Occupancy(inv, d2.ContInventory, lay.Inventory).UsedPct(); pct >= tn.TripPackUsedPct {
@@ -782,6 +783,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 		}
 	}
 	t.logKit(rep, first)
+	t.logManaTrip(rep)
 	return first
 }
 
@@ -798,6 +800,23 @@ func (t *Town) logKit(rep *ChoreReport, err error) {
 	t.e.Log.Info("shop: visit", "bought", rep.Bought, "spent", rep.Spent, "broke", rep.Broke, "err", err,
 		"gold", s.Player.Gold, "beltHP", st.Count[belt.HP], "beltMP", st.Count[belt.MP], "beltRV", st.Count[belt.RV],
 		"beltSlots", st.Slots, "tp", tp, "tome", tome)
+}
+
+// logManaTrip is the one grep-able line per potion visit: mana potions bought, belt mana after, pack, gold, clvl.
+func (t *Town) logManaTrip(rep *ChoreReport) {
+	s, err := t.current()
+	if err != nil || s.Inventory == nil {
+		return
+	}
+	bought := 0
+	for name, n := range rep.Bought {
+		if strings.Contains(name, "Mana Potion") {
+			bought += n
+		}
+	}
+	beltMP := belt.Read(t.e.Data, s.Inventory).Count[belt.MP]
+	t.e.Log.Info(fmt.Sprintf("mana trip: bought %d (belt %d)", bought, beltMP), "pack", belt.PackCount(t.e.Data, s.Inventory, belt.MP),
+		"gold", s.Player.Gold, "clvl", s.Player.Level)
 }
 
 // sellVisit runs the sell chore and logs what the player's marks came to: marked in the pack at the start, sold, left.

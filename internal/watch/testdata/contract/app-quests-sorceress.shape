@@ -59,6 +59,14 @@
 .quests[].auto:bool
 .quests[].autoOk:bool
 .quests[].boss:string
+.quests[].bossReady.floor:number
+.quests[].bossReady.floorMerc:number
+.quests[].bossReady.gap:number
+.quests[].bossReady.gapMerc:number
+.quests[].bossReady.level:number
+.quests[].bossReady.recommended:number
+.quests[].bossReady.recommendedMerc:number
+.quests[].bossReady:object
 .quests[].chunks:array
 .quests[].chunks[].action.confirm:bool
 .quests[].chunks[].action.confirmLabel:string

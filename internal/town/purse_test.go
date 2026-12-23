@@ -13,7 +13,7 @@ func TestGoldKeepPurseTarget(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
 		for _, tc := range []struct {
 			stage, spend, want int
-		}{{0, 400, 300 + 50*10}, {2, 400, 300 + 50*10}, {3, 0, 300 + 50*10}, {3, 400, 300 + 50*10 + 400}} {
+		}{{0, 400, 1000}, {2, 400, 1000}, {3, 0, 1000}, {3, 400, 1000 + 400}} {
 			tune := env.DefaultTuning()
 			tune.Town.Plan = tc.stage
 			tune.Town.BankFirst = 0

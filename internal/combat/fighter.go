@@ -158,11 +158,14 @@ type Fighter struct {
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
 	skipAt           time.Time
+	drinkWhy         drinkWhy             // the rule that asked for the next drink (drinklog.go, diagMu)
 	hitTrail         resource.HitTrail    // damage actually taken, bounds the cast guard estimate (card threatobs)
+	lossRate         atomic.Uint64        // float64 bits: observed life loss per second at the last safety tick (healLosing)
 	leaveMu          sync.Mutex           // guards leaveTrail (card leavetime)
 	leaveTrail       []lifeSample         // life samples of the last leaveWindow while combat.leaveTime is on
 	portalBackoff    time.Time            // no TownPortal safety action before this (diagMu)
 	packDrinkBackoff time.Time            // no pack drink before this (packdrink.go, diagMu)
+	obsLogged        bool                 // the obs dps line was written for this fight (obslog.go, diagMu)
 	evidAt           map[string]time.Time // last evidence line per rule and outcome (evidence.go, diagMu)
 }
 
@@ -333,10 +336,12 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			return DrinkLife
 		}
 	}
+	obsDps, obsKnown := f.hitTrail.Add(now, p.Life, p.InTown())
+	f.lossRate.Store(math.Float64bits(obsDps))
 	in := SafetyInput{
 		InTown: p.InTown(), Life: p.Life, Max: p.MaxLife, Mana: p.Mana, MMax: p.MaxMana, Diff: p.Difficulty,
 		Belt:       BeltOf(snap.Inventory, f.cat),
-		HealReady:  ready(PotionHealing, t.PotionGapMs) && f.healAllowed(now, pct(p.Life, p.MaxLife), BeltOf(snap.Inventory, f.cat)),
+		HealReady:  ready(PotionHealing, t.PotionGapMs) && f.healOK(now, pct(p.Life, p.MaxLife), BeltOf(snap.Inventory, f.cat)),
 		ManaReady:  ready(PotionMana, t.PotionGapMs),
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
@@ -362,7 +367,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
-	in.CastGuard.ObsDps, in.CastGuard.ObsKnown = f.hitTrail.Add(now, p.Life, p.InTown())
+	in.CastGuard.ObsDps, in.CastGuard.ObsKnown = obsDps, obsKnown
 	if t.DangerScore != 0 && in.InFight {
 		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
 		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
@@ -386,19 +391,27 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		in.Hostile = len(hs) > 0
 	}
 	a := leaveTimeDecide(in, Decide(in))
+	f.noteLeaveFall(in)
+	if a == DrinkLife || a == DrinkRejuv || a == DrinkMana {
+		rule, src := drinkRuleOf(in, a)
+		f.noteDrinkWhy(a, rule, src)
+	}
 	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
 		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
 	f.noteCastGuard(emitter, in, a)
+	f.noteObsDps(in)
 	f.noteEarlyPortal(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
+		f.noteDrinkWhy(a, "pack-drink", DrinkSrcRunner)
 	}
 	// Card potgrade (V, bot logs of the potsupply cells: the pack drink above never ran, 0 healing pack drinks in 8 runs):
 	// with no healing potion in the belt Decide answers TownPortal below the drink line, so the pack was never reached. A
 	// pack of two or more potions is refilled into the belt instead of a portal walk (combat.fightRefillN).
 	if (a == TownPortal || a == SafetyNone) && f.refillWanted(snap, in) {
 		a = DrinkLife
+		f.noteDrinkWhy(a, "belt-refill", DrinkSrcRunner)
 	}
 	f.noteEscapeBlocked(in, a, snap)
 	if why := drinkSkipReason(in, a); why != "" {
@@ -414,8 +427,10 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if in.InFight && CurseRetreat(p, t.CurseRetreatPct) {
 		switch {
 		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
+			f.noteDrinkWhy(DrinkLife, "curse-retreat", DrinkSrcRunner)
 			return DrinkLife
 		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
+			f.noteDrinkWhy(DrinkRejuv, "curse-retreat", DrinkSrcRunner)
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && in.HasPortal:
 			// card leavetime: the cast goes through the guard and its one waiver; exposed, the fight goes on (a pack potion
@@ -434,6 +449,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			d = resource.PotionPolicyHell(ri, f.rtune(), f.hellCtx(snap, Hostiles(snap, f.hostileCtx(p))))
 		}
 		if d.Drink == resource.PotionMana {
+			f.noteDrinkWhy(DrinkMana, "potion-policy", DrinkSrcRunner)
 			return DrinkMana
 		}
 	}
@@ -497,7 +513,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	best := a == DrinkRejuv || pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct
 	lp := pct(snap.Player.Life, snap.Player.MaxLife)
 	col, ok := belt.ColumnFor(kind, best)
-	if he := f.healNow(); kind == PotionHealing && he.active(f.now()) && lp >= f.tune().PotionEmergencyPct {
+	if he := f.healNow(); kind == PotionHealing && he.active(f.now()) && lp >= f.tune().PotionEmergencyPct && !f.healLosing(he) {
 		// a potion is still working: only a higher tier is worth it, the lowest of those
 		if col, ok = belt.ColumnAbove(kind, he.Tier); !ok {
 			f.log().Debug("combat potion: one is still working, waiting", append([]any{"tier", he.Tier}, causeAttrs(ctx, a.String())...)...)
@@ -520,6 +536,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	}
 	f.noteDrunk(kind, belt.Cols[col].Tier, snap.Player.Class)
 	f.infoC(ctx, a.String(), "potion", "kind", kind.String(), "col", col+1, "life", snap.Player.Life, "mana", snap.Player.Mana)
+	f.logDrank(ctx, a, kind, snap.Player, "belt")
 	f.emit(goals.Event{Type: goals.EvPotion, Potion: kind.String(),
 		Message: "Drank a " + kind.String() + " potion at " + strconv.Itoa(pct(snap.Player.Life, snap.Player.MaxLife)) + "% life"})
 	return nil
@@ -707,7 +724,7 @@ func (f *Fighter) drinkIfDue(ctx context.Context) {
 	if at, ok := f.drunkAt(PotionHealing); ok && f.now().Sub(at) < ms(t.PotionGapMs) {
 		return
 	}
-	if !f.healAllowed(f.now(), pct(p.Life, p.MaxLife), BeltOf(snap.Inventory, f.cat)) {
+	if !f.healOK(f.now(), pct(p.Life, p.MaxLife), BeltOf(snap.Inventory, f.cat)) {
 		return
 	}
 	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
@@ -1276,6 +1293,21 @@ func staticFloor(t env.CombatTuning, d d2.Difficulty) int {
 	return t.StaticFloorNorm
 }
 
+// healLosing reports that the damage taken per second beats what the working potion gives per second: waiting the
+// effect out (healAllowed) then only loses life, as in the earned Act 1 boss runs (card potiondrink2: a crowd took a hero
+// from 72 to 10 percent with a Minor Healing effect working and five potions in the belt, nothing drunk above the
+// emergency line). A same-tier drink does not raise the rate (docs/potions.md) but it adds to the life still to come.
+// An unknown rate (class without a factor, Rate 0) counts as beaten by any observed damage.
+func (f *Fighter) healLosing(he healEffect) bool {
+	dps := math.Float64frombits(f.lossRate.Load())
+	return dps > 0 && dps > he.Rate
+}
+
+// healOK is healAllowed or a hero that is losing life faster than the working potion heals.
+func (f *Fighter) healOK(now time.Time, lifePct int, belt Belt) bool {
+	return f.healAllowed(now, lifePct, belt) || f.healLosing(f.healNow())
+}
+
 // drinkSkipReason says why no healing potion is being drunk although life is under the drink line in a fight ("" when
 // one is, or when there is nothing to explain). The potion bug triage (docs/potion-bug.md) needs it: the soak log had
 // "none drunk" deaths with no hint of which rule held the drink back.
@@ -1290,8 +1322,8 @@ func drinkSkipReason(in SafetyInput, a SafetyAction) string {
 		switch {
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
 			return "no healing potion in the belt"
-		case !in.HealReady && !in.RejuvReady:
-			return "potion cooldown"
+		case in.Belt.Count(PotionHealing) > 0 && !in.HealReady && (in.Belt.Count(PotionRejuv) == 0 || !in.RejuvReady):
+			return "potion cooldown" // cooldown or a working effect; a rejuvenation flag with none in the belt must not hide it
 		}
 		return "no rule asks for a drink"
 	}

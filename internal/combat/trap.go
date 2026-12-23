@@ -211,6 +211,28 @@ func planTrap(ladder []string, me input.Point, known map[string]SkillSpec, mana 
 	return trapPlan{}, false
 }
 
+// trapBurstMax is how many traps one tick may lay (U: SoloLeveling lays a stack of three; nothing measured live).
+const trapBurstMax = 3
+
+// planTrapBurst plans up to trapBurstMax traps in a row. Each lay is a planTrap on the mana left after the earlier
+// ones and with those casts counted as pending, so the burst spreads over uncovered targets and stops by itself
+// when the mana no longer covers a cast (planTrap keeps a reserve of one more cast). Pure.
+func planTrapBurst(ladder []string, me input.Point, known map[string]SkillSpec, mana int, hs []Target, corpses []d2.Unit,
+	st []standingTrap, pend []trapLay, cat Catalog, ready func(SkillSpec) bool) []trapPlan {
+	var out []trapPlan
+	pend = append([]trapLay(nil), pend...)
+	for len(out) < trapBurstMax {
+		pl, ok := planTrap(ladder, me, known, mana, hs, corpses, st, pend, cat, ready)
+		if !ok {
+			break
+		}
+		out = append(out, pl)
+		mana -= pl.sp.Cost
+		pend = append(pend, trapLay{skill: pl.sp.Name, x: pl.at.X, y: pl.at.Y})
+	}
+	return out
+}
+
 func coveredBy(x, y int, traps []d2.Unit) bool {
 	for _, t := range traps {
 		if dist(x, y, t.X, t.Y) <= trapCover {

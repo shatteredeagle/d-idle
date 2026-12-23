@@ -111,6 +111,12 @@ While a switch or create has left the game and the supervisor starts the next he
 
 `GET /api/update/status` is the `selfupdate.Status` body (snake_case keys: `state`, `running`, `last_check`, `check_enabled`, `kind`, ...). Contract 1.5 adds `channel`: `"stable"` or `"rc"`, the bundle updater's release channel (V `TestAdapterStatusChannel`); absent for the container updater. No data-directory field exists on purpose: it would put a home path on a LAN-reachable endpoint.
 
+## Notify toggles and vaultFull (card notifyapi, additive)
+
+`GET /api/notify` (viewer) and `POST /api/notify` (answer listener, token) read and write the three desktop-notification events: `hero-died`, `needs-attention`, `vault-full`. Reply: `{ok, events:[{id, label, on}]}` in that order. **Defaults: ALL THREE ON** (owner decision 2026-12-22, card notifydefaults); a kind the store has no value for reads as ON. `POST {kind, on}` needs both fields and a kind from the three (anything else, a missing `on` or an extra field is 400 `body`); it replies with the whole list after the write. A save failure is 500 `save`. Without a bound desk both methods answer 503 `off` (the labels route pattern). The desk (`watch.NotifyDesk`: `Events()` and `SetEvent(kind, on)`) persists the values; it is bound by the launcher side (card notifyship), which also sends the vault-full notice. V `TestNotifyDefaultsReadWriteAndGates`, golden `app-notify.shape`.
+
+`GET /api/glance` gains `vaultFull` (bool, `omitempty`: absent while the vault has room). It is true when the vault capacity meter of `GET /api/vault` reads `full` or `over` (`VaultAPI.Full`, the same `capacityOf` test, no second threshold) and is wired from `Fun.Vault`. V `TestGlanceVaultFull` (Sorceress and Paladin hubs). Not verified live.
+
 ## Hero build plan id (card apibuildcur, additive)
 
 `GET /api/hero/build` `state` gains `planId` and `planName`. `planId` is the plan table the hero follows (the name
@@ -129,6 +135,12 @@ The id comes from the stored choice (`state.build`), so no bot change is needed.
 ## Skill tree tab name (card skilltabapi, additive)
 
 `GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is served for every class page the tables or the override data can name: a `skilltree` tab override row (class, page, name; today Paladin page 1, "Combat Skills", owner decision 2026-12-16, in-game wording U) wins over the table text, which gives the other pages. It is absent only when neither names the page. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (`skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; on a failed check the tab names are left off and the rest is served).
+
+## Boss readiness on quest rows (card bossreadydoc, additive)
+
+A row of `GET /api/quests` `quests[]` for a quest the board starts by itself behind an act gate (`boss` is set, `autoStart` "ready") may carry `bossReady`, an object of seven ints (`omitempty` pointer, `questboard.BossReady`): `level` (the hero's clvl), `recommended` and `recommendedMerc` (the level a careful player has, without and with a living merc), `floor` and `floorMerc` (the lowest level the campaign starts the gate at, same split), `gap` and `gapMerc` (levels still to go to `recommended` and `recommendedMerc`; 0 once reached, never negative). The values come from `plandata.BossLevels(boss, class)` and the hero's clvl. There is no resist floor and none is served.
+
+The field is absent, never guessed, when `boss` is empty or the class or clvl is unknown (clvl 0), or the boss has no level table. Today only Andariel has a table (`plandata.GateAndariel`, all seven classes). The field is built from the hero's current level whatever the row's `state`, so a finished (done) boss row can still carry it: clients show readiness only for rows that are not done. Not verified live. V `internal/questboard/bossready.go`, `desk.go` (`QuestRow.BossReady`); contract `docs/contracts/backend-contract.md` (card bossready-api).
 
 ## Debug routes (card pprofroutes, additive)
 

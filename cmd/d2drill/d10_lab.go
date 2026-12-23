@@ -169,14 +169,6 @@ func d2dPIDs(sock string) []int {
 	return out
 }
 
-func pgidOf(pid int) int {
-	g, err := syscall.Getpgid(pid)
-	if err != nil {
-		return -1
-	}
-	return g
-}
-
 func zombieOrAlive(pid int) bool {
 	b, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
 	return err == nil && len(b) > 0
@@ -305,7 +297,7 @@ func d10Once(ctx context.Context, c d10Cfg, dataDir, home string, run int) drill
 	}
 	f.Registry = reg
 	f.KillAt = time.Now()
-	if err := syscall.Kill(victim, syscall.SIGKILL); err != nil { // this one pid only
+	if err := killPID(victim); err != nil { // this one pid only
 		cur.stop()
 		return drill.Failed("kill: "+err.Error(), "", "")
 	}

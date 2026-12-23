@@ -1179,23 +1179,23 @@ build-necromancer_summoner_ce1.json clvl 11: attack Teeth|Attack; buffs ; auras
 build-necromancer_summoner_ce1.json clvl 12: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_ce1.json clvl 13: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_ce1.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_ce1.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 15: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 16: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 17: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 18: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 19: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 20: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 21: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 22: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 23: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 24: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 25: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 26: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 27: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 28: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 29: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_ce1.json clvl 2: attack Attack; buffs ; auras 
-build-necromancer_summoner_ce1.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_ce1.json clvl 30: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_ce1.json clvl 3: attack Attack; buffs ; auras 
 build-necromancer_summoner_ce1.json clvl 4: attack Attack; buffs ; auras 
 build-necromancer_summoner_ce1.json clvl 5: attack Teeth|Attack; buffs ; auras 
@@ -1209,88 +1209,88 @@ build-necromancer_summoner_endgame90.json clvl 12: attack Attack; buffs ; auras
 build-necromancer_summoner_endgame90.json clvl 13: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_endgame90.json clvl 14: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_endgame90.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 16: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 17: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 18: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 19: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 20: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 21: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 22: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 23: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 24: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 25: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 26: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 27: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 28: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 29: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 2: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 31: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 32: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 33: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 34: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 35: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 36: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 37: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 38: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 39: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 30: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 31: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 32: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 33: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 34: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 35: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 36: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 37: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 38: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 39: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 3: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 40: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 41: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 42: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 43: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 44: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 45: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 46: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 47: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 48: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 49: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 40: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 41: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 42: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 43: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 44: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 45: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 46: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 47: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 48: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 49: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 4: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 50: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 51: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 52: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 53: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 54: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 55: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 56: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 57: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 58: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 59: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 50: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 51: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 52: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 53: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 54: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 55: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 56: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 57: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 58: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 59: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 5: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 60: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 61: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 62: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 63: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 64: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 65: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 66: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 67: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 68: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 69: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 60: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 61: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 62: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 63: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 64: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 65: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 66: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 67: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 68: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 69: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 6: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 70: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 71: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 72: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 73: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 74: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 75: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 76: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 77: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 78: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 79: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 70: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 71: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 72: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 73: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 74: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 75: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 76: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 77: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 78: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 79: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 7: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 80: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 81: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 82: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 83: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 84: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 85: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 86: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 87: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 88: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_endgame90.json clvl 89: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 80: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 81: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 82: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 83: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 84: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 85: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 86: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 87: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 88: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 89: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 8: attack Attack; buffs ; auras 
-build-necromancer_summoner_endgame90.json clvl 90: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_endgame90.json clvl 90: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_endgame90.json clvl 9: attack Attack; buffs ; auras 
 build-necromancer_summoner_guide.json clvl 10: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_guide.json clvl 11: attack Teeth|Attack; buffs ; auras 
@@ -1301,117 +1301,117 @@ build-necromancer_summoner_guide.json clvl 15: attack Teeth|Attack; buffs [Bone 
 build-necromancer_summoner_guide.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 19: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 20: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 21: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 22: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 23: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 24: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 25: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 26: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 27: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 28: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 29: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 2: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 31: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 32: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 33: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 34: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 35: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 36: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 37: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 38: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 39: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 30: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 31: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 32: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 33: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 34: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 35: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 36: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 37: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 38: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 39: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 3: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 40: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 41: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 42: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 43: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 44: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 45: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 46: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 47: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 48: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 49: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 40: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 41: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 42: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 43: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 44: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 45: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 46: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 47: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 48: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 49: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 4: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 50: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 51: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 52: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 53: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 54: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 55: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 56: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 57: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 58: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 59: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 50: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 51: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 52: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 53: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 54: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 55: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 56: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 57: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 58: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 59: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 5: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 60: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 61: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 62: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 63: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 64: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 65: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 66: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 67: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 68: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 69: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 60: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 61: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 62: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 63: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 64: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 65: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 66: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 67: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 68: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 69: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 6: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 70: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 71: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 72: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 73: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 74: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 75: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 76: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 77: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 78: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 79: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 70: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 71: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 72: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 73: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 74: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 75: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 76: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 77: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 78: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 79: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 7: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 80: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 81: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 82: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 83: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 84: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 85: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 86: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 87: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 88: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 89: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 80: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 81: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 82: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 83: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 84: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 85: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 86: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 87: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 88: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 89: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 8: attack Teeth|Attack; buffs ; auras 
-build-necromancer_summoner_guide.json clvl 90: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 91: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 92: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 93: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 94: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 95: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 96: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 97: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 98: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_guide.json clvl 99: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 90: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 91: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 92: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 93: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 94: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 95: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 96: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 97: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 98: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_guide.json clvl 99: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_guide.json clvl 9: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 10: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 11: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 12: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 13: attack Teeth|Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-necromancer_summoner_normal30.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 15: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 16: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 17: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 18: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 19: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 20: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 21: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 22: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 23: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 24: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 25: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 26: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 27: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 28: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 29: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_normal30.json clvl 2: attack Attack; buffs ; auras 
-build-necromancer_summoner_normal30.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_normal30.json clvl 30: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_normal30.json clvl 3: attack Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 4: attack Attack; buffs ; auras 
 build-necromancer_summoner_normal30.json clvl 5: attack Teeth|Attack; buffs ; auras 
@@ -2732,35 +2732,35 @@ build-sololeveling_necromancer_start.json clvl 6: attack Teeth|Attack; buffs [Bo
 build-sololeveling_necromancer_start.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_start.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_start.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 10: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 11: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 12: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 13: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 14: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 15: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 16: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 17: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 18: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 19: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 20: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 21: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 22: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 23: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 24: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 25: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 26: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 27: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 28: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 29: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 2: attack Attack; buffs ; auras 
-build-sololeveling_necromancer_summon.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 30: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 3: attack Attack; buffs ; auras 
 build-sololeveling_necromancer_summon.json clvl 4: attack Attack; buffs ; auras 
 build-sololeveling_necromancer_summon.json clvl 5: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
-build-sololeveling_necromancer_summon.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 8: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 9: attack Teeth|Corpse Explosion|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_paladin_hammerdin.json clvl 10: attack Smite|Attack; buffs ; auras Prayer|Might
 build-sololeveling_paladin_hammerdin.json clvl 11: attack Smite|Attack; buffs ; auras Prayer|Might
 build-sololeveling_paladin_hammerdin.json clvl 12: attack Smite|Attack; buffs ; auras Prayer|Might

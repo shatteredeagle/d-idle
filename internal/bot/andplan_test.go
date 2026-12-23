@@ -107,7 +107,7 @@ func TestTripCapHoldsRoutineTripsOnly(t *testing.T) {
 }
 
 // The gold floor of P2 needs no new knob: the resource policy already marks a potion trip futile under resource.tripMinGold, the
-// healing-floor trigger wants resource.potionTripMinGold and the kit trip wants the price (V code, goal.go choresDue, kitgate.go).
+// healing-floor trigger wants resource.kitPotionGold and the kit trip wants the price (V code, goal.go choresDue, kitgate.go).
 // This pins the first: an empty purse with a potion in hand raises no resource trip, for two builds.
 func TestEmptyPurseRaisesNoResourceTrip(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
