@@ -374,6 +374,7 @@
 | act2bsmith | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
+| stopgracecap | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`docs/official-rows.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
@@ -423,6 +424,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3373eabc96 12-23 01:58 `Merge agent/stopgracecap: Merge branch 'main' into stopgracecap` (stopgracecap)
+- 98158c2361 12-23 01:56 `Merge branch 'main' into stopgracecap` (-)
 - c317a6ebc2 12-23 01:53 `Merge agent/labbugs2: Merge branch 'main' into labbugs2` (labbugs2)
 - 0b516a9a6d 12-23 01:53 `Merge agent/pfstamp: Merge branch 'main' into pfstamp` (pfstamp)
 - 3beb811634 12-23 01:51 `Merge branch 'main' into labbugs2` (-)
@@ -431,6 +434,4 @@
 - 3b08043150 12-23 01:44 `Merge branch 'main' into gscorpus` (-)
 - bb251b2c49 12-23 01:42 `Merge agent/qsmeasure: Merge branch 'main' into qsmeasure` (qsmeasure)
 - 3e7201564e 12-23 01:42 `Merge agent/hygdocsonly: Merge branch 'main' into hygdocsonly` (hygdocsonly)
-- ddd706157f 12-23 01:39 `Merge branch 'main' into qsmeasure` (-)
-- 562b1e050c 12-23 01:39 `Merge branch 'main' into hygdocsonly` (-)
 <!-- statusgen:end -->

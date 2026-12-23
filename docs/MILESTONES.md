@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1412 | 1060 | 2 | 0 | 166 | 0 | 145 | 75% | 2026-12-23 | 397 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| (none) no milestone | 1413 | 1060 | 2 | 0 | 166 | 0 | 146 | 75% | 2026-12-23 | 397 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
 | m-14 Proving Ground and lab | 258 | 179 | 1 | 0 | 22 | 0 | 53 | 69% | 2026-12-23 | 151 | TASK-75496 gscorpus, TASK-75023 d2botcpu, TASK-74613 andyledger |
 | m-19 Watch screen and UI | 239 | 215 | 0 | 0 | 14 | 0 | 9 | 90% | 2026-12-23 | 22 | TASK-74697 uiarthero2, TASK-74699 artserve, TASK-74321 planswitchdrill |
 | m-8 Fork and upstream sync | 43 | 28 | 0 | 0 | 1 | 0 | 14 | 65% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
