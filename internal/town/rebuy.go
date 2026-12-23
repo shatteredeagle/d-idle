@@ -605,6 +605,10 @@ func (t *Town) foundGear(s *d2.Snapshot) (slots []gearSlot, units []d2.Unit) {
 		weapon := g.slot == "rArm"
 		cur, filled := 0, slotFilled(s.Inventory, g.body)
 		if filled && weapon {
+			// Town owns the launcher (leveler.ChooseGear never swaps a worn bow): a better one of the same ammo family is worn.
+			if u := t.launcherUpgrade(s, g); u != nil {
+				slots, units = append(slots, g), append(units, *u)
+			}
 			continue
 		}
 		if filled {
@@ -658,6 +662,39 @@ func (t *Town) foundGear(s *d2.Snapshot) (slots []gearSlot, units []d2.Unit) {
 		}
 	}
 	return slots, units
+}
+
+// launcherUpgrade returns the pack bow or crossbow that beats the worn launcher's base damage by minLauncherGain, of the
+// same ammo family (the quiver in the off hand stays valid) and wearable now. nil when a non-launcher is worn or nothing
+// in the pack beats it. The need is the worn base, not a class: a hero wearing a melee weapon never takes this path
+// (amazonbowup: the Amazon wore a Short Bow, dmg 1-4, from clvl 3 to 19 while Hunter's Bows were picked up and sold).
+func (t *Town) launcherUpgrade(s *d2.Snapshot, g gearSlot) *d2.Unit {
+	db := t.e.Data
+	w := s.Inventory.Equipped(g.body)
+	if db == nil || w == nil {
+		return nil
+	}
+	wb := t.base(*w)
+	fam := loot.LauncherFamily(db, wb)
+	if fam == "" {
+		return nil
+	}
+	var best *d2.Unit
+	bestDmg := weaponDamage(wb) + loot.MinLauncherGain - 1
+	for _, u := range s.Inventory.Container(d2.ContInventory) {
+		b := t.base(u)
+		if u.Item == nil || u.Item.Quality <= d2.QualityLow || loot.LauncherFamily(db, b) != fam || isRefused(u.ID, stampOf(s.Player)) || !t.viable(s, g, b) {
+			continue
+		}
+		if why, _, _ := t.unitReject(s.Player, u); why != "" {
+			continue
+		}
+		if d := weaponDamage(b); d > bestDmg {
+			c := u
+			best, bestDmg = &c, d
+		}
+	}
+	return best
 }
 
 // EquipFound wears gear that was picked up for an empty weapon or body armor slot (the loot pickit keeps it for that,

@@ -632,6 +632,34 @@ func TestWearBetterKeepsOnlyUpgrades(t *testing.T) {
 	}
 }
 
+// amazonbowup: the hero wearing a launcher keeps a normal bow of the same ammo family with more base damage to wear it
+// (the Amazon wore a Short Bow from clvl 3 to 19 while Hunter's Bows lay on the ground), and only that.
+func TestWornLauncherKeepsOnlyBetterSameFamily(t *testing.T) {
+	l, r := newLooter(t)
+	w := r.W
+	sbw := loot.BaseDamage(w.DB.ItemByCode("sbw"))
+	ctx := loot.Ctx{CLvl: 10, Str: 60, Dex: 60, Class: "ama", WornLauncher: "bow", WornLauncherDmg: sbw}
+	if v := l.EvaluateWith(w.NewItem("hbw", 2), ctx); v.Action != loot.Keep || v.Rule != "empty slot" {
+		t.Errorf("Hunter's Bow over a Short Bow: %v %q", v.Action, v.Rule)
+	}
+	for _, tc := range []struct{ code, why string }{{"sbw", "equal bow"}, {"lxb", "crossbow is another ammo family"}, {"ssd", "melee weapon"}} {
+		if v := l.EvaluateWith(w.NewItem(tc.code, 2), ctx); v.Rule == "empty slot" {
+			t.Errorf("%s kept for wearing: %s", tc.code, tc.why)
+		}
+	}
+	if v := l.EvaluateWith(w.NewItem("hbw", 1), ctx); v.Rule == "empty slot" {
+		t.Errorf("low quality bow kept for wearing")
+	}
+	ctx.Dex = 5
+	if v := l.EvaluateWith(w.NewItem("hbw", 2), ctx); v.Rule == "empty slot" {
+		t.Errorf("unwearable bow (Dex 5) kept for wearing")
+	}
+	ctx.Dex, ctx.WornLauncher = 60, "" // a hero without a launcher (Sorceress, player decides gear) keeps nothing extra
+	if v := l.EvaluateWith(w.NewItem("hbw", 2), ctx); v.Rule == "empty slot" {
+		t.Errorf("no launcher worn: bow kept for wearing")
+	}
+}
+
 // REJUVUSE: up to RejuvSpare rejuvenation potions in total (belt plus pack), at any level; at the cap a Full is still
 // wanted while a regular one is in the pack, so the sale keeps the Full ones.
 func TestRejuvIsCapped(t *testing.T) {

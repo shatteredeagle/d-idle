@@ -1,10 +1,13 @@
 ---
 id: TASK-75533
-title: 'gswire: leveler adapter for the derived gear-score interfaces and a leveler.gearScore=2 derived path (default unchanged)'
-status: Proposed
+title: >-
+  gswire: leveler adapter for the derived gear-score interfaces and a
+  leveler.gearScore=2 derived path (default unchanged)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:53:00Z'
+updated_date: '2026-12-23T13:51:00Z'
 labels:
   - bot
   - feature

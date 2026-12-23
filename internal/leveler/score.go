@@ -3,6 +3,7 @@ package leveler
 import (
 	"d2lod-bot/internal/gear"
 	"fmt"
+	"slices"
 	"sort"
 
 	"d2lod-bot/internal/d2"
@@ -78,6 +79,9 @@ type Cand struct {
 	// Ranged marks a bow, crossbow or quiver. Town owns those (gear.StartPurchases); a worn one is never swapped away
 	// here, so no shield goes over a quiver and no melee weapon over a bow (GEARWIRE, U live).
 	Ranged bool
+	// Lift is the wLauncher bonus inside Score (a launcher for a build that shoots), 0 otherwise. chooseGear compares
+	// two launchers without it, and rescoreGear adds it back after the gear score replaced Score.
+	Lift   float64
 	Usable bool
 	Why    string // why not usable (the text of Reasons[0], or "low quality")
 	// Reasons is every item-level refusal with numbers, in the order the rule tests them; Req the item's requirement.
@@ -197,6 +201,7 @@ func candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats, wantLauncher b
 	c.Score = scoreOf(db, pref, b, it, st, ctxFor(p, it, st))
 	if wantLauncher && c.Ranged && b.Kind == data.KindWeapon {
 		c.Score += wLauncher
+		c.Lift = wLauncher
 	}
 	c.Price = estimatePrice(b, it, st)
 	return c
@@ -457,6 +462,11 @@ func chooseGear(eq map[int]Cand, pack []Cand) []Swap {
 		if old != nil {
 			cur = old.Score
 		}
+		if old != nil && n.Lift > 0 && old.Lift > 0 {
+			// two launchers: the lift is in both scores and would sit inside the margin of the 10 percent rule
+			nn, cc := n.Score-n.Lift, cur-old.Lift
+			return nn - cc, nn >= cc*marginFactor+marginFlat
+		}
 		return n.Score - cur, n.Score >= cur*marginFactor+marginFlat
 	}
 	bySlot := map[int][]Cand{}
@@ -498,7 +508,9 @@ func chooseGear(eq map[int]Cand, pack []Cand) []Swap {
 		curS = &sOld
 	}
 	if hasW && wOld.Ranged || hasS && sOld.Ranged {
-		bySlot[d2.BodyRHand], bySlot[d2.BodyLHand] = nil, nil
+		// a worn launcher or quiver is only replaced by another launcher: no shield over a quiver, no melee weapon over a bow
+		bySlot[d2.BodyRHand] = slices.DeleteFunc(slices.Clone(bySlot[d2.BodyRHand]), func(c Cand) bool { return !c.Ranged })
+		bySlot[d2.BodyLHand] = nil
 	}
 	var bw *Cand
 	for i := range bySlot[d2.BodyRHand] {
