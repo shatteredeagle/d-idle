@@ -24,7 +24,7 @@ partial_reason: "worker card created, job not finished: non-live boxes open unti
 live_check: "an earned Amazon rerun logs Magic Arrow or Exploding Arrow skill hits, not only Attack"
 started: 2026-12-23
 owns:
-  - "internal/combat/amazoncastbug_note.md"
+  - "docs/probes/amazoncast-cause-2026-12-23.md"
 exclusive: []
 contracts: []
 ---
@@ -32,7 +32,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-U today. Run R (night-2026-12-23-R/SXAM6210): 155400 Attack hits, 1 Fire Arrow. Run L (night-2026-12-18-L): 18200 Magic Arrow, 6053 Exploding Arrow. Card only; study first (the owns note file is a placeholder: the worker puts the finding in docs/probes/amazoncast-cause-<date>.md and widens owns). Related: classdata profiles amazon rows, TestMainAttackSkillsHaveAKey, sololeveling_amazon_start points.
+U today. Run R (night-2026-12-23-R/SXAM6210): 155400 Attack hits, 1 Fire Arrow. Run L (night-2026-12-18-L): 18200 Magic Arrow, 6053 Exploding Arrow. Card only; study first (the finding goes in docs/probes/amazoncast-cause-2026-12-23.md; a fix would be a new card). Related: classdata profiles amazon rows, TestMainAttackSkillsHaveAKey, sololeveling_amazon_start points.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
