@@ -376,7 +376,7 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
+| slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json`<br>`docs/knobs.md`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andykit_test.go`<br>`internal/bot/kitplan_test.go`<br>`release/gates.json` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
 | slshop | proposed | - | `internal/town/shop.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
@@ -459,6 +459,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 77ea593a5e 12-23 16:53 `Merge agent/slandgate: slandgate: quests.andarielGateLevel defaults 0 (no level gate before Andariel, owner 2026-12-23); config_hash 428b3543027c` (slandgate)
 - b4a5fb4836 12-23 15:40 `Merge agent/pierceclose: Merge branch 'main' into pierceclose` (pierceclose)
 - ab3c5b5250 12-23 15:37 `Merge branch 'main' into pierceclose` (-)
 - a8f42e3bd3 12-23 15:34 `Merge agent/act2fix2: Merge branch 'main' into act2fix2` (act2fix2)
@@ -468,5 +469,4 @@
 - c48f5f1d7a 12-23 15:27 `Merge agent/verifypp: Merge branch 'main' into verifypp` (verifypp)
 - 265c7b4167 12-23 15:25 `Merge branch 'main' into verifypp` (-)
 - 4181c88c9a 12-23 15:09 `Merge agent/slroadfloors: Merge branch 'main' into slroadfloors` (slroadfloors)
-- afa0684829 12-23 14:33 `Merge branch 'main' into slroadfloors` (-)
 <!-- statusgen:end -->

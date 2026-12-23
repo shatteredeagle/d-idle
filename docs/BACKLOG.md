@@ -2376,6 +2376,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - verifypp: independent verifier for the pierce-miss candidate (TASK-75558) (TASK-75708, merged 2026-12-23, acceptance 2 of 2): NO-GO: claim refuted. game.exe ends a missile whose ToHit roll failed (FUN_005adf10 returns 2 at 0x5ae0c7; srvdo dispatcher 0x5adca9 removes on 2 via FUN_00555600) ... <!--sg:agent/verifypp-->
 - r5pierce: live drill R5, does an arrow that fails its to-hit roll keep flying in game.exe (pierce pack link R2) (TASK-75584, merged 2026-12-23, acceptance 0 of 2): not started: card only <!--sg:agent/r5pierce2-->
 - pierceharness: pp_arrow records FUN_005adf10 return, re-run D-miss (TASK-75710, merged 2026-12-23, acceptance 0 of 4): not started: card only (filed from branch agent/pierceclose; the lab lane takes it) <!--sg:agent/pierceclose-->
+- slandgate: drop quests.andarielGateLevel 11 (SoloLeveling has none) (TASK-75586, merged 2026-12-23, acceptance 1 of 1): merged, not verified live: quests.andarielGateLevel defaults 0 (the data row, level none); config_hash 428b3543027c <!--sg:agent/slandgate-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
