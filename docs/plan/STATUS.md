@@ -359,7 +359,7 @@
 | notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
-| gsunknown | proposed | - | `internal/leveler/gearscore.go` | - |
+| gsunknown | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_unknown_test.go`<br>`internal/leveler/playerequip.go`<br>`internal/leveler/playerequip_test.go`<br>`internal/leveler/shop.go`<br>`internal/leveler/shop_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/equip_test.go` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json` | - |
@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e86bffc9db 12-22 22:05 `Merge agent/gsunknown: Merge branch 'main' into gsunknown` (gsunknown)
+- a4ed74bfc2 12-22 22:01 `Merge branch 'main' into gsunknown` (-)
 - ce1ead6a36 12-22 21:57 `Merge agent/bossreadyui: Merge branch 'main' into bossreadyui` (bossreadyui)
 - aad040f55e 12-22 21:53 `Merge branch 'main' into bossreadyui` (-)
 - 70419f1cc4 12-22 21:47 `Merge agent/bossreadydoc: Merge branch 'main' into bossreadydoc` (bossreadydoc)
@@ -420,6 +422,4 @@
 - 563481758f 12-22 21:35 `Merge branch 'main' into potiondrink2b` (-)
 - 39d779e743 12-22 21:25 `Merge agent/notifyapi: Merge branch 'main' into notifyapi` (notifyapi)
 - 02a31c6b44 12-22 21:25 `Merge agent/bossready-api: Merge branch 'main' into bossready-api` (bossready-api)
-- 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
-- 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
 <!-- statusgen:end -->

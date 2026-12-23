@@ -475,8 +475,15 @@ internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
+internal/leveler/equip.go  credit-runner  gsunknown
+internal/leveler/equip_test.go  credit-runner  gsunknown
 internal/leveler/gearscore.go  credit-runner  gsunknown
+internal/leveler/gearscore_unknown_test.go  credit-runner  gsunknown
+internal/leveler/playerequip.go  credit-runner  gsunknown
+internal/leveler/playerequip_test.go  credit-runner  gsunknown
 internal/leveler/score.go  credit-runner  barbduals-wire
+internal/leveler/shop.go  credit-runner  gsunknown
+internal/leveler/shop_test.go  credit-runner  gsunknown
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
