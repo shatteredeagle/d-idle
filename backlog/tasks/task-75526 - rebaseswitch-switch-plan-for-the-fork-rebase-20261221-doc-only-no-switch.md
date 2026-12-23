@@ -17,11 +17,13 @@ no_milestone: "docs plan for an owner decision"
 branch: agent/rebaseswitch
 lane: next
 verified: U
-controls: TODO
+controls: "free: docs plan; cited runs are fork tests and Proving Ground mechanics runs (Unverified or CHEATED setup), not gate or baseline evidence"
 owns:
   - "docs/probes/fork-rebase-20261221-switch.md"
 exclusive: []
 contracts: []
+result: 'switch plan written (docs only, nothing switched); verified: wirecheck exit 0 on the existing rebase build, ctest and Proving Ground records cited from the tests doc; clean install and paired comparison not run'
+evidence: 'tools/d2ddet/wirecheck.sh on the rebase build rc 0; ctest rerun 4 baseline fails only; pg vs pg-base red sets'
 ---
 
 ## Description
