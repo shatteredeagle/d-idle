@@ -113,6 +113,17 @@ class T(unittest.TestCase):
         self.assertIn("WARN orphan: docs/lonely.md", out)
         self.assertNotIn("archive/old.md", out)
 
+    def test_orphan_skips_record_groups(self):
+        for f in ("docs/soaks/a.md", "docs/probes/a.md", "docs/upstream/a.md", "docs/ui/redesign-2026-11-14/briefs/B1.md", "docs/research/a.md"):
+            self.w(f, "# X\n")
+        subprocess.run(["git", "-C", self.d, "add", "-A"], check=True)
+        env = dict(os.environ, GIT_AUTHOR_DATE="2026-01-01T00:00:00", GIT_COMMITTER_DATE="2026-01-01T00:00:00")
+        subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"], check=True, env=env)
+        rc, out = self.run_check()
+        self.assertEqual(rc, 0)
+        self.assertIn("1 WARN orphan docs", out)
+        self.assertIn("docs/research/a.md", out)
+
 
 if __name__ == "__main__":
     unittest.main()

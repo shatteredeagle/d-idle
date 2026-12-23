@@ -104,6 +104,7 @@ func buildD2DStack(ctx context.Context, o options, be *d2denv.Backend, nv *nav.N
 	ta := s.town
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
 	bg.townIntent = ref.noteTownIntent
+	bg.stagePortal = ref.noteStagePortal
 	bg.stage = &stageKit{cast: cb.Portal, town: d2dTown{townAdapter: ta, portal: cb.Portal, casts: bg.portalCasts}}
 	br := newBossRunner(bg)
 	s.task.Boss = bossKill(br, log.Info)

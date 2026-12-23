@@ -1,0 +1,42 @@
+{
+ "doorwins_sorc_door": {
+  "key": "doorwins",
+  "decided": "2026-12-22 (card doorwins, scoping)",
+  "registered_before_any_run": true,
+  "claim": "Sorceress earned hero 2730 at the Andariel door: earned-kit arm against baseline, matched pairs; potions-high is a CHEATED bench-only ceiling",
+  "seeds": {
+   "doorwins-30": [
+    7700,
+    7701,
+    7702,
+    7703,
+    7704,
+    7705,
+    7706,
+    7707,
+    7708,
+    7709,
+    7710,
+    7711,
+    7712,
+    7713,
+    7714,
+    7715,
+    7716,
+    7717,
+    7718,
+    7719,
+    7720,
+    7721,
+    7722,
+    7723,
+    7724,
+    7725,
+    7726,
+    7727,
+    7728,
+    7729
+   ]
+  }
+ }
+}
