@@ -1,10 +1,13 @@
 ---
 id: TASK-75544
-title: 'amazonbowup: the sololeveling Amazon upgrades her bow before the first boss run'
-status: Proposed
+title: >-
+  amazonbowup: the sololeveling Amazon upgrades her bow before the first boss
+  run
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T12:59:00Z'
+updated_date: '2026-12-23T14:02:00Z'
 labels:
   - bot
   - bot-fix

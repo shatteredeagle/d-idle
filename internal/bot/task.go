@@ -826,6 +826,7 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 			return a.tag(err)
 		}
 		delete(r.bossStart, name)
+		r.tpBossBought.Store(0)
 		a.markBossKilled(name)
 		return nil
 	}

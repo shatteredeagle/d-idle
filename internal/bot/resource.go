@@ -516,10 +516,16 @@ func (r *Runner) hasPortalSource(s *d2.Snapshot) bool {
 	return v
 }
 
-// mercReserve is the gold a visit keeps for reviving a dead merc: the revive price (merc.ReviveCost of the merc's level,
-// else of the level a hire offers at clvl-5, which matched the quoted 600 at clvl 14). The shop honours it for optional
-// buys only (town.mercReserve). 0 when the merc is alive, unlisted or the knob is off.
+// mercReserve is the gold a visit keeps back from optional shop buys: the revive price of a dead merc (merc.ReviveCost of
+// the merc's level, else of the level a hire offers at clvl-5, which matched the quoted 600 at clvl 14) plus the boss kit
+// reserve while the Andariel kit is shopped (bossKitReserve, card bosskitbudget). The shop honours it for optional buys
+// only (town.mercReserve).
 func (r *Runner) mercReserve(s *d2.Snapshot) int {
+	return r.reviveReserve(s) + r.bossKitReserve(s)
+}
+
+// reviveReserve is the merc part: 0 when the merc is alive, unlisted or the knob is off.
+func (r *Runner) reviveReserve(s *d2.Snapshot) int {
 	if r.e.Tune.Town.MercReserve == 0 || s == nil || s.Player == nil {
 		return 0
 	}
