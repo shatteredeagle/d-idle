@@ -174,7 +174,10 @@ func (l *Leveler) shopAt(ctx context.Context, h *hand.Hand, v Vendor, class int,
 		if err != nil {
 			return err
 		}
-		eq, pack := l.gearState(s)
+		eq, pack, err := l.gearState(s)
+		if err != nil {
+			return err
+		}
 		var stock []Cand
 		for _, u := range items {
 			if c := l.cand(s.Player, u); c.Slots != nil && !l.badEverywhere(u.ID, u.Class, c.Slots, s.Player.Level) {
@@ -183,7 +186,9 @@ func (l *Leveler) shopAt(ctx context.Context, h *hand.Hand, v Vendor, class int,
 			}
 		}
 		if l.gearScoreOn() {
-			l.rescoreGear(s.Player, eq, stock)
+			if err := l.rescoreGear(s.Player, eq, stock); err != nil {
+				return err
+			}
 		}
 		build, clvl := l.pairBuild(s)
 		buys := PlanBuysFor(build, clvl, eq, pack, stock, *budget)
@@ -234,7 +239,10 @@ func (l *Leveler) buyWithRoom(ctx context.Context, h *hand.Hand, v Vendor, class
 		if err != nil {
 			return err
 		}
-		eq, pack := l.gearState(s)
+		eq, pack, err := l.gearState(s)
+		if err != nil {
+			return err
+		}
 		w, hh := h.Size(c.Unit)
 		if ok, err := rm.PackFits(s, w, hh); err != nil || ok {
 			return err
@@ -281,7 +289,10 @@ func (l *Leveler) buyWithRoom(ctx context.Context, h *hand.Hand, v Vendor, class
 	if err != nil {
 		return 0, err
 	}
-	eq, _ := l.gearState(s)
+	eq, _, err := l.gearState(s)
+	if err != nil {
+		return 0, err
+	}
 	if needsPackRoom(eq, c) {
 		if err := room(); err != nil {
 			return 0, err

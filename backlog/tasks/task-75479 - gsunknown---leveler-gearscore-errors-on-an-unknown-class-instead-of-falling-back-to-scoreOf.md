@@ -14,16 +14,20 @@ dependencies: []
 priority: medium
 ordinal: 69264000
 card: "gsunknown"
-partial: true
-partial_reason: "rescoreGear returns the error; callers in equip.go and shop.go still ignore it (outside owns)"
 branch: agent/gsunknown
-result: 'merged, not verified live. rescoreGear returns an error naming the class; callers in equip.go and shop.go (outside owns) still ignore it, patch in the report'
+result: 'merged, not verified live. An unknown class makes gearState, Equip, the shop and CheckPlayerEquip/PlayerEquip return an error naming it; SwapsFor (no error path) logs it and plans nothing'
 evidence: 'go test -p 1 ./internal/leveler (TestRescoreGearUnknownClass: Sorceress, Paladin, Class(99))'
 lane: next
 verified: U
 owns:
   - "internal/leveler/gearscore.go"
   - "internal/leveler/gearscore_unknown_test.go"
+  - "internal/leveler/playerequip.go"
+  - "internal/leveler/playerequip_test.go"
+  - "internal/leveler/shop.go"
+  - "internal/leveler/shop_test.go"
+  - "internal/leveler/equip.go"
+  - "internal/leveler/equip_test.go"
 exclusive: []
 contracts: []
 ---
