@@ -20,7 +20,7 @@ no_milestone: "docs-only pack, fork branch outside this repo"
 branch: agent/ladder1
 lane: next
 verified: U
-result: "Pack and fork branch ready (not verified live, offline tests): PR1 test_world_determinism_procs on fork branch ladder1/determinism-tests tip ec6fec56db49f955edbbb833f771a21abb61fe1e (upstream main 4c5eb09ce); 5 processes + control, 3 mutants killed (one escapes the maintainers in-process test). PROOF-BAR EXCEPTION (owner 2026-12-23): two-run identity + N=5 parallel + mutation tests instead of a game.exe differential for the 1.5 tooling ladder. Independent verifier pass not run yet; Windows path untested."
+result: "Pack and fork branch ready (not verified live, offline tests): PR1 test_world_determinism_procs on fork branch ladder1/determinism-tests tip 3a31159313302ffd001f3ad5c2ad6bd1dfcbd919 (was ec6fec56db) (upstream main 4c5eb09ce); 5 processes + control, 3 mutants killed (one escapes the maintainers in-process test). PROOF-BAR EXCEPTION (owner 2026-12-23): two-run identity + N=5 parallel + mutation tests instead of a game.exe differential for the 1.5 tooling ladder. Verifier (Opus, verifyl1) GO WITH FIXES, fixes applied: fork tip 3a31159313302ffd001f3ad5c2ad6bd1dfcbd919 (amended, owner identity); Windows path untested."
 evidence: "cmake+ninja build in the fork worktree; ctest -R test_world_determinism 2 passed; digests.sh x4 rounds one sha; mutrun.sh a b c; pr_guard 0/0; clang-tidy 0; presubmit --quick 0 FAIL"
 owns:
   - "docs/research/pr-ladder1-determinism-tests-evidence-pack.md"

@@ -1,7 +1,7 @@
 # Upstream ladder PR 1: the World's run is the same across five processes and three level changes (evidence pack)
 
 > status: draft pack, 2026-12-23 (card ladder1). Rung 1 of `docs/research/upstream-1-5-scenario-runner-plan.md` (section 3). Tests only. The branch lives on the private fork (never posted); no patch text is in this repo (GPL). Nothing was posted to GitHub.
-> PROOF: complete for the claim as narrowed below, under the owner's 2026-12-23 proof bar for the 1.5 tooling ladder (two-run identity + N=5 parallel identical runs + mutation tests INSTEAD of a game.exe differential). There is no game.exe claim in this PR. The independent verifier pass (d2-reviewer) has NOT run yet.
+> PROOF: complete for the claim as narrowed below, under the owner's 2026-12-23 proof bar for the 1.5 tooling ladder (two-run identity + N=5 parallel identical runs + mutation tests INSTEAD of a game.exe differential). There is no game.exe claim in this PR. Independent verifier pass (Opus, card verifyl1, 2026-12-23): **GO WITH FIXES**; report `docs/upstream/verifier-ladder1-2026-12-23.md` on branch `agent/verifyl1` (worktree verifyl1). Fixes 1 to 7 applied below on the amended fork commit.
 
 Tags: V = command output seen in this run, S = existing record (named), U = not checked, I = inferred.
 
@@ -12,7 +12,7 @@ On upstream main `4c5eb09ce`, one scenario (a Barbarian that fights the nearest 
 ## What the change is
 
 - One new file `tests/game/test_world_determinism_procs.cpp` (273 lines; `// test-links: game`; picked up by the tests glob, no CMake edit). With no argument it starts six copies of itself through `popen` (`--stream <seed>`; five on seed 4660, one control on 4661), starts all before reading any so they run at once, keeps only the `@ ` lines of each child's stdout (the engine's own log lines share stdout and carry times), and checks: every child exited 0; 1000 tick lines, 3 level-change lines, more than 500 distinct states, monsters present; the five streams equal; the control differs. It names the first differing output line. It skips (77) when the game data is missing, like its sibling.
-- Fork branch `ladder1/determinism-tests`, one commit `ec6fec56db49f955edbbb833f771a21abb61fe1e` on upstream main `4c5eb09ce` (local author is the lane identity; the PR commit must be authored by the owner before posting; message carries `Agent: Claude Code`, no co-author line). Pushed to the fork's private remote on 2026-12-23.
+- Fork branch `ladder1/determinism-tests`, one commit `3a31159313302ffd001f3ad5c2ad6bd1dfcbd919` on upstream main `4c5eb09ce` (amended after the verifier from `ec6fec56db`; authored and committed as the owner's account, no trailers, 3-line body; the `Agent: Claude Code` line goes in the PR body only). Force-with-lease pushed to the fork's private remote only.
 
 ## Commands and outputs (V, worker host, 2026-12-23; Release, `-O3`, ASLR on: `randomize_va_space` = 2)
 
@@ -50,7 +50,10 @@ Mutant c is the reason for the PR: the address of a `Level` is the same in both 
 
 ## Limits (honest)
 
-- One host, one compiler (GCC, Release), one OS (Linux). The `popen`/`_popen` path and the Windows quoting line (`cmd.exe` drops the outer quotes) were written but NOT run on Windows or macOS (U): CI will be the first run there. A failed `popen` or an unwritable pipe is reported as a failure.
+- One host, one compiler (GCC, Release), one OS (Linux). The `_popen` path and the Windows quoting line (`cmd.exe` drops the outer quotes) were NOT run on Windows or macOS (U; the verifier read the quoting as correct). CI has no game files: there it only checks that the six children start and skip; the comparison runs only where the data is (one Linux host so far). A failed `popen` is reported as a failure; the failure message now prints the exit code (`WEXITSTATUS`).
+- A clock read that changes slower than a run (minute, day parity) is caught by neither this test nor the maintainer's: all five processes start together and see the same value (verifier mutants m4, m4m, V).
+- The launch command is built from `argv[0]`: a build path containing `$`, a backtick, `"` or `%` breaks it (noted in the test's header comment).
+- The verifier's new mutants (late level-build thread, pointer-keyed map over the Levels, uninitialised malloc) were killed by the in-process test as well; only mutant c (a value derived from an address) separates the two tests.
 - The hash covers only what `test_world_determinism`'s `state_hash` covers: rng, players (id, seed, position, item count), monsters, missiles, ground items. Not items' contents, quests, NPCs, automap, mercs, pets, saves. Identity of the hash is not identity of the world.
 - 1000 ticks (40 s of game time), one class (Barbarian), one seed pair; levels are reached by `arrive()` at fixed ticks, not by walking through warps. Same binary in all processes; no claim across hosts, compilers or build types. Debug and sanitizer builds not run (U).
 - ASLR was on (2) for these runs; with it off, the pointer-order class is not exercised (I), as in the maintainer's own test.
@@ -64,7 +67,9 @@ Mutant c is the reason for the PR: the address of a `Level` is the same in both 
 - presubmit `data-gating` WARN: the test reads game data but the claim (a run equals itself) does not depend on 1.14d tables, so it is not gated on `data->patched`; it uses the same data and skip rule as `test_world_determinism`.
 - No decompiled code, game data or addresses of game.exe in the change.
 
-## What the verifier should attack
+## What the verifier attacked (done; findings 1 to 7 of the report are applied)
+
+The list below was the brief to the verifier.
 
 1. Does the control really prove the seed reaches the hash (try seed 4660 vs 4661 with only the character rng changed, as P1a's trap showed)? Here the same seed goes to `load_game_data` and the character rng.
 2. Do five children really overlap (watch `ps` during a run; the test starts all before reading any, and a child's output is under 64 KB pipe size per line batch, so reading in order cannot deadlock them: 1004 short lines plus log lines; check log volume at the limit).
@@ -76,11 +81,11 @@ Mutant c is the reason for the PR: the address of a `Level` is the same in both 
 
 > **What.** Adds `tests/game/test_world_determinism_procs.cpp`: the multi-process form of `test_world_determinism`. The same scenario (a Barbarian fighting the nearest monster, three `World::arrive` level changes, 1000 ticks, that test's hash and command chooser unchanged) runs in five separate processes at once; the per-tick state hashes must be equal, and a run on another seed must differ. Tests only.
 >
-> **Why.** `docs/design/modding.md` 1.5 asks for two runs giving the same state hash. The in-process test cannot see an order that follows a pointer: a `Level*` has the same address in both of its runs. Separate processes do. A line that mixes `uintptr_t(level)` into the rng passes the in-process test and fails this one.
+> **Why.** `docs/design/modding.md` 1.5 asks for two runs giving the same state hash. The in-process test cannot see a value derived from an address that repeats within one process: a `Level*` has the same address in both of its runs. Separate processes do (with ASLR). A line that mixes `uintptr_t(level)` into the rng passes the in-process test and fails this one.
 >
 > **Evidence.** Five processes: one sha256 for all five streams, `ca7fa246...d28ee`; control seed differs. Mutants on `World::tick`: wall clock, `std::random_device`, a pointer value; all three fail this test, the third passes the in-process test. Commands in the pack.
 >
-> **Limits.** One host and compiler; Linux only so far (the Windows `_popen` path is untested); the hash is the existing one (rng, players, monsters, missiles, ground items); 1000 ticks, one class. Process launch: the test runs itself with `popen` (AGENTS.md section 2). Not a game.exe claim: the proof is determinism, not a differential.
+> **Limits.** One host and compiler; Linux only so far (the Windows `_popen` path is untested, and CI, having no game files, only runs the launch and the skip); a clock read that changes slower than a run (minute, day) is caught by neither test; the hash is the existing one (rng, players, monsters, missiles, ground items); 1000 ticks, one class. Process launch: the test runs itself with `popen` (AGENTS.md section 2; needs `security-reviewed`; a Coverity command-injection report on `argv[0]` is expected, the path is the test's own). Not a game.exe claim: the proof is determinism, not a differential.
 >
 > Agent: Claude Code
 
