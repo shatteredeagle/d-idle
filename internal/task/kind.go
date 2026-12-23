@@ -66,6 +66,25 @@ func Wrap(k Kind, err error) error {
 // Errorf is Wrap(k, fmt.Errorf(...)).
 func Errorf(k Kind, format string, a ...any) error { return &kindErr{k, fmt.Errorf(format, a...)} }
 
+// heldErr tags a refusal that is a hold: the guard of a walk hop said no for a reason time, a town visit or a level lifts.
+type heldErr struct {
+	code string
+	err  error
+}
+
+func (e *heldErr) Error() string { return e.err.Error() }
+func (e *heldErr) Unwrap() error { return e.err }
+
+// Hold marks err as a hold with the board's reason code: a run fault of kind danger that carries it is no strike (the
+// executor neither counts nor parks it), it is a retry the board shows as a hold. Without it a refusal from inside a step
+// (the walk-time hop guard) took three strikes "too weak for" and parked the group (card andyhold).
+func Hold(code string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return &heldErr{code, err}
+}
+
 // Classify maps any error to a Kind. Untagged errors are KindUI (retry, then skip) except context deadlines.
 func Classify(err error) Kind {
 	var ke *kindErr

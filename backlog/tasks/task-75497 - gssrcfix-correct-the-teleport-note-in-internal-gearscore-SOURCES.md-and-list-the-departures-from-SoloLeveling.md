@@ -1,10 +1,13 @@
 ---
 id: TASK-75497
-title: 'gssrcfix: correct the teleport note in internal/gearscore/SOURCES.md and list the departures from SoloLeveling'
-status: Proposed
+title: >-
+  gssrcfix: correct the teleport note in internal/gearscore/SOURCES.md and list
+  the departures from SoloLeveling
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:48:00Z'
+updated_date: '2026-12-23T08:30:00Z'
 labels:
   - bot
   - feature
@@ -14,10 +17,11 @@ dependencies: []
 priority: medium
 ordinal: 69274000
 card: "gssrcfix"
-branch: agent/board-1223a
+branch: agent/gssrcfix
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+result: 'SOURCES.md corrected: SL counts FRW and cannot-be-frozen only for a hero who CAN teleport (DT:283-292, canTele = !canTeleport, literal); Departures section added with V/U tags. Docs only, code half is gssrcfixbot.'
+evidence: 'read DynamicTiers.js 279-336 and GS/LV lines; tools/preflight-local.sh'
 lane: next
 verified: U
 owns:
@@ -34,6 +38,6 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SOURCES.md states the teleport condition as read from the file and says which way our rule goes
-- [ ] #2 SOURCES.md lists the departures of study section 2, each tagged V or U
+- [x] #1 SOURCES.md states the teleport condition as read from the file and says which way our rule goes
+- [x] #2 SOURCES.md lists the departures of study section 2, each tagged V or U
 <!-- AC:END -->

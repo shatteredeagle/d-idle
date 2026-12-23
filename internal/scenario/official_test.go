@@ -424,6 +424,16 @@ func lossRow(class string) Scenario {
 	return s
 }
 
+func TestStopGraceCap(t *testing.T) {
+	for grace, ok := range map[int]bool{0: true, 1500: true, 1800: true, 1801: false, -1: false} {
+		s := officialRow("Paladin", "T10")
+		s.Budget.StopGraceS = grace
+		if err := s.Validate(); (err == nil) != ok {
+			t.Errorf("stop_grace_s %d: err %v, want ok=%v", grace, err, ok)
+		}
+	}
+}
+
 func TestStopOnBossKilledOrDeathValidates(t *testing.T) {
 	for _, c := range []string{"Sorceress", "Paladin"} {
 		s := lossRow(c)

@@ -23,6 +23,7 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 		return
 	}
 	diff := strings.ToLower(difficultyName(s.Player.Difficulty))
+	rt.applyRoadClosed(s)
 	for _, q := range rt.board.Quests() {
 		if q.AutoStart != "ready" {
 			continue
@@ -279,4 +280,52 @@ func (rt *boardRT) twoWeapons(s *d2.Snapshot) bool {
 	}
 	ok, _ := gear.SkillHandsOK("Double Swing", e)
 	return ok
+}
+
+// applyRoadClosed lowers a safe chunk of a boss to risky, with the reason, while the walk to the boss's area is refused at a
+// hop by the route guard (the closed Underground Passage: card andyhold, the Andariel start read "ready, risky" with a sentence
+// that said nothing of the road while its first step was bound to fail). It asks the same guard the walk asks (routeGuardHop),
+// so the word and the step agree; a Start tap is still allowed and now holds instead of taking strikes. Callers hold rt.mu.
+func (rt *boardRT) applyRoadClosed(s *d2.Snapshot) {
+	r := rt.r
+	if rt.ready == nil || r.d.Mover == nil || s.Player.Area == 0 {
+		return
+	}
+	for _, q := range rt.board.Quests() {
+		for _, c := range q.Chunks {
+			k := questboard.ChunkKey(q.ID, c.ID)
+			target := rt.bossArea[k]
+			if c.Boss == "" || target == 0 || target == s.Player.Area || rt.ready[k] != questboard.ReadySafe {
+				continue
+			}
+			why := r.roadClosedWhy(s, s.Player.Area, target)
+			if why == "" {
+				continue
+			}
+			rt.ready[k] = questboard.ReadyRisky
+			if rt.explain == nil {
+				rt.explain = map[string]questboard.Readiness{}
+			}
+			rd := rt.explain[k]
+			rd.Word = questboard.ReadySafe
+			rt.explain[k] = rd.WithShort([]questboard.Reason{{Code: "route_closed", Text: why}})
+		}
+	}
+}
+
+// roadClosedWhy is the route guard's refusal text for the first hop of the walk from cur to target that it closes ("" = open).
+func (r *Runner) roadClosedWhy(s *d2.Snapshot, cur, target int) string {
+	hops, err := r.d.Mover.Route(cur, target)
+	if err != nil {
+		return ""
+	}
+	for _, h := range hops {
+		if h == cur || r.d.Plan.IsTown(h) {
+			continue
+		}
+		if err := r.routeGuardHop(s, h, cur); err != nil {
+			return "cannot take the road to the boss yet: " + err.Error()
+		}
+	}
+	return ""
 }
