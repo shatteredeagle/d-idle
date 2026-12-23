@@ -1,10 +1,13 @@
 ---
 id: TASK-75445
-title: 'doorladder: potion-ladder stage variants kit-hp4 .. kit-mid-hp3 in the door bench'
-status: Proposed
+title: >-
+  doorladder: potion-ladder stage variants kit-hp4 .. kit-mid-hp3 in the door
+  bench
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:45:00Z'
+updated_date: '2026-12-23T00:21:00Z'
 labels:
   - bot
   - chore
