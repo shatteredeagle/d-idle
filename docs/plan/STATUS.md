@@ -374,6 +374,7 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
@@ -455,14 +456,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
+- 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
 - bce069ccb7 12-23 12:09 `Merge agent/slcards: Merge branch 'main' into slcards` (slcards)
 - 6d32c05f61 12-23 12:06 `Merge branch 'main' into slcards` (-)
 - bd556eca0f 12-23 12:05 `Merge agent/dolab: dolab: lane label` (dolab)
+- 39dab0f134 12-23 11:45 `Merge branch 'main' into act2rows1` (-)
+- df0883504d 12-23 11:28 `Merge branch 'main' into act2rows1` (-)
 - 67b82a49fd 12-23 11:24 `Merge agent/runjanitor: Merge branch 'main' into runjanitor` (runjanitor)
 - 775caee43f 12-23 11:24 `Merge agent/sl-audit: Merge branch 'main' into sl-audit` (sl-audit)
 - e1faeddedd 12-23 11:19 `Merge branch 'main' into runjanitor` (-)
-- 687049c7ee 12-23 11:19 `Merge branch 'main' into sl-audit` (-)
-- 4200c43e61 12-23 11:19 `Merge agent/ladder1: Merge branch 'main' into ladder1` (ladder1)
-- 02d1936f3f 12-23 11:14 `Merge branch 'main' into ladder1` (-)
-- ad56c38889 12-23 11:06 `Merge agent/act2plan: Merge branch 'main' into act2plan` (act2plan)
 <!-- statusgen:end -->
