@@ -1,10 +1,11 @@
 ---
 id: TASK-75530
 title: 'board-baseline2: re-ratchet hygiene baseline after hygfix-1223'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:09:00Z'
+updated_date: '2026-12-23T10:33:00Z'
 labels:
   - ops
   - chore

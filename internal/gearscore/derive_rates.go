@@ -138,10 +138,10 @@ func (rw RateWeights) Value(fcr, ias int) float64 {
 // SoloLeveling's. Comparing two pieces for one slot is meaningful as for Score; the worn rate of the other slots is
 // rw.HaveFCR and rw.HaveIAS.
 func (w *Weights) ScoreWithRates(it Item, h Hero, replaced *Item, rw RateWeights) (Result, error) {
-	return w.score(it, h, replaced, nil, &rw)
+	return w.score(it, h, replaced, nil, &rw, nil)
 }
 
 // ScoreDerived replaces both the skill weights and the rate terms; either may be nil to keep SoloLeveling's.
 func (w *Weights) ScoreDerived(it Item, h Hero, replaced *Item, sw *SkillWeights, rw *RateWeights) (Result, error) {
-	return w.score(it, h, replaced, sw, rw)
+	return w.score(it, h, replaced, sw, rw, nil)
 }

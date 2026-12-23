@@ -147,17 +147,20 @@ var slots = map[string]bool{"head": true, "body": true, "weapon": true, "shield"
 // Item is what the scorer reads of a piece. Zero means absent. The stat fields are the item's own totals; the
 // caller fills only what it reads (the leveler fills the base fields today, docs/gear-score-equip.md).
 type Item struct {
-	Slot        string
-	Life, Mana  int
-	Defense     int
-	AvgDamage   float64 // weapons: average of min and max base damage, or damage per second if the caller has it
-	Resist      [4]int  // fire, cold, lightning, poison (raw item values)
-	BeltColumns int     // belts: potion columns (4 slots each)
-	ReqLvl      int
-	ReqStr      int
-	ReqDex      int
-	Sockets     int  // scored for non-runeword pieces (SoloLeveling prefers socketed bases)
-	Runeword    bool // the stat list is not read: a runeword piece is scored by its stats like any other
+	Slot       string
+	Life, Mana int
+	// Read only by the derived mana path (derive_mana.go); the default Score ignores them: energy (stat 1), per-level
+	// mana (stat 217, 1/2048 per character level, SOURCES.md) and mana after each kill (stat 138).
+	Energy, ManaPerLevel, ManaAfterKill int
+	Defense                             int
+	AvgDamage                           float64 // weapons: average of min and max base damage, or damage per second if the caller has it
+	Resist                              [4]int  // fire, cold, lightning, poison (raw item values)
+	BeltColumns                         int     // belts: potion columns (4 slots each)
+	ReqLvl                              int
+	ReqStr                              int
+	ReqDex                              int
+	Sockets                             int  // scored for non-runeword pieces (SoloLeveling prefers socketed bases)
+	Runeword                            bool // the stat list is not read: a runeword piece is scored by its stats like any other
 
 	AddStr, AddDex, MagicFind, FHR, FRW, Block int // stats 0, 2, 80, 99, 96, block (20 + 102)
 	CannotBeFrozen                             bool
@@ -229,12 +232,12 @@ func (w *Weights) role(h Hero) (Role, error) {
 // climb from the hero's total minus the replaced piece; everything else is the piece's own value, so Score(a) and
 // Score(b) for the same hero and slot compare directly. A piece the hero cannot wear scores 0.
 func (w *Weights) Score(it Item, h Hero, replaced *Item) (Result, error) {
-	return w.score(it, h, replaced, nil, nil)
+	return w.score(it, h, replaced, nil, nil, nil)
 }
 
 // score is Score; a non-nil sk replaces the four skill weights (derive_skills.go) and a non-nil rt replaces the FCR and
-// IAS terms (derive_rates.go).
-func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *RateWeights) (Result, error) {
+// IAS terms (derive_rates.go); a non-nil mn replaces the max mana and mana recovery terms (derive_mana.go).
+func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *RateWeights, mn *ManaWeights) (Result, error) {
 	role, err := w.role(h)
 	if err != nil {
 		return Result{}, err
@@ -255,7 +258,12 @@ func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *R
 		r.Notes = append(r.Notes, "runeword: scored by the stats given, base sockets not counted")
 	}
 	f := func(n int) float64 { return float64(n) }
-	sc := role.Life*f(it.Life) + role.Mana*f(it.Mana) + role.Defense*f(it.Defense)
+	sc := role.Life*f(it.Life) + role.Defense*f(it.Defense)
+	if mn != nil {
+		sc += mn.Value(it)
+	} else {
+		sc += role.Mana * f(it.Mana)
+	}
 	sc += role.Str*f(it.AddStr) + role.Dex*f(it.AddDex) + role.MagicFind*f(it.MagicFind) + role.FHR*f(it.FHR) +
 		role.FRW*f(it.FRW) + role.Block*f(it.Block)
 	if it.CannotBeFrozen && !h.CannotBeFrozen {
@@ -266,7 +274,10 @@ func (w *Weights) score(it Item, h Hero, replaced *Item, sk *SkillWeights, rt *R
 	} else {
 		sc += role.FCR*f(it.FCR) + role.IAS*f(it.IAS)
 	}
-	sc += role.HPRegen*f(it.HPRegen) + role.ManaRegen*f(it.ManaRegen)
+	sc += role.HPRegen * f(it.HPRegen)
+	if mn == nil {
+		sc += role.ManaRegen * f(it.ManaRegen)
+	}
 	if !it.Runeword {
 		sc += role.Socket * f(it.Sockets)
 	}
