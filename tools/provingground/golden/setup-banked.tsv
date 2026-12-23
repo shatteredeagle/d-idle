@@ -289,10 +289,16 @@ level.fresh-andariel-sorc-b-recert	Sorceress	1	0	0	-	-	0	efd4c01999c8
 level.fresh-andariel-sorc-c	Sorceress	1	0	0	-	-	0	b50ed5184ecf
 level.fresh-clvl18	Paladin	1	0	0	-	-	0	44a777a512d7
 level.fresh-clvl18	Sorceress	1	0	0	-	-	0	44a777a512d7
+level.necroab-slstart	Necromancer	1	0	0	-	-	0	f440f778e2d3
+level.necroab-summoner	Necromancer	1	0	0	-	-	0	13f619c8b179
 level.slmerc-pal-control	Paladin	1	0	0	-	-	0	82538d894cc9
 level.slmerc-pal-nohire	Paladin	1	0	0	-	-	0	f55d83de8218
 level.slmerc-sorc-control	Sorceress	1	0	0	-	-	0	efd4c01999c8
 level.slmerc-sorc-nohire	Sorceress	1	0	0	-	-	0	d2dd257a9a6c
+level.slstat-pal-control	Paladin	1	0	0	-	-	0	a42987702bf6
+level.slstat-pal-sl	Paladin	1	0	0	-	-	0	82538d894cc9
+level.slstat-sorc-control	Sorceress	1	0	0	-	-	0	41a0ded74d25
+level.slstat-sorc-sl	Sorceress	1	0	0	-	-	0	efd4c01999c8
 loadout.paladin-act1-andariel	Paladin	1	0	0	-	-	0	a2e279945ecc
 loadout.paladin-act2-slices	Paladin	1	0	0	-	-	0	875377db334d
 loadout.paladin-andariel-board	Paladin	1	0	0	-	-	0	44a777a512d7

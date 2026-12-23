@@ -46,6 +46,16 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- necroband: remove the two Corpse Explosion main-attack debt entries the new summoner band retires (merge gate failure 4058) <!--sg:agent/necroband-->
+- Merge branch 'main' into notifywire <!--sg:agent/notifywire-->
+- Merge branch 'main' into itemsreply <!--sg:agent/itemsreply-->
+- Merge branch 'main' into startstamp2 <!--sg:agent/startstamp2-->
+- Merge branch 'main' into armspause <!--sg:agent/armspause-->
+- Merge branch 'main' into hashclassdata <!--sg:agent/hashclassdata-->
+- Merge branch 'main' into necroab <!--sg:agent/necroab-->
+- Merge branch 'main' into slstat <!--sg:agent/slstat-->
+- Merge branch 'main' into board-1222c <!--sg:agent/board-1222c-->
+- Merge branch 'main' into uiarthero2close <!--sg:agent/uiarthero2close-->
 - Merge branch 'main' into vaulttips <!--sg:agent/vaulttips-->
 - Merge branch 'main' into autodone4 <!--sg:agent/autodone4-->
 - Merge branch 'main' into assassintrap <!--sg:agent/assassintrap-->
