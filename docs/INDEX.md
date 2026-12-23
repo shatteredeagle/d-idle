@@ -1549,6 +1549,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
+- [druidlev-cause-2026-12-23.md](probes/druidlev-cause-2026-12-23.md): Druid seed 6283, Andariel: why the board run started with three potions and ended in 44 s, and how the... (status: study (card druidlevstudy, TASK-75528 for lab card TASK-75527), doc only; no code, data or knob changed,...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
 - [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
