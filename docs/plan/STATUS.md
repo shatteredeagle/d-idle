@@ -190,7 +190,7 @@
 | fkjournal | proposed | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | proposed | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | proposed | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
-| dxlabcut | proposed | - | `docs/probes/dx-labcut.md` | `d2d-lab-binary` |
+| dxlabcut | proposed | - | `docs/probes/dx-labcut.md`<br>`docs/probes/dx-wirelive.md` | `d2d-lab-binary` |
 | dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxhashfirstb | proposed | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
 | dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
@@ -415,6 +415,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
+- e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
 - 27a85a922c 12-22 23:12 `Merge agent/notifyassign: Merge branch 'main' into notifyassign` (notifyassign)
 - 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
 - 2f54c395f7 12-22 23:08 `Merge agent/patchwire-card: Merge branch 'main' into patchwire-card` (patchwire-card)
@@ -423,6 +425,4 @@
 - 358a9cb7cc 12-22 23:01 `Merge branch 'main' into gsrows` (-)
 - 6c8995c0a3 12-22 22:56 `Merge agent/gsseeds: Merge branch 'main' into gsseeds` (gsseeds)
 - a5a98abad0 12-22 22:53 `Merge branch 'main' into gsseeds` (-)
-- dd103eca7b 12-22 22:42 `Merge agent/gsadapter: Merge branch 'main' into gsadapter` (gsadapter)
-- 20da3a5a24 12-22 22:40 `Merge branch 'main' into gsadapter` (-)
 <!-- statusgen:end -->
