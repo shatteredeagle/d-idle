@@ -396,3 +396,22 @@ func TestHeroProfileValidate(t *testing.T) {
 		t.Errorf("banked with raw points: %v", err)
 	}
 }
+
+func TestQuestBitsSetAny(t *testing.T) {
+	as := []Assert{{Kind: AQuestBits, Record: 9, SetAny: 0x8001}}
+	if err := as[0].Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for w, want := range map[uint16]string{0x203d: Green, 0x803e: Green, 0x2022: Red, 0x0000: Red} {
+		st := State{Source: "fixture", Quests: map[int]uint16{9: w}}
+		if got, _ := Verdict(Evaluate(as, st)); got != want {
+			t.Errorf("word 0x%04x: %s, want %s", w, got, want)
+		}
+	}
+	if done, _ := TargetsDone(as, map[int]uint16{9: 0x8000}); len(done) != 1 {
+		t.Errorf("TargetsDone must see a set_any bit already set: %v", done)
+	}
+	if done, _ := TargetsDone(as, map[int]uint16{9: 0x2022}); len(done) != 0 {
+		t.Errorf("TargetsDone: %v", done)
+	}
+}

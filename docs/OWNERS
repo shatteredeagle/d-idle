@@ -309,9 +309,9 @@ docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
+docs/upstream/verifier-pierce-2026-12-23.md  credit-runner  verifypp
 docs/watch-api.md  credit-runner  bossreadydoc
 docs/watch-api.md  credit-runner  pprofroutes
-internal/admit/admit.go  credit-runner  slroadfloors
 internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords
@@ -545,7 +545,6 @@ internal/plandata/actgates_test.go  credit-runner  slgate-none
 internal/plandata/admission.json  credit-runner  act2arrivalrow
 internal/plandata/admission.json  credit-runner  act2slfloors
 internal/plandata/admission.json  credit-runner  andygate
-internal/plandata/admission.json  credit-runner  slroadfloors
 internal/plandata/admission.json  credit-runner  upfloorcheck
 internal/plandata/admission.json  live-agent  cave1
 internal/plandata/admission.json  live-agent  monasteryfloors
@@ -600,14 +599,17 @@ internal/scenario/doorbench.go  credit-runner  doorvariants
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/official.go  credit-runner  act2fix2
 internal/scenario/palrepl_test.go  live-agent  palrepl
 internal/scenario/runlabel.go  credit-runner  gsarmlog
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_gearscore_test.go  credit-runner  gsarmlog
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  doorstage
+internal/scenario/scenario_test.go  credit-runner  act2fix2
 internal/scenario/setup.go  credit-runner  doorstage
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
+internal/scenario/state.go  credit-runner  act2fix2
 internal/splits/snap/promote.go  credit-runner  splitsledger
 internal/splits/snap/promote_test.go  credit-runner  splitsledger
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -701,6 +703,7 @@ tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/act2verify.json  credit-runner  act2fix2
 tools/provingground/scenarios/act2verify.json  live-agent  act2rows1
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows

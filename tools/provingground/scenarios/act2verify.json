@@ -69,8 +69,8 @@
     {
      "kind": "quest_bits",
      "record": 9,
-     "set": 1,
-     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "set_any": 32769,
+     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   },
@@ -153,8 +153,8 @@
     {
      "kind": "quest_bits",
      "record": 9,
-     "set": 1,
-     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "set_any": 32769,
+     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   },
@@ -226,8 +226,8 @@
     {
      "kind": "quest_bits",
      "record": 9,
-     "set": 1,
-     "why": "R1: Radament's Lair completed. Quest word 9 bit 0 (0x0001) is set only by Atma's thanks at the hand-in (V internal/quest/state.go, decomp63 B4); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "set_any": 32769,
+     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   }
