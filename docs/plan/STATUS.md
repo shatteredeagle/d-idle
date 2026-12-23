@@ -415,7 +415,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20b2290260 12-22 21:24 `Merge agent/manatriplog: Merge branch 'main' into manatriplog` (manatriplog)
 - 3824e34211 12-22 21:24 `Merge agent/leavefallog: Merge branch 'main' into leavefallog` (leavefallog)
+- fcbb6bae19 12-22 21:19 `Merge branch 'main' into manatriplog` (-)
 - cfa979d233 12-22 21:19 `Merge branch 'main' into leavefallog` (-)
 - bd6fd0248a 12-22 21:18 `Merge agent/board-1222d: Merge branch 'main' into board-1222d` (board-1222d)
 - 9683786553 12-22 21:16 `Merge branch 'main' into board-1222d` (-)
@@ -423,6 +425,4 @@
 - 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
 - 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
 - 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
-- 69ce1ec7f5 12-22 20:59 `Merge branch 'main' into remotectl` (-)
-- b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
 <!-- statusgen:end -->
