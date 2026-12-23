@@ -360,9 +360,18 @@
 | gsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | slbuildsdata | proposed | - | `internal/plandata/build-catalog.json`<br>`internal/plandata/catalog.go`<br>`internal/plandata/catalog_test.go`<br>`internal/gearscore/weights.json`<br>`internal/gearscore/SOURCES.md`<br>`internal/leveler/sldefault_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`release/gates.json` | - |
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
-| slstudy | proposed | - | `docs/research/` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
+| gscorpus | proposed | - | `internal/gearscore/` | - |
+| gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
+| gssrcfixbot | proposed | - | `internal/leveler/gearscore.go` | - |
+| gsderiveskill | proposed | - | `internal/gearscore/` | - |
+| gsderiverate | proposed | - | `internal/gearscore/` | - |
+| gsderivedef | proposed | - | `internal/gearscore/` | - |
+| gsmana | proposed | - | `internal/gearscore/` | - |
+| gsmargin | proposed | - | `internal/power/` | - |
+| gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| act2bsmith | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -409,14 +418,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 12421b697c 12-23 01:10 `Merge agent/act2bwindow: Merge branch 'main' into act2bwindow` (act2bwindow)
+- 763e02e6f7 12-23 01:08 `Merge branch 'main' into act2bwindow` (-)
+- 93fb4470fe 12-23 01:03 `Merge agent/safetybands: Merge branch 'main' into safetybands` (safetybands)
+- 244b960b6b 12-23 01:01 `Merge branch 'main' into safetybands` (-)
+- f3f9aae274 12-23 00:57 `Merge agent/board-1223a: Merge branch 'main' into board-1223a` (board-1223a)
+- f67dd9112b 12-23 00:55 `Merge branch 'main' into board-1223a` (-)
 - 2c54ee1d9b 12-23 00:48 `Merge agent/slstudy: Merge branch 'main' into slstudy` (slstudy)
 - 9ac5ed7ab7 12-23 00:46 `Merge branch 'main' into slstudy` (-)
 - 59c26dd4e1 12-23 00:34 `Merge agent/census3h: Merge branch 'main' into census3h` (census3h)
 - b6ec378a7f 12-23 00:30 `Merge branch 'main' into census3h` (-)
-- cddfed803e 12-23 00:23 `Merge agent/slbuildsrows: Merge branch 'main' into slbuildsrows` (slbuildsrows)
-- c723a1fca6 12-23 00:19 `Merge branch 'main' into slbuildsrows` (-)
-- 8957d709b6 12-23 00:18 `Merge origin/main into census3h; config_hash ad7fa5271125` (-)
-- 0aa41e8776 12-23 00:17 `Merge agent/stdmissing: Merge branch 'main' into stdmissing` (stdmissing)
-- b1cc9460a4 12-23 00:14 `Merge branch 'main' into stdmissing` (-)
-- 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
 <!-- statusgen:end -->
