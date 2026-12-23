@@ -149,11 +149,13 @@ func (t *Town) reject(s *d2.Snapshot, g gearSlot, b *data.ItemBase) string {
 	return ""
 }
 
-// weaponUnfit returns the build's main attack when a weapon is worn that cannot use it (an Amazon bow build holding a
+// WeaponUnfit exports weaponUnfit for the bot's rebuy trip. weaponUnfit returns the build's main attack when a weapon is worn that cannot use it (an Amazon bow build holding a
 // Scepter: every bow skill is dropped and she casts plain Attack, probe amazoncast-cause-2026-12-23 section 2e), else "".
 // The need is data: main_attack of the build table at this clvl (gear.MainAttackAt). An empty hand, no build, no
 // main_attack row or a skill with no weapon rule all give "" (the empty hand has its own rebuy). Ammo trouble is not a
 // weapon-choice problem and is left to the ammo chores.
+func (t *Town) WeaponUnfit(s *d2.Snapshot) string { return t.weaponUnfit(s) }
+
 func (t *Town) weaponUnfit(s *d2.Snapshot) string {
 	if t.build == "" {
 		return ""
