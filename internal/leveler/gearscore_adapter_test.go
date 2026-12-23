@@ -93,9 +93,11 @@ func TestGearAdapterBuildID(t *testing.T) {
 	if smiter != start {
 		t.Errorf("smiter %v and the class default %v are both melee rows", smiter, start)
 	}
-	l := New(r.Env, Options{Build: "paladin-normal30"})
+	// a table the weights do not list: injected, since every shipped table has a row (TestEveryTableHasGearWeights)
+	l := New(r.Env, Options{Build: "paladin_unlisted"})
+	l.builds["paladin_unlisted"] = &Build{Name: "paladin_unlisted", Class: "paladin"}
 	cands := []Cand{ringOf(t, r, leech)}
-	if err := l.rescoreGear(&d2.Player{Class: d2.Paladin, Level: 30}, nil, cands); err == nil || !strings.Contains(err.Error(), "paladin_normal30") {
+	if err := l.rescoreGear(&d2.Player{Class: d2.Paladin, Level: 30}, nil, cands); err == nil || !strings.Contains(err.Error(), "paladin_unlisted") {
 		t.Errorf("a table the weights do not list: want an error naming it, got %v", err)
 	}
 	h := heroOf(&d2.Player{Class: d2.Paladin}, "sololeveling_nope")
