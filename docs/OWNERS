@@ -245,6 +245,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
+docs/probes/amazonboss2-cause-2026-12-23.md  live-agent  amazonboss2
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -476,9 +477,6 @@ internal/gearscore/SOURCES.md  credit-runner  slbuildsdata
 internal/gearscore/combine.go  credit-runner  gscombine
 internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
-internal/gearscore/manadata.go  credit-runner  gsmanafile
-internal/gearscore/manadata.json  credit-runner  gsmanafile
-internal/gearscore/manadata_test.go  credit-runner  gsmanafile
 internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
