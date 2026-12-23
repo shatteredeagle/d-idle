@@ -379,6 +379,7 @@
 | gstablesskip | proposed | - | `internal/town/rebuy_weapon_test.go`<br>`internal/leveler/amazonlauncher_test.go` | - |
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
+| amazonboss2 | proposed | - | `docs/probes/amazonboss2-cause-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -425,7 +426,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 - 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
+- 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
 - e732f65ba1 12-23 07:49 `Merge branch 'main' into hygfix-1223b` (-)
 - 0617e6a2a3 12-23 07:44 `Merge agent/gscombine: Merge branch 'main' into gscombine` (gscombine)
 - a8351308b7 12-23 07:42 `Merge branch 'main' into gscombine` (-)
@@ -433,6 +436,4 @@
 - 2fd2f44725 12-23 07:38 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
 - 1a0d506245 12-23 07:36 `Merge branch 'main' into gsderivecards` (-)
 - 74e06a629d 12-23 07:31 `Merge agent/gsmanafile2: Merge branch 'main' into gsmanafile2` (gsmanafile2)
-- 1e0294bb27 12-23 07:30 `Merge branch 'main' into gsmanafile2` (-)
-- 82e7dd50d2 12-23 07:28 `Merge agent/gsarmlog: Merge branch 'main' into gsarmlog` (gsarmlog)
 <!-- statusgen:end -->
