@@ -296,7 +296,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/merge-queue-profile-2026-12-20.md  credit-runner  queuespeed2
 docs/research/timedstate-d4-gate.md  credit-runner  tsd4
 docs/splits.md  credit-runner  censusdocs
 docs/upstream/pr-body-corrections-2026-12-22.md  credit-runner  decisions1222
@@ -585,7 +584,6 @@ tools/ci/test_knobs3way_check.py  credit-runner  armspause
 tools/ci/test_literalcount.py  credit-runner  litwide
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
-tools/ci/wingate.py  credit-runner  stdmissing
 tools/codegraph-count.sh  credit-runner  cgdeploy
 tools/codegraph-count_test.sh  credit-runner  cgdeploy
 tools/codegraph-init.sh  credit-runner  cgdeploy

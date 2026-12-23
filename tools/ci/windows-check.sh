@@ -38,10 +38,35 @@ fi
 pkgs=$(printf '%s\n' "${dirs[@]}" | sort -u | xargs go list -e -f '{{if not .Error}}{{.ImportPath}}{{end}}' 2>/dev/null)
 [ -n "$pkgs" ] || { echo "windows-check: no Go packages in the list"; exit 0; }
 
+# Exit codes: 0 ok, 1 a branch failure (vet or test compile error), 2 bad setup, 3 ENVIRONMENT failure: Go printed
+# `package <x> is not in std` although the SDK is intact (recurring since 12-07, not the branch's fault). It is retried once;
+# when it persists, go env, the GOROOT listing and the host load are dumped and the script exits 3.
+envfail=0
+std_missing() { printf '%s\n' "$1" | grep -qE 'package [^ ]+ is not in std'; }
+dump_env() {
+	echo "ENVIRONMENT windows-check: 'is not in std' (Go SDK or GOROOT problem, not a branch failure)"
+	echo "--- go env"; go env 2>&1 | head -n 60
+	goroot=$(go env GOROOT 2>/dev/null)
+	echo "--- GOROOT listing: $goroot"; ls -la "$goroot" "$goroot/src" 2>&1 | head -n 60
+	echo "--- host load"; cat /proc/loadavg 2>/dev/null || uptime 2>&1
+}
+# runs "$@", retries once on the std line; sets out, rc
+run_go() {
+	out=$("$@" 2>&1); rc=$?
+	if [ $rc -ne 0 ] && std_missing "$out"; then
+		echo "windows-check: 'is not in std' seen, retrying once"
+		out=$("$@" 2>&1); rc=$?
+		if [ $rc -ne 0 ] && std_missing "$out"; then envfail=1; printf '%s\n' "$out" | head -n 20; dump_env; fi
+	fi
+}
 fail=0
-out=$(go vet $pkgs 2>&1) || { fail=1; printf 'FAIL windows-check: GOOS=windows go vet\n%s\n' "$out" | head -n 40; }
+run_go go vet $pkgs
+[ $rc -ne 0 ] && { fail=1; [ $envfail = 1 ] || printf 'FAIL windows-check: GOOS=windows go vet\n%s\n' "$out" | head -n 40; }
 for p in $pkgs; do
-	out=$(go test -c -o /dev/null "$p" 2>&1) || { fail=1; printf 'FAIL windows-check: GOOS=windows go test -c %s\n%s\n' "$p" "$out" | head -n 20; }
+	[ $envfail = 1 ] && break
+	run_go go test -c -o /dev/null "$p"
+	[ $rc -ne 0 ] && { fail=1; [ $envfail = 1 ] || printf 'FAIL windows-check: GOOS=windows go test -c %s\n%s\n' "$p" "$out" | head -n 20; }
 done
+[ $envfail = 1 ] && exit 3
 [ $fail = 0 ] && echo "windows-check ok: $(echo $pkgs | wc -w) package(s)"
 exit $fail

@@ -1,10 +1,13 @@
 ---
 id: TASK-75257
-title: 'queuespeed2: profile the merge queue timings and propose trims (hygiene preflight is 157 s)'
-status: Proposed
+title: >-
+  queuespeed2: profile the merge queue timings and propose trims (hygiene
+  preflight is 157 s)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T02:23:00Z'
+updated_date: '2026-12-23T05:19:00Z'
 labels:
   - ops
   - research
