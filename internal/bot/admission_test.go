@@ -16,6 +16,7 @@ func admitRig(t *testing.T, class d2.Class, level, area, life, potions int, tp b
 	t.Helper()
 	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
 		tu.Route.EarlyRoute = 1
+		tu.Route.RoadFloorsOff = 0
 	})
 	g.w.set(func(w *world) {
 		w.class, w.level, w.area, w.life, w.maxL = class, level, area, life, 176
