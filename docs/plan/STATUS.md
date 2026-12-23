@@ -352,7 +352,6 @@
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
-| bossready-api | proposed | - | `internal/api/`<br>`internal/questboard/bossready.go`<br>`internal/questboard/bossready_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/testdata/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyapi | proposed | - | `internal/watch/notifyapi.go`<br>`internal/watch/notifyapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/glance.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/testdata/`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/` | - |
