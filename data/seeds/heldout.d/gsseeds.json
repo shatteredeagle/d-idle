@@ -1,0 +1,32 @@
+{
+ "gsseeds_barbarian_andariel": {
+  "key": "gsseeds",
+  "decided": "2026-12-22 (coordinator brief, card gsseeds; rows added by card gsrows)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Barbarian to a killed Andariel on the SoloLeveling start table, zero setup writes (row level.fresh-andariel-bar-b)",
+  "seeds": {
+   "bar-b": [
+    6270,
+    6271,
+    6272,
+    6273
+   ]
+  },
+  "judge": "runner boss_killed, writes after start 0; no setup, so not CHEATED"
+ },
+ "gsseeds_druid_andariel": {
+  "key": "gsseeds",
+  "decided": "2026-12-22 (coordinator brief, card gsseeds; rows added by card gsrows)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Druid to a killed Andariel on the SoloLeveling start table, zero setup writes (row level.fresh-andariel-dru-b)",
+  "seeds": {
+   "dru-b": [
+    6280,
+    6281,
+    6282,
+    6283
+   ]
+  },
+  "judge": "runner boss_killed, writes after start 0; no setup, so not CHEATED"
+ }
+}
