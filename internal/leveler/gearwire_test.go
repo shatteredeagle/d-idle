@@ -1,9 +1,16 @@
 package leveler
 
 import (
+	"bytes"
+	"errors"
+	"log/slog"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/gear/geartest"
+	"d2lod-bot/internal/gearscore"
+	"d2lod-bot/internal/town/sim"
 )
 
 func TestGearBuildsLoadAndDefault(t *testing.T) {
@@ -198,5 +205,151 @@ func TestPaladinZealHolyShieldAt26(t *testing.T) {
 	}
 	if hs != 26 {
 		t.Errorf("Holy Shield first at clvl %d, want 26", hs)
+	}
+}
+
+// The three model interfaces read real data for two classes; an unknown class or skill is an error naming it. Needs the
+// installed game tables (skipped without them).
+func TestLevelerModelsTwoClasses(t *testing.T) {
+	geartest.Need(t)
+	r := sim.NewRig(t)
+	m, err := newLevelerModels(r.Env.Data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		class, skill string
+		tab          int
+	}{{"Sorceress", "Blizzard", 3}, {"Paladin", "Blessed Hammer", 2}} {
+		if tab, err := m.Tab(c.class, c.skill); err != nil || tab != c.tab {
+			t.Errorf("%s %s tab %d %v, want %d", c.class, c.skill, tab, err, c.tab)
+		}
+		if mp, err := m.ManaPerUse(c.class, c.skill, 10); err != nil || mp <= 0 {
+			t.Errorf("%s %s mana %v %v", c.class, c.skill, mp, err)
+		}
+		lo, _, err := m.Ticks(gearscore.RateQuery{Class: c.class, Skill: c.skill, WSM: 0})
+		if err != nil || lo < 1 {
+			t.Errorf("%s %s ticks %d %v", c.class, c.skill, lo, err)
+		}
+		hi, kind, err := m.Ticks(gearscore.RateQuery{Class: c.class, Skill: c.skill, FCR: 200, IAS: 200})
+		if err != nil || hi > lo || (kind != gearscore.RateCast && kind != gearscore.RateAttack) {
+			t.Errorf("%s %s ticks at max rate %d (base %d) kind %q %v", c.class, c.skill, hi, lo, kind, err)
+		}
+		if p1, _ := m.Pool(c.class, 1, 0); p1 <= 0 {
+			t.Errorf("%s: pool at clvl 1 %v", c.class, p1)
+		}
+		p30, _ := m.Pool(c.class, 30, 10)
+		if pe, _ := m.PerEnergy(c.class); p30 <= 0 || pe <= 0 {
+			t.Errorf("%s: pool %v per energy %v", c.class, p30, pe)
+		}
+		if _, err := m.RegenPerSec(c.class, 100); err != nil {
+			t.Error(err)
+		}
+		if pm, err := m.PotionMana(c.class); err != nil || pm <= 0 {
+			t.Errorf("%s potion %v %v", c.class, pm, err)
+		}
+	}
+	if pm, _ := m.PotionMana("Sorceress"); pm != 160 { // mp3 base 80 times the class factor 2
+		t.Errorf("sorceress potion %v", pm)
+	}
+	for _, f := range []func() error{
+		func() error { _, err := m.Tab("Wizard", "Blizzard"); return err },
+		func() error { _, err := m.Pool("Wizard", 5, 0); return err },
+		func() error { _, err := m.PotionMana("Wizard"); return err },
+		func() error { _, err := m.ManaPerUse("Wizard", "Blizzard", 3); return err },
+	} {
+		if err := f(); err == nil || !strings.Contains(err.Error(), "Wizard") {
+			t.Errorf("unknown class: want an error naming it, got %v", err)
+		}
+	}
+	if _, err := m.Tab("Sorceress", "No Such Skill"); err == nil || !strings.Contains(err.Error(), "No Such Skill") {
+		t.Errorf("unknown skill: %v", err)
+	}
+	if _, err := m.Offence("Sorceress", "Blizzard", 5, 0); err != nil {
+		t.Error(err)
+	}
+	if _, err := m.Offence("Sorceress", "Frozen Armor", 5, 0); !errors.Is(err, gearscore.ErrNoDamage) {
+		t.Errorf("a buff deals no damage: %v", err)
+	}
+}
+
+type zeroMargin struct{}
+
+func (zeroMargin) ItemMargin(gearscore.Hero, gearscore.Item, *gearscore.Item) (float64, error) {
+	return 0, nil
+}
+
+// leveler.gearScore 2 scores by the derived path and logs one line with both scores per decision; 1 logs nothing and
+// keeps the weights score; two classes.
+func TestGearScoreDerivedTwoClasses(t *testing.T) {
+	geartest.Need(t)
+	for _, c := range []struct {
+		cls   d2.Class
+		build string
+	}{{d2.Sorceress, "sololeveling_sorceress_start"}, {d2.Paladin, "sololeveling_paladin_hammerdin"}} {
+		var logs bytes.Buffer
+		r := sim.NewRig(t)
+		r.Env.Log = slog.New(slog.NewTextHandler(&logs, nil))
+		l := New(r.Env, Options{Build: c.build})
+		p := &d2.Player{Class: c.cls, Level: 30, Strength: 100, Dexterity: 100, Energy: 40}
+		fcr := ringOf(t, r, d2.Stats{stFCR: 20, stManaAfterKill: 3})
+		bare := ringOf(t, r, d2.Stats{})
+		score := func(mode int) []float64 {
+			r.Env.Tune.Leveler.GearScore = mode
+			cands := []Cand{fcr, bare}
+			if err := l.rescoreGear(p, nil, cands); err != nil {
+				t.Fatalf("%s mode %d: %v", c.cls, mode, err)
+			}
+			return []float64{cands[0].Score, cands[1].Score}
+		}
+		w1 := score(1)
+		if strings.Contains(logs.String(), "gearscore") {
+			t.Errorf("%s: mode 1 must not log the derived line", c.cls)
+		}
+		d2s := score(2)
+		if n := strings.Count(logs.String(), "leveler: gearscore"); n != 2 {
+			t.Errorf("%s: want one log line per scored candidate, got %d:\n%s", c.cls, n, logs.String())
+		}
+		for _, k := range []string{"weights=", "derived=", "slot=ring"} {
+			if !strings.Contains(logs.String(), k) {
+				t.Errorf("%s: log lacks %q", c.cls, k)
+			}
+		}
+		if d2s[1] != 0 && d2s[1] == w1[1] {
+			t.Errorf("%s: bare ring scored %v on both paths", c.cls, d2s[1])
+		}
+		if c.cls == d2.Sorceress && d2s[0] <= d2s[1] {
+			t.Errorf("sorceress: a ring with +20 FCR (%v) must beat a bare ring (%v) on the derived path", d2s[0], d2s[1])
+		}
+	}
+}
+
+// A margin provider reaches the derived score (the defence terms come from it); a class the derivation cannot place is
+// an error naming it.
+func TestGearScoreDerivedMarginAndUnknownClass(t *testing.T) {
+	geartest.Need(t)
+	r := sim.NewRig(t)
+	r.Env.Tune.Leveler.GearScore = 2
+	l := New(r.Env, Options{Build: "sololeveling_sorceress_start"})
+	w, err := gearscore.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := &d2.Player{Class: d2.Sorceress, Level: 30, Strength: 100, Dexterity: 100}
+	gb, err := l.buildInfo(p, w)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ds, err := l.newDerivedScorer(p, w, gb, nil, zeroMargin{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	dv, err := ds.forSlot(d2.BodyRRing)
+	if err != nil || dv.Defense == nil {
+		t.Fatalf("margin provider not used: %v defense %v", err, dv != nil && dv.Defense != nil)
+	}
+	l2 := New(r.Env, Options{Build: "sololeveling_sorceress_start"})
+	if err := l2.rescoreGear(&d2.Player{Class: d2.Class(99), Level: 30}, nil, []Cand{ringOf(t, r, d2.Stats{})}); err == nil {
+		t.Error("unknown class: want an error")
 	}
 }
