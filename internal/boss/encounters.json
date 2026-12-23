@@ -43,6 +43,8 @@
       "noPotionRetreatPct": 60,
       "noRetreatBossPct": 25,
       "maxTrips": 5,
+      "maxPreAttackRetreats": 2,
+      "retreatNeedsProgress": true,
       "chickenPct": 10,
       "sliceMs": 1000,
       "corpseRetrieve": true,
