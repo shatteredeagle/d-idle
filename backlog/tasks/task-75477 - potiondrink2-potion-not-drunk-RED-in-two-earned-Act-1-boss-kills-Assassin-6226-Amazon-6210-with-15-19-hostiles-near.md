@@ -17,11 +17,14 @@ no_milestone: "bug found by an earned lab run, belongs to the Act 1 earned-kill 
 branch: agent/potiondrink2b
 lane: next
 verified: U
+partial: true
+partial_reason: "AC3 is the lab lane earned rerun of seeds 6226 and 6210 on the fixed pin"
 result: "merged, not verified live: root cause named (healAllowed waits a working potion out above potionEmergencyPct while the crowd outpaces it, fighter.go safety HealReady/drink/drinkIfDue), fix healLosing/healOK plus a true drinkSkipReason; AC3 rerun is lab's"
 evidence: "go test -p 1 ./internal/combat (TestDrinkAllowedWhileWorkingAndLosing, Sorceress and Assassin, fails without the fix); logs SXAS6226 and SXAM6210 bot.log.zst"
 owns:
   - "internal/bot/invariants.go"
   - "internal/combat/fighter.go"
+  - "internal/combat/potioneffect_test.go"
 exclusive: []
 contracts: []
 ---
