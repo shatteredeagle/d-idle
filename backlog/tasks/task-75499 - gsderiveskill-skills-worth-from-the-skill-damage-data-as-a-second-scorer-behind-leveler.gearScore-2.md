@@ -15,10 +15,10 @@ dependencies:
 priority: medium
 ordinal: 69276000
 card: "gsderiveskill"
-branch: agent/board-1223a
+branch: agent/gsderiveskill
 partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+partial_reason: "derived scorer and agreement report merged; the leveler.gearScore 2 wiring (AC 1) is a later card"
+result: 'merged, not verified live; agreement 91.1% hammerdin, 93.0% smiter, 94.7% paladin_start, 92.9% sorceress blizzballer/cold/leveling/meteorb, 89.3% blova and sorceress_start (derived +skills terms vs the SoloLeveling arm, Sorceress and Paladin builds only; SoloLeveling arm itself 96.4 to 98.2% on the same pairs). Done: Weights.DerivedSkillWeights(SkillModel, SkillPlan) and ScoreWithSkills in internal/gearscore/derive_skills.go (Score unchanged); data injected through SkillModel (power, data, plandata are bot or core lane); the test model reads skilldamage.json, capabilities.json synergies, plandata tables and testdata/skilltabs.json by path. NOT done: the leveler.gearScore 2 knob (AC 1 stays open: the implementation needs the bot-lane SkillModel adapter, a later card), the other five classes (no skill page data offline; unknown class or skill is an error). Disagreements (V corpus ids, U reasons): amu/weap tab-vs-class and all-vs-tab2 pairs (the labels rank +tab above +all by the constants 125 vs 175 and the corpus tab weighs the build tab; derived tab <= all by construction, and a build whose main attack is off its best tab gets tab 0), amu-key-vs-tab (derived key weight is the mean gain over all skills bought, 11 to 44, SoloLeveling 75), and res-fire-near-cap-normal / res-negative (not skill terms: the known resist departures, same in the SoloLeveling arm). Unit SkillUnit 2250 anchors the median +all weight to 200 (U calibration). Main attack is the damage skill with most points (U heuristic; paladin_start picks Holy Fire). Config hash unchanged (5c72679c1ff3).'
 lane: next
 verified: U
 owns:
@@ -36,5 +36,5 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Derived +skills scorer exists behind leveler.gearScore 2; gearScore 1 behaviour unchanged
-- [ ] #2 Agreement rate against the gscorpus SoloLeveling arm is reported per sololeveling_* build, with the disagreement list
+- [x] #2 Agreement rate against the gscorpus SoloLeveling arm is reported per sololeveling_* build, with the disagreement list
 <!-- AC:END -->

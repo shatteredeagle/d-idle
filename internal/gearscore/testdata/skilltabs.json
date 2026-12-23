@@ -1,0 +1,9 @@
+{
+ "note": "Skill tree page (1 to 3) of every Sorceress and Paladin skill, for the derived-skills test model only. The real source is skilldesc SkillPage (data.Skill.Page, needs the game install, not available offline). The page numbering of the Sorceress is U (only the grouping matters to the test); the Paladin pages are 1 combat, 2 offensive auras, 3 defensive auras (V ui/test/fixtures/skills.json: Smite on tab 1).",
+ "sor": {"Ice Bolt": 1, "Frozen Armor": 1, "Frost Nova": 1, "Ice Blast": 1, "Shiver Armor": 1, "Glacial Spike": 1, "Blizzard": 1, "Chilling Armor": 1, "Frozen Orb": 1, "Cold Mastery": 1,
+         "Charged Bolt": 2, "Static Field": 2, "Telekinesis": 2, "Nova": 2, "Lightning": 2, "Chain Lightning": 2, "Teleport": 2, "Thunder Storm": 2, "Energy Shield": 2, "Lightning Mastery": 2,
+         "Fire Bolt": 3, "Warmth": 3, "Inferno": 3, "Blaze": 3, "Fire Ball": 3, "Fire Wall": 3, "Enchant": 3, "Meteor": 3, "Fire Mastery": 3, "Hydra": 3},
+ "pal": {"Sacrifice": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 1, "Charge": 1, "Vengeance": 1, "Blessed Hammer": 1, "Conversion": 1, "Holy Shield": 1, "Fist of the Heavens": 1,
+         "Might": 2, "Holy Fire": 2, "Thorns": 2, "Blessed Aim": 2, "Concentration": 2, "Holy Freeze": 2, "Holy Shock": 2, "Sanctuary": 2, "Fanaticism": 2, "Conviction": 2,
+         "Prayer": 3, "Resist Fire": 3, "Resist Cold": 3, "Resist Lightning": 3, "Defiance": 3, "Cleansing": 3, "Vigor": 3, "Meditation": 3, "Redemption": 3, "Salvation": 3}
+}
