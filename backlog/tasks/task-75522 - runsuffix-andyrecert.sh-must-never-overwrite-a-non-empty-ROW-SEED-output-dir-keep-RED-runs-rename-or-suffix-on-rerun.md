@@ -1,10 +1,13 @@
 ---
 id: TASK-75522
-title: 'runsuffix: andyrecert.sh must never overwrite a non-empty ROW-SEED output dir (keep RED runs; rename or suffix on rerun)'
-status: Proposed
+title: >-
+  runsuffix: andyrecert.sh must never overwrite a non-empty ROW-SEED output dir
+  (keep RED runs; rename or suffix on rerun)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T07:40:00Z'
+updated_date: '2026-12-23T12:02:00Z'
 labels:
   - ops
   - bug
