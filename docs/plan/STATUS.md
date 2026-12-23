@@ -353,6 +353,7 @@
 | cloneleak | proposed | - | `tools/ci/test_generators_env.py` | - |
 | fixred-dualwire | proposed | - | `internal/leveler/dualwire_test.go` | - |
 | crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
+| remotectl | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh` | - |
 | bossready-api | proposed | - | `internal/api/`<br>`docs/contracts/backend-contract.md` | - |
 | bossready-ui | proposed | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
@@ -407,14 +408,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b13f645a9 12-22 21:08 `Merge agent/remotectl: Merge branch 'main' into remotectl` (remotectl)
 - 03c94dc4fc 12-22 21:08 `Merge agent/obsdps: Merge branch 'main' into obsdps` (obsdps)
 - 2d083d1160 12-22 21:08 `Merge agent/cloneleak: Merge branch 'main' into cloneleak` (cloneleak)
 - 5880a7c538 12-22 21:07 `Merge agent/fixred-dualwire: Merge branch 'main' into fixred-dualwire` (fixred-dualwire)
+- 69ce1ec7f5 12-22 20:59 `Merge branch 'main' into remotectl` (-)
 - b58e123cc9 12-22 20:59 `Merge branch 'main' into obsdps` (-)
 - 4d2428a1b8 12-22 20:59 `Merge branch 'main' into cloneleak` (-)
 - bbe5795563 12-22 20:59 `Merge branch 'main' into fixred-dualwire` (-)
 - cba0b3ea58 12-22 20:58 `Merge agent/potiondrink2: Merge branch 'main' into potiondrink2` (potiondrink2)
 - d92576fbd5 12-22 20:55 `Merge branch 'main' into potiondrink2` (-)
-- 307ef90c37 12-22 20:50 `Merge agent/cgdeploy: Merge branch 'main' into cgdeploy` (cgdeploy)
-- 6065b15625 12-22 20:50 `Merge agent/tsd4: Merge branch 'main' into tsd4` (tsd4)
 <!-- statusgen:end -->
