@@ -42,6 +42,7 @@ type tapper struct {
 	skipUntil map[string]float64 // "quest/chunk" -> tapper second until which its Start is not tapped
 	stops     map[string]int     // Stop taps per chunk; at tapRetryMax the chunk is skipped for the rest of the run
 	stopBase  map[string]int     // stops already spent when the budget was last re-armed (card tapperrearm)
+	hardBase  map[string]int     // stops already counted when the hero's level last changed: tapStopHardMax counts from here (card tapcap)
 	spentAt   map[string]float64 // tapper second a chunk's stop budget was first seen spent
 	spentLvl  map[string]int     // hero level then (0: unknown)
 	board     *questboard.Board  // quest definitions: the kind (story, optional, unlock) says which quests a player may give up
@@ -74,7 +75,9 @@ func tapSkipFromEnv() (int, error) {
 	return n, nil
 }
 
-// tapStopHardMax is the overall cap of Stop taps per chunk and run: re-arming never loops past it.
+// tapStopHardMax is the cap of Stop taps per chunk and hero level: re-arming never loops past it. Parks on a readiness
+// floor are transient (the ND6110 run: 40 parks on the caster life-100 road ended the asking for 3000 game minutes), so the
+// count starts anew when the hero's level changes; a hero that stays as it is stays bounded (card tapcap).
 const tapStopHardMax = 40
 
 // tapRearmEveryS is the virtual wait after which a spent stop budget is re-armed without any other trigger (60 minutes).
@@ -86,7 +89,7 @@ const tapParkSkipS = 600
 
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
 	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log,
-		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now(), optionalParks: tapOptionalParks}
+		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, hardBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now(), optionalParks: tapOptionalParks}
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
@@ -184,7 +187,7 @@ func (t *tapper) optional(quest string) (title string, ok bool) {
 
 // spent says whether the chunk's current stop budget is used up (or the hard cap is reached).
 func (t *tapper) spent(k string) bool {
-	return t.stops[k]-t.stopBase[k] >= tapRetryMax || t.stops[k] >= tapStopHardMax
+	return t.stops[k]-t.stopBase[k] >= tapRetryMax || t.stops[k]-t.hardBase[k] >= tapStopHardMax
 }
 
 // heroLevel reads the hero's level from the watch view (0: unknown). It is the board's own wake signal (a level change).
@@ -209,7 +212,8 @@ func (t *tapper) heroLevel(ctx context.Context) int {
 func (t *tapper) rearm(ctx context.Context) {
 	lvl := -1
 	for k := range t.stops {
-		if !t.spent(k) || t.stops[k] >= tapStopHardMax {
+		hard := t.stops[k]-t.hardBase[k] >= tapStopHardMax
+		if !t.spent(k) {
 			continue
 		}
 		if lvl < 0 {
@@ -220,11 +224,18 @@ func (t *tapper) rearm(ctx context.Context) {
 			continue
 		}
 		reason := ""
-		switch {
-		case lvl > t.spentLvl[k] && t.spentLvl[k] > 0:
-			reason = fmt.Sprintf("level up %d to %d", t.spentLvl[k], lvl)
-		case t.now()-t.spentAt[k] >= tapRearmEveryS:
-			reason = fmt.Sprintf("%.0f s waited", t.now()-t.spentAt[k])
+		if hard { // at the hard cap only a changed hero level re-arms, never the wait
+			if lvl > t.spentLvl[k] && t.spentLvl[k] > 0 {
+				t.hardBase[k] = t.stops[k]
+				reason = fmt.Sprintf("level up %d to %d, hard cap counted anew", t.spentLvl[k], lvl)
+			}
+		} else {
+			switch {
+			case lvl > t.spentLvl[k] && t.spentLvl[k] > 0:
+				reason = fmt.Sprintf("level up %d to %d", t.spentLvl[k], lvl)
+			case t.now()-t.spentAt[k] >= tapRearmEveryS:
+				reason = fmt.Sprintf("%.0f s waited", t.now()-t.spentAt[k])
+			}
 		}
 		if reason == "" {
 			continue
@@ -232,7 +243,7 @@ func (t *tapper) rearm(ctx context.Context) {
 		t.stopBase[k] = t.stops[k]
 		delete(t.spentAt, k)
 		delete(t.skipUntil, k)
-		fmt.Fprintf(t.log, "%s stop budget of %s re-armed (%s; %d of %d stops used overall)\n", time.Now().Format("15:04:05"), k, reason, t.stops[k], tapStopHardMax)
+		fmt.Fprintf(t.log, "%s stop budget of %s re-armed (%s; %d of %d stops used since the hard cap count began)\n", time.Now().Format("15:04:05"), k, reason, t.stops[k]-t.hardBase[k], tapStopHardMax)
 	}
 }
 
