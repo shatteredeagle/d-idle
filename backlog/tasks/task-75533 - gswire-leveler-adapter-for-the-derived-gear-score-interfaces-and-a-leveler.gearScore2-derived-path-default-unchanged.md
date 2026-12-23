@@ -18,7 +18,7 @@ branch: agent/gswire
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "step one done (study doc only, no code; not verified live); AC2 implementation and AC3 live check open"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a gsarm earned arm with leveler.gearScore=2 logs derived gear decisions next to the weights score"
@@ -37,7 +37,7 @@ Coordinator order 2026-12-23. The study doc is step one; the code owns (internal
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 STUDY FIRST (doc docs/probes/gswire-study-2026-12-23.md): per interface (gearscore.SkillModel, RateModel, ManaModel, MarginProvider; internal/gearscore/derive_skills.go, derive_rates.go, derive_mana.go, margin.go) the real data source that exists today (file:line) versus what is missing (U), and what the leveler.gearScore=2 comparison arm of lab card gsarm 75505 needs
+- [x] #1 STUDY FIRST (doc docs/probes/gswire-study-2026-12-23.md): per interface (gearscore.SkillModel, RateModel, ManaModel, MarginProvider; internal/gearscore/derive_skills.go, derive_rates.go, derive_mana.go, margin.go) the real data source that exists today (file:line) versus what is missing (U), and what the leveler.gearScore=2 comparison arm of lab card gsarm 75505 needs
 - [ ] #2 implementation after the study and after the amazonrebuybot merge: an adapter in internal/leveler implementing the four interfaces (real power model from internal/leveler/gearmargin.go), a new value leveler.gearScore=2 (derived path), default 0/1 unchanged so nothing changes until chosen; report the config_hash effect (a changed knob max is CFG-likely: alone); tests on two classes
 - [ ] #3 Live check: a gsarm earned arm with leveler.gearScore=2 logs derived gear decisions next to the weights score (live check)
 <!-- AC:END -->
