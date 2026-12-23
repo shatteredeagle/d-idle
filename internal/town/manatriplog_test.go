@@ -1,0 +1,33 @@
+package town_test
+
+import (
+	"strconv"
+	"strings"
+	"testing"
+
+	"d2lod-bot/internal/d2"
+)
+
+// manatriplog: every potion visit logs one "mana trip: bought N (belt M)" line with pack, gold and clvl.
+func TestManaTripLogLine(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
+		rep, log := restockVisit(t, class, 500, 6)
+		var line string
+		for _, l := range strings.Split(log, "\n") {
+			if strings.Contains(l, "mana trip: bought") {
+				line = l
+			}
+		}
+		if line == "" {
+			t.Fatalf("%v: no mana trip line in %q", class, log)
+		}
+		for _, f := range []string{"pack=", "gold=", "clvl=6"} {
+			if !strings.Contains(line, f) {
+				t.Errorf("%v: line %q lacks %s", class, line, f)
+			}
+		}
+		if n := boughtLike(rep, "Mana"); !strings.Contains(line, "bought "+strconv.Itoa(n)+" ") {
+			t.Errorf("%v: line %q, bought %d mana potions", class, line, n)
+		}
+	}
+}
