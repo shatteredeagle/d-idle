@@ -375,7 +375,6 @@
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
-| sorcdoor1study | proposed | - | `docs/probes/sorcdoor1-cause-2026-12-23.md` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
 | returnfieldwalk | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/tripreturn_walk_test.go` | - |
 | amazonandyrow | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go`<br>`internal/boss/encclass_test.go` | - |

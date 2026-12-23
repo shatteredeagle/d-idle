@@ -279,3 +279,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75504 safetybands | #3 | Live check: n/a: doc only; the owner decides adopt-or-not after reading it (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75517 amazoncastbug | #2 | Live check: an earned Amazon rerun logs Magic Arrow or Exploding Arrow skill hits, not only Attack (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75353 census3b | #4 | Live check: commands-only pair identical before and after on the same seed (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75513 sorcdoor1study | #3 | Live check: n/a: doc only; the fix card follows once the cause is V (live check) | live drill on the sandbox, fresh hero, per the card result | open |
