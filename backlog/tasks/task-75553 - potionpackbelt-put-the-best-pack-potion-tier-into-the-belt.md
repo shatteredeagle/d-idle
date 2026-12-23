@@ -1,10 +1,11 @@
 ---
 id: TASK-75553
 title: 'potionpackbelt: put the best pack potion tier into the belt'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T14:14:00Z'
+updated_date: '2026-12-23T15:44:00Z'
 labels:
   - bot
   - bot-fix
