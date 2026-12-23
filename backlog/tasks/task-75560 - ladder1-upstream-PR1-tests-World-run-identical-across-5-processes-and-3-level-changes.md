@@ -1,10 +1,13 @@
 ---
 id: TASK-75560
-title: 'ladder1: upstream PR1 tests, World run identical across 5 processes and 3 level changes'
-status: Proposed
+title: >-
+  ladder1: upstream PR1 tests, World run identical across 5 processes and 3
+  level changes
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:51:00Z'
+updated_date: '2026-12-23T16:28:00Z'
 labels:
   - d2d
   - upstream-pr

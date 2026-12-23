@@ -3,11 +3,11 @@ id: TASK-75581
 title: >-
   slaudit: SoloLeveling alignment audit, Acts 1 to 5 map and every unaligned
   behaviour
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:02:00Z'
-updated_date: '2026-12-23T16:14:00Z'
+updated_date: '2026-12-23T16:34:00Z'
 labels:
   - docs
   - research
