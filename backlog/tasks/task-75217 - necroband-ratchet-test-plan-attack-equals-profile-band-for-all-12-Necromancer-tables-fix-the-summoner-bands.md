@@ -25,6 +25,7 @@ owns:
   - "internal/combat/necroband_test.go"
   - "internal/combat/bandratchet_test.go"
   - "internal/combat/testdata/tablerotations.golden.txt"
+  - "cmd/d2bot/necroplay_test.go"
 exclusive: []
 contracts: []
 ---
