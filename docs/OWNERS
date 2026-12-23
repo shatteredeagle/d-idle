@@ -585,7 +585,6 @@ tools/ci/test_knobs3way_check.py  credit-runner  armspause
 tools/ci/test_literalcount.py  credit-runner  litwide
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
-tools/ci/wingate.py  credit-runner  stdmissing
 tools/codegraph-count.sh  credit-runner  cgdeploy
 tools/codegraph-count_test.sh  credit-runner  cgdeploy
 tools/codegraph-init.sh  credit-runner  cgdeploy

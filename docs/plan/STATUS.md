@@ -177,7 +177,7 @@
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | fid-xp-award | deferred | - | `docs/probes/fid/fid-xp-award.md` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
-| stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/test_windows_check.py` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
@@ -410,14 +410,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0aa41e8776 12-23 00:17 `Merge agent/stdmissing: Merge branch 'main' into stdmissing` (stdmissing)
+- b1cc9460a4 12-23 00:14 `Merge branch 'main' into stdmissing` (-)
 - 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
 - 3ea02dceb6 12-22 23:59 `Merge branch 'main' into queuespeed2` (-)
 - 4f0582369d 12-22 23:50 `Merge agent/slbuildsdata: Merge branch 'main' into slbuildsdata` (slbuildsdata)
 - 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
 - cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
 - e0655ba5ab 12-22 23:44 `Merge branch 'main' into notifyui` (-)
-- 4516e97cdf 12-22 23:21 `Merge agent/d2dorphans: Merge branch 'main' into d2dorphans` (d2dorphans)
-- 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
-- ed01236ec2 12-22 23:18 `Merge branch 'main' into d2dorphans` (-)
-- e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
+- 315b7b4eb8 12-22 23:39 `Merge branch 'main' into stdmissing` (-)
+- 7fcc9a3fef 12-22 23:25 `Merge branch 'main' into stdmissing` (-)
 <!-- statusgen:end -->
