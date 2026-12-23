@@ -38,3 +38,5 @@ Seeds 2604 and 2605, A and B, on tip 9a9177103 (contains #2353, #2355 to #2359 a
 
 ## What is solid
 V: with the two tapper and hand-in fixes merged, arm A kills Andariel on the earned path (2601, 2603, 2600 verification); arm B does on every seed it ran that was not stalled by a harness bug (2600, 2601 twice, 2602, 2603: 5 kills in 5 runs), with 0 setup writes, 0 deaths on the counter, and a worn set that always holds helm, weapon hand items, gloves, belt and boots from play. U: any speed claim, and the 2602 A no-kill (clvl 23 at the 4000 minute cap, tapper give-up, fixed by #2355 and #2357, not rerun), and chickens per kill (the counts include town leaves).
+
+Note 2026-12-23: the heavy evidence of the slgear arms (evidence, evidence3, r-0c750d, r-d7b582) and the earnedrun summaries were deleted by the owner to free disk; the small text files (detail, jobs, launch scripts, compare.py, notes) were kept.
