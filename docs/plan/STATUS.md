@@ -377,6 +377,7 @@
 | piercepack | proposed | - | `docs/research/pr-pierce-evidence-pack.md`<br>`tools/emu/pp_rows.py`<br>`tools/emu/pp_arrow.py`<br>`tools/emu/pp_run.sh` | - |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | verifyl1 | proposed | - | `docs/upstream/verifier-ladder1-2026-12-23.md` | - |
+| r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
 | slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
@@ -460,6 +461,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f84ef7296 12-23 13:37 `Merge agent/r5pierce: Merge branch 'main' into r5pierce` (r5pierce)
+- deb581a015 12-23 13:35 `Merge branch 'main' into r5pierce` (-)
 - c48d76fd7a 12-23 13:29 `Merge agent/piercepack: Merge branch 'main' into piercepack` (piercepack)
 - 4da4da71fe 12-23 13:25 `Merge branch 'main' into piercepack` (-)
 - deeef05fa7 12-23 13:22 `Merge agent/verifyl2: Merge branch 'main' into verifyl2` (verifyl2)
@@ -468,6 +471,4 @@
 - 291447e960 12-23 13:22 `Merge agent/ladder1b: Merge branch 'main' into ladder1b` (ladder1b)
 - 9c18d40c1c 12-23 13:17 `Merge branch 'main' into verifyl2` (-)
 - 1fa016535b 12-23 13:16 `Merge branch 'main' into verifyl1` (-)
-- 58368ddede 12-23 13:16 `Merge branch 'main' into ladder2b` (-)
-- a90f610cd3 12-23 13:16 `Merge branch 'main' into ladder1b` (-)
 <!-- statusgen:end -->
