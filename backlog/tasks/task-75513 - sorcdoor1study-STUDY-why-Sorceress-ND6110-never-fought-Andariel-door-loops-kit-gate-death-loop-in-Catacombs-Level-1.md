@@ -1,10 +1,13 @@
 ---
 id: TASK-75513
-title: 'sorcdoor1study: STUDY, why Sorceress ND6110 never fought Andariel (door loops, kit gate, death loop in Catacombs Level 1)'
-status: Proposed
+title: >-
+  sorcdoor1study: STUDY, why Sorceress ND6110 never fought Andariel (door loops,
+  kit gate, death loop in Catacombs Level 1)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:29:00Z'
+updated_date: '2026-12-23T08:31:00Z'
 labels:
   - docs
   - research

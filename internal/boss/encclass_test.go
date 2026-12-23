@@ -156,7 +156,7 @@ func TestShippedAndarielRowNecromancer(t *testing.T) {
 	if nec.RetreatPct == pal.RetreatPct || nec.RetreatPct == sor.RetreatPct || nec.ChickenPct == pal.ChickenPct || nec.ChickenPct == sor.ChickenPct {
 		t.Errorf("necromancer numbers copied from a neighbour: %+v", nec)
 	}
-	oth, ok, err := pickEncounter(NameAndariel, Hero{Class: "amazon", Melee: true})
+	oth, ok, err := pickEncounter(NameAndariel, Hero{Class: "assassin", Melee: true})
 	if err != nil || !ok || oth.Class != "" || oth.Kite != "" {
 		t.Fatalf("a class without a row must take the unscoped row: %+v", oth)
 	}

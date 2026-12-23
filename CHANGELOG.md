@@ -46,6 +46,16 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into rebasetests <!--sg:agent/rebasetests-->
+- Merge branch 'main' into drustartband-hero <!--sg:agent/drustartband-hero-->
+- Merge branch 'main' into amazonherocards <!--sg:agent/amazonherocards-->
+- Merge branch 'main' into tapcap2 <!--sg:agent/tapcap2-->
+- Merge branch 'main' into andyhold <!--sg:agent/andyhold-->
+- Merge branch 'main' into runsuffix <!--sg:agent/runsuffix-->
+- Merge branch 'main' into savepointforget <!--sg:agent/savepointforget-->
+- Merge branch 'main' into amazonandyrow <!--sg:agent/amazonandyrow-->
+- Merge branch 'main' into returnfieldwalk <!--sg:agent/returnfieldwalk-->
+- Merge branch 'main' into tapcap <!--sg:agent/tapcap-->
 - Merge branch 'main' into sorcdoor1study <!--sg:agent/sorcdoor1study-->
 - Merge branch 'main' into act2bwindow3 <!--sg:agent/act2bwindow3-->
 - Merge branch 'main' into gssrcfixbot <!--sg:agent/gssrcfixbot-->

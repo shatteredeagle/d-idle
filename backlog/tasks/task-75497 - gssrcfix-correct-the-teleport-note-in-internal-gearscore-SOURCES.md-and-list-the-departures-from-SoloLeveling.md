@@ -1,10 +1,13 @@
 ---
 id: TASK-75497
-title: 'gssrcfix: correct the teleport note in internal/gearscore/SOURCES.md and list the departures from SoloLeveling'
-status: Proposed
+title: >-
+  gssrcfix: correct the teleport note in internal/gearscore/SOURCES.md and list
+  the departures from SoloLeveling
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:48:00Z'
+updated_date: '2026-12-23T08:30:00Z'
 labels:
   - bot
   - feature
