@@ -14,15 +14,17 @@ priority: high
 ordinal: 69258000
 card: "potiondrink2"
 no_milestone: "bug found by an earned lab run, belongs to the Act 1 earned-kill work"
-branch: agent/potiondrink2
+branch: agent/potiondrink2b
 lane: next
 verified: U
 partial: true
-partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+partial_reason: "AC3 is the lab lane earned rerun of seeds 6226 and 6210 on the fixed pin"
+result: "merged, not verified live: root cause named (healAllowed waits a working potion out above potionEmergencyPct while the crowd outpaces it, fighter.go safety HealReady/drink/drinkIfDue), fix healLosing/healOK plus a true drinkSkipReason; AC3 rerun is lab's"
+evidence: "go test -p 1 ./internal/combat (TestDrinkAllowedWhileWorkingAndLosing, Sorceress and Assassin, fails without the fix); logs SXAS6226 and SXAM6210 bot.log.zst"
 owns:
   - "internal/bot/invariants.go"
   - "internal/combat/fighter.go"
+  - "internal/combat/potioneffect_test.go"
 exclusive: []
 contracts: []
 ---
@@ -35,7 +37,7 @@ Why: two fresh earned Act 1 heroes killed Andariel but went RED on the hard inva
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 root cause named from the two logs, with the guard rule that says 'no rule asks for a drink' at life 48-53% under a 75% line
-- [ ] #2 fix with a unit test on two classes (default Sorceress and one other)
+- [x] #1 root cause named from the two logs, with the guard rule that says 'no rule asks for a drink' at life 48-53% under a 75% line
+- [x] #2 fix with a unit test on two classes (default Sorceress and one other)
 - [ ] #3 rerun of Assassin 6226 and Amazon 6210 on the fixed pin shows 0 potion-not-drunk hits
 <!-- AC:END -->
