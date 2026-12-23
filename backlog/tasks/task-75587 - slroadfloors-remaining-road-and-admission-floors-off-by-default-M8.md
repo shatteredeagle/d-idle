@@ -22,6 +22,11 @@ verified: U
 owns:
   - "internal/plandata/admission.json"
   - "internal/admit/admit.go"
+  - "internal/env/tuning_route.go"
+  - "internal/bot/admission_test.go"
+  - "internal/bot/earlyroute_test.go"
+  - "internal/bot/kitplan_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
