@@ -410,6 +410,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c7acd165f 12-23 00:01 `Merge agent/queuespeed2: Merge branch 'main' into queuespeed2` (queuespeed2)
+- 3ea02dceb6 12-22 23:59 `Merge branch 'main' into queuespeed2` (-)
 - 4f0582369d 12-22 23:50 `Merge agent/slbuildsdata: Merge branch 'main' into slbuildsdata` (slbuildsdata)
 - 4b2b169d26 12-22 23:50 `Merge agent/notifyui: Merge branch 'main' into notifyui` (notifyui)
 - cb84c727fb 12-22 23:44 `Merge branch 'main' into slbuildsdata` (-)
@@ -418,6 +420,4 @@
 - 5b8e1eb8eb 12-22 23:21 `Merge agent/dxlabcut5: Merge branch 'main' into dxlabcut5` (dxlabcut5)
 - ed01236ec2 12-22 23:18 `Merge branch 'main' into d2dorphans` (-)
 - e372288102 12-22 23:18 `Merge branch 'main' into dxlabcut5` (-)
-- 27a85a922c 12-22 23:12 `Merge agent/notifyassign: Merge branch 'main' into notifyassign` (notifyassign)
-- 55b5661134 12-22 23:09 `Merge branch 'main' into notifyassign` (-)
 <!-- statusgen:end -->
