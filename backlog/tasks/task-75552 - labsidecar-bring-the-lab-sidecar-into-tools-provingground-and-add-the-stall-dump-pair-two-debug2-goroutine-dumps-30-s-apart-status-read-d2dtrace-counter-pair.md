@@ -14,12 +14,13 @@ priority: medium
 ordinal: 69304000
 card: "labsidecar"
 no_milestone: "lab tooling follow-up of dumpinstr 75438 (live check needs lab arms without a fleet slot)"
-branch: agent/labsidecar
+branch: agent/labsidecar2
 lane: next
 verified: U
 partial: true
 partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only"
+result: "merged, not verified live; live: stall on a lab arm yields the dump pair"
+evidence: "python3 -I tools/provingground/sidecar/test_sidecar.py (8 tests, fake listener and clock); bash -n start.sh"
 owns:
   - "tools/provingground/sidecar/pprof_sidecar2.py"
   - "tools/provingground/sidecar/start.sh"
@@ -36,6 +37,6 @@ Why: the lab sidecar (pprof_sidecar2.py + start.sh) lives under ~/.cache/tick/si
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sidecar and start.sh live in tools/provingground/sidecar/, SIDECAR_BASE honoured, run-dir guard, leakcheck clean
-- [ ] #2 stall trigger writes two debug=2 dumps 30 s apart + status read + d2dtrace counter pair; offline test with a fake listener
+- [x] #1 sidecar and start.sh live in tools/provingground/sidecar/, SIDECAR_BASE honoured, run-dir guard, leakcheck clean
+- [x] #2 stall trigger writes two debug=2 dumps 30 s apart + status read + d2dtrace counter pair; offline test with a fake listener
 <!-- AC:END -->
