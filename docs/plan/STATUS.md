@@ -375,6 +375,7 @@
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
+| amazonlauncher | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/amazonlauncher_test.go`<br>`internal/leveler/equip.go`<br>`internal/gear/gear.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/plandata/build-sololeveling_amazon_start.json`<br>`release/gates.json`<br>`internal/plandata/build-sololeveling_amazon_witchyzon.json`<br>`internal/plandata/build-sololeveling_amazon_javazon.json`<br>`internal/plandata/build-sololeveling_amazon_leveling.json` | - |
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
@@ -425,6 +426,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 970022f529 12-23 04:10 `Merge agent/amazonlauncher: Merge branch 'main' into amazonlauncher` (amazonlauncher)
+- 8c7beebe10 12-23 04:08 `Merge branch 'main' into amazonlauncher` (-)
+- d380858e34 12-23 03:52 `Merge origin/main into amazonlauncher; config_hash 91c76e41246d` (-)
 - 24233a452f 12-23 03:48 `Merge agent/gsmargin: Merge branch 'main' into gsmargin` (gsmargin)
 - 9751fddda2 12-23 03:48 `Merge agent/runsuffix2: Merge branch 'main' into runsuffix2` (runsuffix2)
 - e4aad40616 12-23 03:45 `Merge branch 'main' into gsmargin` (-)
@@ -432,7 +436,4 @@
 - 8423d5a9a5 12-23 03:44 `Merge agent/rebasetests: Merge branch 'main' into rebasetests` (rebasetests)
 - d55e469459 12-23 03:43 `Merge branch 'main' into rebasetests` (-)
 - c37f283693 12-23 03:35 `Merge agent/drustartband-hero: Merge branch 'main' into drustartband-hero` (drustartband-hero)
-- 0604440d23 12-23 03:32 `Merge branch 'main' into drustartband-hero` (-)
-- 0f6411879b 12-23 03:13 `Merge agent/amazonherocards: Merge branch 'main' into amazonherocards` (amazonherocards)
-- 138ba7bdf4 12-23 03:11 `Merge branch 'main' into amazonherocards` (-)
 <!-- statusgen:end -->
