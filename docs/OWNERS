@@ -246,7 +246,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/amazonboss-cause-2026-12-23.md  credit-runner  amazonbossstudy
-docs/probes/amazonbowup-cause-2026-12-23.md  credit-runner  amazonbowup
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md  credit-runner  bcleandeferreddark
 docs/probes/backlog-cleanup-proposed1-2026-12-20.md  credit-runner  bcleanproposed1
@@ -497,11 +496,8 @@ internal/leveler/gearscore.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  amazonbowlev
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
-internal/loot/loot.go  credit-runner  amazonbowup
-internal/loot/loot_test.go  credit-runner  amazonbowup
 internal/loot/potionplan.go  credit-runner  potiontier
 internal/loot/potionplan_test.go  credit-runner  potiontier
-internal/loot/wear.go  credit-runner  amazonbowup
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -581,7 +577,6 @@ internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/gate.go  credit-runner  slantidote8
 internal/task/route.go  credit-runner  towernomerc
 internal/town/  credit-runner  census2bh
-internal/town/amazonbowup_test.go  credit-runner  amazonbowup
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/backtofield_stale_test.go  credit-runner  backfieldhero
 internal/town/beltlift_test.go  credit-runner  beltlift
@@ -591,7 +586,6 @@ internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
-internal/town/rebuy.go  credit-runner  amazonbowup
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
