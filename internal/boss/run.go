@@ -103,13 +103,14 @@ type runner struct {
 	t0  time.Time
 	cur string
 
-	encPicked bool       // enc was read before the staging order was decided
-	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
-	portal    bool       // the staging portal is open
-	trips     int        // portal trips of this run
-	heroPct   int        // hero life percent at the last view seen by seeHero; valid when heroSeen
-	heroSeen  bool
-	yielded   bool // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
+	encPicked       bool       // enc was read before the staging order was decided
+	enc             *Encounter // the boss's encounter row, nil = none (encounter.go)
+	portal          bool       // the staging portal is open
+	trips           int        // portal trips of this run
+	lastRetreatBoss int        // boss life percent plus one seen at the last portal retreat, 0 = not seen (retreatHeld)
+	heroPct         int        // hero life percent at the last view seen by seeHero; valid when heroSeen
+	heroSeen        bool
+	yielded         bool // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
 }
 
 // MaxClockStep is the largest gap between two consecutive Steady reads that is taken as game time. The boss loop reads
