@@ -460,6 +460,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- abaaa64b59 12-23 15:30 `Merge agent/r5pierce2: Merge branch 'main' into r5pierce2` (r5pierce2)
+- a7776deb80 12-23 15:28 `Merge branch 'main' into r5pierce2` (-)
 - c48f5f1d7a 12-23 15:27 `Merge agent/verifypp: Merge branch 'main' into verifypp` (verifypp)
 - 265c7b4167 12-23 15:25 `Merge branch 'main' into verifypp` (-)
 - 4181c88c9a 12-23 15:09 `Merge agent/slroadfloors: Merge branch 'main' into slroadfloors` (slroadfloors)
@@ -468,6 +470,4 @@
 - f8788e11f3 12-23 13:44 `Merge branch 'main' into runjanitor3` (-)
 - 6dd2ed2d97 12-23 13:43 `Merge agent/jnlcap: Merge branch 'main' into jnlcap` (jnlcap)
 - 1cfd56b060 12-23 13:39 `Merge branch 'main' into jnlcap` (-)
-- 6f84ef7296 12-23 13:37 `Merge agent/r5pierce: Merge branch 'main' into r5pierce` (r5pierce)
-- deb581a015 12-23 13:35 `Merge branch 'main' into r5pierce` (-)
 <!-- statusgen:end -->
