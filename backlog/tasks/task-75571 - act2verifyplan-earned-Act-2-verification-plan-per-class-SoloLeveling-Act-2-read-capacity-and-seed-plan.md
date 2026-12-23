@@ -1,10 +1,13 @@
 ---
 id: TASK-75571
-title: 'act2verifyplan: earned Act 2 verification plan per class, SoloLeveling Act 2 read, capacity and seed plan'
-status: Proposed
+title: >-
+  act2verifyplan: earned Act 2 verification plan per class, SoloLeveling Act 2
+  read, capacity and seed plan
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T15:56:00Z'
+updated_date: '2026-12-23T16:11:00Z'
 labels:
   - docs
   - research
