@@ -1,10 +1,13 @@
 ---
 id: TASK-75504
-title: 'safetybands: STUDY ONLY, SoloLeveling safety thresholds per class versus ours, ranked change list'
-status: Proposed
+title: >-
+  safetybands: STUDY ONLY, SoloLeveling safety thresholds per class versus ours,
+  ranked change list
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:50:00Z'
+updated_date: '2026-12-23T06:10:00Z'
 labels:
   - docs
   - research
