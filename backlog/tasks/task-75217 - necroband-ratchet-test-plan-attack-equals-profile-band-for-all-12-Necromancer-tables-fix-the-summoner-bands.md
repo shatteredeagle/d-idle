@@ -14,17 +14,18 @@ dependencies: []
 priority: medium
 ordinal: 69130000
 card: "necroband"
-branch: agent/board-1220h
+branch: agent/necroband
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/combat ./internal/agency -run NecroBand
+evidence: go test -count=1 -p 1 ./internal/combat ./internal/agency; go run ./cmd/effcfg --app --check (config 39f8bed6fe65 before and after)
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "merged, not verified live: summoner profile band [Teeth, Corpse Explosion, Attack] when Corpse Explosion is known, TestNecroBandRatchet over the 12 Necromancer tables, no known exceptions; CFG hash unchanged (39f8bed6fe65). AC 3 live stays open"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/necroband_test.go"
+  - "internal/combat/bandratchet_test.go"
+  - "internal/combat/testdata/tablerotations.golden.txt"
+  - "cmd/d2bot/necroplay_test.go"
 exclusive: []
 contracts: []
 ---
@@ -37,7 +38,7 @@ Source: docs/probes/act1-ready-necromancer-2026-12-20.md card 4 (V: plan-versus-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unit: for each of the 12 Necromancer tables the plan attack at clvl 1-30 equals the profile band (ratchet, known exceptions listed in the test)
-- [ ] #2 Two-build test: Necromancer bonespear and summoner plus the Sorceress
+- [x] #1 Unit: for each of the 12 Necromancer tables the plan attack at clvl 1-30 equals the profile band (ratchet, known exceptions listed in the test)
+- [x] #2 Two-build test: Necromancer bonespear and summoner plus the Sorceress
 - [ ] #3 LIVE (U): planner shadow agree line true from clvl 15 in the earned run
 <!-- AC:END -->
