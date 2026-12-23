@@ -272,8 +272,8 @@
 | necro-ab | proposed | - | `tools/provingground/scenarios/slnecroab.json`<br>`docs/probes/necro-ab-2026-12-21.md`<br>`data/seeds/heldout.d/slnecroab.json` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | slstat-arms | proposed | - | `tools/provingground/scenarios/slstat.json`<br>`data/seeds/heldout.d/slstat.json` | - |
-| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json` | - |
-| assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
+| slmerc-arm | proposed | - | `tools/provingground/scenarios/slmerc.json`<br>`data/seeds/heldout.d/slmerc.json`<br>`internal/scenario/slmerc_test.go`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go`<br>`internal/combat/trap_test.go`<br>`internal/combat/assassin.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/tuning_town_sl_test.go`<br>`internal/town/basicsaudit_test.go`<br>`internal/town/beltfix5_test.go`<br>`internal/town/fixbank_test.go`<br>`internal/town/purse_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/town_test.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | procq | proposed | - | `docs/process/queue-changes-2026-12-21.md` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
@@ -341,6 +341,8 @@
 | andydoorpotions | proposed | - | `internal/boss/encounters.json` | - |
 | classchain | proposed | - | `backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md`<br>`backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md`<br>`backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md`<br>`backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md`<br>`backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md`<br>`backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md` | - |
 | upfloorcheck | proposed | - | `internal/plandata/admission.json` | - |
+| doorladder | proposed | - | `data/doorbench/variants.json`<br>`internal/scenario/doorbench_test.go` | - |
+| doorwins | proposed | - | `docs/probes/doorwins-2026-12-22.md`<br>`data/seeds/heldout.d/doorwins.json` | - |
 | firebladeprobe | proposed | - | `docs/probes/firebladeprobe-2026-12-22.md`<br>`docs/probes/test-characters.md` | - |
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econstall | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`docs/probes/economystall-2026-12-22.md` | - |
@@ -400,14 +402,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ddf9d8aa0a 12-22 18:57 `Merge agent/assassintrap: Merge branch 'main' into assassintrap` (assassintrap)
+- f51939ea72 12-22 18:57 `Merge agent/doorwins: Merge branch 'main' into doorwins` (doorwins)
+- b8c2da18b8 12-22 18:57 `Merge agent/slmerc: Merge branch 'main' into slmerc` (slmerc)
+- 4452ab9d2e 12-22 18:56 `Merge agent/doorladder: Merge branch 'main' into doorladder` (doorladder)
+- 6f5ad72ccc 12-22 18:50 `Merge branch 'main' into assassintrap` (-)
+- 014fa2d8e4 12-22 18:50 `Merge branch 'main' into doorwins` (-)
+- e9a0a28dbc 12-22 18:49 `Merge branch 'main' into slmerc` (-)
+- 4ff0210f41 12-22 18:49 `Merge branch 'main' into doorladder` (-)
 - 4e91932300 12-22 18:49 `Merge agent/board-1222b: Merge branch 'main' into board-1222b` (board-1222b)
 - 7ac12a18eb 12-22 18:47 `Merge branch 'main' into board-1222b` (-)
-- 749e2b64b0 12-22 18:42 `Merge agent/economystall: Merge branch 'main' into economystall` (economystall)
-- 6d97deb745 12-22 18:42 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
-- 495fe61917 12-22 18:38 `Merge branch 'main' into economystall` (-)
-- 548914c27b 12-22 18:38 `Merge branch 'main' into crowdtripdec` (-)
-- 2210fc50f4 12-22 18:25 `Merge agent/orphanexcl: Merge branch 'main' into orphanexcl` (orphanexcl)
-- 619d71ab4c 12-22 18:25 `Merge agent/goalgold: Merge branch 'main' into goalgold` (goalgold)
-- dade6e2f37 12-22 18:25 `Merge agent/ctlsite: Merge branch 'main' into ctlsite` (ctlsite)
-- dcf9b10201 12-22 18:24 `Merge agent/feederdry: Merge branch 'main' into feederdry` (feederdry)
 <!-- statusgen:end -->
