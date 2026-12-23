@@ -15,7 +15,7 @@ dependencies:
 priority: medium
 ordinal: 69257000
 card: "notifyship"
-branch: agent/board-1222c
+branch: agent/notifyship
 result: 'merged, not verified live: vault-full default on in NoticeKinds, didleupdate.NotifyDesk (watch.NotifyDesk) shares one writer with didle notify, probe fires vault-full once per false-to-true glance edge; lane-bot still has to Bind the desk in cmd/d2bot'
 evidence: 'go test -p 1 ./cmd/didlebundle ./internal/didleupdate ok; GOOS=windows go vet clean'
 lane: next
