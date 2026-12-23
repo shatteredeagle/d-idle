@@ -23,7 +23,7 @@ owns:
   - "tools/emu/tsd4_lentab.py"
 exclusive: []
 contracts: []
-result: 'd2d-real before/after measured: mix 16,950 of 100,000, Taunt focus 81,379 of 100,000, exhaustive pairs 18,930 of 109,230 differ before, 0 after; mutants M2 M5 M9 killed (M11 M12 equivalent); fork branch fid/timedstate-d4-r1 tip acbf31b10 (private remote only). PROOF: incomplete (R4 live drill for the end-by-another-path link, no verifier report). Offline, not verified live.'
+result: 'd2d-real before/after measured: mix 16,950 of 100,000, Taunt focus 81,379 of 100,000, exhaustive pairs 18,930 of 109,230 differ before, 0 after; mutants M2 M5 M9 killed (M11 M12 equivalent); fork branch fid/timedstate-d4-r1 tip f92130072 (private remote only). PROOF: incomplete (R4 live drill for the end-by-another-path link, no verifier report). Offline, not verified live.'
 evidence: 'tools/emu/run-py.sh tsd4_fight.py gen|focus|pairs/game/cmp against test_state_length --state-length of the fork branch; pr_guard 0 FAIL 0 WARN'
 ---
 

@@ -4,7 +4,7 @@
 
 PROOF: incomplete
 
-Reason, in order of weight: (1) gate 2: one link of the causal chain is U, "nothing else in game.exe ends a state that has no end" (section 5, C5); it needs the live drill R4 (lab card draft in section 7). (2) gate 5: no independent verifier report exists yet; none was run. (3) gate 4: the scripted state hashes (`tools/d2ddet`) and the data-dependent tests (six of the 22 related tests exit 77, skipped) were not run in this offline pass. Everything else in the proof (gate 1, pr_guard, the one-claim scope) is done. Recommendation: no go yet; ask the lab for R4, then the verifier, then re-score.
+Reason, in order of weight: (1) gate 2: one link of the causal chain is U, "nothing else in game.exe ends a state that has no end" (section 5, C5); it needs the live drill R4 (lab card draft in section 7). (2) gate 5: no independent verifier report exists yet; none was run. (3) gate 4: the scripted state hashes (`tools/d2ddet`, `det.py`) were not run (blocker in section 6a) and six of the 22 related tests exit 77 (need game data), skipped. Everything else in the proof (gate 1, pr_guard, the one-claim scope) is done. Recommendation: no go yet; ask the lab for R4, then the verifier, then re-score.
 
 ## 1. The claim (one sentence)
 
@@ -16,7 +16,7 @@ Fix (one line plus a comment, `components/game/fight/strike.cpp` in the curse do
 
 | Item | Value |
 |---|---|
-| Fork branch (private remote only) | `fid/timedstate-d4-r1`, one commit on upstream `4c5eb09ce` (upstream main of 2026-12-23, fetched), tip `acbf31b10` |
+| Fork branch (private remote only) | `fid/timedstate-d4-r1`, one commit on upstream `4c5eb09ce` (upstream main of 2026-12-23, fetched), tip `f92130072` |
 | Files | `components/game/fight/strike.cpp` (+3 -1), `tests/game/test_state_length.cpp`, `tests/state_length_cases.inc` (300 frozen game.exe answers), `tools/emu/state_length.py` (the oracle), `tools/emu/README.md` (one row) |
 | Our copy of the oracle | `tools/emu/tsd4_fight.py` (this repo, same file; the fork's `state_length.py`) |
 | Commit author | the owner's noreply identity, no Claude trailer, body 3 lines, `Agent: Claude Code` (contract rule, V read of `git log`) |
@@ -97,6 +97,12 @@ Limits:
 
 Measured effect: none (no statistic is used). Reach: one Barbarian skill; our bot never casts it and the Barbarian is frozen (`timedstate-d4-gate.md` B1).
 
+## 6a. State hashes (follow-up 2026-12-23, V run for what ran, blocker for the rest)
+
+- clang-tidy `misc-include-cleaner`: the two unused includes (`<outdoor.hpp>`, `<array>`) of `test_state_length.cpp` are removed (amended into the one commit, tip `f92130072`, private remote only). After the rebuild the 15 related data-free tests plus `test_state_length` exit 0; pr_guard 0 FAIL, 0 WARN.
+- Built `d2d` from base `4c5eb09ce` and from the tip (both V run, binaries differ). The scripted determinism scenarios cannot run on them: `tools/d2ddet/pair.sh` (and the fork's `det.py`) drive the lab binary, which needs the lab patch set (a lockstep clock, `step`, `debug cast`, the journal); upstream `4c5eb09ce` has none of them (`--lockstep` is not an option of the built binary, V run `--help`; real-time frames). Also `pair.sh` compares two runs of one binary, so the base-versus-tip hash comes from running it once per binary, each built with the lab patches on top. Not done: it needs the patch set re-applied to both trees (conflicts expected) and a Barbarian scenario with Taunt, since the existing scenarios never cast Taunt and would be equal by construction. Recorded as gate-4 residual, not a pass. Offered check instead: the 300 frozen game.exe cases and 16 related tests above.
+- Process note: I killed my own test d2d with a pattern `pkill` once; no other process was touched.
+
 ## 7. Lab card DRAFT for lane-lab (R4; not created, not run)
 
 Question: in stock game.exe 1.14d, does a monster that Taunt has been cast on still carry the taunt state (States.txt state 27) 60 seconds after the cast, with the caster standing still and the monster unable to reach it?
@@ -118,7 +124,7 @@ gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r1   # NOT
 
 ## 10. Matrix and ledger updates (proposed text)
 
-- `covstates2-trace.md` D4 row: "Taunt only; BEFORE (d2d's own code, `Fight::spot`): 16,950 of 100,000 mix, 81,379 of 100,000 Taunt focus, 18,930 of 109,230 exhaustive pairs differ, all Taunt, 25 frames vs no end; fix on private branch `fid/timedstate-d4-r1` (tip `acbf31b10`), after 0; C5 U until R4."
+- `covstates2-trace.md` D4 row: "Taunt only; BEFORE (d2d's own code, `Fight::spot`): 16,950 of 100,000 mix, 81,379 of 100,000 Taunt focus, 18,930 of 109,230 exhaustive pairs differ, all Taunt, 25 frames vs no end; fix on private branch `fid/timedstate-d4-r1` (tip `f92130072`), after 0; C5 U until R4."
 - `timedstate-d4-gate.md` verdict: "the d2d-real harness now exists (`tsd4_fight.py` / fork `state_length.py`, `test_state_length`); the cost estimate of step 3 is spent; R4 and a verifier remain."
 - `pack-inventory-2026-12-17.md` row 3 (P08): "D4' has a pack: `pr-timedstate-d4-evidence-pack.md`, PROOF incomplete (R4, verifier)".
 
