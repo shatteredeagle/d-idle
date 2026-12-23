@@ -19,8 +19,8 @@ import (
 // supervisor (own goroutine, 5 s request timeout) and a dashboard that does not answer yet is not an error.
 //
 // What the API gives, V by reading internal/watch/glance.go: sentence.word ("Dead", "Recovering", ...) and needs[]
-// (id, kind, text: the questions and tasks waiting for the player). What it does not give: a vault-full event and a
-// death count (so a second death while still dead is not seen; the next one after a revival is).
+// (id, kind, text: the questions and tasks waiting for the player). What it also gives is vaultFull (a level, so the probe
+// fires on its false-to-true edge). It does not give a death count (so a second death while still dead is not seen; the next one after a revival is).
 
 const probeEvery = 15 * time.Second
 
@@ -36,6 +36,7 @@ type glanceDoc struct {
 		Sev  string `json:"sev"`
 		Sub  string `json:"sub"`
 	} `json:"needs"`
+	VaultFull bool `json:"vaultFull"` // additive field of card notifyapi; absent on an older bot reads false
 }
 
 type probe struct {
@@ -46,8 +47,10 @@ type probe struct {
 	Ready                 func(root string) (version string, ok bool)
 	Tick                  func() <-chan time.Time
 
-	dead  bool
-	needs map[string]bool
+	dead      bool
+	needs     map[string]bool
+	vaultFull bool // last seen value, for the false-to-true edge
+	vaultN    int  // edges so far: part of the notice key, so a second fill is not cut off by the 6 h dedupe
 }
 
 func httpGet(ctx context.Context, url, token string) ([]byte, error) {
@@ -140,6 +143,11 @@ func (p *probe) glance(ctx context.Context) (hero string, items []AttentionItem)
 		hero = "recovery"
 	}
 	p.dead = hero == "death"
+	if g.VaultFull && !p.vaultFull {
+		p.vaultN++
+		p.N.Notify("vault-full", fmt.Sprintf("vault-full-%d", p.vaultN), "d.idle: the vault is full", "The vault has no room left. Make space or the hero cannot keep more items.")
+	}
+	p.vaultFull = g.VaultFull
 	// A need that went away and comes back (a broken weapon again) is news again, so the memory is the current list.
 	now := map[string]bool{}
 	var fresh []string
