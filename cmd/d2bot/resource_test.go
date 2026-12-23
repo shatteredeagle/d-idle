@@ -27,8 +27,8 @@ func TestResourceKnobsRegistered(t *testing.T) {
 		}
 	}
 	// 55 before the kit gate; kitGateLevel, kitMinHP, kitMinMP and kitTripCap added 4; recoveryStall* added 3; beltPlan and beltCol1..4 added 5; gearDecisions added 1; skillCapPerLevel retired (-1); packBufferPct, packBufferGold, packBufferKeepCells, packBufferLowPct added 4; beltRefillSec and beltRefillRadius added 2; idleBasicClvl added 1 (card manaidle); gearGateLevel and potionTripMinGold added 2 (card gatekn2); healPortalPct added 1 (card potionA); tripTownSec added 1 (card earnedtrips).
-	if n != 81 { // futileStep deleted (census3h): town.futileGoldStep is the one source
-		t.Fatalf("%d resource knobs registered, want 81", n)
+	if n != 80 { // futileStep deleted (census3h), potionTripMinGold deleted (census3b): one source each
+		t.Fatalf("%d resource knobs registered, want 80", n)
 	}
 }
 
