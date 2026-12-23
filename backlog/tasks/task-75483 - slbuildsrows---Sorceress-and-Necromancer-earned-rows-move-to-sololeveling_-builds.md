@@ -18,8 +18,8 @@ ordinal: 69268000
 card: "slbuildsrows"
 branch: agent/board-1222d
 partial: true
-partial_reason: "card only, work not started; stays open after the board batch merges"
-result: 'not started: card only'
+partial_reason: "AC1 unmet by decision: rows stay as labelled controls; SL-build arena/door rows need a sorc-b earned save"
+result: 'scoped down 2026-12-22: rows kept as labelled controls (notes only); SL-build arena/door rows need a save earned by sorc-b (lab follow-up); merged, not verified live'
 lane: next
 verified: U
 owns:
@@ -40,5 +40,5 @@ Why: sorc-c and the doorbench and earnedsave Sorceress rows use sorceress_leveli
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The named rows use sololeveling_* builds, with leveler.gearScore 1 and resource.gearDecisions 1 kept
-- [ ] #2 Controls and rows with gearScore off are untouched
+- [x] #2 Controls and rows with gearScore off are untouched
 <!-- AC:END -->
