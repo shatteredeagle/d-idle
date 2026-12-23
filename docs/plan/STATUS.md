@@ -378,7 +378,7 @@
 | pgequipfix | proposed | - | `tools/provingground/scenarios/manage.json` | - |
 | rebasepga | proposed | - | `docs/probes/fork-rebase-20261221-switch.md` | - |
 | amazonrowline | in-progress | - | `internal/boss/encounters.json`<br>`internal/boss/amazonandyrow_test.go` | - |
-| amazonbowup | proposed | - | `internal/gear/score.go`<br>`internal/gear/score_test.go` | - |
+| amazonbowup | proposed | - | `internal/town/rebuy.go`<br>`internal/town/amazonbowup_test.go`<br>`internal/loot/loot.go`<br>`internal/loot/wear.go`<br>`internal/loot/loot_test.go`<br>`docs/probes/amazonbowup-cause-2026-12-23.md` | - |
 | bosskitbudget | proposed | - | `internal/bot/bosskit.go`<br>`internal/bot/bosskit_test.go` | - |
 | amazonretreatloop | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounter_test.go` | - |
 | potiontier | proposed | - | `internal/loot/potionplan.go`<br>`internal/loot/potionplan_test.go` | - |
@@ -430,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 368226b211 12-23 08:38 `Merge agent/amazonbowup: Merge branch 'main' into amazonbowup` (amazonbowup)
+- 9cdc71a3e8 12-23 08:36 `Merge branch 'main' into amazonbowup` (-)
 - 22b24e805c 12-23 08:22 `Merge agent/amazonrowline: amazonrowline: Amazon scoped Andariel row back to 45/60` (amazonrowline)
 - bf801f1e2d 12-23 08:22 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
 - 703b090186 12-23 08:18 `Merge branch 'main' into gswire` (-)
@@ -438,6 +440,4 @@
 - d66acfd59a 12-23 08:01 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
 - e134789961 12-23 07:59 `Merge branch 'main' into amazonstudy2` (-)
 - ab098f457c 12-23 07:51 `Merge agent/amazonstudy2: Merge branch 'main' into amazonstudy2` (amazonstudy2)
-- 255a8c8d98 12-23 07:51 `Merge agent/hygfix-1223b: Merge branch 'main' into hygfix-1223b` (hygfix-1223b)
-- 568365cb52 12-23 07:49 `Merge branch 'main' into amazonstudy2` (-)
 <!-- statusgen:end -->
