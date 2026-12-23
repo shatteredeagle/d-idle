@@ -1,10 +1,13 @@
 ---
 id: TASK-75528
-title: 'druidlevstudy: STUDY, why the board boss run starts with an empty belt and the leveler then kills Andariel on her floor (druid 75527 and Amazon 75511 shape)'
-status: Proposed
+title: >-
+  druidlevstudy: STUDY, why the board boss run starts with an empty belt and the
+  leveler then kills Andariel on her floor (druid 75527 and Amazon 75511 shape)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T09:56:00Z'
+updated_date: '2026-12-23T10:26:00Z'
 labels:
   - docs
   - research
