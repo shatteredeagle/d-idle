@@ -261,7 +261,6 @@
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
 | slband-ratchet | proposed | - | `internal/combat/bandratchet_test.go` | - |
 | slpal-holyfire | proposed | - | `internal/combat/classdata/profiles.json` | - |
-| drustartband-hero | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/druidstartband_test.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`release/gates.json` | - |
 | drustartband-bot | proposed | - | `internal/plandata/build-sololeveling_druid_start.json`<br>`internal/boss/encounters.json` | - |
 | slclassrecert-data | deferred | - | `tools/provingground/scenarios/barbdruidrows.json`<br>`data/seeds/heldout.d/barbdruidrows.json`<br>`internal/scenario/barbdruidrows_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | slmana-arm | proposed | - | `tools/provingground/scenarios/slmanabuf.json` | - |
@@ -360,26 +359,23 @@
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
-| gsderiverate | proposed | - | `internal/gearscore/` | - |
 | gsderivedef | proposed | - | `internal/gearscore/` | - |
-| gsmana | proposed | - | `internal/gearscore/` | - |
-| gsmargin | proposed | - | `internal/power/`<br>`internal/gearscore/margin.go`<br>`internal/leveler/gearmargin.go`<br>`internal/leveler/gearmargin_test.go` | - |
 | gsarm | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | hygdocsonly | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_check_docsonly.sh` | - |
 | qsmeasure | proposed | - | `docs/research/queuespeed-measure-2026-12.md` | - |
-| stopgracecap | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`docs/official-rows.md` | - |
 | pfstamp | proposed | - | `tools/preflight-local.sh`<br>`tools/preflight_local_test.sh` | - |
 | amazonboss | proposed | - | `internal/bot/bossguard.go` | - |
 | sorcdoor1 | proposed | - | `internal/nav/gatedoor.go` | - |
 | amazonbossstudy | proposed | - | `docs/probes/amazonboss-cause-2026-12-23.md` | - |
-| amazonlauncher | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/amazonlauncher_test.go`<br>`internal/leveler/equip.go`<br>`internal/gear/gear.go`<br>`internal/combat/bandratchet_test.go`<br>`internal/plandata/build-sololeveling_amazon_start.json`<br>`release/gates.json`<br>`internal/plandata/build-sololeveling_amazon_witchyzon.json`<br>`internal/plandata/build-sololeveling_amazon_javazon.json`<br>`internal/plandata/build-sololeveling_amazon_leveling.json` | - |
-| runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
-| amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
+| gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md` | - |
+| gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
+| gsmanadata | proposed | - | `docs/probes/gsmanadata-study-2026-12-23.md` | - |
+| gsarmlog | proposed | - | `internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_gearscore_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -426,14 +422,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4284d652b9 12-23 06:52 `Merge agent/gsderivecards: Merge branch 'main' into gsderivecards` (gsderivecards)
+- 6fb5fa8aba 12-23 06:52 `Merge agent/gswire: Merge branch 'main' into gswire` (gswire)
+- f2a63a12f1 12-23 06:49 `Merge branch 'main' into gsderivecards` (-)
+- 79df917015 12-23 06:49 `Merge branch 'main' into gswire` (-)
+- 2eee3287aa 12-23 06:31 `Merge agent/fixred-gearstate: fixred-gearstate: leveler unknown-class gear tests skip without game tables` (fixred-gearstate)
 - c81830d94e 12-23 05:36 `Merge agent/backfieldhero: Merge branch 'main' into backfieldhero` (backfieldhero)
 - 7f92abe39c 12-23 05:35 `Merge branch 'main' into backfieldhero` (-)
 - 5f7ea0cf96 12-23 05:32 `Merge remote-tracking branch 'origin/main' into agent/backfieldhero` (-)
 - 3544875dac 12-23 05:27 `Merge agent/gsmana: Merge branch 'main' into gsmana` (gsmana)
 - fccee7943c 12-23 05:26 `Merge branch 'main' into gsmana` (-)
-- a127e10688 12-23 05:22 `Merge agent/board-baseline2: Merge branch 'main' into board-baseline2` (board-baseline2)
-- 1881e9c078 12-23 05:19 `Merge branch 'main' into board-baseline2` (-)
-- a96ad53066 12-23 05:14 `Merge agent/amazonrebuy: Merge branch 'main' into amazonrebuy` (amazonrebuy)
-- a091a1f6fe 12-23 05:12 `Merge branch 'main' into amazonrebuy` (-)
-- 7aafe9f02e 12-23 05:11 `Merge agent/druidlevstudy: Merge branch 'main' into druidlevstudy` (druidlevstudy)
 <!-- statusgen:end -->

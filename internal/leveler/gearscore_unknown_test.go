@@ -7,10 +7,14 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/gear"
 )
 
 // rescoreGear rates for the classes the weights know and returns an error naming a class they do not, never scoreOf.
 func TestRescoreGearUnknownClass(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	e := quietEnv()
 	e.Data = &data.DB{Items: []*data.ItemBase{{Kind: data.KindArmor, MinAC: 20, MaxAC: 30}}}
 	e.Tune = &env.Tuning{}
@@ -40,6 +44,9 @@ func TestRescoreGearUnknownClass(t *testing.T) {
 // The error reaches the gear decision path: gearState (so Equip, the shop and PlayerEquip) returns it for an unknown
 // class, and SwapsFor, which has no error path, plans nothing.
 func TestGearStateUnknownClass(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
 	e := quietEnv()
 	e.Data = &data.DB{Items: []*data.ItemBase{{Kind: data.KindArmor, MinAC: 20, MaxAC: 30}}}
 	e.Tune = &env.Tuning{}
