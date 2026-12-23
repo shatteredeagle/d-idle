@@ -225,6 +225,7 @@ docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  decisions1222
+docs/emu-image.md  credit-runner  pierceclose
 docs/epics/epic-act1.md  credit-runner  act1epicdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -281,6 +282,7 @@ docs/probes/palrepl-2026-12-21.md  live-agent  palrepl
 docs/probes/pierce-r5-live-2026-12-23.md  live-agent  r5pierce
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
+docs/probes/r5pierce-corrected-expectation.md  credit-runner  pierceclose
 docs/probes/slbossflat-2026-12-23.md  credit-runner  slbossflat
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/slrespecrepl-2026-12-23.md  credit-runner  slrespecrepl
@@ -303,6 +305,7 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/codegraph-deploy-2026-12-21.md  credit-runner  codegraphdeploy
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
+docs/research/pr-pierce-evidence-pack.md  credit-runner  pierceclose
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
@@ -676,6 +679,7 @@ tools/codegraph-init_test.sh  credit-runner  cgdeploy
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
+tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/tsd4_put.py  credit-runner  tsd4
 tools/emu/tsd4_rows.py  credit-runner  tsd4
 tools/idle-report.sh  credit-runner  queuefeeder
