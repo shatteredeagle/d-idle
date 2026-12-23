@@ -362,7 +362,7 @@
 | slbuildsrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/necro.json` | - |
 | bossreadydoc | proposed | - | `docs/watch-api.md` | - |
 | d2dorphans | proposed | - | `cmd/d2ddet/wirecheck.go`<br>`tools/d2ddet/wirecheck.sh` | - |
-| gscorpus | proposed | - | `internal/gearscore/` | - |
+| gscorpus | in-progress | - | `internal/gearscore/` | - |
 | gssrcfix | proposed | - | `internal/gearscore/SOURCES.md` | - |
 | gssrcfixbot | proposed | - | `internal/leveler/gearscore.go` | - |
 | gsderiveskill | proposed | - | `internal/gearscore/` | - |
@@ -420,6 +420,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6805939438 12-23 01:46 `Merge agent/gscorpus: Merge branch 'main' into gscorpus` (gscorpus)
+- 3b08043150 12-23 01:44 `Merge branch 'main' into gscorpus` (-)
 - bb251b2c49 12-23 01:42 `Merge agent/qsmeasure: Merge branch 'main' into qsmeasure` (qsmeasure)
 - 3e7201564e 12-23 01:42 `Merge agent/hygdocsonly: Merge branch 'main' into hygdocsonly` (hygdocsonly)
 - ddd706157f 12-23 01:39 `Merge branch 'main' into qsmeasure` (-)
@@ -428,6 +430,4 @@
 - 3632f123df 12-23 01:31 `Merge branch 'main' into gssrcfix` (-)
 - 5270910a52 12-23 01:15 `Merge agent/census3b: Merge branch 'main' into census3b` (census3b)
 - e4a61a24b2 12-23 01:11 `Merge branch 'main' into census3b` (-)
-- 12421b697c 12-23 01:10 `Merge agent/act2bwindow: Merge branch 'main' into act2bwindow` (act2bwindow)
-- 763e02e6f7 12-23 01:08 `Merge branch 'main' into act2bwindow` (-)
 <!-- statusgen:end -->
