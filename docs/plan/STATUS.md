@@ -377,7 +377,7 @@
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
 | slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
-| slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
+| slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go`<br>`internal/env/tuning_route.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/earlyroute_test.go`<br>`internal/bot/kitplan_test.go`<br>`release/gates.json` | - |
 | gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
 | slshop | proposed | - | `internal/town/shop.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
@@ -413,6 +413,7 @@
 | sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
 | jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
+| verifypp | proposed | - | `docs/upstream/verifier-pierce-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -459,14 +460,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c48f5f1d7a 12-23 15:27 `Merge agent/verifypp: Merge branch 'main' into verifypp` (verifypp)
+- 265c7b4167 12-23 15:25 `Merge branch 'main' into verifypp` (-)
+- 4181c88c9a 12-23 15:09 `Merge agent/slroadfloors: Merge branch 'main' into slroadfloors` (slroadfloors)
+- afa0684829 12-23 14:33 `Merge branch 'main' into slroadfloors` (-)
 - 7361e8c257 12-23 13:47 `Merge agent/runjanitor3: Merge branch 'main' into runjanitor3` (runjanitor3)
 - f8788e11f3 12-23 13:44 `Merge branch 'main' into runjanitor3` (-)
 - 6dd2ed2d97 12-23 13:43 `Merge agent/jnlcap: Merge branch 'main' into jnlcap` (jnlcap)
 - 1cfd56b060 12-23 13:39 `Merge branch 'main' into jnlcap` (-)
 - 6f84ef7296 12-23 13:37 `Merge agent/r5pierce: Merge branch 'main' into r5pierce` (r5pierce)
 - deb581a015 12-23 13:35 `Merge branch 'main' into r5pierce` (-)
-- c48d76fd7a 12-23 13:29 `Merge agent/piercepack: Merge branch 'main' into piercepack` (piercepack)
-- 4da4da71fe 12-23 13:25 `Merge branch 'main' into piercepack` (-)
-- deeef05fa7 12-23 13:22 `Merge agent/verifyl2: Merge branch 'main' into verifyl2` (verifyl2)
-- b05ab9fff6 12-23 13:22 `Merge agent/verifyl1: Merge branch 'main' into verifyl1` (verifyl1)
 <!-- statusgen:end -->
