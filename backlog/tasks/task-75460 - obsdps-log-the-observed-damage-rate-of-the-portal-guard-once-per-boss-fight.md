@@ -1,7 +1,7 @@
 ---
 id: TASK-75460
 title: 'obsdps: log the observed damage rate of the portal guard once per boss fight'
-status: Proposed
+status: "Verify"
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:47:00Z'
@@ -14,14 +14,12 @@ priority: medium
 ordinal: 69248000
 card: "obsdps"
 no_milestone: "instrumentation of merged card threatobs 75267"
-branch: agent/obsdps
+branch: "agent/board-1223c"
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields"
+verified: "U"
+result: "merged, not verified live: noteObsDps in internal/combat/obslog.go writes one 'combat obs dps' line per fight (observed, static, known, boss, life) the first time the portal cast guard tests the damage rate; call added in fighter.go; test obslog_test.go; no behaviour change"
+live_check: "an earned run logs 'combat obs dps' lines, one per boss fight with observed, static and known fields"
 started: 2026-12-22
 owns:
   - "internal/combat/fighter.go"
@@ -29,6 +27,7 @@ owns:
   - "internal/combat/obslog_test.go"
 exclusive: []
 contracts: []
+evidence: "go test -p 1 ./internal/combat (obslog_test.go, caster and melee builds); merge agent/obsdps on main"
 ---
 
 ## Description
@@ -39,6 +38,6 @@ Fable tracker 75267 has no observable proof in arm logs (lane-lab lightning grou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One slog line 'obs dps' (observed dps, static estimate, known, boss) logged once per fight when the cast guard consults ObsDps; no behaviour change
+- [x] #1 One slog line 'obs dps' (observed dps, static estimate, known, boss) logged once per fight when the cast guard consults ObsDps; no behaviour change
 - [ ] #2 Live check: an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields (live check)
 <!-- AC:END -->

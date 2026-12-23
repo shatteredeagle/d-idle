@@ -1,7 +1,7 @@
 ---
 id: TASK-75461
 title: 'leavefallog: log each leave-fall to the next rung'
-status: Verify
+status: "Verify"
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:48:00Z'
@@ -15,15 +15,13 @@ priority: medium
 ordinal: 69249000
 card: "leavefallog"
 no_milestone: "instrumentation of merged card leavefall 75265"
-branch: agent/leavefallog
+branch: "agent/board-1223c"
 lane: next
 verify: live
 verified: U
-result: "merged, not verified live: LeaveFallNote and Fighter.noteLeaveFall in safety.go with tests; the one-line call in Fighter.safety (fighter.go) needs an owns widening, so the line is not emitted yet"
+result: "merged, not verified live: LeaveFallNote and Fighter.noteLeaveFall in safety.go with tests, called from Fighter.safety (fighter.go:394); log only, no behaviour change"
 evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat; TestLeaveFallLogLine"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "an arm log shows 'leave-fall: rung <action>' lines when a leave verdict cannot run"
+live_check: "an earned run logs 'leave-fall: rung <action>' lines when a leave verdict cannot run"
 started: 2026-12-22
 owns:
   - "internal/combat/safety.go"
