@@ -34,7 +34,7 @@ type QuestsTuning struct {
 	LegacyWall int
 
 	// AndarielGateLevel overrides the character level of the Andariel act gate row (plandata actgates.json, 18 for the Paladin and
-	// the Sorceress) with and without a living merc; 0 = the data row. Potions, body armour and resist of the row stay.
+	// the Sorceress) with and without a living merc; 0 (default since card slandgate) = the data row. Potions, body armour and resist of the row stay.
 	AndarielGateLevel int
 
 	// StaffNeedsRadament 1 (default): the Horadric Staff quest is locked until Radament is done (the data row `requires` of
@@ -46,7 +46,7 @@ type QuestsTuning struct {
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 12, SpendCapLevels: 2, LegacyWall: 2, AndarielGateLevel: 11, StaffNeedsRadament: 1}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 12, SpendCapLevels: 2, LegacyWall: 2, AndarielGateLevel: 0, StaffNeedsRadament: 1}
 }
 
 func questsKnobs() []Knob {
@@ -77,8 +77,8 @@ func questsKnobs() []Knob {
 			Desc: "The gold cap of quests.spendCapFails lifts by itself when the hero is this many levels above the level it gave up at, and the quest gets a fresh count."},
 		{Key: "quests.legacyWall", Label: "Level wall for floor-only quests", Unit: "levels", Default: 2, Min: 0, Max: 10, NoHandicap: true,
 			Desc: "A chunk judged only by the old level guide (no boss margin) reads too hard, and is not startable, when the hero is more than this many levels under its floor: the board said risky for a clvl 4 Paladin and the Cain scroll walk through the Underground Passage killed it (Questy bed 2026-11-25, floor 9). 0: warn only, as ADR 0011 had it (the owner's Start anyway still starts it)."},
-		{Key: "quests.andarielGateLevel", Label: "Andariel act gate level", Unit: "levels", Default: 11, Min: 0, Max: 25, NoHandicap: true,
-			Desc: "Overrides the character level the Andariel act gate row wants before the board's Start (and a scenario tap) reads the boss as ready, with or without a living merc; default 11 since 2026-12-11 (card deathrules, owner decision: death is inevitable, a failed Andariel is a retry, R4 of docs/research/death-is-inevitable-act1-2026-12-11.md); 0 = the data row (internal/plandata/actgates.json: 18 for the Paladin and the Sorceress). Potions, body armour, resist and the boss kit gate stay as they are. 11 is the SoloPlay line (docs/research/andy11-arm-2026-12-09.md); the class floor boss.andarielMinLevel (11) is a separate knob."},
+		{Key: "quests.andarielGateLevel", Label: "Andariel act gate level", Unit: "levels", Default: 0, Min: 0, Max: 25, NoHandicap: true,
+			Desc: "0 (default since 2026-12-23, owner decision, card slandgate: SoloLeveling has no level gate before Andariel; the data row level is none, internal/plandata/actgates.json; the game boss floor boss.andarielMinLevel stays). Overrides the character level the Andariel act gate row wants before the board's Start (and a scenario tap) reads the boss as ready, with or without a living merc; default 11 since 2026-12-11 (card deathrules, owner decision: death is inevitable, a failed Andariel is a retry, R4 of docs/research/death-is-inevitable-act1-2026-12-11.md); 0 = the data row (internal/plandata/actgates.json: 18 for the Paladin and the Sorceress). Potions, body armour, resist and the boss kit gate stay as they are. 11 is the SoloPlay line (docs/research/andy11-arm-2026-12-09.md); the class floor boss.andarielMinLevel (11) is a separate knob."},
 		{Key: "quests.autoRetryNoCap", Label: "Boss retry cap off (lab)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 0 (default): a boss quest the board starts by itself stops after its autoRetry max attempts (boss_failed; it waits for the player), the away/pact contract. 1 (lab arms only): the cap is ignored and the board keeps retrying until the kill or the run budget; the level, body armour and merc change between attempts is still required."},
 		{Key: "quests.staffNeedsRadament", Label: "Horadric Staff waits for Radament", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
