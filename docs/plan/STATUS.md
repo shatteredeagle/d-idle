@@ -356,7 +356,6 @@
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyui | proposed | - | `ui/lib/panels/settings.dart` | - |
 | notifyship | proposed | - | `cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/monitor.go`<br>`internal/didleupdate/autocheck.go` | - |
-| notifywire | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/notifywire.go`<br>`cmd/d2bot/notifywire_test.go` | - |
 | potiondrink2 | proposed | - | `internal/bot/invariants.go`<br>`internal/combat/fighter.go`<br>`internal/combat/potioneffect_test.go` | - |
 | gswtsl | proposed | - | `internal/gearscore/` | - |
 | gstiers | proposed | - | `data/gearTiers/assassin.json`<br>`data/gearTiers/druid.json` | - |

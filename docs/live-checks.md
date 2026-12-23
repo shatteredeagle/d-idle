@@ -273,3 +273,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75316 slstat-arms | #3 | Live check (lane-lab): paired arm per class. | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75461 leavefallog | #2 | Live check: an arm log shows 'leave-fall: rung <action>' lines when a leave verdict cannot run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75462 manatriplog | #2 | Live check: an arm log shows 'mana trip: bought N (belt M)' per trip (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75476 notifywire | #3 | Live check: GET /api/notify on a running bot answers 200 with the three events (not 503 off) once a desk is bound (live check) | live drill on the sandbox, fresh hero, per the card result | open |

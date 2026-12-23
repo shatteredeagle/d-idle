@@ -156,12 +156,9 @@ cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  notifyassign
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
-cmd/d2bot/ladder.go  credit-runner  notifywire
 cmd/d2bot/live.go  credit-runner  portalwire
 cmd/d2bot/necroplay_test.go  credit-runner  necroband
 cmd/d2bot/notifyassign_test.go  credit-runner  notifyassign
-cmd/d2bot/notifywire.go  credit-runner  notifywire
-cmd/d2bot/notifywire_test.go  credit-runner  notifywire
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet  credit-runner  goldenmark
