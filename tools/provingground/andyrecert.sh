@@ -39,6 +39,7 @@
 #      Only run folders whose RUN.txt already holds a final line are touched, so a run in flight is never compressed.
 # SLOT FOLDERS (card slotclean): after compress_run, run_one removes the run's pg-<id> slot folder (slotclean_run: only a final, judged, compressed run that nothing has open).
 #   andyrecert.sh slotclean DIR [--go]   the same for an old night; dry by default. ANDY_SLOTS_DIR overrides ~/d2d-lab/slots (tests).
+# RERUN (card runsuffix): a run into a non-empty $ANDY_OUT/ROW-SEED moves the old folder to ROW-SEED-r1 (-r2, ...) first and never overwrites it; the first run into an absent dir is unchanged.
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -131,7 +132,14 @@ run_one() {
 	[ -x "$PG_D2D_BIN" ] || { echo "andyrecert: $PG_D2D_BIN is not executable" >&2; return 2; }
 	tapskip_for "$seed" || return 2
 	if [ -n "$tapskip" ]; then export D2SCEN_TAPSKIP=$tapskip; else unset D2SCEN_TAPSKIP; fi
-	W=$out/$row-$seed; mkdir -p "$W/out"
+	W=$out/$row-$seed
+	# card runsuffix: never write into an earlier run's folder (a RED run's bot log and results are evidence): move it to $W-r1, -r2, ...
+	if [ -n "$(ls -A "$W" 2>/dev/null)" ]; then
+		n=1; while [ -e "$W-r$n" ]; do n=$((n + 1)); done
+		mv "$W" "$W-r$n" || { echo "andyrecert: cannot move $W aside" >&2; return 2; }
+		echo "andyrecert: $W was not empty, kept as $W-r$n" >&2
+	fi
+	mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${tapskip:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
