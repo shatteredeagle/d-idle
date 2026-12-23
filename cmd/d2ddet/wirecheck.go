@@ -13,7 +13,10 @@ package main
 //	# wirecheck: flags=--lockstep,--lab-verbs safe-on-fresh-hero   (recorded.txt carries one since card wirefix)
 //
 // A block whose source= text carries [verb-absent] documents a verb the lab binary lacks: it passes (as a note) only while the
-// binary still refuses it. [superseded] marks a block a client test pins; the recorded block in recorded.txt replaces it.
+// binary still refuses it. [verb-absent-on-shipped] is the same for a verb only the runner line has: it passes as a note when
+// the binary refuses it and when it answers ok (the values are invented, so an answer is not compared). [line-reply] marks a
+// block whose payload carries free text lines (tooltips) that differ between builds: the "[" header lines are compared by
+// grammar and by count, the indented lines are ignored. [superseded] marks a block a client test pins; the recorded block in recorded.txt replaces it.
 //
 // Exit 0 only when every checked block passes; 1 when a checked block differs; 2 for usage or an engine that did not start.
 // A block that is not sent (a write, or a verb the binary was not started with a flag for) is listed as skipped, never as pass.
@@ -242,6 +245,9 @@ func compareBlock(b wblock, lines []string, status string, isErr bool) string {
 			return "status rest: " + d
 		}
 	}
+	if strings.Contains(b.source, lineReplyMark) {
+		return compareHeaders(gpay, lines)
+	}
 	head := strings.Fields(b.req)[0]
 	if !listVerbs[head] {
 		if len(lines) != len(gpay) {
@@ -257,6 +263,28 @@ func compareBlock(b wblock, lines []string, status string, isErr bool) string {
 		g := gpay[min(i, len(gpay)-1)]
 		if d := sameGrammar(g, l); d != "" {
 			return fmt.Sprintf("line %d: %s", i, d)
+		}
+	}
+	return ""
+}
+
+// compareHeaders compares the "[" header lines of an items-style reply by grammar and count; indented tooltip lines are free text.
+func compareHeaders(gpay, lines []string) string {
+	hdrs := func(ls []string) (h []string) {
+		for _, l := range ls {
+			if strings.HasPrefix(l, "[") {
+				h = append(h, l)
+			}
+		}
+		return
+	}
+	g, got := hdrs(gpay), hdrs(lines)
+	if len(g) != len(got) {
+		return fmt.Sprintf("item header count: want %d got %d", len(g), len(got))
+	}
+	for i := range g {
+		if d := sameGrammar(g[i], got[i]); d != "" {
+			return fmt.Sprintf("item %d: %s", i, d)
 		}
 	}
 	return ""
@@ -310,6 +338,8 @@ func needsOtherEngine(name string) string {
 // not faked: the binary must still refuse it), or a recorded block elsewhere replaces it and a client test pins it.
 const (
 	absentMark     = "[verb-absent]"
+	absentShipMark = "[verb-absent-on-shipped]"
+	lineReplyMark  = "[line-reply]"
 	supersededMark = "[superseded]"
 )
 
@@ -328,6 +358,14 @@ func checkFile(ctx context.Context, do doer, hdr wheader, blocks []wblock) []res
 		if err != nil {
 			out = append(out, result{b.name, b.req, "FAIL", "transport: " + err.Error()})
 			break
+		}
+		if strings.Contains(b.source, absentShipMark) {
+			if isErr {
+				out = append(out, result{b.name, b.req, "note", "absent in the shipped binary as documented: " + trunc(status)})
+			} else {
+				out = append(out, result{b.name, b.req, "note", "answers ok: the runner line has the verb (not compared)"})
+			}
+			continue
 		}
 		if strings.Contains(b.source, absentMark) {
 			if isErr {
