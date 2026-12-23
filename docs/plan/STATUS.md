@@ -374,6 +374,44 @@
 | bossrunrecord | proposed | - | `docs/probes/bossrunrecord-spec-2026-12-23.md` | - |
 | gsmode | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/runlabel_test.go` | - |
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
+| act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
+| slandgate | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.json` | - |
+| slroadfloors | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit.go` | - |
+| gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
+| slshop | proposed | - | `internal/town/shop.go` | - |
+| slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
+| slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
+| slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
+| slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
+| slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
+| paldoor | proposed | - | `internal/boss/encounters.json` | - |
+| slpaldrink | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/drinkrule.go` | - |
+| slmercgear | proposed | - | `internal/merc/gear.go` | - |
+| sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slapproach | proposed | - | `internal/boss/encounters.json` | - |
+| slpotlock | proposed | - | `tools/provingground/scenarios/slpotlock.json` | - |
+| slportal35 | proposed | - | `tools/provingground/scenarios/slportal35.json` | - |
+| slbrokefarms | proposed | - | `internal/plandata/farm-runs.json`<br>`internal/plandata/progression-normal.json` | - |
+| slresupkeep | proposed | - | `internal/town/chores.go`<br>`internal/supply/profiles.json` | - |
+| slrunewords | proposed | - | `internal/advisor/advisor.go`<br>`internal/town/runewords.go` | - |
+| slprecast | proposed | - | `internal/combat/skillrows.go` | - |
+| slcharms | proposed | - | `internal/gearscore/charms.go`<br>`internal/gearscore/weights.json` | - |
+| slchoreorder | proposed | - | `internal/town/chores.go` | - |
+| slcountessclear | proposed | - | `internal/plandata/progression-normal.json` | - |
+| slearlygrind | proposed | - | `internal/plandata/progression-normal.json` | - |
+| slstamina | proposed | - | `internal/town/chores.go` | - |
+| slmercwatch | proposed | - | `docs/research/slmercwatch-2026-12-23.md` | - |
+| slmercswap | proposed | - | `internal/plandata/act2plan.json` | - |
+| sltombsfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
+| slchicken10 | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/fighter.go` | - |
+| sldiffauto | proposed | - | `internal/diffready/diffready.go`<br>`internal/diffready/difficulty_ready.json` | - |
+| slimbue | proposed | - | `internal/town/imbue.go` | - |
+| slgamble | proposed | - | `internal/town/gamble.go` | - |
+| slcubing | proposed | - | `internal/cubejobs/jobs.go` | - |
+| sldeathread | proposed | - | `docs/research/sldeathread-2026-12-23.md` | - |
+| coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
+| act2fix1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -420,14 +458,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ad56c38889 12-23 11:06 `Merge agent/act2plan: Merge branch 'main' into act2plan` (act2plan)
-- b323f21bf4 12-23 11:02 `Merge branch 'main' into act2plan` (-)
-- a005ebfa52 12-23 10:49 `Merge agent/upstream15: Merge branch 'main' into upstream15` (upstream15)
-- 04553a8d82 12-23 10:47 `Merge branch 'main' into upstream15` (-)
-- 3db003af9f 12-23 10:43 `Merge agent/r4taunt: Merge branch 'main' into r4taunt` (r4taunt)
-- b3b26215b2 12-23 10:40 `Merge branch 'main' into r4taunt` (-)
-- 1eefbaba85 12-23 10:38 `Merge agent/tsd4pack: Merge branch 'main' into tsd4pack` (tsd4pack)
-- 14076bce0b 12-23 10:34 `Merge branch 'main' into tsd4pack` (-)
-- 29afdc8799 12-23 10:28 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
-- 20617dedae 12-23 10:24 `Merge branch 'main' into hirepack` (-)
+- 802fa0db9e 12-23 13:11 `Merge agent/act2fix1: act2fix1: act2verify R1 asserts use quest word 9 bit 0, no death assert` (act2fix1)
+- 638772cee2 12-23 12:57 `Merge agent/coldjnldoc: Merge branch 'main' into coldjnldoc` (coldjnldoc)
+- 1f59751098 12-23 12:56 `Merge branch 'main' into coldjnldoc` (-)
+- 24d55232db 12-23 12:38 `Merge branch 'main' into coldjnldoc` (-)
+- 926a81c2e4 12-23 12:35 `Merge agent/ladder2: Merge branch 'main' into ladder2` (ladder2)
+- 5912ee1e40 12-23 12:33 `Merge branch 'main' into ladder2` (-)
+- c35541ffc8 12-23 12:29 `Merge agent/runjanitor2: Merge branch 'main' into runjanitor2` (runjanitor2)
+- f6c864e7e5 12-23 12:27 `Merge branch 'main' into runjanitor2` (-)
+- e2eec15b6d 12-23 12:22 `Merge agent/act2rows1: Merge branch 'main' into act2rows1` (act2rows1)
+- 7d56764583 12-23 12:17 `Merge branch 'main' into act2rows1` (-)
 <!-- statusgen:end -->
