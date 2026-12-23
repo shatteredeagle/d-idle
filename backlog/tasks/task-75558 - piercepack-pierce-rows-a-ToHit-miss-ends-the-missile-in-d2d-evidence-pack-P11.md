@@ -17,7 +17,8 @@ no_milestone: "decomp lane, outside the milestones"
 branch: agent/piercepack
 lane: next
 verified: U
-result: 'see pack'
+result: 'P11 last-unit rule already upstream (c335bb4fb); NEW d2d deviation: a failed to-hit roll must not end a Pierce row missile (FUN_005adf10 0x5ae0c7). d2d-real vs game.exe: parent 61,695 / 61,734 of 100,000 cases differ (seeds 1 / 7), fix 0 / 0 (508.9k contacts each); mutants M1 M2 M5 killed, M4 equivalent (no blocks in harness); pr_guard 0/0; fork branch fid/pierce-miss-r1 tip a95f4eceb (private remote). PROOF: incomplete (no verifier report, one live drill U, limits L1-L6). Offline, not verified live.'
+evidence: 'bash tools/emu/pp_run.sh <test_pierce_miss> 1 100000 <out> on parent and tip builds of the fork; mutants by the same on mutated tip; tools/preflight-local.sh'
 owns:
   - "docs/research/pr-pierce-evidence-pack.md"
   - "tools/emu/pp_rows.py"
