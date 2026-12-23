@@ -23,6 +23,7 @@ lane: next
 verified: U
 owns:
   - "ui/lib/panels/settings.dart"
+  - "ui/test/settings_test.dart"
 exclusive: []
 contracts: []
 ---
