@@ -376,9 +376,10 @@
 | runsuffix | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py` | - |
 | amazonbuildnames | proposed | - | `internal/gear/gear.go`<br>`internal/gear/amazonbuildnames_test.go` | - |
 | amazonjunkbow | proposed | - | `internal/lootrules/starter.json` | - |
-| amazonrebuy | proposed | - | `internal/town/rebuy.go` | - |
+| amazonrebuy | proposed | - | `internal/town/rebuy.go`<br>`internal/town/rebuy_weapon_test.go` | - |
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | druidlevstudy | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
+| board-baseline2 | proposed | - | `tools/backlog/hygiene-baseline.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -425,14 +426,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a127e10688 12-23 05:22 `Merge agent/board-baseline2: Merge branch 'main' into board-baseline2` (board-baseline2)
+- 1881e9c078 12-23 05:19 `Merge branch 'main' into board-baseline2` (-)
+- a96ad53066 12-23 05:14 `Merge agent/amazonrebuy: Merge branch 'main' into amazonrebuy` (amazonrebuy)
+- a091a1f6fe 12-23 05:12 `Merge branch 'main' into amazonrebuy` (-)
 - 7aafe9f02e 12-23 05:11 `Merge agent/druidlevstudy: Merge branch 'main' into druidlevstudy` (druidlevstudy)
 - a9ec64c986 12-23 05:09 `Merge branch 'main' into druidlevstudy` (-)
 - a934b08750 12-23 05:07 `Merge agent/hygfix-1223: Merge branch 'main' into hygfix-1223` (hygfix-1223)
 - 5e51d103d4 12-23 05:05 `Merge branch 'main' into hygfix-1223` (-)
 - f3ef2df6c3 12-23 05:05 `Merge agent/druidleveler: Merge branch 'main' into druidleveler` (druidleveler)
 - 4fff9ecd77 12-23 05:03 `Merge branch 'main' into druidleveler` (-)
-- cd1cad65b0 12-23 04:57 `Merge agent/gsderiverate: Merge branch 'main' into gsderiverate` (gsderiverate)
-- e7749573eb 12-23 04:55 `Merge branch 'main' into gsderiverate` (-)
-- 114596af13 12-23 04:48 `Merge agent/board-1223b: board-1223b: parked lane/label for the deferred card, drop met dependencies` (board-1223b)
-- 624b10d84f 12-23 04:36 `Merge agent/rebaseswitch: rebaseswitch: card result, evidence, controls` (rebaseswitch)
 <!-- statusgen:end -->
