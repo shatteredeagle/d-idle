@@ -161,7 +161,6 @@ cmd/d2bot/necroplay_test.go  credit-runner  necroband
 cmd/d2bot/portalwire_test.go  credit-runner  portalwire
 cmd/d2bot/resource_test.go  credit-runner  census3h
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
-cmd/d2bot/townforward.go  credit-runner  amazonrebuybot
 cmd/d2ddet  credit-runner  goldenmark
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
@@ -330,7 +329,6 @@ internal/boss/yield_test.go  credit-runner  necrogate
 internal/boss/yield_test.go  credit-runner  sorcdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
-internal/bot/amazonrebuybot_test.go  credit-runner  amazonrebuybot
 internal/bot/andplan_test.go  credit-runner  slgate-none
 internal/bot/backfieldbot_test.go  credit-runner  backfieldbot
 internal/bot/boardmode.go  credit-runner  slpalholdwake
@@ -343,7 +341,6 @@ internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/farmreset.go  credit-runner  freshgame
 internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/freshgame_test.go  credit-runner  freshgame
-internal/bot/goal.go  credit-runner  amazonrebuybot
 internal/bot/goal.go  credit-runner  goalpatch
 internal/bot/goal_drink_sites_test.go  credit-runner  goalpatch
 internal/bot/hellrules_test.go  credit-runner  slantidote8
@@ -578,7 +575,6 @@ internal/town/chores.go  credit-runner  manatripgate
 internal/town/chores_test.go  credit-runner  manatripgate
 internal/town/manarestock_test.go  credit-runner  manatripgate
 internal/town/mercplan_wire.go  credit-runner  mercwire
-internal/town/rebuy.go  credit-runner  amazonrebuybot
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick

@@ -371,7 +371,6 @@
 | druidlev | proposed | - | `docs/probes/druidlev-cause-2026-12-23.md` | - |
 | backfieldhero | proposed | - | `internal/town/trip.go`<br>`internal/town/backtofield_stale_test.go`<br>`internal/town/town_test.go` | - |
 | backfieldbot | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/backfieldbot_test.go`<br>`internal/bot/loop.go` | - |
-| amazonrebuybot | proposed | - | `internal/bot/goal.go`<br>`internal/bot/amazonrebuybot_test.go`<br>`internal/town/rebuy.go`<br>`cmd/d2bot/townforward.go` | - |
 | gswire | proposed | - | `docs/probes/gswire-study-2026-12-23.md` | - |
 | gscombine | proposed | - | `internal/gearscore/combine.go`<br>`internal/gearscore/combine_test.go`<br>`internal/gearscore/derive_mana.go` | - |
 | gsmanadata | proposed | - | `docs/probes/gsmanadata-study-2026-12-23.md` | - |
