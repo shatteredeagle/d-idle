@@ -1,10 +1,11 @@
 ---
 id: TASK-75596
 title: 'slpaldrink: Paladin SL drink row 75/55 and Sorceress rejuv 50 (M9)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:27:00Z'
+updated_date: '2026-12-24T01:50:00Z'
 labels:
   - bot
   - feature

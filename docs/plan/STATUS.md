@@ -382,7 +382,6 @@
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
 | paldoor | proposed | - | `internal/boss/encounters.json` | - |
-| slpaldrink | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/drinkrule.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/potioneffect_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/bot/goal_drink_sites_test.go`<br>`internal/bot/resource_drink_test.go` | - |
 | slmercgear | proposed | - | `internal/merc/gear.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
