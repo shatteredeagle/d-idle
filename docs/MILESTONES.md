@@ -48,13 +48,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1545 | 1114 | 3 | 0 | 253 | 0 | 123 | 72% | 2026-12-24 | 502 | TASK-75712 slmercparity, TASK-75361 planmerged, TASK-75440 fkfollow2 |
+| (none) no milestone | 1547 | 1115 | 3 | 0 | 253 | 0 | 124 | 72% | 2026-12-24 | 504 | TASK-75712 slmercparity, TASK-75361 planmerged, TASK-75440 fkfollow2 |
+| m-10 Backlog and merge tooling | 109 | 101 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-24 | 11 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74488 laneq |
 | m-18 Upstream PRs (decomp) | 168 | 167 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 197 | 0 | 0 | 21 | 0 | 38 | 76% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 16 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-21 Bot core and arbiter | 219 | 186 | 0 | 0 | 26 | 0 | 3 | 85% | 2026-12-23 | 22 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 12 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
-| m-10 Backlog and merge tooling | 108 | 101 | 0 | 0 | 3 | 0 | 4 | 94% | 2026-12-22 | 10 | TASK-74501 areadec-07, TASK-74488 laneq, TASK-74504 uici-required |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 5 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-15 Town and economy | 77 | 56 | 0 | 0 | 10 | 0 | 9 | 73% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |

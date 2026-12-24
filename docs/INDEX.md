@@ -1130,6 +1130,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Owner keep decision...)
 - [domain.md](agents/domain.md): Domain docs: single-context
 - [issue-tracker.md](agents/issue-tracker.md): Issue tracker: Backlog.md tasks (status: current since OpenSpec removal stage 4. Work is tracked as Backlog.md tasks...)
+- [lane-worktrees.md](agents/lane-worktrees.md): Lane session worktrees are never removed (status: current (card lanesafe, 2026-12-24).)
 - [rules-short.md](agents/rules-short.md): Agent rules, short (stable path; every brief links this file) (status: current (TASK-310). Replaces the per-session "overnight-rules" scratchpad file that was missing in later...)
 - [triage-labels.md](agents/triage-labels.md): Triage labels
 - [api-agent-cookbook.md](api-agent-cookbook.md): API-credit runner cookbook: command forms that work (status: current (card apicookbook). Evidence (V): the stream logs of seven decomposition jobs on the API-credit...)
