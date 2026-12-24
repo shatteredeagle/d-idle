@@ -11,8 +11,7 @@ labels:
   - lane-bot
   - parked
 milestone: m-16
-dependencies:
-  - TASK-1107
+dependencies: []
 priority: medium
 ordinal: 534000
 card: "durieltyrael"

@@ -12,9 +12,7 @@ labels:
   - lane-lab
 milestone: m-8
 dependencies:
-  - TASK-75127
   - TASK-75128
-  - TASK-75112
 priority: medium
 ordinal: 69063000
 card: "dxlabcut"

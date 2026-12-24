@@ -12,7 +12,6 @@ labels:
 milestone: m-8
 dependencies:
   - TASK-75128
-  - TASK-75124
   - TASK-75130
 priority: medium
 ordinal: 69061000

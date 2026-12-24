@@ -12,7 +12,6 @@ labels:
 milestone: m-8
 dependencies:
   - TASK-75128
-  - TASK-75123
 priority: medium
 ordinal: 69060000
 card: "fkjournal"

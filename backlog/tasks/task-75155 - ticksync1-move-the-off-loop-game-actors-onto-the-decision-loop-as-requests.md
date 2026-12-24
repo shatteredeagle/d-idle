@@ -10,8 +10,7 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-14
-dependencies:
-  - TASK-75154
+dependencies: []
 priority: medium
 ordinal: 69077000
 card: "ticksync1"
