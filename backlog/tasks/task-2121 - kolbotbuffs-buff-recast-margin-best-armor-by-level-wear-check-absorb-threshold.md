@@ -19,12 +19,15 @@ lane: next
 ship: on
 verified: U
 partial: true
-partial_reason: "AC1 test is one class, AC2 AC4 AC5 not built"
-result: "merged, not verified live (AC3 only). The Holy Shield wear check is a skill row (needsWorn shield, internal/combat/skillrows.go wornOK, profile data), tested for Paladin and a Sorceress row. AC1 has data (marginSec rows on Barbarian buffs, buffLimitM) but its test covers one class; AC2 (armor by skill level), AC4 (Bone Armor absorb stat) and AC5 (dark knob, arena pair) are not delivered."
-evidence: "internal/combat/skillrows_test.go TestWornShieldCheck, TestBuffMarginRow; commit 66fc68c5c palskills"
+partial_reason: "AC2 AC4 AC5 not built"
+result: "merged, not verified live. AC1 and AC3 done: SkillRow.MarginPct (percent of the real duration, Kolbot Precast.js:47-50 is 25) beside MarginSec, buffLimitRow; no shipped row uses it, so uptime is unchanged and no dark knob is needed. AC2 (armor by skill level), AC4 (Bone Armor absorb stat), AC5 (arena pair) are open."
+evidence: "internal/combat/skillrows_test.go TestBuffMarginRowLimits (Barbarian shipped row, Sorceress and Paladin-style rows), TestBuffMarginRow; go test -p 1 ./internal/combat"
 owns:
   - "internal/combat/upkeep.go"
   - "internal/combat/upkeep_test.go"
+  - "internal/combat/skillrows.go"
+  - "internal/combat/skillrows_test.go"
+  - "internal/combat/necro.go"
 exclusive: []
 contracts: []
 lane_note: "bclean-todo1 2026-12-20: kept To Do (partial; AC 3 merged). Cited as Act 1 Barbarian candidate 6 in docs/probes/act1-ready-barbarian-2026-12-20.md (SL precasts Taunt, Howl, Battle Cry from clvl 12); Kolbot precast rules are what SoloLeveling runs. AC 4 (Bone Armor absorb) serves the Necromancer."
@@ -38,7 +41,7 @@ Kolbot recasts a precast buff when its state is gone or under 25 percent of the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Recast margin as profile data per buff with a source tag, default today's behaviour; tests on two classes fail first
+- [x] #1 Recast margin as profile data per buff with a source tag, default today's behaviour; tests on two classes fail first
 - [ ] #2 Armor and aura groups can pick by skill level, not only list order
 - [x] #3 Holy Shield wear check as a precondition row
 - [ ] #4 Bone Armor absorb threshold needs a stat read: card says the stat id is verified or leaves it open
