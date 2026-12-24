@@ -277,10 +277,14 @@ func (f *Fighter) fightTick(ft *FightTelemetry, st *fightState, start time.Time,
 		first = st.firstCast.Seconds()
 	}
 	moves := st.approach + st.kitesAll + st.dodges + st.mdodges + st.backoffsAll
-	f.info("fight.tick", "ticks", st.ticks, "attacks", st.casts, "moves", moves, "backoffs", st.backoffsAll,
-		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges+st.mdodges, "maxHostiles", st.maxHostiles,
-		"firstAttackSec", first, "sec", int(el.Seconds()), "kills", res.Kills, "killsPerMin", perMin(res.Kills, el),
-		"retreat", st.retreatWhy, "lastNoCast", st.lastNoCast, "end", ft.End, "remaining", ft.Remaining)
+	args := []any{"ticks", st.ticks, "attacks", st.casts, "moves", moves, "backoffs", st.backoffsAll,
+		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges + st.mdodges, "maxHostiles", st.maxHostiles,
+		"firstAttackSec", first, "sec", int(el.Seconds()), "kills", res.Kills, "killsPerMin", perMin(res.Kills, el)}
+	// Only a decided retreat is logged: an empty key on every line made a plain grep count thousands of retreats.
+	if st.retreatWhy != "" {
+		args = append(args, "retreat", st.retreatWhy)
+	}
+	f.info("fight.tick", append(args, "lastNoCast", st.lastNoCast, "end", ft.End, "remaining", ft.Remaining)...)
 }
 
 func perMin(n int, d time.Duration) float64 {
