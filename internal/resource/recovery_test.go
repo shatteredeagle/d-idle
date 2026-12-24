@@ -150,3 +150,41 @@ func TestRecoveryEndsWhenKitAffordable(t *testing.T) {
 		}
 	}
 }
+
+// A stalled recovery of the previous act holds a low kit, but not a bare one (no portal, potions under the floor): the
+// Act 2 arrival with 0 potions, no portal and a 120 gold shortfall farms gold. Two kit shapes (caster with mana potions,
+// melee without) stand for two builds; the ends are the same KitReason rule.
+func TestRecoveryStalledHoldLiftedForBareKit(t *testing.T) {
+	t0 := time.Unix(1000, 0)
+	for _, c := range []struct {
+		name    string
+		mpFirst int
+		gold    int
+	}{
+		{"caster", 2, 70},
+		{"melee", 0, 126},
+	} {
+		tu := DefaultTuning()
+		tu.MPFirst = c.mpFirst
+		tu.RecoveryEndOnKit = 1
+		short := KitShortfall(false, 0, 0, tu)
+		in := RecoveryInput{Gold: c.gold, Shortfall: short, LowKit: true, Stalled: true, LastEnd: t0, Now: t0.Add(10 * time.Minute)}
+		if v := RecoveryCheck(in, tu); v.On {
+			t.Fatalf("%s: a portal-owning low kit stays held: %+v", c.name, v)
+		}
+		in.NoPortal = true
+		v := RecoveryCheck(in, tu)
+		if !v.Start {
+			t.Fatalf("%s: bare kit must start inside the stalled hold: %+v", c.name, v)
+		}
+		in.LowKit = false
+		if v := RecoveryCheck(in, tu); v.On {
+			t.Fatalf("%s: no portal alone (potions at the floor) stays held: %+v", c.name, v)
+		}
+		in.LowKit = true
+		run := RecoveryInput{Was: true, Since: t0, Now: t0.Add(5 * time.Minute), Gold: short, Shortfall: short, NoPortal: true, LowKit: true}
+		if v := RecoveryCheck(run, tu); !v.End || v.Reason != KitReason {
+			t.Fatalf("%s: the purse covering the shortfall ends it as %q: %+v", c.name, KitReason, v)
+		}
+	}
+}
