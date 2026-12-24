@@ -1,10 +1,11 @@
 ---
 id: TASK-75729
 title: 'pr3fix4: ladder PR3 pack, H1 comment and gate text'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:48:00Z'
+updated_date: '2026-12-24T08:07:00Z'
 labels:
   - docs
   - upstream-pr
