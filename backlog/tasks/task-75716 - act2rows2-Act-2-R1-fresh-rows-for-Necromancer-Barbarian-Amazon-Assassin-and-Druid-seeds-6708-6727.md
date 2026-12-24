@@ -1,10 +1,13 @@
 ---
 id: TASK-75716
-title: 'act2rows2: Act 2 R1 fresh rows for Necromancer, Barbarian, Amazon, Assassin and Druid, seeds 6708-6727'
-status: Proposed
+title: >-
+  act2rows2: Act 2 R1 fresh rows for Necromancer, Barbarian, Amazon, Assassin
+  and Druid, seeds 6708-6727
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T02:30:00Z'
+updated_date: '2026-12-24T02:58:00Z'
 labels:
   - bot
   - drill
