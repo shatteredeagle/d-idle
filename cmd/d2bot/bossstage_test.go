@@ -10,6 +10,7 @@ import (
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/town"
 )
 
 type fakeStageTown struct {
@@ -17,6 +18,7 @@ type fakeStageTown struct {
 	plan     bot.ChorePlan
 	choreErr error
 	backErr  error
+	walkErr  error
 	level    int
 }
 
@@ -28,6 +30,11 @@ func (f *fakeStageTown) Chores(_ context.Context, p bot.ChorePlan) (bot.ChoreRep
 func (f *fakeStageTown) BackToField(_ context.Context, l int) error {
 	f.calls, f.level = append(f.calls, "back"), l
 	return f.backErr
+}
+
+func (f *fakeStageTown) WalkToField(_ context.Context, l int) error {
+	f.calls, f.level = append(f.calls, "walk"), l
+	return f.walkErr
 }
 
 func newKit(tw *fakeStageTown, area, anti int, casts *int, castErr error) *stageKit {
@@ -137,6 +144,23 @@ func TestStageKitIndependentOfRetreatKnob(t *testing.T) {
 		e.Tune.Boss.Retreat = v
 		if g.stageKitOf() == nil {
 			t.Fatalf("boss.retreat %d: the stage kit must be there", v)
+		}
+	}
+}
+
+// portalstale: a stale standing portal on the way back ends in one walk, not a failed trip (two levels, two acts).
+func TestStagedTripStalePortalWalks(t *testing.T) {
+	for _, level := range []int{37, 2} {
+		tw := &fakeStageTown{backErr: town.ErrPortalStale}
+		n := 0
+		a := stagedActs{bossActs{&bossGame{e: newE()}}, newKit(tw, level, 1, &n, nil)}
+		_ = a.OpenPortal(context.Background())
+		if err := a.PortalTrip(context.Background()); err != nil || tw.calls[len(tw.calls)-1] != "walk" || tw.level != level {
+			t.Fatalf("level %d: err %v calls %v level %d", level, err, tw.calls, tw.level)
+		}
+		tw.walkErr = errors.New("no way")
+		if err := a.PortalTrip(context.Background()); !errors.Is(err, tw.walkErr) {
+			t.Fatalf("level %d: walk failure must surface: %v", level, err)
 		}
 	}
 }
