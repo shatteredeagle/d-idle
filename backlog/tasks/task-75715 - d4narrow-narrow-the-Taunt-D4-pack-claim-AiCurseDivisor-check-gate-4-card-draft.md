@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: 'Pack claim narrowed to: a length-0 state gets no end and the end sweep never ends it (verifier-supported); about 8 unclassified removers moved to Limits L7 as U; AiCurseDivisor cannot give 0 (Taunt not divided, others min 43); gate-4 lab card text drafted in docs/upstream/d4-gate4-card-draft.md. PROOF stays incomplete (gate 4). Docs only, nothing run.'
+evidence: 'docs only: read of the verifier report, pack, covstates2-trace and skcurseval-trace; tools/preflight-local.sh; nothing run'
 ---
 
 ## Description
