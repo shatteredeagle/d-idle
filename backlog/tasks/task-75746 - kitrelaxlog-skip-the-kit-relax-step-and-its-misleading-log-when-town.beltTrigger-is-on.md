@@ -1,10 +1,13 @@
 ---
 id: TASK-75746
-title: 'kitrelaxlog: skip the kit relax step and its misleading log when town.beltTrigger is on'
-status: Proposed
+title: >-
+  kitrelaxlog: skip the kit relax step and its misleading log when
+  town.beltTrigger is on
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:23:00Z'
+updated_date: '2026-12-24T19:02:00Z'
 labels:
   - bot
   - bot-fix
