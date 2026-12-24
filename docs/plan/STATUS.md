@@ -408,6 +408,7 @@
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
+| verifyd4 | proposed | - | `docs/upstream/verifier-timedstate-d4-2026-12-23.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -454,6 +455,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5d39879ab6 12-23 22:15 `Merge agent/verifyd4: Merge branch 'main' into verifyd4` (verifyd4)
+- 9b69a6dbc7 12-23 22:13 `Merge branch 'main' into verifyd4` (-)
 - 0876ec1e61 12-23 22:00 `Merge agent/d4narrow: Merge branch 'main' into d4narrow` (d4narrow)
 - 5914ec83aa 12-23 21:58 `Merge branch 'main' into d4narrow` (-)
 - 813a3d1eed 12-23 21:45 `Merge agent/act2rows2: Merge branch 'main' into act2rows2` (act2rows2)
@@ -462,6 +465,4 @@
 - 1927a3f090 12-23 21:32 `Merge branch 'main' into slmercparity` (-)
 - 57db5a6333 12-23 21:25 `Merge agent/slshopleveler: slshopleveler: owns the reserve test file` (slshopleveler)
 - 655422da35 12-23 21:13 `Merge branch 'main' into slmercparity` (-)
-- fea6c54893 12-23 20:57 `Merge agent/nextpack: nextpack: next upstream pack pick (timedstate D4) and ranked others` (nextpack)
-- 922cc22eaa 12-23 20:45 `Merge agent/slmercgear: Merge branch 'main' into slmercgear` (slmercgear)
 <!-- statusgen:end -->
