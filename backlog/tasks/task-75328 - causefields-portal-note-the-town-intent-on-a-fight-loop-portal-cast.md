@@ -1,7 +1,7 @@
 ---
 id: TASK-75328
 title: 'causefields-portal: note the town intent on a fight-loop portal cast'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:16:00Z'
@@ -17,7 +17,7 @@ no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiati
 branch: agent/cfportal
 lane: next
 ship: on
-evidence: go test -p 1 ./internal/combat (TestPortalCastNotesTownIntent, Sorceress+Paladin, key capture identical)
+evidence: "go test -p 1 ./internal/combat (TestPortalCastNotesTownIntent, Sorceress+Paladin, key capture identical); merge a05de61c3f of agent/cfportal on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: offline
 result: "merged, not verified live: Fighter.OnTownIntent fires on a non-guard portal cast (log only, commands identical); bot wiring is a lane-bot patch"

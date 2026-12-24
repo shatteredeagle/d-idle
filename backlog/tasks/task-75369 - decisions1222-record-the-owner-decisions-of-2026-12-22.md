@@ -1,7 +1,7 @@
 ---
 id: TASK-75369
 title: 'decisions1222: record the owner decisions of 2026-12-22'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:31:00Z'
@@ -29,7 +29,7 @@ owns:
   - "docs/upstream/pr-body-corrections-2026-12-22.md"
 exclusive: []
 contracts: []
-evidence: python3 -I tools/backlog/check.py; tools/preflight-local.sh
+evidence: "python3 -I tools/backlog/check.py; tools/preflight-local.sh; merge a34c206a9b of agent/decisions-1222 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

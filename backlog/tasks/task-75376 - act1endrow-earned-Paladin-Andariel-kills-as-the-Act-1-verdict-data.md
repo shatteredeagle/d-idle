@@ -1,7 +1,7 @@
 ---
 id: TASK-75376
 title: 'act1endrow: earned Paladin Andariel kills as the Act 1 verdict data'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:58:00Z'
@@ -27,7 +27,7 @@ owns:
   - "data/questboard/act1-earned.json"
 exclusive: []
 contracts: []
-evidence: read ledger.jsonl and results.json of SXP6120-6123, 6140, 6141; data/questboard/act1-earned.json
+evidence: "read ledger.jsonl and results.json of SXP6120-6123, 6140, 6141; data/questboard/act1-earned.json; merge c240b9d5c8 of agent/act1docs on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

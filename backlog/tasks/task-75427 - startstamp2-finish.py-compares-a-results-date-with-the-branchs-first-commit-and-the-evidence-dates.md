@@ -1,7 +1,7 @@
 ---
 id: TASK-75427
 title: 'startstamp2: finish.py compares a result''s date with the branch''s first commit and the evidence dates'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:09:00Z'
@@ -18,13 +18,14 @@ no_milestone: "follow-up of startstamp (TASK-75410), coordinator 2026-12-22"
 branch: agent/startstamp2
 lane: next
 verified: offline
+live_check: "next worker card finishes with the new finish.py refusal active"
 owns:
   - "tools/backlog/finish.py"
   - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
 result: "finish.py refuses results/evidence dated before started: or the branch's first commit unless --note; offline, not live"
-evidence: python3 -I tools/backlog/test_new_task.py; python3 -I tools/backlog/test_finish.py
+evidence: "python3 -I tools/backlog/test_new_task.py; python3 -I tools/backlog/test_finish.py; merge aa8ef8936e of agent/startstamp2 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

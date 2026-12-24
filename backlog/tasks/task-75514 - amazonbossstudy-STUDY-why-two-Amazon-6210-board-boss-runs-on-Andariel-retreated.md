@@ -1,7 +1,7 @@
 ---
 id: TASK-75514
 title: 'amazonbossstudy: STUDY, why two Amazon 6210 board boss runs on Andariel retreated'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T06:32:00Z'
@@ -25,7 +25,7 @@ live_check: "n/a: doc only; the fix card follows once the cause is V"
 started: 2026-12-23
 owns:
   - "docs/probes/amazonboss-cause-2026-12-23.md"
-evidence: "docs/probes/amazonboss-cause-2026-12-23.md; zstdcat of the R and L bot logs, line numbers in the doc; tools/preflight-local.sh last line in the commit report"
+evidence: "docs/probes/amazonboss-cause-2026-12-23.md; zstdcat of the R and L bot logs, line numbers in the doc; tools/preflight-local.sh last line in the commit report; merge f7585355f6 of agent/amazonbossstudy on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 exclusive: []
 contracts: []
 ---

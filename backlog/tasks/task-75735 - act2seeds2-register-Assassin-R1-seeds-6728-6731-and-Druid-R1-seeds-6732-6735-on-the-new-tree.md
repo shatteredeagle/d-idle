@@ -1,7 +1,7 @@
 ---
 id: TASK-75735
 title: 'act2seeds2: register Assassin R1 seeds 6728-6731 and Druid R1 seeds 6732-6735 on the new tree'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:12:00Z'
@@ -30,7 +30,7 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
-evidence: "go run ./cmd/d2scenario validate (ok: 446 scenarios); go run ./cmd/d2scenario setup-golden (ok); go test -short -p 1 ./cmd/d2scenario ./internal/scenario ok"
+evidence: "go run ./cmd/d2scenario validate (ok: 446 scenarios); go run ./cmd/d2scenario setup-golden (ok); go test -short -p 1 ./cmd/d2scenario ./internal/scenario ok; merge 4645115206 of agent/act2seeds2 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

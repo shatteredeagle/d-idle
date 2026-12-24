@@ -1,7 +1,7 @@
 ---
 id: TASK-75277
 title: 'codegraphdeploy: deploy the code-graph helper (pinned install, MCP entry, how-to) for the lane sessions on the worker host'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T14:07:00Z'
@@ -20,7 +20,7 @@ ship: on
 verify: live
 verified: U
 result: "codegraph 1.6.7 installed on the worker host (npm, pinned, integrity from the registry, telemetry off checked); stdio MCP handshake, two sessions on one index, sync (Go 2.2 s, Dart 9 s), Dart callers 3 of 3 exact, per-worktree index measured; .mcp.json entry, .gitignore, docs/agents/codegraph.md and an AGENTS.md pointer added; not yet used by a lane lead in a live session"
-evidence: "no bot behaviour change; after merge a restarted lane session lists the codegraph server and answers codegraph_callers; docs/research/codegraph-deploy-2026-12-21.md; tools/preflight-local.sh last line in the report"
+evidence: "no bot behaviour change; after merge a restarted lane session lists the codegraph server and answers codegraph_callers; docs/research/codegraph-deploy-2026-12-21.md; tools/preflight-local.sh last line in the report; merge 043d854d02 of agent/codegraphdeploy on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 live_check: "restart lane-bot or lane-api, confirm the codegraph server is listed, run codegraph-d2 init -y --local-only in its worktree, ask one real who-calls question; success: answer matches grep and the lead says it saved steps"
 owns:
   - ".gitignore"

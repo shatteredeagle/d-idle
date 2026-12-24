@@ -1,7 +1,7 @@
 ---
 id: TASK-75364
 title: 'observeonce: do not diff a snapshot against itself in observe'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:01:00Z'
@@ -27,7 +27,7 @@ owns:
   - "internal/bot/observe_test.go"
 exclusive: []
 contracts: []
-evidence: go vet ./internal/bot; go test on the worker host -p 1 ./internal/bot ok; TestObserveReusedSnapshotDoesNotConfirmXPFall (Sorceress, Paladin)
+evidence: "go vet ./internal/bot; go test on the worker host -p 1 ./internal/bot ok; TestObserveReusedSnapshotDoesNotConfirmXPFall (Sorceress, Paladin); merge 48fbeede7c of agent/observeonce on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

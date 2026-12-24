@@ -1,7 +1,7 @@
 ---
 id: TASK-75467
 title: 'remotectl: supervise.sh removes --remote-control from CLAUDE_ARGS for every lane except the coordinator'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:20:00Z'
@@ -28,7 +28,7 @@ owns:
   - "tools/lanes/supervise_test.sh"
 exclusive: []
 contracts: []
-evidence: "bash tools/lanes/supervise_test.sh: ok; same test fails on the old script"
+evidence: "bash tools/lanes/supervise_test.sh: ok; same test fails on the old script; merge 9b13f645a9 of agent/remotectl on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

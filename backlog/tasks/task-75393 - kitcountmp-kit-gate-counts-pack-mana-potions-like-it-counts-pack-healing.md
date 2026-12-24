@@ -1,7 +1,7 @@
 ---
 id: TASK-75393
 title: 'kitcountmp: kit gate counts pack mana potions like it counts pack healing'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:28:00Z'
@@ -27,7 +27,7 @@ owns:
   - "internal/bot/kitgate_test.go"
 exclusive: []
 contracts: []
-evidence: "go test -p 1 ./internal/bot -run Kit (TestKitCountsPackMana fails without the change); full package on the worker host"
+evidence: "go test -p 1 ./internal/bot -run Kit (TestKitCountsPackMana fails without the change); full package on the worker host; merge 437a025452 of agent/kitcountmp on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

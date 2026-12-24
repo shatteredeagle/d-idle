@@ -1,7 +1,7 @@
 ---
 id: TASK-75302
 title: 'sorcdoor: Sorceress door potion check equals the board gate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:09:00Z'
@@ -27,7 +27,7 @@ owns:
   - "internal/boss/yield_test.go"
 exclusive: []
 contracts: []
-evidence: go test -count=1 -p 1 ./internal/boss ./internal/watch ./internal/plandata ./internal/task ./internal/bot ok; effcfg --app hash 63982604183e unchanged
+evidence: "go test -count=1 -p 1 ./internal/boss ./internal/watch ./internal/plandata ./internal/task ./internal/bot ok; effcfg --app hash 63982604183e unchanged; merge ce57014e01 of agent/sorcdoor on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

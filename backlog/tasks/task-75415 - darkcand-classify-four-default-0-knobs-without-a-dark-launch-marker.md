@@ -1,7 +1,7 @@
 ---
 id: TASK-75415
 title: 'darkcand: classify four default-0 knobs without a dark-launch marker'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:25:00Z'
@@ -26,7 +26,7 @@ owns:
   - "docs/probes/darkcand-2026-12-22.md"
 exclusive: []
 contracts: []
-evidence: git log -S and file reads; tools/preflight-local.sh clean
+evidence: "git log -S and file reads; tools/preflight-local.sh clean; merge 5c8e6e0e8a of agent/darkcand on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

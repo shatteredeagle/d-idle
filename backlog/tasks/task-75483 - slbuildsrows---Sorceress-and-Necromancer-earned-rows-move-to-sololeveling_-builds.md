@@ -10,9 +10,7 @@ labels:
   - chore
   - lane-lab
 milestone: m-14
-dependencies:
-  - TASK-75482
-  - TASK-75481
+dependencies: []
 priority: medium
 ordinal: 69268000
 card: "slbuildsrows"

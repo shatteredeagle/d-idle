@@ -1,7 +1,7 @@
 ---
 id: TASK-75374
 title: 'doorvariants: Andariel door bench variant switches (data + applier)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:55:00Z'
@@ -28,7 +28,7 @@ owns:
   - "data/doorbench/variants.json"
 exclusive: []
 contracts: []
-evidence: go test -p 1 ./internal/scenario ok; GOOS=windows go vet ./internal/scenario
+evidence: "go test -p 1 ./internal/scenario ok; GOOS=windows go vet ./internal/scenario; merge d913387e4c of agent/doorbench-variants on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

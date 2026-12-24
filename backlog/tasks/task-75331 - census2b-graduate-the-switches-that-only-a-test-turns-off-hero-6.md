@@ -1,7 +1,7 @@
 ---
 id: TASK-75331
 title: 'census2bh: graduate the switches that only a test turns off: hero (6)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:17:00Z'
@@ -29,7 +29,7 @@ owns:
   - "internal/town/"
   - "docs/knobs.md"
   - "release/gates.json"
-evidence: go test -count=1 -p 1 ./internal/env ./internal/combat ./internal/town/... ./internal/resource ./tools/knobdump ./internal/effcfg; go run ./tools/knobdump -write; go run ./cmd/effcfg --app
+evidence: "go test -count=1 -p 1 ./internal/env ./internal/combat ./internal/town/... ./internal/resource ./tools/knobdump ./internal/effcfg; go run ./tools/knobdump -write; go run ./cmd/effcfg --app; merge 4d701b7b04 of agent/census2bh on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 exclusive: []
 contracts: []
 ---

@@ -1,7 +1,7 @@
 ---
 id: TASK-75294
 title: 'slgate-none: Andariel gate row is none for Amazon, Assassin, Barbarian, Druid,'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'
@@ -17,7 +17,7 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slgate-none
 lane: next
 ship: on
-evidence: "go test -p 1 -count=1 -short ./internal/plandata (TestActGateRowsAreNoneForAllClasses, TestActGateClvl11OnePotionReadyFiveClasses, TestActGateAndarielLevelNone); effcfg --app hash 63982604183e set in release/gates.json"
+evidence: "go test -p 1 -count=1 -short ./internal/plandata (TestActGateRowsAreNoneForAllClasses, TestActGateClvl11OnePotionReadyFiveClasses, TestActGateAndarielLevelNone); effcfg --app hash 63982604183e set in release/gates.json; merge 2c8b0dfd1d of agent/slgate-none on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verified: U
 result: "merged, not verified live: Andariel gate row is none (level 1, kitLevel 18, 1 potion, no torso, no life/antidote/weapon floor, not provisional) for Amazon, Assassin, Barbarian, Druid and Necromancer, each its own class row; plandata tests cover all seven classes and a clvl 11 hero with one potion reads ready for the five"
 live_check: "lane-lab: the first earned recert run per class shows the gate reading ready at clvl 11 (card slclassrecert-data)."

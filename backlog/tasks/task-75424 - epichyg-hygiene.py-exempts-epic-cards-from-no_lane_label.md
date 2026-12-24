@@ -1,7 +1,7 @@
 ---
 id: TASK-75424
 title: 'epichyg: hygiene.py exempts epic cards from no_lane_label'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:42:00Z'
@@ -25,7 +25,7 @@ owns:
   - "tools/backlog/test_hygiene.py"
 exclusive: []
 contracts: []
-evidence: python3 -I tools/backlog/test_hygiene.py OK (24); hygiene.py shows no_lane_label 0
+evidence: "python3 -I tools/backlog/test_hygiene.py OK (24); hygiene.py shows no_lane_label 0; merge 4c34455ae3 of agent/epichyg on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

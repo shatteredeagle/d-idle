@@ -1,7 +1,7 @@
 ---
 id: TASK-75413
 title: 'alsomain: a failing hygiene check says whether it also fails on main'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:25:00Z'
@@ -27,7 +27,7 @@ owns:
   - "tools/ci/check_alsomain_test.sh"
 exclusive: []
 contracts: []
-evidence: bash tools/ci/check_alsomain_test.sh; bash tools/ci/check_nogo_test.sh
+evidence: "bash tools/ci/check_alsomain_test.sh; bash tools/ci/check_nogo_test.sh; merge 31a153d00d of agent/alsomain on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

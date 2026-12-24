@@ -1,7 +1,7 @@
 ---
 id: TASK-75295
 title: 'slantidote8: eight antidotes carried and drunk at the Andariel door'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'
@@ -18,7 +18,7 @@ branch: agent/slantidote8
 lane: next
 verified: U
 result: "merged, not verified live: Andariel rows preAntidotes 1 -> 8 and carryAntidotes 4 -> 8 (all five class rows, data only, no knob); the gate takes the stock from the row (max with the plan), so gate.go is unchanged; two-build tests (Sorceress, Paladin) drink 8 and read 8/8 (12 with a living merc, mercShare 4 on top, unchanged)"
-evidence: "go test -p 1 -count=1 -short ./internal/boss ./internal/task ./internal/plandata ./internal/effcfg ./internal/combat ./internal/bot; effcfg --app hash unchanged 74cf2b26a97d"
+evidence: "go test -p 1 -count=1 -short ./internal/boss ./internal/task ./internal/plandata ./internal/effcfg ./internal/combat ./internal/bot; effcfg --app hash unchanged 74cf2b26a97d; merge 5ece095880 of agent/slantidote8 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 partial: true
 partial_reason: 'live reading (criterion 2) not taken'
 live_check: "lane-lab: one arm group on the earned Andariel run; read poison damage share and deaths per arm."

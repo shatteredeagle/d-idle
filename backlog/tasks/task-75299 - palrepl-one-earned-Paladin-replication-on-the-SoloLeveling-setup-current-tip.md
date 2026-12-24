@@ -1,7 +1,7 @@
 ---
 id: TASK-75299
 title: 'palrepl: one earned Paladin replication on the SoloLeveling setup, current tip'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:09:00Z'
@@ -22,6 +22,7 @@ partial: true
 partial_reason: 'AC1 offline done; AC2 live box is lane-lab'
 live_check: "lane-lab: 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `writes after start: 0`."
 controls: TODO
+evidence: "merge 3eee5676ab of agent/palrepl on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "tools/provingground/scenarios/palrepl.json"
   - "tools/provingground/scenarios/tiers.json"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75464
 title: 'cloneleak: test_generators_env clones with --shared so a killed run leaves a few KB, not 860 MB in /tmp'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:08:00Z'
@@ -27,7 +27,7 @@ owns:
   - "tools/ci/test_generators_env.py"
 exclusive: []
 contracts: []
-evidence: python3 -I tools/ci/test_generators_env.py OK
+evidence: "python3 -I tools/ci/test_generators_env.py OK; merge 2d083d1160 of agent/cloneleak on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

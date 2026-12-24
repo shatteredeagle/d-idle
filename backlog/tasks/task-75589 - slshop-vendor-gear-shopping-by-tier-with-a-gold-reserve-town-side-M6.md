@@ -10,8 +10,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-75478
+dependencies: []
 priority: high
 ordinal: 69310000
 card: "slshop"

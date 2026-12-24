@@ -1,7 +1,7 @@
 ---
 id: TASK-75304
 title: 'slband-ratchet: plan attack equals a profile band for every class and table'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
@@ -22,6 +22,7 @@ result: "test merged, not verified live: TestBandRatchet walks the 19 main_attac
 partial: true
 partial_reason: 'live box open: lane-lab metric read after the closing cards merge'
 live_check: "lane-lab: metric of the card read on the next arm group"
+evidence: "merge 2ceaf76f3e of agent/slband-ratchet on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "internal/combat/bandratchet_test.go"
 exclusive: []

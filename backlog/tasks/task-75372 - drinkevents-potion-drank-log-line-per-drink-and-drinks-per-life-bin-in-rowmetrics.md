@@ -1,7 +1,7 @@
 ---
 id: TASK-75372
 title: 'drinkevents: potion: drank log line per drink and drinks per life bin in rowmetrics'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:54:00Z'
@@ -29,7 +29,7 @@ owns:
   - "tools/provingground/rowmetrics_test.py"
 exclusive: []
 contracts: []
-evidence: go test -p 1 ./internal/combat; python3 -I tools/provingground/rowmetrics_test.py; bash tools/provingground/rowmetrics_test.sh
+evidence: "go test -p 1 ./internal/combat; python3 -I tools/provingground/rowmetrics_test.py; bash tools/provingground/rowmetrics_test.sh; merge eae5a90bbc of agent/drinkevents on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

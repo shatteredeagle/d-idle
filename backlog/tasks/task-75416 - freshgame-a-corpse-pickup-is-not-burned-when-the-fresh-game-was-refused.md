@@ -1,7 +1,7 @@
 ---
 id: TASK-75416
 title: 'freshgame: a corpse pickup is not burned when the fresh game was refused'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:26:00Z'
@@ -19,7 +19,7 @@ lane: next
 verify: live
 verified: offline
 result: "merged, not verified live: a refused fresh game keeps the corpse pickup pending with 0 tries and retries after the wait"
-evidence: go test -short -p 1 ./internal/bot ok; TestCorpseResetRetriesRefusedFreshGame; preflight-local clean
+evidence: "go test -short -p 1 ./internal/bot ok; TestCorpseResetRetriesRefusedFreshGame; preflight-local clean; merge 14b2587429 of agent/freshgame on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned run: no 'fresh game ignored' followed by a pickup that gives up (not seen in the 2026-12-18 logs)"

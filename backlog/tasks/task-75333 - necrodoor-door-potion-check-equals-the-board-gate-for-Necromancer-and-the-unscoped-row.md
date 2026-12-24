@@ -1,7 +1,7 @@
 ---
 id: TASK-75333
 title: 'necrodoor: door potion check equals the board gate for Necromancer and the unscoped row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:52:00Z'
@@ -18,7 +18,7 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21); coordinator 
 branch: agent/necrodoor
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/boss (TestEncounterDoorPotionLine, TestRestockVisitDoorLineNecroAmazon); effcfg --app 63982604183e
+evidence: "go test -count=1 -p 1 ./internal/boss (TestEncounterDoorPotionLine, TestRestockVisitDoorLineNecroAmazon); effcfg --app 63982604183e; merge 54544b8859 of agent/necrodoor on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: offline
 result: "merged, not verified live: Andariel door pullMinPotions 6 -> 1 on the Necromancer and unscoped (Amazon, Assassin, Druid) rows as data; Paladin stays 6; hash unchanged 63982604183e"

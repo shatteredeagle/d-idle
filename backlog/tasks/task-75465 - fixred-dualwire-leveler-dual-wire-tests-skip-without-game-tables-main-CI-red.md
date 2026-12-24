@@ -1,7 +1,7 @@
 ---
 id: TASK-75465
 title: 'fixred-dualwire: leveler dual-wire tests skip without game tables (main CI red)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:10:00Z'
@@ -20,7 +20,7 @@ verify: live
 fixes: main-red
 verified: U
 result: "merged, not verified live: all 3 table-dependent tests in dualwire_test.go skip via gear.Available(); tables present here so they ran and passed; skip path itself not exercised"
-evidence: "go test -p 1 ./internal/leveler ok; go vet ok; gofmt clean; main CI check pending (live check #2 open)"
+evidence: "go test -p 1 ./internal/leveler ok; go vet ok; gofmt clean; main CI check pending (live check #2 open); merge 5880a7c538 of agent/fixred-dualwire on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "main CI test job on the merge of this branch passes (internal/leveler no longer panics without tables)"

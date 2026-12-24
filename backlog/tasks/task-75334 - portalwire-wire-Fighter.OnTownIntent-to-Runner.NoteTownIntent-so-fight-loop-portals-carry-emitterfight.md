@@ -1,7 +1,7 @@
 ---
 id: TASK-75334
 title: 'portalwire: wire Fighter.OnTownIntent to Runner.NoteTownIntent so fight-loop portals carry emitter=fight'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T21:15:00Z'
@@ -18,7 +18,7 @@ no_milestone: "Fable review R3 card 7 follow-up; coordinator 2026-12-21 22:15"
 branch: agent/portalwire
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 -short ./cmd/d2bot ./internal/bot ./internal/combat (worker host) ok; TestWireTownIntent
+evidence: "go test -count=1 -p 1 -short ./cmd/d2bot ./internal/bot ./internal/combat (worker host) ok; TestWireTownIntent; merge 3881f20fe9 of agent/portalwire on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: offline
 result: "merged, not verified live: Fighter.OnTownIntent wired to Runner.NoteTownIntent at the d2d and live bot.New sites via nil-safe wireTownIntent; logs only, config hash unchanged"

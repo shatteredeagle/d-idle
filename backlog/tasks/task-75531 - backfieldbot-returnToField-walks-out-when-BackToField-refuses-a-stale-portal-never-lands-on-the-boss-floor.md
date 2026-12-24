@@ -1,7 +1,7 @@
 ---
 id: TASK-75531
 title: 'backfieldbot: returnToField walks out when BackToField refuses a stale portal, never lands on the boss floor'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:11:00Z'
@@ -16,7 +16,7 @@ card: "backfieldbot"
 no_milestone: "from the druidlev study, bot companion of backfieldhero"
 branch: agent/backfieldhero
 lane: next
-evidence: "go test -p 1 ./internal/bot ./internal/town ok; backfieldbot_test.go (Sorceress+Paladin: stale walks, too_weak refusal, matching portal unchanged); effcfg --app --check 91c76e41246d"
+evidence: "go test -p 1 ./internal/bot ./internal/town ok; backfieldbot_test.go (Sorceress+Paladin: stale walks, too_weak refusal, matching portal unchanged); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: U
 result: "merged, not verified live: returnToField walks (travelTo) on town.ErrPortalStale and returns a too_weak refusal without a portal retry; the corpse run (loop.go) walks on it too; cmd/d2bot bossstage keeps failing the trip on it (never a portal to the boss floor); hash 91c76e41246d unchanged"
