@@ -376,7 +376,7 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
+| slshopleveler | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/shop_reserve_test.go` | - |
 | slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
@@ -454,6 +454,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57db5a6333 12-23 21:25 `Merge agent/slshopleveler: slshopleveler: owns the reserve test file` (slshopleveler)
 - fea6c54893 12-23 20:57 `Merge agent/nextpack: nextpack: next upstream pack pick (timedstate D4) and ranked others` (nextpack)
 - 922cc22eaa 12-23 20:45 `Merge agent/slmercgear: Merge branch 'main' into slmercgear` (slmercgear)
 - b0fab4d82c 12-23 20:43 `Merge branch 'main' into slmercgear` (-)
@@ -463,5 +464,4 @@
 - ee2554c66b 12-23 19:56 `Merge branch 'main' into slshop` (-)
 - ffedb23d26 12-23 19:08 `Merge agent/gsdefault: gsdefault: scenario run-label prediction treats an absent leveler.gearScore as its default 1` (gsdefault)
 - 77ea593a5e 12-23 16:53 `Merge agent/slandgate: slandgate: quests.andarielGateLevel defaults 0 (no level gate before Andariel, owner 2026-12-23); config_hash 428b3543027c` (slandgate)
-- b4a5fb4836 12-23 15:40 `Merge agent/pierceclose: Merge branch 'main' into pierceclose` (pierceclose)
 <!-- statusgen:end -->
