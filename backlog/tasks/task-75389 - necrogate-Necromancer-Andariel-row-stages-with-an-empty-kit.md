@@ -1,7 +1,7 @@
 ---
 id: TASK-75389
 title: 'necrogate: Necromancer Andariel row stages with an empty kit'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T16:53:00Z'
@@ -22,6 +22,7 @@ result: "merged, not verified live: Necromancer Andariel row pullMinPotions 1 ->
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned arm level.fresh-andariel-necro-b seeds 2860-2863 on the shipping engine: boss decision lines show antidotes and potions above 0 at stage-retreat, boss life at stage-retreat, zero writes after start"
+evidence: "merge 08f2c88177 of agent/necrokit on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "internal/boss/encounters.json"
   - "internal/boss/encclass_test.go"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75234
 title: 'bclean-verify1: backlog cleanup shard verify1 (92 cards)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:40:00Z'
@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "All 92 cards of shard verify1 examined: Done 26, Deferred 9, Verify kept 57 (2 needs-triage), table in docs/probes/backlog-cleanup-verify1-2026-12-20.md. Nothing verified live in this job; offline re-run of 8 packages ok on the builder."
-evidence: "python3 -I tools/backlog/check.py 0 findings; go test -p 1 of internal/watch, unlock, access, store, merc, invdesk ok at bd986c0417; tools/preflight-local.sh last line in the report"
+evidence: "python3 -I tools/backlog/check.py 0 findings; go test -p 1 of internal/watch, unlock, access, store, merc, invdesk ok at bd986c0417; tools/preflight-local.sh last line in the report; merge 4305a3e706 of agent/bclean-verify1 on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 ---
 
 ## Description

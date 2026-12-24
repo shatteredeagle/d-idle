@@ -1,7 +1,7 @@
 ---
 id: TASK-75356
 title: 'litwide: extend the class and skill literal ratchet to bot, town, loot, merc and resource'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:57:00Z'
@@ -18,7 +18,7 @@ branch: agent/litwide
 lane: next
 verified: U
 result: "PKGS now also covers bot, town, loot, merc, resource; baseline regenerated (class 84, skill 100 over all seven; the old combat+power skill figure 112 had drifted down to under 100 so the update also lowered it). Offline tool change, not verified live."
-evidence: "python3 -I tools/ci/literalcount.py; python3 -I tools/ci/test_literalcount.py (4 tests OK)"
+evidence: "python3 -I tools/ci/literalcount.py; python3 -I tools/ci/test_literalcount.py (4 tests OK); merge e03cc0b012 of agent/litwide on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 owns:
   - "tools/ci/literalcount.py"
   - "tools/ci/literalcount-baseline.json"

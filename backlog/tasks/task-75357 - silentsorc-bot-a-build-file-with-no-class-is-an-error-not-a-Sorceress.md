@@ -1,7 +1,7 @@
 ---
 id: TASK-75357
 title: 'silentsorc-bot: a build file with no class is an error, not a Sorceress'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T13:57:00Z'
@@ -25,7 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: ParseBuild errors naming the build when class is empty (no Sorceress default); merged, not verified live
-evidence: go test -p 1 ./internal/leveler; short tests of bot agency reach plandata points buildfile pass; TestParseBuildNeedsClass, TestEveryBuildFileHasClass
+evidence: "go test -p 1 ./internal/leveler; short tests of bot agency reach plandata points buildfile pass; TestParseBuildNeedsClass, TestEveryBuildFileHasClass; merge 2c1c245876 of agent/silentsorc-bot on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

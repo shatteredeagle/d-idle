@@ -1,7 +1,7 @@
 ---
 id: TASK-75418
 title: 'cheatsrespec: docs/cheats.md says the debug respec fallback is inert unless hero.respec ships'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:28:00Z'
@@ -22,6 +22,7 @@ result: "docs/cheats.md carries the sentence; claim re-read in code (V); no code
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none"
+evidence: "merge 280d64306c of agent/cheatsrespec on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 owns:
   - "docs/cheats.md"
 exclusive: []

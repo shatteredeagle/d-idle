@@ -1,7 +1,7 @@
 ---
 id: TASK-75536
 title: 'gsarmlog: a per-decision gear score log line with both scores (weights and derived) and gear_score as an int in the run record'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:01:00Z'
@@ -23,6 +23,7 @@ partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a gsarm arm with leveler.gearScore=2 logs one line per gear decision with both scores and the run record tells arm 1 from arm 2"
 started: 2026-12-23
+evidence: "merge 82e7dd50d2 of agent/gsarmlog on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "internal/scenario/runlabel.go"
   - "internal/scenario/runlabel_gearscore_test.go"

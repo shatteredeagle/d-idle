@@ -1,7 +1,7 @@
 ---
 id: TASK-75447
 title: 'doorwins: what wins at the Andariel door for the Sorceress (kit first, switches second)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:03:00Z'
@@ -38,7 +38,7 @@ owns:
   - "data/seeds/heldout.d/doorwins.json"
 exclusive: []
 contracts: []
-evidence: docs/probes/doorwins-2026-12-22.md from the lane-lab partial door grid; tools/preflight-local.sh clean
+evidence: "docs/probes/doorwins-2026-12-22.md from the lane-lab partial door grid; tools/preflight-local.sh clean; merge f51939ea72 of agent/doorwins on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

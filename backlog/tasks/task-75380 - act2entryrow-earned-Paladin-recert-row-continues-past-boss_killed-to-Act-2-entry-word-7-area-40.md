@@ -1,7 +1,7 @@
 ---
 id: TASK-75380
 title: 'act2entryrow: earned Paladin recert row continues past boss_killed to Act 2 entry (word 7, area 40)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:05:00Z'
@@ -23,7 +23,7 @@ partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Paladin run shows the Act 2 entry assert GREEN with writes after start: 0"
 controls: TODO
-evidence: "go run ./cmd/d2scenario run -dry-run -id level.fresh-andariel-b-recert-act2 (2 runs, seeds 6168 6169); go test -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write adds one row with the same hash as the old row"
+evidence: "go run ./cmd/d2scenario run -dry-run -id level.fresh-andariel-b-recert-act2 (2 runs, seeds 6168 6169); go test -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write adds one row with the same hash as the old row; merge 3b8dcd90da of agent/act2entryrow on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"

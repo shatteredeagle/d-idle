@@ -1,11 +1,11 @@
 ---
 id: TASK-74697
 title: 'uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:45:00Z'
-updated_date: '2026-12-23T00:07:00Z'
+updated_date: "2026-12-24T18:00:00Z"
 labels:
   - bot
   - feature
@@ -25,7 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "superseded: the 0.55 backdrop under the text (the overlap seen in the 2026-12-16 real-art look) no longer exists. uiarthero3 (73a5c048f2, 8971e26896, 23dc1e66be) stopped drawing the backdrop under the identity lines and lays each stat value on its panel-char box; uiarthero4 (a6dfe6f09c) moved the box rects to ones measured in the served 320x432 picture; herostatui (#3530) and herostatlook (#3541) only filled rows and looked at the result. Confirmed by code read (ui/lib/panels/hero_section.dart heroFrameBackdrop, _in rects, CharacterSheetFrame) and the tests ui/test/uiarthero3_test.dart 'every value sits in its box rect at 1x' and ui/test/uiarthero4_test.dart, NOT by a new visual check; the earlier real-art look verdict (art loads, class art fine) stands; classtab Menu0 was never used or seen (U), not part of what this closes. Card-only branch, no code change."
-evidence: code read of ui/lib/panels/hero_section.dart at origin/main d30df28a18; git log of that file; tests named above not re-run in this branch
+evidence: "code read of ui/lib/panels/hero_section.dart at origin/main d30df28a18; git log of that file; tests named above not re-run in this branch; merge cbf319c05d of agent/uiarthero2close on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-75377
 title: 'act1epicdoc: epic-act1 Blockers and act page to the real state'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:58:00Z'
@@ -28,7 +28,7 @@ owns:
   - "docs/act1check.md"
 exclusive: []
 contracts: []
-evidence: data/questboard/act1.json read; docs/epics/epic-act1.md diff
+evidence: "data/questboard/act1.json read; docs/epics/epic-act1.md diff; merge c240b9d5c8 of agent/act1docs on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

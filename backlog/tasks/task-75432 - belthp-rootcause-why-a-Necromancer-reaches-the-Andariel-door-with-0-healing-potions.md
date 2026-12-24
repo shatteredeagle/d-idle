@@ -1,7 +1,7 @@
 ---
 id: TASK-75432
 title: 'belthp-rootcause: why a Necromancer reaches the Andariel door with 0 healing potions'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:46:00Z'
@@ -28,7 +28,7 @@ owns:
   - "backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md"
 exclusive: []
 contracts: []
-evidence: bot.log.zst of arm 2863 scripted read; docs/probes/belthp-rootcause-2026-12-22.md
+evidence: "bot.log.zst of arm 2863 scripted read; docs/probes/belthp-rootcause-2026-12-22.md; merge e185826bdf of agent/beltrootcause on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-lab
 milestone: m-8
-dependencies:
-  - TASK-75136
+dependencies: []
 priority: medium
 ordinal: 69066000
 card: "dxsetupfile"

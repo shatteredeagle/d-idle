@@ -1,7 +1,7 @@
 ---
 id: TASK-75336
 title: 'goalpatch: goal.go reads the drink lines through the hero resolver'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:10:00Z'
@@ -17,7 +17,7 @@ no_milestone: "SoloLeveling drink alignment (owner D1-D5 follow-up, synthesis th
 branch: agent/goalpatch
 lane: next
 ship: on
-evidence: the worker host go vet and go test -count=1 -p 1 ./internal/bot ok 247s; tests TestRunnerDrinkLinesFollowTheResolver, TestGoalSitesReadSnapTuning, windows-check ok
+evidence: "the worker host go vet and go test -count=1 -p 1 ./internal/bot ok 247s; tests TestRunnerDrinkLinesFollowTheResolver, TestGoalSitesReadSnapTuning, windows-check ok; merge 70ba99e30a of agent/goalpatch on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: offline
 partial: true

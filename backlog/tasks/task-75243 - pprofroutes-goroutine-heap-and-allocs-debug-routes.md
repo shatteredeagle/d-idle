@@ -1,7 +1,7 @@
 ---
 id: TASK-75243
 title: 'pprofroutes: goroutine, heap and allocs debug routes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:01:00Z'
@@ -17,7 +17,7 @@ no_milestone: "small debug addition"
 branch: agent/pprofroutes
 lane: next
 ship: on
-evidence: go test ./internal/watch TestProfilerPprofRoutes, TestRouteTable
+evidence: "go test ./internal/watch TestProfilerPprofRoutes, TestRouteTable; merge 37260e60c7 of agent/pprofroutes on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 result: merged, not verified live (offline handler tests only; needs D2BOT_PPROF_HTTP=1 on a real bot)
 verified: U
 owns:

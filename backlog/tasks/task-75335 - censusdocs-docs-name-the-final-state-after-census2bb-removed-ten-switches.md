@@ -1,7 +1,7 @@
 ---
 id: TASK-75335
 title: 'censusdocs: docs name the final state after census2bb removed ten switches'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:09:00Z'
@@ -29,7 +29,7 @@ owns:
   - "docs/campaign.md"
 exclusive: []
 contracts: []
-evidence: grep -nE 'boss\.pullHold|boss\.restockVisit|boss\.mercShare|quests\.gateOverWall|quests\.talkVerb|bot\.fieldPauseWatch|bot\.corpseResetFirst|bot\.saveAtSplit|bot\.invariants|campaign\.imbueNeedsMerc' docs/invariants.md docs/splits.md docs/campaign.md returns nothing; tools/preflight-local.sh clean
+evidence: "grep -nE 'boss\\.pullHold|boss\\.restockVisit|boss\\.mercShare|quests\\.gateOverWall|quests\\.talkVerb|bot\\.fieldPauseWatch|bot\\.corpseResetFirst|bot\\.saveAtSplit|bot\\.invariants|campaign\\.imbueNeedsMerc' docs/invariants.md docs/splits.md docs/campaign.md returns nothing; tools/preflight-local.sh clean; merge 52469fbcf3 of agent/censusdocs on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

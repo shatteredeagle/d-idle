@@ -1,7 +1,7 @@
 ---
 id: TASK-75383
 title: 'splitsledger: d2splits promote reads Earned provenance from out/ledger.jsonl'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:06:00Z'
@@ -28,7 +28,7 @@ owns:
   - "cmd/d2splits/main.go"
 exclusive: []
 contracts: []
-evidence: go test -p 1 ./cmd/d2splits ./internal/splits/...
+evidence: "go test -p 1 ./cmd/d2splits ./internal/splits/...; merge 290befdb81 of agent/splitsledger on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

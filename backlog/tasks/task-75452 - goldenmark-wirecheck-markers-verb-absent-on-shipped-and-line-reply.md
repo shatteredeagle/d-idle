@@ -1,7 +1,7 @@
 ---
 id: TASK-75452
 title: 'goldenmark: wirecheck markers verb-absent-on-shipped and line-reply'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:39:00Z'
@@ -28,7 +28,7 @@ owns:
   - "internal/d2dctl/testdata/wire"
 exclusive: []
 contracts: []
-evidence: go test -p 1 ./cmd/d2ddet ./internal/d2dctl; tools/d2ddet/wirecheck.sh twice, exit code 0 each
+evidence: "go test -p 1 ./cmd/d2ddet ./internal/d2dctl; tools/d2ddet/wirecheck.sh twice, exit code 0 each; merge a4a89faf26 of agent/goldenmark on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

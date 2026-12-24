@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-75478
+dependencies: []
 priority: medium
 ordinal: 69328000
 card: "slcharms"

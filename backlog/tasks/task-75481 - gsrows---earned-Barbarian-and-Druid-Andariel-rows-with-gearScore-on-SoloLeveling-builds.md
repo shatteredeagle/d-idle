@@ -1,7 +1,7 @@
 ---
 id: TASK-75481
 title: "gsrows: earned Barbarian and Druid Andariel rows with gearScore on, SoloLeveling builds"
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T01:54:00Z'
@@ -20,6 +20,7 @@ partial_reason: "card only, work not started; stays open after the board batch m
 result: 'merged, not verified live; earned runs by lane-lab pending. Rows level.fresh-andariel-bar-b (sololeveling_barbarian_start) and -dru-b (sololeveling_druid_start) in levelfresh.json; tiers.json and setup-banked.tsv rows added (preflight needs them). Seeds 6270-6273 and 6280-6283 are placeholders, unregistered.'
 lane: next
 verified: U
+evidence: "merge df68b7a3ce of agent/gsrows on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75512
 title: 'sorcdoor1: Fire Ball Sorceress ND6110 never reached Andariel in 4000 game minutes: 9 deaths and door loops in Catacombs Level 1, 256 new games'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-23T06:26:00Z'
@@ -18,8 +18,9 @@ branch: agent/board-1223b
 lane: next
 verified: U
 partial: true
-partial_reason: "card filed, work not started (lab lane files bug cards only)"
-result: "not started: card only. Study 2026-12-23 (docs/probes/sorcdoor1-cause-2026-12-23.md): gatedoor.go is NOT the cause; the door lines were symptoms. Cause: the caster life-100 floor on the underground_passage road kept the hero out of the Catacombs road (first 48% of the run), plus the tapper stopping at minute 940. Floor/table choice is an OWNER decision, not yet made."
+partial_reason: "closed as superseded by owner decision 2026-12-24 (groomapply1224): box 2 (rerun of seed 6110 on a fixed pin) was not run on this card; the later Sorc 6704 arm on current main reaching Andariel is the evidence, taken from the owner brief and the 18-runs note of docs/research/sl-andariel-retreat-2026-12-24.md (U: its log dir is absent, not reproduced here)"
+result: "superseded, closed Done (owner 2026-12-24): the cause named by docs/probes/sorcdoor1-cause-2026-12-23.md (caster life-100 floor on the underground_passage road) was removed by slroadfloors (TASK-75587, route.roadFloorsOff default 1, merge 4181c88c9a on origin/main, V git log), which is the floor/table owner decision this card waited for; the Sorceress arm 6704 on current main reached Andariel (18 Andariel runs, per the owner brief; U, log not reproduced). Box 1 ticked (cause study); box 2 left unticked, partial."
+evidence: "merge 4181c88c9a (agent/slroadfloors) and merge ee629c84c8 (agent/sorcdoor1study) on origin/main (V); docs/probes/sorcdoor1-cause-2026-12-23.md; Sorc 6704 Andariel arm: docs/research/sl-andariel-retreat-2026-12-24.md line 68 calls the 18 runs the card's text (U)"
 owns:
   - "internal/nav/gatedoor.go"
 exclusive: []
@@ -36,6 +37,6 @@ Note 2026-12-23 (coordinator): `internal/nav/gatedoor.go` is NOT the cause (the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cause of the Catacombs Level 1 loop named from this log (U today)
+- [x] #1 cause of the Catacombs Level 1 loop named from this log (U today)
 - [ ] #2 rerun of seed 6110 on a fixed pin reaches an Andariel boss attempt
 <!-- AC:END -->

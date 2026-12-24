@@ -1,7 +1,7 @@
 ---
 id: TASK-75463
 title: 'cgdeploy: codegraph usage recording, init helper and counter for the 2027-01-19 review'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:56:00Z'
@@ -30,7 +30,7 @@ owns:
   - "tools/codegraph-count_test.sh"
 exclusive: []
 contracts: []
-evidence: bash tools/codegraph-init_test.sh; bash tools/codegraph-count_test.sh
+evidence: "bash tools/codegraph-init_test.sh; bash tools/codegraph-count_test.sh; merge 307ef90c37 of agent/cgdeploy on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

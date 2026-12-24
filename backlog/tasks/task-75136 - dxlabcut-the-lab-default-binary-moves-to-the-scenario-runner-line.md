@@ -1,11 +1,11 @@
 ---
 id: TASK-75136
 title: 'dxlabcut: the lab default binary moves to the scenario-runner line'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:11:00Z'
-updated_date: '2026-12-22T19:59:00Z'
+updated_date: "2026-12-24T18:00:00Z"
 labels:
   - d2d
   - d2d-measure
@@ -22,8 +22,8 @@ verified: U
 partial: true
 partial_reason: 'AC2 met (8 scenarios, old vs new equal, 404a771333). Open: AC1 wirecheck after wirefix #3994 merges, AC3 the flip at the paired-batch boundary (lab idle, about 16:00) with the coordinator told first; the clean candidate is installed, NOT flipped. See docs/probes/dx-labcut.md'
 result: 'flipped 23:06 EST 2026-12-22 by night.sh flip --go: d2d.current -> d2d.cmdfeed-ff1c0d9c-clean-linuxbuild (sha256 a04d14a4dd95), old line20261209 binary beside it, wirecheck on the link exit 0, pinned arms untouched (36 of 36 named the pin); rollback in the fork bin directory: ln -sfn d2d.line20261209-e882f88b-linuxbuild d2d.current. Nothing earned or gated ran on it; product pin unchanged. Verified: link and wirecheck (V); not verified live: a first night run on the new default'
-evidence: 'docs/probes/dx-labcut.md; input_items_diff_d2d.py and d2ddet wirecheck on 6 binaries'
-controls: TODO
+evidence: "docs/probes/dx-labcut.md; input_items_diff_d2d.py and d2ddet wirecheck on 6 binaries; merge 5b8e1eb8eb of agent/dxlabcut5 on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
+controls: "free: tooling card (binary default moves to the scenario runner line), no measured run on it; the flip is recorded in docs/probes/dx-labcut.md"
 owns:
   - "docs/probes/dx-labcut.md"
   - "docs/probes/dx-wirelive.md"

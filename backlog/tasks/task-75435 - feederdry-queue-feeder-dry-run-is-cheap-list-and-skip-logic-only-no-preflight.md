@@ -1,7 +1,7 @@
 ---
 id: TASK-75435
 title: 'feederdry: queue-feeder --dry-run is cheap (list and skip logic only, no preflight)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:55:00Z'
@@ -28,7 +28,7 @@ owns:
   - "docs/process/queue-feeder.md"
 exclusive: []
 contracts: []
-evidence: bash tools/queue-feeder_test.sh; bash tools/idle-report_test.sh
+evidence: "bash tools/queue-feeder_test.sh; bash tools/idle-report_test.sh; merge dcf9b10201 of agent/feederdry on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-75482
 title: "slbuildsdata: shipped class default builds move to the sololeveling_* builds"
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T01:55:00Z'
@@ -18,7 +18,7 @@ branch: agent/slbuildsdata
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
 result: "merged, not verified live: classDefault of Sorceress, Necromancer, Amazon, Assassin, Barbarian and Druid is the sololeveling_<class>_start build (Paladin untouched, D4); config_hash 685ac74c3abd -> 157ed4f0f070; weights rows added for sololeveling_druid_fury, _druid_rabies (melee) and _necromancer_bonefinal (caster), V read of BF line 7-8"
-evidence: "go test -p 1 ./internal/plandata ./internal/gearscore ./internal/leveler; go test -run 'Default|Catalog|ClassDefault|Plan' ./cmd/d2bot; go run ./cmd/effcfg --app --check"
+evidence: "go test -p 1 ./internal/plandata ./internal/gearscore ./internal/leveler; go test -run 'Default|Catalog|ClassDefault|Plan' ./cmd/d2bot; go run ./cmd/effcfg --app --check; merge 4f0582369d of agent/slbuildsdata on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 lane: next
 verified: U
 owns:

@@ -1,7 +1,7 @@
 ---
 id: TASK-75455
 title: 'armspause: amended A3, bot.deathPauseResumeMin allowed in new lab arms'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:51:00Z'
@@ -22,6 +22,7 @@ result: 'arms.txt allow line plus 8 arm lines, checker and tests updated; offlin
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "next group launcher dry-run prints knobs=bot.deathPauseResumeMin=30 and knobs3way passes"
+evidence: "merge 0e97b2917a of agent/armspause on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "tools/provingground/arms.txt"
   - "tools/ci/knobs3way_check.py"

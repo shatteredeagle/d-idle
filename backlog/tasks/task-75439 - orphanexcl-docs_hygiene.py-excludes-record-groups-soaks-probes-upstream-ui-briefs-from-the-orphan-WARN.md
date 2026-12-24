@@ -1,7 +1,7 @@
 ---
 id: TASK-75439
 title: 'orphanexcl: docs_hygiene.py excludes record groups (soaks, probes, upstream, ui briefs) from the orphan WARN'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:11:00Z'
@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs_hygiene.py skips ORPHAN_SKIP_PREFIXES (soaks, probes, upstream, ui briefs); orphan WARNs 136 -> 67; verified offline, not live"
-evidence: "python3 -I tools/ci/test_docs_hygiene.py and test_docs_hygiene_statusdiff.py OK; docs_hygiene.py before/after"
+evidence: "python3 -I tools/ci/test_docs_hygiene.py and test_docs_hygiene_statusdiff.py OK; docs_hygiene.py before/after; merge 2210fc50f4 of agent/orphanexcl on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 ---
 
 ## Description

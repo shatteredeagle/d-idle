@@ -1,7 +1,7 @@
 ---
 id: TASK-75341
 title: 'barbduals-wire: ChooseGear puts SecondWeapon in the left hand'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T03:05:00Z'
@@ -23,6 +23,7 @@ result: "merged, not verified live: ChooseGearFor(build, clvl, eq, pack) puts ge
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: fresh Barbarian wears two one-hand weapons from clvl 18 and casts Double Swing, log line of the off-hand swap"
+evidence: "merge 340f02036b of agent/barbduals-wire on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 owns:
   - "internal/leveler/score.go"
   - "internal/leveler/equip.go"

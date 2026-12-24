@@ -1,7 +1,7 @@
 ---
 id: TASK-75529
 title: 'backfieldhero: Town.BackToField refuses a standing portal whose recorded source differs from the wanted level'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:09:00Z'
@@ -16,7 +16,7 @@ card: "backfieldhero"
 no_milestone: "from the druidlev study, ranked fix 1 (hero half)"
 branch: agent/backfieldhero
 lane: next
-evidence: "go test -p 1 ./internal/town ok (TestBackToFieldRefusesStandingPortalFromOtherLevel, MatchingPortalStillTaken; Sorceress+Druid); effcfg --app --check 91c76e41246d"
+evidence: "go test -p 1 ./internal/town ok (TestBackToFieldRefusesStandingPortalFromOtherLevel, MatchingPortalStillTaken; Sorceress+Druid); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live
 verified: U
 result: "merged, not verified live: BackToField returns ErrPortalStale (no click) when the recorded portalFrom differs from the wanted level, any level; hash 91c76e41246d unchanged"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75582
 title: 'act2rows1: Act 2 R1 rows (Paladin from earned act2 entry save, Sorceress fresh, Sorceress vitfirst control) and seeds 6700-6707'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-23T16:10:00Z'
@@ -31,7 +31,7 @@ owns:
   - "data/seeds/heldout.d/act2verify.json"
 exclusive: []
 contracts: []
-evidence: d2scenario validate ok 441; go test -p 1 ./internal/scenario ./cmd/d2scenario ok; setup-golden -write; effcfg --app --check 91c76e41246d
+evidence: "d2scenario validate ok 441; go test -p 1 ./internal/scenario ./cmd/d2scenario ok; setup-golden -write; effcfg --app --check 91c76e41246d; merge e2eec15b6d of agent/act2rows1 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 ---
 
 ## Description

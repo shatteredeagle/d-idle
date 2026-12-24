@@ -1,7 +1,7 @@
 ---
 id: TASK-75478
 title: "gswtsl: per-class SoloLeveling gear weights in weights.json"
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T01:51:00Z'
@@ -18,7 +18,7 @@ branch: agent/gswtsl
 result: 'merged, not verified live: weights.json now holds SoloLeveling per-class (caster flag, Assassin FCR/IAS override) and per-build rows from Kolbot-SoloPlay DynamicTiers.js, every number cited in internal/gearscore/SOURCES.md. Mapped (V): all 7 classes, 29 build ids. U: merc row, FRW always counted, belt column = 4 x 1.55, weapon base damage via AvgDamage, key skills 75, CTC/charged/final-gear/secondary not mapped. The leveler adapter still fills only life, mana, defense, resist, damage, belt, so FCR/IAS/leech/skills terms are inert until lane-bot extends internal/leveler/gearscore.go; Casters now weigh weapon base damage 0. Signature unchanged (Hero.Build optional).'
 lane: next
 verified: U
-evidence: 'go test -p 1 ./internal/gearscore/ ./internal/questboard/; tools/preflight-local.sh'
+evidence: "go test -p 1 ./internal/gearscore/ ./internal/questboard/; tools/preflight-local.sh; merge a7a08b280b of agent/gswtsl on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 owns:
   - "internal/gearscore/"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-75217
 title: 'necroband: ratchet test, plan attack equals profile band for all 12 Necromancer tables, fix the summoner bands'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:16:00Z'
@@ -17,9 +17,10 @@ card: "necroband"
 branch: agent/necroband
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/combat ./internal/agency; go run ./cmd/effcfg --app --check (config 39f8bed6fe65 before and after)
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/agency; go run ./cmd/effcfg --app --check (config 39f8bed6fe65 before and after); merge d870876cd5 of agent/necroband on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verified: U
 result: "merged, not verified live: summoner profile band [Teeth, Corpse Explosion, Attack] when Corpse Explosion is known, TestNecroBandRatchet over the 12 Necromancer tables, no known exceptions; CFG hash unchanged (39f8bed6fe65). AC 3 live stays open"
+live_check: "planner shadow agree line true from clvl 15 in the earned run"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/necroband_test.go"
