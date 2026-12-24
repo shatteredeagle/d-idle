@@ -1,10 +1,13 @@
 ---
 id: TASK-75715
-title: 'd4narrow: narrow the Taunt D4 pack claim, AiCurseDivisor check, gate-4 card draft'
-status: Proposed
+title: >-
+  d4narrow: narrow the Taunt D4 pack claim, AiCurseDivisor check, gate-4 card
+  draft
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T02:14:00Z'
+updated_date: '2026-12-24T03:10:00Z'
 labels:
   - docs
   - research
