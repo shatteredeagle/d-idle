@@ -409,7 +409,6 @@
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
-| slkitfloor | proposed | - | `docs/research/sl-kit-floor-2026-12-24.md` | - |
 | recheckpr3 | proposed | - | `docs/upstream/recheck-pr3-statehash-2026-12-24.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
