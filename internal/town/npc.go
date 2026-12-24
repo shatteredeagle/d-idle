@@ -183,6 +183,7 @@ func fieldNPC(classes []int, area int) bool {
 func (t *Town) openNPC(ctx context.Context, classes []int, approx input.Point) (d2.Unit, error) {
 	var last error = ErrNoNPC
 	start := t.e.Clock.Now()
+	waited := false // the presets are waited for once per call
 	for try := 0; try < t.tune().NPCOpenTries; try++ {
 		if err := ctx.Err(); err != nil {
 			return d2.Unit{}, err
@@ -205,6 +206,19 @@ func (t *Town) openNPC(ctx context.Context, classes []int, approx input.Point) (
 			}
 		}
 		npc, ok := findNPC(s, classes)
+		if !ok && approx == (input.Point{}) && !waited {
+			// neither the unit table nor the presets know him: the level data of this entry may still be loading
+			waited = true
+			p, werr := t.awaitPreset(ctx, classes)
+			if werr != nil && !errors.Is(werr, ErrNoNPC) {
+				return d2.Unit{}, werr
+			}
+			approx = p
+			if s, err = t.current(); err != nil {
+				return d2.Unit{}, err
+			}
+			npc, ok = findNPC(s, classes)
+		}
 		if err := t.approach(ctx, npc, ok, approx); err != nil {
 			last = fmt.Errorf("%w: %v", ErrNoNPC, err)
 			t.e.Log.Warn("npc: walk failed", "classes", classes, "try", try+1, "seen", ok, "err", err)
@@ -585,17 +599,8 @@ func (t *Town) openShop(ctx context.Context, classes []int, approx input.Point) 
 
 // presetPos is the fallback for a unit that is not in the unit table yet: its preset position from the map
 // reader (absolute subtiles of THIS game, so it follows the seed). Zero Point when unknown. presetsFn is a test seam.
-func (t *Town) presetPos(kind int, ids []int) input.Point {
-	var ps []d2map.Preset
-	switch {
-	case t.presetsFn != nil:
-		ps = t.presetsFn()
-	case t.e.World != nil:
-		_, _ = t.e.World.Update()
-		if lm := t.e.World.Current(); lm != nil {
-			ps = lm.Presets
-		}
-	}
+func (t *Town) presetPos(kind int, ids []int, force bool) input.Point {
+	ps := t.presets(force)
 	for _, id := range ids {
 		for _, p := range ps {
 			if p.Kind == kind && p.ID == id {
@@ -606,8 +611,12 @@ func (t *Town) presetPos(kind int, ids []int) input.Point {
 	return input.Point{}
 }
 
-func (t *Town) npcPreset(classes ...int) input.Point { return t.presetPos(d2map.PresetNPC, classes) }
-func (t *Town) objPreset(class int) input.Point      { return t.presetPos(d2map.PresetObject, []int{class}) }
+func (t *Town) npcPreset(classes ...int) input.Point {
+	return t.presetPos(d2map.PresetNPC, classes, false)
+}
+func (t *Town) objPreset(class int) input.Point {
+	return t.presetPos(d2map.PresetObject, []int{class}, false)
+}
 
 // spotOfClass and spotOfObject are the preset-based fallback positions (seed independent).
 func (t *Town) spotOfClass(class int) input.Point  { return t.npcPreset(class) }
