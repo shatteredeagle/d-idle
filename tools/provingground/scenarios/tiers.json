@@ -1841,6 +1841,31 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "act2v.amazon.r1.fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "act2v.assassin.r1.fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "act2v.barbarian.r1.fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "act2v.druid.r1.fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "act2v.necromancer.r1.fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "act2v.paladin.r1.from-earned-save": {
    "tier": "T4",
    "source": "map",
