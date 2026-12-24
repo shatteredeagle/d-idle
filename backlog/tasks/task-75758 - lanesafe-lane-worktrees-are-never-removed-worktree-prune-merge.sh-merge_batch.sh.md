@@ -23,6 +23,10 @@ verified: U
 owns:
   - "docs/agents/lane-worktrees.md"
 exclusive: []
+partial: true
+partial_reason: "ops-repo branch agent/lanesafe-ops is merged and activated by the owner by hand; box 2 stays open until then"
+result: "ops-repo branch agent/lanesafe-ops c5235c5e8 (not merged, not activated; offline tests only, not verified live)"
+evidence: "python3 -I tools/tests/test_worktree_prune.py 6 ok; python3 -I tools/tests/test_merge_batch.py 6 ok incl. test_lane_session_worktree_is_kept_detached; test_merge_sh.sh 80 pass 10 fail identical to master"
 contracts: []
 ---
 
