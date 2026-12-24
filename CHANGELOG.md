@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into slshop <!--sg:agent/slshop-->
 - gsdefault: scenario run-label prediction treats an absent leveler.gearScore as its default 1 <!--sg:agent/gsdefault-->
 - slandgate: quests.andarielGateLevel defaults 0 (no level gate before Andariel, owner 2026-12-23); config_hash 428b3543027c <!--sg:agent/slandgate-->
 - Merge branch 'main' into pierceclose <!--sg:agent/pierceclose-->
