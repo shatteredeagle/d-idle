@@ -409,6 +409,7 @@
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
+| slresupply | proposed | - | `docs/research/sl-resupply-stall-2026-12-24.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -455,6 +456,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8c4128d587 12-24 05:49 `Merge agent/slresupply: slresupply: why the town resupplying state stalls in Lut Gholein (research)` (slresupply)
 - 27a44e56c5 12-24 04:59 `Merge agent/pr3rebase: Merge branch 'main' into pr3rebase` (pr3rebase)
 - efe8683f6c 12-24 04:57 `Merge branch 'main' into pr3rebase` (-)
 - 14052d3d5d 12-24 04:44 `Merge agent/slretreat: slretreat: correct run counts` (slretreat)
@@ -464,5 +466,4 @@
 - eb6766c410 12-24 02:48 `Merge agent/recheckpr3: Merge branch 'main' into recheckpr3` (recheckpr3)
 - 05f48e1f78 12-24 02:45 `Merge branch 'main' into recheckpr3` (-)
 - 432af082db 12-24 02:43 `Merge agent/slkitfloor: Merge branch 'main' into slkitfloor` (slkitfloor)
-- c5109bc3d0 12-24 02:42 `Merge branch 'main' into slkitfloor` (-)
 <!-- statusgen:end -->
