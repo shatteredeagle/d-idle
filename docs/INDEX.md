@@ -1035,6 +1035,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
+- [hirepack-assessment-2026-12-23.md](upstream/hirepack-assessment-2026-12-23.md): Hire-list (Asheara) roll order: pack assessment, 2026-12-23 (status: current (card hirepack2, 2026-12-23, Sonnet; docs only: no build, no game, no emulator run, nothing pushed...)
 - [next-pack-pick-2026-12-23.md](upstream/next-pack-pick-2026-12-23.md): Next upstream pack: the pick, 2026-12-23 (status: current (card nextpack, 2026-12-23, Sonnet; docs only: no code, no build, no game, nothing pushed or...)
 - [offline-decomp21-2026-11-14.md](upstream/offline-decomp21-2026-11-14.md): Offline upstream work, 2026-11-14 (card decomp21, TASK-440, Sonnet) (status: current. Two pipeline items taken to "ready for the verifier" while the worker host was off limits (no...)
 - [pack-inventory-2026-12-17.md](upstream/pack-inventory-2026-12-17.md): Upstream pack inventory, 2026-12-17: every draft and decomp finding against the PR contract (status: current (card packinv, TASK-74897, 2026-12-17; corrected by card packinv2, TASK-74961, same day: the cairn...)
