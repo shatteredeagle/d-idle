@@ -40,6 +40,23 @@ var ErrNoRoom = errors.New("leveler: no room in the pack for the item")
 // Measured by TOWN (docs/town.md); armor and weapons VERIFIED LIVE there, misc UNVERIFIED.
 var ShopTabs = map[int]Pt{0: {X: 118, Y: 75}, 1: {X: 200, Y: 75}, 3: {X: 361, Y: 75}}
 
+// GearShopReserve is the gold that must stay in the pack after a vendor gear purchase, per difficulty (Normal, Nightmare,
+// Hell): owner decision 2026-12-23, SoloLeveling Town.shopItems (audit M6). Same values as the town's gearShopReserve
+// (internal/town/shop.go, which cannot be imported from here: town imports leveler); a follow-up card should make the
+// town read this table.
+var GearShopReserve = [...]int{10000, 20000, 30000}
+
+// ErrNoGearReserve: the difficulty has no reserve row, so nothing is bought.
+var ErrNoGearReserve = errors.New("leveler: no gear shop reserve for this difficulty")
+
+// ReserveBudget caps a shopping budget to the pack gold above the difficulty's reserve. Pure.
+func ReserveBudget(budget, gold int, d d2.Difficulty) (int, error) {
+	if d < 0 || int(d) >= len(GearShopReserve) {
+		return 0, fmt.Errorf("%w: %v", ErrNoGearReserve, d)
+	}
+	return max(min(budget, gold-GearShopReserve[d]), 0), nil
+}
+
 // PlanBuys picks vendor items worth buying with budget gold, best gain per gold first. Items already in the pack are
 // assumed worn first (Equip will do that), and each pick is assumed worn afterwards, so a second item for the same slot
 // must beat the first. Pure.
@@ -112,6 +129,18 @@ func (l *Leveler) Shop(ctx context.Context, v Vendor, budget int) (rep ShopRepor
 	if !s.Player.InTown() {
 		rep.Err = errors.New("leveler: shopping needs the town")
 		return
+	}
+	if l.e != nil && l.e.Tune != nil && !l.e.Tune.Resource.BotDecidesGear() {
+		return // the player decides equipment (docs/gear-policy.md)
+	}
+	if b, err := ReserveBudget(budget, s.Player.Gold, s.Player.Difficulty); err != nil {
+		rep.Err = err
+		return
+	} else if b < budget {
+		l.logf("gear reserve", "gold", s.Player.Gold, "budget", budget, "capped", b)
+		if budget = b; budget <= 0 {
+			return
+		}
 	}
 	if r := l.kitReserve(s); r > 0 {
 		capped := resource.GearBudget(budget, s.Player.Gold, r)
