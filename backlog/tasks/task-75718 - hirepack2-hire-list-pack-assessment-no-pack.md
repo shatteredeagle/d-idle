@@ -1,10 +1,11 @@
 ---
 id: TASK-75718
 title: 'hirepack2: hire-list pack assessment (no pack)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T03:17:00Z'
+updated_date: '2026-12-24T03:48:00Z'
 labels:
   - docs
   - research
