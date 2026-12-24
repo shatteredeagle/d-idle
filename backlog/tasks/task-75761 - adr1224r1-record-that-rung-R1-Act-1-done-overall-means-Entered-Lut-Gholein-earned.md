@@ -1,0 +1,44 @@
+---
+id: TASK-75761
+title: 'adr1224r1: record that rung R1 (Act 1 done overall) means Entered Lut Gholein, earned'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-24T21:01:00Z'
+labels:
+  - docs
+  - chore
+  - lane-ops
+dependencies: []
+allow-adr: true
+priority: medium
+ordinal: 69369000
+card: "adr1224r1"
+no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
+branch: agent/adr1224r1
+lane: next
+verify: live
+verified: U
+result: "merged line in docs/decisions.md: act proven = next act entered, earned; R1 = Entered Lut Gholein. Not verified live (docs only); owner reads the diff."
+evidence: "tools/preflight-local.sh on the worker host; diff of docs/decisions.md"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "owner reads the one-line diff"
+started: 2026-12-24
+owns:
+  - "docs/decisions.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner decision 2026-12-24 (two messages): (1) An act is PROVEN, for a class, when the character ENTERS THE NEXT ACT (earned): Act 1 is proven when it enters Lut Gholein (rung R1 = Entered Lut Gholein), Act 2 when it enters Kurast Docks, Act 3 when it enters the Pandemonium Fortress, Act 4 when it enters Harrogath. Act 5 is earned when Baal is killed and the portal is entered (the end). A quest kill such as Radament is no longer the gate. Supersedes the 2026-12-23 reading (R1 = Act 2 entered + Radament done). The 2026-12-14 freeze (no Act 3-5 quest chains) is NOT lifted by this: it states the criterion only. (2) Act 1 is done overall when every class has been proven that way. One index line in docs/decisions.md in the existing format (one line, may be long); allow-adr is set on this card.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 decisions.md has one index line: 2026-12-24 owner: an act is proven when the class enters the next act, earned (Act 5: Baal killed and the portal entered); so R1 = Entered Lut Gholein (supersedes the 2026-12-23 11:09 reading 'Act 2 entered + Radament done'); docs/research/act2-verification-plan-2026-12-23.md rung R1 gets a status banner pointing at it only if the card also owns that file (it does not: say so)
+- [ ] #2 Live check: owner reads the one-line diff (live check)
+<!-- AC:END -->
