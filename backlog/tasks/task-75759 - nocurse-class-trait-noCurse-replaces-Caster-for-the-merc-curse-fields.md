@@ -1,10 +1,11 @@
 ---
 id: TASK-75759
 title: 'nocurse: class trait noCurse replaces Caster for the merc curse fields'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T19:36:00Z'
+updated_date: '2026-12-24T21:45:00Z'
 labels:
   - bot
   - bot-fix

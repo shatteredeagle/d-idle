@@ -1,11 +1,13 @@
 ---
 id: TASK-48601
-title: "w-dualwield: dual-wield gate in gear.SkillUsable (itypeb), allowlisted shield kits"
-status: Deferred
+title: >-
+  w-dualwield: dual-wield gate in gear.SkillUsable (itypeb), allowlisted shield
+  kits
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:50:00Z'
-updated_date: '2026-12-15T20:54:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix
