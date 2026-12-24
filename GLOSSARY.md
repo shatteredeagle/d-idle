@@ -256,6 +256,30 @@ Kind classification: a champion (flag bit 2, no minions) is Elite plus a Champio
 **buy order**:
 The shop's purchase sequence when poor: healing potions to the kit target (up to 3) first, then a Town Portal scroll only when the gold left covers it plus `town.tpScrollPotions` (2) potions. Specs `town-basics`, `early-game-policy`; `docs/basics-audit.md`.
 
+**talk join**:
+The moment a player joins an NPC's talkers (`FUN_00572c10` calling `FUN_00576770`); upstream notes say game.exe rolls a hireling NPC's hire list there, before the Trade click, which would leave d2d's roll at talk start no deviation (S, upstream note; U in game.exe, not read). `docs/upstream/hirepack-assessment-2026-12-23.md` Finding 2.
+
+**object seed**:
+The one per-game seed (`FUN_00546fa0`) on which game.exe rolls a level's objects (shrines, chests' trap and lock and others) in its own creation order. The shrine differential proves "same row and same seed after, given this seed" (V, 0 of 100,000 on each of two seeds), not how many draws come before a shrine's roll (U). `docs/upstream/corpseshrine-assessment-2026-12-23.md`.
+
+**kit self-heal**:
+The route guard rule that relaxes the healing potion floor by one after the count stays under the floor for 5 game minutes (`relaxKit`, `internal/bot/kitrelax.go`, `route.kitRelaxMin`); with `town.beltTrigger` on (default 1) nothing reads the relaxed floor, so its log line is cosmetic (V by code reading, U not observed live). `docs/research/sl-kit-floor-2026-12-24.md`.
+
+**belt trigger**:
+SoloLeveling's single potion rule, kept as `town.beltTrigger` (default 1 since 2026-12-17): refuse or go to town only when the belt has no healing potion, not on a potion count (V `internal/task/route.go`, `docs/knobs.md`). Not the same layer as the kit self-heal. `docs/research/sl-kit-floor-2026-12-24.md`.
+
+**retreat line**:
+The life percent under which a staged boss row sends the hero back to the portal (row field `retreatPct`, raised by the crowd line and the no-potion line; V `internal/boss/encounter.go` `retreatLine`). `docs/research/sl-andariel-retreat-2026-12-24.md`.
+
+**door gate**:
+The potion, Town Portal and life check at the arrival point before the pull of a staged boss lair (`pullMinPotions` per row; a `pullMinTP` field is proposed, U). The research proposes making it a hard hold instead of a restock visit that fails (S, a proposal, not built). `docs/research/sl-andariel-retreat-2026-12-24.md`.
+
+**town hold**:
+The `lowLifeWait` state (also "wait_heal"): after `healFailLimit` (3) failed heal trips the hero stays in town for `lowLifeRetry` (2 minutes) in `StateResupplying`, which the 240 s watchdog does not see as progress (V `internal/bot/goal.go`, `observe.go`, Druid logs). SoloLeveling has no analogue (S). `docs/research/sl-resupply-stall-2026-12-24.md`.
+
+**broke rule**:
+SoloLeveling's `Check.brokeAf`: at clvl 15 and above with gold under 10,000 / 25,000 / 50,000 (Normal / Nightmare / Hell) the script chooser picks the gold farms (Blood Raven, Tristram, Countess) and a gold pickit line is added (V, SoloLeveling `Functions/Globals.js`). Whether we adopt it is an owner question, and the Act 2 equivalent is U. `docs/research/sl-resupply-stall-2026-12-24.md`.
+
 ### Milestones and decisions
 
 **M0 to M11**:
