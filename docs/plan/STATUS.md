@@ -333,7 +333,6 @@
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
-| mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |

@@ -389,8 +389,6 @@ internal/gearscore/combine.go  credit-runner  gscombine
 internal/gearscore/combine_test.go  credit-runner  gscombine
 internal/gearscore/derive_mana.go  credit-runner  gscombine
 internal/gearscore/weights.json  credit-runner  slcharms
-internal/itemreq/itemreq.go  credit-runner  mercstatreq
-internal/itemreq/itemreq_test.go  credit-runner  mercstatreq
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/judge.go  credit-runner  mercjudge

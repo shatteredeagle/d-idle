@@ -1,10 +1,11 @@
 ---
 id: TASK-75757
 title: 'mercstatreq: itemreq.Item carries the stats the merc score needs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T19:11:00Z'
+updated_date: '2026-12-24T23:37:00Z'
 labels:
   - bot
   - feature
