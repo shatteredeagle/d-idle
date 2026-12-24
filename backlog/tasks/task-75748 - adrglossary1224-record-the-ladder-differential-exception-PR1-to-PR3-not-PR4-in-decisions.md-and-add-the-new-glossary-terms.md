@@ -1,18 +1,21 @@
 ---
 id: TASK-75748
-title: 'adrglossary1224: record the ladder differential exception (PR1 to PR3, not PR4) in decisions.md and add the new glossary terms'
-status: In Progress
+title: >-
+  adrglossary1224: record the ladder differential exception (PR1 to PR3, not
+  PR4) in decisions.md and add the new glossary terms
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:24:00Z'
+updated_date: '2026-12-24T19:05:00Z'
 labels:
   - docs
   - chore
   - lane-ops
 dependencies: []
-allow-adr: true
 priority: medium
 ordinal: 69365000
+allow-adr: true
 card: "adrglossary1224"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/adrglossary1224
