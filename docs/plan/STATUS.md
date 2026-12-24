@@ -456,6 +456,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 922cc22eaa 12-23 20:45 `Merge agent/slmercgear: Merge branch 'main' into slmercgear` (slmercgear)
+- b0fab4d82c 12-23 20:43 `Merge branch 'main' into slmercgear` (-)
 - 33bcb85a70 12-23 20:18 `Merge agent/slpaldrink: Merge branch 'main' into slpaldrink` (slpaldrink)
 - 878364490c 12-23 20:14 `Merge branch 'main' into slpaldrink` (-)
 - f7742074e8 12-23 19:58 `Merge agent/slshop: Merge branch 'main' into slshop` (slshop)
@@ -464,6 +466,4 @@
 - 77ea593a5e 12-23 16:53 `Merge agent/slandgate: slandgate: quests.andarielGateLevel defaults 0 (no level gate before Andariel, owner 2026-12-23); config_hash 428b3543027c` (slandgate)
 - b4a5fb4836 12-23 15:40 `Merge agent/pierceclose: Merge branch 'main' into pierceclose` (pierceclose)
 - ab3c5b5250 12-23 15:37 `Merge branch 'main' into pierceclose` (-)
-- a8f42e3bd3 12-23 15:34 `Merge agent/act2fix2: Merge branch 'main' into act2fix2` (act2fix2)
-- 1e8174a28d 12-23 15:30 `Merge branch 'main' into act2fix2` (-)
 <!-- statusgen:end -->
