@@ -1,10 +1,11 @@
 ---
 id: TASK-75720
 title: 'corpseshrine: assess death-corpse D2 and shrine row roll as upstream packs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T03:27:00Z'
+updated_date: '2026-12-24T04:14:00Z'
 labels:
   - docs
   - research
