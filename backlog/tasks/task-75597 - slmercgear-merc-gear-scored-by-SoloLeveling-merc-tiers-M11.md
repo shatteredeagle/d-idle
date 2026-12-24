@@ -17,10 +17,9 @@ card: "slmercgear"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slmercgear
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: merc.Score(class, item) uses the SoloPlay mercscore weights (DynamicTiers.js:8-60) on the Item stats available (defense .05, life 2, resists 1.625 mean, damage 3, base 1); unknown class errors; stats Item lacks (IAS, CB, OW, LL, FHR, Str, Dex, all skills, auras, per-element resists) are UNVERIFIED gaps needing types.go"
 verified: U
+evidence: "go test -short -p 1 ./internal/merc on the worker host equivalent (offline, TestScore two classes, TestScoreUnknownClass); tools/preflight-local.sh"
 owns:
   - "internal/merc/gear.go"
 exclusive: []
@@ -37,5 +36,5 @@ Done when: data plus test on two merc types.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Merc items scored with SL merc weights, test on two merc types
+- [x] #1 Merc items scored with SL merc weights, test on two merc types
 <!-- AC:END -->

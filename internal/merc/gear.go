@@ -2,20 +2,51 @@ package merc
 
 import "fmt"
 
-// Gear policy. Weights are U judgments (docs/merc.md): defense and life first, then damage, resists in Hell only.
+// Gear policy: the merc score is Kolbot-SoloPlay's `mercscore` (libs/SoloPlay/Functions/DynamicTiers.js:7-114 at
+// 6ce7462, V read in this run), restricted to the stats merc.Item carries today.
 
-// Score is the merc-specific value of an item. Life counts 3 per point (it is rare on merc-wearable gear and the merc
-// has no mana), damage 2 per average point, defense 1, resists 2 per point in Hell only, an empty socket 5, and an
-// ethereal item 5 % more (no repair need for a merc's gear at this stage; its bonus defense is already in Defense).
-func Score(it Item, d Difficulty) float64 {
-	v := float64(it.Defense) + 3*float64(it.Life) + float64(it.DmgMin+it.DmgMax) + 5*float64(it.Sockets)
-	if d == Hell {
-		v += 2 * float64(it.Res)
+// mercWeights are SoloPlay's merc weights (`mercWeights`, DynamicTiers.js:8-37, V). Only the keys merc.Item can fill
+// are used; the rest (IAS, AR, CB, OW, LL, FHR, regen, Str, Dex, all skills, per-element resists, elemental damage,
+// auras, CTC curses) need Item fields that live in types.go, outside this card (U: not scored yet).
+var mercWeights = struct {
+	Defense, Life, Res float64
+}{
+	Defense: 0.05, // DEF
+	Life:    2,    // HP
+	// Item.Res is the SUM of the four resists, SoloPlay weighs fire 2, lightning 2, cold 1.5, poison 1 (V :31-34).
+	// The mean of those, 1.625, stands in until Item carries them apart (U approximation).
+	Res: 1.625,
+}
+
+// baseScore is SoloPlay's `mercRating = 1` start (DynamicTiers.js:39, V): an item with no scored stat is worth 1.
+const baseScore = 1
+
+// damageWeight is SoloPlay's MINDMG / MAXDMG / SECMINDMG / SECMAXDMG (all 3, V :11-14).
+const damageWeight = 3
+
+// mercDamage says which damage block SoloPlay reads for a hireling class (DynamicTiers.js:66-87, V): the primary
+// min/max for the Rogue and Iron Wolf, the secondary (thrust) one for the Desert guard and, unless the weapon has
+// none, the Act 5 Barbarian. Item has a single DmgMin/DmgMax pair, which the backend fills with the block
+// the merc uses (U: the reader does that), so every known class weighs it the same; the table is what makes an unknown
+// class an error instead of a silent default.
+var mercDamage = map[int]float64{
+	ClassRogue:    damageWeight,
+	ClassDesert:   damageWeight,
+	ClassIronWolf: damageWeight,
+	ClassBarb:     damageWeight,
+}
+
+// Score is the merc-specific value of an item for a hireling class: SoloPlay's mercscore on the stats Item has,
+// 1 + defense*0.05 + life*2 + resists*1.625 + (min+max damage)*3. An unknown class returns an error naming it.
+// Difficulty no longer changes the score (SoloPlay has no such rule; the old Hell-only resists were a U judgment).
+func Score(class int, it Item) (float64, error) {
+	dw, ok := mercDamage[class]
+	if !ok {
+		return 0, fmt.Errorf("merc: no gear weights for hireling class %d", class)
 	}
-	if it.Ethereal {
-		v *= 1.05
-	}
-	return v
+	v := baseScore + mercWeights.Defense*float64(it.Defense) + mercWeights.Life*float64(it.Life) +
+		mercWeights.Res*float64(it.Res) + dw*float64(it.DmgMin+it.DmgMax)
+	return v, nil
 }
 
 // Allowed reports whether the hireling class may wear or wield it in slot (V d2decomped re/hireling.md, S for us): helm and armor are free for
@@ -81,8 +112,8 @@ type EquipChoice struct {
 	Req     ReqResult
 }
 
-// EquipIfBetter decides whether cand should replace the item in slot. An empty slot takes any allowed item that
-// meets the requirements and scores above 0; an occupied one needs a gain of knobs.SwapGainPct or more.
+// EquipIfBetter decides (d is kept for the callers' signature; the SoloPlay score ignores it) whether cand should replace the item in slot. An empty slot takes any allowed item that
+// meets the requirements and scores above the SoloPlay base of 1; an occupied one needs a gain of knobs.SwapGainPct or more.
 func EquipIfBetter(m MercState, slot Slot, cand Item, d Difficulty, k Knobs) EquipChoice {
 	ch := EquipChoice{Slot: slot}
 	if !m.Known || !m.Owned {
@@ -97,19 +128,27 @@ func EquipIfBetter(m MercState, slot Slot, cand Item, d Difficulty, k Knobs) Equ
 		ch.Reason = ch.Req.Reason
 		return ch
 	}
-	cs := Score(cand, d)
+	cs, err := Score(m.Class, cand)
+	if err != nil {
+		ch.Reason = err.Error()
+		return ch
+	}
 	cur := m.Gear[slot]
 	if cur == nil {
-		if cs <= 0 {
+		if cs <= baseScore {
 			ch.Reason = "worthless"
 			return ch
 		}
 		ch.Do, ch.Reason = true, "empty slot"
 		return ch
 	}
-	os := Score(*cur, d)
-	if os <= 0 {
-		ch.Do, ch.Reason, ch.GainPct = cs > 0, "replaces worthless", 100
+	os, err := Score(m.Class, *cur)
+	if err != nil {
+		ch.Reason = err.Error()
+		return ch
+	}
+	if os <= baseScore {
+		ch.Do, ch.Reason, ch.GainPct = cs > baseScore, "replaces worthless", 100
 		return ch
 	}
 	ch.GainPct = int((cs - os) * 100 / os)
