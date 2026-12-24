@@ -16,7 +16,7 @@ card: "slmercparity"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slmercparity
 lane: next
-result: "merged-pending, not verified live: Item fields and weights ported in internal/merc; V weights (def, life, damage, per-element resists) kept, the rest are U (DynamicTiers.js not in repo, listed in gear.go); tested on Rogue, Desert, Iron Wolf, Barb"
+result: "merged-pending, not verified live: every mercscore weight and rule in internal/merc checked V against DynamicTiers.js (6ce7462 lines 7-114); two shims not in the JS (summed-Res mean 1.625, empty secondary falls back to primary for Desert); CTC curses are scored only for non-caster heroes, caller zeroes them; tested on Rogue, Desert, Iron Wolf, Barb"
 verified: U
 evidence: "go vet ./internal/merc ./internal/bot ./cmd/d2bot; go test -p 1 ./internal/merc ./internal/d2dmerc (TestScoreExtraTerms, TestScoreDamageBlock)"
 owns:

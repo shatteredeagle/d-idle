@@ -90,9 +90,10 @@ type Item struct {
 	EleDmg                                int // elemental damage added (fire, lightning, cold, poison summed)
 	// Aura levels the item grants the wearer (equipped aura, e.g. runeword weapon).
 	AuraConviction, AuraMeditation, AuraFade int
-	// On-hit curse chance in percent (the CTC term of SoloPlay).
-	AmplifyOnHit, DecrepifyOnHit int
-	// RunewordBase: an empty socketed base meant for a runeword that is not made yet; it scores -1 (U).
+	// CTC curse chance in percent: on attack (stat 195) and on striking (stat 198). SoloPlay scores them only when the
+	// player's class is not a Sorceress, Necromancer or Assassin; the caller zeroes them otherwise (V :89).
+	AmplifyAttack, DecrepifyAttack, AmplifyStrike, DecrepifyStrike int
+	// RunewordBase: an empty socketed base meant for a runeword that is not made yet; it scores -1 (V DynamicTiers.js:105-118).
 	RunewordBase bool
 }
 

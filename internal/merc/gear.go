@@ -9,29 +9,31 @@ import "fmt"
 
 // mercWeights are SoloPlay's merc weights (`mercWeights`, DynamicTiers.js:8-37).
 var mercWeights = struct {
-	Defense, Life float64 // V
-	// Per-element resists (V :31-34): fire 2, lightning 2, cold 1.5, poison 1.
+	Defense, Life float64
+	// Per-element resists (:31-34): fire 2, lightning 2, cold 1.5, poison 1.
 	ResFire, ResLight, ResCold, ResPoison float64
-	// ResMean stands in for items whose backend fills only the summed Item.Res: the mean of the four above.
-	ResMean float64
-	// U from here on.
+	// ResMean stands in for items whose backend fills only the summed Item.Res: the mean of the four above (our shim, not in the JS).
+	ResMean                                                            float64
 	IAS, AttackRating, CrushingBlow, OpenWounds, LifeLeech, FHR, Regen float64
 	Str, Dex, AllSkills, EleDmg                                        float64
-	AuraConviction, AuraMeditation, AuraFade                           float64 // per aura level
-	AmplifyOnHit, DecrepifyOnHit                                       float64 // per percent chance
+	// Aura levels: Conviction stat 151/skill 123 x1000, Meditation 151/120 x100, Fade (Treachery) 201/2 x1000 (:41-43).
+	AuraConviction, AuraMeditation, AuraFade float64
+	// CTC on attack (195) and on striking (198) per percent chance (:12-20).
+	AmplifyAttack, DecrepifyAttack, AmplifyStrike, DecrepifyStrike float64
 }{
+	// All V: DynamicTiers.js:8-37 at 6ce7462.
 	Defense: 0.05, Life: 2,
 	ResFire: 2, ResLight: 2, ResCold: 1.5, ResPoison: 1, ResMean: 1.625,
-	IAS: 3.5, AttackRating: 0.1, CrushingBlow: 3, OpenWounds: 0.8, LifeLeech: 3, FHR: 3, Regen: 2,
-	Str: 1.6, Dex: 1.5, AllSkills: 100, EleDmg: 2,
-	AuraConviction: 6, AuraMeditation: 3, AuraFade: 6,
-	AmplifyOnHit: 0.5, DecrepifyOnHit: 0.5,
+	IAS: 3.5, AttackRating: 0.5, CrushingBlow: 3, OpenWounds: 3, LifeLeech: 1.5, FHR: 3, Regen: 2,
+	Str: 1.5, Dex: 1.5, AllSkills: 180, EleDmg: 2,
+	AuraConviction: 1000, AuraMeditation: 100, AuraFade: 1000,
+	AmplifyAttack: 5, DecrepifyAttack: 10, AmplifyStrike: 3, DecrepifyStrike: 8,
 }
 
 // baseScore is SoloPlay's `mercRating = 1` start (DynamicTiers.js:39, V): an item with no scored stat is worth 1.
 const baseScore = 1
 
-// runewordBaseScore is returned for an unmade runeword base (U: SoloPlay's -1 rule, docs gearscore SOURCES.md).
+// runewordBaseScore is returned for an unmade runeword base (V DynamicTiers.js:105-118).
 const runewordBaseScore = -1
 
 // damageWeight is SoloPlay's MINDMG / MAXDMG / SECMINDMG / SECMAXDMG (all 3, V :11-14).
@@ -54,19 +56,25 @@ var mercDamage = map[int]dmgBlock{
 	ClassBarb:     dmgSecondaryOrP,
 }
 
-// damageSum is the (min+max) the class's block contributes. A backend that fills only DmgMin/DmgMax (the
-// d2dmerc reader today) still scores for Desert: an empty secondary block falls back to the primary one (U).
+// damageSum is the (min+max) the class's block contributes (V :66-87). Rogue and Iron Wolf read the primary block, Desert
+// the secondary, the Act 5 Barbarian the secondary unless either secondary value is 0 (then the primary). SHIM, not in
+// the JS: an empty secondary block falls back to the primary one for Desert too, so the d2dmerc reader, which fills only
+// DmgMin/DmgMax today, scores as before.
 func damageSum(b dmgBlock, it Item) int {
-	sec := it.SecDmgMin + it.SecDmgMax
+	prim := it.DmgMin + it.DmgMax
 	switch b {
 	case dmgPrimary:
-		return it.DmgMin + it.DmgMax
-	default:
-		if sec == 0 {
-			return it.DmgMin + it.DmgMax
+		return prim
+	case dmgSecondaryOrP:
+		if it.SecDmgMin == 0 || it.SecDmgMax == 0 {
+			return prim
 		}
-		return sec
+	default:
+		if it.SecDmgMin+it.SecDmgMax == 0 {
+			return prim
+		}
 	}
+	return it.SecDmgMin + it.SecDmgMax
 }
 
 // resScore weighs the resists: per element when any is set, else the summed Res at the mean weight.
@@ -97,7 +105,8 @@ func Score(class int, it Item) (float64, error) {
 		w.OpenWounds*f(it.OpenWounds) + w.LifeLeech*f(it.LifeLeech) + w.FHR*f(it.FHR) + w.Regen*f(it.Regen) +
 		w.Str*f(it.Str) + w.Dex*f(it.Dex) + w.AllSkills*f(it.AllSkills) + w.EleDmg*f(it.EleDmg) +
 		w.AuraConviction*f(it.AuraConviction) + w.AuraMeditation*f(it.AuraMeditation) + w.AuraFade*f(it.AuraFade) +
-		w.AmplifyOnHit*f(it.AmplifyOnHit) + w.DecrepifyOnHit*f(it.DecrepifyOnHit)
+		w.AmplifyAttack*f(it.AmplifyAttack) + w.DecrepifyAttack*f(it.DecrepifyAttack) +
+		w.AmplifyStrike*f(it.AmplifyStrike) + w.DecrepifyStrike*f(it.DecrepifyStrike)
 	return v, nil
 }
 

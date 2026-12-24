@@ -199,17 +199,18 @@ func TestScoreExtraTerms(t *testing.T) {
 		want float64
 	}{
 		{"ias", Item{IAS: 20}, 71},
-		{"ar", Item{AttackRating: 100}, 11},
+		{"ar", Item{AttackRating: 100}, 51},
 		{"cb", Item{CrushingBlow: 10}, 31},
-		{"ow", Item{OpenWounds: 10}, 9},
-		{"ll", Item{LifeLeech: 5}, 16},
+		{"ow", Item{OpenWounds: 10}, 31},
+		{"ll", Item{LifeLeech: 5}, 8.5},
 		{"fhr", Item{FHR: 10}, 31},
 		{"regen", Item{Regen: 5}, 11},
-		{"str dex", Item{Str: 10, Dex: 10}, 32},
-		{"all skills", Item{AllSkills: 1}, 101},
+		{"str dex", Item{Str: 10, Dex: 10}, 31},
+		{"all skills", Item{AllSkills: 1}, 181},
 		{"ele dmg", Item{EleDmg: 10}, 21},
-		{"auras", Item{AuraConviction: 1, AuraMeditation: 1, AuraFade: 1}, 16},
-		{"on hit curses", Item{AmplifyOnHit: 10, DecrepifyOnHit: 10}, 11},
+		{"auras", Item{AuraConviction: 1, AuraMeditation: 1, AuraFade: 1}, 2101},
+		{"on attack curses", Item{AmplifyAttack: 10, DecrepifyAttack: 10}, 151},
+		{"on strike curses", Item{AmplifyStrike: 10, DecrepifyStrike: 10}, 111},
 		{"per-element res", Item{ResFire: 10, ResLight: 10, ResCold: 10, ResPoison: 10}, 66},
 		{"per-element replaces the sum", Item{Res: 40, ResFire: 10}, 21},
 		{"runeword base", Item{RunewordBase: true, Life: 50, Defense: 100}, -1},
@@ -236,8 +237,14 @@ func TestScoreDamageBlock(t *testing.T) {
 			t.Errorf("class %d: %v, want %v", c.class, got, c.want)
 		}
 	}
-	// no secondary block: a Barbarian (and, U, a Desert) falls back to the primary one
-	if got, _ := Score(ClassBarb, Item{DmgMin: 10, DmgMax: 20}); got != 91 {
-		t.Errorf("barb without secondary: %v", got)
+	// V (:68): a Barbarian with either secondary value 0 reads the primary block
+	for _, b := range []Item{{DmgMin: 10, DmgMax: 20}, {DmgMin: 10, DmgMax: 20, SecDmgMin: 5}} {
+		if got, _ := Score(ClassBarb, b); got != 91 {
+			t.Errorf("barb %+v: %v, want 91", b, got)
+		}
+	}
+	// shim (not in the JS): a Desert with no secondary block scores the primary one
+	if got, _ := Score(ClassDesert, Item{DmgMin: 10, DmgMax: 20}); got != 91 {
+		t.Errorf("desert without secondary: %v", got)
 	}
 }
