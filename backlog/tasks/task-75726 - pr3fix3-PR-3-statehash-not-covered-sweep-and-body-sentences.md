@@ -1,10 +1,11 @@
 ---
 id: TASK-75726
 title: 'pr3fix3: PR 3 statehash, not-covered sweep and body sentences'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:16:00Z'
+updated_date: '2026-12-24T07:36:00Z'
 labels:
   - docs
   - upstream-pr
