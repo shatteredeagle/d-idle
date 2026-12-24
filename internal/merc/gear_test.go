@@ -1,6 +1,9 @@
 package merc
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func owned(class, level int) MercState {
 	return MercState{Known: true, Owned: true, Alive: true, Class: class, Level: level, Str: 60, Dex: 50, StatsKnown: true, LifePct: 100}
@@ -11,24 +14,37 @@ func cap(def int) Item {
 }
 
 func TestScore(t *testing.T) {
-	a := Item{Defense: 50}
-	if Score(a, Normal) != 50 {
-		t.Error("defense only")
+	// SoloPlay mercscore on the stats Item carries: 1 + def*0.05 + life*2 + res*1.625 + (min+max)*3 (DynamicTiers.js:8-60).
+	// Two hireling classes, one Desert (secondary damage in SoloPlay) and one Rogue (primary): the weights are the same table row.
+	for _, class := range []int{ClassDesert, ClassRogue} {
+		for _, c := range []struct {
+			name string
+			it   Item
+			want float64
+		}{
+			{"empty", Item{}, 1},
+			{"defense", Item{Defense: 100}, 6},
+			{"life", Item{Life: 10}, 21},
+			{"damage", Item{DmgMin: 10, DmgMax: 20}, 91},
+			{"res counts at every difficulty", Item{Res: 20}, 33.5},
+			{"no socket or ethereal bonus", Item{Sockets: 2, Ethereal: true}, 1},
+		} {
+			got, err := Score(class, c.it)
+			if err != nil || got != c.want {
+				t.Errorf("class %d %s: %v %v, want %v", class, c.name, got, err, c.want)
+			}
+		}
 	}
-	if Score(Item{Defense: 50, Life: 10}, Normal) != 80 {
-		t.Error("life weighs 3")
+}
+
+func TestScoreUnknownClass(t *testing.T) {
+	_, err := Score(999, Item{Defense: 10})
+	if err == nil || !strings.Contains(err.Error(), "999") {
+		t.Errorf("want an error naming the class, got %v", err)
 	}
-	if Score(Item{DmgMin: 10, DmgMax: 20}, Normal) != 30 {
-		t.Error("damage")
-	}
-	if Score(Item{Defense: 10, Res: 20}, Normal) != 10 || Score(Item{Defense: 10, Res: 20}, Hell) != 50 {
-		t.Error("res only in hell")
-	}
-	if got := Score(Item{Defense: 100, Ethereal: true}, Normal); got != 105 {
-		t.Errorf("ethereal %v", got)
-	}
-	if Score(Item{Sockets: 2}, Normal) != 10 {
-		t.Error("sockets")
+	m := owned(999, 10)
+	if ch := EquipIfBetter(m, SlotHelm, cap(100), Normal, DefaultKnobs()); ch.Do {
+		t.Errorf("unknown class equipped: %+v", ch)
 	}
 }
 
@@ -86,7 +102,7 @@ func TestMeetsReq(t *testing.T) {
 func TestEquipIfBetter(t *testing.T) {
 	k := DefaultKnobs()
 	m := owned(ClassDesert, 10)
-	worn := cap(50)
+	worn := cap(200)
 	m.Gear[SlotHelm] = &worn
 	for _, c := range []struct {
 		name string
@@ -99,16 +115,16 @@ func TestEquipIfBetter(t *testing.T) {
 	}{
 		{"empty slot", owned(ClassDesert, 10), SlotHelm, cap(30), true, "empty slot", 0},
 		{"empty worthless", owned(ClassDesert, 10), SlotHelm, cap(0), false, "worthless", 0},
-		{"gain 10 pct", m, SlotHelm, cap(55), true, "better by 10%", 10},
-		{"gain 8 pct", m, SlotHelm, cap(54), false, "gain 8% < 10%", 8},
-		{"worse", m, SlotHelm, cap(40), false, "gain -20% < 10%", -20},
-		{"much better", m, SlotHelm, cap(100), true, "better by 100%", 100},
+		{"gain 18 pct", m, SlotHelm, cap(240), true, "better by 18%", 18},
+		{"gain 9 pct", m, SlotHelm, cap(220), false, "gain 9% < 10%", 9},
+		{"worse", m, SlotHelm, cap(180), false, "gain -9% < 10%", -9},
+		{"much better", m, SlotHelm, cap(400), true, "better by 90%", 90},
 		{"wrong slot kind", m, SlotArmor, cap(100), false, "not allowed", 0},
 		{"unidentified", m, SlotHelm, Item{Kind: KindHelm, Defense: 99}, false, "unidentified", 0},
 		{"level too high", m, SlotHelm, Item{Kind: KindHelm, Identified: true, Defense: 99, ReqLevel: 30}, false, "level", 0},
 		{"str too high", m, SlotHelm, Item{Kind: KindHelm, Identified: true, Defense: 99, ReqStr: 90}, false, "str", 0},
 		{"not owned", MercState{Known: true}, SlotHelm, cap(99), false, ReasonUnknown, 0},
-		{"life wins", m, SlotHelm, Item{Kind: KindHelm, Identified: true, Defense: 30, Life: 15}, true, "better by 50%", 50},
+		{"life wins", m, SlotHelm, Item{Kind: KindHelm, Identified: true, Defense: 100, Life: 10}, true, "better by 136%", 136},
 	} {
 		ch := EquipIfBetter(c.m, c.slot, c.cand, Normal, k)
 		if ch.Do != c.do || ch.Reason != c.why || ch.GainPct != c.gain {
@@ -117,7 +133,7 @@ func TestEquipIfBetter(t *testing.T) {
 	}
 	// the rule moves with the knob
 	k.SwapGainPct = 50
-	if EquipIfBetter(m, SlotHelm, cap(60), Normal, k).Do {
+	if EquipIfBetter(m, SlotHelm, cap(240), Normal, k).Do {
 		t.Error("20% gain passes a 50% rule")
 	}
 	// worn item worth nothing is replaced by anything of value
