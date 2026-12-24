@@ -1,10 +1,11 @@
 ---
 id: TASK-75714
 title: 'verifyd4: independent verifier for the timedstate D4 candidate (TASK-75555)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T02:04:00Z'
+updated_date: '2026-12-24T03:22:00Z'
 labels:
   - docs
   - readonly
