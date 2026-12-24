@@ -313,3 +313,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75734 townnpcretry | #2 | Live check: lane-lab reruns an Act 2 R1 row (Druid 6725) and the town chores complete after a chicken entry to Lut Gholein (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75737 loopguards | #2 | Live check: lane-lab Barb or Necro arm shows fewer pre-attack retreats per Andariel run (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75740 hygiene1224 | #2 | Live check: python3 -I tools/backlog/hygiene.py shows the targeted counts down against the baseline (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75736 portalstale | #2 | Live check: lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip (live check) | live drill on the sandbox, fresh hero, per the card result | open |

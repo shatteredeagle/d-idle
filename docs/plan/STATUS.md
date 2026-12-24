@@ -410,7 +410,6 @@
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | act2seeds2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| portalstale | proposed | - | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | ticklogfix | proposed | - | `internal/combat/castfirst.go`<br>`internal/combat/castfirst_test.go` | - |
 | pr3rebase2 | proposed | - | `docs/research/pr-ladder3-statehash-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

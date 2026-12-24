@@ -1,10 +1,13 @@
 ---
 id: TASK-75736
-title: 'portalstale: a stale standing portal return (portal leads elsewhere) walks back instead of looping, and counts as a fixed trip'
-status: Proposed
+title: >-
+  portalstale: a stale standing portal return (portal leads elsewhere) walks
+  back instead of looping, and counts as a fixed trip
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:46:00Z'
+updated_date: '2026-12-24T14:45:00Z'
 labels:
   - bot
   - bot-fix
