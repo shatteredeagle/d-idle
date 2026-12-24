@@ -385,6 +385,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 84ea077154 12-24 18:44 `Merge agent/kolbotbuffs: Merge branch 'main' into kolbotbuffs` (kolbotbuffs)
+- 6689b949d8 12-24 18:41 `Merge branch 'main' into kolbotbuffs` (-)
 - cc5c96bed0 12-24 18:35 `Merge agent/driftdfix: Merge branch 'main' into driftdfix` (driftdfix)
 - 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
 - 5fa195c2d7 12-24 18:16 `Merge agent/mercstatreq: Merge branch 'main' into mercstatreq` (mercstatreq)
@@ -393,6 +395,4 @@
 - f90313bc98 12-24 17:28 `Merge agent/classsurvival: Merge branch 'main' into classsurvival` (classsurvival)
 - f3f63ca807 12-24 17:25 `Merge branch 'main' into classsurvival` (-)
 - 20ee92f9bb 12-24 17:13 `Merge agent/mercnocurse: Merge branch 'main' into mercnocurse` (mercnocurse)
-- 82456de88d 12-24 17:10 `Merge branch 'main' into mercnocurse` (-)
-- 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
 <!-- statusgen:end -->

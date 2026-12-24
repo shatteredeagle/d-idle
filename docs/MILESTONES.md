@@ -62,7 +62,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 7 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 49 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
+| m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 48 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 118 | 0 | 0 | 26 | 0 | 2 | 80% | 2026-12-16 | 32 | TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |
