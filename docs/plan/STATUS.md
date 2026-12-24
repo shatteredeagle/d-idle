@@ -359,7 +359,6 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | park30 | proposed | - | `backlog/tasks` | - |
-| adrglossary1224 | in-progress | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
 | giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |
 | act2kit | proposed | - | `internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/recoverykit_test.go` | - |
 | mercfill | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
