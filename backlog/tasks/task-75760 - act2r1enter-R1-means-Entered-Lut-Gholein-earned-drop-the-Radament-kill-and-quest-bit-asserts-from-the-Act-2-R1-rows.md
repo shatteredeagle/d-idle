@@ -17,8 +17,8 @@ no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2r1enter
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "R1 rows changed: 6 fresh rows keep Andariel boss_killed (now the stop key, grace 1800) plus the Entered Lut Gholein assert; 2 save rows keep only no_writes (no stop rule possible). Radament and quest_bits asserts removed. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab starts one R1 arm per class under the new rule and reads it at the Entered Lut Gholein log line"
@@ -30,6 +30,7 @@ owns:
   - "data/seeds/heldout.d/act2verify.json"
 exclusive: []
 contracts: []
+evidence: d2scenario validate ok, setup-golden ok, go test ./cmd/d2scenario ./internal/scenario ok
 ---
 
 ## Description
@@ -40,6 +41,6 @@ Owner decision 2026-12-24: the R1 rung (Act 1 done overall = every class moved i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every act2v.*.r1.* row asserts the Act 1 chain and the Entered Lut Gholein log line, earned, writes 0; the Radament boss_killed and quest_bits asserts are removed; the budget or stop rule ends the run at the Act 2 entry (or states why not); validate and the setup golden pass
+- [x] #1 Every act2v.*.r1.* row asserts the Act 1 chain and the Entered Lut Gholein log line, earned, writes 0; the Radament boss_killed and quest_bits asserts are removed; the budget or stop rule ends the run at the Act 2 entry (or states why not); validate and the setup golden pass
 - [ ] #2 Live check: lane-lab starts one R1 arm per class under the new rule and reads it at the Entered Lut Gholein log line (live check)
 <!-- AC:END -->
