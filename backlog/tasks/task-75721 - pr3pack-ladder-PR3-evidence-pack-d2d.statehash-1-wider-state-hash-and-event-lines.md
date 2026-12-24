@@ -1,10 +1,13 @@
 ---
 id: TASK-75721
-title: 'pr3pack: ladder PR3 evidence pack (d2d.statehash/1, wider state hash and event lines)'
-status: Proposed
+title: >-
+  pr3pack: ladder PR3 evidence pack (d2d.statehash/1, wider state hash and event
+  lines)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T03:52:00Z'
+updated_date: '2026-12-24T04:37:00Z'
 labels:
   - d2d
   - upstream-pr
