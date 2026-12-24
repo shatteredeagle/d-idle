@@ -169,3 +169,20 @@ func TestCastFirstNovaRespectsManaFloor(t *testing.T) {
 		}
 	}
 }
+
+// The fight.tick line carries a retreat key only when a retreat reason was recorded.
+func TestFightTickRetreatKeyOnlyWhenDecided(t *testing.T) {
+	h := newHarness(t)
+	buf := logTo(h)
+	st := &fightState{}
+	h.f.fightTick(&FightTelemetry{}, st, h.f.now(), ClearResult{})
+	if strings.Contains(buf.String(), "retreat") {
+		t.Fatalf("empty retreat logged:\n%s", buf.String())
+	}
+	buf.Reset()
+	st.retreatWhy = "crowd"
+	h.f.fightTick(&FightTelemetry{}, st, h.f.now(), ClearResult{})
+	if !strings.Contains(buf.String(), "retreat=crowd") {
+		t.Fatalf("decided retreat missing:\n%s", buf.String())
+	}
+}
