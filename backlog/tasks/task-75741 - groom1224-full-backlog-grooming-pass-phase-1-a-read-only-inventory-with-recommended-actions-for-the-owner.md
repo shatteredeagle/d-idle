@@ -18,7 +18,8 @@ branch: agent/groom1224
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "docs/research/backlog-groom-2026-12-24.md written: 6 sections, nothing applied, no card edited; not run live, docs only. Counts: 320 Proposed/To Do split into 18 Done candidates, 54 to Verify, 37 partial, 45 card-only, 19 other, 147 unmerged; 95 all-ticked Verify; 233 Verify with an open box grouped into 14 run groups; 11 hygiene exceptions with a recommendation; NOW 8 and NEXT 20"
+evidence: "python3 -I tools/backlog/plan.py, board.py, hygiene.py --json, drift.py --summary on origin/main a308b6962a; git log origin/main --merges mapped to card owns paths; sample checks stated in section 0"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner reads the proposal and picks the actions to apply in phase 2"
@@ -37,6 +38,6 @@ Owner 2026-12-24: start a full grooming pass. Phase 1 is read-only: no card edit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Proposal doc lists, per class of card, the recommended action with the card ids and the evidence: duplicates, stale Proposed/To Do, Verify cards that can close, Verify cards waiting on a lab run (grouped by the run that closes them), dead epics, and the re-ranked NOW and NEXT lists
+- [x] #1 Proposal doc lists, per class of card, the recommended action with the card ids and the evidence: duplicates, stale Proposed/To Do, Verify cards that can close, Verify cards waiting on a lab run (grouped by the run that closes them), dead epics, and the re-ranked NOW and NEXT lists
 - [ ] #2 Live check: owner reads the proposal and picks the actions to apply in phase 2 (live check)
 <!-- AC:END -->

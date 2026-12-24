@@ -19,8 +19,8 @@ Stale by the 60-day rule: ZERO (V hygiene stale_proposed 0; oldest created_date 
 |---|---|---|---|
 | 1a work merged, every box ticked | 18 | merge touched the card's owns paths, no box open | status Done (coordinator). Merge commits in the list below |
 | 1b work merged, only live-check boxes open | 54 | merged offline, waits for a lab run | status Verify with the card's `live_check` kept (50 of 54 already carry one); they join section 3 |
-| 1c work merged, other boxes open | 37 | partial: code merged, a non-live box still open | owning lane reads each and either ticks, splits or reopens; sample of 8 below |
-| 1d card file only merged (not started) | 45 | card filed, work not done | these are the real queue (section 6); 9 have results that say decided, closed or merged (see 1e) |
+| 1c work merged, other boxes open | 37 | partial: code merged, a non-live box still open | owning lane reads each and either ticks, splits or reopens; sample of 4 read below |
+| 1d card file only merged (not started) | 45 | card filed, work not done | these are the real queue (section 6); 9 have results that say decided, closed or merged (list under 1d below) |
 | 1e merge hit outside owns | 19 | skp-*, fam-*, a few row cards | lane review; skp proof cards are live-box cards (V 1291 to 1314 result texts) |
 | 1f no own-branch merge at all | 147 | never started or done on a batch branch | 42 of them are older than 2026-12-10, see 1g |
 
@@ -38,7 +38,7 @@ Sample read (V result and open boxes): 75128 fkline (2 of 7 open: fork ctest and
 
 **1g Dormant (never started, created 2026-11-21 to 2026-12-10, 42 cards, V created_date).** Not stale by the rule, but they have sat. Of these, 30 are `lane: later`, low or medium priority, non-epic: recommend lane parked with a `lane_note` (the only retire path; nothing is deleted): 723 727 730 731 732 736 763 973 1136 1735 1792 1873 1875 1877 2070 2089 2124 2126 2127 2129 2131 1908 1909 2345 2346 2347 2348 2349 2350 2351. The kolbot* cards (2121 to 2131, from 2026-12-05) are the Kolbot-SoloPlay idea list; the SoloLeveling alignment cards of 12-23 (75598 to 75620) cover the same ground and should absorb them (U, titles compared, bodies not diffed). Keep in NEXT (8, `lane: next`): 757 town5 (waits for 74864), 936 epic-act1, 945 epic-class-paladin, 990 ckptlive, 1677 paladinrow, 1879 summonercaster, 2121 kolbotbuffs, 2125 kolbotbarbmarks. Epics 937 944 948 951 (lane later) need an owner word, not a park.
 
-plan.py STALE list (20, V): the 16 `later` ones are covered above; the 4 `next` ones are 74699 artserve (high), 990 ckptlive, 2121 kolbotbuffs, 74628 uiattachver, plus 1879 summonercaster.
+plan.py STALE list (20, V): the 15 `later` ones are covered above; the 5 `next` ones are 74699 artserve (high), 990 ckptlive, 2121 kolbotbuffs, 1879 summonercaster, 74628 uiattachver.
 
 Other stale statuses (V): 1492 paldiffs is "Queued" with queue failed, but its work merged 2026-12-02 (4a13877564 then palroute 83cacdb50c); set it to Verify or Done after reading `mergeq list`.
 
