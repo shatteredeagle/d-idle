@@ -455,6 +455,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8c4128d587 12-24 05:49 `Merge agent/slresupply: slresupply: why the town resupplying state stalls in Lut Gholein (research)` (slresupply)
 - 27a44e56c5 12-24 04:59 `Merge agent/pr3rebase: Merge branch 'main' into pr3rebase` (pr3rebase)
 - efe8683f6c 12-24 04:57 `Merge branch 'main' into pr3rebase` (-)
 - 14052d3d5d 12-24 04:44 `Merge agent/slretreat: slretreat: correct run counts` (slretreat)
@@ -464,5 +465,4 @@
 - eb6766c410 12-24 02:48 `Merge agent/recheckpr3: Merge branch 'main' into recheckpr3` (recheckpr3)
 - 05f48e1f78 12-24 02:45 `Merge branch 'main' into recheckpr3` (-)
 - 432af082db 12-24 02:43 `Merge agent/slkitfloor: Merge branch 'main' into slkitfloor` (slkitfloor)
-- c5109bc3d0 12-24 02:42 `Merge branch 'main' into slkitfloor` (-)
 <!-- statusgen:end -->

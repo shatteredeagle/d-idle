@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- slresupply: why the town resupplying state stalls in Lut Gholein (research) <!--sg:agent/slresupply-->
 - Merge branch 'main' into pr3rebase <!--sg:agent/pr3rebase-->
 - slretreat: correct run counts <!--sg:agent/slretreat-->
 - pr4scope: leakcheck wording <!--sg:agent/pr4scope-->
