@@ -1,11 +1,11 @@
 ---
 id: TASK-2349
 title: 'setuppicks: plan and objective picks from vetted lists; imbue as an order'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
-updated_date: '2026-12-05T21:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - watch
   - feature
@@ -16,8 +16,8 @@ priority: medium
 ordinal: 744349
 card: "setuppicks"
 no_milestone: "player questions review 2026-12-05, pending the owner's decision"
-lane: later
-lane_note: "bclean-todo1 2026-12-20: kept To Do, lane next -> later. Owner-decided follow-up of ADR 0034 (no live questions, 2026-12-05), still unbuilt on main (V: files named in owns absent or unchanged); the owner's order of work (docs/decisions.md Current truth, 2026-12-14) puts the away digest and return-screen work after earned Act 1 and Act 2. docs/design/setup-picks-2026-12.md does not exist yet."
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 verified: U
 owns:
   - "docs/design/setup-picks-2026-12.md"

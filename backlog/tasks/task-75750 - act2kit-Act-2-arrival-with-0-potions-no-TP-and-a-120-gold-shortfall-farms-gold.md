@@ -23,7 +23,7 @@ owns:
   - "internal/resource/recovery_test.go"
   - "internal/resource/recoverykit_test.go"
 exclusive: []
-result: "merged, not verified live. RecoveryCheck stalled hold no longer blocks a bare hero (NoPortal && LowKit); inert until internal/bot/broke.go:77 passes NoPortal: !in.HasTP (bot card). Cause tag: V by code read that the stalled hold was the only start gate LowKit did not lift; U that this was the Druid R1 6727 cause (no recovery log lines read)."
+result: "merged, not verified live. RecoveryCheck stalled hold no longer blocks a bare hero (NoPortal && LowKit); inert until internal/bot/broke.go:77 passes NoPortal: !in.HasTP (bot card). Cause tag: V by code read that the stalled hold was the only start gate LowKit did not lift; U that this was the Druid R1 6727 cause (no recovery log lines read).; inert until the bot wiring merges"
 evidence: "go test -p 1 ./internal/resource (TestRecoveryStalledHoldLiftedForBareKit, caster and melee kit)"
 contracts: []
 ---

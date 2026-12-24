@@ -1,10 +1,13 @@
 ---
 id: TASK-2124
-title: 'kolbotpaladin: doll avoidance, Holy Bolt filter, travel aura, Redemption condition, Vengeance'
-status: To Do
+title: >-
+  kolbotpaladin: doll avoidance, Holy Bolt filter, travel aura, Redemption
+  condition, Vengeance
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,8 @@ priority: low
 ordinal: 748000
 card: "kolbotpaladin"
 branch: agent/kolbotpaladin
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ship: on
 verified: U
 partial: true
@@ -27,7 +31,6 @@ owns:
   - "internal/combat/aura_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). ACs 1 to 4 merged (palskills 66fc68c5c); only AC 5, a Vengeance driver for the zealer build, is open; the shipping Paladin follows the SL tables."
 ---
 
 ## Description

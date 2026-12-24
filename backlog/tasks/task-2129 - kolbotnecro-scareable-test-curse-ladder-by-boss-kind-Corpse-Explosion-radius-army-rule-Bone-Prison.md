@@ -1,10 +1,13 @@
 ---
 id: TASK-2129
-title: 'kolbotnecro: scareable test, curse ladder by boss kind, Corpse Explosion radius, army rule, Bone Prison'
-status: To Do
+title: >-
+  kolbotnecro: scareable test, curse ladder by boss kind, Corpse Explosion
+  radius, army rule, Bone Prison
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,8 @@ priority: low
 ordinal: 753000
 card: "kolbotnecro"
 branch: agent/kolbotnecro
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -24,7 +28,6 @@ owns:
   - "internal/combat/necro_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. Curse ladder and Corpse Explosion rules touch the Necromancer Act 1 path (docs/probes/act1-ready-necromancer-2026-12-20.md candidate 4 necroband); Bone Prison and Bone Spirit are later."
 ---
 
 ## Description

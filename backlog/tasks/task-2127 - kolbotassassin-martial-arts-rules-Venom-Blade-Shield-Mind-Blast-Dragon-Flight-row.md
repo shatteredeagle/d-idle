@@ -1,10 +1,13 @@
 ---
 id: TASK-2127
-title: 'kolbotassassin: martial arts rules, Venom, Blade Shield, Mind Blast, Dragon Flight row'
-status: To Do
+title: >-
+  kolbotassassin: martial arts rules, Venom, Blade Shield, Mind Blast, Dragon
+  Flight row
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,8 @@ priority: low
 ordinal: 751000
 card: "kolbotassassin"
 branch: agent/kolbotassassin
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,7 +27,6 @@ owns:
   - "data/capabilities/capabilities.json"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. Martial-arts and Dragon Flight rows; check against docs/probes/act1-ready-assassin-2026-12-20.md before starting (Act 1 open for other classes)."
 ---
 
 ## Description

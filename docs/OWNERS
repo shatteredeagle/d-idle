@@ -127,9 +127,11 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+GLOSSARY.md  credit-runner  adrglossary1224
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
+backlog/tasks  credit-runner  park30
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  evfix
 backlog/tasks/  credit-runner  fabletrack
@@ -195,6 +197,7 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decisions.md  credit-runner  adrglossary1224
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -280,6 +283,10 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/journal.go  credit-runner  giveupfix
+internal/bot/journal_test.go  credit-runner  giveupfix
+internal/bot/kitrelax.go  credit-runner  kitrelaxlog
+internal/bot/kitrelax_test.go  credit-runner  kitrelaxlog
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
@@ -295,7 +302,6 @@ internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
@@ -445,10 +451,12 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
-internal/power/  credit-runner  dlv-cleanup
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/resource/recovery.go  credit-runner  act2kit
+internal/resource/recovery_test.go  credit-runner  act2kit
+internal/resource/recoverykit_test.go  credit-runner  act2kit
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -464,6 +472,8 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/task/executor.go  credit-runner  giveupfix
+internal/task/executor_test.go  credit-runner  giveupfix
 internal/task/route.go  credit-runner  towernomerc
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
@@ -483,7 +493,6 @@ release/gates.json  credit-runner  census1-bot
 tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
-tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/pair.sh  credit-runner  detpair
