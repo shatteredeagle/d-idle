@@ -1,10 +1,11 @@
 ---
 id: TASK-75440
 title: 'fkfollow2: verbfiles wire check and test_mpq classify'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:41:00Z'
+updated_date: '2026-12-24T22:42:00Z'
 labels:
   - docs
   - probe

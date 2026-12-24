@@ -1,11 +1,13 @@
 ---
 id: TASK-3077
-title: 'necrosolid: Necromancer clvl 18 Andariel cell, cause of the 50 percent and the fixes'
-status: Deferred
+title: >-
+  necrosolid: Necromancer clvl 18 Andariel cell, cause of the 50 percent and the
+  fixes
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T12:00:00Z'
-updated_date: '2026-12-06T12:00:00Z'
+updated_date: '2026-12-24T22:44:00Z'
 labels:
   - bot
   - bug
