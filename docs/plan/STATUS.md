@@ -358,9 +358,14 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
+| mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
+| armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
+| armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
+| crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
+| mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -407,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20ee92f9bb 12-24 17:13 `Merge agent/mercnocurse: Merge branch 'main' into mercnocurse` (mercnocurse)
+- 82456de88d 12-24 17:10 `Merge branch 'main' into mercnocurse` (-)
+- 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
+- 8ff80d1f12 12-24 16:56 `Merge branch 'main' into lab-cards-2026-12-24` (-)
+- d254e785b7 12-24 16:44 `Merge agent/mercjudge: Merge branch 'main' into mercjudge` (mercjudge)
+- 8b36770328 12-24 16:40 `Merge branch 'main' into mercjudge` (-)
+- 8883472318 12-24 16:18 `Merge agent/lanecards1224b: Merge branch 'main' into lanecards1224b` (lanecards1224b)
+- a4ea56dc2d 12-24 16:14 `Merge branch 'main' into lanecards1224b` (-)
+- 5dde1ba80f 12-24 16:11 `Merge agent/adr1224r1: adr1224r1: record that an act is proven when the next act is entered (R1 = Entered Lut Gholein)` (adr1224r1)
 - cff4b937fc 12-24 15:01 `Merge agent/giveupfix: Merge branch 'main' into giveupfix` (giveupfix)
-- 1a6a481ed3 12-24 14:58 `Merge branch 'main' into giveupfix` (-)
-- 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
-- 8a89f40ac4 12-24 14:34 `Merge branch 'main' into brokenoportal` (-)
-- 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
-- 4d54bbe458 12-24 14:29 `Merge agent/mercstatcards: Merge branch 'main' into mercstatcards` (mercstatcards)
-- 7d8f13a5b2 12-24 14:25 `Merge branch 'main' into lanesafe` (-)
-- 16b0cfaf0b 12-24 14:25 `Merge branch 'main' into mercstatcards` (-)
-- d6af987658 12-24 14:18 `Merge agent/mercfill2: Merge branch 'main' into mercfill2` (mercfill2)
-- 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
 <!-- statusgen:end -->
