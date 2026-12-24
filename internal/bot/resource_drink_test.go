@@ -22,7 +22,7 @@ func TestRunnerDrinkLinesFollowTheResolver(t *testing.T) {
 		wantLfe int
 	}{
 		{d2.Sorceress, "", true, 75},
-		{d2.Paladin, "", false, base.DrinkLifePct},
+		{d2.Paladin, "", true, 75}, // card slpaldrink: every class has a row now
 	} {
 		g.r.cfg.LevelerBuild = c.build
 		p := &d2.Player{Class: c.class, Level: 1}
