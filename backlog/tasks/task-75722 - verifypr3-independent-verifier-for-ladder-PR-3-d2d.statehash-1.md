@@ -21,6 +21,8 @@ owns:
   - "docs/upstream/verifier-pr3-statehash-2026-12-24.md"
 exclusive: []
 contracts: []
+result: 'verdict INCOMPLETE for ladder PR 3: no counterexample; tests pass (548 cases, 5 processes ok), pr_guard 0/0; not-covered list misses Act 1 Cain/stones members (H1), 548-case wording overstated (M1), finding 1 attribution (M2), title Option B; full ctest and owner gate open. Docs only, not live.'
+evidence: 'worker host, build-l3 at fork 7e4666910, nice 19: ./test_state_hash (548 cases, 0 failures), ./test_state_hash_procs (5 processes ok), ./test_world_determinism (ok, 750 ticks), tools/pr_guard.py 4c5eb09ce HEAD (0 FAIL, 0 WARN), presubmit --quick lint 0 FAIL; doc docs/upstream/verifier-pr3-statehash-2026-12-24.md'
 ---
 
 ## Description
@@ -31,6 +33,6 @@ Opus verifier pass on fork branch ladder3-statehash 7e4666910 against pack pr-la
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Verifier doc written with verdict GO / NO-GO / INCOMPLETE and V/U/J tags
-- [ ] #2 Tests re-run (test_state_hash, test_state_hash_procs) and pr_guard checked
+- [x] #1 Verifier doc written with verdict GO / NO-GO / INCOMPLETE and V/U/J tags
+- [x] #2 Tests re-run (test_state_hash, test_state_hash_procs) and pr_guard checked
 <!-- AC:END -->
