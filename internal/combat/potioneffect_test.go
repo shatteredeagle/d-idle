@@ -93,11 +93,11 @@ func TestHigherTierAllowedWhileWorking(t *testing.T) {
 	h := newHarness(t, withEffectRule)
 	h.s.stock(itHP1, 0, 3)
 	h.s.stock(itHP3, 1, 3)
-	holdLife(t, h, 55, 1) // above the rejuvenation line (Sorceress 50); lowest tier first: hp1 (column 1)
+	holdLife(t, h, 52, 1) // above the rejuvenation line (Sorceress 50), below the knob drink line 55; lowest tier first: hp1 (column 1)
 	if h.f.heal.Tier != 1 {
 		t.Fatalf("first drink tier %d, want 1", h.f.heal.Tier)
 	}
-	holdLife(t, h, 55, 1)
+	holdLife(t, h, 52, 1)
 	if h.f.heal.Tier != 3 || countDrinks(h) != 2 {
 		t.Fatalf("tier %d after %d drinks, want 3 after 2", h.f.heal.Tier, countDrinks(h))
 	}
