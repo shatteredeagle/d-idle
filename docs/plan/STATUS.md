@@ -409,7 +409,7 @@
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
-| pr3fix3 | proposed | - | `docs/research/pr-ladder3-statehash-evidence-pack.md` | - |
+| slkitfloor | proposed | - | `docs/research/sl-kit-floor-2026-12-24.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -456,6 +456,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 432af082db 12-24 02:43 `Merge agent/slkitfloor: Merge branch 'main' into slkitfloor` (slkitfloor)
+- c5109bc3d0 12-24 02:42 `Merge branch 'main' into slkitfloor` (-)
 - 98dd6c68d0 12-24 02:27 `Merge agent/pr3fix3: Merge branch 'main' into pr3fix3` (pr3fix3)
 - 80024446e4 12-24 02:25 `Merge branch 'main' into pr3fix3` (-)
 - a2c733b088 12-24 02:16 `Merge agent/reverifypr3: reverifypr3: re-verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE` (reverifypr3)
@@ -464,6 +466,4 @@
 - 99863ab16c 12-24 00:37 `Merge branch 'main' into pr3fix` (-)
 - 406092c0c0 12-24 00:17 `Merge agent/verifypr3: verifypr3: verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE` (verifypr3)
 - b7f1a2518e 12-23 23:29 `Merge agent/pr3pack: Merge branch 'main' into pr3pack` (pr3pack)
-- c6e0ea7720 12-23 23:27 `Merge branch 'main' into pr3pack` (-)
-- 5370dd34df 12-23 23:01 `Merge agent/corpseshrine: Merge branch 'main' into corpseshrine` (corpseshrine)
 <!-- statusgen:end -->
