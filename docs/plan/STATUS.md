@@ -409,6 +409,7 @@
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
+| act2rows2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -455,6 +456,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 813a3d1eed 12-23 21:45 `Merge agent/act2rows2: Merge branch 'main' into act2rows2` (act2rows2)
+- 9ad0532792 12-23 21:42 `Merge branch 'main' into act2rows2` (-)
 - 5654858921 12-23 21:34 `Merge agent/slmercparity: Merge branch 'main' into slmercparity` (slmercparity)
 - 1927a3f090 12-23 21:32 `Merge branch 'main' into slmercparity` (-)
 - 57db5a6333 12-23 21:25 `Merge agent/slshopleveler: slshopleveler: owns the reserve test file` (slshopleveler)
@@ -463,6 +466,4 @@
 - 922cc22eaa 12-23 20:45 `Merge agent/slmercgear: Merge branch 'main' into slmercgear` (slmercgear)
 - b0fab4d82c 12-23 20:43 `Merge branch 'main' into slmercgear` (-)
 - 33bcb85a70 12-23 20:18 `Merge agent/slpaldrink: Merge branch 'main' into slpaldrink` (slpaldrink)
-- 878364490c 12-23 20:14 `Merge branch 'main' into slpaldrink` (-)
-- f7742074e8 12-23 19:58 `Merge agent/slshop: Merge branch 'main' into slshop` (slshop)
 <!-- statusgen:end -->
