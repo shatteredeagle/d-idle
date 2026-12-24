@@ -29,6 +29,7 @@ owns:
   - "internal/town/trip_test.go"
   - "cmd/d2bot/adapters.go"
   - "cmd/d2bot/bossstage.go"
+  - "cmd/d2drill/portal_copy.go"
 exclusive: []
 contracts: []
 ---

@@ -319,6 +319,7 @@ func (a townAdapter) ToTown(ctx context.Context) error {
 				break
 			}
 			if a.waitTown(ctx, 15*time.Second) == nil {
+				a.t.NotePortalFrom(s.Player.Area) // this entry skips Town.ToTown, which records where the standing portal leads
 				return nil
 			}
 			break
