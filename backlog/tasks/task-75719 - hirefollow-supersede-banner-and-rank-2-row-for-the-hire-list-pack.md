@@ -17,6 +17,8 @@ no_milestone: "decomp lane, outside the coordinator queue"
 branch: agent/hirefollow
 lane: next
 verified: U
+result: 'Banner and rank-2 row updated. Docs only, not verified live. Depends on agent/hirepack (3c4af308e4) merged first.'
+evidence: 'git diff of the two docs; preflight-local'
 owns:
   - "docs/research/pr-hire-list-evidence-pack.md"
   - "docs/upstream/next-pack-pick-2026-12-23.md"
@@ -32,5 +34,5 @@ Docs only. Depends on agent/hirepack being merged first.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Banner and rank-2 row updated; depends on agent/hirepack (3c4af308e4) merged first
+- [x] #1 Banner and rank-2 row updated; depends on agent/hirepack (3c4af308e4) merged first
 <!-- AC:END -->
