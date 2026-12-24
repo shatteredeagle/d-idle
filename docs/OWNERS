@@ -326,11 +326,8 @@ internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
-internal/d2/classtraits.go  credit-runner  nocurse
 internal/d2/classtraits.json  credit-runner  necromerc
-internal/d2/classtraits.json  credit-runner  nocurse
 internal/d2/classtraits.json  credit-runner  palmercprayer
-internal/d2/classtraits_test.go  credit-runner  nocurse
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
@@ -393,6 +390,8 @@ internal/itemreq/itemreq.go  credit-runner  mercstatreq
 internal/itemreq/itemreq_test.go  credit-runner  mercstatreq
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
+internal/leveler/judge.go  credit-runner  mercjudge
+internal/leveler/judge_test.go  credit-runner  mercjudge
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
