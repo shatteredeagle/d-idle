@@ -51,3 +51,20 @@ func TestRelaxKitForgivesOnePotionAfterTheKnobMinutes(t *testing.T) {
 		}
 	}
 }
+
+// town.beltTrigger on: the plan floor is not read, so the self-heal neither relaxes nor logs (card kitrelaxlog). Two builds.
+func TestRelaxKitIsNoOpWithBeltTrigger(t *testing.T) {
+	for name, caster := range map[string]bool{"paladin": false, "sorceress": true} {
+		g := newRig(t)
+		g.r.e.Tune.Route.KitRelaxMin = 30
+		g.r.e.Tune.Town.BeltTrigger = 1
+		w := task.World{Caster: caster, Potions: 2, KitPlan: &task.KitPlan{Healing: 6, HealingSlack: 1, Portals: 1}}
+		g.r.relaxKit(&w)
+		g.clock.Sleep(90 * time.Minute)
+		w = task.World{Caster: caster, Potions: 2, KitPlan: &task.KitPlan{Healing: 6, HealingSlack: 1, Portals: 1}}
+		g.r.relaxKit(&w)
+		if w.KitPlan.Relax != 0 || g.r.kitRelax.logged {
+			t.Fatalf("%s: relax=%d logged=%v with beltTrigger on, want 0 and false", name, w.KitPlan.Relax, g.r.kitRelax.logged)
+		}
+	}
+}
