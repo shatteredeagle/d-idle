@@ -376,7 +376,6 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| slshopleveler | proposed | - | `internal/leveler/shop.go`<br>`internal/leveler/shop_reserve_test.go` | - |
 | slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |

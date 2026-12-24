@@ -1,10 +1,11 @@
 ---
 id: TASK-75590
 title: 'slshopleveler: leveler PlanBuys rates vendor stock by tier (M6)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:24:00Z'
+updated_date: '2026-12-24T02:49:00Z'
 labels:
   - bot
   - feature
