@@ -1,10 +1,13 @@
 ---
 id: TASK-75731
-title: 'slretreat: why Sorc/Necro/Barb retreat at the Andariel door at 45-54% life 20k times (read-only research)'
-status: Proposed
+title: >-
+  slretreat: why Sorc/Necro/Barb retreat at the Andariel door at 45-54% life 20k
+  times (read-only research)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T09:36:00Z'
+updated_date: '2026-12-24T09:51:00Z'
 labels:
   - docs
   - research

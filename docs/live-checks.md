@@ -308,3 +308,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75596 slpaldrink | - | merged, not verified live: Paladin drink row 75/55 on five profiles, Sorceress rejuvPct 50 on seven (new DrinkRule.RejuvPct); two-class test in internal/combat/drinkrule_test.go | earned run on the shipping engine, writes after start: 0 | open |
 | TASK-75716 act2rows2 | #2 | Live check: scenario validate plus first R1 arm per class started by lane-lab (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75727 slkitfloor | #2 | Live check: owner reads the doc and decides keep, align or remove the kit self-heal road floor (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75731 slretreat | #2 | Live check: owner reads the doc and decides the retreat rule change (live check) | live drill on the sandbox, fresh hero, per the card result | open |
