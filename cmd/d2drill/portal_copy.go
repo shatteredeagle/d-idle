@@ -358,4 +358,6 @@ func (a townAdapter) BackToField(ctx context.Context, level int) error {
 }
 
 // WalkToField is the stale-portal walk back (card portalstale): no portal click, one logged walk.
-func (a townAdapter) WalkToField(ctx context.Context, level int) error { return a.t.WalkToField(ctx, level) }
+func (a townAdapter) WalkToField(ctx context.Context, level int) error {
+	return a.t.WalkToField(ctx, level)
+}
