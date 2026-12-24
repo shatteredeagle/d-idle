@@ -1,10 +1,11 @@
 ---
 id: TASK-75724
 title: 'pr3fix2: ladder PR3 lint fix, ladder exception for the game.exe gate'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T06:08:00Z'
+updated_date: '2026-12-24T06:30:00Z'
 labels:
   - d2d
   - upstream-pr
