@@ -285,8 +285,6 @@ internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/journal.go  credit-runner  giveupfix
 internal/bot/journal_test.go  credit-runner  giveupfix
-internal/bot/kitrelax.go  credit-runner  kitrelaxlog
-internal/bot/kitrelax_test.go  credit-runner  kitrelaxlog
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake

@@ -358,7 +358,6 @@
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
-| kitrelaxlog | proposed | - | `internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go` | - |
 | park30 | proposed | - | `backlog/tasks` | - |
 | adrglossary1224 | in-progress | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
 | giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |

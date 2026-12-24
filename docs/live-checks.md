@@ -317,3 +317,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75738 ticklogfix | #2 | Live check: a fight.tick line no longer contains a bare retreat key unless a retreat was decided (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75741 groom1224 | #2 | Live check: owner reads the proposal and picks the actions to apply in phase 2 (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75744 groomapply1224 | #2 | Live check: python3 -I tools/backlog/hygiene.py and plan.py show the batches applied, counts reported before and after (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75746 kitrelaxlog | #2 | Live check: an arm on defaults has no 'road floor is now' lines (live check) | live drill on the sandbox, fresh hero, per the card result | open |
