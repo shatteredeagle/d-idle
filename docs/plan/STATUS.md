@@ -362,6 +362,7 @@
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
+| classsurvival | proposed | - | `docs/research/class-survival-2026-12-24.md` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
@@ -412,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f90313bc98 12-24 17:28 `Merge agent/classsurvival: Merge branch 'main' into classsurvival` (classsurvival)
+- f3f63ca807 12-24 17:25 `Merge branch 'main' into classsurvival` (-)
 - 20ee92f9bb 12-24 17:13 `Merge agent/mercnocurse: Merge branch 'main' into mercnocurse` (mercnocurse)
 - 82456de88d 12-24 17:10 `Merge branch 'main' into mercnocurse` (-)
 - 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
@@ -420,6 +423,4 @@
 - 8b36770328 12-24 16:40 `Merge branch 'main' into mercjudge` (-)
 - 8883472318 12-24 16:18 `Merge agent/lanecards1224b: Merge branch 'main' into lanecards1224b` (lanecards1224b)
 - a4ea56dc2d 12-24 16:14 `Merge branch 'main' into lanecards1224b` (-)
-- 5dde1ba80f 12-24 16:11 `Merge agent/adr1224r1: adr1224r1: record that an act is proven when the next act is entered (R1 = Entered Lut Gholein)` (adr1224r1)
-- cff4b937fc 12-24 15:01 `Merge agent/giveupfix: Merge branch 'main' into giveupfix` (giveupfix)
 <!-- statusgen:end -->
