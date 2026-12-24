@@ -3,7 +3,7 @@
   "key": "act2verify",
   "decided": "2026-12-23 (coordinator brief, card act2rows1; plan docs/research/act2-verification-plan-2026-12-23.md section 6)",
   "registered_before_any_run": true,
-  "claim": "Earned Act 2 rung R1 (entered Act 2 and Radament done): Paladin from the earned act2_entry save (pal-earned-act2-entry) and Sorceress fresh on the SoloLeveling start build; fresh seeds, nothing spent. The Sorceress control row from the vitfirst entry save reuses the Sorceress seeds and is never R1 evidence. Card act2rows2 adds fresh rows for Necromancer, Barbarian, Amazon, Assassin and Druid (SoloLeveling start builds), seeds 6708-6727.",
+  "claim": "Earned Act 2 rung R1 (entered Act 2 and Radament done): Paladin from the earned act2_entry save (pal-earned-act2-entry) and Sorceress fresh on the SoloLeveling start build; fresh seeds, nothing spent. The Sorceress control row from the vitfirst entry save reuses the Sorceress seeds and is never R1 evidence. Card act2rows2 adds fresh rows for Necromancer, Barbarian, Amazon, Assassin and Druid (SoloLeveling start builds), seeds 6708-6727. Card act2seeds2 adds repeat Assassin seeds 6728-6731 and Druid seeds 6732-6735, registered before any run, as repeat samples on the new tree after townnpcretry (earlier Assassin and Druid samples ran on the old tree and died to the missing-NPC bug).",
   "seeds": {
    "paladin-act2v-r1-from-earned-save": [
     6700,
@@ -46,6 +46,18 @@
     6725,
     6726,
     6727
+   ],
+   "assassin-act2v-r1-fresh-repeat": [
+    6728,
+    6729,
+    6730,
+    6731
+   ],
+   "druid-act2v-r1-fresh-repeat": [
+    6732,
+    6733,
+    6734,
+    6735
    ]
   },
   "judge": "runner asserts of results.json (boss_killed Radament, farm gate cleared:radament=done log line, no Act 2 death), ledger run_label Earned, writes after start 0"

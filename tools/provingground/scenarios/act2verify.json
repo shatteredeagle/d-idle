@@ -433,7 +433,11 @@
      6720,
      6721,
      6722,
-     6723
+     6723,
+     6728,
+     6729,
+     6730,
+     6731
     ]
    },
    "pre": {
@@ -465,7 +469,7 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Assassin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_assassin_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6728 to 6731, registered before any run: repeat samples on the new tree after townnpcretry (6722/6723 ran on the old tree and died to the missing-NPC bug; 6720 is the only fresh-class R1 GREEN so far, one sample). Build sololeveling_assassin_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
@@ -517,7 +521,11 @@
      6724,
      6725,
      6726,
-     6727
+     6727,
+     6732,
+     6733,
+     6734,
+     6735
     ]
    },
    "pre": {
@@ -549,7 +557,7 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Druid made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_druid_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6732 to 6735, registered before any run: repeat samples on the new tree after townnpcretry (6725 ran on the old tree and died to the missing-NPC bug). Build sololeveling_druid_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
