@@ -1,10 +1,13 @@
 ---
 id: TASK-75750
-title: 'act2kit: Act 2 arrival with 0 potions, no TP and a 120-gold shortfall farms gold'
-status: Proposed
+title: >-
+  act2kit: Act 2 arrival with 0 potions, no TP and a 120-gold shortfall farms
+  gold
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:33:00Z'
+updated_date: '2026-12-24T19:33:00Z'
 labels:
   - bot
   - bot-fix

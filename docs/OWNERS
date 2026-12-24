@@ -456,9 +456,6 @@ internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
-internal/resource/recovery.go  credit-runner  act2kit
-internal/resource/recovery_test.go  credit-runner  act2kit
-internal/resource/recoverykit_test.go  credit-runner  act2kit
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
