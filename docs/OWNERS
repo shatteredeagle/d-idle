@@ -195,6 +195,7 @@ data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act1-earned.json  credit-runner  act1endrow
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
+data/seeds/heldout.d/act2verify.json  credit-runner  act2seeds2
 data/seeds/heldout.d/act2verify.json  live-agent  act2rows1
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
@@ -687,6 +688,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2seeds2
 tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  act2rows1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
@@ -695,6 +697,7 @@ tools/provingground/rowmetrics.py  credit-runner  drinkevents
 tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/act2verify.json  credit-runner  act2seeds2
 tools/provingground/scenarios/act2verify.json  live-agent  act2rows1
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
