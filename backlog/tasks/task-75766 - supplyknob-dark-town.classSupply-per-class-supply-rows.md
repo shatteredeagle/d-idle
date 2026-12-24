@@ -28,6 +28,7 @@ owns:
   - "internal/env/tuning_town.go"
   - "data/darklaunch/town.classSupply.json"
   - "release/gates.json"
+  - "docs/knobs.md"
   - "backlog/tasks/task-75767 - supplyarm-earned-arms-of-Barbarian-Amazon-Necromancer-with-town.classSupply-on-vs-off.md"
 exclusive: []
 contracts: []
