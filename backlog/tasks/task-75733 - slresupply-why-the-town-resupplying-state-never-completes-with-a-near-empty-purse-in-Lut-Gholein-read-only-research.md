@@ -1,10 +1,13 @@
 ---
 id: TASK-75733
-title: 'slresupply: why the town resupplying state never completes with a near-empty purse in Lut Gholein (read-only research)'
-status: Proposed
+title: >-
+  slresupply: why the town resupplying state never completes with a near-empty
+  purse in Lut Gholein (read-only research)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T10:40:00Z'
+updated_date: '2026-12-24T10:55:00Z'
 labels:
   - docs
   - research

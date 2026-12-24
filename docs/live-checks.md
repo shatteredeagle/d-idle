@@ -309,3 +309,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75716 act2rows2 | #2 | Live check: scenario validate plus first R1 arm per class started by lane-lab (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75727 slkitfloor | #2 | Live check: owner reads the doc and decides keep, align or remove the kit self-heal road floor (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75731 slretreat | #2 | Live check: owner reads the doc and decides the retreat rule change (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75733 slresupply | #2 | Live check: owner reads the doc and decides the fix (skip/degrade resupply when gold is short) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
