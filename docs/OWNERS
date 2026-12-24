@@ -402,6 +402,8 @@ internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/bandratchet_test.go  credit-runner  necroband
 internal/combat/bandratchet_test.go  credit-runner  slband-ratchet
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castfirst.go  credit-runner  ticklogfix
+internal/combat/castfirst_test.go  credit-runner  ticklogfix
 internal/combat/cause.go  credit-runner  causefields-portal
 internal/combat/cause_test.go  credit-runner  causefields-portal
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
