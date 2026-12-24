@@ -2389,6 +2389,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - verifyd4: independent verifier for the timedstate D4 candidate (TASK-75555) (TASK-75714, merged 2026-12-23, acceptance 2 of 2): INCOMPLETE, not refuted: no harness artefact (the dropped put return is harmless; the end sweep FUN_00627460 needs node bit 2, set only for length != 0, so end 0 = no end) ... <!--sg:agent/verifyd4-->
 - d4gate4: state hashes and game-data tests for fid/timedstate-d4-r1 (base 4c5eb09ce vs tip f92130072) (TASK-75717, merged 2026-12-23, acceptance 0 of 3): not started: card only <!--sg:agent/d4gate4-->
 - hirefollow: supersede banner and rank-2 row for the hire-list pack (TASK-75719, merged 2026-12-23, acceptance 1 of 1): Banner and rank-2 row updated. Docs only, not verified live. Depends on agent/hirepack (3c4af308e4) merged first. <!--sg:agent/hirefollow-->
+- corpseshrine: assess death-corpse D2 and shrine row roll as upstream packs (TASK-75720, merged 2026-12-23, acceptance 1 of 1): docs only, not verified live: corpse D2 conditional plan no pack today; shrine row roll NO PACK (0 of 200000 differ, dc38) <!--sg:agent/corpseshrine-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
