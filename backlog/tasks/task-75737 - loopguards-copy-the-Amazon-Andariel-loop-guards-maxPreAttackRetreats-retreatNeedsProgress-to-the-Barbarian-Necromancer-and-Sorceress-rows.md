@@ -1,10 +1,13 @@
 ---
 id: TASK-75737
-title: 'loopguards: copy the Amazon Andariel loop guards (maxPreAttackRetreats, retreatNeedsProgress) to the Barbarian, Necromancer and Sorceress rows'
-status: Proposed
+title: >-
+  loopguards: copy the Amazon Andariel loop guards (maxPreAttackRetreats,
+  retreatNeedsProgress) to the Barbarian, Necromancer and Sorceress rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:47:00Z'
+updated_date: '2026-12-24T14:16:00Z'
 labels:
   - bot
   - bot-fix
