@@ -385,6 +385,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fa195c2d7 12-24 18:16 `Merge agent/mercstatreq: Merge branch 'main' into mercstatreq` (mercstatreq)
+- 6bbbcb9663 12-24 18:10 `Merge branch 'main' into mercstatreq` (-)
 - 7fa1faaca5 12-24 17:57 `Merge agent/board-1224a: board1224a: card for the closing batch` (board-1224a)
 - f90313bc98 12-24 17:28 `Merge agent/classsurvival: Merge branch 'main' into classsurvival` (classsurvival)
 - f3f63ca807 12-24 17:25 `Merge branch 'main' into classsurvival` (-)
@@ -393,6 +395,4 @@
 - 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
 - 8ff80d1f12 12-24 16:56 `Merge branch 'main' into lab-cards-2026-12-24` (-)
 - d254e785b7 12-24 16:44 `Merge agent/mercjudge: Merge branch 'main' into mercjudge` (mercjudge)
-- 8b36770328 12-24 16:40 `Merge branch 'main' into mercjudge` (-)
-- 8883472318 12-24 16:18 `Merge agent/lanecards1224b: Merge branch 'main' into lanecards1224b` (lanecards1224b)
 <!-- statusgen:end -->
