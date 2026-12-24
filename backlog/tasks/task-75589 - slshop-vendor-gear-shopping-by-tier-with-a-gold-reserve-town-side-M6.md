@@ -18,9 +18,10 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slshop
 lane: next
 partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+partial_reason: "town buy path only; the chore wiring (chores.go) and the leveler card are separate"
+result: "merged, not verified live: Town.ShopUpgrades buys a better launcher or armor piece from the act gear vendor above the 10000/20000/30000 pack-gold reserve; not yet called from Chores (chores.go outside owns) or the leveler"
 verified: U
+evidence: "go test -p 1 -count=1 -run TestShopUpgrades ./internal/town (Amazon bow, Paladin armor, reserve per difficulty, player lock, unknown difficulty)"
 owns:
   - "internal/town/shop.go"
 exclusive: []
@@ -37,5 +38,5 @@ Done when: town buy path plus two-class test (Amazon bow, Paladin armour). Level
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Town buys a tier-better wearable above the gold reserve, two-class test
+- [x] #1 Town buys a tier-better wearable above the gold reserve, two-class test
 <!-- AC:END -->
