@@ -22,8 +22,8 @@ owns:
   - "data/darklaunch/bot.savePointInPlace.json"
 exclusive: []
 contracts: []
-lane: waiting-owner
-lane_note: "backlog cleanup 2026-12-20: ledger row bot.savePointInPlace is by_design (owner-gated) and the mirror is now Deferred. Owner question (open since 2026-12-05, ledger note 'owner decision pending'): turn on the adaptive save point (bot.savePointCapMin and bot.savePointRiskPct, arm B of docs/adaptive-save.md) and the in-place d2d save verb (bot.savePointInPlace) after a measured arm, or keep today's fixed save interval with all three at 0? Code card TASK-1597 (adaptsave) is in Verify."
+lane: parked
+lane_note: "owner 2026-12-24: keep the fixed 20-minute save point (bot.savePointMin); adaptive save point (bot.savePointCapMin, bot.savePointRiskPct) and bot.savePointInPlace stay 0. Reopen if crash loss becomes a problem."
 ---
 
 ## Description
