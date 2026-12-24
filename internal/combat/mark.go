@@ -42,6 +42,9 @@ type MarkRule struct {
 	// when MaxLifePct is set, only at or below that life percent. 0 = no gate (the old rule: any two in reach).
 	MinNear    int `json:"minNear,omitempty"`
 	MaxLifePct int `json:"maxLifePct,omitempty"`
+	// Dark rows act only with the knob combat.darkMarks at 1 (card kolbotbarbmarks: a row that changes the uptime of a
+	// build a plan table already plays ships dark; the knob is class-free, the row names the skill).
+	Dark bool `json:"dark,omitempty"`
 	// State is the monster state the mark sets when the skill table has none (0: unknown).
 	State int `json:"state,omitempty"`
 	// Source says where Radius, Range and State come from (V, S or U); required when one of them is set.
@@ -54,7 +57,7 @@ const (
 	markStateGrace   = 2 * time.Second
 )
 
-var markWhen = map[string]bool{"": true, "any": true, "pack": true, "eliteOrBoss": true, "magicResist": true}
+var markWhen = map[string]bool{"": true, "any": true, "pack": true, "trash": true, "eliteOrBoss": true, "magicResist": true}
 
 func (r MarkRule) group() string {
 	if r.Group != "" {
@@ -222,6 +225,8 @@ func markWhenHolds(when string, t Target) bool {
 		return true
 	case "eliteOrBoss":
 		return t.Boss || t.Elite
+	case "trash": // not a boss, champion, unique or minion (a stun or scare row that skips the elites, S Kolbot SoloPlay War Cry)
+		return !t.Boss && !t.Elite
 	case "magicResist":
 		return t.HasRes && t.Res[data.Physical] < 50 && t.Res[data.Magic] >= 50
 	}
@@ -310,7 +315,7 @@ func (f *Fighter) markTick(ctx context.Context, snap *d2.Snapshot) (bool, error)
 	if mode == 0 || p == nil || p.InTown() {
 		return false, nil
 	}
-	rows := f.profileFor(p).markRows()
+	rows := f.liveMarkRows(f.profileFor(p).markRows())
 	if len(rows) == 0 {
 		return false, nil
 	}
@@ -325,6 +330,20 @@ func (f *Fighter) markTick(ctx context.Context, snap *d2.Snapshot) (bool, error)
 		return false, nil
 	}
 	return true, f.markCast(ctx, snap, c)
+}
+
+// liveMarkRows drops the dark rows unless combat.darkMarks is 1.
+func (f *Fighter) liveMarkRows(rows []MarkRule) []MarkRule {
+	if f.tune().DarkMarks == 1 {
+		return rows
+	}
+	out := make([]MarkRule, 0, len(rows))
+	for _, r := range rows {
+		if !r.Dark {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // markShadow logs the driver's choice once per change (mode 1); the old path acts.

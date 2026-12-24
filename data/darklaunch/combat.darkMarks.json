@@ -1,0 +1,10 @@
+{
+ "name": "combat.darkMarks",
+ "built_by": "kolbotbarbmarks",
+ "dark_since": "2026-12-24",
+ "why_off": "Battle Cry and War Cry rows (barbarian/whirlwind, barbarian/warcry) change the uptime of builds plan tables play; the radius 5 and the trash rule are Kolbot ideas (S), no live effect measured.",
+ "enable_criteria": "Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse",
+ "owner": "coordinator",
+ "review_by": "2027-01-21",
+ "status": "enabled"
+}
