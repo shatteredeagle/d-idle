@@ -21,7 +21,7 @@ verified: offline
 result: five rows act2v.{necromancer,barbarian,amazon,assassin,druid}.r1.fresh added (seeds 6708-6727, SL start builds, Earned, 3000 vmin, grace 1200), seeds registered, golden regenerated (5 rows); offline only, not run live
 live_check: "scenario validate plus first R1 arm per class started by lane-lab"
 started: 2026-12-23
-controls: TODO
+controls: "free: scenario data rows only, nothing measured here; the arms run in lane-lab, which fills the variable-control lines then"
 owns:
   - "tools/provingground/scenarios/act2verify.json"
   - "tools/provingground/scenarios/tiers.json"
