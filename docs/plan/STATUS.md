@@ -411,7 +411,8 @@
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | act2seeds2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | loopguards | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/boss_test.go` | - |
-| town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
+| hygiene1224 | proposed | - | `backlog/tasks` | - |
+| town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
@@ -457,6 +458,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 79604af89e 12-24 09:03 `Merge agent/hygiene1224: Merge branch 'main' into hygiene1224` (hygiene1224)
+- 3ad6cd6e5d 12-24 09:01 `Merge branch 'main' into hygiene1224` (-)
 - ae5377135d 12-24 08:55 `Merge agent/loopguards: loopguards: Amazon Andariel loop guards on the Barbarian, Necromancer and Sorceress rows` (loopguards)
 - 4645115206 12-24 08:22 `Merge agent/act2seeds2: act2seeds2: card result` (act2seeds2)
 - bc9f1c73fa 12-24 06:02 `Merge agent/townnpcretry: Merge branch 'main' into townnpcretry` (townnpcretry)
@@ -465,6 +468,4 @@
 - 27a44e56c5 12-24 04:59 `Merge agent/pr3rebase: Merge branch 'main' into pr3rebase` (pr3rebase)
 - efe8683f6c 12-24 04:57 `Merge branch 'main' into pr3rebase` (-)
 - 14052d3d5d 12-24 04:44 `Merge agent/slretreat: slretreat: correct run counts` (slretreat)
-- 095d1eff70 12-24 04:18 `Merge agent/pr4scope: pr4scope: leakcheck wording` (pr4scope)
-- c14d8d0172 12-24 03:00 `Merge agent/pr3fix4: Merge branch 'main' into pr3fix4` (pr3fix4)
 <!-- statusgen:end -->
