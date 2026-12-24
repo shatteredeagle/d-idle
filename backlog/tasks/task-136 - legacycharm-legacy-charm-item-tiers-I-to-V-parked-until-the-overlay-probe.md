@@ -13,8 +13,7 @@ labels:
   - parked
   - lane-bot
 milestone: m-4
-dependencies:
-  - TASK-59
+dependencies: []
 priority: low
 ordinal: 128000
 card: "legacycharm"

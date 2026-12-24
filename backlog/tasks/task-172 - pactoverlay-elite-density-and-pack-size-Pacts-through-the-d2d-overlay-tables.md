@@ -12,8 +12,7 @@ labels:
   - parked
   - lane-bot
 milestone: m-4
-dependencies:
-  - TASK-170
+dependencies: []
 priority: low
 ordinal: 148000
 card: "pactoverlay"

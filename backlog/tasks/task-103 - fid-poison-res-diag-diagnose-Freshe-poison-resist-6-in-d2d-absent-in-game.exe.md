@@ -12,8 +12,7 @@ labels:
   - fidelity
   - lane-decomp
 milestone: m-2
-dependencies:
-  - TASK-72
+dependencies: []
 priority: low
 ordinal: 101000
 card: "fid-poison-res-diag"

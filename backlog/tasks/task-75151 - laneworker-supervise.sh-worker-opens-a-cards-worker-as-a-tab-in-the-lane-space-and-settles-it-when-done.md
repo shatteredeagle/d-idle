@@ -13,8 +13,7 @@ labels:
   - feature
   - lane-ops
 milestone: m-23
-dependencies:
-  - TASK-75150
+dependencies: []
 priority: high
 ordinal: 69075000
 card: "laneworker"

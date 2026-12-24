@@ -20,7 +20,7 @@ lane: next
 verified: U
 live_check: "earned Paladin or Sorceress row where a buff/summon skill is learned after prepare: success: bot.log shows the buff cast (e.g. aura/Static Field) after the learn without a pseudo hotkey"
 owns:
-  - "internal/combat"
+  - "internal/combat/"
 exclusive: []
 contracts: []
 result: "merged, not verified live. Behaviour reach: buffs, summons, curses, Nova, Static Field, traps and Corpse Explosion now fire for skills learned after prepare on d2d (Fighter.skillUsable: key, right skill, or cast-by-id backend). Attack skills were already cast by id (palzeal). Owns widened, approved by the coordinator 2026-12-17."

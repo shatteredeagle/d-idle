@@ -1,14 +1,17 @@
 ---
 id: TASK-1106
-title: 'bsmnight: board.sm.restart-mid-chain and stop-cascades RED on both classes: assertion and trigger timing against the log'
+title: >-
+  bsmnight: board.sm.restart-mid-chain and stop-cascades RED on both classes:
+  assertion and trigger timing against the log
 status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
+updated_date: '2026-12-24T13:56:00Z'
 labels:
   - bot
   - bug
-  - lane-lab
+  - lane-bot
 milestone: m-14
 dependencies: []
 priority: medium

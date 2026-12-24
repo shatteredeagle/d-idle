@@ -31,6 +31,8 @@ exclusive: []
 contracts: []
 result: "Repo side done, offline only: pre.from_save and the milestone catalogue (tools/provingground/earned/milestones.json), SaveManifest with portability states and ResolveSave, d2scenario validate refuses from_save with setup writes, a field start or CHEATED provenance and any CHEATED setup not named CHEATED, EARNED setup tag for a fresh or from_save hero, ledger fields from_save/save_run/save_portability with refusals, ledger release-check (EARNED T4 act run needed, CHEATED excluded). Runner does not copy a save yet (BuildSetup lists from_save as Unsupported, the run is BLOCKED). AC2 save portability and the runner copy need the live game: not verified live."
 lane: next
+partial: true
+partial_reason: "closed Done with acceptance box(es) #2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

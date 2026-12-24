@@ -12,8 +12,7 @@ labels:
   - parked
   - lane-api
 milestone: m-4
-dependencies:
-  - TASK-136
+dependencies: []
 priority: low
 ordinal: 147000
 card: "pacthall"

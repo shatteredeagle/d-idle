@@ -16,7 +16,7 @@ priority: medium
 ordinal: 178000
 card: "packfight"
 owns:
-  - "internal/resource"
+  - "internal/resource/"
 exclusive: []
 contracts: []
 result: "closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin swings in a big pack without mana; Sorceress unchanged. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."

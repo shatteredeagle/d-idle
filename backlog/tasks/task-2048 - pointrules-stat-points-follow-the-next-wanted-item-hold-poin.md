@@ -26,6 +26,8 @@ result: "Closed by owner popup 2026-12-12: criterion 1 already met on main by th
 evidence: "internal/points/autoalloc_test.go:234, autoalloc.go:443, legal.go:120, autoalloc_test.go:478, sheet.go:242"
 verified: offline
 closed_by: owner popup 2026-12-12
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

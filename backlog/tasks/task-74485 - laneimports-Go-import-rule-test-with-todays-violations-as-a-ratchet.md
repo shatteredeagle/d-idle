@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-ops
 milestone: m-10
-dependencies:
-  - TASK-74477
+dependencies: []
 priority: low
 ordinal: 68785000
 card: "laneimports"

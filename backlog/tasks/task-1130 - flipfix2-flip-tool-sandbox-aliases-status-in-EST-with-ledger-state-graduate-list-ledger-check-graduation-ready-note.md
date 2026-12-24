@@ -26,6 +26,8 @@ exclusive: []
 contracts: []
 result: "Aliases from tools/flip/sandboxes.json in every flip and autoflip path (state stays under the container name); status prints EST end, minutes left, ledger state and watcher; graduate-list checks state against data/darklaunch files and docs/knobs.md (READY/HOLD/PROBLEM, exit 1 on a problem); clean CLOSE writes graduation_note graduation-ready. 80 unit tests pass. Verified live read-only: autoflip plan read both sandboxes by alias, status and graduate-list ran on the real state. Not verified live: a CLOSE with the new note (the watcher runs the old code until the coordinator restarts it). Nothing build-specific."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

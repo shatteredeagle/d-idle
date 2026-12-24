@@ -26,6 +26,8 @@ exclusive:
 contracts: []
 result: "Fork branch forkcube (from itemgen-fix3, private remote: ac945d804 verb + rules::cube_dry, 4bf2537eb docs, 5619dac3b real-data test): read-only `cube make owned=<0|1> [clvl=] [diff=] <hex...>`, det=1 only for fixed-code normal no-mod rows equal on two seeds (gems, runes, skulls), else det=0 and no item; owned= required (the engine leniency kept). Go: d2dctl.CubeMake / CubeLine / ParseCubeReply, VaultFake.CubeMake, cap cube.make, ErrCubeNotOwned (local gate) and ErrCubeNoRecipe. Verified offline and in a headless d2d slot on the real cubemain (8 upgrades, refusals, state unchanged); NOT verified live against an in-game transmute, and the verb is not yet in the lab binary the bot runs (needs a port onto the didle line). Build-neutral: no class or build data."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #6 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

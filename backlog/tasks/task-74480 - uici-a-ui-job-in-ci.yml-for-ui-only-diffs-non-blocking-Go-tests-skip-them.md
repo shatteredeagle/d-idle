@@ -10,9 +10,7 @@ labels:
   - chore
   - lane-ops
 milestone: m-10
-dependencies:
-  - TASK-74474
-  - TASK-74478
+dependencies: []
 priority: medium
 ordinal: 68780000
 card: "uici"

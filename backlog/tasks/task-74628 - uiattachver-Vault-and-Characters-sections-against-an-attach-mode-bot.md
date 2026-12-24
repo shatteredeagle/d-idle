@@ -10,8 +10,7 @@ labels:
   - probe
   - lane-ui
 milestone: m-19
-dependencies:
-  - TASK-74622
+dependencies: []
 priority: low
 ordinal: 68874000
 card: "uiattachver"

@@ -25,6 +25,8 @@ exclusive: []
 result: "root cause V: docker json-file log of both sandboxes is NUL-damaged (dockerd: Error decoding log file, invalid character x00), so docker logs stops at an old line while the bot still writes to the shared stdout pipe. Fix: the bot also writes <inst>/logs/bot.log (rotating) and d2bot ops log reads it. Offline tests only, not verified live."
 contracts: []
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

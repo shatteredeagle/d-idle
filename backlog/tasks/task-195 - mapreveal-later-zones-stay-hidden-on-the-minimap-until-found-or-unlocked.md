@@ -21,6 +21,8 @@ owns:
 exclusive: []
 contracts: []
 result: " closecards3 Remaining (not live): #1, #2, #3 open, no result was recorded; offline boxes not individually verified in this pass (U). closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3,#4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

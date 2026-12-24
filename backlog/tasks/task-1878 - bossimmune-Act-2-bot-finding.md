@@ -25,6 +25,8 @@ result: "Closed by owner popup 2026-12-12: premise weak, resistsOf uses the live
 evidence: "docs/probes/fid/fid-boss-mods.md; internal/combat/affix.go resistsOf"
 verified: offline
 closed_by: owner popup 2026-12-12
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description
