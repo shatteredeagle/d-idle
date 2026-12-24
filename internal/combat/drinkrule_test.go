@@ -23,23 +23,23 @@ func TestDrinkRule(t *testing.T) {
 	if got.DrinkLifePct != 75 || got.DrinkManaPct != 65 || got.ChickenPct != def.ChickenPct {
 		t.Fatalf("sorceress tuning %d/%d chicken %d", got.DrinkLifePct, got.DrinkManaPct, got.ChickenPct)
 	}
-	// Card sldrink-rows: every profile carries the SoloLeveling softcore row; chicken and rejuvenation stay the knobs.
+	// Card sldrink-rows: every profile carries the SoloLeveling softcore row (card slpaldrink: Paladin 75/55, Sorceress rejuvenation 50); chicken stays the knob.
 	for _, c := range []struct {
-		class      d2.Class
-		id         Build
-		life, mana int
-	}{{d2.Amazon, "multishot", 75, 55}, {d2.Sorceress, "cold", 75, 65}, {d2.Sorceress, "fire", 75, 65}, {d2.Barbarian, "frenzy", 75, 55}} {
+		class             d2.Class
+		id                Build
+		life, rejuv, mana int
+	}{{d2.Amazon, "multishot", 75, 40, 55}, {d2.Sorceress, "cold", 75, 50, 65}, {d2.Sorceress, "fire", 75, 50, 65}, {d2.Barbarian, "frenzy", 75, 40, 55}, {d2.Paladin, "hammerdin", 75, 40, 55}} {
 		pr := ProfileFor(c.class, c.id)
 		if pr.Drink == nil {
 			t.Fatalf("%v/%s has no drink row", c.class, c.id)
 		}
 		g := pr.Drink.apply(def)
-		if g.DrinkLifePct != c.life || g.DrinkManaPct != c.mana || g.DrinkRejuvPct != def.DrinkRejuvPct || g.ChickenPct != def.ChickenPct {
+		if g.DrinkLifePct != c.life || g.DrinkManaPct != c.mana || g.DrinkRejuvPct != c.rejuv || g.ChickenPct != def.ChickenPct {
 			t.Errorf("%v/%s tuning %d/%d rejuv %d chicken %d", c.class, c.id, g.DrinkLifePct, g.DrinkManaPct, g.DrinkRejuvPct, g.ChickenPct)
 		}
 	}
 	for _, p := range Profiles() {
-		if p.Drink == nil && p.Class != classKey(d2.Paladin) {
+		if p.Drink == nil {
 			t.Errorf("%s has no drink row", p.ProfileID())
 		}
 	}
@@ -190,8 +190,8 @@ func TestResolveDrinkMatchesFighter(t *testing.T) {
 	}
 }
 
-// Paladin rows pending the replication arm (D4, card palrepl): every Paladin profile keeps the knob lines of the
-// earned Andariel runs (55 life, 40 rejuvenation, 25 mana, no drink row). A later change must edit this test too.
+// Paladin rows (card slpaldrink, audit 2.4 S1): every Paladin profile drinks at the SoloLeveling lines 75 life and 55
+// mana; rejuvenation and chicken stay the knobs. A later change must edit this test too.
 func TestPaladinDrinkLinesPinned(t *testing.T) {
 	def := env.DefaultCombatTuning()
 	n := 0
@@ -204,8 +204,8 @@ func TestPaladinDrinkLinesPinned(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if p.Drink != nil || dl.Life != 55 || dl.Rejuv != 40 || dl.Mana != 25 {
-			t.Errorf("%s: drink row %v lines %+v, want no row and 55/40/25", p.ProfileID(), p.Drink, dl)
+		if p.Drink == nil || dl.Life != 75 || dl.Rejuv != 40 || dl.Mana != 55 {
+			t.Errorf("%s: drink row %v lines %+v, want a row and 75/40/55", p.ProfileID(), p.Drink, dl)
 		}
 	}
 	if n == 0 {
