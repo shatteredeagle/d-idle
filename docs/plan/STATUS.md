@@ -354,7 +354,7 @@
 | jnlcap | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/d2d-determinism.md` | - |
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
-| slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
+| slmercparity | in-progress | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a927f7043c 12-24 13:56 `Merge agent/slmercparity: Merge branch 'main' into slmercparity` (slmercparity)
+- c3e1c53f5c 12-24 13:54 `Merge branch 'main' into slmercparity` (-)
 - 00a2310190 12-24 13:52 `Merge agent/lanecards1224: giveupfix card: cancel source found (harness tapper)` (lanecards1224)
 - 6b57fa897a 12-24 13:52 `Merge agent/park30: Merge branch 'main' into park30` (park30)
 - 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
@@ -417,6 +419,4 @@
 - 1e07948413 12-24 13:32 `Merge agent/kitrelaxlog: kitrelaxlog: relaxKit and its log are a no-op when town.beltTrigger is on` (kitrelaxlog)
 - 6ab53c11e9 12-24 11:25 `Merge agent/parkfour: Merge branch 'main' into parkfour` (parkfour)
 - 416fc19fe0 12-24 11:23 `Merge branch 'main' into parkfour` (-)
-- 7b9665e1a1 12-24 11:17 `Merge agent/groomapply1224: Merge branch 'main' into groomapply1224` (groomapply1224)
-- db4c71b98a 12-24 11:15 `Merge branch 'main' into groomapply1224` (-)
 <!-- statusgen:end -->
