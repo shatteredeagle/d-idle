@@ -22,7 +22,7 @@ verified: U
 evidence: "merged via queue #2972 (commit 9ef2964, 2026-12-11); not verified live"
 live_check: "earned Paladin or Sorceress run with a free Akara heal that refills mana: success = fewer mana potions bought on that visit (town buy log line) than on the same visit without the heal; writes after start 0"
 owns:
-  - "internal/town"
+  - "internal/town/"
 exclusive: []
 contracts: []
 ---

@@ -5,10 +5,11 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-19T20:20:00Z'
+updated_date: '2026-12-24T13:55:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-core
 milestone: m-14
 dependencies: []
 priority: medium

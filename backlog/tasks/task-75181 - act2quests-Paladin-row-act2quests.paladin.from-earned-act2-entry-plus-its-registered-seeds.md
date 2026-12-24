@@ -1,14 +1,17 @@
 ---
 id: TASK-75181
-title: 'act2quests: Paladin row act2quests.paladin.from-earned-act2-entry plus its registered seeds'
+title: >-
+  act2quests: Paladin row act2quests.paladin.from-earned-act2-entry plus its
+  registered seeds
 status: Proposed
 assignee:
   - live-agent
 created_date: '2026-12-20T19:09:00Z'
+updated_date: '2026-12-24T13:55:00Z'
 labels:
   - bot
   - drill
-  - lane-bot
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: high
