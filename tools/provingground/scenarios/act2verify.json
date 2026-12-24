@@ -207,13 +207,13 @@
     "build": "sololeveling_necromancer_start"
    },
    "budget": {
-    "virtual_min": 3000,
-    "wall_min": 420,
+    "virtual_min": 6000,
+    "wall_min": 900,
     "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Necromancer made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6708 to 6711 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_necromancer_start. Same knobs and taps as the Sorceress row; budget 3000 vmin / 420 wall min and stop_grace_s 1200 as the owner brief for this card (the Sorceress row uses 6000 / 900 / 1800; U which is right for this class, no measured sample). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6708 to 6711 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_necromancer_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
@@ -291,13 +291,13 @@
     "build": "sololeveling_barbarian_start"
    },
    "budget": {
-    "virtual_min": 3000,
-    "wall_min": 420,
+    "virtual_min": 6000,
+    "wall_min": 900,
     "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Barbarian made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6712 to 6715 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_barbarian_start. Same knobs and taps as the Sorceress row; budget 3000 vmin / 420 wall min and stop_grace_s 1200 as the owner brief for this card (the Sorceress row uses 6000 / 900 / 1800; U which is right for this class, no measured sample). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6712 to 6715 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_barbarian_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
@@ -375,13 +375,13 @@
     "build": "sololeveling_amazon_start"
    },
    "budget": {
-    "virtual_min": 3000,
-    "wall_min": 420,
+    "virtual_min": 6000,
+    "wall_min": 900,
     "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Amazon made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6716 to 6719 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_amazon_start. Same knobs and taps as the Sorceress row; budget 3000 vmin / 420 wall min and stop_grace_s 1200 as the owner brief for this card (the Sorceress row uses 6000 / 900 / 1800; U which is right for this class, no measured sample). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6716 to 6719 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_amazon_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
@@ -459,13 +459,13 @@
     "build": "sololeveling_assassin_start"
    },
    "budget": {
-    "virtual_min": 3000,
-    "wall_min": 420,
+    "virtual_min": 6000,
+    "wall_min": 900,
     "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Assassin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_assassin_start. Same knobs and taps as the Sorceress row; budget 3000 vmin / 420 wall min and stop_grace_s 1200 as the owner brief for this card (the Sorceress row uses 6000 / 900 / 1800; U which is right for this class, no measured sample). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_assassin_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"
@@ -543,13 +543,13 @@
     "build": "sololeveling_druid_start"
    },
    "budget": {
-    "virtual_min": 3000,
-    "wall_min": 420,
+    "virtual_min": 6000,
+    "wall_min": 900,
     "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Druid made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_druid_start. Same knobs and taps as the Sorceress row; budget 3000 vmin / 420 wall min and stop_grace_s 1200 as the owner brief for this card (the Sorceress row uses 6000 / 900 / 1800; U which is right for this class, no measured sample). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_druid_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
    "assert": [
     {
      "kind": "no_writes"

@@ -18,7 +18,7 @@ branch: agent/act2rows2
 lane: next
 verify: live
 verified: offline
-result: five rows act2v.{necromancer,barbarian,amazon,assassin,druid}.r1.fresh added (seeds 6708-6727, SL start builds, Earned, 3000 vmin, grace 1200), seeds registered, golden regenerated (5 rows); offline only, not run live
+result: five rows act2v.{necromancer,barbarian,amazon,assassin,druid}.r1.fresh added (seeds 6708-6727, SL start builds, Earned, grace 1800, 6000 vmin, 900 wall min as the sorceress row), seeds registered, golden regenerated (5 rows); offline only, not run live
 live_check: "scenario validate plus first R1 arm per class started by lane-lab"
 started: 2026-12-23
 controls: "free: scenario data rows only, nothing measured here; the arms run in lane-lab, which fills the variable-control lines then"
