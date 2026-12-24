@@ -361,6 +361,8 @@
 | kitrelaxlog | proposed | - | `internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go` | - |
 | park30 | proposed | - | `backlog/tasks` | - |
 | adrglossary1224 | in-progress | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
+| giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |
+| act2kit | proposed | - | `internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/recoverykit_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -407,6 +409,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 00a2310190 12-24 13:52 `Merge agent/lanecards1224: giveupfix card: cancel source found (harness tapper)` (lanecards1224)
 - 6b57fa897a 12-24 13:52 `Merge agent/park30: Merge branch 'main' into park30` (park30)
 - 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
 - 2c2f76cd36 12-24 13:47 `Merge branch 'main' into park30` (-)
@@ -416,5 +419,4 @@
 - 416fc19fe0 12-24 11:23 `Merge branch 'main' into parkfour` (-)
 - 7b9665e1a1 12-24 11:17 `Merge agent/groomapply1224: Merge branch 'main' into groomapply1224` (groomapply1224)
 - db4c71b98a 12-24 11:15 `Merge branch 'main' into groomapply1224` (-)
-- eb2b143b5f 12-24 11:07 `Merge agent/pr4diff: pr4diff, cr1245: two decomp-lane cards from the 2026-12-24 owner decisions (card only)` (pr4diff)
 <!-- statusgen:end -->

@@ -283,6 +283,8 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/journal.go  credit-runner  giveupfix
+internal/bot/journal_test.go  credit-runner  giveupfix
 internal/bot/kitrelax.go  credit-runner  kitrelaxlog
 internal/bot/kitrelax_test.go  credit-runner  kitrelaxlog
 internal/bot/observe.go  credit-runner  stallroot2
@@ -452,6 +454,9 @@ internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/resource/recovery.go  credit-runner  act2kit
+internal/resource/recovery_test.go  credit-runner  act2kit
+internal/resource/recoverykit_test.go  credit-runner  act2kit
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -467,6 +472,8 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/task/executor.go  credit-runner  giveupfix
+internal/task/executor_test.go  credit-runner  giveupfix
 internal/task/route.go  credit-runner  towernomerc
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
