@@ -1,0 +1,43 @@
+---
+id: TASK-75731
+title: 'slretreat: why Sorc/Necro/Barb retreat at the Andariel door at 45-54% life 20k times (read-only research)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-24T09:36:00Z'
+labels:
+  - docs
+  - research
+  - lane-bot
+dependencies: []
+priority: high
+ordinal: 69356000
+card: "slretreat"
+no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
+branch: agent/slretreat
+lane: next
+verify: live
+verified: U
+result: "doc written, read-only research: retreat rule is ours (encounters.json rows, encounter.go retreatLine), SoloLeveling has none; 20k lines is a log-grep artifact; cause is no potions/TP at the door, stale portal return and no damage; not verified live"
+evidence: "zstdcat of the Barbarian 6712, Necromancer 6708, Assassin 6720 bot logs (night-2026-12-23-AB), encounters.json and encounter.go read, SoloLeveling andariel.js and configs read"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "owner reads the doc and decides the retreat rule change"
+started: 2026-12-24
+owns:
+  - "docs/research/sl-andariel-retreat-2026-12-24.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Evidence (lane-lab, Act 2 R1 arms ended RED at the 6000 vmin cap, main 2493e3510a): Sorc 6704 18 Andariel runs 0 kills 149 deaths (Tainted, Afflicted, Blade Razor in Cathedral/Catacombs L3); Necro 6708 11 runs 0 kills; Barb 6712 50 runs 0 kills; 20-23k retreat log lines per arm, 'retreat 1/4 at 45% life: back to the staging portal', phases stage,outer-clear,hold-ring,locate,attack,hazard:adds,stage-retreat; same loop as the Act 1 Barbarian 6271 RED. Assassin 6720 GREEN killed Andariel by the board path. Questions: which rule fires the retreat (file:line, threshold, knob), is it SoloLeveling's rule or ours, what do SoloLeveling's Andariel scripts do at low life (potions, town, hold), why do Sorc/Necro/Barb loop while Assassin does not. Read the repo and the SoloLeveling source cited by docs/research/sololeveling-alignment-audit-2026-12-23.md; logs are under the lane-lab arm dirs named in docs/probes if present. No code changes. Done when: doc with V/S/U tags and a recommendation.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Doc answers: what our retreat rule is (threshold, source file:line), what SoloLeveling does at the Andariel door, the difference, and a ranked change list tagged NEEDS OWNER
+- [ ] #2 Live check: owner reads the doc and decides the retreat rule change (live check)
+<!-- AC:END -->
