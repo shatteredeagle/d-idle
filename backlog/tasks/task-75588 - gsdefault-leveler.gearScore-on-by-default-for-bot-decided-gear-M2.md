@@ -1,10 +1,11 @@
 ---
 id: TASK-75588
 title: 'gsdefault: leveler.gearScore on by default for bot-decided gear (M2)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:23:00Z'
+updated_date: '2026-12-24T00:31:00Z'
 labels:
   - bot
   - feature

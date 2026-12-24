@@ -1334,3 +1334,179 @@ func (t *Town) kitAsksMana(p *d2.Player) bool {
 	lv := t.e.Tune.Resource.KitGateLevel
 	return lv > 0 && p.Level >= lv && resource.ManaNeedFor(p.Class, t.build) >= 2
 }
+
+// gearShopReserve is the gold that must stay in the pack after a vendor gear purchase, per difficulty (Normal,
+// Nightmare, Hell): owner decision 2026-12-23, SoloLeveling Town.shopItems (docs/research/sololeveling-alignment-audit-2026-12-23.md
+// M6). The pack gold is what the snapshot shows; stash gold is not counted.
+var gearShopReserve = [...]int{10000, 20000, 30000}
+
+// gearPricePct bounds the real price of a vendor wearable from its base cost: 0.9 to 1.5 times (VERIFIED LIVE, buyUnit).
+// The reserve check assumes the top, so a purchase never lands below the reserve.
+const gearPricePct = 150
+
+// ErrNoGearReserve: the difficulty has no gold reserve row, so no vendor gear is bought.
+var ErrNoGearReserve = errors.New("town: no gear shop reserve for this difficulty")
+
+// gearReserve is the pack gold that vendor gear buying must leave, the larger of the difficulty row and the merc
+// revive reserve of the visit.
+func (t *Town) gearReserve(d d2.Difficulty) (int, error) {
+	if d < 0 || int(d) >= len(gearShopReserve) {
+		return 0, fmt.Errorf("%w: %v", ErrNoGearReserve, d)
+	}
+	return max(gearShopReserve[d], t.reserveGold), nil
+}
+
+// ShopUpgrade is what ShopUpgrades did: names bought and worn, gold spent, and why a slot was left alone.
+type ShopUpgrade struct {
+	Equipped []string
+	Spent    int
+	Errors   []string
+}
+
+// stockUpgrade is the best vendor item that beats the worn piece of slot g by the same gains the found-gear rule asks
+// (minEquipGain WearScore for armor, loot.MinLauncherGain damage for a launcher of the worn ammo family), wearable now
+// and affordable above reserve at the worst-case price. ok false when none.
+func (t *Town) stockUpgrade(s *d2.Snapshot, g gearSlot, stock []d2.Unit, reserve int) (best d2.Unit, ok bool) {
+	db := t.e.Data
+	worn := s.Inventory.Equipped(g.body)
+	if worn == nil || t.isPinned(g.body) || !t.slotWanted(s.Player, g) {
+		return best, false // an empty slot is the rebuy's job, a pinned one the player's
+	}
+	wb := t.base(*worn)
+	gain := func(u d2.Unit) int { return 0 }
+	switch {
+	case g.slot == "rArm":
+		fam := loot.LauncherFamily(db, wb)
+		if fam == "" {
+			return best, false // only a launcher is upgraded here; melee weapons are the leveler's (internal/leveler/shop.go)
+		}
+		gain = func(u d2.Unit) int {
+			if b := t.base(u); loot.LauncherFamily(db, b) == fam {
+				return weaponDamage(b) - weaponDamage(wb) - loot.MinLauncherGain + 1
+			}
+			return 0
+		}
+	case g.slot == "lArm":
+		if wb != nil && wb.TwoHanded {
+			return best, false
+		}
+		fallthrough
+	default:
+		score := func(u d2.Unit) int {
+			var st d2.Stats
+			if u.Addr != 0 {
+				st, _ = t.unitStats(u.Addr)
+			}
+			return loot.WearScore(t.base(u), st)
+		}
+		cur := score(*worn)
+		gain = func(u d2.Unit) int { return score(u) - cur - minEquipGain + 1 }
+	}
+	bestGain, bestCost := 0, 0
+	for _, u := range stock {
+		b := t.base(u)
+		if t.reject(s, g, b) != "" {
+			continue
+		}
+		if why, _, _ := t.unitReject(s.Player, u); why != "" {
+			continue
+		}
+		cost := b.Cost * gearPricePct / 100
+		if !t.aboveGearReserve(s.Player.Gold, cost, reserve) {
+			continue
+		}
+		if gn := gain(u); gn > 0 && (gn > bestGain || gn == bestGain && b.Cost < bestCost) {
+			best, bestGain, bestCost, ok = u, gn, b.Cost, true
+		}
+	}
+	return best, ok
+}
+
+func (t *Town) aboveGearReserve(gold, cost, reserve int) bool { return gold-cost >= reserve }
+
+// NeedShopUpgrade says whether a gear shop visit could buy anything: the bot decides gear and the pack gold clears the
+// reserve of the difficulty. It does not know the stock; ShopUpgrades does.
+func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
+	if !t.botGear() || s == nil || s.Player == nil || s.Inventory == nil {
+		return false
+	}
+	r, err := t.gearReserve(s.Player.Difficulty)
+	return err == nil && s.Player.Gold > r
+}
+
+// ShopUpgrades buys, from the open act's gear vendor, a better wearable for each worn slot and puts it on, as long as
+// the pack gold stays above the difficulty's reserve (SoloLeveling Town.shopItems, M6). Nothing is bought under the
+// player gear policy (resource.gearDecisions 0). The class must exist in the data tables, else the error names it.
+func (t *Town) ShopUpgrades(ctx context.Context) (ShopUpgrade, error) {
+	var out ShopUpgrade
+	if !t.botGear() {
+		return out, nil
+	}
+	s, err := t.current()
+	if err != nil {
+		return out, err
+	}
+	if cls := s.Player.Class.String(); t.e.Data.ClassByName(cls) == nil {
+		return out, fmt.Errorf("town: gear shop: unknown class %q", cls)
+	}
+	reserve, err := t.gearReserve(s.Player.Difficulty)
+	if err != nil {
+		return out, err
+	}
+	a := ActOfLevel(s.Player.Area)
+	if a == nil {
+		return out, ErrNotInTown
+	}
+	if s.Player.Gold <= reserve {
+		return out, nil
+	}
+	if err := t.h.CloseAll(ctx); err != nil {
+		return out, err
+	}
+	npc, err := t.openShop(ctx, a.Repair, t.npcPreset(a.Repair...))
+	if err != nil {
+		return out, fmt.Errorf("gear vendor: %w", err)
+	}
+	stock, err := t.Stock(npc)
+	if err != nil || len(stock) == 0 {
+		_ = t.h.CloseAll(ctx)
+		return out, fmt.Errorf("gear stock unreadable: %v", err)
+	}
+	type buy struct {
+		g  gearSlot
+		it d2.Unit
+	}
+	var bought []buy
+	for _, g := range gearSlots {
+		if s, err = t.current(); err != nil {
+			break
+		}
+		it, ok := t.stockUpgrade(s, g, stock, reserve)
+		if !ok {
+			continue
+		}
+		lay, lerr := t.layout(s)
+		if lerr != nil {
+			out.Errors = append(out.Errors, g.name+": "+lerr.Error())
+			continue
+		}
+		paid, berr := t.buyUnit(ctx, lay, it)
+		if berr != nil {
+			out.Errors = append(out.Errors, g.name+": "+berr.Error())
+			continue
+		}
+		out.Spent += paid
+		bought = append(bought, buy{g, it})
+	}
+	if err := t.h.CloseAll(ctx); err != nil {
+		return out, err
+	}
+	for _, b := range bought {
+		if err := t.equip(ctx, b.g, b.it.Class); err != nil {
+			out.Errors = append(out.Errors, b.g.name+": "+err.Error())
+			continue
+		}
+		out.Equipped = append(out.Equipped, t.nameOf(b.it))
+	}
+	return out, t.h.CloseAll(ctx)
+}
