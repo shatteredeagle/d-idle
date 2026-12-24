@@ -43,8 +43,8 @@ owns:
 exclusive: []
 contracts: []
 result: "DEPLOYED on the file server 2026-12-20 (container didle-support-recv, nginx routes, in-network upload verified); public path NOT live by owner decision (update server not needed now): reopen to start didle-updates-cloudflared and add the Cloudflare Transform Rule, then run the live checklist in docs/support-bundle.md."
-lane: "waiting-owner"
-lane_note: "owner 2026-12-20: update server not needed now; receiver deployed on the file server and tested in-network; public path (cloudflared + Transform Rule) off until the update server is wanted"
+lane: parked
+lane_note: "owner 2026-12-20: update server not needed now; receiver deployed on the file server and tested in-network; public path (cloudflared + Transform Rule) off until the update server is wanted. Parked 2026-12-24 by owner."
 live_check: "after the owner deploys cmd/d2supportrecv on the updates site: send one support bundle from a sandbox hero, success = bundle stored with redaction applied and the quota counter incremented"
 ---
 
