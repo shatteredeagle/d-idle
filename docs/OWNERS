@@ -622,9 +622,6 @@ internal/town/chores.go  credit-runner  slstamina
 internal/town/gamble.go  credit-runner  slgamble
 internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire
-internal/town/npc.go  credit-runner  townnpcretry
-internal/town/npc_test.go  credit-runner  townnpcretry
-internal/town/npcpreset.go  credit-runner  townnpcretry
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick

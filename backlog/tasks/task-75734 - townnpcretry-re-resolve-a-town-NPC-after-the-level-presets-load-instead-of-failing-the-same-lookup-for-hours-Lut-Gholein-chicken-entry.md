@@ -1,10 +1,13 @@
 ---
 id: TASK-75734
-title: 'townnpcretry: re-resolve a town NPC after the level presets load instead of failing the same lookup for hours (Lut Gholein chicken entry)'
-status: Proposed
+title: >-
+  townnpcretry: re-resolve a town NPC after the level presets load instead of
+  failing the same lookup for hours (Lut Gholein chicken entry)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T10:48:00Z'
+updated_date: '2026-12-24T11:21:00Z'
 labels:
   - bot
   - bot-fix
