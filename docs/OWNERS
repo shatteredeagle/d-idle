@@ -186,6 +186,7 @@ data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
+docs/agents/lane-worktrees.md  credit-runner  lanesafe
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract

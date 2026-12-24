@@ -363,6 +363,7 @@
 | mercfill | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
+| lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -409,7 +410,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
 - 4d54bbe458 12-24 14:29 `Merge agent/mercstatcards: Merge branch 'main' into mercstatcards` (mercstatcards)
+- 7d8f13a5b2 12-24 14:25 `Merge branch 'main' into lanesafe` (-)
 - 16b0cfaf0b 12-24 14:25 `Merge branch 'main' into mercstatcards` (-)
 - d6af987658 12-24 14:18 `Merge agent/mercfill2: Merge branch 'main' into mercfill2` (mercfill2)
 - 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
@@ -417,6 +420,4 @@
 - 2c3ae125b7 12-24 14:07 `Merge remote-tracking branch 'origin/main' into agent/mercfill2` (-)
 - 7e4405e3b4 12-24 14:06 `Merge branch 'main' into act2kit` (-)
 - 96a2dffd11 12-24 14:05 `Merge agent/mercfill: Merge branch 'main' into mercfill` (mercfill)
-- 932aca85d2 12-24 14:02 `Merge branch 'main' into mercfill` (-)
-- 2821aff16a 12-24 14:01 `Merge branch 'agent/slmercparity' into agent/mercfill2` (slmercparity)
 <!-- statusgen:end -->
