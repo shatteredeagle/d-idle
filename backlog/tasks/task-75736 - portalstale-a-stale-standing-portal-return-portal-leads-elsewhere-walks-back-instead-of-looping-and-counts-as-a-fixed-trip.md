@@ -18,7 +18,7 @@ branch: agent/portalstale
 lane: next
 verify: live
 verified: U
-result: "merged, not verified live: Town.NotePortalFrom (fix for the bypass entry) and Town.WalkToField (one logged walk) added; the callers in cmd/d2bot/adapters.go and bossstage.go still need the one-line patch (bot lane card)"
+result: "merged, not verified live: Town.NotePortalFrom set at the bypass entry (townAdapter.ToTown) and Town.WalkToField on ErrPortalStale in the boss stage trip; tests on levels 37 and 2"
 evidence: "go test -short ./internal/town ./internal/bot ./cmd/d2bot on the worker host; TestStalePortalNotePortalFromAndWalk on levels 2 and 37"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
@@ -27,6 +27,8 @@ started: 2026-12-24
 owns:
   - "internal/town/trip.go"
   - "internal/town/trip_test.go"
+  - "cmd/d2bot/adapters.go"
+  - "cmd/d2bot/bossstage.go"
 exclusive: []
 contracts: []
 ---
@@ -39,6 +41,6 @@ Owner decision 2026-12-24 (retreat research docs/research/sl-andariel-retreat-20
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A stale portal (ErrPortalStale, trip.go:342) is handled by one bounded walk back with a log line instead of a skipped return; test on two acts
+- [x] #1 A stale portal (ErrPortalStale, trip.go:342) is handled by one bounded walk back with a log line instead of a skipped return; test on two acts
 - [ ] #2 Live check: lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip (live check)
 <!-- AC:END -->

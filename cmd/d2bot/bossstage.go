@@ -2,11 +2,13 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/town"
 )
 
 // The boss.Stager of the adapter (docs/boss-staging.md): the staging portal and the retreat trip of an encounter row.
@@ -16,6 +18,7 @@ type stageTown interface {
 	ToTown(ctx context.Context) error
 	Chores(ctx context.Context, p bot.ChorePlan) (bot.ChoreReport, error)
 	BackToField(ctx context.Context, level int) error
+	WalkToField(ctx context.Context, level int) error // the stale-portal walk back (card portalstale)
 }
 
 // stageKit is what the Stager needs. A game without a kit gets plain bossActs, which has no Stager: the encounter row
@@ -121,7 +124,11 @@ func (a stagedActs) PortalTrip(ctx context.Context) error {
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
-	if err := a.k.town.BackToField(ctx, a.k.area); err != nil {
+	err = a.k.town.BackToField(ctx, a.k.area)
+	if errors.Is(err, town.ErrPortalStale) {
+		err = a.k.town.WalkToField(ctx, a.k.area)
+	}
+	if err != nil {
 		return fmt.Errorf("boss stage trip: back to level %d: %w", a.k.area, err)
 	}
 	return nil
