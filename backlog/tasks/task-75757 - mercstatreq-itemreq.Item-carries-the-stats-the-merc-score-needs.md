@@ -14,12 +14,11 @@ priority: medium
 ordinal: 69368000
 card: "mercstatreq"
 no_milestone: "SoloLeveling alignment follow-up of mercfill (TASK-75752)"
-branch: agent/mercstatcards
+branch: agent/mercstatreq
 lane: next
 verified: U
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: itemreq.Item gains Stats []itemreq.Stat (own type, same fields as d2dmerc.Stat, since d2dmerc imports itemreq); inert until mercstatsrc fills it and mercjudge reads it"
+evidence: "go vet + go test -p 1 ./internal/itemreq ./internal/invdesk ./internal/leveler; go vet ./internal/bot ./cmd/d2bot"
 owns:
   - "internal/itemreq/itemreq.go"
   - "internal/itemreq/itemreq_test.go"
@@ -35,6 +34,6 @@ Why: the bot lane's mercjudge pass-through (internal/leveler/judge.go) builds me
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 itemreq.Item gains the stat fields the merc score reads (same set as merc.Item fill, ids V per mercfill), zero values change nothing
-- [ ] #2 tests on two builds; existing itemreq tests unchanged
+- [x] #1 itemreq.Item gains the stat fields the merc score reads (same set as merc.Item fill, ids V per mercfill), zero values change nothing
+- [x] #2 tests on two builds; existing itemreq tests unchanged
 <!-- AC:END -->
