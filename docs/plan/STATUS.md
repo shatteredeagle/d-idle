@@ -407,14 +407,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d6af987658 12-24 14:18 `Merge agent/mercfill2: Merge branch 'main' into mercfill2` (mercfill2)
+- 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
+- ca34d6259d 12-24 14:09 `Merge agent/act2kit: Merge branch 'main' into act2kit` (act2kit)
+- 2c3ae125b7 12-24 14:07 `Merge remote-tracking branch 'origin/main' into agent/mercfill2` (-)
+- 7e4405e3b4 12-24 14:06 `Merge branch 'main' into act2kit` (-)
 - 96a2dffd11 12-24 14:05 `Merge agent/mercfill: Merge branch 'main' into mercfill` (mercfill)
 - 932aca85d2 12-24 14:02 `Merge branch 'main' into mercfill` (-)
+- 2821aff16a 12-24 14:01 `Merge branch 'agent/slmercparity' into agent/mercfill2` (slmercparity)
+- 9b7369a2a8 12-24 13:58 `Merge origin/main into act2kit` (-)
 - a927f7043c 12-24 13:56 `Merge agent/slmercparity: Merge branch 'main' into slmercparity` (slmercparity)
-- c3e1c53f5c 12-24 13:54 `Merge branch 'main' into slmercparity` (-)
-- 00a2310190 12-24 13:52 `Merge agent/lanecards1224: giveupfix card: cancel source found (harness tapper)` (lanecards1224)
-- 6b57fa897a 12-24 13:52 `Merge agent/park30: Merge branch 'main' into park30` (park30)
-- 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
-- 2c2f76cd36 12-24 13:47 `Merge branch 'main' into park30` (-)
-- 778aeb50d4 12-24 13:47 `Merge branch 'main' into adrglossary1224` (-)
-- 1e07948413 12-24 13:32 `Merge agent/kitrelaxlog: kitrelaxlog: relaxKit and its log are a no-op when town.beltTrigger is on` (kitrelaxlog)
 <!-- statusgen:end -->
