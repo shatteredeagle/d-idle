@@ -21,6 +21,8 @@ owns:
   - "docs/upstream/reverifier-pr3-statehash-2026-12-24.md"
 exclusive: []
 contracts: []
+result: 'verdict INCOMPLETE for ladder PR 3 at fork ea0a243dc: engine lines behaviour-neutral at defaults (ladder exception condition holds); tests pass (600 cases, 5 processes ok), pr_guard 0/0; open: six structs swept, unhashed members not on the list (H1 residue), body lacks siblings and World::cues reasons, full ctest not run (strict-build red on host GCC 16 outside the diff). Docs only, not live.'
+evidence: 'worker host, build-l3 at fork ea0a243dc, nice 19 via tools/agentrun.sh reverifypr3: ./test_state_hash (600 cases, 0 failures), ./test_state_hash_procs (5 processes ok), ./test_world_determinism (ok, 750 ticks), tools/pr_guard.py 4c5eb09ce HEAD (0 FAIL, 0 WARN); doc docs/upstream/reverifier-pr3-statehash-2026-12-24.md'
 ---
 
 ## Description
@@ -31,7 +33,7 @@ Opus re-verifier pass on fork branch ladder3-statehash ea0a243dc against the pac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Behaviour-neutral recheck of the engine lines at defaults, verdict with lines
-- [ ] #2 First verifier findings re-checked; Fight, Spawning, Monster, Missile, UnitState, Item swept against the hash
-- [ ] #3 Presubmit FAIL and WARNs triaged; light tests re-run
+- [x] #1 Behaviour-neutral recheck of the engine lines at defaults, verdict with lines
+- [x] #2 First verifier findings re-checked; Fight, Spawning, Monster, Missile, UnitState, Item swept against the hash
+- [x] #3 Presubmit FAIL and WARNs triaged; light tests re-run
 <!-- AC:END -->
