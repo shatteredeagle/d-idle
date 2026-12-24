@@ -1,6 +1,6 @@
 ---
 id: TASK-75738
-title: 'ticklog: the fight.tick retreat field stops reading as a retreat decision'
+title: 'ticklogfix: the fight.tick retreat field stops reading as a retreat decision'
 status: Proposed
 assignee:
   - credit-runner
@@ -12,7 +12,7 @@ labels:
 dependencies: []
 priority: low
 ordinal: 69360000
-card: "ticklog"
+card: "ticklogfix"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/ticklog
 lane: next
