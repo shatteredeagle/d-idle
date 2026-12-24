@@ -359,6 +359,7 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |
+| brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercfill | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
@@ -409,6 +410,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
+- 8a89f40ac4 12-24 14:34 `Merge branch 'main' into brokenoportal` (-)
 - 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
 - 4d54bbe458 12-24 14:29 `Merge agent/mercstatcards: Merge branch 'main' into mercstatcards` (mercstatcards)
 - 7d8f13a5b2 12-24 14:25 `Merge branch 'main' into lanesafe` (-)
@@ -417,6 +420,4 @@
 - 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
 - ca34d6259d 12-24 14:09 `Merge agent/act2kit: Merge branch 'main' into act2kit` (act2kit)
 - 2c3ae125b7 12-24 14:07 `Merge remote-tracking branch 'origin/main' into agent/mercfill2` (-)
-- 7e4405e3b4 12-24 14:06 `Merge branch 'main' into act2kit` (-)
-- 96a2dffd11 12-24 14:05 `Merge agent/mercfill: Merge branch 'main' into mercfill` (mercfill)
 <!-- statusgen:end -->

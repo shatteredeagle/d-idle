@@ -275,6 +275,8 @@ internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
+internal/bot/broke.go  credit-runner  brokenoportal
+internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/fieldpause.go  credit-runner  stallroot2
