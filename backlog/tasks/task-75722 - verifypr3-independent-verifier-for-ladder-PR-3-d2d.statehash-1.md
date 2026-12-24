@@ -1,10 +1,11 @@
 ---
 id: TASK-75722
 title: 'verifypr3: independent verifier for ladder PR 3 (d2d.statehash/1)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T05:08:00Z'
+updated_date: '2026-12-24T05:24:00Z'
 labels:
   - docs
   - readonly
