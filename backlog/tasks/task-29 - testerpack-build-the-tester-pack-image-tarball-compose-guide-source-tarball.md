@@ -24,6 +24,8 @@ exclusive: []
 contracts: []
 result: "Re-scoped 2026-11-10 (trueup2): install path, absorbs the tester guide and first-stranger checklist of TASK-26; docs/tester-guide.md added to owns. Not built, not verified live."
 lane: next
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

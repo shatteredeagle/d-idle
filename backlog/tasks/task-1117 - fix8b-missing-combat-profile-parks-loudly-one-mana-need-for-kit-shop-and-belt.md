@@ -30,6 +30,8 @@ owns:
 exclusive: []
 contracts: []
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

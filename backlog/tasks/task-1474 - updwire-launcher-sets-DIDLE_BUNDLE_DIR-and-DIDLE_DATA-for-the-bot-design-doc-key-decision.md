@@ -25,6 +25,8 @@ owns:
 exclusive: []
 contracts: []
 result: "plan.go sets DIDLE_BUNDLE_DIR=<abs root> and DIDLE_DATA=<abs data> for the bot child (TestPlanSetsBundleUpdateEnv, drift planOnlyEnv); design doc key section now reuses the container updater key. Banner copy NOT changed: the status JSON (internal/selfupdate.Status) has no adapter-kind field, owned elsewhere. Not verified live. No build-specific data."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #3,#1,#2,#3,#5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

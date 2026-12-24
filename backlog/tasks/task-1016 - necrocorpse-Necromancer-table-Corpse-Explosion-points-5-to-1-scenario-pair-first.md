@@ -30,6 +30,8 @@ exclusive: []
 contracts: []
 result: "Offline part done: opt-in table necromancer_summoner_ce1 (Corpse Explosion 1 point; freed points to Raise Skeletal Mage x3 and Clay Golem; Teeth main attack), test TestCorpseExplosionPointsPair, scenario pair necro.corpse-ce5 and necro.corpse-ce1 (seeds 11 to 13, thresholds U). Default table NOT changed: the 5 to 1 move waits for the live pair; SME numbers U. Not verified live. Build-specific: Necromancer only, data in internal/plandata."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

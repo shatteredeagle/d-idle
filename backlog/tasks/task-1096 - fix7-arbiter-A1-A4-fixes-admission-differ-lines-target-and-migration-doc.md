@@ -28,6 +28,8 @@ exclusive: []
 contracts: []
 result: "Offline only, NOT verified live. A1: controlled recovery and gold farm pass lowLifeGate. A3: controlled hooks call Report; a declined hook and a recovery or gold farm choice no longer hold the quest step. A2: survive reads the fact safety (Fighter.Safety) and yields to an emergency trip only (a plain chores trip still yields to danger, incident questy-0251). A4: observed progress (walking, gold, potions) is the watchdog heartbeat; the slice budget is open. Admission: the old road judge asks every row (Duriel caster life 220 enforced), lean is exempt under try, the shadow counts agreeRefused, oldOnly, newOnly. Nothing build-specific: floors are data in internal/plandata/admission.json. Docs: docs/design/arbiter-target-and-migration.md, docs/probes/arbiter-families-note-2026-11-27.md. No knob changed."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #7 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description
