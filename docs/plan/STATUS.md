@@ -359,8 +359,10 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |
-| act2kit | proposed | - | `internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/recoverykit_test.go` | - |
-| mercfill | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
+| brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
+| mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
+| mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
+| lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -407,14 +409,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
+- 8a89f40ac4 12-24 14:34 `Merge branch 'main' into brokenoportal` (-)
+- 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
+- 4d54bbe458 12-24 14:29 `Merge agent/mercstatcards: Merge branch 'main' into mercstatcards` (mercstatcards)
+- 7d8f13a5b2 12-24 14:25 `Merge branch 'main' into lanesafe` (-)
+- 16b0cfaf0b 12-24 14:25 `Merge branch 'main' into mercstatcards` (-)
+- d6af987658 12-24 14:18 `Merge agent/mercfill2: Merge branch 'main' into mercfill2` (mercfill2)
+- 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
 - ca34d6259d 12-24 14:09 `Merge agent/act2kit: Merge branch 'main' into act2kit` (act2kit)
-- 7e4405e3b4 12-24 14:06 `Merge branch 'main' into act2kit` (-)
-- 96a2dffd11 12-24 14:05 `Merge agent/mercfill: Merge branch 'main' into mercfill` (mercfill)
-- 932aca85d2 12-24 14:02 `Merge branch 'main' into mercfill` (-)
-- 9b7369a2a8 12-24 13:58 `Merge origin/main into act2kit` (-)
-- a927f7043c 12-24 13:56 `Merge agent/slmercparity: Merge branch 'main' into slmercparity` (slmercparity)
-- c3e1c53f5c 12-24 13:54 `Merge branch 'main' into slmercparity` (-)
-- 00a2310190 12-24 13:52 `Merge agent/lanecards1224: giveupfix card: cancel source found (harness tapper)` (lanecards1224)
-- 6b57fa897a 12-24 13:52 `Merge agent/park30: Merge branch 'main' into park30` (park30)
-- 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
+- 2c3ae125b7 12-24 14:07 `Merge remote-tracking branch 'origin/main' into agent/mercfill2` (-)
 <!-- statusgen:end -->

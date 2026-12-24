@@ -259,3 +259,32 @@ func TestMercGearDump(t *testing.T) {
 		t.Error("stock dump: gear unread, must block")
 	}
 }
+
+func TestFillScore(t *testing.T) {
+	stats := []Stat{
+		{0, 0, 10}, {2, 0, 5}, {19, 0, 100}, {23, 0, 3}, {24, 0, 9}, {39, 0, 20}, {41, 0, 21}, {43, 0, 22}, {45, 0, 23},
+		{48, 0, 4}, {49, 0, 6}, {52, 0, 1}, {57, 0, 512}, {60, 0, 7}, {74, 0, 8}, {93, 0, 30}, {99, 0, 12}, {127, 0, 1},
+		{135, 0, 33}, {136, 0, 35}, {151, 123, 12}, {151, 120, 13}, {201, 267<<6 | 5, 15},
+		{195, 66<<6 | 14, 5}, {195, 87<<6 | 15, 6}, {198, 66<<6 | 1, 7}, {198, 87<<6 | 63, 8}, {195, 99<<6 | 1, 50},
+	}
+	var it merc.Item
+	FillScore(&it, stats, d2.Paladin)
+	want := merc.Item{Str: 10, Dex: 5, AttackRating: 100, SecDmgMin: 3, SecDmgMax: 9, ResFire: 20, ResLight: 21, ResCold: 22,
+		ResPoison: 23, EleDmg: 4 + 6 + 1 + 125, LifeLeech: 7, Regen: 8, IAS: 30, FHR: 12, AllSkills: 1, OpenWounds: 33,
+		CrushingBlow: 35, AuraConviction: 12, AuraMeditation: 13, AuraFade: 15,
+		AmplifyAttack: 5, DecrepifyAttack: 6, AmplifyStrike: 7, DecrepifyStrike: 8}
+	if it != want {
+		t.Fatalf("paladin:\n got %+v\nwant %+v", it, want)
+	}
+	for _, c := range []d2.Class{d2.Sorceress, d2.Necromancer, d2.Assassin} {
+		var s merc.Item
+		FillScore(&s, stats, c)
+		if s.AmplifyAttack != 0 || s.DecrepifyAttack != 0 || s.AmplifyStrike != 0 || s.DecrepifyStrike != 0 {
+			t.Errorf("%s keeps curse terms: %+v", c, s)
+		}
+		s.AmplifyAttack, s.DecrepifyAttack, s.AmplifyStrike, s.DecrepifyStrike = 5, 6, 7, 8
+		if s != want {
+			t.Errorf("%s: only the curse fields may differ", c)
+		}
+	}
+}
