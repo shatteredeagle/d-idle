@@ -326,8 +326,11 @@ internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
+internal/d2/classtraits.go  credit-runner  nocurse
 internal/d2/classtraits.json  credit-runner  necromerc
+internal/d2/classtraits.json  credit-runner  nocurse
 internal/d2/classtraits.json  credit-runner  palmercprayer
+internal/d2/classtraits_test.go  credit-runner  nocurse
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
