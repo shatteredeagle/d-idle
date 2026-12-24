@@ -343,6 +343,7 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | kitrelaxlog | proposed | - | `internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go` | - |
+| adrglossary1224 | in-progress | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -389,6 +390,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
+- 778aeb50d4 12-24 13:47 `Merge branch 'main' into adrglossary1224` (-)
 - 1e07948413 12-24 13:32 `Merge agent/kitrelaxlog: kitrelaxlog: relaxKit and its log are a no-op when town.beltTrigger is on` (kitrelaxlog)
 - 6ab53c11e9 12-24 11:25 `Merge agent/parkfour: Merge branch 'main' into parkfour` (parkfour)
 - 416fc19fe0 12-24 11:23 `Merge branch 'main' into parkfour` (-)
@@ -397,6 +400,4 @@
 - eb2b143b5f 12-24 11:07 `Merge agent/pr4diff: pr4diff, cr1245: two decomp-lane cards from the 2026-12-24 owner decisions (card only)` (pr4diff)
 - 4669fac401 12-24 10:07 `Merge agent/groom1224: Merge branch 'main' into groom1224` (groom1224)
 - 5962c6756b 12-24 10:05 `Merge branch 'main' into groom1224` (-)
-- 4df7defc25 12-24 09:45 `Merge agent/pr3rebase2: Merge branch 'main' into pr3rebase2` (pr3rebase2)
-- 1bb698d1d2 12-24 09:43 `Merge branch 'main' into pr3rebase2` (-)
 <!-- statusgen:end -->
