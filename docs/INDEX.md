@@ -996,6 +996,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `upstream/`
 
 - [cairn-portal-2026-11-18.md](upstream/cairn-portal-2026-11-18.md): PR candidate D1: the Cairn Stones' Tristram portal offset (fid/cairn-portal-r1), 2026-11-18 (status: current, 2026-11-18 (card cairnportal, TASK-648, Sonnet). Branch `fid/cairn-portal-r1` on upstream main...)
+- [d4-gate4-card-draft.md](upstream/d4-gate4-card-draft.md): Lane-lab card DRAFT: gate 4 for the Taunt length-0 candidate (timedstate D4) (status: draft text only, 2026-12-23 (card d4narrow, TASK-75715). The coordinator creates the card; nothing here...)
 
 `upstream/drafts/`
 
@@ -1034,6 +1035,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
+- [next-pack-pick-2026-12-23.md](upstream/next-pack-pick-2026-12-23.md): Next upstream pack: the pick, 2026-12-23 (status: current (card nextpack, 2026-12-23, Sonnet; docs only: no code, no build, no game, nothing pushed or...)
 - [offline-decomp21-2026-11-14.md](upstream/offline-decomp21-2026-11-14.md): Offline upstream work, 2026-11-14 (card decomp21, TASK-440, Sonnet) (status: current. Two pipeline items taken to "ready for the verifier" while the worker host was off limits (no...)
 - [pack-inventory-2026-12-17.md](upstream/pack-inventory-2026-12-17.md): Upstream pack inventory, 2026-12-17: every draft and decomp finding against the PR contract (status: current (card packinv, TASK-74897, 2026-12-17; corrected by card packinv2, TASK-74961, same day: the cairn...)
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
