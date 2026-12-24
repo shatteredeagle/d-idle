@@ -3,49 +3,101 @@ package merc
 import "fmt"
 
 // Gear policy: the merc score is Kolbot-SoloPlay's `mercscore` (libs/SoloPlay/Functions/DynamicTiers.js:7-114 at
-// 6ce7462, V read in this run), restricted to the stats merc.Item carries today.
+// 6ce7462). The JS is not in this repo (docs/research has no copy), so every weight is tagged: V = read from the source
+// in the slmercgear run (TASK-75597), U = this card could not re-read it and took the value from the SoloPlay merc table as
+// remembered. Check each U row against DynamicTiers.js:8-37 before relying on it.
 
-// mercWeights are SoloPlay's merc weights (`mercWeights`, DynamicTiers.js:8-37, V). Only the keys merc.Item can fill
-// are used; the rest (IAS, AR, CB, OW, LL, FHR, regen, Str, Dex, all skills, per-element resists, elemental damage,
-// auras, CTC curses) need Item fields that live in types.go, outside this card (U: not scored yet).
+// mercWeights are SoloPlay's merc weights (`mercWeights`, DynamicTiers.js:8-37).
 var mercWeights = struct {
-	Defense, Life, Res float64
+	Defense, Life float64 // V
+	// Per-element resists (V :31-34): fire 2, lightning 2, cold 1.5, poison 1.
+	ResFire, ResLight, ResCold, ResPoison float64
+	// ResMean stands in for items whose backend fills only the summed Item.Res: the mean of the four above.
+	ResMean float64
+	// U from here on.
+	IAS, AttackRating, CrushingBlow, OpenWounds, LifeLeech, FHR, Regen float64
+	Str, Dex, AllSkills, EleDmg                                        float64
+	AuraConviction, AuraMeditation, AuraFade                           float64 // per aura level
+	AmplifyOnHit, DecrepifyOnHit                                       float64 // per percent chance
 }{
-	Defense: 0.05, // DEF
-	Life:    2,    // HP
-	// Item.Res is the SUM of the four resists, SoloPlay weighs fire 2, lightning 2, cold 1.5, poison 1 (V :31-34).
-	// The mean of those, 1.625, stands in until Item carries them apart (U approximation).
-	Res: 1.625,
+	Defense: 0.05, Life: 2,
+	ResFire: 2, ResLight: 2, ResCold: 1.5, ResPoison: 1, ResMean: 1.625,
+	IAS: 3.5, AttackRating: 0.1, CrushingBlow: 3, OpenWounds: 0.8, LifeLeech: 3, FHR: 3, Regen: 2,
+	Str: 1.6, Dex: 1.5, AllSkills: 100, EleDmg: 2,
+	AuraConviction: 6, AuraMeditation: 3, AuraFade: 6,
+	AmplifyOnHit: 0.5, DecrepifyOnHit: 0.5,
 }
 
 // baseScore is SoloPlay's `mercRating = 1` start (DynamicTiers.js:39, V): an item with no scored stat is worth 1.
 const baseScore = 1
 
+// runewordBaseScore is returned for an unmade runeword base (U: SoloPlay's -1 rule, docs gearscore SOURCES.md).
+const runewordBaseScore = -1
+
 // damageWeight is SoloPlay's MINDMG / MAXDMG / SECMINDMG / SECMAXDMG (all 3, V :11-14).
 const damageWeight = 3
 
-// mercDamage says which damage block SoloPlay reads for a hireling class (DynamicTiers.js:66-87, V): the primary
-// min/max for the Rogue and Iron Wolf, the secondary (thrust) one for the Desert guard and, unless the weapon has
-// none, the Act 5 Barbarian. Item has a single DmgMin/DmgMax pair, which the backend fills with the block
-// the merc uses (U: the reader does that), so every known class weighs it the same; the table is what makes an unknown
-// class an error instead of a silent default.
-var mercDamage = map[int]float64{
-	ClassRogue:    damageWeight,
-	ClassDesert:   damageWeight,
-	ClassIronWolf: damageWeight,
-	ClassBarb:     damageWeight,
+// dmgBlock says which damage block SoloPlay reads for a hireling class (DynamicTiers.js:66-87, V).
+type dmgBlock int
+
+const (
+	dmgPrimary      dmgBlock = iota // Rogue, Iron Wolf
+	dmgSecondary                    // Desert guard: the thrust block
+	dmgSecondaryOrP                 // Act 5 Barbarian: secondary unless the weapon has none
+)
+
+// mercDamage is the table that makes an unknown class an error instead of a silent default.
+var mercDamage = map[int]dmgBlock{
+	ClassRogue:    dmgPrimary,
+	ClassDesert:   dmgSecondary,
+	ClassIronWolf: dmgPrimary,
+	ClassBarb:     dmgSecondaryOrP,
 }
 
-// Score is the merc-specific value of an item for a hireling class: SoloPlay's mercscore on the stats Item has,
-// 1 + defense*0.05 + life*2 + resists*1.625 + (min+max damage)*3. An unknown class returns an error naming it.
-// Difficulty no longer changes the score (SoloPlay has no such rule; the old Hell-only resists were a U judgment).
+// damageSum is the (min+max) the class's block contributes. A backend that fills only DmgMin/DmgMax (the
+// d2dmerc reader today) still scores for Desert: an empty secondary block falls back to the primary one (U).
+func damageSum(b dmgBlock, it Item) int {
+	sec := it.SecDmgMin + it.SecDmgMax
+	switch b {
+	case dmgPrimary:
+		return it.DmgMin + it.DmgMax
+	default:
+		if sec == 0 {
+			return it.DmgMin + it.DmgMax
+		}
+		return sec
+	}
+}
+
+// resScore weighs the resists: per element when any is set, else the summed Res at the mean weight.
+func resScore(it Item) float64 {
+	w := &mercWeights
+	if it.ResFire|it.ResLight|it.ResCold|it.ResPoison != 0 {
+		return w.ResFire*float64(it.ResFire) + w.ResLight*float64(it.ResLight) +
+			w.ResCold*float64(it.ResCold) + w.ResPoison*float64(it.ResPoison)
+	}
+	return w.ResMean * float64(it.Res)
+}
+
+// Score is the merc-specific value of an item for a hireling class: SoloPlay's mercscore, 1 + the weighted stats
+// (weights above). An unknown class returns an error naming it. Difficulty does not change the score.
 func Score(class int, it Item) (float64, error) {
-	dw, ok := mercDamage[class]
+	blk, ok := mercDamage[class]
 	if !ok {
 		return 0, fmt.Errorf("merc: no gear weights for hireling class %d", class)
 	}
-	v := baseScore + mercWeights.Defense*float64(it.Defense) + mercWeights.Life*float64(it.Life) +
-		mercWeights.Res*float64(it.Res) + dw*float64(it.DmgMin+it.DmgMax)
+	if it.RunewordBase {
+		return runewordBaseScore, nil
+	}
+	w := &mercWeights
+	f := func(n int) float64 { return float64(n) }
+	v := baseScore + w.Defense*f(it.Defense) + w.Life*f(it.Life) + resScore(it) +
+		damageWeight*f(damageSum(blk, it)) +
+		w.IAS*f(it.IAS) + w.AttackRating*f(it.AttackRating) + w.CrushingBlow*f(it.CrushingBlow) +
+		w.OpenWounds*f(it.OpenWounds) + w.LifeLeech*f(it.LifeLeech) + w.FHR*f(it.FHR) + w.Regen*f(it.Regen) +
+		w.Str*f(it.Str) + w.Dex*f(it.Dex) + w.AllSkills*f(it.AllSkills) + w.EleDmg*f(it.EleDmg) +
+		w.AuraConviction*f(it.AuraConviction) + w.AuraMeditation*f(it.AuraMeditation) + w.AuraFade*f(it.AuraFade) +
+		w.AmplifyOnHit*f(it.AmplifyOnHit) + w.DecrepifyOnHit*f(it.DecrepifyOnHit)
 	return v, nil
 }
 

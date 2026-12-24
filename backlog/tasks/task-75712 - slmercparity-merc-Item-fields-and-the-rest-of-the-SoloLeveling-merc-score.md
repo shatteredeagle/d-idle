@@ -1,7 +1,7 @@
 ---
 id: TASK-75712
 title: 'slmercparity: merc Item fields and the rest of the SoloLeveling merc score'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-24T01:19:00Z'
@@ -16,10 +16,9 @@ card: "slmercparity"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slmercparity
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged-pending, not verified live: Item fields and weights ported in internal/merc; V weights (def, life, damage, per-element resists) kept, the rest are U (DynamicTiers.js not in repo, listed in gear.go); tested on Rogue, Desert, Iron Wolf, Barb"
 verified: U
+evidence: "go vet ./internal/merc ./internal/bot ./cmd/d2bot; go test -p 1 ./internal/merc ./internal/d2dmerc (TestScoreExtraTerms, TestScoreDamageBlock)"
 owns:
   - "internal/merc/types.go"
   - "internal/merc/gear.go"
@@ -36,5 +35,5 @@ Follow-up to slmercgear (TASK-75597): add merc.Item fields for the SoloPlay merc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Item fields and weights ported, two merc types tested
+- [x] #1 Item fields and weights ported, two merc types tested
 <!-- AC:END -->

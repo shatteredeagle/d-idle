@@ -68,11 +68,32 @@ type Item struct {
 	DmgMin     int
 	DmgMax     int
 	Life       int // +life from the item
-	Res        int // sum of the four +resist values
+	Res        int // sum of the four +resist values; Score uses it only while all four per-element fields below are 0
 	ReqStr     int
 	ReqDex     int
 	ReqLevel   int
 	W, H       int // inventory footprint in cells
+
+	// The terms below feed Score (SoloPlay mercscore); all zero means absent, like the fields above.
+	SecDmgMin, SecDmgMax int // secondary (thrust) damage block of the weapon; Desert and Act 5 mercs read it
+	IAS                  int // increased attack speed %
+	AttackRating         int
+	CrushingBlow         int // %
+	OpenWounds           int // %
+	LifeLeech            int // %
+	FHR                  int // faster hit recovery %
+	Regen                int // replenish life
+	Str, Dex             int // +Str, +Dex from the item
+	AllSkills            int // +N to all skills
+	// Per-element resists; when any is set they replace Res.
+	ResFire, ResLight, ResCold, ResPoison int
+	EleDmg                                int // elemental damage added (fire, lightning, cold, poison summed)
+	// Aura levels the item grants the wearer (equipped aura, e.g. runeword weapon).
+	AuraConviction, AuraMeditation, AuraFade int
+	// On-hit curse chance in percent (the CTC term of SoloPlay).
+	AmplifyOnHit, DecrepifyOnHit int
+	// RunewordBase: an empty socketed base meant for a runeword that is not made yet; it scores -1 (U).
+	RunewordBase bool
 }
 
 // Cells is the inventory footprint, at least 1.
