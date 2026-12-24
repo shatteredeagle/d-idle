@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies:
-  - TASK-75752
+dependencies: []
 priority: medium
 ordinal: 69366000
 card: "mercjudge"
