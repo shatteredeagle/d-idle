@@ -190,3 +190,61 @@ func TestShouldGiveHealing(t *testing.T) {
 		t.Error("never buy for the merc")
 	}
 }
+
+// TestScoreExtraTerms checks each added term on two classes (Rogue: primary damage; Desert: secondary).
+func TestScoreExtraTerms(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		it   Item
+		want float64
+	}{
+		{"ias", Item{IAS: 20}, 71},
+		{"ar", Item{AttackRating: 100}, 51},
+		{"cb", Item{CrushingBlow: 10}, 31},
+		{"ow", Item{OpenWounds: 10}, 31},
+		{"ll", Item{LifeLeech: 5}, 8.5},
+		{"fhr", Item{FHR: 10}, 31},
+		{"regen", Item{Regen: 5}, 11},
+		{"str dex", Item{Str: 10, Dex: 10}, 31},
+		{"all skills", Item{AllSkills: 1}, 181},
+		{"ele dmg", Item{EleDmg: 10}, 21},
+		{"auras", Item{AuraConviction: 1, AuraMeditation: 1, AuraFade: 1}, 2101},
+		{"on attack curses", Item{AmplifyAttack: 10, DecrepifyAttack: 10}, 151},
+		{"on strike curses", Item{AmplifyStrike: 10, DecrepifyStrike: 10}, 111},
+		{"per-element res", Item{ResFire: 10, ResLight: 10, ResCold: 10, ResPoison: 10}, 66},
+		{"per-element replaces the sum", Item{Res: 40, ResFire: 10}, 21},
+		{"runeword base", Item{RunewordBase: true, Life: 50, Defense: 100}, -1},
+	} {
+		for _, class := range []int{ClassRogue, ClassDesert} {
+			got, err := Score(class, c.it)
+			if err != nil || got != c.want {
+				t.Errorf("class %d %s: %v %v, want %v", class, c.name, got, err, c.want)
+			}
+		}
+	}
+}
+
+func TestScoreDamageBlock(t *testing.T) {
+	it := Item{DmgMin: 10, DmgMax: 20, SecDmgMin: 1, SecDmgMax: 3}
+	for _, c := range []struct {
+		class int
+		want  float64
+	}{
+		{ClassRogue, 91}, {ClassIronWolf, 91}, // primary
+		{ClassDesert, 13}, {ClassBarb, 13}, // secondary
+	} {
+		if got, _ := Score(c.class, it); got != c.want {
+			t.Errorf("class %d: %v, want %v", c.class, got, c.want)
+		}
+	}
+	// V (:68): a Barbarian with either secondary value 0 reads the primary block
+	for _, b := range []Item{{DmgMin: 10, DmgMax: 20}, {DmgMin: 10, DmgMax: 20, SecDmgMin: 5}} {
+		if got, _ := Score(ClassBarb, b); got != 91 {
+			t.Errorf("barb %+v: %v, want 91", b, got)
+		}
+	}
+	// shim (not in the JS): a Desert with no secondary block scores the primary one
+	if got, _ := Score(ClassDesert, Item{DmgMin: 10, DmgMax: 20}); got != 91 {
+		t.Errorf("desert without secondary: %v", got)
+	}
+}
