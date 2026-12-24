@@ -1,10 +1,11 @@
 ---
 id: TASK-75728
 title: 'recheckpr3: final re-check of ladder PR 3 (d2d.statehash/1) at fork 96f10693d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:39:00Z'
+updated_date: '2026-12-24T07:55:00Z'
 labels:
   - docs
   - readonly
