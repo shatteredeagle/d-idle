@@ -365,6 +365,7 @@
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
+| mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -411,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20ee92f9bb 12-24 17:13 `Merge agent/mercnocurse: Merge branch 'main' into mercnocurse` (mercnocurse)
+- 82456de88d 12-24 17:10 `Merge branch 'main' into mercnocurse` (-)
 - 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
 - 8ff80d1f12 12-24 16:56 `Merge branch 'main' into lab-cards-2026-12-24` (-)
 - d254e785b7 12-24 16:44 `Merge agent/mercjudge: Merge branch 'main' into mercjudge` (mercjudge)
@@ -419,6 +422,4 @@
 - a4ea56dc2d 12-24 16:14 `Merge branch 'main' into lanecards1224b` (-)
 - 5dde1ba80f 12-24 16:11 `Merge agent/adr1224r1: adr1224r1: record that an act is proven when the next act is entered (R1 = Entered Lut Gholein)` (adr1224r1)
 - cff4b937fc 12-24 15:01 `Merge agent/giveupfix: Merge branch 'main' into giveupfix` (giveupfix)
-- 1a6a481ed3 12-24 14:58 `Merge branch 'main' into giveupfix` (-)
-- 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
 <!-- statusgen:end -->

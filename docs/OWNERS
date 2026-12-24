@@ -342,6 +342,8 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
+internal/d2dmerc/d2dmerc.go  credit-runner  mercnocurse
+internal/d2dmerc/d2dmerc_test.go  credit-runner  mercnocurse
 internal/d2dsrc/items.go  credit-runner  mercstatsrc
 internal/d2dsrc/items_test.go  credit-runner  mercstatsrc
 internal/diffready/difficulty_ready.json  credit-runner  sldiffauto
