@@ -376,14 +376,13 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| slshop | proposed | - | `internal/town/shop.go`<br>`internal/town/chores.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
 | slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
 | paldoor | proposed | - | `internal/boss/encounters.json` | - |
-| slpaldrink | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/drinkrule.go` | - |
+| slpaldrink | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/drinkrule.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/potioneffect_test.go`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/bot/goal_drink_sites_test.go`<br>`internal/bot/resource_drink_test.go` | - |
 | slmercgear | proposed | - | `internal/merc/gear.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
@@ -457,6 +456,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 33bcb85a70 12-23 20:18 `Merge agent/slpaldrink: Merge branch 'main' into slpaldrink` (slpaldrink)
+- 878364490c 12-23 20:14 `Merge branch 'main' into slpaldrink` (-)
 - f7742074e8 12-23 19:58 `Merge agent/slshop: Merge branch 'main' into slshop` (slshop)
 - ee2554c66b 12-23 19:56 `Merge branch 'main' into slshop` (-)
 - ffedb23d26 12-23 19:08 `Merge agent/gsdefault: gsdefault: scenario run-label prediction treats an absent leveler.gearScore as its default 1` (gsdefault)
@@ -465,6 +466,4 @@
 - ab3c5b5250 12-23 15:37 `Merge branch 'main' into pierceclose` (-)
 - a8f42e3bd3 12-23 15:34 `Merge agent/act2fix2: Merge branch 'main' into act2fix2` (act2fix2)
 - 1e8174a28d 12-23 15:30 `Merge branch 'main' into act2fix2` (-)
-- abaaa64b59 12-23 15:30 `Merge agent/r5pierce2: Merge branch 'main' into r5pierce2` (r5pierce2)
-- a7776deb80 12-23 15:28 `Merge branch 'main' into r5pierce2` (-)
 <!-- statusgen:end -->
