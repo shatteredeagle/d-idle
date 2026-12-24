@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pr3fix <!--sg:agent/pr3fix-->
 - verifypr3: verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE <!--sg:agent/verifypr3-->
 - Merge branch 'main' into pr3pack <!--sg:agent/pr3pack-->
 - Merge branch 'main' into corpseshrine <!--sg:agent/corpseshrine-->

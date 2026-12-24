@@ -409,6 +409,7 @@
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
+| pr3fix | proposed | - | `docs/research/pr-ladder3-statehash-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -455,6 +456,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 88ae381591 12-24 00:39 `Merge agent/pr3fix: Merge branch 'main' into pr3fix` (pr3fix)
+- 99863ab16c 12-24 00:37 `Merge branch 'main' into pr3fix` (-)
 - 406092c0c0 12-24 00:17 `Merge agent/verifypr3: verifypr3: verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE` (verifypr3)
 - b7f1a2518e 12-23 23:29 `Merge agent/pr3pack: Merge branch 'main' into pr3pack` (pr3pack)
 - c6e0ea7720 12-23 23:27 `Merge branch 'main' into pr3pack` (-)
@@ -463,6 +466,4 @@
 - 4c0476d12a 12-23 22:47 `Merge agent/hirefollow: Merge branch 'main' into hirefollow` (hirefollow)
 - e873a9b525 12-23 22:43 `Merge branch 'main' into hirefollow` (-)
 - 664119a5bd 12-23 22:37 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
-- 320c6a8d1b 12-23 22:35 `Merge branch 'main' into hirepack` (-)
-- 23efd53d28 12-23 22:27 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
 <!-- statusgen:end -->
