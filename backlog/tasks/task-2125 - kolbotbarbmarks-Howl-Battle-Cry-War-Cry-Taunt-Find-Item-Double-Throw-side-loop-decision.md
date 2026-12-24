@@ -26,6 +26,7 @@ owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/env/tuning_combat.go"
   - "data/darklaunch/combat.darkMarks.json"
+  - "release/gates.json"
 result: "merged, not verified live (offline tests only). Battle Cry and War Cry mark rows ship dark behind combat.darkMarks (default 0); AC3 (capability flips) not done, see Notes."
 partial: true
 partial_reason: "AC3 capability flips need earned proof rows (data/capabilities/proven.json); none exists"
