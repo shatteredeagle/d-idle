@@ -16,7 +16,11 @@ type ClassTraits struct {
 	BaseStr         int  `json:"baseStr"`
 	StarterArmorStr int  `json:"starterArmorStr"`
 	Caster          bool `json:"caster"`
-	ManaNeed        int  `json:"manaNeed"`
+	// NoCurse: the merc score ignores a weapon's Amplify/Decrepify curse-on-hit chances for this class (SoloPlay scores them
+	// only for classes that are not Sorceress, Necromancer or Assassin; V DynamicTiers.js:89 @6ce7462). Not Caster: Druid is
+	// a caster there but scores curses, Assassin is no caster but does not.
+	NoCurse  bool `json:"noCurse"`
+	ManaNeed int  `json:"manaNeed"`
 	// ManaKitBarPct: the road guard asks a caster for mana potions worth at least this
 	// percent of its max mana (rounded up, at least one, never above the flat count). 0 = the flat count (U: judgment; a
 	// 65 mana Sorceress with 30 mana potions is asked 1, one with 100 mana is asked 2 as before).
@@ -143,6 +147,12 @@ func StrFloorFor(c Class) (int, error) {
 
 // Caster reports the caster trait; false for an unknown class (a corrupt class byte is not a caster, and TraitsOf names it).
 func (c Class) Caster() bool { t, _ := TraitsOf(c); return t.Caster }
+
+// NoCurseFor reports the noCurse trait of a class; an unknown class is an error naming it, never a guess.
+func NoCurseFor(c Class) (bool, error) {
+	t, err := TraitsOf(c)
+	return t.NoCurse, err
+}
 
 // ManaNeed is the mana dependence rank; an unknown class reads 1 (occasional), the old default for classes without a row.
 func (c Class) ManaNeed() int {
