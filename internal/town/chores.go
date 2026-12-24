@@ -538,6 +538,8 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		{"shop", plan.Potions || plan.Scrolls || plan.Antidotes > 0, func(s *d2.Snapshot) bool {
 			return plan.Potions && (t.needPotions(s) || len(t.bufferWant(s, plan)) > 0) || plan.Scrolls && t.needScrolls(s) || t.needAntidotes(plan, s)
 		}, func() error { return t.shopVisit(ctx, a, plan, &rep) }},
+		// after the kit is paid for: a better wearable from the gear vendor while the purse stays above the difficulty reserve (slshop, M6)
+		{"gearshop", true, t.NeedShopUpgrade, func() error { _, err := t.ShopUpgrades(ctx); return err }},
 		// F3 (BELTFIX): d2d purchases land in the pack, so the potions just bought go to the belt before the visit ends
 		{"beltafter", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
 		// last of the NPC chores: a healer opened for the shop has healed already, so this normally finds nothing to do

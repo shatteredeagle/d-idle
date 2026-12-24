@@ -18,12 +18,13 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slshop
 lane: next
 partial: true
-partial_reason: "town buy path only; the chore wiring (chores.go) and the leveler card are separate"
-result: "merged, not verified live: Town.ShopUpgrades buys a better launcher or armor piece from the act gear vendor above the 10000/20000/30000 pack-gold reserve; not yet called from Chores (chores.go outside owns) or the leveler"
+partial_reason: "town side only; the leveler card is separate"
+result: "merged, not verified live: Town.ShopUpgrades buys a better launcher or armor piece from the act gear vendor above the 10000/20000/30000 pack-gold reserve; wired into the Chores list after the shop step (gearshop); the leveler side is slshopleveler"
 verified: U
 evidence: "go test -p 1 -count=1 -run TestShopUpgrades ./internal/town (Amazon bow, Paladin armor, reserve per difficulty, player lock, unknown difficulty)"
 owns:
   - "internal/town/shop.go"
+  - "internal/town/chores.go"
 exclusive: []
 contracts: []
 ---

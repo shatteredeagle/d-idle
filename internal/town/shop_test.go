@@ -102,3 +102,27 @@ func TestShopUpgradesLocksAndErrors(t *testing.T) {
 		t.Fatalf("err %v, want ErrNoGearReserve", err)
 	}
 }
+
+// The chore list buys the upgrade only when a better wearable is affordable above the reserve; the human lock buys nothing.
+func TestChoresShopGearOnlyAboveReserve(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		gold int
+		lock int
+		want bool
+	}{
+		{"affordable", 10000 + 6000, 1, true},
+		{"below reserve", 10000 + 100, 1, false},
+		{"human lock", 10000 + 6000, 0, false},
+	} {
+		r := shopRig(t, d2.Paladin, tc.gold, map[string]int{"qui": d2.BodyTorso}, "stu")
+		r.Env.Tune.Resource.GearDecisions = tc.lock
+		if _, err := r.T.Chores(context.Background(), town.ChorePlan{}); err != nil {
+			t.Fatal(err)
+		}
+		a := wornBody(r, d2.BodyTorso)
+		if got := a != nil && a.Class == codeClass(r, "stu"); got != tc.want {
+			t.Errorf("%s: studded leather worn %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
