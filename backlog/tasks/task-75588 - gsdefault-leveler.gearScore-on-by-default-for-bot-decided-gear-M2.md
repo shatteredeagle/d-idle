@@ -17,13 +17,26 @@ card: "gsdefault"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/gsdefault
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: leveler.gearScore defaults 1 (bot-decided gear only); human lock unchanged (resource.gearDecisions 0, earned auto_equip unlock now carries only resource.gearDecisions). config_hash app 428b3543027c -> 3bfa54b6a527, lab bb56dbbe9593 -> 60d8df55b6a4"
+evidence: "go test -short ./internal/leveler ./internal/effcfg ./internal/env ./tools/knobdump; TestGearScoreKnobDefaultOn, TestGearScoreDefaultEquipsBowAndArmor (Amazon sbw, Paladin chn); go run ./cmd/effcfg --app/--lab"
 verified: U
 owns:
   - "internal/env/tuning_leveler.go"
   - "internal/leveler/gearscore.go"
+  - "internal/leveler/gearscore_test.go"
+  - "internal/leveler/equip_sim_test.go"
+  - "internal/leveler/broken_test.go"
+  - "data/unlocks/automations.json"
+  - "release/features.json"
+  - "docs/automation-unlocks.md"
+  - "docs/knobs.md"
+  - "release/gates.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/apppreset.json"
+  - "internal/automation/automation_test.go"
+  - "cmd/d2bot/automation_test.go"
+  - "cmd/d2bot/automation_baal_synth_test.go"
+  - "internal/scenario/predict.go"
 exclusive: []
 contracts: []
 ---
@@ -38,6 +51,6 @@ Done when: knob default 1 for the bot path, human-player path still locked, two-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gearScore default 1 for bot-decided gear, player lock unchanged
-- [ ] #2 Two-class equip test (Amazon bow, Paladin armour)
+- [x] #1 gearScore default 1 for bot-decided gear, player lock unchanged
+- [x] #2 Two-class equip test (Amazon bow, Paladin armour)
 <!-- AC:END -->

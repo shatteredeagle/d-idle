@@ -43,9 +43,46 @@ func TestGearScoreEquipTwoClasses(t *testing.T) {
 	}
 }
 
-func TestGearScoreKnobDefaultOff(t *testing.T) {
+func TestGearScoreKnobDefaultOn(t *testing.T) {
 	r := sim.NewRig(t)
-	if r.Env.Tune.Leveler.GearScore != 0 {
-		t.Fatal("leveler.gearScore must default to 0")
+	if r.Env.Tune.Leveler.GearScore != 1 {
+		t.Fatal("leveler.gearScore must default to 1 (bot-decided gear; the player lock is resource.gearDecisions 0)")
+	}
+}
+
+// With the knob left at its default, an Amazon wears a bow and a Paladin the better armor; the item and its slot come
+// from the item tables and the class's build, not from a class literal in the leveler.
+func TestGearScoreDefaultEquipsBowAndArmor(t *testing.T) {
+	geartest.Need(t)
+	for _, tc := range []struct {
+		cls         d2.Class
+		code, worse string
+		body        int
+	}{
+		{d2.Amazon, "sbw", "", d2.BodyRHand},
+		{d2.Paladin, "chn", "qui", d2.BodyTorso},
+	} {
+		r := sim.NewRig(t)
+		w := r.W
+		w.Player.Class = tc.cls
+		w.Player.Level, w.Player.Strength, w.Player.Dexterity = 12, 60, 40
+		add := func(code string, i int) d2.Unit {
+			u := w.Add(code, d2.ContInventory, i, 0)
+			u.Item.Quality = 2
+			u.Item.Flags |= d2.FlagIdentified
+			w.Items[len(w.Items)-1] = u
+			return u
+		}
+		if tc.worse != "" {
+			add(tc.worse, 0)
+		}
+		best := add(tc.code, 2)
+		lv := leveler.New(r.Env, leveler.Options{Snapshot: w.Snapshot, Build: "sololeveling_" + strings.ToLower(tc.cls.String()) + "_start"})
+		if rep := lv.Equip(context.Background()); rep.Err != nil {
+			t.Fatalf("%s: %v", tc.cls, rep.Err)
+		}
+		if body, ok := worn(w, best.ID); !ok || body != tc.body {
+			t.Errorf("%s: %s not worn in slot %d (worn %v, slot %d)", tc.cls, tc.code, tc.body, ok, body)
+		}
 	}
 }

@@ -17,6 +17,7 @@ func TestBrokenWornArmorIsReplaced(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		for _, dur := range []int32{0, 12} {
 			r := sim.NewRig(t)
+			r.Env.Tune.Leveler.GearScore = 0 // pins leveler.scoreOf
 			w := r.W
 			w.Player.Class = cls
 			w.Player.Level, w.Player.Strength, w.Player.Dexterity = 15, 40, 30
@@ -50,6 +51,7 @@ func TestBrokenPackItemNotWorn(t *testing.T) {
 	geartest.Need(t)
 	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		r := sim.NewRig(t)
+		r.Env.Tune.Leveler.GearScore = 0 // pins leveler.scoreOf
 		w := r.W
 		w.Player.Class = cls
 		w.Player.Level, w.Player.Strength, w.Player.Dexterity = 15, 40, 30

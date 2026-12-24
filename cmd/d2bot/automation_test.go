@@ -59,10 +59,10 @@ func TestAutomationLockedHeroAccountSwitch(t *testing.T) {
 	for _, profile := range []string{"optimal", "relaxed"} {
 		dir := t.TempDir()
 		g := gateAt(t, dir, "Anna", nil)
-		on := func(tn env.Tuning) (equip, score, quests bool) {
-			return tn.Resource.GearDecisions == 1, tn.Leveler.GearScore == 1, tn.Quests.AutoAll == 1
+		on := func(tn env.Tuning) (equip, quests bool) {
+			return tn.Resource.GearDecisions == 1, tn.Quests.AutoAll == 1
 		}
-		if a, b, c := on(tuningFor(t, profile, g)); a || b || c {
+		if a, c := on(tuningFor(t, profile, g)); a || c {
 			t.Fatalf("%s: a fresh hero has automation on", profile)
 		}
 		// Hero unlock: Baal dead on Normal turns on quests only.
@@ -70,28 +70,28 @@ func TestAutomationLockedHeroAccountSwitch(t *testing.T) {
 			t.Fatal(err)
 		}
 		tn := tuningFor(t, profile, g)
-		if a, b, c := on(tn); a || b || !c || tn.Quests.AutoGapMin != 10 || tn.Quests.AutoDayCap != 24 {
-			t.Fatalf("%s: normal Baal: %v %v %v %+v", profile, a, b, c, tn.Quests)
+		if a, c := on(tn); a || !c || tn.Quests.AutoGapMin != 10 || tn.Quests.AutoDayCap != 24 {
+			t.Fatalf("%s: normal Baal: %v %v %+v", profile, a, c, tn.Quests)
 		}
 		// Nightmare Baal adds auto-equip.
 		g.Observe(baal(true, true), false, time.Now())
-		if a, b, c := on(tuningFor(t, profile, g)); !a || !b || !c {
-			t.Fatalf("%s: nightmare Baal: %v %v %v", profile, a, b, c)
+		if a, c := on(tuningFor(t, profile, g)); !a || !c {
+			t.Fatalf("%s: nightmare Baal: %v %v", profile, a, c)
 		}
 		// The switch.
 		if ok, err := g.SetSwitch("auto_equip", false); !ok || err != nil {
 			t.Fatal(ok, err)
 		}
-		if a, b, c := on(tuningFor(t, profile, g)); a || b || !c {
-			t.Fatalf("%s: equip switched off: %v %v %v", profile, a, b, c)
+		if a, c := on(tuningFor(t, profile, g)); a || !c {
+			t.Fatalf("%s: equip switched off: %v %v", profile, a, c)
 		}
 		// Account: a new hero of an account with 3 heroes that did it starts unlocked from clvl 1.
 		for _, h := range []string{"H2", "H3"} {
 			g.ObserveAs(h, baal(true, true), false, time.Now())
 		}
 		fresh := gateAt(t, dir, "Newbie", nil)
-		if a, b, c := on(tuningFor(t, profile, fresh)); !a || !b || !c {
-			t.Fatalf("%s: account unlock for a new hero: %v %v %v", profile, a, b, c)
+		if a, c := on(tuningFor(t, profile, fresh)); !a || !c {
+			t.Fatalf("%s: account unlock for a new hero: %v %v", profile, a, c)
 		}
 		// A config file knob wins over the unlock.
 		cfg := bot.Config{Profile: profile, Tuning: map[string]float64{"quests.autoAll": 0}}

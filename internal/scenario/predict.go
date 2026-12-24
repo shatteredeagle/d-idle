@@ -39,7 +39,7 @@ func PredictLabel(s Scenario, class string, seed int64) (Prediction, error) {
 	}
 	b := &RunBasis{
 		GearDecisions:  KnobOn(s.Trigger.Knobs, KnobGearDecisions, true),
-		GearScore:      KnobOn(s.Trigger.Knobs, KnobGearScore, false),
+		GearScore:      KnobOn(s.Trigger.Knobs, KnobGearScore, true),
 		SeedRegistered: true, TreeClean: true, OnMain: true,
 	}
 	worn := true

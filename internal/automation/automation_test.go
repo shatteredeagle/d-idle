@@ -129,7 +129,7 @@ func TestAccountUnlockAndDeletedHeroes(t *testing.T) {
 			t.Errorf("3 heroes unlock the account from clvl 1: %+v", s)
 		}
 	}
-	if k := g.Knobs(); k["resource.gearDecisions"] != 1 || k["leveler.gearScore"] != 1 || k["quests.autoAll"] != 1 {
+	if k := g.Knobs(); k["resource.gearDecisions"] != 1 || k["quests.autoAll"] != 1 {
 		t.Errorf("knobs %v", k)
 	}
 }
