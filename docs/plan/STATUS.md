@@ -376,7 +376,7 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go` | - |
+| gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip_sim_test.go`<br>`internal/leveler/broken_test.go`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`docs/automation-unlocks.md`<br>`docs/knobs.md`<br>`release/gates.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/apppreset.json`<br>`internal/automation/automation_test.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_baal_synth_test.go`<br>`internal/scenario/predict.go` | - |
 | slshop | proposed | - | `internal/town/shop.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
 | slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |
@@ -458,6 +458,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ffedb23d26 12-23 19:08 `Merge agent/gsdefault: gsdefault: scenario run-label prediction treats an absent leveler.gearScore as its default 1` (gsdefault)
 - 77ea593a5e 12-23 16:53 `Merge agent/slandgate: slandgate: quests.andarielGateLevel defaults 0 (no level gate before Andariel, owner 2026-12-23); config_hash 428b3543027c` (slandgate)
 - b4a5fb4836 12-23 15:40 `Merge agent/pierceclose: Merge branch 'main' into pierceclose` (pierceclose)
 - ab3c5b5250 12-23 15:37 `Merge branch 'main' into pierceclose` (-)
@@ -467,5 +468,4 @@
 - a7776deb80 12-23 15:28 `Merge branch 'main' into r5pierce2` (-)
 - c48f5f1d7a 12-23 15:27 `Merge agent/verifypp: Merge branch 'main' into verifypp` (verifypp)
 - 265c7b4167 12-23 15:25 `Merge branch 'main' into verifypp` (-)
-- 4181c88c9a 12-23 15:09 `Merge agent/slroadfloors: Merge branch 'main' into slroadfloors` (slroadfloors)
 <!-- statusgen:end -->
