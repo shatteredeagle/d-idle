@@ -17,6 +17,9 @@ card: "slmercparity"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slmercparity
 lane: next
+partial: true
+partial_reason: "card only, nothing built yet"
+result: "not started: card only"
 verified: U
 owns:
   - "internal/merc/types.go"
