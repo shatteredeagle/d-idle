@@ -1,10 +1,14 @@
 ---
 id: TASK-75744
-title: 'groomapply1224: apply the owner-approved grooming batches (close 18 Done and about 8 Verify, move 54 merged cards to Verify, defer the 5 duplicate groups, reorder the profiles.json chain, close sorcdoor1 as superseded)'
-status: Proposed
+title: >-
+  groomapply1224: apply the owner-approved grooming batches (close 18 Done and
+  about 8 Verify, move 54 merged cards to Verify, defer the 5 duplicate groups,
+  reorder the profiles.json chain, close sorcdoor1 as superseded)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T16:04:00Z'
+updated_date: '2026-12-24T16:22:00Z'
 labels:
   - docs
   - chore
