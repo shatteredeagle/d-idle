@@ -342,7 +342,6 @@
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
-| groomapply1224 | proposed | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
