@@ -4,7 +4,7 @@
   {
    "id": "act2v.paladin.r1.from-earned-save",
    "expect_label": "Earned",
-   "title": "Act 2 R1: Paladin starts from her own earned act2_entry save (Lut Gholein, Andariel dead), plays on and completes Radament (kill and hand-in to Atma), zero setup writes",
+   "title": "Act 2 R1: Paladin starts from her own earned act2_entry save (Lut Gholein, Andariel dead), plays on (kill and hand-in to Atma), zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -51,33 +51,20 @@
    },
    "budget": {
     "virtual_min": 3000,
-    "wall_min": 420,
-    "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "wall_min": 420
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set pal-earned-act2-entry (hero Pglevelfrep2628, clvl 18, lab-played, sha256 set 1d1599da9b10, writes after start 0), staged by pre.from_save. Build sololeveling_paladin_start as the row that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
-   "notes": "Card act2rows1 (plan docs/research/act2-verification-plan-2026-12-23.md sections 2, 6; owner decisions 2026-12-23: a class moved into Act 2 = earned run enters Act 2 and completes Radament, rung R1). Seeds 6700 to 6703 registered in data/seeds/heldout.d/act2verify.json before any run. The tapper taps radament only (Act 1 is done in the save). stop_grace_s 1200 after the Radament kill covers the walk out of the Sewers and the hand-in to Atma (one sample none, U). Budget 3000 vmin / 420 wall min as card 75181. Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows1 (plan docs/research/act2-verification-plan-2026-12-23.md sections 2, 6; owner decisions 2026-12-23: a class moved into Act 2 = earned run enters Act 2 and completes Radament, rung R1). Seeds 6700 to 6703 registered in data/seeds/heldout.d/act2verify.json before any run. The tapper taps radament only (Act 1 is done in the save). stop_grace_s 1200 after the Radament kill covers the walk out of the Sewers and the hand-in to Atma (one sample none, U). Budget 3000 vmin / 420 wall min as card 75181. Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. The save already stands in Act 2 (no Andariel kill, no 'Entered Lut Gholein' line in this run), so the row has no event assert left and no stop rule (stop_on needs a boss_killed assert); the budget caps it. Its R1 evidence is the earned save provenance; use the fresh rows for the entry line.",
    "assert": [
     {
      "kind": "no_writes"
-    },
-    {
-     "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   },
   {
    "id": "act2v.sorceress.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Sorceress on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Sorceress on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -129,39 +116,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows1 (plan section 6, owner decision 2026-12-23: do not use the vitfirst entry save for owner-facing R1 evidence, emulate SoloLeveling builds). Same build and knobs as level.fresh-andariel-sorc-b-recert (build sololeveling_sorceress_start; sololeveling_sorceress_leveling was its name until 2026-12-17, see that row), plus acts [1,2], act1_done and radament taps, quests.autoRetryNoCap 1. Seeds 6704 to 6707 registered in data/seeds/heldout.d/act2verify.json before any run. Budget 6000 vmin / 900 wall min (Act 1 recert cap 4000 plus Act 2; U, no measured Sorceress Act 2 sample). stop_grace_s 1800 (the schedule maximum) covers Radament's lair, the walk out and the hand-in. Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows1 (plan section 6, owner decision 2026-12-23: do not use the vitfirst entry save for owner-facing R1 evidence, emulate SoloLeveling builds). Same build and knobs as level.fresh-andariel-sorc-b-recert (build sololeveling_sorceress_start; sololeveling_sorceress_leveling was its name until 2026-12-17, see that row), plus acts [1,2], act1_done and radament taps, quests.autoRetryNoCap 1. Seeds 6704 to 6707 registered in data/seeds/heldout.d/act2verify.json before any run. Budget 6000 vmin / 900 wall min (Act 1 recert cap 4000 plus Act 2; U, no measured Sorceress Act 2 sample). stop_grace_s 1800 (the schedule maximum) covers Radament's lair, the walk out and the hand-in. Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.necromancer.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Necromancer on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Necromancer on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -213,39 +189,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Necromancer made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6708 to 6711 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_necromancer_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6708 to 6711 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_necromancer_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.barbarian.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Barbarian on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Barbarian on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -297,39 +262,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Barbarian made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6712 to 6715 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_barbarian_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6712 to 6715 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_barbarian_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.amazon.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Amazon on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Amazon on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -381,39 +335,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Amazon made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6716 to 6719 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_amazon_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6716 to 6719 registered in data/seeds/heldout.d/act2verify.json before any run. Build sololeveling_amazon_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.assassin.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Assassin on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Assassin on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -469,39 +412,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Assassin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6728 to 6731, registered before any run: repeat samples on the new tree after townnpcretry (6722/6723 ran on the old tree and died to the missing-NPC bug; 6720 is the only fresh-class R1 GREEN so far, one sample). Build sololeveling_assassin_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6720 to 6723 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6728 to 6731, registered before any run: repeat samples on the new tree after townnpcretry (6722/6723 ran on the old tree and died to the missing-NPC bug; 6720 is the only fresh-class R1 GREEN so far, one sample). Build sololeveling_assassin_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.druid.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Druid on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein and completes Radament, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Druid on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -557,39 +489,28 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Druid made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6732 to 6735, registered before any run: repeat samples on the new tree after townnpcretry (6725 ran on the old tree and died to the missing-NPC bug). Build sololeveling_druid_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows2 (plan docs/research/act2-verification-plan-2026-12-23.md sections 4 to 6; shape of act2v.sorceress.r1.fresh, card act2rows1). Seeds 6724 to 6727 registered in data/seeds/heldout.d/act2verify.json before any run. Card act2seeds2 adds seeds 6732 to 6735, registered before any run: repeat samples on the new tree after townnpcretry (6725 ran on the old tree and died to the missing-NPC bug). Build sololeveling_druid_start. Same knobs, taps and budget as the Sorceress row: 6000 vmin / 900 wall min, stop_grace_s 1800 (the schedule maximum), because the run plays Act 1 first (U, no measured sample for this class). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "boss_killed",
      "code": "Andariel",
-     "why": "Act 1 kill of the same earned run (R0 path)"
+     "why": "Act 1 kill of the same earned run (R0 path); the run ends itself stop_grace_s virtual seconds after this line, time for any Act 1 leftovers and the hop to Lut Gholein (card act2bsmith: the hop came 344 s after the kill on one seed)"
     },
     {
      "kind": "log_line",
      "pattern": "^Entered Lut Gholein",
      "min": 1,
-     "why": "R0: the Act 2 hop happened (log line, not the saved bit 13, see act2b notes)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
+     "why": "R1 measured event: the earned hero entered Lut Gholein (log line, not the saved bit 13, see act2b notes)"
     }
    ]
   },
   {
    "id": "act2v.sorceress.r1.from-vitfirst-save",
    "expect_label": "Earned",
-   "title": "CONTROL, our own build, not R1 evidence: Sorceress starts from her earned act2_entry save (played on sorceress_leveling_vitfirst), plays on and completes Radament, zero setup writes",
+   "title": "CONTROL, our own build, not R1 evidence: Sorceress starts from her earned act2_entry save (played on sorceress_leveling_vitfirst), plays on, zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -636,26 +557,13 @@
    },
    "budget": {
     "virtual_min": 3000,
-    "wall_min": 420,
-    "stop_on": "boss_killed",
-    "stop_grace_s": 1200
+    "wall_min": 420
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set sorc-earned-act2-entry (hero Pglevelfres2730, clvl 18, lab-played, sha256 set cb6b8fb49c99, writes after start 0), staged by pre.from_save. Played on our own build sorceress_leveling_vitfirst, not a SoloLeveling build.",
-   "notes": "Card act2rows1. CONTROL only (owner decision 2026-12-23: the old build is not an allowed disagreement, so this row is never R1 evidence for the Sorceress; the fresh row act2v.sorceress.r1.fresh is). It shares seeds 6704 to 6707 with the fresh row (same registration; run only after the fresh row's four seeds, never counted toward the R1 rate). Cheap Act 2 only run, same budget as the Paladin save row. Wording is UNVERIFIED until the first run (U).",
+   "notes": "Card act2rows1. CONTROL only (owner decision 2026-12-23: the old build is not an allowed disagreement, so this row is never R1 evidence for the Sorceress; the fresh row act2v.sorceress.r1.fresh is). It shares seeds 6704 to 6707 with the fresh row (same registration; run only after the fresh row's four seeds, never counted toward the R1 rate). Cheap Act 2 only run, same budget as the Paladin save row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. The save already stands in Act 2 (no Andariel kill, no 'Entered Lut Gholein' line in this run), so the row has no event assert left and no stop rule (stop_on needs a boss_killed assert); the budget caps it. Its R1 evidence is the earned save provenance; use the fresh rows for the entry line.",
    "assert": [
     {
      "kind": "no_writes"
-    },
-    {
-     "kind": "boss_killed",
-     "code": "Radament",
-     "why": "R1 measured event: Radament killed by an earned hero in Act 2 (the run ends itself stop_grace_s virtual seconds after this line, time for the hand-in to Atma)"
-    },
-    {
-     "kind": "quest_bits",
-     "record": 9,
-     "set_any": 32769,
-     "why": "R1: Radament's Lair completed. Quest word 9 reads done at the hand-in as bit 0 (0x0001) or bit 15 (0x8000), either one (V internal/quest/state.go Interpret; live 2026-12-23: 0x203d on two runs, 0x803e on one); the kill alone sets bits 1, 5, 13 (0x2022) and is covered by boss_killed. U: the word is read at the end of the run, stop_grace_s after the kill; a hero that kills but does not hand in reads RED here and that is the finding. Deaths are not asserted (death is inevitable): they are reported in the result"
     }
    ]
   }
