@@ -1,10 +1,14 @@
 ---
 id: TASK-75740
-title: 'hygiene1224: clear the mechanical backlog hygiene debt (Verify all-ticked to Done, dead dependencies, scheme gaps) and mark the unticked Done cards honestly'
-status: Proposed
+title: >-
+  hygiene1224: clear the mechanical backlog hygiene debt (Verify all-ticked to
+  Done, dead dependencies, scheme gaps) and mark the unticked Done cards
+  honestly
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:53:00Z'
+updated_date: '2026-12-24T14:18:00Z'
 labels:
   - docs
   - chore
