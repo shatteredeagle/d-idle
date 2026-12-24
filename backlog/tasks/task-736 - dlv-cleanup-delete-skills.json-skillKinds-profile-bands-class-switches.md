@@ -1,10 +1,11 @@
 ---
 id: TASK-736
 title: 'dlv-cleanup: delete skills.json, skillKinds, profile bands, class switches'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:45:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - chore
@@ -16,8 +17,8 @@ dependencies:
   - TASK-730
   - TASK-731
   - TASK-732
-priority: medium
 parent_task_id: TASK-1331
+priority: medium
 ordinal: 357000
 card: "dlv-cleanup"
 owns:
@@ -26,8 +27,8 @@ owns:
   - "tools/ci/"
 exclusive: []
 contracts: []
-lane: later
-updated_date: '2026-12-20 23:50'
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ---
 
 ## Description

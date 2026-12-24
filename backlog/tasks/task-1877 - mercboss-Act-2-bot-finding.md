@@ -1,11 +1,13 @@
 ---
 id: TASK-1877
-title: 'mercboss: Merc gates count a living merc as one flat level, game.exe halves its damage on boss rows'
-status: To Do
+title: >-
+  mercboss: Merc gates count a living merc as one flat level, game.exe halves
+  its damage on boss rows
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
-updated_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - bot-fix
@@ -15,14 +17,14 @@ priority: low
 ordinal: 739000
 card: "mercboss"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 owns:
   - "internal/merc/policy.go"
   - "internal/plandata/boss_levels.go"
   - "internal/merc/mercboss_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 open for the Paladin). No HireableBossDamagePercent read in internal/merc or internal/plandata (V grep); waits for the D13 differential."
 ---
 
 ## Description

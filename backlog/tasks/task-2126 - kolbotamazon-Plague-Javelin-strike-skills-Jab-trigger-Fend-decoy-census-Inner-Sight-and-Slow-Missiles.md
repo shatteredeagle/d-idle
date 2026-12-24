@@ -1,10 +1,13 @@
 ---
 id: TASK-2126
-title: 'kolbotamazon: Plague Javelin, strike skills, Jab trigger, Fend, decoy census, Inner Sight and Slow Missiles'
-status: To Do
+title: >-
+  kolbotamazon: Plague Javelin, strike skills, Jab trigger, Fend, decoy census,
+  Inner Sight and Slow Missiles
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,8 @@ priority: low
 ordinal: 750000
 card: "kolbotamazon"
 branch: agent/kolbotamazon
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,7 +27,6 @@ owns:
   - "internal/combat/classdata/profiles.json"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. Inner Sight and Jab are early Amazon skills (Act 1 open for other classes); Plague Javelin, Lightning Fury and Decoy are later. Check against docs/probes/act1-ready-amazon-2026-12-20.md before starting."
 ---
 
 ## Description

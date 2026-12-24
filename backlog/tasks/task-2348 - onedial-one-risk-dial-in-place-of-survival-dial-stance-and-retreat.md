@@ -1,11 +1,11 @@
 ---
 id: TASK-2348
 title: 'onedial: one risk dial in place of survival dial, stance and retreat'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
-updated_date: '2026-12-05T21:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -16,8 +16,8 @@ priority: medium
 ordinal: 744348
 card: "onedial"
 no_milestone: "player questions review 2026-12-05, pending the owner's decision"
-lane: later
-lane_note: "bclean-todo1 2026-12-20: kept To Do, lane next -> later. Owner-decided follow-up of ADR 0034 (no live questions, 2026-12-05), still unbuilt on main (V: files named in owns absent or unchanged); the owner's order of work (docs/decisions.md Current truth, 2026-12-14) puts the away digest and return-screen work after earned Act 1 and Act 2. ADR 0034 decided one risk dial."
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 verified: U
 owns:
   - "internal/survival/params.json"
