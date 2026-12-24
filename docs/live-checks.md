@@ -319,3 +319,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75744 groomapply1224 | #2 | Live check: python3 -I tools/backlog/hygiene.py and plan.py show the batches applied, counts reported before and after (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75746 kitrelaxlog | #2 | Live check: an arm on defaults has no 'road floor is now' lines (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75748 adrglossary1224 | #2 | Live check: owner reads the diff before merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75747 park30 | #2 | Live check: hygiene.py shows no new violation; the 30 cards listed with their lane_note (live check) | live drill on the sandbox, fresh hero, per the card result | open |
