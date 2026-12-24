@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1539 | 1114 | 2 | 0 | 250 | 0 | 132 | 72% | 2026-12-24 | 494 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-1873 act2xp |
+| (none) no milestone | 1544 | 1114 | 3 | 0 | 250 | 0 | 125 | 72% | 2026-12-24 | 503 | TASK-75361 planmerged, TASK-75440 fkfollow2, TASK-75748 adrglossary1224 |
 | m-18 Upstream PRs (decomp) | 168 | 167 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 197 | 0 | 0 | 21 | 0 | 38 | 76% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 16 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
@@ -61,8 +61,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
-| m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 8 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 43 | 0 | 0 | 0 | 0 | 9 | 66% | 2026-12-17 | 49 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
+| m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 7 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
+| m-6 Combat loadout | 65 | 43 | 0 | 0 | 0 | 0 | 4 | 66% | 2026-12-17 | 49 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 117 | 0 | 0 | 26 | 0 | 2 | 79% | 2026-12-16 | 32 | TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |

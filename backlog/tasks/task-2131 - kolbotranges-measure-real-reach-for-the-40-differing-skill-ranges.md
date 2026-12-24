@@ -1,10 +1,11 @@
 ---
 id: TASK-2131
 title: 'kolbotranges: measure real reach for the 40 differing skill ranges'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - probe
@@ -15,7 +16,8 @@ priority: low
 ordinal: 755000
 card: "kolbotranges"
 branch: agent/kolbotranges
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -24,7 +26,6 @@ owns:
 exclusive: []
 controls: "TODO"
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. Reach of early ranged picks (bows, Teeth) matters for the Act 1 readiness of other classes; measure before any capability number moves."
 ---
 
 ## Description

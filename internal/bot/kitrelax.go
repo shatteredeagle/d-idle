@@ -24,7 +24,7 @@ type kitRelax struct {
 func (r *Runner) relaxKit(w *task.World) {
 	k := w.KitPlan
 	limit := time.Duration(r.e.Tune.Route.KitRelaxMin) * time.Minute
-	if k == nil || limit <= 0 {
+	if k == nil || limit <= 0 || r.e.Tune.Town.BeltTrigger > 0 { // beltTrigger on: the trip reads a healing potion, not the plan floor, so nothing would read Relax
 		return
 	}
 	floor := task.KitHealingFloor(*w)
