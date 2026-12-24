@@ -357,7 +357,6 @@
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
-| giveupfix | proposed | - | `internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |

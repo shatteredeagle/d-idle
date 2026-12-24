@@ -320,3 +320,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75746 kitrelaxlog | #2 | Live check: an arm on defaults has no 'road floor is now' lines (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75748 adrglossary1224 | #2 | Live check: owner reads the diff before merge (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75747 park30 | #2 | Live check: hygiene.py shows no new violation; the 30 cards listed with their lane_note (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75749 giveupfix | - | built and unit-tested, not verified live: danger faults that are gate refusals (not ready (..), skipped (route, not a death)) become holds in internal/task/executor.go (gateRefusalCode), no strike; a  | earned run on the shipping engine, writes after start: 0 | open |

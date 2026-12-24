@@ -1,10 +1,13 @@
 ---
 id: TASK-75749
-title: 'giveupfix: gate refusals and a parked run must not count toward the 3-try give-up'
-status: Proposed
+title: >-
+  giveupfix: gate refusals and a parked run must not count toward the 3-try
+  give-up
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:32:00Z'
+updated_date: '2026-12-24T20:33:00Z'
 labels:
   - bot
   - bot-fix
