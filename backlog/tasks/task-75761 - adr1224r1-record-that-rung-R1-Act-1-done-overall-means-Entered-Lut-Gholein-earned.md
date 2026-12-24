@@ -1,18 +1,21 @@
 ---
 id: TASK-75761
-title: 'adr1224r1: record that rung R1 (Act 1 done overall) means Entered Lut Gholein, earned'
-status: Proposed
+title: >-
+  adr1224r1: record that rung R1 (Act 1 done overall) means Entered Lut Gholein,
+  earned
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:01:00Z'
+updated_date: '2026-12-24T21:33:00Z'
 labels:
   - docs
   - chore
   - lane-ops
 dependencies: []
-allow-adr: true
 priority: medium
 ordinal: 69369000
+allow-adr: true
 card: "adr1224r1"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/adr1224r1
