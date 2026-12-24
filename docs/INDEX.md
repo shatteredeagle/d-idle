@@ -1064,6 +1064,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
+- [recheck-pr3-statehash-2026-12-24.md](upstream/recheck-pr3-statehash-2026-12-24.md): Final re-check: ladder PR 3, d2d.statehash/1 (fork branch ladder3-statehash at 96f10693d) (status: final re-check (card recheckpr3, TASK-75728, 2026-12-24), Opus, single. UNPOSTED; nothing pushed, the fork...)
 - [reverifier-pr3-statehash-2026-12-24.md](upstream/reverifier-pr3-statehash-2026-12-24.md): Re-verifier report: ladder PR 3, d2d.statehash/1 (fork branch ladder3-statehash) (status: independent re-verifier pass (card reverifypr3, TASK-75725, 2026-12-24), Opus, single. UNPOSTED; nothing...)
 - [scenariorunner-issue-draft.md](upstream/scenariorunner-issue-draft.md): ScenarioRunner: PR body material (determinism evidence, smallest honest claim) (status: DRAFT, PR body material, NOT posted, owner approves first. Rewritten 2026-12-20 (card srclaims,...)
 - [verification-2026-11-11.md](upstream/verification-2026-11-11.md): Independent verification of upstream PR candidates 1 and 2 (2026-11-11) (status: current, 2026-11-11 (TASK-340, agent prverify). Both candidates NEEDS-WORK; nothing is cleared for posting...)

@@ -410,6 +410,7 @@
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | slkitfloor | proposed | - | `docs/research/sl-kit-floor-2026-12-24.md` | - |
+| recheckpr3 | proposed | - | `docs/upstream/recheck-pr3-statehash-2026-12-24.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -456,6 +457,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb6766c410 12-24 02:48 `Merge agent/recheckpr3: Merge branch 'main' into recheckpr3` (recheckpr3)
+- 05f48e1f78 12-24 02:45 `Merge branch 'main' into recheckpr3` (-)
 - 432af082db 12-24 02:43 `Merge agent/slkitfloor: Merge branch 'main' into slkitfloor` (slkitfloor)
 - c5109bc3d0 12-24 02:42 `Merge branch 'main' into slkitfloor` (-)
 - 98dd6c68d0 12-24 02:27 `Merge agent/pr3fix3: Merge branch 'main' into pr3fix3` (pr3fix3)
@@ -464,6 +467,4 @@
 - 53ee3ccca0 12-24 01:21 `Merge agent/pr3fix2: pr3fix2: lane label` (pr3fix2)
 - 88ae381591 12-24 00:39 `Merge agent/pr3fix: Merge branch 'main' into pr3fix` (pr3fix)
 - 99863ab16c 12-24 00:37 `Merge branch 'main' into pr3fix` (-)
-- 406092c0c0 12-24 00:17 `Merge agent/verifypr3: verifypr3: verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE` (verifypr3)
-- b7f1a2518e 12-23 23:29 `Merge agent/pr3pack: Merge branch 'main' into pr3pack` (pr3pack)
 <!-- statusgen:end -->
