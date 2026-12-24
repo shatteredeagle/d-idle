@@ -17,8 +17,8 @@ no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2seeds2
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: Seeds 6728-6731 (Assassin) and 6732-6735 (Druid) registered before any run and added to the rows act2v.assassin.r1.fresh and act2v.druid.r1.fresh; data only, setup golden unchanged. Not verified live.
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab starts one Assassin and one Druid arm on the new seeds"
@@ -30,6 +30,7 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
+evidence: "go run ./cmd/d2scenario validate (ok: 446 scenarios); go run ./cmd/d2scenario setup-golden (ok); go test -short -p 1 ./cmd/d2scenario ./internal/scenario ok"
 ---
 
 ## Description
@@ -40,6 +41,6 @@ Why: Assassin 6722/6723 and Druid 6725 ran on the old tree and died to the missi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Assassin R1 seeds 6728-6731 and Druid R1 seeds 6732-6735 registered ahead of any run, rows extended, validate and setup golden ok
+- [x] #1 Assassin R1 seeds 6728-6731 and Druid R1 seeds 6732-6735 registered ahead of any run, rows extended, validate and setup golden ok
 - [ ] #2 Live check: lane-lab starts one Assassin and one Druid arm on the new seeds (live check)
 <!-- AC:END -->
