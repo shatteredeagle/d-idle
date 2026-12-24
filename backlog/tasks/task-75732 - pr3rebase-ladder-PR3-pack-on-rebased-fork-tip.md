@@ -1,10 +1,11 @@
 ---
 id: TASK-75732
 title: 'pr3rebase: ladder PR3 pack on rebased fork tip'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T09:50:00Z'
+updated_date: '2026-12-24T10:05:00Z'
 labels:
   - docs
   - upstream-pr
