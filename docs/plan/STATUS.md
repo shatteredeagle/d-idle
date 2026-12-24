@@ -358,6 +358,7 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
+| mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
@@ -408,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d254e785b7 12-24 16:44 `Merge agent/mercjudge: Merge branch 'main' into mercjudge` (mercjudge)
+- 8b36770328 12-24 16:40 `Merge branch 'main' into mercjudge` (-)
 - 8883472318 12-24 16:18 `Merge agent/lanecards1224b: Merge branch 'main' into lanecards1224b` (lanecards1224b)
 - a4ea56dc2d 12-24 16:14 `Merge branch 'main' into lanecards1224b` (-)
 - 5dde1ba80f 12-24 16:11 `Merge agent/adr1224r1: adr1224r1: record that an act is proven when the next act is entered (R1 = Entered Lut Gholein)` (adr1224r1)
@@ -416,6 +419,4 @@
 - 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
 - 8a89f40ac4 12-24 14:34 `Merge branch 'main' into brokenoportal` (-)
 - 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
-- 4d54bbe458 12-24 14:29 `Merge agent/mercstatcards: Merge branch 'main' into mercstatcards` (mercstatcards)
-- 7d8f13a5b2 12-24 14:25 `Merge branch 'main' into lanesafe` (-)
 <!-- statusgen:end -->
