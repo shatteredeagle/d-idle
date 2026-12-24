@@ -1,10 +1,13 @@
 ---
 id: TASK-75727
-title: 'slkitfloor: does SoloLeveling hold Act 1 areas back on a low potion kit? (read-only research)'
-status: Proposed
+title: >-
+  slkitfloor: does SoloLeveling hold Act 1 areas back on a low potion kit?
+  (read-only research)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:33:00Z'
+updated_date: '2026-12-24T07:50:00Z'
 labels:
   - docs
   - research
