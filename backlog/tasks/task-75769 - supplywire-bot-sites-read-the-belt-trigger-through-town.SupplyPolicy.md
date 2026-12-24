@@ -25,6 +25,9 @@ owns:
   - "internal/bot/routeguard.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "card only, waits for supplyknob TASK-75766 on main"
+result: "not started: card only"
 ---
 
 ## Description
