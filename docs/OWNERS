@@ -130,6 +130,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
+backlog/tasks  credit-runner  parkfour
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  evfix
 backlog/tasks/  credit-runner  fabletrack

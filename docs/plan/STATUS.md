@@ -342,6 +342,7 @@
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
+| parkfour | proposed | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -388,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6ab53c11e9 12-24 11:25 `Merge agent/parkfour: Merge branch 'main' into parkfour` (parkfour)
+- 416fc19fe0 12-24 11:23 `Merge branch 'main' into parkfour` (-)
 - 7b9665e1a1 12-24 11:17 `Merge agent/groomapply1224: Merge branch 'main' into groomapply1224` (groomapply1224)
 - db4c71b98a 12-24 11:15 `Merge branch 'main' into groomapply1224` (-)
 - eb2b143b5f 12-24 11:07 `Merge agent/pr4diff: pr4diff, cr1245: two decomp-lane cards from the 2026-12-24 owner decisions (card only)` (pr4diff)
@@ -396,6 +399,4 @@
 - 4df7defc25 12-24 09:45 `Merge agent/pr3rebase2: Merge branch 'main' into pr3rebase2` (pr3rebase2)
 - 1bb698d1d2 12-24 09:43 `Merge branch 'main' into pr3rebase2` (-)
 - 0dd51dd5f7 12-24 09:31 `Merge agent/ticklog: Merge branch 'main' into ticklog` (ticklog)
-- b19694d6e4 12-24 09:29 `Merge branch 'main' into ticklog` (-)
-- ee754fd18c 12-24 09:21 `Merge agent/portalstale: Merge branch 'main' into portalstale` (portalstale)
 <!-- statusgen:end -->
