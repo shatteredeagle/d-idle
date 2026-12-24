@@ -27,6 +27,8 @@ owns:
   - "internal/env/tuning_combat.go"
   - "data/darklaunch/combat.darkMarks.json"
 result: "merged, not verified live (offline tests only). Battle Cry and War Cry mark rows ship dark behind combat.darkMarks (default 0); AC3 (capability flips) not done, see Notes."
+partial: true
+partial_reason: "AC3 capability flips need earned proof rows (data/capabilities/proven.json); none exists"
 exclusive: []
 contracts: []
 lane_note: "bclean-todo1 2026-12-20: kept To Do. Act 1 is open for the other classes after the Paladin earned kill; docs/probes/act1-ready-barbarian-2026-12-20.md lists this card as candidate 6 (SL precasts Taunt, Howl, Battle Cry from clvl 12)."
