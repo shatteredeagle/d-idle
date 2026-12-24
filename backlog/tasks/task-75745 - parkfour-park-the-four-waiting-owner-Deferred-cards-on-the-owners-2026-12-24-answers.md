@@ -1,10 +1,13 @@
 ---
 id: TASK-75745
-title: 'parkfour: park the four waiting-owner Deferred cards on the owner''s 2026-12-24 answers'
-status: Proposed
+title: >-
+  parkfour: park the four waiting-owner Deferred cards on the owner's 2026-12-24
+  answers
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T16:20:00Z'
+updated_date: '2026-12-24T16:35:00Z'
 labels:
   - docs
   - chore
