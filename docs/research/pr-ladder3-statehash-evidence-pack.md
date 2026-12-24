@@ -132,3 +132,5 @@ Re-run checklist (worker host, at nice 19): `cmake -S . -B build-l3 -G Ninja -DC
 - Not re-run (U): full ctest, `presubmit.py --quick`.
 
 posted: 2026-12-24 04:5x EST, upstream PR https://github.com/psi29a/d2decomped/pull/1245 (head shatteredeagle:ladder3-statehash, fork tip 8dc852224 on upstream main 84e21d7da, title "game: d2d.statehash/1, a wider state hash and event lines in tick order"); owner go relayed by the coordinator 2026-12-24 08:3x EST; the game.exe differential gate covered by the ladder exception.
+
+CodeRabbit round 1 on #1245 (2026-12-24): three inline comments. Clock-frame fields (guard_frame, command_until via a new `frame_or_unset`, nest ai_state only for the nest AIs, Missile::frame via `frame()`) and the test guards (`d2d::install::find_file`) fixed in the amended commit 07549e417 (fork tip, on upstream main 84e21d7da, six tests exit 0, pr_guard 0 FAIL 0 WARN); the World-owned death counter (comment on the death-sequence offsets) is an engine change beyond this PR, answered with the reason and offered as a follow-up. Replies posted; threads left to CodeRabbit to resolve.
