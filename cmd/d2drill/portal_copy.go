@@ -319,6 +319,7 @@ func (a townAdapter) ToTown(ctx context.Context) error {
 				break
 			}
 			if a.waitTown(ctx, 15*time.Second) == nil {
+				a.t.NotePortalFrom(s.Player.Area) // this entry skips Town.ToTown, which records where the standing portal leads
 				return nil
 			}
 			break
@@ -354,4 +355,9 @@ func (a townAdapter) BackToField(ctx context.Context, level int) error {
 		return fmt.Errorf("%w: %v", bot.ErrPortalWrongLevel, err)
 	}
 	return err
+}
+
+// WalkToField is the stale-portal walk back (card portalstale): no portal click, one logged walk.
+func (a townAdapter) WalkToField(ctx context.Context, level int) error {
+	return a.t.WalkToField(ctx, level)
 }

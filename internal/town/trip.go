@@ -444,6 +444,11 @@ func (t *Town) BackToField(ctx context.Context, levelNo int) error {
 			return cerr
 		}
 	}
+	return t.walkBack(ctx, levelNo)
+}
+
+// walkBack is the portal-less way to levelNo: the waypoint, else the border exit, else the level chain.
+func (t *Town) walkBack(ctx context.Context, levelNo int) error {
 	// No fresh portal here: game.exe opens none in a town (V fork source travel.cpp:363, FUN_005be290; d2d returns the
 	// same), so a scroll cast now only logs "town portal did not appear" (3 times in 2 sandbox hours). Waypoint, then walk.
 	if lvl := t.e.Data.AreaByID(levelNo); lvl != nil && lvl.Waypoint != 255 && lvl.Waypoint != 0 && t.e.Tune.Nav.UseWaypoints {
@@ -459,7 +464,8 @@ func (t *Town) BackToField(ctx context.Context, levelNo int) error {
 	if len(t.droppedPortals) > 0 {
 		t.e.Log.Warn("back to field: fallback=walk reason=no working portal or waypoint", "level", levelNo)
 	}
-	if err := t.mv.ExitTo(ctx, levelNo); err != nil {
+	err := t.mv.ExitTo(ctx, levelNo)
+	if err != nil {
 		// Not a neighbour of the town (Cold Plains from the Rogue Encampment, waypoint not active yet): walk the chain of
 		// levels. Without this the trip home ended in "no way back" over and over, 17 % of a 6 h run (D2DLOOP r20, V live).
 		ta, ok := t.mv.(interface {
@@ -474,6 +480,33 @@ func (t *Town) BackToField(ctx context.Context, levelNo int) error {
 	}
 	_, err = t.waitArea(ctx, levelNo, 15*time.Second)
 	return err
+}
+
+// NotePortalFrom records the field area the hero entered the standing town portal from. ToTown does it itself; a caller that
+// enters an already open portal without ToTown (cmd/d2bot townAdapter.ToTown, the boss stage trip) must call it, else
+// portalFrom stays at an older trip and BackToField refuses the fresh portal as stale (card portalstale).
+func (t *Town) NotePortalFrom(area int) { t.portalFrom = area }
+
+// WalkToField is the one bounded, logged walk back for a caller that got ErrPortalStale: no portal is clicked; waypoint,
+// border exit and level chain as in BackToField (each already bounded by the mover). Unknown levels return an error that
+// names them. The hero standing in levelNo already is a success.
+func (t *Town) WalkToField(ctx context.Context, levelNo int) error {
+	s, err := t.current()
+	if err != nil {
+		return err
+	}
+	if s.Player.Area == levelNo {
+		return nil
+	}
+	if !data.IsTown(s.Player.Area) {
+		return fmt.Errorf("town: WalkToField called outside town (area %d)", s.Player.Area)
+	}
+	if t.e.Data.AreaByID(levelNo) == nil {
+		return fmt.Errorf("town: WalkToField: unknown level %d", levelNo)
+	}
+	t.e.Log.Info("back to field: stale standing portal, walking instead", "level", levelNo, "portal_from", t.portalFrom)
+	t.portalFrom = 0 // the stale source is spent; the next trip to town records its own
+	return t.walkBack(ctx, levelNo)
 }
 
 // ClearCursor puts a held item into the pack. nav.Navigator.ClearCursor takes it: the waypoint panel does not open

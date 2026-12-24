@@ -410,6 +410,7 @@
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | act2seeds2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| portalstale | proposed | - | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -456,6 +457,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee754fd18c 12-24 09:21 `Merge agent/portalstale: Merge branch 'main' into portalstale` (portalstale)
+- 9d8bf8ea9c 12-24 09:19 `Merge branch 'main' into portalstale` (-)
 - 79604af89e 12-24 09:03 `Merge agent/hygiene1224: Merge branch 'main' into hygiene1224` (hygiene1224)
 - 3ad6cd6e5d 12-24 09:01 `Merge branch 'main' into hygiene1224` (-)
 - ae5377135d 12-24 08:55 `Merge agent/loopguards: loopguards: Amazon Andariel loop guards on the Barbarian, Necromancer and Sorceress rows` (loopguards)
@@ -464,6 +467,4 @@
 - 20d9a85aa4 12-24 06:00 `Merge branch 'main' into townnpcretry` (-)
 - 8c4128d587 12-24 05:49 `Merge agent/slresupply: slresupply: why the town resupplying state stalls in Lut Gholein (research)` (slresupply)
 - 27a44e56c5 12-24 04:59 `Merge agent/pr3rebase: Merge branch 'main' into pr3rebase` (pr3rebase)
-- efe8683f6c 12-24 04:57 `Merge branch 'main' into pr3rebase` (-)
-- 14052d3d5d 12-24 04:44 `Merge agent/slretreat: slretreat: correct run counts` (slretreat)
 <!-- statusgen:end -->
