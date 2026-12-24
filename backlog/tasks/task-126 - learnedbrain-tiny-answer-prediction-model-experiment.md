@@ -22,6 +22,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Status sync 2026-11-08 (stays open): AC1 open: no 500 labelled answers yet; merge was the decision dataset (TASK-106), not this card. closecards3 Remaining (not live): #1, #2, #3, #4 open, fewer than 500 labelled answers."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3,#4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

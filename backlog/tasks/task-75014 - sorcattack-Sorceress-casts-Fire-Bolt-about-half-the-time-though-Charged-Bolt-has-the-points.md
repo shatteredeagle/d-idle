@@ -24,7 +24,7 @@ result: "Cause: the mana economy, not the loadout. fight.go calls resource.Attac
 evidence: "go vet + go test -p 1 ./internal/combat on the worker host (ok); TestKeepsPrimaryIsData, TestResSkillsKeepPrimary"
 live_check: "earned Sorceress row clvl 6 to 12: count Charged Bolt vs Fire Bolt casts in bot.log; success: the primary named by the profile is cast most of the time unless mana is under economyManaPct"
 owns:
-  - "internal/combat"
+  - "internal/combat/"
 exclusive: []
 contracts: []
 ---

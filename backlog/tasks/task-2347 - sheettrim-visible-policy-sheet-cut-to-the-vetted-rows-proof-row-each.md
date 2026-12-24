@@ -11,8 +11,7 @@ labels:
   - chore
   - ladder
   - lane-bot
-dependencies:
-  - TASK-2343
+dependencies: []
 priority: medium
 ordinal: 744347
 card: "sheettrim"

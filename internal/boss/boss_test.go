@@ -599,3 +599,42 @@ func TestAndarielClearsTheDoorCrowdOnlyWhenThereIsOne(t *testing.T) {
 		}
 	}
 }
+
+// Card loopguards: the Barbarian, Necromancer and Sorceress Andariel rows carry the Amazon loop guards in data; the unscoped
+// row does not. Behaviour is read through retreatHeld on the rows as shipped (two builds: Sorceress, the default, and Barbarian).
+func TestAndarielLoopGuardsShipped(t *testing.T) {
+	for _, c := range []struct {
+		class string
+		melee bool
+	}{{"sorceress", false}, {"barbarian", true}, {"necromancer", false}} {
+		e, ok, err := pickEncounter(NameAndariel, Hero{Class: c.class, Melee: c.melee})
+		if !ok || err != nil {
+			t.Fatalf("%s: no row (%v)", c.class, err)
+		}
+		if e.Class != c.class || e.MaxPreAttackRetreats != 2 || !e.RetreatNeedsProgress {
+			t.Errorf("%s: row %q guards %d/%v, want 2/true", c.class, e.Class, e.MaxPreAttackRetreats, e.RetreatNeedsProgress)
+		}
+		if e.MaxPreAttackRetreats >= e.MaxTrips {
+			t.Errorf("%s: cap %d leaves no trip after the first attack (maxTrips %d)", c.class, e.MaxPreAttackRetreats, e.MaxTrips)
+		}
+		r := &runner{trips: 2}
+		r.res.Phases = []string{"stage"}
+		r.st.Last = Mon{Mode: 1, MaxLife: 100, LifePct: 100}
+		if !r.retreatHeld(&e, 0) {
+			t.Errorf("%s: third pre-attack retreat not held", c.class)
+		}
+		if r.retreatHeld(&e, e.CrowdN) {
+			t.Errorf("%s: retreat held while a crowd stands", c.class)
+		}
+		r = &runner{trips: 1, lastRetreatBoss: 92}
+		r.res.Phases = []string{"attack"}
+		r.st.Last = Mon{Mode: 1, MaxLife: 100, LifePct: 95}
+		if !r.retreatHeld(&e, 0) {
+			t.Errorf("%s: retreat with the boss still at 95 percent not held", c.class)
+		}
+	}
+	u, ok, err := pickEncounter(NameAndariel, Hero{Class: "assassin"})
+	if !ok || err != nil || u.Class != "" || u.MaxPreAttackRetreats != 0 || u.RetreatNeedsProgress {
+		t.Errorf("unscoped row changed: %+v (%v)", u, err)
+	}
+}

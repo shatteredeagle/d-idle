@@ -21,6 +21,8 @@ owns:
 exclusive: []
 contracts: []
 result: "DONE, verified live on the worker host: round 1 stopped at sorc on d2dbot:devp30u (host-built d2d needs GLIBC_2.44, image has 2.43; rolled back to devp30t in 30 s); the six upstream ctest failures fail the same way on the pure base (accepted by the coordinator). Round 2: d2d rebuilt in the linux build container (d2d.integrate-20261129-1475e482-linuxbuild, sha eaba5280, max GLIBC_2.38), image d2dbot:devp30v from main 3ce3a181e; new step 0 inside the image (d2d starts, 60 s headless run with 0 glibc/error lines, caps lists cube.make and the vault verbs) and the real-d2d bot suite on the binary all pass; sorc, necro, pal2, pal19, the canary and Questy recreated one at a time, each clean at 30 minutes (restarts 0, save check valid, savebackups updating; sorc's one failsafe ERROR is the same pre-existing broke-hero failsafe the devp30t bot hit before the recreate); caps on sorc lists cube.make; ops branch agent/imgroll3b sets the new.sh default to devp30v; rollback image stays devp30t. Boxes 1 and 2 left open: they name devp30u and full ctest/PG passes that round 2 replaced (PG rows ran only on the host-built binary of the same commit); no build-specific part Board pass 2026-12-17: the open boxes were not met by this round (rolled back to devp30t); the rollout was redone and verified live by TASK-1245 (devp30w)."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

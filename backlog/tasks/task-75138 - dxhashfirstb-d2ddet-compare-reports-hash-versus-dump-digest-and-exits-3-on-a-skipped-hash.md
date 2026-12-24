@@ -12,7 +12,6 @@ labels:
 milestone: m-8
 dependencies:
   - TASK-75137
-  - TASK-75114
 priority: medium
 ordinal: 69065000
 card: "dxhashfirstb"

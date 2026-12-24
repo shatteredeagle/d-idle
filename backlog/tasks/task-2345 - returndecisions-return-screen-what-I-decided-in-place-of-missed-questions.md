@@ -11,8 +11,7 @@ labels:
   - feature
   - ladder
   - lane-api
-dependencies:
-  - TASK-2344
+dependencies: []
 priority: medium
 ordinal: 744345
 card: "returndecisions"

@@ -29,6 +29,8 @@ exclusive: []
 contracts: []
 result: "Evidence lines (combat evidence rule=..., checkpoint idle) and seven evid.* scenarios added; arbiter-starved no longer fires for the standing leveling filler (32 of 32 sandbox WARNs); zoneModel matrix, tick count proposal in docs/probes/evidence-logs-2026-11-28.md. Nothing build-specific (shared fight and loop code). Not verified live: no scenario has run in the lab."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #6 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

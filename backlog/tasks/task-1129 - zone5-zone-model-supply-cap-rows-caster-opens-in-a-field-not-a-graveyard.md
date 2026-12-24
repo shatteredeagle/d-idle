@@ -23,6 +23,8 @@ exclusive: []
 contracts: []
 result: "supplyMinutes rows in survival params.json (caster 20; new rows summoner, ranged_physical, hybrid_tank_caster; bruiser left as measured): the zone prior is capped by the units the zone holds, so the caster no longer opens in Burial Grounds, Crypt or Mausoleum; k parts diagnostic in the deciding zone choice line; no new knob (acts only under dark bot.zoneModel 1). Build-specific part: none in Go, the rows are per archetype in params.json. The k clamp and merc-left-dead suspects of holdout 5 are not isolated offline. Offline tests, Sorceress and Paladin; NOT verified live (lab checklist in docs/survival/zonemodel.md section 8)."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

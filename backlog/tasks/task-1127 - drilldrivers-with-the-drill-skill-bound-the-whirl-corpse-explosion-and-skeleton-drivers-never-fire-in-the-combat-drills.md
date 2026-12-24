@@ -11,8 +11,7 @@ labels:
   - lane-hero
   - parked
 milestone: m-14
-dependencies:
-  - TASK-1105
+dependencies: []
 priority: medium
 ordinal: 535000
 card: "drilldrivers"

@@ -11,8 +11,7 @@ labels:
   - feature
   - ladder
   - lane-bot
-dependencies:
-  - TASK-2344
+dependencies: []
 priority: low
 ordinal: 744346
 card: "rulesfreeze"

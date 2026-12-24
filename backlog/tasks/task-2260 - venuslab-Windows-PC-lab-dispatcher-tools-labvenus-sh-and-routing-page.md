@@ -33,6 +33,8 @@ result: "tools/labwin.sh (run, status, tail, cancel, fetch, sync-corpus, setup; 
 exclusive: []
 contracts: []
 controls: "same seed 9701, same row, same bot source, same engine bytes (worker host and the PC lab) or the host's native build (Macs); host role in RUN.txt; no setup write after the start (the runner says no_writes); one run per host, not a sample"
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

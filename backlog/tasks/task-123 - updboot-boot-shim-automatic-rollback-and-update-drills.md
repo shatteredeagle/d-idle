@@ -12,8 +12,7 @@ labels:
   - tester
   - lane-ship
 milestone: m-1
-dependencies:
-  - TASK-120
+dependencies: []
 priority: high
 ordinal: 116000
 card: "updboot"

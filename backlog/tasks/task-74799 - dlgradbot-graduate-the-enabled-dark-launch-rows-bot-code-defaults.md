@@ -9,8 +9,7 @@ labels:
   - bot
   - chore
   - lane-bot
-dependencies:
-  - TASK-74794
+dependencies: []
 priority: medium
 ordinal: 68947000
 card: "dlgradbot"
