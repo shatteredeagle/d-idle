@@ -315,3 +315,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75740 hygiene1224 | #2 | Live check: python3 -I tools/backlog/hygiene.py shows the targeted counts down against the baseline (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75736 portalstale | #2 | Live check: lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75738 ticklogfix | #2 | Live check: a fight.tick line no longer contains a bare retreat key unless a retreat was decided (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75741 groom1224 | #2 | Live check: owner reads the proposal and picks the actions to apply in phase 2 (live check) | live drill on the sandbox, fresh hero, per the card result | open |

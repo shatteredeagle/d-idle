@@ -1,10 +1,13 @@
 ---
 id: TASK-75741
-title: 'groom1224: full backlog grooming pass, phase 1: a read-only inventory with recommended actions for the owner'
-status: Proposed
+title: >-
+  groom1224: full backlog grooming pass, phase 1: a read-only inventory with
+  recommended actions for the owner
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T14:49:00Z'
+updated_date: '2026-12-24T15:24:00Z'
 labels:
   - docs
   - research
