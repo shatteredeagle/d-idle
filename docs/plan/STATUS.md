@@ -455,6 +455,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 406092c0c0 12-24 00:17 `Merge agent/verifypr3: verifypr3: verifier report for ladder PR 3 (d2d.statehash/1), verdict INCOMPLETE` (verifypr3)
 - b7f1a2518e 12-23 23:29 `Merge agent/pr3pack: Merge branch 'main' into pr3pack` (pr3pack)
 - c6e0ea7720 12-23 23:27 `Merge branch 'main' into pr3pack` (-)
 - 5370dd34df 12-23 23:01 `Merge agent/corpseshrine: Merge branch 'main' into corpseshrine` (corpseshrine)
@@ -464,5 +465,4 @@
 - 664119a5bd 12-23 22:37 `Merge agent/hirepack: Merge branch 'main' into hirepack` (hirepack)
 - 320c6a8d1b 12-23 22:35 `Merge branch 'main' into hirepack` (-)
 - 23efd53d28 12-23 22:27 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
-- 74bfbb4978 12-23 22:26 `Merge branch 'main' into d4gate4` (-)
 <!-- statusgen:end -->
