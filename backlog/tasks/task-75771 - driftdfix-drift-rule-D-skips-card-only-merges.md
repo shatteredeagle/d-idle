@@ -1,10 +1,11 @@
 ---
 id: TASK-75771
 title: 'driftdfix: drift rule D skips card-only merges'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T23:09:00Z'
+updated_date: '2026-12-24T23:51:00Z'
 labels:
   - ops
   - bug
