@@ -18,7 +18,8 @@ branch: agent/townnpcretry
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: openNPC waits (8 s, polled 0.5 s, logged) for the level presets and re-resolves; on d2d the town now reads presets through the navigator (RefetchMap/RefreshMap) because Env.World is nil there and Source.Presets is unset, so the preset fallback never worked on d2d; typed ErrNoNPCPreset when they never come"
+evidence: "the worker host: go vet and go test -short -p 1 ./internal/town ./internal/bot ./cmd/d2bot ok; TestHealWaitsForPresetsAfterEntry (areas 40 and 75), TestHealGivesUpWithTypedCause"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab reruns an Act 2 R1 row (Druid 6725) and the town chores complete after a chicken entry to Lut Gholein"
@@ -39,6 +40,6 @@ Evidence: docs/research/sl-resupply-stall-2026-12-24.md (TASK-75733) and lane-la
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After an entry where the NPC is neither in the unit table nor in the presets, openNPC waits for the level presets and re-resolves (bounded, logged), two-act test (Lut Gholein and one other town); a failed heal no longer reads as chores done
+- [x] #1 After an entry where the NPC is neither in the unit table nor in the presets, openNPC waits for the level presets and re-resolves (bounded, logged), two-act test (Lut Gholein and one other town); a failed heal no longer reads as chores done
 - [ ] #2 Live check: lane-lab reruns an Act 2 R1 row (Druid 6725) and the town chores complete after a chicken entry to Lut Gholein (live check)
 <!-- AC:END -->
