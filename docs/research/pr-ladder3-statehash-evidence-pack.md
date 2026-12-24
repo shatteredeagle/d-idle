@@ -72,6 +72,11 @@ Title: `game: d2d.statehash/1, a wider state hash with an event log in tick orde
 
 **PROOF: incomplete** (verifier not run; pr_guard not run; full ctest not run; the contract's game.exe differential does not apply and awaits the owner's answer). **Recommendation:** run the Opus verifier (singly) on branch `ladder3-statehash`, ask whether the thin event log should narrow the title, run pr_guard and the full presubmit, then post only after PR 1 (#1238) and PR 2 (#1239) are answered (one topic bundle, contract line 140) and with the owner's go.
 
+### Choices for the verifier (added 2026-12-23, lead)
+
+1. **`wait_for_level_builds` vs #1239 (V read, fork branch ladder2-frame-clock vs ladder3-statehash).** No overlap: the PR 2 branch does not define or use the switch (`git grep` empty), and #1239's own Limits say "level builds are not waited for under stepping; the World-tier test builds its levels before the first tick". This PR adds the switch (default off) and uses it only in its own tests, so the two do not conflict and do not double up; if #1239 later waits for level builds under stepping it can reuse this switch. The name matches the fork's lab switch for the old clock PR (#855), which is private and unposted. U: the maintainer may prefer another name; offer it in the body.
+2. **Title.** Option A (as drafted): "game: d2d.statehash/1, a wider state hash with an event log in tick order". Option B (narrower, recommended by the thin log, 1 to 4 lines per run): "game: d2d.statehash/1, a wider state hash and event lines in tick order". The verifier picks; the body Limits already say the log is proven for the formatter and run equality, not for rich scenarios.
+
 **Commands (not run):**
 
     git -C <wt-ladder3> push <the user GitHub fork remote> ladder3-statehash      # the user's GitHub fork: NOT done
