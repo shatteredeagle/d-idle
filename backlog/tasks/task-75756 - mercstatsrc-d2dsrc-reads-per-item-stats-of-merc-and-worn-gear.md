@@ -17,6 +17,9 @@ no_milestone: "SoloLeveling alignment follow-up of mercfill (TASK-75752)"
 branch: agent/mercstatcards
 lane: next
 verified: U
+partial: true
+partial_reason: "card only, nothing built yet"
+result: "not started: card only"
 owns:
   - "internal/d2dsrc/items.go"
   - "internal/d2dsrc/items_test.go"
