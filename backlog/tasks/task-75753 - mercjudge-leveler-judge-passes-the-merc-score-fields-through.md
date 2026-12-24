@@ -9,7 +9,8 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-75752
 priority: medium
 ordinal: 69366000
 card: "mercjudge"
@@ -24,8 +25,8 @@ owns:
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+partial_reason: "blocked, not started: itemreq.Item (hero lane) carries no stats and judgeMerc does not call merc.Score; needs the hero cards mercstatreq TASK-75757 and core TASK-75756 (not on main when this was written, so no dependency link yet)"
+result: "not started: card only, rebased on main with mercfill (TASK-75752, d2dmerc.FillScore) and slmercparity present. mercjudge stays inert until a stats field reaches itemreq.Item (TASK-75757); nothing is verified live"
 ---
 
 ## Description
