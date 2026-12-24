@@ -18,6 +18,8 @@ branch: agent/supplyknob
 lane: next
 ship: dark
 verified: U
+result: "merged, not verified live: knob town.classSupply (default 0, dark) + internal/town/supplypolicy.json rows (Barbarian, Amazon, Necromancer: beltTrigger 0, tripMinHPPotions 4); the town trip reasons (internal/town/chores.go) read it via town.SupplyPolicy; bot-lane kit gates NOT wired (patch in the report). config_hash 3bfa54b6a527 -> e1ed46562f83"
+evidence: "go test -p 1 ./internal/town ./internal/env (TestSupplyPolicy, TestClassSupplyTrip: Barbarian vs Sorceress/Paladin, knob off identical); arm test is card supplyarm"
 owns:
   - "internal/town/supplypolicy.go"
   - "internal/town/supplypolicy.json"
@@ -26,6 +28,7 @@ owns:
   - "internal/env/tuning_town.go"
   - "data/darklaunch/town.classSupply.json"
   - "release/gates.json"
+  - "backlog/tasks/task-75767 - supplyarm-earned-arms-of-Barbarian-Amazon-Necromancer-with-town.classSupply-on-vs-off.md"
 exclusive: []
 contracts: []
 knob:
@@ -40,7 +43,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 knob town.classSupply default 0, off changes nothing, on applies the Barbarian, Amazon and Necromancer rows only
-- [ ] #2 config hash pinned in release/gates.json
-- [ ] #3 bot-lane wiring patch handed to the coordinator
+- [x] #1 knob town.classSupply default 0, off changes nothing, on applies the Barbarian, Amazon and Necromancer rows only
+- [x] #2 config hash pinned in release/gates.json
+- [x] #3 bot-lane wiring patch handed to the coordinator
 <!-- AC:END -->
