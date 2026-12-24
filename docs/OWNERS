@@ -131,6 +131,7 @@ GLOSSARY.md  credit-runner  adrglossary1224
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
+backlog/tasks  credit-runner  park30
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  evfix
 backlog/tasks/  credit-runner  fabletrack
@@ -299,7 +300,6 @@ internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
@@ -449,7 +449,6 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
-internal/power/  credit-runner  dlv-cleanup
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
@@ -487,7 +486,6 @@ release/gates.json  credit-runner  census1-bot
 tools/backlog/hygiene-baseline.json  credit-runner  baselineratchet
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
-tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/pair.sh  credit-runner  detpair

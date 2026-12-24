@@ -91,8 +91,13 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | monstand | deferred | - | `internal/env/tuning_combat.go`<br>`internal/combat/threat.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/classdata/standers.json`<br>`data/darklaunch/combat.standOK.json` | - |
+| monxp | deferred | - | `internal/bot/recoveryxp.go` | - |
 | recoverypace | deferred | - | `docs/soaks/recoverypace.md`<br>`docs/probes/recoverypace/`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/tuning.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
+| act2xp | deferred | - | `internal/levelplan/areaxp.csv`<br>`internal/levelplan/act2xp_test.go` | - |
+| act2targets | deferred | - | `internal/combat/target.go`<br>`internal/combat/act2targets_test.go` | - |
+| mercboss | deferred | - | `internal/merc/policy.go`<br>`internal/plandata/boss_levels.go`<br>`internal/merc/mercboss_test.go` | - |
 | goldfloor | deferred | - | `internal/loot/goldfloor.go`<br>`internal/loot/goldfloor_test.go` | - |
+| bosscure | deferred | - | `internal/plandata/bosscure.go`<br>`internal/plandata/bosscure.json`<br>`internal/plandata/bosscure_test.go` | - |
 | antidotestack | deferred | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | affixrows | deferred | - | `internal/danger/affixrows.json`<br>`internal/danger/affixrows_test.go` | - |
@@ -105,10 +110,17 @@
 | gaspotions | deferred | - | `docs/research/gas-potion-leveling-2026-12.md` | - |
 | townchip | deferred | - | `docs/research/andariel-chip-retreat-2026-12.md` | - |
 | bloodpool | deferred | - | `docs/research/andariel-terrain-kite-2026-12.md` | - |
+| xpcrosscheck | deferred | - | `docs/research/xp-table-crosscheck-2026-12.md` | - |
+| serverhost | deferred | - | `docs/research/priorart/dedicated-server-oracle.md` | - |
 | kolbotsorccaps | deferred | - | `data/capabilities/proven.json` | - |
 | kolbotsorcmeasure | deferred | - | `docs/probes/kolbot-sorceress-arena-2026-12.md` | - |
+| kolbotpaladin | deferred | - | `internal/combat/aura.go`<br>`internal/combat/aura_test.go` | - |
+| kolbotamazon | deferred | - | `internal/combat/classdata/profiles.json` | - |
+| kolbotassassin | deferred | - | `data/capabilities/capabilities.json` | - |
 | kolbotdruid | deferred | - | `internal/combat/aim.go`<br>`internal/combat/aim_test.go` | - |
+| kolbotnecro | deferred | - | `internal/combat/necro.go`<br>`internal/combat/necro_test.go` | - |
 | kolbotrecast | deferred | - | `data/darklaunch/combat.recastRows.json` | - |
+| kolbotranges | deferred | - | `docs/probes/kolbot-range-diff-2026-12.md` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
 | hcarena | deferred | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/newkinds_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/loadout-atk.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.d/hcarena.json` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -126,6 +138,10 @@
 | venuslabdrill | deferred | - | `docs/research/venuslab-guard-drill-2026-12.md` | - |
 | venuslabledger | deferred | - | `docs/research/venuslab-ledger-2026-12.md` | - |
 | venuslabsweep | deferred | - | `docs/research/venuslab-speed-2026-12.md` | - |
+| rulesfreeze | deferred | - | `internal/decide/store.go`<br>`internal/decide/persist.go`<br>`internal/decide/rulesfreeze.go`<br>`internal/decide/rulesfreeze_test.go`<br>`internal/watch/returnscreen.go` | - |
+| onedial | deferred | - | `internal/survival/params.json`<br>`internal/survival/params.go`<br>`internal/decide/policy_chores.json`<br>`internal/survival/onedial_test.go`<br>`docs/policy-sheet.md` | - |
+| setuppicks | deferred | - | `docs/design/setup-picks-2026-12.md` | - |
+| qretire | deferred | - | `internal/decide/store.go`<br>`internal/decide/store_test.go`<br>`internal/decide/behaviour_test.go`<br>`internal/decide/repeat_test.go`<br>`internal/decide/catalogue.json`<br>`internal/watch/http_answer.go`<br>`internal/watch/glance_questions.go`<br>`internal/watch/glance_questions_test.go`<br>`internal/watch/cardtext.go`<br>`docs/t0-slice.md`<br>`docs/first-session.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/archive/t0-slice.md` | - |
 | barbarianfull | deferred | - | `data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_barbarian_test.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`docs/probes/barbarian-andariel-2026-12-05.md`<br>`docs/classes/barbarian.md`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/barbarian_shouts_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | barbsmelevers | deferred | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
 | act34auto | deferred | - | `data/questboard/act3.json`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_hop_test.go`<br>`internal/questboard/def.go`<br>`internal/questboard/desk.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`docs/questboard.md`<br>`internal/watch/testdata/quests/` | - |
@@ -159,7 +175,7 @@
 | survhold3 | deferred | - | `internal/survival`<br>`docs/probes/survival-holdout3-2026-11-18.md` | - |
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | dlv-mark | deferred | - | `internal/combat/` | - |
-| dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
+| dlv-cleanup | deferred | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | mgonejob | deferred | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
@@ -343,6 +359,7 @@
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | kitrelaxlog | proposed | - | `internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go` | - |
+| park30 | proposed | - | `backlog/tasks` | - |
 | adrglossary1224 | in-progress | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -390,7 +407,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b57fa897a 12-24 13:52 `Merge agent/park30: Merge branch 'main' into park30` (park30)
 - 3985666295 12-24 13:51 `Merge agent/adrglossary1224: Merge branch 'main' into adrglossary1224` (adrglossary1224)
+- 2c2f76cd36 12-24 13:47 `Merge branch 'main' into park30` (-)
 - 778aeb50d4 12-24 13:47 `Merge branch 'main' into adrglossary1224` (-)
 - 1e07948413 12-24 13:32 `Merge agent/kitrelaxlog: kitrelaxlog: relaxKit and its log are a no-op when town.beltTrigger is on` (kitrelaxlog)
 - 6ab53c11e9 12-24 11:25 `Merge agent/parkfour: Merge branch 'main' into parkfour` (parkfour)
@@ -398,6 +417,4 @@
 - 7b9665e1a1 12-24 11:17 `Merge agent/groomapply1224: Merge branch 'main' into groomapply1224` (groomapply1224)
 - db4c71b98a 12-24 11:15 `Merge branch 'main' into groomapply1224` (-)
 - eb2b143b5f 12-24 11:07 `Merge agent/pr4diff: pr4diff, cr1245: two decomp-lane cards from the 2026-12-24 owner decisions (card only)` (pr4diff)
-- 4669fac401 12-24 10:07 `Merge agent/groom1224: Merge branch 'main' into groom1224` (groom1224)
-- 5962c6756b 12-24 10:05 `Merge branch 'main' into groom1224` (-)
 <!-- statusgen:end -->
