@@ -24,6 +24,9 @@ owns:
   - "internal/resource/recoverykit_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "card only, nothing built yet"
+result: "not started: card only"
 ---
 
 ## Description
