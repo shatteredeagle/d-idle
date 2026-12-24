@@ -20,12 +20,14 @@ owns:
   - "docs/research/pr-ladder3-statehash-evidence-pack.md"
 exclusive: []
 contracts: []
+result: 'Fork ladder3-statehash 96f10693d (private remote): not-covered list covers all nine structs; pack body gains siblings, cues and data-gating sentences; 3 tests exit 0, pr_guard clean. Not verified live (offline tests); full ctest not run.'
+evidence: 'test_state_hash, test_state_hash_procs, test_world_determinism exit 0 (build-l3); pr_guard 4c5eb09ce HEAD 0 FAIL 0 WARN'
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: re-verifier INCOMPLETE items 1 and 2. Done when: not-covered list and body sentences complete.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
