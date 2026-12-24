@@ -18,7 +18,8 @@ branch: agent/portalstale
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: Town.NotePortalFrom (fix for the bypass entry) and Town.WalkToField (one logged walk) added; the callers in cmd/d2bot/adapters.go and bossstage.go still need the one-line patch (bot lane card)"
+evidence: "go test -short ./internal/town ./internal/bot ./cmd/d2bot on the worker host; TestStalePortalNotePortalFromAndWalk on levels 2 and 37"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip"

@@ -17,6 +17,7 @@ func TestStalePortalNotePortalFromAndWalk(t *testing.T) {
 		r := newRig(t)
 		r.W.Player.Area, r.W.PortalLevel = level, 1
 		r.W.Add("tsc", d2.ContInventory, 0, 0)
+		r.W.Add("tsc", d2.ContInventory, 1, 0) // a spare: level 37 has no walk home without one
 		ctx := context.Background()
 		if err := r.T.ToTown(ctx); err != nil {
 			t.Fatal(err)
@@ -38,6 +39,7 @@ func TestStalePortalNotePortalFromAndWalk(t *testing.T) {
 		if err := r.T.WalkToField(ctx, level); err != nil || r.W.Player.Area != level {
 			t.Fatalf("level %d: walk err %v area %d", level, err, r.W.Player.Area)
 		}
+		r.W.Player.Area = 1
 		if err := r.T.WalkToField(ctx, 9999); err == nil || !strings.Contains(err.Error(), "9999") {
 			t.Fatalf("unknown level: err %v", err)
 		}
