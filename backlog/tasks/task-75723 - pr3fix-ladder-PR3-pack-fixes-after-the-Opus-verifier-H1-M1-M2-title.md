@@ -5,9 +5,11 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-24T05:26:00Z'
+updated_date: '2026-12-24T05:34:00Z'
 labels:
   - d2d
   - upstream-pr
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
