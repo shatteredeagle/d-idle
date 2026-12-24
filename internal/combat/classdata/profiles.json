@@ -2,7 +2,7 @@
  "profiles": [
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -85,7 +85,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -169,7 +169,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "lightning",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live)"},
    "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,
@@ -234,7 +234,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "lightning_nova",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live)"},
    "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,
@@ -297,7 +297,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -363,6 +363,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -497,6 +498,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2055,6 +2057,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2179,6 +2182,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2907,7 +2911,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -3001,7 +3005,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -3078,6 +3082,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,

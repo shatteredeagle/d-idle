@@ -8,13 +8,14 @@ import (
 	"d2lod-bot/internal/resource"
 )
 
-// DrinkRule is a profile's override of the potion lines (card sldrink): the life and mana percent below which a
-// healing or mana potion is drunk. A zero field keeps the knob (combat.drinkLifePct, combat.drinkManaPct), so a
+// DrinkRule is a profile's override of the potion lines (card sldrink): the life, rejuvenation and mana percent below which a
+// healing, rejuvenation or mana potion is drunk. A zero field keeps the knob (combat.drinkLifePct, combat.drinkManaPct), so a
 // profile without the block plays exactly as before. Source is required when a field is set.
 type DrinkRule struct {
-	LifePct int    `json:"lifePct,omitempty"`
-	ManaPct int    `json:"manaPct,omitempty"`
-	Source  string `json:"source,omitempty"`
+	LifePct  int    `json:"lifePct,omitempty"`
+	RejuvPct int    `json:"rejuvPct,omitempty"`
+	ManaPct  int    `json:"manaPct,omitempty"`
+	Source   string `json:"source,omitempty"`
 }
 
 // apply returns t with the rule's non-zero fields in place of the knobs.
@@ -24,6 +25,9 @@ func (r *DrinkRule) apply(t env.CombatTuning) env.CombatTuning {
 	}
 	if r.LifePct > 0 {
 		t.DrinkLifePct = r.LifePct
+	}
+	if r.RejuvPct > 0 {
+		t.DrinkRejuvPct = r.RejuvPct
 	}
 	if r.ManaPct > 0 {
 		t.DrinkManaPct = r.ManaPct
@@ -51,9 +55,9 @@ func ResolveDrink(c d2.Class, id Build, base env.CombatTuning) (DrinkLines, erro
 
 func (r *DrinkRule) check() error {
 	switch {
-	case r.LifePct < 0 || r.LifePct > 90 || r.ManaPct < 0 || r.ManaPct > 90:
-		return fmt.Errorf("drink lifePct or manaPct out of range 0..90")
-	case (r.LifePct > 0 || r.ManaPct > 0) && !validSource(r.Source):
+	case r.LifePct < 0 || r.LifePct > 90 || r.RejuvPct < 0 || r.RejuvPct > 90 || r.ManaPct < 0 || r.ManaPct > 90:
+		return fmt.Errorf("drink lifePct, rejuvPct or manaPct out of range 0..90")
+	case (r.LifePct > 0 || r.RejuvPct > 0 || r.ManaPct > 0) && !validSource(r.Source):
 		return fmt.Errorf("drink needs a source tag (V, S or U)")
 	}
 	return nil

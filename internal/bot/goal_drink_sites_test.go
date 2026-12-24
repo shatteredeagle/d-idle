@@ -11,14 +11,13 @@ import (
 
 // Card goalpatch: the four goal.go sites that decide a town trip or a field return (RecoveryKitTrip and
 // HealingCapacity in choresDue, FieldHealHold in lowLifeGate, FieldGate in fieldVerdict) read the drink lines through
-// snapTuning, so a Sorceress with a profile row sees 75 and the Paladin, which has none, the knob.
+// snapTuning, so a Sorceress and a Paladin with a profile row see 75.
 func TestGoalSitesReadSnapTuning(t *testing.T) {
 	g := newRig(t)
-	knob := g.r.e.Tune.Combat.DrinkLifePct
 	for _, c := range []struct {
 		class d2.Class
 		want  int
-	}{{d2.Sorceress, 75}, {d2.Paladin, knob}} {
+	}{{d2.Sorceress, 75}, {d2.Paladin, 75}} {
 		s := &d2.Snapshot{Player: &d2.Player{Class: c.class, Level: 1}}
 		if got := g.r.snapTuning(s).DrinkLifePct; got != c.want {
 			t.Errorf("%s: snapTuning life line %d, want %d", c.class, got, c.want)
