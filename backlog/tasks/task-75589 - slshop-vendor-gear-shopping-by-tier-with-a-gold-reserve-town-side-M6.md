@@ -1,10 +1,11 @@
 ---
 id: TASK-75589
 title: 'slshop: vendor gear shopping by tier with a gold reserve, town side (M6)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:24:00Z'
+updated_date: '2026-12-24T01:32:00Z'
 labels:
   - bot
   - feature
