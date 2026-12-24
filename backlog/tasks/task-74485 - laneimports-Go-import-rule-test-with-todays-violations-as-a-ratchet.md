@@ -1,7 +1,7 @@
 ---
 id: TASK-74485
 title: 'laneimports: Go import-rule test with today''s violations as a ratchet'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -22,7 +22,7 @@ owns:
   - "tools/lanes/imports-allow.txt"
 exclusive: []
 result: "Offline test tools/lanes/imports_test.go (go list, lane per package from lanes.tsv, layering core < hero/bot < api < lab; ship and ops import core only) with the 10 edges in imports-allow.txt as a shrink-only ratchet. Not verified live (nothing to verify live); merged, test green on this branch."
-evidence: "go test -count=1 -p 1 ./tools/lanes; adding internal/logx importing internal/watch fails naming both packages; a stale allow line fails."
+evidence: "go test -count=1 -p 1 ./tools/lanes; adding internal/logx importing internal/watch fails naming both packages; a stale allow line fails.; merge 31f43c1f28 of agent/laneimports on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 contracts: []
 ---
 

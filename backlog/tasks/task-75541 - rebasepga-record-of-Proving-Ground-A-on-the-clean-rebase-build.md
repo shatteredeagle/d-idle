@@ -1,7 +1,7 @@
 ---
 id: TASK-75541
 title: 'rebasepga: record of Proving Ground A on the clean rebase build'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:49:00Z'
@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: 'PG A fast tier on the clean rebase build recorded: no new red row apart from the manage.equip-immediate flake (scenario vs bot sale), verified live on the worker host; full tier, B, C not run'
-evidence: 'run.sh -tier fast on the installed build and pg-base red sets; solo reruns of manage.equip-immediate on three binaries; bot.log sell lines'
+evidence: "run.sh -tier fast on the installed build and pg-base red sets; solo reruns of manage.equip-immediate on three binaries; bot.log sell lines; merge 685e73516a of agent/rebasepga on origin/main (groomapply1224, TASK-75744, 2026-12-24)"
 ---
 
 ## Description
