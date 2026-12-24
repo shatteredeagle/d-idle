@@ -17,9 +17,9 @@ no_milestone: "owner objective: every class proven = enters Act 2 earned (coordi
 branch: agent/classsurvival
 lane: next
 verified: U
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+partial: false
+result: "done, research only: docs/research/class-survival-2026-12-24.md; no play code, knob or data changed; not verified live (read from arm logs). Fire Ball table killed Andariel 2 of 2 (28 and 39 deaths) against Nova 0 of 2 (72 and 71); Barbarian dies of no-potion low-life walks, Amazon and Necromancer stall on melee-range Attack and mana; 8 ranked changes tagged NEEDS OWNER."
+evidence: "zstd -dc of the arm bot logs (read only) with a python reader for death, fight, engage and split lines; the counts and the sources are in the doc sections 1 to 6 and 9"
 owns:
   - "docs/research/class-survival-2026-12-24.md"
 exclusive: []
@@ -34,7 +34,7 @@ Why: owner objective, every class proven means it enters the next act earned. Pr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/class-survival-2026-12-24.md: per class (Sorceress R1 6704, Fire Ball vs Nova 6113/6114, Amazon 6217, Necromancer 6708, Barbarian if an arm exists) the top death causes with V counts read from the arm logs
-- [ ] #2 per class: what the hero was doing at death (potion, mana, kite, resist state from the character died lines), and which hero-lane knob or table would change it
-- [ ] #3 ranked list of changes tagged NEEDS OWNER; no play code changed
+- [x] #1 docs/research/class-survival-2026-12-24.md: per class (Sorceress R1 6704, Fire Ball vs Nova 6113/6114, Amazon 6217, Necromancer 6708, Barbarian if an arm exists) the top death causes with V counts read from the arm logs
+- [x] #2 per class: what the hero was doing at death (potion, mana, kite, resist state from the character died lines), and which hero-lane knob or table would change it
+- [x] #3 ranked list of changes tagged NEEDS OWNER; no play code changed
 <!-- AC:END -->
