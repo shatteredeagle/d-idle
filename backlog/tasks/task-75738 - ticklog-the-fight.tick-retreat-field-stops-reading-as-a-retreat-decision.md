@@ -1,10 +1,11 @@
 ---
 id: TASK-75738
 title: 'ticklogfix: the fight.tick retreat field stops reading as a retreat decision'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:47:00Z'
+updated_date: '2026-12-24T15:00:00Z'
 labels:
   - bot
   - bot-fix
