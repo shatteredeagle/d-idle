@@ -412,6 +412,7 @@
 | act2seeds2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | portalstale | proposed | - | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | ticklogfix | proposed | - | `internal/combat/castfirst.go`<br>`internal/combat/castfirst_test.go` | - |
+| pr3rebase2 | proposed | - | `docs/research/pr-ladder3-statehash-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -458,6 +459,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4df7defc25 12-24 09:45 `Merge agent/pr3rebase2: Merge branch 'main' into pr3rebase2` (pr3rebase2)
+- 1bb698d1d2 12-24 09:43 `Merge branch 'main' into pr3rebase2` (-)
 - 0dd51dd5f7 12-24 09:31 `Merge agent/ticklog: Merge branch 'main' into ticklog` (ticklog)
 - b19694d6e4 12-24 09:29 `Merge branch 'main' into ticklog` (-)
 - ee754fd18c 12-24 09:21 `Merge agent/portalstale: Merge branch 'main' into portalstale` (portalstale)
@@ -466,6 +469,4 @@
 - 4c84549363 12-24 09:08 `Merge branch 'main' into ticklog` (-)
 - 79604af89e 12-24 09:03 `Merge agent/hygiene1224: Merge branch 'main' into hygiene1224` (hygiene1224)
 - 3ad6cd6e5d 12-24 09:01 `Merge branch 'main' into hygiene1224` (-)
-- ae5377135d 12-24 08:55 `Merge agent/loopguards: loopguards: Amazon Andariel loop guards on the Barbarian, Necromancer and Sorceress rows` (loopguards)
-- 4645115206 12-24 08:22 `Merge agent/act2seeds2: act2seeds2: card result` (act2seeds2)
 <!-- statusgen:end -->
