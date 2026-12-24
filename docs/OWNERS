@@ -516,8 +516,11 @@ internal/leveler/shop_reserve_test.go  credit-runner  slshopleveler
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
+internal/merc/gear.go  credit-runner  slmercparity
+internal/merc/gear_test.go  credit-runner  slmercparity
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
+internal/merc/types.go  credit-runner  slmercparity
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/gatedoor.go  live-agent  sorcdoor1
