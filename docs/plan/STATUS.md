@@ -410,6 +410,7 @@
 | slmercparity | proposed | - | `internal/merc/types.go`<br>`internal/merc/gear.go`<br>`internal/merc/gear_test.go` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
 | act2seeds2 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| groom1224 | proposed | - | `docs/research/backlog-groom-2026-12-24.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -456,6 +457,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4669fac401 12-24 10:07 `Merge agent/groom1224: Merge branch 'main' into groom1224` (groom1224)
+- 5962c6756b 12-24 10:05 `Merge branch 'main' into groom1224` (-)
 - 4df7defc25 12-24 09:45 `Merge agent/pr3rebase2: Merge branch 'main' into pr3rebase2` (pr3rebase2)
 - 1bb698d1d2 12-24 09:43 `Merge branch 'main' into pr3rebase2` (-)
 - 0dd51dd5f7 12-24 09:31 `Merge agent/ticklog: Merge branch 'main' into ticklog` (ticklog)
@@ -464,6 +467,4 @@
 - 06124660d2 12-24 09:20 `Merge origin/main into ticklog` (-)
 - 9d8bf8ea9c 12-24 09:19 `Merge branch 'main' into portalstale` (-)
 - 4c84549363 12-24 09:08 `Merge branch 'main' into ticklog` (-)
-- 79604af89e 12-24 09:03 `Merge agent/hygiene1224: Merge branch 'main' into hygiene1224` (hygiene1224)
-- 3ad6cd6e5d 12-24 09:01 `Merge branch 'main' into hygiene1224` (-)
 <!-- statusgen:end -->
