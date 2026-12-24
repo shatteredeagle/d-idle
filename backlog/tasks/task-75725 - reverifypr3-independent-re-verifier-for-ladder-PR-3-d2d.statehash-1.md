@@ -1,10 +1,11 @@
 ---
 id: TASK-75725
 title: 'reverifypr3: independent re-verifier for ladder PR 3 (d2d.statehash/1)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:08:00Z'
+updated_date: '2026-12-24T07:23:00Z'
 labels:
   - docs
   - readonly
