@@ -22,6 +22,8 @@ owns:
 exclusive: []
 contracts: []
 result: "plan and fork code reading only (S, fork c36b77b1); probe not run, no live game Status sync 2026-11-08 (stays open): probe not run (no live game). closecards3 Remaining (live): #1, #2, #3, #4, #5 need the live game, a browser or a worker-host run; not verified here."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3,#4,#5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

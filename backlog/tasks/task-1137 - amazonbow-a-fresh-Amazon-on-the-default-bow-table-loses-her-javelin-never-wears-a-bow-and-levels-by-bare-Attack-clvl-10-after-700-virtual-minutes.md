@@ -11,8 +11,7 @@ labels:
   - lane-bot
   - parked
 milestone: m-17
-dependencies:
-  - TASK-1109
+dependencies: []
 priority: medium
 ordinal: 540000
 card: "amazonbow"

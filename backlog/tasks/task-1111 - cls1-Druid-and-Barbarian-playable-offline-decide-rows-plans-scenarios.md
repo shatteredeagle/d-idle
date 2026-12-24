@@ -35,6 +35,8 @@ exclusive: []
 contracts: []
 result: "Offline only, not verified live. Druid and Barbarian have decide rows (mana band, stance knobs, propose lead), judged act2plan and levelplan rows, merc aura rows, six scenarios (validate ok) and gap docs; cap ratchet 110 to 101 rows. Build-specific: warcry stance in profiles.json (barbarian/warcry melee block), table row order in the two endgame90 tables; class-keyed: decide rows, plan rows, merc aura (classtraits.json)."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #6 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

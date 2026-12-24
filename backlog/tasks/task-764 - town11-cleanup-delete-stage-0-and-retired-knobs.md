@@ -17,7 +17,7 @@ parent_task_id: TASK-1332
 ordinal: 351000
 card: "town11"
 owns:
-  - "internal/town"
+  - "internal/town/"
   - "docs/town.md"
   - "town-basics"
   - "docs/design/townflip-p5.md"

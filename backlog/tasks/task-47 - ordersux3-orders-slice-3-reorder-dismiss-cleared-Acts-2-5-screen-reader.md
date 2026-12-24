@@ -14,8 +14,7 @@ labels:
   - parked
   - lane-api
 milestone: m-22
-dependencies:
-  - TASK-34
+dependencies: []
 priority: low
 ordinal: 47000
 card: "ordersux3"

@@ -20,6 +20,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Status sync 2026-11-08 (stays open): AC1 open: user steps (key, GitHub settings) not done; merge was the decision record, not this card. closecards3 Remaining (not live): #1, #2 open, user steps (key, GitHub settings)."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

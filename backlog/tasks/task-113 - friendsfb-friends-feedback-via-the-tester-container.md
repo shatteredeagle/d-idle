@@ -29,6 +29,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Status sync 2026-11-08 (stays open): AC1 open: docs/friends-feedback.md does not exist; merge was the direction record, not this card. closecards3 Remaining (not live): #1, #2 open, docs/friends-feedback.md does not exist."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

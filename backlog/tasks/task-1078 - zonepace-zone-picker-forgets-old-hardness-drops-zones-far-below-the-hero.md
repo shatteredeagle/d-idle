@@ -22,6 +22,8 @@ exclusive: []
 contracts: []
 result: "lockHoldMinutes (480) and bandDrop (normal 6, nightmare 8, hell 8) in survival params.json; no new knob (acts only under dark bot.zoneModel 1); offline tests, both builds; NOT verified live. Hardness decay and xp/min-ranked pick with the unvisited discount already existed."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

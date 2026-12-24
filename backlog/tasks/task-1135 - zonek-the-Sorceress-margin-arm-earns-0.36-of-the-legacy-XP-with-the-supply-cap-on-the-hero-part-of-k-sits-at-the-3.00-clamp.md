@@ -10,8 +10,7 @@ labels:
   - bug
   - lane-bot
 milestone: m-16
-dependencies:
-  - TASK-1129
+dependencies: []
 priority: medium
 ordinal: 538000
 card: "zonek"

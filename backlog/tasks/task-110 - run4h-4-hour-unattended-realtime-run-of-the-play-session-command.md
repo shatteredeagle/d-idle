@@ -22,6 +22,8 @@ exclusive:
   - "instance:i4"
 contracts: []
 result: " closecards3: #1, #2 not ticked, superseded by the awaydrill card TASK-248 and the sessions card (card notes)."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

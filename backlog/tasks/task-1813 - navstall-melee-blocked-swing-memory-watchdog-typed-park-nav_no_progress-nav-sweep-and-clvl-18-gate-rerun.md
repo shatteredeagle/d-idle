@@ -39,6 +39,8 @@ owns:
 exclusive:
   - "instance:mac-lab"
 contracts: []
+partial: true
+partial_reason: "closed Done with acceptance box(es) #4 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

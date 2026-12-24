@@ -24,6 +24,8 @@ exclusive:
   - "upstream-pr:load-gold-clamp"
 contracts: []
 result: "Candidate prepared (2026-11-08, agent decomp5): local/fid-load-gold-clamp commit 42d40b09 on the private fork remote, oracle 363 of 539 before, 0 after; waits for the independent verifier and the user's go; docs/research/pr-load-gold-draft.md. closecards3: ticked #2 (draft with Claims table exists in docs/research/pr-load-gold-draft.md). closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description
