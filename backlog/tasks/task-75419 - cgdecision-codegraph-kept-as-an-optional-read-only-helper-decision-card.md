@@ -1,7 +1,7 @@
 ---
 id: TASK-75419
 title: 'cgdecision: codegraph kept as an optional read-only helper (decision card)'
-status: Proposed
+status: Deferred
 assignee:
   - user
 created_date: '2026-12-22T18:32:00Z'
@@ -15,8 +15,9 @@ ordinal: 69232000
 card: "cgdecision"
 no_milestone: "from docs/process/codegraph-verdict-2026-12-22.md (card codegraphdoc), coordinator 2026-12-22"
 branch: agent/cgdecision
-lane: next
+lane: parked
 verified: U
+lane_note: "duplicate job of TASK-75411 codegraphdoc (Verify, merge 3051845473): both are the keep-or-drop decision on the codegraph helper; 75411 is the survivor and carries the one owner question as its live_check. Parked by groomapply1224 (owner-approved grooming 2026-12-24, docs/research/backlog-groom-2026-12-24.md section 2); reopen only if the owner wants a separate decision card."
 owns:
   - "docs/agents/codegraph.md"
 exclusive: []
