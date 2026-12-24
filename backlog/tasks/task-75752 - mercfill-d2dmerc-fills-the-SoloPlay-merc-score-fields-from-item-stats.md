@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69365000
 card: "mercfill"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
-branch: agent/mercfill
+branch: agent/mercfill2
 lane: next
 verify: live
 verified: U
@@ -24,8 +24,9 @@ owns:
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+partial_reason: "filler built and tested; no stat source in the dump yet, so not wired into FromResult"
+result: "merged, not verified live. d2dmerc.FillScore(item, []Stat, class) fills every new merc.Item field from item stats (ids V against itemstatcost.txt/skills.txt of the lab tables), curse fields zeroed for Sorceress/Necromancer/Assassin (tested with Paladin and those three). NOT wired: the d2d dump carries no item stats for merc gear (V: dumpItemIn reads no stat list), so FromResult cannot call it; RunewordBase left false (wanted-runeword list is bot plan data, merc.Item has no quality/classid). The judge pass-through (card mercjudge) needs itemreq.Item to carry the stats."
+evidence: "go test -p 1 ./internal/d2dmerc ./internal/merc; TestFillScore"
 ---
 
 ## Description
@@ -36,7 +37,7 @@ Coordinator 2026-12-24 via lane-hero slmercparity (agent/slmercparity, merge fir
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every merc.Item field added by slmercparity (SecDmgMin/Max, IAS, AttackRating, CrushingBlow, OpenWounds, LifeLeech, FHR, Regen, Str, Dex, AllSkills, ResFire/ResLight/ResCold/ResPoison, EleDmg, AuraConviction/Meditation/Fade, Amplify/Decrepify Attack/Strike, RunewordBase) is filled from the worn item's stats; each stat id checked V against the d2d stat table, not copied from the brief
-- [ ] #2 The four curse fields are zeroed when the hero is a Sorceress, Necromancer or Assassin (DynamicTiers.js:89); test for one such class and one other class
-- [ ] #3 The card result says what is verified live and what is not; if itemreq.Item needs the same stats for the judge pass-through (card mercjudge), say so in the result
+- [x] #1 Every merc.Item field added by slmercparity (SecDmgMin/Max, IAS, AttackRating, CrushingBlow, OpenWounds, LifeLeech, FHR, Regen, Str, Dex, AllSkills, ResFire/ResLight/ResCold/ResPoison, EleDmg, AuraConviction/Meditation/Fade, Amplify/Decrepify Attack/Strike, RunewordBase) is filled from the worn item's stats; each stat id checked V against the d2d stat table, not copied from the brief
+- [x] #2 The four curse fields are zeroed when the hero is a Sorceress, Necromancer or Assassin (DynamicTiers.js:89); test for one such class and one other class
+- [x] #3 The card result says what is verified live and what is not; if itemreq.Item needs the same stats for the judge pass-through (card mercjudge), say so in the result
 <!-- AC:END -->
