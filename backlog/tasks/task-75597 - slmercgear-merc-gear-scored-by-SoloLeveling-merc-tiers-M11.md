@@ -1,10 +1,11 @@
 ---
 id: TASK-75597
 title: 'slmercgear: merc gear scored by SoloLeveling merc tiers (M11)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:28:00Z'
+updated_date: '2026-12-24T02:06:00Z'
 labels:
   - bot
   - feature

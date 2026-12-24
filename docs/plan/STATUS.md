@@ -382,7 +382,6 @@
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
 | paldoor | proposed | - | `internal/boss/encounters.json` | - |
-| slmercgear | proposed | - | `internal/merc/gear.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slapproach | proposed | - | `internal/boss/encounters.json` | - |
