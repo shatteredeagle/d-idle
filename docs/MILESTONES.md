@@ -15,6 +15,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-26 | Live drill with a standing Fallen |
+| town.classSupply | dark | 2026-12-24 | 2026-12-27 | Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
@@ -48,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1557 | 1139 | 1 | 0 | 255 | 0 | 126 | 73% | 2026-12-24 | 513 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1559 | 1139 | 1 | 0 | 255 | 0 | 128 | 73% | 2026-12-24 | 517 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-10 Backlog and merge tooling | 110 | 102 | 0 | 0 | 4 | 0 | 4 | 93% | 2026-12-24 | 12 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74488 laneq |
 | m-18 Upstream PRs (decomp) | 168 | 167 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 197 | 0 | 0 | 21 | 0 | 38 | 76% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
