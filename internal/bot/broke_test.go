@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/boss"
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/task"
 )
 
@@ -306,6 +307,26 @@ func TestKillBossBRCancelCauseThroughKillBoss(t *testing.T) {
 			}
 			if (g.r.loop.br.waitLvl > 0) != (c.want == 1) {
 				t.Errorf("%s caster=%v: wait level %d", c.name, caster, g.r.loop.br.waitLvl)
+			}
+		}
+	}
+}
+
+// A hero with no portal and no potions that arrives right after a stalled recovery (inside the stalled hold) still starts the
+// recovery farm (card brokenoportal, Druid R1 arrival in Act 2); one that holds a portal scroll keeps the hold.
+func TestRecoveryBareHeroSkipsStalledHold(t *testing.T) {
+	for _, class := range []d2.Class{d2.Druid, d2.Sorceress} {
+		for _, tc := range []struct {
+			tp   bool
+			want bool
+		}{{false, true}, {true, false}} {
+			g := admitRig(t, class, 15, 40, 100, 0, tc.tp)
+			g.w.gold(11)
+			now := g.e.Clock.Now()
+			g.r.loop.broke = brokeState{stalled: true, lastEnd: now.Add(-5 * time.Minute)}
+			s, _ := g.w.snapshot()
+			if got := g.r.updateRecovery(s); got != tc.want {
+				t.Fatalf("%v tp %v: recovery on %v, want %v", class, tc.tp, got, tc.want)
 			}
 		}
 	}

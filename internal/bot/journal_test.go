@@ -225,3 +225,20 @@ func TestEngageFamily(t *testing.T) {
 		}
 	}
 }
+
+// Card giveupfix: a parked run stays parked in the journal for as long as it is on the list (no "closed" line, no change
+// line per comparison); it reads closed only when the player stops it and it leaves the list. Two quests (two builds).
+func TestParkedRunStaysParkedUntilStop(t *testing.T) {
+	for _, quest := range []string{"forgotten_tower", "den_of_evil"} {
+		parked := map[string]questboard.Run{quest + "/c": {Quest: quest, Chunk: "c", Status: questboard.RunParked, Code: "gave_up"}}
+		for i := 0; i < 5; i++ {
+			if got := runChanges(parked, parked); len(got) != 0 {
+				t.Fatalf("%s: a parked run wrote lines while still listed: %+v", quest, got)
+			}
+		}
+		got := runChanges(parked, map[string]questboard.Run{})
+		if len(got) != 1 || got[0].From != "parked" || got[0].To != "closed" {
+			t.Fatalf("%s: stop must read parked -> closed: %+v", quest, got)
+		}
+	}
+}
