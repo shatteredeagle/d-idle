@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cff4b937fc 12-24 15:01 `Merge agent/giveupfix: Merge branch 'main' into giveupfix` (giveupfix)
+- 1a6a481ed3 12-24 14:58 `Merge branch 'main' into giveupfix` (-)
 - 2a6009c0b5 12-24 14:36 `Merge agent/brokenoportal: Merge branch 'main' into brokenoportal` (brokenoportal)
 - 8a89f40ac4 12-24 14:34 `Merge branch 'main' into brokenoportal` (-)
 - 9b28604704 12-24 14:30 `Merge agent/lanesafe: Merge branch 'main' into lanesafe` (lanesafe)
@@ -417,6 +419,4 @@
 - 16b0cfaf0b 12-24 14:25 `Merge branch 'main' into mercstatcards` (-)
 - d6af987658 12-24 14:18 `Merge agent/mercfill2: Merge branch 'main' into mercfill2` (mercfill2)
 - 36a6557553 12-24 14:15 `Merge branch 'main' into mercfill2` (-)
-- ca34d6259d 12-24 14:09 `Merge agent/act2kit: Merge branch 'main' into act2kit` (act2kit)
-- 2c3ae125b7 12-24 14:07 `Merge remote-tracking branch 'origin/main' into agent/mercfill2` (-)
 <!-- statusgen:end -->

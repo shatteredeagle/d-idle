@@ -2423,6 +2423,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - mercstatsrc: d2dsrc reads per-item stats of merc and worn gear (TASK-75756, merged 2026-12-24, acceptance 0 of 3): not started: card only <!--sg:agent/mercstatcards-->
 - lanesafe: lane-* worktrees are never removed (worktree-prune, merge.sh, merge_batch.sh) (TASK-75758, merged 2026-12-24, acceptance 1 of 2): ops-repo branch agent/lanesafe-ops c5235c5e8 (not merged, not activated; offline tests only, not verified live) <!--sg:agent/lanesafe-->
 - brokenoportal: updateRecovery passes NoPortal so a bare hero skips the stalled hold (TASK-75751, merged 2026-12-24, acceptance 0 of 3): not started: card only <!--sg:agent/brokenoportal-->
+- giveupfix: gate refusals and a parked run must not count toward the 3-try give-up (TASK-75749, merged 2026-12-24, acceptance 3 of 3): built and unit-tested, not verified live: danger faults that are gate refusals (not ready (..), skipped (route, not a death)) become holds in internal/task/executor.go (gateRefusalCode), no strike; a plain too-weak danger still parks ... <!--sg:agent/giveupfix-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
