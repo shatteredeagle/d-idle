@@ -1,11 +1,13 @@
 ---
 id: TASK-45900
-title: 'gidskip: the board never starts the Gidbinn leg by itself (autoStart never); the player can still tap Start'
-status: Deferred
+title: >-
+  gidskip: the board never starts the Gidbinn leg by itself (autoStart never);
+  the player can still tap Start
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'
-updated_date: '2026-12-10T23:30:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix
