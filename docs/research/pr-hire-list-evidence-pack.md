@@ -1,5 +1,7 @@
 # P12 hire list: evidence pack (HIREPACK, 2026-12-23)
 
+> status: SUPERSEDED in part (2026-12-23, card hirefollow): Q3 and D1 are superseded, no deviation expected; see `docs/upstream/hirepack-assessment-2026-12-23.md` (d2d also rolls the list at the talk join, upstream notes say game.exe does too). This banner depends on agent/hirepack (3c4af308e4) being merged first, which brings that file.
+
 > status: finished 2026-12-23 by agent hirepack (Sonnet). Verdict in one line: the queue's claim "game.exe builds the list once, d2d rebuilds it on every open" is FALSE (d2d keeps the list too); one narrower, real deviation exists (WHEN the list is rolled for Asheara, which moves the shared proxy stream); the game.exe side is V run, the d2d side is V read only, so the PROOF is INCOMPLETE and no PR is built. Task `backlog/tasks/task-75556`. Oracles: `tools/emu/hp_recs.py`, `tools/emu/hp_order.py`, `tools/emu/hp_run.sh`, `tools/emu/hp_compare.py`.
 
 Tags: V run (game.exe's own code in the emulator), V read (disassembly or d2d source), S (existing test or proof), I inferred, U unverified. d2d source read: upstream main 4c5eb09c (2026-12-23, GitHub GET) and the fork checkout `local/pal-d2d3` (fc2f7c48); the two agree on every function below.
