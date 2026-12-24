@@ -394,11 +394,8 @@ internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
-internal/merc/gear.go  credit-runner  slmercparity
-internal/merc/gear_test.go  credit-runner  slmercparity
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
-internal/merc/types.go  credit-runner  slmercparity
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/padseed_test.go  live-agent  padseeddrill
