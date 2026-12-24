@@ -25,7 +25,7 @@ owns:
   - "internal/bot/journal_test.go"
 exclusive: []
 contracts: []
-result: "built and unit-tested, not verified live: danger faults that are gate refusals (not ready (..), skipped (route, not a death)) become holds in internal/task/executor.go (gateRefusalCode), no strike; a plain too-weak danger still parks; parked run stays parked in the journal until Stop. Tests for Druid and Paladin; no data or build-specific rows"
+result: "built and unit-tested, not verified live: danger faults that are gate refusals (not ready (..), skipped (route, not a death)) become holds in internal/task/executor.go (gateRefusalCode), no strike; a plain too-weak danger still parks; parked run stays parked in the journal until Stop. Tests for Druid and Paladin; no data or build-specific rows. Callers of strike(): only the KindDanger fault path (executor.go, the run-fault branch) changes, and only for a step Do error whose text is a gate refusal ('not ready (' or ', not a death)'), every task kind that returns such an error; the death/left-game strike and strikeChicken are untouched. No knob or config change: effcfg --app hash 3bfa54b6a527 before and after"
 evidence: "go test -p 1 ./internal/task ./internal/bot -run Hold|Gate|Parked|Journal|RunChanges"
 ---
 
