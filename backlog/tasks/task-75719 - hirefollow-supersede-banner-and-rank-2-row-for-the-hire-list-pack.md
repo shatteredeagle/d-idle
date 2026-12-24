@@ -1,10 +1,11 @@
 ---
 id: TASK-75719
 title: 'hirefollow: supersede banner and rank-2 row for the hire-list pack'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T03:26:00Z'
+updated_date: '2026-12-24T03:54:00Z'
 labels:
   - docs
   - readonly
