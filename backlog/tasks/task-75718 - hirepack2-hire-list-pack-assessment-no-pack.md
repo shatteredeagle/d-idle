@@ -8,7 +8,7 @@ created_date: '2026-12-24T03:17:00Z'
 labels:
   - docs
   - research
-  - lane-lab
+  - lane-decomp
 dependencies: []
 priority: medium
 ordinal: 69348000
