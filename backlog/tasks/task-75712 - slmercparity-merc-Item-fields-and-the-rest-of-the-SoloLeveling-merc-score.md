@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-75597
+dependencies: []
 priority: high
 ordinal: 69346000
 card: "slmercparity"
