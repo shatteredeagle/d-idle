@@ -376,7 +376,6 @@
 | r4taunt | proposed | - | `docs/probes/timedstate-r4-live-2026-12-23.md` | `d2d-lab-binary` |
 | act2rows1 | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | r5pierce | proposed | - | `docs/probes/pierce-r5-live-2026-12-23.md` | `d2d-lab-binary` |
-| gsdefault | proposed | - | `internal/env/tuning_leveler.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip_sim_test.go`<br>`internal/leveler/broken_test.go`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`docs/automation-unlocks.md`<br>`docs/knobs.md`<br>`release/gates.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/apppreset.json`<br>`internal/automation/automation_test.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_baal_synth_test.go`<br>`internal/scenario/predict.go` | - |
 | slshop | proposed | - | `internal/town/shop.go` | - |
 | slshopleveler | proposed | - | `internal/leveler/shop.go` | - |
 | slrespecrepl | proposed | - | `tools/provingground/scenarios/slrespecrepl.json`<br>`docs/probes/slrespecrepl-2026-12-23.md` | - |

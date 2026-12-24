@@ -152,8 +152,6 @@ backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst
 backlog/tasks/task-75434 - bossgold-a-boss-run-does-not-start-or-restart-with-a-purse-below-one-potion-and-one-portal-scroll.md  credit-runner  belthprootcause
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/autoallocwire_test.go  credit-runner  slbuildsdata
-cmd/d2bot/automation_baal_synth_test.go  credit-runner  gsdefault
-cmd/d2bot/automation_test.go  credit-runner  gsdefault
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  portalwire
@@ -208,7 +206,6 @@ data/seeds/heldout.d/palrepl.json  live-agent  palrepl
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
-data/unlocks/automations.json  credit-runner  gsdefault
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/act1check.md  credit-runner  act1epicdoc
 docs/adr/0020-proving-ground-and-stat-skill-agency.md  credit-runner  decisions1222
@@ -216,7 +213,6 @@ docs/agents/brief-template.md  credit-runner  cgdeploy
 docs/agents/codegraph.md  credit-runner  cgdeploy
 docs/agents/codegraph.md  credit-runner  codegraphdeploy
 docs/agents/codegraph.md  user  cgdecision
-docs/automation-unlocks.md  credit-runner  gsdefault
 docs/campaign.md  credit-runner  censusdocs
 docs/cheats.md  credit-runner  cheatsrespec
 docs/ci.md  credit-runner  uici-required
@@ -243,7 +239,6 @@ docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  census2bh
 docs/knobs.md  credit-runner  census3h
-docs/knobs.md  credit-runner  gsdefault
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -320,7 +315,6 @@ internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
-internal/automation/automation_test.go  credit-runner  gsdefault
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/cure_test.go  credit-runner  slantidote8
@@ -480,7 +474,6 @@ internal/env/tuning_ladder.go  credit-runner  census1-bot
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census1-bot
 internal/env/tuning_leveler.go  credit-runner  census2-bot
-internal/env/tuning_leveler.go  credit-runner  gsdefault
 internal/env/tuning_nav.go  credit-runner  census1-bot
 internal/env/tuning_nav.go  credit-runner  census2-bot
 internal/env/tuning_quests.go  credit-runner  census1-bot
@@ -514,15 +507,11 @@ internal/gearscore/weights.json  credit-runner  slbuildsdata
 internal/gearscore/weights.json  credit-runner  slcharms
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
-internal/leveler/broken_test.go  credit-runner  gsdefault
 internal/leveler/build.go  credit-runner  silentsorcb
 internal/leveler/build_test.go  credit-runner  silentsorcb
 internal/leveler/dualwire_test.go  credit-runner  barbduals-wire
 internal/leveler/dualwire_test.go  credit-runner  fixred-dualwire
 internal/leveler/equip.go  credit-runner  barbduals-wire
-internal/leveler/equip_sim_test.go  credit-runner  gsdefault
-internal/leveler/gearscore.go  credit-runner  gsdefault
-internal/leveler/gearscore_test.go  credit-runner  gsdefault
 internal/leveler/score.go  credit-runner  barbduals-wire
 internal/leveler/shop.go  credit-runner  slshopleveler
 internal/leveler/sldefault_test.go  credit-runner  slbuildsdata
@@ -606,7 +595,6 @@ internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorvariants
 internal/scenario/earned.go  credit-runner  doorstage
 internal/scenario/palrepl_test.go  live-agent  palrepl
-internal/scenario/predict.go  credit-runner  gsdefault
 internal/scenario/runlabel.go  credit-runner  gsarmlog
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_gearscore_test.go  credit-runner  gsarmlog
@@ -645,12 +633,10 @@ internal/watch/herostrip_test.go  credit-runner  slgate-none
 internal/watch/pprofapi.go  credit-runner  pprofroutes
 internal/watch/pprofapi_test.go  credit-runner  pprofroutes
 internal/watch/testdata/routes.tsv  credit-runner  pprofroutes
-release/features.json  credit-runner  gsdefault
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  census2bh
 release/gates.json  credit-runner  census3h
 release/gates.json  credit-runner  decisions1222
-release/gates.json  credit-runner  gsdefault
 release/gates.json  credit-runner  slbuildsdata
 release/gates.json  credit-runner  slgate-none
 tools/backlog/finish.py  credit-runner  startstamp2
@@ -702,7 +688,6 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/arms.txt  credit-runner  armspause
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entryrow
-tools/provingground/golden/setup-banked.tsv  credit-runner  gsdefault
 tools/provingground/golden/setup-banked.tsv  credit-runner  gsrows
 tools/provingground/golden/setup-banked.tsv  live-agent  act2rows1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
@@ -712,7 +697,6 @@ tools/provingground/rowmetrics_test.py  credit-runner  drinkevents
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/act2verify.json  live-agent  act2rows1
-tools/provingground/scenarios/apppreset.json  credit-runner  gsdefault
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
