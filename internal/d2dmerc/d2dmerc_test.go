@@ -268,7 +268,9 @@ func TestFillScore(t *testing.T) {
 		{195, 66<<6 | 14, 5}, {195, 87<<6 | 15, 6}, {198, 66<<6 | 1, 7}, {198, 87<<6 | 63, 8}, {195, 99<<6 | 1, 50},
 	}
 	var it merc.Item
-	FillScore(&it, stats, d2.Paladin)
+	if err := FillScore(&it, stats, d2.Paladin); err != nil {
+		t.Fatal(err)
+	}
 	want := merc.Item{Str: 10, Dex: 5, AttackRating: 100, SecDmgMin: 3, SecDmgMax: 9, ResFire: 20, ResLight: 21, ResCold: 22,
 		ResPoison: 23, EleDmg: 4 + 6 + 1 + 125, LifeLeech: 7, Regen: 8, IAS: 30, FHR: 12, AllSkills: 1, OpenWounds: 33,
 		CrushingBlow: 35, AuraConviction: 12, AuraMeditation: 13, AuraFade: 15,
@@ -278,7 +280,9 @@ func TestFillScore(t *testing.T) {
 	}
 	for _, c := range []d2.Class{d2.Sorceress, d2.Necromancer, d2.Assassin} {
 		var s merc.Item
-		FillScore(&s, stats, c)
+		if err := FillScore(&s, stats, c); err != nil {
+			t.Fatal(err)
+		}
 		if s.AmplifyAttack != 0 || s.DecrepifyAttack != 0 || s.AmplifyStrike != 0 || s.DecrepifyStrike != 0 {
 			t.Errorf("%s keeps curse terms: %+v", c, s)
 		}
@@ -286,5 +290,16 @@ func TestFillScore(t *testing.T) {
 		if s != want {
 			t.Errorf("%s: only the curse fields may differ", c)
 		}
+	}
+}
+
+func TestFillScoreUnknownClass(t *testing.T) {
+	var it merc.Item
+	err := FillScore(&it, []Stat{{195, 66<<6 | 14, 5}}, d2.Class(99))
+	if err == nil || !strings.Contains(err.Error(), "99") {
+		t.Fatalf("want an error naming the class, got %v", err)
+	}
+	if it != (merc.Item{}) {
+		t.Errorf("item changed on error: %+v", it)
 	}
 }

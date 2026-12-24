@@ -1,10 +1,13 @@
 ---
 id: TASK-75749
-title: 'giveupfix: gate refusals and a parked run must not count toward the 3-try give-up'
-status: Proposed
+title: >-
+  giveupfix: gate refusals and a parked run must not count toward the 3-try
+  give-up
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:32:00Z'
+updated_date: '2026-12-24T20:33:00Z'
 labels:
   - bot
   - bot-fix
@@ -14,7 +17,7 @@ priority: medium
 ordinal: 69365000
 card: "giveupfix"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
-branch: agent/lanecards1224
+branch: agent/giveupfix
 lane: next
 verify: live
 verified: U
@@ -25,9 +28,8 @@ owns:
   - "internal/bot/journal_test.go"
 exclusive: []
 contracts: []
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "built and unit-tested, not verified live: danger faults that are gate refusals (not ready (..), skipped (route, not a death)) become holds in internal/task/executor.go (gateRefusalCode), no strike; a plain too-weak danger still parks; parked run stays parked in the journal until Stop. Tests for Druid and Paladin; no data or build-specific rows. Callers of strike(): only the KindDanger fault path (executor.go, the run-fault branch) changes, and only for a step Do error whose text is a gate refusal ('not ready (' or ', not a death)'), every task kind that returns such an error; the death/left-game strike and strikeChicken are untouched. No knob or config change: effcfg --app hash 3bfa54b6a527 before and after"
+evidence: "go test -p 1 ./internal/task ./internal/bot -run Hold|Gate|Parked|Journal|RunChanges"
 ---
 
 ## Description
@@ -38,7 +40,7 @@ Coordinator 2026-12-24. Evidence (U until V is confirmed): Druid R1 6727 bot.log
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A refusal ('not ready', gate, too_weak by gate) does not add a strike toward MaxDeaths; a real death or too-weak abort still does; tested for the Druid and one other build
-- [ ] #2 A run that is parked is not logged as closed by the journal while its quest is still on the list; test for two builds
-- [ ] #3 The card result says what is verified live and what is not
+- [x] #1 A refusal ('not ready', gate, too_weak by gate) does not add a strike toward MaxDeaths; a real death or too-weak abort still does; tested for the Druid and one other build
+- [x] #2 A run that is parked is not logged as closed by the journal while its quest is still on the list; test for two builds
+- [x] #3 The card result says what is verified live and what is not
 <!-- AC:END -->
