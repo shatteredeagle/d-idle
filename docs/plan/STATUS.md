@@ -339,6 +339,7 @@
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
+| driftdfix | proposed | - | `tools/backlog/drift.py`<br>`tools/backlog/test_drift.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -385,6 +386,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cc5c96bed0 12-24 18:35 `Merge agent/driftdfix: Merge branch 'main' into driftdfix` (driftdfix)
+- 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
 - 5fa195c2d7 12-24 18:16 `Merge agent/mercstatreq: Merge branch 'main' into mercstatreq` (mercstatreq)
 - 6bbbcb9663 12-24 18:10 `Merge branch 'main' into mercstatreq` (-)
 - 7fa1faaca5 12-24 17:57 `Merge agent/board-1224a: board1224a: card for the closing batch` (board-1224a)
@@ -393,6 +396,4 @@
 - 20ee92f9bb 12-24 17:13 `Merge agent/mercnocurse: Merge branch 'main' into mercnocurse` (mercnocurse)
 - 82456de88d 12-24 17:10 `Merge branch 'main' into mercnocurse` (-)
 - 536667d379 12-24 16:58 `Merge agent/lab-cards-2026-12-24: Merge branch 'main' into lab-cards-2026-12-24` (lab-cards-2026-12-24)
-- 8ff80d1f12 12-24 16:56 `Merge branch 'main' into lab-cards-2026-12-24` (-)
-- d254e785b7 12-24 16:44 `Merge agent/mercjudge: Merge branch 'main' into mercjudge` (mercjudge)
 <!-- statusgen:end -->
