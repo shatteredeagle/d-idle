@@ -1,11 +1,11 @@
 ---
 id: TASK-75723
 title: 'pr3fix: ladder PR3 pack fixes after the Opus verifier (H1, M1, M2, title)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T05:26:00Z'
-updated_date: '2026-12-24T05:34:00Z'
+updated_date: '2026-12-24T05:47:00Z'
 labels:
   - d2d
   - upstream-pr
