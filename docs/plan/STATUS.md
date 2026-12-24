@@ -362,7 +362,6 @@
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | mercstatreq | proposed | - | `internal/itemreq/itemreq.go`<br>`internal/itemreq/itemreq_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
-| classsurvival | proposed | - | `docs/research/class-survival-2026-12-24.md` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |

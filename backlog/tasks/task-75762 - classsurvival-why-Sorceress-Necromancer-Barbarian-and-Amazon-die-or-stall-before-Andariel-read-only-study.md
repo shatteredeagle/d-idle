@@ -1,10 +1,13 @@
 ---
 id: TASK-75762
-title: 'classsurvival: why Sorceress, Necromancer, Barbarian and Amazon die or stall before Andariel (read-only study)'
-status: Proposed
+title: >-
+  classsurvival: why Sorceress, Necromancer, Barbarian and Amazon die or stall
+  before Andariel (read-only study)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:12:00Z'
+updated_date: '2026-12-24T22:37:00Z'
 labels:
   - bot
   - research
