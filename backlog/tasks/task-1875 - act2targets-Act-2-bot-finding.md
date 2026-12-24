@@ -1,11 +1,13 @@
 ---
 id: TASK-1875
-title: 'act2targets: killFirstNames and buried maggots: Act 2 raisers and Sand Maggots are not modelled'
-status: To Do
+title: >-
+  act2targets: killFirstNames and buried maggots: Act 2 raisers and Sand Maggots
+  are not modelled
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
-updated_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - bot-fix
@@ -15,13 +17,13 @@ priority: low
 ordinal: 739000
 card: "act2targets"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 owns:
   - "internal/combat/target.go"
   - "internal/combat/act2targets_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 open for the Paladin). killFirstNames in internal/combat/target.go is still a name list (V); no buried-maggot model."
 ---
 
 ## Description

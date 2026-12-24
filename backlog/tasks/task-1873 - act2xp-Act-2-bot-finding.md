@@ -1,11 +1,13 @@
 ---
 id: TASK-1873
-title: 'act2xp: areaxp rows for Valley of Snakes, Harem 2, Palace Cellar 1 to 3 and Duriel''s Lair'
-status: To Do
+title: >-
+  act2xp: areaxp rows for Valley of Snakes, Harem 2, Palace Cellar 1 to 3 and
+  Duriel's Lair
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
-updated_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - bot-fix
@@ -15,13 +17,13 @@ priority: medium
 ordinal: 739000
 card: "act2xp"
 no_milestone: "from the Act 2 fidelity bot findings"
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 owns:
   - "internal/levelplan/areaxp.csv"
   - "internal/levelplan/act2xp_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (Act 2 is open for the Paladin). areaxp.csv still has no rows for lids 45, 51-54, 73 (V); waits for the game.exe population run (docs/research/fidelity-open-items-2026-12-05.md night step 3)."
 ---
 
 ## Description

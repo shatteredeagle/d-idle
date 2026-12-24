@@ -1,11 +1,11 @@
 ---
 id: TASK-1735
 title: 'monxp: areaXPPerKill uses area level instead of the real per-class XP'
-status: To Do
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
-updated_date: '2026-12-04T19:40:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - bot-fix
@@ -15,12 +15,12 @@ priority: low
 ordinal: 738000
 card: "monxp"
 no_milestone: "from monfid1 bot findings"
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 owns:
   - "internal/bot/recoveryxp.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do, still true: internal/bot/recoveryxp.go areaXPPerKill is the 10 x mlvl fit (V code read). Small data fix, low value."
 ---
 
 ## Description

@@ -1,11 +1,13 @@
 ---
 id: TASK-2089
-title: 'serverhost: assess jaenster/d2-dedicated-server as a headless game host (no run)'
-status: To Do
+title: >-
+  serverhost: assess jaenster/d2-dedicated-server as a headless game host (no
+  run)
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - docs
   - research
@@ -19,8 +21,8 @@ owns:
   - "docs/research/priorart/dedicated-server-oracle.md"
 exclusive: []
 contracts: []
-lane: later
-lane_note: "bclean-todo1 2026-12-20: kept To Do. Docs-only go/no-go on a headless game.exe oracle host; no consumer is waiting (fidelity runs use hidden instances today)."
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 ---
 
 ## Description

@@ -1,10 +1,11 @@
 ---
 id: TASK-1909
 title: 'bosscure: cure potions as data per boss (SoloLeveling idea)'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +16,8 @@ ordinal: 768000
 card: "bosscure"
 no_milestone: "follows sololeveling research"
 branch: agent/bosscure
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 verified: U
 partial: true
 partial_reason: "data row and loader test are on main under internal/boss; no thawing/Duriel/Mephisto row and no short-cure gate line"
@@ -27,7 +29,6 @@ owns:
   - "internal/plandata/bosscure_test.go"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). AC 2 the thawing short line: Duriel (Act 2, open for the Paladin) is the live half; Mephisto is Act 3 (frozen chain)."
 ---
 
 ## Description

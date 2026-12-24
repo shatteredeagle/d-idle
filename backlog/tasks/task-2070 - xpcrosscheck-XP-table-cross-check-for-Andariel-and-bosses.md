@@ -1,11 +1,11 @@
 ---
 id: TASK-2070
 title: 'xpcrosscheck: XP table cross check for Andariel and bosses'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-24T18:29:00Z'
 labels:
   - docs
   - research
@@ -15,13 +15,13 @@ priority: low
 ordinal: 2070000
 card: "xpcrosscheck"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
-lane: later
+lane: parked
+lane_note: "owner 2026-12-24: parked in the grooming pass, never started; reopen by restoring status"
 verified: U
 owns:
   - "docs/research/xp-table-crosscheck-2026-12.md"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. A cheap data read (monstats row and experience code for Andariel) that checks act1curve; no play change, not blocked by the SL rule."
 ---
 
 ## Description
