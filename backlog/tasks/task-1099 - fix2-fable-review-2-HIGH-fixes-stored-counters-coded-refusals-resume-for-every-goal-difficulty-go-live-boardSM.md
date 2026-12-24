@@ -26,6 +26,8 @@ exclusive: []
 contracts: []
 result: "Review 2 findings 1 to 7 and 10 fixed with must-fail tests on fakes (Paladin and Sorceress); not verified live. Build-specific part: none (board, loop and consent rules are class-free)."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #7 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

@@ -11,8 +11,7 @@ labels:
   - feature
   - lane-ui
 milestone: m-19
-dependencies:
-  - TASK-74691
+dependencies: []
 priority: high
 ordinal: 68921000
 card: "uiarthero2"

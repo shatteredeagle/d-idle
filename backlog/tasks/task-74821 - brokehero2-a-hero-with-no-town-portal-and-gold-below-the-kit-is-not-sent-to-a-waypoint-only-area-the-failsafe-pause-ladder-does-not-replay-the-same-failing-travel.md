@@ -13,9 +13,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
-dependencies:
-  - TASK-74804
-  - TASK-50100
+dependencies: []
 priority: high
 ordinal: 68952000
 card: "brokehero2"

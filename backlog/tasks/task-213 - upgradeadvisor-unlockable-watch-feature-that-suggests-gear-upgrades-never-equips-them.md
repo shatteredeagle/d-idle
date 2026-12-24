@@ -20,6 +20,8 @@ owns:
 exclusive: []
 contracts: []
 result: " closecards3 Remaining (not live): #1, #2, #3, #4, #5 open, tiers T0 to T3 and docs/unlock-upgradeadvisor.md are not on main, only the Advice hook and GearAdviceFor exist (U): reopen or split if the feature is still wanted."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3,#4,#5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

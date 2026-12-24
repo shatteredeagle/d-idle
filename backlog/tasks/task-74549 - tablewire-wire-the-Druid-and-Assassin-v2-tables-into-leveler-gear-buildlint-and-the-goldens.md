@@ -12,8 +12,7 @@ labels:
   - bot
   - chore
   - lane-bot
-dependencies:
-  - TASK-74541
+dependencies: []
 priority: medium
 ordinal: 68823000
 card: "tablewire"

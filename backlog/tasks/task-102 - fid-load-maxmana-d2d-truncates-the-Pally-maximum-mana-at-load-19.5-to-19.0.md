@@ -22,6 +22,8 @@ owns:
 exclusive: []
 contracts: []
 result: "NO DEVIATION in d2d (2026-11-08, agent decomp5): d2d holds the Paladin max mana 4992 (19.5) after World::enter and update_fighters (test_game --load-d2s on upstream 1453f853 and e36922ea, V run); the 19.0 was the bot reader (internal/d2dsrc/player.go:215, whole points << 8). Trace docs/research/fid-loadmaxmana-trace.md. No PR candidate. AC boxes stay open: there is no d2d cause. Offline, nothing live. Status sync (stays open): AC #1 to #3 have no d2d cause; follow-up is the bot reader card d2dsrcmana. closecards3: #1, #2, #3 not ticked, moot: no d2d deviation, see docs/research/fid-loadmaxmana-trace.md."
+partial: true
+partial_reason: "closed Done with acceptance box(es) #1,#2,#3 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

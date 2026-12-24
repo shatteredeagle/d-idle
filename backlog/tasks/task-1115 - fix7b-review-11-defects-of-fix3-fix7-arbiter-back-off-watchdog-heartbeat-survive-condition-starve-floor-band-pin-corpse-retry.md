@@ -30,6 +30,8 @@ exclusive: []
 contracts: []
 result: "Offline only, NOT verified live. N1: arbiter back-off is per (source, kind, cause) and never applies to a running or emergency trip, a player order or a reflex; the gold farm and recovery hooks run a running trip and due chores first. N2: the d2bot heartbeat is observer.beat (kill, xp, level, area change, 20 subtiles walked, gold gained or spent in town, a pickup), not the guard's reflex drink or monster life; hang test. N3: survive needs a drink verdict with a hostile near; leave verdicts stay with the guard. N4: the no-potion floor of a hero in a later act's town is act 1's first field, reached by the town waypoint (wpActTown, U live). N5: inBand keeps the below-band zones when only the current zone below the band is safe. N6: a corpse is aimed at twice per area. A4: interplay documented, no slice budget (no data row). Nothing build-specific; no knob changed. Open: N7, N8, a cap for decline back-off, review 11 section 2."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #8 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description

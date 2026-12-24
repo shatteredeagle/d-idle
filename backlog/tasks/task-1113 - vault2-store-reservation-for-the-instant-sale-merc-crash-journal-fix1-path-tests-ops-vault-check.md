@@ -29,6 +29,8 @@ exclusive: []
 contracts: []
 result: "NOT verified live (offline fakes only). The store has an all-or-none, Version-checked Reserve; a held record leaves only by its own order or Release, so the instant sale and Sell all cannot pay for a record that a Keep, Pin, Discard or Reveal then takes. Equip on merc has an intent journal and records the displaced piece before removing it; a two-hander's shield is filed from an other-hand pre-read after a lost reply. Tests inject a stop or lost reply after each step on two classes (sale, twin Keep, merc, Wear set, HTTP 409). d2bot ops vault check is the read-only dry run of a repair. Nothing build-specific (hand slots and merc wear rules come from the Hand). Left: the fork order id (docs/design/fork-order-id-spec.md), whether item full lists merc items (U)."
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
+partial: true
+partial_reason: "closed Done with acceptance box(es) #7 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
 ---
 
 ## Description
