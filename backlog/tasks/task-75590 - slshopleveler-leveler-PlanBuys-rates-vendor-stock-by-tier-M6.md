@@ -22,6 +22,7 @@ evidence: "go test -short -p 1 ./internal/leveler on the worker host data-less; 
 verified: U
 owns:
   - "internal/leveler/shop.go"
+  - "internal/leveler/shop_reserve_test.go"
 exclusive: []
 contracts: []
 ---
