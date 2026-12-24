@@ -30,7 +30,7 @@ Value caveat (S, `timedstate-d4-gate.md`): the Barbarian is frozen and no bot pr
 
 | Rank | Candidate | State (source) | Missing for the contract |
 |---|---|---|---|
-| 2 | P12 hire list, Asheara roll order (`pr-hire-list-evidence-pack.md`, task-75556) | "rebuilt on every open" is false; one narrower deviation: game.exe rolls her list at her first Trade click, d2d at the hire open; 51,000 of 102,000 emulator cases differ where a proxy-drawing vendor opens between (game side V run, d2d side V read) | d2d side must be run (a `test_game` style test on d2d's own code), a fix, a differential to 0, verifier; effect is on the shared proxy stream only |
+| 2 | P12 hire list, Asheara roll order (`pr-hire-list-evidence-pack.md`, task-75556) | no deviation expected (hirepack assessment, `docs/upstream/hirepack-assessment-2026-12-23.md`, needs agent/hirepack merged first) | none unless the parked E1 check shows otherwise |
 | 3 | Death-corpse D2: the 75 percent step (`FUN_0057f700`, `0x57f81c..0x57f86c`; d2d `told x 75 / 100`, game.exe `(told / 100) x 75` above 1,048,576, clvl 60 and up) | no differential, no branch (inventory section 5, V read) | an emulator oracle for the step, a fix, the 100,000-case run, verifier; trivial value above clvl 60 |
 | 4 | Shrine row roll D4 (`FUN_0054f9d0`; `fid/shrine-roll-oracle-r1`) | oracle branch only, no deviation shown; the other shrine rows U (inventory 0b, queue note) | split to one claim; run the oracle against d2d's `roll_shrine`; everything after |
 | 5 | P11 pierce rows | REFUTED 2026-12-23 (verifier NO-GO: harness artefact, `docs/upstream/verifier-pierce-2026-12-23.md`); do not post | card pierceharness fixes the harness; then restart from the claim |

@@ -996,6 +996,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `upstream/`
 
 - [cairn-portal-2026-11-18.md](upstream/cairn-portal-2026-11-18.md): PR candidate D1: the Cairn Stones' Tristram portal offset (fid/cairn-portal-r1), 2026-11-18 (status: current, 2026-11-18 (card cairnportal, TASK-648, Sonnet). Branch `fid/cairn-portal-r1` on upstream main...)
+- [corpseshrine-assessment-2026-12-23.md](upstream/corpseshrine-assessment-2026-12-23.md): Death-corpse D2 and shrine row roll: pack assessment, 2026-12-23 (status: current (card corpseshrine, 2026-12-23, Sonnet; docs only: no build, no game, no emulator run, nothing...)
 - [d4-gate4-card-draft.md](upstream/d4-gate4-card-draft.md): Lane-lab card DRAFT: gate 4 for the Taunt length-0 candidate (timedstate D4) (status: draft text only, 2026-12-23 (card d4narrow, TASK-75715). The coordinator creates the card; nothing here...)
 
 `upstream/drafts/`
