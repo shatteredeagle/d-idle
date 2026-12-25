@@ -1,0 +1,6 @@
+arm ARMT
+cell T1
+row level.x
+pin 0123456789abcdef0123456789abcdef01234567
+knobs bot.a=1,bot.b=2
+note fixture
