@@ -1,10 +1,11 @@
 ---
 id: TASK-75608
 title: 'slchoreorder: chore order shop then equip, respec last (M25)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:34:00Z'
+updated_date: '2026-12-25T13:51:00Z'
 labels:
   - bot
   - feature
@@ -17,12 +18,12 @@ card: "slchoreorder"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slchoreorder
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "merged, not verified live: no order change needed. Shopped gear is already worn in the same visit (slshop gearshop wears its own purchase); equip (found gear) must stay before sell; respec is a bot-lane goal, not a town chore. Pinned by a two-class test."
+evidence: "on the worker host: nice -n 19 go test -p 1 ./internal/town (TestChoresWearTheShoppedItemInTheSameVisit, Paladin and Amazon)"
 verified: U
 owns:
   - "internal/town/chores.go"
+  - "internal/town/choreorder_test.go"
 exclusive: []
 contracts: []
 ---
@@ -37,5 +38,5 @@ Done when: order matches, test.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Chore order matches, test
+- [x] #1 Chore order matches, test
 <!-- AC:END -->

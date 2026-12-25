@@ -14,15 +14,15 @@ priority: high
 ordinal: 69172000
 card: "palrepl"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/palrepl
+branch: agent/palrepl2
 lane: next
 verified: U
-result: "AC1 done offline: row level.fresh-andariel-b-palrepl (tools/provingground/scenarios/palrepl.json), seeds registered in data/seeds/heldout.d/palrepl.json, tiers.json and setup-banked.tsv rows, unit test TestPalreplRow; no default changed. AC2 (lane-lab 5-seed live run) not run: not verified live."
+result: "Seeds replaced offline: the first five (6146 6147 6160 6161 6162) were run 2026-12-18 and are spent; the row now carries five never-run seeds 6393-6397, registered in data/seeds/heldout.d/palrepl.json before any run. Not verified live: the lane-lab 5-seed run on one pinned tip is still open (AC2)."
 partial: true
 partial_reason: 'AC1 offline done; AC2 live box is lane-lab'
 live_check: "lane-lab: 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `writes after start: 0`."
 controls: TODO
-evidence: "merge 3eee5676ab of agent/palrepl on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "offline: python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ok; seeds 6393-6397 absent from every data/seeds register, git grep of the repo, ~/.cache/andyrecert and ~/.cache/tick names (python scan + find); paladin-b-recert spares 6142-6145 6163-6166 6168 6169 all have run records, 6167 had none but is a registered andyrecert spare"
 owns:
   - "tools/provingground/scenarios/palrepl.json"
   - "tools/provingground/scenarios/tiers.json"
