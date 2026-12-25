@@ -310,6 +310,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "fire",
+   "default": true,
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
@@ -875,7 +876,6 @@
      ]
     },
     {
-     "minLevel": 18,
      "requires": "Bone Spear",
      "attack": [
       "Bone Spear",

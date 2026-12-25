@@ -1,10 +1,14 @@
 ---
 id: TASK-75778
-title: 'firesorcrows: switch the Sorceress lab rows (sorc-b-recert, slstat sl arm and control, act2v.sorceress.r1.fresh) to sololeveling_sorceress_leveling (Fire Ball), data only'
-status: Proposed
+title: >-
+  firesorcrows: switch the Sorceress lab rows (sorc-b-recert, slstat sl arm and
+  control, act2v.sorceress.r1.fresh) to sololeveling_sorceress_leveling (Fire
+  Ball), data only
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:07:00Z'
+updated_date: '2026-12-25T03:53:00Z'
 labels:
   - bot
   - chore
