@@ -1,10 +1,11 @@
 ---
 id: TASK-75766
 title: 'supplyknob: dark town.classSupply, per-class supply rows'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:38:00Z'
+updated_date: '2026-12-25T00:20:00Z'
 labels:
   - bot
   - feature

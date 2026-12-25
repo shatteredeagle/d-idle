@@ -337,7 +337,6 @@
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
-| supplyknob | proposed | - | `internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/town/supplypolicy_test.go`<br>`internal/town/chores.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.classSupply.json`<br>`release/gates.json`<br>`docs/knobs.md`<br>`backlog/tasks/task-75767 - supplyarm-earned-arms-of-Barbarian-Amazon-Necromancer-with-town.classSupply-on-vs-off.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | supplywire | proposed | - | `internal/bot/admission.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/routeguard.go` | - |
