@@ -17,10 +17,10 @@ no_milestone: "Fable review fabletrack TASK-75278, THREATOBS finding from lane-b
 branch: agent/refuselog
 lane: now
 ship: on
-evidence: combat log line 'portal cast refused' with obsKnown, obsDps, static, exposure in one paired lab arm
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: log only; noteCastRefused adds obsKnown, obsDps, static, exposureSec, lifeFrac attrs, prefix, cause and 2 s throttle unchanged, no decision or knob change"
+evidence: "go test -p 1 ./internal/combat/... ok; TestCastRefusedLogTerms (obsKnown true and false)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "one paired arm (lab card) reads the new fields at refusal"
@@ -40,7 +40,7 @@ THREATOBS (card 75267, gate: portal casts refused under 2 per vh, today 30-49 pe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The 'portal cast refused' log line adds obsKnown, obsDps, static incoming and exposureSec, no decision changes
-- [ ] #2 Test: guard with and without a hit seen; line text keeps its prefix and cause attribute
+- [x] #1 The 'portal cast refused' log line adds obsKnown, obsDps, static incoming and exposureSec, no decision changes
+- [x] #2 Test: guard with and without a hit seen; line text keeps its prefix and cause attribute
 - [ ] #3 Live check: one paired arm (lab card) reads the new fields at refusal (live check)
 <!-- AC:END -->
