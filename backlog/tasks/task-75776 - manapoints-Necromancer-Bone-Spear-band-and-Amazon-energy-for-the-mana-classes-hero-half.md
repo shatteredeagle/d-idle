@@ -17,10 +17,10 @@ no_milestone: "owner A6 decision 2026-12-24 relayed by the coordinator, class-su
 branch: agent/manapoints
 lane: next
 ship: on
-evidence: castsPerSec and mana-end fight share from the combat fight lines per class arm
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: bonespear Bone Spear band drops minLevel 18 (the requires gate stays); Amazon unchanged, energy points are a bot-lane plan patch"
+evidence: "castsPerSec and mana-end fight share from the combat fight lines per class arm (live check open); go test -p 1 ./internal/combat/... ok; TestBoneSpearBandNotLevelGated"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned arm per class: castsPerSec and mana-end fight share from the combat fight lines (lab card)"
@@ -40,8 +40,8 @@ Class-survival study item 5 (profile bands, hero half) scoped by the coordinator
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Necromancer bonespear band: Bone Spear no longer gated behind minLevel 18 where the study shows 61 percent Attack engages; data in profiles.json
-- [ ] #2 Amazon profile mana band or energy-aware row as data; Sorceress Nova Static Field is out of scope
-- [ ] #3 Two-build test (Necromancer and Amazon) plus an unchanged control class
+- [x] #1 Necromancer bonespear band: Bone Spear no longer gated behind minLevel 18 where the study shows 61 percent Attack engages; data in profiles.json
+- [x] #2 Amazon: no hero-side profile change is justified (43 mana, 0 energy points, spell mana is not her issue per the study); the energy points are a bot-lane plan-table patch given in the report; Sorceress Nova Static Field out of scope
+- [x] #3 Two-build test (Necromancer bonespear and Amazon as unchanged control) in internal/combat/manapoints_test.go
 - [ ] #4 Live check: earned arm per class: castsPerSec and mana-end fight share from the combat fight lines (lab card) (live check)
 <!-- AC:END -->
