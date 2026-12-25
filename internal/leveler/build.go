@@ -71,6 +71,10 @@ type Build struct {
 	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
 	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
 	Unproven bool
+	// StartSkills names skills the class gives free at level 1 that this table buys points in (data key "start_skills"):
+	// SelectBuild reads a hero as having begun on this table only when it owns them above level 1, because level 1 is
+	// the free start skill every hero of the class has (the Necromancer's Raise Skeleton, charstats StartSkill).
+	StartSkills []string
 }
 
 // Hotkey is one entry of a build's hotkey plan: bind Skill to Key on Hand ("left" or "right") from clvl FromClvl
@@ -84,14 +88,15 @@ type Hotkey struct {
 }
 
 type rawBuild struct {
-	Build      string   `json:"build"`
-	Class      string   `json:"class"`
-	Combat     string   `json:"combat"`
-	Ammo       string   `json:"ammo"`
-	Hotkeys    []Hotkey `json:"hotkeys"`
-	LadderOnly []string `json:"ladder_only"`
-	Unproven   bool     `json:"unproven"`
-	Rows       []struct {
+	Build       string   `json:"build"`
+	Class       string   `json:"class"`
+	Combat      string   `json:"combat"`
+	Ammo        string   `json:"ammo"`
+	Hotkeys     []Hotkey `json:"hotkeys"`
+	LadderOnly  []string `json:"ladder_only"`
+	Unproven    bool     `json:"unproven"`
+	StartSkills []string `json:"start_skills"`
+	Rows        []struct {
 		Clvl      int `json:"clvl"`
 		Strength  int `json:"strength"`
 		Dexterity int `json:"dexterity"`
@@ -137,7 +142,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven, StartSkills: rb.StartSkills}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
@@ -301,6 +306,11 @@ const (
 	// SorceressSoloLeveling is the fresh Sorceress table since 2026-12-24 (owner decision A6, card slsorcdefault): the
 	// SoloLeveling Fire Ball line, profile sorceress/fire. Its data still says "unproven" (picker label only).
 	SorceressSoloLeveling = "sololeveling_sorceress_leveling"
+	// NecromancerSoloLeveling is the fresh Necromancer table since card necroslstart (owner rule 2026-12-08 and
+	// 2026-12-20: align with SoloLeveling unless an earned run proves it bad; none has): Teeth, then Bone Spear,
+	// profile bonespear. It supersedes the pin of card necrodefault. necromancer_summoner_normal30 stays the opt-in arm by
+	// name and the table of a hero that owns a skill the new table never buys (Raise Skeleton, from clvl 2): SelectBuild.
+	NecromancerSoloLeveling = "sololeveling_necromancer_start"
 	// DruidFireV2 buys Arctic Blast and Cyclone Armor at clvl 17 and 18 (owner decision 2026-12-14, card drudefault).
 	DruidFireV2 = "druid_fire_normal30-v2"
 	// AssassinFireblastV2 buys one Fade point at clvl 18 (card assfade; owner no objection 2026-12-15).
@@ -311,7 +321,7 @@ const (
 const v2Rows = 15
 
 // freshBuild is the BUILDV2 table of a class that has one; a fresh character gets it, an existing one keeps its table.
-var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2}
+var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2, "necromancer": NecromancerSoloLeveling}
 
 // prevFresh is the fresh table a class had before its current one; a hero already running it keeps it (SelectBuild).
 var prevFresh = map[string]string{"sorceress": SorceressFireBall}
@@ -359,12 +369,16 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 			inNew[s.Skill] = true
 		}
 	}
+	startLevel := map[string]int{}
+	for _, n := range lb.StartSkills {
+		startLevel[n] = 1
+	}
 	for _, r := range lb.Rows {
 		if r.Clvl > v2Rows {
 			break
 		}
 		for _, s := range r.Skills {
-			if owned[s.Skill] > 0 && !inNew[s.Skill] {
+			if owned[s.Skill] > startLevel[s.Skill] && !inNew[s.Skill] {
 				return legacy
 			}
 		}

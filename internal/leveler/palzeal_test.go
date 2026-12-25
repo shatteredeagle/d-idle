@@ -26,7 +26,7 @@ func TestSelectionUnchangedForAllClasses(t *testing.T) {
 	cases := []struct{ class, def, endgame, fresh, existing string }{
 		{"sorceress", "fallback", "sorceress_blizzard_endgame90", SorceressSoloLeveling, "fallback"},
 		{"paladin", "paladin-normal30", "paladin_hammerdin_endgame90", PaladinV2, "paladin-normal30"},
-		{"necromancer", "necromancer_summoner_normal30", "necromancer_summoner_endgame90", "necromancer_summoner_normal30", "necromancer_summoner_normal30"},
+		{"necromancer", "necromancer_summoner_normal30", "necromancer_summoner_endgame90", NecromancerSoloLeveling, NecromancerSoloLeveling}, // the probe owns no Necromancer skill, so it reads as fresh (an owned Raise Skeleton keeps the summoner: necrosummoner_test)
 		{"amazon", "amazon_bow_normal30", "amazon_multishot_endgame90", "amazon_bow_normal30", "amazon_bow_normal30"},
 		{"druid", "druid_fire_normal30", "druid_tornado_endgame90", DruidFireV2, DruidFireV2},
 		{"assassin", "assassin_fireblast_normal30", "assassin_sentry_endgame90", AssassinFireblastV2, AssassinFireblastV2},

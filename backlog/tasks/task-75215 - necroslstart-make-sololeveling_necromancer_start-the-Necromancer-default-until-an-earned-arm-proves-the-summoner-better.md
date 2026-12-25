@@ -14,17 +14,25 @@ dependencies: []
 priority: medium
 ordinal: 69128000
 card: "necroslstart"
-branch: agent/board-1220h
+branch: agent/necroslstart
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/gear ./internal/plandata
+evidence: "go test -short -p 1 ./internal/leveler ./internal/plandata ./internal/gear ./internal/charsel ./cmd/d2bot ./cmd/d2scenario; go run ./cmd/d2scenario setup-golden -write; go run ./cmd/effcfg --app"
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "merged, not verified live (offline unit tests only): the fresh Necromancer now runs sololeveling_necromancer_start (leveler.freshBuild; owner rule: align with SoloLeveling unless an earned run proves it bad, none has, probe act1-ready-necromancer-2026-12-20 card 3). Supersedes the pin of TASK-74539 necrodefault. necromancer_summoner_normal30 stays selectable by name (opt-in arm) and a hero that owns Raise Skeleton keeps it (SelectBuild legacy rule). Build-specific data: freshBuild entry in internal/leveler/build.go plus the table tags in build-sololeveling_necromancer_start.json and build-necromancer_summoner_normal30.json; the catalog already marks sololeveling_necromancer classDefault, no catalog edit. config_hash af9ee430d01c -> e46d0ff0014b, golden setup-played.tsv regenerated. Earned arms: needs necrorecert."
 owns:
   - "internal/gear/gear.go"
   - "internal/plandata/build-necromancer_summoner_normal30.json"
+  - "internal/leveler/build.go"
+  - "internal/leveler/necrosummoner_test.go"
+  - "internal/leveler/palzeal_test.go"
+  - "internal/plandata/defaulttables_test.go"
+  - "cmd/d2bot/class_test.go"
+  - "internal/plandata/build-sololeveling_necromancer_start.json"
+  - "release/gates.json"
+  - "tools/provingground/golden/setup-played.tsv"
+  - "internal/combat/barbshouts_test.go"
+  - "internal/combat/tablecover_test.go"
 exclusive: []
 contracts: []
 ---
@@ -37,7 +45,7 @@ Source: docs/probes/act1-ready-necromancer-2026-12-20.md card 3 (V: the shipping
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unit: the default Necromancer table resolves to sololeveling_necromancer_start; summoner still selectable by name
-- [ ] #2 Two-build test: Necromancer default and Paladin default unchanged
-- [ ] #3 Doc line in the table tag: V-source and 'no measured failure of SoloLeveling'
+- [x] #1 Unit: the default Necromancer table resolves to sololeveling_necromancer_start; summoner still selectable by name
+- [x] #2 Two-build test: Necromancer default and Paladin default unchanged
+- [x] #3 Doc line in the table tag: V-source and 'no measured failure of SoloLeveling'
 <!-- AC:END -->

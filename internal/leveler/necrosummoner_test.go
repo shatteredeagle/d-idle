@@ -42,8 +42,8 @@ func TestNecromancerSummonerBuildSelectableAndDefaultsUnchanged(t *testing.T) {
 	if n := EndgameBuildName("necromancer"); n != "necromancer_summoner_endgame90" {
 		t.Errorf("endgame necromancer build %q", n)
 	}
-	if n := SelectBuild("necromancer", 1, nil); n != "necromancer_summoner_normal30" {
-		t.Errorf("fresh necromancer build %q", n)
+	if n := SelectBuild("necromancer", 1, nil); n != NecromancerSoloLeveling {
+		t.Errorf("fresh necromancer build %q, want the SoloLeveling start table", n)
 	}
 	if n := ResolveBuild("necromancer_summoner_guide", "necromancer"); n != "necromancer_summoner_guide" {
 		t.Errorf("explicit selector resolved to %q", n)
@@ -74,5 +74,29 @@ func TestNecromancerSMETables(t *testing.T) {
 	}
 	if n := DefaultBuildName("necromancer"); n != "necromancer_summoner_normal30" {
 		t.Fatalf("default changed: %s", n)
+	}
+}
+
+// Card necroslstart (owner rule 2026-12-08/2026-12-20): the fresh Necromancer runs the SoloLeveling start table, a hero
+// already on the summoner table keeps it, the summoner stays selectable by name, and the Paladin does not move.
+func TestFreshNecromancerIsSoloLevelingAndHeroesKeepTheirTable(t *testing.T) {
+	for _, c := range []struct {
+		class string
+		lvl   int
+		owned map[string]int
+		want  string
+	}{
+		{"necromancer", 1, nil, NecromancerSoloLeveling},
+		{"necromancer", 6, map[string]int{"Teeth": 5, "Bone Armor": 1}, NecromancerSoloLeveling},
+		{"necromancer", 9, map[string]int{"Raise Skeleton": 4, "Skeleton Mastery": 2, "Teeth": 1}, "necromancer_summoner_normal30"},
+		{"paladin", 1, nil, PaladinV2},
+		{"paladin", 9, map[string]int{"Might": 3, "Holy Fire": 3, "Resist Fire": 2}, "paladin-normal30"},
+	} {
+		if got := SelectBuild(c.class, c.lvl, c.owned); got != c.want {
+			t.Errorf("%s clvl %d %v: %q, want %q", c.class, c.lvl, c.owned, got, c.want)
+		}
+	}
+	if n := ResolveBuild("necromancer_summoner_normal30", "necromancer"); n != "necromancer_summoner_normal30" {
+		t.Errorf("summoner by name resolved to %q", n)
 	}
 }
