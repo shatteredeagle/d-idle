@@ -25,7 +25,7 @@ lane_note: "needs-triage finding: in 11 earned logs `travel: town portal failed`
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/farsidetp_test.go"
-evidence: "job b691d8 bot.log 06:23:58..06:48:05 EST: hero in the Cathedral (33), goal travel to Black Marsh / Dark Wood / Stony Field routes through the Inner Cloister (32); each try walks to the border strip (100,168), lingers 12 s, nav returns ErrFarSideDoor (door is an object of the Inner Cloister, shut from this side, card navfarside); the goal travel retried 5 times per target, then the failsafe ladder (rung 1 skip target, rung 2 town reset) was the only way out; quest travel also parked tools_of_the_trade/malus."
+evidence: "job b691d8 bot.log 06:23:58..06:48:05 EST: hero in the Cathedral (33), goal travel to Black Marsh / Dark Wood / Stony Field routes through the Inner Cloister (32); each try walks to the border strip (100,168), lingers 12 s, nav returns ErrFarSideDoor (door is an object of the Inner Cloister, shut from this side, card navfarside); the goal travel retried 5 times per target, then the failsafe ladder (rung 1 skip target, rung 2 town reset) was the only way out; quest travel also parked tools_of_the_trade/malus. | 2026-12-24 verifybatch1, tip 8c98abb7e5: S2 Sorceress 6114: 87 door_far_side hits and P2 16, but the follow-ups are 'town: no town portal available' guard exit failures (hastp false) with no town portal exit after a door_far_side failure in the Inner Cloister; not shown, stays Verify"
 result: "Cause: nav.ErrFarSideDoor promised 'the travel layer takes a waypoint or a town portal', but travelTo returned it as a plain leg fault; only quest/leveling travel had a town portal, and only after the same leg failed twice; goal travel had none, so it retried the 12 s linger until the failsafe ladder. Fix: travelTo (all callers) takes a town portal once on ErrFarSideDoor outside town and continues the route from town (waypoint or walk); a failed portal returns the leg fault as before. Not a blocker before (the ladder's town reset recovered), it cost about 5 tries x 13 s per target plus ladder rungs and skipped targets. Build-specific part: none. Tests: TestTravelFarSideDoorTakesTownPortal, TestTravelFarSideDoorPortalFails (Sorceress and Paladin), TestTravelOtherExitErrorNoPortal. Not verified live. Cleanup 2026-12-20: stays Verify with a finding (portal exit fails in earned runs)."
 exclusive: []
 contracts: []
@@ -45,3 +45,5 @@ Why: a hero in the Cathedral whose route home crosses the Inner Cloister door (s
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): S2 Sorceress 6114: 87 door_far_side hits and P2 16, but the follow-ups are 'town: no town portal available' guard exit failures (hastp false) with no town portal exit after a door_far_side failure in the Inner Cloister; not shown, stays Verify
