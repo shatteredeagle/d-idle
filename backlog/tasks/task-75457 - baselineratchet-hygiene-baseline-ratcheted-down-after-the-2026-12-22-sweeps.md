@@ -1,10 +1,11 @@
 ---
 id: TASK-75457
 title: 'baselineratchet: hygiene baseline ratcheted down after the 2026-12-22 sweeps'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:25:00Z'
+updated_date: '2026-12-24T22:42:00Z'
 labels:
   - ops
   - chore

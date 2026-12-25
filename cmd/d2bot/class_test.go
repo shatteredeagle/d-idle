@@ -22,7 +22,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		lv      string
 	}{
 		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"},                                         // the table names the class default profile (review 8 fix 4)
-		{d2.Sorceress, "", "sorceress/fire", combat.Build("fire"), "sorceress_normal30_atk"},               // 2026-12-04 (card sorcstatic): the Fire Ball table buys Static Field, so a hero owning it stays on the class default (Fire Ball)
+		{d2.Sorceress, "", "sorceress/fire", combat.Build("fire"), "sololeveling_sorceress_leveling"},      // 2026-12-24 (card slsorcdefault): the fresh table; a hero with Static Field only and no Warmth keeps the atk table (below)
 		{d2.Sorceress, "sorceress_normal30", "sorceress/cold", combat.Build("cold"), "sorceress_normal30"}, // the cold table, opt-in by name
 		{d2.Sorceress, "fallback", "sorceress/lightning", combat.BuildLightning, "fallback"},
 		{d2.Sorceress, "primary", "sorceress/blizzard", combat.BuildBlizzard, "primary"},
@@ -48,7 +48,9 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		owned map[string]int
 		lv    string
 	}{
-		{d2.Sorceress, 1, nil, "sorceress_normal30_atk"},
+		{d2.Sorceress, 1, nil, "sololeveling_sorceress_leveling"},
+		{d2.Sorceress, 12, map[string]int{"Fire Bolt": 10, "Static Field": 1}, "sorceress_normal30_atk"}, // a hero already on the atk table keeps it
+		{d2.Sorceress, 12, map[string]int{"Fire Bolt": 5, "Warmth": 1, "Static Field": 1}, "sololeveling_sorceress_leveling"},
 		{d2.Sorceress, 4, map[string]int{"Charged Bolt": 3}, "fallback"},
 		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "fallback"}, // the Fire Ball table drops both
 		{d2.Paladin, 1, nil, "paladin-normal30-v2"},
@@ -59,7 +61,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 			t.Errorf("%s clvl %d: table %q, want %q", c.class, c.lvl, p.LevelerBuild, c.lv)
 		}
 		want := combat.BuildLightning // the legacy "fallback" table; the Fire Ball table names the fire line
-		if c.lv == "sorceress_normal30_atk" {
+		if c.lv == "sorceress_normal30_atk" || c.lv == "sololeveling_sorceress_leveling" {
 			want = combat.Build("fire")
 		}
 		if c.class == d2.Sorceress && p.CombatBuild != want {

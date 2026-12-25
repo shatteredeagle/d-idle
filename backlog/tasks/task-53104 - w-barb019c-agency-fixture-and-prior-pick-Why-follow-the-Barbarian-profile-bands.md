@@ -1,11 +1,13 @@
 ---
 id: TASK-53104
-title: "w-barb019c: agency fixture and prior-pick Why follow the Barbarian profile bands"
-status: Deferred
+title: >-
+  w-barb019c: agency fixture and prior-pick Why follow the Barbarian profile
+  bands
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:18:00Z'
-updated_date: '2026-12-15T21:22:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bug

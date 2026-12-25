@@ -77,8 +77,8 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 	add := func(gold bool, key, f string, a ...any) {
 		out = append(out, tripReason{fmt.Sprintf(f, a...), key, gold})
 	}
-	bt := tn.BeltTrigger > 0 // treatment: the count trips below give way to the empty-belt trigger
-	if !bt && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < tn.TripMinHPPotions {
+	bt, minHP := SupplyPolicy(tn, p.Class) // treatment: the count trips below give way to the empty-belt trigger
+	if !bt && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < minHP {
 		add(true, "hp", "low on healing potions")
 	}
 	// Gate 2 g2b: 3 mana columns plus one Rejuvenation counted as a kit while no healing potion was left (BELT gate).

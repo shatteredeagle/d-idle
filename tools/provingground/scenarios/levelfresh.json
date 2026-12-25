@@ -3131,7 +3131,7 @@
   {
    "id": "level.fresh-andariel-sorc-b-recert",
    "expect_label": "Earned",
-   "title": "Fresh Sorceress on the SoloLeveling start table (Charged Bolt from clvl 2; was sololeveling_sorceress_leveling until 2026-12-17, see docs/research/sorc-firebolt-vs-chargedbolt-2026-12-17.md) plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table (Fire Ball, build sololeveling_sorceress_leveling; switched back from the Charged Bolt start table on 2026-12-24) plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -3175,7 +3175,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
-    "build": "sololeveling_sorceress_start"
+    "build": "sololeveling_sorceress_leveling"
    },
    "budget": {
     "virtual_min": 4000,
@@ -3184,7 +3184,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card andyrecert (weekly review 2026-12-09 actions A-2/A-4). CONTROL arm only: the same setup, build, taps and knobs as level.fresh-andariel-sorc-b (default shipping config, no treatment knob), 10 fresh seeds, to recertify the release gate G1 (Andariel kills, 8 of 10 per class) on the SHIPPING engine (release/fork-pins.json, line didle-line-20261209); the phase 2 evidence is all on engine d7e6d7769. Seeds registered in data/seeds/heldout.d/andyrecert.json before any run. Pass rule: 8 or more kills of 10 per class, each run Earned with writes after start 0; a run that hits the cap or is cut before its budget is VOID, not a miss, and is rerun on a spare seed (6120 to 6123 Paladin, 6130 to 6133 Sorceress, same register). Drain and judge: docs/probes/andyrecert-runbook.md, tools/provingground/andyrecert.py. Not an official row.",
+   "notes": "Card firesorcrows (owner decision 2026-12-24: Fire Ball is the Sorceress reference): this row now plays the Fire Ball table sololeveling_sorceress_leveling; the Nova start table sololeveling_sorceress_start stays in plandata, opt-in. Earlier readings of this row ran on the start table. Card andyrecert (weekly review 2026-12-09 actions A-2/A-4). CONTROL arm only: the same setup, build, taps and knobs as level.fresh-andariel-sorc-b (default shipping config, no treatment knob), 10 fresh seeds, to recertify the release gate G1 (Andariel kills, 8 of 10 per class) on the SHIPPING engine (release/fork-pins.json, line didle-line-20261209); the phase 2 evidence is all on engine d7e6d7769. Seeds registered in data/seeds/heldout.d/andyrecert.json before any run. Pass rule: 8 or more kills of 10 per class, each run Earned with writes after start 0; a run that hits the cap or is cut before its budget is VOID, not a miss, and is rerun on a spare seed (6120 to 6123 Paladin, 6130 to 6133 Sorceress, same register). Drain and judge: docs/probes/andyrecert-runbook.md, tools/provingground/andyrecert.py. Not an official row.",
    "assert": [
     {
      "kind": "no_writes"

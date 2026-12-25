@@ -310,6 +310,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "fire",
+   "default": true,
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
@@ -875,7 +876,6 @@
      ]
     },
     {
-     "minLevel": 18,
      "requires": "Bone Spear",
      "attack": [
       "Bone Spear",
@@ -1874,6 +1874,16 @@
      "minNear": 4,
      "maxLifePct": 85,
      "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    },
+    {
+     "name": "War Cry",
+     "when": "trash",
+     "group": "warcry",
+     "self": true,
+     "radius": 5,
+     "minNear": 2,
+     "dark": true,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): BarbarianAttacks.js lines 28-35 and 211-216 cast War Cry for non elite monsters within 5, not Andariel and not the listed bosses, at most once per 1.5 s per stunned pack; radius 5 and the non elite rule (when trash) are those; the boss list is the driver's Boss flag, the 1.5 s memory is the driver's cast memory, U live effect"
     }
    ],
    "escapeCC": [
@@ -2339,6 +2349,16 @@
      "minNear": 4,
      "maxLifePct": 85,
      "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    },
+    {
+     "name": "Battle Cry",
+     "when": "any",
+     "group": "battlecry",
+     "self": true,
+     "radius": 5,
+     "minNear": 2,
+     "dark": true,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): BarbarianAttacks.js lines 20-26 and 195-209 cast Battle Cry when a curseable monster stands within 5 and no Battle Cry, Decrepify, Terror or Taunt is on it; radius 5 is that number; the row needs two hostiles or an elite (the driver's self rule, Kolbot casts at one), the curse exclusion list is not modelled, U live effect"
     }
    ],
    "escapeCC": [
