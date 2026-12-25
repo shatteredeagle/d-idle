@@ -157,7 +157,6 @@
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | dlv-mark | deferred | - | `internal/combat/` | - |
 | dlv-cleanup | deferred | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
-| laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | mgonejob | deferred | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
@@ -339,7 +338,10 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| supplywire | proposed | - | `internal/bot/admission.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/routeguard.go` | - |
+| slsorcdefault | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`release/gates.json` | - |
+| manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
+| sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
+| refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -386,14 +388,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2af6329cfc 12-24 19:43 `Merge agent/pointtrap: Merge branch 'main' into pointtrap` (pointtrap)
-- 28ae3cf3aa 12-24 19:37 `Merge branch 'main' into pointtrap` (-)
-- 6eedd6d310 12-24 19:14 `Merge agent/supplywire: Merge branch 'main' into supplywire` (supplywire)
-- ef8fbf118a 12-24 19:10 `Merge branch 'main' into supplywire` (-)
-- 4fb01c0391 12-24 18:59 `Merge agent/supplyknob: Merge branch 'main' into supplyknob` (supplyknob)
-- e7450c433e 12-24 18:55 `Merge branch 'main' into supplyknob` (-)
-- 84ea077154 12-24 18:44 `Merge agent/kolbotbuffs: Merge branch 'main' into kolbotbuffs` (kolbotbuffs)
-- 6689b949d8 12-24 18:41 `Merge branch 'main' into kolbotbuffs` (-)
-- cc5c96bed0 12-24 18:35 `Merge agent/driftdfix: Merge branch 'main' into driftdfix` (driftdfix)
-- 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
+- ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
+- e050504fe8 12-24 23:52 `Merge branch 'main' into slsorcdefault` (-)
+- 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
+- fe5cea1350 12-24 23:40 `Merge branch 'main' into laneq` (-)
+- 8f57cac918 12-24 23:36 `Merge agent/sidecarwire: sidecarwire: call wire.sh from andyrecert.sh run_one` (sidecarwire)
+- 2dfcb300b8 12-24 23:10 `Merge branch 'main' into slsorcdefault` (-)
+- 7106d9dbad 12-24 22:59 `Merge agent/lab-cards-2026-12-25: Merge branch 'main' into lab-cards-2026-12-25` (lab-cards-2026-12-25)
+- 6504a96373 12-24 22:55 `Merge branch 'main' into lab-cards-2026-12-25` (-)
+- d6c4a87a6d 12-24 22:44 `Merge agent/firedefault: Merge branch 'main' into firedefault` (firedefault)
+- e8cfc37c24 12-24 22:41 `Merge branch 'main' into firedefault` (-)
 <!-- statusgen:end -->

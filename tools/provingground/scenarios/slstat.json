@@ -214,7 +214,7 @@
   {
    "id": "level.slstat-sorc-sl",
    "expect_label": "Earned",
-   "title": "Fresh Sorceress on the SoloLeveling start table sololeveling_sorceress_start (its stat order), earned Andariel run, zero setup writes (arm)",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table sololeveling_sorceress_leveling (Fire Ball, its stat order), earned Andariel run, zero setup writes (arm; was the Nova start table until 2026-12-24)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -260,7 +260,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
-    "build": "sololeveling_sorceress_start"
+    "build": "sololeveling_sorceress_leveling"
    },
    "budget": {
     "virtual_min": 4000,
@@ -269,7 +269,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (sorceress_normal30), arm = sololeveling_sorceress_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
+   "notes": "Card firesorcrows (owner decision 2026-12-24, Fire Ball is the Sorceress reference): the arm row now plays the Fire Ball table sololeveling_sorceress_leveling (was the Nova start table sololeveling_sorceress_start, which stays in plandata, opt-in). Earlier text: Card slstat-arms (TASK-75316). Paired arm: same setup, taps, knobs and 12 seeds (10 plus 2 spares) in both rows of a class; the one switch is trigger.build, control = our default table (sorceress_normal30), arm = sololeveling_sorceress_start. U: no table with the SL skills and our stats (or the reverse) exists and none is edited, so the switch carries the table's stat order AND its skill order; a reading is the SoloLeveling table against our default, direction only. Seeds registered in data/seeds/heldout.d/slstat.json before any run. Metric: life at clvl 12, 17, 18 from the journal, deaths per run, Andariel kills. No default change. Not a gate row, not an official row.",
    "assert": [
     {
      "kind": "no_writes"

@@ -1,10 +1,11 @@
 ---
 id: TASK-74488
 title: 'laneq: merge queue: a ui-only class and a per-lane red hold (ops repo)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:47:00Z'
+updated_date: '2026-12-25T05:09:00Z'
 labels:
   - ops
   - research
@@ -22,6 +23,8 @@ owns:
   - "docs/process/lane-queue-plan.md"
 exclusive: []
 contracts: []
+result: "plan written (docs/process/lane-queue-plan.md) and implemented in the ops repo on agent/laneq-ops behind MERGEQ_LANEQ=1, default OFF; offline tests only, not verified live, queue untouched. Entry criteria (ui pilot go, ui job green two weeks, promoted to required) are NOT met: the flag stays off until they are, the owner merges the ops branch by hand"
+evidence: "ops repo: cd tools/tests && python3 -I test_laneq.py (9 tests), test_merge_classify.py, test_mergeq.py, test_ops3.py, test_ops4.py"
 ---
 
 ## Description
@@ -32,6 +35,6 @@ Why: placeholder. The queue is serial and a red main holds every entry; with lan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The plan names the classify rule for ui-only diffs and the gate command the worker runs for them
-- [ ] #2 It says which red verdicts hold which lanes and how the fix-red lane behaves per lane
+- [x] #1 The plan names the classify rule for ui-only diffs and the gate command the worker runs for them
+- [x] #2 It says which red verdicts hold which lanes and how the fix-red lane behaves per lane
 <!-- AC:END -->
