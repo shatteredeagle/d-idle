@@ -71,6 +71,10 @@ type Build struct {
 	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
 	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
 	Unproven bool
+	// StartSkills names skills the class gives free at level 1 that this table buys points in (data key "start_skills"):
+	// SelectBuild reads a hero as having begun on this table only when it owns them above level 1, because level 1 is
+	// the free start skill every hero of the class has (the Necromancer's Raise Skeleton, charstats StartSkill).
+	StartSkills []string
 }
 
 // Hotkey is one entry of a build's hotkey plan: bind Skill to Key on Hand ("left" or "right") from clvl FromClvl
@@ -84,14 +88,15 @@ type Hotkey struct {
 }
 
 type rawBuild struct {
-	Build      string   `json:"build"`
-	Class      string   `json:"class"`
-	Combat     string   `json:"combat"`
-	Ammo       string   `json:"ammo"`
-	Hotkeys    []Hotkey `json:"hotkeys"`
-	LadderOnly []string `json:"ladder_only"`
-	Unproven   bool     `json:"unproven"`
-	Rows       []struct {
+	Build       string   `json:"build"`
+	Class       string   `json:"class"`
+	Combat      string   `json:"combat"`
+	Ammo        string   `json:"ammo"`
+	Hotkeys     []Hotkey `json:"hotkeys"`
+	LadderOnly  []string `json:"ladder_only"`
+	Unproven    bool     `json:"unproven"`
+	StartSkills []string `json:"start_skills"`
+	Rows        []struct {
 		Clvl      int `json:"clvl"`
 		Strength  int `json:"strength"`
 		Dexterity int `json:"dexterity"`
@@ -137,7 +142,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven, StartSkills: rb.StartSkills}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
@@ -364,12 +369,16 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 			inNew[s.Skill] = true
 		}
 	}
+	startLevel := map[string]int{}
+	for _, n := range lb.StartSkills {
+		startLevel[n] = 1
+	}
 	for _, r := range lb.Rows {
 		if r.Clvl > v2Rows {
 			break
 		}
 		for _, s := range r.Skills {
-			if owned[s.Skill] > 0 && !inNew[s.Skill] {
+			if owned[s.Skill] > startLevel[s.Skill] && !inNew[s.Skill] {
 				return legacy
 			}
 		}
