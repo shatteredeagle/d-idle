@@ -1359,7 +1359,9 @@ func (f *Fighter) noteCastRefused(emitter, why string, in SafetyInput) {
 	}
 	f.skipWhy, f.skipAt = why, now
 	f.diagMu.Unlock()
-	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), in.CastGuard.Mode), "emitter", emitter, "cause", strings.TrimPrefix(why, "portal cast refused: "))
+	g := in.CastGuard
+	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), g.Mode), "emitter", emitter, "cause", strings.TrimPrefix(why, "portal cast refused: "),
+		"obsKnown", g.ObsKnown, "obsDps", int(g.ObsDps), "static", int(g.Incoming), "exposureSec", g.ExposureSec, "lifeFrac", g.LifeFrac)
 }
 
 // lifeLossRate records the life of this snapshot and returns the recent loss per second (card leavetime). The trail is
