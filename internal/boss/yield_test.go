@@ -108,8 +108,8 @@ func TestYieldEndsALongSliceInTime(t *testing.T) {
 // The restock visit at the door also goes for healing potions under the row's pullMinPotions (card sorcstandoff: the earned
 // Sorceress entered with 3 while the gate wants 6); a full belt and a full antidote kit go straight on. Two builds.
 func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
-	// The door line per class row: the Paladin keeps 6, the Sorceress equals her board gate (card sorcdoor).
-	for class, need := range map[string]int{"paladin": 6, "sorceress": 1} {
+	// The door line per class row: the Paladin equals the board gate since card paldoor (1), the Sorceress equals her board gate (card sorcdoor).
+	for class, need := range map[string]int{"paladin": 1, "sorceress": 1} {
 		for _, pots := range []int{0, 1, 3, 6} {
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
@@ -127,9 +127,9 @@ func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
 }
 
 // Card necrodoor/necrokit: the door line is 4 potions for the Necromancer, 1 for a class served by the unscoped row (Amazon),
-// and still sends the Paladin (6) back to town.
+// and, since card paldoor, the Paladin (1) too.
 func TestRestockVisitDoorLineNecroAmazon(t *testing.T) {
-	for class, need := range map[string]int{"necromancer": 4, "amazon": 1, "paladin": 6} {
+	for class, need := range map[string]int{"necromancer": 4, "amazon": 1, "paladin": 1} {
 		for _, pots := range []int{0, 1, 3, 6} {
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
