@@ -44,3 +44,7 @@ Done when: `quests.andarielGateLevel` default 0, docs/knobs.md source updated, t
 <!-- AC:BEGIN -->
 - [x] #1 `quests.andarielGateLevel` default 0 with a test on two builds (Sorceress and one other)
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED: every stored arm (night-2026-12-24-AC/AD/AF, 40 effcfg.json) has quests.andarielGateLevel 0 with source scenario-row, so the new DEFAULT is never read; needed: an Earned arm on a pin containing 77ea593a5e whose effcfg shows source default (row without the override).

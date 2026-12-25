@@ -40,3 +40,7 @@ R3 section 5.1 card 8 and section 6.1, Sonnet, size M. The lab lead has no worke
 - [x] #2 Reproduces the pre.py snapshot logic (window and cumulative cut, counters, shop classes) on synthetic fixtures and on one real arm, exactly
 - [ ] #3 LIVE: lane-lab reads one real arm folder with the command and its numbers match the hand read (and the named arms fire 3007, GS4, RN6180, Paladin 6140 within 2 percent of pre.json)
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): left. rowmetrics --panel runs on stored Earned arm SXN26709 (night-2026-12-24-AF) and its boss-run counts match a hand grep, but AC3 names arms 3007, GS4, RN6180 and Paladin 6140 within 2 percent of pre.json: those logs are not stored. Needs: a hand read of kills, hp/kill and potion counts on one stored arm, or the named arms restored.
