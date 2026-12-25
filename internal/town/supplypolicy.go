@@ -12,6 +12,9 @@ import (
 type SupplyRow struct {
 	BeltTrigger      *int `json:"beltTrigger"`
 	TripMinHPPotions *int `json:"tripMinHPPotions"`
+	// PotionsFirstGold: under this much gold buyScrolls tops portal scrolls up to one only (the rest of the gold stays for
+	// potions, which the visit buys first). Nil or 0 = today's scroll target.
+	PotionsFirstGold *int `json:"potionsFirstGold"`
 }
 
 //go:embed supplypolicy.json
@@ -54,4 +57,16 @@ func SupplyPolicy(tn *env.TownTuning, c d2.Class) (beltTrigger bool, minHP int) 
 		minHP = *row.TripMinHPPotions
 	}
 	return
+}
+
+// PotionsFirstGold is the class's gold floor under which the shop keeps a single portal scroll and leaves the rest of the
+// purse for potions. 0 (no row, no field, or town.classSupply 0) = today's scroll target.
+func PotionsFirstGold(tn *env.TownTuning, c d2.Class) int {
+	if tn.ClassSupply == 0 {
+		return 0
+	}
+	if v := supplyRows[c.String()].PotionsFirstGold; v != nil {
+		return *v
+	}
+	return 0
 }
