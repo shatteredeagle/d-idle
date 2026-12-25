@@ -1,0 +1,50 @@
+---
+id: TASK-75775
+title: 'firedefault: Fire Ball profile is the Sorceress Act 1 default (hero half)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-25T01:02:00Z'
+labels:
+  - bot
+  - feature
+  - lane-hero
+dependencies: []
+priority: high
+ordinal: 69375000
+card: "firedefault"
+no_milestone: "owner A6 decision 2026-12-24 relayed by the coordinator, class-survival study item 1"
+branch: agent/firedefault
+lane: now
+ship: on
+evidence: combat fight lines and deaths per run of level.fresh-andariel-sorc-b arms with the fire profile
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "earned lab arms: 3+ seeds level.fresh-andariel-sorc-b, Andariel killed, deaths per run under 50, writes after start 0 (lab card, not this lane)"
+started: 2026-12-24
+owns:
+  - "internal/combat/classdata/profiles.json"
+  - "internal/combat/firedefault_test.go"
+  - "internal/combat/classdata.go"
+  - "release/gates.json"
+  - "docs/knobs.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner decided (A6, 2026-12-24) Fire Ball is the Sorceress Act 1 reference. Hero half of study item 1 (docs/research/class-survival-2026-12-24.md section 8): the profile row. The plan table half (sololeveling_sorceress_leveling) is a bot-lane card. Defaults-changing: goes through the queue alone, after supplyknob and kolbotbarbmarks. Done when the default resolves to fire and the test passes; result says merged, not verified live.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A fresh Sorceress with no build named gets the fire profile for Act 1 (data row, no skill literal in Go)
+- [ ] #2 Test on two builds: default Sorceress resolves to fire; Paladin and an explicit Sorceress build (nova) unchanged
+- [ ] #3 Unknown class or build still errors, no silent fallback
+- [ ] #4 Live check: earned lab arms: 3+ seeds level.fresh-andariel-sorc-b, Andariel killed, deaths per run under 50, writes after start 0 (lab card, not this lane) (live check)
+<!-- AC:END -->
