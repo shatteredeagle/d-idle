@@ -17,6 +17,7 @@ no_milestone: "owner decision 2026-12-25 (popup), fabletrack #3 threatobs"
 branch: agent/portalms
 lane: next
 verified: U
+result: "merged, not verified live: bot.portalCastMs and bot.portalWalkMs defaults 3000 -> 2000 each (owner decision 2026-12-25, popup): the cast guard exposure is 4 s, was 6 s. Basis: lane-lab read of 101 logs (cast to town median ~2 s) and docs/research/threatobs-refusals-2026-12-25.md (the town-portal p90 of 5.6 to 18 s is a different measure). Knob is class-agnostic; the guard decision is tested for Sorceress and Paladin (TestPortalGuardTwoBuilds, one pin moved 120 -> 100 life). CFG: effcfg --app hash 2f84cfaac2d4 -> 81932c53f3f6, gates.json re-pinned. Lab proof later: paired arm, refusals per virtual hour and deaths (lane-lab)."
 evidence: "worker host, real data: go test -count=1 -p 1 ./internal/combat ./internal/env ./internal/resource ./cmd/d2bot ./tools/knobdump ok; go run ./cmd/effcfg --app before 2f84cfaac2d4 after 81932c53f3f6; tools/preflight-local.sh clean"
 owns:
   - "internal/env/tuning_bot.go"
