@@ -11,6 +11,7 @@ import (
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/gear"
+	"d2lod-bot/internal/leveler"
 )
 
 func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
@@ -98,8 +99,11 @@ func TestDefaultTableMainAttackHasAKeyInItsProfile(t *testing.T) {
 			t.Fatalf("%s: %v", c, p.Err)
 		}
 		raw, err := gear.BuildJSON(p.LevelerBuild)
-		if err != nil {
-			t.Fatalf("%s: %v", p.LevelerBuild, err)
+		if err != nil { // a SoloLeveling table (the fresh Necromancer, card necroslstart) has no gear main_attack list; its "combat" key is what the plan resolved
+			if leveler.TableCombat(p.LevelerBuild) == "" {
+				t.Fatalf("%s: %v", p.LevelerBuild, err)
+			}
+			continue
 		}
 		var tbl struct {
 			Main []gear.MainAttack `json:"main_attack"`

@@ -301,6 +301,11 @@ const (
 	// SorceressSoloLeveling is the fresh Sorceress table since 2026-12-24 (owner decision A6, card slsorcdefault): the
 	// SoloLeveling Fire Ball line, profile sorceress/fire. Its data still says "unproven" (picker label only).
 	SorceressSoloLeveling = "sololeveling_sorceress_leveling"
+	// NecromancerSoloLeveling is the fresh Necromancer table since card necroslstart (owner rule 2026-12-08 and
+	// 2026-12-20: align with SoloLeveling unless an earned run proves it bad; none has): Teeth, then Bone Spear,
+	// profile bonespear. It supersedes the pin of card necrodefault. necromancer_summoner_normal30 stays the opt-in arm by
+	// name and the table of a hero that owns a skill the new table never buys (Raise Skeleton, from clvl 2): SelectBuild.
+	NecromancerSoloLeveling = "sololeveling_necromancer_start"
 	// DruidFireV2 buys Arctic Blast and Cyclone Armor at clvl 17 and 18 (owner decision 2026-12-14, card drudefault).
 	DruidFireV2 = "druid_fire_normal30-v2"
 	// AssassinFireblastV2 buys one Fade point at clvl 18 (card assfade; owner no objection 2026-12-15).
@@ -311,7 +316,7 @@ const (
 const v2Rows = 15
 
 // freshBuild is the BUILDV2 table of a class that has one; a fresh character gets it, an existing one keeps its table.
-var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2}
+var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2, "necromancer": NecromancerSoloLeveling}
 
 // prevFresh is the fresh table a class had before its current one; a hero already running it keeps it (SelectBuild).
 var prevFresh = map[string]string{"sorceress": SorceressFireBall}
