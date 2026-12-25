@@ -1,0 +1,57 @@
+package town
+
+import (
+	_ "embed"
+	"encoding/json"
+
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
+)
+
+// SupplyRow is one class's supply override (supplypolicy.json). A nil field keeps the global knob.
+type SupplyRow struct {
+	BeltTrigger      *int `json:"beltTrigger"`
+	TripMinHPPotions *int `json:"tripMinHPPotions"`
+}
+
+//go:embed supplypolicy.json
+var supplyJSON []byte
+
+var supplyRows = func() map[string]SupplyRow {
+	raw := map[string]json.RawMessage{}
+	if err := json.Unmarshal(supplyJSON, &raw); err != nil {
+		panic("town: supplypolicy.json: " + err.Error())
+	}
+	m := map[string]SupplyRow{}
+	for k, v := range raw {
+		if k == "_why" {
+			continue
+		}
+		if _, err := d2.TraitsByName(k); err != nil { // an unknown class is an error, never a silent row
+			panic("town: supplypolicy.json: " + err.Error())
+		}
+		var r SupplyRow
+		if err := json.Unmarshal(v, &r); err != nil {
+			panic("town: supplypolicy.json " + k + ": " + err.Error())
+		}
+		m[k] = r
+	}
+	return m
+}()
+
+// SupplyPolicy returns the effective belt trigger and minimum healing potions for a class. With town.classSupply 0 (the
+// default) it is the global knobs, byte for byte; with 1 the class row of supplypolicy.json overrides them.
+func SupplyPolicy(tn *env.TownTuning, c d2.Class) (beltTrigger bool, minHP int) {
+	beltTrigger, minHP = tn.BeltTrigger > 0, tn.TripMinHPPotions
+	if tn.ClassSupply == 0 {
+		return
+	}
+	row := supplyRows[c.String()]
+	if row.BeltTrigger != nil {
+		beltTrigger = *row.BeltTrigger > 0
+	}
+	if row.TripMinHPPotions != nil {
+		minHP = *row.TripMinHPPotions
+	}
+	return
+}

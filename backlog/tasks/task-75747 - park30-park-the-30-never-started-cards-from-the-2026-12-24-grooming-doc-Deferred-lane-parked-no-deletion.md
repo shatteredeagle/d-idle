@@ -1,10 +1,13 @@
 ---
 id: TASK-75747
-title: 'park30: park the 30 never-started cards from the 2026-12-24 grooming doc (Deferred, lane parked, no deletion)'
-status: Proposed
+title: >-
+  park30: park the 30 never-started cards from the 2026-12-24 grooming doc
+  (Deferred, lane parked, no deletion)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:24:00Z'
+updated_date: '2026-12-24T19:05:00Z'
 labels:
   - docs
   - chore

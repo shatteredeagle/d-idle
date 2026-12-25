@@ -1,11 +1,11 @@
 ---
 id: TASK-52600
 title: 'w-act3b: Council target prefers the leaders (SU 26, 27, 29) over company units'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
-updated_date: '2026-12-15T20:51:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix

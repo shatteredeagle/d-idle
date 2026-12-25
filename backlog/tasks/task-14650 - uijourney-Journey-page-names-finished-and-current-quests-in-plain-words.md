@@ -33,7 +33,7 @@ owns:
   - "internal/watch/assetbudget_test.go"
   - "tools/uishots/**"
   - "tools/uishots.sh"
-evidence: "go vet ./internal/watch ./tools/uishots; go test -p 1 -count=1 ./tools/uishots: ok; go test -p 1 -count=1 -run 'TestQuestUIJS|TestChoiceUIJS|TestAssetBudget|TestQuestPanels' ./internal/watch: PASS; uishots --fit not run (needs a browser)"
+evidence: "go vet ./internal/watch ./tools/uishots; go test -p 1 -count=1 ./tools/uishots: ok; go test -p 1 -count=1 -run 'TestQuestUIJS|TestChoiceUIJS|TestAssetBudget|TestQuestPanels' ./internal/watch: PASS; uishots --fit not run (needs a browser) | 2026-12-24 verifybatch1, tip 8c98abb7e5: not run in this batch (uishots --fit journey* needs the chrome fit run; pagechecks.sh was run for TASK-17800 instead and has no journey check); stays Verify"
 result: "Offline-proven part (2026-12-17): journey/panel.js is the body of quest-list and quest-board (mountJourney import; Finished, Still ahead as a count); TestQuestUIJS (quest_ui.mjs), TestChoiceUIJS, TestAssetBudget (watch.html ceiling 184000 with reason), go vet and go test of internal/watch and tools/uishots pass. Still needs (AC2): rendered page check, 'tools/uishots.sh --fit --only journey*' on the worker host at 390x844 and 1280x800 (10 pages ok, journeydefect-small must fail)."
 exclusive: []
 contracts: []
@@ -53,3 +53,5 @@ Why: docs/research/ui-audit-2026-12-07.md finding 12 (quests live in two places,
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): not run in this batch (uishots --fit journey* needs the chrome fit run; pagechecks.sh was run for TASK-17800 instead and has no journey check); stays Verify

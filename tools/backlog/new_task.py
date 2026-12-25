@@ -26,6 +26,7 @@ The id is the next free number across this checkout, origin/main and every other
 may carry the same `branch:` (one branch, many cards, docs/backlog-howto.md): auto-done sets all of them Done.
 
 Every new card names its milestone (one per initiative, docs/backlog-howto.md "Milestones: one per initiative"):
+--worker also rewrites a `branch:` that names a lane base branch (agent/lane-*-base) or nothing to the current agent/* work branch.
 --milestone takes an id (m-5) or a title ("Vault tabs"); without it the branch name picks one from
 milestone_map.BRANCH_PREFIX, else the call stops with the list. --no-milestone REASON writes `no_milestone:` instead.
 
@@ -73,9 +74,25 @@ CREATE_HANG = (f"new_task.py: `backlog task create` did not finish in {CREATE_TI
 BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
 
 
-def current_branch():
-    r = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True)
+def current_branch(repo=HERE):
+    r = subprocess.run(["git", "-C", str(repo), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
+
+
+BASE_BRANCH = re.compile(r"agent/lane-[A-Za-z0-9._-]*-base")
+
+
+def is_work_branch(b):
+    """agent/<name> that a worker commits on and the queue merges; a lane base branch is not one."""
+    return bool(b) and bool(BRANCH.fullmatch(b)) and not BASE_BRANCH.fullmatch(b)
+
+
+def work_branch(declared, current):
+    """The `branch:` a worker card should carry: declared when it is already a work branch, else the current branch when that is one
+    (a split card made on a lane base or a harness branch), else declared unchanged (nothing better is known)."""
+    if is_work_branch(declared) or not is_work_branch(current):
+        return declared
+    return current
 
 
 def pick_branch(explicit, current):
@@ -268,6 +285,11 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     branch, note = pick_branch(a.branch, "" if a.branch else git_branch())
     if note:
         sys.stderr.write(note + "\n")
+    if a.worker:
+        fixed = work_branch(branch, git_branch())
+        if fixed != branch:
+            sys.stderr.write(f"note: --worker: branch: {branch or '(none)'} is not a work branch; writing {fixed} (the current branch)\n")
+            branch = fixed
     milestone = None
     no_ms = a.no_milestone
     if not no_ms:

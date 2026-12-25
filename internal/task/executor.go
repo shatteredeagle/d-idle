@@ -471,6 +471,8 @@ func (e *Executor) run(ctx context.Context, w World, plan Plan, s Step, r Result
 			var he *heldErr
 			if f.Kind == KindDanger && errors.As(err, &he) {
 				f.Code, f.Hold = he.code, true
+			} else if code := gateRefusalCode(err.Error()); f.Kind == KindDanger && code != "" {
+				f.Code, f.Hold = code, true
 			}
 		}
 		r.Err = err
@@ -723,4 +725,17 @@ func (e *Executor) handleFault(plan Plan, s Step, f *Fault, r Result) Result {
 		return r
 	}
 	return e.failure(plan, s, r, f.Why)
+}
+
+// gateRefusalCode names the board code of a danger fault that is a gate refusal, not a death or a too-weak abort: the
+// quest executor's "not ready (...)" and the route guard's "skipped (route, not a death)". Such a refusal is a hold
+// (no strike toward the 3-try park); "" says it is a real fault. Card giveupfix (V: Druid 6727 bot.log, 2026-12-24).
+func gateRefusalCode(why string) string {
+	switch {
+	case strings.Contains(why, ", not a death)"):
+		return "route_closed"
+	case strings.Contains(why, "not ready ("):
+		return "too_weak"
+	}
+	return ""
 }

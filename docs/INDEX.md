@@ -1130,6 +1130,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [codegraph.md](agents/codegraph.md): Optional code-graph helper (status: optional read-only helper for lane sessions on the worker host (card codegraphdeploy). Owner keep decision...)
 - [domain.md](agents/domain.md): Domain docs: single-context
 - [issue-tracker.md](agents/issue-tracker.md): Issue tracker: Backlog.md tasks (status: current since OpenSpec removal stage 4. Work is tracked as Backlog.md tasks...)
+- [lane-worktrees.md](agents/lane-worktrees.md): Lane session worktrees are never removed (status: current (card lanesafe, 2026-12-24).)
 - [rules-short.md](agents/rules-short.md): Agent rules, short (stable path; every brief links this file) (status: current (TASK-310). Replaces the per-session "overnight-rules" scratchpad file that was missing in later...)
 - [triage-labels.md](agents/triage-labels.md): Triage labels
 - [api-agent-cookbook.md](api-agent-cookbook.md): API-credit runner cookbook: command forms that work (status: current (card apicookbook). Evidence (V): the stream logs of seven decomposition jobs on the API-credit...)
@@ -1249,6 +1250,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-routing-2026-12-05.md](process/lab-routing-2026-12-05.md): Lab routing: which job goes where (card venuslab, 2026-12-05) (status: current. Owner request 2026-12-05: the desktop worker ran at load 49 on 16 cores with 15 agents, so lab...)
 - [labdriver-migration.md](process/labdriver-migration.md): Migrating the earned-run driver to tools/labdriver (status: current (card labdriver2, 2026-12-10). Follows `docs/process/lab-driver.md` (the design; section 7 there...)
 - [labels-and-claims.md](process/labels-and-claims.md): Labels and claims: what a run may be called (status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: docs/cheats.md,...)
+- [lane-queue-plan.md](process/lane-queue-plan.md): Lane queue plan: a ui-only class and a per-lane red hold (status: plan, implemented in the private ops repo behind a flag that is OFF (card laneq, TASK-74488; ops branch...)
 - [lane-supervisor.md](process/lane-supervisor.md): Lane session supervisor (status: new (card lanesup, 2026-12-16). Script `tools/lanes/supervise.sh`, test `tools/lanes/supervise_test.sh`....)
 - [layout-read.md](process/layout-read.md): Level layout read (K1, ADR 0022) (status: current (2026-11-20). Tags: V = verified (say how), U = unverified.)
 - [levelplan-all-classes-program-2026-12-10.md](process/levelplan-all-classes-program-2026-12-10.md): Program spec: a level plan for every class (0.1.9 Group 2) (status: plan, docs only, nothing run, no data changed. Tags: V = read in a file this run (named), S = from a doc...)
@@ -1844,6 +1846,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postfix-soak2-analysis.md](probes/postfix-soak2-analysis.md): postfix-soak2 analysis: root causes of F1 to F6, the walking share and a ranked fix-card list (card... (status: current. Offline study of the finished Gate 1 soak 2 (postfix-soak2.md, origin/main 0b0bdb2, one seed, 2 h...)
 - [postfix-soak2.md](probes/postfix-soak2.md): postfix-soak2: Gate 1 of the d2d gate ladder on current main (2026-10-31) (status: current. One finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill), n=1 seed, not a...)
 - [postponed-triggers-2026-12-22.md](probes/postponed-triggers-2026-12-22.md): Postponed-item triggers of R3-final 4.2, first check, 2026-12-22 (status: current, 2026-12-22. Card `trigcheck` (TASK-75360), tracker TASK-75278 box 14. Home of the trigger list...)
+- [postponed-triggers-2026-12-25.md](probes/postponed-triggers-2026-12-25.md): Postponed-item triggers of R3-final 4.2, re-check 2026-12-25 (status: current, 2026-12-25. Card `trigrecheck` (TASK-75780), tracker TASK-75278 box 14. Re-check of...)
 - [potgrade-2026-12-06.md](probes/potgrade-2026-12-06.md): potgrade: in-fight belt refill and potion grade (card potgrade, 2026-12-06)
 - [potion-open-questions-2026-12-11.md](probes/potion-open-questions-2026-12-11.md): Potion study: two open questions (2026-12-11) (status: research note, docs only, nothing run live. Follows...)
 - [potiontier-study-2026-12-23.md](probes/potiontier-study-2026-12-23.md): potiontier study: why the clvl 19 Amazon (seed 6212) bought only Minor Healing (2026-12-23) (status: current. Card potiontier (TASK-75547), study only, no code changed. Source finding:...)

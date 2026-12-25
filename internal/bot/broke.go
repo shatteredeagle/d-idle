@@ -77,7 +77,7 @@ func (r *Runner) updateRecovery(s *d2.Snapshot) bool {
 	v := resource.RecoveryCheck(resource.RecoveryInput{
 		Gold: in.Gold, Shortfall: resource.KitShortfall(in.HasTP, healing, mana, t), Sellable: in.Sellable,
 		SellMin: r.e.Tune.Bot.SellMinItems, Now: r.e.Clock.Now(), Since: b.since, LastEnd: b.lastEnd, Was: b.on,
-		Force: streak >= resource.RecoveryForceDeaths, StartGold: b.startGold, Stalled: b.stalled, LowKit: resource.KitLow(healing, t),
+		Force: streak >= resource.RecoveryForceDeaths, StartGold: b.startGold, Stalled: b.stalled, LowKit: resource.KitLow(healing, t), NoPortal: !in.HasTP,
 	}, t)
 	now := r.e.Clock.Now()
 	switch {
