@@ -341,7 +341,6 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
-| portalms | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/portalms_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`internal/combat/castguard_test.go` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | quivercheck | proposed | - | `internal/town/ammo.go`<br>`internal/town/shop.go`<br>`internal/town/ammo_test.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/town/gearplayer_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
