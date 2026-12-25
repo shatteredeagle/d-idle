@@ -1,10 +1,13 @@
 ---
 id: TASK-75793
-title: 'buffbylevel: armor and aura buff groups pick by skill level, not list order (TASK-2121 AC2)'
+title: >-
+  buffbylevel: armor and aura buff groups pick by skill level, not list order
+  (TASK-2121 AC2)
 status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T16:51:00Z'
+updated_date: '2026-12-25T20:41:00Z'
 labels:
   - bot
   - feature
