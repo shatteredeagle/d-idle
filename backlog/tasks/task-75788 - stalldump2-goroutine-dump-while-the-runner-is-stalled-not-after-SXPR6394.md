@@ -38,3 +38,7 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 watchSched writes one full goroutine dump (pprof goroutine debug=2) per stall episode into the run's log dir when no runner tick happened for 60 wall seconds, and logs one line naming the file; rig test with a fake blocked tick; effcfg --app hash unchanged
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED, pin needed: the stall dump line and stall-<unix>.txt need a 60 s stall; no finished arm has a pin containing c3cb3c94f9 (only the still-running night-2026-12-24-AF arms SXBG06687, SXBG16688, SXPC6683, SXPT6684 on 8deaa178cf, no results or label yet), and 0 'stall dump' lines in the 35 finished arms read. Needed: a finished Earned arm on that pin that stalls, or a stall injected in a rig (S1).

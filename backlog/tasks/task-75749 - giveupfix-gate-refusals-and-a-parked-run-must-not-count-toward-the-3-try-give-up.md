@@ -44,3 +44,7 @@ Coordinator 2026-12-24. Evidence (U until V is confirmed): Druid R1 6727 bot.log
 - [x] #2 A run that is parked is not logged as closed by the journal while its quest is still on the list; test for two builds
 - [x] #3 The card result says what is verified live and what is not
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+FAILING IN THE LOG, keep open: night-2026-12-24-AF SXBT6715 (pin 2483a2dbbf contains merge cff4b937fc, Earned) still logs 43 'gave up after 3 tries' parks, e.g. 21:06 'quest.sisters_to_slaughter/to-catacombs: not ready: route guard (no town portal)'. The fix matches 'not ready (' and ', not a death)' (internal/task/executor.go gateRefusalCode), but this refusal text is 'not ready: ' (colon), so it still strikes. Needs a fix card for the colon form, then a new arm.
