@@ -180,6 +180,7 @@ data/seeds/heldout.d/act2verify.json  credit-runner  act2r1enter
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
+data/seeds/heldout.d/baregoldproof.json  credit-runner  baregoldproof
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof

@@ -343,7 +343,7 @@
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
-| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md` | - |
+| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -390,6 +390,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d6b312412 12-25 16:03 `Merge agent/baregoldseeds: Merge branch 'main' into baregoldseeds` (baregoldseeds)
+- 24c44de936 12-25 15:54 `Merge branch 'main' into baregoldseeds` (-)
+- ea90437bfc 12-25 15:30 `Merge branch 'main' into baregoldseeds` (-)
 - f100268bd8 12-25 15:17 `Merge agent/paldoorproof: Merge branch 'main' into paldoorproof` (paldoorproof)
 - a03cee7343 12-25 15:10 `Merge branch 'main' into paldoorproof` (-)
 - 9d34ba402a 12-25 15:03 `Merge agent/testscope: Merge branch 'main' into testscope` (testscope)
@@ -397,7 +400,4 @@
 - 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
 - 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
 - 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
-- 9a1c79d9bb 12-25 14:08 `Merge agent/baregold: Merge branch 'main' into baregold` (baregold)
-- fd79c5d66e 12-25 14:03 `Merge branch 'main' into baregold` (-)
-- 4908d6d141 12-25 14:01 `Merge agent/lab-cards-2026-12-25e: portalmsproof: lab card for the portalms refusals-per-vh pair` (lab-cards-2026-12-25e)
 <!-- statusgen:end -->
