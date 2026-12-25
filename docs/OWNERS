@@ -183,6 +183,7 @@ data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
+data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
