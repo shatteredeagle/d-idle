@@ -341,7 +341,6 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
-| stalldump2 | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go`<br>`internal/bot/loop.go` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |

@@ -1,10 +1,11 @@
 ---
 id: TASK-75788
 title: 'stalldump2: goroutine dump while the runner is stalled, not after (SXPR6394)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T16:13:00Z'
+updated_date: '2026-12-25T17:56:00Z'
 labels:
   - bot
   - bot-fix
