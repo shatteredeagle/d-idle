@@ -340,6 +340,7 @@
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | slsorcdefault | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`release/gates.json` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
+| refuselog | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/refuselog_test.go` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -388,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20da13615d 12-25 00:18 `Merge agent/refuselog: Merge branch 'main' into refuselog` (refuselog)
+- 601338e0e4 12-25 00:11 `Merge branch 'main' into refuselog` (-)
 - ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
 - e050504fe8 12-24 23:52 `Merge branch 'main' into slsorcdefault` (-)
 - 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
@@ -396,6 +399,4 @@
 - 2dfcb300b8 12-24 23:10 `Merge branch 'main' into slsorcdefault` (-)
 - 7106d9dbad 12-24 22:59 `Merge agent/lab-cards-2026-12-25: Merge branch 'main' into lab-cards-2026-12-25` (lab-cards-2026-12-25)
 - 6504a96373 12-24 22:55 `Merge branch 'main' into lab-cards-2026-12-25` (-)
-- d6c4a87a6d 12-24 22:44 `Merge agent/firedefault: Merge branch 'main' into firedefault` (firedefault)
-- e8cfc37c24 12-24 22:41 `Merge branch 'main' into firedefault` (-)
 <!-- statusgen:end -->
