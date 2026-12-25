@@ -310,7 +310,6 @@
 | slrunewords | proposed | - | `internal/advisor/advisor.go`<br>`internal/town/runewords.go` | - |
 | slprecast | proposed | - | `internal/combat/skillrows.go` | - |
 | slcharms | proposed | - | `internal/gearscore/charms.go`<br>`internal/gearscore/weights.json` | - |
-| slchoreorder | proposed | - | `internal/town/chores.go`<br>`internal/town/choreorder_test.go` | - |
 | slcountessclear | proposed | - | `internal/plandata/progression-normal.json` | - |
 | slearlygrind | proposed | - | `internal/plandata/progression-normal.json` | - |
 | slstamina | proposed | - | `internal/town/chores.go` | - |

@@ -477,8 +477,6 @@ internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/choreorder_test.go  credit-runner  slchoreorder
-internal/town/chores.go  credit-runner  slchoreorder
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/gamble.go  credit-runner  slgamble
