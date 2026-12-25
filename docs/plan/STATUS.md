@@ -216,7 +216,6 @@
 | druidstartband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/combat/druidstartband_test.go` | - |
 | druidandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
-| necroslstart | proposed | - | `internal/gear/gear.go`<br>`internal/plandata/build-necromancer_summoner_normal30.json`<br>`internal/leveler/build.go`<br>`internal/leveler/necrosummoner_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`release/gates.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/combat/barbshouts_test.go`<br>`internal/combat/tablecover_test.go` | - |
 | necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
