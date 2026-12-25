@@ -14,15 +14,17 @@ priority: medium
 ordinal: 68956000
 card: "pointtrap"
 no_milestone: "combat drill investigation"
-branch: agent/lab-cards-2026-12-17d
-result: "card only: investigation card from a lab prep run, nothing fixed"
+branch: agent/pointtrap
+result: "PARTIAL, offline, no play change, not verified live. (2) combat.traps-stand: cause named (V git): at the run commit 4d4e0ca5b assassinTick gated every trap on sp.Key != '' || RightSkill == ID; a sentry learned mid-game by the setup has no pseudo key on d2d, so planTrap saw no usable skill and laid nothing; fixed on main by fb86e1e851 (skillkey, 2026-12-17 19:06, Fighter.skillUsable), which post-dates the run: re-run the row on current main, owner lab lane (no hero code change). (1) combat.point-spell-hits: the aim code is NOT the cause (V pin test: with mana and one Blizzard point the fight loop aims 16 casts at the pack, TestPointSpellRowAimsOnlyWithMana). Zero aimed AND zero refused means aimFor never saw Blizzard: it was never the picked spell in 26 fights. Best-supported mechanism (V, docs/probes/fight-row-rebase-2026-11-29.md): the row is a one-cast mana coin, GREEN iff the opening big spell is Blizzard (35 max mana, no mana potions); but setup has granted level mana since 2026-12-04 (grantLevelMana), so for the 12-17 run this is U. Not nameable offline: needs the run journal (cmd skill ids, zone entry mana). Fix owner: lab scenario row combat.point-spell-hits in tools/provingground/scenarios/combatdrills.json (mana potions in pre.belt or pre.pack, assert aim hits over several fights), not hero code."
 partial: true
 partial_reason: "investigation card, no code change in this branch"
 lane: next
+evidence: "go test -p 1 ./internal/combat -run TestPointSpellRowAimsOnlyWithMana|TestTrapNotLaidGates; git show fb86e1e851 (assassin.go ready gate); git merge-base --is-ancestor fb86e1e851 4d4e0ca5b is false"
 verified: U
 owns:
   - "internal/combat/telem.go"
   - "internal/combat/assassin.go"
+  - "internal/combat/pointtrap_test.go"
 exclusive: []
 contracts: []
 lane_note: "bclean-todo1 2026-12-20: kept To Do; fresh lab finding of 2026-12-17 with a concrete ask (investigate before any play change)."
