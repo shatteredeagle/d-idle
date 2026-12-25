@@ -1,0 +1,15 @@
+{
+ "name": "combat.noPotionHomePct",
+ "built_by": "baregold (class-survival study 2026-12-24)",
+ "dark_since": "2026-12-25",
+ "why_off": "Barbarian R1 arms 6713/6714: 8 of 16 deaths were flat low-life walks with no potion; the rule has no measured live effect yet (U).",
+ "enable_criteria": "Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher",
+ "owner": "coordinator",
+ "review_by": "2026-12-28",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "barb-baregold",
+  "window": "2h"
+ }
+}

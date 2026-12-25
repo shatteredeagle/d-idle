@@ -1,6 +1,7 @@
 package town_test
 
 import (
+	"context"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -54,6 +55,31 @@ func TestClassSupplyTrip(t *testing.T) {
 		_, why := r.T.NeedsTrip(s)
 		if got := why == "low on healing potions"; got != c.want {
 			t.Errorf("%v on=%d: why %q, want count trip %v", c.class, c.on, why, c.want)
+		}
+	}
+}
+
+// potionsFirstGold: a Barbarian under the floor with town.classSupply 1 stops at the one scroll it carries (healBeltRig); with the knob 0, or for
+// a Sorceress (no row field), the scroll target is today's.
+func TestPotionsFirstGoldScrolls(t *testing.T) {
+	for _, c := range []struct {
+		class   d2.Class
+		on      int
+		oneOnly bool
+	}{
+		{d2.Barbarian, 0, false}, {d2.Barbarian, 1, true}, {d2.Sorceress, 1, false}, {d2.Sorceress, 0, false},
+	} {
+		r, _ := healBeltRig(t, c.class, 280)
+		r.Env.Tune.Resource.TripGoldFloor = 0
+		r.Env.Tune.Town.ClassSupply = c.on
+		r.Env.Tune.Town.TPScrollTarget, r.Env.Tune.Town.MinGoldReserve = 4, 0
+		rep, err := r.T.Chores(context.Background(), town.ChorePlan{Scrolls: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := boughtLike(rep, "Town Portal")
+		if c.oneOnly && n != 0 || !c.oneOnly && n < 2 {
+			t.Errorf("%v classSupply=%d: bought %d portal scrolls (%v), oneOnly=%v", c.class, c.on, n, rep.Bought, c.oneOnly)
 		}
 	}
 }

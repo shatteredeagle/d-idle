@@ -343,6 +343,7 @@
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | buffbylevel | proposed | - | `internal/combat/upkeep.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/buffbylevel_test.go`<br>`internal/combat/buffbylevel.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.buffByLevel.json`<br>`release/gates.json`<br>`docs/knobs.md` | - |
+| baregold | proposed | - | `internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/town/supplypolicy_test.go`<br>`internal/town/shop.go`<br>`internal/combat/safety.go`<br>`internal/combat/nopotionhome_test.go`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.noPotionHomePct.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -390,14 +391,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9a1c79d9bb 12-25 14:08 `Merge agent/baregold: Merge branch 'main' into baregold` (baregold)
+- fd79c5d66e 12-25 14:03 `Merge branch 'main' into baregold` (-)
 - 4908d6d141 12-25 14:01 `Merge agent/lab-cards-2026-12-25e: portalmsproof: lab card for the portalms refusals-per-vh pair` (lab-cards-2026-12-25e)
+- 247faafe92 12-25 13:55 `Merge origin/main into baregold; re-pin config_hash 5b6721bcbb8f` (-)
 - 7d8754e405 12-25 13:46 `Merge agent/buffbylevel: Merge branch 'main' into buffbylevel` (buffbylevel)
 - 330bb71cd6 12-25 13:41 `Merge branch 'main' into buffbylevel` (-)
 - b5043f9e13 12-25 13:30 `Merge agent/quivercheck: Merge branch 'main' into quivercheck` (quivercheck)
 - ef3ee2b1bd 12-25 13:26 `Merge branch 'main' into quivercheck` (-)
 - 046f0601e2 12-25 13:25 `Merge origin/main into buffbylevel; re-pin config_hash e5097060497e; close AC3 by design` (-)
-- 3b5a33f1a1 12-25 13:04 `Merge agent/portalms: Merge branch 'main' into portalms` (portalms)
-- cfc6da709e 12-25 12:57 `Merge branch 'main' into portalms` (-)
-- c3cb3c94f9 12-25 12:26 `Merge agent/stalldump2: Merge branch 'main' into stalldump2` (stalldump2)
-- 716aef55d5 12-25 12:20 `Merge branch 'main' into stalldump2` (-)
+- cc4e5ed94e 12-25 13:17 `baregold: merge origin/main, config_hash b0fcae793bd1` (-)
 <!-- statusgen:end -->
