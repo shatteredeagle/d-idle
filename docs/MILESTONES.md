@@ -15,6 +15,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-26 | Live drill with a standing Fallen |
+| combat.darkMarks | dark | 2026-12-24 | 2026-12-27 | Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse |
 | town.classSupply | dark | 2026-12-24 | 2026-12-27 | Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
@@ -49,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1564 | 1147 | 1 | 0 | 252 | 0 | 128 | 73% | 2026-12-25 | 520 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1568 | 1147 | 1 | 0 | 254 | 0 | 130 | 73% | 2026-12-25 | 524 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-10 Backlog and merge tooling | 110 | 102 | 0 | 0 | 4 | 0 | 4 | 93% | 2026-12-24 | 12 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74488 laneq |
 | m-18 Upstream PRs (decomp) | 168 | 167 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 197 | 0 | 0 | 21 | 0 | 38 | 76% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
@@ -63,7 +64,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 7 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 48 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
+| m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 45 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 119 | 0 | 0 | 25 | 0 | 2 | 80% | 2026-12-16 | 31 | TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |

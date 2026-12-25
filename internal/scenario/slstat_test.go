@@ -30,7 +30,7 @@ func TestSlstatRows(t *testing.T) {
 		pre, class, recert, ctlBuild, armBuild string
 	}{
 		{"pal", "Paladin", "level.fresh-andariel-b-recert", "paladin-normal30", "sololeveling_paladin_start"},
-		{"sorc", "Sorceress", "level.fresh-andariel-sorc-b-recert", "sorceress_normal30", "sololeveling_sorceress_start"},
+		{"sorc", "Sorceress", "level.fresh-andariel-sorc-b-recert", "sorceress_normal30", "sololeveling_sorceress_leveling"},
 	} {
 		ctl, arm := byID["level.slstat-"+c.pre+"-control"], byID["level.slstat-"+c.pre+"-sl"]
 		var base Scenario
