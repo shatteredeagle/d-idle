@@ -141,7 +141,6 @@ backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs
 backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md  credit-runner  classchain
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
-backlog/tasks/task-75767 - supplyarm-earned-arms-of-Barbarian-Amazon-Necromancer-with-town.classSupply-on-vs-off.md  credit-runner  supplyknob
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -173,7 +172,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
-data/darklaunch/town.classSupply.json  credit-runner  supplyknob
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -182,6 +180,7 @@ data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
+data/seeds/heldout.d/firesorcseeds.json  credit-runner  firesorcrows
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
@@ -207,7 +206,6 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
-docs/knobs.md  credit-runner  supplyknob
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -384,7 +382,6 @@ internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
-internal/env/tuning_town.go  credit-runner  supplyknob
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  necroslstart
@@ -482,7 +479,6 @@ internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  slchoreorder
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
-internal/town/chores.go  credit-runner  supplyknob
 internal/town/gamble.go  credit-runner  slgamble
 internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -490,11 +486,7 @@ internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/supplypolicy.go  credit-runner  supplyknob
-internal/town/supplypolicy.json  credit-runner  supplyknob
-internal/town/supplypolicy_test.go  credit-runner  supplyknob
 release/gates.json  credit-runner  census1-bot
-release/gates.json  credit-runner  supplyknob
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
@@ -512,12 +504,15 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/golden  live-agent  act2quests
+tools/provingground/golden/setup-banked.tsv  credit-runner  firesorcrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/act2verify.json  credit-runner  firesorcrows
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  firesorcrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
@@ -539,6 +534,7 @@ tools/provingground/scenarios/slportal35.json  credit-runner  slportal35
 tools/provingground/scenarios/slpotlock.json  credit-runner  slpotlock
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
+tools/provingground/scenarios/slstat.json  credit-runner  firesorcrows
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 ui/lib/data/  credit-runner  uiclient

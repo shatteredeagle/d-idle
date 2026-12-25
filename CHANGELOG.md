@@ -46,6 +46,13 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into firesorcrows <!--sg:agent/firesorcrows-->
+- Merge branch 'main' into branchrewrite <!--sg:agent/branchrewrite-->
+- Merge branch 'main' into verifybatch1 <!--sg:agent/verifybatch1-->
+- Merge branch 'main' into board-1224c <!--sg:agent/board-1224c-->
+- Merge branch 'main' into supplywire2 <!--sg:agent/supplywire2-->
+- Merge branch 'main' into pointtrap <!--sg:agent/pointtrap-->
+- Merge branch 'main' into supplywire <!--sg:agent/supplywire-->
 - Merge branch 'main' into supplyknob <!--sg:agent/supplyknob-->
 - Merge branch 'main' into kolbotbuffs <!--sg:agent/kolbotbuffs-->
 - Merge branch 'main' into driftdfix <!--sg:agent/driftdfix-->

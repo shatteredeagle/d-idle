@@ -3,7 +3,7 @@ id: TASK-391
 title: >-
   beltfix: belt layout keeps healing columns, repairs mana-filled belts, drinks
   from the pack
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-12T23:58:00Z'
@@ -38,6 +38,8 @@ contracts: []
 result: "root cause V (sandbox log): belt read as 4 slots with 6 boxes in use, free count negative, fill/shop/pickup all idle; fixed by a slot floor, a layout rule in PlaceFor (planned columns per kind from the class band), a town repair that moves surplus mana to the pack, and an emergency pack drink (right click) below combat.drinkRejuvPct. Verified offline only (Paladin and Sorceress); pack drink on d2d not verified live. closecards3 Remaining (live): #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check pack drink on d2d. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: "next"
 live_check: "hero with a mixed belt takes a pack drink on d2d: success = pack drink log line, belt layout keeps the healing columns, free count never negative; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
+evidence: "2026-12-24 verifybatch1, tip 8c98abb7e5: stored Earned logs (writes 0, GREEN): S2 Sorceress 6114 pin f72e6fe6d2 'combat potion: pack drink' 304 lines (first 2026-12-24T11:56:38 healing), P2 Paladin 6210 pin 34dbb43e24 8 lines; 0 hits of beltFree=- or negative slots in both; shop potion plan lines keep beltHP and beltMP columns (beltHP 4 to 6, beltMP 2)"
+verified: live
 ---
 
 ## Description
@@ -55,5 +57,7 @@ SURVIVAL: belt held 6 mana and 0 healing, pack held 2 healing, no healing drink 
 - [x] #3 town repair moves surplus mana out and fills healing
 - [x] #4 emergency pack drink when the belt has no healing
 - [x] #5 wiring and loot tests
-- [ ] #6 live check: pack drink on d2d
+- [x] #6 live check: pack drink on d2d
 <!-- AC:END -->
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): stored Earned logs (writes 0, GREEN): S2 Sorceress 6114 pin f72e6fe6d2 'combat potion: pack drink' 304 lines (first 2026-12-24T11:56:38 healing), P2 Paladin 6210 pin 34dbb43e24 8 lines; 0 hits of beltFree=- or negative slots in both; shop potion plan lines keep beltHP and beltMP columns (beltHP 4 to 6, beltMP 2)

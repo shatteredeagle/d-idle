@@ -21,7 +21,7 @@ lane: next
 live_check: "In an Earned run that reaches the Andariel boss runner (Paladin or Sorceress row of andyrecert), grep the bot log for the boss runner's retreat-check lines ('combat staged' / 'boss view') and compare the game-time gap between two checks from the journal vtMs field; success: gap about the row sliceMs (1 s game time), not about 10 s as in docs/probes/sorc-standoff-2026-12-07.md. Runs 6140 and 3007 have the lines but their per-check game-time gap was not computed."
 verified: U
 ship: on
-evidence: "lab bot log of a staged boss fight: the game time between two boss runner retreat checks is about the row's sliceMs (1 s), not about 10 s as in docs/probes/sorc-standoff-2026-12-07.md; TestSliceCadenceIsGameTime"
+evidence: "lab bot log of a staged boss fight: the game time between two boss runner retreat checks is about the row's sliceMs (1 s), not about 10 s as in docs/probes/sorc-standoff-2026-12-07.md; TestSliceCadenceIsGameTime | 2026-12-24 verifybatch1, tip 8c98abb7e5: S2 and P2 have 'boss view' (Blood Raven shown) and 'combat staged' lines but the boss-view lines carry no vtMs and no Andariel boss-runner gap was computed from the journal; not shown, stays Verify"
 owns:
   - "internal/gclock/clocktimeout.go"
   - "internal/gclock/clocktimeout_test.go"
@@ -55,3 +55,5 @@ Why: the boss runner reads its retreat line between Attack slices, and the slice
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): S2 and P2 have 'boss view' (Blood Raven shown) and 'combat staged' lines but the boss-view lines carry no vtMs and no Andariel boss-runner gap was computed from the journal; not shown, stays Verify
