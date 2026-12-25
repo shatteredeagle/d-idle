@@ -18,7 +18,8 @@ branch: agent/firesorcrows
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: recert, slstat arm (level.slstat-sorc-sl), act2v.sorceress.r1.fresh and both slmerc-sorc rows now use sololeveling_sorceress_leveling (Fire Ball); slstat Sorceress control stays sorceress_normal30; seeds 6736-6739 registered in firesorcseeds.json; setup-banked golden regenerated; slstat and slmerc tests updated"
+evidence: "go test -count=1 -p 1 ./internal/scenario ./internal/plandata green; go run ./cmd/d2scenario setup-golden clean; tools/preflight-local.sh clean"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a 4-seed smoke of act2v.sorceress.r1.fresh on the new build reaches Lut Gholein or at least starts without a scenario-load error"
@@ -29,6 +30,9 @@ owns:
   - "tools/provingground/scenarios/act2verify.json"
   - "data/seeds/heldout.d/firesorcseeds.json"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "internal/scenario/slstat_test.go"
+  - "internal/scenario/slmerc_test.go"
+  - "tools/provingground/scenarios/slmerc.json"
 exclusive: []
 contracts: []
 ---
@@ -41,7 +45,7 @@ Owner decision 2026-12-24 (coordinator message): Fire Ball = build sololeveling_
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rows level.fresh-andariel-sorc-b-recert, level.slstat-sorc-sl, level.slstat-sorc-control and act2v.sorceress.r1.fresh use build sololeveling_sorceress_leveling (data only, no code, no config hash change; the Nova start table sololeveling_sorceress_start stays in plandata, opt-in)
-- [ ] #2 Fresh seeds for act2v.sorceress.r1.fresh registered BEFORE any run in data/seeds/heldout.d/firesorcseeds.json (proposed 6736 6737 6738 6739, unspent; 6704-6707 ran on Nova); matrix updated; setup-banked golden regenerated if the check demands it; tools/preflight-local.sh clean
+- [x] #1 Rows level.fresh-andariel-sorc-b-recert, level.slstat-sorc-sl, level.slstat-sorc-control and act2v.sorceress.r1.fresh use build sololeveling_sorceress_leveling (data only, no code, no config hash change; the Nova start table sololeveling_sorceress_start stays in plandata, opt-in)
+- [x] #2 Fresh seeds for act2v.sorceress.r1.fresh registered BEFORE any run in data/seeds/heldout.d/firesorcseeds.json (proposed 6736 6737 6738 6739, unspent; 6704-6707 ran on Nova); matrix updated; setup-banked golden regenerated if the check demands it; tools/preflight-local.sh clean
 - [ ] #3 Live check: a 4-seed smoke of act2v.sorceress.r1.fresh on the new build reaches Lut Gholein or at least starts without a scenario-load error (live check)
 <!-- AC:END -->

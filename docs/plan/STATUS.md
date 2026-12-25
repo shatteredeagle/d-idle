@@ -339,7 +339,7 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| firesorcrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/slstat.json`<br>`tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/firesorcseeds.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| firesorcrows | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/slstat.json`<br>`tools/provingground/scenarios/act2verify.json`<br>`data/seeds/heldout.d/firesorcseeds.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/scenario/slstat_test.go`<br>`internal/scenario/slmerc_test.go`<br>`tools/provingground/scenarios/slmerc.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -386,6 +386,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 37907bf76d 12-24 22:22 `Merge agent/firesorcrows: Merge branch 'main' into firesorcrows` (firesorcrows)
+- 373a4545e9 12-24 22:17 `Merge branch 'main' into firesorcrows` (-)
 - 74ae8aa698 12-24 22:01 `Merge agent/kolbotbarbmarks: Merge branch 'main' into kolbotbarbmarks` (kolbotbarbmarks)
 - fb06364290 12-24 21:56 `Merge branch 'main' into kolbotbarbmarks` (-)
 - 716cd94da0 12-24 21:44 `Merge agent/firesorcrows: Merge branch 'main' into firesorcrows` (firesorcrows)
@@ -394,6 +396,4 @@
 - cee2b9cce2 12-24 21:25 `Merge branch 'main' into branchrewrite` (-)
 - 4a3bfd8005 12-24 21:10 `Merge agent/verifybatch1: Merge branch 'main' into verifybatch1` (verifybatch1)
 - 3676c69ad4 12-24 20:51 `Merge branch 'main' into verifybatch1` (-)
-- 37da8da0e1 12-24 20:47 `Merge agent/board-1224c: Merge branch 'main' into board-1224c` (board-1224c)
-- d4726d76b0 12-24 20:43 `Merge branch 'main' into board-1224c` (-)
 <!-- statusgen:end -->
