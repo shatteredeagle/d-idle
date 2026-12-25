@@ -288,6 +288,8 @@ internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/kitgate.go  credit-runner  supplywire
 internal/bot/kitrelax.go  credit-runner  supplywire
+internal/bot/kitrelax_test.go  credit-runner  supplywire
+internal/bot/kitrelaxdefault_test.go  credit-runner  supplywire
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
@@ -304,6 +306,7 @@ internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
+internal/bot/supplywire_test.go  credit-runner  supplywire
 internal/bot/ticklog_test.go  credit-runner  shadowout
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
