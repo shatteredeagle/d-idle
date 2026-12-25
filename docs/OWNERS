@@ -184,6 +184,8 @@ data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
+data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
+data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
