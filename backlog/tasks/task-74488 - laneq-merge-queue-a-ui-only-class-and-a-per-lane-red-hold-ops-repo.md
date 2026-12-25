@@ -1,10 +1,11 @@
 ---
 id: TASK-74488
 title: 'laneq: merge queue: a ui-only class and a per-lane red hold (ops repo)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:47:00Z'
+updated_date: '2026-12-25T05:09:00Z'
 labels:
   - ops
   - research

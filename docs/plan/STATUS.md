@@ -157,7 +157,6 @@
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | dlv-mark | deferred | - | `internal/combat/` | - |
 | dlv-cleanup | deferred | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
-| laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | mgonejob | deferred | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
