@@ -1,0 +1,18 @@
+{
+ "quiverproof_amazon": {
+  "key": "quiverproof",
+  "decided": "2026-12-25 (coordinator brief, proof plan of card quivercheck TASK-75802)",
+  "registered_before_any_run": true,
+  "claim": "Paired Amazon arm for quivercheck (bow bought without arrow money, bow worn without ammo) on row act2v.amazon.r1.fresh (SoloLeveling start table, same row as seeds 6716-6719): control tree c46da2bb86 (main before the quivercheck merge b5043f9e13), treatment tree b5043f9e13 (the merge). Read: count of 'launcher without quiver' lines per arm. A seed spent on one tree is spent for the other, so each arm gets its own seed; the row keeps its own matrix and is not edited.",
+  "seeds": {
+   "amazon_quiver_control_c46da2bb86": [
+    6685
+   ],
+   "amazon_quiver_treatment_b5043f9e13": [
+    6686
+   ]
+  },
+  "judge": "runner judgment of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED",
+  "note": "One seed per arm is a read, not a verdict. Checked never run: same checks as portalmsproof (registers, git grep -w, git log --all -G only tick counters and a count in a research note, run caches)."
+ }
+}

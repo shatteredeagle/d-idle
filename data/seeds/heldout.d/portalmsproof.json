@@ -1,0 +1,18 @@
+{
+ "portalmsproof_sorceress": {
+  "key": "portalmsproof",
+  "decided": "2026-12-25 (coordinator brief, card portalmsproof TASK-75804)",
+  "registered_before_any_run": true,
+  "claim": "Paired Fire Ball Sorceress proof of portalms (bot.portalCastMs and bot.portalWalkMs 3000 to 2000) on row level.fresh-andariel-sorc-b: control tree b324610be8 (main before #4324), treatment tree c46da2bb86 (main with portalms). A seed spent on one tree is spent for the other, so each arm gets its own seed; the row keeps its own matrix and is not edited, the proof passes the seed per run.",
+  "seeds": {
+   "sorc_portalms_control_b324610be8": [
+    6683
+   ],
+   "sorc_portalms_treatment_c46da2bb86": [
+    6684
+   ]
+  },
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED",
+  "note": "One seed per arm is a read, not a verdict. Checked never run: absent from every data/seeds register of every branch and worktree, from git grep -w of every ref, and from every file or dir name under the andyrecert and tick caches; git log --all -G hits are tick counters in a recorded d2d trace and a count in a research note, not seeds."
+ }
+}

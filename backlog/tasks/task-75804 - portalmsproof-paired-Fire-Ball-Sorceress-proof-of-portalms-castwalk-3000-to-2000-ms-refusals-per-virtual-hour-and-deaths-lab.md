@@ -14,15 +14,18 @@ priority: medium
 ordinal: 69382000
 card: "portalmsproof"
 no_milestone: "portalms proof, coordinator request 2026-12-25"
-branch: agent/lab-cards-2026-12-25e
+branch: agent/seedsbatch
 lane: next
 partial: true
 partial_reason: "card only, nothing run yet"
-result: "not started: card only"
+result: "seeds registered, nothing run: portalmsproof 6683 (control b324610be8) and 6684 (treatment c46da2bb86); Amazon quivercheck pair 6685 (control c46da2bb86) and 6686 (treatment b5043f9e13) in quiverproof.json. Not verified live."
 verified: U
+evidence: "python3 -I data/seeds/check.py clean; go test -count=1 -p 1 ./internal/scenario ok"
 controls: TODO
 owns:
   - "docs/probes/portalmsproof-2026-12-25.md"
+  - "data/seeds/heldout.d/portalmsproof.json"
+  - "data/seeds/heldout.d/quiverproof.json"
 exclusive: []
 contracts: []
 ---
