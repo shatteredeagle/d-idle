@@ -339,7 +339,6 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| firedefault | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/firedefault_test.go`<br>`internal/combat/classdata.go`<br>`release/gates.json`<br>`docs/knobs.md`<br>`internal/combat/profileid_test.go`<br>`internal/combat/sim_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |

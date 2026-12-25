@@ -1,10 +1,11 @@
 ---
 id: TASK-75775
 title: 'firedefault: Fire Ball profile is the Sorceress Act 1 default (hero half)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:02:00Z'
+updated_date: '2026-12-25T04:08:00Z'
 labels:
   - bot
   - feature
