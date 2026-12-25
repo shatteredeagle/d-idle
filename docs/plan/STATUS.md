@@ -342,6 +342,7 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
+| paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -388,6 +389,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ef5a6467d8 12-25 11:55 `Merge agent/lab-cards-2026-12-25d: paldoorproof: lab card for the pullMinPotions 6 vs 1 pair` (lab-cards-2026-12-25d)
 - 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
 - 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
 - 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
@@ -397,5 +399,4 @@
 - 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
 - dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
 - dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
-- 1d58572ecf 12-25 08:41 `Merge branch 'main' into sidecarglob` (-)
 <!-- statusgen:end -->
