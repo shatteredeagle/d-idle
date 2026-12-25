@@ -34,6 +34,7 @@ owns:
   - "internal/buildfile/sorcatk_test.go"
   - "cmd/d2bot/class_test.go"
   - "cmd/d2bot/sorcready_test.go"
+  - "cmd/d2bot/autoallocwire_test.go"
   - "tools/provingground/golden/setup-played.tsv"
   - "release/gates.json"
 exclusive: []
