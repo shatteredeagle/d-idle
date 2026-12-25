@@ -30,6 +30,9 @@ owns:
   - "tools/provingground/scenarios/act2verify.json"
   - "data/seeds/heldout.d/firesorcseeds.json"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "internal/scenario/slstat_test.go"
+  - "internal/scenario/slmerc_test.go"
+  - "tools/provingground/scenarios/slmerc.json"
 exclusive: []
 contracts: []
 ---
