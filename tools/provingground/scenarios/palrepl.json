@@ -21,11 +21,11 @@
      "Paladin"
     ],
     "seeds": [
-     6146,
-     6147,
-     6160,
-     6161,
-     6162
+     6393,
+     6394,
+     6395,
+     6396,
+     6397
     ]
    },
    "pre": {
@@ -48,7 +48,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card palrepl (TASK-75299, owner decision D4 2026-12-21): ONE earned replication of the two SoloLeveling earned kills (seeds 6140, 6141) on the current tip, with exactly two scenario knobs beyond the build: leveler.gearScore 1 and quests.andarielGateLevel 0; every other knob is the shipped default. 5 further seeds registered in data/seeds/heldout.d/palrepl.json (and spare_seeds of andyrecert.json) before any run. Metric: at least 2 of 5 earned kills with writes after start 0 (card palsldefault reads this). No default is changed here (TASK-75300). Not an official row.",
+   "notes": "Card palrepl (TASK-75299, owner decision D4 2026-12-21): ONE earned replication of the two SoloLeveling earned kills (seeds 6140, 6141) on the current tip, with exactly two scenario knobs beyond the build: leveler.gearScore 1 and quests.andarielGateLevel 0; every other knob is the shipped default. 5 further seeds (6393-6397, never run; the first five 6146 6147 6160 6161 6162 were spent on 2026-12-18) registered in data/seeds/heldout.d/palrepl.json before any run. Metric: at least 2 of 5 earned kills with writes after start 0 (card palsldefault reads this). No default is changed here (TASK-75300). Not an official row.",
    "assert": [
     {
      "kind": "no_writes"

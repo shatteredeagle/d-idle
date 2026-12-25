@@ -4,7 +4,26 @@
   "decided": "2026-12-21 (owner decision D4, card palrepl TASK-75299)",
   "registered_before_any_run": true,
   "claim": "One earned replication on the current tip of the two SoloLeveling kills (6140, 6141): fresh Paladin, sololeveling_paladin_start, scenario knobs leveler.gearScore 1 and quests.andarielGateLevel 0 only (row level.fresh-andariel-b-palrepl), writes after start 0. Pass: at least 2 of the 5 seeds are Earned Andariel kills.",
-  "seeds": {"paladin": [6146, 6147, 6160, 6161, 6162]},
-  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED"
+  "seeds": {
+   "paladin": [
+    6393,
+    6394,
+    6395,
+    6396,
+    6397
+   ]
+  },
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED",
+  "spent_seeds": {
+   "paladin": [
+    6146,
+    6147,
+    6160,
+    6161,
+    6162
+   ],
+   "note": "First five of the card, all run in night-2026-12-18-L (SXP<seed> arms): 6146 6147 6160 6162 GREEN seed_spent true, 6161 VOID (unspent, but dropped so the replication reads fresh seeds only). Not eligible for an Earned label of this replication."
+  },
+  "replaced": "2026-12-25 (coordinator brief, card palrepl, branch agent/palrepl2): seeds replaced by five never-run seeds, registered before any run. Checked against every data/seeds register, the whole repo (git grep), the andyrecert and tick run caches (no file or dir name carries them). The unspent paladin-b-recert spares were exhausted: every one except 6167 (no run record, but already a spare of andyrecert_g1) was run (6142-6145 and 6163-6166 on night-2026-12-18, 6168 6169 act2 row), so new numbers were taken."
  }
 }

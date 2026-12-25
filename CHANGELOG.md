@@ -46,6 +46,8 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palrepl2 <!--sg:agent/palrepl2-->
+- Merge branch 'main' into slchoreorder <!--sg:agent/slchoreorder-->
 - sidecarglob: lab bug card, sidecar globs level* only <!--sg:agent/lab-cards-2026-12-25b-->
 - Merge branch 'main' into act2r1enter <!--sg:agent/act2r1enter-->
 - Merge branch 'main' into malusgold <!--sg:agent/malusgold-->
