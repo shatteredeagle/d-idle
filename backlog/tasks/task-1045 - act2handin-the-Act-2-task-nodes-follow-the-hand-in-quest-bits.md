@@ -11,8 +11,7 @@ labels:
   - bug
   - lane-bot
 milestone: m-16
-dependencies:
-  - TASK-1044
+dependencies: []
 priority: medium
 ordinal: 507000
 card: "act2handin"
