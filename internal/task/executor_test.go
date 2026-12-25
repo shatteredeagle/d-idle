@@ -15,7 +15,9 @@ func TestGateRefusalDangerIsNoStrike(t *testing.T) {
 	}{
 		{"refused (too_weak): area not allowed now: Cellar Level 1 (21): skipped (route, not a death)", true},
 		{"not ready (potions): early road", true},
+		{"quest.sisters_to_slaughter/to-catacombs: not ready: route guard (no town portal)", true},
 		{"too weak for the Cellar", false},
+		{"died on the way to the Cellar", false},
 	}
 	for _, class := range []string{"Druid", "Paladin"} {
 		for _, c := range cases {

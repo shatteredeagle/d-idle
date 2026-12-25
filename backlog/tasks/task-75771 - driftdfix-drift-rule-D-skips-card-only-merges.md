@@ -1,7 +1,7 @@
 ---
 id: TASK-75771
 title: 'driftdfix: drift rule D skips card-only merges'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T23:09:00Z'
@@ -27,7 +27,7 @@ owns:
   - "tools/backlog/test_drift.py"
 exclusive: []
 contracts: []
-evidence: python3 -I tools/backlog/test_drift.py (14 OK); python3 -I tools/backlog/drift.py --json before D=208 after D=113
+evidence: "python3 -I tools/backlog/test_drift.py (14 OK); python3 -I tools/backlog/drift.py --json before D=208 after D=113; verified offline 2026-12-25 (verifysprint): python3 -I tools/backlog/test_drift.py prints OK on origin/main tree; merge cc5c96bed0"
 ---
 
 ## Description
@@ -41,5 +41,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 Rule D skips merges that touch only backlog/ and generated shared files
 - [x] #2 Drift summary line counts cards merged under 7 days ago and not Done
 - [x] #3 test_drift.py covers both
-- [ ] #4 Live check: n/a offline tool; python3 -I tools/backlog/test_drift.py (live check)
+- [x] #4 Live check: n/a offline tool; python3 -I tools/backlog/test_drift.py (live check)
 <!-- AC:END -->

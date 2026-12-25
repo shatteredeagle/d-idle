@@ -1,7 +1,7 @@
 ---
 id: TASK-9702
 title: 'choiceservice: item service verbs as the board choice source, three choice chunks, push on first appearance'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-07T19:00:00Z'
@@ -17,8 +17,8 @@ ordinal: 970200
 card: "choiceservice"
 no_milestone: "imbue and socket choice UI, card C2 of docs/design/imbue-socket-ui-2026-12-07.md"
 branch: agent/choiceservice
-lane: later
-lane_note: "depends on the item-service live check (TASK-9301); not on the Act 1 gate route"
+lane: parked
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on TASK-9301 (itemsvc engine capability); reopen after it passes"
 live_check: "After TASK-9301 passes: an earned Paladin at the Charsi imbue chunk resolves the choice through talk.Choices (item service verbs), logs one feed line and one alert, and the spend is verified by reward state; dialogue-flow fallback when the cap is absent."
 verified: U
 owns:

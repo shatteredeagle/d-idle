@@ -1,7 +1,7 @@
 ---
 id: TASK-9503
 title: 'choiceboard: awaiting_choice board state, choose routes and reward-state verified spend'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-07T18:00:00Z'
@@ -17,8 +17,8 @@ ordinal: 951000
 card: "choiceboard"
 no_milestone: "imbue and socket choice UI, card C1 of docs/design/imbue-socket-ui-2026-12-07.md"
 branch: agent/choiceboard
-lane: later
-lane_note: "depends on the item-service live check (TASK-9301); the choice chain is not on the Act 1 gate route"
+lane: parked
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on TASK-9301 (itemsvc engine capability); reopen after it passes"
 live_check: "After TASK-9301 passes: one hero with a pending imbue choice shows board state awaiting_choice, choose posts confirm:true with a nonce, and the reward state confirms the spend (journal choice-waiting event once per quest and chunk). Needs a real Charsi hand-in."
 verified: U
 owns:
