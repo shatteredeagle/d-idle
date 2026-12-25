@@ -340,7 +340,7 @@
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
-| sidecarwire | proposed | - | `tools/provingground/sidecar` | - |
+| sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -388,6 +388,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f57cac918 12-24 23:36 `Merge agent/sidecarwire: sidecarwire: call wire.sh from andyrecert.sh run_one` (sidecarwire)
 - 7106d9dbad 12-24 22:59 `Merge agent/lab-cards-2026-12-25: Merge branch 'main' into lab-cards-2026-12-25` (lab-cards-2026-12-25)
 - 6504a96373 12-24 22:55 `Merge branch 'main' into lab-cards-2026-12-25` (-)
 - d6c4a87a6d 12-24 22:44 `Merge agent/firedefault: Merge branch 'main' into firedefault` (firedefault)
@@ -397,5 +398,4 @@
 - 0742405e18 12-24 22:16 `Merge origin/main into agent/firedefault` (-)
 - 74ae8aa698 12-24 22:01 `Merge agent/kolbotbarbmarks: Merge branch 'main' into kolbotbarbmarks` (kolbotbarbmarks)
 - fb06364290 12-24 21:56 `Merge branch 'main' into kolbotbarbmarks` (-)
-- 716cd94da0 12-24 21:44 `Merge agent/firesorcrows: Merge branch 'main' into firesorcrows` (firesorcrows)
 <!-- statusgen:end -->
