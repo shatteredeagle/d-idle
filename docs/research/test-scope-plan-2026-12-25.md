@@ -1,6 +1,6 @@
 # Test scope plan: four scope tiers, a long-run recipe, and the Verify backlog mapped onto them (2026-12-25)
 
-> status: current, 2026-12-25 (coordinator brief, owner request for a planner on 2026-12-25). Docs only: nothing was run, built or changed; logs and ledgers were only read. Sibling: [pg-focus-plan-2026-12-25.md](pg-focus-plan-2026-12-25.md) (branch agent/pgfocus; the Proving Ground row-level plan, not repeated here). Consumer: the coordinator, to cut cards. This doc needs a card that owns it (`ownscheck`); the coordinator cuts it.
+> status: current, 2026-12-25 (coordinator brief, owner request for a planner on 2026-12-25). Docs only: nothing was run, built or changed; logs and ledgers were only read. Sibling: `pg-focus-plan-2026-12-25.md` (same directory once branch agent/pgfocus merges; the Proving Ground row-level plan, not repeated here). Consumer: the coordinator, to cut cards. This doc needs a card that owns it (`ownscheck`); the coordinator cuts it.
 
 Tags: **V** = read or computed by me this session (file or command named), **S** = read in a named doc, not recomputed, **U** = estimate or not verified. Tier judgments of cards are mine from the card's `live_check` text (text V, judgment S).
 
