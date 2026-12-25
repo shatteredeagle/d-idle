@@ -45,7 +45,7 @@ Why: the hero ping-ponged Cold Plains and Cave Level 1 (34 of 99 arrivals bounce
 - [x] #2 Priming click lands outside the warp take radius of every warp (unit tests)
 - [x] #3 Bounce breaker skips the deeper side, never the transit (unit test)
 - [x] #4 Minute line carries bouncesPer100
-- [ ] #5 Bounce rate on the sandbox over 30 min after deploy measured (live)
+- [x] #5 Bounce rate on the sandbox over 30 min after deploy measured (live)
 <!-- AC:END -->
 
 Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): stored Earned logs (writes 0, GREEN): lifelog 'arrival' lines carry cumulative bounces: P2 Paladin 6210 pin 34dbb43e24 3 bounces in 308 arrivals over 315.8 virtual min (about 0.3 per 30 min), S2 Sorceress 6114 pin f72e6fe6d2 5 in 2220 arrivals over 2918.7 virtual min (about 0.05 per 30 min); 'arrival bounce' lines 3 and 5

@@ -57,7 +57,7 @@ SURVIVAL: belt held 6 mana and 0 healing, pack held 2 healing, no healing drink 
 - [x] #3 town repair moves surplus mana out and fills healing
 - [x] #4 emergency pack drink when the belt has no healing
 - [x] #5 wiring and loot tests
-- [ ] #6 live check: pack drink on d2d
+- [x] #6 live check: pack drink on d2d
 <!-- AC:END -->
 
 Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): stored Earned logs (writes 0, GREEN): S2 Sorceress 6114 pin f72e6fe6d2 'combat potion: pack drink' 304 lines (first 2026-12-24T11:56:38 healing), P2 Paladin 6210 pin 34dbb43e24 8 lines; 0 hits of beltFree=- or negative slots in both; shop potion plan lines keep beltHP and beltMP columns (beltHP 4 to 6, beltMP 2)

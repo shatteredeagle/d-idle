@@ -47,7 +47,7 @@ Why: the sandbox hero (clvl 15) loops: the Inifuss tree step fails 'object class
 <!-- AC:BEGIN -->
 - [x] #1 Tree of Inifuss step explores the level until the tree or its preset shows up instead of failing in 1 s
 - [x] #2 Mouth gate no longer refuses clicks toward a wanted exit that lies inside an unwanted exit's disc
-- [ ] #3 Live check: Doofer reaches the Inifuss tree and the Tower Cellar stairs
+- [x] #3 Live check: Doofer reaches the Inifuss tree and the Tower Cellar stairs
 - [x] #4 After 2 identical not-found planning blocks of one quest step the step is parked 15 min (knobs bot.parkAfter, bot.parkMinutes), the level plan is farmed, the reason shows as journeyBlocked, a different step is not parked
 <!-- AC:END -->
 
