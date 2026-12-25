@@ -341,6 +341,7 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
+| stalldump2 | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go`<br>`internal/bot/loop.go` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -388,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3cb3c94f9 12-25 12:26 `Merge agent/stalldump2: Merge branch 'main' into stalldump2` (stalldump2)
+- 716aef55d5 12-25 12:20 `Merge branch 'main' into stalldump2` (-)
 - ef5a6467d8 12-25 11:55 `Merge agent/lab-cards-2026-12-25d: paldoorproof: lab card for the pullMinPotions 6 vs 1 pair` (lab-cards-2026-12-25d)
 - 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
 - 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
@@ -396,6 +399,4 @@
 - 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
 - d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
 - 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
-- dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
-- dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
 <!-- statusgen:end -->

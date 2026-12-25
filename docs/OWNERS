@@ -288,6 +288,7 @@ internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/loop.go  credit-runner  stalldump2
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
@@ -302,6 +303,8 @@ internal/bot/shadow.go  credit-runner  shadowout
 internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
+internal/bot/stallwatch.go  credit-runner  stalldump2
+internal/bot/stallwatch_test.go  credit-runner  stalldump2
 internal/bot/ticklog_test.go  credit-runner  shadowout
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
