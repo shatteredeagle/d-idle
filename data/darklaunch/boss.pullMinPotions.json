@@ -1,0 +1,18 @@
+{
+ "name": "boss.pullMinPotions",
+ "built_by": "paldoorknob",
+ "dark_since": "2026-12-25",
+ "why_off": "Default 0 keeps the row value (Paladin Andariel door check, 1 potion); the knob exists so the lab can run the paldoorproof control arm (6) and the treatment arm (row value) on one main pin. Moves the CFG hash only when set.",
+ "enable_criteria": "Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json.",
+ "owner": "owner",
+ "default_if_silent": "keep",
+ "reviewed_on": "2026-12-25",
+ "review_by": "2027-01-15",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "boss",
+  "window": "2h"
+ },
+ "note": "Card paldoorknob. Applies only to encounter rows marked pullMinPotionsTunable (today the Paladin Andariel row). Seeds 6741-6746."
+}

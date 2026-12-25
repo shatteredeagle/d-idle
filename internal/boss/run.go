@@ -33,6 +33,9 @@ type Opts struct {
 	PreAntidotes int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
+	// PullMinPotions (knob boss.pullMinPotions, card paldoorknob [dark-launch]) replaces PullMinPotions of the picked row when that row
+	// is marked pullMinPotionsTunable; 0 = the row value.
+	PullMinPotions int
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
 	RetreatForce bool
 	// Behaviour (knob boss.behaviour, default on) turns on the player-like order of card bossbehaviour for rows that ask for it:
