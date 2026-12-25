@@ -8,6 +8,7 @@ created_date: '2026-12-24T18:58:00Z'
 labels:
   - docs
   - research
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
