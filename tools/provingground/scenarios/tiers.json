@@ -1791,6 +1791,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.fresh-andariel-necro-b-recert": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-bar-b": {
    "tier": "T4",
    "source": "map",
@@ -1802,6 +1807,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-necro-c": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-necro-c-recert": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

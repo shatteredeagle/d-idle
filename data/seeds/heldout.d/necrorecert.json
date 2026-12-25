@@ -1,0 +1,14 @@
+{
+ "necrorecert_necromancer": {
+  "key": "necrorecert",
+  "decided": "2026-12-25 (coordinator brief, card necrorecert TASK-75218, branch agent/necrorecert2)",
+  "registered_before_any_run": true,
+  "claim": "Earned Necromancer Andariel kills on the shipped line, two arms of three seeds each: level.fresh-andariel-necro-b-recert (sololeveling_necromancer_start) and level.fresh-andariel-necro-c-recert (necromancer_summoner_normal30), zero setup writes, writes after start 0. One run per seed, each used once.",
+  "seeds": {
+   "necromancer_b": [6400, 6401, 6402],
+   "necromancer_c": [6403, 6404, 6405]
+  },
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0",
+  "replaced": "The card's first block 6270-6284 is not used: 6270-6273 are spent in gsseeds.json. 6400-6405 were checked absent from every data/seeds register, from the whole tree (word match in seed contexts), from git history of data/, tools/provingground and docs/probes, and from every file or dir name under ~/.cache/andyrecert and ~/.cache/tick (2026-12-25)."
+ }
+}
