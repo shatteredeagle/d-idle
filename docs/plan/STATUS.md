@@ -339,7 +339,6 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| supplywire | proposed | - | `internal/bot/admission.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/routeguard.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -386,14 +385,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be1aa6d3a2 12-24 21:30 `Merge agent/branchrewrite: Merge branch 'main' into branchrewrite` (branchrewrite)
+- cee2b9cce2 12-24 21:25 `Merge branch 'main' into branchrewrite` (-)
+- 4a3bfd8005 12-24 21:10 `Merge agent/verifybatch1: Merge branch 'main' into verifybatch1` (verifybatch1)
+- 3676c69ad4 12-24 20:51 `Merge branch 'main' into verifybatch1` (-)
+- 37da8da0e1 12-24 20:47 `Merge agent/board-1224c: Merge branch 'main' into board-1224c` (board-1224c)
+- d4726d76b0 12-24 20:43 `Merge branch 'main' into board-1224c` (-)
+- 9c4d9241eb 12-24 20:12 `Merge agent/supplywire2: Merge branch 'main' into supplywire2` (supplywire2)
+- 882130eff7 12-24 20:07 `Merge branch 'main' into supplywire2` (-)
 - 2af6329cfc 12-24 19:43 `Merge agent/pointtrap: Merge branch 'main' into pointtrap` (pointtrap)
 - 28ae3cf3aa 12-24 19:37 `Merge branch 'main' into pointtrap` (-)
-- 6eedd6d310 12-24 19:14 `Merge agent/supplywire: Merge branch 'main' into supplywire` (supplywire)
-- ef8fbf118a 12-24 19:10 `Merge branch 'main' into supplywire` (-)
-- 4fb01c0391 12-24 18:59 `Merge agent/supplyknob: Merge branch 'main' into supplyknob` (supplyknob)
-- e7450c433e 12-24 18:55 `Merge branch 'main' into supplyknob` (-)
-- 84ea077154 12-24 18:44 `Merge agent/kolbotbuffs: Merge branch 'main' into kolbotbuffs` (kolbotbuffs)
-- 6689b949d8 12-24 18:41 `Merge branch 'main' into kolbotbuffs` (-)
-- cc5c96bed0 12-24 18:35 `Merge agent/driftdfix: Merge branch 'main' into driftdfix` (driftdfix)
-- 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
 <!-- statusgen:end -->
