@@ -391,6 +391,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9d34ba402a 12-25 15:03 `Merge agent/testscope: Merge branch 'main' into testscope` (testscope)
+- 14e0e0766f 12-25 14:57 `Merge branch 'main' into testscope` (-)
 - 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
 - 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
 - 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
@@ -399,6 +401,4 @@
 - 4908d6d141 12-25 14:01 `Merge agent/lab-cards-2026-12-25e: portalmsproof: lab card for the portalms refusals-per-vh pair` (lab-cards-2026-12-25e)
 - 247faafe92 12-25 13:55 `Merge origin/main into baregold; re-pin config_hash 5b6721bcbb8f` (-)
 - 7d8754e405 12-25 13:46 `Merge agent/buffbylevel: Merge branch 'main' into buffbylevel` (buffbylevel)
-- 330bb71cd6 12-25 13:41 `Merge branch 'main' into buffbylevel` (-)
-- b5043f9e13 12-25 13:30 `Merge agent/quivercheck: Merge branch 'main' into quivercheck` (quivercheck)
 <!-- statusgen:end -->
