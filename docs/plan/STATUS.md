@@ -217,7 +217,6 @@
 | druidandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
 | necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
-| necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/scenario/necrorecert_test.go` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | beltgridclick | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltslot_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
@@ -252,7 +251,6 @@
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | sorcfloors | proposed | - | `backlog/tasks/` | - |
 | act1rowrefresh | proposed | - | `data/stepgrounds/verdicts/step.act1.json`<br>`data/stepgrounds/verdicts/drill.tools.json` | - |
-| doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
@@ -330,21 +328,17 @@
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
-| act2r1enter | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
-| mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
-| sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
-| buffbylevel | proposed | - | `internal/combat/upkeep.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/buffbylevel_test.go`<br>`internal/combat/buffbylevel.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.buffByLevel.json`<br>`release/gates.json`<br>`docs/knobs.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
-| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md` | - |
+| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -391,14 +385,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6076c0eb18 12-25 16:43 `Merge agent/driftfix: Merge branch 'main' into driftfix` (driftfix)
+- 888e3a607f 12-25 16:38 `Merge branch 'main' into driftfix` (-)
+- 11dfd0efa0 12-25 16:27 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
+- 954cd20ef3 12-25 16:23 `Merge branch 'main' into fabletrack3` (-)
+- 7d6b312412 12-25 16:03 `Merge agent/baregoldseeds: Merge branch 'main' into baregoldseeds` (baregoldseeds)
+- 24c44de936 12-25 15:54 `Merge branch 'main' into baregoldseeds` (-)
+- ea90437bfc 12-25 15:30 `Merge branch 'main' into baregoldseeds` (-)
 - f100268bd8 12-25 15:17 `Merge agent/paldoorproof: Merge branch 'main' into paldoorproof` (paldoorproof)
 - a03cee7343 12-25 15:10 `Merge branch 'main' into paldoorproof` (-)
 - 9d34ba402a 12-25 15:03 `Merge agent/testscope: Merge branch 'main' into testscope` (testscope)
-- 14e0e0766f 12-25 14:57 `Merge branch 'main' into testscope` (-)
-- 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
-- 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
-- 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
-- 9a1c79d9bb 12-25 14:08 `Merge agent/baregold: Merge branch 'main' into baregold` (baregold)
-- fd79c5d66e 12-25 14:03 `Merge branch 'main' into baregold` (-)
-- 4908d6d141 12-25 14:01 `Merge agent/lab-cards-2026-12-25e: portalmsproof: lab card for the portalms refusals-per-vh pair` (lab-cards-2026-12-25e)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-75379
 title: 'doorstage: door bench stage writes on a from_save row (bench_stage)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:03:00Z'
@@ -19,8 +19,6 @@ lane: next
 verify: live
 verified: U
 result: 'pre.bench_stage exempts belt, pack and merc stage writes on a from_save row for the door bench only; the row is CHEATED (Unverified); normal earned rows stay refused; lane line for data/doorbench added. Offline only, not verified live.'
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "run a staged door bench variant (potions-high, merc-on) on the earned snapshot on the worker host (lane-lab); label must read Unverified"
 owns:
   - "internal/scenario/earned.go"
