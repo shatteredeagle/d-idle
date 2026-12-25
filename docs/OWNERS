@@ -504,6 +504,7 @@ tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/scenarios/  credit-runner  dxsetupflip
