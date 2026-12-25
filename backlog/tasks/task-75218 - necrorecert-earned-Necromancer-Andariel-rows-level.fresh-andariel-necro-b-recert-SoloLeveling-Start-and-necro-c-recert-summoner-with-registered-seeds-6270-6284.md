@@ -1,7 +1,7 @@
 ---
 id: TASK-75218
 title: 'necrorecert: earned Necromancer Andariel rows level.fresh-andariel-necro-b-recert (SoloLeveling Start) and necro-c-recert (summoner) with registered seeds 6270-6284'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-20T23:16:00Z'
@@ -25,8 +25,6 @@ evidence: "python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal
 verify: live
 verified: U
 controls: TODO
-partial: true
-partial_reason: "rows and seeds done offline; the earned runs (live AC3) not run"
 result: "Rows level.fresh-andariel-necro-b-recert (sololeveling_necromancer_start, seeds 6400-6402) and level.fresh-andariel-necro-c-recert (necromancer_summoner_normal30, seeds 6403-6405) added and registered in data/seeds/heldout.d/necrorecert.json; the first block 6270-6273 was spent (gsseeds.json) so it is not used. Offline only, not verified live: no earned run exists."
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
