@@ -344,6 +344,7 @@
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | buffbylevel | proposed | - | `internal/combat/upkeep.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/buffbylevel_test.go`<br>`internal/combat/buffbylevel.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.buffByLevel.json`<br>`release/gates.json`<br>`docs/knobs.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
+| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -390,6 +391,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
 - 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
 - 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
 - 9a1c79d9bb 12-25 14:08 `Merge agent/baregold: Merge branch 'main' into baregold` (baregold)
@@ -399,5 +401,4 @@
 - 7d8754e405 12-25 13:46 `Merge agent/buffbylevel: Merge branch 'main' into buffbylevel` (buffbylevel)
 - 330bb71cd6 12-25 13:41 `Merge branch 'main' into buffbylevel` (-)
 - b5043f9e13 12-25 13:30 `Merge agent/quivercheck: Merge branch 'main' into quivercheck` (quivercheck)
-- ef3ee2b1bd 12-25 13:26 `Merge branch 'main' into quivercheck` (-)
 <!-- statusgen:end -->
