@@ -23,6 +23,9 @@ result: "not started: card only"
 verified: U
 owns:
   - "internal/boss/encounters.json"
+  - "internal/boss/lines_test.go"
+  - "internal/boss/encclass_test.go"
+  - "internal/boss/yield_test.go"
 exclusive: []
 contracts: []
 ---
