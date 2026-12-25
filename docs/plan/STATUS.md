@@ -390,6 +390,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11dfd0efa0 12-25 16:27 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
+- 954cd20ef3 12-25 16:23 `Merge branch 'main' into fabletrack3` (-)
 - 7d6b312412 12-25 16:03 `Merge agent/baregoldseeds: Merge branch 'main' into baregoldseeds` (baregoldseeds)
 - 24c44de936 12-25 15:54 `Merge branch 'main' into baregoldseeds` (-)
 - ea90437bfc 12-25 15:30 `Merge branch 'main' into baregoldseeds` (-)
@@ -398,6 +400,4 @@
 - 9d34ba402a 12-25 15:03 `Merge agent/testscope: Merge branch 'main' into testscope` (testscope)
 - 14e0e0766f 12-25 14:57 `Merge branch 'main' into testscope` (-)
 - 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
-- 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
-- 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
 <!-- statusgen:end -->
