@@ -51,9 +51,9 @@ class Sidecar:
         os.makedirs(self.pdir, exist_ok=True)
 
     def rowfiles(self, pat):
-        # any row dir under the arm (level.*, act2v.*, ...); pprof, pprof-rN never hold an out/ dir
-        return sorted(f for f in glob.glob(self.base + '/*/out/' + pat)
-                      if not os.path.basename(os.path.dirname(os.path.dirname(f))).startswith('pprof'))
+        # wired layout: base is the run dir (base/out/); older layout: base/<row>/out/. pprof* never hold out/
+        g = glob.glob(self.base + '/out/' + pat) + glob.glob(self.base + '/*/out/' + pat)
+        return sorted(f for f in g if not os.path.basename(os.path.dirname(os.path.dirname(f))).startswith('pprof'))
 
     def botlog(self):
         g = self.rowfiles('*.bot.log')

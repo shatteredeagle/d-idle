@@ -131,20 +131,19 @@ class T(unittest.TestCase):
         open(self.out + '/results.json', 'w').write('{}')
         self.assertTrue(sd.done())
 
-    def test_act2v_layout_finds_log_and_results(self):
-        out = self.armdir + '/act2v.sorceress.r1.fresh-6738/out'
-        os.makedirs(out)
-        os.remove(self.log)
-        os.rmdir(self.out)
-        os.rmdir(self.armdir + '/level1')
-        open(out + '/a.bot.log', 'w').write('x\n')
-        os.makedirs(self.armdir + '/pprof-r1/out')
-        open(self.armdir + '/pprof-r1/out/results.json', 'w').write('{}')
-        sd = self.mk()
-        self.assertEqual(sd.botlog(), out + '/a.bot.log')
-        self.assertFalse(sd.done())
-        open(out + '/results.json', 'w').write('{}')
-        self.assertTrue(sd.done())
+    def test_wired_layout_base_out(self):
+        for name in ('level.fresh-andariel-sorc-b-6114', 'act2v.sorceress.r1.fresh-6738'):
+            base = os.path.join(self.tmp, 'W-' + name)
+            out = base + '/out'
+            os.makedirs(out)
+            open(out + '/a.bot.log', 'w').write('x\n')
+            os.makedirs(base + '/pprof-r1/out')
+            open(base + '/pprof-r1/out/results.json', 'w').write('{}')
+            sd = sc.Sidecar(os.path.basename(base), self.tmp, sleep=self.sleep, clock=lambda: CLOCK['t'])
+            self.assertEqual(sd.botlog(), out + '/a.bot.log')
+            self.assertFalse(sd.done())
+            open(out + '/results.json', 'w').write('{}')
+            self.assertTrue(sd.done())
 
     def test_run_dir_guard_renames_nonempty(self):
         os.makedirs(self.armdir + '/pprof')
