@@ -94,7 +94,7 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 6
+      "pullMinPotions": 1
     },
     {
       "boss": "Andariel",
