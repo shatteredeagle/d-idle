@@ -339,7 +339,6 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| supplywire | proposed | - | `internal/bot/admission.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/kitrelax_test.go`<br>`internal/bot/kitrelaxdefault_test.go`<br>`internal/bot/supplywire_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |

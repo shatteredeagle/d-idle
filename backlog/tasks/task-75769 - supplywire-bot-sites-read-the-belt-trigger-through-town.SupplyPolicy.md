@@ -1,10 +1,11 @@
 ---
 id: TASK-75769
 title: 'supplywire: bot sites read the belt trigger through town.SupplyPolicy'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:52:00Z'
+updated_date: '2026-12-25T01:43:00Z'
 labels:
   - bot
   - feature
