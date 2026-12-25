@@ -260,6 +260,7 @@ docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
+docs/upstream/pr4-scope-2026-12-24.md  credit-runner  pr4deathctr
 internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords

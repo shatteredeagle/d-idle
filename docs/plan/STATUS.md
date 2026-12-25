@@ -331,6 +331,7 @@
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
+| pr4deathctr | proposed | - | `docs/upstream/pr4-scope-2026-12-24.md` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
@@ -387,14 +388,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72cf143974 12-25 02:15 `Merge agent/pr4deathctr: Merge branch 'main' into pr4deathctr` (pr4deathctr)
+- b8bd439e09 12-25 02:10 `Merge branch 'main' into pr4deathctr` (-)
 - c145b0450a 12-25 01:48 `Merge agent/sorcdodge: Merge branch 'main' into sorcdodge` (sorcdodge)
 - 594f5fc2c6 12-25 01:42 `Merge branch 'main' into sorcdodge` (-)
+- 3b83593068 12-25 01:25 `Merge branch 'main' into pr4deathctr` (-)
 - 7b054c12bf 12-25 01:16 `Merge agent/trigrecheck: Merge branch 'main' into trigrecheck` (trigrecheck)
 - 69fe0dc0ed 12-25 01:10 `Merge branch 'main' into trigrecheck` (-)
 - d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
 - 7215eb4092 12-25 00:41 `Merge branch 'main' into manapoints` (-)
 - 20da13615d 12-25 00:18 `Merge agent/refuselog: Merge branch 'main' into refuselog` (refuselog)
-- 601338e0e4 12-25 00:11 `Merge branch 'main' into refuselog` (-)
-- 1c30ec5c0d 12-25 00:10 `Merge origin/main into agent/manapoints` (-)
-- ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
 <!-- statusgen:end -->
