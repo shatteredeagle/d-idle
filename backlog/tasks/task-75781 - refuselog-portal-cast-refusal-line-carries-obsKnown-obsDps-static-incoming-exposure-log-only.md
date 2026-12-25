@@ -1,0 +1,46 @@
+---
+id: TASK-75781
+title: 'refuselog: portal cast refusal line carries obsKnown, obsDps, static incoming, exposure (log only)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-25T03:47:00Z'
+labels:
+  - bot
+  - feature
+  - lane-hero
+dependencies: []
+priority: high
+ordinal: 69376000
+card: "refuselog"
+no_milestone: "Fable review fabletrack TASK-75278, THREATOBS finding from lane-bot via the coordinator 2026-12-24"
+branch: agent/refuselog
+lane: now
+ship: on
+evidence: combat log line 'portal cast refused' with obsKnown, obsDps, static, exposure in one paired lab arm
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "one paired arm (lab card) reads the new fields at refusal"
+started: 2026-12-24
+owns:
+  - "internal/combat/fighter.go"
+  - "internal/combat/refuselog_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+THREATOBS (card 75267, gate: portal casts refused under 2 per vh, today 30-49 per vh episodes). lane-bot cannot tell if the obs cap engaged because ObsKnown/ObsDps/static are not in the refusal line (noteCastRefused, internal/combat/fighter.go ~L1352). Log only; the fix is cut from the next paired-arm reading.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The 'portal cast refused' log line adds obsKnown, obsDps, static incoming and exposureSec, no decision changes
+- [ ] #2 Test: guard with and without a hit seen; line text keeps its prefix and cause attribute
+- [ ] #3 Live check: one paired arm (lab card) reads the new fields at refusal (live check)
+<!-- AC:END -->
