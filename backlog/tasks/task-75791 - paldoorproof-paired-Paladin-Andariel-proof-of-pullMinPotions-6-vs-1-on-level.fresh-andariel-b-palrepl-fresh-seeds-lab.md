@@ -14,15 +14,17 @@ priority: medium
 ordinal: 69381000
 card: "paldoorproof"
 no_milestone: "paldoor TASK-75595 proof, coordinator request 2026-12-25"
-branch: agent/lab-cards-2026-12-25d
+branch: agent/paldoorproof
 lane: next
 partial: true
 partial_reason: "card only, nothing run yet"
-result: "not started: card only"
+result: "seeds registered, no run yet: control 6741 6742 6743 (tree fb741989af), treatment 6744 6745 6746 (tree 9c73a3a704), data/seeds/heldout.d/paldoorproof.json; offline only, not verified live"
+evidence: "python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ok; unspent proof: absent from data/seeds, git grep of main, git log --all -G (one hit is a tick counter in a d2d trace), andyrecert and tick cache names, all worktrees"
 verified: U
 controls: TODO
 owns:
   - "docs/probes/paldoorproof-2026-12-25.md"
+  - "data/seeds/heldout.d/paldoorproof.json"
 exclusive: []
 contracts: []
 ---
