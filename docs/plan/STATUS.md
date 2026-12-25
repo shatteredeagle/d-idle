@@ -341,6 +341,7 @@
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
+| threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -387,6 +388,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
 - 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
 - 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
 - d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
@@ -396,5 +398,4 @@
 - 1d58572ecf 12-25 08:41 `Merge branch 'main' into sidecarglob` (-)
 - bd3f856864 12-25 08:18 `Merge agent/palrepl2: Merge branch 'main' into palrepl2` (palrepl2)
 - eeeaa67118 12-25 08:11 `Merge branch 'main' into palrepl2` (-)
-- a797eaa12e 12-25 07:57 `Merge agent/slchoreorder: Merge branch 'main' into slchoreorder` (slchoreorder)
 <!-- statusgen:end -->
