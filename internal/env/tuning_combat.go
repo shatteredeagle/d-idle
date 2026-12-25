@@ -94,6 +94,7 @@ type CombatTuning struct {
 	DodgeRadius     int // step away from hostile missiles closer than this
 	DodgeReactMs    int // time from poll to the character moving, the threat model's dodge budget (I)
 	ShooterKillMin  int // >0: kill first ranged monsters with an elemental-only attack and a peak hit of at least this (card botthreat, U)
+	BuffByLevel     int // 1 = a buff group skips members whose skill level is under the profile's buffLevels row (card buffbylevel; off until an arena pair)
 	DarkMarks       int // 1 = mark rows flagged dark in the profile data act (card kolbotbarbmarks; off until a live drill)
 	StandOK         int // 1 = a standing Fallen is not dropped as "never in range" (S, mon-wake-trace; off until a live drill)
 	MissileDodge    int // 1 = sidestep fire walls, lightning, hydra and chaos missiles (off: U until verified live)
@@ -134,7 +135,7 @@ func DefaultCombatTuning() CombatTuning {
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
-		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
+		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, BuffByLevel: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
 		SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
 	}
@@ -215,6 +216,7 @@ func combatKnobs() []Knob {
 		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),
 		k("standOK", "Standing Fallen is fine", "bool", "[dark-launch] 1 does not drop a monster whose AI is in combat/classdata/standers.json (the Fallen: it stands until the hero is inside aip2 = 10 or it is hit or rallied) as never in range; the per-unit time and no-progress limits still end the fight. 0 = dropped as never in range (S, off until a live drill, card monstand).", float64(d.StandOK), 0, 1, true),
+		k("buffByLevel", "Buff group by skill level", "bool", "[dark-launch] 1 lets a profile's buffLevels rows gate its buff groups: a member whose effective skill level is under the row's minLevel is skipped and the next member of the group is used (Frozen Armor until Shiver Armor has enough points). 0 = the group is walked in list order, rows ignored (U live effect, card buffbylevel, TASK-2121 AC2).", float64(d.BuffByLevel), 0, 1, true),
 		k("darkMarks", "Dark mark rows", "bool", "[dark-launch] 1 lets the mark rows a profile flags dark act (Battle Cry in barbarian/whirlwind, War Cry in barbarian/warcry: Kolbot SoloPlay BarbarianAttacks.js ideas, S). 0 = those rows are ignored (U live effect, card kolbotbarbmarks).", float64(d.DarkMarks), 0, 1, true),
 		k("curseRetreatPct", "Retreat when cursed below", "%", "With Amplify Damage or Iron Maiden on the player, retreat and drink below this life percent.", float64(d.CurseRetreatPct), 30, 90, true),
 		k("maxApproaches", "Approach steps per target", "count", "Approach steps per target before it is dropped as unreachable.", float64(d.MaxApproaches), 4, 30, true),

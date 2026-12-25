@@ -776,7 +776,7 @@ func (t *Town) sellableIf(s *d2.Snapshot, full bool) (out []d2.Unit) {
 	loose := map[string]int{}
 	eval := t.evalFor(s)
 	for _, u := range s.Inventory.Container(d2.ContInventory) {
-		if u.Item.Flags&d2.FlagStartItem != 0 {
+		if u.Item.Flags&d2.FlagStartItem != 0 || t.launcherToWear(s, u) {
 			continue
 		}
 		// The player's marks come before the pickit: "keep" is never sold, "sell" goes at this visit unless the item is

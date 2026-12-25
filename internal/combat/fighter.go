@@ -958,6 +958,9 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 			if !ok || !f.skillUsable(p, sp) || !f.wornOK(snap, prof, name) {
 				continue
 			}
+			if f.tune().BuffByLevel == 1 && !prof.buffLevelOK(name, sp.Level) {
+				continue
+			}
 			mark := curses[name]
 			if mode == 2 {
 				mark = f.upkeepIsMark(sp) || prof.isMarkRow(name)

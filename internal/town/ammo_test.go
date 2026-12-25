@@ -56,7 +56,7 @@ func TestAmmoChoreStartFlow(t *testing.T) {
 	r := newRig(t)
 	w := r.W
 	w.Player.Class = d2.Amazon
-	w.Stock(r.Charsi, "sbw", "aqv", "cqv")
+	w.Stock(r.Charsi, "aqv", "sbw", "cqv")
 	w.Add("jav", d2.ContEquipment, 0, 0)
 	w.Add("buc", d2.ContEquipment, 0, 0)
 	r.T.SetAmmoPath("bow")
@@ -90,10 +90,15 @@ func TestBowTripAtGold(t *testing.T) {
 	if ok, why := r.T.NeedsTrip(s); ok {
 		t.Fatalf("trip at 149 gold: %q", why)
 	}
-	w.Player.Gold = 150
+	w.Player.Gold = 170 // card quivercheck: gold for the bow alone is not enough, the trip waits for bow plus arrows
+	s, _ = w.Snapshot()
+	if ok, why := r.T.NeedsTrip(s); ok {
+		t.Fatalf("trip at 170 gold, below bow plus arrows: %q", why)
+	}
+	w.Player.Gold = 200
 	s, _ = w.Snapshot()
 	if ok, why := r.T.NeedsTrip(s); !ok || why != "bow-path Amazon without a bow and gold for one" {
-		t.Fatalf("no bow trip at 150 gold: %v %q", ok, why)
+		t.Fatalf("no bow trip at 200 gold: %v %q", ok, why)
 	}
 	w.Add("sbw", d2.ContInventory, 0, 0)
 	s, _ = w.Snapshot()
@@ -115,7 +120,7 @@ func TestAmmoWearsTwoHandedBowOverJavelinAndBuckler(t *testing.T) {
 		}
 	}
 	w.Player.Class = d2.Amazon
-	w.Stock(r.Charsi, "sbw", "aqv", "cqv")
+	w.Stock(r.Charsi, "aqv", "sbw", "cqv")
 	w.Add("jav", d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
 	w.Add("buc", d2.ContEquipment, 0, 0).Item.Body = d2.BodyLHand
 	r.T.SetAmmoPath("bow")
@@ -219,5 +224,42 @@ func TestAmmoTripAtFortyPercentWithoutGold(t *testing.T) {
 	}
 	if ammoTrip(d2.Sorceress, 0, false) {
 		t.Error("Sorceress without a launcher raised an ammo trip")
+	}
+}
+
+// Card quivercheck (seed 6718): at 162 gold a Short Bow plus Arrows (about 93 + 81) is out of reach. The chore must not
+// buy the bow alone and strand the Amazon with a bow it cannot shoot. Two classes: the bow Amazon with and without the
+// gold, and a Sorceress that never buys a launcher.
+func TestAmmoReservesArrowMoney(t *testing.T) {
+	geartest.Need(t)
+	run := func(cls d2.Class, gold int) (map[string]int, map[int]string) {
+		r := newRig(t)
+		w := r.W
+		w.Player.Class = cls
+		w.Player.Gold = gold
+		w.Stock(r.Charsi, "aqv", "sbw", "cqv")
+		w.Add("jav", d2.ContEquipment, 0, 0)
+		w.Add("buc", d2.ContEquipment, 0, 0)
+		r.T.SetAmmoPath("bow")
+		rep, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		worn := map[int]string{}
+		for _, u := range w.Items {
+			if u.Item.Where == d2.ContEquipment {
+				worn[u.Item.Body] = w.DB.Items[u.Class].Code
+			}
+		}
+		return rep.Bought, worn
+	}
+	if bought, _ := run(d2.Amazon, 162); len(bought) != 0 {
+		t.Errorf("Amazon with 162 gold bought %v, want nothing (bow and arrows cost more)", bought)
+	}
+	if bought, _ := run(d2.Amazon, 600); bought["Short Bow"] != 1 || bought["Arrows"] != 1 {
+		t.Errorf("Amazon with 600 gold bought %v, want bow and arrows", bought)
+	}
+	if bought, _ := run(d2.Sorceress, 600); len(bought) != 0 {
+		t.Errorf("Sorceress bought %v", bought)
 	}
 }

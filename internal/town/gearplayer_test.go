@@ -88,7 +88,7 @@ func TestPlayerPolicyAmazonStarterBow(t *testing.T) {
 	r.Env.Tune.Resource.GearDecisions = 0
 	w := r.W
 	w.Player.Class = d2.Amazon
-	w.Stock(r.Charsi, "sbw", "aqv")
+	w.Stock(r.Charsi, "aqv", "sbw")
 	w.Add("jav", d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
 	w.Add("buc", d2.ContEquipment, 0, 0).Item.Body = d2.BodyLHand
 	r.T.SetAmmoPath("bow")
