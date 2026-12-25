@@ -342,6 +342,7 @@
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
+| sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -388,6 +389,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4e125b3f8e 12-25 07:45 `Merge agent/lab-cards-2026-12-25b: sidecarglob: lab bug card, sidecar globs level* only` (lab-cards-2026-12-25b)
 - f2a4046593 12-25 02:47 `Merge agent/act2r1enter: Merge branch 'main' into act2r1enter` (act2r1enter)
 - 4107c8dce8 12-25 02:40 `Merge branch 'main' into act2r1enter` (-)
 - 15c3a3e7dc 12-25 02:30 `Merge agent/malusgold: Merge branch 'main' into malusgold` (malusgold)
@@ -397,5 +399,4 @@
 - b8bd439e09 12-25 02:10 `Merge branch 'main' into pr4deathctr` (-)
 - c145b0450a 12-25 01:48 `Merge agent/sorcdodge: Merge branch 'main' into sorcdodge` (sorcdodge)
 - 594f5fc2c6 12-25 01:42 `Merge branch 'main' into sorcdodge` (-)
-- 3b83593068 12-25 01:25 `Merge branch 'main' into pr4deathctr` (-)
 <!-- statusgen:end -->
