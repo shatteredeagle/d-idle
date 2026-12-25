@@ -461,6 +461,7 @@ internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/doorbench.go  credit-runner  doorstage
 internal/scenario/doorbench_test.go  credit-runner  doorstage
 internal/scenario/earned.go  credit-runner  doorstage
+internal/scenario/necrorecert_test.go  live-agent  necrorecert
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  doorstage
@@ -505,6 +506,7 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2r1enter
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
+tools/provingground/golden/setup-banked.tsv  live-agent  necrorecert
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/act2verify.json  credit-runner  act2r1enter
@@ -534,6 +536,7 @@ tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
+tools/provingground/scenarios/tiers.json  live-agent  necrorecert
 tools/provingground/sidecar  credit-runner  sidecarglob
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient
