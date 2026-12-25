@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e9f476a259 12-25 18:43 `Merge agent/tslogweapon: Merge branch 'main' into tslogweapon` (tslogweapon)
+- 4c5f73a12a 12-25 18:39 `Merge branch 'main' into tslogweapon` (-)
 - d995d205c9 12-25 18:28 `Merge agent/tssignals: Merge branch 'main' into tssignals` (tssignals)
 - c53be701f0 12-25 18:23 `Merge branch 'main' into tssignals` (-)
 - 7deac68736 12-25 18:20 `Merge agent/logreadA: Merge branch 'main' into logreadA` (logreadA)
@@ -421,6 +423,4 @@
 - cf56db508e 12-25 18:08 `Merge branch 'main' into logreadB` (-)
 - 9d1b71e170 12-25 17:57 `Merge agent/testscopecards: Merge branch 'main' into testscopecards` (testscopecards)
 - 47359f1ea7 12-25 17:53 `Merge branch 'main' into testscopecards` (-)
-- e22ef1cb31 12-25 17:42 `Merge agent/giveupfix2: Merge branch 'main' into giveupfix2` (giveupfix2)
-- 5c34522c11 12-25 17:38 `Merge branch 'main' into giveupfix2` (-)
 <!-- statusgen:end -->
