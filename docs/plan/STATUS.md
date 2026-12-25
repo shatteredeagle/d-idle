@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6e444106ad 12-25 18:13 `Merge agent/logreadB: Merge branch 'main' into logreadB` (logreadB)
+- cf56db508e 12-25 18:08 `Merge branch 'main' into logreadB` (-)
 - 9d1b71e170 12-25 17:57 `Merge agent/testscopecards: Merge branch 'main' into testscopecards` (testscopecards)
 - 47359f1ea7 12-25 17:53 `Merge branch 'main' into testscopecards` (-)
 - e22ef1cb31 12-25 17:42 `Merge agent/giveupfix2: Merge branch 'main' into giveupfix2` (giveupfix2)
@@ -421,6 +423,4 @@
 - 162c68d0f1 12-25 16:54 `Merge branch 'main' into verifysprint` (-)
 - 6076c0eb18 12-25 16:43 `Merge agent/driftfix: Merge branch 'main' into driftfix` (driftfix)
 - 888e3a607f 12-25 16:38 `Merge branch 'main' into driftfix` (-)
-- 11dfd0efa0 12-25 16:27 `Merge agent/fabletrack3: Merge branch 'main' into fabletrack3` (fabletrack3)
-- 954cd20ef3 12-25 16:23 `Merge branch 'main' into fabletrack3` (-)
 <!-- statusgen:end -->
