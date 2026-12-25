@@ -16,6 +16,9 @@ card: "manatripgatebase"
 no_milestone: "fabletrack review TASK-75278, coordinator request 2026-12-25"
 branch: agent/lab-cards-2026-12-25
 lane: next
+partial: true
+partial_reason: "card only, nothing run yet"
+result: "not started: card only"
 verified: U
 controls: TODO
 owns:
