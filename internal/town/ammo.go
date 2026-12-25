@@ -222,7 +222,7 @@ func hasCode(pack map[string]d2.Unit, code string) bool {
 // launcherToWear is true for a pack launcher a bow-path Amazon still has to put on (none worn): selling it just to buy
 // the same Short Bow again for 93 gold wasted the gold of the next arrows (card quivercheck, seed 6719).
 func (t *Town) launcherToWear(s *d2.Snapshot, u d2.Unit) bool {
-	if t.ammoPath != "bow" || s.Player == nil || s.Player.Class != d2.Amazon {
+	if t.ammoPath != "bow" || s.Player == nil || gear.ClassCode(s.Player.Class.String()) != "ama" {
 		return false
 	}
 	b := t.base(u)
