@@ -1,10 +1,11 @@
 ---
 id: TASK-75608
 title: 'slchoreorder: chore order shop then equip, respec last (M25)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:34:00Z'
+updated_date: '2026-12-25T13:51:00Z'
 labels:
   - bot
   - feature
