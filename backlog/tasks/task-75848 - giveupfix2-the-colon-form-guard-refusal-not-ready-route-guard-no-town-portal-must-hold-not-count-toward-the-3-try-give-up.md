@@ -19,12 +19,15 @@ branch: agent/giveupfix2
 lane: next
 verified: U
 owns:
+  - "internal/task/guardhold_test.go"
   - "internal/task/executor.go"
   - "internal/task/executor_test.go"
   - "internal/task/gate.go"
   - "internal/task/gate_test.go"
   - "internal/bot/boardrefusal.go"
   - "internal/bot/boardrefusal_test.go"
+result: "merged, not verified live. Layer: task.Executor.handleFault. guardFault's kit-only Resource fault (code needs_potions, chores Insert, no Hold) was counted as a fail once the chores trip could not fix it (no portal with full potions: StepChores Need is potion-only, so it was skipped or errored) and escaped; now a coded Resource fault with Insert is a hold. gateRefusalCode also covers the colon form. Card 75749 needs an Earned arm."
+evidence: "go test ./internal/task -run 'TestKitOnlyGuard|TestGateRefusalDanger' (fails on old code with the exact log text); go test -p 1 ./internal/task ./internal/bot"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +40,6 @@ Coordinator 2026-12-25 (logreadA 0aeb9b3c93): Earned arm night-2026-12-24-AF SXB
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A rig test feeds BOTH exact texts through the executor and the board report: the paren form and the log text 'quest.sisters_to_slaughter/to-catacombs: not ready: route guard (no town portal)'; neither adds a strike or a board failure, both read as a hold; a real too-weak abort and a death still strike; two builds
-- [ ] #2 Result names which layer carried the fault (guardFault Resource fault with chores insert and no Hold, gateRefusalCode, or board transientRefusal) and what was verified live
+- [x] #1 A rig test feeds BOTH exact texts through the executor and the board report: the paren form and the log text 'quest.sisters_to_slaughter/to-catacombs: not ready: route guard (no town portal)'; neither adds a strike or a board failure, both read as a hold; a real too-weak abort and a death still strike; two builds
+- [x] #2 Result names which layer carried the fault (guardFault Resource fault with chores insert and no Hold, gateRefusalCode, or board transientRefusal) and what was verified live
 <!-- AC:END -->
