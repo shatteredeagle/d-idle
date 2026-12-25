@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d995d205c9 12-25 18:28 `Merge agent/tssignals: Merge branch 'main' into tssignals` (tssignals)
+- c53be701f0 12-25 18:23 `Merge branch 'main' into tssignals` (-)
 - 7deac68736 12-25 18:20 `Merge agent/logreadA: Merge branch 'main' into logreadA` (logreadA)
 - 649564a67d 12-25 18:14 `Merge branch 'main' into logreadA` (-)
 - 6e444106ad 12-25 18:13 `Merge agent/logreadB: Merge branch 'main' into logreadB` (logreadB)
@@ -421,6 +423,4 @@
 - 47359f1ea7 12-25 17:53 `Merge branch 'main' into testscopecards` (-)
 - e22ef1cb31 12-25 17:42 `Merge agent/giveupfix2: Merge branch 'main' into giveupfix2` (giveupfix2)
 - 5c34522c11 12-25 17:38 `Merge branch 'main' into giveupfix2` (-)
-- 5f1f561417 12-25 17:23 `Merge agent/verifysprint: verifysprint: drop TASK-1045 dependency on parked TASK-1044 (dead_dependency)` (verifysprint)
-- 162c68d0f1 12-25 16:54 `Merge branch 'main' into verifysprint` (-)
 <!-- statusgen:end -->
