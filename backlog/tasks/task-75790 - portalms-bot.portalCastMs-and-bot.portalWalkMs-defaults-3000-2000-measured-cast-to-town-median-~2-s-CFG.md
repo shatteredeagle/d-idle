@@ -1,10 +1,13 @@
 ---
 id: TASK-75790
-title: 'portalms: bot.portalCastMs and bot.portalWalkMs defaults 3000 -> 2000 (measured cast to town median ~2 s) (CFG)'
-status: Proposed
+title: >-
+  portalms: bot.portalCastMs and bot.portalWalkMs defaults 3000 -> 2000
+  (measured cast to town median ~2 s) (CFG)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T16:25:00Z'
+updated_date: '2026-12-25T18:37:00Z'
 labels:
   - bot
   - bot-fix

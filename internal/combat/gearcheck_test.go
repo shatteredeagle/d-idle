@@ -124,3 +124,37 @@ func TestGearFilterBarbarianDoubleSwing(t *testing.T) {
 		t.Errorf("sorceress with a staff: %v", got)
 	}
 }
+
+// Card quivercheck: the quiver read is not the fault (V from the Amazon logs: the worn set shows body 5 class 526 and
+// "ammo low" trips fire from the read quantity). A worn quiver with stack 0 refuses, the same quiver refilled clears the
+// problem again, and a Sorceress with a stray bow is never refused.
+func TestWornQuiverRefillClearsProblem(t *testing.T) {
+	geartest.Need(t)
+	h := newHarness(t)
+	f := h.f
+	f.e.Data = &data.DB{Items: []*data.ItemBase{{Code: "sbw"}, {Code: "aqv"}}}
+	qty := map[uint32]int32{}
+	f.statsFn = func(a uint32) (d2.Stats, error) { return d2.Stats{70: qty[a]}, nil }
+	item := func(cls, body int, addr uint32) d2.Unit {
+		return d2.Unit{Addr: addr, Class: cls, Item: &d2.Item{Where: d2.ContEquipment, Body: body}}
+	}
+	snap := func(c d2.Class) *d2.Snapshot {
+		return &d2.Snapshot{Player: &d2.Player{Class: c, Level: 8},
+			Inventory: &d2.Inventory{Items: []d2.Unit{item(0, d2.BodyRHand, 1), item(1, d2.BodyLHand, 2)}}}
+	}
+	for _, c := range []struct {
+		class d2.Class
+		qty   int32
+		want  string
+	}{
+		{d2.Amazon, 0, "quiver empty"},
+		{d2.Amazon, 350, ""},
+		{d2.Sorceress, 0, ""},
+	} {
+		qty[2] = c.qty
+		f.noteGear(snap(c.class))
+		if got := f.WeaponProblem(); got != c.want {
+			t.Errorf("%v quiver %d: problem %q want %q", c.class, c.qty, got, c.want)
+		}
+	}
+}
