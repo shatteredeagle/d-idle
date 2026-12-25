@@ -1,7 +1,7 @@
 ---
 id: TASK-1034
 title: 'arbloop: no chicken and re-enter loop when only some families are under arbiter control'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-27T06:16:00Z'
@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 500000
 card: "arbloop"
-lane: later
+lane: parked
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/arbloop_test.go"
@@ -25,6 +25,7 @@ partial: true
 partial_reason: "merged on origin/main (fce2a0b5d Merge agent/arbloop: Merge branch 'main' into arbl); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit ne"
 merge_hash: "fce2a0b5d"
 live_check: "featuresoak with the arbiter on all families on a Paladin seed (the necromancer seed 201 of the card is frozen with the third class): success = Save and Exit near the base count and no mode-no-exit hit"
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): names a third-class seed (frozen scope, freeze 2026-12-14); reopen when the owner lifts the freeze"
 ---
 
 ## Description

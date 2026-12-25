@@ -3,7 +3,7 @@ id: TASK-75780
 title: >-
   trigrecheck: postponed-item triggers of R3 4.2, re-check 2026-12-25 and who
   reads the list
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T03:46:00Z'
@@ -28,7 +28,7 @@ owns:
   - "docs/probes/postponed-triggers-2026-12-25.md"
 exclusive: []
 contracts: []
-evidence: zstdcat/cat of 6 bot.log of night-2026-12-23-AA/AB through python3 -I (cause share 1.0 to 3.5 percent); grep -c hold:not_ready; git grep postponed-triggers origin/main; git show origin/main card status of 75352/75353/75296-75298/1598-1600
+evidence: "zstdcat/cat of 6 bot.log of night-2026-12-23-AA/AB through python3 -I (cause share 1.0 to 3.5 percent); grep -c hold:not_ready; git grep postponed-triggers origin/main; git show origin/main card status of 75352/75353/75296-75298/1598-1600; verified offline 2026-12-25 (verifysprint): docs-only; docs/probes/postponed-triggers-2026-12-25.md present, merge 7b054c12bf"
 finish_note: evidence names the 2026-12-23 arm logs it reads, dated before the card start
 ---
 
@@ -42,5 +42,5 @@ Why: coordinator asked (fabletrack box 14) for the POSTPONED list and a weekly-t
 <!-- AC:BEGIN -->
 - [x] #1 Doc lists the 9 POSTPONED items of R3-final 4.2 with trigger, measure, value on 2026-12-25 and fired yes/no/unknown
 - [x] #2 Doc states which tool or tick reads the list today
-- [ ] #3 Live check: n/a docs only; the re-check commands are named in the doc (live check)
+- [x] #3 Live check: n/a docs only; the re-check commands are named in the doc (live check)
 <!-- AC:END -->
