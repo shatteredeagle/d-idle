@@ -12,6 +12,8 @@ import (
 // change on its own card; then the entry leaves knownTableGaps and this map in the same commit (shrink-only).
 // Reasons are S (read from the cards and docs named) or U where marked; no live run backs them.
 var tableGapNotes = map[string]string{
+	"necromancer/Bone Spirit": "the sololeveling_necromancer_start default table (card necroslstart) buys no Bone Spirit point by clvl 30; the bonespear profile names it only in its clvl-30 band, so the band stays inert until a table buys it; " +
+		"needs card if a table should buy it (U)",
 	"paladin/Holy Shield": "task-1293 skb-paladin-dead: kept on purpose, only the endgame tables learn it (Izual quest point, past clvl 30); " +
 		"owner: task-1293 decision, a clvl-30 point for it needs card (U)",
 	"sorceress/Charged Bolt": "inert on the default fire hero (sorceress_normal30_atk, fire profile: its table buys no point); live as the fallback and on the cold and sololeveling tables; " +

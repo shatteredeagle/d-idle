@@ -31,6 +31,8 @@ owns:
   - "internal/plandata/build-sololeveling_necromancer_start.json"
   - "release/gates.json"
   - "tools/provingground/golden/setup-played.tsv"
+  - "internal/combat/barbshouts_test.go"
+  - "internal/combat/tablecover_test.go"
 exclusive: []
 contracts: []
 ---
