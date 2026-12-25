@@ -1,10 +1,11 @@
 ---
 id: TASK-75752
 title: 'mercfill: d2dmerc fills the SoloPlay merc score fields from item stats'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:46:00Z'
+updated_date: '2026-12-24T19:58:00Z'
 labels:
   - bot
   - feature

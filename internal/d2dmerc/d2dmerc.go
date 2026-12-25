@@ -147,16 +147,17 @@ const (
 	skillMeditation, skillConviction        = 120, 123
 )
 
-// noCurseScore: the classes for which SoloPlay does not score the on-attack/on-strike curses (their own curses
-// cover it; DynamicTiers.js:89). Data keyed by class, not a class check at the call site.
-var noCurseScore = map[d2.Class]bool{d2.Sorceress: true, d2.Necromancer: true, d2.Assassin: true}
-
 // FillScore sets every SoloPlay merc score field of it from its stats for a hero of the given class. Stats not listed
 // leave the field 0. Not filled: RunewordBase (needs the wanted-runeword list, which lives in the bot's plan data, and
 // the item's quality and class id, which merc.Item does not carry); Defense, DmgMin/Max, Life, Res and the requirements
 // keep whatever the caller set. U: the Fade rule (reference matches the Treachery prefix; here the stat is the
-// skill-on-get-hit with skill Fade, which is what Treachery grants).
-func FillScore(it *merc.Item, stats []Stat, class d2.Class) {
+// skill-on-get-hit with skill Fade, which is what Treachery grants). The no-curse classes come from the class traits
+// (d2.NoCurseFor; DynamicTiers.js:89); an unknown class returns an error and leaves it untouched.
+func FillScore(it *merc.Item, stats []Stat, class d2.Class) error {
+	noCurse, err := d2.NoCurseFor(class) // an unknown class is an error naming it, before anything is written
+	if err != nil {
+		return err
+	}
 	ele := 0.0
 	for _, s := range stats {
 		switch {
@@ -221,9 +222,10 @@ func FillScore(it *merc.Item, stats []Stat, class d2.Class) {
 		}
 	}
 	it.EleDmg = int(ele) // the reference sums fractional poison; whole points
-	if noCurseScore[class] {
+	if noCurse {
 		it.AmplifyAttack, it.DecrepifyAttack, it.AmplifyStrike, it.DecrepifyStrike = 0, 0, 0, 0
 	}
+	return nil
 }
 
 // curseParam: the exact skill-on-attack params the reference scores (Amplify Damage 1 and 14, Decrepify 15 and 63).

@@ -1,11 +1,11 @@
 ---
 id: TASK-2410
 title: 'barbarianfull: Barbarian build, shouts, kit, Andariel row, gate proposal'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T20:00:00Z'
-updated_date: '2026-12-06T04:22:00Z'
+updated_date: '2026-12-24T22:44:00Z'
 labels:
   - bot
   - feature
