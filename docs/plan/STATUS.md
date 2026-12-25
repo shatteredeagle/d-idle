@@ -388,6 +388,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
+- fe5cea1350 12-24 23:40 `Merge branch 'main' into laneq` (-)
 - 8f57cac918 12-24 23:36 `Merge agent/sidecarwire: sidecarwire: call wire.sh from andyrecert.sh run_one` (sidecarwire)
 - 7106d9dbad 12-24 22:59 `Merge agent/lab-cards-2026-12-25: Merge branch 'main' into lab-cards-2026-12-25` (lab-cards-2026-12-25)
 - 6504a96373 12-24 22:55 `Merge branch 'main' into lab-cards-2026-12-25` (-)
@@ -396,6 +398,4 @@
 - 37907bf76d 12-24 22:22 `Merge agent/firesorcrows: Merge branch 'main' into firesorcrows` (firesorcrows)
 - 373a4545e9 12-24 22:17 `Merge branch 'main' into firesorcrows` (-)
 - 0742405e18 12-24 22:16 `Merge origin/main into agent/firedefault` (-)
-- 74ae8aa698 12-24 22:01 `Merge agent/kolbotbarbmarks: Merge branch 'main' into kolbotbarbmarks` (kolbotbarbmarks)
-- fb06364290 12-24 21:56 `Merge branch 'main' into kolbotbarbmarks` (-)
 <!-- statusgen:end -->
