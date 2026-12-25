@@ -13,12 +13,11 @@ dependencies: []
 priority: high
 ordinal: 69379000
 card: "sidecarglob"
-branch: agent/lab-cards-2026-12-25b
+branch: agent/sidecarglob
 no_milestone: "fabletrack review TASK-75278 box 1, found live 2026-12-25"
 lane: next
-partial: true
-partial_reason: "card only, nothing run yet"
-result: "not started: card only"
+result: "fixed offline: sidecar globs */out/ (any row dir, pprof* excluded); 2 new tests (10 pass); not verified live"
+evidence: "python3 -I tools/provingground/sidecar/test_sidecar.py: 10 tests OK"
 verified: U
 owns:
   - "tools/provingground/sidecar"
@@ -34,6 +33,6 @@ Found live on arm SXS26738 (act2v.sorceress.r1.fresh-6738, GREEN, results.json l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pprof_sidecar2.py finds the bot.log and results.json of an act2v.* run dir (test_sidecar.py covers a non-level run dir) and exits when results.json lands
+- [x] #1 pprof_sidecar2.py finds the bot.log and results.json of an act2v.* run dir (test_sidecar.py covers a non-level run dir) and exits when results.json lands
 - [ ] #2 A live act2v arm shows profile files in pprof at about 60 virtual minutes and no sidecar process after results.json
 <!-- AC:END -->

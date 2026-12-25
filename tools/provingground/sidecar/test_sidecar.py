@@ -124,6 +124,28 @@ class T(unittest.TestCase):
         self.assertFalse([x for x in n if x.startswith('stall')], n)
         self.assertFalse([h for h in H.hits if 'goroutine' in h[1]])
 
+    def test_level_layout_finds_log_and_results(self):
+        sd = self.mk()
+        self.assertEqual(sd.botlog(), self.log)
+        self.assertFalse(sd.done())
+        open(self.out + '/results.json', 'w').write('{}')
+        self.assertTrue(sd.done())
+
+    def test_act2v_layout_finds_log_and_results(self):
+        out = self.armdir + '/act2v.sorceress.r1.fresh-6738/out'
+        os.makedirs(out)
+        os.remove(self.log)
+        os.rmdir(self.out)
+        os.rmdir(self.armdir + '/level1')
+        open(out + '/a.bot.log', 'w').write('x\n')
+        os.makedirs(self.armdir + '/pprof-r1/out')
+        open(self.armdir + '/pprof-r1/out/results.json', 'w').write('{}')
+        sd = self.mk()
+        self.assertEqual(sd.botlog(), out + '/a.bot.log')
+        self.assertFalse(sd.done())
+        open(out + '/results.json', 'w').write('{}')
+        self.assertTrue(sd.done())
+
     def test_run_dir_guard_renames_nonempty(self):
         os.makedirs(self.armdir + '/pprof')
         open(self.armdir + '/pprof/old.txt', 'w').write('evidence')
