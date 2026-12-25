@@ -1,10 +1,13 @@
 ---
 id: TASK-75848
-title: 'giveupfix2: the colon-form guard refusal ''not ready: route guard (no town portal)'' must hold, not count toward the 3-try give-up'
-status: Proposed
+title: >-
+  giveupfix2: the colon-form guard refusal 'not ready: route guard (no town
+  portal)' must hold, not count toward the 3-try give-up
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T22:08:00Z'
+updated_date: '2026-12-25T23:05:00Z'
 labels:
   - bot
   - bot-fix
