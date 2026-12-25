@@ -18,7 +18,7 @@ branch: agent/slsorcdefault
 lane: next
 verify: live
 verified: U
-result: "Default changed (leveler.SorceressSoloLeveling in freshBuild); NOT verified live (merged, not verified live). Lab proof line from the owner (fabletrack #13): earned seeds 6113 RED on one early invariant but killed, 6114 GREEN 2919 vmin, 6116 cap with no kill, on this build. Existing-hero rule: the SoloLeveling table buys every skill the atk table buys, so the skill-drop rule alone would move an atk hero; added prevFresh/onPrevious in SelectBuild (hero owns only atk-table skills while the new table has bought a non-atk skill such as Warmth by the previous level keeps sorceress_normal30_atk); a Charged Bolt hero still keeps fallback. Build-specific data: freshBuild map and prevFresh in internal/leveler/build.go; Paladin selection unchanged (tested). Owns widened to the tests that asserted the old default, the catalog defaultVariant of the SoloLeveling entry (Nova start -> leveling), the atk table note and catalog reason, and the setup golden tools/provingground/golden/setup-played.tsv (Sorceress rows: fresh hero attack skill and hash moved; at clvl 30 the new table buys Blizzard so the setup shows Blizzard)."
+result: "Default changed (leveler.SorceressSoloLeveling in freshBuild); NOT verified live (merged, not verified live). Lab proof line from the owner (fabletrack #13): earned seeds 6113 RED on one early invariant but killed, 6114 GREEN 2919 vmin, 6116 cap with no kill, on this build. Existing-hero rule: the SoloLeveling table buys every skill the atk table buys, so the skill-drop rule alone would move an atk hero; added prevFresh/onPrevious in SelectBuild (hero owns only atk-table skills while the new table has bought a non-atk skill such as Warmth by the previous level keeps sorceress_normal30_atk); a Charged Bolt hero still keeps fallback. Build-specific data: freshBuild map and prevFresh in internal/leveler/build.go; Paladin selection unchanged (tested). Owns widened to the tests that asserted the old default, the catalog defaultVariant of the SoloLeveling entry (Nova start -> leveling; this and the atk note change the embedded plandata, so the config_hash pin in release/gates.json is bumped to 9fe50bf025e0), the atk table note and catalog reason, and the setup golden tools/provingground/golden/setup-played.tsv (Sorceress rows: fresh hero attack skill and hash moved; at clvl 30 the new table buys Blizzard so the setup shows Blizzard)."
 evidence: "effcfg --app hash before e1ed46562f83, after 9fe50bf025e0 (embedded plandata text edits only; the code change alone left it e1ed46562f83); go test -p 1 internal/leveler plandata buildfile gearscore charsel combat reach levelplan bot api scenario effcfg cmd/d2bot cmd/d2scenario; d2scenario setup-golden -write regenerated."
 owns:
   - "internal/leveler/build.go"
@@ -35,6 +35,7 @@ owns:
   - "cmd/d2bot/class_test.go"
   - "cmd/d2bot/sorcready_test.go"
   - "tools/provingground/golden/setup-played.tsv"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
