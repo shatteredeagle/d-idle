@@ -25,7 +25,7 @@ owns:
   - "internal/town/imbue_test.go"
   - "internal/town/sim/input.go"
   - "internal/town/sim/sim.go"
-evidence: "go vet and go test -p 1 ./internal/town/... ./internal/talk/... on the worker host; offline fake only"
+evidence: "go vet and go test -p 1 ./internal/town/... ./internal/talk/... on the worker host; offline fake only | 2026-12-24 verifybatch1, tip 8c98abb7e5: P2 and S2 stored Earned logs: 0 'pick imbue' and 0 'did not change after the pick'; no stored Paladin run reached the clvl 20 Malus hand-in; path not fired, stays Verify"
 result: "Earned Paladin seed 2605 (11:08): the Malus hand-in was taken, then Charsi's click imbue failed 3 times in 0.2 s ('did not change after the pick: Scepter'), parked 600 s; same in seed 2604 (Boots). That run predates the questbot verbs (9b5721e87): it ran the blind click flow, and the d2d dialog has no Imbue line (npc.go EntryImbue), so the click never reached the picker. Fix: itemService repeats the pick up to 2 times from a fresh read (item found again by id or as the unchanged item of its base) and the proof accepts the served item anywhere in the pack or hand; tests for the imbue (Sorceress, Paladin) and Larzuk sockets. NOT verified live. With quests.talkVerb on (default) the verb path is used instead; the click flow stays a fallback."
 exclusive: []
 contracts: []
@@ -44,3 +44,5 @@ Why: the click imbue flow gave up on the first swallowed pick. Done when: the pi
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2 and S2 stored Earned logs: 0 'pick imbue' and 0 'did not change after the pick'; no stored Paladin run reached the clvl 20 Malus hand-in; path not fired, stays Verify

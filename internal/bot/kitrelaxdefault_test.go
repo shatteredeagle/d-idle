@@ -16,16 +16,16 @@ func TestRelaxKitDefaultForgivesAfterFiveMinutes(t *testing.T) {
 			return task.World{Caster: caster, Potions: 4, KitPlan: &task.KitPlan{Healing: 6, HealingSlack: 1, Portals: 1}}
 		}
 		w := world()
-		g.r.relaxKit(&w)
+		g.r.relaxKit(&w, nil)
 		g.clock.Sleep(4 * time.Minute)
 		w = world()
-		g.r.relaxKit(&w)
+		g.r.relaxKit(&w, nil)
 		if w.KitPlan.Relax != 0 {
 			t.Fatalf("%s: relaxed after 4 minutes", name)
 		}
 		g.clock.Sleep(2 * time.Minute)
 		w = world()
-		g.r.relaxKit(&w)
+		g.r.relaxKit(&w, nil)
 		if w.KitPlan.Relax != 1 || task.KitHealingFloor(w) != 4 {
 			t.Fatalf("%s: after 6 short minutes relax=%d floor=%d, want 1 and 4", name, w.KitPlan.Relax, task.KitHealingFloor(w))
 		}

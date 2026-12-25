@@ -5,6 +5,7 @@ import (
 	"sync"
 	"time"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/task"
 )
 
@@ -21,10 +22,10 @@ type kitRelax struct {
 
 // relaxKit sets w.KitPlan.Relax from the clock above. Both World builders call it through fillKit, so it reads the
 // healing count the guards compare. It never relaxes a floor of one potion.
-func (r *Runner) relaxKit(w *task.World) {
+func (r *Runner) relaxKit(w *task.World, s *d2.Snapshot) {
 	k := w.KitPlan
 	limit := time.Duration(r.e.Tune.Route.KitRelaxMin) * time.Minute
-	if k == nil || limit <= 0 || r.e.Tune.Town.BeltTrigger > 0 { // beltTrigger on: the trip reads a healing potion, not the plan floor, so nothing would read Relax
+	if k == nil || limit <= 0 || r.beltTrigger(s) { // beltTrigger on: the trip reads a healing potion, not the plan floor, so nothing would read Relax
 		return
 	}
 	floor := task.KitHealingFloor(*w)

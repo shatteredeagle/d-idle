@@ -19,7 +19,7 @@ no_milestone: "owner bug report 2026-12-09"
 branch: agent/qwait
 lane: next
 ship: on
-evidence: "journal: no 'quest board: parked ... gave up after 3 tries: refused (route_closed)' for a potion shortage; 'quest board: hold needs_potions' then 'town trip reason=quest guard'"
+evidence: "journal: no 'quest board: parked ... gave up after 3 tries: refused (route_closed)' for a potion shortage; 'quest board: hold needs_potions' then 'town trip reason=quest guard' | 2026-12-24 verifybatch1, tip 8c98abb7e5: P2 and S2 stored Earned logs: 'quest board: hold needs_potions' present (P2 1, S2 3 e.g. 2026-12-24T11:55:39 1 healing potions < 2) and 0 'gave up after 3 tries: refused (route_closed)'; but the follow-up town trip for the route kit is not shown (gave-up lines in both are no town portal or too weak causes); stays Verify, the trip line is the open part"
 verified: U
 result: "Walk-hop guard refusals (potions, gold, level, ban) are board holds, not tries; potion holds start a town trip with the route kit. Not verified live (offline unit tests only)."
 live_check: "earned andyrecert drain night: bot.log has 'quest board: hold needs_potions' followed by a town trip for the route kit and NO 'gave up after 3 tries: refused (route_closed)' for a potion shortage (observed 'hold needs_potions' in 14 run logs; the follow-up trip line is the open part)"
@@ -48,3 +48,5 @@ Why: TODO. Done when: TODO.
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
 
 Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: earned andyrecert drain night: bot.log has 'quest board: hold needs_potions' followed by a town trip for the route kit and NO 'gave up after 3 tries: refused (route_closed)' for a potion shortage (observed 'hold needs_potions' in 14 run logs; the follow-up trip line is the open part)
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2 and S2 stored Earned logs: 'quest board: hold needs_potions' present (P2 1, S2 3 e.g. 2026-12-24T11:55:39 1 healing potions < 2) and 0 'gave up after 3 tries: refused (route_closed)'; but the follow-up town trip for the route kit is not shown (gave-up lines in both are no town portal or too weak causes); stays Verify, the trip line is the open part

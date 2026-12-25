@@ -17,7 +17,7 @@ no_milestone: "stand-alone app initiative, same as bundle2"
 branch: agent/patchwire-card
 lane: next
 result: "DefaultPatchSource pinned from internal/launch; DownloadPatch wraps launch.Fetch; launcher sets D2_PATCH_INSTALLER; fake-server tests only; NOT verified live (no real download, d2d env inheritance unproven) Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check real download and d2d reading the installer (not done)."
-evidence: "TestDownloadPatch*, TestPlanHandsPatchToD2d in cmd/didlebundle"
+evidence: "TestDownloadPatch*, TestPlanHandsPatchToD2d in cmd/didlebundle | 2026-12-24 verifybatch1, tip 8c98abb7e5: not run: needs a real 1.14d installer download through the launcher patch option on a lab host; stays Verify"
 live_check: "live run of the launcher with the patch option on, on a lab host: success = real 1.14d installer downloaded (hash ok) and d2d reads it through D2_PATCH_INSTALLER (row in docs/live-checks.md)"
 owns:
   - "cmd/didlebundle/patchwire.go"
@@ -57,3 +57,5 @@ Why: TODO. Done when: TODO.
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): not run: needs a real 1.14d installer download through the launcher patch option on a lab host; stays Verify

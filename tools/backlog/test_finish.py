@@ -74,6 +74,34 @@ class T(unittest.TestCase):
             self.assertEqual(cardstate.problems(f, fm), [])
             self.assertEqual(check.check(d), [])
 
+    def test_split_cards_share_the_work_branch(self):
+        # two cards of one branch, both created on a lane base: finish rewrites each to the branch the worker is on
+        with tempfile.TemporaryDirectory() as d:
+            f, rc = make(d)
+            self.assertEqual(rc, 0)
+            f.write_text(f.read_text().replace("branch: agent/wk\n", "branch: agent/lane-ops-base\n"))
+            f2 = Path(d) / "task-10 - wk2.md"
+            f2.write_text(f.read_text().replace("TASK-9", "TASK-10").replace("card: wk", "card: wk2").replace("branch: agent/lane-ops-base\n", ""))
+            for n in ("9", "10"):
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                    saved, finish.current_branch = finish.current_branch, lambda _r: "agent/wk"
+                    try:
+                        rc = finish.main([n, "--result", "Done offline; not verified live.", "--evidence", "tests: ok", "--all-met", "--repo", _repo(d)])
+                    finally:
+                        finish.current_branch = saved
+                self.assertEqual(rc, 0)
+            self.assertIn("branch: agent/wk\n", f.read_text())
+            self.assertIn("branch: agent/wk\n", f2.read_text())
+            self.assertEqual(new_task.siblings(d, "agent/wk"), ["TASK-10", "TASK-9"])
+
+    def test_rewrite_branch_only_when_not_a_work_branch(self):
+        t = "---\nid: TASK-1\nbranch: agent/x\n---\nbody\n"
+        self.assertEqual(finish.rewrite_branch(t, "agent/y"), (t, None))
+        self.assertEqual(finish.rewrite_branch(t.replace("agent/x", "worktree-agent-a1"), "agent/y")[0], t.replace("agent/x", "agent/y"))
+        self.assertEqual(finish.rewrite_branch(t.replace("branch: agent/x\n", ""), "agent/y")[0], t.replace("branch: agent/x", "branch: agent/y"))
+        self.assertEqual(finish.rewrite_branch(t.replace("agent/x", "agent/lane-ops-base"), "agent/lane-ops-base")[1], None)
+        self.assertEqual(finish.rewrite_branch(t.replace("agent/x", "agent/lane-ops-base"), "main")[1], None)
+
     def test_refuses_all_ticked_card_without_live_box(self):
         with tempfile.TemporaryDirectory() as d:
             f, _ = make(d, worker=False)
