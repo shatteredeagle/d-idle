@@ -23,6 +23,7 @@ verified: U
 evidence: "bash tools/provingground/sidecar/wire_test.sh 5 ok; python3 -I tools/provingground/sidecar/test_sidecar.py 8 ok; not verified live"
 owns:
   - "tools/provingground/sidecar"
+  - "tools/provingground/andyrecert.sh"
 exclusive: []
 contracts: []
 ---
