@@ -30,6 +30,7 @@ owns:
   - "internal/env/tuning_boss.go"
   - "cmd/d2bot/boss.go"
   - "data/darklaunch/boss.pullMinPotions.json"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 knob:
