@@ -294,9 +294,13 @@ const (
 	// SorceressNormal30 is the cold Charged Bolt table, the fresh Sorceress table from sorcready2 (2026-11-10) to
 	// 2026-12-04; now an opt-in selected by name (owner decision 2026-12-04, card sorcfireball).
 	SorceressNormal30 = "sorceress_normal30"
-	// SorceressFireBall is the fresh Sorceress table since 2026-12-04 (owner decision, card sorcfireball; evidence
-	// docs/probes/sorceress-atk-arena-2026-12-03.md): Fire Bolt then Fire Ball, profile sorceress/fire.
+	// SorceressFireBall is the fresh Sorceress table from 2026-12-04 to 2026-12-24 (owner decision, card sorcfireball;
+	// evidence docs/probes/sorceress-atk-arena-2026-12-03.md): Fire Bolt then Fire Ball, profile sorceress/fire. Now the
+	// table an existing hero keeps (SelectBuild) and an opt-in by name.
 	SorceressFireBall = "sorceress_normal30_atk"
+	// SorceressSoloLeveling is the fresh Sorceress table since 2026-12-24 (owner decision A6, card slsorcdefault): the
+	// SoloLeveling Fire Ball line, profile sorceress/fire. Its data still says "unproven" (picker label only).
+	SorceressSoloLeveling = "sololeveling_sorceress_leveling"
 	// DruidFireV2 buys Arctic Blast and Cyclone Armor at clvl 17 and 18 (owner decision 2026-12-14, card drudefault).
 	DruidFireV2 = "druid_fire_normal30-v2"
 	// AssassinFireblastV2 buys one Fade point at clvl 18 (card assfade; owner no objection 2026-12-15).
@@ -307,7 +311,10 @@ const (
 const v2Rows = 15
 
 // freshBuild is the BUILDV2 table of a class that has one; a fresh character gets it, an existing one keeps its table.
-var freshBuild = map[string]string{"sorceress": SorceressFireBall, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2}
+var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2}
+
+// prevFresh is the fresh table a class had before its current one; a hero already running it keeps it (SelectBuild).
+var prevFresh = map[string]string{"sorceress": SorceressFireBall}
 
 // OwnedSkills maps the skills the player owns to their levels by skills.txt name (nil without tables).
 func OwnedSkills(db *data.DB, p *d2.Player) map[string]int {
@@ -362,7 +369,52 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 			}
 		}
 	}
+	if old := prevFresh[class]; old != "" && level > 1 && onPrevious(old, v2, level, owned) {
+		return old
+	}
 	return v2
+}
+
+// onPrevious reports whether a hero of this level runs the earlier fresh table old rather than v2: it owns skills
+// and every one of them is bought by old, while v2 has by now (rows up to the previous level, so a point not spent
+// yet does not count) bought a skill old never does. The Fire Ball line and the SoloLeveling line share every
+// skill the first buys, so the skill check of SelectBuild cannot tell them apart; a hero of the second owns Warmth
+// from clvl 4 on, a hero of the first never does (card slsorcdefault, owner rule: a hero keeps its table).
+func onPrevious(old, v2 string, level int, owned map[string]int) bool {
+	ob, err1 := LoadBuild(old, "")
+	nb, err2 := LoadBuild(v2, "")
+	if err1 != nil || err2 != nil {
+		return false
+	}
+	inOld := map[string]bool{}
+	for _, r := range ob.Rows {
+		for _, s := range r.Skills {
+			inOld[s.Skill] = true
+		}
+	}
+	have := false
+	for sk, n := range owned {
+		if n > 0 {
+			have = true
+			if !inOld[sk] {
+				return false
+			}
+		}
+	}
+	if !have {
+		return false
+	}
+	for _, r := range nb.Rows {
+		if r.Clvl >= level {
+			break
+		}
+		for _, s := range r.Skills {
+			if !inOld[s.Skill] {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // defaultBuild is the build a class gets when the config names none. Sorceress stays on "fallback" (unchanged behaviour).
