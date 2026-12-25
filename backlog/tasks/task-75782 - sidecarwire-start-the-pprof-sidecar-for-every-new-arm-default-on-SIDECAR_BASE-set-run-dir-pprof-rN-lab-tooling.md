@@ -17,10 +17,10 @@ no_milestone: "fabletrack review TASK-75278 box 1, coordinator request 2026-12-2
 branch: agent/sidecarwire
 lane: next
 partial: true
-partial_reason: "public hook and test done; the one-line call in andyrecert.sh (outside this card owns) is a patch in the report"
-result: "tools/provingground/sidecar/wire.sh (SIDECAR=0 opt-out, SIDECAR_BASE required, creates ARM/pprof, calls start.sh) + wire_test.sh; andyrecert.sh call not applied (not in owns); not verified live"
+partial_reason: "wired and tested offline; AC #1 needs a live arm (registered process, pprof-rN, no orphan)"
+result: "wire.sh hook + wire_test.sh, called from andyrecert.sh run_one after mkdir W/out (fallback logs to run.log, never stops an arm); SIDECAR=0 opts out; not verified live"
 verified: U
-evidence: "bash tools/provingground/sidecar/wire_test.sh 5 ok; python3 -I tools/provingground/sidecar/test_sidecar.py 8 ok; not verified live"
+evidence: "bash -n andyrecert.sh ok; wire_test.sh 5 ok; test_sidecar.py 8 ok; andyrecert_test.py ok; andyrecert_drain_test.sh all ok (one earlier run printed 1 failed, two reruns clean); not verified live"
 owns:
   - "tools/provingground/sidecar"
   - "tools/provingground/andyrecert.sh"
