@@ -13,7 +13,7 @@ func TestLookupProfileByID(t *testing.T) {
 		id    Build
 		want  string
 	}{
-		{d2.Sorceress, "", "sorceress/blizzard"}, // the zero value is the old default
+		{d2.Sorceress, "", "sorceress/fire"}, // the zero value is the data-marked default (card firedefault)
 		{d2.Sorceress, BuildBlizzard, "sorceress/blizzard"},
 		{d2.Sorceress, BuildLightning, "sorceress/lightning"},
 		{d2.Sorceress, "sorceress/lightning", "sorceress/lightning"},

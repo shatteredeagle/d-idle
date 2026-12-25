@@ -140,6 +140,7 @@ run_one() {
 		echo "andyrecert: $W was not empty, kept as $W-r$n" >&2
 	fi
 	mkdir -p "$W/out"
+	SIDECAR_BASE=$out tools/provingground/sidecar/wire.sh "$(basename "$W")" || echo "andyrecert: sidecar not started" >> "$W/run.log"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${tapskip:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"

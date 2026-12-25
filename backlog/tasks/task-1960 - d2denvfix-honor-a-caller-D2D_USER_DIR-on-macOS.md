@@ -27,7 +27,7 @@ owns:
   - "internal/d2dinput/userdir_test.go"
   - "internal/d2dinput/lifecycle.go"
   - "docs/probes/d2denv-darwin-userdir-2026-12-05.md"
-evidence: "go test -p 1 ./internal/d2denv ./internal/d2dinput ./cmd/didlebundle ./cmd/d2bot ./internal/gclock ok; GOOS=darwin/windows vet ok; live proof is the macbuild4 drill, to be re-run"
+evidence: "go test -p 1 ./internal/d2denv ./internal/d2dinput ./cmd/didlebundle ./cmd/d2bot ./internal/gclock ok; GOOS=darwin/windows vet ok; live proof is the macbuild4 drill, to be re-run | 2026-12-24 verifybatch1, tip 8c98abb7e5: go test -p 1 -run UserDir ./internal/d2denv ./internal/d2dinput ok (TestUserDirCallerValueWins, TestUserDirEnv, TestUserDirEnvCallerWins; the worker host via labrun, nice 19); the Mac mini app-start half is still open; stays Verify"
 result: "UserDirEnv(goos, configDir, env) adds the darwin per-instance D2D_USER_DIR only when env has none; both callers (d2denv.Proc.Start, d2dinput lifecycle) pass cmd.Env. Table tests incl. caller-wins for every GOOS. NOT verified live on a Mac. Cleanup 2026-12-20: stays Verify; lane label changed from bot to core (owns internal/d2denv and d2dinput)."
 exclusive: []
 contracts: []
@@ -48,3 +48,5 @@ Why: the maclab default overrode the bundle's D2D_USER_DIR, so a fresh bot found
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): go test -p 1 -run UserDir ./internal/d2denv ./internal/d2dinput ok (TestUserDirCallerValueWins, TestUserDirEnv, TestUserDirEnvCallerWins; the worker host via labrun, nice 19); the Mac mini app-start half is still open; stays Verify

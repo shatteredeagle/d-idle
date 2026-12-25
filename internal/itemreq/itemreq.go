@@ -70,7 +70,15 @@ type Item struct {
 	Code       string
 	Identified bool
 	Broken     bool
+
+	// Stats are the item's magical stats for the mercenary score (d2dmerc.FillScore). Only the mercenary side reads them;
+	// nil (the zero value) changes no verdict, and the hero-side reasons never look at them.
+	Stats []Stat
 }
+
+// Stat is one item stat as read from the game: the stat id, its param and its value. It has the same fields as
+// d2dmerc.Stat, so a caller converts with d2dmerc.Stat(s); it is declared here because d2dmerc imports itemreq.
+type Stat struct{ ID, Param, Value int }
 
 // Judgement is the item-level answer: the requirement, the hero's item-level reasons (empty = nothing about the item
 // itself stops him) and the mercenary's (nil when no mercenary was asked about). Wearable is false for potions,

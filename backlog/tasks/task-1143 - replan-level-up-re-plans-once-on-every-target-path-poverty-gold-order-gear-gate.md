@@ -27,6 +27,7 @@ merge_hash: "16a74dccf"
 lane: "next"
 live_check: "read andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): count 'action cancelled: re-plan' lines per level-up; success: one per level-up, no burst (the card fixed poverty mode, gold order and gear gate; this burst is on the quest chunk den_of_evil/clear_den). Question: does the Runner.target level guard still compare with ob.stepLevel on the quest-chunk path?"
 lane_note: "needs-triage: needs-triage: the earned Paladin run shows the cancel burst this card fixed: 1069 'action cancelled: re-plan (character level changed, area 8, level 4)' lines in 55 s wall at Den of Evil right after the level-up (andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)); AC2 asked for no cancel burst after a level-up."
+evidence: "2026-12-24 verifybatch1, tip 8c98abb7e5: P2 6210 (pin 34dbb43e24) still 142 and S2 124 'action cancelled: re-plan' lines, P1 1176; the card wants one per level-up, this is a burst on the quest-chunk path (looks like a FAIL); not Done, stays Verify for triage"
 ---
 
 ## Description
@@ -44,3 +45,5 @@ Lab 2026-11-28: 6096 to 11188 'action cancelled: re-plan' (character level chang
 <!-- AC:END -->
 
 remaining: lab level-1-30 rerun shows no cancel burst after a level-up in poverty mode (live check). (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2 6210 (pin 34dbb43e24) still 142 and S2 124 'action cancelled: re-plan' lines, P1 1176; the card wants one per level-up, this is a burst on the quest-chunk path (looks like a FAIL); not Done, stays Verify for triage

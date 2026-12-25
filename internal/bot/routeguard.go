@@ -699,12 +699,12 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 			w.ManaPotions += c.Pack[supply.MP]
 		}
 	}
-	w.BeltTrigger = r.e.Tune.Town.BeltTrigger > 0
+	w.BeltTrigger = r.beltTrigger(s)
 	if !r.kitPlanOn() {
 		return
 	}
 	w.KitPlan = r.kitPlanFor(s, false)
-	r.relaxKit(w)
+	r.relaxKit(w, s)
 }
 
 // andarielKitOn: the hero is close enough to Andariel's floor in Normal and has not killed her, so the town visits buy the boss

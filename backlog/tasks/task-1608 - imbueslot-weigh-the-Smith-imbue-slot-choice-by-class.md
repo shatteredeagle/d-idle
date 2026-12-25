@@ -27,7 +27,7 @@ owns:
   - "docs/town.md"
 exclusive: []
 result: "PickImbue multiplies the imbue gain by a per-class slot weight (plandata imbue-slots.json), so a weapon or body armor beats boots; offline tests (Paladin, Sorceress), not verified live"
-evidence: "docs/town.md update 2026-12-03 (imbueslot); go test ./internal/town ./internal/plandata"
+evidence: "docs/town.md update 2026-12-03 (imbueslot); go test ./internal/town ./internal/plandata | 2026-12-24 verifybatch1, tip 8c98abb7e5: P2 Paladin 6210 and S2: 0 'pick imbue' lines (24 / 176 'worn set changed' but not from an imbue pick); P1 6140 pin 6c033f5d1 has 0 pick imbue in the bot.log. The imbue path did not fire in any stored Earned Paladin log, so the slot question is unanswered; stays Verify"
 contracts: []
 lane: "later"
 live_check: "read the imbue pick in an earned Paladin run (npc: talk Charsi pick imbue, then 'worn set changed'); question: is slot 8 (belt) the per-class weight winner in internal/plandata/imbue-slots.json for Paladin, or a regression of the weapon/body armor preference?"
@@ -47,3 +47,5 @@ Why: the flat rare score made the weakest worn slot (Chain Boots) win the Smith 
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2 Paladin 6210 and S2: 0 'pick imbue' lines (24 / 176 'worn set changed' but not from an imbue pick); P1 6140 pin 6c033f5d1 has 0 pick imbue in the bot.log. The imbue path did not fire in any stored Earned Paladin log, so the slot question is unanswered; stays Verify

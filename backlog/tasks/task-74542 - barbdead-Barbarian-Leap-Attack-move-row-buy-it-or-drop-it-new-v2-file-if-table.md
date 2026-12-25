@@ -3,11 +3,11 @@ id: TASK-74542
 title: >-
   barbdead: Barbarian Leap Attack move row: buy it or drop it (new -v2 file if
   table)
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
-updated_date: '2026-12-15T22:40:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - chore
