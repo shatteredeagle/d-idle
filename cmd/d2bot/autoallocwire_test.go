@@ -304,7 +304,7 @@ func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
 		class d2.Class
 		build string
 	}{
-		{d2.Sorceress, "sorceress_normal30_atk"}, // the SoloLeveling table is the class default now (card slsorcdefault)
+		{d2.Sorceress, "sorceress_normal30_atk"},          // the SoloLeveling table is the class default now (card slsorcdefault)
 		{d2.Necromancer, "sololeveling_necromancer_bone"}, // the class default is now the start table (slbuildsdata)
 		{d2.Paladin, "sololeveling_paladin_start"},
 	} {
