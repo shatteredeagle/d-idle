@@ -25,7 +25,7 @@ act2v.barbarian.r1.fresh	Barbarian	1	0	0	-	-	0	2bb03caa3cf9
 act2v.druid.r1.fresh	Druid	1	0	0	-	-	0	95e710599c70
 act2v.necromancer.r1.fresh	Necromancer	1	0	0	-	-	0	67a0dd08f0a5
 act2v.paladin.r1.from-earned-save	Paladin	1	0	0	-	-	0	d441e03e4517
-act2v.sorceress.r1.fresh	Sorceress	1	0	0	-	-	0	abf7368b8214
+act2v.sorceress.r1.fresh	Sorceress	1	0	0	-	-	0	bd6205aca457
 act2v.sorceress.r1.from-vitfirst-save	Sorceress	1	0	0	-	-	0	300d886376f3
 agency.plan-matches-profile	Paladin	18	85	17	-	-	0	030b3e24c89a
 agency.plan-matches-profile	Sorceress	18	85	17	-	-	0	959ef9f6b983
@@ -297,7 +297,7 @@ level.fresh-andariel-sorc-b-mercrev	Sorceress	1	0	0	-	-	0	1ed7cc49c9e3
 level.fresh-andariel-sorc-b-nofloor	Sorceress	1	0	0	-	-	0	7020e2cf4752
 level.fresh-andariel-sorc-b-packdanger	Sorceress	1	0	0	-	-	0	f474db3826b5
 level.fresh-andariel-sorc-b-potion	Sorceress	1	0	0	-	-	0	8d6a4c212c3f
-level.fresh-andariel-sorc-b-recert	Sorceress	1	0	0	-	-	0	efd4c01999c8
+level.fresh-andariel-sorc-b-recert	Sorceress	1	0	0	-	-	0	1e07334b70b7
 level.fresh-andariel-sorc-c	Sorceress	1	0	0	-	-	0	b50ed5184ecf
 level.fresh-clvl18	Paladin	1	0	0	-	-	0	44a777a512d7
 level.fresh-clvl18	Sorceress	1	0	0	-	-	0	44a777a512d7
@@ -309,8 +309,8 @@ level.slmerc-sorc-control	Sorceress	1	0	0	-	-	0	efd4c01999c8
 level.slmerc-sorc-nohire	Sorceress	1	0	0	-	-	0	d2dd257a9a6c
 level.slstat-pal-control	Paladin	1	0	0	-	-	0	a42987702bf6
 level.slstat-pal-sl	Paladin	1	0	0	-	-	0	82538d894cc9
-level.slstat-sorc-control	Sorceress	1	0	0	-	-	0	41a0ded74d25
-level.slstat-sorc-sl	Sorceress	1	0	0	-	-	0	efd4c01999c8
+level.slstat-sorc-control	Sorceress	1	0	0	-	-	0	1e07334b70b7
+level.slstat-sorc-sl	Sorceress	1	0	0	-	-	0	1e07334b70b7
 loadout.paladin-act1-andariel	Paladin	1	0	0	-	-	0	a2e279945ecc
 loadout.paladin-act2-slices	Paladin	1	0	0	-	-	0	875377db334d
 loadout.paladin-andariel-board	Paladin	1	0	0	-	-	0	44a777a512d7
