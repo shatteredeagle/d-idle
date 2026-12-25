@@ -210,7 +210,7 @@ func DefaultBotTuning() BotTuning {
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
-		ZoneDial: 1, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
+		ZoneDial: 1, PortalCastMs: 2000, PortalWalkMs: 2000, PortalHitMs: 700, PortalLifePct: 50,
 		MercRetryMin: 10, MercHireMinGold: 400,
 	}
 }
@@ -219,10 +219,10 @@ func botKnobs() []Knob {
 	return []Knob{
 		{Key: "bot.zoneDial", Label: "Zone risk dial", Unit: "mode", Default: 1, Min: 0, Max: 2, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Risk setting of the quest board's readiness margin: 0 cautious, 1 balanced, 2 bold. Moves the enter and stay lines of the margin. The zone choice itself is the plan tables (bot.zoneModel is retired)."},
-		{Key: "bot.portalCastMs", Label: "Portal cast time", Unit: "ms", Default: 3000, Min: 500, Max: 5000,
-			Desc: "Time of the town portal scroll or tome read used by the guard (generous upper bound, U, drill R3 measures it). Longer blocks more casts."},
-		{Key: "bot.portalWalkMs", Label: "Portal walk time", Unit: "ms", Default: 3000, Min: 0, Max: 5000,
-			Desc: "Walk from the cast spot into the portal used by the guard (generous upper bound, U, drill R3 measures it). Longer blocks more casts."},
+		{Key: "bot.portalCastMs", Label: "Portal cast time", Unit: "ms", Default: 2000, Min: 500, Max: 5000,
+			Desc: "Time of the town portal scroll or tome read used by the guard. 2000 since card portalms (owner decision 2026-12-25): the lab read of 101 logs put cast-to-town at a median of about 2 s (V, docs/research/threatobs-refusals-2026-12-25.md); the old 3000 was a generous upper bound (U). Longer blocks more casts."},
+		{Key: "bot.portalWalkMs", Label: "Portal walk time", Unit: "ms", Default: 2000, Min: 0, Max: 5000,
+			Desc: "Walk from the cast spot into the portal used by the guard. 2000 since card portalms (owner decision 2026-12-25; the cast plus walk guard exposure is 4 s, was 6 s; the town-portal p90 of 5.6 to 18 s is a different measure, see docs/research/threatobs-refusals-2026-12-25.md). Longer blocks more casts."},
 		{Key: "bot.portalHitMs", Label: "Portal guard hit interval", Unit: "ms", Default: 700, Min: 300, Max: 3000, HigherIsBetter: true,
 			Desc: "Assumed time between two hits of one adjacent monster in the guard (its strongest attack lands every time: an upper bound, U). Shorter blocks more casts."},
 		{Key: "bot.portalLifePct", Label: "Portal guard life share", Unit: "%", Default: 50, Min: 10, Max: 100, HigherIsBetter: true,
