@@ -50,3 +50,7 @@ Why: Barbarian R1 seeds 6713/6714, 8 of 16 deaths flat low-life walks (6 with no
 - [x] #2 combat.noPotionHomePct knob, default 0, darklaunch row, knobs.md, config_hash
 - [x] #3 rig tests: two builds, knob 0 unchanged, knob on changes
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): left as is; dark knob pair (combat.noPotionHomePct, potionsFirstGold) still has to run on a Barbarian pair.
