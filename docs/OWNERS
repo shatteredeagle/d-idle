@@ -134,6 +134,7 @@ backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
+backlog/tasks/  credit-runner  verifybatch1
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
 backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md  credit-runner  classchain
@@ -532,6 +533,7 @@ tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
+tools/uishots/fightcheck.py  credit-runner  verifybatch1
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
