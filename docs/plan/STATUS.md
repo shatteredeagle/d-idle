@@ -342,7 +342,6 @@
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
-| buffbylevel | proposed | - | `internal/combat/upkeep.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/buffbylevel_test.go`<br>`internal/combat/buffbylevel.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.buffByLevel.json`<br>`release/gates.json`<br>`docs/knobs.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
