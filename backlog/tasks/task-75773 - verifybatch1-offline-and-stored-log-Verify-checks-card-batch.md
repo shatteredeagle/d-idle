@@ -1,10 +1,11 @@
 ---
 id: TASK-75773
 title: 'verifybatch1: offline and stored-log Verify checks, card batch'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T00:39:00Z'
+updated_date: '2026-12-25T02:36:00Z'
 labels:
   - ops
   - chore
