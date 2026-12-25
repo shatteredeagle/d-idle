@@ -387,6 +387,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 15c3a3e7dc 12-25 02:30 `Merge agent/malusgold: Merge branch 'main' into malusgold` (malusgold)
+- 143fa9091f 12-25 02:26 `Merge branch 'main' into malusgold` (-)
 - 72cf143974 12-25 02:15 `Merge agent/pr4deathctr: Merge branch 'main' into pr4deathctr` (pr4deathctr)
 - b8bd439e09 12-25 02:10 `Merge branch 'main' into pr4deathctr` (-)
 - c145b0450a 12-25 01:48 `Merge agent/sorcdodge: Merge branch 'main' into sorcdodge` (sorcdodge)
@@ -395,6 +397,4 @@
 - 7b054c12bf 12-25 01:16 `Merge agent/trigrecheck: Merge branch 'main' into trigrecheck` (trigrecheck)
 - 69fe0dc0ed 12-25 01:10 `Merge branch 'main' into trigrecheck` (-)
 - d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
-- 7215eb4092 12-25 00:41 `Merge branch 'main' into manapoints` (-)
-- 20da13615d 12-25 00:18 `Merge agent/refuselog: Merge branch 'main' into refuselog` (refuselog)
 <!-- statusgen:end -->
