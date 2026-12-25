@@ -317,6 +317,7 @@ internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
 internal/combat/classdata/profiles.json  credit-runner  barbband
 internal/combat/classdata/profiles.json  credit-runner  druidstartband
+internal/combat/classdata/profiles.json  credit-runner  manapoints
 internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
@@ -326,6 +327,7 @@ internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  refuselog
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
+internal/combat/manapoints_test.go  credit-runner  manapoints
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
 internal/combat/refuselog_test.go  credit-runner  refuselog
 internal/combat/skillrows.go  credit-runner  slprecast

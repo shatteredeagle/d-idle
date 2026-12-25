@@ -338,6 +338,7 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
+| manapoints | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/manapoints_test.go` | - |
 | slsorcdefault | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`release/gates.json` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | refuselog | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/refuselog_test.go` | - |
@@ -389,14 +390,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
+- 7215eb4092 12-25 00:41 `Merge branch 'main' into manapoints` (-)
 - 20da13615d 12-25 00:18 `Merge agent/refuselog: Merge branch 'main' into refuselog` (refuselog)
 - 601338e0e4 12-25 00:11 `Merge branch 'main' into refuselog` (-)
+- 1c30ec5c0d 12-25 00:10 `Merge origin/main into agent/manapoints` (-)
 - ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
 - e050504fe8 12-24 23:52 `Merge branch 'main' into slsorcdefault` (-)
 - 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
 - fe5cea1350 12-24 23:40 `Merge branch 'main' into laneq` (-)
 - 8f57cac918 12-24 23:36 `Merge agent/sidecarwire: sidecarwire: call wire.sh from andyrecert.sh run_one` (sidecarwire)
-- 2dfcb300b8 12-24 23:10 `Merge branch 'main' into slsorcdefault` (-)
-- 7106d9dbad 12-24 22:59 `Merge agent/lab-cards-2026-12-25: Merge branch 'main' into lab-cards-2026-12-25` (lab-cards-2026-12-25)
-- 6504a96373 12-24 22:55 `Merge branch 'main' into lab-cards-2026-12-25` (-)
 <!-- statusgen:end -->
