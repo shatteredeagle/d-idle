@@ -340,6 +340,7 @@
 | supplyknob | proposed | - | `internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/town/supplypolicy_test.go`<br>`internal/town/chores.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.classSupply.json`<br>`release/gates.json`<br>`docs/knobs.md`<br>`backlog/tasks/task-75767 - supplyarm-earned-arms-of-Barbarian-Amazon-Necromancer-with-town.classSupply-on-vs-off.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
+| supplywire | proposed | - | `internal/bot/admission.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/routeguard.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -386,6 +387,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6eedd6d310 12-24 19:14 `Merge agent/supplywire: Merge branch 'main' into supplywire` (supplywire)
+- ef8fbf118a 12-24 19:10 `Merge branch 'main' into supplywire` (-)
 - 4fb01c0391 12-24 18:59 `Merge agent/supplyknob: Merge branch 'main' into supplyknob` (supplyknob)
 - e7450c433e 12-24 18:55 `Merge branch 'main' into supplyknob` (-)
 - 84ea077154 12-24 18:44 `Merge agent/kolbotbuffs: Merge branch 'main' into kolbotbuffs` (kolbotbuffs)
@@ -394,6 +397,4 @@
 - 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
 - 5fa195c2d7 12-24 18:16 `Merge agent/mercstatreq: Merge branch 'main' into mercstatreq` (mercstatreq)
 - 6bbbcb9663 12-24 18:10 `Merge branch 'main' into mercstatreq` (-)
-- 7fa1faaca5 12-24 17:57 `Merge agent/board-1224a: board1224a: card for the closing batch` (board-1224a)
-- f90313bc98 12-24 17:28 `Merge agent/classsurvival: Merge branch 'main' into classsurvival` (classsurvival)
 <!-- statusgen:end -->
