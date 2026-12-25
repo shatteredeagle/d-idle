@@ -1,7 +1,7 @@
 ---
 id: TASK-75446
 title: 'deathspiraldoc: repeatSiteEscalate default in deathspiral.md'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:45:00Z'
@@ -25,7 +25,7 @@ owns:
   - "docs/deathspiral.md"
 exclusive: []
 contracts: []
-evidence: tuning_bot.go Default 0, deathrule.go:74 returns base when <=0
+evidence: "tuning_bot.go Default 0, deathrule.go:74 returns base when <=0; verified offline 2026-12-25 (verifysprint): docs/deathspiral.md line 100 states repeatSiteEscalate default 0; merge c3e34072bf"
 ---
 
 ## Description
@@ -37,5 +37,5 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 docs/deathspiral.md states bot.repeatSiteEscalate default 0 (V: internal/env/tuning_bot.go, internal/bot/deathrule.go:74)
-- [ ] #2 Live check: none needed: docs wording only (live check)
+- [x] #2 Live check: none needed: docs wording only (live check)
 <!-- AC:END -->

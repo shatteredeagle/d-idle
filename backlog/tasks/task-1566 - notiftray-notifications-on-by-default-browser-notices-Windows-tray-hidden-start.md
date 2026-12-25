@@ -3,7 +3,7 @@ id: TASK-1566
 title: >-
   notiftray: notifications on by default, browser notices, Windows tray, hidden
   start
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:29:00Z'
@@ -29,9 +29,9 @@ owns:
 result: "hero-died and needs-attention on by default in the launcher and as browser notices (notify-tab.js, Settings switches, one-time ask after an hour); vault-full dropped (no event exists), boss-ready not offered (no event); Windows tray icon through stdlib syscall (didle tray run/on/off, DIDLE_NO_TRAY, no Linux tray: needs D-Bus); Windows starts hidden after the first run from any console (--console opts out). Verified offline only (unit tests, node test, GOOS=windows build and vet); NOT verified live: the Windows checks are listed in docs/standalone-bundle.md, last section."
 exclusive: []
 contracts: []
-lane: "later"
+lane: parked
 live_check: "Windows PC: start hidden, no browser; kill the hero (or crash the launcher); success: a Windows toast or balloon for hero-died / needs-attention is shown; docs/probes/windows-hands-on-2026-12-05.md item 7."
-lane_note: "kept in Verify: live check still wanted: Windows toast on hero death with no browser open was not run (windows-hands-on lists it as wanted, not done)."
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Windows PC hands-on (owner hardware); reopen at the next tagged release checklist"
 ---
 
 ## Description
