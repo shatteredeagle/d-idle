@@ -1,10 +1,11 @@
 ---
 id: TASK-75595
 title: 'paldoor: Paladin door potion check equals SoloLeveling (none) (M5)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:27:00Z'
+updated_date: '2026-12-25T16:56:00Z'
 labels:
   - bot
   - feature

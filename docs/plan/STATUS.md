@@ -298,7 +298,6 @@
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
-| paldoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slapproach | proposed | - | `internal/boss/encounters.json` | - |
@@ -342,6 +341,8 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
+| portalms | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/portalms_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`internal/combat/castguard_test.go` | - |
+| paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -388,14 +389,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b5a33f1a1 12-25 13:04 `Merge agent/portalms: Merge branch 'main' into portalms` (portalms)
+- cfc6da709e 12-25 12:57 `Merge branch 'main' into portalms` (-)
+- c3cb3c94f9 12-25 12:26 `Merge agent/stalldump2: Merge branch 'main' into stalldump2` (stalldump2)
+- 716aef55d5 12-25 12:20 `Merge branch 'main' into stalldump2` (-)
+- ef5a6467d8 12-25 11:55 `Merge agent/lab-cards-2026-12-25d: paldoorproof: lab card for the pullMinPotions 6 vs 1 pair` (lab-cards-2026-12-25d)
 - 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
 - 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
 - 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
 - 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
 - 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
-- d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
-- 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
-- dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
-- dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
-- 1d58572ecf 12-25 08:41 `Merge branch 'main' into sidecarglob` (-)
 <!-- statusgen:end -->

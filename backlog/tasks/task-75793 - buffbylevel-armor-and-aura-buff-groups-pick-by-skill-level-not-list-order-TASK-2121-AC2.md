@@ -23,7 +23,7 @@ verified: U
 result: "merged, not verified live, knob combat.buffByLevel default 0 (dark): profile data buffLevels rows (skill, minLevel, source) skip a buff group member under its level; no shipped profile has rows yet; two-class tests Sorceress and Necromancer"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "arena pair with the knob on vs off (lab card)"
+live_check: "none, by design: no shipped buff group has two members, so there is no arm; dark infrastructure until a build buys two armors"
 started: 2026-12-25
 owns:
   - "internal/combat/upkeep.go"
@@ -55,5 +55,5 @@ TASK-2121 AC2. Changes which buff is cast, so it ships dark: knob combat.buffByL
 <!-- AC:BEGIN -->
 - [x] #1 A buff group (armor, aura) can pick the member by skill level as profile data; default order unchanged with the knob off
 - [x] #2 Two-class test (e.g. Sorceress armors and a Paladin or Necromancer group)
-- [ ] #3 Live check: arena pair with the knob on vs off (lab card) (live check)
+- [x] #3 Live check: closed as no live arm, by design (every shipped group has one member; coordinator 2026-12-25, option a)
 <!-- AC:END -->
