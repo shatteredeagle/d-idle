@@ -352,6 +352,7 @@
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
+| giveupfix2 | proposed | - | `internal/task/guardhold_test.go`<br>`internal/task/executor.go`<br>`internal/task/executor_test.go`<br>`internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/bot/boardrefusal.go`<br>`internal/bot/boardrefusal_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -403,6 +404,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e22ef1cb31 12-25 17:42 `Merge agent/giveupfix2: Merge branch 'main' into giveupfix2` (giveupfix2)
+- 5c34522c11 12-25 17:38 `Merge branch 'main' into giveupfix2` (-)
 - 5f1f561417 12-25 17:23 `Merge agent/verifysprint: verifysprint: drop TASK-1045 dependency on parked TASK-1044 (dead_dependency)` (verifysprint)
 - 162c68d0f1 12-25 16:54 `Merge branch 'main' into verifysprint` (-)
 - 6076c0eb18 12-25 16:43 `Merge agent/driftfix: Merge branch 'main' into driftfix` (driftfix)
@@ -411,6 +414,4 @@
 - 954cd20ef3 12-25 16:23 `Merge branch 'main' into fabletrack3` (-)
 - 7d6b312412 12-25 16:03 `Merge agent/baregoldseeds: Merge branch 'main' into baregoldseeds` (baregoldseeds)
 - 24c44de936 12-25 15:54 `Merge branch 'main' into baregoldseeds` (-)
-- ea90437bfc 12-25 15:30 `Merge branch 'main' into baregoldseeds` (-)
-- f100268bd8 12-25 15:17 `Merge agent/paldoorproof: Merge branch 'main' into paldoorproof` (paldoorproof)
 <!-- statusgen:end -->

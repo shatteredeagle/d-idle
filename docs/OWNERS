@@ -281,6 +281,8 @@ internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/boardmode.go  credit-runner  slpalholdwake
+internal/bot/boardrefusal.go  credit-runner  giveupfix2
+internal/bot/boardrefusal_test.go  credit-runner  giveupfix2
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
@@ -468,6 +470,11 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
+internal/task/executor.go  credit-runner  giveupfix2
+internal/task/executor_test.go  credit-runner  giveupfix2
+internal/task/gate.go  credit-runner  giveupfix2
+internal/task/gate_test.go  credit-runner  giveupfix2
+internal/task/guardhold_test.go  credit-runner  giveupfix2
 internal/task/route.go  credit-runner  towernomerc
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
