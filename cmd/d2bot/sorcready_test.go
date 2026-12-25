@@ -8,11 +8,11 @@ import (
 	"d2lod-bot/internal/d2"
 )
 
-// A fresh Sorceress defaults to the Fire Ball table (owner decision 2026-12-04, card sorcfireball; the cold
+// A fresh Sorceress defaults to the SoloLeveling Fire Ball table (owner decision A6 2026-12-24, card slsorcdefault; the atk table before, card sorcfireball 2026-12-04; the cold
 // sorceress_normal30 was the default from sorcready2, 2026-11-10 to then), whose table names the fire combat profile; a fresh Paladin keeps paladin-normal30-v2 (sorcready had pinned the old v2 default).
 func TestFreshSorceressDefaultsToFireBall(t *testing.T) {
 	p := planForClass(d2.Sorceress, "", 1, nil)
-	if p.Err != nil || p.LevelerBuild != "sorceress_normal30_atk" || p.CombatBuild != combat.Build("fire") || p.Profile != "sorceress/fire" {
+	if p.Err != nil || p.LevelerBuild != "sololeveling_sorceress_leveling" || p.CombatBuild != combat.Build("fire") || p.Profile != "sorceress/fire" {
 		t.Errorf("fresh sorceress %+v", p)
 	}
 	if p := planForClass(d2.Paladin, "", 1, nil); p.LevelerBuild != "paladin-normal30-v2" || p.Err != nil || p.Profile != "paladin" {
