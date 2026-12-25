@@ -45,3 +45,7 @@ Done when: both rows in profiles.json, test on two classes.
 <!-- AC:BEGIN -->
 - [x] #1 Paladin and Sorceress drink rows at SoloLeveling values, two-class test
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+PARTIAL: Paladin half PASS: night-2026-12-24-AF SXPR6393/6396 (pin ff797a3a55 contains 33bcb85a70, Earned) life-line hp drinks reach life_pct 75 (250 of 252 above 55); pre-merge Paladin arms max 49 to 54 (night-2026-12-23-W SXP26701, R SXAB6210). Sorceress rejuvPct 50 half NOT-EXERCISED: no drink line names the rejuv threshold; rv drinks of the Sorceress arms are life-line drinks at 50 to 76 percent before and after the merge. Needed: a drink log field (rule/threshold) or a decision to close on the Paladin half.

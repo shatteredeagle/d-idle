@@ -40,3 +40,7 @@ Done when: order matches, test.
 <!-- AC:BEGIN -->
 - [x] #1 Chore order matches, test
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED: depends on a gearshop purchase worn in the same visit; no stored arm logs one (see 75589). Needed: same as 75589.
