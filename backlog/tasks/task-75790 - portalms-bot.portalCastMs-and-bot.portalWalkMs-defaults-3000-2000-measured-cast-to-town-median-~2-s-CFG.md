@@ -17,6 +17,7 @@ no_milestone: "owner decision 2026-12-25 (popup), fabletrack #3 threatobs"
 branch: agent/portalms
 lane: next
 verified: U
+evidence: "worker host, real data: go test -count=1 -p 1 ./internal/combat ./internal/env ./internal/resource ./cmd/d2bot ./tools/knobdump ok; go run ./cmd/effcfg --app before 2f84cfaac2d4 after 81932c53f3f6; tools/preflight-local.sh clean"
 owns:
   - "internal/env/tuning_bot.go"
   - "internal/env/portalms_test.go"
@@ -35,5 +36,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 bot.portalCastMs and bot.portalWalkMs default 2000 each; docs/knobs.md regenerated; gates.json config_hash re-pinned from effcfg --app; test pins the defaults and the 4 s guard exposure
+- [x] #1 bot.portalCastMs and bot.portalWalkMs default 2000 each; docs/knobs.md regenerated; gates.json config_hash re-pinned from effcfg --app; test pins the defaults and the 4 s guard exposure
 <!-- AC:END -->
