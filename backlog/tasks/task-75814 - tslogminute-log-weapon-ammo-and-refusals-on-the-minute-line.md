@@ -18,8 +18,9 @@ no_milestone: "test scope plan (owner 2026-12-25)"
 branch: agent/tslogminute
 lane: next
 ship: on
-evidence: minute line shows weapon and ammo; refusal counters by reason
+evidence: go test -count=1 -p 1 ./internal/bot (TestMinuteLineWeaponAmmo, TestMinuteLineRefusalsCumulative, TestMinuteLineKeepsSoakKeys); throwaway ParseMinuteLines test on an extended text line passed (not committed, d2soak not under owns)
 verified: U
+result: 'merged, not verified live. Minute line gains weapon=<Kind> ammo=<n|n/a|UNKNOWN> (optional Fighter.WeaponState) and refusedStep/refusedHold/refusedBy (cumulative, derived from the explain ring at the minute line: lower bound, a refusal that appears and vanishes inside one minute is missed). escBlocked=<n> appears once a Fighter implements EscapeBlockedTotal() (counter not yet in internal/combat/escapelog.go, outside owns: hero-lane card needed). Row 11 (damage taken per monster class) not cheap: no per-class hit source in observe.go, stays a death-line read.'
 owns:
   - "internal/bot/observe.go"
   - "internal/bot/counters.go"
@@ -36,9 +37,9 @@ Offline-buildable: needs no game, no slot, no lab d2d. Owner decisions 2026-12-2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Minute line carries weapon class and ammo count
-- [ ] #2 Minute line carries refusal counters by reason, cumulative, so a per-hour rate is computable
-- [ ] #3 cmd/d2soak ParseMinuteLines still parses the line (test)
-- [ ] #4 Row 11 hit source: added to area summary only if cheap, else the result says it stays a death-line read
-- [ ] #5 go vet and go test ./internal/bot -p 1 pass for the changed tests
+- [x] #1 Minute line carries weapon class and ammo count
+- [x] #2 Minute line carries refusal counters by reason, cumulative, so a per-hour rate is computable
+- [x] #3 cmd/d2soak ParseMinuteLines still parses the line (test)
+- [x] #4 Row 11 hit source: added to area summary only if cheap, else the result says it stays a death-line read
+- [x] #5 go vet and go test ./internal/bot -p 1 pass for the changed tests
 <!-- AC:END -->
