@@ -7,6 +7,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/resource"
+	"d2lod-bot/internal/town"
 )
 
 // KITGATE (docs/kitgate.md): a recovering character that lacks the kit (no healing potion in the belt, or no town
@@ -32,6 +33,18 @@ type kit struct {
 	minMP  int  // 0 for a build that needs no mana (resource.ManaNeed), so no class is named here
 }
 
+// beltTrigger is town.beltTrigger for the hero's class: the global knob while town.classSupply is 0 (the default), the
+// class row of the supply policy with 1 (card supplywire; internal/town/supplypolicy.go). No snapshot or player reads
+// as the zero class, which has no row, so the global knob answers.
+func (r *Runner) beltTrigger(s *d2.Snapshot) bool {
+	var c d2.Class
+	if s != nil && s.Player != nil {
+		c = s.Player.Class
+	}
+	bt, _ := town.SupplyPolicy(&r.e.Tune.Town, c)
+	return bt
+}
+
 // kitRead reads the kit; known is false before the belt and pack can be read.
 func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	if _, _, known = r.beltAndInv(s); !known {
@@ -52,7 +65,7 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	if c, ok := r.supplyCount(s); ok {
 		k.MP = c.Mana()
 	}
-	if r.e.Tune.Town.BeltTrigger > 0 { // treatment: a healing potion, not a count, is the kit (town.beltTrigger)
+	if r.beltTrigger(s) { // treatment: a healing potion, not a count, is the kit (town.beltTrigger)
 		k.minHP = min(k.minHP, 1)
 	}
 	spec := resource.SpecOfEnv(rt)
@@ -72,7 +85,7 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 			k.minMP = rt.KitMinMP
 		}
 	}
-	if r.e.Tune.Town.BeltTrigger > 0 { // the prior art trips on no mana potion at all, not on a count
+	if r.beltTrigger(s) { // the prior art trips on no mana potion at all, not on a count
 		k.minMP = min(k.minMP, 1)
 	}
 	// the belt plan's mana columns bound what can be carried: a minimum above them is never met
@@ -182,7 +195,7 @@ func (r *Runner) kitTripWhy(s *d2.Snapshot) (string, bool, *Refused) {
 	}
 	// treatment (town.beltTrigger): the trip needs a portal source and a purse above env.BeltTriggerGold (clvl is the band);
 	// without them the hero goes on, as in the prior art, instead of being held back.
-	if r.e.Tune.Town.BeltTrigger > 0 && (!k.TP || s.Player.Gold <= env.BeltTriggerGold) {
+	if r.beltTrigger(s) && (!k.TP || s.Player.Gold <= env.BeltTriggerGold) {
 		return "", false, nil
 	}
 	if s.Player.Gold < price {
