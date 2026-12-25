@@ -143,6 +143,7 @@ backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/class.go  credit-runner  palsldefault
+cmd/d2bot/class_test.go  credit-runner  necroslstart
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
@@ -309,6 +310,7 @@ internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassin.go  credit-runner  assassin-range-trap
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/barbshouts_test.go  credit-runner  necroslstart
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
@@ -324,6 +326,7 @@ internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
 internal/combat/skillrows.go  credit-runner  slprecast
+internal/combat/tablecover_test.go  credit-runner  necroslstart
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/combat/trap_test.go  credit-runner  assassin-range-trap
@@ -394,8 +397,11 @@ internal/gearscore/derive_mana.go  credit-runner  gscombine
 internal/gearscore/weights.json  credit-runner  slcharms
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
+internal/leveler/build.go  credit-runner  necroslstart
 internal/leveler/judge.go  credit-runner  mercjudge
 internal/leveler/judge_test.go  credit-runner  mercjudge
+internal/leveler/necrosummoner_test.go  credit-runner  necroslstart
+internal/leveler/palzeal_test.go  credit-runner  necroslstart
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -437,11 +443,13 @@ internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstart
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartband-bot
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necrodamage
+internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necroslstart
 internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_sorceress_start.json  credit-runner  slrespecon
+internal/plandata/defaulttables_test.go  credit-runner  necroslstart
 internal/plandata/farm-runs.json  credit-runner  slbrokefarms
 internal/plandata/farm-runs.json  credit-runner  slcountessrunes
 internal/plandata/farm-runs.json  credit-runner  sltombsfarm
@@ -487,6 +495,7 @@ internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  necroslstart
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
@@ -507,6 +516,7 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2r1enter
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
+tools/provingground/golden/setup-played.tsv  credit-runner  necroslstart
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/act2verify.json  credit-runner  act2r1enter

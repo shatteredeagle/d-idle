@@ -216,7 +216,7 @@
 | druidstartband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/combat/druidstartband_test.go` | - |
 | druidandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
-| necroslstart | proposed | - | `internal/gear/gear.go`<br>`internal/plandata/build-necromancer_summoner_normal30.json` | - |
+| necroslstart | proposed | - | `internal/gear/gear.go`<br>`internal/plandata/build-necromancer_summoner_normal30.json`<br>`internal/leveler/build.go`<br>`internal/leveler/necrosummoner_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`release/gates.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/combat/barbshouts_test.go`<br>`internal/combat/tablecover_test.go` | - |
 | necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
@@ -388,6 +388,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
+- 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
 - dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
 - dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
 - 1d58572ecf 12-25 08:41 `Merge branch 'main' into sidecarglob` (-)
@@ -396,6 +398,4 @@
 - a797eaa12e 12-25 07:57 `Merge agent/slchoreorder: Merge branch 'main' into slchoreorder` (slchoreorder)
 - 733064050a 12-25 07:51 `Merge branch 'main' into slchoreorder` (-)
 - 4e125b3f8e 12-25 07:45 `Merge agent/lab-cards-2026-12-25b: sidecarglob: lab bug card, sidecar globs level* only` (lab-cards-2026-12-25b)
-- f2a4046593 12-25 02:47 `Merge agent/act2r1enter: Merge branch 'main' into act2r1enter` (act2r1enter)
-- 4107c8dce8 12-25 02:40 `Merge branch 'main' into act2r1enter` (-)
 <!-- statusgen:end -->
