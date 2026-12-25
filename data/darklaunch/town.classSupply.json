@@ -1,0 +1,15 @@
+{
+ "name": "town.classSupply",
+ "built_by": "supplyknob (class-survival study item 4)",
+ "dark_since": "2026-12-24",
+ "why_off": "Off: the Barbarian, Amazon and Necromancer supply rows (count-based trips, 4 healing potions) are unproven; the bot-lane kit gates are not wired to it yet.",
+ "enable_criteria": "Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first",
+ "owner": "coordinator",
+ "review_by": "2026-12-27",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "class-supply",
+  "window": "2h"
+ }
+}
