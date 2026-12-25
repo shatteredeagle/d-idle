@@ -176,13 +176,11 @@ data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
-data/seeds/heldout.d/act2verify.json  credit-runner  act2r1enter
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/baregoldproof.json  credit-runner  baregoldproof
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
-data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
@@ -350,8 +348,6 @@ internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
-internal/d2dmerc/d2dmerc.go  credit-runner  mercnocurse
-internal/d2dmerc/d2dmerc_test.go  credit-runner  mercnocurse
 internal/d2dsrc/items.go  credit-runner  mercstatsrc
 internal/d2dsrc/items_test.go  credit-runner  mercstatsrc
 internal/diffready/difficulty_ready.json  credit-runner  sldiffauto
@@ -465,14 +461,8 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/doorbench.go  credit-runner  doorstage
-internal/scenario/doorbench_test.go  credit-runner  doorstage
-internal/scenario/earned.go  credit-runner  doorstage
-internal/scenario/necrorecert_test.go  live-agent  necrorecert
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
-internal/scenario/scenario.go  credit-runner  doorstage
-internal/scenario/setup.go  credit-runner  doorstage
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -501,7 +491,6 @@ tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/pp_arrow.py  credit-runner  pierceharness
-tools/lanes/lanes.tsv  credit-runner  doorstage
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
@@ -511,12 +500,9 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
-tools/provingground/golden/setup-banked.tsv  credit-runner  act2r1enter
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
-tools/provingground/golden/setup-banked.tsv  live-agent  necrorecert
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
-tools/provingground/scenarios/act2verify.json  credit-runner  act2r1enter
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
@@ -526,7 +512,6 @@ tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  barbrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  druidrecert
-tools/provingground/scenarios/levelfresh.json  live-agent  necrorecert
 tools/provingground/scenarios/loadout.json  live-agent  skp-paladin-hammerdin
 tools/provingground/scenarios/loadout.json  live-agent  skp-paladin-hammerdinzeal
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
@@ -543,8 +528,6 @@ tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
-tools/provingground/scenarios/tiers.json  live-agent  necrorecert
-tools/provingground/sidecar  credit-runner  sidecarglob
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
