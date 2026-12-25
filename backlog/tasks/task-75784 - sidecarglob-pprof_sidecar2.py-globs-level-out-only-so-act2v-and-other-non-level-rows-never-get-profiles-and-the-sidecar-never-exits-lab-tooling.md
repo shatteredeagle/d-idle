@@ -18,6 +18,8 @@ no_milestone: "fabletrack review TASK-75278 box 1, found live 2026-12-25"
 lane: next
 result: "fixed offline: sidecar globs */out/ (any row dir, pprof* excluded); 2 new tests (10 pass); not verified live"
 evidence: "python3 -I tools/provingground/sidecar/test_sidecar.py: 10 tests OK"
+partial: true
+partial_reason: "live box #2 (act2v arm profile at 60 vmin, sidecar exit) needs a live arm"
 verified: U
 owns:
   - "tools/provingground/sidecar"
