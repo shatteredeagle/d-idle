@@ -424,6 +424,8 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		return rep, ErrNotInTown
 	}
 	rep.GoldBefore = s.Player.Gold
+	lifeAtStart := s.Player.LifePct()
+	t.logSupplyVisit(s)
 	t.logPlanShadow(s, plan)
 	wasEmpty := t.portalEmpty
 	lowAtStart := plan.Heal && t.needHeal(s)
@@ -626,6 +628,9 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		t.afterEmptyVisit()
 	}
 	t.logBudget(rep.GoldBefore, delta, plan.ReserveGold)
+	if s, err := t.current(); err == nil {
+		t.logSupplyHold(s, lifeAtStart)
+	}
 	if err := t.h.CloseAll(ctx); err != nil {
 		rep.add("close", true, "", err)
 	}
@@ -1052,6 +1057,41 @@ func (t *Town) budgetHit(rep *ChoreReport) bool {
 		t.e.Log.Warn("town: resupply budget hit", "budgetS", t.tune().ChoreBudgetS, "spent", rep.Spent, "bought", rep.Bought)
 	}
 	return true
+}
+
+// Fixed texts of the supply pilot lines (card tspilotlines); a Proving Ground row greps them.
+const (
+	supplyVisitLine = "town: supply visit"
+	supplyHoldLine  = "town: leaving without healing potion"
+)
+
+// logSupplyVisit writes the one supply line of a visit that came for healing potions under the per-class supply rows
+// (town.classSupply 1); with 0 the line never appears. Log only. cause=supply is the town-side name of the trigger.
+func (t *Town) logSupplyVisit(s *d2.Snapshot) {
+	if t.tune().ClassSupply == 0 {
+		return
+	}
+	for _, r := range t.tripReasons(s) {
+		if r.key == "hp" || r.key == "emptyhp" {
+			bt, minHP := SupplyPolicy(t.tune(), s.Player.Class)
+			t.e.Log.Info(supplyVisitLine, "cause", "supply", "reason", r.why, "beltTrigger", bt, "minHP", minHP, "gold", s.Player.Gold, "lifePct", s.Player.LifePct())
+			return
+		}
+	}
+}
+
+// logSupplyHold writes one line when the visit ends with no healing potion in belt or pack: the purchase did not
+// happen (hold). lowLife marks a life under 60 percent at the start of the visit or now.
+func (t *Town) logSupplyHold(s *d2.Snapshot, lifeAtStart int) {
+	if s.Player == nil || s.Inventory == nil {
+		return
+	}
+	st := belt.Read(t.e.Data, s.Inventory)
+	if t.plan(s.Player).Capacity(belt.HP, st.Slots) == 0 || st.Count[belt.HP]+belt.PackCount(t.e.Data, s.Inventory, belt.HP) > 0 {
+		return
+	}
+	life := s.Player.LifePct()
+	t.e.Log.Info(supplyHoldLine, "gold", s.Player.Gold, "lifePct", life, "lifeAtStart", lifeAtStart, "lowLife", min(life, lifeAtStart) < 60)
 }
 
 // logBudget writes the one "town budget" line of a visit: the gold in, what each chore that ran added (sell, banked
