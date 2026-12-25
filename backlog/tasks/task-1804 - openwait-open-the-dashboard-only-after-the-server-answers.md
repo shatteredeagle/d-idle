@@ -1,7 +1,7 @@
 ---
 id: TASK-1804
 title: 'openwait: open the dashboard only after the server answers'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:35:00Z'
@@ -15,7 +15,7 @@ ordinal: 757000
 card: "openwait"
 no_milestone: "bug fix on the macrelease line"
 branch: agent/openwait
-lane: later
+lane: parked
 verify: live
 verified: U
 live_check: "Mac mini and a Windows machine, first start of the app; success: the browser opens only after the first HTTP answer of the dashboard (didle log: open after answer, no closed-port page), and the tray Open row is off while starting; Linux timing run already recorded in docs/probes/open-wait-2026-12-05.md"
@@ -35,6 +35,7 @@ evidence: "go test -p 1 ./cmd/didlebundle ok; Linux timing run with the real bin
 result: "Every dashboard open path waits (bounded 90 s) for the first HTTP answer: openwait.go used by announce and cmdOpen; tray row off while starting; unit tests with a late server. Verified on Linux with the real binary, NOT on the Mac or Windows. The launcher didle changes, so a new bundle and app build is needed; main.swift is unchanged. Cleanup 2026-12-20: stays Verify; Linux run is V, Mac and Windows are not."
 exclusive: []
 contracts: []
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Mac mini hands-on; reopen at the next tagged release checklist"
 ---
 
 ## Description

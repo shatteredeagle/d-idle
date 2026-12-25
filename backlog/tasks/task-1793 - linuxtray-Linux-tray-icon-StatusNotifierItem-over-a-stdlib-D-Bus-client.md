@@ -1,7 +1,7 @@
 ---
 id: TASK-1793
 title: 'linuxtray: Linux tray icon (StatusNotifierItem over a stdlib D-Bus client)'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-05T12:00:00Z'
@@ -37,9 +37,9 @@ result: "internal/dbusmini: stdlib D-Bus client (wire, auth, calls, exports, pro
 controls: "free: a tray icon only shows and starts or stops the launcher through didle's own commands; it adds no gameplay control"
 exclusive: []
 contracts: []
-lane: "later"
+lane: parked
 live_check: "Linux desktop session via tools/guirun.sh private display or a lab Linux box with a StatusNotifier host: `didle tray` ; success: icon with tooltip appears in the host, menu items run didle commands."
-lane_note: "kept in Verify: live check still wanted: tray ran on a private bus only; a real KDE/GNOME panel was not seen (GUI on the owner's desktop is off limits for agents)."
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Linux tray needs a desktop session with a StatusNotifier host; reopen at the next tagged release checklist"
 ---
 
 ## Description

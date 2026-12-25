@@ -3,11 +3,11 @@ id: TASK-75215
 title: >-
   necroslstart: make sololeveling_necromancer_start the Necromancer default
   until an earned arm proves the summoner better
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:15:00Z'
-updated_date: '2026-12-25T15:49:00Z'
+updated_date: '2026-12-25T21:30:00Z'
 labels:
   - bot
   - bot-fix
@@ -20,9 +20,9 @@ card: "necroslstart"
 branch: agent/necroslstart
 lane: next
 ship: on
-evidence: "go test -short -p 1 ./internal/leveler ./internal/plandata ./internal/gear ./internal/charsel ./cmd/d2bot ./cmd/d2scenario; go run ./cmd/d2scenario setup-golden -write; go run ./cmd/effcfg --app"
-verified: U
-result: "merged, not verified live (offline unit tests only): the fresh Necromancer now runs sololeveling_necromancer_start (leveler.freshBuild; owner rule: align with SoloLeveling unless an earned run proves it bad, none has, probe act1-ready-necromancer-2026-12-20 card 3). Supersedes the pin of TASK-74539 necrodefault. necromancer_summoner_normal30 stays selectable by name (opt-in arm) and a hero that owns Raise Skeleton keeps it (SelectBuild legacy rule). Build-specific data: freshBuild entry in internal/leveler/build.go plus the table tags in build-sololeveling_necromancer_start.json and build-necromancer_summoner_normal30.json; the catalog already marks sololeveling_necromancer classDefault, no catalog edit. config_hash af9ee430d01c -> e46d0ff0014b, golden setup-played.tsv regenerated. Earned arms: needs necrorecert."
+evidence: "stored log read 2026-12-25: zstd -dc SXN26709 bot.log | grep 'plan: no plan chosen' -> table sololeveling_necromancer_start clvl 1; SXNB26400 same; SXNC26403 table necromancer_summoner_normal30; git merge-base --is-ancestor f559010e74 cae250f5c8 yes"
+verified: live
+result: "verified in a stored Earned arm (owner decision 2026-12-25, mechanism assert): fresh Necromancer default verified in an Earned arm: first plan line of SXN26709 (night-2026-12-24-AF, Necromancer, pin cae250f5c8, ledger run_label Earned, writes_after_start 0) reads table=sololeveling_necromancer_start; the opt-in summoner arm SXNC26403 (pin 72b6c347d5, Earned) reads table=necromancer_summoner_normal30. Pin contains f559010e74 and 57e74765ca. Earlier result: merged, not verified live (offline unit tests only): the fresh Necromancer now runs sololeveling_necromancer_start (leveler.freshBuild; owner rule: align with SoloLeveling unless an earned run proves it bad, none has, probe act1-ready-necromancer-2026-12-20 card 3). Supersedes the pin of TASK-74539 "
 owns:
   - "internal/gear/gear.go"
   - "internal/plandata/build-necromancer_summoner_normal30.json"

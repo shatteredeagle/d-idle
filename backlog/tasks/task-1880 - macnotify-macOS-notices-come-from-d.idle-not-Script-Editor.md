@@ -1,7 +1,7 @@
 ---
 id: TASK-1880
 title: 'macnotify: macOS notices come from d.idle, not Script Editor'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T17:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 735000
 card: "macnotify"
 no_milestone: "follows macrelease line"
 branch: agent/macnotify
-lane: later
+lane: parked
 verified: U
 live_check: "Mac mini with an unlocked screen and notification permission granted; run `didle notify test`; success: a banner titled with the d.idle name and icon appears (usernoted log shows app.didle.app, not com.apple.ScriptEditor2) and clicking it runs didle open"
 owns:
@@ -37,6 +37,7 @@ result: "On macOS, didle writes each notice as a small file in <data>/notices/ a
 exclusive: []
 controls: "no game run, no hero; Mac session with a scratch support and data folder, signed unnotarized app, owner notification settings untouched; writes after start: none; the live banner and click are not seen (screen locked)"
 contracts: []
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Mac mini notification check; reopen at the next tagged release checklist"
 ---
 
 ## Description
