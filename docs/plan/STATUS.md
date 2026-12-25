@@ -338,7 +338,6 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
-| manapoints | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/manapoints_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | trigrecheck | proposed | - | `docs/probes/postponed-triggers-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |

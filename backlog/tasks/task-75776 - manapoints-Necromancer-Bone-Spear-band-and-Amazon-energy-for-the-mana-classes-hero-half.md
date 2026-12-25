@@ -1,10 +1,13 @@
 ---
 id: TASK-75776
-title: 'manapoints: Necromancer Bone Spear band and Amazon energy for the mana classes (hero half)'
-status: Proposed
+title: >-
+  manapoints: Necromancer Bone Spear band and Amazon energy for the mana classes
+  (hero half)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:03:00Z'
+updated_date: '2026-12-25T06:23:00Z'
 labels:
   - bot
   - feature
