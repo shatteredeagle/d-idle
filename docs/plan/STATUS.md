@@ -340,6 +340,7 @@
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | manapoints | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/manapoints_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
+| trigrecheck | proposed | - | `docs/probes/postponed-triggers-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -388,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b054c12bf 12-25 01:16 `Merge agent/trigrecheck: Merge branch 'main' into trigrecheck` (trigrecheck)
+- 69fe0dc0ed 12-25 01:10 `Merge branch 'main' into trigrecheck` (-)
 - d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
 - 7215eb4092 12-25 00:41 `Merge branch 'main' into manapoints` (-)
 - 20da13615d 12-25 00:18 `Merge agent/refuselog: Merge branch 'main' into refuselog` (refuselog)
@@ -396,6 +399,4 @@
 - ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
 - e050504fe8 12-24 23:52 `Merge branch 'main' into slsorcdefault` (-)
 - 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
-- fe5cea1350 12-24 23:40 `Merge branch 'main' into laneq` (-)
-- 8f57cac918 12-24 23:36 `Merge agent/sidecarwire: sidecarwire: call wire.sh from andyrecert.sh run_one` (sidecarwire)
 <!-- statusgen:end -->
