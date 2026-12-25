@@ -252,5 +252,169 @@ class BossRuns(unittest.TestCase):
         self.assertIn("Andariel 1/0/0 obs=2 MISMATCH", out)
 
 
+fixture = os.path.join(here, "signals", "fixture")
+
+
+def sig_run(*args):
+    o = subprocess.run([sys.executable, "-I", tool, *args], capture_output=True, text=True)
+    return o.returncode, o.stdout, o.stderr
+
+
+class Signals(unittest.TestCase):
+    """SIGNALS.json on signals/fixture/ARMT (a 660-minute Amazon arm; every number below is counted by hand from x.bot.log)."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
+        rc, out, err = sig_run("--panel", "--json", fixture)
+        self.assertEqual(rc, 0, err)
+        rows = json.loads(out)
+        self.assertEqual(len(rows), 1)
+        self.s = rows[0]["signals"]
+
+    def test_fixed_keys_and_identity(self):
+        for read in ("min600", "end"):
+            x = self.s[read]
+            for k in ("pin", "engine", "row", "class", "seed", "cell", "knobs", "config_hash", "table", "label", "writes_after_start",
+                      "pace", "deaths", "refusals", "supply", "stalls", "bow_ammo", "time_to_kill", "build", "boss_attempts",
+                      "hit_source", "engine_health", "game_min", "life_lost_per_kill", "potions_bought_per_vh", "boss_decisions", "paused", "stalled"):
+                self.assertIn(k, x)
+            self.assertEqual(x["read"], read)
+            self.assertEqual((x["pin"][:8], x["engine"], x["row"], x["class"], x["seed"], x["cell"]), ("01234567", "e882f88b", "level.x", "Amazon", 6685, "T1"))
+            self.assertEqual((x["knobs"], x["config_hash"], x["label"], x["writes_after_start"], x["table"]),
+                             (["bot.a=1", "bot.b=2"], "52deff71d2ad", "Earned", 0, "sololeveling_amazon_start"))
+
+    def test_min600_read(self):
+        x = self.s["min600"]
+        self.assertEqual(x["game_min"], 600)
+        self.assertEqual((x["pace"]["clvl_h5"], x["pace"]["clvl_h10"], x["pace"]["clvl_end"]), (9, 12, 12))
+        self.assertEqual(x["pace"]["splits"], [{"id": "den", "dmin": 17, "clvl": 4, "deaths": 0}])
+        d = x["deaths"]
+        self.assertEqual((d["count"], d["flat_low_no_potion"]), (2, 1))     # only the first death: no potion and 40 percent life 9 s before
+        self.assertAlmostEqual(d["per_1000_min"], 3.33, places=2)
+        r = x["refusals"]
+        self.assertEqual(r["total"], 6)
+        self.assertEqual(r["by_reason"]["step: bank"], 2)
+        self.assertEqual(r["by_reason"]["step: not ready: clvl"], 1)
+        self.assertAlmostEqual(r["per_vh_by_reason"]["step: bank"], 0.2)
+        s = x["supply"]
+        self.assertEqual(s["bought"], {"hp": 2, "mp": 2, "scrolls": 1, "other": 0})
+        self.assertAlmostEqual(s["potions_bought_per_vh"], 0.4)
+        self.assertEqual((s["trips"], s["gold"], s["stash_gold"], s["potions_used"]), (2, 700, 5, 60))
+        st = x["stalls"]
+        self.assertEqual((st["stall_invariant_hits"], st["pauses"], st["paused_min"], st["nav_stuck"]), (1, 1, 150, 1))
+        self.assertEqual((x["paused"], x["stalled"]), (True, True))
+        self.assertEqual(x["time_to_kill"]["median_s"], 4.0)
+        self.assertEqual(x["build"]["top_skills"], ["Attack", "Fire Arrow", "Multiple Shot"])
+        b = x["boss_attempts"]
+        self.assertEqual((b["runs"], b["decisions"], b["by_boss"]), (2, 3, {"Blood Raven": {"runs": 2, "killed": 1}}))
+        self.assertEqual([(a["killed"], a["end"], a["lowest_boss_life_pct"]) for a in b["attempts"]], [(False, "hazard:adds", 40), (True, "killed", 90)])
+        self.assertEqual(x["hit_source"]["by_killer"], {"Misshapen": 1, "Zombie": 1})
+        self.assertEqual(x["engine_health"]["restarts"], 2)
+        self.assertEqual(x["engine_health"]["ledger"]["pace"], 11.5)
+        self.assertAlmostEqual(x["life_lost_per_kill"], 0.29, places=2)
+
+    def test_bow_ammo_null_until_the_minute_line_has_it(self):
+        self.assertEqual((self.s["min600"]["bow_ammo"]["weapon"], self.s["min600"]["bow_ammo"]["ammo"]), (None, None))
+        self.assertEqual(self.s["min600"]["bow_ammo"]["problem_lines"], 1)
+        self.assertEqual((self.s["end"]["bow_ammo"]["weapon"], self.s["end"]["bow_ammo"]["ammo"]), ("sbw", 0))
+
+    def test_end_read_adds_the_last_minute(self):
+        e = self.s["end"]
+        self.assertEqual((e["game_min"], e["pace"]["clvl_end"], e["supply"]["gold"]), (660, 13, 760))
+        self.assertAlmostEqual(e["deaths"]["per_1000_min"], 3.03, places=2)
+
+    def test_short_log_has_no_min600_and_no_identity(self):
+        write(os.path.join(self.d, "r", "out", "x.bot.log"), [minute(50, 5, 20, 0, 40)])
+        x = json.loads(sig_run("--panel", "--json", os.path.join(self.d, "r"))[1])[0]["signals"]
+        self.assertIsNone(x["min600"])
+        e = x["end"]
+        self.assertEqual((e["game_min"], e["pin"], e["cell"], e["config_hash"], e["label"], e["knobs"]), (50, None, None, None, None, []))
+        self.assertIsNone(e["pace"]["clvl_h5"])
+        self.assertEqual((e["deaths"]["count"], e["refusals"]["total"], e["paused"], e["stalled"]), (0, 0, False, False))
+
+    def test_write_signals_files(self):
+        shutil.copytree(os.path.join(fixture, "ARMT"), os.path.join(self.d, "ARMT"))
+        rc, _, err = sig_run("--panel", "--write-signals", os.path.join(self.d, "ARMT"))
+        self.assertEqual(rc, 0, err)
+        run = os.path.join(self.d, "ARMT", "row-1")
+        a = json.load(open(os.path.join(run, "SIGNALS.min600.json")))
+        b = json.load(open(os.path.join(run, "SIGNALS.json")))
+        self.assertEqual((a["read"], b["read"], a["game_min"], b["game_min"]), ("min600", "end", 600, 660))
+        self.assertEqual((b["pin"][:8], b["cell"], b["seed"]), ("01234567", "T1", 6685))
+
+    def test_stopread_reads_the_min600_file(self):
+        arm = os.path.join(self.d, "arm")
+        os.makedirs(arm)
+        with open(os.path.join(arm, "results.json"), "w") as f:
+            json.dump(self.s["min600"], f)
+        o = subprocess.run(["bash", os.path.join(here, "stopread.sh"), "read", arm], capture_output=True, text=True)
+        self.assertEqual(o.returncode, 10, o.stdout + o.stderr)     # the fixture paused and stalled: STOP
+        self.assertIn("paused, stalled", o.stdout)
+        self.assertIn("boss_decisions=3", o.stdout)
+
+    def test_night_table_control_beside_treatments(self):
+        def arm(name, cell, cls, knobs, seed):
+            dst = os.path.join(self.d, "night", name)
+            shutil.copytree(os.path.join(fixture, "ARMT"), dst)
+            s = open(os.path.join(dst, "ARM.txt")).read().replace("cell T1", "cell " + cell).replace("arm ARMT", "arm " + name)
+            s = "\n".join(("knobs " + knobs) if ln.startswith("knobs ") else ln for ln in s.split("\n"))
+            open(os.path.join(dst, "ARM.txt"), "w").write(s)
+            r = os.path.join(dst, "row-1", "RUN.txt")
+            open(r, "w").write(open(r).read().replace("class Amazon seed 6685", "class %s seed %d" % (cls, seed)))
+            led = os.path.join(dst, "row-1", "out", "ledger.jsonl")
+            o = json.loads(open(led).read())
+            o["class"], o["seed"] = cls, seed
+            open(led, "w").write(json.dumps(o) + "\n")
+        arm("A_T2", "T2", "Amazon", "bot.a=1", 1)
+        arm("A_CTL", "C0", "Amazon", "", 2)
+        arm("B_T1", "BT", "Barbarian", "bot.b=2", 3)
+        arm("B_CTL", "BC", "Barbarian", "", 4)
+        night = os.path.join(self.d, "night")
+        self.assertEqual(sig_run("--panel", "--write-signals", night)[0], 0)
+        rc, out, err = sig_run("--night-table", night)
+        self.assertEqual(rc, 0, err)
+        head = out.splitlines()[0]
+        self.assertLess(head.index("Amaz C0 (ctl)"), head.index("Amaz T2"))      # control first inside its class
+        self.assertLess(head.index("Barb BC (ctl)"), head.index("Barb BT"))
+        self.assertLess(head.index("Amaz T2"), head.index("Barb BC"))
+        for s in ("deaths/1000min", "potions bought/vh", "stall hits", "writes after start", "Earned"):
+            self.assertIn(s, out)
+        self.assertEqual(out.count("(ctl)"), 2)
+        rc, out2, _ = sig_run("--night-table", "--control", "T2", night)
+        self.assertIn("Amaz T2 (ctl)", out2.splitlines()[0])
+        self.assertEqual(sig_run("--night-table", os.path.join(self.d, "nowhere"))[0], 2)
+
+
+STORED = os.path.expanduser("~/.cache/andyrecert/night-2026-12-24-AF/SXPR6395")
+
+
+@unittest.skipUnless(os.path.isdir(STORED) and shutil.which("zstd"), "stored arm of night 2026-12-24 not on this host")
+class StoredArm(unittest.TestCase):
+    """The finished Paladin arm SXPR6395 (zst log): the signals equal a hand grep of its bot.log (cards panel2, econstall)."""
+
+    def test_counts_match_grep(self):
+        logs = [os.path.join(dp, f) for dp, _, fs in os.walk(STORED) for f in fs if f.endswith("bot.log.zst")]
+        self.assertEqual(len(logs), 1)
+
+        def grep(pat):
+            z = subprocess.Popen(["nice", "-n", "19", "zstd", "-dc", logs[0]], stdout=subprocess.PIPE)
+            o = subprocess.run(["grep", "-c", pat], stdin=z.stdout, capture_output=True, text=True)
+            z.stdout.close()
+            z.wait()
+            return int(o.stdout.strip() or 0)
+        e = json.loads(sig_run("--panel", "--json", STORED)[1])[0]["signals"]["end"]
+        self.assertEqual(e["deaths"]["count"], grep('"msg":"character died"'))
+        self.assertEqual(e["refusals"]["total"], grep('"msg":"step refused"') + grep('"msg":"portal cast refused') + grep('"msg":"combat escape blocked'))
+        self.assertEqual(sum(e["supply"]["bought"].values()), grep('"msg":"shop: bought"'))
+        self.assertEqual(e["supply"]["trips"], grep('"msg":"town entry"'))
+        self.assertEqual(e["supply"]["drink_lines"], grep('"msg":"potion: drank"'))
+        self.assertEqual(e["time_to_kill"]["n"], grep('"msg":"killtime"'))
+        self.assertEqual(e["engine_health"]["nav_stuck"], grep('"msg":"nav stuck"'))
+        self.assertEqual(e["bow_ammo"]["problem_lines"], grep('"msg":"combat weapon problem'))
+        self.assertEqual((e["class"], e["seed"], e["writes_after_start"]), ("Paladin", 6395, 0))
+        self.assertIn(e["label"], ("Earned", "Verified", "Unverified"))
+
+
 if __name__ == "__main__":
     unittest.main()

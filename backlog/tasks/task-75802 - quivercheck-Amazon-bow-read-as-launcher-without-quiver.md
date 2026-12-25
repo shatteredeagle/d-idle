@@ -44,3 +44,7 @@ Seeds 6718/6719: bow bought with 69 gold left, Arrows 81 never affordable; launc
 - [x] #3 A pack launcher the bow path still has to wear is not sold
 - [x] #4 Two-class tests (Amazon/Sorceress) in internal/town and internal/combat
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): not closable yet. Merge b5043f9e13 (fix 4656f0ba23) is in no stored arm pin; the only Amazon arm of 12-24 (SXA26717, pin cae250f5c8, Earned) predates it and shows 4 'launcher without quiver' lines. Needs: an Earned Amazon arm on a pin containing 4656f0ba23 (seeds 6683-6686 registered), zero such lines.
