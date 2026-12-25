@@ -183,7 +183,7 @@ func TestShippedAndarielRowBarbarian(t *testing.T) {
 	}
 }
 
-// Card necrokit: the Necromancer door check wants 4 potions and the full antidote kit; the Paladin row keeps its own numbers.
+// Card necrokit: the Necromancer door check wants 4 potions and the full antidote kit; the Paladin row keeps its own numbers except the door potion line (card paldoor: 1).
 func TestNecromancerAndarielKitRow(t *testing.T) {
 	nec, _, err := pickEncounter(NameAndariel, Hero{Class: "necromancer"})
 	if err != nil || nec.Class != "necromancer" {
@@ -193,7 +193,7 @@ func TestNecromancerAndarielKitRow(t *testing.T) {
 		t.Errorf("necromancer kit: pre %d carry %d pullMinPotions %d restock %v", nec.PreAntidotes, nec.CarryAntidotes, nec.PullMinPotions, nec.RestockVisit)
 	}
 	pal, _, err := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true})
-	if err != nil || pal.Class != "paladin" || pal.PreAntidotes != 8 || pal.CarryAntidotes != 8 || pal.PullMinPotions != 6 {
+	if err != nil || pal.Class != "paladin" || pal.PreAntidotes != 8 || pal.CarryAntidotes != 8 || pal.PullMinPotions != 1 {
 		t.Errorf("paladin row changed: %+v err=%v", pal, err)
 	}
 }
