@@ -305,11 +305,11 @@ level.necroab-slstart	Necromancer	1	0	0	-	-	0	f440f778e2d3
 level.necroab-summoner	Necromancer	1	0	0	-	-	0	13f619c8b179
 level.slmerc-pal-control	Paladin	1	0	0	-	-	0	82538d894cc9
 level.slmerc-pal-nohire	Paladin	1	0	0	-	-	0	f55d83de8218
-level.slmerc-sorc-control	Sorceress	1	0	0	-	-	0	efd4c01999c8
-level.slmerc-sorc-nohire	Sorceress	1	0	0	-	-	0	d2dd257a9a6c
+level.slmerc-sorc-control	Sorceress	1	0	0	-	-	0	1e07334b70b7
+level.slmerc-sorc-nohire	Sorceress	1	0	0	-	-	0	02e22cc96b99
 level.slstat-pal-control	Paladin	1	0	0	-	-	0	a42987702bf6
 level.slstat-pal-sl	Paladin	1	0	0	-	-	0	82538d894cc9
-level.slstat-sorc-control	Sorceress	1	0	0	-	-	0	1e07334b70b7
+level.slstat-sorc-control	Sorceress	1	0	0	-	-	0	41a0ded74d25
 level.slstat-sorc-sl	Sorceress	1	0	0	-	-	0	1e07334b70b7
 loadout.paladin-act1-andariel	Paladin	1	0	0	-	-	0	a2e279945ecc
 loadout.paladin-act2-slices	Paladin	1	0	0	-	-	0	875377db334d

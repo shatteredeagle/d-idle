@@ -18,8 +18,8 @@ branch: agent/firesorcrows
 lane: next
 verify: live
 verified: U
-result: "merged, not verified live: the four rows now use sololeveling_sorceress_leveling (Fire Ball); seeds 6736-6739 registered in firesorcseeds.json and pointed at by act2v.sorceress.r1.fresh; no golden change needed. OPEN: internal/scenario TestSlstatRows and TestSlmercRows assert the old builds and fail until patched (not in owns), see report"
-evidence: "python3 json load of the four files; go test ./internal/plandata ./internal/leveler ./internal/effcfg ./internal/delivery ./internal/questspec ./internal/combat green; internal/scenario slstat/slmerc tests red (see result)"
+result: "merged, not verified live: recert, slstat arm (level.slstat-sorc-sl), act2v.sorceress.r1.fresh and both slmerc-sorc rows now use sololeveling_sorceress_leveling (Fire Ball); slstat Sorceress control stays sorceress_normal30; seeds 6736-6739 registered in firesorcseeds.json; setup-banked golden regenerated; slstat and slmerc tests updated"
+evidence: "go test -count=1 -p 1 ./internal/scenario ./internal/plandata green; go run ./cmd/d2scenario setup-golden clean; tools/preflight-local.sh clean"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a 4-seed smoke of act2v.sorceress.r1.fresh on the new build reaches Lut Gholein or at least starts without a scenario-load error"
