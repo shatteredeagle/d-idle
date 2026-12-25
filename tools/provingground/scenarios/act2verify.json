@@ -64,7 +64,7 @@
   {
    "id": "act2v.sorceress.r1.fresh",
    "expect_label": "Earned",
-   "title": "Act 2 R1: fresh Sorceress on the SoloLeveling start table plays Act 1, kills Andariel, hops to Lut Gholein, zero setup writes (one earned run)",
+   "title": "Act 2 R1: fresh Sorceress on the SoloLeveling leveling table (Fire Ball) plays Act 1, kills Andariel and hops to Lut Gholein, zero setup writes (one earned run)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -81,10 +81,10 @@
      "Sorceress"
     ],
     "seeds": [
-     6704,
-     6705,
-     6706,
-     6707
+     6736,
+     6737,
+     6738,
+     6739
     ]
    },
    "pre": {
@@ -107,7 +107,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,act1_done,radament",
-    "build": "sololeveling_sorceress_start"
+    "build": "sololeveling_sorceress_leveling"
    },
    "budget": {
     "virtual_min": 6000,
@@ -116,7 +116,7 @@
     "stop_grace_s": 1800
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card act2rows1 (plan section 6, owner decision 2026-12-23: do not use the vitfirst entry save for owner-facing R1 evidence, emulate SoloLeveling builds). Same build and knobs as level.fresh-andariel-sorc-b-recert (build sololeveling_sorceress_start; sololeveling_sorceress_leveling was its name until 2026-12-17, see that row), plus acts [1,2], act1_done and radament taps, quests.autoRetryNoCap 1. Seeds 6704 to 6707 registered in data/seeds/heldout.d/act2verify.json before any run. Budget 6000 vmin / 900 wall min (Act 1 recert cap 4000 plus Act 2; U, no measured Sorceress Act 2 sample). stop_grace_s 1800 (the schedule maximum) covers Radament's lair, the walk out and the hand-in. Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed now keys on the Andariel kill (the row's only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
+   "notes": "Card firesorcrows (owner decision 2026-12-24: Fire Ball is the Sorceress reference): this row plays the Fire Ball table sololeveling_sorceress_leveling on the fresh seeds 6736 to 6739 (data/seeds/heldout.d/firesorcseeds.json, registered before any run); the Nova start table sololeveling_sorceress_start stays in plandata, opt-in, and the earlier Nova samples (seeds 6704 to 6707, data/seeds/heldout.d/act2verify.json) are not R1 evidence for this row. Card act2rows1 (plan section 6, owner decision 2026-12-23: do not use the vitfirst entry save for owner-facing R1 evidence, emulate SoloLeveling builds). Same build and knobs as level.fresh-andariel-sorc-b-recert (now also sololeveling_sorceress_leveling), plus acts [1,2], act1_done and radament taps, quests.autoRetryNoCap 1. Budget 6000 vmin / 900 wall min (Act 1 recert cap 4000 plus Act 2; U, no measured Sorceress Act 2 sample). Not a G1 row. Wording is UNVERIFIED until the first run (U). Rung R1 = ENTERED LUT GHOLEIN, earned (owner 2026-12-24, card act2r1enter, supersedes the Radament reading of 2026-12-23): the Radament boss_killed and quest_bits asserts are removed; past results are not relabelled. Stop rule: stop_on boss_killed keys on the Andariel kill (the row only boss_killed), stop_grace_s 1800 (schedule maximum) so the run ends at the Act 2 entry; no log-line stop rule exists in the scenario format (internal/scenario/official.go).",
    "assert": [
     {
      "kind": "no_writes"

@@ -550,6 +550,12 @@ func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
 
 // buffLimitM is buffLimit with an explicit margin in seconds.
 func (f *Fighter) buffLimitM(sp SkillSpec, marginSec int) (limit time.Duration, timed bool) {
+	return f.buffLimitP(sp, marginSec, 0)
+}
+
+// buffLimitP is buffLimitM with an optional margin that is a percent of the real duration; marginPct > 0 wins over
+// marginSec (Kolbot Precast.js:47-50 recasts at under 25 percent left).
+func (f *Fighter) buffLimitP(sp SkillSpec, marginSec, marginPct int) (limit time.Duration, timed bool) {
 	limit = time.Duration(f.tune().BuffRecastSec) * time.Second
 	if f.cat == nil {
 		return limit, false
@@ -562,6 +568,11 @@ func (f *Fighter) buffLimitM(sp SkillSpec, marginSec int) (limit time.Duration, 
 	if !ok {
 		return limit, false
 	}
-	real := time.Duration(frames)*40*time.Millisecond - time.Duration(marginSec)*time.Second
+	dur := time.Duration(frames) * 40 * time.Millisecond
+	margin := time.Duration(marginSec) * time.Second
+	if marginPct > 0 {
+		margin = dur * time.Duration(marginPct) / 100
+	}
+	real := dur - margin
 	return min(limit, max(real, 4*time.Second)), true
 }

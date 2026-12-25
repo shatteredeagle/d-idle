@@ -1588,7 +1588,7 @@
      "why": "Fire line first, Meteor much later. Unproven: not measured in a real run."
     }
    ],
-   "defaultVariant": "sololeveling_sorceress_start",
+   "defaultVariant": "sololeveling_sorceress_leveling",
    "identity": "Every Sorceress skill order of the SoloLeveling bot, kept as data.",
    "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a lightning opening, its fire leveling plan and four endgame builds, each applied from level 2. Unproven: the lightning-line Chain Lightning build is left out because the fighter blocks it.",
@@ -2116,7 +2116,7 @@
   },
   {
    "table": "sorceress_normal30_atk",
-   "reason": "the DEFAULT Sorceress table since 2026-12-04 (card sorcfireball; Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md)); no catalog build page yet"
+   "reason": "the Sorceress default table 2026-12-04 to 2026-12-24 (card sorcfireball; since card slsorcdefault the default is sololeveling_sorceress_leveling and a hero already on this table keeps it; Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md)); no catalog build page yet"
   },
   {
    "table": "paladin_v2_sac",

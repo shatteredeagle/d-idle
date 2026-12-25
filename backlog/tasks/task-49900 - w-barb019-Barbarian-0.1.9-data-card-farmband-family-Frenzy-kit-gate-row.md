@@ -1,11 +1,13 @@
 ---
 id: TASK-49900
-title: "w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24, two-one-hander kit, Andariel gate row)"
-status: Deferred
+title: >-
+  w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24,
+  two-one-hander kit, Andariel gate row)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:30:00Z'
-updated_date: '2026-12-15T21:22:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix

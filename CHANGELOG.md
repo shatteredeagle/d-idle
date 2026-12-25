@@ -46,6 +46,35 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pr4deathctr <!--sg:agent/pr4deathctr-->
+- Merge branch 'main' into sorcdodge <!--sg:agent/sorcdodge-->
+- Merge branch 'main' into trigrecheck <!--sg:agent/trigrecheck-->
+- Merge branch 'main' into manapoints <!--sg:agent/manapoints-->
+- Merge branch 'main' into refuselog <!--sg:agent/refuselog-->
+- Merge branch 'main' into slsorcdefault <!--sg:agent/slsorcdefault-->
+- Merge branch 'main' into laneq <!--sg:agent/laneq-->
+- sidecarwire: call wire.sh from andyrecert.sh run_one <!--sg:agent/sidecarwire-->
+- Merge branch 'main' into lab-cards-2026-12-25 <!--sg:agent/lab-cards-2026-12-25-->
+- Merge branch 'main' into firedefault <!--sg:agent/firedefault-->
+- Merge branch 'main' into kolbotbarbmarks <!--sg:agent/kolbotbarbmarks-->
+- Merge branch 'main' into firesorcrows <!--sg:agent/firesorcrows-->
+- Merge branch 'main' into branchrewrite <!--sg:agent/branchrewrite-->
+- Merge branch 'main' into verifybatch1 <!--sg:agent/verifybatch1-->
+- Merge branch 'main' into board-1224c <!--sg:agent/board-1224c-->
+- Merge branch 'main' into supplywire2 <!--sg:agent/supplywire2-->
+- Merge branch 'main' into pointtrap <!--sg:agent/pointtrap-->
+- Merge branch 'main' into supplywire <!--sg:agent/supplywire-->
+- Merge branch 'main' into supplyknob <!--sg:agent/supplyknob-->
+- Merge branch 'main' into kolbotbuffs <!--sg:agent/kolbotbuffs-->
+- Merge branch 'main' into driftdfix <!--sg:agent/driftdfix-->
+- Merge branch 'main' into mercstatreq <!--sg:agent/mercstatreq-->
+- board1224a: card for the closing batch <!--sg:agent/board-1224a-->
+- Merge branch 'main' into classsurvival <!--sg:agent/classsurvival-->
+- Merge branch 'main' into mercnocurse <!--sg:agent/mercnocurse-->
+- Merge branch 'main' into lab-cards-2026-12-24 <!--sg:agent/lab-cards-2026-12-24-->
+- Merge branch 'main' into mercjudge <!--sg:agent/mercjudge-->
+- Merge branch 'main' into lanecards1224b <!--sg:agent/lanecards1224b-->
+- adr1224r1: record that an act is proven when the next act is entered (R1 = Entered Lut Gholein) <!--sg:agent/adr1224r1-->
 - Merge branch 'main' into giveupfix <!--sg:agent/giveupfix-->
 - Merge branch 'main' into brokenoportal <!--sg:agent/brokenoportal-->
 - Merge branch 'main' into lanesafe <!--sg:agent/lanesafe-->
