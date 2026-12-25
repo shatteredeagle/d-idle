@@ -22,6 +22,8 @@ owns:
   - "internal/bot/stallwatch_test.go"
   - "internal/bot/loop.go"
 exclusive: []
+result: "merged, not verified live; observational: a stall of 60 s or more now leaves a goroutine dump in the log dir (stall-<unix>.txt next to the death log; at most 3 per run), and the stall dump line names state, step and the top runner frames (the d2dctl verb in flight lives outside owns, so the frames stand in)"
+evidence: "go test -short -p 1 ./internal/bot (whole package ok); TestStallDumpOncePerEpisode, TestDumpGoroutinesWritesFile; effcfg --app hash 2f84cfaac2d4 unchanged"
 contracts: []
 ---
 
@@ -33,5 +35,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 watchSched writes one full goroutine dump (pprof goroutine debug=2) per stall episode into the run's log dir when no runner tick happened for 60 wall seconds, and logs one line naming the file; rig test with a fake blocked tick; effcfg --app hash unchanged
+- [x] #1 watchSched writes one full goroutine dump (pprof goroutine debug=2) per stall episode into the run's log dir when no runner tick happened for 60 wall seconds, and logs one line naming the file; rig test with a fake blocked tick; effcfg --app hash unchanged
 <!-- AC:END -->
