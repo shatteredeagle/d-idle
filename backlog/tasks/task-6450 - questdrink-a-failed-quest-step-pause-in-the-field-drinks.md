@@ -25,7 +25,7 @@ owns:
   - "internal/bot/questboard.go"
   - "internal/bot/goal.go"
   - "internal/bot/questdrink_test.go"
-evidence: "job 76af5b bot.log 05:33:10 EST: Catacombs Level 3, chain quest, step 'Quest: Tools of the Trade', the step failed at once every tick (parked later: 'nav: no exit to that level: level 27 from 26'); ticks exactly 5000 ms of virtual time apart with no other line, status stuckFor rising, hostileNear 7, life 105/242 (43 %), safety fact 1, arbiter shadow 'would choose survive/drink', no reflexDrinks/safetyN in the minute lines; invariant potion-not-drunk for=10s and for=70s hostiles=3 beltHP=5."
+evidence: "job 76af5b bot.log 05:33:10 EST: Catacombs Level 3, chain quest, step 'Quest: Tools of the Trade', the step failed at once every tick (parked later: 'nav: no exit to that level: level 27 from 26'); ticks exactly 5000 ms of virtual time apart with no other line, status stuckFor rising, hostileNear 7, life 105/242 (43 %), safety fact 1, arbiter shadow 'would choose survive/drink', no reflexDrinks/safetyN in the minute lines; invariant potion-not-drunk for=10s and for=70s hostiles=3 beltHP=5. | 2026-12-24 verifybatch1, tip 8c98abb7e5: 0 'invariant potion-not-drunk' in P1/P2/S2 with 6 'gave up after 3 tries' parks in P2, but the 'drinks at the life line during the failure gap' half was not read; stays Verify"
 result: "Cause: boardRun spent the failure gap of a failed step (boardFailGap/3 = 5 s) with a blind r.e.Clock.Sleep. The step itself ran too briefly for the action guard to look (it first reads after bot.watchMs), and the sleep is outside any action, so under the lockstep clock the game ran 5 s per tick with nobody reading life; the watched loop pause of potionpause (fieldpause.go) did not cover this sleep. Fix: the spend is now r.pause (watched in the field: drink at combat.potionGapMs, portal, chicken; plain sleep in town), same game time so the failure gap still elapses. Same fix for the low-life wait (goal.go lowLifeWait, blind WatchMs sleep in the field). Checked: waypoint walks, shop/town walks and corpse runs run inside r.do with the guard; the other blind sleeps in internal/bot are inside actions, in town, or restarts. Build-specific part: none. Tests: TestBoardFailSpendInFieldDrinks, TestBoardFailSpendNoFailOrTown, TestLowLifeWaitInFieldChickens (Paladin and Sorceress). Not verified live. Cleanup 2026-12-20: stays Verify; no own log line in earned logs."
 exclusive: []
 contracts: []
@@ -45,3 +45,5 @@ Why: the earned Paladin (seed 2603) sat at 43 % life under a 50 % drink line wit
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): 0 'invariant potion-not-drunk' in P1/P2/S2 with 6 'gave up after 3 tries' parks in P2, but the 'drinks at the life line during the failure gap' half was not read; stays Verify

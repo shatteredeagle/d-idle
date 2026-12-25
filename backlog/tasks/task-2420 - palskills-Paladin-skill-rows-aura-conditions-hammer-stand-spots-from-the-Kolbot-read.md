@@ -20,7 +20,7 @@ branch: agent/palskills
 lane: next
 ship: on
 verified: U
-evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
+evidence: "docs/research/kolbot-skill-matrix-2026-12-05.md | 2026-12-24 verifybatch1, tip 8c98abb7e5: not evaluated from the stored Earned logs in this batch (needs a join of backoff/fight.tick/cast lines with monster kind or a death with 0 durability armor, medium effort); stays Verify"
 live_check: "Earned Paladin andyrecert row, registered seed; success: the bot log shows no cast that breaks a skill-row condition (Holy Bolt only at undead, Smite without walking, Blessed Hammer held off dolls, Holy Shield with a shield worn, Redemption with corpse and mana), grep the cast lines per skill"
 owns:
   - "internal/combat/skillrows.go"
@@ -63,3 +63,5 @@ Why: owner priority 2026-12-05, implement the research findings for the Paladin:
 - [ ] #5 Arena no-regression: Paladin clvl 16 and 18 Andariel, 8 seeds per arm, A/A at 18, writes after start 0
 - [ ] #6 Vengeance driver from none after a Proving Ground row
 <!-- AC:END -->
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): not evaluated from the stored Earned logs in this batch (needs a join of backoff/fight.tick/cast lines with monster kind or a death with 0 durability armor, medium effort); stays Verify

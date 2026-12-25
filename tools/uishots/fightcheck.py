@@ -57,7 +57,7 @@ with sync_playwright() as p:
             if r["dial"] or r["survH"]: e.append("a Survival dial, slider or heading is on the page")
             if name != "locked":
                 first = r["summary"][0] if r["summary"] else ""
-                if not re.match(rf"Your {cls} fights with .+\.$", first): e.append("summary starts: " + first)
+                if not re.match(r"Fights with .+\.$", first): e.append("summary starts: " + first)
                 if len(r["summary"]) < 2: e.append("summary has one line")
                 # card fightmerc: a merc line and a gear line, each a read value or "not read yet", never an empty word
                 ml = [x for x in r["summary"] if x.startswith("Mercenary: ")]
