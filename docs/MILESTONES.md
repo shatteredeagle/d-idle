@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1572 | 1147 | 1 | 0 | 258 | 0 | 130 | 73% | 2026-12-25 | 527 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-10 Backlog and merge tooling | 110 | 103 | 0 | 0 | 4 | 0 | 3 | 94% | 2026-12-24 | 10 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-18 Upstream PRs (decomp) | 169 | 167 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-24 | 1 | TASK-75754 pr4deathctr |
+| m-18 Upstream PRs (decomp) | 169 | 168 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 197 | 0 | 0 | 21 | 0 | 38 | 76% | 2026-12-23 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 16 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-21 Bot core and arbiter | 219 | 188 | 0 | 0 | 25 | 0 | 3 | 86% | 2026-12-23 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |

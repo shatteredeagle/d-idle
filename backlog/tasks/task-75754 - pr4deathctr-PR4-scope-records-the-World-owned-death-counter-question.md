@@ -1,10 +1,11 @@
 ---
 id: TASK-75754
 title: 'pr4deathctr: PR4 scope records the World-owned death counter question'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:58:00Z'
+updated_date: '2026-12-25T07:24:00Z'
 labels:
   - docs
   - research
