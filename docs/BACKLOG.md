@@ -2438,6 +2438,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - supplywire: bot sites read the belt trigger through town.SupplyPolicy (TASK-75769, merged 2026-12-24, acceptance 0 of 3): not started: card only <!--sg:agent/supplywire-->
 - pointtrap: combat.point-spell-hits and combat.traps-stand RED, expected log lines absent (mechanics-only, Unverified) (TASK-74865, merged 2026-12-24, acceptance 0 of 0): PARTIAL, offline, no play change, not verified live. (2) combat.traps-stand: cause named (V git): at the run commit 4d4e0ca5b assassinTick gated every trap on sp.Key != '' || RightSkill == ID ... <!--sg:agent/pointtrap-->
 - supplywire: bot sites read the belt trigger through town.SupplyPolicy (TASK-75769, merged 2026-12-24, acceptance 3 of 3): built and unit-tested, not verified live: all 7 BeltTrigger sites (admission.go:46, kitgate.go three, kitrelax.go, povertyfarm.go, routeguard.go) read Runner.beltTrigger(s) = town.SupplyPolicy(class); relaxKit gained the snapshot argument. ... <!--sg:agent/supplywire2-->
+- board1224c: fabletrack A6 read and decision recorded (TASK-75774, merged 2026-12-24, acceptance 0 of 0): DONE: fabletrack card carries the A6 table and decision <!--sg:agent/board-1224c-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
