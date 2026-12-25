@@ -54,34 +54,34 @@ necro.corpse-ce5	Necromancer	30	0	0	Corpse Explosion	right	34	73198317c171
 necro.curse-unique	Necromancer	30	0	0	Attack	left	33	0086b893df3f
 necro.den-l14	Necromancer	14	0	0	Attack	left	17	ea65c9e5a746
 necro.den-l16	Necromancer	16	0	0	Attack	left	19	1b5f0e3e6e3a
-necro.drill.act2.amulet	Necromancer	24	0	0	Corpse Explosion	right	27	a693d49205f6
-necro.drill.act2.assemble	Necromancer	22	0	0	Corpse Explosion	right	25	e97b4346b4e3
-necro.drill.act2.cube	Necromancer	22	0	0	Corpse Explosion	right	25	b212cb86a9ae
-necro.drill.act2.duriel	Necromancer	30	0	0	Corpse Explosion	right	33	dafd2857c46f
-necro.drill.act2.radament	Necromancer	24	0	0	Corpse Explosion	right	27	b9bdb6bcc302
-necro.drill.act2.radament.handin	Necromancer	24	0	0	Corpse Explosion	right	27	15eebeaab0c0
-necro.drill.act2.shaft	Necromancer	30	0	0	Corpse Explosion	right	33	0dc881c5959b
-necro.drill.act2.summoner	Necromancer	30	0	0	Corpse Explosion	right	33	54921ea17a3d
-necro.drill.act3.blade	Necromancer	28	0	0	Corpse Explosion	right	31	ea9cc0805792
-necro.drill.act3.council	Necromancer	28	0	0	Corpse Explosion	right	31	0600b70a3f31
-necro.drill.act3.golden_bird	Necromancer	28	0	0	Corpse Explosion	right	31	02c816d0e66c
-necro.drill.act3.lam_esen	Necromancer	28	0	0	Corpse Explosion	right	31	63f9806d34e6
-necro.drill.act4.hellforge	Necromancer	60	150	30	Teeth	right	33	34a3692c7a07
-necro.drill.act4.izual	Necromancer	60	150	30	Teeth	right	33	d22094007b38
-necro.drill.act5.ancients	Necromancer	60	150	30	Teeth	right	33	2228760add22
-necro.drill.act5.baal	Necromancer	60	150	30	Teeth	right	33	af3704c043ca
-necro.drill.act5.betrayal	Necromancer	60	150	30	Teeth	right	33	a2fcb4c0e96e
-necro.drill.act5.prison	Necromancer	60	150	30	Teeth	right	33	2486bba6a777
-necro.drill.act5.siege	Necromancer	60	150	30	Teeth	right	33	549c50d555d3
+necro.drill.act2.amulet	Necromancer	24	0	0	Bone Spear	left	27	052b1dfafcff
+necro.drill.act2.assemble	Necromancer	22	0	0	Bone Spear	left	25	b4b4e941bd86
+necro.drill.act2.cube	Necromancer	22	0	0	Bone Spear	left	25	76b9ae2aa1d7
+necro.drill.act2.duriel	Necromancer	30	0	3	Bone Spear	left	30	17284bf4b6cd
+necro.drill.act2.radament	Necromancer	24	0	0	Bone Spear	left	27	d7addc2b201f
+necro.drill.act2.radament.handin	Necromancer	24	0	0	Bone Spear	left	27	2b6cfe009c77
+necro.drill.act2.shaft	Necromancer	30	0	3	Bone Spear	left	30	05361bbfb025
+necro.drill.act2.summoner	Necromancer	30	0	3	Bone Spear	left	30	a6da7ade0325
+necro.drill.act3.blade	Necromancer	28	0	1	Bone Spear	left	30	a56b3ba9fea6
+necro.drill.act3.council	Necromancer	28	0	1	Bone Spear	left	30	60fb116b9fcd
+necro.drill.act3.golden_bird	Necromancer	28	0	1	Bone Spear	left	30	248a759ae7b4
+necro.drill.act3.lam_esen	Necromancer	28	0	1	Bone Spear	left	30	6ad157c510da
+necro.drill.act4.hellforge	Necromancer	60	150	33	Bone Spear	left	30	bd0d5fbd4f8c
+necro.drill.act4.izual	Necromancer	60	150	33	Bone Spear	left	30	b63168e61d58
+necro.drill.act5.ancients	Necromancer	60	150	33	Bone Spear	left	30	01c96d8eba9f
+necro.drill.act5.baal	Necromancer	60	150	33	Bone Spear	left	30	0f771300a47b
+necro.drill.act5.betrayal	Necromancer	60	150	33	Bone Spear	left	30	6c618e6d7ff7
+necro.drill.act5.prison	Necromancer	60	150	33	Bone Spear	left	30	a851ef596eb0
+necro.drill.act5.siege	Necromancer	60	150	33	Bone Spear	left	30	1e3b03a35176
 necro.mana-budget-10min	Necromancer	30	0	0	Attack	left	33	091aaaa22bca
 necro.nova-immune	Necromancer	40	0	0	Bone Spear	left	43	ad73f37e56d8
 necro.nova-pack	Necromancer	40	0	0	Bone Spear	left	43	675bd6755db9
 necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	d7e6ff2c00f7
 necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	e87114893d08
-necro.soak-3h-kit	Necromancer	14	0	0	Teeth	right	17	c06342fe63a6
+necro.soak-3h-kit	Necromancer	14	0	0	Teeth	left	16	bfa8a42bb7d8
 necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	6c8ad8649a87
 necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	871d85a1c57c
-official.necromancer-andariel-t18-town	Necromancer	18	0	0	Corpse Explosion	right	21	aebfb7de00a2
+official.necromancer-andariel-t18-town	Necromancer	18	0	0	Teeth	left	21	f11448895117
 official.paladin-andariel-t18-town	Paladin	18	0	0	Zeal	left	21	93e60565cdef
 official.sorceress-andariel-t18-town	Sorceress	18	0	0	Fire Bolt	left	21	1cac84b23b46
 points.amazon-bow-normal30-lands-at-30	Amazon	30	0	0	Exploding Arrow	right	33	a494880fcd9d

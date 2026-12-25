@@ -404,7 +404,8 @@ func BuildJSON(name string) ([]byte, error) {
 	return plandata.FS.ReadFile("build-" + name + ".json")
 }
 
-// DefaultBuild is the build name for a class (Normal to clvl 30), "" when none.
+// DefaultBuild is the build name for a class (Normal to clvl 30), "" when none. It is the table an existing hero keeps;
+// a fresh Necromancer starts on sololeveling_necromancer_start instead (leveler.SelectBuild, card necroslstart).
 func DefaultBuild(class string) string {
 	switch ClassCode(class) {
 	case "ama":
