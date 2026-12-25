@@ -22,6 +22,7 @@ owns:
   - "internal/env/portalms_test.go"
   - "docs/knobs.md"
   - "release/gates.json"
+  - "internal/combat/castguard_test.go"
 exclusive: []
 contracts: []
 ---
