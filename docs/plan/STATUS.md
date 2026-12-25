@@ -298,7 +298,7 @@
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
-| paldoor | proposed | - | `internal/boss/encounters.json` | - |
+| paldoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slapproach | proposed | - | `internal/boss/encounters.json` | - |
@@ -388,6 +388,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
+- 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
 - 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
 - 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
 - 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
@@ -396,6 +398,4 @@
 - dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
 - dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
 - 1d58572ecf 12-25 08:41 `Merge branch 'main' into sidecarglob` (-)
-- bd3f856864 12-25 08:18 `Merge agent/palrepl2: Merge branch 'main' into palrepl2` (palrepl2)
-- eeeaa67118 12-25 08:11 `Merge branch 'main' into palrepl2` (-)
 <!-- statusgen:end -->
