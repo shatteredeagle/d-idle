@@ -2,7 +2,8 @@
 """Per-hero metrics table for one or more recert run folders (docs/process/progression-levers-2026-12-11.md sections 3-4).
 
   python3 -I tools/provingground/rowmetrics.py [--json] [--min-clvl 14] RUNDIR|NIGHTDIR ...
-  python3 -I tools/provingground/rowmetrics.py --panel [--json] DIR ...   (fixed-age pre-boss panel per arm, panel_scan below)
+  python3 -I tools/provingground/rowmetrics.py --panel [--json] [--write-signals] DIR ...   (fixed-age pre-boss panel per arm, panel_scan below; --json adds the twelve signals per arm, --write-signals writes SIGNALS.json)
+  python3 -I tools/provingground/rowmetrics.py --night-table [--control CELL,..] DIR ...   (one table from the SIGNALS.json files)
 
 RUNDIR holds RUN.txt and out/ (bot.log, taps.log, ledger.jsonl); a NIGHTDIR is a folder of such RUNDIRs
 (level.*-NNNN). Read-only, stdlib only, one streaming pass over bot.log (a night row is about 240 MB).
@@ -568,19 +569,405 @@ def panel_table(rows):
     return "\n".join(L) + "\n"
 
 
+# ---- SIGNALS.json: the twelve signals of one arm (docs/research/test-scope-plan-2026-12-25.md sections 2 and 3.1, card tssignals) ----
+# One streaming pass over the bot.log. A snapshot is taken when the first `minute` line with age > 600 arrives (the
+# minute-600 read; stopread.sh) and at the end of the log. An event belongs to the last `minute` line before it.
+# Top-level keys life_lost_per_kill, potions_bought_per_vh, boss_decisions, paused, stalled, game_min are the names
+# stopread.sh reads from results.json. Rates are per virtual hour (60 game minutes); null when the denominator is 0.
+SIGNAL_KEYS = ("pin", "engine", "row", "class", "seed", "cell", "arm", "knobs", "config_hash", "table", "label", "writes_after_start",
+               "read", "game_min", "pace", "deaths", "refusals", "supply", "stalls", "bow_ammo", "time_to_kill", "build",
+               "boss_attempts", "hit_source", "engine_health", "life_lost_per_kill", "potions_bought_per_vh", "boss_decisions", "paused", "stalled")
+FLAT_LOW_PCT = 50       # a death is "flat low life, no potion" when life was at most this percent 10 s before and no healing potion was left
+KILL_BAND = 5           # clvl band width of the time-to-kill median
+WHY_RE = re.compile(r'"why":"((?:[^"\\]|\\.)*)"')
+
+
+def _median(xs):
+    return round(statistics.median(xs), 2) if xs else None
+
+
+def _reason(why):
+    """Stable key of a `step refused` why: parenthesised detail and digits dropped, "not ready: x" keeps its first word group."""
+    t = re.sub(r"\s*\([^)]*\)", "", why)
+    t = re.sub(r"\d+", "", t)
+    parts = [x.strip() for x in t.split(":")]
+    key = ": ".join(parts[:2]) if parts[0] == "not ready" and len(parts) > 1 else parts[0]
+    key = re.sub(r"\s+", " ", re.sub(r"[<>]", "", key)).strip()
+    return key or "?"
+
+
+def _trail_first_pct(trail):
+    """Life percent at the oldest sample of a death line's `lifeTrail10s` ("9:82,8:84,...": seconds ago:percent), else None."""
+    try:
+        pts = [(int(a), int(b)) for a, b in (p.split(":") for p in str(trail).split(","))]
+    except ValueError:
+        return None
+    return max(pts)[1] if pts else None
+
+
+class _Sig:
+    def __init__(self):
+        self.last = {}
+        self.clvl_h5 = self.clvl_h10 = None
+        self.splits, self.deaths, self.refused = [], [], {}
+        self.bought = {"hp": 0, "mp": 0, "scrolls": 0, "other": 0}
+        self.drinks = self.towns = self.nav_stuck = self.planner = 0
+        self.inv, self.pauses, self.pause_open, self.paused_min = {}, 0, None, 0
+        self.weapon = {"problem_lines": 0, "by_why": {}, "first_age": None}
+        self.kt = []                    # (clvl band, total seconds) of `killtime` lines
+        self.skills, self.boss, self.boss_life, self.decisions = {}, [], [], 0
+        self.has_weapon = self.has_ammo = False
+
+    def feed(self, line):
+        age = self.last.get("age", 0)
+        if '"msg":"minute"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                return
+            a = o.get("age", 0)
+            if a <= 300:
+                self.clvl_h5 = o.get("clvl")
+            if a <= 600:
+                self.clvl_h10 = o.get("clvl")
+            self.has_weapon |= "weapon" in o
+            self.has_ammo |= "ammo" in o
+            self.last = o
+        elif '"msg":"character died"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                return
+            first = _trail_first_pct(o.get("lifeTrail10s"))
+            potions = (o.get("beltHP") or 0) + (o.get("packHP") or 0)
+            self.deaths.append({"age": age, "area": o.get("area"), "killer": o.get("killer"), "last_damage": o.get("lastDamage"),
+                                "potions_left": potions, "life_pct_10s_before": first,
+                                "flat_low_no_potion": potions == 0 and first is not None and first <= FLAT_LOW_PCT})
+        elif '"msg":"step refused"' in line:
+            m = WHY_RE.search(line)
+            k = "step: " + _reason(m.group(1) if m else "?")
+            self.refused[k] = self.refused.get(k, 0) + 1
+        elif '"msg":"portal cast refused' in line or '"msg":"combat escape blocked' in line:
+            k = "portal cast refused" if "portal cast" in line else "combat escape blocked"
+            self.refused[k] = self.refused.get(k, 0) + 1
+        elif '"msg":"shop: bought"' in line:
+            try:
+                it = json.loads(line).get("item", "")
+            except ValueError:
+                return
+            k = "scrolls" if "Town Portal" in it and "Tome" not in it else "hp" if "Healing" in it else "mp" if "Mana" in it else "other"
+            self.bought[k] += 1
+        elif '"msg":"potion: drank"' in line:
+            self.drinks += 1
+        elif '"msg":"town entry"' in line:
+            self.towns += 1
+        elif '"msg":"nav stuck"' in line:
+            self.nav_stuck += 1
+        elif '"msg":"planner shadow' in line:
+            self.planner += 1
+        elif '"msg":"invariant ' in line:
+            m = INV_RE.search(line)
+            if m:
+                self.inv[m.group(1)] = self.inv.get(m.group(1), 0) + 1
+        elif '"msg":"paused after too many deaths"' in line:
+            self.pauses += 1
+            if self.pause_open is None:
+                self.pause_open = age
+        elif '"msg":"self pause ended by timeout' in line and self.pause_open is not None:
+            self.paused_min, self.pause_open = self.paused_min + max(0, age - self.pause_open), None
+        elif '"msg":"combat weapon problem' in line:
+            w = self.weapon
+            w["problem_lines"] += 1
+            w["first_age"] = age if w["first_age"] is None else w["first_age"]
+            m = WHY_RE.search(line)
+            k = m.group(1) if m else "?"
+            w["by_why"][k] = w["by_why"].get(k, 0) + 1
+            try:
+                o = json.loads(line)
+                w["last_weapon"], w["last_ammo"] = o.get("weapon"), o.get("ammo")
+            except ValueError:
+                pass
+        elif '"msg":"killtime"' in line:
+            try:
+                t = json.loads(line).get("total")
+            except ValueError:
+                return
+            if isinstance(t, (int, float)):
+                self.kt.append(((self.last.get("clvl") or 0) // KILL_BAND, t))
+        elif '"code":"attack"' in line and '"ev":"engage"' in line:
+            m = SKILL_RE.search(line)
+            if m:
+                self.skills[m.group(1)] = self.skills.get(m.group(1), 0) + 1
+        elif '"msg":"split"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                return
+            self.splits.append({"id": o.get("id"), "dmin": o.get("dmin"), "clvl": o.get("clvl"), "deaths": o.get("deaths")})
+        elif '"msg":"boss decision"' in line:
+            self.decisions += 1
+            try:
+                bl = json.loads(line).get("bossLife", -1)
+            except ValueError:
+                return
+            if isinstance(bl, (int, float)) and bl >= 0:
+                self.boss_life.append(bl)
+        elif '"msg":"boss run"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                return
+            ph = str(o.get("phases", "")).split(",")
+            self.boss.append({"boss": o.get("boss"), "age": age, "clvl": self.last.get("clvl"), "gold": self.last.get("gold"),
+                              "killed": bool(o.get("killed")), "end": "killed" if o.get("killed") else (ph[-1] or "?"),
+                              "lowest_boss_life_pct": min(self.boss_life) if self.boss_life else None})
+            self.boss_life = []
+
+    def snapshot(self):
+        L = self.last
+        end = L.get("age", 0)
+        hours = end / 60.0
+        rate = lambda n: round(n / hours, 2) if hours > 0 else None
+        stall_inv = sum(n for k, n in self.inv.items() if k.startswith("stall")) + self.inv.get("mode-no-exit", 0)
+        paused = self.paused_min + (max(0, end - self.pause_open) if self.pause_open is not None else 0)
+        kills = L.get("kills") or 0
+        bought_pot = self.bought["hp"] + self.bought["mp"]
+        bands = {}
+        for b, t in self.kt:
+            bands.setdefault(b, []).append(t)
+        top = sorted(self.skills.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+        by_killer = {}
+        for d in self.deaths:
+            by_killer[str(d["killer"])] = by_killer.get(str(d["killer"]), 0) + 1
+        nd = len(self.deaths)
+        by_boss = {}
+        for a in self.boss:
+            e = by_boss.setdefault(str(a["boss"]), {"runs": 0, "killed": 0})
+            e["runs"] += 1
+            e["killed"] += 1 if a["killed"] else 0
+        w = self.weapon
+        return {
+            "game_min": end, "table": L.get("table"),
+            "pace": {"clvl_end": L.get("clvl"), "clvl_h5": self.clvl_h5 if end >= 300 else None,
+                     "clvl_h10": self.clvl_h10 if end >= 600 else None, "xp": L.get("xp"), "splits": self.splits[:40]},
+            "deaths": {"count": nd, "counter": L.get("deaths"), "per_1000_min": round(nd * 1000.0 / end, 2) if end else None,
+                       "flat_low_no_potion": sum(1 for d in self.deaths if d["flat_low_no_potion"]), "list": self.deaths[:40]},
+            "refusals": {"total": sum(self.refused.values()), "per_vh_by_reason": {k: rate(n) for k, n in sorted(self.refused.items())},
+                         "by_reason": dict(sorted(self.refused.items()))},
+            "supply": {"potions_used": L.get("potionsUsed"), "drink_lines": self.drinks, "bought": dict(self.bought),
+                       "potions_bought_per_vh": rate(bought_pot), "scrolls_bought_per_vh": rate(self.bought["scrolls"]),
+                       "trips": self.towns, "trips_per_vh": rate(self.towns), "gold": L.get("gold"), "stash_gold": L.get("stashGold"),
+                       "pack_hp": L.get("packHP"), "pack_mp": L.get("packMP"), "belt": L.get("beltBoxes")},
+            "stalls": {"stall_invariant_hits": stall_inv, "invariants": dict(sorted(self.inv.items())), "pauses": self.pauses,
+                       "paused_min": paused, "nav_stuck": self.nav_stuck},
+            "bow_ammo": {"weapon": L.get("weapon") if self.has_weapon else None, "ammo": L.get("ammo") if self.has_ammo else None,
+                         "problem_lines": w["problem_lines"], "by_why": dict(sorted(w["by_why"].items())), "first_age": w["first_age"],
+                         "last_weapon": w.get("last_weapon"), "last_ammo": w.get("last_ammo")},
+            "time_to_kill": {"n": len(self.kt), "median_s": _median([t for _, t in self.kt]),
+                             "by_clvl_band": {"%d-%d" % (b * KILL_BAND, b * KILL_BAND + KILL_BAND - 1): {"n": len(v), "median_s": _median(v)} for b, v in sorted(bands.items())}},
+            "build": {"top_skills": [k for k, _ in top], "counts": dict(top), "planner_shadow_lines": self.planner},
+            "boss_attempts": {"runs": len(self.boss), "by_boss": by_boss, "attempts": self.boss[:40], "decisions": self.decisions},
+            "hit_source": {"basis": "death line only", "by_killer": dict(sorted(by_killer.items(), key=lambda kv: (-kv[1], kv[0]))),
+                           "dmg_taken": L.get("dmgTaken"), "hits_taken": L.get("hitsTaken")},
+            "engine_health": {"restarts": L.get("restarts"), "bounces": L.get("bounces"), "nav_stuck": self.nav_stuck,
+                              "invariant_hits": sum(self.inv.values())},
+            "life_lost_per_kill": round((L.get("lifeLost") or 0) / kills, 2) if kills else None,
+            "potions_bought_per_vh": rate(bought_pot), "boss_decisions": self.decisions, "paused": paused > 0, "stalled": stall_inv > 0,
+        }
+
+
+def signals_scan(botlog):
+    """{"min600": snapshot or None, "end": snapshot}: the minute-600 read is taken before the first minute line with age > 600."""
+    s, at600 = _Sig(), None
+    with _open_log(botlog) as f:
+        for line in f:
+            if at600 is None and '"msg":"minute"' in line and s.last.get("age", 0) >= PANEL_CUT[1]:
+                try:
+                    if json.loads(line).get("age", 0) > PANEL_CUT[1]:
+                        at600 = s.snapshot()
+                except ValueError:
+                    pass
+            s.feed(line)
+    return {"min600": at600, "end": s.snapshot()}
+
+
+def _kv_file(path):
+    """`key value...` lines of ARM.txt or RUN.txt: first word is the key (the first occurrence wins)."""
+    out = {}
+    try:
+        with open(path, errors="replace") as f:
+            for ln in f:
+                k, _, v = ln.rstrip("\n").partition(" ")
+                if k and k not in out:
+                    out[k] = v
+    except OSError:
+        pass
+    return out
+
+
+def _json_file(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def signals_identity(botlog):
+    """pin, engine, row, class, seed, cell, knobs, config_hash, label, writes_after_start from ARM.txt (up to 3 levels above the
+    run folder), RUN.txt, the ledger line and the effcfg.json next to the log. A missing source gives null, never a guess."""
+    out_dir = os.path.dirname(botlog)
+    rundir = os.path.dirname(out_dir) if os.path.basename(out_dir) == "out" else out_dir
+    arm, d = {}, rundir
+    for _ in range(4):
+        if os.path.isfile(os.path.join(d, "ARM.txt")):
+            arm = _kv_file(os.path.join(d, "ARM.txt"))
+            break
+        d = os.path.dirname(d)
+    run = _kv_file(os.path.join(rundir, "RUN.txt"))
+    led = {}
+    for p in (os.path.join(out_dir, "ledger.jsonl"), os.path.join(rundir, "ledger.jsonl")):
+        if os.path.isfile(p):
+            with open(p) as f:
+                for ln in f:
+                    if ln.strip().startswith("{"):
+                        try:
+                            led = json.loads(ln)
+                        except ValueError:
+                            continue
+            break
+    eff = {}
+    for fn in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
+        if fn.endswith(".effcfg.json"):
+            eff = _json_file(os.path.join(out_dir, fn))
+            break
+    m = re.match(r"row (\S+) class (\S+) seed (\d+)", "row " + run.get("row", "")) if run.get("row") else None
+    seed = led.get("seed", int(m.group(3)) if m else None)
+    knobs = arm.get("knobs")
+    return {"pin": arm.get("pin") or run.get("tip") or led.get("bot_commit"),
+            "engine": run.get("engine") or ((eff.get("engine") or {}).get("pin") or {}).get("commit", "")[:8] or None,
+            "row": arm.get("row") or led.get("scenario") or (m.group(1) if m else None),
+            "class": led.get("class") or (m.group(2) if m else None), "seed": seed, "cell": arm.get("cell"), "arm": arm.get("arm"),
+            "knobs": sorted(knobs.split(",")) if knobs else [], "config_hash": eff.get("hash"),
+            "label": led.get("run_label"), "writes_after_start": led.get("writes_after_start"),
+            "ledger": {"pace": led.get("pace"), "load1": led.get("load1"), "verdict": led.get("verdict")}}
+
+
+def signals_row(botlog):
+    ident, scan = signals_identity(botlog), signals_scan(botlog)
+    out = {}
+    for name in ("min600", "end"):
+        snap = scan[name]
+        if snap is None:
+            out[name] = None
+            continue
+        r = {k: ident[k] for k in ("pin", "engine", "row", "class", "seed", "cell", "arm", "knobs", "config_hash")}
+        r["table"] = snap.pop("table")
+        r["label"], r["writes_after_start"] = ident["label"], ident["writes_after_start"]
+        r["read"] = name
+        r.update(snap)
+        r["engine_health"]["ledger"] = ident["ledger"]
+        out[name] = r
+    return out
+
+
+def write_signals(botlog, sig=None):
+    """Write SIGNALS.min600.json (when the log passed minute 600) and SIGNALS.json (the end) beside out/; returns the paths."""
+    out_dir = os.path.dirname(botlog)
+    rundir = os.path.dirname(out_dir) if os.path.basename(out_dir) == "out" else out_dir
+    sig, paths = sig or signals_row(botlog), []
+    for name, fn in (("min600", "SIGNALS.min600.json"), ("end", "SIGNALS.json")):
+        if sig[name] is not None:
+            p = os.path.join(rundir, fn)
+            with open(p, "w") as f:
+                json.dump(sig[name], f, indent=1)
+                f.write("\n")
+            paths.append(p)
+    return paths
+
+
+# One night table: rows = scalar signals, columns = cells, the class control beside its treatments.
+TABLE_ROWS = (("clvl_h5", ("pace", "clvl_h5")), ("clvl_h10", ("pace", "clvl_h10")), ("clvl_end", ("pace", "clvl_end")),
+              ("game_min", ("game_min",)), ("deaths", ("deaths", "count")), ("deaths/1000min", ("deaths", "per_1000_min")),
+              ("flat low no potion", ("deaths", "flat_low_no_potion")), ("refusals", ("refusals", "total")),
+              ("potions bought/vh", ("supply", "potions_bought_per_vh")), ("trips/vh", ("supply", "trips_per_vh")),
+              ("gold", ("supply", "gold")), ("stall hits", ("stalls", "stall_invariant_hits")), ("paused min", ("stalls", "paused_min")),
+              ("weapon problems", ("bow_ammo", "problem_lines")), ("ammo", ("bow_ammo", "ammo")), ("kill time med s", ("time_to_kill", "median_s")),
+              ("boss runs", ("boss_attempts", "runs")), ("boss decisions", ("boss_attempts", "decisions")),
+              ("life lost/kill", ("life_lost_per_kill",)), ("restarts", ("engine_health", "restarts")), ("nav stuck", ("engine_health", "nav_stuck")))
+
+
+def _dig(d, path):
+    for k in path:
+        d = d.get(k) if isinstance(d, dict) else None
+    return d
+
+
+def night_table(sigs, control=()):
+    """Text table of SIGNALS.json dicts. Columns are grouped by class; inside a class the control comes first (a cell named in
+    `control`, else the cell with the fewest knobs) and is marked (ctl)."""
+    by_class = {}
+    for s in sigs:
+        by_class.setdefault(s.get("class") or "?", []).append(s)
+    cols = []
+    for cls in sorted(by_class):
+        arms = by_class[cls]
+        ctl = [a for a in arms if a.get("cell") in control] or [min(arms, key=lambda a: (len(a.get("knobs") or []), str(a.get("cell"))))]
+        rest = sorted((a for a in arms if a not in ctl), key=lambda a: (str(a.get("cell")), str(a.get("seed"))))
+        cols += [(a, True) for a in ctl] + [(a, False) for a in rest]
+    head = ["%s %s%s/%s" % (a.get("class", "?")[:4], a.get("cell"), " (ctl)" if c else "", a.get("seed")) for a, c in cols]
+    wid = max([len(h) for h in head] + [8])
+    L = ["%-20s " % "signal" + " ".join("%*s" % (wid, h) for h in head)]
+    L.append("%-20s " % "pin" + " ".join("%*s" % (wid, str(a.get("pin"))[:8]) for a, _ in cols))
+    L.append("%-20s " % "label" + " ".join("%*s" % (wid, str(a.get("label"))) for a, _ in cols))
+    L.append("%-20s " % "writes after start" + " ".join("%*s" % (wid, str(a.get("writes_after_start"))) for a, _ in cols))
+    for name, path in TABLE_ROWS:
+        L.append("%-20s " % name + " ".join("%*s" % (wid, _f(_dig(a, path))) for a, _ in cols))
+    return "\n".join(L) + "\n"
+
+
+def load_signals(paths):
+    """SIGNALS.json files (the end read) under files or folders."""
+    out = []
+    for p in paths:
+        if os.path.isfile(p):
+            out.append(_json_file(p))
+        for dp, dns, fns in os.walk(p):
+            dns.sort()
+            if "SIGNALS.json" in fns:
+                out.append(_json_file(os.path.join(dp, "SIGNALS.json")))
+    return [s for s in out if s]
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--panel", action="store_true", help="fixed-age pre-boss panel (hour 5 to 10 window, cumulative to hour 5) per arm")
+    ap.add_argument("--write-signals", action="store_true", help="with --panel: write SIGNALS.min600.json and SIGNALS.json into every run folder")
+    ap.add_argument("--night-table", action="store_true", help="print one night table from the SIGNALS.json files under the paths (no log read)")
+    ap.add_argument("--control", default="", help="with --night-table: comma list of control cells (default: the cell with fewest knobs per class)")
     ap.add_argument("--min-clvl", type=int, default=14, help="clvl from which picker states and holdings count (default 14)")
     a = ap.parse_args(argv)
+    if a.night_table:
+        sigs = load_signals(a.paths)
+        if not sigs:
+            print("rowmetrics: no SIGNALS.json under %s" % a.paths, file=sys.stderr)
+            return 2
+        sys.stdout.write(night_table(sigs, tuple(c for c in a.control.split(",") if c)))
+        return 0
     if a.panel:
         logs = panel_logs(a.paths)
         if not logs:
             print("rowmetrics: no bot.log under %s" % a.paths, file=sys.stderr)
             return 2
         rows = [panel_row(lab, p) for lab, p in logs]
+        if a.json or a.write_signals:       # --panel --json carries the twelve signals of each arm as `signals` ({min600, end})
+            for r, (_, p) in zip(rows, logs):
+                r["signals"] = signals_row(p)
+                if a.write_signals:
+                    for w in write_signals(p, r["signals"]):
+                        print("wrote " + w, file=sys.stderr)
         if a.json:
             json.dump(rows, sys.stdout, indent=1)
             print()
