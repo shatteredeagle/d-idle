@@ -30,7 +30,9 @@ func (r *Runner) Run(ctx context.Context) error {
 	r.lastStep.Store(time.Now().UnixNano())
 	wctx, stopWatch := context.WithCancel(ctx)
 	defer stopWatch()
-	go r.watchSched(wctx)
+	var tick atomic.Int64
+	tick.Store(time.Now().UnixNano())
+	go r.watchSched(wctx, &tick)
 	for {
 		r.mu.Lock()
 		fatal := r.fatal
@@ -44,6 +46,7 @@ func (r *Runner) Run(ctx context.Context) error {
 		if ctx.Err() != nil {
 			return nil
 		}
+		tick.Store(time.Now().UnixNano())
 		acted := r.safeStep(ctx)
 		if !acted || r.noTimeLoop(r.e.Clock.Now()) {
 			r.pause(ctx, time.Duration(r.e.Tune.Bot.TickMs)*time.Millisecond)

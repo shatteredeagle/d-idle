@@ -342,6 +342,9 @@
 | sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
+| buffbylevel | proposed | - | `internal/combat/upkeep.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/buffbylevel_test.go`<br>`internal/combat/buffbylevel.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.buffByLevel.json`<br>`release/gates.json`<br>`docs/knobs.md` | - |
+| portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
+| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -388,14 +391,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ef5a6467d8 12-25 11:55 `Merge agent/lab-cards-2026-12-25d: paldoorproof: lab card for the pullMinPotions 6 vs 1 pair` (lab-cards-2026-12-25d)
-- 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
-- 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
-- 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
-- 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
-- 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
-- d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
-- 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
-- dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
-- dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
+- 9d34ba402a 12-25 15:03 `Merge agent/testscope: Merge branch 'main' into testscope` (testscope)
+- 14e0e0766f 12-25 14:57 `Merge branch 'main' into testscope` (-)
+- 146499887e 12-25 14:47 `Merge agent/lab-cards-2026-12-25f: baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair` (lab-cards-2026-12-25f)
+- 71d8dcf9de 12-25 14:23 `Merge agent/seedsbatch: Merge branch 'main' into seedsbatch` (seedsbatch)
+- 7cd1072fb1 12-25 14:17 `Merge branch 'main' into seedsbatch` (-)
+- 9a1c79d9bb 12-25 14:08 `Merge agent/baregold: Merge branch 'main' into baregold` (baregold)
+- fd79c5d66e 12-25 14:03 `Merge branch 'main' into baregold` (-)
+- 4908d6d141 12-25 14:01 `Merge agent/lab-cards-2026-12-25e: portalmsproof: lab card for the portalms refusals-per-vh pair` (lab-cards-2026-12-25e)
+- 247faafe92 12-25 13:55 `Merge origin/main into baregold; re-pin config_hash 5b6721bcbb8f` (-)
+- 7d8754e405 12-25 13:46 `Merge agent/buffbylevel: Merge branch 'main' into buffbylevel` (buffbylevel)
 <!-- statusgen:end -->

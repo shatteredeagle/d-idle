@@ -183,11 +183,16 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 	launcher := e.Weapon
 	if (bot || starter) && t.ammoPath == "bow" && !e.Launcher() && !t.isPinned(d2.BodyRHand) {
 		for code, u := range pack {
-			if (gear.Equipped{Weapon: code}).Launcher() {
-				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
-				launcher = code
-				break
+			if !(gear.Equipped{Weapon: code}).Launcher() {
+				continue
 			}
+			// A bow worn without arrows cannot shoot and the Javelin is gone: wear it once its ammo is in the pack.
+			if _, ammo, ok := gear.AmmoFor(code); !ok || !hasCode(pack, ammo) {
+				continue
+			}
+			jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
+			launcher = code
+			break
 		}
 	}
 	if (bot || starter) && t.ammoPath == "javelin" && e.Weapon == "" && !t.isPinned(d2.BodyRHand) {
@@ -207,6 +212,25 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 		}
 	}
 	return jobs
+}
+
+func hasCode(pack map[string]d2.Unit, code string) bool {
+	_, ok := pack[code]
+	return ok
+}
+
+// launcherToWear is true for a pack launcher a bow-path Amazon still has to put on (none worn): selling it just to buy
+// the same Short Bow again for 93 gold wasted the gold of the next arrows (card quivercheck, seed 6719).
+func (t *Town) launcherToWear(s *d2.Snapshot, u d2.Unit) bool {
+	if t.ammoPath != "bow" || s.Player == nil || gear.ClassCode(s.Player.Class.String()) != "ama" {
+		return false
+	}
+	b := t.base(u)
+	if b == nil || !(gear.Equipped{Weapon: b.Code}).Launcher() {
+		return false
+	}
+	e, ok := t.gearOf(s)
+	return ok && !e.Launcher()
 }
 
 // buyAmmo visits the act's ammo vendor and buys the AmmoPlan lines, then wears bow and quiver.
@@ -254,6 +278,7 @@ func (t *Town) buyFrom(ctx context.Context, a *Act, buys []gear.Purchase, rep *C
 	if err != nil {
 		return err
 	}
+	buys = reserveForAmmo(buys, v.NPC, s.Player.Gold)
 	for _, p := range buys {
 		var it d2.Unit
 		found := false
@@ -279,6 +304,31 @@ func (t *Town) buyFrom(ctx context.Context, a *Act, buys []gear.Purchase, rep *C
 		rep.Bought[t.nameOf(it)]++
 	}
 	return nil
+}
+
+// purchaseCost is the vendor's asking price for a purchase line (game.exe formula, docs: internal/data/price.go).
+func purchaseCost(npc int, p gear.Purchase) int {
+	b, ok := gear.BaseByCode(p.Code)
+	if !ok {
+		return 0
+	}
+	quiver := gear.IsA(b.Type, "bowq") || gear.IsA(b.Type, "xboq")
+	return (&data.ItemBase{Cost: b.Cost}).BuyPrice(data.PriceFacts{Quiver: quiver, Qty: p.Qty}, data.VendorBuyMult(npc), false)
+}
+
+// reserveForAmmo drops a launcher line that gold cannot pay together with the ammo behind it. Card quivercheck (bot
+// logs seeds 6718 and 6719): the Amazon bought a Short Bow at 162 gold, kept 69, could not afford the 81 gold Arrows
+// and wore a bow that cannot shoot ("launcher without quiver"). A launcher is bought only with its ammo money in hand.
+func reserveForAmmo(buys []gear.Purchase, npc, gold int) []gear.Purchase {
+	need, launcher := 0, false
+	for _, p := range buys {
+		need += purchaseCost(npc, p)
+		launcher = launcher || (gear.Equipped{Weapon: p.Code}).Launcher()
+	}
+	if !launcher || gold >= need {
+		return buys
+	}
+	return nil // ammo alone would only strand the gold the launcher needs on the next visit
 }
 
 // wearRanged puts a bought launcher and quiver on, one verified click each (same proof as leveler.doSwap).
@@ -405,6 +455,13 @@ const bowTripGold = 150
 // wantsBow says whether the character is a bow-path Amazon with no launcher worn or in the pack and the gold to buy one.
 func (t *Town) wantsBow(s *d2.Snapshot) bool {
 	if t.ammoPath != "bow" || s.Player.Class != d2.Amazon || s.Player.Gold < bowTripGold {
+		return false
+	}
+	kit := 0
+	for _, p := range gear.StartPurchases(s.Player.Class.String(), t.ammoPath) {
+		kit += purchaseCost(154, p) // the bow is bought only together with its arrows (reserveForAmmo)
+	}
+	if s.Player.Gold < kit {
 		return false
 	}
 	e, ok := t.gearOf(s)

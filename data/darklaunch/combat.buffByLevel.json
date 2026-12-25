@@ -1,0 +1,15 @@
+{
+ "name": "combat.buffByLevel",
+ "built_by": "buffbylevel (TASK-2121 AC2)",
+ "dark_since": "2026-12-25",
+ "why_off": "Changes which armor or aura a buff group casts once a profile carries buffLevels rows; no shipped profile has rows yet and no live effect is measured (U).",
+ "enable_criteria": "Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse",
+ "owner": "coordinator",
+ "review_by": "2026-12-28",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "buff-by-level",
+  "window": "2h"
+ }
+}

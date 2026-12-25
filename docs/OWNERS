@@ -172,6 +172,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/darklaunch/combat.buffByLevel.json  credit-runner  buffbylevel
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -182,6 +183,8 @@ data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/necrorecert.json  live-agent  necrorecert
+data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
+data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
@@ -204,6 +207,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  buffbylevel
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
@@ -216,6 +220,7 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armdangerscore-2026-12-24.md  credit-runner  armdangerscore
 docs/probes/armleavetime-2026-12-24.md  credit-runner  armleavetime
+docs/probes/baregoldproof-2026-12-25.md  credit-runner  baregoldproof
 docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/class-supply-arms-2026-12-24.md  credit-runner  supplyarm
 docs/probes/crowdn5-2026-12-24.md  credit-runner  crowdn5
@@ -237,6 +242,7 @@ docs/probes/manatripgatebase-2026-12-25.md  credit-runner  manatripgatebase
 docs/probes/necro-ab-2026-12-21.md  live-agent  necro-ab
 docs/probes/paldoorproof-2026-12-25.md  credit-runner  paldoorproof
 docs/probes/pierce-r5-live-2026-12-23.md  live-agent  r5pierce
+docs/probes/portalmsproof-2026-12-25.md  credit-runner  portalmsproof
 docs/probes/postponed-triggers-2026-12-22.md  credit-runner  crowdtripdec
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/refuselogread-2026-12-25.md  credit-runner  refuselogread
@@ -310,10 +316,14 @@ internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassin.go  credit-runner  assassin-range-trap
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/buffbylevel.go  credit-runner  buffbylevel
+internal/combat/buffbylevel_test.go  credit-runner  buffbylevel
+internal/combat/classdata.go  credit-runner  buffbylevel
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
 internal/combat/classdata/profiles.json  credit-runner  barbband
+internal/combat/classdata/profiles.json  credit-runner  buffbylevel
 internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
@@ -321,13 +331,18 @@ internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
+internal/combat/fighter.go  credit-runner  buffbylevel
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
+internal/combat/skillrows.go  credit-runner  buffbylevel
 internal/combat/skillrows.go  credit-runner  slprecast
+internal/combat/skillrows_test.go  credit-runner  buffbylevel
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/combat/trap_test.go  credit-runner  assassin-range-trap
+internal/combat/upkeep.go  credit-runner  buffbylevel
+internal/combat/upkeep_test.go  credit-runner  buffbylevel
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -362,6 +377,7 @@ internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
+internal/env/tuning_combat.go  credit-runner  buffbylevel
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
 internal/env/tuning_ladder.go  credit-runner  census1-bot
@@ -486,6 +502,7 @@ internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+release/gates.json  credit-runner  buffbylevel
 release/gates.json  credit-runner  census1-bot
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
