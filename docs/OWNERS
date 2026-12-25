@@ -173,7 +173,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/darklaunch/combat.buffByLevel.json  credit-runner  buffbylevel
-data/darklaunch/combat.noPotionHomePct.json  credit-runner  baregold
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -208,7 +207,6 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
-docs/knobs.md  credit-runner  baregold
 docs/knobs.md  credit-runner  buffbylevel
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
@@ -335,9 +333,7 @@ internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  buffbylevel
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
-internal/combat/nopotionhome_test.go  credit-runner  baregold
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
-internal/combat/safety.go  credit-runner  baregold
 internal/combat/skillrows.go  credit-runner  buffbylevel
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/skillrows_test.go  credit-runner  buffbylevel
@@ -380,7 +376,6 @@ internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
-internal/env/tuning_combat.go  credit-runner  baregold
 internal/env/tuning_combat.go  credit-runner  buffbylevel
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
@@ -504,13 +499,8 @@ internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
-internal/town/shop.go  credit-runner  baregold
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/supplypolicy.go  credit-runner  baregold
-internal/town/supplypolicy.json  credit-runner  baregold
-internal/town/supplypolicy_test.go  credit-runner  baregold
-release/gates.json  credit-runner  baregold
 release/gates.json  credit-runner  buffbylevel
 release/gates.json  credit-runner  census1-bot
 tools/backlog/plan.py  credit-runner  planmerged
