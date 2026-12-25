@@ -389,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bd3f856864 12-25 08:18 `Merge agent/palrepl2: Merge branch 'main' into palrepl2` (palrepl2)
+- eeeaa67118 12-25 08:11 `Merge branch 'main' into palrepl2` (-)
 - a797eaa12e 12-25 07:57 `Merge agent/slchoreorder: Merge branch 'main' into slchoreorder` (slchoreorder)
 - 733064050a 12-25 07:51 `Merge branch 'main' into slchoreorder` (-)
 - 4e125b3f8e 12-25 07:45 `Merge agent/lab-cards-2026-12-25b: sidecarglob: lab bug card, sidecar globs level* only` (lab-cards-2026-12-25b)
@@ -397,6 +399,4 @@
 - 15c3a3e7dc 12-25 02:30 `Merge agent/malusgold: Merge branch 'main' into malusgold` (malusgold)
 - 143fa9091f 12-25 02:26 `Merge branch 'main' into malusgold` (-)
 - d6b4af1b40 12-25 02:25 `Merge origin/main into act2r1enter: keep R1 = entered Lut Gholein and the Fire Ball row` (-)
-- 72cf143974 12-25 02:15 `Merge agent/pr4deathctr: Merge branch 'main' into pr4deathctr` (pr4deathctr)
-- b8bd439e09 12-25 02:10 `Merge branch 'main' into pr4deathctr` (-)
 <!-- statusgen:end -->
