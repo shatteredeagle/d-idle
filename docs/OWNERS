@@ -324,12 +324,10 @@ internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/fight.go  credit-runner  amakite
-internal/combat/fighter.go  credit-runner  refuselog
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/manapoints_test.go  credit-runner  manapoints
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
-internal/combat/refuselog_test.go  credit-runner  refuselog
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/combat/trap.go  credit-runner  assassin-range-trap

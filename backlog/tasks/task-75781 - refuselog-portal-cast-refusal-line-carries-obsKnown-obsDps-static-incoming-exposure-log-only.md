@@ -1,10 +1,13 @@
 ---
 id: TASK-75781
-title: 'refuselog: portal cast refusal line carries obsKnown, obsDps, static incoming, exposure (log only)'
-status: Proposed
+title: >-
+  refuselog: portal cast refusal line carries obsKnown, obsDps, static incoming,
+  exposure (log only)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T03:47:00Z'
+updated_date: '2026-12-25T05:58:00Z'
 labels:
   - bot
   - feature
