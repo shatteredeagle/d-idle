@@ -387,6 +387,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c145b0450a 12-25 01:48 `Merge agent/sorcdodge: Merge branch 'main' into sorcdodge` (sorcdodge)
+- 594f5fc2c6 12-25 01:42 `Merge branch 'main' into sorcdodge` (-)
 - 7b054c12bf 12-25 01:16 `Merge agent/trigrecheck: Merge branch 'main' into trigrecheck` (trigrecheck)
 - 69fe0dc0ed 12-25 01:10 `Merge branch 'main' into trigrecheck` (-)
 - d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
@@ -395,6 +397,4 @@
 - 601338e0e4 12-25 00:11 `Merge branch 'main' into refuselog` (-)
 - 1c30ec5c0d 12-25 00:10 `Merge origin/main into agent/manapoints` (-)
 - ab25265c72 12-24 23:58 `Merge agent/slsorcdefault: Merge branch 'main' into slsorcdefault` (slsorcdefault)
-- e050504fe8 12-24 23:52 `Merge branch 'main' into slsorcdefault` (-)
-- 0c8544d404 12-24 23:46 `Merge agent/laneq: Merge branch 'main' into laneq` (laneq)
 <!-- statusgen:end -->
