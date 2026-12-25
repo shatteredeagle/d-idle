@@ -15,7 +15,6 @@ dependencies: []
 priority: low
 ordinal: 69384000
 card: "act5ai-cells"
-branch: agent/labcards
 lane: next
 verified: U
 owns:
@@ -23,6 +22,9 @@ owns:
   - "tools/emu/act5ai_cells.sh"
 exclusive: []
 contracts: []
+result: "not started: card only"
+partial: true
+partial_reason: "card only, no worker briefed yet; the boxes are the work"
 ---
 
 ## Description

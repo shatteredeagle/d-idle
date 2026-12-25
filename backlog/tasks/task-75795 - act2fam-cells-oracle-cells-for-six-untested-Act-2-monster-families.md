@@ -16,7 +16,6 @@ dependencies:
 priority: medium
 ordinal: 69383000
 card: "act2fam-cells"
-branch: agent/labcards
 lane: next
 verified: U
 owns:
@@ -24,6 +23,9 @@ owns:
   - "tools/emu/act2fam_cells.sh"
 exclusive: []
 contracts: []
+result: "not started: card only"
+partial: true
+partial_reason: "card only, no worker briefed yet; the boxes are the work"
 ---
 
 ## Description

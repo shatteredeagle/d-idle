@@ -14,7 +14,6 @@ dependencies: []
 priority: low
 ordinal: 69385000
 card: "ledgerfresh"
-branch: agent/labcards
 lane: next
 verified: U
 owns:
@@ -22,6 +21,9 @@ owns:
   - "docs/coverage/rule-coverage.md"
 exclusive: []
 contracts: []
+result: "not started: card only"
+partial: true
+partial_reason: "card only, no worker briefed yet; the boxes are the work"
 ---
 
 ## Description
