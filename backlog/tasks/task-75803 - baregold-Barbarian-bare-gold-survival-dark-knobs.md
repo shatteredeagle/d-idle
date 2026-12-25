@@ -1,10 +1,11 @@
 ---
 id: TASK-75803
 title: 'baregold: Barbarian bare-gold survival, dark knobs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T18:08:00Z'
+updated_date: '2026-12-25T19:33:00Z'
 labels:
   - bot
   - feature
