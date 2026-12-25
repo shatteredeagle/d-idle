@@ -386,6 +386,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2af6329cfc 12-24 19:43 `Merge agent/pointtrap: Merge branch 'main' into pointtrap` (pointtrap)
+- 28ae3cf3aa 12-24 19:37 `Merge branch 'main' into pointtrap` (-)
 - 6eedd6d310 12-24 19:14 `Merge agent/supplywire: Merge branch 'main' into supplywire` (supplywire)
 - ef8fbf118a 12-24 19:10 `Merge branch 'main' into supplywire` (-)
 - 4fb01c0391 12-24 18:59 `Merge agent/supplyknob: Merge branch 'main' into supplyknob` (supplyknob)
@@ -394,6 +396,4 @@
 - 6689b949d8 12-24 18:41 `Merge branch 'main' into kolbotbuffs` (-)
 - cc5c96bed0 12-24 18:35 `Merge agent/driftdfix: Merge branch 'main' into driftdfix` (driftdfix)
 - 7d732432a7 12-24 18:28 `Merge branch 'main' into driftdfix` (-)
-- 5fa195c2d7 12-24 18:16 `Merge agent/mercstatreq: Merge branch 'main' into mercstatreq` (mercstatreq)
-- 6bbbcb9663 12-24 18:10 `Merge branch 'main' into mercstatreq` (-)
 <!-- statusgen:end -->
