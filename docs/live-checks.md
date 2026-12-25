@@ -331,3 +331,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-75781 refuselog | #3 | Live check: one paired arm (lab card) reads the new fields at refusal (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-75777 slsorcdefault | - | Default changed (leveler.SorceressSoloLeveling in freshBuild); NOT verified live (merged, not verified live). Lab proof line from the owner (fabletrack #13): earned seeds 6113 RED on one early invaria | earned run on the shipping engine, writes after start: 0 | open |
 | TASK-75776 manapoints | #4 | Live check: earned arm per class: castsPerSec and mana-end fight share from the combat fight lines (lab card) (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-75780 trigrecheck | #3 | Live check: n/a docs only; the re-check commands are named in the doc (live check) | live drill on the sandbox, fresh hero, per the card result | open |

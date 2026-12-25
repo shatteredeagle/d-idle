@@ -1,10 +1,13 @@
 ---
 id: TASK-75780
-title: 'trigrecheck: postponed-item triggers of R3 4.2, re-check 2026-12-25 and who reads the list'
-status: Proposed
+title: >-
+  trigrecheck: postponed-item triggers of R3 4.2, re-check 2026-12-25 and who
+  reads the list
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T03:46:00Z'
+updated_date: '2026-12-25T06:24:00Z'
 labels:
   - docs
   - chore
