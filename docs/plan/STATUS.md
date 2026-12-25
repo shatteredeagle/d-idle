@@ -343,6 +343,7 @@
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | portalms | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/portalms_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`internal/combat/castguard_test.go` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
+| quivercheck | proposed | - | `internal/town/ammo.go`<br>`internal/town/shop.go`<br>`internal/town/ammo_test.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/town/gearplayer_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -389,6 +390,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b5043f9e13 12-25 13:30 `Merge agent/quivercheck: Merge branch 'main' into quivercheck` (quivercheck)
+- ef3ee2b1bd 12-25 13:26 `Merge branch 'main' into quivercheck` (-)
 - 3b5a33f1a1 12-25 13:04 `Merge agent/portalms: Merge branch 'main' into portalms` (portalms)
 - cfc6da709e 12-25 12:57 `Merge branch 'main' into portalms` (-)
 - c3cb3c94f9 12-25 12:26 `Merge agent/stalldump2: Merge branch 'main' into stalldump2` (stalldump2)
@@ -397,6 +400,4 @@
 - 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
 - 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
 - 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
-- 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
-- 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
 <!-- statusgen:end -->
