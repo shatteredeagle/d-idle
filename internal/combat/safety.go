@@ -408,6 +408,11 @@ func decideBase(in SafetyInput) SafetyAction {
 	if a, ok := farCrowdDecide(in, lp, heal, rejuv); ok {
 		return a
 	}
+	// baregold (dark): no potion at all, quiet, a scroll in the pack: a hurt hero goes home instead of walking on at low life
+	// (Barbarian R1 seeds 6713/6714: 8 of 16 deaths were flat low-life walks, 6 with no potion).
+	if t.NoPotionHomePct > 0 && !in.InFight && in.HasPortal && !heal && !rejuv && lp < t.NoPotionHomePct {
+		return TownPortal
+	}
 	if lp < t.DrinkRejuvPct && rejuv && in.RejuvReady {
 		return DrinkRejuv
 	}

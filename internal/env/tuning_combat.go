@@ -13,6 +13,7 @@ type CombatTuning struct {
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
 	BossFinishPct     int // an emergency town trip does not cancel a boss run while the boss is below this life % and the hero is at or above PotionEmergencyPct (0 = off; card bossgoldgate)
 	PortalEarlyPct    int // in a fight with a town portal scroll, open the portal below this life % before drinking (above the chicken line; 0 = off; card portalearly)
+	NoPotionHomePct   int // [dark-launch] no healing or rejuvenation potion, not in a fight, a portal scroll: go home below this life % (0 = off; card baregold)
 	LeaveTime         int // 1 = open the portal when life over the recent loss rate is below the profile's cast time plus margin, also on a walk (0 = off; card leavetime)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
 	ChickenHellPct    int // same in Hell
@@ -128,7 +129,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, NoPotionHomePct: 0, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -157,6 +158,7 @@ func combatKnobs() []Knob {
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 65, true),
+		k("noPotionHomePct", "No-potion walk home below", "%", "[dark-launch] With no healing or rejuvenation potion in the belt, no hostile close and a town portal scroll, open the portal below this life percent instead of walking the route on (Barbarian R1 arms 6713/6714: 8 of 16 deaths were flat low-life walks, 6 with no potion). 0 = off, today's behaviour (U live effect, card baregold).", float64(d.NoPotionHomePct), 0, 80, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
 		k("crowdN", "Crowd size", "count", "Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off.", float64(d.CrowdN), 0, 20, false),
 		k("crowdPortalPct", "Crowd portal at life", "%", "In a crowd, open a town portal at or below this life percent when a scroll exists and fewer than 3 monsters are adjacent (a 2 s cast fails when surrounded).", float64(d.CrowdPortalPct), 40, 90, true),
