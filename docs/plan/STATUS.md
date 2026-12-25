@@ -339,6 +339,7 @@
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
+| branchrewrite | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_new_task.py`<br>`tools/backlog/test_finish.py` | - |
 | verifybatch1 | proposed | - | `backlog/tasks/`<br>`tools/uishots/fightcheck.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -386,6 +387,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be1aa6d3a2 12-24 21:30 `Merge agent/branchrewrite: Merge branch 'main' into branchrewrite` (branchrewrite)
+- cee2b9cce2 12-24 21:25 `Merge branch 'main' into branchrewrite` (-)
 - 4a3bfd8005 12-24 21:10 `Merge agent/verifybatch1: Merge branch 'main' into verifybatch1` (verifybatch1)
 - 3676c69ad4 12-24 20:51 `Merge branch 'main' into verifybatch1` (-)
 - 37da8da0e1 12-24 20:47 `Merge agent/board-1224c: Merge branch 'main' into board-1224c` (board-1224c)
@@ -394,6 +397,4 @@
 - 882130eff7 12-24 20:07 `Merge branch 'main' into supplywire2` (-)
 - 2af6329cfc 12-24 19:43 `Merge agent/pointtrap: Merge branch 'main' into pointtrap` (pointtrap)
 - 28ae3cf3aa 12-24 19:37 `Merge branch 'main' into pointtrap` (-)
-- 6eedd6d310 12-24 19:14 `Merge agent/supplywire: Merge branch 'main' into supplywire` (supplywire)
-- ef8fbf118a 12-24 19:10 `Merge branch 'main' into supplywire` (-)
 <!-- statusgen:end -->
