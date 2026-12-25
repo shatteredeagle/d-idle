@@ -142,13 +142,10 @@ backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-p
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
-cmd/d2bot/autoallocwire_test.go  credit-runner  slsorcdefault
 cmd/d2bot/class.go  credit-runner  palsldefault
-cmd/d2bot/class_test.go  credit-runner  slsorcdefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
-cmd/d2bot/sorcready_test.go  credit-runner  slsorcdefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
@@ -304,7 +301,6 @@ internal/bot/shadow_test.go  credit-runner  shadowout
 internal/bot/stall.go  credit-runner  stallroot2
 internal/bot/stallroot2_test.go  credit-runner  stallroot2
 internal/bot/ticklog_test.go  credit-runner  shadowout
-internal/buildfile/sorcatk_test.go  credit-runner  slsorcdefault
 internal/combat/  credit-runner  missilekind
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
@@ -399,14 +395,8 @@ internal/gearscore/derive_mana.go  credit-runner  gscombine
 internal/gearscore/weights.json  credit-runner  slcharms
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
-internal/leveler/build.go  credit-runner  slsorcdefault
-internal/leveler/build_test.go  credit-runner  slsorcdefault
-internal/leveler/buildv3_test.go  credit-runner  slsorcdefault
-internal/leveler/early_test.go  credit-runner  slsorcdefault
 internal/leveler/judge.go  credit-runner  mercjudge
 internal/leveler/judge_test.go  credit-runner  mercjudge
-internal/leveler/palzeal_test.go  credit-runner  slsorcdefault
-internal/leveler/sorcfire_test.go  credit-runner  slsorcdefault
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -434,7 +424,6 @@ internal/plandata/admission.json  live-agent  monasteryfloors
 internal/plandata/admission_test.go  credit-runner  andygate
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbband
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  barbbelt
-internal/plandata/build-catalog.json  credit-runner  slsorcdefault
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necroslstart
 internal/plandata/build-sololeveling_amazon_javazon.json  credit-runner  amazonslammo
 internal/plandata/build-sololeveling_amazon_leveling.json  credit-runner  amazonslammo
@@ -454,8 +443,6 @@ internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palr
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_sorceress_start.json  credit-runner  slrespecon
-internal/plandata/build-sorceress_normal30_atk.json  credit-runner  slsorcdefault
-internal/plandata/defaulttables_test.go  credit-runner  slsorcdefault
 internal/plandata/farm-runs.json  credit-runner  slbrokefarms
 internal/plandata/farm-runs.json  credit-runner  slcountessrunes
 internal/plandata/farm-runs.json  credit-runner  sltombsfarm
@@ -468,7 +455,6 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
-internal/plandata/sorcnormal30_test.go  credit-runner  slsorcdefault
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
@@ -503,7 +489,6 @@ internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
-release/gates.json  credit-runner  slsorcdefault
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
@@ -523,7 +508,6 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
-tools/provingground/golden/setup-played.tsv  credit-runner  slsorcdefault
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows

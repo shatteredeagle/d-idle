@@ -1,10 +1,13 @@
 ---
 id: TASK-75777
-title: 'slsorcdefault: fresh Sorceress default build is sololeveling_sorceress_leveling'
-status: Proposed
+title: >-
+  slsorcdefault: fresh Sorceress default build is
+  sololeveling_sorceress_leveling
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:07:00Z'
+updated_date: '2026-12-25T05:59:00Z'
 labels:
   - bot
   - bot-fix

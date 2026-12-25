@@ -339,7 +339,6 @@
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
 | mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | manapoints | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/manapoints_test.go` | - |
-| slsorcdefault | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/build_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/defaulttables_test.go`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`release/gates.json` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
