@@ -13,9 +13,12 @@ dependencies: []
 priority: medium
 ordinal: 69307000
 card: "branchrewrite"
+branch: agent/branchrewrite
 no_milestone: "ops tooling fix, no initiative"
 lane: next
-verified: U
+verified: offline
+result: "Done offline: new_task --worker and finish.py rewrite a non-work branch: (lane base, harness, missing) to the current agent/* branch; split-card tests added. Not verified live."
+evidence: "python3 -I tools/backlog/test_new_task.py and test_finish.py ok; check.py 0 findings"
 owns:
   - "tools/backlog/new_task.py"
   - "tools/backlog/finish.py"
@@ -33,6 +36,6 @@ Why: split cards (giveupfix/mercstatsrc) carried a branch: that did not match th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A worker card whose branch: names a harness or base branch gets branch: rewritten to the work branch (agent/<name>) when the worker starts, in new_task.py --worker and finish.py
-- [ ] #2 Tests in test_new_task.py and test_finish.py cover the split-card case (two cards, one branch, auto_done matches both)
+- [x] #1 A worker card whose branch: names a harness or base branch gets branch: rewritten to the work branch (agent/<name>) when the worker starts, in new_task.py --worker and finish.py
+- [x] #2 Tests in test_new_task.py and test_finish.py cover the split-card case (two cards, one branch, auto_done matches both)
 <!-- AC:END -->

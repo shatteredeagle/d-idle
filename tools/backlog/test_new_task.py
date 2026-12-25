@@ -145,6 +145,26 @@ class T(unittest.TestCase):
         self.assertIn("--branch", note)
         self.assertEqual(new_task.pick_branch(None, "main")[0], "")
 
+    def test_work_branch(self):
+        wb = new_task.work_branch
+        self.assertEqual(wb("agent/lane-ui-base", "agent/x"), "agent/x")
+        self.assertEqual(wb("", "agent/x"), "agent/x")
+        self.assertEqual(wb("agent/a", "agent/x"), "agent/a")
+        self.assertEqual(wb("agent/lane-ui-base", "worktree-agent-1"), "agent/lane-ui-base")
+        self.assertEqual(wb("", "main"), "")
+
+    def test_worker_branch_rewritten_from_base(self):
+        with tempfile.TemporaryDirectory() as d:
+            for k in (1, 2):  # split cards: two cards, one work branch
+                f = Path(d) / f"task-{k} - x.md"
+                f.write_text(FM)
+                with contextlib.redirect_stderr(io.StringIO()):
+                    new_task.main(["t", "--card", f"c{k}", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/lane-bot-base",
+                                   "--worker", "--live", "x", "--no-milestone", "scratch"], git_branch=lambda: "agent/split",
+                                  run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr=""), tasks_dir=d)
+                self.assertIn("branch: agent/split\n", f.read_text())
+            self.assertEqual(new_task.siblings(d, "agent/split"), ["TASK-9", "TASK-9"])
+
     def test_bad_branch_refused(self):
         with self.assertRaises(SystemExit):
             new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "worktree-x"],
