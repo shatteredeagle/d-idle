@@ -18,19 +18,22 @@ dependencies:
 priority: medium
 ordinal: 69131000
 card: "necrorecert"
-branch: agent/board-1220h
+branch: agent/necrorecert2
 lane: next
 ship: on
-evidence: python3 -I data/seeds/check.py; andyrecert report Necromancer
+evidence: "python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ./internal/plandata ok (TestNecrorecertRows, TestTiersCoverEveryScenario); setup-golden clean; not verified live"
 verify: live
 verified: U
 controls: TODO
 partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+partial_reason: "rows and seeds done offline; the earned runs (live AC3) not run"
+result: "Rows level.fresh-andariel-necro-b-recert (sololeveling_necromancer_start, seeds 6400-6402) and level.fresh-andariel-necro-c-recert (necromancer_summoner_normal30, seeds 6403-6405) added and registered in data/seeds/heldout.d/necrorecert.json; the first block 6270-6273 was spent (gsseeds.json) so it is not used. Offline only, not verified live: no earned run exists."
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "data/seeds/heldout.d/necrorecert.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "internal/scenario/necrorecert_test.go"
 exclusive: []
 contracts: []
 ---
@@ -43,7 +46,7 @@ Source: docs/probes/act1-ready-necromancer-2026-12-20.md card 5 and card 6 (V: n
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seed file registered, check.py green
-- [ ] #2 Both rows load and name distinct builds
+- [x] #1 Seed file registered, check.py green
+- [x] #2 Both rows load and name distinct builds
 - [ ] #3 LIVE (U): earned runs on the registered seeds, 'writes after start: 0'; evidence for necroslstart and necromerc
 <!-- AC:END -->
