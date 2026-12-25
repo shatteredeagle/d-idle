@@ -1,10 +1,11 @@
 ---
 id: TASK-75802
 title: 'quivercheck: Amazon bow read as launcher without quiver'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T17:43:00Z'
+updated_date: '2026-12-25T18:55:00Z'
 labels:
   - bot
   - bug
