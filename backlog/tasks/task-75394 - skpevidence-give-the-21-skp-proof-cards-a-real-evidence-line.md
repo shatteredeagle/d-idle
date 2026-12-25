@@ -38,3 +38,7 @@ planmerged AC2: prefilled skp-* evidence lines read as results. Clearing them fa
 <!-- AC:BEGIN -->
 - [x] #1 Each skp-* card with ship on has an evidence: line naming a real command, log or run, or the card ships dark; check.py clean
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): not a log-read card; 11 skp cards still have no run to cite (partial). Left in Verify.

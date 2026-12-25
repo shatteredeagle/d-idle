@@ -45,3 +45,7 @@ Coordinator 2026-12-24, wiring half of lane-hero's supplyknob (TASK-75766, dark 
 - [x] #2 Tests for two classes with the knob on and off at the kit gate and the admission site
 - [x] #3 The card result says what is verified live and what is not
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED: same as 75766, the wiring is inert at knob 0 and no stored arm has town.classSupply 1. Needed: the supplyarm Earned arm on a pin containing 9c4d9241eb.
