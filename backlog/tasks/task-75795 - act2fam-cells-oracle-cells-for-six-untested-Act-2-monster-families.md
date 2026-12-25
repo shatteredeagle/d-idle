@@ -16,6 +16,7 @@ dependencies:
 priority: medium
 ordinal: 69383000
 card: "act2fam-cells"
+branch: agent/labcards
 lane: next
 verified: U
 owns:

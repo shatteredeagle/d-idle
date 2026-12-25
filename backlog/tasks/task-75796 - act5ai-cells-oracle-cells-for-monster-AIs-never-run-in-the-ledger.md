@@ -15,6 +15,7 @@ dependencies: []
 priority: low
 ordinal: 69384000
 card: "act5ai-cells"
+branch: agent/labcards
 lane: next
 verified: U
 owns:

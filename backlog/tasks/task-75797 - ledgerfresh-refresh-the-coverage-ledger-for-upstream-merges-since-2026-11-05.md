@@ -14,6 +14,7 @@ dependencies: []
 priority: low
 ordinal: 69385000
 card: "ledgerfresh"
+branch: agent/labcards
 lane: next
 verified: U
 owns:

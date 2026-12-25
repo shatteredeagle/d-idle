@@ -15,6 +15,7 @@ dependencies: []
 priority: medium
 ordinal: 69382000
 card: "revivemode-cell"
+branch: agent/labcards
 lane: next
 verified: U
 owns:
