@@ -298,7 +298,6 @@
 | slrespecon | proposed | - | `internal/plandata/build-sololeveling_amazon_start.json`<br>`internal/plandata/build-sololeveling_assassin_start.json`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_druid_start.json`<br>`internal/plandata/build-sololeveling_necromancer_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/env/tuning_respec.go`<br>`internal/bot/respecset.go` | - |
 | slbossflat | proposed | - | `tools/provingground/scenarios/slbossflat.json`<br>`docs/probes/slbossflat-2026-12-23.md` | - |
 | slbossflatdef | proposed | - | `internal/env/tuning_boss.go`<br>`internal/boss/encounters.json` | - |
-| paldoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/yield_test.go` | - |
 | sltristfarm | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slcountessrunes | proposed | - | `internal/plandata/farm-runs.json` | - |
 | slapproach | proposed | - | `internal/boss/encounters.json` | - |
