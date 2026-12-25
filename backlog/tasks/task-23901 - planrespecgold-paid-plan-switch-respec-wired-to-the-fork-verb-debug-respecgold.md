@@ -1,7 +1,7 @@
 ---
 id: TASK-23901
 title: 'planrespecgold: paid plan-switch respec wired to the fork verb debug respecgold'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:51:00Z'
@@ -15,8 +15,8 @@ priority: medium
 ordinal: 18212000
 card: "planrespecgold"
 branch: agent/planrespecgold
-lane: later
-lane_note: "dark knob respec.planSwitch (data/darklaunch/respec.planSwitch.json); needs the fork engine build, not on the Act 1 gate route"
+lane: parked
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on an engine pin with the planrespecgold capability; reopen when a pin carries it"
 live_check: "Lab engine from the private fork branch didle/respec-gold-20261208 (caps vault.paygold and hero.respecgold): a lab hero with the free respec spent switches plan with respec.planSwitch 1; success: stash gold pays once, the reset runs, the free token stays, a second call pays nothing. Knob respec.planSwitch stays default 0 (dark-launch row)."
 ship: dark
 verified: offline
