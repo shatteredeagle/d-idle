@@ -1,10 +1,13 @@
 ---
 id: TASK-75772
-title: 'branchrewrite: new_task --worker and finish.py rewrite branch: to the work branch when a worker starts'
-status: Proposed
+title: >-
+  branchrewrite: new_task --worker and finish.py rewrite branch: to the work
+  branch when a worker starts
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T00:33:00Z'
+updated_date: '2026-12-25T02:37:00Z'
 labels:
   - ops
   - bug

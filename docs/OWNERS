@@ -486,11 +486,7 @@ internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
-tools/backlog/finish.py  credit-runner  branchrewrite
-tools/backlog/new_task.py  credit-runner  branchrewrite
 tools/backlog/plan.py  credit-runner  planmerged
-tools/backlog/test_finish.py  credit-runner  branchrewrite
-tools/backlog/test_new_task.py  credit-runner  branchrewrite
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
