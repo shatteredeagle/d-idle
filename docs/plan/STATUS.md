@@ -333,6 +333,7 @@
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
+| act2r1enter | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
@@ -387,14 +388,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f2a4046593 12-25 02:47 `Merge agent/act2r1enter: Merge branch 'main' into act2r1enter` (act2r1enter)
+- 4107c8dce8 12-25 02:40 `Merge branch 'main' into act2r1enter` (-)
 - 15c3a3e7dc 12-25 02:30 `Merge agent/malusgold: Merge branch 'main' into malusgold` (malusgold)
 - 143fa9091f 12-25 02:26 `Merge branch 'main' into malusgold` (-)
+- d6b4af1b40 12-25 02:25 `Merge origin/main into act2r1enter: keep R1 = entered Lut Gholein and the Fire Ball row` (-)
 - 72cf143974 12-25 02:15 `Merge agent/pr4deathctr: Merge branch 'main' into pr4deathctr` (pr4deathctr)
 - b8bd439e09 12-25 02:10 `Merge branch 'main' into pr4deathctr` (-)
 - c145b0450a 12-25 01:48 `Merge agent/sorcdodge: Merge branch 'main' into sorcdodge` (sorcdodge)
 - 594f5fc2c6 12-25 01:42 `Merge branch 'main' into sorcdodge` (-)
 - 3b83593068 12-25 01:25 `Merge branch 'main' into pr4deathctr` (-)
-- 7b054c12bf 12-25 01:16 `Merge agent/trigrecheck: Merge branch 'main' into trigrecheck` (trigrecheck)
-- 69fe0dc0ed 12-25 01:10 `Merge branch 'main' into trigrecheck` (-)
-- d99887fbca 12-25 00:47 `Merge agent/manapoints: Merge branch 'main' into manapoints` (manapoints)
 <!-- statusgen:end -->
