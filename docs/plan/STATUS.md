@@ -352,7 +352,6 @@
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
-| tssignals | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`tools/provingground/signals/` | - |
 | tsasserts | proposed | - | `tools/provingground/asserts/` | - |
 | tsrecipe | proposed | - | `tools/provingground/recipes/`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
 | tsbackfill | proposed | - | `tools/provingground/backfill.py`<br>`tools/provingground/backfill_test.py`<br>`tools/provingground/backfill/` | - |

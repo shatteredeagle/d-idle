@@ -519,9 +519,7 @@ tools/provingground/recipecheck.py  credit-runner  tsrecipe
 tools/provingground/recipecheck_test.py  credit-runner  tsrecipe
 tools/provingground/recipes/  credit-runner  tsrecipe
 tools/provingground/rowmetrics.py  credit-runner  tspanelflat
-tools/provingground/rowmetrics.py  credit-runner  tssignals
 tools/provingground/rowmetrics_test.py  credit-runner  tspanelflat
-tools/provingground/rowmetrics_test.py  credit-runner  tssignals
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
@@ -553,7 +551,6 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
-tools/provingground/signals/  credit-runner  tssignals
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
