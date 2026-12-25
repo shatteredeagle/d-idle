@@ -1,10 +1,13 @@
 ---
 id: TASK-75215
-title: 'necroslstart: make sololeveling_necromancer_start the Necromancer default until an earned arm proves the summoner better'
-status: Proposed
+title: >-
+  necroslstart: make sololeveling_necromancer_start the Necromancer default
+  until an earned arm proves the summoner better
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T23:15:00Z'
+updated_date: '2026-12-25T15:49:00Z'
 labels:
   - bot
   - bot-fix
