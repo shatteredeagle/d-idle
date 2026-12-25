@@ -14,15 +14,17 @@ priority: medium
 ordinal: 69383000
 card: "baregoldproof"
 no_milestone: "baregold TASK-75803 proof, coordinator request 2026-12-25"
-branch: agent/lab-cards-2026-12-25f
+branch: agent/baregoldseeds
 lane: next
 partial: true
 partial_reason: "card only, nothing run yet"
-result: "not started: card only"
+result: "seeds registered, nothing run: 6687 ctrl + 6688 treat (pair A), 6689 ctrl + 6690 treat (pair B), row act2v.barbarian.r1.fresh; offline only, not verified live"
+evidence: "python3 -I data/seeds/check.py ok; seeds absent from all registers, git grep -w, git log --all -G, andyrecert/tick cache names and every worktree data/backlog/docs/probes names"
 verified: U
 controls: TODO
 owns:
   - "docs/probes/baregoldproof-2026-12-25.md"
+  - "data/seeds/heldout.d/baregoldproof.json"
 exclusive: []
 contracts: []
 ---
