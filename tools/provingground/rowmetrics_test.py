@@ -544,5 +544,51 @@ class OldFormatLogs(unittest.TestCase):
         self.assertEqual(e["refusals"]["minute_counters"]["by_reason"], {})
 
 
+class AttemptsTest(unittest.TestCase):
+    """Hand-built night: Paladin arm (3 runs, 1 kill), two Barbarian arms in one cell (4 runs, 0 kills; one retreat, one void)."""
+
+    def arm(self, root, name, cls, cell, pin, knobs, runs, ledger=True):
+        d = os.path.join(root, name)
+        os.makedirs(os.path.join(d, "row-1", "out"))
+        with open(os.path.join(d, "ARM.txt"), "w") as f:
+            f.write("arm %s\ncell %s\nrow row-1\npin %s\nknobs %s\n" % (name, cell, pin, knobs))
+        with open(os.path.join(d, "row-1", "RUN.txt"), "w") as f:
+            f.write("row row-1 class %s seed 1\n" % cls)
+        if ledger:
+            with open(os.path.join(d, "row-1", "out", "ledger.jsonl"), "w") as f:
+                f.write(json.dumps({"class": cls}) + "\n")
+        write(os.path.join(d, "row-1", "out", "x.bot.log"),
+              [dict({"msg": "boss run", "boss": "Andariel"}, **r) for r in runs] + [{"msg": "boss run", "boss": "The Smith", "killed": True}])
+
+    def test_pooled_table_and_read_marks(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        night = os.path.join(d, "night-x")
+        retreat = {"killed": False, "class": "behaviour", "cause": "misfire", "detail": "retreat"}
+        self.arm(night, "P1", "Paladin", "A", "aaaaaaaaaaaaaa", "k=1", [{"killed": True}, retreat, {"killed": False, "class": "void"}])
+        self.arm(night, "B1", "Barbarian", "B", "bbbbbbbbbbbbbb", "", [retreat, {"killed": False}], ledger=False)
+        self.arm(night, "B2", "Barbarian", "B", "bbbbbbbbbbbbbb", "", [retreat, {"killed": False, "class": "void"}])
+        rc, out, _ = sig_run("--attempts", night)
+        self.assertEqual(rc, 0)
+        self.assertIn("3 arms, 7 runs", out)
+        self.assertRegex(out, r"Paladin\s+1\s+3\s+1\s+3\s+1\s+1")
+        self.assertRegex(out, r"Barbarian\s+2\s+4\s+0\s+-\s+2\s+1")   # the ledger-less arm still gets its class from RUN.txt
+        self.assertRegex(out, r"Paladin\s+1\s+3\s+1\s+33.33%.*read")      # 1 arm: a read
+        self.assertRegex(out, r"k=1\s+1\s+3\s+1")
+        self.assertRegex(out, r"-\s+2\s+4\s+0\s+0.00%\s+0.0% to 49.0%")   # arms with no knob pool under '-'
+        rows = json.loads(sig_run("--attempts", "--json", night)[1])
+        self.assertEqual(sorted((r["arm"], r["runs"], r["kills"]) for r in rows), [("B1", 2, 0), ("B2", 2, 0), ("P1", 3, 1)])
+
+    def test_wilson(self):
+        sys.path.insert(0, here)
+        import rowmetrics
+        lo, hi = rowmetrics.wilson(0, 4)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 0.4899, places=3)
+        self.assertEqual(rowmetrics.wilson(0, 0), (None, None))
+        lo, hi = rowmetrics.wilson(5, 10)
+        self.assertAlmostEqual(lo + hi, 1.0, places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

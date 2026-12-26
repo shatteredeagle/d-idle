@@ -524,6 +524,8 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		kw = newKillWatch(trace, cs, stopBot)
 		kw.Start()
 	}
+	var stall *stallStop
+	kw, stall = attachStall(kw, s.Budget, trace, stopBot)
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
@@ -555,6 +557,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	if ctx.Err() != nil && stoppedAt == "" { // an external stop (SIGTERM, SIGINT or the wall cap): a result is still written (stop.go)
 		return stopResult(ctx, stopCtx, trace, refused, res)
+	}
+	if r, ok := stallResult(stall, trace, res); ok { // the stall stop ended the run: RED with the state signature
+		return r
 	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))

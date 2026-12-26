@@ -151,6 +151,40 @@ cappoll() { # RUNDIR PID CAP POLL_S: TERM the run's own pid once the cap is reac
 		echo "$msg" >> "$d/RUN.txt"; kill -TERM "$pid" 2>/dev/null; return 0
 	done
 }
+# card snapkeep: the milestone snapshots of an arm are kept in a pool outside the repo ($ANDY_SNAP_POOL, default ~/.cache/andyrecert-snaps,
+# <pool>/<arm>/snaps) instead of being deleted with the arm. A JUDGED run (rc 0 or 3 with a results.json, not capped, stalled or ttl-killed)
+# then promotes up to five of them (one per milestone) into the hero corpus as `<cls3>-earned-<milestone>-<seed>`; the checks of
+# `d2splits promote -ledger` stay the authority (a run stopped on purpose is refused there too). ANDY_PROMOTE_CMD is the test seam.
+keep_snaps() { # W CLS SEED RC
+	W=$1; ks=$W/snaps; [ -d "$ks" ] || return 0
+	pool=${ANDY_SNAP_POOL:-$HOME/.cache/andyrecert-snaps}; arm=$(basename "$W")
+	if ! mkdir -p "$pool/$arm" 2>/dev/null || ! { rm -rf "$pool/$arm/snaps"; cp -a "$ks" "$pool/$arm/snaps"; }; then
+		echo "snapkeep: WARN cannot copy $ks to $pool/$arm, snaps left in place" >> "$W/RUN.txt"; return 0
+	fi
+	rm -rf "$ks"; echo "snapkeep: snaps kept in $pool/$arm/snaps" >> "$W/RUN.txt"
+	lg=$W/out/ledger.jsonl
+	if grep -qsE '^(INVALID-STALLED|ttl|VOID)' "$W/RUN.txt"; then nj=1
+	elif grep -qs '^CAPPED' "$W/RUN.txt"; then # capped on purpose: the save's provenance is the ledger (no writes, Earned), promote re-checks it
+		grep -qsE '"writes_after_start": *0[,}]' "$lg" && grep -qsE '"run_label": *"Earned"' "$lg" && nj=0 || nj=1
+	elif { [ "$4" != 0 ] && [ "$4" != 3 ]; } || ! find "$W/out" -name results.json 2>/dev/null | grep -q .; then nj=1
+	else nj=0; fi
+	if [ "$nj" = 1 ]; then
+		echo "snapkeep: run not judged, nothing promoted" >> "$W/RUN.txt"; return 0
+	fi
+	[ -n "${PG_HERO_CORPUS:-}" ] || { echo "snapkeep: PG_HERO_CORPUS unset, nothing promoted (pool kept)" >> "$W/RUN.txt"; return 0; }
+	case $2 in Barbarian) c3=bar;; Sorceress) c3=sor;; Paladin) c3=pal;; Necromancer) c3=nec;; Amazon) c3=ama;; *) c3=$(echo "$2" | tr 'A-Z' 'a-z' | cut -c1-3);; esac
+	n=0; seen=" "
+	for d in $(ls -1d "$pool/$arm/snaps"/*/ 2>/dev/null | sort -r); do
+		[ "$n" -lt 5 ] || break
+		k=$(basename "$d"); sp=$(sed -n 's/.*"split": *"\([^"]*\)".*/\1/p' "$d/manifest.json" 2>/dev/null | head -1); [ -n "$sp" ] || continue
+		ck=$c3-earned-$(echo "$sp" | tr 'A-Z_' 'a-z-')-$3
+		case $seen in *" $ck "*) continue;; esac
+		seen="$seen$ck "
+		if ${ANDY_PROMOTE_CMD:-go run ./cmd/d2splits promote} -root "$pool/$arm/snaps" -ledger "$W/out/ledger.jsonl" "$k" "$ck" >> "$W/promote.log" 2>&1; then
+			n=$((n + 1)); echo "snapkeep: promoted $k as $ck" >> "$W/RUN.txt"
+		else echo "snapkeep: promote of $k refused (see promote.log)" >> "$W/RUN.txt"; fi
+	done
+}
 run_one() {
 	row=$1; cls=$2; seed=$3
 	echo "$cls $seed" | unregistered >&2 || return 2
@@ -191,7 +225,8 @@ run_one() {
 			echo "VOID fast-fail rc $rc after $secs s (not a try)" >> "$W/RUN.txt"; cat "$W/RUN.txt" >> "$out/voids.log"; echo "$(date +%s) $rc $secs fast" >> "$out/.recent"
 		else echo "rc $rc" >> "$W/RUN.txt"; echo "$(date +%s) $rc $secs ok" >> "$out/.recent"; fi
 	fi
-	rm -rf "$W/snaps" "$W/pg"
+	keep_snaps "$W" "$cls" "$seed" "$rc"
+	rm -rf "$W/pg"
 	compress_run "$W"
 	slotclean_run "$W"
 	return $rc
