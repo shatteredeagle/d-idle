@@ -23,6 +23,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
+| boss.pullMinPotions | dark | 2026-12-25 | 2027-01-15 | Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json. |
 | boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
 | bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
@@ -52,13 +53,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1614 | 1199 | 1 | 0 | 226 | 0 | 143 | 74% | 2026-12-26 | 525 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1633 | 1212 | 1 | 0 | 223 | 0 | 151 | 74% | 2026-12-26 | 538 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 3 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-14 Proving Ground and lab | 259 | 198 | 0 | 0 | 22 | 0 | 36 | 76% | 2026-12-23 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-14 Proving Ground and lab | 259 | 199 | 0 | 0 | 21 | 0 | 36 | 77% | 2026-12-23 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 14 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
-| m-21 Bot core and arbiter | 219 | 190 | 0 | 0 | 22 | 0 | 3 | 87% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-21 Bot core and arbiter | 219 | 192 | 0 | 0 | 20 | 0 | 3 | 88% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 12 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 5 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-15 Town and economy | 77 | 57 | 0 | 0 | 9 | 0 | 9 | 74% | 2026-12-20 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

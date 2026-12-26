@@ -19,6 +19,7 @@ type BossTuning struct {
 	Behaviour            int // 1 (default): the player-like boss behaviours of card bossbehaviour (a ready potion before the boss chicken line, corpse recovery after a boss death when the encounter row says so); 0 is the before arm of the Boss Testing Ground
 	HoldRings            int // 1 (default): the outer crowd is cleared ring by ring from the stage point (encounter row holdRings); 0 is the single sweep
 	AndarielGateFromPlan int // 1: the Andariel wall reads the class row of plandata actgates.json (level, potions, antidotes) on top of the floor knobs; 0 = the knobs only
+	PullMinPotions       int // [dark-launch] healing potions the door check of a pullMinPotionsTunable encounter row wants (internal/boss/encounters.json: Paladin Andariel); 0 = the row value
 	AndarielHold         int // 1: the campaign makes no unattended Andariel attempt until the throwaway fight (card m3-andariel) has won once
 
 	// Blood Raven kit gate (plan-v2 10.1; numbers from docs/sme/blood-raven-caster.md, U: judgment, not measured).
@@ -83,6 +84,8 @@ func bossKnobs() []Knob {
 			Desc: "1: with boss.behaviour on, a row with holdRings (data, internal/boss/encounters.json: Andariel) clears the crowd in the stairs room, then the next ring, and walks back to the staging portal between rings to heal. 0: the single outer sweep of before (the 'current' arm of docs/probes/boss-behaviour-2026-12-04.md)."},
 		{Key: "boss.andarielGateFromPlan", Label: "Andariel wall from the class plan row", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1: the campaign's Andariel wall (task.BossGate) also wants the class row of internal/plandata/actgates.json: its level (merc or not, the no-retreat level when the staged retreat is off), its healing potion count and its antidotes, whichever is higher than the floor knobs and the flat 4 potions. A class without a row holds the quest with a reason that names it. 0: the floor knobs (boss.andarielMinLevel*, class row of boss_levels.go) and 4 potions only (diagnosis docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, P3)."},
+		{Key: "boss.pullMinPotions", Label: "Boss door check: healing potions", Unit: "count", Default: 0, Min: 0, Max: 16, HigherIsBetter: true, NoHandicap: true,
+			Desc: "[dark-launch] Healing potions the restock visit at the boss door wants before the pull, for the encounter rows marked pullMinPotionsTunable (data, internal/boss/encounters.json: today the Paladin Andariel row, row value 1); 0 = the row value (no change). Lab A/B of card paldoorproof: control 6, treatment 0. Other rows ignore it. Card paldoorknob."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
 		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 6, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,

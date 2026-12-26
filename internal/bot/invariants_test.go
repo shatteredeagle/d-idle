@@ -231,12 +231,12 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 				got = &cs[i]
 			}
 		}
-		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift"} {
+		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift", "call-stall"} {
 			if !hard[n] {
 				t.Errorf("%s: %s is not hard", h.name, n)
 			}
 		}
-		if hard["town-thrash"] || len(hard) != 8 {
+		if hard["town-thrash"] || len(hard) != 9 {
 			t.Errorf("%s: hard set %v", h.name, hard)
 		}
 		if got == nil || got.Count == 0 || got.Since.IsZero() || got.First.IsZero() || got.Last.Before(got.First) {
@@ -739,6 +739,52 @@ func TestInvariantClockStepIsNotAStall(t *testing.T) {
 		f.state, f.step = st, "stuck"
 		if got := runInv(m, f, 1300, nil); got["mode-no-exit"] == 0 {
 			t.Errorf("%s: real stall did not hit: %v", st, got)
+		}
+	}
+}
+
+// call-stall (card invwatch): a long virtual gap in the field is one Hard hit although the since-timers restart across it.
+func TestInvariantCallStall(t *testing.T) {
+	if !invRowOf("call-stall").Hard {
+		t.Fatal("call-stall must be Hard")
+	}
+	for _, h := range invHeroes {
+		for _, c := range []struct {
+			name   string
+			gap    time.Duration
+			inTown bool
+			want   int
+		}{
+			{"33383s field", 33383 * time.Second, false, 1},
+			{"601s field", 601 * time.Second, false, 1},
+			{"100s field", 100 * time.Second, false, 0},
+			{"300s town", 300 * time.Second, true, 0},
+			{"33383s town", 33383 * time.Second, true, 0},
+		} {
+			for _, state := range []string{string(StateResupplying), string(StateClearing)} {
+				m := &invMon{}
+				f := h.facts(t0)
+				f.state, f.step, f.inTown = state, "stuck", c.inTown
+				runInv(m, f, 20, nil)
+				f.now = f.now.Add(20*time.Second + c.gap)
+				got := map[string]int{}
+				for _, x := range m.tick(f) {
+					got[x.Name]++
+				}
+				if got["call-stall"] != c.want {
+					t.Errorf("%s/%s/%s: call-stall=%d want %d: %v", h.name, state, c.name, got["call-stall"], c.want, got)
+				}
+				for _, name := range []string{"mode-no-exit", "xp-frozen", "no-earn"} {
+					if got[name] != 0 {
+						t.Errorf("%s/%s/%s: %s fired: %v", h.name, state, c.name, name, got)
+					}
+				}
+				if c.want == 1 {
+					if again := runInv(m, f, 5, nil); again["call-stall"] != 0 {
+						t.Errorf("%s/%s/%s: fired again: %v", h.name, state, c.name, again)
+					}
+				}
+			}
 		}
 	}
 }

@@ -46,6 +46,25 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into paldoorknob <!--sg:agent/paldoorknob-->
+- Merge branch 'main' into approachcap <!--sg:agent/approachcap-->
+- Merge branch 'main' into stallhot <!--sg:agent/stallhot-->
+- Merge branch 'main' into evalclose2 <!--sg:agent/evalclose2-->
+- Merge branch 'main' into decompq2 <!--sg:agent/decompq2-->
+- decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces <!--sg:agent/decompdocs-->
+- Merge branch 'main' into capenforce <!--sg:agent/capenforce-->
+- Merge branch 'main' into invwall <!--sg:agent/invwall-->
+- Merge branch 'main' into lab-cards-2026-12-26c <!--sg:agent/lab-cards-2026-12-26c-->
+- Merge branch 'main' into floorsskip <!--sg:agent/floorsskip-->
+- Merge branch 'main' into lanecards1227 <!--sg:agent/lanecards1227-->
+- Merge branch 'main' into pr4pack <!--sg:agent/pr4pack-->
+- Merge branch 'main' into assertrows1 <!--sg:agent/assertrows1-->
+- Merge branch 'main' into guardnight <!--sg:agent/guardnight-->
+- Merge branch 'main' into lab-cards-2026-12-26b <!--sg:agent/lab-cards-2026-12-26b-->
+- Merge branch 'main' into threatcard <!--sg:agent/threatcard-->
+- Merge branch 'main' into lanecards1226 <!--sg:agent/lanecards1226-->
+- Merge branch 'main' into invdoc <!--sg:agent/invdoc-->
+- Merge branch 'main' into verifyclass <!--sg:agent/verifyclass-->
 - Merge branch 'main' into decompq <!--sg:agent/decompq-->
 - lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak) <!--sg:agent/lanecards1225-->
 - Merge branch 'main' into evalclose <!--sg:agent/evalclose-->
