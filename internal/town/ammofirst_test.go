@@ -70,6 +70,10 @@ func TestAmmoFirstNeed(t *testing.T) {
 	} {
 		r := ammoHero(t, c.class, c.build, c.qty, 100, c.knob)
 		n := r.T.AmmoFirst(snapOf(t, r), 1)
+		if c.wantPrice && c.build == "bow" && n.Gold != 81 {
+			// Arrows: cost 256 x 350 / 1024 = 87 base, Charsi 960/1024: 81 gold for the full stack (V, SXA26685 bot log "Arrows" price 81)
+			t.Errorf("%s: arrow restock %d gold, want 81 (350 arrows at 0.25 each x Charsi 960/1024)", c.name, n.Gold)
+		}
 		if (n.Gold > 0) != c.wantPrice || n.Empty != (c.wantEmpty && c.wantPrice) {
 			t.Errorf("%s: need %+v, want price %v empty %v", c.name, n, c.wantPrice, c.wantEmpty)
 		}
