@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1604 | 1193 | 1 | 0 | 223 | 0 | 142 | 74% | 2026-12-26 | 540 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1604 | 1193 | 1 | 0 | 224 | 0 | 141 | 74% | 2026-12-26 | 540 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 3 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
 | m-18 Upstream PRs (decomp) | 169 | 168 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-24 | 1 | - |
 | m-14 Proving Ground and lab | 259 | 198 | 0 | 0 | 22 | 0 | 36 | 76% | 2026-12-23 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
