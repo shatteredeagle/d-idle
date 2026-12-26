@@ -257,9 +257,12 @@ def plan(m, a):
         return bad, [], notes, h
     rows = assign(m, drawn)
     lines = []
+    seen = set()  # exactly one sentinel RUN: the first seed of the sentinel arm entry (the SENTINEL file names one folder)
     for arm, seed in rows:
+        first = arm.get("sentinel") and arm["arm"] not in seen
+        seen.add(arm["arm"])
         lines.append("\t".join([arm["arm"], arm["row"], arm["class"], str(seed), str(arm["cap_vmin"]),
-                                "1" if arm.get("sentinel") else "0", knob_text(arm.get("knobs", {})) or "-"]))
+                                "1" if first else "0", knob_text(arm.get("knobs", {})) or "-"]))
     return [], lines, notes, h
 
 

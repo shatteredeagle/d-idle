@@ -145,6 +145,7 @@ backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-p
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/adapters.go  credit-runner  ammowire
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/boss.go  credit-runner  attemptcause
@@ -154,15 +155,19 @@ cmd/d2bot/boss_test.go  credit-runner  barbdoor
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/d2dwire.go  credit-runner  ammowire
+cmd/d2bot/mercwire.go  credit-runner  ammowire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
+cmd/d2drill/portal_copy.go  credit-runner  ammowire
 cmd/d2drill/portal_copy.go  credit-runner  barbdoor
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
+cmd/d2scenario/  credit-runner  bankedprep
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
@@ -185,7 +190,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
-data/doorbench/variants.json  credit-runner  doorbarbdoor
+data/doorbench/variants.json  credit-runner  aavars
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -313,9 +318,9 @@ internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
+internal/bot/broke.go  credit-runner  ammowire
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
-internal/bot/counters.go  credit-runner  holdep
 internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/counters.go  credit-runner  tslogminute
 internal/bot/earlyroute.go  credit-runner  archetypesrc
@@ -329,7 +334,6 @@ internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/kitgate.go  credit-runner  ammowire
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/leveling.go  credit-runner  ammowire
-internal/bot/minute_signals_test.go  credit-runner  holdep
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
@@ -523,8 +527,11 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
+internal/scenario/doorbench.go  credit-runner  aavars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
+internal/scenario/scenario_test.go  credit-runner  bankedprep
+internal/scenario/setup.go  credit-runner  bankedprep
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -563,6 +570,7 @@ tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
+tools/provingground/  credit-runner  bankedprep
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
@@ -570,7 +578,7 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
-tools/provingground/doorbench_test.sh  credit-runner  doorbarbdoor
+tools/provingground/doorbench_test.sh  credit-runner  aavars
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
 tools/provingground/exp/launch.sh  credit-runner  expmanifest
 tools/provingground/exp/manifest.py  credit-runner  expmanifest

@@ -117,6 +117,24 @@ class T(unittest.TestCase):
         self.assertFalse(os.path.exists(self.p("ledger.jsonl")))
         self.assertFalse(os.path.exists(self.p("log.txt")))
 
+    def test_sentinel_is_one_run_not_one_arm(self):
+        self.m["arms"][0]["seeds"] = 3
+        self.m["arms"][1]["seeds"] = 1
+        r = self.run_launch("--go", "--out", self.p("out"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        arm = open(os.path.join(self.p("out"), "ARM.txt")).read()
+        self.assertEqual(arm.count("sentinel yes"), 1)
+        self.assertEqual(open(os.path.join(self.p("out"), "SENTINEL")).read().strip(), "ROW-101")
+
+    def test_dry_run_sentinel_printed_once(self):
+        self.m["arms"][0]["seeds"] = 3
+        self.m["arms"][1]["seeds"] = 1
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.count("sentinel=1"), 1)
+        self.assertEqual(r.stdout.count("sentinel=0"), 3)
+        self.assertIn("arm ctl seed 101 sentinel=1", r.stdout)
+
     def test_refused_manifest_starts_nothing(self):
         self.m["arms"][0].pop("cap_vmin")
         r = self.run_launch("--go")
