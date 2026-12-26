@@ -18,8 +18,8 @@ no_milestone: "follows builddrift 8330 (Verify, still firing in Earned arms)"
 branch: agent/builddrift3
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "partial, merged not verified live: Barbarian drift was the invariant counting a legal prerequisite buy (Howl for Taunt before the Radament point); drift walk now inserts prerequisites as PlanWhy buys them. Paladin (Charge held by the points desk, Zeal bought) is in internal/points/autoalloc.go, outside owns: patch in the report."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned Barbarian and Paladin arm on a pin with the fix: zero 'invariant build-drift' lines with 100+ minute lines"
@@ -36,6 +36,7 @@ owns:
   - "internal/bot/invariants_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 ./internal/leveler ./internal/plandata; TestPrerequisiteBoughtBeforeItsQuestPointIsNotDrift fails on HEAD~1 with the exact Barbarian texts
 ---
 
 ## Description
@@ -48,6 +49,6 @@ Coordinator 2026-12-25 (assert evaluator tsasserts, stored nights 12-23/12-24, 1
 <!-- AC:BEGIN -->
 - [ ] #1 A rig test reproduces the exact detail texts for two builds (sololeveling_barbarian_start: Howl 1 (table 0), Taunt 0 (table 1) at clvl 16-17, then Mace Mastery 3 vs 4 and Battle Cry 0 vs 1; sololeveling_paladin_start: Charge 0 (table 1), Zeal 2 (table 1) at clvl 13-15) from the production plan path, and fails on current main
 - [ ] #2 Root cause named (planner spends a table point on a prerequisite the table does not list, or on a later row, or the invariant counts a legal prerequisite buy as drift) and fixed at that layer; a point the next row cannot take yet is still held; item +skills never count
-- [ ] #3 go vet and go test -p 1 ./internal/leveler ./internal/bot (invariants) pass; TestEveryTableStaysOnItsRows still passes for all tables
+- [x] #3 go vet and go test -p 1 ./internal/leveler ./internal/bot (invariants) pass; TestEveryTableStaysOnItsRows still passes for all tables
 - [ ] #4 Live check: an Earned Barbarian and Paladin arm on a pin with the fix: zero 'invariant build-drift' lines with 100+ minute lines (live check)
 <!-- AC:END -->
