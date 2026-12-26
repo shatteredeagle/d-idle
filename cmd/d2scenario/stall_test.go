@@ -165,3 +165,29 @@ func TestStallReplayStoredArms(t *testing.T) {
 	}
 	t.Logf("replayed %d arms, fired on %d, killed after the fire on %d", total, fired, later)
 }
+
+func TestStallHookInertWhenOff(t *testing.T) {
+	kw, st := attachStall(nil, scenario.Budget{}, "x.bot.log", func() {})
+	if kw != nil || st != nil {
+		t.Fatal("StallLines 0 must attach nothing")
+	}
+	if _, ok := stallResult(st, "", scenario.Result{}); ok {
+		t.Fatal("off stop must not judge")
+	}
+}
+
+func TestStallHookFedReturnsRedSignature(t *testing.T) {
+	trace := filepath.Join(t.TempDir(), "a.bot.log")
+	kw, st := attachStall(nil, scenario.Budget{StallLines: 5}, trace, func() {})
+	if kw == nil || st == nil {
+		t.Fatal("StallLines 5 must attach")
+	}
+	line := []byte(`{"msg":"minute","clvl":3,"xp":50,"area":4,"state":"waiting","step":"Paused"}`)
+	for i := 0; i < stallMinLines+6; i++ {
+		kw.ks.Feed(line, time.Time{})
+	}
+	res, ok := stallResult(st, trace, scenario.Result{})
+	if !ok || res.Status != scenario.Red || !strings.Contains(res.Reason, "waiting|Paused|4") {
+		t.Fatalf("%+v", res)
+	}
+}
