@@ -1,10 +1,13 @@
 ---
 id: TASK-75911
-title: 'cloudgates: MERGEQ_GATE_HOST switch (default OFF) runs go-whole/race gates on the labrun cloud box with a per-gate cost counter (ops repo)'
-status: Proposed
+title: >-
+  cloudgates: MERGEQ_GATE_HOST switch (default OFF) runs go-whole/race gates on
+  the labrun cloud box with a per-gate cost counter (ops repo)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:09:00Z'
+updated_date: '2026-12-26T21:33:00Z'
 labels:
   - ops
   - chore

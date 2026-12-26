@@ -419,3 +419,33 @@ func TestStallV2EarlyGameFloor(t *testing.T) {
 		}
 	}
 }
+
+func TestStallBudgetEnv(t *testing.T) {
+	none := func(string) string { return "" }
+	row := scenario.Budget{StallLines: 300, StallSignals: "kills"}
+	if got := stallBudgetEnv(row, none); got != row {
+		t.Fatalf("unset env changed the budget: %+v", got)
+	}
+	env := map[string]string{"D2SCEN_STALL_V2": "1", "D2SCEN_STALL_LINES": "120", "D2SCEN_STALL_SIGNALS": "xp,gold",
+		"D2SCEN_STALL_MIN_LINES": "50", "D2SCEN_STALL_WAIT_LINES": "170", "D2SCEN_STALL_SILENT_MIN": "9"}
+	got := stallBudgetEnv(row, func(k string) string { return env[k] })
+	want := scenario.Budget{StallLines: 120, StallSignals: "xp,gold", StallV2: true, StallMinLines: 50, StallWaitLines: 170, StallSilentMin: 9}
+	if got != want {
+		t.Fatalf("env budget %+v, want %+v", got, want)
+	}
+	if k := stallStopFor(got); k == nil || !k.v2 {
+		t.Fatal("env did not select v2")
+	}
+	// a row with the stop off gets it from the env; junk values leave the row alone
+	if stallStopFor(stallBudgetEnv(scenario.Budget{}, func(k string) string { return map[string]string{"D2SCEN_STALL_LINES": "60"}[k] })) == nil {
+		t.Fatal("env lines did not switch the stop on")
+	}
+	if got := stallBudgetEnv(row, func(k string) string {
+		if k == "D2SCEN_STALL_SIGNALS" || k == "D2SCEN_STALL_V2" {
+			return ""
+		}
+		return "x"
+	}); got != row {
+		t.Fatalf("junk env changed the budget: %+v", got)
+	}
+}

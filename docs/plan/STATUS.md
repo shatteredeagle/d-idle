@@ -466,17 +466,12 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| onehand2h | proposed | - | `internal/gear/tables.go`<br>`internal/gear/gear.go`<br>`internal/gear/onehand2h.go`<br>`internal/gear/onehand2h.json`<br>`internal/gear/onehand2h_test.go`<br>`internal/env/tuning_items.go`<br>`internal/env/tuning_items_test.go`<br>`data/darklaunch/items.oneHand2h.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
-| beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
-| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| runsai | proposed | - | `internal/combat/threat.go`<br>`internal/combat/runsai_test.go`<br>`internal/combat/classdata/runai.json`<br>`tools/runai/gen.py`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/fight.go`<br>`internal/combat/threat_test.go`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.runsByAI.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
-| expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
-| cloudgates | proposed | - | `backlog/tasks/` | - |
-| cpureserve | proposed | - | `backlog/tasks/` | - |
-| barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
+| badvars2 | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario` | - |
+| stopwire | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -530,14 +525,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2d9469128f 12-26 15:49 `Merge agent/onehand2h: onehand2h: merge origin/main (beltstrip), re-pin config_hash` (onehand2h)
-- 28fddeb02d 12-26 15:38 `onehand2h: merge origin/main (beltstrip), re-pin config_hash` (-)
-- 6c87883745 12-26 15:20 `Merge agent/beltstrip: beltstrip: merge origin/main, regen knobs` (beltstrip)
-- 3cbd9ee3ab 12-26 15:14 `onehand2h: merge origin/main, regen knobs, re-pin config_hash` (-)
-- 27e7ccf4fa 12-26 15:08 `beltstrip: merge origin/main, regen knobs` (-)
-- 3316da7211 12-26 14:57 `Merge agent/badvars: Merge branch 'main' into badvars` (badvars)
-- 3f8fa22854 12-26 14:57 `Merge agent/expreport: Merge branch 'main' into expreport` (expreport)
-- 1870b7a86b 12-26 14:53 `Merge branch 'main' into badvars` (-)
-- 27baacb8c8 12-26 14:53 `Merge branch 'main' into expreport` (-)
-- b62353e558 12-26 14:31 `Merge agent/prequeue: Merge branch 'main' into prequeue` (prequeue)
+- 3dbbe57880 12-26 18:05 `Merge agent/stopwire: Merge branch 'main' into stopwire` (stopwire)
+- 9e7254165a 12-26 18:01 `Merge branch 'main' into stopwire` (-)
+- 2bed348601 12-26 17:59 `Merge agent/badvars2: Merge branch 'main' into badvars2` (badvars2)
+- 6508943c4f 12-26 17:53 `Merge branch 'main' into badvars2` (-)
+- 10519d70c3 12-26 17:41 `Merge agent/runsai: Merge branch 'main' into runsai` (runsai)
+- 05731e86d3 12-26 17:39 `Merge origin/main into agent/badvars2` (-)
+- 873a48aab2 12-26 17:38 `Merge branch 'main' into runsai` (-)
+- 5868395526 12-26 17:03 `Merge agent/stallblock: Merge branch 'main' into stallblock` (stallblock)
+- 0dc78fbffd 12-26 16:59 `Merge branch 'main' into stallblock` (-)
+- 3f468a9304 12-26 16:41 `Merge agent/slotblocks: Merge branch 'main' into slotblocks` (slotblocks)
 <!-- statusgen:end -->

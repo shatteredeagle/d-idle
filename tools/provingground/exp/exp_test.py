@@ -39,6 +39,18 @@ echo "$! x" > "$D2D_PROCS_DIR/$agent/$!"
 wait
 """
 
+# arm that keeps a run folder with a bot log whose newest pace line is at $FAKE_PACE_MIN game minutes (seed 102 already has its signals)
+FAKE_AGENTRUN_LOG = r"""#!/bin/bash
+agent=$1; seed=${agent##*-}; d=$ANDY_OUT/run-$seed
+mkdir -p "$d/out" "$D2D_PROCS_DIR/$agent"
+echo "seed $seed" > "$d/RUN.txt"
+echo "{\"msg\":\"pace\",\"virtual\":$((FAKE_PACE_MIN * 60000000000))}" > "$d/out/x.bot.log"
+[ "$seed" != 102 ] || echo '{}' > "$d/SIGNALS.min600.json"
+sleep 1.5 &
+echo "$! x" > "$D2D_PROCS_DIR/$agent/$!"
+wait
+"""
+
 
 class T(unittest.TestCase):
     def setUp(self):
@@ -113,6 +125,45 @@ class T(unittest.TestCase):
             m = copy.deepcopy(self.m)
             mut(m)
             self.assertTrue(self.bad(m), name)
+
+    def test_stall_block_refusals(self):
+        cases = [
+            ("unknown key", {"lines": 60, "bogus": 1}),
+            ("lines low", {"lines": 5}),
+            ("lines high", {"lines": 301}),
+            ("lines missing", {"v2": True}),
+            ("lines float", {"lines": 60.5}),
+            ("v2 string", {"lines": 60, "v2": "yes"}),
+            ("bad signal", {"lines": 60, "signals": "xp,mana"}),
+            ("zero wait", {"lines": 60, "wait_lines": 0}),
+        ]
+        for name, sb in cases:
+            m = copy.deepcopy(self.m)
+            m["stall"] = sb
+            self.assertTrue(self.bad(m), name)
+        m = copy.deepcopy(self.m)
+        m["stall"] = {"v2": True, "lines": 120, "signals": "xp,gold,kills", "min_lines": 60, "wait_lines": 180, "silent_min": 8}
+        self.assertEqual(self.bad(m), [])
+        for k in ("D2SCEN_STALL_V2", "D2SCEN_STALL_LINES", "D2SCEN_STALL_SIGNALS", "D2SCEN_STALL_MIN_LINES",
+                  "D2SCEN_STALL_WAIT_LINES", "D2SCEN_STALL_SILENT_MIN"):
+            m = copy.deepcopy(self.m)
+            m["env"][k] = "1"
+            self.assertTrue(self.bad(m), k)
+
+    def test_stall_env_only_with_block(self):
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("STALL", r.stdout)
+        self.m["stall"] = {"v2": True, "lines": 120, "signals": "xp,gold", "min_lines": 50, "wait_lines": 170, "silent_min": 9}
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for kv in ("D2SCEN_STALL_V2=1", "D2SCEN_STALL_LINES=120", "D2SCEN_STALL_SIGNALS=xp,gold", "D2SCEN_STALL_MIN_LINES=50",
+                   "D2SCEN_STALL_WAIT_LINES=170", "D2SCEN_STALL_SILENT_MIN=9"):
+            self.assertEqual(r.stdout.count(kv), 3, kv)  # one env line per arm run (3 seeds)
+        self.m["stall"] = {"lines": 90}
+        r = self.run_launch()
+        self.assertIn("D2SCEN_STALL_LINES=90", r.stdout)
+        self.assertNotIn("D2SCEN_STALL_V2", r.stdout)
 
     def test_dry_run_prints_and_changes_nothing(self):
         r = self.run_launch()
@@ -238,6 +289,25 @@ class T(unittest.TestCase):
         self.assertEqual(len(open(self.p("log.txt")).read().splitlines()), 1)  # arm 2 never started
         reaped = open(self.p("log.txt.reap")).read().split()
         self.assertEqual(reaped, ["andyrecert-ROW-101", "andyrecert-ROW-102", "andyrecert-ROW-103"])
+
+    def signals_run(self, pace):
+        open(self.p("agentrun"), "w").write(FAKE_AGENTRUN_LOG)
+        open(self.p("rm"), "w").write('#!/bin/bash\necho "$*" >> "$FAKE_LOG.rm"; echo {} > "${@: -1}/SIGNALS.min600.json"\n')
+        os.chmod(self.p("rm"), 0o755)
+        return self.run_launch("--go", "--out", self.p("out"), EXP_ROWMETRICS_CMD=self.p("rm"), FAKE_PACE_MIN=str(pace), EXP_START_WAIT="5")
+
+    def test_signals_written_once_per_arm_at_minute_600(self):
+        r = self.signals_run(601)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        calls = open(self.p("log.txt.rm")).read().splitlines()
+        self.assertEqual(len(calls), 2, calls)  # seeds 101 and 103; 102 already has SIGNALS.min600.json
+        self.assertTrue(all(c.startswith("--panel --write-signals ") for c in calls))
+        self.assertFalse(any("run-102" in c for c in calls))
+
+    def test_signals_not_written_below_minute_600(self):
+        r = self.signals_run(599)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(self.p("log.txt.rm")))
 
 
 if __name__ == "__main__":

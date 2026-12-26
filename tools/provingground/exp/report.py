@@ -210,7 +210,7 @@ def boss_killed(res):
     return None
 
 
-def run_row(d, ctx, boss, doorbench):
+def run_row(d, ctx, boss, doorbench, pool=True):
     kv, markers = run_txt(os.path.join(d, "RUN.txt"))
     out = os.path.join(d, "out")
     res0 = jload(os.path.join(out, "results.json")) or {}
@@ -221,9 +221,10 @@ def run_row(d, ctx, boss, doorbench):
     seed = int(m.group(1)) if m else res.get("seed")
     km = re.search(r"\bkey (\S+) variant (\S+)", kv.get("row", ""))
     if doorbench:
-        group = km.group(2) if km else "?"
+        full = km.group(2) if km else "?"
+        group = full.split("@")[0] if pool else full  # VARIANT@BLOCK (doorbench.py): the blocks of one variant pool unless --by-block
     else:
-        group = ctx["arm_of_seed"].get(seed, "?")
+        group = full = ctx["arm_of_seed"].get(seed, "?")
     rc = kv.get("rc")
     if res:
         verdict = res.get("status") or "?"
@@ -245,7 +246,7 @@ def run_row(d, ctx, boss, doorbench):
         "seed_source": seed_source(seed, ctx["ledger"], ctx["blocks"], ctx["night_seeds"]),
         "writes": led.get("writes_after_start", "-"),
         "verdict": verdict, "reason": reason, "markers": markers,
-        "kill": boss_killed(res), "died": "death" in stopped or (ctx["tsv"].get((km.group(1), group, seed)) == "died" if km else False),
+        "kill": boss_killed(res), "died": "death" in stopped or (ctx["tsv"].get((km.group(1), full, seed)) == "died" if km else False),
         "attempts": att, "attempt_kills": akill, "cancels": cancels,
         "boss_hp_end": cont.get("boss_hp_end"), "attempt_s": cont.get("attempt_s", []), "ttd_s": cont.get("ttd_s", []),
         "potions_used": cont.get("potions_used"),
@@ -253,7 +254,7 @@ def run_row(d, ctx, boss, doorbench):
     }
 
 
-def collect(root, boss):
+def collect(root, boss, pool=True):
     root = os.path.abspath(root)
     night = os.path.exists(os.path.join(root, "MANIFEST.json"))
     ctx = {"ledger": seed_ledger(), "blocks": heldout_blocks(), "night_seeds": {}, "arm_of_seed": {}, "tsv": {}, "pin": None,
@@ -282,7 +283,7 @@ def collect(root, boss):
                 ctx["tsv"][(f[0], f[2], int(f[3]))] = f[4]
     dirs = sorted(p for p in glob.glob(os.path.join(root, "*")) if os.path.isdir(p)
                   and (os.path.exists(os.path.join(p, "RUN.txt")) or os.path.isdir(os.path.join(p, "out"))))
-    rows = [run_row(d, ctx, boss, not night) for d in dirs]
+    rows = [run_row(d, ctx, boss, not night, pool) for d in dirs]
     if night:
         have = {r["seed"] for r in rows}
         for s, arm in sorted(ctx["arm_of_seed"].items()):
@@ -389,11 +390,12 @@ def main(argv):
     ap.add_argument("--boss", default="Andariel")
     ap.add_argument("--evaluate", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--by-block", action="store_true", help="group door bench VARIANT@BLOCK runs per block (default: pooled per variant)")
     a = ap.parse_args(argv)
     if not os.path.isdir(a.dir):
         print("expreport: %s is not a folder" % a.dir, file=sys.stderr)
         return 2
-    rep = collect(a.dir, a.boss)
+    rep = collect(a.dir, a.boss, not a.by_block)
     if not rep["rows"] and not rep["pending"]:
         print("expreport: no run folder under %s" % a.dir, file=sys.stderr)
         return 2

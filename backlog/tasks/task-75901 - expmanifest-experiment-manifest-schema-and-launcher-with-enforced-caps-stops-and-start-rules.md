@@ -1,10 +1,13 @@
 ---
 id: TASK-75901
-title: 'expmanifest: experiment manifest schema and launcher with enforced caps, stops and start rules'
-status: Proposed
+title: >-
+  expmanifest: experiment manifest schema and launcher with enforced caps, stops
+  and start rules
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:54:00Z'
+updated_date: '2026-12-26T21:33:00Z'
 labels:
   - ops
   - chore
