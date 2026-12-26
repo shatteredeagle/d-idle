@@ -142,6 +142,7 @@ backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-p
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
@@ -292,8 +293,10 @@ internal/bot/counters.go  credit-runner  tslogminute
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/fieldpause.go  credit-runner  stallroot2
+internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
+internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
@@ -341,6 +344,7 @@ internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/combat/weaponstate.go  credit-runner  tslogweapon
 internal/combat/weaponstate_test.go  credit-runner  tslogweapon
+internal/combat/weaponstate_test.go  credit-runner  weaponstatefix
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -405,8 +409,13 @@ internal/gearscore/derive_mana.go  credit-runner  gscombine
 internal/gearscore/weights.json  credit-runner  slcharms
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
+internal/leveler/autoalloc.go  credit-runner  builddrift3
+internal/leveler/builddrift_test.go  credit-runner  builddrift3
+internal/leveler/drift.go  credit-runner  builddrift3
 internal/leveler/judge.go  credit-runner  mercjudge
 internal/leveler/judge_test.go  credit-runner  mercjudge
+internal/leveler/leveler.go  credit-runner  builddrift3
+internal/leveler/plan.go  credit-runner  builddrift3
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -442,6 +451,7 @@ internal/plandata/build-sololeveling_amazon_start.json  credit-runner  slrespeco
 internal/plandata/build-sololeveling_amazon_witchyzon.json  credit-runner  amazonslammo
 internal/plandata/build-sololeveling_assassin_start.json  credit-runner  assassinmana
 internal/plandata/build-sololeveling_assassin_start.json  credit-runner  slrespecon
+internal/plandata/build-sololeveling_barbarian_start.json  credit-runner  builddrift3
 internal/plandata/build-sololeveling_barbarian_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  druidstartband
 internal/plandata/build-sololeveling_druid_start.json  credit-runner  drustartband-bot
@@ -449,6 +459,7 @@ internal/plandata/build-sololeveling_druid_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  necrodamage
 internal/plandata/build-sololeveling_necromancer_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_paladin_hammerdin.json  credit-runner  palrespec19
+internal/plandata/build-sololeveling_paladin_start.json  credit-runner  builddrift3
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_sorceress_start.json  credit-runner  slrespecon
@@ -484,8 +495,6 @@ internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
-internal/town/chores.go  credit-runner  tspilotlines
-internal/town/chores_test.go  credit-runner  tspilotlines
 internal/town/gamble.go  credit-runner  slgamble
 internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire

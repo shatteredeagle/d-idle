@@ -31,9 +31,32 @@ type tableEntry struct {
 }
 
 // skillSeq is the table's skill points in the order the planner buys them, quest-tagged points only for the quest
-// points the hero holds (the same walk as PlanWhy).
-func (b *Build) skillSeq(questPts int) []tableEntry {
+// points the hero holds (the same walk as PlanWhy). A table skill whose prerequisite is not owned yet gets the
+// prerequisite first, as the planner buys it (a prerequisite the table does not list, or lists only on a quest point the
+// hero has not got yet, takes one level point: Howl for Taunt before the Radament point); the table's own later point
+// for that prerequisite is then already paid and is skipped, as PlanWhy counts it owned.
+func (b *Build) skillSeq(h Have, questPts int) []tableEntry {
 	var seq []tableEntry
+	lv := map[string]int{}
+	for k, v := range h.Free {
+		lv[k] = v
+	}
+	credit := map[string]int{}
+	var buyReqs func(name string, clvl, depth int)
+	buyReqs = func(name string, clvl, depth int) {
+		if h.Req == nil || depth > 4 {
+			return
+		}
+		for _, rq := range h.Req(name) {
+			if lv[rq] > 0 {
+				continue
+			}
+			buyReqs(rq, clvl, depth+1)
+			seq = append(seq, tableEntry{rq, clvl})
+			lv[rq]++
+			credit[rq]++
+		}
+	}
 	for _, r := range b.Rows {
 		for _, sp := range r.Skills {
 			for i := 0; i < sp.Points; i++ {
@@ -43,7 +66,13 @@ func (b *Build) skillSeq(questPts int) []tableEntry {
 					}
 					questPts--
 				}
+				if credit[sp.Skill] > 0 {
+					credit[sp.Skill]--
+					continue
+				}
+				buyReqs(sp.Skill, r.Clvl, 0)
 				seq = append(seq, tableEntry{sp.Skill, r.Clvl})
+				lv[sp.Skill]++
 			}
 		}
 	}
@@ -78,7 +107,7 @@ func (b *Build) skillDriftWith(h Have, questPts int) string {
 			n += v
 		}
 	}
-	seq := b.skillSeq(questPts)
+	seq := b.skillSeq(h, questPts)
 	want := map[string]int{}
 	for i := 0; i < n && i < len(seq); i++ {
 		want[seq[i].skill]++
