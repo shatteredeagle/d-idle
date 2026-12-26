@@ -552,8 +552,6 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
-tools/provingground/andyrecert.sh  credit-runner  snapkeep
-tools/provingground/andyrecert_drain_test.sh  credit-runner  snapkeep
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
