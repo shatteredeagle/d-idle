@@ -361,6 +361,8 @@
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
+| tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
+| tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
@@ -418,6 +420,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bbe4538385 12-25 23:41 `Merge agent/lanecards1225: lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak)` (lanecards1225)
 - d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
 - bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
 - 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
@@ -427,5 +430,4 @@
 - 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
 - 1750da6e1c 12-25 22:59 `Merge agent/tspilotfix: Merge branch 'main' into tspilotfix` (tspilotfix)
 - 5048b48a7d 12-25 22:56 `Merge branch 'main' into labcards` (-)
-- fbc794f114 12-25 22:56 `Merge branch 'main' into tspilotfix` (-)
 <!-- statusgen:end -->
