@@ -142,6 +142,9 @@ type Assert struct {
 	State  string `json:"state,omitempty"`
 	Min    int    `json:"min,omitempty"`
 	Max    *int   `json:"max,omitempty"`
+	// MinSet is true when the JSON carried an explicit "min" key (even 0). Only log_line reads it: an explicit min 0
+	// means zero lines are allowed; a missing min keeps the default of one line unless max is 0.
+	MinSet bool   `json:"-"`
 	Why    string `json:"why,omitempty"`
 	// OnlyClass limits the assertion to one class of the matrix (other classes skip it); any kind.
 	OnlyClass string `json:"only_class,omitempty"`
@@ -540,4 +543,32 @@ func evalMerc(a Assert, st State) AssertResult {
 	}
 	ok := has && (a.Code == "" || strings.HasSuffix(m, ":"+a.Code))
 	return AssertResult{OK: ok, Want: want, Got: "merc " + m}
+}
+
+// UnmarshalJSON records whether "min" was written, so log_line can tell an explicit 0 from a missing min.
+func (a *Assert) UnmarshalJSON(b []byte) error {
+	type plain Assert
+	var p plain
+	if err := json.Unmarshal(b, &p); err != nil {
+		return err
+	}
+	var keys map[string]json.RawMessage
+	if err := json.Unmarshal(b, &keys); err != nil {
+		return err
+	}
+	_, p.MinSet = keys["min"]
+	*a = Assert(p)
+	return nil
+}
+
+// MarshalJSON writes an explicit "min": 0 back when MinSet says it was written.
+func (a Assert) MarshalJSON() ([]byte, error) {
+	type plain Assert
+	if !a.MinSet || a.Min != 0 {
+		return json.Marshal(plain(a))
+	}
+	return json.Marshal(struct {
+		plain
+		Min int `json:"min"`
+	}{plain(a), 0})
 }
