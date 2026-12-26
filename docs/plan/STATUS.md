@@ -475,6 +475,7 @@
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
 | cloudgates | proposed | - | `backlog/tasks/` | - |
+| cpureserve | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -528,7 +529,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 942eb7b6d1 12-26 11:53 `Merge agent/cpureserve: Merge branch 'main' into cpureserve` (cpureserve)
 - 087e4682fe 12-26 11:53 `Merge agent/doorbarb: Merge branch 'main' into doorbarb` (doorbarb)
+- 77358602ea 12-26 11:49 `Merge branch 'main' into cpureserve` (-)
 - 9525f96481 12-26 11:49 `Merge branch 'main' into doorbarb` (-)
 - f722b6f4ea 12-26 11:44 `Merge agent/cloudgates: Merge branch 'main' into cloudgates` (cloudgates)
 - 742951499a 12-26 11:44 `Merge agent/pr4pack3: Merge branch 'main' into pr4pack3` (pr4pack3)
@@ -536,6 +539,4 @@
 - 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
 - f93f39ff2b 12-26 11:38 `Merge remote-tracking branch 'origin/main' into agent/doorbarb` (-)
 - 4391e6590b 12-26 11:37 `Merge branch 'main' into cloudgates` (-)
-- 4131451ac5 12-26 11:37 `Merge branch 'main' into pr4pack3` (-)
-- 5a9bc8fb47 12-26 11:37 `Merge branch 'main' into expmanifest` (-)
 <!-- statusgen:end -->
