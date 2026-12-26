@@ -560,6 +560,7 @@ tools/provingground/scenarios/slpotlock.json  credit-runner  slpotlock
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
+tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient

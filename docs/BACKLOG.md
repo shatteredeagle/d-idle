@@ -2492,6 +2492,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - tsrecipe: night recipe file and launcher checks (TASK-75809, merged 2026-12-25, acceptance 6 of 6): merged, not verified live: recipecheck.py check/report, recipes/example.json, 12 offline fixture tests <!--sg:agent/tsrecipe-->
 - tsbackfill: backfill queue in the launcher (TASK-75812, merged 2026-12-25, acceptance 4 of 4): merged, not verified live: backfill.py with injected fake slot, load, clock and starter; real slot and load sources are thin adapters, not run <!--sg:agent/tsbackfill-->
 - tspanelflat: flat-low-life death flag and refusal rates in panel (TASK-75815, merged 2026-12-25, acceptance 4 of 4): merged, not verified live; panel text and SIGNALS.json carry flat-low deaths (no drink in lifeTrail10s), deaths per boss run, minute-line refusal counters by reason and the weapon/ammo fields ... <!--sg:agent/tspanelflat-->
+- tspilot1: Barbarian go-home row, must-fail arm, smoke golden (TASK-75817, merged 2026-12-25, acceptance 5 of 6): merged, not verified live: rows pilot.barb-gohome.scroll, .noscroll, .control (must-fail arm), pilot.sorc-gohome; CHEATED/Unverified (life_pct); live slot box #6 open <!--sg:agent/tspilot1-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
