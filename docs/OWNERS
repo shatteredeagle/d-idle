@@ -127,7 +127,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
-AGENTS.md  credit-runner  prequeue
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -231,7 +230,6 @@ docs/knobs.md  credit-runner  beltstrip
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
-docs/prequeue.md  credit-runner  prequeue
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
 docs/probes/  live-agent  skp-paladin-hammerdinzeal
@@ -561,7 +559,6 @@ tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/ci/tests/preflight_local_test.sh  credit-runner  prequeue
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
@@ -573,11 +570,7 @@ tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/preflight-local.sh  credit-runner  pfstamp
-tools/preflight-local.sh  credit-runner  prequeue
-tools/preflight-sentinels.txt  credit-runner  prequeue
 tools/preflight_local_test.sh  credit-runner  pfstamp
-tools/prequeue.sh  credit-runner  prequeue
-tools/prequeue_test.sh  credit-runner  prequeue
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass

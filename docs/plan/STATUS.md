@@ -476,7 +476,6 @@
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
-| prequeue | proposed | - | `tools/prequeue.sh`<br>`tools/prequeue_test.sh`<br>`docs/prequeue.md`<br>`AGENTS.md`<br>`tools/preflight-sentinels.txt`<br>`tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
 | expreport | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py`<br>`tools/provingground/exp/README.md` | - |
 | badvars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
