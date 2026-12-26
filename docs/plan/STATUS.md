@@ -360,12 +360,15 @@
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| threatguard | deferred | - | `backlog/tasks/` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
+| ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
@@ -420,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0d5b675d44 12-25 23:46 `Merge agent/decompq: Merge branch 'main' into decompq` (decompq)
-- 4d8b6ddd83 12-25 23:42 `Merge branch 'main' into decompq` (-)
-- bbe4538385 12-25 23:41 `Merge agent/lanecards1225: lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak)` (lanecards1225)
-- d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
-- bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
-- 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
-- e644261372 12-25 23:26 `Merge branch 'main' into lab-cards-2026-12-26` (-)
-- a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
-- d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
-- 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
+- d4181b1456 12-26 01:06 `Merge agent/threatcard: Merge branch 'main' into threatcard` (threatcard)
+- 9d2e50fd16 12-26 01:03 `Merge branch 'main' into threatcard` (-)
+- 779264f45c 12-26 01:03 `Merge agent/lanecards1226: Merge branch 'main' into lanecards1226` (lanecards1226)
+- 68159a9f95 12-26 01:00 `Merge branch 'main' into lanecards1226` (-)
+- 3ed3e38c9f 12-26 01:00 `Merge agent/invdoc: Merge branch 'main' into invdoc` (invdoc)
+- 6078f5de4f 12-26 00:57 `Merge branch 'main' into invdoc` (-)
+- 4708f4ad48 12-26 00:53 `Merge agent/verifyclass: Merge branch 'main' into verifyclass` (verifyclass)
+- ca45398050 12-26 00:27 `Merge branch 'main' into lanecards1226` (-)
+- 121242ce00 12-26 00:27 `Merge branch 'main' into invdoc` (-)
+- 1a57cf03d5 12-25 23:47 `Merge branch 'main' into verifyclass` (-)
 <!-- statusgen:end -->
