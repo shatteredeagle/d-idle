@@ -432,6 +432,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
+- 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
 - 5a9c5c6e72 12-26 02:48 `Merge agent/decompq2: Merge branch 'main' into decompq2` (decompq2)
 - 2d60b7408e 12-26 02:47 `Merge agent/decompdocs: decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces` (decompdocs)
 - 07b3b5534d 12-26 02:47 `Merge agent/capenforce: Merge branch 'main' into capenforce` (capenforce)
@@ -440,6 +442,4 @@
 - 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
 - 855a3f9cd7 12-26 02:18 `Merge branch 'main' into invwall` (-)
 - 27ccb78eaf 12-26 02:15 `Merge agent/lab-cards-2026-12-26c: Merge branch 'main' into lab-cards-2026-12-26c` (lab-cards-2026-12-26c)
-- 74784e9d99 12-26 02:15 `Merge agent/floorsskip: Merge branch 'main' into floorsskip` (floorsskip)
-- 7bd6ccc42f 12-26 02:12 `Merge branch 'main' into lab-cards-2026-12-26c` (-)
 <!-- statusgen:end -->
