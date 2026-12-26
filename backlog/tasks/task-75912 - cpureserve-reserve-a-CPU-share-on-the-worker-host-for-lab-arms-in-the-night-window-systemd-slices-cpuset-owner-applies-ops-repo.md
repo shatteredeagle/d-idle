@@ -1,10 +1,13 @@
 ---
 id: TASK-75912
-title: 'cpureserve: reserve a CPU share on the worker host for lab arms in the night window (systemd slices/cpuset, owner applies) (ops repo)'
-status: Proposed
+title: >-
+  cpureserve: reserve a CPU share on the worker host for lab arms in the night
+  window (systemd slices/cpuset, owner applies) (ops repo)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:09:00Z'
+updated_date: '2026-12-26T21:33:00Z'
 labels:
   - ops
   - chore
