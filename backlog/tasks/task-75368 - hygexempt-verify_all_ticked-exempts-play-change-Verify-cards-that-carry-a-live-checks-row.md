@@ -3,7 +3,7 @@ id: TASK-75368
 title: >-
   hygexempt: verify_all_ticked exempts play-change Verify cards that carry a
   live-checks row
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:24:00Z'
@@ -18,7 +18,8 @@ ordinal: 69226000
 card: "hygexempt"
 no_milestone: "board follow-up of the live-checks policy TASK-75325 (owner decision 2026-12-21); no initiative of its own"
 branch: agent/hygexempt
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: U
 result: "merged, not verified live: verify_all_ticked skips a Verify card with an open docs/live-checks.md row (label TASK-n card); 3 cases tested"

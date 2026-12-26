@@ -3,7 +3,7 @@ id: TASK-75761
 title: >-
   adr1224r1: record that rung R1 (Act 1 done overall) means Entered Lut Gholein,
   earned
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:01:00Z'
@@ -19,7 +19,8 @@ allow-adr: true
 card: "adr1224r1"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/adr1224r1
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "merged line in docs/decisions.md: act proven = next act entered, earned; R1 = Entered Lut Gholein. Not verified live (docs only); owner reads the diff."

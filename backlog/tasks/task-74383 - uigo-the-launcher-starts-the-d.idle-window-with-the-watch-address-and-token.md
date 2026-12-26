@@ -1,7 +1,7 @@
 ---
 id: TASK-74383
 title: 'uigo: the launcher starts the d.idle window with the watch address and token'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:00:00Z'
@@ -16,7 +16,8 @@ ordinal: 68740000
 card: "uigo"
 no_milestone: "UI RC blockers B1 and B2 (docs/ui-rc.md)"
 branch: agent/uigo
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 evidence: "merged via queue #3183 (commit e428863, 2026-12-13); not verified live"
 live_check: "start the d.idle launcher with a real bundle: success = ui-token file written 0600, bin/didle-ui starts with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE and shows data"
