@@ -14,6 +14,7 @@ priority: medium
 ordinal: 69395000
 card: "threatguard"
 no_milestone: "TASK-75267 gate failed after portalms; coordinator ask 2026-12-25"
+branch: agent/threatcard
 lane: next
 verified: U
 result: "superseded by bot.castGuardMode 2 (game.exe read, decomp-row25): game.exe has no hostile or low-life gate for a pack-click portal, so the guard is a bot choice; the dark knob combat.hitSpanFloorSec never shipped (branch agent/threatguard unmerged, not queued)"
