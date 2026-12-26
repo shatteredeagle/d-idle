@@ -16,11 +16,14 @@ card: "mergeqtables"
 no_milestone: "ops hygiene"
 branch: agent/mergeqtables
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+live_check: "After the owner hand-merges agent/mergeqtables-ops: a queue merge of a Go change; its go-whole/go-race gate logs show gate-ci and no tables-dependent panic."
+result: "Ops branch agent/mergeqtables-ops tip aeca75316 (ready for hand merge): tools/gate-ci-env.sh prefix wraps every merge.sh gate go test (go-whole, go-race, parallel race, flake re-runs) in an empty D2_MPQ_DIR/D2_TABLES_DIR, D2_DATA_DIR unset; no with-tables lane exists (docs/merging.md). Not run through a real queue merge."
+evidence: "bash tools/tests/test_gate_ci_env.sh all ok; env -u D2_LABRUN_HOST bash tools/tests/test_merge_sh.sh: cases 4, 17, 21 host pass, 21 retry-any and 23 fail identically on master here"
 ---
 
 ## Description
@@ -31,6 +34,7 @@ Why: main went red twice on 2026-12-25 (tslogweapon #4343 TestWeaponStateOf, tsl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ops repo branch agent/mergeqtables-ops: tools/merge.sh go-whole, per-package and flake-retry go test gates run with E=$(mktemp -d) D2_MPQ_DIR=$E D2_TABLES_DIR=$E env -u D2_DATA_DIR (CI-equivalent); any gate that legitimately needs tables is a separate, labelled with-tables lane
-- [ ] #2 Shell test next to the script proves the env wrapper (tables env empty, D2_DATA_DIR unset, temp dir removed) and that a table-dependent non-skipping test fails in the gate; documented in docs/merging.md; ready for owner hand merge, tip named in the result
+- [x] #1 ops repo branch agent/mergeqtables-ops: tools/merge.sh go-whole, per-package and flake-retry go test gates run with E=$(mktemp -d) D2_MPQ_DIR=$E D2_TABLES_DIR=$E env -u D2_DATA_DIR (CI-equivalent); any gate that legitimately needs tables is a separate, labelled with-tables lane
+- [x] #2 Shell test next to the script proves the env wrapper (tables env empty, D2_DATA_DIR unset, temp dir removed) and that a table-dependent non-skipping test fails in the gate; documented in docs/merging.md; ready for owner hand merge, tip named in the result
+- [ ] #3 live check: the first real queue merge after the ops branch lands shows the gate go test lines through the wrapper (gate log) and passes
 <!-- AC:END -->
