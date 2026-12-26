@@ -17,8 +17,8 @@ no_milestone: "evidence SXA26685 (coordinator 2026-12-25)"
 branch: agent/pausetown
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: the failsafe ladder pause step makes one Town.ToTown trip first when hostiles are near and the hero is not in town; none available still pauses; no knob"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned arm with a failsafe pause: during the pause life stays flat (no hostile damage while Paused), the hero is in town or has no hostile within range; bot.log shows the pre-pause town trip"
@@ -29,6 +29,7 @@ owns:
   - "internal/bot/pausetown_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 -run 'Failsafe|Pause|Ladder' ./internal/bot ok; TestFailsafePauseGoesToTownWhenHostilesNear fails without the loop.go call (Paladin and Sorceress)
 ---
 
 ## Description
@@ -39,8 +40,8 @@ Coordinator 2026-12-25: SXA26685 (Amazon 6685, Earned, writes 0): the failsafe l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rig test: the failsafe ladder reaching the pause step with hostiles near and a town portal or waypoint available sends the hero to town (or away from the hostiles) BEFORE selfPause; with none available it still pauses; two builds (a melee class and a caster)
-- [ ] #2 The pause itself, its backoff and autoResume are unchanged (existing failsafe tests pass); no knob
-- [ ] #3 go vet and go test -p 1 -run 'Failsafe|Pause|Ladder' ./internal/bot pass (whole package in the background)
+- [x] #1 Rig test: the failsafe ladder reaching the pause step with hostiles near and a town portal or waypoint available sends the hero to town (or away from the hostiles) BEFORE selfPause; with none available it still pauses; two builds (a melee class and a caster)
+- [x] #2 The pause itself, its backoff and autoResume are unchanged (existing failsafe tests pass); no knob
+- [x] #3 go vet and go test -p 1 -run 'Failsafe|Pause|Ladder' ./internal/bot pass (whole package in the background)
 - [ ] #4 Live check: an Earned arm with a failsafe pause: during the pause life stays flat (no hostile damage while Paused), the hero is in town or has no hostile within range; bot.log shows the pre-pause town trip (live check)
 <!-- AC:END -->
