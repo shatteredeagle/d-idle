@@ -350,6 +350,10 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
+| revivemode-cell | proposed | - | `tools/emu/revivemode_d2d.py`<br>`tools/emu/revivemode_d2d.sh` | - |
+| act2fam-cells | proposed | - | `tools/emu/act2fam_cells.py`<br>`tools/emu/act2fam_cells.sh` | - |
+| act5ai-cells | proposed | - | `tools/emu/act5ai_cells.py`<br>`tools/emu/act5ai_cells.sh` | - |
+| ledgerfresh | proposed | - | `docs/coverage/ledger.tsv`<br>`docs/coverage/rule-coverage.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
 | tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
@@ -414,7 +418,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
 - 1750da6e1c 12-25 22:59 `Merge agent/tspilotfix: Merge branch 'main' into tspilotfix` (tspilotfix)
+- 5048b48a7d 12-25 22:56 `Merge branch 'main' into labcards` (-)
 - fbc794f114 12-25 22:56 `Merge branch 'main' into tspilotfix` (-)
 - 8e026fcec9 12-25 22:42 `Merge agent/invclock: Merge branch 'main' into invclock` (invclock)
 - 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
@@ -422,6 +428,4 @@
 - 4f89c687dc 12-25 22:30 `Merge agent/mergeqtables: Merge branch 'main' into mergeqtables` (mergeqtables)
 - 6534f530df 12-25 22:30 `Merge agent/tspilot1: Merge branch 'main' into tspilot1` (tspilot1)
 - a3a416fe2b 12-25 22:25 `Merge branch 'main' into builddrift4` (-)
-- 8b98505d70 12-25 22:25 `Merge branch 'main' into mergeqtables` (-)
-- afac8d4c0a 12-25 22:25 `Merge branch 'main' into tspilot1` (-)
 <!-- statusgen:end -->

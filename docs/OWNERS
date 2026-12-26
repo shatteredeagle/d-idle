@@ -196,6 +196,8 @@ docs/agents/lane-worktrees.md  credit-runner  lanesafe
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
+docs/coverage/ledger.tsv  credit-runner  ledgerfresh
+docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-container-bot.md  credit-runner  tsdocs
 docs/d2d-container/README.md  credit-runner  tsdocs
 docs/d2d-container/design.md  credit-runner  tsdocs
@@ -517,7 +519,13 @@ tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
+tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
+tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells
+tools/emu/act5ai_cells.py  credit-runner  act5ai-cells
+tools/emu/act5ai_cells.sh  credit-runner  act5ai-cells
 tools/emu/pp_arrow.py  credit-runner  pierceharness
+tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
+tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
