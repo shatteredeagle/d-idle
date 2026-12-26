@@ -550,6 +550,7 @@ tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
+tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
@@ -571,6 +572,7 @@ tools/provingground/scenarios/necro.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/pilot-barb-gohome.json  credit-runner  tspilot1
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
+tools/provingground/scenarios/segments.json  credit-runner  segrows
 tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
