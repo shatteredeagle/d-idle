@@ -329,6 +329,8 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
+internal/combat/escapelog.go  credit-runner  escapetotal
+internal/combat/escapelog_test.go  credit-runner  escapetotal
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
