@@ -16,13 +16,11 @@ type weaponFighter struct {
 	Fighter
 	e     gear.Equipped
 	known bool
-	esc   int
 }
 
 func (w weaponFighter) WeaponState(*d2.Snapshot) combat.WeaponState {
 	return combat.WeaponStateOf(w.e, w.known)
 }
-func (w weaponFighter) EscapeBlockedTotal() int { return w.esc }
 
 func minuteWith(t *testing.T, f Fighter) (string, *rig) {
 	t.Helper()
@@ -61,7 +59,7 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-	g.r.d.Fighter = weaponFighter{known: true, esc: 4}
+	g.r.d.Fighter = weaponFighter{known: true}
 	s := beltSnap(0, 0)
 	line := func() string {
 		g.r.obMu.Lock()
@@ -77,7 +75,7 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 	}
 	g.r.noteRefused("hold:rest", &Refused{StepOutcome{Need: "rest", Why: "tired", Wake: "life"}})
 	l := line()
-	for _, w := range []string{" refusedStep=3", " refusedHold=1", " escBlocked=4"} {
+	for _, w := range []string{" refusedStep=3", " refusedHold=1"} {
 		if !strings.Contains(l, w) {
 			t.Fatalf("%q not in %s", w, l)
 		}

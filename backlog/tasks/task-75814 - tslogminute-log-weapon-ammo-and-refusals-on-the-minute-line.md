@@ -25,6 +25,7 @@ owns:
   - "internal/bot/observe.go"
   - "internal/bot/counters.go"
   - "internal/bot/minute_signals_test.go"
+  - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
 ---

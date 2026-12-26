@@ -121,11 +121,6 @@ type weaponStater interface {
 	WeaponState(snap *d2.Snapshot) combat.WeaponState
 }
 
-// escapeCounter is the optional part of a Fighter that counts "escape blocked" notes since the process started. No
-// Fighter has it yet (the counter belongs in internal/combat/escapelog.go, hero lane); the minute line shows
-// "escBlocked" as soon as one does.
-type escapeCounter interface{ EscapeBlockedTotal() int }
-
 // weaponKV is "weapon" and "ammo" for the minute line (UNKNOWN when the Fighter cannot say, never a guess).
 func (r *Runner) weaponKV(s *d2.Snapshot) []any {
 	ws := combat.WeaponState{Kind: combat.WeaponUnknown}
@@ -142,8 +137,5 @@ func (r *Runner) refusalKV() []any {
 	r.ob.refTally.update(x.refs)
 	x.mu.Unlock()
 	kv := r.ob.refTally.minuteKV()
-	if c, ok := r.d.Fighter.(escapeCounter); ok {
-		kv = append(kv, "escBlocked", c.EscapeBlockedTotal())
-	}
 	return kv
 }
