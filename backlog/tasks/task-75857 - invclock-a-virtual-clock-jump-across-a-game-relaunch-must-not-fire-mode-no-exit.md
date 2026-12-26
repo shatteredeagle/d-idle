@@ -18,8 +18,8 @@ no_milestone: "follows stalldump2 75788 (lane-lab evidence SXPC6683)"
 branch: agent/invclock
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: invariants.go restarts the since-timers when two ticks are more than 30 s apart (invStepGap); root cause V: the virtual clock really ran 33383 s (about 12x wall, pace lines) while one runner call blocked across a death and a fresh game, the monitor is not wrong about the clock; no-state-read still reports the gap"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned Sorceress arm with deaths and relaunches: zero 'invariant mode-no-exit' with for= above 3600 s; the stall dump shows no frozen goroutine"
@@ -29,6 +29,7 @@ owns:
   - "internal/bot/invariants_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 -run Invariant ./internal/bot (new TestInvariantClockStepIsNotAStall fails without the fix, two states, two heroes); go vet ./internal/bot; tools/preflight-local.sh clean
 ---
 
 ## Description
@@ -39,8 +40,8 @@ Evidence from lane-lab (SXPC6683, pin 8deaa178cf with stalldump2 c3cb3c94f9, Ear
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A rig test feeds the monitor one observation whose clock jumps by 33383 s (state resupplying, step 'Going to town (crowd abandon)') right after a relaunch/fresh-game edge and asserts no mode-no-exit hit; a real stall of the same state and step of 1200 s of consecutive ticks still hits; two states (resupplying and one other mode)
-- [ ] #2 Root cause named: where the 33380 s virtual gap comes from (clock source across Proc.Start / the d2d control socket Ping, or the lockstep clock); the card says V or U for it
-- [ ] #3 go vet and go test -p 1 -run Invariant ./internal/bot pass
+- [x] #1 A rig test feeds the monitor one observation whose clock jumps by 33383 s (state resupplying, step 'Going to town (crowd abandon)') right after a relaunch/fresh-game edge and asserts no mode-no-exit hit; a real stall of the same state and step of 1200 s of consecutive ticks still hits; two states (resupplying and one other mode)
+- [x] #2 Root cause named: where the 33380 s virtual gap comes from (clock source across Proc.Start / the d2d control socket Ping, or the lockstep clock); the card says V or U for it
+- [x] #3 go vet and go test -p 1 -run Invariant ./internal/bot pass
 - [ ] #4 Live check: an Earned Sorceress arm with deaths and relaunches: zero 'invariant mode-no-exit' with for= above 3600 s; the stall dump shows no frozen goroutine (live check)
 <!-- AC:END -->
