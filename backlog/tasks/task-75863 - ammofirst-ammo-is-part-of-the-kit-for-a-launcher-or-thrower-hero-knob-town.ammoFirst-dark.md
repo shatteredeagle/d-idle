@@ -36,6 +36,7 @@ exclusive: []
 contracts: []
 knob:
   - "town.ammoFirst"
+result: 'merged, not verified live; knob town.ammoFirst default 0 (dark). Hero side: town.AmmoFirst(snap, act) returns AmmoNeed{Gold, Empty}; resource.Input.AmmoGold/AmmoEmpty make PovertyCheck count the ammo in the kit, BuyKit buy ammo first (empty quiver and too poor: buys nothing else), PovertyAdvice sell any 1 item when ammo is empty; Chores forces the ammo chore on a potion/scroll visit when ammo is at or under the class reserve (supplypolicy.json ammoFirstQty, Amazon 60). No equipment swap invented (player-owned gear). Wiring needed in the bot lane: internal/bot/leveling.go updateStarvation (and resInput) must set in.AmmoGold/in.AmmoEmpty from town.AmmoFirst(s, act); the fallback attack for ammo 0 with nothing to sell is a bot-lane card (PlayLean in PovertyAdvice names it). Flip plan: Amazon bow arm pair on vs off, then graduate.'
 ---
 
 ## Description
@@ -46,8 +47,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Knob town.ammoFirst (default 0) and class row ammoFirstQty; knob 0 identical to today
-- [ ] #2 Poverty kit and BuyKit put ammo first when the hero is a launcher/thrower under the reserve; ammo 0 poverty sells any loot
-- [ ] #3 Rig tests with Amazon bow, Amazon javelin and Sorceress control
-- [ ] #4 Gates, preflight, result and wiring notes
+- [x] #1 Knob town.ammoFirst (default 0) and class row ammoFirstQty; knob 0 identical to today
+- [x] #2 Poverty kit and BuyKit put ammo first when the hero is a launcher/thrower under the reserve; ammo 0 poverty sells any loot
+- [x] #3 Rig tests with Amazon bow, Amazon javelin and Sorceress control
+- [x] #4 Gates, preflight, result and wiring notes
 <!-- AC:END -->
