@@ -374,7 +374,6 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| capraise | proposed | - | `data/darklaunch-cap.json`<br>`docs/process/dark-launch.md` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
 | labdesign | proposed | - | `docs/research/lab-redesign-2026-12-26.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

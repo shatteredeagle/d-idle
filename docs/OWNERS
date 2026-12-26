@@ -176,7 +176,6 @@ data/capabilities/proven.json  live-agent  skp-paladin-hammerdinzeal
 data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch-cap.json  credit-runner  capraise
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
@@ -261,7 +260,6 @@ docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
-docs/process/dark-launch.md  credit-runner  capraise
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
