@@ -1,6 +1,9 @@
 #!/bin/bash
 # Offline test of andyrecert.sh drain/queue: class filter, start-by refusal, unregistered-seed NO-GO. No game, nothing started.
 set -u
+# the sidecar launcher (wire.sh) registers agentrun loops with a 40000 s ttl: a test never starts one
+export SIDECAR=0
+nside() { pgrep -fc 'agentrun.sh sidecar|pprof_sidecar2.py'; }; side0=$(nside)
 here=$(cd "$(dirname "$0")" && pwd); A=$here/andyrecert.sh
 T=$(mktemp -d); export D2D_PROCS_DIR="$T/procs"; mkdir -p "$D2D_PROCS_DIR"; trap 'rm -rf "$T"' EXIT; fails=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
@@ -112,4 +115,5 @@ snapfake fakesnapj 1 0
 printf '#!/bin/sh\nexit 1\n' > "$T/failpromote"; chmod +x "$T/failpromote"; rm -rf "$sk" "$T/pcalls"
 o=$T/sk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakesnapj ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/failpromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
 grep -q 'promote of .* refused' "$W/RUN.txt" && grep -q '^rc 0' "$W/RUN.txt" && ok "a refused promote is logged, the run result stays rc 0" || bad "refuse: $(cat "$W/RUN.txt")"
+[ "$(nside)" -le "$side0" ] && ok "no sidecar process left behind ($side0 before, $(nside) after)" || bad "sidecar processes grew: $side0 -> $(nside)"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

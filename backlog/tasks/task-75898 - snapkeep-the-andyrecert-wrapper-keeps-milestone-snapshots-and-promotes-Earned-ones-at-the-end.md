@@ -17,6 +17,8 @@ no_milestone: "lab redesign stage 1"
 branch: agent/snapkeep
 lane: next
 verified: U
+partial: true
+partial_reason: "box 2 needs one live night: the corpus holds an Earned save per class and milestone an arm reached"
 result: "andyrecert.sh keep_snaps: snaps move to a pool ($ANDY_SNAP_POOL, default ~/.cache/andyrecert-snaps/<arm>/snaps) at arm end; a judged run (rc 0 or 3 with results.json, not capped, stalled, ttl or void) promotes up to five (one per milestone, key <cls3>-earned-<milestone>-<seed>) through d2splits promote -ledger; offline test with a fake promote command passes; not verified live (needs a live night)"
 evidence: "bash tools/provingground/andyrecert_drain_test.sh: all ok (snaps kept, judged run promotes, unjudged and killed runs do not, refused promote logged)"
 owns:
