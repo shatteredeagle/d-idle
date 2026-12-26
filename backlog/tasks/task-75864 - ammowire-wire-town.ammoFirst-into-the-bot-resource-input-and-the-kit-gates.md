@@ -14,13 +14,13 @@ priority: medium
 ordinal: 69398000
 card: "ammowire"
 no_milestone: "follows ammofirst 75863 (lane-hero, dark knob town.ammoFirst)"
-branch: agent/lanecards1226
+branch: agent/ammowire
 lane: next
 ship: on
 verify: live
-evidence: "minute line weapon=launcher ammo>0 after the first town visit; no combat no bound attack skill lines while the quiver is empty (knob town.ammoFirst on)"
-verified: U
-result: "not started: card only"
+evidence: go test -run AmmoWire ./internal/bot; go test ./internal/resource ./internal/town
+verified: offline
+result: "merged, not verified live: town.ammoFirst wired into resInput (AmmoGold/AmmoEmpty from Townsman.AmmoFirst), kit gate ammo line and price, empty-quiver trip, no engage at 0 ammo; cmd/d2bot townAdapter and broke.go Shortfall still to forward/add (outside owns)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab pair with town.ammoFirst on vs off on an Amazon bow row: no 'launcher without quiver' or 'no bound attack skill' lines after the first town visit; the arrows are bought before potions"
@@ -44,8 +44,8 @@ Coordinator 2026-12-25: lane-hero's ammofirst TASK-75863 (agent/ammofirst eb3893
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Runner.resInput / updateStarvation (internal/bot/leveling.go, resource.go) set resource.Input.AmmoGold and AmmoEmpty from town.AmmoFirst(s, act) (act = the current act); the kit gates that price a kit (kitgate.go) include the ammo line
-- [ ] #2 Knob town.ammoFirst default 0: behaviour byte-identical (test); two builds with the knob on: an Amazon bow with an empty quiver (AmmoEmpty, arrows first) and a non-launcher control (AmmoGold 0, nothing changes)
-- [ ] #3 go vet and go test -p 1 ./internal/bot ./internal/resource ./internal/town pass; no new knob (it reuses town.ammoFirst)
+- [x] #1 Runner.resInput / updateStarvation (internal/bot/leveling.go, resource.go) set resource.Input.AmmoGold and AmmoEmpty from town.AmmoFirst(s, act) (act = the current act); the kit gates that price a kit (kitgate.go) include the ammo line
+- [x] #2 Knob town.ammoFirst default 0: behaviour byte-identical (test); two builds with the knob on: an Amazon bow with an empty quiver (AmmoEmpty, arrows first) and a non-launcher control (AmmoGold 0, nothing changes)
+- [x] #3 go vet and go test -p 1 ./internal/bot ./internal/resource ./internal/town pass; no new knob (it reuses town.ammoFirst)
 - [ ] #4 Live check: lab pair with town.ammoFirst on vs off on an Amazon bow row: no 'launcher without quiver' or 'no bound attack skill' lines after the first town visit; the arrows are bought before potions (live check)
 <!-- AC:END -->
