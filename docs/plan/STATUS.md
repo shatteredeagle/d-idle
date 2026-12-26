@@ -475,7 +475,7 @@
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
-| stallstop | proposed | - | `cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stall.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario.go` | - |
+| stallstop | proposed | - | `cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/stallbudget_test.go` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
 | attempts | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`tools/provingground/asserts/evaluate.py`<br>`tools/provingground/asserts/evaluate_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -531,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 802c863489 12-26 11:01 `Merge agent/stallstop: Merge branch 'main' into stallstop` (stallstop)
 - d00e09b418 12-26 11:01 `Merge agent/attempts: Merge branch 'main' into attempts` (attempts)
 - 018c44dbd6 12-26 11:01 `Merge agent/labpool: Merge branch 'main' into labpool` (labpool)
+- 2803812065 12-26 10:51 `Merge branch 'main' into stallstop` (-)
 - f8bd93c6c7 12-26 10:51 `Merge branch 'main' into attempts` (-)
 - 6e1062c190 12-26 10:51 `Merge branch 'main' into labpool` (-)
 - 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
 - 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
 - a913d549c8 12-26 10:39 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
-- cf195b8eb1 12-26 10:33 `Merge remote-tracking branch 'origin/main' into agent/attempts` (-)
-- 9345aa8f1b 12-26 10:32 `Merge remote-tracking branch 'origin/main' into agent/labpool` (-)
 <!-- statusgen:end -->
