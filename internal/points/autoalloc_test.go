@@ -231,42 +231,88 @@ func TestAutoAllocFollowsBuildTwoClasses(t *testing.T) {
 	}
 }
 
-// A held skill row holds the rest of the skill rows (builddrift 8330 hold rule, 75856): the later row is not spent, stat
-// steps still are, and the later row follows once the held one is released.
-func TestAutoAllocHeldRowHoldsLaterSkillRows(t *testing.T) {
+// The unattended allocator buys the row of the owner-locked build even when the hero cannot use the attack yet (the
+// NeedsConfirm refusal is a guard for a human on the Skills page, not for the bot; 75856, deliberately changed from
+// "held for a confirmation"). A Charge-like row is spent first, the Zeal-like row after it, in table order.
+func TestAutoAllocSpendsUnsupportedAttackRowInOrder(t *testing.T) {
 	for _, c := range []struct {
-		class       d2.Class
-		build, held string
-		later       string
+		class        d2.Class
+		build        string
+		first, later string
 	}{
 		{d2.Paladin, "pal_a", "Blessed Hammer", "Might"},
 		{d2.Sorceress, "sor_a", "Fire Ball", "Warmth"},
 	} {
 		f := newAllocFake(c.class)
-		f.p.Level, f.p.SkillPoints, f.p.StatPoints = 18, 1, 0
+		f.p.Level, f.p.SkillPoints = 18, 2
 		if c.class == d2.Sorceress {
 			f.p.Skills = []d2.Skill{{ID: 36, Level: 1}} // Fire Bolt, the prerequisite of Fire Ball
 		}
-		f.builds[c.build] = []string{c.held, c.later}
+		f.builds[c.build] = []string{c.first, c.later}
 		d := f.desk(t, "")
 		d.SetBuild(c.build, false)
-		if got := d.AutoAllocOnce(context.Background()); got != "" {
-			t.Fatalf("%s: a later row took the point of a held row: %q", c.build, got)
+		for _, want := range []string{c.first, c.later} {
+			if got := d.AutoAllocOnce(context.Background()); got != "skill "+want {
+				t.Fatalf("%s: got %q, want skill %s", c.build, got, want)
+			}
 		}
-		v := d.BuildView()
-		if len(v.Held) != 1 || v.Held[0].Skill != c.held || !strings.Contains(v.Held[0].Reason, "cannot use yet") {
+		if v := d.BuildView(); len(v.Held) != 0 {
 			t.Errorf("%s: held %+v", c.build, v.Held)
 		}
-		// Stat steps keep going while the skill row is held.
+		// The human path keeps its guard: the desk still asks for the confirmation.
+		if v := d.CheckSkill(skillID(t, d, c.first), false); c.first == "Blessed Hammer" && !v.NeedsConfirm && v.OK {
+			t.Errorf("%s: human guard gone: %+v", c.build, v)
+		}
+	}
+}
+
+func skillID(t *testing.T, d *Desk, name string) int {
+	for _, s := range d.c.T.Skills {
+		if s.Name == name {
+			return s.ID
+		}
+	}
+	t.Fatalf("no skill %q", name)
+	return 0
+}
+
+// A row the game's rule refuses (here a missing prerequisite) holds the later skill rows of the call; stat steps still
+// go; the later rows follow once the prerequisite is met. Two classes.
+func TestAutoAllocRuleHoldHoldsLaterSkillRows(t *testing.T) {
+	for _, c := range []struct {
+		class        d2.Class
+		build        string
+		held, later  string
+		prereqSkills []d2.Skill
+	}{
+		{d2.Sorceress, "sor_a", "Fire Ball", "Warmth", []d2.Skill{{ID: 36, Level: 1}}}, // Fire Bolt
+		{d2.Paladin, "pal_a", "Blessed Hammer", "Might", nil},
+	} {
+		f := newAllocFake(c.class)
+		f.p.Level, f.p.SkillPoints = 18, 1
 		f.builds[c.build] = []string{c.held, "+vit", c.later}
+		d := f.desk(t, "")
+		d.SetBuild(c.build, false)
+		if c.class == d2.Paladin {
+			// No rule refusal exists for this row in the fake: make the held row a rule hold by level.
+			f.p.Level = 1
+		}
+		if got := d.AutoAllocOnce(context.Background()); got != "" {
+			t.Fatalf("%s: a later row took the point of a row held by rule: %q", c.build, got)
+		}
+		if v := d.BuildView(); len(v.Held) != 1 || v.Held[0].Skill != c.held {
+			t.Errorf("%s: held %+v", c.build, v.Held)
+		}
 		f.p.StatPoints = 1
 		if got := d.AutoAllocOnce(context.Background()); got != "stat vit" {
 			t.Fatalf("%s: stat step: %q", c.build, got)
 		}
-		// Released when the game allows it: the held row goes first, the later row after it, in table order.
-		f.prereq = map[string]bool{c.held: true}
-		if got := d.AutoAllocOnce(context.Background()); got != "skill "+c.held {
-			t.Fatalf("%s: released row: %q", c.build, got)
+		f.p.Level = 18
+		f.p.Skills = append(f.p.Skills, c.prereqSkills...)
+		for _, want := range []string{c.held} {
+			if got := d.AutoAllocOnce(context.Background()); got != "skill "+want {
+				t.Fatalf("%s: released: %q", c.build, got)
+			}
 		}
 	}
 }
@@ -491,43 +537,6 @@ func TestAutoAllocHandoffWhenTableExhausted(t *testing.T) {
 	d.SetBuild("necromancer_summoner_normal30", false)
 	if got := d.AutoAllocOnce(context.Background()); got != "stat vit" || d.store.Get().Plan != "necromancer_summoner_endgame90" {
 		t.Fatalf("got %q plan %q", got, d.store.Get().Plan)
-	}
-}
-
-// prereq (live 2026-11-27, Doofer): the capability table marks Sacrifice unsupported, so the allocator held it for a
-// confirmation and Zeal, which needs it, was never learned. A prerequisite step is spent without the confirmation; the
-// same skill as a plain step is still held, and the hold is logged once. Two builds: Paladin and Sorceress.
-func TestAutoAllocSpendsUnsupportedPrerequisite(t *testing.T) {
-	for _, c := range []struct {
-		class d2.Class
-		build string
-		skill string
-	}{{d2.Paladin, "pal_a", "Blessed Hammer"}, {d2.Sorceress, "sor_a", "Fire Ball"}} {
-		f := newAllocFake(c.class)
-		f.p.Level, f.p.SkillPoints = 18, 1
-		if c.class == d2.Sorceress {
-			f.p.Skills = []d2.Skill{{ID: 36, Level: 1}} // Fire Bolt, the prerequisite of Fire Ball
-		}
-		f.builds[c.build] = []string{c.skill}
-		d := f.desk(t, "")
-		d.SetBuild(c.build, false)
-		if got := d.AutoAllocOnce(context.Background()); got != "" {
-			t.Fatalf("%s: a plain unsupported attack was spent: %q", c.build, got)
-		}
-		d.AutoAllocOnce(context.Background())
-		n := 0
-		for _, l := range f.logs {
-			if strings.HasPrefix(l, "auto-alloc: held "+c.skill) {
-				n++
-			}
-		}
-		if n != 1 {
-			t.Errorf("%s: held lines %d in %v", c.build, n, f.logs)
-		}
-		f.prereq = map[string]bool{c.skill: true}
-		if got := d.AutoAllocOnce(context.Background()); got != "skill "+c.skill {
-			t.Fatalf("%s: prerequisite not spent: %q", c.build, got)
-		}
 	}
 }
 
