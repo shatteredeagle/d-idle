@@ -2505,6 +2505,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - decompq: oracle queue rows for portal cast under attack, arrows/quiver, monster crit (TASK-75871, merged 2026-12-25, acceptance 1 of 1): queue rows 25-27 added (portal cast under attack, arrows and quiver, monster crit) plus the skipped Charge line; docs only, nothing run <!--sg:agent/decompq-->
 - verifyclass: classify the Verify backlog by proof type (TASK-75875, merged 2026-12-26, acceptance 1 of 1): Classified all 347 Verify cards: 21 E, 23 LE, 184 L, 56 O, 63 N (35 flagged U); top 15 oracle questions listed. Judgment only, nothing run; not verified live. <!--sg:agent/verifyclass-->
 - invdoc: docs/invariants.md gets the call-stall Hard row (TASK-75876, merged 2026-12-26, acceptance 1 of 2): docs/invariants.md: call-stall row added after build-drift and named in the Hard counters list, matching invwatch 75872 (Secs 600, one hit per gap). Docs only, no live check. <!--sg:agent/invdoc-->
+- ammowire: wire town.ammoFirst into the bot resource input and the kit gates (TASK-75864, merged 2026-12-26, acceptance 0 of 4): not started: card only <!--sg:agent/lanecards1226-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
