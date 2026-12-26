@@ -468,7 +468,6 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| runsai | proposed | - | `internal/combat/threat.go`<br>`internal/combat/runsai_test.go`<br>`internal/combat/classdata/runai.json`<br>`tools/runai/gen.py`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/fight.go`<br>`internal/combat/threat_test.go`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.runsByAI.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | agentttl | proposed | - | `tools/agentrun.sh`<br>`tools/agentreap.sh`<br>`tools/agentrun_test.sh`<br>`tools/agentreap_test.sh` | - |
 | stopwire | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py` | - |

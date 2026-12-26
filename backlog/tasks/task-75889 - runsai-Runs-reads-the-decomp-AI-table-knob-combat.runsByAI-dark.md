@@ -1,10 +1,11 @@
 ---
 id: TASK-75889
 title: 'runsai: Runs() reads the decomp AI table (knob combat.runsByAI, dark)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T07:54:00Z'
+updated_date: '2026-12-26T23:27:00Z'
 labels:
   - bot
   - feature
