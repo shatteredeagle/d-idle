@@ -1,10 +1,13 @@
 ---
 id: TASK-75898
-title: 'snapkeep: the andyrecert wrapper keeps milestone snapshots and promotes Earned ones at the end'
-status: Proposed
+title: >-
+  snapkeep: the andyrecert wrapper keeps milestone snapshots and promotes Earned
+  ones at the end
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:52:00Z'
+updated_date: '2026-12-26T16:57:00Z'
 labels:
   - ops
   - chore
