@@ -369,6 +369,7 @@ internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
 internal/d2/classtraits.json  credit-runner  necromerc
 internal/d2/classtraits.json  credit-runner  palmercprayer
+internal/d2dctl/approachcap_test.go  credit-runner  approachcap
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
@@ -376,6 +377,7 @@ internal/d2dctl/journal.go  credit-runner  jnlcap
 internal/d2dctl/journal_site_internal_test.go  credit-runner  ctlsite
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal_test.go  credit-runner  jnlcap
+internal/d2dctl/town_verbs.go  credit-runner  approachcap
 internal/d2denv/  credit-runner  jnllean-lab
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu

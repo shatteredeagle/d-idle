@@ -371,6 +371,7 @@
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
+| approachcap | proposed | - | `internal/d2dctl/town_verbs.go`<br>`internal/d2dctl/approachcap_test.go` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | stallhot | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
@@ -429,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
+- 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
 - e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
 - 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
 - fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
@@ -437,6 +440,4 @@
 - 2d60b7408e 12-26 02:47 `Merge agent/decompdocs: decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces` (decompdocs)
 - 07b3b5534d 12-26 02:47 `Merge agent/capenforce: Merge branch 'main' into capenforce` (capenforce)
 - 404b6b3247 12-26 02:39 `Merge branch 'main' into decompq2` (-)
-- 84e0881095 12-26 02:39 `Merge branch 'main' into capenforce` (-)
-- 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
 <!-- statusgen:end -->
