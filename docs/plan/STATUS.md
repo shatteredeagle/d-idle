@@ -376,6 +376,7 @@
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | capraise | proposed | - | `data/darklaunch-cap.json`<br>`docs/process/dark-launch.md` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
+| labdesign | proposed | - | `docs/research/lab-redesign-2026-12-26.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -427,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fbbe99446f 12-26 09:54 `Merge agent/labdesign: Merge branch 'main' into labdesign` (labdesign)
+- f65cdc081e 12-26 09:50 `Merge branch 'main' into labdesign` (-)
 - 9dca771fb9 12-26 09:37 `Merge agent/capraise: Merge branch 'main' into capraise` (capraise)
 - aa8e6f1e36 12-26 09:31 `Merge branch 'main' into capraise` (-)
 - 95b8c2457c 12-26 09:25 `Merge agent/pr4pack: pr4pack: #1309 CodeRabbit round 2, head 2792478ac` (pr4pack)
@@ -435,6 +438,4 @@
 - b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
 - 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
 - 3b02a909c4 12-26 03:53 `Merge origin/main into ammofirst; re-pin config_hash 972aa41e0ce3` (-)
-- f2977cdd68 12-26 03:39 `Merge agent/paldoorknob: Merge branch 'main' into paldoorknob` (paldoorknob)
-- 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
 <!-- statusgen:end -->
