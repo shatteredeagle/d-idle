@@ -103,14 +103,14 @@ addtest() { # addtest PKG...: whole-package tests of the packages not already in
 	return 0
 }
 case $mode in local) P=1 ;; host) P=4 ;; cloud) P=8 ;; esac
-if printf '%s\n' "$changed" | grep -qE '\.go$|^data/|knobs' && [ -f tools/preflight-sentinels.txt ]; then
+scen='^(tools/provingground/|data/seeds/|internal/scenario/|cmd/d2scenario/|internal/plandata/|internal/combat/classdata/)'
+if printf '%s\n' "$changed" | grep -qE "\.go\$|^data/|knobs|$scen" && [ -f tools/preflight-sentinels.txt ]; then
 	while IFS=$'\t' read -r sp sr; do
 		case $sp in ""|"#"*) continue ;; esac
 		case " $pkgs " in *" $sp "*) continue ;; esac
 		add "t go test -short -count=1 -p $P -run '^($sr)\$' $sp"
 	done <tools/preflight-sentinels.txt
 fi
-scen='^(tools/provingground/|data/seeds/|internal/scenario/|cmd/d2scenario/|internal/plandata/|internal/combat/classdata/)'
 if printf '%s\n' "$changed" | grep -qE "$scen"; then # doorbarb: a tiers.json row; TestTiersCoverEveryScenario is in the list above
 	addtest ./internal/scenario ./cmd/d2scenario
 	add "t go run ./cmd/d2scenario validate"
