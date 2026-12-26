@@ -185,8 +185,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/darklaunch/items.oneHand2h.json  credit-runner  onehand2h
 data/darklaunch/town.beltStripClick.json  credit-runner  beltstrip
-data/doorbench/variants.json  credit-runner  badvars
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -229,6 +229,7 @@ docs/knobs.md  credit-runner  barbdoor
 docs/knobs.md  credit-runner  beltstrip
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  onehand2h
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -411,6 +412,8 @@ internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
+internal/env/tuning_items.go  credit-runner  onehand2h
+internal/env/tuning_items_test.go  credit-runner  onehand2h
 internal/env/tuning_ladder.go  credit-runner  census1-bot
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census1-bot
@@ -434,6 +437,11 @@ internal/env/tuning_town.go  credit-runner  beltstrip
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
+internal/gear/gear.go  credit-runner  onehand2h
+internal/gear/onehand2h.go  credit-runner  onehand2h
+internal/gear/onehand2h.json  credit-runner  onehand2h
+internal/gear/onehand2h_test.go  credit-runner  onehand2h
+internal/gear/tables.go  credit-runner  onehand2h
 internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/charms.go  credit-runner  slcharms
 internal/gearscore/combine.go  credit-runner  gscombine
@@ -520,13 +528,8 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/doorbench.go  credit-runner  badvars
-internal/scenario/doorbench_test.go  credit-runner  badvars
-internal/scenario/earned.go  credit-runner  badvars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
-internal/scenario/scenario.go  credit-runner  badvars
-internal/scenario/setup.go  credit-runner  badvars
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -555,6 +558,7 @@ internal/town/sim/sim.go  credit-runner  beltstrip
 release/gates.json  credit-runner  barbdoor
 release/gates.json  credit-runner  beltstrip
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  onehand2h
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
@@ -579,13 +583,9 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
-tools/provingground/doorbench_test.sh  credit-runner  badvars
-tools/provingground/exp/README.md  credit-runner  expreport
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
 tools/provingground/exp/launch.sh  credit-runner  expmanifest
 tools/provingground/exp/manifest.py  credit-runner  expmanifest
-tools/provingground/exp/report.py  credit-runner  expreport
-tools/provingground/exp/report_test.py  credit-runner  expreport
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  credit-runner  doorbarb

@@ -1,10 +1,14 @@
 ---
 id: TASK-75927
-title: 'expreport: one command prints the experiment table with provenance (label, pin, manifest hash, seed source, writes, runner verdict) plus attempts and evaluator'
-status: Proposed
+title: >-
+  expreport: one command prints the experiment table with provenance (label,
+  pin, manifest hash, seed source, writes, runner verdict) plus attempts and
+  evaluator
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:45:00Z'
+updated_date: '2026-12-26T20:57:00Z'
 labels:
   - ops
   - chore

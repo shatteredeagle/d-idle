@@ -21,6 +21,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.noPotionHomePct | dark | 2026-12-25 | 2026-12-28 | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | town.ammoFirst | dark | 2026-12-25 | 2026-12-28 | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
+| items.oneHand2h | dark | 2026-12-26 | 2026-12-29 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
 | town.beltStripClick | dark | 2026-12-26 | 2026-12-29 | Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
@@ -57,7 +58,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1665 | 1229 | 2 | 0 | 166 | 0 | 155 | 74% | 2026-12-26 | 549 | TASK-75361 planmerged, TASK-75881 beltstrip, TASK-2001 priorartprocess |
+| (none) no milestone | 1666 | 1231 | 2 | 0 | 166 | 0 | 154 | 74% | 2026-12-26 | 549 | TASK-75361 planmerged, TASK-75881 beltstrip, TASK-2001 priorartprocess |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
