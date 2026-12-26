@@ -84,7 +84,7 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 	}
 	g.r.noteRefused("hold:rest", &Refused{StepOutcome{Need: "rest", Why: "tired", Wake: "life"}})
 	l := line()
-	for _, w := range []string{" refusedStep=3", " refusedHold=1"} {
+	for _, w := range []string{" refusedStep=3", " refusedHold=1", " refusedHoldEp=1"} {
 		if !strings.Contains(l, w) {
 			t.Fatalf("%q not in %s", w, l)
 		}
@@ -92,6 +92,17 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 	g.r.noteRefused("step:gold", &Refused{StepOutcome{Need: "gold", Why: "poor", Wake: "gold>=100"}})
 	if l = line(); !strings.Contains(l, " refusedStep=4") {
 		t.Fatalf("not cumulative: %s", l)
+	}
+	// a standing hold counts per tick in refusedHold and once in refusedHoldEp; a new reason is a second episode
+	for i := 0; i < 4; i++ {
+		g.r.noteRefused("hold:rest", &Refused{StepOutcome{Need: "rest", Why: "tired", Wake: "life"}})
+	}
+	if l = line(); !strings.Contains(l, " refusedHold=5") || !strings.Contains(l, " refusedHoldEp=1") {
+		t.Fatalf("ticks vs episodes: %s", l)
+	}
+	g.r.noteRefused("hold:rest", &Refused{StepOutcome{Need: "rest", Why: "hungry", Wake: "life"}})
+	if l = line(); !strings.Contains(l, " refusedHold=6") || !strings.Contains(l, " refusedHoldEp=2") {
+		t.Fatalf("reason change is not a new episode: %s", l)
 	}
 	// the reason changes: the ring restarts its count, the total keeps growing
 	g.r.noteRefused("step:gold", &Refused{StepOutcome{Need: "gold", Why: "broke", Wake: "gold>=100"}})
