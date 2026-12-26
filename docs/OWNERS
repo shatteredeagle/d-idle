@@ -215,6 +215,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/invariants.md  credit-runner  invdoc
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
@@ -289,6 +290,8 @@ internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/ammolean_test.go  credit-runner  ammolean
+internal/bot/ammowire_test.go  credit-runner  ammowire
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
@@ -305,6 +308,9 @@ internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/kitgate.go  credit-runner  ammowire
+internal/bot/leveling.go  credit-runner  ammolean
+internal/bot/leveling.go  credit-runner  ammowire
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
@@ -314,6 +320,8 @@ internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
+internal/bot/resource.go  credit-runner  ammolean
+internal/bot/resource.go  credit-runner  ammowire
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  stallroot2
