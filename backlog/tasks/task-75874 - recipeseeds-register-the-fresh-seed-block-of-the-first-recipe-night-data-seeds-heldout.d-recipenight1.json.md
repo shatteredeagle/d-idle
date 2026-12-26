@@ -1,10 +1,13 @@
 ---
 id: TASK-75874
-title: 'recipeseeds: register the fresh seed block of the first recipe night (data/seeds/heldout.d/recipenight1.json)'
-status: Proposed
+title: >-
+  recipeseeds: register the fresh seed block of the first recipe night
+  (data/seeds/heldout.d/recipenight1.json)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:38:00Z'
+updated_date: '2026-12-26T09:37:00Z'
 labels:
   - ops
   - chore

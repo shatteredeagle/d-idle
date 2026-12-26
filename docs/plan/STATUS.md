@@ -367,18 +367,15 @@
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
-| ammofirst | proposed | - | `internal/town/ammo.go`<br>`internal/town/ammofirst.go`<br>`internal/town/ammofirst_test.go`<br>`internal/town/chores.go`<br>`internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/resource/poverty.go`<br>`internal/resource/types.go`<br>`internal/resource/ammofirst_test.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoFirst.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
-| assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
-| pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| paldoorarms | proposed | - | `tools/provingground/arms.txt` | - |
+| capraise | proposed | - | `data/darklaunch-cap.json`<br>`docs/process/dark-launch.md` | - |
+| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -430,14 +427,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9dca771fb9 12-26 09:37 `Merge agent/capraise: Merge branch 'main' into capraise` (capraise)
+- aa8e6f1e36 12-26 09:31 `Merge branch 'main' into capraise` (-)
+- 95b8c2457c 12-26 09:25 `Merge agent/pr4pack: pr4pack: #1309 CodeRabbit round 2, head 2792478ac` (pr4pack)
+- 7a5e531336 12-26 09:25 `Merge agent/lab-cards-2026-12-26d: segrows: card for S2 segment rows from earned saves` (lab-cards-2026-12-26d)
 - f043c3b7ee 12-26 04:13 `Merge agent/ammofirst: Merge branch 'main' into ammofirst` (ammofirst)
 - b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
 - 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
 - 3b02a909c4 12-26 03:53 `Merge origin/main into ammofirst; re-pin config_hash 972aa41e0ce3` (-)
 - f2977cdd68 12-26 03:39 `Merge agent/paldoorknob: Merge branch 'main' into paldoorknob` (paldoorknob)
 - 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
-- 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
-- 8fcc2fa473 12-26 03:23 `Merge origin/main into agent/paldoorknob` (-)
-- 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
-- e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
 <!-- statusgen:end -->
