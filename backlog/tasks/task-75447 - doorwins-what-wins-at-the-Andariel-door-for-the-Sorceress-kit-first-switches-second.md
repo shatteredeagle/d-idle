@@ -1,7 +1,7 @@
 ---
 id: TASK-75447
 title: 'doorwins: what wins at the Andariel door for the Sorceress (kit first, switches second)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:03:00Z'
@@ -15,7 +15,8 @@ ordinal: 69242000
 card: "doorwins"
 no_milestone: "bot lane scoping card from the door grid"
 branch: agent/doorwins
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: offline
 result: scoping card and one-page note written; no code, no live run; not verified live

@@ -1,7 +1,7 @@
 ---
 id: TASK-74302
 title: 'relfix: didle-release sign and draft skipped when mac is skipped'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:47:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 68718000
 card: "relfix"
 branch: agent/relfix
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 live_check: "dispatch didle-release with the Mac job skipped (dry run): success = the sign and draft jobs still run after build"
 owns:
