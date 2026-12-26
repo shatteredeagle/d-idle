@@ -191,7 +191,6 @@ data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/baregoldproof.json  credit-runner  baregoldproof
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
-data/seeds/heldout.d/labpool-2027w01.json  credit-runner  labpool
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
@@ -571,8 +570,6 @@ tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-played.tsv  credit-runner  doorbarb
 tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/recipecheck.py  credit-runner  expmanifest
-tools/provingground/recipecheck.py  credit-runner  labpool
-tools/provingground/recipecheck_test.py  credit-runner  labpool
 tools/provingground/rowmetrics.py  credit-runner  attempts
 tools/provingground/rowmetrics_test.py  credit-runner  attempts
 tools/provingground/scenarios/  credit-runner  dxsetupflip
@@ -608,8 +605,6 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
-tools/provingground/seedpool.py  credit-runner  labpool
-tools/provingground/seedpool_test.py  credit-runner  labpool
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
