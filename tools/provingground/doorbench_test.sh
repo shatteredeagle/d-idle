@@ -84,4 +84,58 @@ for name, knobs in want.items():
     assert all(k.get(a) == b for a, b in knobs.items()), (name, k)
     assert all(k.get(a) == b for a, b in row["trigger"]["knobs"].items()), (name, "base knobs kept")
 P
+# barb-door (E3): plan lists 10 jobs per key, Apply merges boss.barbDoor over trigger.knobs
+out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,barb-door 2>&1)
+[ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 20 ] && echo "$out" | grep -q ' barb-door 7500$' && echo "$out" | grep -q ' barb-door 7509$' && ok "plan: 20 jobs for baseline, barb-door" || bad "plan barb-door: $out"
+python3 -I - "$repo" <<'P' && ok "barb-door: class Barbarian, boss.barbDoor=1 added over trigger.knobs" || bad "barb-door apply"
+import json, subprocess, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]["barb-door"]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+assert v["classes"] == ["Barbarian"] and v["seed_block"] == "baseline" and v["knobs"] == {"boss.barbDoor": 1}
+assert "carryAntidotes 8" in v["note"] and "pullMinPct 80" in v["note"]
+p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", "barb-door"], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+assert p.returncode == 0, p.stderr
+k = json.loads(p.stdout)["trigger"]["knobs"]
+assert k.get("boss.barbDoor") == 1 and all(k.get(a) == b for a, b in row["trigger"]["knobs"].items())
+P
+# noop-a / noop-b (aavars): no-op controls; A/A on the baseline seeds, repeat on slot2; door-apply of noop-a is exactly the baseline row
+out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,noop-a,noop-b 2>&1)
+[ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 30 ] && echo "$out" | grep -q ' noop-a 7500$' && echo "$out" | grep -q ' noop-b 7510$' && echo "$out" | grep -q ' noop-b 7519$' && ! echo "$out" | grep -q ' noop-b 750[0-9]$' && ok "plan: 30 jobs, noop-b on seeds 7510-7519" || bad "plan noop: $out"
+python3 -I - "$repo" <<'P' && ok "noop-a applies to exactly the baseline row (only the variant name differs); folders do not collide" || bad "noop apply"
+import json, subprocess, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]
+for n, blk in (("noop-a", "baseline"), ("noop-b", "slot2")):
+    assert v[n]["seed_block"] == blk and not v[n].get("knobs") and not v[n].get("build") and not v[n].get("stage") and "classes" not in v[n], n
+    assert "no-op control: identical to baseline" in v[n]["note"], n
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+def ap(n):
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+b, a = ap("baseline"), ap("noop-a")
+diff = {k for k in set(a) | set(b) if a.get(k) != b.get(k)}
+assert diff <= {"variant", "id"}, diff
+for x in (a, b): x.pop("id"); x.pop("variant")
+assert a == b, "rows differ beyond id and variant name"
+# result folders are KEY-VARIANT-SEED: distinct names for the same key+seed
+assert len({"k-%s-7500" % n for n in ("baseline", "noop-a")}) == 2
+P
+# badvars: the two stronger known-bad controls (no-kit, half-life): 10 jobs each for the Paladin key, and door-apply writes the stage
+out=$(env "$D" plan --keys pal-earned-before-andariel-2628=Paladin --variants no-kit,half-life 2>&1)
+[ "$(echo "$out" | grep -c '^pal-earned-before-andariel-2628 Paladin no-kit ')" = 10 ] && [ "$(echo "$out" | grep -c '^pal-earned-before-andariel-2628 Paladin half-life ')" = 10 ] && ok "plan: 10 Paladin jobs each for no-kit and half-life" || bad "plan badvars: $out"
+python3 -I - "$repo" <<'P' && ok "no-kit writes clear_kit, half-life writes life_pct 50 (bench_stage, Unverified)" || bad "badvars apply"
+import json, subprocess, sys
+r = sys.argv[1]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+row["pre"]["from_save"] = "pal-earned-before-andariel-2628"
+def ap(n):
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+k, h = ap("no-kit"), ap("half-life")
+assert k["pre"]["clear_kit"] and k["pre"]["bench_stage"] and not k["pre"].get("belt") and not k["pre"].get("pack") and k["expect_label"] == "Unverified", k["pre"]
+assert h["pre"]["life_pct"] == 50 and h["pre"]["bench_stage"] and not h["pre"].get("clear_kit") and h["expect_label"] == "Unverified", h["pre"]
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }

@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+AGENTS.md  credit-runner  prequeue
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -154,8 +155,6 @@ cmd/d2bot/boss_test.go  credit-runner  barbdoor
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
-cmd/d2bot/d2dwire.go  credit-runner  portalnow
-cmd/d2bot/d2dwire_test.go  credit-runner  portalnow
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
@@ -163,7 +162,6 @@ cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2drill/portal_copy.go  credit-runner  barbdoor
-cmd/d2drill/portal_copy.go  credit-runner  portalnow
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
@@ -171,6 +169,8 @@ cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
+cmd/d2scenario/stall.go  credit-runner  stallv2
+cmd/d2scenario/stall_test.go  credit-runner  stallv2
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
@@ -188,7 +188,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
-data/darklaunch/bot.portalNoWait.json  credit-runner  portalnow
+data/doorbench/variants.json  credit-runner  badvars
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -230,8 +230,8 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  barbdoor
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
-docs/knobs.md  credit-runner  portalnow
 docs/pause.md  credit-runner  dxpausemenu
+docs/prequeue.md  credit-runner  prequeue
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
 docs/probes/  live-agent  skp-paladin-hammerdinzeal
@@ -312,7 +312,6 @@ internal/boss/run.go  credit-runner  barbdoor
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
-internal/bot/ammowire_test.go  credit-runner  ammowire
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
@@ -329,9 +328,7 @@ internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
-internal/bot/kitgate.go  credit-runner  ammowire
 internal/bot/leveling.go  credit-runner  ammolean
-internal/bot/leveling.go  credit-runner  ammowire
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
@@ -342,7 +339,6 @@ internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/resource.go  credit-runner  ammolean
-internal/bot/resource.go  credit-runner  ammowire
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  stallroot2
@@ -414,7 +410,6 @@ internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
-internal/env/tuning_bot.go  credit-runner  portalnow
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
@@ -526,8 +521,14 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
+internal/scenario/doorbench.go  credit-runner  badvars
+internal/scenario/doorbench_test.go  credit-runner  badvars
+internal/scenario/earned.go  credit-runner  badvars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
+internal/scenario/scenario.go  credit-runner  badvars
+internal/scenario/scenario.go  credit-runner  stallv2
+internal/scenario/setup.go  credit-runner  badvars
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -549,11 +550,11 @@ internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  barbdoor
 release/gates.json  credit-runner  census1-bot
-release/gates.json  credit-runner  portalnow
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
+tools/ci/tests/preflight_local_test.sh  credit-runner  prequeue
 tools/d2ddet/pair.sh  credit-runner  detpair
 tools/d2ddet/pair_test.sh  credit-runner  detpair
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
@@ -565,18 +566,30 @@ tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/preflight-local.sh  credit-runner  pfstamp
+tools/preflight-local.sh  credit-runner  prequeue
+tools/preflight-sentinels.txt  credit-runner  prequeue
 tools/preflight_local_test.sh  credit-runner  pfstamp
+tools/prequeue.sh  credit-runner  prequeue
+tools/prequeue_test.sh  credit-runner  prequeue
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
+tools/provingground/andyrecert.sh  credit-runner  stallv2
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
+tools/provingground/doorbench_test.sh  credit-runner  badvars
+tools/provingground/exp/README.md  credit-runner  expreport
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
+tools/provingground/exp/exp_test.py  credit-runner  launchfail
 tools/provingground/exp/launch.sh  credit-runner  expmanifest
+tools/provingground/exp/launch.sh  credit-runner  launchfail
 tools/provingground/exp/manifest.py  credit-runner  expmanifest
+tools/provingground/exp/manifest.py  credit-runner  launchfail
+tools/provingground/exp/report.py  credit-runner  expreport
+tools/provingground/exp/report_test.py  credit-runner  expreport
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  credit-runner  doorbarb
@@ -620,6 +633,8 @@ tools/provingground/scenarios/tiers.json  credit-runner  segrows
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
+tools/provingground/stallreplay.py  credit-runner  stallv2
+tools/provingground/stallreplay_test.py  credit-runner  stallv2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient

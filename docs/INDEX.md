@@ -701,6 +701,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
+- [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 
 `prior-art/`
 

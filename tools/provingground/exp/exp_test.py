@@ -59,6 +59,13 @@ class T(unittest.TestCase):
                         ("andyrecert", "#!/bin/bash\n")):
             open(self.p(n), "w").write(body)
             os.chmod(self.p(n), 0o755)
+        pin8 = mf.re.search(r'"commit": *"([0-9a-f]{8})', open(os.path.join(HERE, "..", "..", "..", "release", "fork-pins.json")).read()).group(1)
+        self.engine = self.p("d2d.t-%s-linuxbuild" % pin8)
+        open(self.engine, "w").write("#!/bin/sh\n")
+        os.chmod(self.engine, 0o755)
+        os.makedirs(self.p("pgdata"))
+        open(self.p("reap"), "w").write("#!/bin/bash\necho \"$*\" >> \"$FAKE_LOG.reap\"\n")
+        os.chmod(self.p("reap"), 0o755)
         open(self.p("load.txt"), "w").write("40\n10\n")
         open(self.p("load.sh"), "w").write('#!/bin/bash\nf=%s\nl=$(head -1 "$f"); [ "$(wc -l < "$f")" -le 1 ] || sed -i 1d "$f"; echo "$l"\n' % self.p("load.txt"))
         os.chmod(self.p("load.sh"), 0o755)
@@ -73,7 +80,9 @@ class T(unittest.TestCase):
     def run_launch(self, *args, **kw):
         env = dict(os.environ, EXP_AGENTRUN=self.p("agentrun"), EXP_STOPREAD=self.p("stopread"), EXP_ANDYRECERT=self.p("andyrecert"),
                    EXP_LOAD_CMD=self.p("load.sh"), EXP_SLEEP="sleep", EXP_POLL="0.1", EXP_POOL=self.p("pool.json"), EXP_ARMS=self.p("arms.txt"),
-                   EXP_LEDGER=self.p("ledger.jsonl"), D2D_PROCS_DIR=self.p("procs"), FAKE_LOG=self.p("log.txt"), EXP_MAX_WAIT_S="60")
+                   EXP_LEDGER=self.p("ledger.jsonl"), D2D_PROCS_DIR=self.p("procs"), FAKE_LOG=self.p("log.txt"), EXP_MAX_WAIT_S="60",
+                   EXP_AGENTREAP=self.p("reap"), EXP_START_WAIT="3", PG_D2D_BIN=self.engine, PG_DATA=self.p("pgdata"))
+        env.pop("ANDY_WIN_END", None)
         env.update(kw)
         return subprocess.run(["bash", os.path.join(HERE, "launch.sh"), self.write()] + list(args), capture_output=True, text=True, env=env, timeout=60)
 
@@ -116,6 +125,24 @@ class T(unittest.TestCase):
         self.assertIn("andyrecert-ROW-101", r.stdout)
         self.assertFalse(os.path.exists(self.p("ledger.jsonl")))
         self.assertFalse(os.path.exists(self.p("log.txt")))
+
+    def test_sentinel_is_one_run_not_one_arm(self):
+        self.m["arms"][0]["seeds"] = 3
+        self.m["arms"][1]["seeds"] = 1
+        r = self.run_launch("--go", "--out", self.p("out"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        arm = open(os.path.join(self.p("out"), "ARM.txt")).read()
+        self.assertEqual(arm.count("sentinel yes"), 1)
+        self.assertEqual(open(os.path.join(self.p("out"), "SENTINEL")).read().strip(), "ROW-101")
+
+    def test_dry_run_sentinel_printed_once(self):
+        self.m["arms"][0]["seeds"] = 3
+        self.m["arms"][1]["seeds"] = 1
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.count("sentinel=1"), 1)
+        self.assertEqual(r.stdout.count("sentinel=0"), 3)
+        self.assertIn("arm ctl seed 101 sentinel=1", r.stdout)
 
     def test_refused_manifest_starts_nothing(self):
         self.m["arms"][0].pop("cap_vmin")
@@ -173,6 +200,44 @@ class T(unittest.TestCase):
         r = self.run_launch("--out", self.p("o"))
         self.assertEqual(r.returncode, 1)
         self.assertIn("not registered", r.stderr)
+
+    def test_engine_env_refused_naming_the_variable(self):
+        good = {"PG_D2D_BIN": self.engine, "PG_DATA": self.p("pgdata")}
+        self.assertEqual(mf.engine_check(self.m, good), [])
+        r = mf.engine_check(self.m, {"PG_DATA": self.p("pgdata")})
+        self.assertTrue(r and "PG_D2D_BIN" in r[0], r)
+        r = mf.engine_check(self.m, dict(good, PG_D2D_BIN=self.p("d2d.deadbeef")))
+        self.assertTrue(any("PG_D2D_BIN" in x and "shipped engine" in x for x in r), r)
+        r = mf.engine_check(self.m, dict(good, PG_D2D_BIN=self.engine + "x"))
+        self.assertTrue(any("existing executable" in x for x in r), r)
+        r = mf.engine_check(self.m, dict(good, PG_DATA=self.p("nope")))
+        self.assertTrue(any("PG_DATA" in x for x in r), r)
+        r = mf.engine_check(self.m, dict(good, ANDY_WIN_END="12:00", ANDY_LONG_RUN="yes"))
+        self.assertTrue(any("ANDY_I_HAVE_OWNER_GO" in x for x in r), r)
+        self.m["env"]["ANDY_I_HAVE_OWNER_GO"] = "yes"
+        self.assertEqual(mf.engine_check(self.m, dict(good, ANDY_WIN_END="12:00")), [])
+        os.makedirs(self.p("bin"))
+        os.rename(self.engine, os.path.join(self.p("bin"), os.path.basename(self.engine)))
+        self.assertEqual(mf.engine_check(self.m, {"LABFORK": self.d, "PG_DATA": self.p("pgdata")}), [])
+
+    def test_launch_refuses_without_engine(self):
+        r = self.run_launch("--go", "--out", self.p("o"), PG_D2D_BIN="")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("PG_D2D_BIN", r.stderr)
+        self.assertFalse(os.path.exists(self.p("log.txt")) or os.path.exists(self.p("ledger.jsonl")))
+
+    def test_arm_failing_at_start_stops_the_night(self):
+        # fake slot that registers, prints the andyrecert: error like the real arm 1 of the first night, and exits at once
+        open(self.p("agentrun"), "w").write(FAKE_AGENTRUN.replace("sleep 0.4 &", 'echo "andyrecert: PG_D2D_BIN must be a build of the shipped engine x, got \'\'" >&2\nsleep 0.2 &'))
+        import time
+        t = time.time()
+        r = self.run_launch("--go", "--out", self.p("o"))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertLess(time.time() - t, 20)
+        self.assertIn("failed to start: andyrecert: PG_D2D_BIN must be", r.stderr)
+        self.assertEqual(len(open(self.p("log.txt")).read().splitlines()), 1)  # arm 2 never started
+        reaped = open(self.p("log.txt.reap")).read().split()
+        self.assertEqual(reaped, ["andyrecert-ROW-101", "andyrecert-ROW-102", "andyrecert-ROW-103"])
 
 
 if __name__ == "__main__":

@@ -1,10 +1,13 @@
 ---
 id: TASK-75877
-title: 'portalnow: dark knob, click the pack town portal without the stale busy-mode wait'
-status: Proposed
+title: >-
+  portalnow: dark knob, click the pack town portal without the stale busy-mode
+  wait
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:57:00Z'
+updated_date: '2026-12-26T18:27:00Z'
 labels:
   - bot
   - feature
