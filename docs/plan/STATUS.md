@@ -364,6 +364,7 @@
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| minuteredfix | proposed | - | `internal/bot/minute_signals_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -415,6 +416,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c956f19d5 12-25 21:45 `Merge agent/minuteredfix: Merge branch 'main' into minuteredfix` (minuteredfix)
+- c81aa8b51d 12-25 21:42 `Merge branch 'main' into minuteredfix` (-)
 - 358619d88a 12-25 21:02 `Merge agent/mainred: weaponstatefix: TestWeaponStateOf skips without game tables (main red)` (mainred)
 - 30c71f5c82 12-25 19:58 `Merge agent/builddrift3: Merge branch 'main' into builddrift3` (builddrift3)
 - 7acd52dd0a 12-25 19:54 `Merge branch 'main' into builddrift3` (-)
@@ -423,6 +426,4 @@
 - 57e402bbeb 12-25 19:12 `Merge agent/escapetotal: Merge branch 'main' into escapetotal` (escapetotal)
 - 05888f9fab 12-25 19:08 `Merge branch 'main' into escapetotal` (-)
 - 1fefb68ddf 12-25 18:58 `Merge agent/tspilotlines: Merge branch 'main' into tspilotlines` (tspilotlines)
-- e7d9b40cc5 12-25 18:53 `Merge branch 'main' into tspilotlines` (-)
-- e9f476a259 12-25 18:43 `Merge agent/tslogweapon: Merge branch 'main' into tslogweapon` (tslogweapon)
 <!-- statusgen:end -->
