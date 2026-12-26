@@ -25,6 +25,7 @@ import (
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/supply"
 	"d2lod-bot/internal/task"
+	"d2lod-bot/internal/town"
 )
 
 // Merc wiring for the d2d bot loop (docs/merc-wire.md). Everything here is behind the knob merc.enabled (default 0):
@@ -1015,6 +1016,16 @@ const mercSkipGap = 2 * time.Minute
 type mercTown struct {
 	bot.Townsman
 	w *mercWire
+}
+
+// AmmoFirst forwards the wrapped town's ammo restock price (bot.ammoNeeder), UNKNOWN-safe: no ammo line when the wrapped town has none.
+func (t *mercTown) AmmoFirst(s *d2.Snapshot, act int) town.AmmoNeed {
+	if an, ok := t.Townsman.(interface {
+		AmmoFirst(*d2.Snapshot, int) town.AmmoNeed
+	}); ok {
+		return an.AmmoFirst(s, act)
+	}
+	return town.AmmoNeed{}
 }
 
 // TakePortalCancelled forwards the wrapped town's flag (bot/portalretry.go).

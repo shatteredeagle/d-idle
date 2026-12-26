@@ -361,3 +361,6 @@ func (a townAdapter) BackToField(ctx context.Context, level int) error {
 func (a townAdapter) WalkToField(ctx context.Context, level int) error {
 	return a.t.WalkToField(ctx, level)
 }
+
+// AmmoFirst prices the ammo restock for the bot's resource input (bot.ammoNeeder; without it the knob town.ammoFirst is silently off).
+func (a townAdapter) AmmoFirst(s *d2.Snapshot, act int) town.AmmoNeed { return a.t.AmmoFirst(s, act) }

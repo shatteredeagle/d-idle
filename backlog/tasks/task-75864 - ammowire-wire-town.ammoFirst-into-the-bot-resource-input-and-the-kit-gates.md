@@ -30,6 +30,11 @@ owns:
   - "internal/bot/resource.go"
   - "internal/bot/kitgate.go"
   - "internal/bot/ammowire_test.go"
+  - "cmd/d2bot/adapters.go"
+  - "cmd/d2bot/d2dwire.go"
+  - "cmd/d2bot/mercwire.go"
+  - "cmd/d2drill/portal_copy.go"
+  - "internal/bot/broke.go"
 exclusive: []
 contracts: []
 knob:
