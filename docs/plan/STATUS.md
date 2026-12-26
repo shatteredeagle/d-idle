@@ -350,18 +350,28 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
+| revivemode-cell | proposed | - | `tools/emu/revivemode_d2d.py`<br>`tools/emu/revivemode_d2d.sh` | - |
+| act2fam-cells | proposed | - | `tools/emu/act2fam_cells.py`<br>`tools/emu/act2fam_cells.sh` | - |
+| act5ai-cells | proposed | - | `tools/emu/act5ai_cells.py`<br>`tools/emu/act5ai_cells.sh` | - |
+| ledgerfresh | proposed | - | `docs/coverage/ledger.tsv`<br>`docs/coverage/rule-coverage.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
 | tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| threatguard | deferred | - | `backlog/tasks/` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
+| tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
+| tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
-| invclock | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
+| ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
+| recipearms | proposed | - | `tools/provingground/arms.txt` | - |
+| decompq | proposed | - | `docs/decomp-queue.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -413,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 8e026fcec9 12-25 22:42 `Merge agent/invclock: Merge branch 'main' into invclock` (invclock)
-- 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
-- ea2f9ad89f 12-25 22:31 `Merge agent/builddrift4: Merge branch 'main' into builddrift4` (builddrift4)
-- 4f89c687dc 12-25 22:30 `Merge agent/mergeqtables: Merge branch 'main' into mergeqtables` (mergeqtables)
-- 6534f530df 12-25 22:30 `Merge agent/tspilot1: Merge branch 'main' into tspilot1` (tspilot1)
-- a3a416fe2b 12-25 22:25 `Merge branch 'main' into builddrift4` (-)
-- 8b98505d70 12-25 22:25 `Merge branch 'main' into mergeqtables` (-)
-- afac8d4c0a 12-25 22:25 `Merge branch 'main' into tspilot1` (-)
-- 44e1b8dd4d 12-25 22:21 `Merge agent/tspanelflat: Merge branch 'main' into tspanelflat` (tspanelflat)
-- ce06a8c8a5 12-25 22:21 `Merge agent/tsbackfill: Merge branch 'main' into tsbackfill` (tsbackfill)
+- d4181b1456 12-26 01:06 `Merge agent/threatcard: Merge branch 'main' into threatcard` (threatcard)
+- 9d2e50fd16 12-26 01:03 `Merge branch 'main' into threatcard` (-)
+- 779264f45c 12-26 01:03 `Merge agent/lanecards1226: Merge branch 'main' into lanecards1226` (lanecards1226)
+- 68159a9f95 12-26 01:00 `Merge branch 'main' into lanecards1226` (-)
+- 3ed3e38c9f 12-26 01:00 `Merge agent/invdoc: Merge branch 'main' into invdoc` (invdoc)
+- 6078f5de4f 12-26 00:57 `Merge branch 'main' into invdoc` (-)
+- 4708f4ad48 12-26 00:53 `Merge agent/verifyclass: Merge branch 'main' into verifyclass` (verifyclass)
+- ca45398050 12-26 00:27 `Merge branch 'main' into lanecards1226` (-)
+- 121242ce00 12-26 00:27 `Merge branch 'main' into invdoc` (-)
+- 1a57cf03d5 12-25 23:47 `Merge branch 'main' into verifyclass` (-)
 <!-- statusgen:end -->
