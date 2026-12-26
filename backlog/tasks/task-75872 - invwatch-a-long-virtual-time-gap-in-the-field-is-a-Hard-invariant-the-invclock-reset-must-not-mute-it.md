@@ -17,8 +17,8 @@ no_milestone: "reassess of invclock 75857 (lane-decomp ctrlsock-rootcause 2026-1
 branch: agent/invwall
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: new Hard row call-stall (600 s gap in the field, once per gap); invclock reset kept; no-state-read unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned arm where one call runs long in the field: the log carries the hard invariant with the gap, the arm goes RED; normal arms stay green"
@@ -28,6 +28,7 @@ owns:
   - "internal/bot/invariants_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 -run Invariant ./internal/bot ok (TestInvariantCallStall, TestInvariantClockStepIsNotAStall)
 ---
 
 ## Description
@@ -38,8 +39,8 @@ Coordinator 2026-12-25 + lane-decomp final (doc ~/.cache/tick/ctrlsock-rootcause
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 invclock keeps restarting the since-timers across a clock step (no false mode-no-exit/xp-frozen), AND a virtual gap above 600 s between two ticks while the hero was in the field raises ONE Hard invariant hit naming the gap, state, step (the livelock symptom of SXPC6683: stuckFor 33382 s unnoticed); no-state-read (30 s, not Hard) stays as is
-- [ ] #2 Rig test: a 33383 s step in the field fires the Hard hit once; a 300 s gap in town or a 100 s gap in the field does not; two states/heroes; the invclock tests still pass
-- [ ] #3 go vet and go test -p 1 -run Invariant ./internal/bot pass; docs/invariants.md row needed? if yes STOP and name it
+- [x] #1 invclock keeps restarting the since-timers across a clock step (no false mode-no-exit/xp-frozen), AND a virtual gap above 600 s between two ticks while the hero was in the field raises ONE Hard invariant hit naming the gap, state, step (the livelock symptom of SXPC6683: stuckFor 33382 s unnoticed); no-state-read (30 s, not Hard) stays as is
+- [x] #2 Rig test: a 33383 s step in the field fires the Hard hit once; a 300 s gap in town or a 100 s gap in the field does not; two states/heroes; the invclock tests still pass
+- [x] #3 go vet and go test -p 1 -run Invariant ./internal/bot pass; docs/invariants.md row needed? if yes STOP and name it
 - [ ] #4 Live check: an Earned arm where one call runs long in the field: the log carries the hard invariant with the gap, the arm goes RED; normal arms stay green (live check)
 <!-- AC:END -->
