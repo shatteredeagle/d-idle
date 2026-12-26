@@ -1,7 +1,7 @@
 ---
 id: TASK-75463
 title: 'cgdeploy: codegraph usage recording, init helper and counter for the 2027-01-19 review'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:56:00Z'
@@ -15,7 +15,8 @@ ordinal: 69248000
 card: "cgdeploy"
 no_milestone: "owner decision 2026-12-22: keep codegraph as optional helper (TASK-75419), deploy for usage data"
 branch: agent/cgdeploy
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: offline
 result: init helper, counter and doc lines merged, offline shell tests pass; not verified live

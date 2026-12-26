@@ -1,7 +1,7 @@
 ---
 id: TASK-19200
 title: 'fightdesk: the real desk fills the Fighting merc and gear lines'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T12:00:00Z'
@@ -17,8 +17,8 @@ ordinal: 15002200
 card: "fightdesk"
 no_milestone: "follows fightmerc (TASK-18300)"
 branch: agent/fightdesk
-lane: next
-lane_note: "TestLoadoutMercAndGear covers the desk; the live read has not been compared with the game"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 live_check: "A running hero (Earned Paladin run or the packaged app): GET /api/loadout summary lines Mercenary and Gear show the hired merc type/level/alive and worn weapon, armor and lowest base tier; success: values match the in-game merc sheet and equipment, an unread part says 'not read yet'. Fixture tests only so far."
 wireframe: n/a
 verified: U

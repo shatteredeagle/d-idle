@@ -3,7 +3,7 @@ id: TASK-75321
 title: >-
   prochyg: hygiene ratchet as a hermetic delta against main, check.sh path
   filter for self-tests
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:45:00Z'
@@ -18,7 +18,8 @@ ordinal: 69192000
 card: "prochyg"
 no_milestone: "process wave R1"
 branch: agent/prochyg
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: U
 owns:

@@ -179,6 +179,9 @@ type BotTuning struct {
 	// CastGuardMode [dark-launch] the portal cast guard: 0 today's (expected damage, else the count rule), 1 the count rule only,
 	// 2 never block, 3 the one estimator of card guardone (card guardone; docs/probes/safereplay-2026-12-18.md: the damage rule predicts about 600 times the loss).
 	CastGuardMode int
+	// PortalNoWait [dark-launch] 1 clicks the pack town portal at once in any player mode (game.exe opens it on the click
+	// tick, decomp row 25); 0 waits up to 2 s for a busy mode to end first.
+	PortalNoWait int
 	// DeathPauseResumeMin [dark-launch] minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
 	DeathPauseResumeMin int
 
@@ -231,6 +234,8 @@ func botKnobs() []Knob {
 			Desc: "[dark-launch] 1 reads the monstats damage columns as percentages of the monlvl DM row of the monster level (what game.exe does) in the portal cast guard and in bot.shooterKillMin; 0 reads them as points, which overstates a hit about 12 times at monster level 12 and 4 times at 40. With 1 the guard blocks far fewer casts at the same bot.portalHitMs and bot.portalLifePct; to keep today's blocking divide bot.portalLifePct by the ratio, or lower bot.portalHitMs (docs/research/monster-damage-units-2026-12-08.md section 5). An unknown monster or monlvl row falls back to the count rule."},
 		{Key: "bot.castGuardMode", Label: "Portal cast guard mode", Unit: "mode", Default: 0, Min: 0, Max: 3, NoHandicap: true,
 			Desc: "[dark-launch] The portal cast guard of every path that asks it (early, crowd, far crowd, abort, potionless): 0 = today's rule (expected damage over bot.portalCastMs + bot.portalWalkMs against bot.portalLifePct of life, else the count rule); 1 = the count rule only (resource.CastAdjacentMax attackers within combat.crowdAdjacent block the cast); 2 = never block; 3 = one estimator for every portal path (the danger score's HitDamage over the measured 3.5 s cast-to-zone time, melee reach combat.dangerMeleeReach, the count rule on that reach when a damage term is missing) and one waiver (a softcore hero at or below its chicken line casts anyway). The replay of 641 deaths (docs/probes/safereplay-2026-12-18.md) found the damage rule predicting a median 5426 points over 6 s against 2.3 observed, so 0 refuses by construction."},
+		{Key: "bot.portalNoWait", Label: "Portal click without busy wait", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1 clicks the town portal scroll or tome at once whatever the player is doing (hit recovery, attack, cast, block); 0 = today: wait up to 2 s for the player to leave those modes, then give up as busy. game.exe has no cast for the pack click and opens the portal on the click tick in any mode (S, decomp row 25, V run 108,000 cases); whether the lab d2d binary does the same is U until a lab pair. A dead player still refuses at once."},
 		{Key: "bot.tickMs", Label: "Decision period", Unit: "ms", Default: 100, Min: 100, Max: 1000,
 			Desc: "How often the bot re-plans between actions. Slower means more idle gaps."},
 		{Key: "bot.watchMs", Label: "Watch period", Unit: "ms", Default: 50, Min: 50, Max: 300,

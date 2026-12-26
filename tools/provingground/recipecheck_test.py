@@ -135,5 +135,61 @@ class T(unittest.TestCase):
         self.assertEqual(rec["version"], "didle.recipe/1")
 
 
+
+class PoolT(T):
+    """Weekly pool (card labpool): a drawn seed checks OK, a spent or undrawn one is refused."""
+
+    def setUp(self):
+        super().setUp()
+        os.makedirs(os.path.join(self.d, "data/seeds/heldout.d"))
+        json.dump({"labpool-t": {"registered_before_any_run": True, "seeds": [101, 102, 103, 104]}},
+                  open(os.path.join(self.d, "data/seeds/heldout.d/labpool-t.json"), "w"))
+        self.a.seed_ledger = os.path.join(self.d, "seed-ledger.jsonl")
+        self.rec = copy.deepcopy(BASE)
+        self.rec["manifest"] = "c" * 16
+        self.rec["groups"][0]["seeds"] = [101, 102]
+        self.rec["groups"][1]["seeds"] = [103]
+
+    def draw(self, exp, manifest, rows):
+        with open(self.a.seed_ledger, "a") as f:
+            for s in rows:
+                f.write(json.dumps({"seed": s, "experiment": exp, "manifest": manifest, "pool": "labpool-t"}) + "\n")
+
+    def test_drawn_seeds_ok(self):
+        self.draw("e1", "c" * 16, [101, 102, 103])
+        self.assertEqual(self.run_check(self.rec), [])
+
+    def test_undrawn_pool_seed_refused(self):
+        self.draw("e1", "c" * 16, [101, 102])
+        self.assertTrue(any("pool seed 103 was not drawn" in b for b in self.run_check(self.rec)))
+
+    def test_seed_spent_by_another_experiment(self):
+        self.draw("e1", "c" * 16, [101, 102])
+        self.draw("other", "d" * 16, [103])
+        bad = self.run_check(self.rec)
+        self.assertTrue(any("pool seed 103 was drawn by experiment other" in b for b in bad))
+        self.assertFalse(any("101" in b for b in bad))
+
+    def test_pool_seed_not_given_to_a_count(self):
+        r = copy.deepcopy(BASE)
+        r["groups"][0]["seeds"] = 3
+        r["groups"][1]["seeds"] = 2
+        self.assertEqual(self.run_check(r), [])
+        self.reg(1, 2, 3, 4, 5, 6)
+        os.remove(os.path.join(self.d, "data/seeds/heldout.d/labpool-t.json"))
+        json.dump({"labpool-t": {"registered_before_any_run": True, "seeds": [1, 2, 3, 4, 5, 6]}},
+                  open(os.path.join(self.d, "data/seeds/heldout.d/labpool-t.json"), "w"))
+        self.assertTrue(any("only" in b and "exist" in b for b in self.run_check(r)))
+
+    def test_unregistered_seed_still_refused(self):
+        self.draw("e1", "c" * 16, [101, 102, 103])
+        self.rec["groups"][0]["seeds"] = [101, 999]
+        self.assertTrue(any("999 is not in the register" in b for b in self.run_check(self.rec)))
+
+    def test_unregistered_pool_file(self):
+        json.dump({"labpool-t": {"seeds": [101]}}, open(os.path.join(self.d, "data/seeds/heldout.d/labpool-t.json"), "w"))
+        self.assertTrue(any("seed pool" in b for b in self.run_check(self.rec)))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -62,6 +62,20 @@
    },
    "seed_block": "baseline"
   },
+  "no-kit": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. no potions at all at the door: belt and pack emptied (stage clear_kit), nothing given",
+   "stage": {
+    "clear_kit": true
+   },
+   "seed_block": "baseline"
+  },
+  "half-life": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. the hero starts the door fight at about 50 percent life (stage life_pct, `debug hit` after the setup verbs); snapshot kit kept",
+   "stage": {
+    "life_pct": 50
+   },
+   "seed_block": "baseline"
+  },
   "merc-on": {
    "note": "a level-18 Act 1 Rogue (hireling id 0) hired at the door",
    "stage": {
@@ -222,6 +236,46 @@
     ]
    },
    "seed_block": "baseline"
+  },
+  "leave-guard": {
+   "note": "ONE-OFF: owner exception (2026-12-26) for bot.castGuardMode=2 on the Barbarian door bench only; no default promotion without a new owner decision; remove this variant after the experiment. Existing dark knobs combat.leaveTime=1 and bot.castGuardMode=2.",
+   "knobs": {
+    "combat.leaveTime": 1,
+    "bot.castGuardMode": 2
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "baregold-door": {
+   "note": "baregoldproof design at the door: no-potion home trigger 70 percent and class supply rows on, existing dark knobs combat.noPotionHomePct=70 and town.classSupply=1",
+   "knobs": {
+    "combat.noPotionHomePct": 70,
+    "town.classSupply": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "barb-door": {
+   "note": "E3 of the Barbarian levers, dark knob boss.barbDoor (hash 9f37abfb88d4, merged #4409): the Barbarian restock door line; the restock visit also counts carryAntidotes 8 and pullMinPct 80, so a Barbarian with fewer than 8 antidotes or under 80 percent life also goes to town",
+   "knobs": {
+    "boss.barbDoor": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "noop-a": {
+   "note": "no-op control: identical to baseline; A/A and repeat trust tests (owner 2026-12-26); must read like baseline within the Wilson interval. Same seeds as baseline (A/A).",
+   "seed_block": "baseline"
+  },
+  "noop-b": {
+   "note": "no-op control: identical to baseline; A/A and repeat trust tests (owner 2026-12-26); must read like baseline within the Wilson interval. New seeds (slot2, repeat test).",
+   "seed_block": "slot2"
   }
  }
 }

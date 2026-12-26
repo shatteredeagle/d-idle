@@ -1,7 +1,7 @@
 ---
 id: TASK-75469
 title: 'bossready-ui: act meter and boss readiness line on the Live quest strip'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:26:00Z'
@@ -18,7 +18,8 @@ branch: agent/board-1223b
 result: 'Live quest strip shows act meter and boss readiness line from bossReady, wired through QuestBoard.raw and LivePanel; meter only when absent. Not verified live; goldens not regenerated (Linux), AC3 open.'
 partial: true
 partial_reason: "card only, work not started; stays open after the board batch merges"
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 verify: live
 owns:

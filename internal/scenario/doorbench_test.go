@@ -266,3 +266,28 @@ func TestDoorVariantsOnCommittedRows(t *testing.T) {
 		}
 	}
 }
+
+// The known-bad controls no-kit and half-life validate on the from_save row and build the verbs that do the damage.
+func TestDoorKnownBadControls(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	for _, name := range []string{"no-kit", "half-life"} {
+		s, err := v.Apply(doorBase(t), name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		su, err := BuildSetup(s, s.Matrix.Classes[0], s.Matrix.Seeds[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		var clear bool
+		for _, vb := range su.Verbs {
+			clear = clear || vb.Line == "debug clearinv"
+		}
+		if clear != (name == "no-kit") || (su.LifePct == 50) != (name == "half-life") {
+			t.Errorf("%s: clearinv %v life_pct %d", name, clear, su.LifePct)
+		}
+	}
+}

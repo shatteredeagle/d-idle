@@ -3,7 +3,7 @@ id: TASK-75504
 title: >-
   safetybands: STUDY ONLY, SoloLeveling safety thresholds per class versus ours,
   ranked change list
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:50:00Z'
@@ -18,7 +18,8 @@ ordinal: 69273000
 card: "safetybands"
 no_milestone: "study first, fbsafety S-6; no code or data edits"
 branch: agent/safetybands
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc only; not verified live"

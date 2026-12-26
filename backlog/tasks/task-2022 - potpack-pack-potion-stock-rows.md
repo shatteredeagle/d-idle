@@ -1,7 +1,7 @@
 ---
 id: TASK-2022
 title: 'potpack: class and level rows for the pack potion stock (healing and mana)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 2022000
 card: "potpack"
 branch: agent/potpack
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 evidence: "reference docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md; go test -p 1 ./internal/env ./internal/loot (TestPackStock: Sorceress and Paladin at three levels, unknown class, knob 0)"
 verified: U
 owns:

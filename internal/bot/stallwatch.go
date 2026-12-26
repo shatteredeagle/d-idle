@@ -22,22 +22,29 @@ const (
 	schedGap  = 500 * time.Millisecond // a tick later than schedTick plus this logs "sched: late tick"
 )
 
-// Card stalldump2 (SXPR6394: a 28035 s stall whose only dumps were taken after it ended): when the runner loop has not
-// started an iteration for stallDumpAfter of wall time, the watch writes ONE goroutine dump per episode, at most
-// stallDumpMax per run. Observational only.
+// Card stalldump2 (SXPR6394: a 28035 s stall whose only dumps were taken after it ended) and stallhot (a hot loop of fast
+// control-socket calls always shows conn.Read on top, so one dump of top frames cannot tell it from a blocked call): when
+// the runner loop has not started an iteration for stallDumpAfter of wall time, the watch writes up to stallEpisodeDumps
+// goroutine dumps, stallDumpEvery of wall time apart, each with the full runner stack, and says hotLoop=true when the
+// progress counter moved between two dumps of the episode. At most stallDumpMax dumps per run. Observational only.
 const (
-	stallDumpAfter = 60 * time.Second
-	stallDumpMax   = 3
+	stallDumpAfter    = 60 * time.Second
+	stallDumpEvery    = 10 * time.Second
+	stallEpisodeDumps = 3
+	stallDumpMax      = 9
 )
 
 // stallDump decides when to dump; it is pure (wall time in, a sink out) so the test needs no sleeps.
 type stallDump struct {
-	log   *slog.Logger
-	sink  func(stalled time.Duration) (path, top string) // writes the dump, returns where ("" when it could not) and the top frames of the runner goroutine
-	info  func() (state, step string)
-	armed bool // true once the current episode was dumped
-	n     int  // dumps written this run
-	seen  int64
+	log      *slog.Logger
+	sink     func(stalled time.Duration, hot bool) (path, stack string) // writes the dump, returns where ("" when it could not) and the runner stack
+	info     func() (state, step string)
+	progress func() int64 // moves whenever the runner makes a control-socket round trip (nil: hotLoop is never set)
+	k        int          // dumps written in the current episode
+	n        int          // dumps written this run
+	seen     int64
+	lastAt   time.Time // wall time of the previous dump of this episode
+	lastProg int64
 }
 
 // Check takes the wall time of the last runner iteration start (unix nanos, 0: none yet) and the current wall time.
@@ -46,40 +53,50 @@ func (d *stallDump) Check(lastTick int64, now time.Time) {
 		return
 	}
 	if lastTick != d.seen {
-		d.seen, d.armed = lastTick, false
+		d.seen, d.k = lastTick, 0
 	}
 	stalled := now.Sub(time.Unix(0, lastTick))
-	if d.armed || d.n >= stallDumpMax || stalled < stallDumpAfter {
+	if d.k >= stallEpisodeDumps || d.n >= stallDumpMax || stalled < stallDumpAfter {
 		return
 	}
-	d.armed = true
+	if d.k > 0 && now.Sub(d.lastAt) < stallDumpEvery {
+		return
+	}
+	var prog int64
+	if d.progress != nil {
+		prog = d.progress()
+	}
+	hot := d.k > 0 && prog != d.lastProg
+	d.k++
 	d.n++
-	path, top := d.sink(stalled)
+	d.lastAt, d.lastProg = now, prog
+	path, stack := d.sink(stalled, hot)
 	var state, step string
 	if d.info != nil {
 		state, step = d.info()
 	}
-	d.log.Warn("stall dump", "file", path, "stalledSec", int(stalled.Seconds()), "state", state, "step", step, "runnerFrames", top)
+	d.log.Warn("stall dump", "file", path, "n", d.k, "stalledSec", int(stalled.Seconds()), "hotLoop", hot, "state", state, "step", step, "runnerFrames", stack)
 }
 
-// dumpGoroutines writes the full goroutine profile (debug=2) to dir/stall-<unix>.txt and returns the path.
-// top is the first frames of the goroutine that sits in Runner.Run: the d2dctl verb in flight lives in a package this
-// card does not own, so the frames (which name the verb call when the runner is blocked in one) stand in for it.
-func dumpGoroutines(dir string, now time.Time) (path, top string) {
+// dumpGoroutines writes the full goroutine profile (debug=2) to dir/stall-<unix>.txt, after a header line that carries
+// hotLoop, and returns the path. stack is every frame of the goroutine that sits in Runner.Run: the d2dctl verb in
+// flight lives in a package this card does not own, so the frames name the verb call when the runner is in one.
+func dumpGoroutines(dir string, now time.Time, hot bool) (path, stack string) {
 	var b bytes.Buffer
+	fmt.Fprintf(&b, "# stall dump hotLoop=%t\n", hot)
 	_ = pprof.Lookup("goroutine").WriteTo(&b, 2)
-	top = runnerFrames(b.String(), 6)
+	stack = runnerFrames(b.String(), 0)
 	if dir == "" || os.MkdirAll(dir, 0o755) != nil {
-		return "", top
+		return "", stack
 	}
 	p := filepath.Join(dir, "stall-"+strconv.FormatInt(now.Unix(), 10)+".txt")
 	if os.WriteFile(p, b.Bytes(), 0o644) != nil {
-		return "", top
+		return "", stack
 	}
-	return p, top
+	return p, stack
 }
 
-// runnerFrames returns the first n function lines of the goroutine whose stack contains Runner.Run, joined by " < ".
+// runnerFrames returns the first n function lines (0: all) of the goroutine whose stack contains Runner.Run, joined by " < ".
 func runnerFrames(dump string, n int) string {
 	for _, g := range strings.Split(dump, "\n\n") {
 		if !strings.Contains(g, "bot.(*Runner).Run(") {
@@ -87,7 +104,7 @@ func runnerFrames(dump string, n int) string {
 		}
 		var fr []string
 		for _, l := range strings.Split(g, "\n")[1:] {
-			if l != "" && l[0] != '\t' && len(fr) < n {
+			if l != "" && l[0] != '\t' && (n <= 0 || len(fr) < n) {
 				if i := strings.LastIndex(l, "("); i > 0 {
 					l = l[:i]
 				}
@@ -103,19 +120,31 @@ func runnerFrames(dump string, n int) string {
 func (r *Runner) stallDumper() *stallDump {
 	return &stallDump{
 		log: r.e.Log,
-		sink: func(time.Duration) (string, string) {
+		sink: func(_ time.Duration, hot bool) (string, string) {
 			dir := ""
 			if r.cfg.DeathLogPath != "" {
 				dir = filepath.Dir(r.cfg.DeathLogPath)
 			}
-			return dumpGoroutines(dir, time.Now())
+			return dumpGoroutines(dir, time.Now(), hot)
 		},
+		progress: r.stepProgress,
 		info: func() (string, string) {
 			r.mu.Lock()
 			defer r.mu.Unlock()
 			return string(r.st), fmt.Sprint(r.activity)
 		},
 	}
+}
+
+// stepProgress is the wall time (unix nanos) of the last successful lockstep step: it moves with every step, so a hot
+// loop of fast calls advances it while a call blocked in Read does not. 0 on a wall clock (no lockstep, no signal).
+func (r *Runner) stepProgress() int64 {
+	if c, ok := r.e.Clock.(interface{ LastStep() time.Time }); ok {
+		if t := c.LastStep(); !t.IsZero() {
+			return t.UnixNano()
+		}
+	}
+	return 0
 }
 
 // nestProbe is what the Fighter offers for the nested-fight invariant (combat.Fighter implements it).

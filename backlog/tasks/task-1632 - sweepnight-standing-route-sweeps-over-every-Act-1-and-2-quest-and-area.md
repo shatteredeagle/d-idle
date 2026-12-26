@@ -1,7 +1,7 @@
 ---
 id: TASK-1632
 title: 'sweepnight: standing route sweeps over every Act 1 and 2 quest and area'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:21:00Z'
@@ -46,9 +46,9 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
-lane: "later"
+lane: parked
 live_check: "lab: tools/sweeps/nightly.sh -act 1 -n 20 -window 0 -parallel 2 (seeds 700-719 registered in data/seeds/heldout.json); success: trend.jsonl gets a row per segment and the failure catalogue is written to docs/probes."
-lane_note: "kept in Verify: live check still wanted: the first Act 1 sweep was started but never got a lab slot (docs/probes/route-sweep-first-2026-12-04.md) and data/sweeps/trend.jsonl does not exist."
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ---
 
 ## Description

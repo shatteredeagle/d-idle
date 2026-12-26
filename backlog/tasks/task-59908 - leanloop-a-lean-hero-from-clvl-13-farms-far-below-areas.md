@@ -1,7 +1,7 @@
 ---
 id: TASK-59908
 title: 'leanloop: a lean hero from clvl 13 farms far-below areas'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:42:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 59503000
 card: "leanloop"
 branch: agent/leanloop
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 evidence: "merged via queue #2928 (commit a0bce2c, 2026-12-11); not verified live"
 live_check: "run the 0.1.9 recert row for a Normal lean hero (no portal, under 4 potions) at clvl 13+ and read the farm-area pick log: first two fields and areas with monster level <= clvl-6 are used; success = those areas appear in the run log with zero writes after start (`d2cheat ledger --since-run`)"
