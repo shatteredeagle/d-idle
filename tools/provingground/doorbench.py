@@ -63,11 +63,11 @@ def key_class(item):
     key, _, cls = item.partition("=")
     if not cls:
         low = key.lower()
-        cls = "Sorceress" if low.startswith("sorc") else "Paladin" if low.startswith("pal") else ""
+        cls = "Sorceress" if low.startswith("sorc") else "Paladin" if low.startswith("pal") else "Barbarian" if low.startswith("bar") else ""
     if not cls:
         die("key %r: class unknown, write it KEY=Class (Sorceress or Paladin)" % key)
-    if cls not in ("Sorceress", "Paladin"):
-        die("key %r: class %r has no door bench template row (only Sorceress and Paladin)" % (key, cls))
+    if cls not in ("Sorceress", "Paladin", "Barbarian"):
+        die("key %r: class %r has no door bench template row (only Sorceress, Paladin and Barbarian)" % (key, cls))
     if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
         die("key %r is not a valid corpus key" % key)
     return key, cls
