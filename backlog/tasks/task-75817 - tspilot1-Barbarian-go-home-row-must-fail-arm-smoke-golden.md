@@ -18,7 +18,8 @@ no_milestone: "test scope plan (owner 2026-12-25)"
 branch: agent/tspilot1
 lane: next
 ship: on
-evidence: d2scenario validate and smoke pass; must-fail arm (town.classSupply 0) does not satisfy assert 1
+result: "merged, not verified live: rows pilot.barb-gohome.scroll, .noscroll, .control (must-fail arm), pilot.sorc-gohome; CHEATED/Unverified (life_pct); live slot box #6 open"
+evidence: "go run ./cmd/d2scenario validate (ok, 452 scenarios); go test -short ./cmd/d2scenario ./internal/scenario ok; setup-golden -write adds 4 played rows; the .control row asserts max 0 of the supply visit line the treatment rows need min 1 of"
 verified: U
 controls: TODO
 owns:
@@ -38,10 +39,10 @@ Offline-buildable: needs no game, no slot, no lab d2d. Owner decisions 2026-12-2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Row loads and d2scenario validate passes; start state cites the 6712 death line
-- [ ] #2 Asserts: (1) a town entry line within 3 virtual minutes whose cause names supply; (2) at most 1 combat fight start before it; (3) no character died; (4) no leaving town with zero healing potions while life is under 60 percent (purchase or hold, per tspilotlines); (5) no_writes
-- [ ] #3 Must-fail arm: the same row with town.classSupply 0 must NOT satisfy assert 1, else the row does not discriminate and is dropped (offline discriminating test)
-- [ ] #4 Second build: the same state for a Sorceress follows her own row, asserted on her trigger
-- [ ] #5 d2scenario smoke golden updated and passes
+- [x] #1 Row loads and d2scenario validate passes; start state cites the 6712 death line
+- [x] #2 Asserts: (1) a town entry line within 3 virtual minutes whose cause names supply; (2) at most 1 combat fight start before it; (3) no character died; (4) no leaving town with zero healing potions while life is under 60 percent (purchase or hold, per tspilotlines); (5) no_writes
+- [x] #3 Must-fail arm: the same row with town.classSupply 0 must NOT satisfy assert 1, else the row does not discriminate and is dropped (offline discriminating test)
+- [x] #4 Second build: the same state for a Sorceress follows her own row, asserted on her trigger
+- [x] #5 d2scenario smoke golden updated and passes
 - [ ] #6 Live: one slot, 3 seeds x 2 knob states x 2 classes = 12 runs (about 40 slot-minutes at parallel 2); may stay unticked, moves to docs/live-checks.md
 <!-- AC:END -->
