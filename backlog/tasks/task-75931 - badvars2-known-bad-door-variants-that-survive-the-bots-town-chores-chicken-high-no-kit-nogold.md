@@ -1,10 +1,13 @@
 ---
 id: TASK-75931
-title: 'badvars2: known-bad door variants that survive the bot''s town chores (chicken-high, no-kit-nogold)'
-status: Proposed
+title: >-
+  badvars2: known-bad door variants that survive the bot's town chores
+  (chicken-high, no-kit-nogold)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T21:09:00Z'
+updated_date: '2026-12-26T23:17:00Z'
 labels:
   - ops
   - chore

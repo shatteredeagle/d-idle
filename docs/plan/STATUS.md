@@ -470,7 +470,6 @@
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | runsai | proposed | - | `internal/combat/threat.go`<br>`internal/combat/runsai_test.go`<br>`internal/combat/classdata/runai.json`<br>`tools/runai/gen.py`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/fight.go`<br>`internal/combat/threat_test.go`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.runsByAI.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
-| badvars2 | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario` | - |
 | agentttl | proposed | - | `tools/agentrun.sh`<br>`tools/agentreap.sh`<br>`tools/agentrun_test.sh`<br>`tools/agentreap_test.sh` | - |
 | stopwire | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
