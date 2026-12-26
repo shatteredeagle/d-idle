@@ -1,0 +1,15 @@
+{
+ "name": "town.beltStripClick",
+ "built_by": "beltstrip (TASK-75881)",
+ "dark_since": "2026-12-26",
+ "why_off": "Off until a lab drill shows the HUD belt strip click lifts a belt potion without lifting the worn belt; the strip rectangle is V read in game.exe, the box offsets for windows other than 640x480 and 800x600 and the d2d behaviour are not run live.",
+ "enable_criteria": "Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse",
+ "owner": "coordinator",
+ "review_by": "2026-12-29",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "belt-strip",
+  "window": "2h"
+ }
+}
