@@ -1,7 +1,7 @@
 ---
 id: TASK-21300
 title: 'chickenprior: opt-in prior-art potion and chicken lines, chicken range to 10, paired earned rows'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T18:00:00Z'
@@ -16,8 +16,8 @@ ordinal: 735600
 card: "chickenprior"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review, item 3"
 branch: agent/chickenprior
-lane: later
-lane_note: "opt-in treatment rows; owner rule (align with SoloLeveling unless proven bad) decides the default, not this card; run when the lab has a drain slot"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 live_check: "Paired Earned rows level.fresh-andariel-b-chicken (seeds 2820-2825) and level.fresh-andariel-sorc-b-chicken against their -b controls (chickenPct 10, drinkLifePct 75, drinkManaPct 55): compare deaths and time to the Andariel kill, writes after start 0."
 verified: U
 owns:

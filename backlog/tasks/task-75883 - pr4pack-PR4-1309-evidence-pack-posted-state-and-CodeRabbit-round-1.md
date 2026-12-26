@@ -1,10 +1,11 @@
 ---
 id: TASK-75883
 title: 'pr4pack: PR4 (#1309) evidence pack, posted state and CodeRabbit round 1'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T06:45:00Z'
+updated_date: '2026-12-26T09:37:00Z'
 labels:
   - docs
   - upstream-pr
@@ -21,8 +22,8 @@ owns:
   - "docs/research/pr-ladder4-runner-evidence-pack.md"
 exclusive: []
 contracts: []
-result: "pack records #1309 POSTED at head ce5bb1138 (one commit), 10 of 10 CodeRabbit comments fixed, tests and presubmit results; docs only. PR4 itself verified by the runner tests, not live play."
-evidence: "git log agent/pr4pack; gh pr view 1309; ladder4-runner tests exit 0 on ce5bb1138; pr_guard 0/0"
+result: "pack records #1309 POSTED, head 2792478ac (owner merge bedbc6e14 + one round-2 commit): round 1 10 of 10 and round 2 5 of 5 CodeRabbit comments fixed, tests and presubmit results; docs only. PR4 itself verified by the runner tests, not live play."
+evidence: "git log agent/pr4pack; gh pr view 1309; ladder4-runner tests exit 0 on 2792478ac; pr_guard 0/0"
 ---
 
 ## Description

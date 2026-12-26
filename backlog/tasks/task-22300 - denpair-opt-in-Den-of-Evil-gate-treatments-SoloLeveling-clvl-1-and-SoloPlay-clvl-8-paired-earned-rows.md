@@ -1,7 +1,7 @@
 ---
 id: TASK-22300
 title: 'denpair: opt-in Den of Evil gate treatments (SoloLeveling clvl 1, SoloPlay clvl 8) and paired earned rows'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T19:00:00Z'
@@ -16,8 +16,8 @@ ordinal: 735700
 card: "denpair"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review, A19/B39"
 branch: agent/denpair
-lane: later
-lane_note: "opt-in treatment; owner rule 2026-12-20: align with SoloLeveling unless proven bad in our own earned run, so the arms are the proof; run when the lab has a drain slot"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 live_check: "Paired Earned rows -den1 and -den8 for Paladin and Sorceress (6 registered seeds each from 2900) against their -b controls; knob campaign.denNoKitMinLevel (dark-launch row data/darklaunch/campaign.denNoKitMinLevel.json). Compare deaths and time to the Andariel kill, writes after start 0."
 verified: U
 owns:

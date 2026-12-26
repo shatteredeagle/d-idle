@@ -1,10 +1,11 @@
 ---
 id: TASK-75879
 title: 'assertrows1: mechanism assert rows for L-class Verify cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T06:24:00Z'
+updated_date: '2026-12-26T09:37:00Z'
 labels:
   - docs
   - chore

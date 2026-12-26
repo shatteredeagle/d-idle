@@ -1,10 +1,11 @@
 ---
 id: TASK-75885
 title: 'decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T07:02:00Z'
+updated_date: '2026-12-26T08:21:00Z'
 labels:
   - docs
   - research

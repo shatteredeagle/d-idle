@@ -1,7 +1,7 @@
 ---
 id: TASK-75319
 title: 'slsmall-town: stash gold, repair and heal constants at SoloLeveling values'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:13:00Z'
@@ -16,7 +16,8 @@ ordinal: 69191000
 card: "slsmall-town"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slsmall-town
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "merged, not verified live: town.healBelowLifePct/ManaPct 99, stashGoldBase 0 + stashGoldPerLvl 100 (SoloLeveling HealHP/HealMP 99, StashGold charlvl*100); repairBelowPct already 30; tripRepairPct and the potion tier left (no number in the rows or data outside this file); live box open"
 live_check: "lane-lab: one paired arm."

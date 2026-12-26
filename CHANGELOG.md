@@ -46,6 +46,19 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into labscope <!--sg:agent/labscope-->
+- doorbarb: card for a Barbarian door-bench row <!--sg:agent/lab-cards-2026-12-26e-->
+- Merge branch 'main' into attemptcause <!--sg:agent/attemptcause-->
+- Merge branch 'main' into lab-cards-2026-12-26f <!--sg:agent/lab-cards-2026-12-26f-->
+- Merge branch 'main' into labdesign <!--sg:agent/labdesign-->
+- Merge branch 'main' into capraise <!--sg:agent/capraise-->
+- segrows: card for S2 segment rows from earned saves <!--sg:agent/lab-cards-2026-12-26d-->
+- Merge branch 'main' into ammofirst <!--sg:agent/ammofirst-->
+- paldoorarms: arms for the paldoorproof knob pair <!--sg:agent/paldoorarms-->
+- Merge branch 'main' into paldoorknob <!--sg:agent/paldoorknob-->
+- Merge branch 'main' into approachcap <!--sg:agent/approachcap-->
+- Merge branch 'main' into stallhot <!--sg:agent/stallhot-->
+- Merge branch 'main' into evalclose2 <!--sg:agent/evalclose2-->
 - Merge branch 'main' into decompq2 <!--sg:agent/decompq2-->
 - decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces <!--sg:agent/decompdocs-->
 - Merge branch 'main' into capenforce <!--sg:agent/capenforce-->

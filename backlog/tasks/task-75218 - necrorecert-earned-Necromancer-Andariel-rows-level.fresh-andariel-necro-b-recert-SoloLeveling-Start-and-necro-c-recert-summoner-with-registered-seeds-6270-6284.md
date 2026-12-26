@@ -1,7 +1,7 @@
 ---
 id: TASK-75218
 title: 'necrorecert: earned Necromancer Andariel rows level.fresh-andariel-necro-b-recert (SoloLeveling Start) and necro-c-recert (summoner) with registered seeds 6270-6284'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-20T23:16:00Z'
@@ -19,7 +19,8 @@ priority: medium
 ordinal: 69131000
 card: "necrorecert"
 branch: agent/necrorecert2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 evidence: "python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ./internal/plandata ok (TestNecrorecertRows, TestTiersCoverEveryScenario); setup-golden clean; not verified live"
 verify: live

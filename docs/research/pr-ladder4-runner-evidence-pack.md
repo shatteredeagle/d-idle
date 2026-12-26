@@ -1,6 +1,6 @@
 # PR candidate evidence pack: ladder PR 4, a headless runner owns the World and its tick
 
-> status: POSTED as upstream #1309 (2026-12-26); CodeRabbit round 1 answered, head `ce5bb1138` (card pr4prep, 2026-12-25). Scope: [../upstream/pr4-scope-2026-12-24.md](../upstream/pr4-scope-2026-12-24.md) section 5. Plan: [upstream-1-5-scenario-runner-plan.md](upstream-1-5-scenario-runner-plan.md). Format follows [pr-ladder3-statehash-evidence-pack.md](pr-ladder3-statehash-evidence-pack.md). The PR is #1309 on the upstream repo, head on the user fork and the private remote. Two independent verifier passes ran (2026-12-25 READY AFTER NAMED FIXES; 2026-12-26 pass 2 CLEAN after small fixes); both sets of fixes are applied in `3e7532913` (below).
+> status: POSTED as upstream #1309 (2026-12-26); CodeRabbit rounds 1 and 2 answered, head `2792478ac` (card pr4prep, 2026-12-25). Scope: [../upstream/pr4-scope-2026-12-24.md](../upstream/pr4-scope-2026-12-24.md) section 5. Plan: [upstream-1-5-scenario-runner-plan.md](upstream-1-5-scenario-runner-plan.md). Format follows [pr-ladder3-statehash-evidence-pack.md](pr-ladder3-statehash-evidence-pack.md). The PR is #1309 on the upstream repo, head on the user fork and the private remote. Two independent verifier passes ran (2026-12-25 READY AFTER NAMED FIXES; 2026-12-26 pass 2 CLEAN after small fixes); both sets of fixes are applied in `3e7532913` (below).
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 
@@ -92,3 +92,11 @@ Re-run checklist (worker host, nice 19): `cmake -S . -B build-l4 -G Ninja -DCMAK
 - **Found while fixing:** an origin of 0 hashes differently from other origins (0 reads as unset in some World times, U); origins 40 and 999 match 2400 (V). The Scenario comment says to keep the origin above 0.
 - **Re-run on `ce5bb1138` (V):** the four runner tests, `test_world_determinism`, `test_state_hash`, `test_state_hash_procs` exit 0; `pr_guard` 0 FAIL, 0 WARN; `presubmit --quick` 1 FAIL (the known GCC 16 `test_d2s.cpp` one), 17 WARN as before.
 - Threads were answered, not resolved (CodeRabbit resolves fixed ones; the lead resolves later).
+
+## CodeRabbit round 2 (2026-12-26)
+
+- The owner's Update-branch merge commit `bedbc6e14` sits under our head, so the round-2 fix is one new commit, `2792478ac` (plain push, no force; V `git ls-remote` on the private remote and the user fork). Tests only, no engine edit.
+- **Five threads, all fixed, none declined:** (1, 2) the rule checks that need no game table (seal, early stop, advanced session, invalid player, scenario values) run on made-up data in the new `test_runner_rules` through a test-only `WorldSession` constructor, so CI runs them without MPQs (V: run with no data directory, exit 0); `test_runner_setup` and `test_runner_twice` keep the real-data checks and still skip without data. (3) `give` refuses a code with no `item_info` flippy row before `Loot::put`, so a refused call draws nothing from the spawn rng. (4) `give` rebuilds the ground label and colour after the identified override, both ways. (5) `hero_class` outside 0 to 6 is a `ScenarioError` before any data loads.
+- **Mutation proof (V):** each fix removed in place fails its test (item_info check: "a refused give leaves the spawn rng where it was"; label rebuild: two `test_runner_setup` checks; hero_class check: `test_runner_rules`), then restored.
+- **Re-run on `2792478ac` (V):** the four runner tests plus `test_runner_rules`, `test_world_determinism`, `test_state_hash`, `test_state_hash_procs` exit 0; `pr_guard` 0 FAIL, 0 WARN; `presubmit --quick` 1 FAIL (the known GCC 16 `test_d2s.cpp` one).
+- Replies posted on the five threads; not resolved.

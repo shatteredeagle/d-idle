@@ -3,7 +3,7 @@ id: TASK-75322
 title: >-
   procpre: incremental gamecode in preflight, sentinel packages, leakcheck
   message and cache retry
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:48:00Z'
@@ -18,7 +18,8 @@ ordinal: 69192000
 card: "procpre"
 no_milestone: "process review R1 items 4c, 9, 10"
 branch: agent/procpre
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verified: U
 owns:
   - "cmd/leakcheck/"

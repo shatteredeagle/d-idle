@@ -1,10 +1,13 @@
 ---
 id: TASK-75872
-title: 'invwatch: a long virtual-time gap in the field is a Hard invariant, the invclock reset must not mute it'
-status: Proposed
+title: >-
+  invwatch: a long virtual-time gap in the field is a Hard invariant, the
+  invclock reset must not mute it
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:37:00Z'
+updated_date: '2026-12-26T07:58:00Z'
 labels:
   - bot
   - bot-fix

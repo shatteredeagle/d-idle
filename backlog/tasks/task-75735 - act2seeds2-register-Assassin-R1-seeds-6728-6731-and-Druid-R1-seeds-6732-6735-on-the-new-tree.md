@@ -1,7 +1,7 @@
 ---
 id: TASK-75735
 title: 'act2seeds2: register Assassin R1 seeds 6728-6731 and Druid R1 seeds 6732-6735 on the new tree'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:12:00Z'
@@ -15,7 +15,8 @@ ordinal: 69359000
 card: "act2seeds2"
 no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2seeds2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verify: live
 verified: offline
 result: Seeds 6728-6731 (Assassin) and 6732-6735 (Druid) registered before any run and added to the rows act2v.assassin.r1.fresh and act2v.druid.r1.fresh; data only, setup golden unchanged. Not verified live.

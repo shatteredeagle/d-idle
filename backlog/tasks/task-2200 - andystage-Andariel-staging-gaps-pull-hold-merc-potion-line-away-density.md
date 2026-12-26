@@ -1,7 +1,7 @@
 ---
 id: TASK-2200
 title: 'andystage: Andariel staging gaps (pull hold, merc potion line 75)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -15,7 +15,8 @@ ordinal: 2200000
 card: "andystage"
 no_milestone: "owner priority 2026-12-05: implement what the research found"
 branch: agent/andystage
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 partial: true
 partial_reason: "the no-regression arena runs (6 arms of 8) are queued behind a full Mac lab; launcher and handoff in the lab dir; box 3 stays open"

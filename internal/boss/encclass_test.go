@@ -197,3 +197,43 @@ func TestNecromancerAndarielKitRow(t *testing.T) {
 		t.Errorf("paladin row changed: %+v err=%v", pal, err)
 	}
 }
+
+// Card paldoorknob: knob boss.pullMinPotions replaces the door potion line of a pullMinPotionsTunable row only; 0 keeps the row.
+func TestPullMinPotionsKnobTunableRowOnly(t *testing.T) {
+	for _, c := range []struct {
+		class  string
+		melee  bool
+		row    int
+		tunned bool
+	}{{"paladin", true, 1, true}, {"necromancer", false, 4, false}} {
+		for _, knob := range []int{0, 6} {
+			r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{PullMinPotions: knob, RetreatForce: true}}
+			e := r.encounter(Hero{Class: c.class, Melee: c.melee})
+			if e == nil || e.Class != c.class {
+				t.Fatalf("%s knob %d: row %+v", c.class, knob, e)
+			}
+			want := c.row
+			if c.tunned && knob > 0 {
+				want = knob
+			}
+			if e.PullMinPotions != want || e.PullMinPotionsTunable != c.tunned {
+				t.Errorf("%s knob %d: pullMinPotions %d tunable %v, want %d %v", c.class, knob, e.PullMinPotions, e.PullMinPotionsTunable, want, c.tunned)
+			}
+		}
+	}
+}
+
+func TestPullMinPotionsTunableNeedsRestockVisit(t *testing.T) {
+	e := Encounter{Boss: "x", Enabled: true, Stage: Stage{At: "arrival"}, PortalBeforePull: true, Retreat: "portal", RetreatPct: 40, MaxTrips: 2, ChickenPct: 10, PullMinPotionsTunable: true}
+	if e.Validate() == nil {
+		t.Error("tunable without restockVisit passed validation")
+	}
+	e.RestockVisit, e.CarryAntidotes, e.PullMinPotions = true, 8, 17
+	if e.Validate() == nil {
+		t.Error("pullMinPotions 17 passed validation")
+	}
+	e.PullMinPotions = 16
+	if err := e.Validate(); err != nil {
+		t.Errorf("valid tunable row: %v", err)
+	}
+}
