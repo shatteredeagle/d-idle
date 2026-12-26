@@ -430,10 +430,13 @@ internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/autoalloc.go  credit-runner  builddrift3
 internal/leveler/builddrift_test.go  credit-runner  builddrift3
 internal/leveler/drift.go  credit-runner  builddrift3
+internal/leveler/gearscore.go  credit-runner  onehandwire
 internal/leveler/judge.go  credit-runner  mercjudge
 internal/leveler/judge_test.go  credit-runner  mercjudge
 internal/leveler/leveler.go  credit-runner  builddrift3
+internal/leveler/onehandwire_test.go  credit-runner  onehandwire
 internal/leveler/plan.go  credit-runner  builddrift3
+internal/leveler/score.go  credit-runner  onehandwire
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc

@@ -376,6 +376,7 @@
 | guardnight | proposed | - | `tools/provingground/arms.txt`<br>`data/seeds/heldout.d/recipenight2.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
+| onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -427,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d05cd8b840 12-26 02:08 `Merge agent/lanecards1227: Merge branch 'main' into lanecards1227` (lanecards1227)
 - 602be27be7 12-26 02:08 `Merge agent/pr4pack: Merge branch 'main' into pr4pack` (pr4pack)
 - 6db2a9fe93 12-26 02:07 `Merge agent/assertrows1: Merge branch 'main' into assertrows1` (assertrows1)
+- 30358c05ba 12-26 02:01 `Merge branch 'main' into lanecards1227` (-)
 - 9a947e6148 12-26 02:01 `Merge branch 'main' into pr4pack` (-)
 - 6f43394f1b 12-26 02:01 `Merge branch 'main' into assertrows1` (-)
 - 5cefd51328 12-26 01:56 `Merge agent/guardnight: Merge branch 'main' into guardnight` (guardnight)
 - 5b28445c59 12-26 01:52 `Merge branch 'main' into guardnight` (-)
 - 702192dea5 12-26 01:46 `Merge agent/lab-cards-2026-12-26b: Merge branch 'main' into lab-cards-2026-12-26b` (lab-cards-2026-12-26b)
 - 0fe9cca331 12-26 01:45 `Merge origin/main into pr4pack` (-)
-- 8ccdb97623 12-26 01:42 `Merge branch 'main' into lab-cards-2026-12-26b` (-)
-- 7b6d8fedb1 12-26 01:15 `Merge branch 'main' into guardnight` (-)
 <!-- statusgen:end -->
