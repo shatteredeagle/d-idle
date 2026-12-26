@@ -35,6 +35,6 @@ The four ready dark knobs (bot.portalNoWait, town.beltStripClick, items.oneHand2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 data/darklaunch-cap.json cap is 10 with the owner decision recorded and ratchet_by moved; docs/process/dark-launch.md Cap section names the decision
-- [ ] #2 python3 -I tools/darklaunch/check.py and test_check.py pass
+- [x] #1 data/darklaunch-cap.json cap is 10 with the owner decision recorded and ratchet_by moved; docs/process/dark-launch.md Cap section names the decision
+- [x] #2 python3 -I tools/darklaunch/check.py and test_check.py pass
 <!-- AC:END -->
