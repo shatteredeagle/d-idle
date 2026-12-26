@@ -462,22 +462,21 @@
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
-| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| onehand2h | proposed | - | `internal/gear/tables.go`<br>`internal/gear/gear.go`<br>`internal/gear/onehand2h.go`<br>`internal/gear/onehand2h.json`<br>`internal/gear/onehand2h_test.go`<br>`internal/env/tuning_items.go`<br>`internal/env/tuning_items_test.go`<br>`data/darklaunch/items.oneHand2h.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
+| beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
-| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
-| labscope | proposed | - | `backlog/tasks/` | - |
+| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
+| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
-| snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
-| labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
-| stallstop | proposed | - | `cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stall.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario.go` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
-| attempts | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`tools/provingground/asserts/evaluate.py`<br>`tools/provingground/asserts/evaluate_test.py` | - |
+| cloudgates | proposed | - | `backlog/tasks/` | - |
+| cpureserve | proposed | - | `backlog/tasks/` | - |
+| barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,14 +530,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
-- 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
-- a913d549c8 12-26 10:39 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
-- 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
-- 66a4596ba4 12-26 10:31 `Merge branch 'main' into verifysweep` (-)
-- 42fb349337 12-26 10:27 `Merge agent/attemptcause: Merge branch 'main' into attemptcause` (attemptcause)
-- e6c525de22 12-26 10:27 `Merge agent/lab-cards-2026-12-26f: Merge branch 'main' into lab-cards-2026-12-26f` (lab-cards-2026-12-26f)
-- a4526fdec9 12-26 10:07 `Merge branch 'main' into attemptcause` (-)
-- c80afdaa09 12-26 10:07 `Merge branch 'main' into lab-cards-2026-12-26f` (-)
-- fbbe99446f 12-26 09:54 `Merge agent/labdesign: Merge branch 'main' into labdesign` (labdesign)
+- 2d9469128f 12-26 15:49 `Merge agent/onehand2h: onehand2h: merge origin/main (beltstrip), re-pin config_hash` (onehand2h)
+- 28fddeb02d 12-26 15:38 `onehand2h: merge origin/main (beltstrip), re-pin config_hash` (-)
+- 6c87883745 12-26 15:20 `Merge agent/beltstrip: beltstrip: merge origin/main, regen knobs` (beltstrip)
+- 3cbd9ee3ab 12-26 15:14 `onehand2h: merge origin/main, regen knobs, re-pin config_hash` (-)
+- 27e7ccf4fa 12-26 15:08 `beltstrip: merge origin/main, regen knobs` (-)
+- 3316da7211 12-26 14:57 `Merge agent/badvars: Merge branch 'main' into badvars` (badvars)
+- 3f8fa22854 12-26 14:57 `Merge agent/expreport: Merge branch 'main' into expreport` (expreport)
+- 1870b7a86b 12-26 14:53 `Merge branch 'main' into badvars` (-)
+- 27baacb8c8 12-26 14:53 `Merge branch 'main' into expreport` (-)
+- b62353e558 12-26 14:31 `Merge agent/prequeue: Merge branch 'main' into prequeue` (prequeue)
 <!-- statusgen:end -->

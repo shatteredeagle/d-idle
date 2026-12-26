@@ -124,6 +124,9 @@ type Pre struct {
 	// BenchStage lets a from_save row also write the door bench stage (belt, pack, merc; doorbench.go). Only the door bench rows
 	// set it: the row is CHEATED and bench-only (never Earned, never counted toward a gate; the label is Unverified).
 	BenchStage bool `json:"bench_stage,omitempty"`
+	// ClearKit empties the belt and the pack (`debug belt clear`, `debug clearinv`) before any give: the door bench's no-kit stage.
+	// U: that clearinv leaves worn gear alone (the gear tier path relies on it the same way, setup.go).
+	ClearKit bool `json:"clear_kit,omitempty"`
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
@@ -410,6 +413,21 @@ type Budget struct {
 	// ends the run StopGraceS after the first player death or first board park of the boss chunk: a first-fight loss.
 	StopOn     string `json:"stop_on,omitempty"`
 	StopGraceS int    `json:"stop_grace_s,omitempty"`
+	// StallLines ends the run RED ("stalled", official.go StalledPrefix) when that many consecutive PLAYED minute lines of
+	// the bot log (wall minutes of a game that advances, not virtual minutes) show none of StallSignals moving; 0 is off
+	// (card stallstop, docs/research/lab-redesign-2026-12-26.md A.5: 300). StallSignals are "xp" (xp or clvl), "kills",
+	// "gold", "area", comma separated (a string, so Budget stays comparable); empty means xp.
+	StallLines   int    `json:"stall_lines,omitempty"`
+	StallSignals string `json:"stall_signals,omitempty"`
+	// StallV2 (card stallv2) makes StallLines the window of the state-aware detector: progress is a new high-water of xp or
+	// clvl, gold or kills (StallSignals empty), waiting rows (state "waiting": Paused, "banned for N min") do not advance the
+	// window but StallWaitLines of them since the last progress fire (default 180), the first StallMinLines lines never fire
+	// (default 60), and StallSilentMin wall minutes with no new minute line while the log lives fire class SILENT (default 8,
+	// 0 off). Recommended: stall_lines 30. Replay: tools/provingground/stallreplay.py.
+	StallV2        bool `json:"stall_v2,omitempty"`
+	StallWaitLines int  `json:"stall_wait_lines,omitempty"`
+	StallMinLines  int  `json:"stall_min_lines,omitempty"`
+	StallSilentMin int  `json:"stall_silent_min,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the

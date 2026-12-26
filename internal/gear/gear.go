@@ -43,14 +43,20 @@ type Base struct {
 	Name      string `json:"name"`
 	Type      string `json:"type"`
 	TwoHanded bool   `json:"two_handed"`
-	ReqStr    int    `json:"req_str"`
-	ReqDex    int    `json:"req_dex"`
-	LevelReq  int    `json:"level_req"`
-	Stackable bool   `json:"stackable"`
-	MinStack  int    `json:"min_stack"`
-	MaxStack  int    `json:"max_stack"`
-	Cost      int    `json:"cost"`
-	PermStore bool   `json:"perm_store"` // misc.txt PermStoreItem: a vendor that sells the misc page always stocks it
+	// OneOrTwo is weapons.txt 1or2handed (all 18 rows also have 2handed = 1). Absent from a cache extracted before the
+	// column was read (re-run d2tables --force); the oneHand2h knob then changes nothing.
+	OneOrTwo bool `json:"one_or_two,omitempty"`
+	// MinDam and MaxDam are the one-hand damage columns (mindam/maxdam), not 2handmindam/2handmaxdam.
+	MinDam    int  `json:"min_dam,omitempty"`
+	MaxDam    int  `json:"max_dam,omitempty"`
+	ReqStr    int  `json:"req_str"`
+	ReqDex    int  `json:"req_dex"`
+	LevelReq  int  `json:"level_req"`
+	Stackable bool `json:"stackable"`
+	MinStack  int  `json:"min_stack"`
+	MaxStack  int  `json:"max_stack"`
+	Cost      int  `json:"cost"`
+	PermStore bool `json:"perm_store"` // misc.txt PermStoreItem: a vendor that sells the misc page always stocks it
 }
 
 type skillRow struct {

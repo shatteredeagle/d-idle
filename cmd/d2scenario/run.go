@@ -524,6 +524,8 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		kw = newKillWatch(trace, cs, stopBot)
 		kw.Start()
 	}
+	var stall *stallStop
+	kw, stall = attachStall(kw, s.Budget, trace, stopBot)
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
@@ -555,6 +557,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	if ctx.Err() != nil && stoppedAt == "" { // an external stop (SIGTERM, SIGINT or the wall cap): a result is still written (stop.go)
 		return stopResult(ctx, stopCtx, trace, refused, res)
+	}
+	if r, ok := stallResult(stall, trace, res); ok { // the stall stop ended the run: RED with the state signature
+		return r
 	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
@@ -1524,16 +1529,30 @@ func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasi
 	}
 }
 
-// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
-// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
-func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+// repoRootFor finds the repository root that holds release/fork-pins.json: the scenario dir or its parents (six levels),
+// else the working directory (run.sh runs from the repo root), so a scenario dir outside the repo still resolves.
+func repoRootFor(dir string) string {
+	has := func(d string) bool {
+		_, err := os.Stat(filepath.Join(d, "release", "fork-pins.json"))
+		return err == nil
+	}
 	repo := dir
 	for i := 0; i < 6; i++ {
-		if _, err := os.Stat(filepath.Join(repo, "release", "fork-pins.json")); err == nil {
-			break
+		if has(repo) {
+			return repo
 		}
 		repo = filepath.Join(repo, "..")
 	}
+	if has(".") {
+		return "."
+	}
+	return dir
+}
+
+// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
+// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
+func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+	repo := repoRootFor(dir)
 	scs, err := scenario.LoadDir(dir)
 	if err == nil {
 		var c effcfg.Config
