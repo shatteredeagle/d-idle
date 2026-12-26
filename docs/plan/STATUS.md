@@ -352,7 +352,6 @@
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
-| tsbackfill | proposed | - | `tools/provingground/backfill.py`<br>`tools/provingground/backfill_test.py`<br>`tools/provingground/backfill/` | - |
 | tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspanelflat | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
