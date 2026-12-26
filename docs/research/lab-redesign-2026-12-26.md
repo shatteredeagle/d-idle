@@ -348,6 +348,16 @@ Build cost in worker-hours (U). "A night" is 8 slots for 8.5 hours.
 
 My recommendation is option 3, and option 4 is its fallback: stage 0 and the first three stage 1 cards are common to both, so the choice can wait a week. Option 2 is close to option 3; the differences are the unit (attempts and benches before segments as a default), the stop rule (played minutes), and where the queue problem is solved (remove the lab's merges first, move the gate second).
 
+### E.1 The coordinator's five suggestions, checked against the data
+
+| Suggestion | Verdict | Why |
+|---|---|---|
+| 1. Early abort on no progress (no clvl or kill gain for 300 virtual minutes, or a Hard invariant after minute 120) | keep the idea, change the clock and the place | On the virtual clock it fires on 28 arms and 6 of them later got the kill; on played minutes it fires on 7 and none did (A.5). A kill gain is no progress signal: a stuck Barbarian keeps killing. No Hard invariant sees a hero paused in town (`internal/bot/invariants.go:48`, `:492`). It saves 9 percent, not the bulk. It belongs in the runner |
+| 2. Merge gates on the cloud box, and path-scoped gates | the path scope now, the host second | A seed file in the diff sends a branch through the whole-repo gate (12 merges in three days, A.6). Another gate host would have avoided 11 or 12 of the 18 false failures and none of the 4.0 hours of 12-25. Taking the lab's merges away comes first (C.5) |
+| 3. Short segment rows from earned saves (under 90 virtual minutes, 10 or more seeds) as the default unit | yes for first attempts, not as the default for everything | Door-to-kill takes 331 to 2,539 virtual minutes in arms that do kill (A.5): a 90-minute segment sees the first attempts, not the loop. The default is the read (U0), then the attempt bench (U2). Ten seeds on one save are one hero. The saves must stop being deleted first (A.4) |
+| 4. A lab scratch lane, so a night needs no merge | yes, as manifest, seed pool and generic rows | A scratch tree alone gives Unverified, because the label is computed from the checkout that holds the row and the register (C.4). That is fine for pilots and wrong for Earned runs, which need the pool and the generic rows on main once |
+| 5. Builds and preflight off the worker host | yes, or a reserved share for the arms | An arm is 0.7 core at nice 19; the largest consumer in my snapshot was another project's compilers; pace halves at load 40 to 60; three lab hosts sat idle (A.7) |
+
 ## F. Owner questions
 
 1. **Unit of evidence.** May boss cards and day-to-day class readiness be decided on attempt-level rates (stored arms, then door benches from Earned saves), with fresh full arms kept as one canary per class per night and for the release gate? The release rule itself (8 of 10 fresh heroes) does not change.
