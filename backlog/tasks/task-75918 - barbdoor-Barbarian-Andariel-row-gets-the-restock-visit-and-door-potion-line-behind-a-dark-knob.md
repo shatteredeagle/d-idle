@@ -1,10 +1,13 @@
 ---
 id: TASK-75918
-title: 'barbdoor: Barbarian Andariel row gets the restock visit and door potion line behind a dark knob'
-status: Proposed
+title: >-
+  barbdoor: Barbarian Andariel row gets the restock visit and door potion line
+  behind a dark knob
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:59:00Z'
+updated_date: '2026-12-26T21:34:00Z'
 labels:
   - bot
   - bot-fix
