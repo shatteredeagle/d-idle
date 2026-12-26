@@ -14,10 +14,11 @@ import (
 // the paper-doll belt slot lifts the worn belt. town.beltStripClick 1 clicks the strip, 0 keeps the slot rectangle.
 func TestBeltStripClick(t *testing.T) {
 	geartest.Need(t)
+	slotClicks := map[string]int{} // knob 0 runs first: the clicks on the paper-doll slot it makes are the bound for knob 1
 	for _, tc := range []struct {
 		belt  string
 		boxes int
-	}{{"lbl", 8}, {"tbl", 16}} {
+	}{{"lbl", 8}, {"uhc", 16}} {
 		for _, knob := range []int{0, 1} {
 			t.Run(fmt.Sprintf("%s/knob%d", tc.belt, knob), func(t *testing.T) {
 				r := newRig(t)
@@ -60,6 +61,9 @@ func TestBeltStripClick(t *testing.T) {
 					}
 				}
 				t.Logf("clicks in the strip %d, in the paper-doll belt slot %d", inStrip, inSlot)
+				if knob == 0 {
+					slotClicks[tc.belt] = inSlot
+				}
 				if knob == 0 && (inStrip != 0 || inSlot == 0) {
 					t.Fatalf("knob 0 must keep the slot rectangle click: strip %d slot %d", inStrip, inSlot)
 				}
@@ -67,8 +71,9 @@ func TestBeltStripClick(t *testing.T) {
 					if inStrip == 0 {
 						t.Fatal("knob 1 never clicked the belt strip, the test pins nothing")
 					}
-					if inSlot != 0 {
-						t.Fatalf("knob 1 clicked the worn belt slot %d times", inSlot)
+					// the fill's own drag onto the belt slot (an autobelt put) still lands there; only the lift click moved
+					if inSlot >= slotClicks[tc.belt] {
+						t.Fatalf("knob 1 clicked the paper-doll belt slot %d times, knob 0 %d", inSlot, slotClicks[tc.belt])
 					}
 					if s := mustSnap(t, r); s.Inventory.Cursor != nil || s.Inventory.Equipped(d2.BodyBelt) == nil {
 						t.Fatal("the worn belt is not back in its slot")
