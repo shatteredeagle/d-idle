@@ -3,7 +3,7 @@ id: TASK-75727
 title: >-
   slkitfloor: does SoloLeveling hold Act 1 areas back on a low potion kit?
   (read-only research)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T07:33:00Z'
@@ -18,7 +18,8 @@ ordinal: 69353000
 card: "slkitfloor"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slkitfloor
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc docs/research/sl-kit-floor-2026-12-24.md: SL trips to town on an empty belt only and never holds an area; our self-heal floor is bypassed when town.beltTrigger 1 (default) so only its log runs; recommendation NEEDS OWNER (align). Not verified live; arm config not read."

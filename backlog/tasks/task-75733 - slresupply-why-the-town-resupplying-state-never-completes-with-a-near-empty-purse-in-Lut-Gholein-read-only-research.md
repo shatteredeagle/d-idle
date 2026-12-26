@@ -3,7 +3,7 @@ id: TASK-75733
 title: >-
   slresupply: why the town resupplying state never completes with a near-empty
   purse in Lut Gholein (read-only research)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T10:40:00Z'
@@ -18,7 +18,8 @@ ordinal: 69358000
 card: "slresupply"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slresupply
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "research doc written (docs/research/sl-resupply-stall-2026-12-24.md): the stall is the Act 2 healer and shop NPC not found (no unit, no preset), not gold; low-life town hold then trips the 240 s failsafe; six ranked NEEDS OWNER changes; read-only, from arm logs, not verified live"

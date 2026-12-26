@@ -1,7 +1,7 @@
 ---
 id: TASK-75323
 title: 'procq: merge-queue process changes (fold default, lock self-clear, events log, diff-scoped add)'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-21T19:04:00Z'
@@ -15,7 +15,8 @@ ordinal: 69192000
 card: "procq"
 no_milestone: "process wave, ops repo code"
 branch: agent/procq
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: U
 live_check: "after the coordinator deploys procq-ops, the next 20 queue merges show zero 'status sync (auto) after merge' commits, events.jsonl has queued/merged lines, and a killed worker's lock clears itself"

@@ -1,7 +1,7 @@
 ---
 id: TASK-25709
 title: "didleon: the packaged app plays in d.idle mode (overlay and ladder runewords on)"
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-09T02:02:00Z'
@@ -17,7 +17,8 @@ ordinal: 25606000
 card: "didleon"
 no_milestone: "user decision 2026-12-08"
 branch: agent/didle-app-on
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 ship: on
 evidence: "d2d log line 'ladder runewords: on (d.idle mode)' and info overlay=<hash8> in the soak bundle"
 verified: U
