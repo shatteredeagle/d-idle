@@ -1,10 +1,13 @@
 ---
 id: TASK-75886
-title: 'capenforce: per-arm cap env in the lab launcher and an enforced stop at the minute-600 read (stopread.sh)'
-status: Proposed
+title: >-
+  capenforce: per-arm cap env in the lab launcher and an enforced stop at the
+  minute-600 read (stopread.sh)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T07:06:00Z'
+updated_date: '2026-12-26T08:21:00Z'
 labels:
   - ops
   - chore
