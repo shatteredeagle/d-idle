@@ -375,7 +375,12 @@
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
-| labdesign | proposed | - | `docs/research/lab-redesign-2026-12-26.md` | - |
+| attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
+| snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
+| stallstop | proposed | - | `cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stall.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario.go` | - |
+| expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
+| attempts | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`tools/provingground/asserts/evaluate.py`<br>`tools/provingground/asserts/evaluate_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -427,14 +432,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 42fb349337 12-26 10:27 `Merge agent/attemptcause: Merge branch 'main' into attemptcause` (attemptcause)
+- e6c525de22 12-26 10:27 `Merge agent/lab-cards-2026-12-26f: Merge branch 'main' into lab-cards-2026-12-26f` (lab-cards-2026-12-26f)
+- a4526fdec9 12-26 10:07 `Merge branch 'main' into attemptcause` (-)
+- c80afdaa09 12-26 10:07 `Merge branch 'main' into lab-cards-2026-12-26f` (-)
 - fbbe99446f 12-26 09:54 `Merge agent/labdesign: Merge branch 'main' into labdesign` (labdesign)
 - f65cdc081e 12-26 09:50 `Merge branch 'main' into labdesign` (-)
 - 9dca771fb9 12-26 09:37 `Merge agent/capraise: Merge branch 'main' into capraise` (capraise)
 - aa8e6f1e36 12-26 09:31 `Merge branch 'main' into capraise` (-)
 - 95b8c2457c 12-26 09:25 `Merge agent/pr4pack: pr4pack: #1309 CodeRabbit round 2, head 2792478ac` (pr4pack)
 - 7a5e531336 12-26 09:25 `Merge agent/lab-cards-2026-12-26d: segrows: card for S2 segment rows from earned saves` (lab-cards-2026-12-26d)
-- f043c3b7ee 12-26 04:13 `Merge agent/ammofirst: Merge branch 'main' into ammofirst` (ammofirst)
-- b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
-- 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
-- 3b02a909c4 12-26 03:53 `Merge origin/main into ammofirst; re-pin config_hash 972aa41e0ce3` (-)
 <!-- statusgen:end -->
