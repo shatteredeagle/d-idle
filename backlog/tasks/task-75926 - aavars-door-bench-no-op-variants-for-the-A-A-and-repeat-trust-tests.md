@@ -23,6 +23,8 @@ owns:
   - "internal/scenario/doorbench.go"
 exclusive: []
 contracts: []
+result: "noop-a (baseline seeds) and noop-b (slot2 seeds 7510-7519) added; loader allows slot2 for noop-b only; doorbench_test.sh passes; not verified live (no game)"
+evidence: "bash tools/provingground/doorbench_test.sh: all ok; go test ./internal/scenario ok"
 ---
 
 ## Description
