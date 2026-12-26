@@ -2489,6 +2489,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - weaponstatefix: TestWeaponStateOf skips without game tables (main red) (TASK-75860, merged 2026-12-25, acceptance 2 of 2): merged, main red fixed: TestWeaponStateOf skips without game tables (geartest.Need); not a behaviour change <!--sg:agent/mainred-->
 - minuteredfix: TestMinuteLineWeaponAmmo needs game tables CI does not have (TASK-75861, merged 2026-12-25, acceptance 2 of 2): Main red fixed: the two minute-line tests that classify real item codes skip when the game tables are absent; the refusals test runs table-free. Merged, not verified live (test-only change). <!--sg:agent/minuteredfix-->
 - tsasserts: assert table and evaluator with pin guards (TASK-75808, merged 2026-12-25, acceptance 7 of 7): merged, not verified live: tools/provingground/asserts/evaluate.py with the 27-row table asserts.jsonl (plan 7.3 rows 7 to 14 and the plain-count lane-ops class 2 patterns) ... <!--sg:agent/tsasserts-->
+- tsrecipe: night recipe file and launcher checks (TASK-75809, merged 2026-12-25, acceptance 6 of 6): merged, not verified live: recipecheck.py check/report, recipes/example.json, 12 offline fixture tests <!--sg:agent/tsrecipe-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
