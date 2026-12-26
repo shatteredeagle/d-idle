@@ -363,7 +363,6 @@
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
-| invclock | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
 | pausetown | proposed | - | `internal/bot/loop.go`<br>`internal/bot/pausetown.go`<br>`internal/bot/pausetown_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
