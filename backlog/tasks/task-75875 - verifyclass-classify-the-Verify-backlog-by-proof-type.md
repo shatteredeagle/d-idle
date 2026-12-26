@@ -1,10 +1,11 @@
 ---
 id: TASK-75875
 title: 'verifyclass: classify the Verify backlog by proof type'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:39:00Z'
+updated_date: '2026-12-26T06:06:00Z'
 labels:
   - docs
   - research
