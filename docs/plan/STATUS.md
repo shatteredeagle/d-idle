@@ -470,7 +470,6 @@
 | beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
