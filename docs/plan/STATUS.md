@@ -470,7 +470,7 @@
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
-| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
@@ -528,14 +528,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 087e4682fe 12-26 11:53 `Merge agent/doorbarb: Merge branch 'main' into doorbarb` (doorbarb)
+- 9525f96481 12-26 11:49 `Merge branch 'main' into doorbarb` (-)
 - f722b6f4ea 12-26 11:44 `Merge agent/cloudgates: Merge branch 'main' into cloudgates` (cloudgates)
 - 742951499a 12-26 11:44 `Merge agent/pr4pack3: Merge branch 'main' into pr4pack3` (pr4pack3)
 - 222099b9dd 12-26 11:44 `Merge agent/expmanifest: Merge branch 'main' into expmanifest` (expmanifest)
 - 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
+- f93f39ff2b 12-26 11:38 `Merge remote-tracking branch 'origin/main' into agent/doorbarb` (-)
 - 4391e6590b 12-26 11:37 `Merge branch 'main' into cloudgates` (-)
 - 4131451ac5 12-26 11:37 `Merge branch 'main' into pr4pack3` (-)
 - 5a9bc8fb47 12-26 11:37 `Merge branch 'main' into expmanifest` (-)
-- 30e6b6e8c1 12-26 11:37 `Merge branch 'main' into segrows` (-)
-- cc7f89544f 12-26 11:31 `Merge agent/snapkeep: Merge branch 'main' into snapkeep` (snapkeep)
-- b80a61d052 12-26 11:22 `Merge branch 'main' into snapkeep` (-)
 <!-- statusgen:end -->
