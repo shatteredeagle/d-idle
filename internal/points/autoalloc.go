@@ -399,6 +399,10 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 	}
 	var held []Held
 	defer func() { d.setHeld(held) }()
+	// A skill row held by the game's rule (prerequisite, required level, max level) holds every later skill row of this
+	// call: the point waits for that row, never goes to a later one (builddrift 8330 hold rule). Stat steps are not
+	// skill rows and keep going.
+	holdRest := false
 	for _, st := range steps {
 		switch st.Kind {
 		case "stat":
@@ -416,10 +420,12 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 				return ""
 			}
 		case "skill":
-			if p.SkillPoints <= 0 {
+			if p.SkillPoints <= 0 || holdRest {
 				continue
 			}
-			r := d.SpendSkill(ctx, st.Skill, st.Prereq)
+			// The unattended allocator buys the row of the owner-locked build, so the "attack your hero cannot use yet"
+			// confirmation (a guard for a human on the Skills page) is given here (owner, builddrift4 75856).
+			r := d.SpendSkill(ctx, st.Skill, true)
 			if r.OK {
 				d.countSpent()
 				d.logf("auto-alloc: clvl "+fmt.Sprint(p.Level)+" -> skill "+st.Name+" (build "+s.Build+")", "build", s.Build)
@@ -435,6 +441,7 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 			}
 			held = append(held, Held{Clvl: p.Level, Skill: st.Name, Reason: reason})
 			d.logHeld(st.Name, reason)
+			holdRest = holdRest || r.Code == CodeRule
 		}
 	}
 	return ""
