@@ -1,10 +1,11 @@
 ---
 id: TASK-75876
 title: 'invdoc: docs/invariants.md gets the call-stall Hard row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:45:00Z'
+updated_date: '2026-12-26T06:24:00Z'
 labels:
   - docs
   - chore

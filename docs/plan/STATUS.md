@@ -372,7 +372,8 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| invdoc | proposed | - | `docs/invariants.md` | - |
+| recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
+| guardnight | proposed | - | `tools/provingground/arms.txt`<br>`data/seeds/heldout.d/recipenight2.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -424,14 +425,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5cefd51328 12-26 01:56 `Merge agent/guardnight: Merge branch 'main' into guardnight` (guardnight)
+- 5b28445c59 12-26 01:52 `Merge branch 'main' into guardnight` (-)
+- 702192dea5 12-26 01:46 `Merge agent/lab-cards-2026-12-26b: Merge branch 'main' into lab-cards-2026-12-26b` (lab-cards-2026-12-26b)
+- 8ccdb97623 12-26 01:42 `Merge branch 'main' into lab-cards-2026-12-26b` (-)
+- 7b6d8fedb1 12-26 01:15 `Merge branch 'main' into guardnight` (-)
+- 866f90912a 12-26 01:06 `Merge branch 'main' into lab-cards-2026-12-26b` (-)
 - d4181b1456 12-26 01:06 `Merge agent/threatcard: Merge branch 'main' into threatcard` (threatcard)
 - 9d2e50fd16 12-26 01:03 `Merge branch 'main' into threatcard` (-)
 - 779264f45c 12-26 01:03 `Merge agent/lanecards1226: Merge branch 'main' into lanecards1226` (lanecards1226)
 - 68159a9f95 12-26 01:00 `Merge branch 'main' into lanecards1226` (-)
-- 3ed3e38c9f 12-26 01:00 `Merge agent/invdoc: Merge branch 'main' into invdoc` (invdoc)
-- 6078f5de4f 12-26 00:57 `Merge branch 'main' into invdoc` (-)
-- 4708f4ad48 12-26 00:53 `Merge agent/verifyclass: Merge branch 'main' into verifyclass` (verifyclass)
-- ca45398050 12-26 00:27 `Merge branch 'main' into lanecards1226` (-)
-- 121242ce00 12-26 00:27 `Merge branch 'main' into invdoc` (-)
-- 1a57cf03d5 12-25 23:47 `Merge branch 'main' into verifyclass` (-)
 <!-- statusgen:end -->
