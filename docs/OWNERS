@@ -145,6 +145,8 @@ backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
+cmd/d2bot/boss.go  credit-runner  attemptcause
+cmd/d2bot/boss_test.go  credit-runner  attemptcause
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
@@ -283,6 +285,8 @@ internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
+internal/attempt/attempt.go  credit-runner  attemptcause
+internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  act2thawing
