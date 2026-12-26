@@ -154,6 +154,8 @@ cmd/d2bot/boss_test.go  credit-runner  barbdoor
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/d2dwire.go  credit-runner  portalnow
+cmd/d2bot/d2dwire_test.go  credit-runner  portalnow
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
@@ -161,6 +163,7 @@ cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2drill/portal_copy.go  credit-runner  barbdoor
+cmd/d2drill/portal_copy.go  credit-runner  portalnow
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
@@ -185,6 +188,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/darklaunch/bot.portalNoWait.json  credit-runner  portalnow
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -226,6 +230,7 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  barbdoor
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  portalnow
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -409,6 +414,7 @@ internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
+internal/env/tuning_bot.go  credit-runner  portalnow
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
@@ -543,6 +549,7 @@ internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  barbdoor
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  portalnow
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
