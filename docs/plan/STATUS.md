@@ -430,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 07b3b5534d 12-26 02:47 `Merge agent/capenforce: Merge branch 'main' into capenforce` (capenforce)
+- 84e0881095 12-26 02:39 `Merge branch 'main' into capenforce` (-)
 - 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
 - 855a3f9cd7 12-26 02:18 `Merge branch 'main' into invwall` (-)
 - 27ccb78eaf 12-26 02:15 `Merge agent/lab-cards-2026-12-26c: Merge branch 'main' into lab-cards-2026-12-26c` (lab-cards-2026-12-26c)
@@ -438,6 +440,4 @@
 - f0ef20ace3 12-26 02:12 `Merge branch 'main' into floorsskip` (-)
 - d05cd8b840 12-26 02:08 `Merge agent/lanecards1227: Merge branch 'main' into lanecards1227` (lanecards1227)
 - 602be27be7 12-26 02:08 `Merge agent/pr4pack: Merge branch 'main' into pr4pack` (pr4pack)
-- 6db2a9fe93 12-26 02:07 `Merge agent/assertrows1: Merge branch 'main' into assertrows1` (assertrows1)
-- 30358c05ba 12-26 02:01 `Merge branch 'main' into lanecards1227` (-)
 <!-- statusgen:end -->
