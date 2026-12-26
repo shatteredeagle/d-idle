@@ -1,10 +1,13 @@
 ---
 id: TASK-75900
-title: 'stallstop: runner stall stop on PLAYED minutes with verdict RED and a state signature'
-status: Proposed
+title: >-
+  stallstop: runner stall stop on PLAYED minutes with verdict RED and a state
+  signature
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:54:00Z'
+updated_date: '2026-12-26T16:37:00Z'
 labels:
   - bot
   - chore
