@@ -467,7 +467,6 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| portalnow | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.portalNoWait.json`<br>`docs/knobs.md`<br>`release/gates.json`<br>`cmd/d2drill/portal_copy.go` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
@@ -477,6 +476,8 @@
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
+| doorbarbdoor | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh` | - |
+| holdep | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -530,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e6c9f46ffa 12-26 13:11 `Merge agent/holdep: Merge branch 'main' into holdep` (holdep)
+- b42eda123a 12-26 13:11 `Merge agent/doorbarbdoor: Merge branch 'main' into doorbarbdoor` (doorbarbdoor)
+- fb56bf0da8 12-26 13:06 `Merge branch 'main' into holdep` (-)
+- 9929e31a2b 12-26 13:06 `Merge branch 'main' into doorbarbdoor` (-)
 - 53d2d45386 12-26 12:57 `Merge agent/portalnow: Merge origin/main into portalnow; re-pin config hash ef3753f74655` (portalnow)
 - 94df5bfa23 12-26 12:47 `Merge origin/main into portalnow; re-pin config hash ef3753f74655` (-)
 - a052423c0a 12-26 12:33 `Merge agent/barbdoor: Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (barbdoor)
 - 7f58bdc845 12-26 12:23 `Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (-)
 - 52f6d1755c 12-26 12:18 `Merge agent/lab-segseeds-2026-12-26: Merge branch 'main' into lab-segseeds-2026-12-26` (lab-segseeds-2026-12-26)
 - 2b6d16ea5e 12-26 12:18 `Merge agent/doorlevers: Merge branch 'main' into doorlevers` (doorlevers)
-- d9e82da063 12-26 12:14 `Merge branch 'main' into lab-segseeds-2026-12-26` (-)
-- aa20d5af03 12-26 12:14 `Merge branch 'main' into doorlevers` (-)
-- e979babbb6 12-26 12:02 `Merge agent/doorfinish: Merge branch 'main' into doorfinish` (doorfinish)
-- c04770babf 12-26 11:58 `Merge branch 'main' into doorfinish` (-)
 <!-- statusgen:end -->

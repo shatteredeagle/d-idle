@@ -244,6 +244,16 @@
    "classes": [
     "Barbarian"
    ]
+  },
+  "barb-door": {
+   "note": "E3 of the Barbarian levers, dark knob boss.barbDoor (hash 9f37abfb88d4, merged #4409): the Barbarian restock door line; the restock visit also counts carryAntidotes 8 and pullMinPct 80, so a Barbarian with fewer than 8 antidotes or under 80 percent life also goes to town",
+   "knobs": {
+    "boss.barbDoor": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
   }
  }
 }
