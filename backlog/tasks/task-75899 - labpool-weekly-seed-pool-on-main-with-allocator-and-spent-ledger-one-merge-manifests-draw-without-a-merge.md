@@ -14,7 +14,7 @@ priority: high
 ordinal: 69408000
 card: "labpool"
 no_milestone: "lab redesign stage 1"
-branch: agent/lab-cards-2026-12-26f
+branch: agent/labpool
 lane: next
 verified: U
 owns:
