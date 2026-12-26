@@ -477,6 +477,7 @@
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | stallv2 | proposed | - | `tools/provingground/stallreplay.py`<br>`tools/provingground/stallreplay_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/andyrecert.sh` | - |
 | prequeue | proposed | - | `tools/prequeue.sh`<br>`tools/prequeue_test.sh`<br>`docs/prequeue.md`<br>`AGENTS.md`<br>`tools/preflight-sentinels.txt`<br>`tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
+| expreport | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py`<br>`tools/provingground/exp/README.md` | - |
 | launchfail | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
@@ -531,14 +532,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f8fa22854 12-26 14:57 `Merge agent/expreport: Merge branch 'main' into expreport` (expreport)
+- 27baacb8c8 12-26 14:53 `Merge branch 'main' into expreport` (-)
 - b62353e558 12-26 14:31 `Merge agent/prequeue: Merge branch 'main' into prequeue` (prequeue)
 - bb824d17d9 12-26 14:31 `Merge agent/launchfail: Merge branch 'main' into launchfail` (launchfail)
 - 944571305d 12-26 14:31 `Merge agent/stallv2: Merge branch 'main' into stallv2` (stallv2)
+- 903da0151b 12-26 14:23 `Merge remote-tracking branch 'origin/main' into agent/expreport` (-)
 - c15de6d9ac 12-26 14:22 `Merge branch 'main' into prequeue` (-)
 - 31d470d588 12-26 14:22 `Merge branch 'main' into launchfail` (-)
 - aca33c00d1 12-26 14:22 `Merge branch 'main' into stallv2` (-)
 - 8ed9329036 12-26 14:06 `Merge agent/ammowire: Merge branch 'main' into ammowire` (ammowire)
-- 230b227e99 12-26 14:06 `Merge agent/aavars: Merge branch 'main' into aavars` (aavars)
-- f56190e978 12-26 14:06 `Merge agent/bankedprep: Merge branch 'main' into bankedprep` (bankedprep)
-- 31ea764f8e 12-26 13:58 `Merge branch 'main' into ammowire` (-)
 <!-- statusgen:end -->
