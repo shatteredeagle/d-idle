@@ -375,6 +375,7 @@
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | guardnight | proposed | - | `tools/provingground/arms.txt`<br>`data/seeds/heldout.d/recipenight2.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
+| floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -428,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 74784e9d99 12-26 02:15 `Merge agent/floorsskip: Merge branch 'main' into floorsskip` (floorsskip)
+- f0ef20ace3 12-26 02:12 `Merge branch 'main' into floorsskip` (-)
 - d05cd8b840 12-26 02:08 `Merge agent/lanecards1227: Merge branch 'main' into lanecards1227` (lanecards1227)
 - 602be27be7 12-26 02:08 `Merge agent/pr4pack: Merge branch 'main' into pr4pack` (pr4pack)
 - 6db2a9fe93 12-26 02:07 `Merge agent/assertrows1: Merge branch 'main' into assertrows1` (assertrows1)
@@ -436,6 +439,4 @@
 - 6f43394f1b 12-26 02:01 `Merge branch 'main' into assertrows1` (-)
 - 5cefd51328 12-26 01:56 `Merge agent/guardnight: Merge branch 'main' into guardnight` (guardnight)
 - 5b28445c59 12-26 01:52 `Merge branch 'main' into guardnight` (-)
-- 702192dea5 12-26 01:46 `Merge agent/lab-cards-2026-12-26b: Merge branch 'main' into lab-cards-2026-12-26b` (lab-cards-2026-12-26b)
-- 0fe9cca331 12-26 01:45 `Merge origin/main into pr4pack` (-)
 <!-- statusgen:end -->
