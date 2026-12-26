@@ -1,10 +1,11 @@
 ---
 id: TASK-75890
 title: 'paldoorarms: arms for the paldoorproof knob pair'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T08:53:00Z'
+updated_date: '2026-12-26T09:37:00Z'
 labels:
   - docs
   - chore
