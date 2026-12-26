@@ -169,8 +169,6 @@ cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
-cmd/d2scenario/stall.go  credit-runner  stallv2
-cmd/d2scenario/stall_test.go  credit-runner  stallv2
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
@@ -530,7 +528,6 @@ internal/scenario/earned.go  credit-runner  badvars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  badvars
-internal/scenario/scenario.go  credit-runner  stallv2
 internal/scenario/setup.go  credit-runner  badvars
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -587,7 +584,6 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
-tools/provingground/andyrecert.sh  credit-runner  stallv2
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
 tools/provingground/doorbench_test.sh  credit-runner  badvars
@@ -643,8 +639,6 @@ tools/provingground/scenarios/tiers.json  credit-runner  segrows
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
-tools/provingground/stallreplay.py  credit-runner  stallv2
-tools/provingground/stallreplay_test.py  credit-runner  stallv2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
