@@ -62,6 +62,20 @@
    },
    "seed_block": "baseline"
   },
+  "no-kit": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. no potions at all at the door: belt and pack emptied (stage clear_kit), nothing given",
+   "stage": {
+    "clear_kit": true
+   },
+   "seed_block": "baseline"
+  },
+  "half-life": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. the hero starts the door fight at about 50 percent life (stage life_pct, `debug hit` after the setup verbs); snapshot kit kept",
+   "stage": {
+    "life_pct": 50
+   },
+   "seed_block": "baseline"
+  },
   "merc-on": {
    "note": "a level-18 Act 1 Rogue (hireling id 0) hired at the door",
    "stage": {

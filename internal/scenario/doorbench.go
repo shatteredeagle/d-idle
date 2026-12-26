@@ -51,6 +51,10 @@ type DoorStage struct {
 	Pack      []Item   `json:"pack,omitempty"`
 	Merc      *int     `json:"merc,omitempty"`
 	MercLevel int      `json:"merc_level,omitempty"`
+	// LifePct starts the fight at this life percentage (Pre.LifePct, `debug hit` after the verbs).
+	LifePct int `json:"life_pct,omitempty"`
+	// ClearKit empties belt and pack first (Pre.ClearKit); an empty Belt/Pack list means "write nothing", so this is how no-kit is said.
+	ClearKit bool `json:"clear_kit,omitempty"`
 }
 
 // LoadDoorVariants reads and checks the variants file; unknown fields are an error.
@@ -191,6 +195,18 @@ func mergeStage(pre *Pre, st *DoorStage, prev, name string) error {
 			return clash("pack")
 		}
 		pre.Pack = append([]Item(nil), st.Pack...)
+	}
+	if st.LifePct > 0 {
+		if pre.LifePct > 0 {
+			return clash("life_pct")
+		}
+		pre.LifePct = st.LifePct
+	}
+	if st.ClearKit {
+		if pre.ClearKit {
+			return clash("clear_kit")
+		}
+		pre.ClearKit = true
 	}
 	if st.Merc != nil {
 		if pre.Merc != nil {

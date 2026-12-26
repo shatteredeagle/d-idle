@@ -122,4 +122,20 @@ assert a == b, "rows differ beyond id and variant name"
 # result folders are KEY-VARIANT-SEED: distinct names for the same key+seed
 assert len({"k-%s-7500" % n for n in ("baseline", "noop-a")}) == 2
 P
+# badvars: the two stronger known-bad controls (no-kit, half-life): 10 jobs each for the Paladin key, and door-apply writes the stage
+out=$(env "$D" plan --keys pal-earned-before-andariel-2628=Paladin --variants no-kit,half-life 2>&1)
+[ "$(echo "$out" | grep -c '^pal-earned-before-andariel-2628 Paladin no-kit ')" = 10 ] && [ "$(echo "$out" | grep -c '^pal-earned-before-andariel-2628 Paladin half-life ')" = 10 ] && ok "plan: 10 Paladin jobs each for no-kit and half-life" || bad "plan badvars: $out"
+python3 -I - "$repo" <<'P' && ok "no-kit writes clear_kit, half-life writes life_pct 50 (bench_stage, Unverified)" || bad "badvars apply"
+import json, subprocess, sys
+r = sys.argv[1]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+row["pre"]["from_save"] = "pal-earned-before-andariel-2628"
+def ap(n):
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+k, h = ap("no-kit"), ap("half-life")
+assert k["pre"]["clear_kit"] and k["pre"]["bench_stage"] and not k["pre"].get("belt") and not k["pre"].get("pack") and k["expect_label"] == "Unverified", k["pre"]
+assert h["pre"]["life_pct"] == 50 and h["pre"]["bench_stage"] and not h["pre"].get("clear_kit") and h["expect_label"] == "Unverified", h["pre"]
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }
