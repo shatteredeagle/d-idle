@@ -414,6 +414,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3ece26fbfb 12-25 22:21 `Merge agent/tsasserts: Merge branch 'main' into tsasserts` (tsasserts)
+- c9fe025a76 12-25 22:13 `Merge branch 'main' into tsasserts` (-)
 - 6c956f19d5 12-25 21:45 `Merge agent/minuteredfix: Merge branch 'main' into minuteredfix` (minuteredfix)
 - c81aa8b51d 12-25 21:42 `Merge branch 'main' into minuteredfix` (-)
 - 358619d88a 12-25 21:02 `Merge agent/mainred: weaponstatefix: TestWeaponStateOf skips without game tables (main red)` (mainred)
@@ -422,6 +424,4 @@
 - 92f88c61ce 12-25 19:27 `Merge agent/tslogminute: Merge branch 'main' into tslogminute` (tslogminute)
 - 28f0cd3697 12-25 19:23 `Merge branch 'main' into tslogminute` (-)
 - 57e402bbeb 12-25 19:12 `Merge agent/escapetotal: Merge branch 'main' into escapetotal` (escapetotal)
-- 05888f9fab 12-25 19:08 `Merge branch 'main' into escapetotal` (-)
-- 1fefb68ddf 12-25 18:58 `Merge agent/tspilotlines: Merge branch 'main' into tspilotlines` (tspilotlines)
 <!-- statusgen:end -->
