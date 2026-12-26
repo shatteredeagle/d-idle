@@ -525,8 +525,6 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
-tools/provingground/rowmetrics.py  credit-runner  tspanelflat
-tools/provingground/rowmetrics_test.py  credit-runner  tspanelflat
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows

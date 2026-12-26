@@ -1,10 +1,11 @@
 ---
 id: TASK-75815
 title: 'tspanelflat: flat-low-life death flag and refusal rates in panel'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:39:00Z'
+updated_date: '2026-12-26T03:38:00Z'
 labels:
   - ops
   - feature
