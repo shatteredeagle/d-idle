@@ -16,7 +16,10 @@ card: "labdesign"
 no_milestone: "owner-requested design review of the lab on 2026-12-26; a one-off research doc, not part of a release initiative"
 branch: agent/labdesign
 lane: next
-verified: U
+verified: offline
+result: "DONE, docs only, not verified live (nothing to verify live): docs/research/lab-redesign-2026-12-26.md holds the measured diagnosis (65 stored arms of three nights, 284 arm-hours, 2,276 Andariel boss runs; 3 days of merge queue records; stop rules simulated offline), ranked root causes with falsifiers, the redesign, a staged plan, an options table and 5 owner questions; no game, no arm, no existing file changed"
+evidence: "read-only scripts and extracted rows in ~/.cache/labdesign-2026-12-26/ (inv.py, minutes.py, arms.py, where.py, rules2.py, boss3.py, mq.py, merges.py); ~/.cache/d2-mergeq/queue.jsonl and events.jsonl; python3 -I tools/ci/doclinks.py reports no broken link in the doc; tools/preflight-local.sh clean on the branch tip"
+controls: "free: research doc from stored logs and queue records; nothing run, nothing measured live"
 owns:
   - "docs/research/lab-redesign-2026-12-26.md"
 exclusive: []
@@ -31,6 +34,6 @@ WHY: the owner asked on 2026-12-26 for more thought on making the lab better: it
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/lab-redesign-2026-12-26.md holds sections A to F: measured diagnosis with every number tagged V or U and its source, ranked root causes with what would falsify each, the redesign, a staged plan with cards, a cost and benefit table and 5 owner questions
-- [ ] #2 tools/preflight-local.sh is clean on the branch tip; nothing but the doc and this card changed
+- [x] #1 docs/research/lab-redesign-2026-12-26.md holds sections A to F: measured diagnosis with every number tagged V or U and its source, ranked root causes with what would falsify each, the redesign, a staged plan with cards, a cost and benefit table and 5 owner questions
+- [x] #2 tools/preflight-local.sh is clean on the branch tip; nothing but the doc and this card changed
 <!-- AC:END -->
