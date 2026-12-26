@@ -314,7 +314,6 @@ internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
-internal/bot/counters.go  credit-runner  holdep
 internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/counters.go  credit-runner  tslogminute
 internal/bot/earlyroute.go  credit-runner  archetypesrc
@@ -328,7 +327,6 @@ internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/kitgate.go  credit-runner  ammowire
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/leveling.go  credit-runner  ammowire
-internal/bot/minute_signals_test.go  credit-runner  holdep
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2

@@ -1,11 +1,11 @@
 ---
 id: TASK-75920
 title: 'holdep: minute line counts hold refusals per episode (refusedHoldEp)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T17:53:00Z'
-updated_date: '2026-12-26T18:00:00Z'
+updated_date: '2026-12-26T18:49:00Z'
 labels:
   - bot
   - bot-fix
