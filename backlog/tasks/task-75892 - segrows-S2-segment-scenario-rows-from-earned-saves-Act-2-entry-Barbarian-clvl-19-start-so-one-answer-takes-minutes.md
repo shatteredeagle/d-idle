@@ -1,10 +1,13 @@
 ---
 id: TASK-75892
-title: 'segrows: S2 segment scenario rows from earned saves (Act 2 entry, Barbarian clvl 19 start) so one answer takes minutes'
-status: Proposed
+title: >-
+  segrows: S2 segment scenario rows from earned saves (Act 2 entry, Barbarian
+  clvl 19 start) so one answer takes minutes
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T13:49:00Z'
+updated_date: '2026-12-26T21:33:00Z'
 labels:
   - ops
   - chore

@@ -34,11 +34,16 @@ import recipecheck  # noqa: E402
 import seedpool  # noqa: E402
 
 VERSION = "didle.manifest/1"
-TOP = {"version", "experiment", "claim", "pin", "tree", "start", "stop", "env", "arms"}
+TOP = {"version", "experiment", "claim", "pin", "tree", "start", "stop", "env", "stall", "arms"}
 START = {"load_max", "max_arms", "hidden", "nice", "ttl_s"}
 STOP = {"read_min", "enforce"}
 ARM = {"arm", "row", "class", "knobs", "seeds", "cap_vmin", "sentinel"}
-OWNED_ENV = {"ANDY_CAP_VMIN", "ANDY_OUT", "ANDY_SEEDS", "D2SCEN_KNOBS", "PG_JOB", "PG_DIR"}
+STALL = {"v2", "lines", "signals", "min_lines", "wait_lines", "silent_min"}
+# block key -> env the runner reads (cmd/d2scenario stallBudgetEnv); the launcher owns them, manifest.env cannot set them
+STALL_ENV = {"lines": "D2SCEN_STALL_LINES", "signals": "D2SCEN_STALL_SIGNALS", "min_lines": "D2SCEN_STALL_MIN_LINES",
+             "wait_lines": "D2SCEN_STALL_WAIT_LINES", "silent_min": "D2SCEN_STALL_SILENT_MIN"}
+STALL_SIGNALS = ("xp", "kills", "gold", "area")  # internal/scenario StallSignalNames
+OWNED_ENV = {"ANDY_CAP_VMIN", "ANDY_OUT", "ANDY_SEEDS", "D2SCEN_KNOBS", "PG_JOB", "PG_DIR", "D2SCEN_STALL_V2"} | set(STALL_ENV.values())
 ENV_KEY = re.compile(r"(PG|ANDY|D2BOT|D2DCTL|D2SCEN)_[A-Z0-9_]+")
 READ_MIN = 600  # stopread.sh READ_MIN is fixed; another value cannot be enforced
 LOAD_GATE = 30
@@ -47,6 +52,38 @@ FRESH_LIMIT = recipecheck.FRESH_LIMIT
 
 def is_int(x):
     return isinstance(x, int) and not isinstance(x, bool)
+
+
+def stall_check(sb):
+    """Refusals of the optional top-level stall block (stall v2 selection for every arm; absent = nothing set)."""
+    if not isinstance(sb, dict):
+        return ["stall must be an object"]
+    bad = unknown(sb, STALL, "stall")
+    if "v2" in sb and not isinstance(sb["v2"], bool):
+        bad.append("stall.v2 must be true or false")
+    if "lines" in sb and not (is_int(sb["lines"]) and 10 <= sb["lines"] <= 300):
+        bad.append("stall.lines must be a whole number 10..300")
+    for k in ("min_lines", "wait_lines", "silent_min"):
+        if k in sb and not (is_int(sb[k]) and sb[k] >= 1):
+            bad.append("stall.%s must be a whole number >= 1" % k)
+    if "signals" in sb:
+        sg = sb["signals"]
+        parts = sg.split(",") if isinstance(sg, str) and sg else []
+        if not parts or any(x not in STALL_SIGNALS for x in parts) or len(set(parts)) != len(parts):
+            bad.append("stall.signals must be a comma list of %s" % ", ".join(STALL_SIGNALS))
+    if sb and "lines" not in sb:
+        bad.append("stall.lines is required (it is the window; without it the runner stop stays off)")
+    return bad
+
+
+def stall_env(m):
+    """The (name, value) pairs the stall block turns into; empty without the block."""
+    sb = m.get("stall")
+    if not isinstance(sb, dict) or not sb:
+        return []
+    out = [("D2SCEN_STALL_V2", "1")] if sb.get("v2") else []
+    out += [(STALL_ENV[k], str(sb[k])) for k in STALL_ENV if k in sb]
+    return out
 
 
 def canonical(m):
@@ -121,6 +158,9 @@ def validate(m, arms_file, scenarios=None, tree=None):
                 bad.append("env %s: not allowed (the launcher owns %s; only PG_, ANDY_, D2BOT_, D2DCTL_, D2SCEN_ names)" % (k, ", ".join(sorted(OWNED_ENV))))
             if not isinstance(v, (str, int)) or isinstance(v, bool) or "\n" in str(v):
                 bad.append("env %s: value must be a one-line string or number" % k)
+
+    if "stall" in m:
+        bad += stall_check(m["stall"])
 
     arms = m.get("arms")
     if not isinstance(arms, list) or not arms:
@@ -384,6 +424,8 @@ def main():
     st = m["start"]
     print("RULES\t%s\t%s\t%s\t%s\t%s" % (st.get("load_max", LOAD_GATE), st["max_arms"], st.get("ttl_s", 60000), str(m["stop"]["enforce"]).lower(), m.get("tree") or a.tree))
     for k, v in sorted(m.get("env", {}).items()):
+        print("ENV\t%s\t%s" % (k, v))
+    for k, v in stall_env(m):
         print("ENV\t%s\t%s" % (k, v))
     for l in lines:
         print("ARM\t" + l)

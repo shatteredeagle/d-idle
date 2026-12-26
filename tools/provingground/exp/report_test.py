@@ -118,6 +118,15 @@ class T(unittest.TestCase):
         self.assertEqual(g["slot2"]["kills"], 1)
         self.assertIn("town trip due 0.67", report.render(rep))
 
+    def test_doorbench_blocks_pool(self):
+        d = self.t.name + "/db"
+        run(d, "k-baseline@slot2-7510", 7510, "GREEN", True, row="r class C seed 7510 key k variant baseline@slot2")
+        run(d, "k-baseline-7500", 7500, "RED", False, rc="3", row="r class C seed 7500 key k variant baseline")
+        g = report.groups(report.collect(d, "Andariel"))
+        self.assertEqual((g["baseline"]["runs"], g["baseline"]["kills"]), (2, 1))
+        g = report.groups(report.collect(d, "Andariel", False))
+        self.assertEqual((g["baseline"]["runs"], g["baseline@slot2"]["runs"]), (1, 1))
+
     def test_cli_json_and_empty(self):
         d = self.t.name + "/db"
         run(d, "k-v-7500", 7500, "GREEN", True, row="r key k variant v")
