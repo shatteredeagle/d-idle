@@ -206,6 +206,7 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decomp-queue.md  credit-runner  decompq
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -304,15 +305,12 @@ internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
-internal/bot/loop.go  credit-runner  pausetown
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/observe.go  credit-runner  tslogminute
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
-internal/bot/pausetown.go  credit-runner  pausetown
-internal/bot/pausetown_test.go  credit-runner  pausetown
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
