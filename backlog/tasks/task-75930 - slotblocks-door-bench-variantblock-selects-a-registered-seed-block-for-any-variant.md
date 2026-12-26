@@ -1,10 +1,13 @@
 ---
 id: TASK-75930
-title: 'slotblocks: door bench variant@block selects a registered seed block for any variant'
-status: Proposed
+title: >-
+  slotblocks: door bench variant@block selects a registered seed block for any
+  variant
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T20:54:00Z'
+updated_date: '2026-12-26T22:24:00Z'
 labels:
   - ops
   - chore

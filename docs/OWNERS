@@ -159,8 +159,6 @@ cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
-cmd/d2scenario/doorapply.go  credit-runner  slotblocks
-cmd/d2scenario/doorapply_test.go  credit-runner  slotblocks
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  live-agent  gsmode
@@ -506,8 +504,6 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/doorbench.go  credit-runner  slotblocks
-internal/scenario/doorbench_test.go  credit-runner  slotblocks
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
@@ -553,14 +549,9 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/arms.txt  credit-runner  recipearms
-tools/provingground/doorbench.py  credit-runner  slotblocks
-tools/provingground/doorbench.sh  credit-runner  slotblocks
-tools/provingground/doorbench_test.sh  credit-runner  slotblocks
 tools/provingground/exp/exp_test.py  credit-runner  stallblock
 tools/provingground/exp/launch.sh  credit-runner  stallblock
 tools/provingground/exp/manifest.py  credit-runner  stallblock
-tools/provingground/exp/report.py  credit-runner  slotblocks
-tools/provingground/exp/report_test.py  credit-runner  slotblocks
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
