@@ -1,10 +1,13 @@
 ---
 id: TASK-75929
-title: 'badvars: stronger known-bad door-bench variants (no-kit, half-life) for the discrimination test'
-status: Proposed
+title: >-
+  badvars: stronger known-bad door-bench variants (no-kit, half-life) for the
+  discrimination test
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T19:33:00Z'
+updated_date: '2026-12-26T20:58:00Z'
 labels:
   - ops
   - chore
