@@ -215,6 +215,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/invariants.md  credit-runner  invdoc
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
@@ -273,6 +274,7 @@ docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/research/verify-proof-classes-2026-12-26.md  credit-runner  verifyclass
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff

@@ -369,6 +369,8 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| verifyclass | proposed | - | `docs/research/verify-proof-classes-2026-12-26.md` | - |
+| invdoc | proposed | - | `docs/invariants.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -420,14 +422,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3ed3e38c9f 12-26 01:00 `Merge agent/invdoc: Merge branch 'main' into invdoc` (invdoc)
+- 6078f5de4f 12-26 00:57 `Merge branch 'main' into invdoc` (-)
+- 4708f4ad48 12-26 00:53 `Merge agent/verifyclass: Merge branch 'main' into verifyclass` (verifyclass)
+- 121242ce00 12-26 00:27 `Merge branch 'main' into invdoc` (-)
+- 1a57cf03d5 12-25 23:47 `Merge branch 'main' into verifyclass` (-)
 - 0d5b675d44 12-25 23:46 `Merge agent/decompq: Merge branch 'main' into decompq` (decompq)
 - 4d8b6ddd83 12-25 23:42 `Merge branch 'main' into decompq` (-)
 - bbe4538385 12-25 23:41 `Merge agent/lanecards1225: lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak)` (lanecards1225)
 - d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
 - bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
-- 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
-- e644261372 12-25 23:26 `Merge branch 'main' into lab-cards-2026-12-26` (-)
-- a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
-- d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
-- 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
 <!-- statusgen:end -->
