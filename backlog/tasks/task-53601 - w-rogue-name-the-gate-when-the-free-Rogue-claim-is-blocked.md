@@ -1,11 +1,11 @@
 ---
 id: TASK-53601
 title: 'w-rogue: name the gate when the free Rogue claim is blocked'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:29:00Z'
-updated_date: '2026-12-15T20:55:00Z'
+updated_date: '2026-12-26T07:42:00Z'
 labels:
   - bot
   - bot-fix
@@ -17,8 +17,8 @@ ordinal: 52901000
 card: "w-rogue"
 branch: agent/w-rogue
 lane: next
-verified: U
-evidence: "merged via queue #2895 (commit 20d7215, 2026-12-11); not verified live"
+verified: live
+evidence: "merged via queue #2895 (commit 20d7215, 2026-12-11); tools/provingground/asserts/evaluate.py (TASK-75879 mechanism row) over night-2026-12-24-AF: PASS on 37 arms, none FAIL; e.g. arm SXA26685 seed 6685 pin 8deaa178cf (merge is an ancestor, Earned, writes after start 0), count 0 (== 0 assert, trigger met)"
 live_check: "earned drain night: bot.log line 'merc: free rogue claim blocked' carries a gate=<reason>; success = the reason names the blocking gate (the line is already emitted in runs in progress; close from the finished run record)"
 owns:
   - "internal/bot/leveling.go"

@@ -2146,6 +2146,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "doorbench.andariel.barbarian.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "doorbench.andariel.paladin.baseline": {
    "tier": "T4",
    "source": "map",
@@ -2232,6 +2237,26 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "pilot.sorc-gohome": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.act2.paladin.from-earned-save": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.act2.sorceress.from-earned-save": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.andariel.barbarian.from-earned-save-6807": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.andariel.barbarian.from-earned-save-6814": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"

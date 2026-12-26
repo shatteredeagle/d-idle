@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Tests for manifest.py and launch.sh: fake slots (agentrun), fake load, no game. Run: python3 -I tools/provingground/exp/exp_test.py"""
+import copy
+import json
+import os
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import manifest as mf  # noqa: E402
+
+ARMS = """allow bot.deathPauseResumeMin
+arm ctl ROW bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+arm trt ROW bot.deathPauseResumeMin=30,new.knob=1 declared=new.knob
+"""
+BASE = {
+    "version": "didle.manifest/1", "experiment": "t-exp1", "claim": "does new.knob reduce life lost per kill; stop if not",
+    "pin": "a" * 40,
+    "start": {"load_max": 30, "max_arms": 1, "hidden": True, "nice": 19, "ttl_s": 600},
+    "stop": {"read_min": 600, "enforce": True},
+    "env": {"ANDY_LONG_RUN": "yes"},
+    "arms": [
+        {"arm": "ctl", "row": "ROW", "class": "Sorceress", "knobs": {"bot.deathPauseResumeMin": 30}, "seeds": 1, "cap_vmin": 4500, "sentinel": True},
+        {"arm": "trt", "row": "ROW", "class": "Sorceress", "knobs": {"bot.deathPauseResumeMin": 30, "new.knob": 1}, "seeds": 2, "cap_vmin": 4500},
+    ],
+}
+
+FAKE_AGENTRUN = r"""#!/bin/bash
+# fake slot: logs the call and the cap env, registers a record for a short sleeper (the "arm")
+echo "$* | cap=${ANDY_CAP_VMIN:-} knobs=${D2SCEN_KNOBS:-} out=$ANDY_OUT sha=$(cat "$ANDY_OUT/MANIFEST.sha256" 2>/dev/null) arm1=$(grep -c '^arm ' "$ANDY_OUT/ARM.txt" 2>/dev/null) running=$FAKE_RUNNING" >> "$FAKE_LOG"
+agent=$1
+mkdir -p "$D2D_PROCS_DIR/$agent"
+sleep 0.4 &
+echo "$! x" > "$D2D_PROCS_DIR/$agent/$!"
+wait
+"""
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.p = lambda n: os.path.join(self.d, n)
+        open(self.p("arms.txt"), "w").write(ARMS)
+        json.dump({"pool": {"registered_before_any_run": True, "seeds": [101, 102, 103, 104, 105]}}, open(self.p("pool.json"), "w"))
+        self.tree = self.p("tree")
+        os.makedirs(os.path.join(self.tree, "data/seeds"))
+        json.dump({"x": {"seeds": [900]}}, open(os.path.join(self.tree, "data/seeds/heldout.json"), "w"))
+        for c in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
+            subprocess.run(["git", "-C", self.tree] + c, check=True, capture_output=True)
+        self.pin = subprocess.run(["git", "-C", self.tree, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        self.m = copy.deepcopy(BASE)
+        self.m["pin"] = self.pin
+        self.m["tree"] = self.tree
+        for n, body in (("agentrun", FAKE_AGENTRUN), ("stopread", "#!/bin/bash\necho \"$*\" >> \"$FAKE_LOG.stop\"\n"),
+                        ("andyrecert", "#!/bin/bash\n")):
+            open(self.p(n), "w").write(body)
+            os.chmod(self.p(n), 0o755)
+        open(self.p("load.txt"), "w").write("40\n10\n")
+        open(self.p("load.sh"), "w").write('#!/bin/bash\nf=%s\nl=$(head -1 "$f"); [ "$(wc -l < "$f")" -le 1 ] || sed -i 1d "$f"; echo "$l"\n' % self.p("load.txt"))
+        os.chmod(self.p("load.sh"), 0o755)
+
+    def bad(self, m=None):
+        return mf.validate(m or self.m, self.p("arms.txt"))
+
+    def write(self, m=None):
+        json.dump(m or self.m, open(self.p("m.json"), "w"))
+        return self.p("m.json")
+
+    def run_launch(self, *args, **kw):
+        env = dict(os.environ, EXP_AGENTRUN=self.p("agentrun"), EXP_STOPREAD=self.p("stopread"), EXP_ANDYRECERT=self.p("andyrecert"),
+                   EXP_LOAD_CMD=self.p("load.sh"), EXP_SLEEP="sleep", EXP_POLL="0.1", EXP_POOL=self.p("pool.json"), EXP_ARMS=self.p("arms.txt"),
+                   EXP_LEDGER=self.p("ledger.jsonl"), D2D_PROCS_DIR=self.p("procs"), FAKE_LOG=self.p("log.txt"), EXP_MAX_WAIT_S="60")
+        env.update(kw)
+        return subprocess.run(["bash", os.path.join(HERE, "launch.sh"), self.write()] + list(args), capture_output=True, text=True, env=env, timeout=60)
+
+    def test_valid_manifest(self):
+        self.assertEqual(self.bad(), [])
+
+    def test_refuses_unenforceable(self):
+        cases = [
+            ("no cap", lambda m: m["arms"][0].pop("cap_vmin")),
+            ("float cap", lambda m: m["arms"][0].__setitem__("cap_vmin", 10.5)),
+            ("fresh 6000", lambda m: m["arms"][0].__setitem__("cap_vmin", 6000)),
+            ("read at 300", lambda m: m["stop"].__setitem__("read_min", 300)),
+            ("gate 50", lambda m: m["start"].__setitem__("load_max", 50)),
+            ("not hidden", lambda m: m["start"].__setitem__("hidden", False)),
+            ("nice 0", lambda m: m["start"].__setitem__("nice", 0)),
+            ("no max_arms", lambda m: m["start"].pop("max_arms")),
+            ("unknown key", lambda m: m.__setitem__("gpu", 1)),
+            ("two sentinels", lambda m: m["arms"][1].__setitem__("sentinel", True)),
+            ("no sentinel", lambda m: m["arms"][0].__setitem__("sentinel", False)),
+            ("undeclared arm", lambda m: m["arms"][0].__setitem__("arm", "nope")),
+            ("knobs differ", lambda m: m["arms"][1]["knobs"].__setitem__("other.knob", 1)),
+            ("owned env", lambda m: m["env"].__setitem__("ANDY_CAP_VMIN", "9")),
+            ("no claim", lambda m: m.__setitem__("claim", "")),
+            ("bad pin", lambda m: m.__setitem__("pin", "HEAD")),
+            ("zero seeds", lambda m: m["arms"][0].__setitem__("seeds", 0)),
+        ]
+        for name, mut in cases:
+            m = copy.deepcopy(self.m)
+            mut(m)
+            self.assertTrue(self.bad(m), name)
+
+    def test_dry_run_prints_and_changes_nothing(self):
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("DRY RUN", r.stdout)
+        self.assertEqual(r.stdout.count("ANDY_CAP_VMIN=4500"), 3)
+        self.assertIn("nice -n 19", r.stdout)
+        self.assertIn("D2SCEN_KNOBS=bot.deathPauseResumeMin=30,new.knob=1", r.stdout)
+        self.assertIn("ANDY_LONG_RUN=yes", r.stdout)
+        self.assertIn("andyrecert-ROW-101", r.stdout)
+        self.assertFalse(os.path.exists(self.p("ledger.jsonl")))
+        self.assertFalse(os.path.exists(self.p("log.txt")))
+
+    def test_refused_manifest_starts_nothing(self):
+        self.m["arms"][0].pop("cap_vmin")
+        r = self.run_launch("--go")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("REFUSED", r.stderr)
+        self.assertFalse(os.path.exists(self.p("ledger.jsonl")) or os.path.exists(self.p("log.txt")))
+
+    def test_go_hash_before_first_arm_cap_and_arm_limit(self):
+        out = self.p("out")
+        r = self.run_launch("--go", "--out", out)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        log = open(self.p("log.txt")).read().splitlines()
+        self.assertEqual(len(log), 3)
+        h = mf.manifest_hash(self.m)
+        for l in log:
+            self.assertIn("sha=" + h, l)  # MANIFEST.sha256 existed when the arm started
+            self.assertIn("arm1=3", l)  # ARM.txt already listed every arm
+            self.assertIn("cap=4500", l)
+        self.assertIn("ARM.txt", os.listdir(out))
+        self.assertIn(h, open(os.path.join(out, "ARM.txt")).read())
+        self.assertEqual(open(os.path.join(out, "SENTINEL")).read().strip(), "ROW-101")
+        ledger = [json.loads(x) for x in open(self.p("ledger.jsonl"))]
+        self.assertEqual([x["seed"] for x in ledger], [101, 102, 103])
+        self.assertTrue(all(x["manifest"] == h for x in ledger))
+        self.assertTrue(os.path.exists(self.p("log.txt.stop")))  # stopread enforce ran
+        self.assertIn("cap-min 4500", open(self.p("log.txt.stop")).read().replace("--cap-min ", "cap-min "))
+        self.assertIn("gate: load 40", r.stdout)  # the load gate waited once
+        self.assertIn("andyrecert-ROW-101", log[0])
+        self.assertIn("knobs=bot.deathPauseResumeMin=30,new.knob=1", log[1])
+
+    def test_max_arms_limits_concurrency(self):
+        # arm lifetime 0.4 s, poll 0.1 s: with max_arms 1 the next arm cannot start while the first sleeps
+        import time
+        t = time.time()
+        r = self.run_launch("--go", "--out", self.p("out"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertGreater(time.time() - t, 0.4 * 2)  # three arms in series
+
+    def test_double_draw_refused(self):
+        self.assertEqual(self.run_launch("--go", "--out", self.p("o1")).returncode, 0)
+        r = self.run_launch("--go", "--out", self.p("o2"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("already drew seeds", r.stderr)
+        self.assertEqual(len(open(self.p("log.txt")).read().splitlines()), 3)  # no second start
+
+    def test_wrong_tree_pin_refused(self):
+        self.m["pin"] = "b" * 40
+        r = self.run_launch("--go", "--out", self.p("o"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("not at the pin", r.stderr)
+
+    def test_explicit_unregistered_seed_refused(self):
+        self.m["arms"][1]["seeds"] = [77]
+        r = self.run_launch("--out", self.p("o"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("not registered", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

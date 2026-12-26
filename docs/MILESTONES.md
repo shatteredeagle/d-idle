@@ -20,13 +20,17 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.buffByLevel | dark | 2026-12-25 | 2026-12-28 | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
 | combat.noPotionHomePct | dark | 2026-12-25 | 2026-12-28 | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
+| town.ammoFirst | dark | 2026-12-25 | 2026-12-28 | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
+| boss.barbDoor | dark | 2026-12-26 | 2027-01-15 | Fixed-seed lab pair on the Barbarian Andariel row, knob 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels (and no more deaths) in the treatment arm; then write restockVisit and pullMinPotions 6 into the row and retire the knob. |
+| boss.pullMinPotions | dark | 2026-12-25 | 2027-01-15 | Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json. |
 | boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
 | bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
 | bot.monDmgPct | by_design | 2026-12-08 |  | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
+| bot.portalNoWait | dark | 2026-12-26 |  | Lab pair arm: earned arms (writes after start 0), knob on vs off, same class and row: portal opens on the first click (no 'player busy' refusals), time from the town-trip decision to the open portal shorter, deaths per run not up |
 | bot.savePointCapMin | by_design | 2026-12-03 |  | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | by_design | 2026-12-03 |  | Same arm as bot.savePointCapMin. |
@@ -52,29 +56,29 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1619 | 1200 | 1 | 0 | 227 | 0 | 145 | 74% | 2026-12-26 | 534 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1654 | 1223 | 1 | 0 | 162 | 0 | 155 | 74% | 2026-12-26 | 551 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
-| m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 3 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-14 Proving Ground and lab | 259 | 198 | 0 | 0 | 22 | 0 | 36 | 76% | 2026-12-23 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
-| m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 14 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
-| m-21 Bot core and arbiter | 219 | 190 | 0 | 0 | 22 | 0 | 3 | 87% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
+| m-14 Proving Ground and lab | 259 | 199 | 0 | 0 | 15 | 0 | 36 | 77% | 2026-12-23 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 5 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
+| m-21 Bot core and arbiter | 219 | 192 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 12 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
-| m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 5 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
-| m-15 Town and economy | 77 | 57 | 0 | 0 | 9 | 0 | 9 | 74% | 2026-12-20 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
+| m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| m-15 Town and economy | 77 | 57 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-20 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
+| m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 7 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 45 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
-| m-16 Quests and navigation | 148 | 119 | 0 | 0 | 21 | 0 | 2 | 80% | 2026-12-16 | 31 | TASK-2028 shrinewell, TASK-74618 zonepick |
+| m-16 Quests and navigation | 148 | 119 | 0 | 0 | 20 | 0 | 2 | 80% | 2026-12-16 | 31 | TASK-2028 shrinewell, TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 8 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |
 | m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
 | m-5 Vault tabs | 43 | 39 | 0 | 0 | 2 | 0 | 1 | 91% | 2026-12-10 | 2 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 60 | 52 | 0 | 0 | 5 | 0 | 0 | 87% | 2026-12-09 | 8 | - |
-| m-4 Find the fun | 91 | 78 | 0 | 0 | 5 | 0 | 0 | 86% | 2026-11-30 | 21 | - |
+| m-4 Find the fun | 91 | 78 | 0 | 0 | 3 | 0 | 0 | 86% | 2026-11-30 | 21 | - |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 0 | 94% | 2026-11-07 | 1 | - |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |

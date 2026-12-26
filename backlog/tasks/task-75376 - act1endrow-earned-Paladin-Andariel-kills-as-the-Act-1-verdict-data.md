@@ -1,7 +1,7 @@
 ---
 id: TASK-75376
 title: 'act1endrow: earned Paladin Andariel kills as the Act 1 verdict data'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:58:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 69227000
 card: "act1endrow"
 branch: agent/act1docs
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 epic: epic-act1
 verify: live
 verified: offline

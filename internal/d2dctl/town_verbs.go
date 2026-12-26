@@ -250,6 +250,9 @@ func (c *Client) ApproachNPC(ctx context.Context, index int, timeout time.Durati
 	return c.approach(ctx, index, npc, l.Items, timeout, c.opened)
 }
 
+// approachRenewCap is the most game time the stall renewals of approach may add to its base budget (see there).
+const approachRenewCap = 90 * time.Second
+
 // approach is ApproachNPC for any target of "cmd interact <index>": npc is where it stands (nil: unknown), others are the
 // units to walk round, done says the interaction took (an NPC's panel opened, the level changed through a portal).
 func (c *Client) approach(ctx context.Context, index int, npc *NPC, others []NPC, timeout time.Duration, done func(context.Context) (bool, error)) error {
@@ -265,7 +268,15 @@ func (c *Client) approach(ctx context.Context, index int, npc *NPC, others []NPC
 	if perr == nil {
 		budget += time.Duration(math.Hypot(npc.CellX-prev.X, npc.CellY-prev.Y) * float64(time.Second))
 	}
-	deadline := Now().Add(budget)
+	start := Now()
+	deadline := start.Add(budget)
+	// The renewals below are bounded: the deadline never passes start + budget + approachRenewCap. Without it a player
+	// that stays stuck while routeAround keeps planning cells>0 renewed the deadline at every stall for ever (SXPC6683:
+	// 33383 s of game time in 5 ms calls until the hero died). The longest legitimate walks seen: the DRILLS5 camp walk
+	// 16 to 38 s in total, and no "not reached" in the stored arm logs spent more than about 24 s; 90 s of renewals on
+	// top of the base is more than twice that and still ends a livelock within a few game minutes. No knob (a walk that
+	// needs more is a livelock).
+	hardStop := deadline.Add(approachRenewCap)
 	last := prev // the latest known position, for the error text
 	for stalls := 0; ; {
 		if err := c.CmdInteract(ctx, index); err != nil {
@@ -306,7 +317,11 @@ func (c *Client) approach(ctx context.Context, index int, npc *NPC, others []NPC
 			if cur, err := c.Level(ctx); err == nil {
 				last = cur
 			}
-			return fmt.Errorf("d2dctl: npc %d (%s): not reached in %v (player at %.1f,%.1f)", index, npc.Name, budget, last.X, last.Y)
+			capped := ""
+			if !deadline.Before(hardStop) {
+				capped = fmt.Sprintf(", renewal cap %v reached", approachRenewCap)
+			}
+			return fmt.Errorf("d2dctl: npc %d (%s): not reached in %v%s (player at %.1f,%.1f)", index, npc.Name, budget, capped, last.X, last.Y)
 		}
 		cur, err := c.Level(ctx)
 		if err != nil || perr != nil {
@@ -320,10 +335,17 @@ func (c *Client) approach(ctx context.Context, index int, npc *NPC, others []NPC
 			// no route (fixstall4: the old code routed on odd stalls only and spent a sidestep of up to 4.5 s in
 			// between, which in DRILLS8 F13 walked the player away from the route).
 			moved, cells := c.routeAround(ctx, cur, l.Items, npc)
+			if st, _, err := c.State(ctx); err == nil && st.Life.Max > 0 && st.Life.Cur <= 0 {
+				return fmt.Errorf("d2dctl: npc %d (%s): player is dead (player at %.1f,%.1f)", index, npc.Name, cur.X, cur.Y)
+			}
 			if cells > 0 {
 				// the budget covers the planned walk: a second per cell (the walk is about 2 cells/s, V DRILLS8
 				// timeline 0.6 cells per 8 ticks of 40 ms) plus the margin of one more round
-				if d := Now().Add(time.Duration(cells*float64(time.Second)) + 4*time.Second); d.After(deadline) {
+				d := Now().Add(time.Duration(cells*float64(time.Second)) + 4*time.Second)
+				if d.After(hardStop) {
+					d = hardStop
+				}
+				if d.After(deadline) {
 					budget += d.Sub(deadline)
 					deadline = d
 				}

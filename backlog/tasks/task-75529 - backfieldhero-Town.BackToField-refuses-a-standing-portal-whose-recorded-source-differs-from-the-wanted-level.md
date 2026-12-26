@@ -1,10 +1,13 @@
 ---
 id: TASK-75529
-title: 'backfieldhero: Town.BackToField refuses a standing portal whose recorded source differs from the wanted level'
-status: Verify
+title: >-
+  backfieldhero: Town.BackToField refuses a standing portal whose recorded
+  source differs from the wanted level
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:09:00Z'
+updated_date: '2026-12-26T07:42:00Z'
 labels:
   - bot
   - bot-fix
@@ -16,10 +19,10 @@ card: "backfieldhero"
 no_milestone: "from the druidlev study, ranked fix 1 (hero half)"
 branch: agent/backfieldhero
 lane: next
-evidence: "go test -p 1 ./internal/town ok (TestBackToFieldRefusesStandingPortalFromOtherLevel, MatchingPortalStillTaken; Sorceress+Druid); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "go test -p 1 ./internal/town ok (TestBackToFieldRefusesStandingPortalFromOtherLevel, MatchingPortalStillTaken; Sorceress+Druid); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open; tools/provingground/asserts/evaluate.py (TASK-75879 mechanism row) over night-2026-12-24-AF: PASS on 35 arms, none FAIL; e.g. arm SXA26685 seed 6685 pin 8deaa178cf (merge is an ancestor, Earned, writes after start 0), count 0 (== 0 assert, trigger met)"
 verify: live
-verified: U
-result: "merged, not verified live: BackToField returns ErrPortalStale (no click) when the recorded portalFrom differs from the wanted level, any level; hash 91c76e41246d unchanged"
+verified: live
+result: "merged, mechanism verified live by the assert evaluator: BackToField returns ErrPortalStale (no click) when the recorded portalFrom differs from the wanted level, any level; hash 91c76e41246d unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home"
@@ -42,5 +45,5 @@ Source: docs/probes/druidlev-cause-2026-12-23.md (agent/druidlevstudy f3cc15c43f
 <!-- AC:BEGIN -->
 - [x] #1 BackToField (internal/town/trip.go:386) refuses a standing portal whose recorded source area differs from the wanted level, for every level (not only portal-only ones), returning an error the caller treats as 'walk instead'; test on two classes
 - [x] #2 effcfg --app --check reported (expected no move)
-- [ ] #3 Live check: an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home (live check)
+- [x] #3 Live check: an earned Druid/Amazon rerun logs no 'wanted N, in M' landing after a walk home (live check)
 <!-- AC:END -->

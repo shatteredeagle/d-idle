@@ -1,7 +1,7 @@
 ---
 id: TASK-2560
 title: 'slgear: gear score equip knob and fresh Paladin to Andariel A/B'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-06T10:00:00Z'
@@ -16,7 +16,8 @@ ordinal: 735000
 card: "slgear"
 no_milestone: "owner experiment 2026-12-06"
 branch: agent/slgear
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 partial: true
 partial_reason: "A/B runs on seed 2600 launched 2026-12-06 (jobs 20261206-130258-15146c-f330f8 and 20261206-133218-1759e0-5a395e) were still reaching Andariel when the branch was queued; seeds 2601 to 2605 not launched"

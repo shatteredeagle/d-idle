@@ -222,6 +222,28 @@
     ]
    },
    "seed_block": "baseline"
+  },
+  "leave-guard": {
+   "note": "ONE-OFF: owner exception (2026-12-26) for bot.castGuardMode=2 on the Barbarian door bench only; no default promotion without a new owner decision; remove this variant after the experiment. Existing dark knobs combat.leaveTime=1 and bot.castGuardMode=2.",
+   "knobs": {
+    "combat.leaveTime": 1,
+    "bot.castGuardMode": 2
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "baregold-door": {
+   "note": "baregoldproof design at the door: no-potion home trigger 70 percent and class supply rows on, existing dark knobs combat.noPotionHomePct=70 and town.classSupply=1",
+   "knobs": {
+    "combat.noPotionHomePct": 70,
+    "town.classSupply": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
   }
  }
 }

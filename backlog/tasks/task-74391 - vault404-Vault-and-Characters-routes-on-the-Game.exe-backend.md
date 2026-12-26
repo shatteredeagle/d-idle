@@ -1,7 +1,7 @@
 ---
 id: TASK-74391
 title: 'vault404: Vault and Characters routes on the Game.exe backend'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:46:00Z'
@@ -16,11 +16,11 @@ priority: medium
 ordinal: 68742000
 card: "vault404"
 branch: agent/vault404
-lane: later
+lane: parked
 verified: U
 evidence: "merged via queue #3193 (commit 9efff45, 2026-12-13); not verified live"
 live_check: "labrun a build of d2bot from main, start the Game.exe-backend line with --attach --ladder --watch on a hidden instance, then curl GET /api/vault and GET /api/characters with the viewer cookie; success: HTTP 200 with a JSON body, not 404 (docs/probes/attach-404-2026-12-16.md)"
-lane_note: "kept in Verify (cleanup 2026-12-20): game.exe is the oracle backend, d2d the product: low value, no earned run covers --attach"
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 owns:
   - "cmd/d2bot/charwire.go"
   - "cmd/d2bot/live.go"

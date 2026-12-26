@@ -1,7 +1,7 @@
 ---
 id: TASK-74380
 title: 'uirc: RC packaging for the d.idle Flutter window'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:54:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 68740000
 card: "uirc"
 branch: agent/uirc
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 live_check: "on the lab Mac run ui/tools/mac.sh dmg (console unlocked): success = DMG builds and the app opens; the app and dmg steps were not run (console locked)"
 owns:

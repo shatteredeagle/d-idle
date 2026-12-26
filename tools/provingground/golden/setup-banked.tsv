@@ -120,6 +120,7 @@ cube.gems-from-tab	Paladin	20	95	19	-	-	0	dcce81edcb76
 cube.gems-from-tab	Sorceress	20	95	19	-	-	0	93a80890bb10
 difficulty.nightmare-start	Paladin	10	45	9	-	-	0	3c1014c5019e
 difficulty.nightmare-start	Sorceress	10	45	9	-	-	0	4bd3ad529497
+doorbench.andariel.barbarian.baseline	Barbarian	1	0	0	-	-	0	63bd80dd1373
 doorbench.andariel.paladin.baseline	Paladin	1	0	0	-	-	0	513f81cb2ec7
 doorbench.andariel.sorceress.baseline	Sorceress	1	0	0	-	-	0	ab0deb5596c1
 drill.act1.kill-to-sail	Paladin	21	100	20	-	-	0	44a8f9f50f35
@@ -388,6 +389,10 @@ points.sheet-matches-dump	Paladin	6	25	5	-	-	0	69911c52c2bb
 points.sheet-matches-dump	Sorceress	6	25	5	-	-	0	8980aea9be4f
 points.sorc-fire-lands-at-30	Sorceress	30	145	29	-	-	0	b7820582d42e
 route.manakitfit-sorc	Sorceress	16	75	15	-	-	0	b18239a70b41
+seg.act2.paladin.from-earned-save	Paladin	1	0	0	-	-	0	d441e03e4517
+seg.act2.sorceress.from-earned-save	Sorceress	1	0	0	-	-	0	300d886376f3
+seg.andariel.barbarian.from-earned-save-6807	Barbarian	1	0	0	-	-	0	e83f015b7d95
+seg.andariel.barbarian.from-earned-save-6814	Barbarian	1	0	0	-	-	0	788c9004ce97
 soak.fault.cancel-storm	Paladin	12	55	11	-	-	0	2d0e5613e49a
 soak.fault.cancel-storm	Sorceress	12	55	11	-	-	0	de54f32e1190
 soak.fault.mixed	Paladin	12	55	11	-	-	0	3e6780f1098c
