@@ -1066,7 +1066,7 @@ func (f *Fighter) fallbackKnown(p *d2.Player, tg *Target) (SkillSpec, bool) {
 // runnerClose reports whether a monster that runs after the player is within d: walking away
 // from it only costs hits.
 func (f *Fighter) runnerClose(snap *d2.Snapshot, p *d2.Player, d float64) bool {
-	return anyRunner(Hostiles(snap, f.hostileCtx(p)), d)
+	return anyRunner(Hostiles(snap, f.hostileCtx(p)), d, f.tune().RunsByAI != 0)
 }
 
 // kiteThreats are living melee monsters closer than dist.
