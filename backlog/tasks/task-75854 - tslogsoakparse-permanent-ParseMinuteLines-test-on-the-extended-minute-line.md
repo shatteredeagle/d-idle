@@ -8,7 +8,7 @@ created_date: '2026-12-26T00:17:00Z'
 labels:
   - bot
   - chore
-  - lane-bot
+  - lane-lab
 dependencies:
   - TASK-75814
 priority: low
