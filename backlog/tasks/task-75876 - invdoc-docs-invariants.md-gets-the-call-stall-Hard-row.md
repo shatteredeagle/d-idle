@@ -17,16 +17,15 @@ no_milestone: "follows invwatch 75872"
 branch: agent/invdoc
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "docs/invariants.md: call-stall row added after build-drift and named in the Hard counters list, matching invwatch 75872 (Secs 600, one hit per gap). Docs only, no live check."
 live_check: "none: docs only; the row text matches the code of invwatch (internal/bot/invariants.go call-stall)"
 started: 2026-12-25
 owns:
   - "docs/invariants.md"
 exclusive: []
 contracts: []
+evidence: git diff docs/invariants.md; row text read against internal/bot/invariants.go of agent/invwall b5c0c62bf5
 ---
 
 ## Description
@@ -37,6 +36,6 @@ Coordinator 2026-12-25: the invwatch worker could not edit docs/invariants.md (o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/invariants.md has a call-stall row in the table and the Hard counters list names it, matching the Hard row of invwatch 75872 (Secs 600, once per gap)
+- [x] #1 docs/invariants.md has a call-stall row in the table and the Hard counters list names it, matching the Hard row of invwatch 75872 (Secs 600, once per gap)
 - [ ] #2 Live check: none: docs only; the row text matches the code of invwatch (internal/bot/invariants.go call-stall) (live check)
 <!-- AC:END -->
