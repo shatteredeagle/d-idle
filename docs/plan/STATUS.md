@@ -372,7 +372,6 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| invwatch | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |

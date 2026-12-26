@@ -319,11 +319,9 @@ internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/fieldpause.go  credit-runner  stallroot2
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
-internal/bot/invariants.go  credit-runner  invwatch
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
-internal/bot/invariants_test.go  credit-runner  invwatch
 internal/bot/kitgate.go  credit-runner  ammowire
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/leveling.go  credit-runner  ammowire
