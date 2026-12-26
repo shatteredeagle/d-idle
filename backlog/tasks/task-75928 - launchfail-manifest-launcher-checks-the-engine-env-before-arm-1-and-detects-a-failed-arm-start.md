@@ -1,10 +1,13 @@
 ---
 id: TASK-75928
-title: 'launchfail: manifest launcher checks the engine env before arm 1 and detects a failed arm start'
-status: Proposed
+title: >-
+  launchfail: manifest launcher checks the engine env before arm 1 and detects a
+  failed arm start
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:55:00Z'
+updated_date: '2026-12-26T20:28:00Z'
 labels:
   - ops
   - bug
