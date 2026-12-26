@@ -21,7 +21,7 @@ ship: on
 result: "merged, not verified live: rows pilot.barb-gohome.scroll, .noscroll, .control (must-fail arm), pilot.sorc-gohome; CHEATED/Unverified (life_pct); live slot box #6 open"
 evidence: "go run ./cmd/d2scenario validate (ok, 452 scenarios); go test -short ./cmd/d2scenario ./internal/scenario ok; setup-golden -write adds 4 played rows; the .control row asserts max 0 of the supply visit line the treatment rows need min 1 of"
 verified: U
-controls: TODO
+controls: "1 claim: offline rows only, label Unverified (CHEATED pre writes), mechanics evidence; 2 measured event: town: supply visit line within 3 vmin; 3 entry: Barbarian clvl18 gold 40 life 63 via pre verbs, Sorceress second build; 4 supply: empty belt, one or zero TP scroll; 5 seeds 11 12 13; 6 code: one main pin, knob town.classSupply 1 vs 0 only; 7 budget 5 vmin; 8 judge: runner assert rows; 9 can fail: control row (classSupply 0) fails assert 1; 10 rule: live slot by lane-lab, treatment passes and control fails, else drop the row"
 owns:
   - "tools/provingground/scenarios/pilot-barb-gohome.json"
   - "tools/provingground/scenarios/tiers.json"
