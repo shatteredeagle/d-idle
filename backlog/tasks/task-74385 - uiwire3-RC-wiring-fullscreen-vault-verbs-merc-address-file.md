@@ -1,7 +1,7 @@
 ---
 id: TASK-74385
 title: 'uiwire3: RC wiring (fullscreen, vault verbs, merc, address file)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:15:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 68741000
 card: "uiwire3"
 branch: agent/uiwire
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
 live_check: "against a real bot: Vault Sell (quote, confirm), Equip, Identify, merc Claim and Revive from the UI; success = each verb takes effect in the bot (log line) and the window reflects it"

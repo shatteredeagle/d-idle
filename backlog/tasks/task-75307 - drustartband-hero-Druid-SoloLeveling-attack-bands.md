@@ -1,7 +1,7 @@
 ---
 id: TASK-75307
 title: 'drustartband-hero: Druid SoloLeveling attack bands'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'
@@ -18,7 +18,8 @@ size: S
 card: "drustartband-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/drustartband-hero
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "merged, not verified live: own profile row druid/fire_sl (Molten Boulder first clvl 6 to 12, Eruption from 13) for sololeveling_druid_start; default fire row unchanged; ratchet gap line removed; offline tests only"
 live_check: "lane-lab: one arm group, kill time per pack."

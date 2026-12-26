@@ -132,6 +132,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
+backlog/tasks/  credit-runner  labscope
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
@@ -566,6 +567,7 @@ tools/provingground/exp/manifest.py  credit-runner  expmanifest
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
+tools/provingground/golden/setup-played.tsv  credit-runner  doorbarb
 tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/recipecheck.py  credit-runner  expmanifest
 tools/provingground/recipecheck.py  credit-runner  labpool
@@ -574,6 +576,7 @@ tools/provingground/rowmetrics.py  credit-runner  attempts
 tools/provingground/rowmetrics_test.py  credit-runner  attempts
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/doorbench.json  credit-runner  doorbarb
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
