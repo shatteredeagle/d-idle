@@ -19,6 +19,7 @@ in the output dir and draws the pool seeds (seedpool.py draw EXPERIMENT HASH, on
 so the launcher starts nothing before the hash is on disk and in the spent ledger.
 """
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -177,6 +178,50 @@ def validate(m, arms_file, scenarios=None, tree=None):
     return bad
 
 
+def engine_check(m, environ=None, pg=PG):
+    """Refusals when the arms could not start: the environment andyrecert.sh needs, checked after manifest.env is merged over the
+    process environment (a launch that died within seconds at arm 1 was the finding of the first manifest night)."""
+    env = dict(os.environ if environ is None else environ)
+    env.update({k: str(v) for k, v in (m.get("env") or {}).items()} if isinstance(m.get("env"), dict) else {})
+    bad = []
+    try:
+        pins = open(os.path.join(pg, "..", "..", "release", "fork-pins.json")).read()
+        pin = re.search(r'"commit": *"([0-9a-f]{8})', pins).group(1)
+    except (OSError, AttributeError):
+        return ["release/fork-pins.json: no engine pin found, cannot check PG_D2D_BIN"]
+    eng = env.get("PG_D2D_BIN", "")
+    if not eng and env.get("LABFORK"):  # as andyrecert.sh derives it
+        found = sorted(glob.glob(os.path.join(env["LABFORK"], "bin", "d2d.*-%s-linuxbuild" % pin)))
+        eng = found[0] if found else ""
+    if not eng:
+        bad.append("PG_D2D_BIN is not set (and LABFORK has no bin/d2d.*-%s-linuxbuild): set it in the manifest env or the environment" % pin)
+    elif pin not in os.path.basename(eng) and pin not in eng:
+        bad.append("PG_D2D_BIN %s is not a build of the shipped engine %s (release/fork-pins.json)" % (eng, pin))
+    elif not (os.path.isfile(eng) and os.access(eng, os.X_OK)):
+        bad.append("PG_D2D_BIN %s is not an existing executable file" % eng)
+    data = env.get("PG_DATA") or "/data/d2d-lab/data"  # run.sh default
+    if not os.path.isdir(data):
+        bad.append("PG_DATA %s is not an existing directory%s" % (data, "" if env.get("PG_DATA") else " (unset, run.sh default)"))
+    rows = {a.get("row") for a in m.get("arms", []) if isinstance(a, dict)}
+    needs = False
+    for f in glob.glob(os.path.join(pg, "scenarios", "**", "*.json"), recursive=True):
+        try:
+            t = open(f).read()
+        except OSError:
+            continue
+        if ("from_save" in t or "hero_profile" in t) and any(r and r in t for r in rows):
+            needs = True
+            break
+    if needs and not os.path.isdir(env.get("PG_HERO_CORPUS", "")):
+        bad.append("PG_HERO_CORPUS is not set to an existing directory (an arm row uses from_save/hero_profile)")
+    we = env.get("ANDY_WIN_END", "08:30")
+    if not env.get("ANDY_END_EPOCH") and we > "08:30":
+        for k in ("ANDY_LONG_RUN", "ANDY_I_HAVE_OWNER_GO"):
+            if env.get(k) != "yes":
+                bad.append("%s=yes is missing: ANDY_WIN_END=%s is past 08:30 EST and needs ANDY_LONG_RUN=yes and ANDY_I_HAVE_OWNER_GO=yes" % (k, we))
+    return bad
+
+
 def pin_check(tree, pin):
     """Refusals when the tree is not at the pin or has changes (an Earned run needs a clean checkout of a main commit)."""
     def git(*a):
@@ -224,6 +269,8 @@ def preview(pool, ledger_path, n):
 def plan(m, a):
     """-> (refusals, lines, notes). With a.go the draw and the on-disk record happen here, before any arm."""
     bad = validate(m, a.arms, a.scenarios)
+    if not bad:
+        bad += engine_check(m)
     tree = m.get("tree") or a.tree
     if m.get("tree") or a.check_tree:
         bad += pin_check(tree, m.get("pin", ""))
@@ -313,6 +360,8 @@ def main():
     m = load(a.manifest)
     if a.mode == "check":
         bad = validate(m, a.arms, a.scenarios)
+        if not bad:
+            bad += engine_check(m)
         for b in bad:
             print("REFUSED: " + b)
         print("manifest: %s: %s (%d refusal(s))" % (m.get("experiment", "?") if isinstance(m, dict) else "?", "REFUSED" if bad else "ok", len(bad)))
