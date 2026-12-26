@@ -143,6 +143,7 @@ backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-p
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -162,6 +163,7 @@ cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
+cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
@@ -204,6 +206,7 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decomp-queue.md  credit-runner  decompq
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -292,6 +295,7 @@ internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
+internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/counters.go  credit-runner  tslogminute
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
@@ -301,14 +305,12 @@ internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
-internal/bot/loop.go  credit-runner  pausetown
+internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/minute_signals_test.go  credit-runner  tslogminute
 internal/bot/observe.go  credit-runner  stallroot2
 internal/bot/observe.go  credit-runner  tslogminute
 internal/bot/outcome.go  credit-runner  stallroot2
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
-internal/bot/pausetown.go  credit-runner  pausetown
-internal/bot/pausetown_test.go  credit-runner  pausetown
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick

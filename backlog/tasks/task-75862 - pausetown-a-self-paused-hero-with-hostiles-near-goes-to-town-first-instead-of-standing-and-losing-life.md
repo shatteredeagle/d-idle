@@ -1,10 +1,13 @@
 ---
 id: TASK-75862
-title: 'pausetown: a self-paused hero with hostiles near goes to town first instead of standing and losing life'
-status: Proposed
+title: >-
+  pausetown: a self-paused hero with hostiles near goes to town first instead of
+  standing and losing life
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T02:16:00Z'
+updated_date: '2026-12-26T04:47:00Z'
 labels:
   - bot
   - bot-fix
