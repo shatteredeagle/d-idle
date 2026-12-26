@@ -475,6 +475,9 @@
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
+| doorfinish | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/decisionlog_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.pullMinPotions.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go`<br>`internal/bot/task.go`<br>`internal/bot/bossdecisionlog.go`<br>`internal/boss/encclass_test.go` | - |
+| doorlevers | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/tiers.json`<br>`backlog/tasks/task-75894 - doorbarb-Barbarian-door-bench-template-row-doorbench.andariel.barbarian.baseline-for-the-regression-bisect.md` | - |
+| segseeds | proposed | - | `tools/provingground/scenarios/segments.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -528,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52f6d1755c 12-26 12:18 `Merge agent/lab-segseeds-2026-12-26: Merge branch 'main' into lab-segseeds-2026-12-26` (lab-segseeds-2026-12-26)
+- 2b6d16ea5e 12-26 12:18 `Merge agent/doorlevers: Merge branch 'main' into doorlevers` (doorlevers)
+- d9e82da063 12-26 12:14 `Merge branch 'main' into lab-segseeds-2026-12-26` (-)
+- aa20d5af03 12-26 12:14 `Merge branch 'main' into doorlevers` (-)
+- e979babbb6 12-26 12:02 `Merge agent/doorfinish: Merge branch 'main' into doorfinish` (doorfinish)
+- c04770babf 12-26 11:58 `Merge branch 'main' into doorfinish` (-)
 - 942eb7b6d1 12-26 11:53 `Merge agent/cpureserve: Merge branch 'main' into cpureserve` (cpureserve)
 - 087e4682fe 12-26 11:53 `Merge agent/doorbarb: Merge branch 'main' into doorbarb` (doorbarb)
+- d0b74e9a5d 12-26 11:51 `Merge agent/doorbarb into doorlevers (Barbarian door row)` (doorbarb)
 - 77358602ea 12-26 11:49 `Merge branch 'main' into cpureserve` (-)
-- 9525f96481 12-26 11:49 `Merge branch 'main' into doorbarb` (-)
-- f722b6f4ea 12-26 11:44 `Merge agent/cloudgates: Merge branch 'main' into cloudgates` (cloudgates)
-- 742951499a 12-26 11:44 `Merge agent/pr4pack3: Merge branch 'main' into pr4pack3` (pr4pack3)
-- 222099b9dd 12-26 11:44 `Merge agent/expmanifest: Merge branch 'main' into expmanifest` (expmanifest)
-- 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
-- f93f39ff2b 12-26 11:38 `Merge remote-tracking branch 'origin/main' into agent/doorbarb` (-)
-- 4391e6590b 12-26 11:37 `Merge branch 'main' into cloudgates` (-)
 <!-- statusgen:end -->

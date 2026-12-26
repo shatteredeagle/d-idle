@@ -513,7 +513,9 @@ func (r *runner) restockVisit(ctx context.Context) error {
 		return nil
 	}
 	r.phase("restock-visit")
-	r.note("restock visit: %d antidotes of %d (merc share %d), life %d%%, potions %d of %d", v.Antidotes, want, share, v.LifePct(), v.Potions, e.PullMinPotions)
+	r.note("restock visit: %d antidotes of %d (merc share %d), life %d%% (line %d), potions %d of %d, belt slots %d; due: antidotes %v life %v potions %v",
+		v.Antidotes, want, share, v.LifePct(), e.PullMinPct, v.Potions, e.PullMinPotions, v.BeltSlots,
+		v.Antidotes < want, e.PullMinPct > 0 && v.LifePct() < e.PullMinPct, potsShort)
 	if err := sg.PortalTrip(ctx); err != nil {
 		if ctx.Err() != nil {
 			return ctx.Err()

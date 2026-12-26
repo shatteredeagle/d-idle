@@ -14,5 +14,5 @@
   "bundle": "boss",
   "window": "2h"
  },
- "note": "Card paldoorknob. Applies only to encounter rows marked pullMinPotionsTunable (today the Paladin Andariel row). Seeds 6741-6746."
+ "note": "Card paldoorknob. Applies only to encounter rows marked pullMinPotionsTunable (the Andariel rows with restockVisit since card doorfinish). Seeds 6741-6746."
 }

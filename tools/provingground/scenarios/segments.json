@@ -22,9 +22,9 @@
      "Paladin"
     ],
     "seeds": [
-     990001,
-     990002,
-     990003
+     129300,
+     129301,
+     129302
     ]
    },
    "pre": {
@@ -54,7 +54,7 @@
     "wall_min": 60
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set pal-earned-act2-entry (hero Pglevelfrep2628, clvl 18, lab-played, sha256 set 1d1599da9b10, writes after start 0), staged by pre.from_save. Same build as the row act2v.paladin.r1.from-earned-save.",
-   "notes": "Card segrows. The 90 minute twin of act2v.paladin.r1.from-earned-save (3000 vmin). No boss_killed assert, so no stop rule: the budget ends it. Assert wording U until a live pass. NOT REGISTERED: the matrix seeds are placeholders (990xxx), no data/seeds entry exists for the segrows rows, so a run on them is labelled Unverified (SeedRegistered false) until the coordinator registers real seeds in data/seeds/heldout.d/ before any run (this card does not touch data/seeds).",
+   "notes": "Card segrows. The 90 minute twin of act2v.paladin.r1.from-earned-save (3000 vmin). No boss_killed assert, so no stop rule: the budget ends it. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
    "assert": [
     {
      "kind": "no_writes"
@@ -100,9 +100,9 @@
      "Sorceress"
     ],
     "seeds": [
-     990011,
-     990012,
-     990013
+     129303,
+     129304,
+     129305
     ]
    },
    "pre": {
@@ -132,7 +132,7 @@
     "wall_min": 60
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set sorc-earned-act2-entry (hero Pglevelfres2730, clvl 18, lab-played, sha256 set cb6b8fb49c99, writes after start 0), staged by pre.from_save. Played on our own build sorceress_leveling_vitfirst.",
-   "notes": "Card segrows. Control-class segment (vitfirst build is not R1 evidence, see act2v.sorceress.r1.from-vitfirst-save). No Necromancer or Amazon row: the hero corpus holds no earned save of those classes (as of 2026-12-26). Assert wording U until a live pass. NOT REGISTERED: the matrix seeds are placeholders (990xxx), no data/seeds entry exists for the segrows rows, so a run on them is labelled Unverified (SeedRegistered false) until the coordinator registers real seeds in data/seeds/heldout.d/ before any run (this card does not touch data/seeds).",
+   "notes": "Card segrows. Control-class segment (vitfirst build is not R1 evidence, see act2v.sorceress.r1.from-vitfirst-save). No Necromancer or Amazon row: the hero corpus holds no earned save of those classes (as of 2026-12-26). Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
    "assert": [
     {
      "kind": "no_writes"
@@ -178,9 +178,9 @@
      "Barbarian"
     ],
     "seeds": [
-     990021,
-     990022,
-     990023
+     129306,
+     129307,
+     129308
     ]
    },
    "pre": {
@@ -208,7 +208,7 @@
     "stop_grace_s": 90
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set bar-earned-before-andariel-6807 (lab-played, run act2v.barbarian.r1.fresh_Barbarian_6807, before_andariel split snapshot, label EARNED, writes after start 0 per the set's provenance), staged by pre.from_save. Build sololeveling_barbarian_start as the run that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
-   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. NOT REGISTERED: the matrix seeds are placeholders (990xxx), no data/seeds entry exists for the segrows rows, so a run on them is labelled Unverified (SeedRegistered false) until the coordinator registers real seeds in data/seeds/heldout.d/ before any run (this card does not touch data/seeds).",
+   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
    "assert": [
     {
      "kind": "no_writes"
@@ -259,9 +259,9 @@
      "Barbarian"
     ],
     "seeds": [
-     990031,
-     990032,
-     990033
+     129309,
+     129310,
+     129311
     ]
    },
    "pre": {
@@ -289,7 +289,7 @@
     "stop_grace_s": 90
    },
    "provenance": "EARNED start, no setup write: byte copy of corpus set bar-earned-before-andariel-6814 (lab-played, run act2v.barbarian.r1.fresh_Barbarian_6814, before_andariel split snapshot, label EARNED, writes after start 0 per the set's provenance), staged by pre.from_save. Build sololeveling_barbarian_start as the run that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
-   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. NOT REGISTERED: the matrix seeds are placeholders (990xxx), no data/seeds entry exists for the segrows rows, so a run on them is labelled Unverified (SeedRegistered false) until the coordinator registers real seeds in data/seeds/heldout.d/ before any run (this card does not touch data/seeds).",
+   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
    "assert": [
     {
      "kind": "no_writes"
