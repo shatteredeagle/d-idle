@@ -372,6 +372,7 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| invwatch | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | guardnight | proposed | - | `tools/provingground/arms.txt`<br>`data/seeds/heldout.d/recipenight2.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
@@ -430,6 +431,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
+- 855a3f9cd7 12-26 02:18 `Merge branch 'main' into invwall` (-)
 - 27ccb78eaf 12-26 02:15 `Merge agent/lab-cards-2026-12-26c: Merge branch 'main' into lab-cards-2026-12-26c` (lab-cards-2026-12-26c)
 - 74784e9d99 12-26 02:15 `Merge agent/floorsskip: Merge branch 'main' into floorsskip` (floorsskip)
 - 7bd6ccc42f 12-26 02:12 `Merge branch 'main' into lab-cards-2026-12-26c` (-)
@@ -438,6 +441,4 @@
 - 602be27be7 12-26 02:08 `Merge agent/pr4pack: Merge branch 'main' into pr4pack` (pr4pack)
 - 6db2a9fe93 12-26 02:07 `Merge agent/assertrows1: Merge branch 'main' into assertrows1` (assertrows1)
 - 30358c05ba 12-26 02:01 `Merge branch 'main' into lanecards1227` (-)
-- 9a947e6148 12-26 02:01 `Merge branch 'main' into pr4pack` (-)
-- 6f43394f1b 12-26 02:01 `Merge branch 'main' into assertrows1` (-)
 <!-- statusgen:end -->
