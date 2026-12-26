@@ -1,10 +1,11 @@
 ---
 id: TASK-75878
 title: 'guardnight: fire-guard arm and recipenight2 seeds (A3 one-night exception)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:59:00Z'
+updated_date: '2026-12-26T07:39:00Z'
 labels:
   - docs
   - chore

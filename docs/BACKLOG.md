@@ -2514,6 +2514,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - onehandwire: wire items.oneHand2h into the leveler offhand pairing and one-hand damage scoring (TASK-75884, merged 2026-12-26, acceptance 0 of 4): not started: card only <!--sg:agent/lanecards1227-->
 - floorsskip: TestFloorsReport skips when d2data.mpq is missing in D2_MPQ_DIR, then drop the gate -skip (TASK-75882, merged 2026-12-26, acceptance 0 of 2): Card only, not started (filed 2026-12-26 for the bot lane); not verified live, no code changed. <!--sg:agent/floorsskip-->
 - capenforce: per-arm cap env in the lab launcher and an enforced stop at the minute-600 read (stopread.sh) (TASK-75886, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26c-->
+- invwatch: a long virtual-time gap in the field is a Hard invariant, the invclock reset must not mute it (TASK-75872, merged 2026-12-26, acceptance 3 of 4): merged, not verified live: new Hard row call-stall (600 s gap in the field, once per gap); invclock reset kept; no-state-read unchanged <!--sg:agent/invwall-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
