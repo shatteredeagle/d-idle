@@ -40,6 +40,10 @@
 # SLOT FOLDERS (card slotclean): after compress_run, run_one removes the run's pg-<id> slot folder (slotclean_run: only a final, judged, compressed run that nothing has open).
 #   andyrecert.sh slotclean DIR [--go]   the same for an old night; dry by default. ANDY_SLOTS_DIR overrides ~/d2d-lab/slots (tests).
 # RERUN (card runsuffix): a run into a non-empty $ANDY_OUT/ROW-SEED moves the old folder to ROW-SEED-r1 (-r2, ...) first and never overwrites it; the first run into an absent dir is unchanged.
+# CAP (card capenforce): ANDY_CAP_VMIN=N (whole virtual minutes; unset = no cap, behaviour unchanged) stops a run whose virtual clock (last `pace` line of
+#      its bot log) has reached N, below the row budget: RUN.txt gets `CAPPED ...` and the final `rc` line (a deliberate stop, not a try failure; the breaker ignores it).
+#      The recipe launcher exports it per arm from the group's cap_virtual_min. `andyrecert.sh capcheck BOTLOG N` is one sample (exit 77 = reached).
+#      The minute-600 stop of non-sentinel arms is stopread.sh enforce, not this cap.
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -125,12 +129,35 @@ slotclean_run() {
 		if [ "$dry" = 1 ]; then echo "would remove $w"; else rm -rf "$w" && echo "removed $w"; fi
 	done
 }
+# newest pace line's virtual clock (ns) of a bot log, empty if none (same widening tail window as stallwatch.sh)
+cap_virtual() {
+	for w in 1000000 8000000 64000000; do
+		v=$(tail -c "$w" "$1" 2>/dev/null | grep -a '"msg":"pace"' | tail -n 1 | sed -n 's/.*"virtual":\([0-9]*\).*/\1/p')
+		[ -n "$v" ] && { echo "$v"; return; }
+	done
+}
+# capcheck BOTLOG N: 0 below the cap or no pace line yet, 77 reached (prints the CAPPED line)
+capcheck() {
+	v=$(cap_virtual "$1"); [ -n "$v" ] || return 0
+	[ "$v" -ge $(( $2 * 60 * 1000000000 )) ] || return 0
+	echo "CAPPED at virtual minute $(( v / 60000000000 )) (ANDY_CAP_VMIN $2)"; return 77
+}
+cappoll() { # RUNDIR PID CAP POLL_S: TERM the run's own pid once the cap is reached
+	d=$1; pid=$2
+	while kill -0 "$pid" 2>/dev/null; do
+		sleep "$4"
+		log=$(find "$d/out" -name '*.bot.log' 2>/dev/null | head -1); [ -n "$log" ] || continue
+		msg=$(capcheck "$log" "$3"); [ $? -eq 77 ] || continue
+		echo "$msg" >> "$d/RUN.txt"; kill -TERM "$pid" 2>/dev/null; return 0
+	done
+}
 run_one() {
 	row=$1; cls=$2; seed=$3
 	echo "$cls $seed" | unregistered >&2 || return 2
 	case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must be a build of the shipped engine $pin (release/fork-pins.json), got '${PG_D2D_BIN:-}'" >&2; return 2 ;; esac
 	[ -x "$PG_D2D_BIN" ] || { echo "andyrecert: $PG_D2D_BIN is not executable" >&2; return 2; }
 	tapskip_for "$seed" || return 2
+	case ${ANDY_CAP_VMIN:-} in ""|[1-9]*) case ${ANDY_CAP_VMIN:-} in *[!0-9]*) echo "andyrecert: ANDY_CAP_VMIN must be a whole number of virtual minutes, got '$ANDY_CAP_VMIN'" >&2; return 2 ;; esac ;; *) echo "andyrecert: ANDY_CAP_VMIN must be a whole number of virtual minutes, got '$ANDY_CAP_VMIN'" >&2; return 2 ;; esac
 	if [ -n "$tapskip" ]; then export D2SCEN_TAPSKIP=$tapskip; else unset D2SCEN_TAPSKIP; fi
 	W=$out/$row-$seed
 	# card runsuffix: never write into an earlier run's folder (a RED run's bot log and results are evidence): move it to $W-r1, -r2, ...
@@ -151,9 +178,12 @@ run_one() {
 	# frozen virtual clock for ANDY_STALL_MIN minutes (default 10) = INVALID-STALLED, exit 75, the slot is released (stallwatch.sh)
 	tools/provingground/stallwatch.sh poll "$W" "$rp" $(( ${ANDY_STALL_MIN:-10} * 60 )) "${ANDY_STALL_POLL:-60}" &
 	wp=$!
+	cp=; [ -z "${ANDY_CAP_VMIN:-}" ] || { cappoll "$W" "$rp" "$ANDY_CAP_VMIN" "${ANDY_CAP_POLL:-60}" & cp=$!; }
 	wait "$rp"; rc=$?
 	if kill -0 "$wp" 2>/dev/null; then kill "$wp" 2>/dev/null; wait "$wp" 2>/dev/null; fi
+	if [ -n "$cp" ]; then if kill -0 "$cp" 2>/dev/null; then kill "$cp" 2>/dev/null; fi; wait "$cp" 2>/dev/null; fi
 	if grep -qs '^INVALID-STALLED' "$W/RUN.txt"; then rc=75
+	elif grep -qs '^CAPPED' "$W/RUN.txt"; then echo "rc $rc (stopped at the ANDY_CAP_VMIN cap, deliberate)" >> "$W/RUN.txt"; echo "$(date +%s) 0 0 ok" >> "$out/.recent"
 	elif [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"
 	elif [ "$rc" -ne 75 ]; then
 		secs=$(( $(date +%s) - t0 )); bm=${ANDY_BREAKER_MIN:-10}
@@ -202,6 +232,7 @@ window_epochs() {
 case ${1:-} in
 queue) queue ;;
 run) shift; [ $# -eq 3 ] || { echo "usage: andyrecert.sh run ROW CLASS SEED" >&2; exit 2; }; run_one "$@" ;;
+capcheck) [ $# -eq 3 ] || { echo "usage: andyrecert.sh capcheck BOTLOG N" >&2; exit 2; }; capcheck "$2" "$3"; exit $? ;;
 compress)
 	shift; [ -d "${1:-}" ] || { echo "usage: andyrecert.sh compress DIR [--go]" >&2; exit 2; }
 	dry=1; [ "${2:-}" = --go ] && dry=0

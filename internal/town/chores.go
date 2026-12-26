@@ -423,6 +423,9 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	if a == nil {
 		return rep, ErrNotInTown
 	}
+	if !plan.Ammo && (plan.Potions || plan.Scrolls) && t.AmmoFirst(s, a.No).Gold > 0 {
+		plan.Ammo = true // town.ammoFirst: a potion-only visit pays the arrows before the shop spends the purse
+	}
 	rep.GoldBefore = s.Player.Gold
 	lifeAtStart := s.Player.LifePct()
 	t.logSupplyVisit(s)

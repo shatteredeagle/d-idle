@@ -127,6 +127,9 @@ type Encounter struct {
 	// board gate wants 6, because the gate is read when the board starts the boss, not at the door) makes the restock visit also go
 	// when the healing and rejuvenation potions held are fewer than this. 0 = no potion check at the door.
 	PullMinPotions int `json:"pullMinPotions,omitempty"`
+	// PullMinPotionsTunable (card paldoorknob) lets the lab knob boss.pullMinPotions replace PullMinPotions of this row only; the knob
+	// at 0 (default) keeps the row value. Needs restockVisit, like PullMinPotions itself.
+	PullMinPotionsTunable bool `json:"pullMinPotionsTunable,omitempty"`
 	// Modes holds optional per-mode value overrides (encmodes.go, ADR 0035); nil = the row as written for every mode.
 	Modes *EncModes `json:"modes,omitempty"`
 }
@@ -244,6 +247,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.PullMinPotions < 0 || e.PullMinPotions > 16 || e.PullMinPotions > 0 && !e.RestockVisit {
 		return fmt.Errorf("encounter %s: pullMinPotions %d (want 0 to 16, and restockVisit on)", e.Boss, e.PullMinPotions)
+	}
+	if e.PullMinPotionsTunable && !e.RestockVisit {
+		return fmt.Errorf("encounter %s: pullMinPotionsTunable needs restockVisit on", e.Boss)
 	}
 	if e.MercAntidotes < 0 || e.MercAntidotes > 8 || e.MercAntidotes > 0 && e.CarryAntidotes <= 0 || e.RestockVisit && e.CarryAntidotes <= 0 {
 		return fmt.Errorf("encounter %s: mercAntidotes %d / restockVisit need carryAntidotes > 0 (have %d)", e.Boss, e.MercAntidotes, e.CarryAntidotes)
@@ -453,6 +459,9 @@ func (r *runner) encounter(h Hero) *Encounter {
 	if e.Stage.Area != 0 && e.Stage.Area != r.s.Arena {
 		r.note("encounter %s: stage area %d is not the arena %d, ignored", e.Boss, e.Stage.Area, r.s.Arena)
 		return nil
+	}
+	if e.PullMinPotionsTunable && r.o.PullMinPotions > 0 && r.o.PullMinPotions <= 16 {
+		e.PullMinPotions = r.o.PullMinPotions
 	}
 	return &e
 }
