@@ -12,8 +12,11 @@ import (
 // DoorVariantsVersion is the version string of data/doorbench/variants.json.
 const DoorVariantsVersion = "didle.doorbench.variants/1"
 
-// DoorSeedBlock is the one seed block every door variant uses.
+// DoorSeedBlock is the seed block every door variant uses, so two variants of one key are same-seed pairs.
 const DoorSeedBlock = "baseline"
+
+// doorRepeatBlock is the one other block allowed: the repeat arm of the no-op trust test (noop-b) runs new seeds.
+const doorRepeatBlock = "slot2"
 
 // DoorVariants is data/doorbench/variants.json: the switches of the Andariel door bench (card doorvariants), one row of
 // the bench replayed with one variant applied. No variant adds a knob (lever freeze, owner 2026-12-20): a variant only
@@ -72,7 +75,7 @@ func LoadDoorVariants(path string) (DoorVariants, error) {
 		if !validID(name) {
 			return DoorVariants{}, fmt.Errorf("%s: variant name %q", path, name)
 		}
-		if dv.SeedBlock != DoorSeedBlock {
+		if dv.SeedBlock != DoorSeedBlock && !(dv.SeedBlock == doorRepeatBlock && name == "noop-b") {
 			return DoorVariants{}, fmt.Errorf("%s: variant %s seed_block %q, want %q (same-seed pairs)", path, name, dv.SeedBlock, DoorSeedBlock)
 		}
 		if dv.Blocked != "" && (dv.Build != "" || len(dv.Knobs) > 0 || dv.Stage != nil) {
