@@ -367,6 +367,7 @@
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| ammofirst | proposed | - | `internal/town/ammo.go`<br>`internal/town/ammofirst.go`<br>`internal/town/ammofirst_test.go`<br>`internal/town/chores.go`<br>`internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/resource/poverty.go`<br>`internal/resource/types.go`<br>`internal/resource/ammofirst_test.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoFirst.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
@@ -429,14 +430,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f043c3b7ee 12-26 04:13 `Merge agent/ammofirst: Merge branch 'main' into ammofirst` (ammofirst)
+- b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
 - 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
+- 3b02a909c4 12-26 03:53 `Merge origin/main into ammofirst; re-pin config_hash 972aa41e0ce3` (-)
 - f2977cdd68 12-26 03:39 `Merge agent/paldoorknob: Merge branch 'main' into paldoorknob` (paldoorknob)
 - 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
 - 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
 - 8fcc2fa473 12-26 03:23 `Merge origin/main into agent/paldoorknob` (-)
 - 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
 - e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
-- 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
-- fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
-- 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
 <!-- statusgen:end -->

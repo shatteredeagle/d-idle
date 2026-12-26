@@ -20,6 +20,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.buffByLevel | dark | 2026-12-25 | 2026-12-28 | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
 | combat.noPotionHomePct | dark | 2026-12-25 | 2026-12-28 | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
+| town.ammoFirst | dark | 2026-12-25 | 2026-12-28 | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
@@ -53,7 +54,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1634 | 1212 | 1 | 0 | 224 | 0 | 151 | 74% | 2026-12-26 | 538 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1635 | 1212 | 1 | 0 | 224 | 0 | 152 | 74% | 2026-12-26 | 538 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 3 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
