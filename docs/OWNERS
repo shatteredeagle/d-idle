@@ -145,6 +145,7 @@ backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-p
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/adapters.go  credit-runner  ammowire
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/boss.go  credit-runner  attemptcause
@@ -154,12 +155,15 @@ cmd/d2bot/boss_test.go  credit-runner  barbdoor
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/d2dwire.go  credit-runner  ammowire
+cmd/d2bot/mercwire.go  credit-runner  ammowire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
+cmd/d2drill/portal_copy.go  credit-runner  ammowire
 cmd/d2drill/portal_copy.go  credit-runner  barbdoor
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -314,6 +318,7 @@ internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
 internal/bot/bossguard.go  live-agent  amazonboss
+internal/bot/broke.go  credit-runner  ammowire
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/counters.go  credit-runner  tslogescape

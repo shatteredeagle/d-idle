@@ -462,7 +462,7 @@
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
-| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
+| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2drill/portal_copy.go`<br>`internal/bot/broke.go` | - |
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
@@ -532,14 +532,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8ed9329036 12-26 14:06 `Merge agent/ammowire: Merge branch 'main' into ammowire` (ammowire)
 - 230b227e99 12-26 14:06 `Merge agent/aavars: Merge branch 'main' into aavars` (aavars)
 - f56190e978 12-26 14:06 `Merge agent/bankedprep: Merge branch 'main' into bankedprep` (bankedprep)
+- 31ea764f8e 12-26 13:58 `Merge branch 'main' into ammowire` (-)
 - 825b2ae397 12-26 13:58 `Merge branch 'main' into aavars` (-)
 - 86906a3cc7 12-26 13:58 `Merge branch 'main' into bankedprep` (-)
 - c6645a8209 12-26 13:57 `Merge agent/sentinelfix: Merge branch 'main' into sentinelfix` (sentinelfix)
 - b4043638aa 12-26 13:50 `Merge branch 'main' into sentinelfix` (-)
+- 8acb5b8b49 12-26 13:36 `Merge branch 'main' into ammowire` (-)
 - e6c9f46ffa 12-26 13:11 `Merge agent/holdep: Merge branch 'main' into holdep` (holdep)
-- b42eda123a 12-26 13:11 `Merge agent/doorbarbdoor: Merge branch 'main' into doorbarbdoor` (doorbarbdoor)
-- fb56bf0da8 12-26 13:06 `Merge branch 'main' into holdep` (-)
-- 9929e31a2b 12-26 13:06 `Merge branch 'main' into doorbarbdoor` (-)
 <!-- statusgen:end -->
