@@ -29,6 +29,7 @@ owns:
   - "internal/boss/encounter_test.go"
   - "internal/boss/encclass_test.go"
   - "internal/boss/run.go"
+  - "internal/boss/restock_test.go"
   - "internal/env/tuning_boss.go"
   - "docs/knobs.md"
   - "release/gates.json"
@@ -36,6 +37,9 @@ owns:
   - "cmd/d2bot/boss.go"
   - "cmd/d2bot/boss_test.go"
   - "cmd/d2drill/portal_copy.go"
+ship: dark
+knob:
+  - "boss.barbDoor"
 exclusive: []
 contracts: []
 ---
