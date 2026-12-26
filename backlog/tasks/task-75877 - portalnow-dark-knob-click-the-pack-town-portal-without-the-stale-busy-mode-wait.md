@@ -27,6 +27,8 @@ owns:
   - "cmd/d2bot/d2dwire_test.go"
   - "internal/env/tuning_bot.go"
   - "data/darklaunch/bot.portalNoWait.json"
+  - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 knob:
