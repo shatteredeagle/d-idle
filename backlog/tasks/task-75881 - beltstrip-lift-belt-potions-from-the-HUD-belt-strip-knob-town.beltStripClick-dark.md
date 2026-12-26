@@ -1,10 +1,13 @@
 ---
 id: TASK-75881
-title: 'beltstrip: lift belt potions from the HUD belt strip (knob town.beltStripClick, dark)'
-status: In Progress
+title: >-
+  beltstrip: lift belt potions from the HUD belt strip (knob
+  town.beltStripClick, dark)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T06:40:00Z'
+updated_date: '2026-12-26T21:34:00Z'
 labels:
   - bot
   - bug
