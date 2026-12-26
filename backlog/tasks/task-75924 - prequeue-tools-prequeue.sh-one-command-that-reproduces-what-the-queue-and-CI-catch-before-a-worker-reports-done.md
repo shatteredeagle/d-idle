@@ -29,6 +29,8 @@ owns:
   - "docs/prequeue.md"
   - "AGENTS.md"
   - "tools/preflight-sentinels.txt"
+  - "tools/preflight-local.sh"
+  - "tools/ci/tests/preflight_local_test.sh"
 exclusive: []
 contracts: []
 ---

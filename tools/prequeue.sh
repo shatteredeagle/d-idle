@@ -90,7 +90,7 @@ PY
 )
 nchanged_go=$(printf '%s\n' "$changed" | grep -cE '\.go$')
 npk=$(printf '%s\n' "$affected" | grep -c .)
-pkgs=$(printf '%s\n' "$affected" | tr '\n' ' ')
+pkgs=$(printf '%s\n' "$affected" | grep . | tr '\n' ' ')
 
 # sentinel tests: the preflight list when the diff touches Go, data or knobs (same trigger as preflight-local.sh), minus packages
 # already tested above; plus checks chosen by path. Each row is a go-script line.
@@ -124,7 +124,7 @@ fi
 
 # the single sh script for the go step; t prints the wall time of each command and keeps going, the exit code is the sum
 go_script=""
-if [ -n "$pkgs" ]; then
+if [ "$npk" -gt 0 ]; then
 	go_script="t go vet $pkgs
 t go test -short -count=1 -p 1 $pkgs"
 fi
