@@ -372,6 +372,7 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| stallhot | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
@@ -431,6 +432,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
+- 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
 - fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
 - 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
 - 5a9c5c6e72 12-26 02:48 `Merge agent/decompq2: Merge branch 'main' into decompq2` (decompq2)
@@ -439,6 +442,4 @@
 - 404b6b3247 12-26 02:39 `Merge branch 'main' into decompq2` (-)
 - 84e0881095 12-26 02:39 `Merge branch 'main' into capenforce` (-)
 - 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
-- 855a3f9cd7 12-26 02:18 `Merge branch 'main' into invwall` (-)
-- 27ccb78eaf 12-26 02:15 `Merge agent/lab-cards-2026-12-26c: Merge branch 'main' into lab-cards-2026-12-26c` (lab-cards-2026-12-26c)
 <!-- statusgen:end -->
