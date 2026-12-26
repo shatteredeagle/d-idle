@@ -1,10 +1,13 @@
 ---
 id: TASK-75880
-title: 'onehand2h: a 1or2handed weapon counts as a one-hander for the pair kit (knob items.oneHand2h, dark)'
-status: Proposed
+title: >-
+  onehand2h: a 1or2handed weapon counts as a one-hander for the pair kit (knob
+  items.oneHand2h, dark)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T06:40:00Z'
+updated_date: '2026-12-26T21:34:00Z'
 labels:
   - bot
   - feature
