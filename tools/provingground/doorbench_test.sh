@@ -64,4 +64,24 @@ for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["s
     assert s["variant"] in v and s["matrix"]["seeds"] == reg[v[s["variant"]]["seed_block"]], s["id"]
     assert s["trigger"]["knobs"].get("leveler.gearScore") == 1, s["id"]
 P
+# doorlevers: the two Barbarian lever variants (one-off leave-guard, baregold-door): plan lists them, Apply merges their knobs over trigger.knobs
+out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,leave-guard,baregold-door 2>&1)
+[ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 30 ] && echo "$out" | grep -q ' leave-guard 7500$' && echo "$out" | grep -q ' baregold-door 7509$' && ok "plan: 30 jobs for baseline, leave-guard, baregold-door" || bad "plan levers: $out"
+out=$(env "$D" plan --keys sorc-earned-before-andariel-2730 --variants leave-guard,baregold-door 2>&1)
+[ "$(echo "$out" | grep -c '^sorc-')" = 0 ] && echo "$out" | grep -q 'only for Barbarian' && ok "lever variants skip a Sorceress key" || bad "lever skip: $out"
+python3 -I - "$repo" <<'P' && ok "lever variants: classes Barbarian, knobs added over trigger.knobs" || bad "lever apply"
+import json, subprocess, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+want = {"leave-guard": {"combat.leaveTime": 1, "bot.castGuardMode": 2}, "baregold-door": {"combat.noPotionHomePct": 70, "town.classSupply": 1}}
+assert "ONE-OFF" in v["leave-guard"]["note"]
+for name, knobs in want.items():
+    assert v[name]["classes"] == ["Barbarian"] and v[name]["seed_block"] == "baseline" and v[name]["knobs"] == knobs, name
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", name], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    k = json.loads(p.stdout)["trigger"]["knobs"]
+    assert all(k.get(a) == b for a, b in knobs.items()), (name, k)
+    assert all(k.get(a) == b for a, b in row["trigger"]["knobs"].items()), (name, "base knobs kept")
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }

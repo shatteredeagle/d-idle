@@ -1,7 +1,7 @@
 ---
 id: TASK-21100
 title: 'gatefloors: opt-in treatment that lifts road and Forgotten Tower floors'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T17:00:00Z'
@@ -17,8 +17,8 @@ ordinal: 735000
 card: "gatefloors"
 no_milestone: "user go 2026-12-08: phase 2 of the progression-gate review"
 branch: agent/gatefloors
-lane: later
-lane_note: "opt-in treatment knob (default 0, dark-launch row); the enable decision follows the SoloLeveling alignment true-up, not this card"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 live_check: "Paired Earned rows level.fresh-andariel-b-nofloor (seeds 2740-2745) and level.fresh-andariel-sorc-b-nofloor against their controls (knob route.roadFloorsOff 1): compare deaths and game minutes to the Andariel kill, writes after start 0 on all. The dark-launch row data/darklaunch/route.roadFloorsOff.json holds the enable criterion."
 verified: U
 owns:

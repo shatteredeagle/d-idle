@@ -3,7 +3,7 @@ id: TASK-74512
 title: >-
   ui110-launcher: window by default, display check, 3 s liveness fallback,
   DIDLE_UI knob
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:25:00Z'
@@ -18,11 +18,11 @@ ordinal: 68803000
 card: "ui110-launcher"
 no_milestone: "rc packaging"
 branch: agent/ui110b
-lane: later
+lane: parked
 verified: U
 evidence: "merged via queue #3290 (commit 2663b2b, 2026-12-15); not verified live"
 live_check: "same drill as TASK-74458 plus DIDLE_UI=browser and DIDLE_UI=app; success: window by default, fallback to the browser within 3 s when the window does not come up"
-lane_note: "kept in Verify (cleanup 2026-12-20): real display liveness has only fake-clock tests"
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"
