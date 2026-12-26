@@ -356,7 +356,7 @@
 | tsrecipe | proposed | - | `tools/provingground/recipes/`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
 | tsbackfill | proposed | - | `tools/provingground/backfill.py`<br>`tools/provingground/backfill_test.py`<br>`tools/provingground/backfill/` | - |
 | tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
-| tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go` | - |
+| tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspanelflat | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
 | tspilotlines | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 92f88c61ce 12-25 19:27 `Merge agent/tslogminute: Merge branch 'main' into tslogminute` (tslogminute)
+- 28f0cd3697 12-25 19:23 `Merge branch 'main' into tslogminute` (-)
 - 57e402bbeb 12-25 19:12 `Merge agent/escapetotal: Merge branch 'main' into escapetotal` (escapetotal)
 - 05888f9fab 12-25 19:08 `Merge branch 'main' into escapetotal` (-)
 - 1fefb68ddf 12-25 18:58 `Merge agent/tspilotlines: Merge branch 'main' into tspilotlines` (tspilotlines)
@@ -421,6 +423,4 @@
 - 4c5f73a12a 12-25 18:39 `Merge branch 'main' into tslogweapon` (-)
 - d995d205c9 12-25 18:28 `Merge agent/tssignals: Merge branch 'main' into tssignals` (tssignals)
 - c53be701f0 12-25 18:23 `Merge branch 'main' into tssignals` (-)
-- 7deac68736 12-25 18:20 `Merge agent/logreadA: Merge branch 'main' into logreadA` (logreadA)
-- 649564a67d 12-25 18:14 `Merge branch 'main' into logreadA` (-)
 <!-- statusgen:end -->
