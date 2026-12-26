@@ -414,14 +414,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44e1b8dd4d 12-25 22:21 `Merge agent/tspanelflat: Merge branch 'main' into tspanelflat` (tspanelflat)
 - ce06a8c8a5 12-25 22:21 `Merge agent/tsbackfill: Merge branch 'main' into tsbackfill` (tsbackfill)
 - 03924e3cb9 12-25 22:21 `Merge agent/tsrecipe: Merge branch 'main' into tsrecipe` (tsrecipe)
 - 3ece26fbfb 12-25 22:21 `Merge agent/tsasserts: Merge branch 'main' into tsasserts` (tsasserts)
+- 3bac9d0fe1 12-25 22:13 `Merge branch 'main' into tspanelflat` (-)
 - 8e8c4890e3 12-25 22:13 `Merge branch 'main' into tsbackfill` (-)
 - a7a8fb2cda 12-25 22:13 `Merge branch 'main' into tsrecipe` (-)
 - c9fe025a76 12-25 22:13 `Merge branch 'main' into tsasserts` (-)
 - 6c956f19d5 12-25 21:45 `Merge agent/minuteredfix: Merge branch 'main' into minuteredfix` (minuteredfix)
 - c81aa8b51d 12-25 21:42 `Merge branch 'main' into minuteredfix` (-)
-- 358619d88a 12-25 21:02 `Merge agent/mainred: weaponstatefix: TestWeaponStateOf skips without game tables (main red)` (mainred)
-- 30c71f5c82 12-25 19:58 `Merge agent/builddrift3: Merge branch 'main' into builddrift3` (builddrift3)
 <!-- statusgen:end -->
