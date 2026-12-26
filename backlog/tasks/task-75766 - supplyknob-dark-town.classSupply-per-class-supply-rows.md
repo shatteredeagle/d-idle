@@ -49,3 +49,7 @@ Why: TODO. Done when: TODO.
 - [x] #2 config hash pinned in release/gates.json
 - [x] #3 bot-lane wiring patch handed to the coordinator
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED: town.classSupply is 0 (source default) in every stored effcfg.json; needed: an Earned arm with the knob on (card supplyarm TASK-75767) on a pin containing 4fb01c0391.
