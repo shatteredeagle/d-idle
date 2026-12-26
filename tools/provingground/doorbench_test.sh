@@ -84,4 +84,19 @@ for name, knobs in want.items():
     assert all(k.get(a) == b for a, b in knobs.items()), (name, k)
     assert all(k.get(a) == b for a, b in row["trigger"]["knobs"].items()), (name, "base knobs kept")
 P
+# barb-door (E3): plan lists 10 jobs per key, Apply merges boss.barbDoor over trigger.knobs
+out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,barb-door 2>&1)
+[ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 20 ] && echo "$out" | grep -q ' barb-door 7500$' && echo "$out" | grep -q ' barb-door 7509$' && ok "plan: 20 jobs for baseline, barb-door" || bad "plan barb-door: $out"
+python3 -I - "$repo" <<'P' && ok "barb-door: class Barbarian, boss.barbDoor=1 added over trigger.knobs" || bad "barb-door apply"
+import json, subprocess, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]["barb-door"]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+assert v["classes"] == ["Barbarian"] and v["seed_block"] == "baseline" and v["knobs"] == {"boss.barbDoor": 1}
+assert "carryAntidotes 8" in v["note"] and "pullMinPct 80" in v["note"]
+p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", "barb-door"], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+assert p.returncode == 0, p.stderr
+k = json.loads(p.stdout)["trigger"]["knobs"]
+assert k.get("boss.barbDoor") == 1 and all(k.get(a) == b for a, b in row["trigger"]["knobs"].items())
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }
