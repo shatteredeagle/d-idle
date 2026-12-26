@@ -18,7 +18,7 @@ branch: agent/prequeue
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "tools/prequeue.sh built: affected packages plus reverse dependencies, sentinels chosen by path (scenario/tiers rows, knobs, wiring, the preflight list) under the merge gate CI env (inline GATE_CI_SNIP, test compares it with the ops gate-ci-env.sh), tool tests with a PREQUEUE_TOKEN process-leak guard and a static sidecar refusal, --prove via a throwaway base worktree (no stash), per-step times, parallel when Go is remote, nice 19, --local/--host/--cloud (cloud opt-in). Files outside the original owns: tools/preflight-local.sh (new PREFLIGHT_SKIP env) and tools/ci/tests/preflight_local_test.sh (untouched, still green). Verified by tools/prequeue_test.sh (15 checks, offline) and real runs on throwaway branches on the gate host: low-level Go package 316 s (147 packages), tiers.json note 40 s clean, tiers.json row deleted fails in 14 s on TestTiersCoverEveryScenario, failing test fails. Not verified on a real worker branch yet (live box left open). proof: see evidence"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "run tools/prequeue.sh on a branch that touches a tiers.json row and one that changes a Go package; both finish in minutes"
@@ -43,12 +43,12 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/prequeue.sh runs affected-package plus reverse-dependency tests through the CI-equivalent env
-- [ ] #2 sentinel tests run when scenario, knob or wiring files change
-- [ ] #3 changed tool tests run with a process-count guard
-- [ ] #4 owns, cardstate, leakcheck, hygiene as preflight-local
-- [ ] #5 --prove shows new tests fail on base and pass on branch without git stash
-- [ ] #6 per-step timing, parallel independent steps, nice 19, optional --cloud
-- [ ] #7 AGENTS.md one line added; test and doc present
+- [x] #1 tools/prequeue.sh runs affected-package plus reverse-dependency tests through the CI-equivalent env
+- [x] #2 sentinel tests run when scenario, knob or wiring files change
+- [x] #3 changed tool tests run with a process-count guard
+- [x] #4 owns, cardstate, leakcheck, hygiene as preflight-local
+- [x] #5 --prove shows new tests fail on base and pass on branch without git stash
+- [x] #6 per-step timing, parallel independent steps, nice 19, optional --cloud
+- [x] #7 AGENTS.md one line added; test and doc present
 - [ ] #8 Live check: run tools/prequeue.sh on a branch that touches a tiers.json row and one that changes a Go package; both finish in minutes (live check)
 <!-- AC:END -->
