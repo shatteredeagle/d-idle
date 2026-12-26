@@ -996,16 +996,158 @@ def load_signals(paths):
     return [s for s in out if s]
 
 
+# ---- the attempt table (card attempts, lab redesign A.2): a boss run is the unit, not the arm ----
+# Pooled over the stored arm folders (night/ARM/.../out/*bot.log[.zst], ARM.txt, ledger.jsonl). V: reproduces the 2,276
+# Andariel runs of the nights 12-24 AD, 12-24 AF and 12-26 RN1.
+MIN_PER_SIDE = 8     # arms per cell below which a rate is a read, not a result (R3 6.1)
+
+
+def wilson(k, n, z=1.96):
+    """Wilson score interval (lo, hi) of k kills in n attempts; (None, None) for n == 0."""
+    if n <= 0:
+        return (None, None)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def _kv(path):
+    out = {}
+    try:
+        with open(path, errors="replace") as f:
+            for ln in f:
+                k, _, v = ln.rstrip("\n").partition(" ")
+                if k and k not in out:
+                    out[k] = v
+    except OSError:
+        pass
+    return out
+
+
+def attempt_arms(paths):
+    """Arm folders (they hold ARM.txt) under paths, as [(night, armdir)]; a path that is itself an arm folder counts."""
+    out = []
+    for root in paths:
+        root = os.path.abspath(root)
+        if os.path.exists(os.path.join(root, "ARM.txt")):
+            out.append((os.path.basename(os.path.dirname(root)), root))
+            continue
+        for d in sorted(glob.glob(os.path.join(root, "*"))):
+            if os.path.exists(os.path.join(d, "ARM.txt")):
+                out.append((os.path.basename(root), d))
+    return out
+
+
+def arm_attempts(night, armdir, boss="Andariel"):
+    """One arm: its identity (class, cell, pin, knobs) and its `boss run` lines for `boss`; None when the arm has no bot log."""
+    logs = sorted(glob.glob(os.path.join(armdir, "*", "out", "*bot.log*")) + glob.glob(os.path.join(armdir, "out", "*bot.log*")))
+    if not logs:
+        return None
+    info = _kv(os.path.join(armdir, "ARM.txt"))
+    led = {}
+    try:
+        with open(os.path.join(os.path.dirname(logs[0]), "ledger.jsonl"), errors="replace") as f:
+            led = json.loads(f.readline() or "{}")
+    except (OSError, ValueError):
+        pass
+    cls = led.get("class")
+    if not cls:    # an arm still running has no ledger yet; RUN.txt names the class on its `row .. class X seed N` line
+        for rt in glob.glob(os.path.join(armdir, "*", "RUN.txt")) + glob.glob(os.path.join(armdir, "RUN.txt")):
+            m = re.search(r"\bclass (\w+)", open(rt, errors="replace").read())
+            if m:
+                cls = m.group(1)
+                break
+    runs = []
+    with _open_log(logs[0]) as f:
+        for line in f:
+            if '"msg":"boss run"' not in line:
+                continue
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if d.get("boss") == boss:
+                runs.append(d)
+    knobs = [k for k in info.get("knobs", "").split(",") if k]
+    return {"night": night, "arm": info.get("arm") or os.path.basename(armdir), "cell": info.get("cell", "?"),
+            "class": cls or "?", "pin": (info.get("pin") or led.get("bot_commit") or "?")[:10],
+            "knobs": knobs, "runs": len(runs), "kills": sum(1 for r in runs if r.get("killed")),
+            "retreat": sum(1 for r in runs if (r.get("class"), r.get("cause"), r.get("detail")) == ("behaviour", "misfire", "retreat")),
+            "void": sum(1 for r in runs if r.get("class") == "void")}
+
+
+def attempt_rows(paths, boss="Andariel"):
+    return [a for a in (arm_attempts(n, d, boss) for n, d in attempt_arms(paths)) if a]
+
+
+def _pool(arms, keyf):
+    g = {}
+    for a in arms:
+        for k in keyf(a):
+            e = g.setdefault(k, {"arms": 0, "runs": 0, "kills": 0, "arms_kill": 0, "retreat": 0, "void": 0})
+            e["arms"] += 1
+            e["runs"] += a["runs"]
+            e["kills"] += a["kills"]
+            e["arms_kill"] += 1 if a["kills"] else 0
+            e["retreat"] += a["retreat"]
+            e["void"] += a["void"]
+    return g
+
+
+def attempt_report(arms, boss="Andariel"):
+    """Text report: the A.2 table by class, then kill per attempt by class, pin, knob and class+pin with a Wilson interval."""
+    L = ["attempt table, boss %s: %d arms, %d runs" % (boss, len(arms), sum(a["runs"] for a in arms)), ""]
+    cls = _pool(arms, lambda a: [a["class"]])
+    L.append("%-12s %5s %6s %6s %9s %9s %9s" % ("class", "arms", "runs", "armsK", "runs/kill", "retreat", "void"))
+    tot = {"arms": 0, "runs": 0, "kills": 0, "arms_kill": 0, "retreat": 0, "void": 0}
+    for k, e in sorted(cls.items(), key=lambda kv: kv[1]["runs"] / max(kv[1]["kills"], 1)):
+        for x in tot:
+            tot[x] += e[x]
+        L.append("%-12s %5d %6d %6d %9s %9d %9d" % (k, e["arms"], e["runs"], e["arms_kill"], "%.0f" % (e["runs"] / e["kills"]) if e["kills"] else "-", e["retreat"], e["void"]))
+    pct = lambda a, b: "%.0f%%" % (100.0 * a / b) if b else "-"
+    L.append("%-12s %5d %6d %6d %9s %9s %9s" % ("All", tot["arms"], tot["runs"], tot["arms_kill"], "%.0f" % (tot["runs"] / tot["kills"]) if tot["kills"] else "-", pct(tot["retreat"], tot["runs"]), pct(tot["void"], tot["runs"])))
+    L.append("")
+    L.append("kill per attempt (pooled runs; Wilson 95% interval treats runs as independent, they are not: attempts cluster in a hero)")
+    L.append("'read' = fewer than %d arms in the cell: a direction, not a result" % MIN_PER_SIDE)
+    for title, keyf in (("class", lambda a: [a["class"]]), ("pin", lambda a: [a["pin"]]),
+                        ("knob (each knob of the arm; arms with no knob under '-')", lambda a: a["knobs"] or ["-"]),
+                        ("class x pin", lambda a: ["%s %s" % (a["class"], a["pin"])])):
+        L.append("")
+        L.append("by " + title)
+        L.append("  %-46s %5s %6s %5s %8s %-16s" % ("cell", "arms", "runs", "kills", "kill/run", "95% interval"))
+        for k, e in sorted(_pool(arms, keyf).items()):
+            lo, hi = wilson(e["kills"], e["runs"])
+            iv = "-" if lo is None else "%.1f%% to %.1f%%" % (100 * lo, 100 * hi)
+            rate = "%.2f%%" % (100.0 * e["kills"] / e["runs"]) if e["runs"] else "-"
+            L.append("  %-46s %5d %6d %5d %8s %-16s%s" % (k[:46], e["arms"], e["runs"], e["kills"], rate, iv, "  read" if e["arms"] < MIN_PER_SIDE else ""))
+    return "\n".join(L) + "\n"
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--panel", action="store_true", help="fixed-age pre-boss panel (hour 5 to 10 window, cumulative to hour 5) per arm")
     ap.add_argument("--write-signals", action="store_true", help="with --panel: write SIGNALS.min600.json and SIGNALS.json into every run folder")
+    ap.add_argument("--attempts", action="store_true", help="attempt table and pooled kill per attempt by class, pin and knob from the arm folders (night folders or arm folders)")
+    ap.add_argument("--boss", default="Andariel", help="with --attempts: the boss (default Andariel)")
     ap.add_argument("--night-table", action="store_true", help="print one night table from the SIGNALS.json files under the paths (no log read)")
     ap.add_argument("--control", default="", help="with --night-table: comma list of control cells (default: the cell with fewest knobs per class)")
     ap.add_argument("--min-clvl", type=int, default=14, help="clvl from which picker states and holdings count (default 14)")
     a = ap.parse_args(argv)
+    if a.attempts:
+        arms = attempt_rows(a.paths, a.boss)
+        if not arms:
+            print("rowmetrics: no arm folder with a bot.log under %s" % a.paths, file=sys.stderr)
+            return 2
+        if a.json:
+            json.dump(arms, sys.stdout, indent=1)
+            print()
+        else:
+            sys.stdout.write(attempt_report(arms, a.boss))
+        return 0
     if a.night_table:
         sigs = load_signals(a.paths)
         if not sigs:
