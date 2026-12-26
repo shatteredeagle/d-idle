@@ -1,6 +1,9 @@
 #!/bin/bash
 # Offline test of andyrecert.sh drain/queue: class filter, start-by refusal, unregistered-seed NO-GO. No game, nothing started.
 set -u
+# the sidecar launcher (wire.sh) registers agentrun loops with a 40000 s ttl: a test never starts one
+export SIDECAR=0
+nside() { pgrep -fc 'agentrun.sh sidecar|pprof_sidecar2.py'; }; side0=$(nside)
 here=$(cd "$(dirname "$0")" && pwd); A=$here/andyrecert.sh
 T=$(mktemp -d); export D2D_PROCS_DIR="$T/procs"; mkdir -p "$D2D_PROCS_DIR"; trap 'rm -rf "$T"' EXIT; fails=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
@@ -86,4 +89,51 @@ out=$(ANDY_SLOT_IDLE_MIN=0 ANDY_OPEN_CMD=$T/lsofnone ANDY_SLOTS_DIR=$ss "$A" slo
 out=$(ANDY_SLOT_IDLE_MIN=0 ANDY_SLOTS_DIR=$ss ANDY_OPEN_CMD=$T/lsofopen "$A" slotclean "$sn/busy" --go 2>&1); [ -d "$(id 0 5)" ] && echo "$out" | grep -q 'is open, skipped' && ok "slotclean: a folder something has open stays" || bad "slotclean open: $out"
 out=$(ANDY_SLOTS_DIR=$ss ANDY_OPEN_CMD=$T/lsofnone "$A" slotclean "$sn/done" --go 2>&1); [ -d "$(id 0 1)" ] && echo "$out" | grep -q 'changed in the last 10 min' && ok "slotclean: a folder changed in the last 10 min stays" || bad "slotclean mtime: $out"
 out=$(ANDY_SLOTS_DIR=$ss ANDY_SLOT_IDLE_MIN=0 ANDY_OPEN_CMD=$T/lsofnone "$A" slotclean "$sn" --go 2>&1); [ ! -e "$(id 0 1)" ] && [ -d "$(id 3 2)" ] && [ -d "$(id 0 3)" ] && [ -d "$(id 3 4)" ] && [ -f "$sn/done/MANIFEST" ] && ok "slotclean --go: finished run removed; in-flight, unjudged, no-manifest kept; evidence stays" || bad "slotclean go: $out"
+# card snapkeep: snaps survive the arm end (pool outside the run folder); a judged run promotes, a stopped/unjudged one does not
+sk=$T/pool; printf '#!/bin/sh\necho x >> "%s/pcalls"\necho "$@" >> "%s/pargs"\nexit ${FAKE_PRC:-0}\n' "$T" "$T" > "$T/fakepromote"; chmod +x "$T/fakepromote"
+snapfake() { # NAME WITH_RESULTS RC: a fake run that drops three snaps and, if asked, a results.json
+	cat > "$T/$1" <<FEOF
+#!/bin/bash
+while [ \$# -gt 0 ]; do [ "\$1" = -out ] && d=\$2; shift; done
+mkdir -p "\$d"
+for i in 1 2 3; do mkdir -p "\$D2SCEN_SNAP_ROOT/k\$i"; echo "{\"split\": \"before_andariel_\$i\"}" > "\$D2SCEN_SNAP_ROOT/k\$i/manifest.json"; done
+[ $2 = 1 ] && echo "{}" > "\$d/results.json"
+exit $3
+FEOF
+	chmod +x "$T/$1"; }
+snapfake fakesnapj 1 0; rm -f "$T/pcalls" "$T/pargs"
+o=$T/sk1; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakesnapj ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110); arm=$(basename "$W")
+[ -f "$sk/$arm/snaps/k1/manifest.json" ] && [ ! -e "$W/snaps" ] && grep -q 'snapkeep: snaps kept' "$W/RUN.txt" && ok "snaps kept in the pool after the arm ends, not in the run folder" || bad "keep: $(cat "$W/RUN.txt")"
+[ "$(wc -l < "$T/pcalls")" -ge 3 ] && grep -q -- "-root $sk/$arm/snaps -ledger $W/out/ledger.jsonl k3 sor-earned-before-andariel-3-6110" "$T/pargs" && ok "judged run: promote called per milestone with -root, -ledger and the corpus key pattern" || bad "promote: $(cat "$T/pargs" 2>&1)"
+snapfake fakestop 0 0; rm -rf "$sk"; rm -f "$T/pcalls" "$T/pargs"
+o=$T/sk2; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakestop ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110); arm=$(basename "$W")
+[ -f "$sk/$arm/snaps/k1/manifest.json" ] && [ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "run without results.json: snaps kept, nothing promoted" || bad "unjudged: $(cat "$W/RUN.txt")"
+snapfake fakekill 1 5; rm -rf "$sk" "$T/pcalls"
+o=$T/sk3; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakekill ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ ! -e "$T/pcalls" ] && grep -q "run not judged" "$W/RUN.txt" && ok "run killed (rc 5, results.json present): not judged, nothing promoted" || bad "killed: $(cat "$W/RUN.txt")"
+snapfake fakesnapj 1 0
+printf '#!/bin/sh\nexit 1\n' > "$T/failpromote"; chmod +x "$T/failpromote"; rm -rf "$sk" "$T/pcalls"
+o=$T/sk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakesnapj ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/failpromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+grep -q 'promote of .* refused' "$W/RUN.txt" && grep -q '^rc 0' "$W/RUN.txt" && ok "a refused promote is logged, the run result stays rc 0" || bad "refuse: $(cat "$W/RUN.txt")"
+# capped (deliberate stop) run: promotes only when its ledger says writes_after_start 0 and run_label Earned
+capfake() { # NAME LEDGER-LINE or empty: the fake logs CAPPED itself, like cappoll does, and exits 143
+	cat > "$T/$1" <<FEOF
+#!/bin/bash
+while [ \$# -gt 0 ]; do [ "\$1" = -out ] && d=\$2; shift; done
+mkdir -p "\$d" "\$D2SCEN_SNAP_ROOT/k1"; echo '{"split": "before_andariel"}' > "\$D2SCEN_SNAP_ROOT/k1/manifest.json"
+[ -n '$2' ] && echo '$2' > "\$d/ledger.jsonl"
+echo "CAPPED fake" >> "\$d/../RUN.txt"
+exit 143
+FEOF
+	chmod +x "$T/$1"; }
+capfake capok '{"writes_after_start":0,"run_label":"Earned"}'; rm -rf "$sk" "$T/pcalls"
+o=$T/sk5; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capok ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ -e "$T/pcalls" ] && grep -q 'promoted k1' "$W/RUN.txt" && ok "capped run, ledger writes 0 and Earned: promoted" || bad "capped ok: $(cat "$W/RUN.txt")"
+capfake capbad '{"writes_after_start":2,"run_label":"Earned"}'; rm -rf "$sk" "$T/pcalls"
+o=$T/sk6; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capbad ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "capped run, ledger writes 2: not promoted" || bad "capped writes: $(cat "$W/RUN.txt")"
+capfake capnol ''; rm -rf "$sk" "$T/pcalls"
+o=$T/sk7; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capnol ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "capped run, no ledger: not promoted" || bad "capped noledger: $(cat "$W/RUN.txt")"
+[ "$(nside)" -le "$side0" ] && ok "no sidecar process left behind ($side0 before, $(nside) after)" || bad "sidecar processes grew: $side0 -> $(nside)"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
