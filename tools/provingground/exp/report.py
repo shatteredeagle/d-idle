@@ -18,7 +18,9 @@ import argparse
 import glob
 import json
 import os
+import random
 import re
+import statistics
 import subprocess
 import sys
 
@@ -123,14 +125,41 @@ def run_txt(path):
     return kv, markers
 
 
+GODUR = re.compile(r"(\d+(?:\.\d+)?)(ms|us|\u00b5s|ns|h|m|s)")
+GOUNIT = {"h": 3600.0, "m": 60.0, "s": 1.0, "ms": 1e-3, "us": 1e-6, "\u00b5s": 1e-6, "ns": 1e-9}
+
+
+def go_seconds(text):
+    """Go duration string ('40s', '1m2.5s', '250ms') in seconds; None when it does not parse."""
+    t = (text or "").strip()
+    parts = GODUR.findall(t)
+    if not t or "".join(n + u for n, u in parts) != t:
+        return None
+    return sum(float(n) * GOUNIT[u] for n, u in parts)
+
+
 def scan_log(path, boss):
-    """One streaming pass: boss-run attempts/kills for `boss` and cancel causes."""
+    """One streaming pass over the bot log for `boss`: attempts (`boss run` lines), cancel causes and the continuous per-fight metrics.
+
+    boss_hp_end: bossLife (percent of the boss life left) of the last `boss decision` line with bossLife >= 0 at or before the
+    last attempt's end (-1 is unknown and ignored); None when the fight has none.
+    attempt_s: `elapsed` of each `boss run` line; ttd_s: `ran` of a `boss run cancelled from outside` line with cause
+    `character died` (time into that attempt; the log does not carry a separate death clock).
+    potions_used: sum of the drops of the decision lines' `potions` field between consecutive decisions (a rise is a purchase
+    and is ignored), a lower bound: potions drunk after the last decision, or between two decisions with a purchase in
+    between, are missed. The cancel lines' healing/rejuv counts are holdings, not use, so they are not summed.
+    """
     att = kill = 0
     cancels = {}
+    ttd = []
+    elapsed = []
+    hp = None
+    last_pot = None
+    used = 0
     try:
         with rowmetrics._open_log(path) as f:
             for line in f:
-                if '"msg":"boss run' not in line:
+                if '"msg":"boss ' not in line:
                     continue
                 try:
                     d = json.loads(line)
@@ -138,15 +167,40 @@ def scan_log(path, boss):
                     continue
                 if d.get("boss") != boss:
                     continue
-                if d.get("msg") == "boss run":
+                m = d.get("msg")
+                if m == "boss run":
                     att += 1
                     kill += 1 if d.get("killed") else 0
-                elif d.get("msg") == "boss run cancelled from outside":
+                    e = go_seconds(d.get("elapsed"))
+                    if e is not None:
+                        elapsed.append(e)
+                elif m == "boss run cancelled from outside":
                     c = re.sub(r"^bot: ", "", d.get("cause") or "?")
                     cancels[c] = cancels.get(c, 0) + 1
+                    if c == "character died" and go_seconds(d.get("ran")) is not None:
+                        ttd.append(go_seconds(d.get("ran")))
+                elif m == "boss decision":
+                    bl = d.get("bossLife")
+                    if isinstance(bl, (int, float)) and bl >= 0:
+                        hp = bl
+                    p = d.get("potions")
+                    if isinstance(p, (int, float)):
+                        if last_pot is not None and p < last_pot:
+                            used += last_pot - p
+                        last_pot = p
     except OSError:
         pass
-    return att, kill, cancels
+    return att, kill, cancels, {"boss_hp_end": hp, "attempt_s": elapsed, "ttd_s": ttd, "potions_used": used if last_pot is not None else None}
+
+
+def bootstrap_median(xs, n=2000, seed=20261226):
+    """(median, lo, hi): percentile bootstrap 95% interval of the median, resampling the values (one per fight)."""
+    xs = [x for x in xs if x is not None]
+    if not xs:
+        return (None, None, None)
+    rng = random.Random(seed)
+    meds = sorted(statistics.median([xs[rng.randrange(len(xs))] for _ in xs]) for _ in range(n))
+    return (statistics.median(xs), meds[int(0.025 * n)], meds[int(0.975 * n) - 1])
 
 
 def boss_killed(res):
@@ -181,7 +235,7 @@ def run_row(d, ctx, boss, doorbench):
     if rc not in (None, "0", "3") and res:  # 3 = RED row exit (U: seen on every RED door-bench run)
         markers.append("rc " + rc)
     logs = sorted(glob.glob(os.path.join(out, "*bot.log*")))
-    att, akill, cancels = scan_log(logs[0], boss) if logs else (0, 0, {})
+    att, akill, cancels, cont = scan_log(logs[0], boss) if logs else (0, 0, {}, {})
     stopped = off.get("stopped_on") or ""
     return {
         "dir": os.path.basename(d), "group": group, "key": km.group(1) if km else None, "seed": seed,
@@ -193,6 +247,9 @@ def run_row(d, ctx, boss, doorbench):
         "verdict": verdict, "reason": reason, "markers": markers,
         "kill": boss_killed(res), "died": "death" in stopped or (ctx["tsv"].get((km.group(1), group, seed)) == "died" if km else False),
         "attempts": att, "attempt_kills": akill, "cancels": cancels,
+        "boss_hp_end": cont.get("boss_hp_end"), "attempt_s": cont.get("attempt_s", []), "ttd_s": cont.get("ttd_s", []),
+        "potions_used": cont.get("potions_used"),
+        "fight_s": sum(cont.get("attempt_s", [])) or None,  # time in boss runs (sum of `elapsed`), not the whole run
     }
 
 
@@ -238,7 +295,7 @@ def groups(rep):
     g = {}
     for r in rep["rows"]:
         e = g.setdefault(r["group"], {"runs": 0, "done": 0, "running": 0, "kills": 0, "deaths": 0, "attempts": 0,
-                                      "attempt_kills": 0, "cancels": {}})
+                                      "attempt_kills": 0, "cancels": {}, "hp": [], "fight_s": [], "potions": [], "att": [], "ttd": []})
         e["runs"] += 1
         if r["verdict"] in ("running", "no result"):
             e["running"] += 1
@@ -248,9 +305,18 @@ def groups(rep):
         e["deaths"] += 1 if r["died"] else 0
         e["attempts"] += r["attempts"]
         e["attempt_kills"] += r["attempt_kills"]
+        e["hp"].append(r["boss_hp_end"])
+        e["fight_s"].append(r["fight_s"])
+        e["potions"].append(r["potions_used"])
+        e["att"].append(r["attempts"])
+        e["ttd"] += r["ttd_s"]
         for c, n in r["cancels"].items():
             e["cancels"][c] = e["cancels"].get(c, 0) + n
     return g
+
+
+def f1(x):
+    return "-" if x is None else "%.1f" % x
 
 
 def iv(k, n):
@@ -277,6 +343,13 @@ def render(rep):
         L.append("%-34s %5d %5d %5d %9s %-10s %6d %8d %8d  %s" % (name[:34], e["runs"], e["done"], e["kills"], rate,
                                                                     iv(e["kills"], e["done"]), e["deaths"], e["attempts"],
                                                                     e["attempt_kills"], cc))
+        for lab, key in (("boss HP left at end of last attempt, %", "hp"), ("fight duration, s", "fight_s"), ("potions used per fight", "potions"),
+                         ("attempts per fight", "att")):
+            m, lo, hi = bootstrap_median(e[key])
+            L.append("%-34s   %-40s median %s (95%% boot %s to %s) over %d fights" % ("", lab, f1(m), f1(lo), f1(hi),
+                                                                                    len([x for x in e[key] if x is not None])))
+        if e["ttd"]:
+            L.append("%-34s   %-40s median %s over %d deaths" % ("", "time into attempt at death, s", f1(statistics.median(e["ttd"])), len(e["ttd"])))
         if e["running"]:
             L.append("%-34s %d running" % ("", e["running"]))
     return "\n".join(L) + "\n"

@@ -16,3 +16,8 @@ interval (rowmetrics.wilson), deaths, boss-run attempts and cancel causes per ru
 ~/.cache/andyrecert/seed-ledger.jsonl). Tests: `python3 -I tools/provingground/exp/report_test.py`.
 
 Example (door bench): `baseline  20 runs  16 done  0 kills  0%  0%-19%  16 deaths  40 attempts  ... town trip due 1.25`.
+
+Continuous metrics per group (one value per fight = run folder, percentile bootstrap 95% of the median, 2000 resamples, fixed seed):
+boss HP left (last `boss decision` bossLife >= 0 at or before the last attempt; -1 ignored), fight duration (sum of `boss run` elapsed;
+Go durations), potions used (sum of drops of the decision lines' `potions`; lower bound, purchases ignored), attempts per fight, and
+the median time into the attempt at death (`ran` of the `character died` cancel line).

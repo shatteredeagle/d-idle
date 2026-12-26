@@ -21,7 +21,7 @@ owns:
   - "tools/provingground/exp/report.py"
   - "tools/provingground/exp/report_test.py"
   - "tools/provingground/exp/README.md"
-result: "report.py, report_test.py (3 tests pass), README.md; read-only check on both real folders OK; not verified live (no game)"
+result: "report.py (provenance rows, Wilson kill/death, per-fight bootstrap medians of boss HP left, fight duration, potions used, attempts), report_test.py (6 tests pass), README.md; read-only check on both real folders OK; not verified live (no game)"
 evidence: "python3 -I tools/provingground/exp/report_test.py; report.py on the live night and door bench E12"
 exclusive: []
 contracts: []

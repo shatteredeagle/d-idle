@@ -31,6 +31,40 @@ def run(d, name, seed, status, killed, label="Earned", rc="0", cancels=(), row="
     w(d + "/%s/out/x.bot.log" % name, "\n".join(lines) + "\n")
 
 
+class Cont(unittest.TestCase):
+    def test_duration(self):
+        self.assertEqual(report.go_seconds("40s"), 40)
+        self.assertAlmostEqual(report.go_seconds("1m2.5s"), 62.5)
+        self.assertAlmostEqual(report.go_seconds("250ms"), 0.25)
+        self.assertEqual(report.go_seconds("1h1m1s"), 3661)
+        self.assertIsNone(report.go_seconds("soon"))
+        self.assertIsNone(report.go_seconds(None))
+
+    def test_scan(self):
+        with tempfile.TemporaryDirectory() as t:
+            dec = lambda bl, p: '{"msg":"boss decision","boss":"Andariel","bossLife":%d,"potions":%d}' % (bl, p)
+            lines = [dec(90, 6), dec(70, 4), dec(-1, 4), dec(-1, 9),
+                     '{"msg":"boss run cancelled from outside","boss":"Andariel","cause":"bot: character died","ran":"1m5s"}',
+                     '{"msg":"boss run","boss":"Andariel","killed":false,"elapsed":"1m5s"}',
+                     '{"msg":"boss run","boss":"Other","killed":false,"elapsed":"9s"}']
+            p = t + "/x.bot.log"
+            w(p, "\n".join(lines) + "\n")
+            att, kill, canc, c = report.scan_log(p, "Andariel")
+            self.assertEqual((att, kill, canc), (1, 0, {"character died": 1}))
+            self.assertEqual(c["boss_hp_end"], 70)       # -1 ignored
+            self.assertEqual(c["attempt_s"], [65.0])
+            self.assertEqual(c["ttd_s"], [65.0])
+            self.assertEqual(c["potions_used"], 2)       # 6 -> 4; the rise to 9 is a purchase
+
+    def test_bootstrap_deterministic(self):
+        a = report.bootstrap_median([1, 2, 3, 4, 10, None])
+        self.assertEqual(a, report.bootstrap_median([1, 2, 3, 4, 10]))
+        self.assertEqual(a[0], 3)
+        self.assertLessEqual(a[1], a[0])
+        self.assertGreaterEqual(a[2], a[0])
+        self.assertEqual(report.bootstrap_median([]), (None, None, None))
+
+
 class T(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory()
