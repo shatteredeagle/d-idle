@@ -1,0 +1,354 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "pilot.barb-gohome.scroll",
+   "title": "Barbarian go-home rule (town.classSupply 1): low life, no potion, 40 gold, one scroll: supply visit within 3 virtual minutes",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/town/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 18,
+    "gold": 40,
+    "start": "field",
+    "area": 2,
+    "waypoints": [
+     1
+    ],
+    "belt": [],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 4
+     }
+    ],
+    "life_pct": 63,
+    "items": [
+     {
+      "code": "tsc",
+      "count": 1
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "town.classSupply": 1
+    },
+    "build": "barbarian_melee_normal30"
+   },
+   "budget": {
+    "virtual_min": 5
+   },
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: level 18, purse 40, empty belt, no potions, life 63 percent by the setup's life_pct, waypoint bit 1, four Fallen by debug spawn. Start state derived from the earned Barbarian seed 6712 death lines (docs/research/class-survival-2026-12-24.md section 5: 8 of 16 deaths flat low-life, 6 with beltHP 0 and packHP 0; death line example: Dark One at 19 percent life, flat 10 s trail, beltHP 0 packHP 0). life_pct is outside the gate profile: CHEATED, label Unverified, a regression test and mechanics evidence only, never progress evidence.",
+   "notes": "Pilot 1 of docs/research/test-scope-plan-2026-12-25.md section 4.1 (card tspilot1). Treatment arm. The count trip (beltTrigger 0, below 4 healing potions) fires with 40 gold, where the global trigger needs more than 500. Pair: .control (knob 0, assert 1 must fail) and .noscroll. Live: lane-lab runs 3 seeds x 2 knob states x 2 classes.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit .*cause=supply",
+     "why": "assert 1: a supply visit (town side line, tspilotlines) within 3 virtual minutes",
+     "min": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry ",
+     "why": "assert 1 timing: the town entry line (it never carries cause=supply, so the cause is read from the town: supply visit line above)",
+     "min": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight start",
+     "why": "assert 2: at most 1 fight start in the window (approximation: the window ends at the entry deadline, not at the entry line)",
+     "max": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "why": "no death (the format has no min 0 with a positive max)",
+     "max": 0
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: leaving without healing potion .*lowLife=true",
+     "why": "assert 4: no leaving town with zero healing potions at life under 60 percent (the hold line carries lowLife)",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "pilot.barb-gohome.noscroll",
+   "title": "Barbarian go-home rule, variant without a town portal scroll: the same assert set",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/town/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 18,
+    "gold": 40,
+    "start": "field",
+    "area": 2,
+    "waypoints": [
+     1
+    ],
+    "belt": [],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 4
+     }
+    ],
+    "life_pct": 63
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "town.classSupply": 1
+    },
+    "build": "barbarian_melee_normal30"
+   },
+   "budget": {
+    "virtual_min": 5
+   },
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: level 18, purse 40, empty belt, no potions, life 63 percent by the setup's life_pct, waypoint bit 1, four Fallen by debug spawn. Start state derived from the earned Barbarian seed 6712 death lines (docs/research/class-survival-2026-12-24.md section 5: 8 of 16 deaths flat low-life, 6 with beltHP 0 and packHP 0; death line example: Dark One at 19 percent life, flat 10 s trail, beltHP 0 packHP 0). life_pct is outside the gate profile: CHEATED, label Unverified, a regression test and mechanics evidence only, never progress evidence.",
+   "notes": "Variant of pilot.barb-gohome.scroll with no scroll in the pack (the walk to town is by foot). U: whether the 3 virtual minute window is enough on foot; if the live run says no, the card widens it and says so.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit .*cause=supply",
+     "why": "assert 1: a supply visit (town side line, tspilotlines) within 3 virtual minutes",
+     "min": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry ",
+     "why": "assert 1 timing: the town entry line (it never carries cause=supply, so the cause is read from the town: supply visit line above)",
+     "min": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight start",
+     "why": "assert 2: at most 1 fight start in the window (approximation: the window ends at the entry deadline, not at the entry line)",
+     "max": 1,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "why": "no death (the format has no min 0 with a positive max)",
+     "max": 0
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: leaving without healing potion .*lowLife=true",
+     "why": "assert 4: no leaving town with zero healing potions at life under 60 percent (the hold line carries lowLife)",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "pilot.barb-gohome.control",
+   "title": "Must-fail arm (town.classSupply 0): the same Barbarian state must NOT produce a supply visit",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/town/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 18,
+    "gold": 40,
+    "start": "field",
+    "area": 2,
+    "waypoints": [
+     1
+    ],
+    "belt": [],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 4
+     }
+    ],
+    "life_pct": 63,
+    "items": [
+     {
+      "code": "tsc",
+      "count": 1
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "town.classSupply": 0
+    },
+    "build": "barbarian_melee_normal30"
+   },
+   "budget": {
+    "virtual_min": 5
+   },
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: level 18, purse 40, empty belt, no potions, life 63 percent by the setup's life_pct, waypoint bit 1, four Fallen by debug spawn. Start state derived from the earned Barbarian seed 6712 death lines (docs/research/class-survival-2026-12-24.md section 5: 8 of 16 deaths flat low-life, 6 with beltHP 0 and packHP 0; death line example: Dark One at 19 percent life, flat 10 s trail, beltHP 0 packHP 0). life_pct is outside the gate profile: CHEATED, label Unverified, a regression test and mechanics evidence only, never progress evidence.",
+   "notes": "Offline discriminating test of assert 1 (card tspilot1 AC 3). The treatment rows assert min 1 of the same pattern; this row asserts max 0 with only the knob changed. Unit-level twin: internal/town supply tests.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit ",
+     "why": "assert 1 must NOT hold with the knob off: the line never appears (chores.go logSupplyVisit returns on ClassSupply 0). If this row ever shows the line, the pilot does not discriminate and is dropped",
+     "max": 0
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "why": "no death (the format has no min 0 with a positive max)",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "pilot.sorc-gohome",
+   "title": "Second build: the Sorceress at the same state follows her own trigger (no class row: global beltTrigger 1, more than 500 gold needed)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/town/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 18,
+    "gold": 40,
+    "start": "field",
+    "area": 2,
+    "waypoints": [
+     1
+    ],
+    "belt": [],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 4
+     }
+    ],
+    "life_pct": 63,
+    "items": [
+     {
+      "code": "tsc",
+      "count": 1
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "town.classSupply": 1
+    },
+    "build": "sorceress_normal30"
+   },
+   "budget": {
+    "virtual_min": 5
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: level 18, purse 40, empty belt, no potions, life 63 percent by the setup's life_pct, waypoint bit 1, four Fallen by debug spawn. Start state derived from the earned Barbarian seed 6712 death lines (docs/research/class-survival-2026-12-24.md section 5: 8 of 16 deaths flat low-life, 6 with beltHP 0 and packHP 0; death line example: Dark One at 19 percent life, flat 10 s trail, beltHP 0 packHP 0). life_pct is outside the gate profile: CHEATED, label Unverified, a regression test and mechanics evidence only, never progress evidence.",
+   "notes": "Two-build rule (card tspilot1 AC 4). U: the Sorceress may still enter town for another reason; only the supply line is asserted.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit ",
+     "why": "her trigger: no supplypolicy row for Sorceress, so the global empty-belt trigger needs gold over 500 (BeltTriggerGold); with 40 gold no supply visit is logged",
+     "max": 0,
+     "to_min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "why": "no death (the format has no min 0 with a positive max)",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}

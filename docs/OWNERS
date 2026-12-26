@@ -132,6 +132,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
+backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
 backlog/tasks/task-75281 - census2-bot-census-pass-P2-bot-switches-that-never-vary-become-code.md  credit-runner  census1-bot
@@ -344,6 +345,7 @@ internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/combat/weaponstate.go  credit-runner  tslogweapon
 internal/combat/weaponstate_test.go  credit-runner  tslogweapon
+internal/combat/weaponstate_test.go  credit-runner  weaponstatefix
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -474,6 +476,8 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
+internal/points/autoalloc.go  credit-runner  builddrift4
+internal/points/autoalloc_test.go  credit-runner  builddrift4
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
@@ -494,8 +498,6 @@ internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
-internal/town/chores.go  credit-runner  tspilotlines
-internal/town/chores_test.go  credit-runner  tspilotlines
 internal/town/gamble.go  credit-runner  slgamble
 internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -520,18 +522,9 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
-tools/provingground/asserts/  credit-runner  tsasserts
-tools/provingground/backfill.py  credit-runner  tsbackfill
-tools/provingground/backfill/  credit-runner  tsbackfill
-tools/provingground/backfill_test.py  credit-runner  tsbackfill
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
-tools/provingground/recipecheck.py  credit-runner  tsrecipe
-tools/provingground/recipecheck_test.py  credit-runner  tsrecipe
-tools/provingground/recipes/  credit-runner  tsrecipe
-tools/provingground/rowmetrics.py  credit-runner  tspanelflat
-tools/provingground/rowmetrics_test.py  credit-runner  tspanelflat
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
@@ -561,6 +554,7 @@ tools/provingground/scenarios/slpotlock.json  credit-runner  slpotlock
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
+tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient
