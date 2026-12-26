@@ -69,6 +69,21 @@
    },
    "seed_block": "baseline"
   },
+  "chicken-high": {
+   "note": "known-bad by knob, survives town chores (owner 2026-12-26 discrimination test): the hero leaves the game at 45 percent life (combat.chickenPct 45, the knob's maximum; range 10-45, default 25, internal/env/tuning_combat.go; 90 is out of range), so a fight that dips under that line ends the run instead of killing her",
+   "knobs": {
+    "combat.chickenPct": 45
+   },
+   "seed_block": "baseline"
+  },
+  "no-kit-nogold": {
+   "note": "known-bad that survives town chores (owner 2026-12-26 discrimination test): no potions (clear_kit) and no gold in purse or stash (clear_gold: debug stat 14 0 and 15 0), so the bot cannot buy a belt or portal tome in town before the door",
+   "stage": {
+    "clear_kit": true,
+    "clear_gold": true
+   },
+   "seed_block": "baseline"
+  },
   "half-life": {
    "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. the hero starts the door fight at about 50 percent life (stage life_pct, `debug hit` after the setup verbs); snapshot kit kept",
    "stage": {

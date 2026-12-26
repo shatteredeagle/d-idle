@@ -149,6 +149,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add("empty the pack (door bench no-kit)", "debug clearinv")
 		tags["given-item"] = true
 	}
+	if p.ClearGold {
+		add("empty the purse (door bench no-kit-nogold)", "debug stat 14 0")
+		add("empty the stash gold (door bench no-kit-nogold)", "debug stat 15 0")
+		tags["stat-write"] = true
+	}
 	var lateKit []Seed    // pack items of a scenario with a gear tier: the tier's `debug clearinv` runs after the verbs, so they are given after it (card bossbehaviour, V clips 2026-12-04: the potions were wiped)
 	var floor [][2]string // ground items, dropped after the position verb: a drop before it lands where the hero stood (the town)
 	items := append(append([]Item(nil), p.Items...), p.Pack...)
