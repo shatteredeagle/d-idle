@@ -165,6 +165,8 @@ cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
+cmd/d2scenario/stall.go  credit-runner  stallblock
+cmd/d2scenario/stall_test.go  credit-runner  stallblock
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
@@ -554,6 +556,9 @@ tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  slotblocks
 tools/provingground/doorbench.sh  credit-runner  slotblocks
 tools/provingground/doorbench_test.sh  credit-runner  slotblocks
+tools/provingground/exp/exp_test.py  credit-runner  stallblock
+tools/provingground/exp/launch.sh  credit-runner  stallblock
+tools/provingground/exp/manifest.py  credit-runner  stallblock
 tools/provingground/exp/report.py  credit-runner  slotblocks
 tools/provingground/exp/report_test.py  credit-runner  slotblocks
 tools/provingground/golden  live-agent  act2quests
