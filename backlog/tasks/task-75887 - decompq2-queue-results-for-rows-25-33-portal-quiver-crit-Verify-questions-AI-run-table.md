@@ -1,10 +1,13 @@
 ---
 id: TASK-75887
-title: 'decompq2: queue results for rows 25-33 (portal, quiver, crit, Verify questions, AI run table)'
-status: Proposed
+title: >-
+  decompq2: queue results for rows 25-33 (portal, quiver, crit, Verify
+  questions, AI run table)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T07:21:00Z'
+updated_date: '2026-12-26T08:21:00Z'
 labels:
   - docs
   - research
