@@ -478,6 +478,7 @@
 | doorfinish | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`internal/boss/decisionlog_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.pullMinPotions.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go`<br>`internal/bot/task.go`<br>`internal/bot/bossdecisionlog.go`<br>`internal/boss/encclass_test.go` | - |
 | doorlevers | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/scenarios/tiers.json`<br>`backlog/tasks/task-75894 - doorbarb-Barbarian-door-bench-template-row-doorbench.andariel.barbarian.baseline-for-the-regression-bisect.md` | - |
 | segseeds | proposed | - | `tools/provingground/scenarios/segments.json` | - |
+| barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a052423c0a 12-26 12:33 `Merge agent/barbdoor: Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (barbdoor)
+- 7f58bdc845 12-26 12:23 `Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (-)
 - 52f6d1755c 12-26 12:18 `Merge agent/lab-segseeds-2026-12-26: Merge branch 'main' into lab-segseeds-2026-12-26` (lab-segseeds-2026-12-26)
 - 2b6d16ea5e 12-26 12:18 `Merge agent/doorlevers: Merge branch 'main' into doorlevers` (doorlevers)
 - d9e82da063 12-26 12:14 `Merge branch 'main' into lab-segseeds-2026-12-26` (-)
@@ -539,6 +542,4 @@
 - c04770babf 12-26 11:58 `Merge branch 'main' into doorfinish` (-)
 - 942eb7b6d1 12-26 11:53 `Merge agent/cpureserve: Merge branch 'main' into cpureserve` (cpureserve)
 - 087e4682fe 12-26 11:53 `Merge agent/doorbarb: Merge branch 'main' into doorbarb` (doorbarb)
-- d0b74e9a5d 12-26 11:51 `Merge agent/doorbarb into doorlevers (Barbarian door row)` (doorbarb)
-- 77358602ea 12-26 11:49 `Merge branch 'main' into cpureserve` (-)
 <!-- statusgen:end -->

@@ -24,6 +24,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.plan | enabled | 2026-11-20 | 2026-12-29 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-30 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
+| boss.barbDoor | dark | 2026-12-26 | 2027-01-15 | Fixed-seed lab pair on the Barbarian Andariel row, knob 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels (and no more deaths) in the treatment arm; then write restockVisit and pullMinPotions 6 into the row and retire the knob. |
 | boss.pullMinPotions | dark | 2026-12-25 | 2027-01-15 | Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json. |
 | boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
@@ -54,7 +55,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1652 | 1221 | 1 | 0 | 161 | 0 | 156 | 74% | 2026-12-26 | 549 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1653 | 1221 | 1 | 0 | 161 | 0 | 157 | 74% | 2026-12-26 | 550 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |

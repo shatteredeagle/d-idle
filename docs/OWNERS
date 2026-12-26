@@ -149,8 +149,10 @@ cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/boss.go  credit-runner  attemptcause
+cmd/d2bot/boss.go  credit-runner  barbdoor
 cmd/d2bot/boss.go  credit-runner  doorfinish
 cmd/d2bot/boss_test.go  credit-runner  attemptcause
+cmd/d2bot/boss_test.go  credit-runner  barbdoor
 cmd/d2bot/boss_test.go  credit-runner  doorfinish
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -161,6 +163,7 @@ cmd/d2ddet/main.go  credit-runner  dxhashfirstb
 cmd/d2ddet/main_test.go  credit-runner  dxhashfirstb
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2drill/  credit-runner  drillwinvet
+cmd/d2drill/portal_copy.go  credit-runner  barbdoor
 cmd/d2drill/portal_copy.go  credit-runner  doorfinish
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
@@ -184,6 +187,7 @@ data/capabilities/proven.json  live-agent  skp-paladin-hammerdinzeal
 data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/boss.pullMinPotions.json  credit-runner  doorfinish
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/doorbench/variants.json  credit-runner  doorlevers
@@ -225,6 +229,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  barbdoor
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/knobs.md  credit-runner  doorfinish
@@ -296,15 +301,21 @@ internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/decisionlog_test.go  credit-runner  doorfinish
+internal/boss/encclass_test.go  credit-runner  barbdoor
 internal/boss/encclass_test.go  credit-runner  doorfinish
+internal/boss/encounter.go  credit-runner  barbdoor
 internal/boss/encounter.go  credit-runner  doorfinish
+internal/boss/encounter_test.go  credit-runner  barbdoor
 internal/boss/encounter_test.go  credit-runner  doorfinish
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  andydoorpotions
+internal/boss/encounters.json  credit-runner  barbdoor
 internal/boss/encounters.json  credit-runner  doorfinish
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
+internal/boss/restock_test.go  credit-runner  barbdoor
+internal/boss/run.go  credit-runner  barbdoor
 internal/boss/run.go  credit-runner  doorfinish
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
@@ -407,6 +418,7 @@ internal/env/retired_campaign_journeyFarmBudgetMin.go  credit-runner  census1-bo
 internal/env/retired_campaign_journeyGoAtFloor.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census2-bot
+internal/env/tuning_boss.go  credit-runner  barbdoor
 internal/env/tuning_boss.go  credit-runner  census1-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  doorfinish
@@ -545,6 +557,7 @@ internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+release/gates.json  credit-runner  barbdoor
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  doorfinish
 tools/backlog/plan.py  credit-runner  planmerged
