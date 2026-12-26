@@ -188,6 +188,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/doorbench/variants.json  credit-runner  badvars
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -520,9 +521,14 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
+internal/scenario/doorbench.go  credit-runner  badvars
+internal/scenario/doorbench_test.go  credit-runner  badvars
+internal/scenario/earned.go  credit-runner  badvars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
+internal/scenario/scenario.go  credit-runner  badvars
 internal/scenario/scenario.go  credit-runner  stallv2
+internal/scenario/setup.go  credit-runner  badvars
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -574,6 +580,7 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/andyrecert.sh  credit-runner  stallv2
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
+tools/provingground/doorbench_test.sh  credit-runner  badvars
 tools/provingground/exp/README.md  credit-runner  expreport
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
 tools/provingground/exp/exp_test.py  credit-runner  launchfail
