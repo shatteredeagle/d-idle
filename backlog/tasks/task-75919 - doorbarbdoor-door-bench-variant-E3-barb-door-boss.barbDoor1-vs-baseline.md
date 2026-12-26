@@ -1,10 +1,11 @@
 ---
 id: TASK-75919
 title: 'doorbarbdoor: door-bench variant E3 barb-door (boss.barbDoor=1 vs baseline)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T17:46:00Z'
+updated_date: '2026-12-26T18:49:00Z'
 labels:
   - ops
   - chore
