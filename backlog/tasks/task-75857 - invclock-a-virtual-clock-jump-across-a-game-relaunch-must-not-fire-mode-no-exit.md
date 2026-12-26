@@ -1,10 +1,13 @@
 ---
 id: TASK-75857
-title: 'invclock: a virtual-clock jump across a game relaunch must not fire mode-no-exit'
-status: Proposed
+title: >-
+  invclock: a virtual-clock jump across a game relaunch must not fire
+  mode-no-exit
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T01:28:00Z'
+updated_date: '2026-12-26T04:26:00Z'
 labels:
   - bot
   - bot-fix

@@ -1,10 +1,11 @@
 ---
 id: TASK-75867
 title: 'tspilotfix: log_line assert allows an explicit min 0'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T03:47:00Z'
+updated_date: '2026-12-26T04:26:00Z'
 labels:
   - bot
   - bug
