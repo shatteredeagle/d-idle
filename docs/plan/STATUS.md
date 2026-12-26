@@ -530,6 +530,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cc7f89544f 12-26 11:31 `Merge agent/snapkeep: Merge branch 'main' into snapkeep` (snapkeep)
+- b80a61d052 12-26 11:22 `Merge branch 'main' into snapkeep` (-)
 - 802c863489 12-26 11:01 `Merge agent/stallstop: Merge branch 'main' into stallstop` (stallstop)
 - d00e09b418 12-26 11:01 `Merge agent/attempts: Merge branch 'main' into attempts` (attempts)
 - 018c44dbd6 12-26 11:01 `Merge agent/labpool: Merge branch 'main' into labpool` (labpool)
@@ -538,6 +540,4 @@
 - 6e1062c190 12-26 10:51 `Merge branch 'main' into labpool` (-)
 - 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
 - 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
-- a913d549c8 12-26 10:39 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
-- 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
 <!-- statusgen:end -->
