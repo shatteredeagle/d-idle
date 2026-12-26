@@ -373,7 +373,6 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
