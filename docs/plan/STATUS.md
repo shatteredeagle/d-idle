@@ -378,6 +378,7 @@
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
+| paldoorarms | proposed | - | `tools/provingground/arms.txt` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -429,6 +430,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
 - f2977cdd68 12-26 03:39 `Merge agent/paldoorknob: Merge branch 'main' into paldoorknob` (paldoorknob)
 - 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
 - 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
@@ -438,5 +440,4 @@
 - 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
 - fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
 - 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
-- 5a9c5c6e72 12-26 02:48 `Merge agent/decompq2: Merge branch 'main' into decompq2` (decompq2)
 <!-- statusgen:end -->
