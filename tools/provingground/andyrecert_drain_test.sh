@@ -115,5 +115,25 @@ snapfake fakesnapj 1 0
 printf '#!/bin/sh\nexit 1\n' > "$T/failpromote"; chmod +x "$T/failpromote"; rm -rf "$sk" "$T/pcalls"
 o=$T/sk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakesnapj ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/failpromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
 grep -q 'promote of .* refused' "$W/RUN.txt" && grep -q '^rc 0' "$W/RUN.txt" && ok "a refused promote is logged, the run result stays rc 0" || bad "refuse: $(cat "$W/RUN.txt")"
+# capped (deliberate stop) run: promotes only when its ledger says writes_after_start 0 and run_label Earned
+capfake() { # NAME LEDGER-LINE or empty: the fake logs CAPPED itself, like cappoll does, and exits 143
+	cat > "$T/$1" <<FEOF
+#!/bin/bash
+while [ \$# -gt 0 ]; do [ "\$1" = -out ] && d=\$2; shift; done
+mkdir -p "\$d" "\$D2SCEN_SNAP_ROOT/k1"; echo '{"split": "before_andariel"}' > "\$D2SCEN_SNAP_ROOT/k1/manifest.json"
+[ -n '$2' ] && echo '$2' > "\$d/ledger.jsonl"
+echo "CAPPED fake" >> "\$d/../RUN.txt"
+exit 143
+FEOF
+	chmod +x "$T/$1"; }
+capfake capok '{"writes_after_start":0,"run_label":"Earned"}'; rm -rf "$sk" "$T/pcalls"
+o=$T/sk5; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capok ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ -e "$T/pcalls" ] && grep -q 'promoted k1' "$W/RUN.txt" && ok "capped run, ledger writes 0 and Earned: promoted" || bad "capped ok: $(cat "$W/RUN.txt")"
+capfake capbad '{"writes_after_start":2,"run_label":"Earned"}'; rm -rf "$sk" "$T/pcalls"
+o=$T/sk6; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capbad ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "capped run, ledger writes 2: not promoted" || bad "capped writes: $(cat "$W/RUN.txt")"
+capfake capnol ''; rm -rf "$sk" "$T/pcalls"
+o=$T/sk7; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capnol ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "capped run, no ledger: not promoted" || bad "capped noledger: $(cat "$W/RUN.txt")"
 [ "$(nside)" -le "$side0" ] && ok "no sidecar process left behind ($side0 before, $(nside) after)" || bad "sidecar processes grew: $side0 -> $(nside)"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

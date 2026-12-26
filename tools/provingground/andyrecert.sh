@@ -162,7 +162,13 @@ keep_snaps() { # W CLS SEED RC
 		echo "snapkeep: WARN cannot copy $ks to $pool/$arm, snaps left in place" >> "$W/RUN.txt"; return 0
 	fi
 	rm -rf "$ks"; echo "snapkeep: snaps kept in $pool/$arm/snaps" >> "$W/RUN.txt"
-	if grep -qsE '^(CAPPED|INVALID-STALLED|ttl|VOID)' "$W/RUN.txt" || { [ "$4" != 0 ] && [ "$4" != 3 ]; } || ! find "$W/out" -name results.json 2>/dev/null | grep -q .; then
+	lg=$W/out/ledger.jsonl
+	if grep -qsE '^(INVALID-STALLED|ttl|VOID)' "$W/RUN.txt"; then nj=1
+	elif grep -qs '^CAPPED' "$W/RUN.txt"; then # capped on purpose: the save's provenance is the ledger (no writes, Earned), promote re-checks it
+		grep -qsE '"writes_after_start": *0[,}]' "$lg" && grep -qsE '"run_label": *"Earned"' "$lg" && nj=0 || nj=1
+	elif { [ "$4" != 0 ] && [ "$4" != 3 ]; } || ! find "$W/out" -name results.json 2>/dev/null | grep -q .; then nj=1
+	else nj=0; fi
+	if [ "$nj" = 1 ]; then
 		echo "snapkeep: run not judged, nothing promoted" >> "$W/RUN.txt"; return 0
 	fi
 	[ -n "${PG_HERO_CORPUS:-}" ] || { echo "snapkeep: PG_HERO_CORPUS unset, nothing promoted (pool kept)" >> "$W/RUN.txt"; return 0; }
