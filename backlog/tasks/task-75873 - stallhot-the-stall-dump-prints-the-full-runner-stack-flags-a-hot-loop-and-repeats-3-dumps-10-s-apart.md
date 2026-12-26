@@ -1,10 +1,13 @@
 ---
 id: TASK-75873
-title: 'stallhot: the stall dump prints the full runner stack, flags a hot loop and repeats 3 dumps 10 s apart'
-status: Proposed
+title: >-
+  stallhot: the stall dump prints the full runner stack, flags a hot loop and
+  repeats 3 dumps 10 s apart
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:37:00Z'
+updated_date: '2026-12-26T08:34:00Z'
 labels:
   - bot
   - feature

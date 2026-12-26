@@ -373,7 +373,6 @@
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | approachcap | proposed | - | `internal/d2dctl/town_verbs.go`<br>`internal/d2dctl/approachcap_test.go` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| stallhot | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
