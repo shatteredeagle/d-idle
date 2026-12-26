@@ -471,7 +471,6 @@
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
 | doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
-| labscope | proposed | - | `backlog/tasks/` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
