@@ -365,6 +365,7 @@
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | invclock | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| pausetown | proposed | - | `internal/bot/loop.go`<br>`internal/bot/pausetown.go`<br>`internal/bot/pausetown_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | tspilotfix | proposed | - | `internal/scenario/`<br>`tools/provingground/scenarios/pilot-barb-gohome.json`<br>`docs/process/proving-ground.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -418,6 +419,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
+- d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
 - 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
 - 1750da6e1c 12-25 22:59 `Merge agent/tspilotfix: Merge branch 'main' into tspilotfix` (tspilotfix)
 - 5048b48a7d 12-25 22:56 `Merge branch 'main' into labcards` (-)
@@ -426,6 +429,4 @@
 - 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
 - ea2f9ad89f 12-25 22:31 `Merge agent/builddrift4: Merge branch 'main' into builddrift4` (builddrift4)
 - 4f89c687dc 12-25 22:30 `Merge agent/mergeqtables: Merge branch 'main' into mergeqtables` (mergeqtables)
-- 6534f530df 12-25 22:30 `Merge agent/tspilot1: Merge branch 'main' into tspilot1` (tspilot1)
-- a3a416fe2b 12-25 22:25 `Merge branch 'main' into builddrift4` (-)
 <!-- statusgen:end -->
