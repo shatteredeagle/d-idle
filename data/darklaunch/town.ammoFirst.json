@@ -1,0 +1,15 @@
+{
+ "name": "town.ammoFirst",
+ "built_by": "ammofirst (TASK-75863)",
+ "dark_since": "2026-12-25",
+ "why_off": "Off until the bot lane wires town.AmmoFirst into the poverty and kit gates (resource.Input.AmmoGold/AmmoEmpty); the ammo reserve (Amazon 60) is unproven in an earned arm.",
+ "enable_criteria": "Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first",
+ "owner": "coordinator",
+ "review_by": "2026-12-28",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "ammo-first",
+  "window": "2h"
+ }
+}
