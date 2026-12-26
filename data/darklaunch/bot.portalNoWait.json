@@ -1,0 +1,15 @@
+{
+ "name": "bot.portalNoWait",
+ "built_by": "portalnow (decomp row 25: the pack-click town portal opens on the click tick, no cast, no busy gate)",
+ "dark_since": "2026-12-26",
+ "why_off": "Off: the lab d2d binary may still drop a click in a busy player mode (the line build was not read); the busy-mode wait before the click is today's behaviour until a lab pair shows the click lands without it.",
+ "enable_criteria": "Lab pair arm: earned arms (writes after start 0), knob on vs off, same class and row: portal opens on the first click (no 'player busy' refusals), time from the town-trip decision to the open portal shorter, deaths per run not up",
+ "owner": "coordinator",
+ "review_after": "2027-01-10",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "portal-no-wait",
+  "window": "2h"
+ }
+}

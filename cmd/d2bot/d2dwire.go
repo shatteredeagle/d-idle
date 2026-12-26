@@ -366,6 +366,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 		}
 		return
 	}
+	noWait := func() bool { return e.Tune != nil && e.Tune.Bot.PortalNoWait == 1 } // bot.portalNoWait, read per call
 	// idle waits (bounded) until the player is out of every mode that drops the click: nil, errPortalBusy or the dead ctx.
 	idle := func(ctx context.Context) error {
 		for waited := time.Duration(0); ; waited += portalIdlePoll {
@@ -376,7 +377,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 				if deadPMode(s.Player.Mode) {
 					return errPlayerDead
 				}
-				if !busyPMode(s.Player.Mode) {
+				if !busyPMode(s.Player.Mode) || noWait() {
 					return nil
 				}
 			}
