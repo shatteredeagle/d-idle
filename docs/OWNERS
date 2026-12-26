@@ -522,7 +522,6 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
-tools/provingground/asserts/  credit-runner  tsasserts
 tools/provingground/backfill.py  credit-runner  tsbackfill
 tools/provingground/backfill/  credit-runner  tsbackfill
 tools/provingground/backfill_test.py  credit-runner  tsbackfill
