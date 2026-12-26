@@ -2146,6 +2146,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "doorbench.andariel.barbarian.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "doorbench.andariel.paladin.baseline": {
    "tier": "T4",
    "source": "map",
