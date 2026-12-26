@@ -416,6 +416,15 @@ type Budget struct {
 	// "gold", "area", comma separated (a string, so Budget stays comparable); empty means xp.
 	StallLines   int    `json:"stall_lines,omitempty"`
 	StallSignals string `json:"stall_signals,omitempty"`
+	// StallV2 (card stallv2) makes StallLines the window of the state-aware detector: progress is a new high-water of xp or
+	// clvl, gold or kills (StallSignals empty), waiting rows (state "waiting": Paused, "banned for N min") do not advance the
+	// window but StallWaitLines of them since the last progress fire (default 180), the first StallMinLines lines never fire
+	// (default 60), and StallSilentMin wall minutes with no new minute line while the log lives fire class SILENT (default 8,
+	// 0 off). Recommended: stall_lines 30. Replay: tools/provingground/stallreplay.py.
+	StallV2        bool `json:"stall_v2,omitempty"`
+	StallWaitLines int  `json:"stall_wait_lines,omitempty"`
+	StallMinLines  int  `json:"stall_min_lines,omitempty"`
+	StallSilentMin int  `json:"stall_silent_min,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the

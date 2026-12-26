@@ -223,7 +223,10 @@ run_one() {
 		secs=$(( $(date +%s) - t0 )); bm=${ANDY_BREAKER_MIN:-10}
 		if [ "$rc" -ne 0 ] && [ "$bm" -gt 0 ] && [ "${ANDY_BREAKER_N:-3}" -gt 0 ] && [ "$secs" -lt $(( bm * 60 )) ] && ! find "$W/out" -name results.json 2>/dev/null | grep -q .; then
 			echo "VOID fast-fail rc $rc after $secs s (not a try)" >> "$W/RUN.txt"; cat "$W/RUN.txt" >> "$out/voids.log"; echo "$(date +%s) $rc $secs fast" >> "$out/.recent"
-		else echo "rc $rc" >> "$W/RUN.txt"; echo "$(date +%s) $rc $secs ok" >> "$out/.recent"; fi
+		else echo "rc $rc" >> "$W/RUN.txt"; echo "$(date +%s) $rc $secs ok" >> "$out/.recent"
+			# card stallv2: a run the runner's stall stop ended carries its class (results.json reason "stalled: CLASS ...")
+			stl=$(grep -ohE 'stalled: [A-Z]+' "$W"/out/results.json 2>/dev/null | head -1); [ -z "$stl" ] || echo "RED-stalled ${stl#stalled: }" >> "$W/RUN.txt"
+		fi
 	fi
 	keep_snaps "$W" "$cls" "$seed" "$rc"
 	rm -rf "$W/pg"
