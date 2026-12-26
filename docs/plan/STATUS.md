@@ -476,7 +476,6 @@
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
-| sentinelfix | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/exp/launch.sh` | - |
 | bankedprep | proposed | - | `cmd/d2scenario/`<br>`tools/provingground/`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario_test.go` | - |
 | aavars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

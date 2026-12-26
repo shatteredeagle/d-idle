@@ -1,10 +1,13 @@
 ---
 id: TASK-75921
-title: 'sentinelfix: manifest launcher prints sentinel=1 for every seed of a sentinel arm entry, the SENTINEL file names one arm'
-status: Proposed
+title: >-
+  sentinelfix: manifest launcher prints sentinel=1 for every seed of a sentinel
+  arm entry, the SENTINEL file names one arm
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:40:00Z'
+updated_date: '2026-12-26T19:22:00Z'
 labels:
   - ops
   - bug
