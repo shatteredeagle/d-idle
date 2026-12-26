@@ -7,6 +7,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -189,5 +191,231 @@ func TestStallHookFedReturnsRedSignature(t *testing.T) {
 	res, ok := stallResult(st, trace, scenario.Result{})
 	if !ok || res.Status != scenario.Red || !strings.Contains(res.Reason, "waiting|Paused|4") {
 		t.Fatalf("%+v", res)
+	}
+}
+
+// v2 (card stallv2): rows with the fields the classes read.
+func v2row(i int, xp int, state string, mut func(*stallRow)) stallRow {
+	r := stallRow{Msg: "minute", Clvl: 5, XP: xp, Gold: 50, Kills: 10, Area: 2, State: state, Step: "Fighting in Blood Moor",
+		Input: strconv.Itoa(i*30) + "/0/0"}
+	if mut != nil {
+		mut(&r)
+	}
+	return r
+}
+
+func v2budget() scenario.Budget { return scenario.Budget{StallLines: 30, StallV2: true} }
+
+// feedV2 plays 100 lines of progress, then n stalled rows built by mut; it returns the stop and whether it fired.
+// frozenInput keeps the input counter flat in the progress rows too (the class reads the last 60 rows).
+var frozenInput bool
+
+func feedV2(t *testing.T, n int, state string, mut func(i int, r *stallRow)) *stallStop {
+	t.Helper()
+	k := stallStopFor(v2budget())
+	for i := 0; i < 100; i++ {
+		if k.Observe(v2row(i, 100+i, "other", func(r *stallRow) {
+			if frozenInput {
+				r.Input = "3000/0/0"
+			}
+		})) {
+			t.Fatalf("fired while xp moved (%d)", i)
+		}
+	}
+	for i := 0; i < n && !k.fired; i++ {
+		j := 100 + i
+		k.Observe(v2row(j, 199, state, func(r *stallRow) {
+			if mut != nil {
+				mut(i, r)
+			}
+		}))
+	}
+	return k
+}
+
+func TestStallV2Classes(t *testing.T) {
+	cases := []struct {
+		name  string
+		state string
+		n     int
+		mut   func(i int, r *stallRow)
+		want  string
+		at    int // stalled rows seen when it fires (the window of 30 active rows, or the wait bound)
+	}{
+		{"frozen: no actions", "other", 100, func(i int, r *stallRow) { r.Input = "3000/0/0" }, stallFrozen, 30},
+		{"livelock: many actions, nothing moves", "other", 100, nil, stallLivelock, 30},
+		{"churn: relaunches and arrivals", "other", 100, func(i int, r *stallRow) { r.Restarts, r.Arrivals = i/3, i }, stallChurn, 30},
+		{"poverty: held in Paused, poor", "waiting", 300, func(i int, r *stallRow) { r.Step = "Paused"; r.Input = "3000/0/0"; r.Gold = 3 }, stallPoverty, 180},
+	}
+	for _, c := range cases {
+		frozenInput = strings.HasPrefix(c.name, "frozen")
+		k := feedV2(t, c.n, c.state, c.mut)
+		frozenInput = false
+		if !k.fired || k.class != c.want {
+			t.Errorf("%s: fired %v class %q, want %q", c.name, k.fired, k.class, c.want)
+			continue
+		}
+		if k.act+k.wait != c.at {
+			t.Errorf("%s: fired after %d stalled rows, want %d", c.name, k.act+k.wait, c.at)
+		}
+		if got := k.Reason(); !strings.HasPrefix(got, scenario.StalledPrefix+c.want+":") || !strings.Contains(got, "|2") {
+			t.Errorf("%s: reason %q", c.name, got)
+		}
+	}
+}
+
+func TestStallV2WaitIsExemptUntilBound(t *testing.T) {
+	k := feedV2(t, 179, "waiting", func(i int, r *stallRow) { r.Step = "Waiting: Blood Moor banned for 2 more min" })
+	if k.fired {
+		t.Fatal("a declared wait fired inside its bound")
+	}
+	k.Observe(v2row(300, 199, "waiting", nil))
+	if !k.fired {
+		t.Fatal("the wait bound did not fire")
+	}
+}
+
+func TestStallV2MinLinesAndProgressSignals(t *testing.T) {
+	k := stallStopFor(v2budget())
+	for i := 0; i < stallV2MinLines-1; i++ {
+		if k.Observe(v2row(i, 100, "other", func(r *stallRow) { r.Clvl = 10 })) {
+			t.Fatalf("fired inside the first %d lines (%d)", stallV2MinLines, i)
+		}
+	}
+	if !k.Observe(v2row(60, 100, "other", func(r *stallRow) { r.Clvl = 10 })) {
+		t.Fatal("no fire at the minimum")
+	}
+	// gold and kills are progress in v2
+	k = stallStopFor(v2budget())
+	for i := 0; i < 400; i++ {
+		if k.Observe(v2row(i, 100, "other", func(r *stallRow) { r.Kills = i })) {
+			t.Fatal("kills moving is progress")
+		}
+	}
+}
+
+func TestStallV2SilentGapWithFakeClock(t *testing.T) {
+	k := stallStopFor(v2budget())
+	t0 := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
+	if k.due(t0.Add(time.Hour)) {
+		t.Fatal("silent before the first minute line")
+	}
+	line := []byte(`{"msg":"minute","clvl":3,"xp":50,"area":4,"state":"other","step":"Walking"}`)
+	k.Feed(line, t0)
+	if k.due(t0.Add(5 * time.Minute)) { // the SXPC6683 gap: flagged, kept
+		t.Fatal("a 5 minute gap must not stop the arm")
+	}
+	if !k.flagged {
+		t.Fatal("the half-bound gap is not flagged")
+	}
+	if !k.due(t0.Add(8*time.Minute)) || k.class != stallSilent {
+		t.Fatalf("no SILENT at the bound: class %q", k.class)
+	}
+	if !strings.HasPrefix(k.Reason(), scenario.StalledPrefix+stallSilent) {
+		t.Fatal(k.Reason())
+	}
+	if v1 := stallStopFor(scenario.Budget{StallLines: 30}); v1.due(t0) || v1.v2 {
+		t.Fatal("v1 stays selectable and has no silent bound")
+	}
+}
+
+// TestStallV2ReplayStoredArms replays the minute rows of the stored arms with the final constants and logs the table
+// (skipped without logs or zstd and under -short). Ground truth as in tools/provingground/stallreplay.py: false = the arm
+// killed Andariel after the fire, benign = xp moved after the fire, true = neither.
+func TestStallV2ReplayStoredArms(t *testing.T) {
+	if testing.Short() {
+		t.Skip("replay of the stored arm logs takes minutes; run without -short")
+	}
+	home, _ := os.UserHomeDir()
+	logs, _ := filepath.Glob(filepath.Join(home, ".cache", "andyrecert", "night-2026-12-2*", "SX*", "*", "out", "*.bot.log.zst"))
+	plain, _ := filepath.Glob(filepath.Join(home, ".cache", "andyrecert", "night-2026-12-2*", "SX*", "*", "out", "*.bot.log"))
+	zstd, err := exec.LookPath("zstd")
+	if (len(logs) == 0 && len(plain) == 0) || err != nil {
+		t.Skip("no stored arm logs or no zstd")
+	}
+	var fired, truth, falsef, benign int
+	var delays []int
+	classes := map[string]int{}
+	for _, f := range append(logs, plain...) {
+		var data []byte
+		if strings.HasSuffix(f, ".zst") {
+			data, err = exec.Command(zstd, "-dc", f).Output()
+		} else {
+			data, err = os.ReadFile(f)
+		}
+		if err != nil {
+			continue
+		}
+		k := newStallV2(v2budget())
+		type rowAt struct{ age, xp int }
+		var rows []rowAt
+		fireIdx, killedAfter := -1, false
+		sc := bufio.NewScanner(bytes.NewReader(data))
+		sc.Buffer(nil, 1<<22)
+		for sc.Scan() {
+			l := sc.Bytes()
+			switch {
+			case bytes.Contains(l, []byte(`"msg":"minute"`)):
+				var r struct {
+					Age  int `json:"age"`
+					Clvl int `json:"clvl"`
+					XP   int `json:"xp"`
+				}
+				_ = json.Unmarshal(l, &r)
+				rows = append(rows, rowAt{r.Age, r.Clvl<<40 | r.XP})
+				if k.Feed(l, time.Time{}) && fireIdx < 0 {
+					fireIdx = len(rows) - 1
+				}
+			case fireIdx >= 0 && bytes.Contains(l, []byte(`"combat kill"`)) && bytes.Contains(l, []byte(`"boss":true`)) && bytes.Contains(l, []byte("Andariel")):
+				killedAfter = true
+			}
+		}
+		if fireIdx < 0 {
+			continue
+		}
+		fired++
+		hi, lastXP := -1, 0
+		for i, r := range rows {
+			if r.xp > hi {
+				hi, lastXP = r.xp, i
+			}
+		}
+		switch {
+		case killedAfter:
+			falsef++
+			t.Errorf("false fire (killed Andariel afterwards): %s row %d %s", f, fireIdx, k.sig)
+		case lastXP > fireIdx:
+			benign++
+			t.Logf("benign fire: %s row %d class %s %s", filepath.Base(f), fireIdx, k.class, k.sig)
+		default:
+			truth++
+			classes[k.class]++
+			delays = append(delays, rows[fireIdx].age-rows[lastXP].age)
+		}
+	}
+	sort.Ints(delays)
+	med, mx := 0, 0
+	if len(delays) > 0 {
+		med, mx = delays[len(delays)/2], delays[len(delays)-1]
+	}
+	t.Logf("replay: fired %d true %d false %d benign %d delay median/max %d/%d virtual min, classes %v", fired, truth, falsef, benign, med, mx, classes)
+	if falsef != 0 {
+		t.Fatalf("%d false fires", falsef)
+	}
+}
+
+func TestStallV2EarlyGameFloor(t *testing.T) {
+	for _, c := range []struct {
+		clvl int
+		want bool
+	}{{3, false}, {10, true}} {
+		k := stallStopFor(v2budget())
+		fired := false
+		for i := 0; i < 100; i++ {
+			fired = k.Observe(v2row(i, 100, "other", func(r *stallRow) { r.Clvl = c.clvl })) || fired
+		}
+		if fired != c.want {
+			t.Errorf("clvl %d: fired %v after 100 stalled lines, want %v", c.clvl, fired, c.want)
+		}
 	}
 }

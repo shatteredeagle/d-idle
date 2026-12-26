@@ -1,10 +1,11 @@
 ---
 id: TASK-75926
 title: 'aavars: door-bench no-op variants for the A/A and repeat trust tests'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:45:00Z'
+updated_date: '2026-12-26T19:53:00Z'
 labels:
   - ops
   - chore

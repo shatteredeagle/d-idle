@@ -7,8 +7,10 @@
 # (1-minute load average < start.load_max) and the arm cap (start.max_arms running) allow; while arms run, `stopread.sh enforce DIR`
 # stops the non-sentinel arms at the minute-600 read (stop.enforce). ANDY_CAP_VMIN is exported per arm from cap_vmin.
 # Foreground until every arm has finished (run it itself through tools/agentrun.sh); a bounded wait: EXP_MAX_WAIT_S (default 90000).
+# After each arm start the launcher waits up to EXP_START_WAIT s for the arm to be alive: an `andyrecert:` line in start-ROW-SEED.log (the
+# arm refused or died) stops the whole night by exact registered name (agentreap.sh, never pkill) and exits 1.
 # Out dir default: ~/.cache/andyrecert/exp-EXPERIMENT. Test hooks (env): EXP_AGENTRUN, EXP_ANDYRECERT, EXP_STOPREAD, EXP_LOAD_CMD,
-# EXP_SLEEP (command), EXP_POLL (seconds), EXP_POOL (pool files), EXP_ARMS, EXP_LEDGER, EXP_TREE_CHECK.
+# EXP_AGENTREAP, EXP_START_WAIT (seconds, default 60), EXP_SLEEP (command), EXP_POLL (seconds), EXP_POOL (pool files), EXP_ARMS, EXP_LEDGER, EXP_TREE_CHECK.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../../.." && pwd)
 usage() { sed -n 2,3p "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
@@ -23,6 +25,7 @@ while [ $# -gt 0 ]; do
 done
 agentrun=${EXP_AGENTRUN:-$repo/tools/agentrun.sh}
 andyrecert=${EXP_ANDYRECERT:-tools/provingground/andyrecert.sh}
+agentreap=${EXP_AGENTREAP:-$repo/tools/agentreap.sh}
 stopread=${EXP_STOPREAD:-$repo/tools/provingground/stopread.sh}
 load_cmd=${EXP_LOAD_CMD:-"cut -d' ' -f1 /proc/loadavg"}
 sleepcmd=${EXP_SLEEP:-sleep}; poll=${EXP_POLL:-30}
@@ -89,6 +92,30 @@ running() { # count arms of this experiment whose registered pid is alive
 	echo $n
 }
 enforce_stops() { [ "$enforce" != true ] || "$stopread" enforce "$out" --cap-min "$maxcap" 2>&1 | grep -v '^WAIT' | sed 's/^/stopread: /'; }
+arm_alive() { # ROW SEED: a registered pid of this arm is alive
+	for r in "$procs/andyrecert-$1-$2"/*; do
+		[ -f "$r" ] || continue
+		read -r pid _ < "$r"
+		[ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && return 0
+	done
+	return 1
+}
+stop_night() { # exact registered names of every arm, no pattern kill
+	for l in "${arms[@]}"; do IFS=$'\t' read -r _ r _ sd _ <<< "$l"; "$agentreap" "andyrecert-$r-$sd" > /dev/null 2>&1; done
+}
+# 0 = arm is up (or finished cleanly), 1 = its start log holds an andyrecert: error line (printed), after at most EXP_START_WAIT s
+arm_started() { # ROW SEED
+	lg=$out/start-$1-$2.log
+	n=$(awk -v w="${EXP_START_WAIT:-60}" -v p="$poll" 'BEGIN{n=int(w/p); print (n<1?1:n)}')
+	for _ in $(seq "$n"); do
+		if grep -q '^andyrecert:' "$lg" 2>/dev/null; then echo "launch: arm $1 seed $2 failed to start: $(grep -m1 '^andyrecert:' "$lg")" >&2; return 1; fi
+		compgen -G "$out/*-$2/RUN.txt" > /dev/null && return 0
+		arm_alive "$1" "$2" || { [ -n "$(ls "$procs/andyrecert-$1-$2" 2>/dev/null)" ] && return 0; }
+		$sleepcmd "$poll"
+	done
+	grep -q '^andyrecert:' "$lg" 2>/dev/null && { echo "launch: arm $1 seed $2 failed to start: $(grep -m1 '^andyrecert:' "$lg")" >&2; return 1; }
+	return 0
+}
 waited=0
 tick() { $sleepcmd "$poll"; waited=$((waited + ${poll%.*} + 0)); [ "$waited" -le "$max_wait" ] || { echo "launch: waited past EXP_MAX_WAIT_S ($max_wait s); arms left running, nothing killed" >&2; exit 3; }; }
 
@@ -108,6 +135,7 @@ for l in "${arms[@]}"; do
 		cd "$tree" && setsid nice -n 19 "$agentrun" "andyrecert-$row-$seed" --ttl "$ttl" -- "$andyrecert" run "$row" "$cls" "$seed" > "$out/start-$row-$seed.log" 2>&1 < /dev/null &
 	)
 	for _ in $(seq 40); do [ -n "$(ls "$procs/andyrecert-$row-$seed" 2>/dev/null)" ] && break; $sleepcmd "$poll"; done # registered, so the arm cap sees it
+	arm_started "$row" "$seed" || { echo "launch: stopping the night (arms stopped by registered name)" >&2; stop_night; exit 1; }
 	echo "started $arm seed $seed (cap $cap vmin, manifest $hash)"
 	$sleepcmd "$poll"
 done
