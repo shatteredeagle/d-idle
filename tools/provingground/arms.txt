@@ -16,6 +16,11 @@ arm legacy-rkk - bot.castGuardMode=0,route.brokeWaiveMin=30,bot.deathPauseResume
 # Lab arms carrying the amended-A3 knob (row id in the second column). level.fresh-andariel-b-recert-act2b has no scenario row yet: add its line with the row.
 arm lightning level.fresh-andariel-sorc-b-recert bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm fire level.fresh-andariel-sorc-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+# ONE-NIGHT EXCEPTION to A3 (owner popup 2026-12-26, card guardnight): fire-guard is the only arm that may carry bot.castGuardMode
+# (mode 2, never block), as the dark pair of `fire`. The checker has no scoped-exception field, so the arm carries legacy=1, its
+# per-arm lift of `dropped`; the `dropped bot.castGuardMode` line above stays, so A3 still stands for every other arm. No
+# promotion to a default without a new owner decision. Delete this line after the night.
+arm fire-guard level.fresh-andariel-sorc-b bot.castGuardMode=2,bot.deathPauseResumeMin=30 declared=bot.castGuardMode,bot.deathPauseResumeMin legacy=1
 arm necro-b level.fresh-andariel-necro-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm paladin-recert level.fresh-andariel-b-recert bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm paladin-palrepl level.fresh-andariel-b-palrepl bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin

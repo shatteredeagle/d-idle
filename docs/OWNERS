@@ -189,6 +189,8 @@ data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
+data/seeds/heldout.d/recipenight1.json  credit-runner  recipeseeds
+data/seeds/heldout.d/recipenight2.json  credit-runner  guardnight
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/smoke/rules.json  credit-runner  tspilot1
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
@@ -269,6 +271,7 @@ docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
+docs/research/pr-ladder4-runner-evidence-pack.md  credit-runner  pr4pack
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
@@ -427,10 +430,13 @@ internal/leveler/amazonlauncher_test.go  credit-runner  gstablesskip
 internal/leveler/autoalloc.go  credit-runner  builddrift3
 internal/leveler/builddrift_test.go  credit-runner  builddrift3
 internal/leveler/drift.go  credit-runner  builddrift3
+internal/leveler/gearscore.go  credit-runner  onehandwire
 internal/leveler/judge.go  credit-runner  mercjudge
 internal/leveler/judge_test.go  credit-runner  mercjudge
 internal/leveler/leveler.go  credit-runner  builddrift3
+internal/leveler/onehandwire_test.go  credit-runner  onehandwire
 internal/leveler/plan.go  credit-runner  builddrift3
+internal/leveler/score.go  credit-runner  onehandwire
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
@@ -542,7 +548,9 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
+tools/provingground/arms.txt  credit-runner  guardnight
 tools/provingground/arms.txt  credit-runner  recipearms
+tools/provingground/asserts/  credit-runner  assertrows1
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab

@@ -6,6 +6,7 @@
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -229,6 +230,32 @@ class T(unittest.TestCase):
             self.assertIn(n, names)
         for r in rows:
             self.assertTrue(r["merge"] and len(r["merge"]) == 40, r["card"])
+
+    # assertrows1: every == 0 row must be able to fail (its pattern matches a bad line and not a good one);
+    # every >= row must match a line of the shape the code writes.
+    ZERO_SAMPLES = {
+        "leavefall": ('"msg":"combat leave-fall","from":"crowd-abandon","to":"none"', '"msg":"combat leave-fall","from":"none","to":"none"'),
+        "causefields-bot": ('"msg":"town entry","area":1,"emitter":"world","cause":"game-start"', '"msg":"town entry","area":1,"emitter":"none"'),
+        "causefields-hero": ('"msg":"combat potion","kind":"healing","emitter":"guard","cause":"reflex"', '"msg":"combat potion","kind":"healing"'),
+        "w-rogue": ('merc: free rogue claim blocked","inst":"x","gate":"Blood Raven quest word below cleared"', 'merc: free rogue claim blocked","inst":"x"'),
+        "drinkevents": ('"msg":"potion: drank","kind":"hp","life_pct":73,"mana_pct":100,"rule":"life-line"', '"msg":"potion: drank","kind":"hp","life_pct":73'),
+        "refuselog": ('"msg":"portal cast refused: x","emitter":"fight","obsKnown":true,"obsDps":9', '"msg":"portal cast refused: x","emitter":"fight"'),
+        "necroband": ("planner shadow: clvl=16 class=necromancer plan=a agree=true", "planner shadow: clvl=16 class=necromancer plan=a agree=false"),
+        "bossrun-elapsed-clock": ('"msg":"boss run","boss":"Andariel","elapsed":"1m7s"', '"msg":"boss run","boss":"Andariel","elapsed":"4h9m51s"'),
+        "bossrun-cancel-race": ('d2d portal: context dead, not clicking","inst":"x","try":1,"cause":"bot: safety town-portal"', 'd2d portal: context dead, not clicking","inst":"x","try":1,"cause":"bot: town trip due"'),
+    }
+
+    def test_zero_rows_can_fail(self):
+        rows = {r["name"]: r for r in ev.load_table(os.path.join(here, "asserts.jsonl"))}
+        for name, (good, bad) in self.ZERO_SAMPLES.items():
+            pat = re.compile(rows[name]["assert"]["pattern"])
+            self.assertEqual(rows[name]["assert"]["op"], "==")
+            self.assertFalse(pat.search(good), name)
+            self.assertTrue(pat.search(bad), name)
+
+    def test_replanboard_bound(self):
+        r = {x["name"]: x for x in ev.load_table(os.path.join(here, "asserts.jsonl"))}["replanboard"]
+        self.assertTrue(re.search(r["assert"]["pattern"], '"msg":"action cancelled: re-plan","why":"character level changed"'))
 
     def test_stored_nights(self):
         base = os.path.expanduser("~/.cache/andyrecert")
