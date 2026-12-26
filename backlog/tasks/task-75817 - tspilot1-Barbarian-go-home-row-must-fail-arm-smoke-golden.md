@@ -24,6 +24,7 @@ verified: U
 controls: TODO
 owns:
   - "tools/provingground/scenarios/pilot-barb-gohome.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "data/smoke/rules.json"
   - "cmd/d2scenario/smoke_test.go"
   - "tools/provingground/golden/"
