@@ -17,8 +17,8 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/barbdoor
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: knob boss.barbDoor (dark, default 0) gives the Barbarian Andariel row restockVisit and a door potion line of 6 (row field doorKnobPotions); knob 0 = row unchanged. Owns widened by internal/boss/restock_test.go. CFG card (config_hash 9f37abfb88d4): alone in the merge queue."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a fixed-seed lab pair on the Barbarian Andariel row, knob boss.barbDoor 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels in the treatment arm"
@@ -42,6 +42,7 @@ knob:
   - "boss.barbDoor"
 exclusive: []
 contracts: []
+evidence: go test -p 1 ./internal/boss ./internal/env ./cmd/d2bot ./cmd/d2drill; TestBarbDoorKnob (Barbarian+Sorceress), TestBarbDoorKnobRow; go run ./cmd/effcfg --app
 ---
 
 ## Description
@@ -52,8 +53,8 @@ Why: lane-lab's pooled table has the Barbarian at 0.49% per Andariel run, the lo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Barbarian Andariel row takes the restock visit and a door potion line (6) only when the new dark knob boss.barbDoor is 1 (int 0/1 in internal/env/tuning_boss.go, default 0, [dark-launch] in its description, ledger row data/darklaunch/boss.barbDoor.json with enable criteria, owner and review-by); knob 0 = today's play byte-identical
-- [ ] #2 Test over two builds (Barbarian and Sorceress rows): knob 0 keeps both rows' play, knob 1 sends a Barbarian belt under the line to the restock visit and a belt at the line does not
-- [ ] #3 config hash recomputed (go run ./cmd/effcfg --app) into release/gates.json, docs/knobs.md regenerated (go run ./tools/knobdump -write); CFG card: goes alone in the merge queue; once the knob and ledger row exist, set the card to ship: dark with --knob
+- [x] #1 The Barbarian Andariel row takes the restock visit and a door potion line (6) only when the new dark knob boss.barbDoor is 1 (int 0/1 in internal/env/tuning_boss.go, default 0, [dark-launch] in its description, ledger row data/darklaunch/boss.barbDoor.json with enable criteria, owner and review-by); knob 0 = today's play byte-identical
+- [x] #2 Test over two builds (Barbarian and Sorceress rows): knob 0 keeps both rows' play, knob 1 sends a Barbarian belt under the line to the restock visit and a belt at the line does not
+- [x] #3 config hash recomputed (go run ./cmd/effcfg --app) into release/gates.json, docs/knobs.md regenerated (go run ./tools/knobdump -write); CFG card: goes alone in the merge queue; once the knob and ledger row exist, set the card to ship: dark with --knob
 - [ ] #4 Live check: a fixed-seed lab pair on the Barbarian Andariel row, knob boss.barbDoor 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels in the treatment arm (live check)
 <!-- AC:END -->
