@@ -1,10 +1,13 @@
 ---
 id: TASK-75903
-title: 'attempts: attempt table and pooled kill rates with intervals per class, pin and knob (rowmetrics, evaluate)'
-status: Proposed
+title: >-
+  attempts: attempt table and pooled kill rates with intervals per class, pin
+  and knob (rowmetrics, evaluate)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:55:00Z'
+updated_date: '2026-12-26T16:36:00Z'
 labels:
   - ops
   - chore

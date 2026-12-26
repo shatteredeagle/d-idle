@@ -1,10 +1,13 @@
 ---
 id: TASK-75899
-title: 'labpool: weekly seed pool on main with allocator and spent ledger (one merge, manifests draw without a merge)'
-status: Proposed
+title: >-
+  labpool: weekly seed pool on main with allocator and spent ledger (one merge,
+  manifests draw without a merge)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:53:00Z'
+updated_date: '2026-12-26T16:36:00Z'
 labels:
   - ops
   - chore
