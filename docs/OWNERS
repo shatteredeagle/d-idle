@@ -132,7 +132,6 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
-backlog/tasks/  credit-runner  labscope
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors
@@ -164,8 +163,6 @@ cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
-cmd/d2scenario/stall.go  credit-runner  stallstop
-cmd/d2scenario/stop.go  credit-runner  stallstop
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
@@ -191,7 +188,6 @@ data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
 data/seeds/heldout.d/barbrecert.json  live-agent  barbrecert
 data/seeds/heldout.d/baregoldproof.json  credit-runner  baregoldproof
 data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
-data/seeds/heldout.d/labpool-2027w01.json  credit-runner  labpool
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
@@ -510,10 +506,8 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/official.go  credit-runner  stallstop
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
-internal/scenario/scenario.go  credit-runner  stallstop
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -559,8 +553,6 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/andyrecert.sh  credit-runner  snapkeep
 tools/provingground/andyrecert_drain_test.sh  credit-runner  snapkeep
 tools/provingground/arms.txt  credit-runner  recipearms
-tools/provingground/asserts/evaluate.py  credit-runner  attempts
-tools/provingground/asserts/evaluate_test.py  credit-runner  attempts
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
 tools/provingground/exp/launch.sh  credit-runner  expmanifest
 tools/provingground/exp/manifest.py  credit-runner  expmanifest
@@ -570,10 +562,6 @@ tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-played.tsv  credit-runner  doorbarb
 tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/recipecheck.py  credit-runner  expmanifest
-tools/provingground/recipecheck.py  credit-runner  labpool
-tools/provingground/recipecheck_test.py  credit-runner  labpool
-tools/provingground/rowmetrics.py  credit-runner  attempts
-tools/provingground/rowmetrics_test.py  credit-runner  attempts
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/doorbench.json  credit-runner  doorbarb
@@ -607,8 +595,6 @@ tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
-tools/provingground/seedpool.py  credit-runner  labpool
-tools/provingground/seedpool_test.py  credit-runner  labpool
 tools/provingground/sidecar  credit-runner  sidecarwire
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips

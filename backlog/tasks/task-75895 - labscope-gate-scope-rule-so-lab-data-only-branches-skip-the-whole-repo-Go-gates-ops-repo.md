@@ -1,10 +1,13 @@
 ---
 id: TASK-75895
-title: 'labscope: gate scope rule so lab-data-only branches skip the whole-repo Go gates (ops repo)'
-status: Proposed
+title: >-
+  labscope: gate scope rule so lab-data-only branches skip the whole-repo Go
+  gates (ops repo)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:52:00Z'
+updated_date: '2026-12-26T16:22:00Z'
 labels:
   - ops
   - chore
