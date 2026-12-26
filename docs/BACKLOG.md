@@ -2527,6 +2527,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - segrows: S2 segment scenario rows from earned saves (Act 2 entry, Barbarian clvl 19 start) so one answer takes minutes (TASK-75892, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26d-->
 - capraise: dark-launch cap 5 to 10 (owner decision, temporary) (TASK-75891, merged 2026-12-26, acceptance 2 of 2): merged, not verified live: dark-launch cap raised 5 to 10 (owner decision 2026-12-26, temporary); ratchet_by 2027-01-02; no knob row touched <!--sg:agent/capraise-->
 - labdesign: lab redesign, measured diagnosis, unit of evidence and staged plan (TASK-75893, merged 2026-12-26, acceptance 2 of 2): DONE, docs only, not verified live (nothing to verify live): docs/research/lab-redesign-2026-12-26.md holds the measured diagnosis (65 stored arms of three nights, 284 arm-hours, 2,276 Andariel boss runs; 3 days of merge queue records ... <!--sg:agent/labdesign-->
+- snapkeep: the andyrecert wrapper keeps milestone snapshots and promotes Earned ones at the end (TASK-75898, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26f-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
