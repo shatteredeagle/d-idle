@@ -14,7 +14,7 @@ priority: high
 ordinal: 69408000
 card: "labpool"
 no_milestone: "lab redesign stage 1"
-branch: agent/lab-cards-2026-12-26f
+branch: agent/labpool
 lane: next
 verified: U
 owns:
@@ -25,6 +25,8 @@ owns:
   - "tools/provingground/recipecheck_test.py"
 exclusive: []
 contracts: []
+result: "merged offline, not verified live (no game involved): pool labpool-2027w01 (400 seeds 129300-129699, proof in unspent_proof), seedpool.py draw/status with a file-locked spent ledger, recipecheck reads pool and ledger; python3 -I tools/provingground/seedpool_test.py and recipecheck_test.py green"
+evidence: "python3 -I tools/provingground/seedpool_test.py; python3 -I tools/provingground/recipecheck_test.py"
 ---
 
 ## Description
@@ -35,6 +37,6 @@ D.2 row labpool, owner Q2 yes: seeds as a weekly pool on main (one merge) plus a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 an experiment draws seeds from the pool with no merge; the draw is recorded in a spent ledger with the manifest hash; a double draw is refused; the label still reads registered
-- [ ] #2 recipecheck reads the pool and the ledger; tests cover double draw and an unregistered seed
+- [x] #1 an experiment draws seeds from the pool with no merge; the draw is recorded in a spent ledger with the manifest hash; a double draw is refused; the label still reads registered
+- [x] #2 recipecheck reads the pool and the ledger; tests cover double draw and an unregistered seed
 <!-- AC:END -->

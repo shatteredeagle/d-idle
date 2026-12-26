@@ -161,6 +161,7 @@ cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
+cmd/d2scenario/run.go  credit-runner  stallstop
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
 cmd/d2scenario/stall.go  credit-runner  stallstop
@@ -514,6 +515,7 @@ internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  stallstop
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
+internal/scenario/stallbudget_test.go  credit-runner  stallstop
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
@@ -566,6 +568,7 @@ tools/provingground/exp/manifest.py  credit-runner  expmanifest
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
+tools/provingground/golden/setup-played.tsv  credit-runner  doorbarb
 tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/recipecheck.py  credit-runner  expmanifest
 tools/provingground/recipecheck.py  credit-runner  labpool
@@ -574,6 +577,7 @@ tools/provingground/rowmetrics.py  credit-runner  attempts
 tools/provingground/rowmetrics_test.py  credit-runner  attempts
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/doorbench.json  credit-runner  doorbarb
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind

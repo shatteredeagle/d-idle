@@ -3,7 +3,7 @@ id: TASK-1547
 title: >-
   bossarena: boss Testing Ground, field-start boss rows and a one-parameter
   sweep
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:18:00Z'
@@ -29,9 +29,9 @@ owns:
 result: "Boss arena tool (d2scenario bossarena plan/report, tools/provingground/bossarena.sh) built and unit-tested offline; NOT run live, no sweep yet. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: One small sweep run on the worker host, or the exact command (live check)."
 exclusive: []
 contracts: []
-lane: "later"
+lane: parked
 live_check: "lab: tools/provingground/bossarena.sh plan then report for one small sweep (Paladin Andariel, 1 cell x 3 seeds); success: report prints a kill table per cell."
-lane_note: "kept in Verify: live check still wanted: arena tool never run as a sweep by this card (arenarun and bossbehaviour used it later, so a small sweep is cheap)."
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ---
 
 ## Description
