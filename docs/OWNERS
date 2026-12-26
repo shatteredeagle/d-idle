@@ -558,9 +558,9 @@ tools/provingground/exp/launch.sh  credit-runner  expmanifest
 tools/provingground/exp/manifest.py  credit-runner  expmanifest
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
+tools/provingground/golden/setup-banked.tsv  credit-runner  segrows
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
 tools/provingground/golden/setup-played.tsv  credit-runner  doorbarb
-tools/provingground/golden/setup-segments.tsv  credit-runner  segrows
 tools/provingground/recipecheck.py  credit-runner  expmanifest
 tools/provingground/scenarios/  credit-runner  dxsetupflip
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
@@ -593,6 +593,7 @@ tools/provingground/scenarios/slpotlock.json  credit-runner  slpotlock
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/slsorckite.json  live-agent  sorckite-arm
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
+tools/provingground/scenarios/tiers.json  credit-runner  segrows
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire

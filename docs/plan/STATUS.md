@@ -469,7 +469,7 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
+| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
@@ -527,6 +527,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
+- 30e6b6e8c1 12-26 11:37 `Merge branch 'main' into segrows` (-)
 - cc7f89544f 12-26 11:31 `Merge agent/snapkeep: Merge branch 'main' into snapkeep` (snapkeep)
 - b80a61d052 12-26 11:22 `Merge branch 'main' into snapkeep` (-)
 - 802c863489 12-26 11:01 `Merge agent/stallstop: Merge branch 'main' into stallstop` (stallstop)
@@ -535,6 +537,4 @@
 - 2803812065 12-26 10:51 `Merge branch 'main' into stallstop` (-)
 - f8bd93c6c7 12-26 10:51 `Merge branch 'main' into attempts` (-)
 - 6e1062c190 12-26 10:51 `Merge branch 'main' into labpool` (-)
-- 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
-- 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
 <!-- statusgen:end -->
