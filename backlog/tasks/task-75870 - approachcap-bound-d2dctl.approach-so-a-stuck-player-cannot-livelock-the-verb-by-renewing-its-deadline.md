@@ -1,10 +1,13 @@
 ---
 id: TASK-75870
-title: 'approachcap: bound d2dctl.approach so a stuck player cannot livelock the verb by renewing its deadline'
-status: Proposed
+title: >-
+  approachcap: bound d2dctl.approach so a stuck player cannot livelock the verb
+  by renewing its deadline
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:36:00Z'
+updated_date: '2026-12-26T08:50:00Z'
 labels:
   - bot
   - bot-fix

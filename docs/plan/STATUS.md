@@ -372,7 +372,6 @@
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
-| approachcap | proposed | - | `internal/d2dctl/town_verbs.go`<br>`internal/d2dctl/approachcap_test.go` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
