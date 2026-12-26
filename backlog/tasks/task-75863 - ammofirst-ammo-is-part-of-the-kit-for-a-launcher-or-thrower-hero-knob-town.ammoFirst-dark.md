@@ -37,6 +37,7 @@ contracts: []
 knob:
   - "town.ammoFirst"
 result: 'merged, not verified live; knob town.ammoFirst default 0 (dark). Hero side: town.AmmoFirst(snap, act) returns AmmoNeed{Gold, Empty}; resource.Input.AmmoGold/AmmoEmpty make PovertyCheck count the ammo in the kit, BuyKit buy ammo first (empty quiver and too poor: buys nothing else), PovertyAdvice sell any 1 item when ammo is empty; Chores forces the ammo chore on a potion/scroll visit when ammo is at or under the class reserve (supplypolicy.json ammoFirstQty, Amazon 60). No equipment swap invented (player-owned gear). Wiring needed in the bot lane: internal/bot/leveling.go updateStarvation (and resInput) must set in.AmmoGold/in.AmmoEmpty from town.AmmoFirst(s, act); the fallback attack for ammo 0 with nothing to sell is a bot-lane card (PlayLean in PovertyAdvice names it). Flip plan: Amazon bow arm pair on vs off, then graduate.'
+evidence: 'go test -short -count=1 -p 1 ./internal/town ./internal/resource ./internal/env ./internal/combat ./internal/bot ./tools/knobdump on the worker host (green); no-tables run of combat/town/resource green; go vet town/resource/env/bot/d2bot, GOOS=windows vet, leakcheck 0 hits; rig tests TestAmmoFirstNeed, TestAmmoFirstPotionVisit, TestAmmoFirstKit, TestAmmoEmptySellsAnyLoot'
 ---
 
 ## Description
