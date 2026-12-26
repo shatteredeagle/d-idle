@@ -15,15 +15,15 @@ priority: medium
 ordinal: 69402000
 card: "pr4pack"
 no_milestone: "decomp lane upstream ladder"
-branch: agent/pr4pack
+branch: agent/pr4pack3
 lane: next
 verified: U
 owns:
   - "docs/research/pr-ladder4-runner-evidence-pack.md"
 exclusive: []
 contracts: []
-result: "pack records #1309 POSTED, head 2792478ac (owner merge bedbc6e14 + one round-2 commit): round 1 10 of 10 and round 2 5 of 5 CodeRabbit comments fixed, tests and presubmit results; docs only. PR4 itself verified by the runner tests, not live play."
-evidence: "git log agent/pr4pack; gh pr view 1309; ladder4-runner tests exit 0 on 2792478ac; pr_guard 0/0"
+result: "pack records #1309 POSTED, head 505dd2b0c (on 2792478ac, owner merge bedbc6e14): round 1 10 of 10, round 2 5 of 5, round 3 3 of 3 CodeRabbit threads fixed with mutation proof, tests and presubmit results; docs only. PR4 itself verified by the runner tests, not live play."
+evidence: "git log agent/pr4pack3; gh pr view 1309; runner tests exit 0 on 505dd2b0c; pr_guard 0/0; presubmit --quick 0 FAIL"
 ---
 
 ## Description
