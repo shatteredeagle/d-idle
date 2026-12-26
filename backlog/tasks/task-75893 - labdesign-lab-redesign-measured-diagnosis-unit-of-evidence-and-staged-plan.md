@@ -1,10 +1,11 @@
 ---
 id: TASK-75893
 title: 'labdesign: lab redesign, measured diagnosis, unit of evidence and staged plan'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:24:00Z'
+updated_date: '2026-12-26T15:06:00Z'
 labels:
   - docs
   - research
