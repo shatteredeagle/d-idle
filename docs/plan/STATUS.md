@@ -360,6 +360,7 @@
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| threatguard | deferred | - | `backlog/tasks/` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
@@ -424,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d4181b1456 12-26 01:06 `Merge agent/threatcard: Merge branch 'main' into threatcard` (threatcard)
+- 9d2e50fd16 12-26 01:03 `Merge branch 'main' into threatcard` (-)
 - 779264f45c 12-26 01:03 `Merge agent/lanecards1226: Merge branch 'main' into lanecards1226` (lanecards1226)
 - 68159a9f95 12-26 01:00 `Merge branch 'main' into lanecards1226` (-)
 - 3ed3e38c9f 12-26 01:00 `Merge agent/invdoc: Merge branch 'main' into invdoc` (invdoc)
@@ -432,6 +435,4 @@
 - ca45398050 12-26 00:27 `Merge branch 'main' into lanecards1226` (-)
 - 121242ce00 12-26 00:27 `Merge branch 'main' into invdoc` (-)
 - 1a57cf03d5 12-25 23:47 `Merge branch 'main' into verifyclass` (-)
-- 0d5b675d44 12-25 23:46 `Merge agent/decompq: Merge branch 'main' into decompq` (decompq)
-- 4d8b6ddd83 12-25 23:42 `Merge branch 'main' into decompq` (-)
 <!-- statusgen:end -->
