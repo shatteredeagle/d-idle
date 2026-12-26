@@ -17,7 +17,9 @@ no_milestone: "main red 8d42b6b46 (CI job test)"
 branch: agent/minuteredfix
 lane: next
 fixes: main-red
-verified: U
+verified: offline
+result: "Main red fixed: the two minute-line tests that classify real item codes skip when the game tables are absent; the refusals test runs table-free. Merged, not verified live (test-only change)."
+evidence: "CI-equivalent run (empty D2_MPQ_DIR and D2_TABLES_DIR, no D2_DATA_DIR): go test -short -p 1 -count=1 ./internal/bot ok 226s; gofmt clean"
 owns:
   - "internal/bot/minute_signals_test.go"
 exclusive: []
@@ -32,6 +34,6 @@ Main red since tslogminute 75814 (#4346): internal/bot TestMinuteLineWeaponAmmo 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The tests of minute_signals_test.go that classify real item codes skip when gear.Available() errs; the refusals test needs no tables
-- [ ] #2 CI-equivalent run passes: E=$(mktemp -d); D2_MPQ_DIR=$E D2_TABLES_DIR=$E env -u D2_DATA_DIR go test -short -p 1 -count=1 ./internal/bot
+- [x] #1 The tests of minute_signals_test.go that classify real item codes skip when gear.Available() errs; the refusals test needs no tables
+- [x] #2 CI-equivalent run passes: E=$(mktemp -d); D2_MPQ_DIR=$E D2_TABLES_DIR=$E env -u D2_DATA_DIR go test -short -p 1 -count=1 ./internal/bot
 <!-- AC:END -->
