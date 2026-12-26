@@ -413,9 +413,9 @@ type Budget struct {
 	// StallLines ends the run RED ("stalled", official.go StalledPrefix) when that many consecutive PLAYED minute lines of
 	// the bot log (wall minutes of a game that advances, not virtual minutes) show none of StallSignals moving; 0 is off
 	// (card stallstop, docs/research/lab-redesign-2026-12-26.md A.5: 300). StallSignals are "xp" (xp or clvl), "kills",
-	// "gold", "area"; empty means xp.
-	StallLines   int      `json:"stall_lines,omitempty"`
-	StallSignals []string `json:"stall_signals,omitempty"`
+	// "gold", "area", comma separated (a string, so Budget stays comparable); empty means xp.
+	StallLines   int    `json:"stall_lines,omitempty"`
+	StallSignals string `json:"stall_signals,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the

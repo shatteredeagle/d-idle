@@ -52,7 +52,7 @@ func stallStopFor(b scenario.Budget) *stallStop {
 	if b.StallLines <= 0 {
 		return nil
 	}
-	return newStallStop(b.StallLines, b.StallSignals)
+	return newStallStop(b.StallLines, b.StallSignalList())
 }
 
 func (r stallRow) value(sig string) int {

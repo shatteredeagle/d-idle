@@ -432,13 +432,21 @@ func (b Budget) validateStall(at string) error {
 	if b.StallLines < 0 || b.StallLines > 100000 {
 		return fmt.Errorf("%s: budget.stall_lines %d (0 is off, at most 100000)", at, b.StallLines)
 	}
-	if len(b.StallSignals) > 0 && b.StallLines == 0 {
+	if b.StallSignals != "" && b.StallLines == 0 {
 		return fmt.Errorf("%s: budget.stall_signals needs stall_lines", at)
 	}
-	for _, sg := range b.StallSignals {
+	for _, sg := range b.StallSignalList() {
 		if !slices.Contains(StallSignalNames, sg) {
 			return fmt.Errorf("%s: budget.stall_signals %q (want one of %s)", at, sg, strings.Join(StallSignalNames, ", "))
 		}
 	}
 	return nil
+}
+
+// StallSignalList is StallSignals split at commas; nil means the default (xp).
+func (b Budget) StallSignalList() []string {
+	if b.StallSignals == "" {
+		return nil
+	}
+	return strings.Split(b.StallSignals, ",")
 }
