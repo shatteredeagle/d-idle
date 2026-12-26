@@ -87,7 +87,7 @@ At the first pin's rate of one kill per 85 runs, 564 runs would give about 6.6 k
 
 | Rule | Fires on | Of those, arms that later got the kill | Wall hours saved on the true stops |
 |---|---|---|---|
-| No clvl and no experience gain for 300 **virtual** minutes, after minute 120 | 24 arms | 6 (25 %) | not usable |
+| No clvl and no experience gain for 300 **virtual** minutes, after minute 120 | 28 arms | 6 (21 %) | not usable; with 600 minutes it fires on 13 and 3 later kill |
 | No experience gain over 300 consecutive **minute lines** (played minutes), after 120 lines | 7 arms | 0 | 25.5 h (9.0 %) |
 | Same, 120 lines | 7 | 0 | 27.6 h (9.7 %) |
 | Same, 900 lines | 7 | 0 | 20.5 h (7.2 %) |
@@ -201,18 +201,18 @@ An experiment is a record written before the first run: one question, its unit, 
 Rules that go with the table:
 
 - **Independence.** The hero is the unit. Twenty seeds on one save are twenty attempts of one hero ([variable-control.md](../process/variable-control.md) checklist item 5, V). A U2 claim names both numbers and needs three heroes or more.
-- **No U5 for a lottery.** The launcher refuses a fresh long arm for a class whose attempt rate on the current pin is under a floor (proposal: 5 percent per boss run, or zero kills in 100 runs) or whose last arms ended on a signature with an open card. That class gets U1 and U2 until the rate moves. Today this rule stops the Barbarian and the Amazon and lets the Paladin, the Necromancer and the fire Sorceress run.
+- **No U5 for a lottery.** The launcher refuses a fresh long arm for a class that has no kill in its last 100 boss runs on the current pin family, or whose last arms ended on a stall signature with an open card. That class gets U1 and U2 until a bench shows kills. Today this rule stops the Barbarian (0 in 564) and the Amazon (the no-ammunition signature) and lets the Paladin, the Necromancer and the fire Sorceress run. A per-run rate floor would be wrong: the Sorceress kills in about 2 percent of her runs and 13 of her 22 arms still got the kill, because she makes many runs.
 - **Cost is counted in slot-hours.** Virtual minutes stay the unit of budgets inside a run; the plan of a night and every "saved" figure is wall time.
 - **What a fresh arm is for.** Exercise, saves, stuck states and the canary chart. It is no longer the instrument for a mechanism (U1), a boss question (U0 then U2) or an outcome at n under 8.
 
-A standard night under this model (8 slots, 8.5 hours, 68 slot-hours): seven canaries (about 18,000 virtual minutes by today's budgets if none stops early; they double as exercise arms for their first 1,200 minutes), one outcome pair (10,560 virtual minutes), benches (2 slot-hours). That is about 50 slot-hours at pace 10 and 32 at pace 16 (S arithmetic, U until run). It yields per night: one chart point per class, one comparison at 8 against 8, attempt rates with n in the hundreds, asserts on one pin, and Earned saves for every milestone reached. RN1 yielded: Paladin 3 of 3, a Sorceress pair at 3 against 3, no Barbarian or Amazon reading.
+A standard night under this model (8 slots, 8.5 hours, 68 slot-hours): up to seven canaries (about 18,000 virtual minutes by today's budgets if none stops early; they double as exercise arms for their first 1,200 minutes), one outcome pair (10,560 virtual minutes), benches (2 slot-hours). That is about 50 slot-hours at pace 10 and 32 at pace 16 (S arithmetic, U until run). It yields per night: one chart point per class, one comparison at 8 against 8, attempt rates with n in the hundreds, asserts on one pin, and Earned saves for every milestone reached. RN1 yielded: Paladin 3 of 3, a Sorceress pair heading for 3 against 3, no Barbarian or Amazon reading.
 
 ### C.2 The least infrastructure that runs an experiment without touching main
 
 1. **A manifest, written by the lab lead, outside main.** `manifest.json` per experiment in a lab directory under version control in the private ops repo: question, unit, pin, rows, knob, seeds drawn, caps, stop rules, decision rule. Its sha256 goes into `ARM.txt` and the ledger line before the first arm starts.
 2. **A launcher in the repo, built once (lab lane).** It reads a manifest; makes a clean detached worktree at the pin; checks seeds, rows, knob declaration, budget against the measured pace and the start rules of C.1; exports the caps to the runner; starts through `agentrun.sh`; refills free slots from the manifest's queue; and at the end runs the evaluator, the attempt table, the signals, the snapshot promotion and writes one `RESULT.md`. It replaces the hand-edited launch scripts. `recipecheck.py` becomes its dry run.
 3. **A seed pool.** One register file per week on main (for example 400 seeds), merged once. The launcher draws the next unspent seeds in order and appends (seed, experiment, manifest hash, time) to a spent ledger outside the repo before the start. No experiment waits for a seed merge again.
-4. **Arm declaration in the manifest.** An arm carries the allowed baseline knob, its row's knobs and at most one treatment knob that has a `data/darklaunch/<knob>.json` row on the pin. That is R3's rule 4 ("one knob, declared in ARM.txt, control on the same pin") without an `arms.txt` merge per experiment.
+4. **Arm declaration in the manifest.** An arm carries the allowed baseline knob, its row's knobs and at most one treatment knob that has a `data/darklaunch/<knob>.json` row on the pin. That is R3's rule 4 ("one knob, declared in ARM.txt, control on the same pin") without an `arms.txt` merge per experiment. The `allow` and `dropped` lines of `arms.txt` (owner decision A3) stay on main and the launcher enforces them; only the per-arm lines move.
 5. **Generic rows on main, merged once.** `seg.<class>.<milestone>.<goal>` and the door bench per class (card segrows, TASK-75892, is the start), `canary.<class>`, and the pilot family. An S1 row may live in the lab directory: it is Unverified whatever tree it comes from, so main buys it nothing until it has shown that it discriminates.
 6. **Saves kept.** The wrapper keeps milestone snapshots in a pool and promotes the Earned ones at the end of the run with `d2splits promote -ledger` (the checks of `internal/splits/snap/promote.go` stay as they are). Every Earned arm, GREEN or RED, then leaves up to five saves per hero.
 
@@ -221,12 +221,13 @@ A standard night under this model (8 slots, 8.5 hours, 68 slot-hours): seven can
 - **Stall stop in the runner** (new `budget.stall`, beside `stop_on`): no experience gain over N played minute lines (300; A.5) ends the run RED with the reason "stalled" and a state signature (class, clvl, gold, potions, weapon and ammunition, step text). It is a verdict, not a VOID: the bot got stuck.
 - **Caps enforced by the runner**, not by a poller the launcher may forget: the manifest's cap reaches the run as the budget, and a manifest whose cap cannot be enforced is refused. (`ANDY_CAP_VMIN`, card capenforce, is the bridge until then.)
 - **Class budgets** for canaries from stored kill times (C.1), reviewed weekly; there is no flat 6,000.
+- **Reads at milestones, not at minutes.** A decision read (the rule of `stopread.sh`: paused, stalled or no boss decision) is taken a fixed number of played minutes after the class's door split, not at minute 600 for every class.
 - **Start rules** (C.1) do most of the saving: RN1's two Amazon controls (7.3 arm-hours) and six Barbarian arms (about 37) would not have started as fresh long arms.
 - **A stuck signature becomes a row.** Each new RED-stalled signature gets a U1 row built from the logged state (the test scope plan's rule for setup realism: cite the log line). The bot then meets that state in minutes on every change instead of after two hours of some later arm.
 
 ### C.4 Seeds, pins, controls and provenance
 
-Kept exactly: [run-labels.md](../process/run-labels.md) (Earned needs a runner judgment, zero writes after the start, a registered seed, a clean tree, a commit on origin/main, scored equip), the CRUTCH RULE, EARNED EVIDENCE, the release rule, the provenance classes of [test-heroes.md](../process/test-heroes.md), the promote checks, "a label is computed by the runner, never typed". The runner computes the basis from the checkout of the scenario directory (V `cmd/d2scenario/run.go:1495-1525`, `official.go:52` and `:59`), so an Earned run keeps needing its row and its seed on main at the pin. The design meets that with generic rows and a pool, not with an exception.
+Kept exactly: [run-labels.md](../process/run-labels.md) (Earned needs a runner judgment, zero writes after the start, a registered seed, a clean tree, a commit on origin/main, scored equip), the CRUTCH RULE, EARNED EVIDENCE, the release rule, the provenance classes of [test-heroes.md](../process/test-heroes.md), the promote checks, "a label is computed by the runner, never typed". The runner computes the basis from the checkout of the scenario directory (V `cmd/d2scenario/run.go:1495-1525`, `cmd/d2scenario/official.go:52` and `:59`), so an Earned run keeps needing its row and its seed on main at the pin. The design meets that with generic rows and a pool, not with an exception.
 
 Changed, and I say so:
 
@@ -243,7 +244,7 @@ Not changed but worth knowing: a save promoted from a run that was stopped on pu
 2. **A scope rule for lab data** in the queue's gate scoping (ops repo): a diff confined to the seed register, `arms.txt` or scenario rows runs the data checks (`data/seeds/check.py`, `d2scenario smoke` and validate, `knobs3way.sh check`), not the whole-repo Go gate. V today: such a file "has no Go package above it" and falls back to the whole repo.
 3. **The gate and CI run the same environment.** Done in the night of 12-26 after two tries; the lab's two-mode round ([lab-lane.md](../process/lab-lane.md) item 1) is the standing check, and it is not running (A.7).
 4. **Gate and preflight CPU off the arm host, or a reserved share for arms.** Options in section E; the choice is the owner's (F.4). The gate no longer needs game tables, which removes the game-data objection of [digitalocean-lab-feasibility-2026-12-23.md](digitalocean-lab-feasibility-2026-12-23.md) for a gate host. Moving the gate would have avoided 11 or 12 of the 18 false failures (budget and race timeouts, perhaps the cache one), not the 4.0 hours of the launch evening, which were environment mismatch.
-5. **The config-hash chain.** Every knob card must bump `release/gates.json` `config_hash`, so they queue alone and each is re-pinned by hand (V [coordinator-runbook.md](../process/coordinator-runbook.md) line 117; four of six such cards were still waiting at 09:20, S coordinator log). Writing the hash at merge, as the generated files are, keeps the release check and removes the chain. This is the road the lab's fixes travel, so it belongs here; it is a ship-lane decision (F.5).
+5. **The config-hash chain.** Every knob card must bump `release/gates.json` `config_hash`, so they queue alone and each is re-pinned by hand (V [coordinator-runbook.md](../process/coordinator-runbook.md) line 117; four of six such cards were still waiting at 09:20, S coordinator log). Writing the hash at merge, as the generated files are, keeps the release check and removes the chain. This is the road the lab's fixes travel, so it belongs here; it changes how a config change is acknowledged at release time, so it needs a ship-lane proposal and the owner's yes (stage 2, card cfgpin).
 6. **No queue or gate deploy on a launch evening**, and launch inputs frozen by 21:00: a coordinator rule, free.
 
 ### C.6 Role split
@@ -277,16 +278,16 @@ Sizes are worker-hours (U). Lanes by `tools/lanes/check.py --lane-of` (V for the
 
 ### D.1 Stage 0: tonight, no new code
 
-| # | Action | Who | Exit |
+| # | Action | Who; card if one is needed (lane, owns, size) | Exit |
 |---|---|---|---|
-| 0.1 | Promote the Barbarian `before_andariel` saves of RN1 seeds 6807, 6808, 6814. The wrapper deletes them when each arm ends; 6807 ended at about 09:20 and its folder is gone. Byte copies with matching manifest hashes are in `~/.cache/labdesign-2026-12-26/snaps-RN1-copy/` (V). `d2splits promote -root <copy> -ledger <arm>/out/ledger.jsonl <key> <corpus key>`, then the test-characters row | lab lead, by a card for the row | three Earned Barbarian clvl-18 door saves in the corpus |
-| 0.2 | Until the wrapper keeps snapshots: copy `<run>/snaps` of every running arm at each tick | lab lead | no Earned save lost tonight |
-| 0.3 | Start no fresh long arm for the Barbarian or the Amazon. Run the door bench from the saves of 0.1 (first-fight rows; from the lab tree as mechanics evidence if card segrows has not merged) and the S1 pilots the owner listed | lab lead | attempt rates with their end causes, Barbarian, at least 60 attempts |
-| 0.4 | Every arm tonight carries `ANDY_CAP_VMIN`: 1,200 for exercise arms, the class budget for the Paladin, Necromancer and Sorceress canaries. No arm without it | lab lead | no arm at 6,000 |
-| 0.5 | Send the attempt table of A.2 (`boss.jsonl`) to the hero and bot lanes with two questions: what cancels 73 percent of the runs, and what the harness voids | coordinator | a card or an answer per question |
-| 0.6 | Register next week's seed pool in one data branch | coordinator briefs a worker | no seed merge needed for a week |
-| 0.7 | Rule for tonight and after: launch inputs frozen by 21:00; no queue, gate or ops deploy while a launch waits | coordinator | written in the handoff |
-| 0.8 | One pin per comparison; a cell under 8 per side is reported as a read | lab lead | in tonight's manifests or launch notes |
+| 0.1 | Promote the Barbarian `before_andariel` saves of RN1 seeds 6807, 6808, 6814. The wrapper deletes them when each arm ends; 6807 ended at about 09:20 and its folder is gone. Byte copies with matching manifest hashes are in `~/.cache/labdesign-2026-12-26/snaps-RN1-copy/` (V). `d2splits promote -root <copy>/<arm>/snaps -ledger <arm run>/out/ledger.jsonl <key> <corpus key>` | lab lead runs it; card for the provenance row (commons, `docs/probes/test-characters.md`, 0.5) | three Earned Barbarian clvl-18 door saves in the corpus |
+| 0.2 | Until the wrapper keeps snapshots: copy `<run>/snaps` of every running arm at each tick | lab lead; no card | no Earned save lost tonight |
+| 0.3 | Start no fresh long arm for the Barbarian or the Amazon. Run the door bench from the saves of 0.1 (first-fight rows; from the lab tree as mechanics evidence if card segrows has not merged) and the S1 pilots the owner listed | lab lead; card segrows exists | Barbarian attempt rates with their end causes, at least 60 attempts |
+| 0.4 | Every arm tonight carries `ANDY_CAP_VMIN`: 1,200 for exercise arms, the class budget for the Paladin, Necromancer and Sorceress canaries. No arm without it | lab lead; no card | no arm at 6,000 |
+| 0.5 | Send the attempt table of A.2 (`boss.jsonl`) to the hero and bot lanes with two questions: what cancels 73 percent of the runs, and what `void/harness` covers | coordinator; a card per answer if one is needed | an answer or a card per question |
+| 0.6 | Register next week's seed pool as one data file | coordinator briefs a worker; card (commons, `data/seeds/heldout.d/labpool-2027w01.json`, 0.5) | no seed merge needed for a week |
+| 0.7 | Rule for tonight and after: launch inputs frozen by 21:00; no queue, gate or ops deploy while a launch waits | coordinator; no card | written in the handoff |
+| 0.8 | One pin per comparison; a cell under 8 per side is reported as a read | lab lead; no card | in tonight's launch notes |
 
 ### D.2 Stage 1: this week
 
@@ -308,13 +309,13 @@ Order: attempts, snapkeep and labpool first (no decision needed, each pays the n
 
 ### D.3 Stage 2: later
 
-| Card | Title | Lane | Size | Exit criterion |
-|---|---|---|---|---|
-| canarychart | per-class control chart with a band and an alarm | lab | 6 | the Barbarian change of A.3 would have alarmed on its second night when replayed on stored data |
-| cfgpin | write `config_hash` at merge (after F.5) | ops, ship | 4 | two knob cards merge the same hour with no re-pin |
-| sigrows | a stalled signature becomes a U1 row from a template | lab | 5 | the Amazon no-ammunition state is a row that fails on the 12-26 pin and passes with its fix |
-| labhosts | S1 and S2 on the lab Mac and the Windows PC lab again, with a one-seed twin check per host | lab, ops | 6 | benches run off the worker host; outcome classes agree across hosts |
-| benchcheck | does the door bench predict fresh arms | lab | 4 | bench rate against canary kill time for three classes; if it does not, RC1's falsifier fired and U2 is demoted to mechanics |
+| Card | Title | Lane | Owns | Size | Exit criterion |
+|---|---|---|---|---|---|
+| canarychart | per-class control chart with a band and an alarm | lab | `tools/provingground/` chart tool and its test | 6 | the Barbarian change of A.3 would have alarmed on its second night when replayed on stored data |
+| cfgpin | write `config_hash` at merge (after a ship-lane proposal and the owner's yes) | ops, ship | the merge step (ops repo), `tools/ci/cfgpin_check.sh` | 4 | two knob cards merge the same hour with no re-pin |
+| sigrows | a stalled signature becomes a U1 row from a template | lab | `tools/provingground/scenarios/` rows, a generator and its test | 5 | the Amazon no-ammunition state is a row that fails on the 12-26 pin and passes with its fix |
+| labhosts | S1 and S2 on the lab Mac and the Windows PC lab again, with a one-seed twin check per host | lab, ops | the launcher's host table, `tools/labmac.sh`, `tools/labwin.sh` | 6 | benches run off the worker host; outcome classes agree across hosts |
+| benchcheck | does the door bench predict fresh arms | lab | a probe doc under `docs/probes/` | 4 | bench rate against canary kill time for three classes; if it does not, root cause 1's falsifier fired and U2 is demoted to mechanics |
 
 ### D.4 Risks
 
@@ -340,7 +341,7 @@ Build cost in worker-hours (U). "A night" is 8 slots for 8.5 hours.
 |---|---|---|---|---|
 | **0. Do nothing** | 0 | 41 to 192 arm-hours per night folder (V: AD 41, AF 192, RN1 51 at the read with four arms running) | 20 to 27 percent of hours reach a GREEN verdict; cells of 1 to 3; asserts read afterwards | regressions like A.3 stay unflagged; the owner keeps paying evenings like 12-25 |
 | **1. Fail fast only** (stall stop, enforce the recipe's cap and read) | 7 | 9 percent less from the stall stop; up to half less if caps of 1,200 to 4,500 hold | the same answers for less; still arm verdicts | the minute-600 read stops slow classes before the door (A.5) |
-| **2. The coordinator's five** (abort on no progress, cloud and path-scoped gates, short segments as the default, a scratch lane, builds off the host) | 30 to 40, plus cloud money | lower, U | segments answer first-attempt questions; the scratch lane removes merges; the host is freed | a 300-virtual-minute abort false-stops 25 percent (A.5); a segment under 90 minutes cannot see a door-to-kill loop of 331 to 2,539 minutes; a cloud gate fixes about 12 of 18 false failures and none of the 4.0 hours of 12-25 |
+| **2. The coordinator's five** (abort on no progress, cloud and path-scoped gates, short segments as the default, a scratch lane, builds off the host) | 30 to 40, plus cloud money | lower, U | segments answer first-attempt questions; the scratch lane removes merges; the host is freed | a 300-virtual-minute abort fires on 28 arms, 6 of which later got the kill (A.5); a segment under 90 minutes cannot see a door-to-kill loop of 331 to 2,539 minutes; a cloud gate fixes about 12 of 18 false failures and none of the 4.0 hours of 12-25 |
 | **3. This redesign, stages 0 and 1** | about 37 | at most 68 slot-hours, planned | attempt rates with n in the hundreds; one outcome pair at 8 against 8; a chart point for seven classes; asserts on one pin; a growing save pool | needs F.1 to F.3; the bench's validity is U until card benchcheck |
 | **4. Shrink the lab to canaries and pilots** | about 12 (stall stop, snapkeep, pool) | 20 to 30 slot-hours | a regression alarm per class; mechanism verdicts in minutes | the 56 outcome cards never close; tuning rests on log reads alone |
 | **5. Rent machines for the arms** | 24 to 31 and 180 to 360 USD a month (S, the cloud feasibility study) | more slots | more arms of the same kind | does not touch causes 1 to 3; game data on a rented machine is the owner's call |
@@ -350,10 +351,12 @@ My recommendation is option 3, and option 4 is its fallback: stage 0 and the fir
 ## F. Owner questions
 
 1. **Unit of evidence.** May boss cards and day-to-day class readiness be decided on attempt-level rates (stored arms, then door benches from Earned saves), with fresh full arms kept as one canary per class per night and for the release gate? The release rule itself (8 of 10 fresh heroes) does not change.
-2. **Seed pool.** May seeds be registered as a weekly pool on main, with each experiment's claim text in its manifest and the manifest hash recorded before the first arm, instead of a claim block on main per experiment?
+2. **Seed pool and arm lines.** May seeds be registered as a weekly pool on main, with each experiment's claim text and its arm declaration in the manifest and the manifest hash recorded before the first arm, instead of a claim block and an `arms.txt` line on main per experiment?
 3. **The lab lead's pen.** May the lab lead write manifests and lab-directory S1 rows (never bot code, runner code, goldens or rows on main) and brief its own tooling worker?
 4. **The host.** Which of these: (a) reserve a CPU share for arms on the worker host in the night window and keep other projects' builds out of it; (b) move merge gates and preflights to the lab Mac (free, but it tests macOS where CI tests Linux), the builder container (Linux, 6 CPUs, left once before for a reason I did not find) or the cloud build box (Linux, 32 vCPU, about 0.60 USD an hour on spot by the host list, U); (c) accept today's pace. I would do (a) now and (b) with the cloud box only if false failures stay above 5 percent after it.
-5. **Backlog and config chain.** May the 63 never-closable cards leave Verify as in C.7, may outcome cards be capped at ten in progress with the rest Deferred on a named trigger, and may `config_hash` be written at merge so knob cards stop queueing alone?
+5. **Verify backlog.** May the 63 never-closable cards leave Verify as in C.7, and may outcome cards be capped at ten in progress, with the rest marked "outcome not measured" and Deferred on a named trigger?
+
+Left out on purpose: writing `config_hash` at merge (C.5 item 5) also needs the owner, but the ship lane should bring it with a proposal first (stage 2, card cfgpin).
 
 ## G. Method, limits and dead ends
 
