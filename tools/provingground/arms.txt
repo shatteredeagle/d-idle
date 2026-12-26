@@ -22,3 +22,7 @@ arm paladin-palrepl level.fresh-andariel-b-palrepl bot.deathPauseResumeMin=30 de
 arm paladin-recert-act2 level.fresh-andariel-b-recert-act2 bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm amazon-b level.fresh-andariel-amazon-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm assassin-b level.fresh-andariel-assassin-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+# Recipe-night arms (card recipearms): Barbarian and Amazon act2v r1 fresh rows; barbarian-r1-supply adds the dark knob town.classSupply, control barbarian-r1.
+arm barbarian-r1 act2v.barbarian.r1.fresh bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+arm barbarian-r1-supply act2v.barbarian.r1.fresh town.classSupply=1,bot.deathPauseResumeMin=30 declared=town.classSupply,bot.deathPauseResumeMin
+arm amazon-r1 act2v.amazon.r1.fresh bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
