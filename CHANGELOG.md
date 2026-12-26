@@ -46,6 +46,14 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into cloudgates <!--sg:agent/cloudgates-->
+- Merge branch 'main' into pr4pack3 <!--sg:agent/pr4pack3-->
+- Merge branch 'main' into expmanifest <!--sg:agent/expmanifest-->
+- Merge branch 'main' into segrows <!--sg:agent/segrows-->
+- Merge branch 'main' into snapkeep <!--sg:agent/snapkeep-->
+- Merge branch 'main' into stallstop <!--sg:agent/stallstop-->
+- Merge branch 'main' into attempts <!--sg:agent/attempts-->
+- Merge branch 'main' into labpool <!--sg:agent/labpool-->
 - Merge branch 'main' into labscope <!--sg:agent/labscope-->
 - doorbarb: card for a Barbarian door-bench row <!--sg:agent/lab-cards-2026-12-26e-->
 - Merge branch 'main' into attemptcause <!--sg:agent/attemptcause-->

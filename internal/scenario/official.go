@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -109,6 +110,9 @@ func (s Scenario) BossAssert() (Assert, bool) {
 
 func (s Scenario) validateOfficial() error {
 	at := "scenario " + s.ID
+	if err := s.Budget.validateStall(at); err != nil {
+		return err
+	}
 	if w := s.Witness; w != nil && (w.Commit == "") == (w.Arm == "") {
 		return fmt.Errorf("%s: witness needs exactly one of commit or arm", at)
 	}
@@ -417,3 +421,32 @@ func (p GearPlan) EntryCheck(clvl int, merc bool) []string {
 
 // GoldTarget is the purse the entry state allows given the clone's: the smaller of the two.
 func (e GearEntry) GoldTarget(have int) int { return min(have, e.GoldMax) }
+
+// StalledPrefix starts the Reason of a run the stall stop ended (verdict RED); the state signature "state|step|area" follows.
+const StalledPrefix = "stalled: "
+
+// StallSignalNames are the values budget.stall_signals accepts.
+var StallSignalNames = []string{"xp", "kills", "gold", "area"}
+
+func (b Budget) validateStall(at string) error {
+	if b.StallLines < 0 || b.StallLines > 100000 {
+		return fmt.Errorf("%s: budget.stall_lines %d (0 is off, at most 100000)", at, b.StallLines)
+	}
+	if b.StallSignals != "" && b.StallLines == 0 {
+		return fmt.Errorf("%s: budget.stall_signals needs stall_lines", at)
+	}
+	for _, sg := range b.StallSignalList() {
+		if !slices.Contains(StallSignalNames, sg) {
+			return fmt.Errorf("%s: budget.stall_signals %q (want one of %s)", at, sg, strings.Join(StallSignalNames, ", "))
+		}
+	}
+	return nil
+}
+
+// StallSignalList is StallSignals split at commas; nil means the default (xp).
+func (b Budget) StallSignalList() []string {
+	if b.StallSignals == "" {
+		return nil
+	}
+	return strings.Split(b.StallSignals, ",")
+}

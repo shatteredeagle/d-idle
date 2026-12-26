@@ -469,15 +469,12 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
+| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
-| labscope | proposed | - | `backlog/tasks/` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
-| labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
-| stallstop | proposed | - | `cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stall.go`<br>`internal/scenario/official.go`<br>`internal/scenario/scenario.go` | - |
 | expmanifest | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/recipecheck.py` | - |
-| attempts | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py`<br>`tools/provingground/asserts/evaluate.py`<br>`tools/provingground/asserts/evaluate_test.py` | - |
+| cloudgates | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,14 +528,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
-- 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
-- a913d549c8 12-26 10:39 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
-- 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
-- 66a4596ba4 12-26 10:31 `Merge branch 'main' into verifysweep` (-)
-- 42fb349337 12-26 10:27 `Merge agent/attemptcause: Merge branch 'main' into attemptcause` (attemptcause)
-- e6c525de22 12-26 10:27 `Merge agent/lab-cards-2026-12-26f: Merge branch 'main' into lab-cards-2026-12-26f` (lab-cards-2026-12-26f)
-- a4526fdec9 12-26 10:07 `Merge branch 'main' into attemptcause` (-)
-- c80afdaa09 12-26 10:07 `Merge branch 'main' into lab-cards-2026-12-26f` (-)
-- fbbe99446f 12-26 09:54 `Merge agent/labdesign: Merge branch 'main' into labdesign` (labdesign)
+- f722b6f4ea 12-26 11:44 `Merge agent/cloudgates: Merge branch 'main' into cloudgates` (cloudgates)
+- 742951499a 12-26 11:44 `Merge agent/pr4pack3: Merge branch 'main' into pr4pack3` (pr4pack3)
+- 222099b9dd 12-26 11:44 `Merge agent/expmanifest: Merge branch 'main' into expmanifest` (expmanifest)
+- 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
+- 4391e6590b 12-26 11:37 `Merge branch 'main' into cloudgates` (-)
+- 4131451ac5 12-26 11:37 `Merge branch 'main' into pr4pack3` (-)
+- 5a9bc8fb47 12-26 11:37 `Merge branch 'main' into expmanifest` (-)
+- 30e6b6e8c1 12-26 11:37 `Merge branch 'main' into segrows` (-)
+- cc7f89544f 12-26 11:31 `Merge agent/snapkeep: Merge branch 'main' into snapkeep` (snapkeep)
+- b80a61d052 12-26 11:22 `Merge branch 'main' into snapkeep` (-)
 <!-- statusgen:end -->
