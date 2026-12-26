@@ -185,6 +185,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.barbDoor.json  credit-runner  barbdoor
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
+data/darklaunch/items.oneHand2h.json  credit-runner  onehand2h
 data/darklaunch/town.beltStripClick.json  credit-runner  beltstrip
 data/doorbench/variants.json  credit-runner  badvars
 data/gearTiers/assassin.json  credit-runner  gstiers
@@ -229,6 +230,7 @@ docs/knobs.md  credit-runner  barbdoor
 docs/knobs.md  credit-runner  beltstrip
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  onehand2h
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -411,6 +413,8 @@ internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  slchicken10
+internal/env/tuning_items.go  credit-runner  onehand2h
+internal/env/tuning_items_test.go  credit-runner  onehand2h
 internal/env/tuning_ladder.go  credit-runner  census1-bot
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census1-bot
@@ -434,6 +438,11 @@ internal/env/tuning_town.go  credit-runner  beltstrip
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
+internal/gear/gear.go  credit-runner  onehand2h
+internal/gear/onehand2h.go  credit-runner  onehand2h
+internal/gear/onehand2h.json  credit-runner  onehand2h
+internal/gear/onehand2h_test.go  credit-runner  onehand2h
+internal/gear/tables.go  credit-runner  onehand2h
 internal/gearscore/  credit-runner  gsderiveskill
 internal/gearscore/charms.go  credit-runner  slcharms
 internal/gearscore/combine.go  credit-runner  gscombine
@@ -555,6 +564,7 @@ internal/town/sim/sim.go  credit-runner  beltstrip
 release/gates.json  credit-runner  barbdoor
 release/gates.json  credit-runner  beltstrip
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  onehand2h
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly

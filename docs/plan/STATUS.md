@@ -466,6 +466,7 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| onehand2h | proposed | - | `internal/gear/tables.go`<br>`internal/gear/gear.go`<br>`internal/gear/onehand2h.go`<br>`internal/gear/onehand2h.json`<br>`internal/gear/onehand2h_test.go`<br>`internal/env/tuning_items.go`<br>`internal/env/tuning_items_test.go`<br>`data/darklaunch/items.oneHand2h.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
@@ -531,14 +532,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2d9469128f 12-26 15:49 `Merge agent/onehand2h: onehand2h: merge origin/main (beltstrip), re-pin config_hash` (onehand2h)
+- 28fddeb02d 12-26 15:38 `onehand2h: merge origin/main (beltstrip), re-pin config_hash` (-)
 - 6c87883745 12-26 15:20 `Merge agent/beltstrip: beltstrip: merge origin/main, regen knobs` (beltstrip)
+- 3cbd9ee3ab 12-26 15:14 `onehand2h: merge origin/main, regen knobs, re-pin config_hash` (-)
 - 27e7ccf4fa 12-26 15:08 `beltstrip: merge origin/main, regen knobs` (-)
 - 3316da7211 12-26 14:57 `Merge agent/badvars: Merge branch 'main' into badvars` (badvars)
 - 3f8fa22854 12-26 14:57 `Merge agent/expreport: Merge branch 'main' into expreport` (expreport)
 - 1870b7a86b 12-26 14:53 `Merge branch 'main' into badvars` (-)
 - 27baacb8c8 12-26 14:53 `Merge branch 'main' into expreport` (-)
 - b62353e558 12-26 14:31 `Merge agent/prequeue: Merge branch 'main' into prequeue` (prequeue)
-- bb824d17d9 12-26 14:31 `Merge agent/launchfail: Merge branch 'main' into launchfail` (launchfail)
-- 944571305d 12-26 14:31 `Merge agent/stallv2: Merge branch 'main' into stallv2` (stallv2)
-- 903da0151b 12-26 14:23 `Merge remote-tracking branch 'origin/main' into agent/expreport` (-)
 <!-- statusgen:end -->
