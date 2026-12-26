@@ -7,6 +7,7 @@ import (
 	"sort"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/town/belt"
 	"d2lod-bot/internal/town/hand"
@@ -164,14 +165,11 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 	if t.beltLifts {
 		return fmt.Errorf("%w: a belt box click already lifted the worn belt this game, not trying for %s", hand.ErrCursor, t.nameOf(u))
 	}
-	slot, ok := lay.Slots["belt"]
-	if !ok {
-		return fmt.Errorf("town: no belt slot in the layout")
-	}
 	box := u.Item.GY*belt.Columns + u.Item.GX
-	rows := max(slots/belt.Columns, 1)
-	cw, ch := (slot.R-slot.L)/belt.Columns, (slot.B-slot.T)/rows
-	p := panel.Pt{X: slot.L + box%belt.Columns*cw + cw/2, Y: slot.B - box/belt.Columns*ch - ch/2}
+	p, err := t.beltBoxPoint(lay, box, slots)
+	if err != nil {
+		return err
+	}
 	var wornBelt uint32
 	if s, err := t.current(); err == nil && s.Inventory != nil {
 		if w := s.Inventory.Equipped(d2.BodyBelt); w != nil {
@@ -218,6 +216,33 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 		return fmt.Errorf("town: %s is not in the pack after the move", t.nameOf(u))
 	}
 	return nil
+}
+
+// beltBoxPoint is the click point of belt box `box`. Today (town.beltStripClick 0) it is a cell of the paper-doll belt slot
+// rectangle, which is the worn belt's body slot (V read, game.exe). With the knob on, a bottom-row box is the HUD strip box
+// from belts.txt (panel.BeltBox); an upper-row box (needs the belt popup) or a worn belt without a belts.txt row keeps the
+// old point, logged.
+func (t *Town) beltBoxPoint(lay *panel.Layout, box, slots int) (panel.Pt, error) {
+	if t.tune().BeltStripClick != 0 {
+		var bl *data.Belt
+		if s, e := t.current(); e == nil && s.Inventory != nil {
+			if w := s.Inventory.Equipped(d2.BodyBelt); w != nil {
+				bl = t.e.Data.BeltByIndex(t.base(*w).BeltIndex)
+			}
+		}
+		pt, e := panel.BeltBox(bl, lay.Screen, box)
+		if e == nil {
+			return pt, nil
+		}
+		t.e.Log.Warn("belt strip click unavailable, using the belt slot rectangle", "box", box, "err", e)
+	}
+	slot, ok := lay.Slots["belt"]
+	if !ok {
+		return panel.Pt{}, fmt.Errorf("town: no belt slot in the layout")
+	}
+	rows := max(slots/belt.Columns, 1)
+	cw, ch := (slot.R-slot.L)/belt.Columns, (slot.B-slot.T)/rows
+	return panel.Pt{X: slot.L + box%belt.Columns*cw + cw/2, Y: slot.B - box/belt.Columns*ch - ch/2}, nil
 }
 
 // beltUpgrade lists the belt potions to swap for a better grade of the same kind that sits in the pack (beltgrade: Minor
