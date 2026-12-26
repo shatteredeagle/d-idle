@@ -537,6 +537,10 @@ internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
 release/gates.json  credit-runner  runsai
+tools/agentreap.sh  credit-runner  agentttl
+tools/agentreap_test.sh  credit-runner  agentttl
+tools/agentrun.sh  credit-runner  agentttl
+tools/agentrun_test.sh  credit-runner  agentttl
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
