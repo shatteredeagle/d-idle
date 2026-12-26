@@ -37,6 +37,9 @@ owns:
   - "cmd/d2bot/boss.go"
   - "cmd/d2bot/boss_test.go"
   - "cmd/d2drill/portal_copy.go"
+  - "internal/bot/task.go"
+  - "internal/bot/bossdecisionlog.go"
+  - "internal/boss/encclass_test.go"
 exclusive: []
 contracts: []
 knob:

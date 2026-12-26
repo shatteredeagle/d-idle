@@ -814,7 +814,7 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 				return nil
 			}
 			if ctx.Err() != nil {
-				r.e.Log.Info("boss run cancelled from outside", "boss", name, "cause", context.Cause(ctx), "ran", r.e.Clock.Now().Sub(r.bossStart[name]).Round(time.Second).String())
+				r.e.Log.Info("boss run cancelled from outside", append([]any{"boss", name, "cause", context.Cause(ctx), "ran", r.e.Clock.Now().Sub(r.bossStart[name]).Round(time.Second).String()}, r.bossCancelInputs()...)...)
 				// A drink is no abort: the loop drinks and the run goes on at once. The restart gap is for runs that end
 				// without a kill, and 30 s of waiting inside the Barracks crowd after every drink is worse than the drink
 				// (V live, scenario act1.tools.malus: "safety drink-life" cancelled the Smith run again and again).
