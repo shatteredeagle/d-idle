@@ -237,3 +237,21 @@ func TestPullMinPotionsTunableNeedsRestockVisit(t *testing.T) {
 		t.Errorf("valid tunable row: %v", err)
 	}
 }
+
+// Card barbdoor: the Barbarian row picks up restockVisit and the door line only with the knob; the shipped row itself is unchanged.
+func TestBarbDoorKnobRow(t *testing.T) {
+	for _, knob := range []bool{false, true} {
+		r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{RetreatForce: true, BarbDoor: knob}}
+		bar := r.encounter(Hero{Class: "barbarian", Melee: true})
+		if bar == nil || bar.DoorKnobPotions != 6 || bar.RestockVisit != knob || bar.PullMinPotions != map[bool]int{false: 0, true: 6}[knob] {
+			t.Errorf("barbarian knob %v: %+v", knob, bar)
+		}
+		if err := bar.Validate(); err != nil {
+			t.Error(err)
+		}
+		sor := r.encounter(Hero{Class: "sorceress"})
+		if sor == nil || sor.DoorKnobPotions != 0 || sor.PullMinPotions != 1 {
+			t.Errorf("sorceress knob %v: %+v", knob, sor)
+		}
+	}
+}

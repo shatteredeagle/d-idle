@@ -126,7 +126,8 @@
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 8,
-      "carryAntidotes": 8
+      "carryAntidotes": 8,
+      "doorKnobPotions": 6
     },
     {
       "boss": "Andariel",
