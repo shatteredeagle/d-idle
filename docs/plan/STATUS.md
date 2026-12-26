@@ -359,6 +359,7 @@
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
+| invclock | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -412,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8e026fcec9 12-25 22:42 `Merge agent/invclock: Merge branch 'main' into invclock` (invclock)
+- 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
 - ea2f9ad89f 12-25 22:31 `Merge agent/builddrift4: Merge branch 'main' into builddrift4` (builddrift4)
 - 4f89c687dc 12-25 22:30 `Merge agent/mergeqtables: Merge branch 'main' into mergeqtables` (mergeqtables)
 - 6534f530df 12-25 22:30 `Merge agent/tspilot1: Merge branch 'main' into tspilot1` (tspilot1)
@@ -420,6 +423,4 @@
 - afac8d4c0a 12-25 22:25 `Merge branch 'main' into tspilot1` (-)
 - 44e1b8dd4d 12-25 22:21 `Merge agent/tspanelflat: Merge branch 'main' into tspanelflat` (tspanelflat)
 - ce06a8c8a5 12-25 22:21 `Merge agent/tsbackfill: Merge branch 'main' into tsbackfill` (tsbackfill)
-- 03924e3cb9 12-25 22:21 `Merge agent/tsrecipe: Merge branch 'main' into tsrecipe` (tsrecipe)
-- 3ece26fbfb 12-25 22:21 `Merge agent/tsasserts: Merge branch 'main' into tsasserts` (tsasserts)
 <!-- statusgen:end -->
