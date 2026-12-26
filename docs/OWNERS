@@ -260,6 +260,7 @@ docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/process/proving-ground.md  credit-runner  tspilotfix
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
@@ -483,6 +484,7 @@ internal/points/autoalloc_test.go  credit-runner  builddrift4
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/  credit-runner  tspilotfix
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -546,6 +548,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/manage.json  credit-runner  pgequipfix
 tools/provingground/scenarios/necro.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/pilot-barb-gohome.json  credit-runner  tspilot1
+tools/provingground/scenarios/pilot-barb-gohome.json  credit-runner  tspilotfix
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
 tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
