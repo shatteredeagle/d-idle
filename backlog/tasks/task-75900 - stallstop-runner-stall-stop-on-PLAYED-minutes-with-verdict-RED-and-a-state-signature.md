@@ -24,8 +24,11 @@ owns:
   - "cmd/d2scenario/stall.go"
   - "internal/scenario/official.go"
   - "internal/scenario/scenario.go"
+  - "internal/scenario/stallbudget_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "stopper, budget field and replay done; the 3-line hook in cmd/d2scenario/run.go (outside owns) and the one live arm are open"
 ---
 
 ## Description
@@ -36,6 +39,6 @@ D.2 row stallstop. Owner/coordinator note 2026-12-26: play-minute based, NOT the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 the runner stops an arm whose played minutes (not virtual minutes) show no progress signal for a window, verdict RED with a state signature in the result
+- [ ] #1 the runner stops an arm whose played minutes (not virtual minutes) show no progress signal for a window, verdict RED with a state signature in the result
 - [ ] #2 replay over the stored minute rows fires on the seven arms of A.5 and on none that later kills; one live arm confirms
 <!-- AC:END -->
