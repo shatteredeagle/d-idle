@@ -375,6 +375,7 @@
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
+| doorbarb | proposed | - | `tools/provingground/scenarios/doorbench.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | snapkeep | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | labpool | proposed | - | `data/seeds/heldout.d/labpool-2027w01.json`<br>`tools/provingground/seedpool.py`<br>`tools/provingground/seedpool_test.py`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
@@ -432,6 +433,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
 - 42fb349337 12-26 10:27 `Merge agent/attemptcause: Merge branch 'main' into attemptcause` (attemptcause)
 - e6c525de22 12-26 10:27 `Merge agent/lab-cards-2026-12-26f: Merge branch 'main' into lab-cards-2026-12-26f` (lab-cards-2026-12-26f)
 - a4526fdec9 12-26 10:07 `Merge branch 'main' into attemptcause` (-)
@@ -441,5 +443,4 @@
 - 9dca771fb9 12-26 09:37 `Merge agent/capraise: Merge branch 'main' into capraise` (capraise)
 - aa8e6f1e36 12-26 09:31 `Merge branch 'main' into capraise` (-)
 - 95b8c2457c 12-26 09:25 `Merge agent/pr4pack: pr4pack: #1309 CodeRabbit round 2, head 2792478ac` (pr4pack)
-- 7a5e531336 12-26 09:25 `Merge agent/lab-cards-2026-12-26d: segrows: card for S2 segment rows from earned saves` (lab-cards-2026-12-26d)
 <!-- statusgen:end -->
