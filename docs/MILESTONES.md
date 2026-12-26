@@ -60,6 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1670 | 1234 | 1 | 0 | 172 | 0 | 150 | 74% | 2026-12-26 | 549 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| m-23 Lab ops and tooling | 83 | 77 | 0 | 0 | 0 | 0 | 3 | 93% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75935 stopwire, TASK-75055 slotgc |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
@@ -70,7 +71,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-15 Town and economy | 77 | 57 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-20 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
-| m-23 Lab ops and tooling | 82 | 77 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-19 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 1 | 98% | 2026-12-19 | 6 | TASK-75146 dxreframe |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 8 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 7 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |

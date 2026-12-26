@@ -564,7 +564,9 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench_test.sh  credit-runner  badvars2
 tools/provingground/exp/exp_test.py  credit-runner  stallblock
+tools/provingground/exp/exp_test.py  credit-runner  stopwire
 tools/provingground/exp/launch.sh  credit-runner  stallblock
+tools/provingground/exp/launch.sh  credit-runner  stopwire
 tools/provingground/exp/manifest.py  credit-runner  stallblock
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
