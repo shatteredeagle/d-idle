@@ -1,7 +1,7 @@
 ---
 id: TASK-75775
 title: 'firedefault: Fire Ball profile is the Sorceress Act 1 default (hero half)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:02:00Z'
@@ -16,7 +16,8 @@ ordinal: 69375000
 card: "firedefault"
 no_milestone: "owner A6 decision 2026-12-24 relayed by the coordinator, class-survival study item 1"
 branch: agent/firedefault
-lane: now
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 evidence: "go test -p 1 ./internal/combat/... ok (TestSorceressDefaultIsFire, TestExplicitBuildsUnchanged); live arms level.fresh-andariel-sorc-b with the fire profile still to run (lab card)"
 verify: live

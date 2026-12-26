@@ -1,7 +1,7 @@
 ---
 id: TASK-75320
 title: 'procard: card by construction, new_task --worker and finish.py'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:44:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 69192000
 card: "procard"
 branch: agent/procard
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: offline
 result: new_task.py --worker and finish.py written with tests; verified offline (tests), not live; the live box stays open.

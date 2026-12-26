@@ -3,7 +3,7 @@ id: TASK-75741
 title: >-
   groom1224: full backlog grooming pass, phase 1: a read-only inventory with
   recommended actions for the owner
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T14:49:00Z'
@@ -18,7 +18,8 @@ ordinal: 69361000
 card: "groom1224"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/groom1224
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "docs/research/backlog-groom-2026-12-24.md written: 6 sections, nothing applied, no card edited; not run live, docs only. Counts: 320 Proposed/To Do split into 18 Done candidates, 54 to Verify, 37 partial, 45 card-only, 19 other, 147 unmerged; 95 all-ticked Verify; 233 Verify with an open box grouped into 14 run groups; 11 hygiene exceptions with a recommendation; NOW 8 and NEXT 20"

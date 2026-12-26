@@ -10,8 +10,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-75336
+dependencies: []
 priority: medium
 ordinal: 69317000
 card: "slpaldrink"

@@ -1,7 +1,7 @@
 ---
 id: TASK-75277
 title: 'codegraphdeploy: deploy the code-graph helper (pinned install, MCP entry, how-to) for the lane sessions on the worker host'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T14:07:00Z'
@@ -15,7 +15,8 @@ ordinal: 69161000
 card: "codegraphdeploy"
 no_milestone: "owner-approved tool rollout 2026-12-21"
 branch: agent/codegraphdeploy
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 ship: on
 verify: live
 verified: U
