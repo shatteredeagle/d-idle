@@ -52,13 +52,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1614 | 1199 | 1 | 0 | 226 | 0 | 143 | 74% | 2026-12-26 | 525 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1631 | 1212 | 1 | 0 | 221 | 0 | 151 | 74% | 2026-12-26 | 536 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 3 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-14 Proving Ground and lab | 259 | 198 | 0 | 0 | 22 | 0 | 36 | 76% | 2026-12-23 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-14 Proving Ground and lab | 259 | 199 | 0 | 0 | 21 | 0 | 36 | 77% | 2026-12-23 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 14 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
-| m-21 Bot core and arbiter | 219 | 190 | 0 | 0 | 22 | 0 | 3 | 87% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-21 Bot core and arbiter | 219 | 192 | 0 | 0 | 20 | 0 | 3 | 88% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 12 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 5 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-15 Town and economy | 77 | 57 | 0 | 0 | 9 | 0 | 9 | 74% | 2026-12-20 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

@@ -360,15 +360,24 @@
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| threatguard | deferred | - | `backlog/tasks/` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
+| ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| stallhot | proposed | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go` | - |
+| recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
+| assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
+| floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
+| pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
+| onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -420,14 +429,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0d5b675d44 12-25 23:46 `Merge agent/decompq: Merge branch 'main' into decompq` (decompq)
-- 4d8b6ddd83 12-25 23:42 `Merge branch 'main' into decompq` (-)
-- bbe4538385 12-25 23:41 `Merge agent/lanecards1225: lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak)` (lanecards1225)
-- d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
-- bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
-- 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
-- e644261372 12-25 23:26 `Merge branch 'main' into lab-cards-2026-12-26` (-)
-- a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
-- d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
-- 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
+- e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
+- 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
+- fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
+- 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
+- 5a9c5c6e72 12-26 02:48 `Merge agent/decompq2: Merge branch 'main' into decompq2` (decompq2)
+- 2d60b7408e 12-26 02:47 `Merge agent/decompdocs: decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces` (decompdocs)
+- 07b3b5534d 12-26 02:47 `Merge agent/capenforce: Merge branch 'main' into capenforce` (capenforce)
+- 404b6b3247 12-26 02:39 `Merge branch 'main' into decompq2` (-)
+- 84e0881095 12-26 02:39 `Merge branch 'main' into capenforce` (-)
+- 529b2d40a8 12-26 02:21 `Merge agent/invwall: Merge branch 'main' into invwall` (invwall)
 <!-- statusgen:end -->
