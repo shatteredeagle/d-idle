@@ -20,6 +20,9 @@ verified: U
 owns:
   - "backlog/tasks/"
 exclusive: []
+live_check: "After the owner hand-merges agent/labscope-ops: a queue merge of a seed-only branch; the result JSON shows lab-data: go gates skipped and no go-whole run."
+result: "ops repo agent/labscope-ops tip 66500c4ea: merge_classify answers lab-data (seed rows, arms files, scenario/campaign rows with no own-path Go reader), gate_scope prints lab-data, merge.sh skips the Go gates for it; data checks already run in hygiene. Verified offline by unit tests, not verified live."
+evidence: "python3 -m unittest tools/tests/test_gate_scope_labdata.py tools/tests/test_merge_classify.py tools/test_mergespeed.py (ops repo): OK"
 contracts: []
 ---
 
@@ -31,6 +34,7 @@ Why: 2026-12-26 a JSON seed branch (data/seeds/heldout.d/recipenight1.json) fail
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ops repo branch agent/labscope-ops: tools/gate_scope.py (and merge.sh/mergeq.py if they need it) treat a diff confined to data/seeds/heldout.d/*, tools/provingground/arms.txt, scenario rows, backlog/ and docs/ as no-Go-gate when no Go package reads the file by path, and run the data checks (data/seeds/check.py, d2scenario smoke/validate, knobs3way.sh check) instead
-- [ ] #2 tests next to the scripts: a seed-only diff gives the lab-data answer, a mixed diff with a Go file does not, a file a Go test reads by path still scopes to its readers; documented in docs/merging.md and docs/process/merging-scoped-gates.md; ready for owner hand merge, tip in the result
+- [x] #1 ops repo branch agent/labscope-ops: tools/gate_scope.py (and merge.sh/mergeq.py if they need it) treat a diff confined to data/seeds/heldout.d/*, tools/provingground/arms.txt, scenario rows, backlog/ and docs/ as no-Go-gate when no Go package reads the file by path, and run the data checks (data/seeds/check.py, d2scenario smoke/validate, knobs3way.sh check) instead
+- [x] #2 tests next to the scripts: a seed-only diff gives the lab-data answer, a mixed diff with a Go file does not, a file a Go test reads by path still scopes to its readers; documented in docs/merging.md and docs/process/merging-scoped-gates.md; ready for owner hand merge, tip in the result
+- [ ] #3 live check: a real queue merge of a seed-only branch skips the Go gates (result JSON says lab-data)
 <!-- AC:END -->
