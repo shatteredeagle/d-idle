@@ -531,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d00e09b418 12-26 11:01 `Merge agent/attempts: Merge branch 'main' into attempts` (attempts)
 - 018c44dbd6 12-26 11:01 `Merge agent/labpool: Merge branch 'main' into labpool` (labpool)
+- f8bd93c6c7 12-26 10:51 `Merge branch 'main' into attempts` (-)
 - 6e1062c190 12-26 10:51 `Merge branch 'main' into labpool` (-)
 - 18c3ca6519 12-26 10:51 `Merge agent/labscope: Merge branch 'main' into labscope` (labscope)
 - 35a503fef7 12-26 10:48 `Merge branch 'main' into labscope` (-)
 - a913d549c8 12-26 10:39 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - 76d986c764 12-26 10:39 `Merge agent/lab-cards-2026-12-26e: doorbarb: card for a Barbarian door-bench row` (lab-cards-2026-12-26e)
+- cf195b8eb1 12-26 10:33 `Merge remote-tracking branch 'origin/main' into agent/attempts` (-)
 - 9345aa8f1b 12-26 10:32 `Merge remote-tracking branch 'origin/main' into agent/labpool` (-)
-- 66a4596ba4 12-26 10:31 `Merge branch 'main' into verifysweep` (-)
-- 42fb349337 12-26 10:27 `Merge agent/attemptcause: Merge branch 'main' into attemptcause` (attemptcause)
-- e6c525de22 12-26 10:27 `Merge agent/lab-cards-2026-12-26f: Merge branch 'main' into lab-cards-2026-12-26f` (lab-cards-2026-12-26f)
 <!-- statusgen:end -->
