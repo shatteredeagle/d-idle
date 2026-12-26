@@ -467,7 +467,6 @@
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | onehand2h | proposed | - | `internal/gear/tables.go`<br>`internal/gear/gear.go`<br>`internal/gear/onehand2h.go`<br>`internal/gear/onehand2h.json`<br>`internal/gear/onehand2h_test.go`<br>`internal/env/tuning_items.go`<br>`internal/env/tuning_items_test.go`<br>`data/darklaunch/items.oneHand2h.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
-| beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
