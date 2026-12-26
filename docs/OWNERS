@@ -161,11 +161,8 @@ cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
-cmd/d2scenario/run.go  credit-runner  stallstop
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/smoke_test.go  credit-runner  tspilot1
-cmd/d2scenario/stall.go  credit-runner  stallstop
-cmd/d2scenario/stop.go  credit-runner  stallstop
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
@@ -509,12 +506,9 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/official.go  credit-runner  stallstop
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
-internal/scenario/scenario.go  credit-runner  stallstop
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
-internal/scenario/stallbudget_test.go  credit-runner  stallstop
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
