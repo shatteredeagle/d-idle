@@ -1,10 +1,14 @@
 ---
 id: TASK-75923
-title: 'stallv2: state-aware stall detector (30-60 virtual minutes, classes FROZEN/LIVELOCK/CHURN/POVERTY, dumps, RED-stalled) with replay over stored arms'
-status: Proposed
+title: >-
+  stallv2: state-aware stall detector (30-60 virtual minutes, classes
+  FROZEN/LIVELOCK/CHURN/POVERTY, dumps, RED-stalled) with replay over stored
+  arms
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:42:00Z'
+updated_date: '2026-12-26T20:28:00Z'
 labels:
   - bot
   - chore

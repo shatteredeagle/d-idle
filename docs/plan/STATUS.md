@@ -466,6 +466,7 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| beltstrip | in-progress | - | `internal/town/beltrepair.go`<br>`internal/town/beltstrip_test.go`<br>`internal/town/panel/beltstrip.go`<br>`internal/town/panel/panel_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.beltStripClick.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
@@ -475,10 +476,7 @@
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
-| stallv2 | proposed | - | `tools/provingground/stallreplay.py`<br>`tools/provingground/stallreplay_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/andyrecert.sh` | - |
-| prequeue | proposed | - | `tools/prequeue.sh`<br>`tools/prequeue_test.sh`<br>`docs/prequeue.md`<br>`AGENTS.md`<br>`tools/preflight-sentinels.txt`<br>`tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
 | expreport | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py`<br>`tools/provingground/exp/README.md` | - |
-| launchfail | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py` | - |
 | badvars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
@@ -533,6 +531,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c87883745 12-26 15:20 `Merge agent/beltstrip: beltstrip: merge origin/main, regen knobs` (beltstrip)
+- 27e7ccf4fa 12-26 15:08 `beltstrip: merge origin/main, regen knobs` (-)
 - 3316da7211 12-26 14:57 `Merge agent/badvars: Merge branch 'main' into badvars` (badvars)
 - 3f8fa22854 12-26 14:57 `Merge agent/expreport: Merge branch 'main' into expreport` (expreport)
 - 1870b7a86b 12-26 14:53 `Merge branch 'main' into badvars` (-)
@@ -541,6 +541,4 @@
 - bb824d17d9 12-26 14:31 `Merge agent/launchfail: Merge branch 'main' into launchfail` (launchfail)
 - 944571305d 12-26 14:31 `Merge agent/stallv2: Merge branch 'main' into stallv2` (stallv2)
 - 903da0151b 12-26 14:23 `Merge remote-tracking branch 'origin/main' into agent/expreport` (-)
-- c15de6d9ac 12-26 14:22 `Merge branch 'main' into prequeue` (-)
-- 31d470d588 12-26 14:22 `Merge branch 'main' into launchfail` (-)
 <!-- statusgen:end -->

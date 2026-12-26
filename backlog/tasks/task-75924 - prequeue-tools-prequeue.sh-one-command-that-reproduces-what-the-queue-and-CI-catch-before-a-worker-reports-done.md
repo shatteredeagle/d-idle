@@ -1,10 +1,13 @@
 ---
 id: TASK-75924
-title: 'prequeue: tools/prequeue.sh, one command that reproduces what the queue and CI catch before a worker reports done'
-status: Proposed
+title: >-
+  prequeue: tools/prequeue.sh, one command that reproduces what the queue and CI
+  catch before a worker reports done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:44:00Z'
+updated_date: '2026-12-26T20:28:00Z'
 labels:
   - ops
   - chore
