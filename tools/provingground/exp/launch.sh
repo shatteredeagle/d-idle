@@ -91,7 +91,30 @@ running() { # count arms of this experiment whose registered pid is alive
 	done
 	echo $n
 }
-enforce_stops() { [ "$enforce" != true ] || "$stopread" enforce "$out" --cap-min "$maxcap" 2>&1 | grep -v '^WAIT' | sed 's/^/stopread: /'; }
+rowmetrics=${EXP_ROWMETRICS_CMD:-"python3 -I $repo/tools/provingground/rowmetrics.py"}
+# stopread reads ARMDIR/SIGNALS.min600.json and nothing else in this path writes it: for each live arm whose newest pace line (cheap tail
+# read, same as andyrecert.sh cap_virtual) is past game minute 600 and that has no signals file yet, run rowmetrics --panel --write-signals.
+# At most 3 tries per arm (marker .signals-try-N in the arm folder); the writer needs a minute line with age > 600, hence the retry.
+write_signals() {
+	local l row seed d lg v n
+	for l in "${arms[@]}"; do
+		IFS=$'\t' read -r _ row _ seed _ <<< "$l"
+		arm_alive "$row" "$seed" || continue
+		d=$(compgen -G "$out/*-$seed/RUN.txt" | head -1); [ -n "$d" ] || continue; d=$(dirname "$d")
+		[ ! -f "$d/SIGNALS.min600.json" ] || continue
+		n=$(ls "$d"/.signals-try-* 2>/dev/null | wc -l); [ "$n" -lt 3 ] || continue
+		lg=$(find "$d/out" -name '*.bot.log' 2>/dev/null | head -1); [ -n "$lg" ] || continue
+		v=
+		for w in 1000000 8000000 64000000; do
+			v=$(tail -c "$w" "$lg" 2>/dev/null | grep -a '"msg":"pace"' | tail -n 1 | sed -n 's/.*"virtual":\([0-9]*\).*/\1/p')
+			[ -n "$v" ] && break
+		done
+		[ -n "$v" ] && [ "$v" -ge 36000000000000 ] || continue # 600 game minutes in ns
+		: > "$d/.signals-try-$((n + 1))"
+		$rowmetrics --panel --write-signals "$d" > /dev/null 2>&1 || echo "launch: signals writer failed for $d" >&2
+	done
+}
+enforce_stops() { [ "$enforce" != true ] || write_signals; [ "$enforce" != true ] || "$stopread" enforce "$out" --cap-min "$maxcap" 2>&1 | grep -v '^WAIT' | sed 's/^/stopread: /'; }
 arm_alive() { # ROW SEED: a registered pid of this arm is alive
 	for r in "$procs/andyrecert-$1-$2"/*; do
 		[ -f "$r" ] || continue

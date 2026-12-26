@@ -39,6 +39,18 @@ echo "$! x" > "$D2D_PROCS_DIR/$agent/$!"
 wait
 """
 
+# arm that keeps a run folder with a bot log whose newest pace line is at $FAKE_PACE_MIN game minutes (seed 102 already has its signals)
+FAKE_AGENTRUN_LOG = r"""#!/bin/bash
+agent=$1; seed=${agent##*-}; d=$ANDY_OUT/run-$seed
+mkdir -p "$d/out" "$D2D_PROCS_DIR/$agent"
+echo "seed $seed" > "$d/RUN.txt"
+echo "{\"msg\":\"pace\",\"virtual\":$((FAKE_PACE_MIN * 60000000000))}" > "$d/out/x.bot.log"
+[ "$seed" != 102 ] || echo '{}' > "$d/SIGNALS.min600.json"
+sleep 1.5 &
+echo "$! x" > "$D2D_PROCS_DIR/$agent/$!"
+wait
+"""
+
 
 class T(unittest.TestCase):
     def setUp(self):
@@ -277,6 +289,25 @@ class T(unittest.TestCase):
         self.assertEqual(len(open(self.p("log.txt")).read().splitlines()), 1)  # arm 2 never started
         reaped = open(self.p("log.txt.reap")).read().split()
         self.assertEqual(reaped, ["andyrecert-ROW-101", "andyrecert-ROW-102", "andyrecert-ROW-103"])
+
+    def signals_run(self, pace):
+        open(self.p("agentrun"), "w").write(FAKE_AGENTRUN_LOG)
+        open(self.p("rm"), "w").write('#!/bin/bash\necho "$*" >> "$FAKE_LOG.rm"; echo {} > "${@: -1}/SIGNALS.min600.json"\n')
+        os.chmod(self.p("rm"), 0o755)
+        return self.run_launch("--go", "--out", self.p("out"), EXP_ROWMETRICS_CMD=self.p("rm"), FAKE_PACE_MIN=str(pace), EXP_START_WAIT="5")
+
+    def test_signals_written_once_per_arm_at_minute_600(self):
+        r = self.signals_run(601)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        calls = open(self.p("log.txt.rm")).read().splitlines()
+        self.assertEqual(len(calls), 2, calls)  # seeds 101 and 103; 102 already has SIGNALS.min600.json
+        self.assertTrue(all(c.startswith("--panel --write-signals ") for c in calls))
+        self.assertFalse(any("run-102" in c for c in calls))
+
+    def test_signals_not_written_below_minute_600(self):
+        r = self.signals_run(599)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(self.p("log.txt.rm")))
 
 
 if __name__ == "__main__":
