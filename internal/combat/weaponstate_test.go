@@ -4,9 +4,11 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/gear"
+	"d2lod-bot/internal/gear/geartest"
 )
 
 func TestWeaponStateOf(t *testing.T) {
+	geartest.Need(t) // Equipped.Launcher and WeaponType read the game tables, which CI does not have
 	cases := []struct {
 		name  string
 		e     gear.Equipped
