@@ -1,10 +1,13 @@
 ---
 id: TASK-75934
-title: 'stallblock: manifest-level stall block (stall_v2, stall_lines, signals) turned into an env the runner reads'
-status: Proposed
+title: >-
+  stallblock: manifest-level stall block (stall_v2, stall_lines, signals) turned
+  into an env the runner reads
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T21:43:00Z'
+updated_date: '2026-12-26T23:06:00Z'
 labels:
   - ops
   - chore
