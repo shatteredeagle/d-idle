@@ -17,8 +17,8 @@ no_milestone: "follows invclock 75857 reassessment; lane-decomp ctrlsock-rootcau
 branch: agent/approachcap
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: approach stall renewals capped at 90 s of game time over the base budget (longest legit walk seen 16-38 s DRILLS5, no logged failure over ~24 s); dead hero (state life 0) ends the verb; error names npc, budget, cap, last position. No sibling verb renews a deadline (grep deadline =, budget +=: only approach). No danger flag readable cheaply (Level has no life or monsters), so only cap + dead. No knob, no config hash change."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned arm with deaths and town portals: no mode-no-exit above 600 s, no approach that runs past the cap; the verb failure line names the NPC and the cap"
@@ -28,6 +28,7 @@ owns:
   - "internal/d2dctl/approachcap_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 ./internal/d2dctl; approachcap_test.go fails on old code (hour of game time), passes now; GOOS=windows go vet
 ---
 
 ## Description
@@ -38,8 +39,8 @@ Coordinator 2026-12-25 (lane-decomp interim d2d-source trace, doc ~/.cache/tick/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 d2dctl.approach (internal/d2dctl/town_verbs.go ~268-330): the deadline renewal at every stall (routeAround cells>0, budget += ...) is bounded by an overall cap (total time since the verb started, and/or a maximum number of renewals); at the cap the verb returns a clean error naming the target, the cap and the last position, never a hang; sibling verbs in internal/d2dctl with the same renew-on-stall pattern are bounded the same way (grep budget +=, deadline = d) or the card says there are none
-- [ ] #2 Rig test with a fake client: a player that never moves while routeAround keeps planning cells>0 makes the verb fail within the cap (virtual Now, no real sleeps); a walk that makes progress and a legitimate long route (cells large) still succeeds; two NPC/portal targets
-- [ ] #3 go vet and go test -p 1 ./internal/d2dctl pass; the cap is generous (set from the longest legit approach seen in the stored arm logs, evidence in the result); GOOS=windows go vet ./internal/d2dctl
+- [x] #1 d2dctl.approach (internal/d2dctl/town_verbs.go ~268-330): the deadline renewal at every stall (routeAround cells>0, budget += ...) is bounded by an overall cap (total time since the verb started, and/or a maximum number of renewals); at the cap the verb returns a clean error naming the target, the cap and the last position, never a hang; sibling verbs in internal/d2dctl with the same renew-on-stall pattern are bounded the same way (grep budget +=, deadline = d) or the card says there are none
+- [x] #2 Rig test with a fake client: a player that never moves while routeAround keeps planning cells>0 makes the verb fail within the cap (virtual Now, no real sleeps); a walk that makes progress and a legitimate long route (cells large) still succeeds; two NPC/portal targets
+- [x] #3 go vet and go test -p 1 ./internal/d2dctl pass; the cap is generous (set from the longest legit approach seen in the stored arm logs, evidence in the result); GOOS=windows go vet ./internal/d2dctl
 - [ ] #4 Live check: an Earned arm with deaths and town portals: no mode-no-exit above 600 s, no approach that runs past the cap; the verb failure line names the NPC and the cap (live check)
 <!-- AC:END -->
