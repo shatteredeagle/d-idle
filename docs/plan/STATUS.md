@@ -527,7 +527,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 222099b9dd 12-26 11:44 `Merge agent/expmanifest: Merge branch 'main' into expmanifest` (expmanifest)
 - 5a5ee13b6e 12-26 11:43 `Merge agent/segrows: Merge branch 'main' into segrows` (segrows)
+- 5a9bc8fb47 12-26 11:37 `Merge branch 'main' into expmanifest` (-)
 - 30e6b6e8c1 12-26 11:37 `Merge branch 'main' into segrows` (-)
 - cc7f89544f 12-26 11:31 `Merge agent/snapkeep: Merge branch 'main' into snapkeep` (snapkeep)
 - b80a61d052 12-26 11:22 `Merge branch 'main' into snapkeep` (-)
@@ -535,6 +537,4 @@
 - d00e09b418 12-26 11:01 `Merge agent/attempts: Merge branch 'main' into attempts` (attempts)
 - 018c44dbd6 12-26 11:01 `Merge agent/labpool: Merge branch 'main' into labpool` (labpool)
 - 2803812065 12-26 10:51 `Merge branch 'main' into stallstop` (-)
-- f8bd93c6c7 12-26 10:51 `Merge branch 'main' into attempts` (-)
-- 6e1062c190 12-26 10:51 `Merge branch 'main' into labpool` (-)
 <!-- statusgen:end -->
