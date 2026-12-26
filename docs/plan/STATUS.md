@@ -360,6 +360,7 @@
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| paldoorknob | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/encclass_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`data/darklaunch/boss.pullMinPotions.json`<br>`release/gates.json` | - |
 | threatguard | deferred | - | `backlog/tasks/` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
 | tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
@@ -429,14 +430,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f2977cdd68 12-26 03:39 `Merge agent/paldoorknob: Merge branch 'main' into paldoorknob` (paldoorknob)
+- 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
 - 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
+- 8fcc2fa473 12-26 03:23 `Merge origin/main into agent/paldoorknob` (-)
 - 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
 - e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
 - 289b523755 12-26 02:58 `Merge branch 'main' into stallhot` (-)
 - fa3048ffd9 12-26 02:57 `Merge agent/evalclose2: Merge branch 'main' into evalclose2` (evalclose2)
 - 33fec21173 12-26 02:52 `Merge branch 'main' into evalclose2` (-)
 - 5a9c5c6e72 12-26 02:48 `Merge agent/decompq2: Merge branch 'main' into decompq2` (decompq2)
-- 2d60b7408e 12-26 02:47 `Merge agent/decompdocs: decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces` (decompdocs)
-- 07b3b5534d 12-26 02:47 `Merge agent/capenforce: Merge branch 'main' into capenforce` (capenforce)
-- 404b6b3247 12-26 02:39 `Merge branch 'main' into decompq2` (-)
 <!-- statusgen:end -->
