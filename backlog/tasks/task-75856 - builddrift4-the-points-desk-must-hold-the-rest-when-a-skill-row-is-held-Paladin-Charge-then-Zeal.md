@@ -18,8 +18,8 @@ no_milestone: "follows builddrift3 75855 (Paladin half of build-drift)"
 branch: agent/builddrift4
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: AutoAllocOnce holds every later skill row of the call once a skill row is held (confirm or rule refusal); stat steps keep going; the held row is retried each call and the later rows follow after it. Live box open: Earned Paladin arm."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned Paladin arm on a pin with the fix: zero 'invariant build-drift' lines with 100+ minute lines"
@@ -29,6 +29,7 @@ owns:
   - "internal/points/autoalloc_test.go"
 exclusive: []
 contracts: []
+evidence: go test -count=1 -p 1 ./internal/points ./internal/leveler; TestAutoAllocHeldRowHoldsLaterSkillRows (Paladin and Sorceress) fails on main, passes
 ---
 
 ## Description
@@ -39,8 +40,8 @@ Found by the builddrift3 worker (V, Paladin 6210 log, night 2026-12-23-R): at cl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A rig test through AutoAllocOnce: the next skill row is held ('an attack your hero cannot use yet', Paladin Charge at clvl 13); the later row (Zeal at clvl 14) is NOT spent while that row stays held; stat steps still go; fails on current main; a second build with a held row (any class) in the same test
-- [ ] #2 The held row is released when the game allows it (confirm or the condition changes) and the later rows follow in table order; no skill-name literals in Go
-- [ ] #3 go vet and go test -p 1 ./internal/points ./internal/leveler pass
+- [x] #1 A rig test through AutoAllocOnce: the next skill row is held ('an attack your hero cannot use yet', Paladin Charge at clvl 13); the later row (Zeal at clvl 14) is NOT spent while that row stays held; stat steps still go; fails on current main; a second build with a held row (any class) in the same test
+- [x] #2 The held row is released when the game allows it (confirm or the condition changes) and the later rows follow in table order; no skill-name literals in Go
+- [x] #3 go vet and go test -p 1 ./internal/points ./internal/leveler pass
 - [ ] #4 Live check: an Earned Paladin arm on a pin with the fix: zero 'invariant build-drift' lines with 100+ minute lines (live check)
 <!-- AC:END -->
