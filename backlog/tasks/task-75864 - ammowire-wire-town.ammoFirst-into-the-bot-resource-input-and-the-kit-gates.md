@@ -1,10 +1,11 @@
 ---
 id: TASK-75864
 title: 'ammowire: wire town.ammoFirst into the bot resource input and the kit gates'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T02:45:00Z'
+updated_date: '2026-12-26T19:52:00Z'
 labels:
   - bot
   - feature
