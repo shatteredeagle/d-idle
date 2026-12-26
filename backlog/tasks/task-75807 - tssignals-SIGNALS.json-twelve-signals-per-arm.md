@@ -1,11 +1,11 @@
 ---
 id: TASK-75807
 title: 'tssignals: SIGNALS.json, twelve signals per arm'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:30:00Z'
-updated_date: '2026-12-25T23:13:00Z'
+updated_date: '2026-12-25T23:51:00Z'
 labels:
   - ops
   - feature

@@ -445,5 +445,8 @@ func (a townAdapter) SupplyPlan(s *d2.Snapshot, profile string, reserve int) (su
 }
 
 // FightDepth and NestRefusals feed the bot's stall watch (bot.nestProbe, card stallwatch).
+// WeaponState is the minute line's weapon and ammo (bot.weaponStater; without it the line says UNKNOWN).
+func (a fighterAdapter) WeaponState(s *d2.Snapshot) combat.WeaponState { return a.f.WeaponState(s) }
+
 func (a fighterAdapter) FightDepth() int     { return a.f.FightDepth() }
 func (a fighterAdapter) NestRefusals() int64 { return a.f.NestRefusals() }

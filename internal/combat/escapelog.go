@@ -3,6 +3,7 @@ package combat
 import (
 	"fmt"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"d2lod-bot/internal/d2"
@@ -14,6 +15,13 @@ import (
 // escapeGap is the least time between two escape-blocked lines with the same guard, wanted and final action. A change
 // of any of the three logs at once, so the first occurrence of each case is never swallowed.
 const escapeGap = 3 * time.Second
+
+// escapeBlockedTotal counts every escape-wanted-but-blocked decision since the process started, before the escapeGap
+// dedupe, so the log stays quiet while a per-hour rate is still computable from two readings.
+var escapeBlockedTotal atomic.Uint64
+
+// EscapeBlockedTotal is the cumulative count of escape-wanted-but-blocked decisions (see EscapeBlocked).
+func EscapeBlockedTotal() uint64 { return escapeBlockedTotal.Load() }
 
 func isEscape(a SafetyAction) bool {
 	return a == TownPortal || a == Chicken || a == CrowdAbandon
@@ -60,6 +68,7 @@ func (f *Fighter) noteEscapeBlocked(in SafetyInput, final SafetyAction, snap *d2
 	if !ok {
 		return
 	}
+	escapeBlockedTotal.Add(1)
 	k := "escapeBlocked/" + b.Guard + "/" + b.Wanted.String() + "/" + final.String()
 	now := f.now()
 	f.diagMu.Lock()
