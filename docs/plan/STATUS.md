@@ -378,7 +378,6 @@
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
-| decompdocs | proposed | - | `docs/research/decomp-ai-run-table.csv`<br>`docs/research/decomp-ai-run-rows557.csv`<br>`docs/research/decomp-ai-run-notes.md`<br>`docs/research/decomp-row25-trace.md`<br>`docs/research/decomp-row26-trace.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/research/decomp-verify-q1-trace.md`<br>`docs/research/decomp-verify-q2-trace.md`<br>`docs/research/decomp-verify-q3-trace.md`<br>`docs/research/decomp-verify-q4-trace.md`<br>`docs/research/decomp-verify-q5-trace.md`<br>`docs/research/decomp-verify-q6-trace.md` | - |
 | capenforce | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/stopread.sh`<br>`tools/provingground/stopread_test.sh` | - |
 | decompq2 | proposed | - | `docs/decomp-queue.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
