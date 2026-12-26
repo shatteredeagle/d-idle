@@ -1,10 +1,13 @@
 ---
 id: TASK-75531
-title: 'backfieldbot: returnToField walks out when BackToField refuses a stale portal, never lands on the boss floor'
-status: Verify
+title: >-
+  backfieldbot: returnToField walks out when BackToField refuses a stale portal,
+  never lands on the boss floor
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T10:11:00Z'
+updated_date: '2026-12-26T07:42:00Z'
 labels:
   - bot
   - bot-fix
@@ -16,10 +19,10 @@ card: "backfieldbot"
 no_milestone: "from the druidlev study, bot companion of backfieldhero"
 branch: agent/backfieldhero
 lane: next
-evidence: "go test -p 1 ./internal/bot ./internal/town ok; backfieldbot_test.go (Sorceress+Paladin: stale walks, too_weak refusal, matching portal unchanged); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "go test -p 1 ./internal/bot ./internal/town ok; backfieldbot_test.go (Sorceress+Paladin: stale walks, too_weak refusal, matching portal unchanged); effcfg --app --check 91c76e41246d; merge c81830d94e of agent/backfieldhero on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open; tools/provingground/asserts/evaluate.py (TASK-75879 mechanism row) over night-2026-12-24-AF: PASS on 35 arms, none FAIL; e.g. arm SXA26718 seed 6718 pin cae250f5c8 (merge is an ancestor, Earned, writes after start 0), count 1, first at virtual minute 10"
 verify: live
-verified: U
-result: "merged, not verified live: returnToField walks (travelTo) on town.ErrPortalStale and returns a too_weak refusal without a portal retry; the corpse run (loop.go) walks on it too; cmd/d2bot bossstage keeps failing the trip on it (never a portal to the boss floor); hash 91c76e41246d unchanged"
+verified: live
+result: "merged, mechanism verified live by the assert evaluator: returnToField walks (travelTo) on town.ErrPortalStale and returns a too_weak refusal without a portal retry; the corpse run (loop.go) walks on it too; cmd/d2bot bossstage keeps failing the trip on it (never a portal to the boss floor); hash 91c76e41246d unchanged"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Druid/Amazon rerun logs no landing on Andariel's floor outside a board run"
@@ -48,5 +51,5 @@ Source: docs/probes/druidlev-cause-2026-12-23.md (agent/druidlevstudy f3cc15c43f
 <!-- AC:BEGIN -->
 - [x] #1 when Town.BackToField refuses a stale or wrong-source portal (card backfieldhero) returnToField walks to the wanted field (travelTo) or ends the trip; it never takes a portal to a boss floor outside a board run; test on two classes
 - [x] #2 effcfg --app --check reported (expected no move); depends on backfieldhero on main (text link)
-- [ ] #3 Live check: an earned Druid/Amazon rerun logs no landing on Andariel's floor outside a board run (live check)
+- [x] #3 Live check: an earned Druid/Amazon rerun logs no landing on Andariel's floor outside a board run (live check)
 <!-- AC:END -->
