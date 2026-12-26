@@ -24,6 +24,8 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC 2 is the live batch of the new row on the promoted save; needs the live game, not run by this offline worker"
 result: "Row doorbench.andariel.barbarian.baseline added (build sololeveling_barbarian_start, the act2v.barbarian.r1.fresh build; key bar-earned-before-andariel-6807). doorbench.py key_class only allowed Sorceress and Paladin, so it got a small Barbarian allowance (owns also extended by the worker with doorbench.py and golden/setup-banked.tsv, which setup-golden regenerates for a hero_profile banked row; coordinator to confirm). plan lists 10 jobs offline. Not run live (AC 2 open). Not covered: staged-retreat row, Rogue merc choice (the save decides)."
 evidence: "doorbench.sh plan --keys bar-earned-before-andariel-6807=Barbarian lists 10 jobs; d2scenario validate and smoke; tools/preflight-local.sh"
 ---
