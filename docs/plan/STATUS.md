@@ -478,6 +478,7 @@
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | sentinelfix | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py`<br>`tools/provingground/exp/launch.sh` | - |
 | bankedprep | proposed | - | `cmd/d2scenario/`<br>`tools/provingground/`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario_test.go` | - |
+| aavars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,7 +532,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 230b227e99 12-26 14:06 `Merge agent/aavars: Merge branch 'main' into aavars` (aavars)
 - f56190e978 12-26 14:06 `Merge agent/bankedprep: Merge branch 'main' into bankedprep` (bankedprep)
+- 825b2ae397 12-26 13:58 `Merge branch 'main' into aavars` (-)
 - 86906a3cc7 12-26 13:58 `Merge branch 'main' into bankedprep` (-)
 - c6645a8209 12-26 13:57 `Merge agent/sentinelfix: Merge branch 'main' into sentinelfix` (sentinelfix)
 - b4043638aa 12-26 13:50 `Merge branch 'main' into sentinelfix` (-)
@@ -539,6 +542,4 @@
 - b42eda123a 12-26 13:11 `Merge agent/doorbarbdoor: Merge branch 'main' into doorbarbdoor` (doorbarbdoor)
 - fb56bf0da8 12-26 13:06 `Merge branch 'main' into holdep` (-)
 - 9929e31a2b 12-26 13:06 `Merge branch 'main' into doorbarbdoor` (-)
-- 53d2d45386 12-26 12:57 `Merge agent/portalnow: Merge origin/main into portalnow; re-pin config hash ef3753f74655` (portalnow)
-- 94df5bfa23 12-26 12:47 `Merge origin/main into portalnow; re-pin config hash ef3753f74655` (-)
 <!-- statusgen:end -->
