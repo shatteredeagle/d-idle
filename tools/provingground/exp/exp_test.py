@@ -114,6 +114,45 @@ class T(unittest.TestCase):
             mut(m)
             self.assertTrue(self.bad(m), name)
 
+    def test_stall_block_refusals(self):
+        cases = [
+            ("unknown key", {"lines": 60, "bogus": 1}),
+            ("lines low", {"lines": 5}),
+            ("lines high", {"lines": 301}),
+            ("lines missing", {"v2": True}),
+            ("lines float", {"lines": 60.5}),
+            ("v2 string", {"lines": 60, "v2": "yes"}),
+            ("bad signal", {"lines": 60, "signals": "xp,mana"}),
+            ("zero wait", {"lines": 60, "wait_lines": 0}),
+        ]
+        for name, sb in cases:
+            m = copy.deepcopy(self.m)
+            m["stall"] = sb
+            self.assertTrue(self.bad(m), name)
+        m = copy.deepcopy(self.m)
+        m["stall"] = {"v2": True, "lines": 120, "signals": "xp,gold,kills", "min_lines": 60, "wait_lines": 180, "silent_min": 8}
+        self.assertEqual(self.bad(m), [])
+        for k in ("D2SCEN_STALL_V2", "D2SCEN_STALL_LINES", "D2SCEN_STALL_SIGNALS", "D2SCEN_STALL_MIN_LINES",
+                  "D2SCEN_STALL_WAIT_LINES", "D2SCEN_STALL_SILENT_MIN"):
+            m = copy.deepcopy(self.m)
+            m["env"][k] = "1"
+            self.assertTrue(self.bad(m), k)
+
+    def test_stall_env_only_with_block(self):
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("STALL", r.stdout)
+        self.m["stall"] = {"v2": True, "lines": 120, "signals": "xp,gold", "min_lines": 50, "wait_lines": 170, "silent_min": 9}
+        r = self.run_launch()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for kv in ("D2SCEN_STALL_V2=1", "D2SCEN_STALL_LINES=120", "D2SCEN_STALL_SIGNALS=xp,gold", "D2SCEN_STALL_MIN_LINES=50",
+                   "D2SCEN_STALL_WAIT_LINES=170", "D2SCEN_STALL_SILENT_MIN=9"):
+            self.assertEqual(r.stdout.count(kv), 3, kv)  # one env line per arm run (3 seeds)
+        self.m["stall"] = {"lines": 90}
+        r = self.run_launch()
+        self.assertIn("D2SCEN_STALL_LINES=90", r.stdout)
+        self.assertNotIn("D2SCEN_STALL_V2", r.stdout)
+
     def test_dry_run_prints_and_changes_nothing(self):
         r = self.run_launch()
         self.assertEqual(r.returncode, 0, r.stderr)
