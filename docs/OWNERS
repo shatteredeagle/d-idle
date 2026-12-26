@@ -344,6 +344,7 @@ internal/combat/trap.go  credit-runner  assassin-range-trap
 internal/combat/trap_test.go  credit-runner  assassin-range-trap
 internal/combat/weaponstate.go  credit-runner  tslogweapon
 internal/combat/weaponstate_test.go  credit-runner  tslogweapon
+internal/combat/weaponstate_test.go  credit-runner  weaponstatefix
 internal/cubejobs/jobs.go  credit-runner  slcubing
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  archetypesrc
