@@ -294,6 +294,37 @@ func TestDoorKnownBadControls(t *testing.T) {
 	}
 }
 
+// no-kit-nogold writes both purse and stash gold to 0 on top of the kit clear; chicken-high only sets the knob.
+func TestDoorNoKitNoGold(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	s, err := v.Apply(doorBase(t), "no-kit-nogold")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	su, err := BuildSetup(s, s.Matrix.Classes[0], s.Matrix.Seeds[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	var purse, stash bool
+	for _, vb := range su.Verbs {
+		purse = purse || vb.Line == "debug stat 14 0"
+		stash = stash || vb.Line == "debug stat 15 0"
+	}
+	if !purse || !stash {
+		t.Errorf("purse %v stash %v", purse, stash)
+	}
+	c, err := v.Apply(doorBase(t), "chicken-high")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Trigger.Knobs["combat.chickenPct"] != 45.0 && c.Trigger.Knobs["combat.chickenPct"] != 45 {
+		t.Errorf("knobs %v", c.Trigger.Knobs)
+	}
+}
+
 // VARIANT@BLOCK is the variant unchanged with a registered seed block: the row equals the plain variant's row but for id and variant.
 func TestDoorVariantAtBlock(t *testing.T) {
 	v, err := LoadDoorVariants(doorVariantsFile)

@@ -127,6 +127,9 @@ type Pre struct {
 	// ClearKit empties the belt and the pack (`debug belt clear`, `debug clearinv`) before any give: the door bench's no-kit stage.
 	// U: that clearinv leaves worn gear alone (the gear tier path relies on it the same way, setup.go).
 	ClearKit bool `json:"clear_kit,omitempty"`
+	// ClearGold zeroes the purse and the stash gold (`debug stat 14 0`, `debug stat 15 0`): the door bench's no-kit-nogold stage,
+	// so the bot's town chores cannot restock. U: the stat 14/15 write with 0 behaves as with other values (not run live).
+	ClearGold bool `json:"clear_gold,omitempty"`
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
