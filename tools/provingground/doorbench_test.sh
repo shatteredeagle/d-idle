@@ -25,6 +25,12 @@ out=$("$D" plan --keys doorbench-x=Sorceress,pal-earned-before-andariel-2628); [
 out=$("$D" plan --keys doorbench-x 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'class unknown' && ok "key without a class is refused" || bad "no class: $rc $out"
 out=$("$D" plan --keys foo=Necromancer 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'no door bench template row' && ok "class without a template row refused (no silent Sorceress)" || bad "necro: $rc $out"
 out=$("$D" plan --variants nosuch 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: variant' && ok "unknown variant: NO-GO" || bad "variant: $rc $out"
+# VARIANT@BLOCK: the variant with another registered seed block
+out=$("$D" plan --keys sorc-earned-before-andariel-2730 --variants baseline@slot2); [ "$(echo "$out" | wc -l)" = 10 ] && echo "$out" | head -1 | grep -q 'baseline@slot2 7510$' && echo "$out" | tail -1 | grep -q ' 7519$' && ok "plan baseline@slot2: 10 jobs, seeds 7510-7519" || bad "slot2 plan: $out"
+out=$("$D" plan --keys pal-earned-before-andariel-2628 --variants potions-low@slot3); [ "$(echo "$out" | wc -l)" = 10 ] && echo "$out" | head -1 | grep -q ' 7520$' && echo "$out" | tail -1 | grep -q ' 7529$' && ok "plan potions-low@slot3: seeds 7520-7529" || bad "slot3 plan: $out"
+out=$("$D" plan --variants baseline@slot9 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q "NO-GO" && ok "unregistered block refused" || bad "slot9: $rc $out"
+out=$("$D" plan --variants baseline@ 2>&1); rc=$?; [ $rc = 2 ] && ok "empty block name refused" || bad "empty block: $rc $out"
+out=$(env "$D" run sorc-earned-before-andariel-2730 Sorceress baseline@slot2 7500 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: seed 7500' && ok "seed of another block refused for baseline@slot2" || bad "cross-block seed: $rc $out"
 # seed outside the registered block, and an unregistered register
 out=$(env "$D" run sorc-earned-before-andariel-2730 Sorceress baseline 7777 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: seed 7777' && [ ! -e "$T/calls" ] && ok "seed outside the block: NO-GO, runner never called" || bad "7777: $rc $out"
 out=$(PG_D2D_BIN=/x/d2d.deadbeef "$D" run a Sorceress baseline 7500 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'must be a build of the shipped engine' && ok "engine that is not the pin refused" || bad "engine: $rc $out"
