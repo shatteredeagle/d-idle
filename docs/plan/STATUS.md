@@ -478,6 +478,7 @@
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | bankedprep | proposed | - | `cmd/d2scenario/`<br>`tools/provingground/`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario_test.go` | - |
 | stallv2 | proposed | - | `tools/provingground/stallreplay.py`<br>`tools/provingground/stallreplay_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/andyrecert.sh` | - |
+| prequeue | proposed | - | `tools/prequeue.sh`<br>`tools/prequeue_test.sh`<br>`docs/prequeue.md`<br>`AGENTS.md`<br>`tools/preflight-sentinels.txt`<br>`tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
 | aavars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go` | - |
 | launchfail | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -533,14 +534,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b62353e558 12-26 14:31 `Merge agent/prequeue: Merge branch 'main' into prequeue` (prequeue)
 - bb824d17d9 12-26 14:31 `Merge agent/launchfail: Merge branch 'main' into launchfail` (launchfail)
 - 944571305d 12-26 14:31 `Merge agent/stallv2: Merge branch 'main' into stallv2` (stallv2)
+- c15de6d9ac 12-26 14:22 `Merge branch 'main' into prequeue` (-)
 - 31d470d588 12-26 14:22 `Merge branch 'main' into launchfail` (-)
 - aca33c00d1 12-26 14:22 `Merge branch 'main' into stallv2` (-)
 - 8ed9329036 12-26 14:06 `Merge agent/ammowire: Merge branch 'main' into ammowire` (ammowire)
 - 230b227e99 12-26 14:06 `Merge agent/aavars: Merge branch 'main' into aavars` (aavars)
 - f56190e978 12-26 14:06 `Merge agent/bankedprep: Merge branch 'main' into bankedprep` (bankedprep)
 - 31ea764f8e 12-26 13:58 `Merge branch 'main' into ammowire` (-)
-- 825b2ae397 12-26 13:58 `Merge branch 'main' into aavars` (-)
-- 86906a3cc7 12-26 13:58 `Merge branch 'main' into bankedprep` (-)
 <!-- statusgen:end -->
