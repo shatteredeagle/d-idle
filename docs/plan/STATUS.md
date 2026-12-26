@@ -467,6 +467,7 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
+| portalnow | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.portalNoWait.json`<br>`docs/knobs.md`<br>`release/gates.json`<br>`cmd/d2drill/portal_copy.go` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
@@ -529,6 +530,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 53d2d45386 12-26 12:57 `Merge agent/portalnow: Merge origin/main into portalnow; re-pin config hash ef3753f74655` (portalnow)
+- 94df5bfa23 12-26 12:47 `Merge origin/main into portalnow; re-pin config hash ef3753f74655` (-)
 - a052423c0a 12-26 12:33 `Merge agent/barbdoor: Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (barbdoor)
 - 7f58bdc845 12-26 12:23 `Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4` (-)
 - 52f6d1755c 12-26 12:18 `Merge agent/lab-segseeds-2026-12-26: Merge branch 'main' into lab-segseeds-2026-12-26` (lab-segseeds-2026-12-26)
@@ -537,6 +540,4 @@
 - aa20d5af03 12-26 12:14 `Merge branch 'main' into doorlevers` (-)
 - e979babbb6 12-26 12:02 `Merge agent/doorfinish: Merge branch 'main' into doorfinish` (doorfinish)
 - c04770babf 12-26 11:58 `Merge branch 'main' into doorfinish` (-)
-- 942eb7b6d1 12-26 11:53 `Merge agent/cpureserve: Merge branch 'main' into cpureserve` (cpureserve)
-- 087e4682fe 12-26 11:53 `Merge agent/doorbarb: Merge branch 'main' into doorbarb` (doorbarb)
 <!-- statusgen:end -->
