@@ -475,7 +475,6 @@
 | cloudgates | proposed | - | `backlog/tasks/` | - |
 | cpureserve | proposed | - | `backlog/tasks/` | - |
 | barbdoor | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/boss/restock_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.barbDoor.json`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
-| bankedprep | proposed | - | `cmd/d2scenario/`<br>`tools/provingground/`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario_test.go` | - |
 | stallv2 | proposed | - | `tools/provingground/stallreplay.py`<br>`tools/provingground/stallreplay_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/andyrecert.sh` | - |
 | prequeue | proposed | - | `tools/prequeue.sh`<br>`tools/prequeue_test.sh`<br>`docs/prequeue.md`<br>`AGENTS.md`<br>`tools/preflight-sentinels.txt`<br>`tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
 | aavars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go` | - |

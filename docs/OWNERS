@@ -164,7 +164,6 @@ cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2drill/portal_copy.go  credit-runner  barbdoor
 cmd/d2dview/frames.go  credit-runner  dxviewsrc
 cmd/d2dview/frames_test.go  credit-runner  dxviewsrc
-cmd/d2scenario/  credit-runner  bankedprep
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
@@ -526,8 +525,6 @@ internal/scenario/doorbench.go  credit-runner  aavars
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  stallv2
-internal/scenario/scenario_test.go  credit-runner  bankedprep
-internal/scenario/setup.go  credit-runner  bankedprep
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
@@ -571,7 +568,6 @@ tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/prequeue.sh  credit-runner  prequeue
 tools/prequeue_test.sh  credit-runner  prequeue
 tools/probes/necrokitlive.md  live-agent  necrokitlive
-tools/provingground/  credit-runner  bankedprep
 tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
