@@ -1,10 +1,13 @@
 ---
 id: TASK-75863
-title: 'ammofirst: ammo is part of the kit for a launcher or thrower hero (knob town.ammoFirst, dark)'
-status: Proposed
+title: >-
+  ammofirst: ammo is part of the kit for a launcher or thrower hero (knob
+  town.ammoFirst, dark)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T02:19:00Z'
+updated_date: '2026-12-26T09:38:00Z'
 labels:
   - bot
   - feature

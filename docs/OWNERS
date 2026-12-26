@@ -177,7 +177,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
-data/darklaunch/town.ammoFirst.json  credit-runner  ammofirst
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -216,7 +215,6 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
-docs/knobs.md  credit-runner  ammofirst
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
@@ -415,7 +413,6 @@ internal/env/tuning_route.go  credit-runner  census2-bot
 internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census1-bot
 internal/env/tuning_senses.go  credit-runner  census2-bot
-internal/env/tuning_town.go  credit-runner  ammofirst
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
@@ -500,11 +497,8 @@ internal/points/autoalloc.go  credit-runner  builddrift4
 internal/points/autoalloc_test.go  credit-runner  builddrift4
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
-internal/resource/ammofirst_test.go  credit-runner  ammofirst
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
-internal/resource/poverty.go  credit-runner  ammofirst
-internal/resource/types.go  credit-runner  ammofirst
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -516,14 +510,10 @@ internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc
-internal/town/ammo.go  credit-runner  ammofirst
 internal/town/ammo_test.go  credit-runner  amazonslammo
-internal/town/ammofirst.go  credit-runner  ammofirst
-internal/town/ammofirst_test.go  credit-runner  ammofirst
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/chores.go  credit-runner  ammofirst
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/gamble.go  credit-runner  slgamble
@@ -533,9 +523,6 @@ internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/supplypolicy.go  credit-runner  ammofirst
-internal/town/supplypolicy.json  credit-runner  ammofirst
-release/gates.json  credit-runner  ammofirst
 release/gates.json  credit-runner  census1-bot
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged

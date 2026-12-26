@@ -367,7 +367,6 @@
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
-| ammofirst | proposed | - | `internal/town/ammo.go`<br>`internal/town/ammofirst.go`<br>`internal/town/ammofirst_test.go`<br>`internal/town/chores.go`<br>`internal/town/supplypolicy.go`<br>`internal/town/supplypolicy.json`<br>`internal/resource/poverty.go`<br>`internal/resource/types.go`<br>`internal/resource/ammofirst_test.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoFirst.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | ammowire | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/ammowire_test.go` | - |
 | ammolean | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/ammolean_test.go` | - |
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
