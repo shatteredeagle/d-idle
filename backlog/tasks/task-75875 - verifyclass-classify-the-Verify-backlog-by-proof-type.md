@@ -16,7 +16,10 @@ card: "verifyclass"
 no_milestone: "board hygiene"
 branch: agent/verifyclass
 lane: next
-verified: U
+verified: offline
+result: "Classified all 347 Verify cards: 21 E, 23 LE, 184 L, 56 O, 63 N (35 flagged U); top 15 oracle questions listed. Judgment only, nothing run; not verified live."
+evidence: "grep of status Verify in backlog/tasks, script over card fields, doc docs/research/verify-proof-classes-2026-12-26.md"
+controls: "none (read-only classification)"
 owns:
   - "docs/research/verify-proof-classes-2026-12-26.md"
 exclusive: []
@@ -31,5 +34,5 @@ Owner asked to use the decomp oracle to prove out Verify cards; this sorts which
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc lists every Verify card with a class
+- [x] #1 doc lists every Verify card with a class
 <!-- AC:END -->
