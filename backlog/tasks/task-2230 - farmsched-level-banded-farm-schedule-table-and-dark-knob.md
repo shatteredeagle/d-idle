@@ -1,7 +1,7 @@
 ---
 id: TASK-2230
 title: 'farmsched: level banded farm schedule table and loader, shipped on (knob leveler.farmSchedule default 1)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T19:00:00Z'
@@ -17,7 +17,8 @@ ordinal: 802230
 card: "farmsched"
 no_milestone: "implements TASK-2041 (farmband) and the community leveling-routes card; the coordinator picks the milestone"
 branch: agent/farmsched
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 live_check: "Proving Ground leveling rows, knob leveler.farmSchedule 0 against 1, 4 registered seeds (box 4); success: time to the Andariel level is not worse with the schedule on and the log shows the farm band picked per level"
 owns:

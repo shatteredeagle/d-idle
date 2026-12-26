@@ -1,7 +1,7 @@
 ---
 id: TASK-25200
 title: 'phase2arms: paired earned rows for the keep line and merc revive caps, and the list of phase-2 arms not buildable yet'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-08T21:41:00Z'
@@ -15,8 +15,8 @@ priority: medium
 ordinal: 18212000
 card: "phase2arms"
 branch: agent/phase2arms
-lane: later
-lane_note: "phase-2 treatment arms; the SoloLeveling alignment flips (merc revive after kit, junk sale) already changed the controls, re-read docs/research/phase2-next-arms-2026-12-08.md before running"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 live_check: "Paired Earned rows level.fresh-andariel-b-keep / -sorc-b-keep / -b-mercrev / -sorc-b-mercrev (seeds 3700-3723, earned17.json) against their controls: deaths and game minutes to the Andariel kill, writes after start 0 on all."
 verified: U
 result: "Rows level.fresh-andariel-b-keep, -sorc-b-keep, -b-mercrev, -sorc-b-mercrev (Earned, seeds 3700 to 3723 in earned17.json, existing knobs only: town.stashGoldBase/PerLvl and merc.reviveMaxPerHour/stopDeathsPerHour, defaults unchanged); tiers and setup golden updated (only 4 added rows, no existing row moved); P3, P8, P9, P10 and the mechanic-less ideas listed in docs/research/phase2-next-arms-2026-12-08.md. Not run live."

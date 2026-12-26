@@ -1,7 +1,7 @@
 ---
 id: TASK-75760
 title: 'act2r1enter: R1 means Entered Lut Gholein (earned); drop the Radament kill and quest-bit asserts from the Act 2 R1 rows'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:00:00Z'
@@ -15,7 +15,8 @@ ordinal: 69369000
 card: "act2r1enter"
 no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2r1enter
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: offline
 result: "R1 rows changed: 6 fresh rows keep Andariel boss_killed (now the stop key, grace 1800) plus the Entered Lut Gholein assert; 2 save rows keep only no_writes (no stop rule possible). Radament and quest_bits asserts removed. Not verified live."
