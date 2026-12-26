@@ -24,8 +24,6 @@ evidence: "go test -p 1 ./internal/combat ./internal/env, tools/knobdump, tools/
 verify: live
 verified: U
 result: "merged, not verified live, knob combat.buffByLevel default 0 (dark): profile data buffLevels rows (skill, minLevel, source) skip a buff group member under its level; no shipped profile has rows yet; two-class tests Sorceress and Necromancer"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none, by design: no shipped buff group has two members, so there is no arm; dark infrastructure until a build buys two armors"
 started: 2026-12-25
 owns:

@@ -3,7 +3,7 @@ id: TASK-75262
 title: >-
   archdocs: move the 2026-12-20 architecture review documents (MANDATE, E1-E12,
   R1, R2, C2, R3) into the repo
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T05:07:00Z'
@@ -19,9 +19,9 @@ card: "archdocs"
 no_milestone: "architecture review 2026-12-20 (owner order: move the documents)"
 branch: agent/archdocs
 lane: now
-verified: U
+verified: offline
 result: "17 review documents plus INDEX.md moved into docs/research/architecture-review-2026-12-20/; 11 leakcheck hits generalised (worker host, scratch path, Forgotten Tower knob wording). Docs only, not verified live."
-evidence: "go run ./cmd/leakcheck -staged -list: 0 hits; tools/preflight-local.sh via agentrun"
+evidence: "go run ./cmd/leakcheck -staged -list: 0 hits; tools/preflight-local.sh via agentrun; verified offline 2026-12-25 (verifysprint): files present under docs/research/architecture-review-2026-12-20/ (18 entries), merge d74a84e382 on origin/main"
 owns:
   - "docs/research/architecture-review-2026-12-20/"
 exclusive: []

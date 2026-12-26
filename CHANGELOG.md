@@ -46,6 +46,51 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into stallhot <!--sg:agent/stallhot-->
+- Merge branch 'main' into evalclose2 <!--sg:agent/evalclose2-->
+- Merge branch 'main' into decompq2 <!--sg:agent/decompq2-->
+- decompdocs: AI run table, rows 25-27 and Verify q1-q6 traces <!--sg:agent/decompdocs-->
+- Merge branch 'main' into capenforce <!--sg:agent/capenforce-->
+- Merge branch 'main' into invwall <!--sg:agent/invwall-->
+- Merge branch 'main' into lab-cards-2026-12-26c <!--sg:agent/lab-cards-2026-12-26c-->
+- Merge branch 'main' into floorsskip <!--sg:agent/floorsskip-->
+- Merge branch 'main' into lanecards1227 <!--sg:agent/lanecards1227-->
+- Merge branch 'main' into pr4pack <!--sg:agent/pr4pack-->
+- Merge branch 'main' into assertrows1 <!--sg:agent/assertrows1-->
+- Merge branch 'main' into guardnight <!--sg:agent/guardnight-->
+- Merge branch 'main' into lab-cards-2026-12-26b <!--sg:agent/lab-cards-2026-12-26b-->
+- Merge branch 'main' into threatcard <!--sg:agent/threatcard-->
+- Merge branch 'main' into lanecards1226 <!--sg:agent/lanecards1226-->
+- Merge branch 'main' into invdoc <!--sg:agent/invdoc-->
+- Merge branch 'main' into verifyclass <!--sg:agent/verifyclass-->
+- Merge branch 'main' into decompq <!--sg:agent/decompq-->
+- lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak) <!--sg:agent/lanecards1225-->
+- Merge branch 'main' into evalclose <!--sg:agent/evalclose-->
+- Merge branch 'main' into lab-cards-2026-12-26 <!--sg:agent/lab-cards-2026-12-26-->
+- Merge branch 'main' into pausetown <!--sg:agent/pausetown-->
+- Merge branch 'main' into labcards <!--sg:agent/labcards-->
+- Merge branch 'main' into tspilotfix <!--sg:agent/tspilotfix-->
+- Merge branch 'main' into invclock <!--sg:agent/invclock-->
+- Merge branch 'main' into builddrift4 <!--sg:agent/builddrift4-->
+- Merge branch 'main' into mergeqtables <!--sg:agent/mergeqtables-->
+- Merge branch 'main' into tspilot1 <!--sg:agent/tspilot1-->
+- Merge branch 'main' into tspanelflat <!--sg:agent/tspanelflat-->
+- Merge branch 'main' into tsbackfill <!--sg:agent/tsbackfill-->
+- Merge branch 'main' into tsrecipe <!--sg:agent/tsrecipe-->
+- Merge branch 'main' into tsasserts <!--sg:agent/tsasserts-->
+- Merge branch 'main' into minuteredfix <!--sg:agent/minuteredfix-->
+- weaponstatefix: TestWeaponStateOf skips without game tables (main red) <!--sg:agent/mainred-->
+- Merge branch 'main' into builddrift3 <!--sg:agent/builddrift3-->
+- Merge branch 'main' into tslogminute <!--sg:agent/tslogminute-->
+- Merge branch 'main' into escapetotal <!--sg:agent/escapetotal-->
+- Merge branch 'main' into tspilotlines <!--sg:agent/tspilotlines-->
+- Merge branch 'main' into tslogweapon <!--sg:agent/tslogweapon-->
+- Merge branch 'main' into tssignals <!--sg:agent/tssignals-->
+- Merge branch 'main' into logreadA <!--sg:agent/logreadA-->
+- Merge branch 'main' into logreadB <!--sg:agent/logreadB-->
+- Merge branch 'main' into testscopecards <!--sg:agent/testscopecards-->
+- Merge branch 'main' into giveupfix2 <!--sg:agent/giveupfix2-->
+- verifysprint: drop TASK-1045 dependency on parked TASK-1044 (dead_dependency) <!--sg:agent/verifysprint-->
 - Merge branch 'main' into baregoldseeds <!--sg:agent/baregoldseeds-->
 - Merge branch 'main' into paldoorproof <!--sg:agent/paldoorproof-->
 - Merge branch 'main' into testscope <!--sg:agent/testscope-->

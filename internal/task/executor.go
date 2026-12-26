@@ -710,6 +710,13 @@ func (e *Executor) handleFault(plan Plan, s Step, f *Fault, r Result) Result {
 			return r
 		}
 	}
+	// A coded kit shortage whose chores trip is already queued, given up or cannot buy it (no portal scroll with the
+	// potions full, an empty purse) is a hold too: the board trains and parks it with hold_timeout. Card giveupfix2 (V:
+	// Earned arm SXBT6715, "not ready: route guard (no town portal)" parked 43 times as "gave up after 3 tries").
+	if f.Kind == KindResource && f.Code != "" && len(f.Insert) > 0 {
+		f.Hold = true
+		r.Hold = true
+	}
 	if f.Hold { // a hold is no failure: nothing is counted and the group is never escaped or blocked by it
 		r.Outcome = OutRetry
 		r.Err = errors.New(f.Why)
@@ -734,8 +741,8 @@ func gateRefusalCode(why string) string {
 	switch {
 	case strings.Contains(why, ", not a death)"):
 		return "route_closed"
-	case strings.Contains(why, "not ready ("):
-		return "too_weak"
+	case strings.Contains(why, "not ready ("), strings.Contains(why, "not ready: "):
+		return "too_weak" // the paren form and guardFault's colon form ("not ready: route guard (no town portal)")
 	}
 	return ""
 }

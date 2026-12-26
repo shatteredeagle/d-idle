@@ -3,7 +3,12 @@ package bot
 import (
 	"encoding/json"
 	"os"
+	"sort"
+	"strconv"
 	"strings"
+
+	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/d2"
 )
 
 // Lifetime counters for the "minute" line. observer.kills counts since the bot process started; the minute line's
@@ -49,4 +54,88 @@ func (r *Runner) lifetimeKills(name string) int64 {
 		}
 	}
 	return total
+}
+
+// refusalTally turns the explain ring's per-reason refusal counts (explain.go; they restart when a refusal changes or
+// is pruned) into cumulative totals for the minute line, so a per-hour rate is the difference of two lines. Counts
+// that happen and vanish inside one minute are missed, so the totals are a lower bound (U, not checked live).
+type refusalTally struct {
+	seen  map[string]refusalSeen // last ring state per ring key
+	total map[string]int         // cumulative by ring key ("step:<need>", "hold:<need>")
+}
+
+type refusalSeen struct {
+	code  string
+	need  string
+	count int
+}
+
+// update folds the ring into the totals. Same key and same reason with a count that did not drop adds the difference;
+// anything else is a new refusal run and adds its whole count.
+func (t *refusalTally) update(refs map[string]*ExplainRefusal) {
+	if t.seen == nil {
+		t.seen, t.total = map[string]refusalSeen{}, map[string]int{}
+	}
+	for k, e := range refs {
+		if !strings.HasPrefix(k, "step:") && !strings.HasPrefix(k, "hold:") {
+			continue
+		}
+		prev, ok := t.seen[k]
+		add := e.Count
+		if ok && prev.code == e.Code && prev.need == e.Need && e.Count >= prev.count {
+			add = e.Count - prev.count
+		}
+		t.seen[k] = refusalSeen{code: e.Code, need: e.Need, count: e.Count}
+		if add > 0 {
+			t.total[k] += add
+		}
+	}
+}
+
+// minuteKV is "refusedStep", "refusedHold" (cumulative sums) and "refusedBy" (sorted "step:<need>:n,hold:<need>:n", no spaces or equals so slog never quotes it),
+// nothing before the first refusal so a quiet line is unchanged.
+func (t *refusalTally) minuteKV() []any {
+	if len(t.total) == 0 {
+		return nil
+	}
+	keys := make([]string, 0, len(t.total))
+	step, hold := 0, 0
+	for k, n := range t.total {
+		keys = append(keys, k)
+		if strings.HasPrefix(k, "step:") {
+			step += n
+		} else {
+			hold += n
+		}
+	}
+	sort.Strings(keys)
+	parts := make([]string, len(keys))
+	for i, k := range keys {
+		parts[i] = k + ":" + strconv.Itoa(t.total[k])
+	}
+	return []any{"refusedStep", step, "refusedHold", hold, "refusedBy", strings.Join(parts, ",")}
+}
+
+// weaponStater is the optional part of a Fighter that classifies the worn weapon (combat.Fighter.WeaponState).
+type weaponStater interface {
+	WeaponState(snap *d2.Snapshot) combat.WeaponState
+}
+
+// weaponKV is "weapon" and "ammo" for the minute line (UNKNOWN when the Fighter cannot say, never a guess).
+func (r *Runner) weaponKV(s *d2.Snapshot) []any {
+	ws := combat.WeaponState{Kind: combat.WeaponUnknown}
+	if w, ok := r.d.Fighter.(weaponStater); ok {
+		ws = w.WeaponState(s)
+	}
+	return []any{"weapon", ws.Kind, "ammo", ws.AmmoText()}
+}
+
+// refusalKV adds the refusal totals and the escape-blocked total to the minute line. Caller holds obMu.
+func (r *Runner) refusalKV() []any {
+	x := &r.explain
+	x.mu.Lock()
+	r.ob.refTally.update(x.refs)
+	x.mu.Unlock()
+	kv := r.ob.refTally.minuteKV()
+	return kv
 }

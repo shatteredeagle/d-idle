@@ -47,3 +47,7 @@ paused-minutes: rowmetrics --panel prints per arm the count of "paused after too
 - [x] #3 Lab note on the arm recipe in the probe page (owner decision 2026-12-22)
 - [ ] #4 Live check: rowmetrics --panel on the SXB6115 log reports paused_min about 2690 (live check)
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): NOT-EXERCISED. The SXB6115 bot log (night-2026-12-18-L) is gone (only json/ledger remain) and no stored 12-23/12-24 Earned arm contains 'paused after too many deaths' (0 in 7 arms read: SXBT6713, SXD26733, SXB26712, SXN26708, SXS26704, SXA6116, SXX26728). rowmetrics --panel shows the pause column as '-' for SXN26709. Needs an arm log with a pause line (any pin).

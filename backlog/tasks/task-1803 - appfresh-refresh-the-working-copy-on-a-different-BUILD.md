@@ -1,7 +1,7 @@
 ---
 id: TASK-1803
 title: 'appfresh: the app refreshes its working copy when the BUILD stamp differs'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 1803000
 card: "appfresh"
 no_milestone: "follows macrelease line"
 branch: agent/appfresh
-lane: later
+lane: parked
 verified: offline
 live_check: "Mac mini, signed app: install the app, then install a build with the same VERSION but a different BUILD stamp over it; success: the working copy is refreshed (bundle.prev appears and the BUILD file equals the new stamp), a second start with the same BUILD does not refresh; run with the next notarization drill (docs/research/mac-installer-2026-12-04.md rule table)"
 owns:
@@ -33,6 +33,7 @@ result: "Equal VERSION no longer hides a newer didle: macapp.sh writes BUILD, di
 exclusive: []
 contracts: []
 controls: "free: no new tunable, a packaging stamp"
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Mac mini signed-app check; reopen at the next tagged release checklist"
 ---
 
 ## Description

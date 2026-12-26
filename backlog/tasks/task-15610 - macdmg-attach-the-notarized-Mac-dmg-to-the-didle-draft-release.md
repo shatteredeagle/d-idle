@@ -1,7 +1,7 @@
 ---
 id: TASK-15610
 title: 'macdmg: attach the notarized Mac dmg to the didle draft release'
-status: Verify
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-07T22:00:00Z'
@@ -17,8 +17,8 @@ ordinal: 734100
 card: "macdmg"
 no_milestone: "follows macrelease line"
 branch: agent/macdmg2112
-lane: later
-lane_note: "waits on a release build with a notarized Mac app (owner step: signing and notarization)"
+lane: parked
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): needs a tagged didle release build where mac-sign ran; reopen at the next tagged release"
 live_check: "On the next tagged didle release build where mac-sign ran: the build job places d.idle-<version>.dmg in didle-out and in SHA256SUMS, and tools/didle-release-files.sh passes with 8 files in the draft job; success: the draft release lists the dmg and the checksum line matches. (release.json is 0.1.10 rc; the owner has not run a notarized Mac download yet.)"
 verified: U
 owns:

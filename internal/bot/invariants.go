@@ -59,6 +59,7 @@ var invRows = []invRow{
 	{Name: "dead-no-respawn", Secs: 60, GapSec: 300, Why: "the hero reads dead for Secs and the death overlay has not been continued (no Esc since the death): the recovery is not acting"},
 	{Name: "verdict-no-action", Count: 3, GapSec: 300, Why: "Count safety verdicts were taken in a row while no safety action was sent (safetylat: a verdict opens, a send closes it; a cancel storm that never answers)"},
 	{Name: "no-state-read", Secs: 30, GapSec: 300, Why: "more than Secs between two ticks while the hero was in the field: no snapshot was read for that long (RN6181: 129 virtual minutes among 12 hostiles, then dead)"},
+	{Name: "call-stall", Hard: true, Secs: 600, GapSec: 600, Why: "more than Secs between two ticks while the hero was in the field: one call ran that long on the virtual clock (SXPC6683: a d2dctl.approach hot loop, 33383 virtual s, hero died). no-state-read (30 s) reports every silence, soft; this row is the same gap at a length no ordinary call reaches, and is Hard because the since-timers restart across it (invStepGap) and would otherwise mute mode-no-exit and xp-frozen. Fires once per gap"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
 	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
 	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
@@ -123,6 +124,13 @@ const lifeZeroRespawnGrace = 20 * time.Second
 // runs on a valid in-game snapshot, so the out-of-game stretch shows as a gap. The stats read 0 for a few seconds
 // after it, so the gap starts the same grace as a death.
 const invReentryGap = 5 * time.Second
+
+// invStepGap is the silence between two ticks past which the since-timers restart. The virtual clock is time-compressed
+// (about 12x wall, 33383 s in 4.5 wall minutes in SXPC6683) and invTick only runs between blocked input calls, so one call
+// that blocks across a death and a fresh-game relaunch moves "now" by hours with no tick in between. That time is
+// already reported by no-state-read (same value as its Secs); counting it again as "no progress" in mode-no-exit,
+// xp-frozen, no-earn and the other since-timers is noise. A real stall is consecutive ticks and still accumulates.
+const invStepGap = 30 * time.Second
 
 // invFacts is everything one tick needs; built from the snapshot and loop state by (*Runner).invTick.
 type invFacts struct {
@@ -358,10 +366,18 @@ func (m *invMon) tick(f invFacts) []invHit {
 	if !m.lastTick.IsZero() && gap >= invReentryGap {
 		m.deadAt, m.zeroSince = f.now, time.Time{}
 	}
+	if !m.lastTick.IsZero() && gap > invStepGap {
+		m.lowSince, m.tpSince, m.resupSince, m.packSince, m.auraOffSince, m.summonSince = time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}
+		m.deadSince, m.poorSince = time.Time{}, time.Time{}
+		m.modeSince, m.xpAt, m.earnSince = f.now, f.now, f.now
+	}
 	m.lastTick = f.now
 	m.lastField = !f.inTown
 	var raw []invHit
 	hit := func(name, format string, a ...any) { raw = append(raw, invHit{name, fmt.Sprintf(format, a...)}) }
+	if r := invRowOf("call-stall"); wasField && gap > r.dur() {
+		hit(r.Name, "no tick for=%ds area=%d state=%s step=%q dead=%v hostiles=%d", int(gap.Seconds()), f.area, f.state, f.step, f.dead, f.hostiles)
+	}
 	if r := invRowOf("no-state-read"); wasField && gap > r.dur() {
 		hit(r.Name, "no tick for=%ds area=%d state=%s step=%q dead=%v hostiles=%d", int(gap.Seconds()), f.area, f.state, f.step, f.dead, f.hostiles)
 	}
@@ -683,7 +699,7 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 
 // invStallRow reports the three stall rows of card stallinv: their hits also go to the decision journal.
 func invStallRow(name string) bool {
-	return name == "dead-no-respawn" || name == "verdict-no-action" || name == "no-state-read"
+	return name == "dead-no-respawn" || name == "verdict-no-action" || name == "no-state-read" || name == "call-stall"
 }
 
 // driftReader is the leveler's build-drift check (leveler.Leveler.Drift): "" when the hero's base points are the

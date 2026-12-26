@@ -1,7 +1,7 @@
 ---
 id: TASK-75491
 title: 'bossreadydoc: document quests[].bossReady in watch-api.md'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T02:39:00Z'
@@ -25,7 +25,7 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
-evidence: "read bossready.go, desk.go, plandata/boss_levels.go; tools/preflight-local.sh; merge 70419f1cc4 of agent/bossreadydoc on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "read bossready.go, desk.go, plandata/boss_levels.go; tools/preflight-local.sh; merge 70419f1cc4 of agent/bossreadydoc on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open; verified offline 2026-12-25 (verifysprint): docs/watch-api.md bossReady section present (line 141); merge 70419f1cc4"
 ---
 
 ## Description
@@ -37,5 +37,5 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 docs/watch-api.md has a bossReady section that matches internal/questboard/bossready.go and desk.go
-- [ ] #2 Live check: none needed (docs only) (live check)
+- [x] #2 Live check: none needed (docs only) (live check)
 <!-- AC:END -->
