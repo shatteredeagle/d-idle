@@ -1,10 +1,11 @@
 ---
 id: TASK-75861
 title: 'minuteredfix: TestMinuteLineWeaponAmmo needs game tables CI does not have'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T01:57:00Z'
+updated_date: '2026-12-26T03:13:00Z'
 labels:
   - bot
   - bug
