@@ -231,21 +231,43 @@ func TestAutoAllocFollowsBuildTwoClasses(t *testing.T) {
 	}
 }
 
-func TestAutoAllocHoldsUnsupportedAttackAndSpendsNext(t *testing.T) {
-	f := newAllocFake(d2.Paladin)
-	f.p.Level, f.p.SkillPoints = 18, 1
-	f.builds["pal_a"] = []string{"Blessed Hammer", "Might"}
-	d := f.desk(t, "")
-	d.SetBuild("pal_a", false)
-	if got := d.AutoAllocOnce(context.Background()); got != "skill Might" {
-		t.Fatalf("got %q", got)
-	}
-	v := d.BuildView()
-	if len(v.Held) != 1 || v.Held[0].Skill != "Blessed Hammer" || !strings.Contains(v.Held[0].Reason, "cannot use yet") {
-		t.Errorf("held %+v", v.Held)
-	}
-	if !v.State.Locked || v.Respec.Available || v.Respec.Price <= 0 {
-		t.Errorf("view %+v", v)
+// A held skill row holds the rest of the skill rows (builddrift 8330 hold rule, 75856): the later row is not spent, stat
+// steps still are, and the later row follows once the held one is released.
+func TestAutoAllocHeldRowHoldsLaterSkillRows(t *testing.T) {
+	for _, c := range []struct {
+		class       d2.Class
+		build, held string
+		later       string
+	}{
+		{d2.Paladin, "pal_a", "Blessed Hammer", "Might"},
+		{d2.Sorceress, "sor_a", "Fire Ball", "Warmth"},
+	} {
+		f := newAllocFake(c.class)
+		f.p.Level, f.p.SkillPoints, f.p.StatPoints = 18, 1, 0
+		if c.class == d2.Sorceress {
+			f.p.Skills = []d2.Skill{{ID: 36, Level: 1}} // Fire Bolt, the prerequisite of Fire Ball
+		}
+		f.builds[c.build] = []string{c.held, c.later}
+		d := f.desk(t, "")
+		d.SetBuild(c.build, false)
+		if got := d.AutoAllocOnce(context.Background()); got != "" {
+			t.Fatalf("%s: a later row took the point of a held row: %q", c.build, got)
+		}
+		v := d.BuildView()
+		if len(v.Held) != 1 || v.Held[0].Skill != c.held || !strings.Contains(v.Held[0].Reason, "cannot use yet") {
+			t.Errorf("%s: held %+v", c.build, v.Held)
+		}
+		// Stat steps keep going while the skill row is held.
+		f.builds[c.build] = []string{c.held, "+vit", c.later}
+		f.p.StatPoints = 1
+		if got := d.AutoAllocOnce(context.Background()); got != "stat vit" {
+			t.Fatalf("%s: stat step: %q", c.build, got)
+		}
+		// Released when the game allows it: the held row goes first, the later row after it, in table order.
+		f.prereq = map[string]bool{c.held: true}
+		if got := d.AutoAllocOnce(context.Background()); got != "skill "+c.held {
+			t.Fatalf("%s: released row: %q", c.build, got)
+		}
 	}
 }
 
