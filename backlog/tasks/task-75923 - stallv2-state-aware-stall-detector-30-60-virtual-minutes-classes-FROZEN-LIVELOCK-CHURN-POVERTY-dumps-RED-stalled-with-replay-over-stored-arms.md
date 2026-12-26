@@ -26,7 +26,7 @@ owns:
   - "tools/provingground/andyrecert.sh"
 exclusive: []
 contracts: []
-result: 'stall v2 (budget stall_v2 + stall_lines 30, wait 180, min 60, silent 8 wall min) in cmd/d2scenario/stall.go; v1 unchanged behind stall_lines alone. Replay on the final code, 131 stored arms: fired 20, true 17, false 0, benign 3, delay median/max 32/185 virtual min, classes CHURN 16 POVERTY 1 (same as stallreplay.py). Widened owns: internal/scenario/scenario.go (Budget fields stall_v2, stall_wait_lines, stall_min_lines, stall_silent_min), tools/provingground/andyrecert.sh (RUN.txt gets "RED-stalled CLASS"). Not verified live; no dumps-on-fire yet (follow-up).'
+result: 'stall v2 (budget stall_v2 + stall_lines 30, wait 180, min 60, silent 8 wall min) in cmd/d2scenario/stall.go; v1 unchanged behind stall_lines alone. Replay on the final code, 131 stored arms: fired 20, true 17, false 0, benign 3, delay median/max 32/185 virtual min, classes CHURN 16 POVERTY 1 (same as stallreplay.py). Widened owns: internal/scenario/scenario.go (Budget fields stall_v2, stall_wait_lines, stall_min_lines, stall_silent_min), tools/provingground/andyrecert.sh (RUN.txt gets "RED-stalled CLASS"). LIVELOCK: not seen in stored data (synthetic test only). min_lines is 120 while clvl <= 5, else 60; replay with that floor: fired 20, true 17, false 0, benign 3, delay median/max 32/280 (SXAM6212 still fires, at row 119, because it stayed stuck at clvl 3 past the floor). Not verified live; no dumps-on-fire yet (follow-up).'
 evidence: 'go test -short -count=1 -p 1 ./cmd/d2scenario ./internal/scenario; go test -run TestStallV2ReplayStoredArms ./cmd/d2scenario (not short); python3 -I tools/provingground/stallreplay.py --windows 30 --wait-bound 180'
 ---
 

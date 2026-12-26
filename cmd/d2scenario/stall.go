@@ -50,6 +50,8 @@ const (
 	stallSilent   = "SILENT"   // no minute line for the silent bound (wall gap)
 
 	stallV2MinLines  = 60
+	stallV2EarlyMin  = 120 // while clvl <= stallV2EarlyClvl: early game is slow (SXAM6212 fired at clvl 3 and went on to clvl 19)
+	stallV2EarlyClvl = 5
 	stallV2WaitLines = 180
 	stallV2SilentMin = 8 // stored arms: longest gap between minute lines 4.64 wall min (131 arms), none at 5 or more
 	stallClassRows   = 60
@@ -184,7 +186,7 @@ func (k *stallStop) observeV2(r stallRow) bool {
 	} else {
 		k.act++
 	}
-	if k.lines < k.minLines || (k.act < k.window && k.wait < k.waitBound) {
+	if k.lines < k.minLines || (r.Clvl <= stallV2EarlyClvl && k.lines < max(k.minLines, stallV2EarlyMin)) || (k.act < k.window && k.wait < k.waitBound) {
 		return false
 	}
 	k.fire(k.classify())

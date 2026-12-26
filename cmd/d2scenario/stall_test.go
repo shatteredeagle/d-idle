@@ -278,11 +278,11 @@ func TestStallV2WaitIsExemptUntilBound(t *testing.T) {
 func TestStallV2MinLinesAndProgressSignals(t *testing.T) {
 	k := stallStopFor(v2budget())
 	for i := 0; i < stallV2MinLines-1; i++ {
-		if k.Observe(v2row(i, 100, "other", nil)) {
+		if k.Observe(v2row(i, 100, "other", func(r *stallRow) { r.Clvl = 10 })) {
 			t.Fatalf("fired inside the first %d lines (%d)", stallV2MinLines, i)
 		}
 	}
-	if !k.Observe(v2row(60, 100, "other", nil)) {
+	if !k.Observe(v2row(60, 100, "other", func(r *stallRow) { r.Clvl = 10 })) {
 		t.Fatal("no fire at the minimum")
 	}
 	// gold and kills are progress in v2
@@ -401,5 +401,21 @@ func TestStallV2ReplayStoredArms(t *testing.T) {
 	t.Logf("replay: fired %d true %d false %d benign %d delay median/max %d/%d virtual min, classes %v", fired, truth, falsef, benign, med, mx, classes)
 	if falsef != 0 {
 		t.Fatalf("%d false fires", falsef)
+	}
+}
+
+func TestStallV2EarlyGameFloor(t *testing.T) {
+	for _, c := range []struct {
+		clvl int
+		want bool
+	}{{3, false}, {10, true}} {
+		k := stallStopFor(v2budget())
+		fired := false
+		for i := 0; i < 100; i++ {
+			fired = k.Observe(v2row(i, 100, "other", func(r *stallRow) { r.Clvl = c.clvl })) || fired
+		}
+		if fired != c.want {
+			t.Errorf("clvl %d: fired %v after 100 stalled lines, want %v", c.clvl, fired, c.want)
+		}
 	}
 }
