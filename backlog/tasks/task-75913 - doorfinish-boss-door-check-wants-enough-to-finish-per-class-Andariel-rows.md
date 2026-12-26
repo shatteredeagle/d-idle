@@ -1,10 +1,11 @@
 ---
 id: TASK-75913
 title: 'doorfinish: boss door check wants enough to finish, per class, Andariel rows'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:41:00Z'
+updated_date: '2026-12-26T17:40:00Z'
 labels:
   - bot
   - bot-fix
