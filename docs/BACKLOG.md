@@ -2524,6 +2524,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - paldoorknob: boss.pullMinPotions dark knob for the paldoorproof A/B (TASK-75822, merged 2026-12-26, acceptance 2 of 3): merged-ready offline, not verified live: dark knob boss.pullMinPotions (default 0 = row value) for pullMinPotionsTunable rows (Paladin Andariel); CFG-hash-moving <!--sg:agent/paldoorknob-->
 - paldoorarms: arms for the paldoorproof knob pair (TASK-75890, merged 2026-12-26, acceptance 2 of 2): merged, not verified live: two arms for the paldoorproof pair in arms.txt; knobs3way 0 violations, recipecheck 0 refusals on a throwaway recipe; nothing run <!--sg:agent/paldoorarms-->
 - ammofirst: ammo is part of the kit for a launcher or thrower hero (knob town.ammoFirst, dark) (TASK-75863, merged 2026-12-26, acceptance 4 of 4): merged, not verified live; knob town.ammoFirst default 0 (dark). Hero side: town.AmmoFirst(snap, act) returns AmmoNeed{Gold, Empty} ... <!--sg:agent/ammofirst-->
+- segrows: S2 segment scenario rows from earned saves (Act 2 entry, Barbarian clvl 19 start) so one answer takes minutes (TASK-75892, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26d-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

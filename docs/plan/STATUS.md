@@ -374,6 +374,7 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
+| segrows | proposed | - | `tools/provingground/scenarios/segments.json`<br>`tools/provingground/golden/setup-segments.tsv` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -425,6 +426,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7a5e531336 12-26 09:25 `Merge agent/lab-cards-2026-12-26d: segrows: card for S2 segment rows from earned saves` (lab-cards-2026-12-26d)
 - f043c3b7ee 12-26 04:13 `Merge agent/ammofirst: Merge branch 'main' into ammofirst` (ammofirst)
 - b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
 - 7d2c3631d0 12-26 04:04 `Merge agent/paldoorarms: paldoorarms: arms for the paldoorproof knob pair` (paldoorarms)
@@ -434,5 +436,4 @@
 - 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
 - 8fcc2fa473 12-26 03:23 `Merge origin/main into agent/paldoorknob` (-)
 - 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
-- e87bc0c7b7 12-26 03:03 `Merge agent/stallhot: Merge branch 'main' into stallhot` (stallhot)
 <!-- statusgen:end -->
