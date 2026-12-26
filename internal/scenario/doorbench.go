@@ -18,6 +18,40 @@ const DoorSeedBlock = "baseline"
 // doorRepeatBlock is the one other block allowed: the repeat arm of the no-op trust test (noop-b) runs new seeds.
 const doorRepeatBlock = "slot2"
 
+// DoorSeedsKey is the register entry of data/seeds/heldout.d/doorbench.json that holds the door bench seed blocks.
+const DoorSeedsKey = "doorbench_andariel"
+
+// SplitDoorRef splits VARIANT@BLOCK: the variant unchanged, only its seed block replaced by the registered BLOCK. A plain
+// VARIANT has block "".
+func SplitDoorRef(ref string) (variant, block string, err error) {
+	variant, block, at := strings.Cut(ref, "@")
+	if at && (block == "" || !validID(block) || strings.ContainsAny(block, ".-")) {
+		return "", "", fmt.Errorf("doorbench: %q: block name %q is not a block name", ref, block)
+	}
+	return variant, block, nil
+}
+
+// LoadDoorSeedBlocks reads the registered seed blocks of the door bench (block name to seeds). The register must carry
+// registered_before_any_run, as the driver requires.
+func LoadDoorSeedBlocks(path string) (map[string][]int, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var f map[string]struct {
+		Registered bool             `json:"registered_before_any_run"`
+		Seeds      map[string][]int `json:"seeds"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	e := f[DoorSeedsKey]
+	if !e.Registered || len(e.Seeds) == 0 {
+		return nil, fmt.Errorf("%s: no registered %s seeds", path, DoorSeedsKey)
+	}
+	return e.Seeds, nil
+}
+
 // DoorVariants is data/doorbench/variants.json: the switches of the Andariel door bench (card doorvariants), one row of
 // the bench replayed with one variant applied. No variant adds a knob (lever freeze, owner 2026-12-20): a variant only
 // sets scenario fields and existing knobs the runner already reads.
@@ -25,6 +59,8 @@ type DoorVariants struct {
 	Version  string                 `json:"version"`
 	Note     string                 `json:"note,omitempty"`
 	Variants map[string]DoorVariant `json:"variants"`
+	// SeedBlocks is the register of LoadDoorSeedBlocks; Apply needs it for VARIANT@BLOCK names and refuses them without it.
+	SeedBlocks map[string][]int `json:"-"`
 }
 
 // DoorVariant is one switch setting.
@@ -136,11 +172,20 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 	setKnob := map[string]string{}
 	var build, stageBy string
 	var stages []string
-	for _, n := range names {
+	var ids []string
+	for _, ref := range names {
+		n, block, err := SplitDoorRef(ref)
+		if err != nil {
+			return Scenario{}, err
+		}
 		dv, ok := v.Variants[n]
 		if !ok {
 			return Scenario{}, fmt.Errorf("doorbench: unknown variant %q (have %s)", n, strings.Join(v.Names(), ", "))
 		}
+		if block != "" && len(v.SeedBlocks[block]) == 0 {
+			return Scenario{}, fmt.Errorf("doorbench: %s: seed block %q is not registered (have %s)", ref, block, blockNames(v.SeedBlocks))
+		}
+		ids = append(ids, strings.Replace(ref, "@", "_at_", 1))
 		if dv.Blocked != "" {
 			return Scenario{}, fmt.Errorf("doorbench: variant %s is blocked: %s", n, dv.Blocked)
 		}
@@ -170,7 +215,7 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 		}
 	}
 	s.Pre = pre
-	s.ID = base.ID + ".door." + strings.Join(names, ".")
+	s.ID = base.ID + ".door." + strings.Join(ids, ".")
 	s.Variant = strings.Join(names, ".")
 	if len(stages) > 0 {
 		s.Pre.BenchStage = s.Pre.FromSave != ""
@@ -217,4 +262,13 @@ func mergeStage(pre *Pre, st *DoorStage, prev, name string) error {
 		pre.MercLevel = st.MercLevel
 	}
 	return nil
+}
+
+func blockNames(m map[string][]int) string {
+	n := make([]string, 0, len(m))
+	for k := range m {
+		n = append(n, k)
+	}
+	sort.Strings(n)
+	return strings.Join(n, ", ")
 }
