@@ -1,6 +1,6 @@
 # PR candidate evidence pack: ladder PR 4, a headless runner owns the World and its tick
 
-> status: local candidate, UNPOSTED (card pr4prep, 2026-12-25). Scope: [../upstream/pr4-scope-2026-12-24.md](../upstream/pr4-scope-2026-12-24.md) section 5. Plan: [upstream-1-5-scenario-runner-plan.md](upstream-1-5-scenario-runner-plan.md). Format follows [pr-ladder3-statehash-evidence-pack.md](pr-ladder3-statehash-evidence-pack.md). Nothing is pushed to GitHub or posted; the branch is on the private remote only. Two independent verifier passes ran (2026-12-25 READY AFTER NAMED FIXES; 2026-12-26 pass 2 CLEAN after small fixes); both sets of fixes are applied in `3e7532913` (below).
+> status: POSTED as upstream #1309 (2026-12-26); CodeRabbit round 1 answered, head `ce5bb1138` (card pr4prep, 2026-12-25). Scope: [../upstream/pr4-scope-2026-12-24.md](../upstream/pr4-scope-2026-12-24.md) section 5. Plan: [upstream-1-5-scenario-runner-plan.md](upstream-1-5-scenario-runner-plan.md). Format follows [pr-ladder3-statehash-evidence-pack.md](pr-ladder3-statehash-evidence-pack.md). The PR is #1309 on the upstream repo, head on the user fork and the private remote. Two independent verifier passes ran (2026-12-25 READY AFTER NAMED FIXES; 2026-12-26 pass 2 CLEAN after small fixes); both sets of fixes are applied in `3e7532913` (below).
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 
@@ -83,3 +83,12 @@ Title: `tests: a headless runner owns the World and its tick, and setup operatio
 **Commands (not run):** `git -C <wt-ladder4> push <the user GitHub fork remote> ladder4-runner`; `gh pr create -R psi29a/d2decomped --head shatteredeagle:ladder4-runner --title "<title above>" --body-file <the draft above>`.
 
 Re-run checklist (worker host, nice 19): `cmake -S . -B build-l4 -G Ninja -DCMAKE_BUILD_TYPE=Release -DD2D_BUILD_APPS=ON -DD2D_BUILD_TOOLS=OFF -DD2D_BUILD_TESTS=ON`, `ninja -C build-l4 test_runner_setup test_runner_twice test_runner_procs test_runner_includes test_world_determinism test_state_hash test_state_hash_procs`, then each from `build-l4/tests` with `D2_MPQ_DIR` set.
+
+## Posted state and CodeRabbit round 1 (2026-12-26)
+
+- **#1309 POSTED** at `3e7532913`. CodeRabbit left 10 inline comments (all Minor except one Major) and a summary (merge risk moderate). No human comment, no steward label.
+- **Round 1 fix:** one commit amended, head now `ce5bb1138` on upstream main `dcffb927d` (V `git ls-remote` on the private remote and the user fork), diff `12 files changed, 1140 insertions` before the round; tests only, still no engine edit.
+- **All 10 fixed, none declined:** drive() uses session ticks for callbacks and labels and ends on a checkpoint after an early stop; give refuses a drop that lands on another level and applies `identified` both ways; goto refuses cells outside the map; set_points refuses negatives other than -1; quest words 1 to 6 run the debug verb's join and chain; the character's expansion flag follows the scenario; the World clock starts at the origin before enter(); the seal latches before the first tick. Tests added for each (V).
+- **Found while fixing:** an origin of 0 hashes differently from other origins (0 reads as unset in some World times, U); origins 40 and 999 match 2400 (V). The Scenario comment says to keep the origin above 0.
+- **Re-run on `ce5bb1138` (V):** the four runner tests, `test_world_determinism`, `test_state_hash`, `test_state_hash_procs` exit 0; `pr_guard` 0 FAIL, 0 WARN; `presubmit --quick` 1 FAIL (the known GCC 16 `test_d2s.cpp` one), 17 WARN as before.
+- Threads were answered, not resolved (CodeRabbit resolves fixed ones; the lead resolves later).
