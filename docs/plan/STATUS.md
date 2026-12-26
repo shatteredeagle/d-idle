@@ -426,6 +426,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 95b8c2457c 12-26 09:25 `Merge agent/pr4pack: pr4pack: #1309 CodeRabbit round 2, head 2792478ac` (pr4pack)
 - 7a5e531336 12-26 09:25 `Merge agent/lab-cards-2026-12-26d: segrows: card for S2 segment rows from earned saves` (lab-cards-2026-12-26d)
 - f043c3b7ee 12-26 04:13 `Merge agent/ammofirst: Merge branch 'main' into ammofirst` (ammofirst)
 - b0d75ea6be 12-26 04:09 `Merge branch 'main' into ammofirst` (-)
@@ -435,5 +436,4 @@
 - 48f90ad92c 12-26 03:34 `Merge branch 'main' into paldoorknob` (-)
 - 2ee63a1eef 12-26 03:26 `Merge agent/approachcap: Merge branch 'main' into approachcap` (approachcap)
 - 8fcc2fa473 12-26 03:23 `Merge origin/main into agent/paldoorknob` (-)
-- 8311bbe5f8 12-26 03:22 `Merge branch 'main' into approachcap` (-)
 <!-- statusgen:end -->
