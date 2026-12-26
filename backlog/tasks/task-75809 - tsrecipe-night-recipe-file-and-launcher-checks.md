@@ -1,10 +1,11 @@
 ---
 id: TASK-75809
 title: 'tsrecipe: night recipe file and launcher checks'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:32:00Z'
+updated_date: '2026-12-26T03:38:00Z'
 labels:
   - ops
   - feature

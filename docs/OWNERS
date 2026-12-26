@@ -528,9 +528,6 @@ tools/provingground/backfill_test.py  credit-runner  tsbackfill
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  live-agent  necro-ab
-tools/provingground/recipecheck.py  credit-runner  tsrecipe
-tools/provingground/recipecheck_test.py  credit-runner  tsrecipe
-tools/provingground/recipes/  credit-runner  tsrecipe
 tools/provingground/rowmetrics.py  credit-runner  tspanelflat
 tools/provingground/rowmetrics_test.py  credit-runner  tspanelflat
 tools/provingground/scenarios/  credit-runner  dxsetupflip
