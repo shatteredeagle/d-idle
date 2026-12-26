@@ -374,7 +374,6 @@
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
-| pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | paldoorarms | proposed | - | `tools/provingground/arms.txt` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

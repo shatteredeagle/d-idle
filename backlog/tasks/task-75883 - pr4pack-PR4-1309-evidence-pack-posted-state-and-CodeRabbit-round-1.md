@@ -1,10 +1,11 @@
 ---
 id: TASK-75883
 title: 'pr4pack: PR4 (#1309) evidence pack, posted state and CodeRabbit round 1'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T06:45:00Z'
+updated_date: '2026-12-26T09:37:00Z'
 labels:
   - docs
   - upstream-pr
