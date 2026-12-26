@@ -3,7 +3,7 @@
 # queue and CI catch (card prequeue, TASK-75924; docs/prequeue.md). Steps, independent ones in parallel, everything at nice 19:
 #   preflight  tools/preflight-local.sh (owns, cardstate, leakcheck, hygiene, windows-check, gofmt, ...), its sentinel and shell-test
 #              parts skipped (PREFLIGHT_SKIP) because the next two steps do them better
-#   go         vet + `go test -short -p 1` of the packages the diff touches PLUS their reverse dependencies, then the sentinel tests
+#   go         vet + `go test -short -p 1 (4 on the host, 8 cloud)` of the packages the diff touches PLUS their reverse dependencies, then the sentinel tests
 #              (tools/preflight-sentinels.txt, plus scenario / knob / wiring checks chosen by the changed paths), all through the
 #              CI-equivalent env of the merge gate (no game tables, D2_MPQ_DIR nonexistent, GOFLAGS -skip=^TestFloorsReport$)
 #   tooltests  changed tool tests (tools/*_test.sh, test_*.py, ...) with a process-count guard: a test that leaves a process behind
@@ -97,36 +97,42 @@ pkgs=$(printf '%s\n' "$affected" | grep . | tr '\n' ' ')
 sent=""   # lines of the go script
 add() { sent="$sent
 $1"; }
+addtest() { # addtest PKG...: whole-package tests of the packages not already in the affected list
+	local p l=""; for p in "$@"; do case " $pkgs " in *" $p "*) ;; *) l="$l $p" ;; esac; done
+	[ -n "$l" ] && add "t go test -short -count=1 -p $P$l"
+	return 0
+}
+case $mode in local) P=1 ;; host) P=4 ;; cloud) P=8 ;; esac
 if printf '%s\n' "$changed" | grep -qE '\.go$|^data/|knobs' && [ -f tools/preflight-sentinels.txt ]; then
 	while IFS=$'\t' read -r sp sr; do
 		case $sp in ""|"#"*) continue ;; esac
 		case " $pkgs " in *" $sp "*) continue ;; esac
-		add "t go test -short -count=1 -p 1 -run '^($sr)\$' $sp"
+		add "t go test -short -count=1 -p $P -run '^($sr)\$' $sp"
 	done <tools/preflight-sentinels.txt
 fi
 scen='^(tools/provingground/|data/seeds/|internal/scenario/|cmd/d2scenario/|internal/plandata/|internal/combat/classdata/)'
 if printf '%s\n' "$changed" | grep -qE "$scen"; then # doorbarb: a tiers.json row; TestTiersCoverEveryScenario is in the list above
-	add "t go test -short -count=1 -p 1 ./internal/scenario ./cmd/d2scenario"
+	addtest ./internal/scenario ./cmd/d2scenario
 	add "t go run ./cmd/d2scenario validate"
 	add "t go run ./cmd/d2scenario setup-golden"
 	add "t go run ./cmd/d2scenario smoke"
 fi
 if printf '%s\n' "$changed" | grep -qE '^(internal/env/|release/|cmd/effcfg/|docs/knobs\.md|internal/resource/|internal/effcfg/|tools/knobdump/|data/darklaunch)'; then
-	add "t go test -short -count=1 -p 1 ./tools/knobdump ./internal/effcfg"
+	addtest ./tools/knobdump ./internal/effcfg
 	add "t go run ./cmd/effcfg --app --check"
 fi
 iface=$(git diff -U0 "$mb" HEAD -- '*.go' | grep -cE '^\+[^+].*[[:space:]]interface[[:space:]]*\{')
 if [ "$iface" != 0 ] || printf '%s\n' "$changed" | grep -qE '^(internal/bot/|internal/combat/|cmd/d2bot/)'; then
 	# the wiring slice of tools/ci/gowhole-early.sh: a type that stopped satisfying an optional interface
 	add "t go vet ./cmd/d2bot ./internal/bot/... ./internal/combat/..."
-	add "t go test -short -count=1 -p 1 -run 'Wiring|Satisf|Adapter|Production' ./cmd/d2bot ./internal/bot/... ./internal/combat/..."
+	add "t go test -short -count=1 -p $P -run 'Wiring|Satisf|Adapter|Production' ./cmd/d2bot ./internal/bot/... ./internal/combat/..."
 fi
 
 # the single sh script for the go step; t prints the wall time of each command and keeps going, the exit code is the sum
 go_script=""
 if [ "$npk" -gt 0 ]; then
 	go_script="t go vet $pkgs
-t go test -short -count=1 -p 1 $pkgs"
+t go test -short -count=1 -p $P $pkgs"
 fi
 go_script="t() { s=\$(date +%s); \"\$@\"; r=\$?; echo \"  [go] \$* : \$((\$(date +%s)-s))s rc=\$r\"; [ \$r = 0 ] || RC=1; return 0; }
 RC=0
@@ -152,7 +158,7 @@ fi
 
 if [ "$plan" = 1 ]; then
 	echo "base: $base (merge base ${mb:0:9}); changed files: $(printf '%s\n' "$changed" | wc -l), Go files: $nchanged_go"
-	echo "mode: $mode (host ${hostname_}); affected packages ($npk): ${pkgs:-none}"
+	echo "mode: $mode (host ${hostname_}), go -p $P; affected packages ($npk): $(echo $pkgs | cut -c1-300)"
 	echo "go script:"; printf '%s\n' "$go_script" | sed 's/^/  /'
 	echo "tool tests: $(echo $tests)"
 	echo "preflight: $pre, prove: $prove"
@@ -237,7 +243,7 @@ step_prove() {
 	for d in $gopk; do
 		names=$(git diff -U0 "$mb" HEAD -- "$d"/*_test.go | sed -n 's/^+func \(Test[A-Za-z0-9_]*\)(.*/\1/p' | paste -sd'|')
 		nm=""; [ -n "$names" ] && nm="-run '^($names)\$'"
-		local cmd="go test -short -count=1 -p 1 $nm ./$d"
+		local cmd="go test -short -count=1 -p $P $nm ./$d"
 		if run_go "$base_wt" "$cmd" >"$W/prove.base" 2>&1; then base_pass="$base_pass $d"; else tail -n 3 "$W/prove.base" | sed 's/^/    base: /'; fi
 		if ! run_go . "$cmd" >"$W/prove.br" 2>&1; then br_fail="$br_fail $d"; tail -n 6 "$W/prove.br" | sed 's/^/    branch: /'; fi
 	done
