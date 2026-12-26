@@ -1,7 +1,7 @@
 ---
 id: TASK-74382
 title: 'uiact: UI actions, first RC is more than read-only'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:58:00Z'
@@ -16,7 +16,8 @@ ordinal: 68740000
 card: "uiact"
 no_milestone: "ui RC track"
 branch: agent/uiact
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 verified: U
 evidence: "merged via queue #3182 (commit 2ca79be, 2026-12-13); not verified live"
 live_check: "against a real bot (ui/tools/realbot2.sh pattern) place, charter and cancel an order and flip an automation switch: success = the bot accepts each POST and the UI re-reads the new state"

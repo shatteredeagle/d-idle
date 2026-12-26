@@ -1,7 +1,7 @@
 ---
 id: TASK-75411
 title: 'codegraphdoc: codegraph verdict doc from the measurement worker reports'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:23:00Z'
@@ -16,7 +16,8 @@ ordinal: 69232000
 card: "codegraphdoc"
 no_milestone: "coordinator ready list 2026-12-22"
 branch: agent/codegraphdoc
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: offline
 result: "verdict doc written: tally of pilot and deploy measurements, coordinator summary checked (71 s init not matched: 42.6 to 47 s measured; no repo record of use on elapsed-clock, sltables, doorbench), decision card text proposed (keep as optional helper); offline, not verified live"

@@ -10,8 +10,7 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-15
-dependencies:
-  - TASK-75218
+dependencies: []
 priority: low
 ordinal: 69132000
 card: "necromerc"
