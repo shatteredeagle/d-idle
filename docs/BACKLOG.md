@@ -2530,6 +2530,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - snapkeep: the andyrecert wrapper keeps milestone snapshots and promotes Earned ones at the end (TASK-75898, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26f-->
 - attemptcause: boss attempt class reads the cancel cause (empty belt, no progress, death) (TASK-75897, merged 2026-12-26, acceptance 0 of 3): not started: card only <!--sg:agent/attemptcause-->
 - doorbarb: Barbarian door-bench template row (doorbench.andariel.barbarian.baseline) for the regression bisect (TASK-75894, merged 2026-12-26, acceptance 0 of 2) <!--sg:agent/lab-cards-2026-12-26e-->
+- labscope: gate scope rule so lab-data-only branches skip the whole-repo Go gates (ops repo) (TASK-75895, merged 2026-12-26, acceptance 2 of 3): ops repo agent/labscope-ops tip 66500c4ea: merge_classify answers lab-data (seed rows, arms files, scenario/campaign rows with no own-path Go reader), gate_scope prints lab-data, merge.sh skips the Go gates for it; data checks already run in hygiene. ... <!--sg:agent/labscope-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
