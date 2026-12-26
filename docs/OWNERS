@@ -590,12 +590,9 @@ tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  doorbarb
 tools/provingground/doorbench_test.sh  credit-runner  badvars
-tools/provingground/exp/README.md  credit-runner  expreport
 tools/provingground/exp/exp_test.py  credit-runner  expmanifest
 tools/provingground/exp/launch.sh  credit-runner  expmanifest
 tools/provingground/exp/manifest.py  credit-runner  expmanifest
-tools/provingground/exp/report.py  credit-runner  expreport
-tools/provingground/exp/report_test.py  credit-runner  expreport
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
 tools/provingground/golden/setup-banked.tsv  credit-runner  doorbarb
