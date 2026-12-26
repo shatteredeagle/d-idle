@@ -19,7 +19,7 @@ branch: agent/builddrift4
 lane: next
 verify: live
 verified: offline
-result: "merged, not verified live: AutoAllocOnce holds every later skill row of the call once a skill row is held (confirm or rule refusal); stat steps keep going; the held row is retried each call and the later rows follow after it. Live box open: Earned Paladin arm."
+result: "merged, not verified live: AutoAllocOnce spends the row of the owner-locked build with confirm (Charge before Zeal, table kept); a row refused by the game's rule (prerequisite, level, max level) holds the later skill rows, stats keep going. Live box open: Earned Paladin arm."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an Earned Paladin arm on a pin with the fix: zero 'invariant build-drift' lines with 100+ minute lines"
@@ -29,7 +29,7 @@ owns:
   - "internal/points/autoalloc_test.go"
 exclusive: []
 contracts: []
-evidence: go test -count=1 -p 1 ./internal/points ./internal/leveler; TestAutoAllocHeldRowHoldsLaterSkillRows (Paladin and Sorceress) fails on main, passes
+evidence: go test -count=1 -p 1 ./internal/points ./internal/leveler ./cmd/d2bot; TestAutoAllocSpendsUnsupportedAttackRowInOrder, TestAutoAllocRuleHoldHoldsLaterSkillRows
 ---
 
 ## Description
