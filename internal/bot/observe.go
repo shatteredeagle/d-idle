@@ -142,9 +142,10 @@ type observer struct {
 	kills         int    // counters for the "minute" summary line (since the bot process started, see counters.go)
 	cInit         bool
 	cName         string
-	cBase, cSaved int64 // per-character kill total from the counters file, and the last value written
-	cMark         int   // kills at the time the base was loaded
-	recent        []int // last distinct areas entered, newest last (route id of a death)
+	refTally      refusalTally // cumulative refusal counts for the minute line (counters.go)
+	cBase, cSaved int64        // per-character kill total from the counters file, and the last value written
+	cMark         int          // kills at the time the base was loaded
+	recent        []int        // last distinct areas entered, newest last (route id of a death)
 	pendingDeaths []*deathFollow
 	deaths        int
 	potions       int
@@ -1267,7 +1268,7 @@ func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp, "hastp", r.hasTPRaw(s),
 		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "age", gameAgeMin(now, o.inGameAt), "riskXP", o.xpAtRiskLocked(r.d.SavedExp), "savesInPlace", o.savesInPlace, "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
 		"state", group, "rstate", rstate, "life", p.Life, "maxLife", p.MaxLife, "mp", p.Mana, "maxMana", p.MaxMana, "table", r.buildName(p), "invPct", invPct, "dmgTaken", o.hp.dmg, "hpMinPct", o.takeHPMin(), "lifeLost", lifeLost, "hitsTaken", hitsTaken, "hpPolls", hpPolls, "armor", combat.ArmorState(p), "goldPickup", o.goldPickupMin,
-		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals), "reusedLooks", o.takeReused()}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
+		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals), "reusedLooks", o.takeReused()}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), append(r.weaponKV(s), append(r.refusalKV(), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)...)...)
 	o.goldPickupMin = 0
 	r.noteGoldNextMinute(p.Gold, now)
 }

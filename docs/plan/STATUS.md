@@ -34,7 +34,11 @@
 ### Active changes
 | task (backlog/tasks) | status | agent | owns | exclusive |
 |---|---|---|---|---|
+| act2temple | deferred | - | `internal/plandata/admission.json`<br>`docs/plan/data/admission.json`<br>`internal/admit/`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/crowd.go` | - |
 | fid-poison-res-diag | deferred | - | `docs/research/fid-poisonres-trace.md` | - |
+| arbloop | deferred | - | `internal/bot/goal.go`<br>`internal/bot/arbloop_test.go` | - |
+| bossdone | deferred | - | `internal/bot/stepexec.go`<br>`internal/bot/task.go`<br>`internal/bot/bossdone_test.go`<br>`data/questspec/act2.json`<br>`data/questspec/caps/`<br>`docs/design/stepexec-p9.md` | - |
+| act2handin | deferred | - | `internal/task/act2.go`<br>`internal/task/act2handin.go`<br>`internal/task/act2handin_test.go` | - |
 | summonerstall | deferred | - | `internal/bot/`<br>`internal/nav/`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go`<br>`backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md` | - |
 | drillskills | deferred | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/scenarios/necro.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2night | deferred | - | `internal/bot/`<br>`tools/provingground/scenarios/stepexec-act2chunks.json` | - |
@@ -76,7 +80,10 @@
 | skpbarb | deferred | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| uxwins1 | deferred | - | `README.md`<br>`cmd/didlebundle/`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/reset.md`<br>`docs/standalone-bundle.md`<br>`docs/standalone-quickstart.md`<br>`internal/questboard/desk.go`<br>`internal/watch/funwire.go`<br>`internal/watch/herostrip_test.go`<br>`internal/watch/resetui_test.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/quests/`<br>`internal/watch/testdata/questui/`<br>`internal/watch/testdata/returnscreen/`<br>`internal/watch/web/panels/hero-meters/`<br>`internal/watch/web/panels/quest-board/`<br>`internal/watch/web/panels/quest-list/`<br>`internal/watch/web/resetui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/web/utilities.css` | - |
 | dark-boss.retreat | deferred | - | `data/darklaunch/boss.retreat.json` | - |
+| macdmg | deferred | - | `.github/workflows/didle-release.yml`<br>`docs/standalone-macos.md`<br>`tools/didle-release-files.sh`<br>`tools/didle-release-files_test.sh`<br>`tools/ci/scripts.sh` | - |
+| notiftray | deferred | - | `cmd/didlebundle/`<br>`internal/watch/web/`<br>`internal/watch/http_view.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/testdata/notifytab_test.cjs`<br>`docs/standalone-bundle.md` | - |
 | dark-bot.savePointCapMin | deferred | - | `data/darklaunch/bot.savePointCapMin.json` | - |
 | dark-bot.savePointInPlace | deferred | - | `data/darklaunch/bot.savePointInPlace.json` | - |
 | dark-bot.savePointRiskPct | deferred | - | `data/darklaunch/bot.savePointRiskPct.json` | - |
@@ -89,10 +96,14 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | monxp | deferred | - | `internal/bot/recoveryxp.go` | - |
+| linuxtray | deferred | - | `internal/dbusmini`<br>`cmd/didlebundle/tray_windows.go`<br>`cmd/didlebundle/tray_test.go`<br>`docs/standalone-bundle.md`<br>`cmd/didlebundle/tray_linux.go`<br>`cmd/didlebundle/tray_linux_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`cmd/didlebundle/tray_model_test.go`<br>`cmd/didlebundle/tray_other.go`<br>`cmd/didlebundle/tray.go`<br>`cmd/didlebundle/main.go`<br>`docs/research/linux-tray-2026-12-05.md`<br>`docs/tray-model.md` | - |
+| appfresh | deferred | - | `cmd/didleapp/install.go`<br>`cmd/didleapp/install_test.go`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`release/macos/menubar/main.swift`<br>`docs/research/mac-installer-2026-12-04.md`<br>`backlog/tasks/task-1803 - appfresh-refresh-the-working-copy-on-a-different-BUILD.md` | - |
+| openwait | deferred | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | recoverypace | deferred | - | `docs/soaks/recoverypace.md`<br>`docs/probes/recoverypace/`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/resource/recovery.go`<br>`internal/resource/recovery_test.go`<br>`internal/resource/tuning.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md` | - |
 | act2xp | deferred | - | `internal/levelplan/areaxp.csv`<br>`internal/levelplan/act2xp_test.go` | - |
 | act2targets | deferred | - | `internal/combat/target.go`<br>`internal/combat/act2targets_test.go` | - |
 | mercboss | deferred | - | `internal/merc/policy.go`<br>`internal/plandata/boss_levels.go`<br>`internal/merc/mercboss_test.go` | - |
+| macnotify | deferred | - | `cmd/didlebundle/notice_spool.go`<br>`cmd/didlebundle/notice_spool_test.go`<br>`cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notifycmd.go`<br>`cmd/didlebundle/tray_darwin.go`<br>`cmd/didlebundle/main.go`<br>`release/macos/menubar/main.swift`<br>`docs/research/mac-notifications-2026-12-05.md`<br>`docs/probes/mac-notify-2026-12-05.md`<br>`docs/standalone-bundle.md`<br>`docs/process/leakcheck-allow.txt` | - |
 | bosscure | deferred | - | `internal/plandata/bosscure.go`<br>`internal/plandata/bosscure.json`<br>`internal/plandata/bosscure_test.go` | - |
 | antidotestack | deferred | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -138,6 +149,7 @@
 | onedial | deferred | - | `internal/survival/params.json`<br>`internal/survival/params.go`<br>`internal/decide/policy_chores.json`<br>`internal/survival/onedial_test.go`<br>`docs/policy-sheet.md` | - |
 | setuppicks | deferred | - | `docs/design/setup-picks-2026-12.md` | - |
 | qretire | deferred | - | `internal/decide/store.go`<br>`internal/decide/store_test.go`<br>`internal/decide/behaviour_test.go`<br>`internal/decide/repeat_test.go`<br>`internal/decide/catalogue.json`<br>`internal/watch/http_answer.go`<br>`internal/watch/glance_questions.go`<br>`internal/watch/glance_questions_test.go`<br>`internal/watch/cardtext.go`<br>`docs/t0-slice.md`<br>`docs/first-session.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/archive/t0-slice.md` | - |
+| planrespecgold | deferred | - | `internal/d2dctl/respecgold.go`<br>`internal/d2dctl/respecgold_test.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/switchwire.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respecswitch_test.go`<br>`docs/respec-driver.md`<br>`internal/points/autoalloc.go`<br>`internal/points/desk.go`<br>`internal/points/respecstate.go`<br>`internal/points/road.go`<br>`internal/points/switch.go`<br>`internal/points/switch_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/pointsapi.go`<br>`internal/watch/pointsswitch_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`cmd/d2bot/respecwire.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/knobs.md`<br>`internal/bot/respec_test.go`<br>`internal/env/tuning_respec.go`<br>`backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md` | - |
 | barbsmelevers | deferred | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | stashany | deferred | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
@@ -154,6 +166,7 @@
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | survhold3 | deferred | - | `internal/survival`<br>`docs/probes/survival-holdout3-2026-11-18.md` | - |
+| k1layout | deferred | - | `docs/process/layout-read.md`<br>`internal/d2dctl`<br>`internal/d2dworld`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_layout_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/d2denv`<br>`docs/knobs.md` | - |
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | dlv-mark | deferred | - | `internal/combat/` | - |
 | dlv-cleanup | deferred | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -217,7 +230,6 @@
 | druidandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | druidrecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/druidrecert.json` | - |
 | necroandygate | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
-| necrorecert | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`data/seeds/heldout.d/necrorecert.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/scenario/necrorecert_test.go` | - |
 | necromerc | proposed | - | `internal/d2/classtraits.json`<br>`internal/merc/policy_test.go` | - |
 | beltgridclick | proposed | - | `internal/town/beltrepair.go`<br>`internal/town/beltslot_test.go`<br>`internal/town/sim/sim.go`<br>`internal/town/sim/input.go` | - |
 | shadowout | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/shadow_test.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`internal/bot/ticklog_test.go` | - |
@@ -252,7 +264,6 @@
 | procmeasure | proposed | - | `docs/probes/process-remeasure-2026-12-29.md` | - |
 | sorcfloors | proposed | - | `backlog/tasks/` | - |
 | act1rowrefresh | proposed | - | `data/stepgrounds/verdicts/step.act1.json`<br>`data/stepgrounds/verdicts/drill.tools.json` | - |
-| doorstage | proposed | - | `internal/scenario/earned.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`tools/lanes/lanes.tsv` | - |
 | jnllean-lab | proposed | - | `cmd/d2scenario/`<br>`internal/d2denv/`<br>`cmd/d2ddet/`<br>`docs/d2d-determinism.md` | - |
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
@@ -330,25 +341,37 @@
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
 | lanesafe | proposed | - | `docs/agents/lane-worktrees.md` | - |
-| act2r1enter | proposed | - | `tools/provingground/scenarios/act2verify.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2verify.json` | - |
 | armleavetime | proposed | - | `docs/probes/armleavetime-2026-12-24.md` | - |
 | armdangerscore | proposed | - | `docs/probes/armdangerscore-2026-12-24.md` | - |
 | crowdn5 | proposed | - | `docs/probes/crowdn5-2026-12-24.md` | - |
 | supplyarm | proposed | - | `docs/probes/class-supply-arms-2026-12-24.md` | - |
-| mercnocurse | proposed | - | `internal/d2dmerc/d2dmerc.go`<br>`internal/d2dmerc/d2dmerc_test.go` | - |
 | manatripgatebase | proposed | - | `docs/probes/manatripgatebase-2026-12-25.md` | - |
 | sidecarwire | proposed | - | `tools/provingground/sidecar`<br>`tools/provingground/andyrecert.sh` | - |
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
-| sidecarglob | proposed | - | `tools/provingground/sidecar` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
-| paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md` | - |
+| paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
+| portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
+| baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
+| tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
+| tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
+| tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
+| tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
+| escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
+| builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
+| invclock | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| mergeqtables | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
+| vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
+| equipv2 | deferred | - | `cmd/d2bot/vaultequip.go`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2scenario/run.go`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/decisions.md`<br>`docs/vault.md`<br>`internal/d2dctl/`<br>`internal/env/tuning_loot.go`<br>`internal/invdesk/pinslot.go`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`tools/provingground/scenarios/vaultequipv2.json` | - |
+| itemsvc | deferred | - | `internal/d2dctl/item_service.go`<br>`internal/d2dctl/item_service_test.go`<br>`internal/input/itemservice.go`<br>`internal/input/itemservice_test.go`<br>`internal/d2dinput/itemservice.go`<br>`internal/d2dinput/itemservice_test.go` | `fork-branch:didle/item-verbs` |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | deferred | - | `docs/epics/epic-act3.md` | - |
@@ -363,8 +386,10 @@
 | epic-normal | proposed | - | `docs/epics/epic-normal.md` | - |
 | epic-nightmare | deferred | - | `docs/epics/epic-nightmare.md` | - |
 | epic-hell | deferred | - | `docs/epics/epic-hell.md` | - |
+| choiceboard | deferred | - | `internal/questboard/`<br>`internal/watch/questsapi.go`<br>`internal/watch/questschoice_test.go`<br>`docs/questboard.md` | - |
 | epic-merc | proposed | - | `docs/epics/epic-merc.md` | - |
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
+| choiceservice | deferred | - | `internal/town/choice.go`<br>`internal/town/choice_test.go`<br>`internal/talk/`<br>`internal/task/act1.go`<br>`internal/task/act5.go`<br>`internal/task/act45_test.go`<br>`internal/task/choicepick_test.go`<br>`internal/bot/questboard.go`<br>`internal/bot/questchoice.go`<br>`internal/bot/questchoice_test.go`<br>`internal/bot/runner.go`<br>`cmd/d2bot/questwire.go`<br>`cmd/d2bot/cain_test.go`<br>`data/questboard/act1.json`<br>`data/questboard/act5.json`<br>`data/alerts/rules.json`<br>`internal/watch/unlockalerts.go`<br>`internal/watch/unlockalerts_test.go`<br>`docs/town.md` | - |
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
@@ -388,14 +413,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ef5a6467d8 12-25 11:55 `Merge agent/lab-cards-2026-12-25d: paldoorproof: lab card for the pullMinPotions 6 vs 1 pair` (lab-cards-2026-12-25d)
-- 9c73a3a704 12-25 11:31 `Merge agent/paldoor: Merge branch 'main' into paldoor` (paldoor)
-- 67a85bda6c 12-25 11:26 `Merge branch 'main' into paldoor` (-)
-- 11b0c2afc0 12-25 11:20 `Merge agent/threatobsdoc: threatobsdoc: refusal evidence and options` (threatobsdoc)
-- 8db7bc1073 12-25 10:59 `Merge agent/necrorecert2: Merge branch 'main' into necrorecert2` (necrorecert2)
-- 3792dc54c1 12-25 10:54 `Merge branch 'main' into necrorecert2` (-)
-- d6ce18fffa 12-25 10:23 `Merge agent/necroslstart: necroslstart: known table gap for Necromancer Bone Spirit (test-only, from lane-hero necrogap)` (necroslstart)
-- 42efd37a36 12-25 09:11 `Merge branch 'main' into necroslstart` (-)
-- dcc37a00e1 12-25 09:03 `Merge agent/sidecarglob: Merge branch 'main' into sidecarglob` (sidecarglob)
-- dd4a4082a2 12-25 08:55 `Merge branch 'main' into sidecarglob` (-)
+- 8e026fcec9 12-25 22:42 `Merge agent/invclock: Merge branch 'main' into invclock` (invclock)
+- 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
+- ea2f9ad89f 12-25 22:31 `Merge agent/builddrift4: Merge branch 'main' into builddrift4` (builddrift4)
+- 4f89c687dc 12-25 22:30 `Merge agent/mergeqtables: Merge branch 'main' into mergeqtables` (mergeqtables)
+- 6534f530df 12-25 22:30 `Merge agent/tspilot1: Merge branch 'main' into tspilot1` (tspilot1)
+- a3a416fe2b 12-25 22:25 `Merge branch 'main' into builddrift4` (-)
+- 8b98505d70 12-25 22:25 `Merge branch 'main' into mergeqtables` (-)
+- afac8d4c0a 12-25 22:25 `Merge branch 'main' into tspilot1` (-)
+- 44e1b8dd4d 12-25 22:21 `Merge agent/tspanelflat: Merge branch 'main' into tspanelflat` (tspanelflat)
+- ce06a8c8a5 12-25 22:21 `Merge agent/tsbackfill: Merge branch 'main' into tsbackfill` (tsbackfill)
 <!-- statusgen:end -->

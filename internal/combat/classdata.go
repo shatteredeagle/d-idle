@@ -127,10 +127,12 @@ type Profile struct {
 	Avoid []string `json:"avoid"`
 	// LifePrice names attack skills that cost life (Sacrifice: 8 percent of the damage dealt). They are offered only
 	// while the life, potion and merc rules of Fighter.lifePriceOK allow it (combat.sacrificeMin*).
-	LifePrice []string          `json:"lifePrice"`
-	Buffs     [][]string        `json:"buffs"`
-	Layout    map[string]string `json:"layout"`
-	Melee     *MeleeParams      `json:"melee"`
+	LifePrice []string   `json:"lifePrice"`
+	Buffs     [][]string `json:"buffs"`
+	// BuffLevels gate buff group members by the skill's effective level (buffbylevel.go); empty = list order alone.
+	BuffLevels []BuffLevelRow    `json:"buffLevels,omitempty"`
+	Layout     map[string]string `json:"layout"`
+	Melee      *MeleeParams      `json:"melee"`
 	// Economy tunes how the mana economy (resource.AttackChoice: cheapest cast below economyManaPct) treats the band;
 	// nil is today's economy.
 	Economy *EconomyParams `json:"economy,omitempty"`
@@ -372,6 +374,9 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateDrink(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateBuffLevels(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateMarks(pr.Profiles); err != nil {

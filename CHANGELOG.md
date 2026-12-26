@@ -46,6 +46,38 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into invclock <!--sg:agent/invclock-->
+- Merge branch 'main' into builddrift4 <!--sg:agent/builddrift4-->
+- Merge branch 'main' into mergeqtables <!--sg:agent/mergeqtables-->
+- Merge branch 'main' into tspilot1 <!--sg:agent/tspilot1-->
+- Merge branch 'main' into tspanelflat <!--sg:agent/tspanelflat-->
+- Merge branch 'main' into tsbackfill <!--sg:agent/tsbackfill-->
+- Merge branch 'main' into tsrecipe <!--sg:agent/tsrecipe-->
+- Merge branch 'main' into tsasserts <!--sg:agent/tsasserts-->
+- Merge branch 'main' into minuteredfix <!--sg:agent/minuteredfix-->
+- weaponstatefix: TestWeaponStateOf skips without game tables (main red) <!--sg:agent/mainred-->
+- Merge branch 'main' into builddrift3 <!--sg:agent/builddrift3-->
+- Merge branch 'main' into tslogminute <!--sg:agent/tslogminute-->
+- Merge branch 'main' into escapetotal <!--sg:agent/escapetotal-->
+- Merge branch 'main' into tspilotlines <!--sg:agent/tspilotlines-->
+- Merge branch 'main' into tslogweapon <!--sg:agent/tslogweapon-->
+- Merge branch 'main' into tssignals <!--sg:agent/tssignals-->
+- Merge branch 'main' into logreadA <!--sg:agent/logreadA-->
+- Merge branch 'main' into logreadB <!--sg:agent/logreadB-->
+- Merge branch 'main' into testscopecards <!--sg:agent/testscopecards-->
+- Merge branch 'main' into giveupfix2 <!--sg:agent/giveupfix2-->
+- verifysprint: drop TASK-1045 dependency on parked TASK-1044 (dead_dependency) <!--sg:agent/verifysprint-->
+- Merge branch 'main' into baregoldseeds <!--sg:agent/baregoldseeds-->
+- Merge branch 'main' into paldoorproof <!--sg:agent/paldoorproof-->
+- Merge branch 'main' into testscope <!--sg:agent/testscope-->
+- baregoldproof: lab card for the Barbarian classSupply and noPotionHomePct pair <!--sg:agent/lab-cards-2026-12-25f-->
+- Merge branch 'main' into seedsbatch <!--sg:agent/seedsbatch-->
+- Merge branch 'main' into baregold <!--sg:agent/baregold-->
+- portalmsproof: lab card for the portalms refusals-per-vh pair <!--sg:agent/lab-cards-2026-12-25e-->
+- Merge branch 'main' into buffbylevel <!--sg:agent/buffbylevel-->
+- Merge branch 'main' into quivercheck <!--sg:agent/quivercheck-->
+- Merge branch 'main' into portalms <!--sg:agent/portalms-->
+- Merge branch 'main' into stalldump2 <!--sg:agent/stalldump2-->
 - paldoorproof: lab card for the pullMinPotions 6 vs 1 pair <!--sg:agent/lab-cards-2026-12-25d-->
 - Merge branch 'main' into paldoor <!--sg:agent/paldoor-->
 - threatobsdoc: refusal evidence and options <!--sg:agent/threatobsdoc-->

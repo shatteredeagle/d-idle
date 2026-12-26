@@ -1,0 +1,11 @@
+{
+ "baregoldproof": {
+  "key": "baregoldproof",
+  "decided": "2026-12-25 (coordinator brief, card baregoldproof TASK-75805, baregold TASK-75803)",
+  "registered_before_any_run": true,
+  "claim": "Two paired Barbarian arms on row act2v.barbarian.r1.fresh. Control: town.classSupply 0 + combat.noPotionHomePct 0 (the shipped defaults). Treatment: town.classSupply 1 + combat.noPotionHomePct 70. One seed per arm, never reused. Pair A: 6687 control, 6688 treatment. Pair B: 6689 control, 6690 treatment. Earned, writes after start 0. Signal: deaths with an empty belt per run, kill yes or no, vmin. One pair is a read, not a verdict.",
+  "pairs": {"A": {"control": 6687, "treatment": 6688}, "B": {"control": 6689, "treatment": 6690}},
+  "unspent_proof": "absent from every data/seeds register, git grep -w, git log --all -G in data, backlog and docs/probes, and every file or directory name under the andyrecert and tick caches and every worktree's data, backlog and docs/probes (checked 2026-12-25; only unrelated tick counters in old journals contain these numbers)",
+  "seeds": {"control": [6687, 6689], "treatment": [6688, 6690]}
+ }
+}

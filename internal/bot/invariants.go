@@ -124,6 +124,13 @@ const lifeZeroRespawnGrace = 20 * time.Second
 // after it, so the gap starts the same grace as a death.
 const invReentryGap = 5 * time.Second
 
+// invStepGap is the silence between two ticks past which the since-timers restart. The virtual clock is time-compressed
+// (about 12x wall, 33383 s in 4.5 wall minutes in SXPC6683) and invTick only runs between blocked input calls, so one call
+// that blocks across a death and a fresh-game relaunch moves "now" by hours with no tick in between. That time is
+// already reported by no-state-read (same value as its Secs); counting it again as "no progress" in mode-no-exit,
+// xp-frozen, no-earn and the other since-timers is noise. A real stall is consecutive ticks and still accumulates.
+const invStepGap = 30 * time.Second
+
 // invFacts is everything one tick needs; built from the snapshot and loop state by (*Runner).invTick.
 type invFacts struct {
 	now                    time.Time
@@ -357,6 +364,11 @@ func (m *invMon) tick(f invFacts) []invHit {
 	wasField := m.lastField && !m.lastTick.IsZero()
 	if !m.lastTick.IsZero() && gap >= invReentryGap {
 		m.deadAt, m.zeroSince = f.now, time.Time{}
+	}
+	if !m.lastTick.IsZero() && gap > invStepGap {
+		m.lowSince, m.tpSince, m.resupSince, m.packSince, m.auraOffSince, m.summonSince = time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}
+		m.deadSince, m.poorSince = time.Time{}, time.Time{}
+		m.modeSince, m.xpAt, m.earnSince = f.now, f.now, f.now
 	}
 	m.lastTick = f.now
 	m.lastField = !f.inTown

@@ -1,6 +1,6 @@
 {
-  "_why": "Per-class supply values for knob town.classSupply (dark, default 0). Keys are class names; a class with no row, or a field left out, keeps the global knob value (town.beltTrigger, town.tripMinHPPotions). Values are the class-survival study item 4 (docs/research/class-survival-2026-12-24.md): Barbarian, Amazon and Necromancer die with no potion at low life, so they trip on the potion COUNT (beltTrigger 0) and below 4 healing potions (U: not yet proven in an earned arm).",
+  "_why": "Per-class supply values for knob town.classSupply (dark, default 0). Keys are class names; a class with no row, or a field left out, keeps the global knob value (town.beltTrigger, town.tripMinHPPotions). Values are the class-survival study item 4 (docs/research/class-survival-2026-12-24.md): Barbarian, Amazon and Necromancer die with no potion at low life, so they trip on the potion COUNT (beltTrigger 0) and below 4 healing potions (U: not yet proven in an earned arm). potionsFirstGold (card baregold, 2026-12-25): under that gold buyScrolls keeps one portal scroll; the Barbarian R1 seeds 6713/6714 held 5-150 gold and 6713 spent 102650 on 1091 scrolls vs about 108000 on potions (V, bot logs).",
   "Amazon":      {"beltTrigger": 0, "tripMinHPPotions": 4},
-  "Barbarian":   {"beltTrigger": 0, "tripMinHPPotions": 4},
+  "Barbarian":   {"beltTrigger": 0, "tripMinHPPotions": 4, "potionsFirstGold": 300},
   "Necromancer": {"beltTrigger": 0, "tripMinHPPotions": 4}
 }

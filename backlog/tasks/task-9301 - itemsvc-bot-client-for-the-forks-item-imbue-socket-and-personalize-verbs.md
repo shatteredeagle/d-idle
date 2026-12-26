@@ -1,7 +1,7 @@
 ---
 id: TASK-9301
 title: 'itemsvc: bot client for the fork''s item imbue, socket and personalize verbs'
-status: Verify
+status: Deferred
 assignee:
   - pro-runner
 created_date: '2026-12-07T17:55:00Z'
@@ -17,8 +17,8 @@ ordinal: 6612000
 card: "itemsvc"
 no_milestone: "owner design 2026-12-07 imbue-socket-ui; fork verbs on didle/item-verbs"
 branch: agent/itemsvc
-lane: later
-lane_note: "waits on a lab engine built from the fork item-verbs branch; the imbue/socket choice chain (TASK-9503, 9702) is optional play and not on the Act 1 gate route"
+lane: parked
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on a d2d engine pin with the itemsvc capability; reopen when a pin carries it"
 live_check: "Lab engine built from fork branch didle/item-verbs (private remote): stand a lab hero next to Charsi, send item imbue / item socket / item personalize and item reward-state through d2dctl; success: replies 'spent' and reward-state matches, refusals carry the typed codes (no_such_item, not_in_range, not_eligible, reward_unavailable, cursor_busy). Checklist is in the result line."
 ship: on
 evidence: d2d replies 'item imbue/socket/personalize' result spent and 'item reward-state' on a lab engine built from didle/item-verbs

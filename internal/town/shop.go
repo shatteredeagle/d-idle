@@ -651,6 +651,10 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, ke
 				j.target = min(j.target, 2)
 			}
 		}
+		// baregold: a poor class row (supplypolicy.json potionsFirstGold, town.classSupply) keeps one scroll, the gold goes to potions.
+		if pf := PotionsFirstGold(t.tune(), cur.Player.Class); j.scroll == "tsc" && !keepSpare && pf > 0 && cur.Player.Gold < pf {
+			j.target = min(j.target, 1)
+		}
 		// BASICSFIX: identify scrolls only for a likely valuable; the first portal scroll waits for potionsFirst
 		if j.scroll == "isc" && !t.idScrollWanted(cur) || j.scroll == "tsc" && have == 0 && !hasTome && !t.tpAllowed(cur) {
 			continue
@@ -772,7 +776,7 @@ func (t *Town) sellableIf(s *d2.Snapshot, full bool) (out []d2.Unit) {
 	loose := map[string]int{}
 	eval := t.evalFor(s)
 	for _, u := range s.Inventory.Container(d2.ContInventory) {
-		if u.Item.Flags&d2.FlagStartItem != 0 {
+		if u.Item.Flags&d2.FlagStartItem != 0 || t.launcherToWear(s, u) {
 			continue
 		}
 		// The player's marks come before the pickit: "keep" is never sold, "sell" goes at this visit unless the item is
