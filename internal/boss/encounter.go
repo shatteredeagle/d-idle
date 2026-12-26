@@ -130,6 +130,10 @@ type Encounter struct {
 	// PullMinPotionsTunable (card paldoorknob) lets the lab knob boss.pullMinPotions replace PullMinPotions of this row only; the knob
 	// at 0 (default) keeps the row value. Needs restockVisit, like PullMinPotions itself.
 	PullMinPotionsTunable bool `json:"pullMinPotionsTunable,omitempty"`
+	// DoorKnobPotions (card barbdoor) is the door potion line this row takes, together with the restock visit, only while the lab knob
+	// boss.barbDoor is 1 (Opts.BarbDoor); at knob 0 the row is as written (no restock visit). 0 = the row has no such knob line.
+	// With the visit on the row's carryAntidotes also count: a hero holding fewer antidotes than that goes to town too.
+	DoorKnobPotions int `json:"doorKnobPotions,omitempty"`
 	// Modes holds optional per-mode value overrides (encmodes.go, ADR 0035); nil = the row as written for every mode.
 	Modes *EncModes `json:"modes,omitempty"`
 }
@@ -247,6 +251,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.PullMinPotions < 0 || e.PullMinPotions > 16 || e.PullMinPotions > 0 && !e.RestockVisit {
 		return fmt.Errorf("encounter %s: pullMinPotions %d (want 0 to 16, and restockVisit on)", e.Boss, e.PullMinPotions)
+	}
+	if e.DoorKnobPotions < 0 || e.DoorKnobPotions > 16 || e.DoorKnobPotions > 0 && e.CarryAntidotes <= 0 {
+		return fmt.Errorf("encounter %s: doorKnobPotions %d (want 0 to 16, and carryAntidotes > 0)", e.Boss, e.DoorKnobPotions)
 	}
 	if e.PullMinPotionsTunable && !e.RestockVisit {
 		return fmt.Errorf("encounter %s: pullMinPotionsTunable needs restockVisit on", e.Boss)
@@ -462,6 +469,9 @@ func (r *runner) encounter(h Hero) *Encounter {
 	}
 	if e.PullMinPotionsTunable && r.o.PullMinPotions > 0 && r.o.PullMinPotions <= 16 {
 		e.PullMinPotions = r.o.PullMinPotions
+	}
+	if e.DoorKnobPotions > 0 && r.o.BarbDoor {
+		e.RestockVisit, e.PullMinPotions = true, e.DoorKnobPotions
 	}
 	return &e
 }
