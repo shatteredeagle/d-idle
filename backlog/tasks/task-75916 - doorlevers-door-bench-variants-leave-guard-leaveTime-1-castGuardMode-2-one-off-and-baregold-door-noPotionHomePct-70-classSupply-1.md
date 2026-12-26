@@ -1,10 +1,13 @@
 ---
 id: TASK-75916
-title: 'doorlevers: door-bench variants leave-guard (leaveTime 1 + castGuardMode 2, one-off) and baregold-door (noPotionHomePct 70 + classSupply 1)'
-status: Proposed
+title: >-
+  doorlevers: door-bench variants leave-guard (leaveTime 1 + castGuardMode 2,
+  one-off) and baregold-door (noPotionHomePct 70 + classSupply 1)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:50:00Z'
+updated_date: '2026-12-26T17:42:00Z'
 labels:
   - ops
   - chore
