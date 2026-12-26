@@ -374,7 +374,6 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | invwatch | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
-| guardnight | proposed | - | `tools/provingground/arms.txt`<br>`data/seeds/heldout.d/recipenight2.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
