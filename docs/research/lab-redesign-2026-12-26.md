@@ -162,7 +162,7 @@ The first recipe night, hour by hour (V queue records, worker log, lab and coord
 | # | Root cause | Evidence | What would falsify it |
 |---|---|---|---|
 | 1 | **Wrong unit of evidence.** The lab asks attempt-level and mechanism-level questions with arm-level pass or fail at a cap | A.1, A.2, A.3, A.4 | Pooled attempt rates from stored arms that do not separate cases the arm verdicts confuse; or door-bench rates from saves that do not predict fresh-arm kill times across three classes |
-| 2 | **No enforced budgets or stops.** Caps, reads and the start checklist are advisory scripts and prose; the launcher is a hand-edited shell file outside the repo | A.5, A.6 timeline; the 12-21 recommendation (S); 20-odd `sorcexp-launch-*.sh` and `recipe-launch-RN1.sh` in the coordinator's cache (V) | With a runner-enforced stall stop and caps, non-GREEN hours after the last milestone stay above half |
+| 2 | **No enforced budgets or stops.** Caps, reads and the start checklist are advisory scripts and prose; the launcher is a hand-edited shell file outside the repo | A.5, A.6 timeline; the 12-21 recommendation (S); 19 launch scripts in the coordinator's cache, 16 of them `sorcexp-launch*.sh` variants, plus `recipe-launch-RN1.sh` (V `ls`) | With a runner-enforced stall stop and caps, non-GREEN hours after the last milestone stay above half |
 | 3 | **Experiments are coupled to main.** Seeds, arm lines and rows merge before a run; the gate and CI disagree; one config hash serializes every knob card | A.6 | With a seed pool and manifests, lab-side merges per experiment stay above one, or launches still slip with zero merges needed |
 | 4 | **A shared host with the lab at the bottom.** Arms at nice 19 beneath gates, preflights and other projects; the gate moved in on 12-21 | A.7 | One night with eight cores reserved for arms and the median pace stays under about 14 |
 | 5 | **Main moves faster than the lab reads.** 88 merges between two control readings; no reading is compared with the last | A.3 | Canary metrics that do not move across pins over two weeks |
@@ -181,7 +181,7 @@ What the owner and the coordinator got wrong, plainly:
 7. The R1 rung was defined on 12-23 as the Radament kill and redefined on 12-24 as the Act 2 entry while arms ran: about 60 arm-hours were spent after the event that now defines the rung (owner decision; the redefinition was right, the cost was not counted).
 8. "Full use of the worker host" was granted without a reserved share, and the gate was moved there the next day; no one owns the host's budget across projects (owner and coordinator).
 9. The panel counted boss runs per arm from 12-23 on; the coordinator and the lab kept reading arm kills.
-10. The coordinator's handoff file is 943 lines against its 40-line rule (V `wc -l`): the coordinator is the lab's message bus.
+10. The coordinator's handoff file was 943 lines at 09:00 against its 40-line rule (V `wc -l`): the coordinator is the lab's message bus.
 
 ## C. Redesign
 
@@ -236,13 +236,13 @@ Changed, and I say so:
 3. **One pin per experiment** replaces "one pin per night": a night may hold experiments on different pins; no comparison ever spans two.
 4. **The control is standing.** The canaries are the rolling control of every class; a U4 pair brings its own control of 8.
 
-Not changed but worth knowing: a save promoted from a run that was stopped on purpose is labelled "run not judged" and is refused as Earned evidence (V `promote.go:17-35`). A RED arm that ran to its judged end is Earned and its snapshots promote as Earned. The cheapest Earned saves therefore come from full arms, which is one more reason to stop deleting them.
+Not changed but worth knowing: a save promoted from a run that was stopped on purpose is labelled "run not judged" and is refused as Earned evidence (V `internal/splits/snap/promote.go:17-35`). A RED arm that ran to its judged end is Earned and its snapshots promote as Earned. The cheapest Earned saves therefore come from full arms, which is one more reason to stop deleting them.
 
 ### C.5 How the merge queue stops blocking the lab
 
 1. The lab stops needing it per experiment (C.2 items 1 to 5): from 2 to 4 lab-side merges to none.
 2. **A scope rule for lab data** in the queue's gate scoping (ops repo): a diff confined to the seed register, `arms.txt` or scenario rows runs the data checks (`data/seeds/check.py`, `d2scenario smoke` and validate, `knobs3way.sh check`), not the whole-repo Go gate. V today: such a file "has no Go package above it" and falls back to the whole repo.
-3. **The gate and CI run the same environment.** Done in the night of 12-26 after two tries; the lab's two-mode round ([lab-lane.md](../process/lab-lane.md) item 1) is the standing check, and it is not running (A.7).
+3. **The gate and CI run the same environment.** Done in the night of 12-26 on the third version of the wrapper; the lab's two-mode round ([lab-lane.md](../process/lab-lane.md) item 1) is the standing check, and it is not running (A.7).
 4. **Gate and preflight CPU off the arm host, or a reserved share for arms.** Options in section E; the choice is the owner's (F.4). The gate no longer needs game tables, which removes the game-data objection of [digitalocean-lab-feasibility-2026-12-23.md](digitalocean-lab-feasibility-2026-12-23.md) for a gate host. Moving the gate would have avoided 11 or 12 of the 18 false failures (budget and race timeouts, perhaps the cache one), not the 4.0 hours of the launch evening, which were environment mismatch.
 5. **The config-hash chain.** Every knob card must bump `release/gates.json` `config_hash`, so they queue alone and each is re-pinned by hand (V [coordinator-runbook.md](../process/coordinator-runbook.md) line 117; four of six such cards were still waiting at 09:20, S coordinator log). Writing the hash at merge, as the generated files are, keeps the release check and removes the chain. This is the road the lab's fixes travel, so it belongs here; it changes how a config change is acknowledged at release time, so it needs a ship-lane proposal and the owner's yes (stage 2, card cfgpin).
 6. **No queue or gate deploy on a launch evening**, and launch inputs frozen by 21:00: a coordinator rule, free.
@@ -252,7 +252,7 @@ Not changed but worth knowing: a save promoted from a run that was stopped on pu
 The rule "the lab lead fixes nothing" protects one thing: the tester does not change the thing under test or the judge. Keep it for bot code, `cmd/d2scenario`, `internal/scenario`, goldens and rows on main. Give the lead the test plan:
 
 - The lead **may write** manifests, lab-directory S1 rows, the spent-seed ledger and results, and launches only through the launcher.
-- The lead **briefs its own tooling worker** (one at a time), like the other lane leads, for lab-lane paths. Today a lab tooling failure is a card the coordinator briefs a worker for; 26 such cards were closed in three days.
+- The lead **briefs its own tooling worker** (one at a time), like the other lane leads, for lab-lane paths. Today a lab tooling failure is a card the coordinator briefs a worker for; 26 lane-lab cards were closed since 12-23, each through the coordinator.
 - A **mechanical reader** (Haiku) runs U0 after every night and on request: evaluator, attempt table, chart, signature list. It decides nothing.
 - The coordinator stops relaying arm status. The night's product is one `RESULT.md` per experiment and one chart; the handoff points to them.
 - What the worker pattern needs: the launcher and the manifest schema (so a worker changes a tool, not tonight's run), a fixture set of stored minute rows and boss-run lines for offline tests of stop rules and tables, and the scope rule of C.5 so a lab-tool merge is a short merge.
