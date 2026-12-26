@@ -19,8 +19,11 @@ lane: next
 verified: U
 owns:
   - "tools/provingground/scenarios/segments.json"
-  - "tools/provingground/golden/setup-segments.tsv"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive: []
+partial: true
+partial_reason: "live Barbarian pass open (lane-lab runs it)"
 contracts: []
 result: "4 S2 rows added (seg.act2.paladin and seg.act2.sorceress from-earned-save, seg.andariel.barbarian from-earned-save-6807 and -6814), 90 vmin each, tier full; validate and smoke pass; seeds are NOT REGISTERED placeholders; not verified live; the corpus has no Necromancer, Amazon or clvl 19 Barbarian save; needs owns widened to golden/setup-banked.tsv and scenarios/tiers.json (golden is per profile, tiers is required by a test)"
 evidence: "go run ./cmd/d2scenario validate (456 scenarios ok) and smoke ok; go test -short ./internal/scenario ./cmd/d2scenario ok"
