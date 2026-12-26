@@ -1,10 +1,13 @@
 ---
 id: TASK-75917
-title: 'segseeds: replace the 990xxx placeholder seeds of the seg.* rows by the drawn pool seeds 129300-129311'
-status: Proposed
+title: >-
+  segseeds: replace the 990xxx placeholder seeds of the seg.* rows by the drawn
+  pool seeds 129300-129311
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T16:53:00Z'
+updated_date: '2026-12-26T17:42:00Z'
 labels:
   - ops
   - chore

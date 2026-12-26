@@ -600,7 +600,6 @@ tools/provingground/scenarios/pilot-barb-gohome.json  credit-runner  tspilot1
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
 tools/provingground/scenarios/segments.json  credit-runner  segrows
-tools/provingground/scenarios/segments.json  credit-runner  segseeds
 tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slnecroab.json  live-agent  necro-ab
