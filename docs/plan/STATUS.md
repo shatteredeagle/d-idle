@@ -468,6 +468,7 @@
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
+| runsai | proposed | - | `internal/combat/threat.go`<br>`internal/combat/runsai_test.go`<br>`internal/combat/classdata/runai.json`<br>`tools/runai/gen.py`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/fight.go`<br>`internal/combat/threat_test.go`<br>`internal/env/tuning_combat.go`<br>`data/darklaunch/combat.runsByAI.json`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | stallblock | proposed | - | `tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/exp_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -523,14 +524,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 10519d70c3 12-26 17:41 `Merge agent/runsai: Merge branch 'main' into runsai` (runsai)
+- 873a48aab2 12-26 17:38 `Merge branch 'main' into runsai` (-)
 - 5868395526 12-26 17:03 `Merge agent/stallblock: Merge branch 'main' into stallblock` (stallblock)
 - 0dc78fbffd 12-26 16:59 `Merge branch 'main' into stallblock` (-)
 - 3f468a9304 12-26 16:41 `Merge agent/slotblocks: Merge branch 'main' into slotblocks` (slotblocks)
 - e9c68b1dd3 12-26 16:38 `Merge branch 'main' into slotblocks` (-)
+- eee8b46c84 12-26 16:02 `runsai: merge origin/main (onehand2h), re-pin config_hash` (-)
 - 079b03f999 12-26 16:02 `Merge branch 'main' into slotblocks` (-)
 - 2d9469128f 12-26 15:49 `Merge agent/onehand2h: onehand2h: merge origin/main (beltstrip), re-pin config_hash` (onehand2h)
 - 28fddeb02d 12-26 15:38 `onehand2h: merge origin/main (beltstrip), re-pin config_hash` (-)
-- 6c87883745 12-26 15:20 `Merge agent/beltstrip: beltstrip: merge origin/main, regen knobs` (beltstrip)
-- 3cbd9ee3ab 12-26 15:14 `onehand2h: merge origin/main, regen knobs, re-pin config_hash` (-)
-- 27e7ccf4fa 12-26 15:08 `beltstrip: merge origin/main, regen knobs` (-)
 <!-- statusgen:end -->
