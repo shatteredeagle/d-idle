@@ -3,6 +3,7 @@
 
 Expected numbers are worked out by hand from the log below, with the same cut the lane-lab scripts use: an event belongs to
 the window of the last `minute` line before it; window = minute age 301..600, cumulative = age 1..300."""
+import atexit
 import json
 import os
 import shutil
@@ -252,7 +253,52 @@ class BossRuns(unittest.TestCase):
         self.assertIn("Andariel 1/0/0 obs=2 MISMATCH", out)
 
 
-fixture = os.path.join(here, "signals", "fixture")
+def fixture_lines():
+    """x.bot.log of the 660-minute Amazon arm ARMT, built here because *.log is gitignored. Ages 100, 300 and 600 are old-format
+    minute lines (no weapon, ammo or refusal fields); the line at 660 has the new format (cards tslogminute, tsweapon)."""
+    def m(age, clvl, kills, deaths, lost, gold, **kw):
+        o = minute(age, clvl, kills, deaths, lost, gold)
+        o.update(kw)
+        return o
+    L = [attack("Attack")] * 3 + [attack("Fire Arrow")] * 2 + [attack("Multiple Shot")]
+    L.append(m(100, 5, 300, 0, 60, 300, table="sololeveling_amazon_start"))
+    L.append({"msg": "split", "id": "den", "dmin": 17, "clvl": 4, "deaths": 0})
+    L += [{"msg": "step refused", "why": "bank"}] * 2 + [{"msg": "step refused", "why": "not ready: clvl (3 < 5)"},
+                                                       {"msg": "portal cast refused", "why": "x"}, {"msg": "combat escape blocked"}, {"msg": "portal cast refused"}]
+    L += [{"msg": "shop: bought", "item": "Minor Healing Potion"}] * 2 + [{"msg": "shop: bought", "item": "Minor Mana Potion"}] * 2
+    L.append({"msg": "shop: bought", "item": "Scroll of Town Portal"})
+    L += [{"msg": "town entry"}] * 2 + [{"msg": "nav stuck"}, {"msg": "invariant stall-root"}]
+    L += [{"msg": "killtime", "total": t} for t in (3.0, 4.0, 5.0)]
+    L.append(m(300, 9, 600, 0, 150, 500))
+    # death 1: no potion, 40 percent at 9 s, falling: flat low. death 2: a potion left.
+    L.append({"msg": "character died", "area": "Den", "killer": "Misshapen", "lastDamage": 30, "beltHP": 0, "packHP": 0,
+              "potionsDrunk": 0, "lifeTrail10s": "9:40,8:35,7:30,6:30,5:20,4:15,3:10,2:5,1:0"})
+    L.append({"msg": "character died", "area": "Cave", "killer": "Zombie", "beltHP": 2, "packHP": 0, "lifeTrail10s": "9:90,5:50,1:0"})
+    L += [{"msg": "boss decision", "bossLife": 60}, {"msg": "boss decision", "bossLife": 40},
+          {"msg": "boss run", "boss": "Blood Raven", "killed": False, "phases": "outer-clear,attack,hazard:adds"},
+          {"msg": "boss decision", "bossLife": 90},
+          {"msg": "boss run", "boss": "Blood Raven", "killed": True, "phases": "outer-clear,attack,killed"}]
+    L += [{"msg": "paused after too many deaths"}]
+    L.append(m(400, 10, 800, 2, 200, 600))
+    L += [{"msg": "combat weapon problem", "why": "launcher without quiver", "weapon": "sbw", "ammo": 0}]
+    L.append(m(450, 11, 900, 2, 250, 650))
+    L.append({"msg": "self pause ended by timeout"})
+    L.append(m(600, 12, 1000, 2, 290, 700, table="sololeveling_amazon_start", potionsUsed=60, stashGold=5, restarts=2, dmgTaken=10, hitsTaken=3))
+    L.append(m(660, 13, 1100, 2, 320, 760, table="sololeveling_amazon_start", potionsUsed=61, stashGold=5, restarts=2, weapon="launcher", ammo=0,
+               refusedStep=3, refusedHold=1, refusedBy="hold:a:1,step:bank:2,step:clvl:1"))
+    return L
+
+
+def _make_fixture():
+    root = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, root, True)
+    dst = os.path.join(root, "fixture")
+    shutil.copytree(os.path.join(here, "signals", "fixture"), dst)
+    write(os.path.join(dst, "ARMT", "row-1", "out", "x.bot.log"), fixture_lines())
+    return dst
+
+
+fixture = _make_fixture()
 
 
 def sig_run(*args):
@@ -317,7 +363,29 @@ class Signals(unittest.TestCase):
     def test_bow_ammo_null_until_the_minute_line_has_it(self):
         self.assertEqual((self.s["min600"]["bow_ammo"]["weapon"], self.s["min600"]["bow_ammo"]["ammo"]), (None, None))
         self.assertEqual(self.s["min600"]["bow_ammo"]["problem_lines"], 1)
-        self.assertEqual((self.s["end"]["bow_ammo"]["weapon"], self.s["end"]["bow_ammo"]["ammo"]), ("sbw", 0))
+        self.assertEqual((self.s["end"]["bow_ammo"]["weapon"], self.s["end"]["bow_ammo"]["ammo"]), ("launcher", 0))
+        self.assertTrue(self.s["end"]["bow_ammo"]["launcher_ammo_zero"])
+        self.assertIsNone(self.s["min600"]["bow_ammo"]["launcher_ammo_zero"])
+
+    def test_refusal_counters_of_the_minute_line(self):
+        self.assertIsNone(self.s["min600"]["refusals"]["minute_counters"])      # old-format minute line: null, no crash
+        c = self.s["end"]["refusals"]["minute_counters"]
+        self.assertEqual((c["step"], c["hold"]), (3, 1))
+        self.assertEqual(c["by_reason"], {"hold:a": 1, "step:bank": 2, "step:clvl": 1})
+        self.assertAlmostEqual(c["per_vh_by_reason"]["step:bank"], 2 / 11.0, places=2)
+
+    def test_deaths_per_boss_run_and_flat_low(self):
+        d = self.s["min600"]["deaths"]
+        self.assertEqual(d["per_boss_run"], 1.0)                                  # 2 deaths, 2 boss runs
+        self.assertEqual([x["flat_low_no_potion"] for x in d["list"]], [True, False])
+        self.assertFalse(self.s["min600"]["deaths"]["list"][0]["drank_in_trail"])
+
+    def test_text_panel_prints_flat_low_and_refusals(self):
+        rc, out, err = sig_run("--panel", fixture)
+        self.assertEqual(rc, 0, err)
+        self.assertIn("deaths=2 flat_low=1 deaths/boss_run=1.00", out)
+        self.assertIn("step: bank=0.18/vh", out)
+        self.assertIn("minute step:bank=0.18/vh", out)
 
     def test_end_read_adds_the_last_minute(self):
         e = self.s["end"]
@@ -414,6 +482,66 @@ class StoredArm(unittest.TestCase):
         self.assertEqual(e["bow_ammo"]["problem_lines"], grep('"msg":"combat weapon problem'))
         self.assertEqual((e["class"], e["seed"], e["writes_after_start"]), ("Paladin", 6395, 0))
         self.assertIn(e["label"], ("Earned", "Verified", "Unverified"))
+
+
+
+
+
+def death(trail, belt=0, pack=0, drunk=None):
+    o = {"msg": "character died", "area": "Den", "killer": "Zombie", "beltHP": belt, "packHP": pack, "lifeTrail10s": trail}
+    if drunk is not None:
+        o["potionsDrunk"] = drunk
+    return o
+
+
+class FlatLowLife(unittest.TestCase):
+    """Death lines in the shape of the seed 6712 deaths: no potion left, and the trail either falls flat or shows a drink."""
+
+    def flags(self, deaths, extra=()):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        write(os.path.join(d, "r", "out", "x.bot.log"), [minute(100, 8, 100, 0, 50), *extra, *deaths, minute(110, 8, 110, len(deaths), 60)])
+        e = json.loads(sig_run("--panel", "--json", os.path.join(d, "r"))[1])[0]["signals"]["end"]["deaths"]
+        return [x["flat_low_no_potion"] for x in e["list"]], e
+
+    def test_flat_trail_without_potions_is_flagged(self):
+        flags, e = self.flags([death("9:30,8:28,7:25,6:20,5:15,4:10,3:8,2:4,1:0", drunk=0)])
+        self.assertEqual((flags, e["flat_low_no_potion"]), ([True], 1))
+
+    def test_a_drink_in_the_trail_is_not_flat(self):
+        self.assertEqual(self.flags([death("9:30,8:28,7:30,6:75,5:70,4:40,3:20,2:10,1:0")])[0], [False])
+        self.assertEqual(self.flags([death("9:30,8:25,1:0", drunk=1)])[0], [False])
+
+    def test_potion_left_or_high_life_or_no_trail_is_not_flagged(self):
+        flags, _ = self.flags([death("9:30,1:0", belt=1), death("9:30,1:0", pack=2), death("9:90,1:0"), death(None)])
+        self.assertEqual(flags, [False] * 4)
+
+    def test_no_boss_run_means_null_rate(self):
+        _, e = self.flags([death("9:30,1:0")])
+        self.assertIsNone(e["per_boss_run"])
+
+
+class OldFormatLogs(unittest.TestCase):
+    def test_minute_lines_without_the_new_fields_give_null(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        write(os.path.join(d, "r", "out", "x.bot.log"), [minute(100, 8, 100, 0, 50), minute(200, 9, 150, 0, 60)])
+        e = json.loads(sig_run("--panel", "--json", os.path.join(d, "r"))[1])[0]["signals"]["end"]
+        self.assertEqual((e["bow_ammo"]["weapon"], e["bow_ammo"]["ammo"], e["bow_ammo"]["launcher_ammo_zero"]), (None, None, None))
+        self.assertIsNone(e["refusals"]["minute_counters"])
+        rc, out, _ = sig_run("--panel", os.path.join(d, "r"))
+        self.assertEqual(rc, 0)
+        self.assertIn("refusals total=0 step=- hold=-  none", out)
+
+    def test_unknown_and_na_ammo_stay_strings(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        m = minute(100, 8, 100, 0, 50)
+        m.update(weapon="melee", ammo="n/a", refusedStep=0, refusedHold=0)
+        write(os.path.join(d, "r", "out", "x.bot.log"), [m])
+        e = json.loads(sig_run("--panel", "--json", os.path.join(d, "r"))[1])[0]["signals"]["end"]
+        self.assertEqual((e["bow_ammo"]["weapon"], e["bow_ammo"]["ammo"], e["bow_ammo"]["launcher_ammo_zero"]), ("melee", "n/a", False))
+        self.assertEqual(e["refusals"]["minute_counters"]["by_reason"], {})
 
 
 if __name__ == "__main__":
