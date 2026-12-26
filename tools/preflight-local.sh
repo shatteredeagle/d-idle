@@ -18,6 +18,8 @@ while [ $# -gt 0 ]; do
 	esac
 	shift
 done
+# PREFLIGHT_SKIP=sentinels,shelltests: tools/prequeue.sh runs those two itself (CI-equivalent env, process-count guard) and skips them here.
+skipped() { case ",${PREFLIGHT_SKIP:-}," in *",$1,"*) return 0 ;; esac; return 1; }
 fail=0
 ok() { echo "ok    $*"; }
 bad() { echo "FAIL  $*"; fail=1; }
@@ -77,7 +79,8 @@ if [ -n "$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || ec
 fi
 # Sentinel packages (R1 #9): the cross-package consistency tests that failed the merge gate most often (list: tools/preflight-sentinels.txt,
 # generated once from the gate logs), run on the worker host at nice 19 when the diff touches Go, data or knobs. Adds a check, removes none.
-if printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/preflight-sentinels.txt ]; then
+if skipped sentinels; then echo "info  sentinel packages skipped (PREFLIGHT_SKIP)"
+elif printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/preflight-sentinels.txt ]; then
 	if command -v labrun >/dev/null 2>&1; then
 		sentinel_script="rc=0"
 		while IFS=$'\t' read -r sp sr; do
@@ -127,7 +130,9 @@ run_shell_tests() {
 	done
 	return $rc
 }
-if [ -z "$shtests" ]; then
+if skipped shelltests; then
+	echo "info  shell tests of changed scripts skipped (PREFLIGHT_SKIP)"
+elif [ -z "$shtests" ]; then
 	ok "shell tests of changed scripts: no changed shell scripts with tests"
 else
 	shout=$(mktemp 2>/dev/null || echo /dev/null) scbin=/nonexistent

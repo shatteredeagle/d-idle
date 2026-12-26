@@ -1,10 +1,13 @@
 ---
 id: TASK-75922
-title: 'bankedprep: banked-profile hero prep fails with ''the written save didn''t read back'''
-status: Proposed
+title: >-
+  bankedprep: banked-profile hero prep fails with 'the written save didn't read
+  back'
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T18:42:00Z'
+updated_date: '2026-12-26T19:52:00Z'
 labels:
   - ops
   - bug
