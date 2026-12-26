@@ -60,7 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1671 | 1236 | 1 | 0 | 173 | 0 | 148 | 74% | 2026-12-26 | 553 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-23 Lab ops and tooling | 83 | 77 | 0 | 0 | 0 | 0 | 3 | 93% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75935 stopwire, TASK-75055 slotgc |
+| m-23 Lab ops and tooling | 83 | 78 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |

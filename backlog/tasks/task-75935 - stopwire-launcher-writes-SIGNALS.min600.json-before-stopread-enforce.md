@@ -1,10 +1,11 @@
 ---
 id: TASK-75935
 title: 'stopwire: launcher writes SIGNALS.min600.json before stopread enforce'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T22:52:00Z'
+updated_date: '2026-12-26T23:28:00Z'
 labels:
   - ops
   - bug
