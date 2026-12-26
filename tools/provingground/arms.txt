@@ -31,3 +31,6 @@ arm assassin-b level.fresh-andariel-assassin-b bot.deathPauseResumeMin=30 declar
 arm barbarian-r1 act2v.barbarian.r1.fresh bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm barbarian-r1-supply act2v.barbarian.r1.fresh town.classSupply=1,bot.deathPauseResumeMin=30 declared=town.classSupply,bot.deathPauseResumeMin
 arm amazon-r1 act2v.amazon.r1.fresh bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+# Recipe-night arms (card paldoorarms): the paldoorproof pair on the Paladin Andariel row. Dark knob boss.pullMinPotions (range 0..16, 0 keeps the row value 1): control pins 6, treatment is the default row value. Seeds data/seeds/heldout.d/paldoorproof.json.
+arm paladin-paldoor-control level.fresh-andariel-b-palrepl bot.deathPauseResumeMin=30,boss.pullMinPotions=6 declared=bot.deathPauseResumeMin,boss.pullMinPotions
+arm paladin-paldoor-treatment level.fresh-andariel-b-palrepl bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin

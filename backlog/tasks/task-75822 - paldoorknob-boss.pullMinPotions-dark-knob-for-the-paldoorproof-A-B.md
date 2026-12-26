@@ -1,10 +1,11 @@
 ---
 id: TASK-75822
 title: 'paldoorknob: boss.pullMinPotions dark knob for the paldoorproof A/B'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T21:29:00Z'
+updated_date: '2026-12-26T09:05:00Z'
 labels:
   - bot
   - feature
