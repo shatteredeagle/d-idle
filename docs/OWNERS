@@ -189,6 +189,8 @@ data/seeds/heldout.d/druidrecert.json  live-agent  druidrecert
 data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
+data/seeds/heldout.d/recipenight1.json  credit-runner  recipeseeds
+data/seeds/heldout.d/recipenight2.json  credit-runner  guardnight
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/smoke/rules.json  credit-runner  tspilot1
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
@@ -542,6 +544,7 @@ tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
+tools/provingground/arms.txt  credit-runner  guardnight
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  tspilot1
