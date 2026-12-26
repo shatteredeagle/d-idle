@@ -418,7 +418,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
 - bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
+- 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
 - e644261372 12-25 23:26 `Merge branch 'main' into lab-cards-2026-12-26` (-)
 - a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
 - d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
@@ -426,6 +428,4 @@
 - 1750da6e1c 12-25 22:59 `Merge agent/tspilotfix: Merge branch 'main' into tspilotfix` (tspilotfix)
 - 5048b48a7d 12-25 22:56 `Merge branch 'main' into labcards` (-)
 - fbc794f114 12-25 22:56 `Merge branch 'main' into tspilotfix` (-)
-- 8e026fcec9 12-25 22:42 `Merge agent/invclock: Merge branch 'main' into invclock` (invclock)
-- 32c617df77 12-25 22:39 `Merge branch 'main' into invclock` (-)
 <!-- statusgen:end -->
