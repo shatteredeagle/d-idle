@@ -350,20 +350,25 @@
 | refuselogread | proposed | - | `docs/probes/refuselogread-2026-12-25.md` | - |
 | threatobsdoc | proposed | - | `docs/research/threatobs-refusals-2026-12-25.md` | - |
 | paldoorproof | proposed | - | `docs/probes/paldoorproof-2026-12-25.md`<br>`data/seeds/heldout.d/paldoorproof.json` | - |
+| revivemode-cell | proposed | - | `tools/emu/revivemode_d2d.py`<br>`tools/emu/revivemode_d2d.sh` | - |
+| act2fam-cells | proposed | - | `tools/emu/act2fam_cells.py`<br>`tools/emu/act2fam_cells.sh` | - |
+| act5ai-cells | proposed | - | `tools/emu/act5ai_cells.py`<br>`tools/emu/act5ai_cells.sh` | - |
+| ledgerfresh | proposed | - | `docs/coverage/ledger.tsv`<br>`docs/coverage/rule-coverage.md` | - |
 | portalmsproof | proposed | - | `docs/probes/portalmsproof-2026-12-25.md`<br>`data/seeds/heldout.d/portalmsproof.json`<br>`data/seeds/heldout.d/quiverproof.json` | - |
 | baregoldproof | proposed | - | `docs/probes/baregoldproof-2026-12-25.md`<br>`data/seeds/heldout.d/baregoldproof.json` | - |
-| tsasserts | proposed | - | `tools/provingground/asserts/` | - |
-| tsrecipe | proposed | - | `tools/provingground/recipes/`<br>`tools/provingground/recipecheck.py`<br>`tools/provingground/recipecheck_test.py` | - |
-| tsbackfill | proposed | - | `tools/provingground/backfill.py`<br>`tools/provingground/backfill_test.py`<br>`tools/provingground/backfill/` | - |
 | tslogweapon | proposed | - | `internal/combat/weaponstate.go`<br>`internal/combat/weaponstate_test.go` | - |
 | tslogminute | proposed | - | `internal/bot/observe.go`<br>`internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
-| tspanelflat | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.py` | - |
-| tspilotlines | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go` | - |
-| tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
+| tspilot1 | proposed | - | `tools/provingground/scenarios/pilot-barb-gohome.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/smoke/rules.json`<br>`cmd/d2scenario/smoke_test.go`<br>`tools/provingground/golden/` | - |
 | tspilots23 | proposed | - | `tools/provingground/scenarios/pilot-quiver-reserve.json`<br>`tools/provingground/scenarios/pilot-portal-timing.json` | - |
 | escapetotal | proposed | - | `internal/combat/escapelog.go`<br>`internal/combat/escapelog_test.go` | - |
+| tslogescape | proposed | - | `internal/bot/counters.go`<br>`internal/bot/minute_signals_test.go`<br>`cmd/d2bot/adapters.go` | - |
+| tslogsoakparse | proposed | - | `cmd/d2soak/minutelines_test.go` | - |
 | builddrift3 | proposed | - | `internal/leveler/plan.go`<br>`internal/leveler/autoalloc.go`<br>`internal/leveler/drift.go`<br>`internal/leveler/leveler.go`<br>`internal/leveler/builddrift_test.go`<br>`internal/plandata/build-sololeveling_barbarian_start.json`<br>`internal/plandata/build-sololeveling_paladin_start.json`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| builddrift4 | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go` | - |
 | weaponstatefix | proposed | - | `internal/combat/weaponstate_test.go` | - |
+| mergeqtables | proposed | - | `backlog/tasks/` | - |
+| recipearms | proposed | - | `tools/provingground/arms.txt` | - |
+| decompq | proposed | - | `docs/decomp-queue.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -415,14 +420,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 358619d88a 12-25 21:02 `Merge agent/mainred: weaponstatefix: TestWeaponStateOf skips without game tables (main red)` (mainred)
-- 30c71f5c82 12-25 19:58 `Merge agent/builddrift3: Merge branch 'main' into builddrift3` (builddrift3)
-- 7acd52dd0a 12-25 19:54 `Merge branch 'main' into builddrift3` (-)
-- 92f88c61ce 12-25 19:27 `Merge agent/tslogminute: Merge branch 'main' into tslogminute` (tslogminute)
-- 28f0cd3697 12-25 19:23 `Merge branch 'main' into tslogminute` (-)
-- 57e402bbeb 12-25 19:12 `Merge agent/escapetotal: Merge branch 'main' into escapetotal` (escapetotal)
-- 05888f9fab 12-25 19:08 `Merge branch 'main' into escapetotal` (-)
-- 1fefb68ddf 12-25 18:58 `Merge agent/tspilotlines: Merge branch 'main' into tspilotlines` (tspilotlines)
-- e7d9b40cc5 12-25 18:53 `Merge branch 'main' into tspilotlines` (-)
-- e9f476a259 12-25 18:43 `Merge agent/tslogweapon: Merge branch 'main' into tslogweapon` (tslogweapon)
+- 0d5b675d44 12-25 23:46 `Merge agent/decompq: Merge branch 'main' into decompq` (decompq)
+- 4d8b6ddd83 12-25 23:42 `Merge branch 'main' into decompq` (-)
+- bbe4538385 12-25 23:41 `Merge agent/lanecards1225: lanecards1225: tslogsoakparse is lab-lane (cmd/d2soak)` (lanecards1225)
+- d60eb0a929 12-25 23:30 `Merge agent/evalclose: Merge branch 'main' into evalclose` (evalclose)
+- bf0f83f078 12-25 23:30 `Merge agent/lab-cards-2026-12-26: Merge branch 'main' into lab-cards-2026-12-26` (lab-cards-2026-12-26)
+- 245cd05fc9 12-25 23:27 `Merge branch 'main' into evalclose` (-)
+- e644261372 12-25 23:26 `Merge branch 'main' into lab-cards-2026-12-26` (-)
+- a99b5cb84b 12-25 23:11 `Merge agent/pausetown: Merge branch 'main' into pausetown` (pausetown)
+- d1668a208f 12-25 23:08 `Merge branch 'main' into pausetown` (-)
+- 1ba3adfd0e 12-25 22:59 `Merge agent/labcards: Merge branch 'main' into labcards` (labcards)
 <!-- statusgen:end -->

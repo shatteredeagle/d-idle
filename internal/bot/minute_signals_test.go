@@ -22,6 +22,14 @@ func (w weaponFighter) WeaponState(*d2.Snapshot) combat.WeaponState {
 	return combat.WeaponStateOf(w.e, w.known)
 }
 
+// needItemTables skips a test that classifies real item codes: CI has no extracted game tables.
+func needItemTables(t *testing.T) {
+	t.Helper()
+	if err := gear.Available(); err != nil {
+		t.Skip(err)
+	}
+}
+
 func minuteWith(t *testing.T, f Fighter) (string, *rig) {
 	t.Helper()
 	g := newRig(t)
@@ -37,6 +45,7 @@ func minuteWith(t *testing.T, f Fighter) (string, *rig) {
 
 // Two builds: an Amazon bow with an empty quiver and a melee class.
 func TestMinuteLineWeaponAmmo(t *testing.T) {
+	needItemTables(t)
 	cases := []struct {
 		name string
 		f    Fighter
@@ -59,7 +68,7 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-	g.r.d.Fighter = weaponFighter{known: true}
+	g.r.d.Fighter = weaponFighter{} // item data absent: needs no game tables
 	s := beltSnap(0, 0)
 	line := func() string {
 		g.r.obMu.Lock()
@@ -94,6 +103,7 @@ func TestMinuteLineRefusalsCumulative(t *testing.T) {
 // The text keys d2soak reads must survive the new fields (cmd/d2soak ParseMinuteLines reads msg, goal, step, area,
 // clvl, kills, deaths, potions, gold, restarts, rung, state, rstate, mana as space-separated key=value).
 func TestMinuteLineKeepsSoakKeys(t *testing.T) {
+	needItemTables(t)
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))

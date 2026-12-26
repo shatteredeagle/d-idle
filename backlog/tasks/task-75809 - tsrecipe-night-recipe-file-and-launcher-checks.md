@@ -1,10 +1,11 @@
 ---
 id: TASK-75809
 title: 'tsrecipe: night recipe file and launcher checks'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:32:00Z'
+updated_date: '2026-12-26T03:38:00Z'
 labels:
   - ops
   - feature
@@ -17,8 +18,9 @@ no_milestone: "test scope plan (owner 2026-12-25)"
 branch: agent/tsrecipe
 lane: next
 ship: on
-evidence: recipecheck dry-run refuses mixed pins, prints the spent-seed report and the budget fit
+evidence: "python3 -I tools/provingground/recipecheck_test.py (12 tests OK); recipecheck.py check recipes/example.json against arms.txt exits 0"
 verified: U
+result: "merged, not verified live: recipecheck.py check/report, recipes/example.json, 12 offline fixture tests"
 owns:
   - "tools/provingground/recipes/"
   - "tools/provingground/recipecheck.py"
@@ -35,10 +37,10 @@ Offline-buildable: needs no game, no slot, no lab d2d. Owner decisions 2026-12-2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Recipe file format: pin, groups (C and D1..Dk with one declared knob each), seeds, virtual-minute caps, stop-at-read and sentinel per group
-- [ ] #2 Mixed pins in one night are refused (test with two pins; night AF used six)
-- [ ] #3 Spent-seed report: seed register (653 entries in 64 files today) joined with all ledgers; a night needing more unspent seeds than exist for a row is refused
-- [ ] #4 Budget fits the window: a fresh arm's virtual budget at the loaded pace (median 13.6, busy nights 9.8 to 11.6 virtual per wall minute) ends inside the window; the 6000-minute fresh rows are refused with the S2 pointer
-- [ ] #5 The seed register must be present in the pin's checkout, else the night is Unverified and the check says so
-- [ ] #6 Dry-run test passes with no game and no slot
+- [x] #1 Recipe file format: pin, groups (C and D1..Dk with one declared knob each), seeds, virtual-minute caps, stop-at-read and sentinel per group
+- [x] #2 Mixed pins in one night are refused (test with two pins; night AF used six)
+- [x] #3 Spent-seed report: seed register (653 entries in 64 files today) joined with all ledgers; a night needing more unspent seeds than exist for a row is refused
+- [x] #4 Budget fits the window: a fresh arm's virtual budget at the loaded pace (median 13.6, busy nights 9.8 to 11.6 virtual per wall minute) ends inside the window; the 6000-minute fresh rows are refused with the S2 pointer
+- [x] #5 The seed register must be present in the pin's checkout, else the night is Unverified and the check says so
+- [x] #6 Dry-run test passes with no game and no slot
 <!-- AC:END -->

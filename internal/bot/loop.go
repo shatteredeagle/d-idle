@@ -838,6 +838,7 @@ func (r *Runner) escalate(ctx context.Context, c control, what string, err error
 			// 6117), so without this the same failing travel was replayed 4 times in 50 s; the skip is on the same virtual
 			// clock, so it outlives the pause whatever the wall time. Goals that name their area (farm) skip nothing.
 			r.skipTargetFor(whyNavStuck, wait+r.navSkip())
+			r.townBeforePause(ctx, c)
 			r.selfPause(fmt.Sprintf("Failsafe: %s (%v). Esc, town, re-entry and restart did not help; paused itself, retrying in %v. Look at the game, or Resume now.", what, err, wait))
 			r.autoResumeIn(wait)
 			r.e.Log.Warn(fmt.Sprintf("failsafe: paused backoff=%d", int(wait/time.Second)), "pauses", l.ladderPauses)

@@ -1,10 +1,11 @@
 ---
 id: TASK-75816
 title: 'tspilotlines: town entry cause and supply hold lines for pilot 1'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:40:00Z'
+updated_date: '2026-12-26T03:13:00Z'
 labels:
   - bot
   - feature
