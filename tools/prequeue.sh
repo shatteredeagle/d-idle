@@ -275,7 +275,7 @@ wait
 failed=""
 for n in $steps; do
 	rc=$(cat "$W/$n.rc" 2>/dev/null || echo 1); secs=$(cat "$W/$n.secs" 2>/dev/null || echo "?")
-	if [ "$rc" = 0 ]; then echo "ok    $n (${secs}s)"; [ "$n" = prove ] && grep '^proof:' "$W/$n.out"; else echo "FAIL  $n (${secs}s)"; failed="$failed $n"; tail -n 40 "$W/$n.out" | sed 's/^/      /'; fi
+	if [ "$rc" = 0 ]; then echo "ok    $n (${secs}s)"; [ "$n" = prove ] && grep '^proof:' "$W/$n.out"; else echo "FAIL  $n (${secs}s)"; failed="$failed $n"; { grep -E 'rc=[1-9]|^--- FAIL|^FAIL|^REFUSED|^refused' "$W/$n.out" | head -n 15; echo "      ..."; tail -n 25 "$W/$n.out"; } | sed 's/^/      /'; fi
 	if [ "$n" = preflight ] && [ "$secs" != "?" ] && [ "$secs" -gt 540 ]; then echo "warn  preflight took ${secs}s: the queue's preflight budget is 600 s and load at the end was $(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null); a slow box, not a failing branch"; fi
 done
 echo "total ${SECONDS}s wall ($(( $(date +%s) - t0 ))s in steps)"
