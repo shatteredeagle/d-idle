@@ -55,6 +55,8 @@ type DoorStage struct {
 	LifePct int `json:"life_pct,omitempty"`
 	// ClearKit empties belt and pack first (Pre.ClearKit); an empty Belt/Pack list means "write nothing", so this is how no-kit is said.
 	ClearKit bool `json:"clear_kit,omitempty"`
+	// ClearGold zeroes purse and stash gold (Pre.ClearGold) so the bot cannot restock in town.
+	ClearGold bool `json:"clear_gold,omitempty"`
 }
 
 // LoadDoorVariants reads and checks the variants file; unknown fields are an error.
@@ -207,6 +209,12 @@ func mergeStage(pre *Pre, st *DoorStage, prev, name string) error {
 			return clash("clear_kit")
 		}
 		pre.ClearKit = true
+	}
+	if st.ClearGold {
+		if pre.ClearGold {
+			return clash("clear_gold")
+		}
+		pre.ClearGold = true
 	}
 	if st.Merc != nil {
 		if pre.Merc != nil {

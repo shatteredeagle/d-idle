@@ -138,4 +138,21 @@ k, h = ap("no-kit"), ap("half-life")
 assert k["pre"]["clear_kit"] and k["pre"]["bench_stage"] and not k["pre"].get("belt") and not k["pre"].get("pack") and k["expect_label"] == "Unverified", k["pre"]
 assert h["pre"]["life_pct"] == 50 and h["pre"]["bench_stage"] and not h["pre"].get("clear_kit") and h["expect_label"] == "Unverified", h["pre"]
 P
+# badvars2: known-bad variants that survive the town chores: 10 Sorceress jobs each; chicken-high merges the knob, no-kit-nogold stages clear_kit and clear_gold
+out=$(env "$D" plan --keys sorc-earned-before-andariel-2730=Sorceress --variants chicken-high,no-kit-nogold 2>&1)
+[ "$(echo "$out" | grep -c '^sorc-earned-before-andariel-2730 Sorceress chicken-high ')" = 10 ] && [ "$(echo "$out" | grep -c '^sorc-earned-before-andariel-2730 Sorceress no-kit-nogold ')" = 10 ] && ok "plan: 10 Sorceress jobs each for chicken-high and no-kit-nogold" || bad "plan badvars2: $out"
+python3 -I - "$repo" <<'P' && ok "chicken-high merges combat.chickenPct 45 over trigger.knobs; no-kit-nogold stages clear_kit + clear_gold" || bad "badvars2 apply"
+import json, subprocess, sys
+r = sys.argv[1]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "sorceress" in s["id"]][0]
+row["pre"]["from_save"] = "sorc-earned-before-andariel-2730"
+row.setdefault("trigger", {}).setdefault("knobs", {})["x.keep"] = 1
+def ap(n):
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+c, g = ap("chicken-high"), ap("no-kit-nogold")
+assert c["trigger"]["knobs"]["combat.chickenPct"] == 45 and c["trigger"]["knobs"]["x.keep"] == 1 and not c["pre"].get("clear_kit"), c["trigger"]
+assert g["pre"]["clear_kit"] and g["pre"]["clear_gold"] and g["pre"]["bench_stage"] and g["expect_label"] == "Unverified", g["pre"]
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }
