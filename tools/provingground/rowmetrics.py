@@ -566,7 +566,32 @@ def panel_table(rows):
         bs = ["%s %d/%d/%d obs=%d%s" % (n, r["boss_runs"][n], r["boss_runs_killed"][n], r["boss_stage_retreats"][n], r["boss_observer_kills"][n],
               " MISMATCH" if n in r["boss_kill_mismatch"] else "") for n in r["boss_runs"]]
         L.append("%-40s %s" % (r["arm"][-40:], "; ".join(bs) or "no boss run"))
+    sl = signal_lines(rows)
+    if sl:
+        L.append("")
+        L += sl
     return "\n".join(L) + "\n"
+
+
+def signal_lines(rows):
+    """Death and refusal lines of the text panel from each arm's end-read signals: flat-low-life deaths (no potion left, life at most
+    FLAT_LOW_PCT percent 10 s before, no drink in the life trail) per run, deaths per boss run, refusals per virtual hour by reason."""
+    L = []
+    for r in rows:
+        e = (r.get("signals") or {}).get("end")
+        if not e:
+            continue
+        d, f = e["deaths"], e["refusals"]
+        if not L:
+            L.append("deaths and refusals per arm (end of log): flat-low = beltHP 0 and packHP 0, life <= %d%% 10 s before, no drink in lifeTrail10s; refusals per virtual hour" % FLAT_LOW_PCT)
+        L.append("%-40s deaths=%s flat_low=%s deaths/boss_run=%s" % (r["arm"][-40:], d["count"], d["flat_low_no_potion"], _f(d["per_boss_run"])))
+        mc = f.get("minute_counters")
+        pv = dict(f["per_vh_by_reason"])
+        if mc:
+            pv.update({"minute " + k: v for k, v in mc["per_vh_by_reason"].items()})
+        L.append("    refusals total=%s step=%s hold=%s  %s" % (f["total"], "-" if not mc else mc["step"], "-" if not mc else mc["hold"],
+                 ", ".join("%s=%s/vh" % (k, _f(v)) for k, v in pv.items()) or "none"))
+    return L
 
 
 # ---- SIGNALS.json: the twelve signals of one arm (docs/research/test-scope-plan-2026-12-25.md sections 2 and 3.1, card tssignals) ----
@@ -578,6 +603,7 @@ SIGNAL_KEYS = ("pin", "engine", "row", "class", "seed", "cell", "arm", "knobs", 
                "read", "game_min", "pace", "deaths", "refusals", "supply", "stalls", "bow_ammo", "time_to_kill", "build",
                "boss_attempts", "hit_source", "engine_health", "life_lost_per_kill", "potions_bought_per_vh", "boss_decisions", "paused", "stalled")
 FLAT_LOW_PCT = 50       # a death is "flat low life, no potion" when life was at most this percent 10 s before and no healing potion was left
+DRINK_JUMP = 15         # life percent gained between two trail samples that counts as a drink
 KILL_BAND = 5           # clvl band width of the time-to-kill median
 WHY_RE = re.compile(r'"why":"((?:[^"\\]|\\.)*)"')
 
@@ -603,6 +629,28 @@ def _trail_first_pct(trail):
     except ValueError:
         return None
     return max(pts)[1] if pts else None
+
+
+def _trail_drank(trail):
+    """True when a death line's `lifeTrail10s` shows a drink: life rose by DRINK_JUMP percent or more between two samples. None when unreadable."""
+    try:
+        pts = sorted((int(a), int(b)) for a, b in (p.split(":") for p in str(trail).split(",")))
+    except ValueError:
+        return None
+    if not pts:
+        return None
+    ordered = [b for _, b in reversed(pts)]       # oldest first (largest seconds-ago first)
+    return any(y - x >= DRINK_JUMP for x, y in zip(ordered, ordered[1:]))
+
+
+def _refused_by(text):
+    """`refusedBy` of the minute line ("step:<need>:n,hold:<need>:n", cumulative) as {"step:<need>": n}; unreadable parts are skipped."""
+    out = {}
+    for part in str(text or "").split(","):
+        k, _, n = part.rpartition(":")
+        if k and n.isdigit():
+            out[k] = int(n)
+    return out
 
 
 class _Sig:
@@ -640,9 +688,10 @@ class _Sig:
                 return
             first = _trail_first_pct(o.get("lifeTrail10s"))
             potions = (o.get("beltHP") or 0) + (o.get("packHP") or 0)
+            drank = bool(_trail_drank(o.get("lifeTrail10s"))) or bool(o.get("potionsDrunk"))
             self.deaths.append({"age": age, "area": o.get("area"), "killer": o.get("killer"), "last_damage": o.get("lastDamage"),
-                                "potions_left": potions, "life_pct_10s_before": first,
-                                "flat_low_no_potion": potions == 0 and first is not None and first <= FLAT_LOW_PCT})
+                                "potions_left": potions, "life_pct_10s_before": first, "drank_in_trail": drank,
+                                "flat_low_no_potion": potions == 0 and first is not None and first <= FLAT_LOW_PCT and not drank})
         elif '"msg":"step refused"' in line:
             m = WHY_RE.search(line)
             k = "step: " + _reason(m.group(1) if m else "?")
@@ -740,6 +789,11 @@ class _Sig:
         for d in self.deaths:
             by_killer[str(d["killer"])] = by_killer.get(str(d["killer"]), 0) + 1
         nd = len(self.deaths)
+        mr = None
+        if "refusedBy" in L or "refusedStep" in L:       # minute lines of the card tslogminute; older logs have none (null)
+            by = _refused_by(L.get("refusedBy"))
+            mr = {"step": L.get("refusedStep") or 0, "hold": L.get("refusedHold") or 0, "by_reason": dict(sorted(by.items())),
+                  "per_vh_by_reason": {k: rate(n) for k, n in sorted(by.items())}}
         by_boss = {}
         for a in self.boss:
             e = by_boss.setdefault(str(a["boss"]), {"runs": 0, "killed": 0})
@@ -751,9 +805,10 @@ class _Sig:
             "pace": {"clvl_end": L.get("clvl"), "clvl_h5": self.clvl_h5 if end >= 300 else None,
                      "clvl_h10": self.clvl_h10 if end >= 600 else None, "xp": L.get("xp"), "splits": self.splits[:40]},
             "deaths": {"count": nd, "counter": L.get("deaths"), "per_1000_min": round(nd * 1000.0 / end, 2) if end else None,
-                       "flat_low_no_potion": sum(1 for d in self.deaths if d["flat_low_no_potion"]), "list": self.deaths[:40]},
+                       "flat_low_no_potion": sum(1 for d in self.deaths if d["flat_low_no_potion"]),
+                       "per_boss_run": round(nd / float(len(self.boss)), 2) if self.boss else None, "list": self.deaths[:40]},
             "refusals": {"total": sum(self.refused.values()), "per_vh_by_reason": {k: rate(n) for k, n in sorted(self.refused.items())},
-                         "by_reason": dict(sorted(self.refused.items()))},
+                         "by_reason": dict(sorted(self.refused.items())), "minute_counters": mr},
             "supply": {"potions_used": L.get("potionsUsed"), "drink_lines": self.drinks, "bought": dict(self.bought),
                        "potions_bought_per_vh": rate(bought_pot), "scrolls_bought_per_vh": rate(self.bought["scrolls"]),
                        "trips": self.towns, "trips_per_vh": rate(self.towns), "gold": L.get("gold"), "stash_gold": L.get("stashGold"),
@@ -761,6 +816,7 @@ class _Sig:
             "stalls": {"stall_invariant_hits": stall_inv, "invariants": dict(sorted(self.inv.items())), "pauses": self.pauses,
                        "paused_min": paused, "nav_stuck": self.nav_stuck},
             "bow_ammo": {"weapon": L.get("weapon") if self.has_weapon else None, "ammo": L.get("ammo") if self.has_ammo else None,
+                         "launcher_ammo_zero": (L.get("weapon") == "launcher" and L.get("ammo") == 0) if self.has_weapon and self.has_ammo else None,
                          "problem_lines": w["problem_lines"], "by_why": dict(sorted(w["by_why"].items())), "first_age": w["first_age"],
                          "last_weapon": w.get("last_weapon"), "last_ammo": w.get("last_ammo")},
             "time_to_kill": {"n": len(self.kt), "median_s": _median([t for _, t in self.kt]),
@@ -889,10 +945,11 @@ def write_signals(botlog, sig=None):
 # One night table: rows = scalar signals, columns = cells, the class control beside its treatments.
 TABLE_ROWS = (("clvl_h5", ("pace", "clvl_h5")), ("clvl_h10", ("pace", "clvl_h10")), ("clvl_end", ("pace", "clvl_end")),
               ("game_min", ("game_min",)), ("deaths", ("deaths", "count")), ("deaths/1000min", ("deaths", "per_1000_min")),
-              ("flat low no potion", ("deaths", "flat_low_no_potion")), ("refusals", ("refusals", "total")),
+              ("flat low no potion", ("deaths", "flat_low_no_potion")), ("deaths/boss run", ("deaths", "per_boss_run")),
+              ("refusals", ("refusals", "total")), ("refused step", ("refusals", "minute_counters", "step")), ("refused hold", ("refusals", "minute_counters", "hold")),
               ("potions bought/vh", ("supply", "potions_bought_per_vh")), ("trips/vh", ("supply", "trips_per_vh")),
               ("gold", ("supply", "gold")), ("stall hits", ("stalls", "stall_invariant_hits")), ("paused min", ("stalls", "paused_min")),
-              ("weapon problems", ("bow_ammo", "problem_lines")), ("ammo", ("bow_ammo", "ammo")), ("kill time med s", ("time_to_kill", "median_s")),
+              ("weapon problems", ("bow_ammo", "problem_lines")), ("weapon", ("bow_ammo", "weapon")), ("ammo", ("bow_ammo", "ammo")), ("kill time med s", ("time_to_kill", "median_s")),
               ("boss runs", ("boss_attempts", "runs")), ("boss decisions", ("boss_attempts", "decisions")),
               ("life lost/kill", ("life_lost_per_kill",)), ("restarts", ("engine_health", "restarts")), ("nav stuck", ("engine_health", "nav_stuck")))
 
@@ -962,12 +1019,11 @@ def main(argv):
             print("rowmetrics: no bot.log under %s" % a.paths, file=sys.stderr)
             return 2
         rows = [panel_row(lab, p) for lab, p in logs]
-        if a.json or a.write_signals:       # --panel --json carries the twelve signals of each arm as `signals` ({min600, end})
-            for r, (_, p) in zip(rows, logs):
-                r["signals"] = signals_row(p)
-                if a.write_signals:
-                    for w in write_signals(p, r["signals"]):
-                        print("wrote " + w, file=sys.stderr)
+        for r, (_, p) in zip(rows, logs):    # the twelve signals of each arm as `signals` ({min600, end}); the text panel prints death and refusal lines from them
+            r["signals"] = signals_row(p)
+            if a.write_signals:
+                for w in write_signals(p, r["signals"]):
+                    print("wrote " + w, file=sys.stderr)
         if a.json:
             json.dump(rows, sys.stdout, indent=1)
             print()

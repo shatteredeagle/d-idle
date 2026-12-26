@@ -46,6 +46,17 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into labcards <!--sg:agent/labcards-->
+- Merge branch 'main' into tspilotfix <!--sg:agent/tspilotfix-->
+- Merge branch 'main' into invclock <!--sg:agent/invclock-->
+- Merge branch 'main' into builddrift4 <!--sg:agent/builddrift4-->
+- Merge branch 'main' into mergeqtables <!--sg:agent/mergeqtables-->
+- Merge branch 'main' into tspilot1 <!--sg:agent/tspilot1-->
+- Merge branch 'main' into tspanelflat <!--sg:agent/tspanelflat-->
+- Merge branch 'main' into tsbackfill <!--sg:agent/tsbackfill-->
+- Merge branch 'main' into tsrecipe <!--sg:agent/tsrecipe-->
+- Merge branch 'main' into tsasserts <!--sg:agent/tsasserts-->
+- Merge branch 'main' into minuteredfix <!--sg:agent/minuteredfix-->
 - weaponstatefix: TestWeaponStateOf skips without game tables (main red) <!--sg:agent/mainred-->
 - Merge branch 'main' into builddrift3 <!--sg:agent/builddrift3-->
 - Merge branch 'main' into tslogminute <!--sg:agent/tslogminute-->
