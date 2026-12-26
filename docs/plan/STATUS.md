@@ -373,7 +373,6 @@
 | mergeqtables | proposed | - | `backlog/tasks/` | - |
 | recipearms | proposed | - | `tools/provingground/arms.txt` | - |
 | decompq | proposed | - | `docs/decomp-queue.md` | - |
-| recipeseeds | proposed | - | `data/seeds/heldout.d/recipenight1.json` | - |
 | assertrows1 | proposed | - | `tools/provingground/asserts/` | - |
 | floorsskip | proposed | - | `internal/power/floors_report_test.go` | - |
 | pr4pack | proposed | - | `docs/research/pr-ladder4-runner-evidence-pack.md` | - |
