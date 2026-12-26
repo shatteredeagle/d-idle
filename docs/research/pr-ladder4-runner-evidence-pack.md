@@ -20,7 +20,7 @@ Tags: V = verified this session (command named), S = secondary, U = not verified
 | Includes | `./test_runner_includes` | exit 0, 8 files, no clock, thread, socket or SDL include (the check covers `tests/runner` only) |
 | Nothing else moved | `./test_world_determinism`, `./test_state_hash`, `./test_state_hash_procs` | all exit 0 and unchanged: `world determinism: ok, 750 ticks alike`; `state hash across 5 processes: ok` |
 | pr_guard | `python3 tools/pr_guard.py upstream/main HEAD` | `0 FAIL, 0 WARN` (V; the first run found the include test's `main` without try/catch, fixed before the commit was pushed) |
-| Local lint | `python3 tools/presubmit.py --quick --build build-l4` | PRESUBMIT_RESULT |
+| Local lint | `python3 tools/presubmit.py --quick --build build-l4` | not completed: it compiles every test target (about 1100) with the CI flags; after 25 minutes at `taskset -c 0-3 nice -n 19` on the loaded box about 440 objects were built and the 1800 s limit was reached, so it was stopped (U). Needs the worker host (night window) |
 
 ## Limits (go into the PR body)
 
@@ -50,7 +50,7 @@ Title: `tests: a headless runner owns the World and its tick, and setup operatio
 | Differential proof against game.exe | the ladder exception (owner, relayed 2026-12-24 for PR 3) is not yet extended to PR 4: the scope doc asks for it, same conditions (no behaviour change at defaults, an independent behaviour-neutral check before any post). OPEN |
 | pr_guard clean | V, 0 FAIL, 0 WARN |
 | One claim per PR | yes |
-| Nothing else moved | V: the three PR 3 tests ok; presubmit see above; no engine file in the diff (V `git diff --stat`) |
+| Nothing else moved | V: the three PR 3 tests ok; presubmit not completed (see above); no engine file in the diff (V `git diff --stat`) |
 | Independent verifier (Opus, singly) | not run; the lead launches it |
 | Limits in the body | yes |
 | No test cheats | the scenario inputs are setup operations before tick 0; no write after the first tick |
