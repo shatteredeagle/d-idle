@@ -479,6 +479,7 @@
 | bankedprep | proposed | - | `cmd/d2scenario/`<br>`tools/provingground/`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario_test.go` | - |
 | stallv2 | proposed | - | `tools/provingground/stallreplay.py`<br>`tools/provingground/stallreplay_test.py`<br>`cmd/d2scenario/stall.go`<br>`cmd/d2scenario/stall_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/andyrecert.sh` | - |
 | aavars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench.go` | - |
+| launchfail | proposed | - | `tools/provingground/exp/launch.sh`<br>`tools/provingground/exp/manifest.py`<br>`tools/provingground/exp/exp_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -532,7 +533,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bb824d17d9 12-26 14:31 `Merge agent/launchfail: Merge branch 'main' into launchfail` (launchfail)
 - 944571305d 12-26 14:31 `Merge agent/stallv2: Merge branch 'main' into stallv2` (stallv2)
+- 31d470d588 12-26 14:22 `Merge branch 'main' into launchfail` (-)
 - aca33c00d1 12-26 14:22 `Merge branch 'main' into stallv2` (-)
 - 8ed9329036 12-26 14:06 `Merge agent/ammowire: Merge branch 'main' into ammowire` (ammowire)
 - 230b227e99 12-26 14:06 `Merge agent/aavars: Merge branch 'main' into aavars` (aavars)
@@ -540,6 +543,4 @@
 - 31ea764f8e 12-26 13:58 `Merge branch 'main' into ammowire` (-)
 - 825b2ae397 12-26 13:58 `Merge branch 'main' into aavars` (-)
 - 86906a3cc7 12-26 13:58 `Merge branch 'main' into bankedprep` (-)
-- c6645a8209 12-26 13:57 `Merge agent/sentinelfix: Merge branch 'main' into sentinelfix` (sentinelfix)
-- b4043638aa 12-26 13:50 `Merge branch 'main' into sentinelfix` (-)
 <!-- statusgen:end -->
