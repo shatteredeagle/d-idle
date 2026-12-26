@@ -1,10 +1,13 @@
 ---
 id: TASK-75894
-title: 'doorbarb: Barbarian door-bench template row (doorbench.andariel.barbarian.baseline) for the regression bisect'
-status: Proposed
+title: >-
+  doorbarb: Barbarian door-bench template row
+  (doorbench.andariel.barbarian.baseline) for the regression bisect
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T14:51:00Z'
+updated_date: '2026-12-26T21:33:00Z'
 labels:
   - ops
   - chore

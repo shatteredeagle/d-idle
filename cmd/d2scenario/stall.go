@@ -86,6 +86,27 @@ func newStallStop(window int, signals []string) *stallStop {
 	return &stallStop{window: window, signals: signals, hi: map[string]int{}}
 }
 
+// stallBudgetEnv fills the budget's stall fields from the D2SCEN_STALL_* environment the manifest launcher sets (card
+// stallblock); a variable that is set wins over the scenario row, an unset or unparsable one leaves the row as it is.
+func stallBudgetEnv(b scenario.Budget, getenv func(string) string) scenario.Budget {
+	num := func(name string, dst *int) {
+		if n, err := strconv.Atoi(getenv(name)); err == nil && n > 0 {
+			*dst = n
+		}
+	}
+	if getenv("D2SCEN_STALL_V2") == "1" {
+		b.StallV2 = true
+	}
+	num("D2SCEN_STALL_LINES", &b.StallLines)
+	num("D2SCEN_STALL_MIN_LINES", &b.StallMinLines)
+	num("D2SCEN_STALL_WAIT_LINES", &b.StallWaitLines)
+	num("D2SCEN_STALL_SILENT_MIN", &b.StallSilentMin)
+	if v := getenv("D2SCEN_STALL_SIGNALS"); v != "" {
+		b.StallSignals = v
+	}
+	return b
+}
+
 // stallStopFor is the stopper of a budget with stall_lines set, nil when the stop is off.
 func stallStopFor(b scenario.Budget) *stallStop {
 	if b.StallLines <= 0 {
@@ -279,7 +300,7 @@ func (m primaryStop) didFire() bool          { return m.primary.didFire() }
 // attachStall hooks the stall stop of the budget into the run's log watch: onto the running boss or level watch, or a watch of
 // its own. It returns the watch to Finish and the stall stop (nil: off). Call it after the other watches started.
 func attachStall(kw *killWatch, b scenario.Budget, trace string, stop func()) (*killWatch, *stallStop) {
-	st := stallStopFor(b)
+	st := stallStopFor(stallBudgetEnv(b, os.Getenv))
 	if st == nil {
 		return kw, nil
 	}
