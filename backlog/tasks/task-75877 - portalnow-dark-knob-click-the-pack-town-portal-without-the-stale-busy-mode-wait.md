@@ -29,6 +29,7 @@ owns:
   - "data/darklaunch/bot.portalNoWait.json"
   - "docs/knobs.md"
   - "release/gates.json"
+  - "cmd/d2drill/portal_copy.go"
 exclusive: []
 contracts: []
 knob:
