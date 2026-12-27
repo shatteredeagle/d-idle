@@ -1,7 +1,7 @@
 ---
 id: TASK-76022
 title: 'redclass: M6: proposal doc: class-scoped red hold (a red in test/crossbuild/test-windows should not hold docs-class or ui-only queue items)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:15:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/red-class-hold-proposal-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:29'
 ---
 
 ## Description
