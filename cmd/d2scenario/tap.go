@@ -728,7 +728,7 @@ func resolveCall(ctx context.Context, client *http.Client, view, token string, c
 }
 
 // playCapResumeEvery is the stand-in player's Resume cadence in virtual seconds: env D2SCEN_PLAYCAP_RESUME_S, default 600
-// (10 game minutes against the shipped 60 minute play-time cap, which counts the lockstep clock; the cap value lives in
+// (10 game minutes against the shipped 30 minute play-time cap, which counts the lockstep clock; the cap value lives in
 // data/playcap/playcap.json). 0 turns the stand-in off. Card m4relaunch, ADR 0036 item 7.
 func playCapResumeEvery() float64 {
 	if v := os.Getenv("D2SCEN_PLAYCAP_RESUME_S"); v != "" {
