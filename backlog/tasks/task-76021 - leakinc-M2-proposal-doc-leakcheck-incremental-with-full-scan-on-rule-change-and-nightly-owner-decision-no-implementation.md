@@ -1,7 +1,7 @@
 ---
 id: TASK-76021
 title: 'leakinc: M2: proposal doc: leakcheck incremental with full scan on rule change and nightly (owner decision, no implementation)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:14:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/leakcheck-incremental-proposal-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:40'
 ---
 
 ## Description

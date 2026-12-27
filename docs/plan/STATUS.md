@@ -550,6 +550,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b2fb7f18b 12-27 16:43 `Merge agent/leakinc: Merge branch 'main' into leakinc` (leakinc)
+- 3e8896b8ea 12-27 16:40 `Merge branch 'main' into leakinc` (-)
 - fcb2fffddf 12-27 16:38 `Merge agent/redclass: Merge branch 'main' into redclass` (redclass)
 - 0172709bd8 12-27 16:37 `Merge agent/cidocsrefresh: Merge branch 'main' into cidocsrefresh` (cidocsrefresh)
 - c8f20071ea 12-27 16:37 `Merge agent/pfbudget: Merge branch 'main' into pfbudget` (pfbudget)
@@ -558,6 +560,4 @@
 - 641e2b5026 12-27 16:36 `Merge agent/adrfollow: Merge branch 'main' into adrfollow` (adrfollow)
 - 3bdd30b404 12-27 16:29 `Merge branch 'main' into redclass` (-)
 - 4b50ddbc04 12-27 16:29 `Merge branch 'main' into cidocsrefresh` (-)
-- cfc1d6c376 12-27 16:29 `Merge branch 'main' into pfbudget` (-)
-- 2397143511 12-27 16:29 `Merge branch 'main' into grill0007` (-)
 <!-- statusgen:end -->
