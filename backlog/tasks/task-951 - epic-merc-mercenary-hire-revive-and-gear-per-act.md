@@ -1,7 +1,7 @@
 ---
 id: TASK-951
 title: 'epic-merc: mercenary hire, revive and gear per act'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-26T03:05:00Z'
@@ -18,7 +18,8 @@ owns:
   - "docs/epics/epic-merc.md"
 exclusive: []
 contracts: []
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 updated_date: '2026-12-20 23:50'
 ---
 

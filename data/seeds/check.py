@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the seed register: python3 -I data/seeds/check.py [heldout.json] (exit 1 on a finding).
+"""Validate the seed register: python3 -I data/seeds/check.py [--channel rc|stable] [heldout.json] (exit 1 on a finding).
+
+A carried-forward release result (older pin, impact note) prints `G1 <build>: STALE` when the note's verdict is
+`must be re-run` and `G1 <build>: MET` when it says `stays valid`; a note with neither prints nothing (owner, 2026-12-27). STALE is not a finding on the
+default channel (rc, non-blocking) and exit 1 with `--channel stable`.
 
 The register is data/seeds/heldout.json (the base, old keys) plus one file per branch or experiment in data/seeds/heldout.d/
 (`<branch>.json`, an object of top-level register keys such as `foo_recert` or `results`), so two branches never edit the same
@@ -46,8 +50,17 @@ def load(p):
 
 
 if __name__ == "__main__":
-    p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "heldout.json")
+    args, channel = sys.argv[1:], "rc"
+    if "--channel" in args:
+        i = args.index("--channel")
+        channel = args[i + 1] if i + 1 < len(args) else ""
+        del args[i:i + 2]
+    if channel not in ("rc", "stable"):
+        print("heldout: --channel must be rc or stable")
+        sys.exit(2)
+    p = args[0] if args else os.path.join(HERE, "heldout.json")
     d, bad = load(p)
+    stale = []
     seeds = d.get("seeds")
     if not (isinstance(seeds, list) and seeds and all(isinstance(s, int) for s in seeds) and len(set(seeds)) == len(seeds)):
         bad.append("seeds must be a non-empty list of distinct integers")
@@ -91,8 +104,17 @@ if __name__ == "__main__":
                 note = r.get("impact_note")
                 if not (isinstance(note, str) and re.fullmatch(r"docs/probes/g1-impact-[a-z]+-\d{4}-\d{2}-\d{2}\.md", note) and os.path.isfile(os.path.join(ROOT, note))):
                     bad.append(f"{who}: carried_forward needs impact_note, an existing docs/probes/g1-impact-<class>-<date>.md (owner, 2026-12-27)")
+                else:
+                    text = open(os.path.join(ROOT, note), encoding="utf-8").read()
+                    if re.search(r"verdict: *must be re-run", text, re.I):
+                        print(f"G1 {who}: STALE (evidence pin {r.get('evidence_pin')}, impact note {note})")
+                        stale.append(who)
+                    elif re.search(r"verdict: *(stays valid|stands)", text, re.I):
+                        print(f"G1 {who}: MET (carried forward, impact note {note})")
                 if not r.get("evidence_pin") or r.get("evidence_pin") == r.get("pin"):
                     bad.append(f"{who}: carried_forward needs evidence_pin, an older pin than `pin`")
+    if stale and channel == "stable":
+        bad.append(f"STABLE release blocked, STALE class(es): {', '.join(stale)} (re-run them; rc only warns)")
     for b in bad:
         print("heldout:", b)
     sys.exit(1 if bad else 0)
