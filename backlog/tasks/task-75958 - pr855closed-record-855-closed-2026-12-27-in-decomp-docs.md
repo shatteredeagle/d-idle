@@ -8,6 +8,7 @@ created_date: '2026-12-27T13:43:00Z'
 labels:
   - docs
   - chore
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
@@ -16,7 +17,7 @@ result: "docs only; #855 closed by owner 2026-12-27 recorded in six decomp docs;
 evidence: "gh read of PR state; git diff of the six docs"
 card: "pr855closed"
 branch: agent/pr855closed
-lane: next
+lane: now
 verified: U
 owns:
   - "docs/decomp-queue.md"
@@ -32,7 +33,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the owner closed upstream PR #855 on 2026-12-27, so decomp docs that call it open or not counted are stale. Done when: each decomp-owned doc that mentions #855 carries an update line.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
