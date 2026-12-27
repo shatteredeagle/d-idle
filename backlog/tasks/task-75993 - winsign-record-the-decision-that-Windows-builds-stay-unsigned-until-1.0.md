@@ -17,6 +17,7 @@ branch: agent/winsign
 lane: next
 verified: U
 result: "decision line added to docs/decisions.md; docs only, not verified live"
+evidence: "git diff of docs/decisions.md on this branch (one line added); tools/preflight-local.sh clean"
 allow-adr: true
 owns:
   - "docs/decisions.md"
