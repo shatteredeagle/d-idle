@@ -19,6 +19,9 @@ lane: next
 verified: U
 owns:
   - "ui/lib/panels/shell.dart"
+  - "ui/lib/app.dart"
+  - "ui/test/goldens/linux/live_unlocks_1280.png"
+  - "ui/test/goldens/linux/live_unlocks_800.png"
   - "ui/lib/panels/unlocks.dart"
   - "ui/lib/panels/live.dart"
   - "ui/lib/state/unlocks_model.dart"
