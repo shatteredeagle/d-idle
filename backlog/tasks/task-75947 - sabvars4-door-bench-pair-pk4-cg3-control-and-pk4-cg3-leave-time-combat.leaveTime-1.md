@@ -1,10 +1,13 @@
 ---
 id: TASK-75947
-title: 'sabvars4: door-bench pair pk4-cg3 (control) and pk4-cg3-leave-time (combat.leaveTime 1)'
-status: Proposed
+title: >-
+  sabvars4: door-bench pair pk4-cg3 (control) and pk4-cg3-leave-time
+  (combat.leaveTime 1)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T02:07:00Z'
+updated_date: '2026-12-27T03:00:00Z'
 labels:
   - ops
   - chore
