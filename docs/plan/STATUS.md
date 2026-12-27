@@ -531,6 +531,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c096c0fe25 12-27 08:57 `Merge agent/board-1227b: Merge branch 'main' into board-1227b` (board-1227b)
+- 53db67c6ad 12-27 08:52 `Merge branch 'main' into board-1227b` (-)
 - 3086b0850e 12-27 08:51 `Merge agent/arenareport: Merge branch 'main' into arenareport` (arenareport)
 - 79553fa990 12-27 08:45 `Merge branch 'main' into arenareport` (-)
 - 0f0eb8d4d7 12-27 08:44 `Merge agent/board-1227: epic-scenariorunner: owner withdrew ladder PR 5 (app tier stays ours)` (board-1227)
@@ -539,6 +541,4 @@
 - 433d384fd7 12-27 00:38 `Merge agent/supquiet: Merge branch 'main' into supquiet` (supquiet)
 - e2dffdf75a 12-27 00:35 `Merge branch 'main' into supquiet` (-)
 - 8bdea2a1ba 12-26 23:43 `Merge agent/labtrust7: labtrust5: correct town portal findings (shutdown noise)` (labtrust7)
-- ab878b9984 12-26 23:15 `Merge agent/lab-cards-2026-12-26k: lab cards: sidecarreap` (lab-cards-2026-12-26k)
-- 19d4cde6e7 12-26 22:52 `Merge agent/portalstep: Merge branch 'main' into portalstep` (portalstep)
 <!-- statusgen:end -->
