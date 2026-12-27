@@ -480,6 +480,7 @@
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | retreatline | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.retreatPct.json`<br>`cmd/d2bot/boss.go` | - |
+| rel0111prep | proposed | - | `docs/process/cut-0.1.11-checklist.md`<br>`docs/releases/0.1.11.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -533,6 +534,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- df899affa5 12-27 10:50 `Merge agent/rel0111prep: Merge branch 'main' into rel0111prep` (rel0111prep)
+- 4f8b8f20b1 12-27 10:46 `Merge branch 'main' into rel0111prep` (-)
 - 8926e37edc 12-27 10:31 `Merge agent/retreatline: Merge branch 'main' into retreatline` (retreatline)
 - 6271b546af 12-27 10:26 `Merge branch 'main' into retreatline` (-)
 - 1ee7a5791e 12-27 10:00 `Merge agent/doorkill: Merge branch 'main' into doorkill` (doorkill)
@@ -541,6 +544,4 @@
 - 320f188060 12-27 09:42 `Merge branch 'main' into seedblock` (-)
 - 17a022cb4c 12-27 09:40 `Merge agent/lab-cards-2026-12-27a: lab cards: arenapool` (lab-cards-2026-12-27a)
 - f7356fa1c7 12-27 09:20 `Merge agent/decis855: Merge branch 'main' into decis855` (decis855)
-- df2463683a 12-27 09:17 `Merge branch 'main' into decis855` (-)
-- 0ffce6524b 12-27 09:17 `Merge agent/taunt-r4: Merge branch 'main' into taunt-r4` (taunt-r4)
 <!-- statusgen:end -->

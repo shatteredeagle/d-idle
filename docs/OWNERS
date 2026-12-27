@@ -267,11 +267,13 @@ docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
+docs/process/cut-0.1.11-checklist.md  credit-runner  rel0111prep
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/releases/0.1.11.md  credit-runner  rel0111prep
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
