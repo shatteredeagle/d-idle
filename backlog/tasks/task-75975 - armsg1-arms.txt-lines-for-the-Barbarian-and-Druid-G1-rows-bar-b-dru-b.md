@@ -1,10 +1,11 @@
 ---
 id: TASK-75975
 title: 'armsg1: arms.txt lines for the Barbarian and Druid G1 rows (bar-b, dru-b)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T16:17:00Z'
+updated_date: '2026-12-27T17:18:00Z'
 labels:
   - ops
   - chore
