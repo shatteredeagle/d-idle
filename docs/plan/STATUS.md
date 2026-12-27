@@ -531,6 +531,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0d35c3f61c 12-27 14:20 `Merge agent/cifast: Merge branch 'main' into cifast` (cifast)
+- bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
 - 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
 - 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
 - 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
@@ -539,6 +541,4 @@
 - ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
 - d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
 - 155643a423 12-27 13:55 `Merge branch 'main' into onepkg` (-)
-- 946dee6fea 12-27 13:55 `Merge branch 'main' into ghmac` (-)
-- 0c828c432d 12-27 13:55 `Merge branch 'main' into chanchk` (-)
 <!-- statusgen:end -->
