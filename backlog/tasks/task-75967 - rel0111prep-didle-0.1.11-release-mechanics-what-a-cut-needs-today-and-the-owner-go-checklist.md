@@ -19,6 +19,7 @@ lane: next
 verified: U
 owns:
   - "docs/process/cut-0.1.11-checklist.md"
+  - "docs/releases/0.1.11.md"
 exclusive: []
 contracts: []
 ---
