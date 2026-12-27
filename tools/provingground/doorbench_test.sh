@@ -177,11 +177,12 @@ ref = ap("kit-hp4mp4-pk4")["pre"]
 a, b = ap("slow-cast"), ap("no-pack-drink")
 assert a["trigger"]["knobs"]["combat.castGapMs"] == 1200 and not a["pre"].get("belt"), a["trigger"]
 assert b["trigger"]["knobs"]["combat.fightRefillN"] == 0 and b["trigger"]["knobs"]["combat.packDrinkPct"] == 0, b["trigger"]
-for n, key in (("pk4-slow-cast", "combat.castGapMs"), ("pk4-no-pack-drink", "combat.packDrinkPct")):
+for n, key in (("pk4-slow-cast", "combat.castGapMs"), ("pk4-no-pack-drink", "combat.packDrinkPct"), ("pk4-slow-potion", "combat.potionGapMs")):
     c = ap(n)
     assert key in c["trigger"]["knobs"] and c["pre"]["belt"] == ref["belt"] and c["pre"]["pack"] == ref["pack"] and c["expect_label"] == "Unverified", c["pre"]
+assert ap("pk4-slow-potion")["trigger"]["knobs"]["combat.potionGapMs"] == 3000
 row["matrix"]["classes"] = ["Paladin"]
-for n in ("slow-cast", "no-pack-drink"):
+for n in ("slow-cast", "no-pack-drink", "pk4-slow-potion"):
     assert run(n).returncode != 0, n
 P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }
