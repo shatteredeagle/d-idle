@@ -18,6 +18,7 @@ branch: agent/questautoflake
 lane: next
 fixes: main-red
 verified: U
+evidence: "go test -count=200 -p 1 (plain, -race, -cpu 1) -run TestQuestAutoStartsAndHandsInWhenAway$ ./internal/bot: ok x3"
 result: "test-only: waits for Next() != DecBusy (Exec.handing stays set during the hand-in dialogue) instead of a 100 ms sleep; -count=200 plain, -race, -cpu 1 all pass on TestQuestAutoStartsAndHandsInWhenAway; fail-before not reproduced; merged, not verified live"
 owns:
   - "internal/bot/questauto_test.go"
