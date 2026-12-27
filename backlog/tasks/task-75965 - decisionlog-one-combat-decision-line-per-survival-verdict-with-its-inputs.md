@@ -18,6 +18,7 @@ no_milestone: "lab trust support, log only"
 branch: agent/decisionlog
 lane: next
 ship: on
+result: "merged-ready, not verified live: one combat decision log line per acting survival verdict (action, rule, life/mana pct, belt counts, crowd, guard state), rate limited per action; quiet looks write none; no verdict changes; two-build test Paladin and Sorceress"
 evidence: "log line: msg=\"combat decision\" action= rule= in a fight with a survival verdict"
 verified: U
 owns:
