@@ -1,10 +1,11 @@
 ---
 id: TASK-75954
 title: 'supquiet: supervise.sh loop prints no job notices in the caller''s terminal'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T05:19:00Z'
+updated_date: '2026-12-27T05:59:00Z'
 labels:
   - ops
   - bug
