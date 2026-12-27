@@ -60,7 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1702 | 1254 | 1 | 0 | 175 | 0 | 159 | 74% | 2026-12-27 | 567 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1703 | 1254 | 1 | 0 | 175 | 0 | 160 | 74% | 2026-12-27 | 567 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 169 | 0 | 0 | 1 | 0 | 2 | 98% | 2026-12-27 | 5 | TASK-75958 pr855closed, TASK-75797 ledgerfresh |
 | m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |

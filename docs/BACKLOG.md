@@ -2603,6 +2603,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - g1decision: amend decisions.md line 273 (G1 older evidence stays valid unless signs) (TASK-75972, merged 2026-12-27, acceptance 1 of 1): docs only, line 273 of docs/decisions.md amended in place; not a live item <!--sg:agent/g1decision-->
 - g1consist: make the G1 evidence rule consistent (older evidence valid unless signs; seed checker records new-pin attempts) (TASK-75973, merged 2026-12-27, acceptance 2 of 3): G1 older-pin-evidence rule applied to variable-control, gates note, two docs (banners), seed register and checker; not verified live <!--sg:agent/g1consist-->
 - armsg1: arms.txt lines for the Barbarian and Druid G1 rows (bar-b, dru-b) (TASK-75975, merged 2026-12-27, acceptance 2 of 2): merged-ready, not run live <!--sg:agent/armsg1-->
+- impactpal: Paladin impact note for the G1 carry-forward test (docs/probes) (TASK-75977, merged 2026-12-27, acceptance 1 of 1): docs only, not run live <!--sg:agent/impactpal-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
