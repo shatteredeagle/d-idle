@@ -67,6 +67,28 @@ class T(unittest.TestCase):
             Path(self.r, "tools", "g.py").write_text("x")  # uncommitted generator change still counts
             self.assertEqual(self.run_(), "full")
 
+    def test_main_push_with_pg_base_is_scoped(self):
+        with tempfile.TemporaryDirectory() as self.r:
+            self.git("init", "-q", "-b", "main")
+            Path(self.r, "a.txt").write_text("1")
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", "base")
+            before = subprocess.run(["git", "-C", self.r, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+            Path(self.r, "docs").mkdir()
+            Path(self.r, "docs", "a.md").write_text("x")
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", "docs")
+            main = {"GITHUB_REF": "refs/heads/main"}
+            self.assertEqual(self.run_(main), "full")  # main with no base: unsure
+            self.assertEqual(self.run_({**main, "PG_BASE": before}), "light")  # push of a docs-only head
+            self.assertEqual(self.run_({**main, "PG_BASE": "0" * 40}), "full")  # first push of a branch: no base
+            self.assertEqual(self.run_({**main, "PG_BASE": before, "FULL_CHECKS": "1"}), "full")  # the nightly
+            Path(self.r, "tools").mkdir()
+            Path(self.r, "tools", "g.py").write_text("x")
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", "gen")
+            self.assertEqual(self.run_({**main, "PG_BASE": before}), "full")
+
 
 if __name__ == "__main__":
     unittest.main()
