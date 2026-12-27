@@ -1,10 +1,13 @@
 ---
 id: TASK-75981
-title: 'chanchk: do we need separate rc and stable release channels? options A/B/C (doc only)'
-status: To Do
+title: >-
+  chanchk: do we need separate rc and stable release channels? options A/B/C
+  (doc only)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:34:00Z'
+updated_date: '2026-12-27T19:16:00Z'
 labels:
   - ops
   - research
