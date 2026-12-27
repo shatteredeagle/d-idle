@@ -1,7 +1,7 @@
 ---
 id: TASK-76018
 title: 'cidocsrefresh: L3: refresh docs/ci.md (stale after cifast, the hosted Mac build, the nightly workflow and the new checks)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:12:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/ci.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:29'
 ---
 
 ## Description

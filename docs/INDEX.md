@@ -1144,7 +1144,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [boardhost.md](boardhost.md): Status board host (status: moved to the private ops repo (d2lod-ops, `docs/boardhost.md`). Not part of the public tree.)
 - [botlogs.md](botlogs.md): Countable guard lines
 - [branding.md](branding.md): d.idle branding (status: DECIDED. The user chose the cursor concept on 2026-11-01 ("brand: cursor"). The final set is in...)
-- [ci.md](ci.md): CI (GitHub Actions) (status: CI is `.github/workflows/ci.yml` on GitHub (`shatteredeagle/d-idle`, branch `main`). The earlier...)
+- [ci.md](ci.md): CI (GitHub Actions) (status: current, rewritten 2026-12-27 (card cidocsrefresh, TASK-76018) against `.github/workflows/` on main at...)
 - [container.md](container.md): Real Diablo II 1.14d headless in the container (agent CONTAINERGAME, VERIFIED 2026-10-28/29 on the worker... (status: STALE: Wine container work is PAUSED (docs/decisions.md); d2d is the primary backend (ADR 0009,...)
 
 `d2d-container/`
