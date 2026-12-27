@@ -1,10 +1,13 @@
 ---
 id: TASK-75944
-title: 'doorkill: runner verdict and boss_killed record disagree (seed 7503: GREEN in run A, RED in run B with the boss killed)'
-status: Proposed
+title: >-
+  doorkill: runner verdict and boss_killed record disagree (seed 7503: GREEN in
+  run A, RED in run B with the boss killed)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T00:52:00Z'
+updated_date: '2026-12-27T15:23:00Z'
 labels:
   - bot
   - bug

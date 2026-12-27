@@ -474,7 +474,6 @@
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | reportfix | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py` | - |
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
-| doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
