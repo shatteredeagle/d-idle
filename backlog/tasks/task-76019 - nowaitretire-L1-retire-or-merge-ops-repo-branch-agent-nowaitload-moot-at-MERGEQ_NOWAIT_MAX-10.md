@@ -1,7 +1,7 @@
 ---
 id: TASK-76019
 title: 'nowaitretire: L1: retire or merge ops-repo branch agent/nowaitload (moot at MERGEQ_NOWAIT_MAX 10)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:12:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/nowaitload-decision-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:28'
 ---
 
 ## Description
