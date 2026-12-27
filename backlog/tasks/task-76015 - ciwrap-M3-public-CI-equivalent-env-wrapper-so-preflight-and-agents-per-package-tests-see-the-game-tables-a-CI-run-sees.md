@@ -34,5 +34,5 @@ Fable M3: preflight still runs without the CI-equivalent env, so a table-needing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A public tools/ci-env.sh runs a command with the same env as the CI/gate (the table-needing tests pass or skip the same way); tools/preflight-local.sh (sentinel step near line 87) and the agent rules use it; shell test; doc says how the gate's private gate-ci-env.sh relates and lists the by-name skip of TestFloorsReport as debt for the hero/bot lane (do not fix it); preflight clean
+- [x] #1 A public tools/ci-env.sh runs a command with the same env as the CI/gate (the table-needing tests pass or skip the same way); tools/preflight-local.sh (sentinel step near line 87) and the agent rules use it; shell test; doc says how the gate's private gate-ci-env.sh relates and lists the by-name skip of TestFloorsReport as debt for the hero/bot lane (do not fix it); preflight clean
 <!-- AC:END -->
