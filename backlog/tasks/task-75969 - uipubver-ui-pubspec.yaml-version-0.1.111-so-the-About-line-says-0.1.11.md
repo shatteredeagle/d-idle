@@ -1,11 +1,11 @@
 ---
 id: TASK-75969
 title: 'uipubver: ui/pubspec.yaml version 0.1.11+1 so the About line says 0.1.11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T15:47:00Z'
-updated_date: '2026-12-27T15:48:00Z'
+updated_date: '2026-12-27T16:27:00Z'
 labels:
   - docs
   - chore

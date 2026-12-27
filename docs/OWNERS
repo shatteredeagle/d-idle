@@ -619,7 +619,6 @@ tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
-ui/pubspec.yaml  credit-runner  uipubver
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/characters_replay_test.dart  credit-runner  uigoldlive
 ui/test/fixtures/  credit-runner  uiclient
