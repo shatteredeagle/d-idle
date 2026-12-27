@@ -2,7 +2,7 @@
 
 > status: current (card labtrust, TASK-75936, fourth pass 2026-12-26). Facts from the lab lead's notes and run records, the trust arena design review and an independent review of this report, all of 2026-12-26. Docs only, not run live by this card. Append later entries to the Update log at the bottom.
 
-Short version: on the manifest path the cap, the stall block and the minute-600 stop have each fired as designed in the few arms that tested them (cap 5 arms, stall 1, stop 2). The door bench path has none of the three. The door bench on the slow campaign hero (`sorc-earned-before-andariel-2730`) cannot tell a good bot from a bad one. A different arena (fast Sorceress heroes with a pack-buffer ladder) is trusted descriptively for effects of about 30 points or more in kill per started run, at this bot binary, for a Sorceress Fire Ball pack-buffer and cast lever, as calibration only (CHEATED, stage-written; not play evidence). The recheck FAILED the written rule (section 4), the repeat probe holds on a fast hero (section 5), and the sabotage panel found one working must-fail (K1, section 8). The 15 to 30 point band is untested. No kill-rate or variant claim comes from the slow-hero door bench.
+Short version: on the manifest path the cap, the stall block and the minute-600 stop have each fired as designed in the few arms that tested them (cap 5 arms, stall 1, stop 2). The door bench path has none of the three. The door bench on the slow campaign hero (`sorc-earned-before-andariel-2730`) cannot tell a good bot from a bad one. A different arena (fast Sorceress heroes with a pack-buffer ladder) is trusted descriptively for effects of about 30 points or more in kill per started run, at this bot binary, for a Sorceress Fire Ball pack-buffer and cast lever, as calibration only (CHEATED, stage-written; not play evidence). The recheck FAILED the written rule (section 4), the pre-stated repeat probe FAILED, so a seed is not a fixed outcome (section 5), and the sabotage panel found one working must-fail (K1, section 8). The 15 to 30 point band is untested. No kill-rate or variant claim comes from the slow-hero door bench.
 
 Tags: M recomputed from stored run records, J reasoned, PENDING a run is not finished. M tags in this file are taken from the lab lead's records and the reviews; this card recomputed nothing. Kill means the runner's verdict (status GREEN), the one definition used here. "Pin" means the bot binary (bot_sha256); the engine pin e882f88b did not change between 12-22 and 12-26.
 
@@ -71,14 +71,23 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 - Every door run records tree_clean false, on_main false, seed_registered false, which is why all are Unverified. The RUN.txt tip line therefore does not identify the code that ran; bot_sha256 does.
 - Sample size at 60 per arm, under the section 8 rule (p < 0.05 and at least 20 points): about 89% power for a 30-point shift, 54% for 20 points, 32% for 15, 15% for 10 (J, exact binomial from 62%; runs sharing a seed are not independent, so the true figures are lower).
 
-## 5. Repeatability: holds on a fast hero with one binary; open on the slow hero and the Paladin
+## 5. Repeatability: pre-stated probe FAILED; a seed is not a fixed outcome
 
-- 12-22, fast heroes: one bot binary (726329475b) run in two batches gave the same virtual length (to 0.2 minutes) in 30 of 30 runs and the same verdict in 29 of 30 (M). The two tips differ only in docs and backlog files.
-- 12-26 repeat probe (sxo3010, pk4, seeds 7500 to 7504, same tip, same binary, two runs, parallel 2; M, lab lead's notes): run length identical within 0.1 virtual minutes in 4 of 5 (5.64/5.65, 33.54/33.45, 7.44/7.45, 21.39/21.38); seed 7503 differs (4.95 vs 9.32). Runner verdict identical in 4 of 5. Seed 7503 is GREEN in one run and RED in the other although the boss-killed record says killed in both: a kill-definition bug (card TASK-75944 doorkill). "Repeatability lost" is therefore NOT supported on the arena. The parallel-1 vs parallel-6 variant was not run.
-- 12-22, slow hero, one binary, baseline vs fireball: 7 of 10 identical; the three long runs diverged (M).
-- 12-26, one binary, baseline vs noop-a: slow hero 2 of 10 identical, Paladin 0 of 10 (M). The cause is unknown and stays open for the slow hero and the Paladin.
-- Seeds still carry information: 18 of 78 same-seed pairs on the slow hero have identical length, and VOID status agrees at phi 0.49 (M).
-- Consequence: keep the paired design; analyse hero-stratified and read intervals as too narrow, because runs that share a seed are not independent.
+Pre-stated probe, verdict first (M, lab lead's notes 2026-12-27; tree origin/main e3020cb20a, sxo3010 kit-hp4mp4-pk4, seeds 7500 to 7504, kill = runner GREEN). Rule: repeatable only if at least 4 of 5 seeds agree in both comparisons. Result: FAIL.
+- P1A (23:50, parallel 1) vs P1B (23:56, parallel 1): run length within 0.2 virtual minutes on 2 of 5 seeds, verdict 3 of 5.
+- P1A vs P6 (00:00, parallel 6): length 2 of 5, verdict 3 of 5.
+- Confound check: P1A did not mix starts (the stopped 23:36 start left no finished run).
+
+Post-hoc (labelled; run after the verdict):
+- P1C (00:17, parallel 1) vs P1A: 2/5 length, 3/5 verdict; vs P1B 1/5 and 3/5; vs P6 0/5 and 3/5. P1B vs P6: 4/5 and 5/5.
+- Q series (declared before running): seed 7503 alone, 10 runs back to back, 00:27 to 00:46: lengths 4.9, 9.3, 4.9, 5.0, 4.9, 9.3, 4.9, 9.3, 4.9, 9.3, all GREEN. Two trajectories (about 2120 to 2160 vs about 4720 to 4730 bot-log lines) alternate, 6:4, on an identical start state. A seed's outcome distribution can be mixed: seed 7503 gave a 40/60 split of run lengths (9.3 vs 4.9 virtual minutes), always a kill. Start state, stage writes, corpus mtime (Dec 22) and slot were checked identical; no hidden host or wall-clock state found. The hidden-state hypothesis was tested and withdrawn.
+- Lead for the cause (M for the line, J for the reading): the first differing bot-log line is an asynchronous ordering line, 'save backup: written' vs 'state idle->in_town Binding hotkeys' at line 38 in P1A vs P1C; the 'ladder on' port lines for P1B vs P6 differ only by slot ports. That a timing race branches the trajectory is reasoned (J), not measured; what is measured is the 6:4 alternation of two trajectories.
+
+Conclusions:
+- Repeatability is NOT supported at the 4 of 5 level. A seed is not a fixed outcome: repeats of one seed are independent draws from a seed-specific distribution.
+- Single-run seed pairing is of little value. Per-arm comparisons need the 60-per-arm Wilson approach already used, with arms run concurrently; that approach remains appropriate.
+- The 12-22 result (same binary family, 30 of 30 identical lengths) stays unexplained.
+- Earlier numbers: the 12-26 probe at tip 4f10016767 (parallel 2, 5 seeds: 4 of 5 identical, "PASS") is one sample of a process that fails the same test today. Slow hero, 12-22 baseline vs fireball: 7 of 10 identical; 12-26 slow hero 2 of 10, Paladin 0 of 10 (M). 18 of 78 same-seed pairs on the slow hero have identical length and VOID status agrees at phi 0.49 (M): a seed carries some information, not a fixed result.
 
 ## 6. Manifest nights and harness parts
 
@@ -167,3 +176,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: sixth pass. leaveTime panel NOT SEPARATED (60% vs 60%) and INERT in the arena by design; says nothing about leaveTime at the boss. Town-portal failure lines noted as a finding outside the arena question.
 - 2026-12-26: seventh pass. Town portal failure counts expanded (1580 lines in 419 arena runs, 81% socket timeout, also on Earned arms); cards TASK-75937, TASK-75939, TASK-75950 named; fix with lane-bot.
 - 2026-12-26: eighth pass, CORRECTION. The seventh-pass finding that town portal failures were a real in-run bug (81% socket timeout) is withdrawn: with the portalstep cause tag 77% are terminated-signal at run shutdown and in-run failures are about 0.8 per run, by design per lane-bot. Earned-arm comparison PENDING a fresh arm at a portalstep tree. Struck text kept in the findings section.
+- 2026-12-27: ninth pass, CORRECTION. The fourth-pass claim that repeatability holds on a fast hero (probe 4 of 5 identical, tip 4f10016767, parallel 2) is withdrawn: the pre-stated probe at tip e3020cb20a FAILED (2 of 5 lengths, 3 of 5 verdicts, parallel 1 vs 1 and 1 vs 6) and seed 7503 alternates 6:4 between two trajectories on identical start state. Cause unknown (J: a timing race). Seed pairing buys little.
