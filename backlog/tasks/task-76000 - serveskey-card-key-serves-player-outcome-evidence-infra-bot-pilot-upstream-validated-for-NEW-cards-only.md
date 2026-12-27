@@ -1,7 +1,7 @@
 ---
 id: TASK-76000
 title: 'serveskey: card key ''serves:'' (player:<outcome>, evidence, infra, bot-pilot, upstream), validated for NEW cards only'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:42:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:04'
 ---
 
 ## Description
