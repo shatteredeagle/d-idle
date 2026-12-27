@@ -1,7 +1,7 @@
 ---
 id: TASK-76029
 title: 'relnotesfix: 0.1.11 notes tell the truth about the gaps (G1 not met, G2-G5 not run, Mac window notarized launch unproven)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T22:19:00Z'
@@ -24,6 +24,7 @@ result: "notes in release.json and 0.1.11.md state G1 not met and not waived, G2
 evidence: "didle-release-meta dry-run, didle-gate-check, two release tests pass"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 22:35'
 ---
 
 ## Description
