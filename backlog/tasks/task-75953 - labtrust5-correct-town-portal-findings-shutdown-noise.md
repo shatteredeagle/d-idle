@@ -1,10 +1,11 @@
 ---
 id: TASK-75953
 title: 'labtrust5: correct town portal findings (shutdown noise)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T04:37:00Z'
+updated_date: '2026-12-27T04:51:00Z'
 labels:
   - docs
   - research
