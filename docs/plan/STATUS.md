@@ -478,7 +478,6 @@
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
-| timedc5 | proposed | - | `docs/research/timedstate-d4-c5-trace.md` | - |
 | decis855 | proposed | - | `docs/decisions.md` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

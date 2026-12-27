@@ -1,10 +1,11 @@
 ---
 id: TASK-75959
 title: 'timedc5: timedstate D4 link C5, who can end a no-end Taunt state'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T13:50:00Z'
+updated_date: '2026-12-27T14:21:00Z'
 labels:
   - docs
   - research
