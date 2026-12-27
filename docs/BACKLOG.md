@@ -2572,6 +2572,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/lab-cards-2026-12-26h: lab cards: reportfix (merged 2026-12-26) <!--sg:agent/lab-cards-2026-12-26h-->
 - arenareport: one reader for the trust arena (single kill, per hero, Wilson, rule printed) (TASK-75942, merged 2026-12-26, acceptance 0 of 2): not started: card only <!--sg:agent/lab-cards-2026-12-26i-->
 - sabvars: door-bench knob known-bad variants slow-cast (K1) and no-pack-drink (K2) (TASK-75941, merged 2026-12-26, acceptance 2 of 2): merged-ready, not run live: slow-cast, no-pack-drink and pk4-slow-cast, pk4-no-pack-drink (kit-hp4mp4-pk4 stage + knob in one entry) added; door-apply tests pass <!--sg:agent/sabvars-->
+- labtrust2: trust report results (ladder, probe, panel) (TASK-75945, merged 2026-12-26, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust4-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
