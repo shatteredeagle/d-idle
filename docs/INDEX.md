@@ -735,7 +735,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.0.md](releases/0.1.0.md): d.idle friends release 0.1.0 (status: RE-CUT 2026-11-12 (TASK-359, agent/cut010b) from main 0f049a66 with the lock-ordering fix (TASK-358); the...)
 - [0.1.1.md](releases/0.1.1.md): d.idle friends release 0.1.1 (status: BUILT AND VERIFIED on the worker host 2026-11-12 (card cut011, TASK-393), staged, NOT published, NOT sent....)
 - [0.1.10.md](releases/0.1.10.md): d.idle 0.1.10 (release candidate) (status: DRAFT, prepared 2026-12-16 on agent/rel0110; not tagged, not published. The notes of 0.1.9 stay in...)
-- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (release candidate) (status: DRAFT, prepared 2026-12-27 on agent/rel0111prep from origin/main `72405e3dbe`; not tagged, not published,...)
+- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (preview) (status: preview (release candidate), to be built from tag didle-v0.1.11 on the rc channel; prepared 2026-12-27 on...)
 - [0.1.2-drills.md](releases/0.1.2-drills.md): friends 0.1.2 pre-release drills (2026-11-14) (status: RUN, all four drills PASS. Tags: V = run and seen, S = read in source, U = not run. Run on the worker host...)
 - [0.1.2.md](releases/0.1.2.md): d.idle friends release 0.1.2 (status: BUILT AND STAGED 2026-11-14, NOT PUBLISHED, and the live drills have NOT run (they need docker with real...)
 - [0.1.3-drills.md](releases/0.1.3-drills.md): friends 0.1.3 pre-release drills (2026-11-15) (status: RUN, all drills PASS. Tags: V = run and seen, U = not run. Run on the worker host in its own docker...)
@@ -1299,6 +1299,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pipeline-audit-2026-11-24.md](process/pipeline-audit-2026-11-24.md): Pipeline audit, 2026-11-24 (status: current (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran...)
 - [plugin-pin.md](process/plugin-pin.md): Matt Pocock skills plugin: pin
 - [points-verbs-devp14.md](process/points-verbs-devp14.md): Fork additions wanted for stat and skill points (devp14), and what the bot does without them (status: proposal for the fork-rebase routine (card agencyp0, 2026-11-19). Tags: V verified in the source of the...)
+- [polish-budget.md](process/polish-budget.md): Polish budget: how much pilot polish may run at once (status: PROPOSAL, numbers are placeholders, the owner sets them after the grill)
 - [potion-spend-policy-proposal-2026-12-11.md](process/potion-spend-policy-proposal-2026-12-11.md): Potion spend policy: proposal for the owner (2026-12-11) (status: proposal, no policy picked. D3 (potions before the first scroll) is a contract decision; every option...)
 - [prior-art-sweep.md](process/prior-art-sweep.md): Prior art sweep: monthly checklist and row rules (status: current (card `priorartaudit`, TASK-2000; the recurring run is card `priorartprocess`, TASK-2001). Origin:...)
 - [progression-levers-2026-12-11.md](process/progression-levers-2026-12-11.md): Progression levers: why fresh Sorceress heroes stall at clvl 15-17, ranked for the owner (2026-12-11) (status: current, docs only (card levers, task 65212; the brief said 66500, `new_task.py` allocated the next free...)
