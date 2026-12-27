@@ -1,7 +1,7 @@
 ---
 id: TASK-1264
 title: 'dark-items.advisor: dark-launch knob items.advisor (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
@@ -21,8 +21,8 @@ owns:
   - "data/darklaunch/items.advisor.json"
 exclusive: []
 contracts: []
-lane: next
-lane_note: "backlog cleanup 2026-12-20: ledger row items.advisor is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-28; ON in the d.idle app preset (lines only). Next: d2-sme review of the advice lines per class, then graduate or extend."
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description
