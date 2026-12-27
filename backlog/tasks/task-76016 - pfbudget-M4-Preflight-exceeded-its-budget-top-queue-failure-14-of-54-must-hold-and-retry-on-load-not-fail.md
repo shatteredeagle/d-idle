@@ -17,6 +17,7 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/pfbudget
 lane: next
 verified: U
+evidence: "python3 -m unittest tools.tests.test_mergeq_watchdog (8 OK), tools.tests.test_mergeq (81 OK), in the ops worktree"
 result: "doc plus ops branch agent/pfbudget-ops (tip f9ae1c440, not deployed, not verified against the real merge.sh)"
 owns:
   - "docs/process/pfbudget-2026-12-27.md"
