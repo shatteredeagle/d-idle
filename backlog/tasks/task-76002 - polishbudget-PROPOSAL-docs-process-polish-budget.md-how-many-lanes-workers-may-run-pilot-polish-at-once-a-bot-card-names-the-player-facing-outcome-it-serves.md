@@ -17,6 +17,8 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the ADR 0036 audit (51%
 branch: agent/polishbudget
 lane: next
 verified: U
+result: "PROPOSAL doc written, not verified live (doc only); numbers are placeholders for the owner grill"
+evidence: "docs/process/polish-budget.md; tools/preflight-local.sh"
 owns:
   - "docs/process/polish-budget.md"
 exclusive: []
@@ -31,5 +33,5 @@ owner GO 2026-12-27 via coordinator after the ADR 0036 audit (51% of merged work
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/process/polish-budget.md is a PROPOSAL (status banner says so): options for how many lanes/workers may run pilot polish at once, the rule that every bot card names the player-facing outcome it serves (the serves: key), what stays exempt, how the drift report alert interacts; numbers are placeholders marked OWNER SETS AFTER THE GRILL; V/U tagged; consumer: owner grill and cards serveskey, driftrep
+- [x] #1 docs/process/polish-budget.md is a PROPOSAL (status banner says so): options for how many lanes/workers may run pilot polish at once, the rule that every bot card names the player-facing outcome it serves (the serves: key), what stays exempt, how the drift report alert interacts; numbers are placeholders marked OWNER SETS AFTER THE GRILL; V/U tagged; consumer: owner grill and cards serveskey, driftrep
 <!-- AC:END -->
