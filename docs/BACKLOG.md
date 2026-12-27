@@ -2594,6 +2594,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - decis855: decisions.md closing line, #855 closed by the owner (TASK-75960, merged 2026-12-27, acceptance 1 of 1): docs only, one dated line appended to docs/decisions.md; not a live item <!--sg:agent/decis855-->
 - arenapool: arena.py --pool-blocks option for per-block-pair comparisons (TASK-75963, merged 2026-12-27, acceptance 0 of 2): not started: card only <!--sg:agent/lab-cards-2026-12-27a-->
 - seedblock2: fresh door-bench seed block (60 unused seeds) (TASK-75964, merged 2026-12-27, acceptance 2 of 2): merged-ready, not run live (offline plan test only) <!--sg:agent/seedblock-->
+- doorkill: runner verdict and boss_killed record disagree (seed 7503: GREEN in run A, RED in run B with the boss killed) (TASK-75944, merged 2026-12-27, acceptance 1 of 1): investigated, one cosmetic fix (empty reason text); (c) the seed 7503 GREEN/RED split is NOT a claimed judge bug and is not reproducible from stored data (the repeat dirs were removed) <!--sg:agent/doorkill-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

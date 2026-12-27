@@ -372,7 +372,11 @@ func ClassifyMeasured(res Result, s Scenario, botLog []byte) Result {
 	switch res.Status {
 	case Green:
 		if BossKillPath(botLog, boss.Code) == KillPathLeveler {
-			res.Status, res.Reason = Void, fmt.Sprintf("%s was killed by the leveler's plain clear (path=leveler), not a board boss run: it does not count (%s)", boss.Code, res.Reason)
+			why := fmt.Sprintf("%s was killed by the leveler's plain clear (path=leveler), not a board boss run: it does not count", boss.Code)
+			if res.Reason != "" {
+				why += " (" + res.Reason + ")"
+			}
+			res.Status, res.Reason = Void, why
 		}
 	case Blocked:
 		if res.Cause == CausePreflight {
