@@ -1,0 +1,142 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -1,5 +1,5 @@
+ # CI for the public repository, on GitHub-hosted runners (ubuntu-latest). No secrets beyond the built-in GITHUB_TOKEN and, in notify-failure only, DISCORD_PROGRESS_WEBHOOK.
+-# `checks` is light and always runs; `test` is heavy and skipped when only docs, cards or markdown changed;
++# `checks` is light and always runs; `test` aggregates test-vet, test-go (2 shards) and test-scripts (H6), which are skipped when only docs, cards or markdown changed (scope: the `changes` job);
+ # `changes` + `ui` run the Flutter gates (tools/ci/ui-gates.sh) when a diff touches a ui-lane path (tools/lanes/lanes.tsv); `ui` is NON-BLOCKING
+ # (continue-on-error) until card uici-required promotes it (docs/ci.md); `notify-failure` posts a failed non-PR run to the progress feed (secret DISCORD_PROGRESS_WEBHOOK, only in that job);
+ # `release` builds the tarball and publishes a GitHub release on a v* tag. What runs and the local commands: docs/ci.md.
+@@ -87,9 +87,14 @@
+       - name: Windows unit tests (didleupdate, didlebundle)
+         run: go test -count=1 -p 2 ./internal/didleupdate ./cmd/didlebundle
+ 
+-  test:
++  # H6 (card citestsplit): the old serial `test` job (gate, tests, scripts; 921 s median) is four parallel parts plus an aggregator that keeps
++  # the name `test`, so `release`, `notify-failure`, the docs and the queue still see one job called test. The scope (do code files differ
++  # from the base?) is the `code` output of the `changes` job; docs and cards-only diffs skip the three parts and `test` is green.
++  test-vet:
++    needs: changes
++    if: needs.changes.outputs.code == 'true'
+     runs-on: ubuntu-latest
+-    timeout-minutes: 30
++    timeout-minutes: 15
+     steps:
+       - uses: actions/checkout@v4
+         timeout-minutes: 3
+@@ -99,31 +104,65 @@
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+-      - name: Do code files differ from the base? (docs/cards-only changes skip the rest)
+-        id: scope
+-        env:
+-          BEFORE: ${{ github.event.before }}
+-          BASE: ${{ github.event.pull_request.base.sha }}
+-        run: |
+-          base="${BASE:-$BEFORE}"
+-          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+-            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+-          fi
+-          if git diff --no-renames --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
+-            echo "code=true" >> "$GITHUB_OUTPUT"
+-          else
+-            echo "docs/cards only: skipping the heavy steps"; echo "code=false" >> "$GITHUB_OUTPUT"
+-          fi
+       - name: Gate (gofmt, go vet ./...; the hygiene body runs in checks on the same sha, H2)
+-        if: steps.scope.outputs.code == 'true'
+         run: tools/ci/check.sh --go-only
+-      - name: Tests (short, -p 2, no game data, tests that need tables skip)
+-        if: steps.scope.outputs.code == 'true'
++
++  # Two shards of the Go packages, split by tools/ci/shard.py (deterministic, balanced by tools/ci/shard-weights.tsv or a test-size proxy).
++  test-go:
++    needs: changes
++    if: needs.changes.outputs.code == 'true'
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++    strategy:
++      fail-fast: false
++      matrix:
++        shard: ["1/2", "2/2"]
++    steps:
++      - uses: actions/checkout@v4
++        timeout-minutes: 3
++        with:
++          fetch-depth: 0
++          filter: blob:none
++      - uses: actions/setup-go@v5
++        with:
++          go-version: "1.27.3"
++      - name: Tests, shard ${{ matrix.shard }} (short, -p 2, no game data, tests that need tables skip)
++        env:
++          SHARD: ${{ matrix.shard }}
+         run: PAR=2 tools/ci/test.sh
++
++  test-scripts:
++    needs: changes
++    if: needs.changes.outputs.code == 'true'
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v4
++        timeout-minutes: 3
++        with:
++          fetch-depth: 0
++          filter: blob:none
++      - uses: actions/setup-go@v5
++        with:
++          go-version: "1.27.3"
+       - name: Scripts (bash -n, winereap_test, container-checklist, release dry run)
+-        if: steps.scope.outputs.code == 'true'
+         run: tools/ci/scripts.sh
+ 
++  # The one gate the rest of the workflow names. always() so it also reports when a part failed or the scope job failed; skipped parts
++  # (docs/cards-only) count as green, failure or cancelled in any needed job is red.
++  test:
++    needs: [changes, test-vet, test-go, test-scripts]
++    if: ${{ always() }}
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - name: All test parts green or skipped
++        env:
++          RESULTS: ${{ join(needs.*.result, ' ') }}
++        run: |
++          echo "parts: $RESULTS"
++          case " $RESULTS " in *" failure "*|*" cancelled "*) echo "a test part did not pass"; exit 1 ;; esac
++
+   # Area tests (docs/research/areas-proposal-2026-12-14.md, card areavault-ci). For each closed area of tools/areas/rules.tsv
+   # that the diff touches: the area's own vet and short tests, no game tables, one package at a time. NON-BLOCKING while
+   # the pilot runs: continue-on-error, no job needs it and notify-failure does not watch it. The `test` job stays the gate.
+@@ -154,6 +193,7 @@
+     outputs:
+       ui: ${{ steps.scope.outputs.ui }}
+       go: ${{ steps.goscope.outputs.go }}
++      code: ${{ steps.codescope.outputs.code }}
+     steps:
+       - uses: actions/checkout@v4
+         timeout-minutes: 3
+@@ -187,6 +227,22 @@
+           else
+             echo "go=false" >> "$GITHUB_OUTPUT"
+           fi
++      # H6: the scope the old test job carried: docs, cards and ui-only diffs skip the heavy test parts. Unsure is true.
++      - name: Do code files differ from the base? (docs/cards-only changes skip the test parts)
++        id: codescope
++        env:
++          BEFORE: ${{ github.event.before }}
++          BASE: ${{ github.event.pull_request.base.sha }}
++        run: |
++          base="${BASE:-$BEFORE}"
++          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
++            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
++          fi
++          if git diff --no-renames --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
++            echo "code=true" >> "$GITHUB_OUTPUT"
++          else
++            echo "docs/cards only: skipping the heavy test parts"; echo "code=false" >> "$GITHUB_OUTPUT"
++          fi
+ 
+   # Non-blocking Flutter gates (owner decision 2026-12-14). Not in release/notify-failure needs; becomes required only through card uici-required.
+   # Goldens run on Linux from ui/test/goldens/linux (generated in the debian:13 image, card goldens-linux); GOLDEN_STRICT=1 makes a missing file red.
