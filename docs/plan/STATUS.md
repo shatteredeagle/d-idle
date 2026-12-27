@@ -531,6 +531,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3086b0850e 12-27 08:51 `Merge agent/arenareport: Merge branch 'main' into arenareport` (arenareport)
+- 79553fa990 12-27 08:45 `Merge branch 'main' into arenareport` (-)
+- 0f0eb8d4d7 12-27 08:44 `Merge agent/board-1227: epic-scenariorunner: owner withdrew ladder PR 5 (app tier stays ours)` (board-1227)
 - 781385c40b 12-27 01:33 `Merge agent/labtrust9: labtrust7: earned-arm town portal comparison, family closed` (labtrust9)
 - 1cbcf2cf06 12-27 00:58 `Merge agent/labtrust8: labtrust6: line budget` (labtrust8)
 - 433d384fd7 12-27 00:38 `Merge agent/supquiet: Merge branch 'main' into supquiet` (supquiet)
@@ -538,7 +541,4 @@
 - 8bdea2a1ba 12-26 23:43 `Merge agent/labtrust7: labtrust5: correct town portal findings (shutdown noise)` (labtrust7)
 - ab878b9984 12-26 23:15 `Merge agent/lab-cards-2026-12-26k: lab cards: sidecarreap` (lab-cards-2026-12-26k)
 - 19d4cde6e7 12-26 22:52 `Merge agent/portalstep: Merge branch 'main' into portalstep` (portalstep)
-- e0f2b8ae60 12-26 22:50 `Merge branch 'main' into portalstep` (-)
-- 3546a63f02 12-26 22:41 `Merge agent/lab-cards-2026-12-26j: portalio: lane label follows the owned files (lane-hero)` (lab-cards-2026-12-26j)
-- c1f9ce0293 12-26 22:36 `Merge agent/labtrust6: labtrust4: full town portal failure numbers` (labtrust6)
 <!-- statusgen:end -->
