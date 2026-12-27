@@ -2,6 +2,19 @@
 
 > status: checklist, docs only (card rel0111prep, TASK-75967), written 2026-12-27 from origin/main `72405e3dbe`. Nothing here was tagged, pushed, published or dispatched; no workflow ran; the game was not touched. Tags: V = read or run in this session (source named), S = secondary (a doc or card), U = not checked. Last tag: `didle-v0.1.10` (2026-12-15, commit `adab1db810`). Method of the prior cuts: [cut-0.1.8-plan](cut-0.1.8-plan-2026-12-10.md), [cut-0.1.7-owner-checklist](cut-0.1.7-owner-checklist-2026-12-11.md); the mechanics are in [self-update-didle](../self-update-didle.md).
 
+## Owner steps, in order (the short list; the sections below carry the detail)
+
+1. Choose the channel (rc recommended).
+2. Decide the Andariel gate G1 (section 0b: 8 of 10 earned kills for each of the seven default-build classes; a waiver is the owner's call).
+3. Start the `labmac-1` runner and set the repository variable `DIDLE_UI_PACK=true`.
+4. Add a required reviewer on the environment `app-release` (none today: a `didle-v*` tag signs unattended).
+5. Dispatch the dry run (`ref` = the merged release commit).
+6. GO 1: read the dry-run result and the gate evidence; say go or no-go before the tag.
+7. Create the tag `didle-v0.1.11` (admin only, per the tag ruleset).
+8. GO 2: read the draft release's asset list; say go or no-go before Publish.
+9. Press Publish (0.1.10 went out with the pre-release flag off: check the flag).
+10. Bump `release/release.json` (0.1.11, seq 12) and the pins through a PR.
+
 ## 0. Read this first (the three things that can bite)
 
 1. **Signing is unattended.** The environment `app-release` holds the secret `D2SIGN_PRIVATE_KEY` and has NO required reviewer (V: `gh api .../environments/app-release` today shows one protection rule, `branch_policy`, nothing else). So the `sign` job runs without a person the moment a tag `didle-v*` exists. What limits it: only a repository admin can create such a tag (V: ruleset "didle release tags", rules creation/update/deletion/non_fast_forward, only bypass actor is the Admin role). It is the owner's key and tag, but a stray tag still signs. Recommended before the real tag: Settings, Environments, app-release, Required reviewers (owner). The draft release is still only a draft: a person presses Publish.
