@@ -19,7 +19,7 @@ lane: next
 epic: epic-scenariorunner
 verified: U
 partial: true
-partial_reason: "card-only branch, work not started"
+partial_reason: "reopened 2026-12-27: owner wants the outline answered 100%; work not started"
 result: "card filed 2026-12-17 (owner order scenario runner), work not started; not verified live"
 owns:
   - "docs/probes/sr-p6-split.md"
@@ -32,12 +32,14 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Plan section 4 P6, size S, docs only, only after P5. The owner decides whether anything is offered. Fork code is NOT in this repo (private d2d fork, GPL, no patch text here); this card owns only its record doc. Fork work is committed and pushed to the fork's private remote THE SAME DAY (scratch clones allowed, same-day push still applies); a doc may cite only a commit that is on that remote. Builds: nice -n 19, ninja -j4, every process through tools/agentrun.sh. Tag every claim V (verified, say how), S or U. Nothing is posted to GitHub or to the maintainer without the owner's go. Owner order 2026-12-17: build the headless scenario runner, all five asks, prove identical hashes. Plan: docs/research/scenario-runner-build-plan.md
+OWNER DECISION 2026-12-27 (popup, relayed): the card is NOT closed. Goal: answer the maintainer's design outline 100%, every line of his text, unless there is a real reason not to (GPL, upstream-conflicting direction, impossible). A declined line needs that reason written down and the owner's sign-off. Source of the gap list: docs/probes/sr-fable-review-2026-12-20.md section 2 (11 rows) plus section 3 (missed items); re-check each row against current main and the fork first, some may be closed since. Gaps named 2026-12-27: C++ tests first (his shape) vs our JSON; key, click and pad input in scenarios; screenshots to a fixed folder; the debug setters moving into setup ops, merc and object ops; event kinds miss, block, state; server-owned seeds per unit and per room; GameSession ownership; the in-process claim; the three unjoined fork branches. Fork code stays private (GPL); this card owns only its record doc and the per-gap cards it files (one per lane, linked with dependencies). Nothing is posted to the maintainer or GitHub without the owner's go.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc lists upstream-shaped PRs (runner library and world tier; hash and log; scenario reader as a separate offer; build-wait change as a 1.5 item) and what stays ours
-- [ ] #2 owner decision recorded on the card (nothing offered upstream without the owner's go)
-- [ ] #3 record docs/probes/sr-p6-split.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
+- [ ] #1 docs/probes/sr-p6-split.md has one row per line of his outline: answered (evidence, V/U tag), open (card filed), or declined (real reason, owner sign-off)
+- [ ] #2 every open row has a card (lane-labelled, linked), none is left as prose
+- [ ] #3 upstream-shaped PR split listed (runner library and world tier; hash and log; scenario reader as a separate offer; build-wait change as a 1.5 item) and what stays ours
+- [ ] #4 owner decision recorded on the card; nothing offered upstream without the owner's go
+- [ ] #5 record cites only commits on the fork's private remote, sha256 of outputs
 <!-- AC:END -->
