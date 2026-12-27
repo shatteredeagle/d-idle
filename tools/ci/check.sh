@@ -13,7 +13,8 @@ go_gate() {
   out=$(gofmt -l $(git ls-files -co --exclude-standard '*.go') 2>&1)
   [ -n "$out" ] && bad "gofmt differs:"$'\n'"$out"
   # --- vet ---
-  go vet ./... || bad "go vet"
+  # PKGS (go list style, space separated) narrows vet to the scope of tools/ci/ciscope.py; unset means the whole repo.
+  go vet ${PKGS:-./...} || bad "go vet"
 }
 if [ "${1:-}" = "--go-only" ]; then
   go_gate
@@ -30,6 +31,7 @@ scope=$(python3 -I tools/ci/checkscope.py 2>/dev/null); [ "$scope" = light ] || 
 echo "check scope: $scope"
 selftest() { [ "$scope" = full ] || return 0; python3 -I "$1" >/dev/null 2>&1 || bad "$1"; }
 python3 -I tools/ci/test_checkscope.py >/dev/null 2>&1 || bad "tools/ci/test_checkscope.py"
+python3 -I tools/ci/test_ciscope.py >/dev/null 2>&1 || bad "tools/ci/test_ciscope.py"
 
 # Files to inspect: tracked plus untracked-not-ignored (so it works before commit).
 files() { git ls-files -co --exclude-standard -z; }
