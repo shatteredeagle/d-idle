@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: GET /api/playcap minutes 30; go test ./internal/playcap ./internal/watch ./cmd/d2scenario
 verified: U
+result: "data/playcap/playcap.json 60 -> 30; test and docs updated; effcfg --app hash 54e671621ef6 before and after (playcap data is not in it); merged, not verified live; merge after the 0.1.11 cut"
 owns:
   - "data/playcap/playcap.json"
   - "internal/playcap/playcap_test.go"
