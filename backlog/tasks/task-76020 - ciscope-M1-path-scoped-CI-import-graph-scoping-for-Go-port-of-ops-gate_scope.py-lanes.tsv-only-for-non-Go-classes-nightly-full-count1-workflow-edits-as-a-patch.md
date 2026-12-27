@@ -1,7 +1,7 @@
 ---
 id: TASK-76020
 title: 'ciscope: M1: path-scoped CI: import-graph scoping for Go (port of ops gate_scope.py), lanes.tsv only for non-Go classes, nightly full -count=1; workflow edits as a patch'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:13:00Z'
@@ -26,6 +26,7 @@ owns:
   - "tools/ci/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 23:37'
 ---
 
 ## Description
