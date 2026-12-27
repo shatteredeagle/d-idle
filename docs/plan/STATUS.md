@@ -478,6 +478,7 @@
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
+| relevmodel | proposed | - | `docs/process/release-evidence-model-2026-12-27.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,7 +532,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c12f5667f2 12-27 15:50 `Merge agent/lab-cards-2026-12-27: Merge branch 'main' into lab-cards-2026-12-27` (lab-cards-2026-12-27)
 - d500fcd99c 12-27 15:49 `Merge agent/cifastnote: TASK-75998 cifastnote: result and evidence, box ticked` (cifastnote)
+- a019a29cd5 12-27 15:45 `Merge branch 'main' into lab-cards-2026-12-27` (-)
 - 442321b793 12-27 14:34 `Merge agent/winsign: winsign: lane-ops label for the hygiene ratchet` (winsign)
 - 0d35c3f61c 12-27 14:20 `Merge agent/cifast: Merge branch 'main' into cifast` (cifast)
 - bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
@@ -539,6 +542,4 @@
 - 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
 - 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
 - 1ca7d55fe6 12-27 14:08 `Merge branch 'main' into onepkgcards` (-)
-- 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
-- ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
 <!-- statusgen:end -->
