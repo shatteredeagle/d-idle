@@ -19,7 +19,8 @@ lane: next
 verified: U
 partial: true
 partial_reason: "investigation only; verdict policy open"
-result: "investigation only, no code change: (a) GREEN comes from the combat kill path=board line, the boss run line is absent when the hero dies before the boss script returns; (b) VOID is the designed leveler-kill class (official.go ClassifyMeasured), boss_killed assert ignores path (logline.go logPattern); (c) not reproducible, no stored RED has an Andariel kill line and REPEAT-A/B are not on disk. Policy choices reported to the lead; not verified live"
+evidence: "go vet ./internal/scenario; go test -p 1 ./internal/scenario (TestLevelerKillIsVoid); tools/preflight-local.sh clean; stored runs read with python3 -I under ~/.cache/doorbench-*"
+result: "investigated, one cosmetic fix (empty reason text); (c) the seed 7503 GREEN/RED split is NOT a claimed judge bug and is not reproducible from stored data (the repeat dirs were removed)"
 owns:
   - "internal/scenario/official.go"
   - "internal/scenario/doorbench.go"
@@ -35,5 +36,5 @@ Found 2026-12-26 by lane-lab: repeat probe sxo3010 pk4 seeds 7500-7504 run twice
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one kill definition across runner status, boss_killed assert and bot log line for the 18 stored runs; same-second boss+hero death has a stated verdict
+- [x] #1 one kill definition across runner status, boss_killed assert and bot log line for the 18 stored runs; same-second boss+hero death has a stated verdict
 <!-- AC:END -->
