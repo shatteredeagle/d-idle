@@ -863,6 +863,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
 - [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux,...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
+- [ui-playcap.md](ui-playcap.md): UI: the play-time cap card (card uiplaycap, TASK-75999)
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 - [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
@@ -1193,6 +1194,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [ci-timing-breakdown-2026-12-27.md](process/ci-timing-breakdown-2026-12-27.md): CI timing, failure and queue breakdown, 2026-12-27 (status: current, 2026-12-27. Data base for one independent review of the CI (speed and resilience). No workflow or...)
 - [cifast-2026-12-27.md](process/cifast-2026-12-27.md): cifast: CI quick wins H1, H2, H3, H5, H7 (2026-12-27) (status: current. Card TASK-75984. Source: the Fable CI review of 2026-12-27 (H-numbers are its) and...)
+- [ciscope-2026-12-27.md](process/ciscope-2026-12-27.md): Path-scoped CI (ciscope, Fable item M1), 2026-12-27 (status: proposal plus tooling, 2026-12-27. The script and its tests are in the tree; the workflow change is a...)
 - [citestsplit-2026-12-27.md](process/citestsplit-2026-12-27.md): citestsplit: H6 split the `test` job into parallel jobs (2026-12-27) (status: proposal plus a patch for the owner to apply. Card TASK-76017. Source: the Fable CI review H6 and...)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
