@@ -1,7 +1,7 @@
 ---
 id: TASK-76002
 title: 'polishbudget: PROPOSAL docs/process/polish-budget.md (how many lanes/workers may run pilot polish at once; a bot card names the player-facing outcome it serves)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:43:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/polish-budget.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 20:57'
 ---
 
 ## Description

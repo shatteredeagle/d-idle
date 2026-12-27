@@ -532,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bccc046f34 12-27 16:03 `Merge agent/polishbudget: Merge branch 'main' into polishbudget` (polishbudget)
+- 7a01e36d32 12-27 15:57 `Merge branch 'main' into polishbudget` (-)
 - bee2ff8911 12-27 15:56 `Merge agent/capdefault: Merge branch 'main' into capdefault` (capdefault)
 - 3b897c144d 12-27 15:52 `Merge branch 'main' into capdefault` (-)
 - c12f5667f2 12-27 15:50 `Merge agent/lab-cards-2026-12-27: Merge branch 'main' into lab-cards-2026-12-27` (lab-cards-2026-12-27)
@@ -540,6 +542,4 @@
 - 442321b793 12-27 14:34 `Merge agent/winsign: winsign: lane-ops label for the hygiene ratchet` (winsign)
 - 0d35c3f61c 12-27 14:20 `Merge agent/cifast: Merge branch 'main' into cifast` (cifast)
 - bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
-- 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
-- 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
 <!-- statusgen:end -->
