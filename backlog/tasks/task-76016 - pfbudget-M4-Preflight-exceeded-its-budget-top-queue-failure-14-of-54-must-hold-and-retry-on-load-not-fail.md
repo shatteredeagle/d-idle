@@ -17,6 +17,7 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/pfbudget
 lane: next
 verified: U
+result: "doc plus ops branch agent/pfbudget-ops (tip f9ae1c440, not deployed, not verified against the real merge.sh)"
 owns:
   - "docs/process/pfbudget-2026-12-27.md"
 exclusive: []
@@ -31,5 +32,5 @@ Fable M4: it is load, hold and retry instead of failing (path not read yet). Ops
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc reads the actual budget path first (tools/merge.sh and tools/mergeq.py in the ops repo ~/code/d2lod-ops, find where 'Preflight exceeded its budget' is raised and how load is measured), states cause and the proposed hold-and-retry change with numbers (V/U); the ops-repo change is delivered as a commit on an ops-repo worktree branch agent/pfbudget-ops (never the primary ops checkout, not deployed) with its tests; report the branch tip
+- [x] #1 Doc reads the actual budget path first (tools/merge.sh and tools/mergeq.py in the ops repo ~/code/d2lod-ops, find where 'Preflight exceeded its budget' is raised and how load is measured), states cause and the proposed hold-and-retry change with numbers (V/U); the ops-repo change is delivered as a commit on an ops-repo worktree branch agent/pfbudget-ops (never the primary ops checkout, not deployed) with its tests; report the branch tip
 <!-- AC:END -->
