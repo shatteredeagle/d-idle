@@ -161,4 +161,27 @@ c, g = ap("chicken-high"), ap("no-kit-nogold")
 assert c["trigger"]["knobs"]["combat.chickenPct"] == 45 and c["trigger"]["knobs"]["x.keep"] == 1 and not c["pre"].get("clear_kit"), c["trigger"]
 assert g["pre"]["clear_kit"] and g["pre"]["clear_gold"] and g["pre"]["bench_stage"] and g["expect_label"] == "Unverified", g["pre"]
 P
+# sabvars: knob known-bad variants (arena K1/K2); the pk4-* twins carry the kit-hp4mp4-pk4 stage plus the knob
+python3 -I - "$repo" <<'P' && ok "sabvars: slow-cast and no-pack-drink set their knobs; pk4-* twins keep the pk4 stage; Sorceress only" || bad "sabvars apply"
+import json, subprocess, sys
+r = sys.argv[1]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "sorceress" in s["id"]][0]
+row["pre"]["from_save"] = "sorc-earned-before-andariel-2730"
+def run(n):
+    return subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+def ap(n):
+    p = run(n)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+ref = ap("kit-hp4mp4-pk4")["pre"]
+a, b = ap("slow-cast"), ap("no-pack-drink")
+assert a["trigger"]["knobs"]["combat.castGapMs"] == 1200 and not a["pre"].get("belt"), a["trigger"]
+assert b["trigger"]["knobs"]["combat.fightRefillN"] == 0 and b["trigger"]["knobs"]["combat.packDrinkPct"] == 0, b["trigger"]
+for n, key in (("pk4-slow-cast", "combat.castGapMs"), ("pk4-no-pack-drink", "combat.packDrinkPct")):
+    c = ap(n)
+    assert key in c["trigger"]["knobs"] and c["pre"]["belt"] == ref["belt"] and c["pre"]["pack"] == ref["pack"] and c["expect_label"] == "Unverified", c["pre"]
+row["matrix"]["classes"] = ["Paladin"]
+for n in ("slow-cast", "no-pack-drink"):
+    assert run(n).returncode != 0, n
+P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }
