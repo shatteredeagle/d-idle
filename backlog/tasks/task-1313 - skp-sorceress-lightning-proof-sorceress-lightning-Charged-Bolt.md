@@ -1,7 +1,7 @@
 ---
 id: TASK-1313
 title: 'skp-sorceress-lightning: proof sorceress lightning: Charged Bolt, ...'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-29T18:50:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 618000
 card: "skp-sorceress-lightning"
 branch: agent/skillmatrix
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verify: live
 owns:
   - "tools/provingground/scenarios/loadout.json"

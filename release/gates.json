@@ -7,15 +7,59 @@
   "gates": [
     {
       "id": "G1",
-      "title": "WAIVED for 0.1.10 (owner 2026-12-15): Andariel kill, 8 of 10 seeds per class, bot-equipped, measured-run paths; and the earned Act 1 gate (5 of 10)",
-      "files": [
-        "docs/probes/waiver-G1-0.1.10-2026-12-15.md"
-      ],
-      "marker": "^GATE G1: (MET|WAIVED)"
+      "title": "Andariel kill, 8 of 10 earned per class on fresh seeds, per class MET | STALE | MISSING (owner 2026-12-27; STALE = cleared on an older pin, impact note says must be re-run: rc warns, stable blocks)",
+      "marker": "^GATE G1: MET",
+      "classes": [
+        {
+          "class": "Amazon",
+          "files": [
+            "docs/probes/g1-amazon-*.md"
+          ]
+        },
+        {
+          "class": "Assassin",
+          "files": [
+            "docs/probes/g1-assassin-*.md"
+          ]
+        },
+        {
+          "class": "Barbarian",
+          "files": [
+            "docs/probes/g1-barbarian-*.md"
+          ]
+        },
+        {
+          "class": "Druid",
+          "files": [
+            "docs/probes/g1-druid-*.md"
+          ]
+        },
+        {
+          "class": "Necromancer",
+          "files": [
+            "docs/probes/g1-necromancer-*.md"
+          ]
+        },
+        {
+          "class": "Paladin",
+          "files": [
+            "docs/probes/g1-paladin-current-tip-2026-12.md"
+          ],
+          "marker": "^Result: 10 of 10 kills",
+          "pin": "cf5d8010d9",
+          "impact_note": "docs/probes/g1-impact-paladin-2026-12-27.md"
+        },
+        {
+          "class": "Sorceress",
+          "files": [
+            "docs/probes/g1-sorceress-*.md"
+          ]
+        }
+      ]
     },
     {
       "id": "G2",
-      "title": "8 h soak, Linux, shipped config (not run for 0.1.9 yet)",
+      "title": "8 h soak, Linux, shipped config (not run for 0.1.11 yet)",
       "files": [
         "docs/probes/linux-soak-{soaked}-rc-bound-*.md",
         "docs/probes/linux-soak-{soaked}-standin-*.md"
@@ -24,7 +68,7 @@
     },
     {
       "id": "G3",
-      "title": "8 h soak, Mac, final bundle (not run for 0.1.9 yet)",
+      "title": "8 h soak, Mac, final bundle (not run for 0.1.11 yet)",
       "files": [
         "docs/probes/mac-soak-{soaked}-*.md"
       ],
@@ -32,7 +76,7 @@
     },
     {
       "id": "G4",
-      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.9 yet); the 8 h Windows soak is not a gate",
+      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.11 yet); the 8 h Windows soak is not a gate",
       "files": [
         "docs/probes/windows-smoke-{soaked}-*.md"
       ],
@@ -40,7 +84,7 @@
     },
     {
       "id": "G5",
-      "title": "Update path drill on a real client (0.1.8 to 0.1.9, after publish)",
+      "title": "Update path drill on a real client (0.1.10 to 0.1.11, after publish)",
       "files": [
         "docs/probes/update-drill-real-0.1.9-*.md"
       ],
