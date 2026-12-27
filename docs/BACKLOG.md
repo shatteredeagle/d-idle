@@ -2591,6 +2591,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - pr855closed: record #855 closed 2026-12-27 in decomp docs (TASK-75958, merged 2026-12-27, acceptance 1 of 1): docs only; #855 closed by owner 2026-12-27 recorded in six decomp docs; not live <!--sg:agent/pr855closed-->
 - timedc5: timedstate D4 link C5, who can end a no-end Taunt state (TASK-75959, merged 2026-12-27, acceptance 3 of 3): C5 holds for a hostile monster: no remover names state 27 (V read of the 40 node removers, D tables, I closure); one conditional end for curse nodes (FUN_005cec90, Cleansing stat 110) found, enemies are never its target. ... <!--sg:agent/timedc5-->
 - taunt-r4: R4 drill, Taunt on a walled-in monster, stock vs d2d (TASK-75961, merged 2026-12-27, acceptance 0 of 6): not started: card only <!--sg:agent/taunt-r4-->
+- decis855: decisions.md closing line, #855 closed by the owner (TASK-75960, merged 2026-12-27, acceptance 1 of 1): docs only, one dated line appended to docs/decisions.md; not a live item <!--sg:agent/decis855-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
