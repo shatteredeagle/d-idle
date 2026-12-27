@@ -1,10 +1,11 @@
 ---
 id: TASK-75956
 title: 'labtrust7: earned-arm town portal comparison'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T06:26:00Z'
+updated_date: '2026-12-27T06:44:00Z'
 labels:
   - docs
   - research
