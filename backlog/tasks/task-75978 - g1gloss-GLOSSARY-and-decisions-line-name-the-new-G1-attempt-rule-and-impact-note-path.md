@@ -1,10 +1,13 @@
 ---
 id: TASK-75978
-title: 'g1gloss: GLOSSARY and decisions line name the new G1 attempt rule and impact note path'
-status: Proposed
+title: >-
+  g1gloss: GLOSSARY and decisions line name the new G1 attempt rule and impact
+  note path
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T16:40:00Z'
+updated_date: '2026-12-27T17:30:00Z'
 labels:
   - docs
   - chore
