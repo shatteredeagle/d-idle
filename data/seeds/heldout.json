@@ -13,9 +13,9 @@
     "pass_rule": "8 kills of 10 fresh held-out seeds per class",
     "seeds_per_class": 10,
     "min_kills": 8,
-    "attempts": "one attempt per code version",
+    "attempts": "one attempt per class per pin per set of fresh seeds; a new pin may draw a fresh set; older-pin evidence may be carried forward with an impact note path (docs/decisions.md 2026-12-20 line, amended 2026-12-27)",
     "judge": "runner (committed official.* row at a commit on main)",
-    "note": "The 2-of-3 pass_rule and the results marked smoke below are smoke bars: they never support the word solid. A fail spends the seeds; list every set ever drawn for the claim."
+    "note": "The 2-of-3 pass_rule and the results marked smoke below are smoke bars: they never support the word solid. A fail spends that set of seeds; list every set drawn for the claim."
   },
   "paladin_recert": {
     "decided": "2026-12-03 (owner approval)",

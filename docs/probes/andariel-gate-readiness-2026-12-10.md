@@ -1,5 +1,7 @@
 # G1 Andariel gate readiness, Paladin and Sorceress (2026-12-10)
 
+> status: superseded in part 2026-12-27: G1 evidence is no longer invalidated automatically by a config-hash change; the impact note decides (docs/decisions.md 2026-12-20 line, amended 2026-12-27).
+
 > status: current, docs only, nothing run (card g1ready). Tags: V = read in the named file this session, S = derived from V numbers (arithmetic mine), U = unverified or estimate. Classic 1.14d engine d2d, no D2R facts. Times EST. Companions: [gate-evidence-plan](../process/gate-evidence-plan-2026-12-10.md) section 1, [night-plan-v2](night-plan-v2-2026-12-10.md), [andyrecert-runbook](andyrecert-runbook.md), [phase2 interim](../research/phase2-interim-results-2026-12-09.md), [risk register](../research/earned-run-risk-register-2026-12-10.md) (rows A1-4 and X5 point here).
 
 ## 1. Short answer
