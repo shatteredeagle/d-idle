@@ -1,10 +1,11 @@
 ---
 id: TASK-75936
 title: 'labtrust: lab trust report (what the harness can and cannot see)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T23:44:00Z'
+updated_date: '2026-12-27T00:27:00Z'
 labels:
   - docs
   - research

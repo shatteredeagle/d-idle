@@ -470,7 +470,6 @@
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | agentttl | proposed | - | `tools/agentrun.sh`<br>`tools/agentreap.sh`<br>`tools/agentrun_test.sh`<br>`tools/agentreap_test.sh` | - |
-| labtrust | proposed | - | `docs/process/lab-trust-report.md` | - |
 | voiddoor | proposed | - | `internal/bot/goal.go` | - |
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | barracksexit | proposed | - | `internal/town/trip.go`<br>`internal/town/barracksexit_table_test.go`<br>`internal/town/barracksexit_test.go`<br>`internal/resource/town.go` | - |
