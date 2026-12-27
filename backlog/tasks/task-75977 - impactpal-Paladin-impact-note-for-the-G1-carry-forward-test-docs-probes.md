@@ -1,10 +1,11 @@
 ---
 id: TASK-75977
 title: 'impactpal: Paladin impact note for the G1 carry-forward test (docs/probes)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T16:38:00Z'
+updated_date: '2026-12-27T17:19:00Z'
 labels:
   - docs
   - research
