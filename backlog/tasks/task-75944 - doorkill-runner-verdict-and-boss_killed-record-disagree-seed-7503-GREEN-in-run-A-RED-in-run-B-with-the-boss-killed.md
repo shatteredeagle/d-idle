@@ -18,8 +18,8 @@ branch: agent/lab-cards-2026-12-26i
 lane: next
 verified: U
 partial: true
-partial_reason: "card only, work not started"
-result: "not started: card only"
+partial_reason: "investigation only; verdict policy open"
+result: "investigation only, no code change: (a) GREEN comes from the combat kill path=board line, the boss run line is absent when the hero dies before the boss script returns; (b) VOID is the designed leveler-kill class (official.go ClassifyMeasured), boss_killed assert ignores path (logline.go logPattern); (c) not reproducible, no stored RED has an Andariel kill line and REPEAT-A/B are not on disk. Policy choices reported to the lead; not verified live"
 owns:
   - "internal/scenario/official.go"
   - "internal/scenario/doorbench.go"
