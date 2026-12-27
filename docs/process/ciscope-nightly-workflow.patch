@@ -1,0 +1,28 @@
+--- a/.github/workflows/ci-nightly.yml
++++ b/.github/workflows/ci-nightly.yml
+@@ -30,3 +30,25 @@ jobs:
+         run: tools/ci/check.sh --hygiene-only
+       - name: leakcheck (FULL scan, the safety net of the changed-files scan in ci.yml)
+         run: go run ./cmd/leakcheck -mode fail
++
++  # M1 (card ciscope): the net under the path-scoped test jobs of ci.yml. Everything, uncached (-count=1), once a day: a test that reads a
++  # file by a path the import graph cannot see is found here within a day. Red on the Actions page; nothing else reads this workflow.
++  full-tests:
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    steps:
++      - uses: actions/checkout@v4
++        timeout-minutes: 3
++        with:
++          fetch-depth: 0
++          filter: blob:none
++      - uses: actions/setup-go@v5
++        with:
++          go-version: "1.27.3"
++          cache: false
++      - name: Gate (gofmt, go vet ./...)
++        run: tools/ci/check.sh --go-only
++      - name: Tests, whole repo (short, -count=1, -p 2; tools/ci/test.sh without PKGS)
++        run: PAR=2 tools/ci/test.sh
++      - name: Scripts
++        run: tools/ci/scripts.sh

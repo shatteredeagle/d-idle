@@ -1,0 +1,98 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -1,5 +1,5 @@
+ # CI for the public repository, on GitHub-hosted runners (ubuntu-latest). No secrets beyond the built-in GITHUB_TOKEN and, in notify-failure only, DISCORD_PROGRESS_WEBHOOK.
+-# `checks` is light and always runs; `test` aggregates test-vet, test-go (2 shards) and test-scripts (H6), which are skipped when only docs, cards or markdown changed (scope: the `changes` job);
++# `checks` is light and always runs; `test` aggregates test-vet, test-go (2 shards) and test-scripts (H6), which run only for the Go packages a diff reaches through the import graph (M1, card ciscope: tools/ci/ciscope.py in the `changes` job; docs, cards and ui-only diffs skip them);
+ # `changes` + `ui` run the Flutter gates (tools/ci/ui-gates.sh) when a diff touches a ui-lane path (tools/lanes/lanes.tsv); `ui` is NON-BLOCKING
+ # (continue-on-error) until card uici-required promotes it (docs/ci.md); `notify-failure` posts a failed non-PR run to the progress feed (secret DISCORD_PROGRESS_WEBHOOK, only in that job);
+ # `release` builds the tarball and publishes a GitHub release on a v* tag. What runs and the local commands: docs/ci.md.
+@@ -79,7 +79,7 @@ jobs:
+   # itself (card wintests). The native two-launcher update test (e2e_windows_test.go) needs built launchers and is run by hand.
+   test-windows:
+     needs: changes
+-    if: needs.changes.outputs.go == 'true'   # H7
++    if: needs.changes.outputs.windows == 'true'   # H7, scoped by the import graph in M1 (didleupdate, didlebundle or something they import)
+     runs-on: windows-latest
+     timeout-minutes: 20
+     steps:
+@@ -99,7 +99,7 @@ jobs:
+   # from the base?) is the `code` output of the `changes` job; docs and cards-only diffs skip the three parts and `test` is green.
+   test-vet:
+     needs: changes
+-    if: needs.changes.outputs.code == 'true'
++    if: needs.changes.outputs.go_scope != 'none'
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+@@ -111,13 +111,15 @@ jobs:
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+-      - name: Gate (gofmt, go vet ./...; the hygiene body runs in checks on the same sha, H2)
++      - name: Gate (gofmt, go vet of the scope; the hygiene body runs in checks on the same sha, H2)
++        env:
++          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: empty (full) means ./...
+         run: tools/ci/check.sh --go-only
+ 
+   # Two shards of the Go packages, split by tools/ci/shard.py (deterministic, balanced by tools/ci/shard-weights.tsv or a test-size proxy).
+   test-go:
+     needs: changes
+-    if: needs.changes.outputs.code == 'true'
++    if: needs.changes.outputs.go_scope != 'none'
+     runs-on: ubuntu-latest
+     timeout-minutes: 20
+     strategy:
+@@ -136,11 +138,12 @@ jobs:
+       - name: Tests, shard ${{ matrix.shard }} (short, -p 2, no game data, tests that need tables skip)
+         env:
+           SHARD: ${{ matrix.shard }}
++          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: empty (full) means ./...; test.sh shards the in-scope packages, a shard with none exits 0
+         run: PAR=2 tools/ci/test.sh
+ 
+   test-scripts:
+     needs: changes
+-    if: needs.changes.outputs.code == 'true'
++    if: needs.changes.outputs.code == 'true'   # M1: go_scope != none, or a file that is not prose, ui, board or decomp changed
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     steps:
+@@ -201,6 +204,10 @@ jobs:
+       ui: ${{ steps.scope.outputs.ui }}
+       go: ${{ steps.goscope.outputs.go }}
+       code: ${{ steps.codescope.outputs.code }}
++      # M1 (card ciscope): go_scope none|pkgs|full, go_pkgs the packages when pkgs, windows true when the Windows tests are in the scope.
++      go_scope: ${{ steps.codescope.outputs.go }}
++      go_pkgs: ${{ steps.codescope.outputs.go_pkgs }}
++      windows: ${{ steps.codescope.outputs.windows }}
+     steps:
+       - uses: actions/checkout@v4
+         timeout-minutes: 3
+@@ -234,22 +241,17 @@ jobs:
+           else
+             echo "go=false" >> "$GITHUB_OUTPUT"
+           fi
+-      # H6: the scope the old test job carried: docs, cards and ui-only diffs skip the heavy test parts. Unsure is true.
+-      - name: Do code files differ from the base? (docs/cards-only changes skip the test parts)
++      # M1 (card ciscope): Go packages by the import graph, never by lane (lanes are ownership, not dependency; lanes.tsv only names the
++      # Go-free classes). Full when unsure: no base (dispatch, tag, first push), go.mod, .github/, tools/ci/, tools/lanes/, packaging/.
++      - name: Which Go packages does the diff reach? (tools/ci/ciscope.py)
+         id: codescope
+         env:
+           BEFORE: ${{ github.event.before }}
+           BASE: ${{ github.event.pull_request.base.sha }}
+         run: |
+           base="${BASE:-$BEFORE}"
+-          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+-            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+-          fi
+-          if git diff --no-renames --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
+-            echo "code=true" >> "$GITHUB_OUTPUT"
+-          else
+-            echo "docs/cards only: skipping the heavy test parts"; echo "code=false" >> "$GITHUB_OUTPUT"
+-          fi
++          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then base=; fi
++          python3 -I tools/ci/ciscope.py ${base:+--base "$base"} --github-output
+ 
+   # Non-blocking Flutter gates (owner decision 2026-12-14). Not in release/notify-failure needs; becomes required only through card uici-required.
+   # Goldens run on Linux from ui/test/goldens/linux (generated in the debian:13 image, card goldens-linux); GOLDEN_STRICT=1 makes a missing file red.
