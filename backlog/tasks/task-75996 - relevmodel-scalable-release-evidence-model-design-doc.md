@@ -1,7 +1,7 @@
 ---
 id: TASK-75996
 title: 'relevmodel: scalable release-evidence model (design doc)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:30:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/release-evidence-model-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:21'
 ---
 
 ## Description

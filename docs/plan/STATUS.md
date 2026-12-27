@@ -489,7 +489,6 @@
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
-| relevmodel | proposed | - | `docs/process/release-evidence-model-2026-12-27.md` | - |
 | andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
@@ -551,7 +550,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 805cab82af 12-27 16:26 `Merge agent/relevmodel: Merge branch 'main' into relevmodel` (relevmodel)
 - 6d866dacc9 12-27 16:25 `Merge agent/readyqueue: Merge branch 'main' into readyqueue` (readyqueue)
+- 1d581d9ab9 12-27 16:21 `Merge branch 'main' into relevmodel` (-)
 - 15475b7249 12-27 16:21 `Merge branch 'main' into readyqueue` (-)
 - add710e574 12-27 16:14 `Merge agent/driftrep: Merge branch 'main' into driftrep` (driftrep)
 - 93c2ffbb7d 12-27 16:13 `Merge agent/serveskey: Merge branch 'main' into serveskey` (serveskey)
@@ -559,6 +560,4 @@
 - 38ae7a70b6 12-27 16:13 `Merge agent/rel0111cut: Merge branch 'main' into rel0111cut` (rel0111cut)
 - 7977e3cd71 12-27 16:04 `Merge branch 'main' into driftrep` (-)
 - df5acb6dca 12-27 16:04 `Merge branch 'main' into serveskey` (-)
-- c88137c071 12-27 16:04 `Merge branch 'main' into g1stale` (-)
-- eb71bb5828 12-27 16:04 `Merge branch 'main' into rel0111cut` (-)
 <!-- statusgen:end -->
