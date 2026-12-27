@@ -1,7 +1,7 @@
 ---
 id: TASK-76028
 title: 'cirollout: ONE owner script applying the ci.yml patch chain in one PR + ONE ordered ops-repo deploy list with verification greps'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T22:13:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/process/ci-rollout-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 22:35'
 ---
 
 ## Description

@@ -550,7 +550,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a8a2d13b7 12-27 17:38 `Merge agent/cirollout: Merge branch 'main' into cirollout` (cirollout)
 - b1fd5d89a7 12-27 17:38 `Merge agent/relnotesfix: Merge branch 'main' into relnotesfix` (relnotesfix)
+- 219ea00636 12-27 17:35 `Merge branch 'main' into cirollout` (-)
 - 6a20c00042 12-27 17:35 `Merge branch 'main' into relnotesfix` (-)
 - 3869375b94 12-27 17:20 `Merge agent/questautoflake: Merge branch 'main' into questautoflake` (questautoflake)
 - 3882bb126c 12-27 17:18 `Merge branch 'main' into questautoflake` (-)
@@ -558,6 +560,4 @@
 - 45532f082e 12-27 17:15 `Merge branch 'main' into redimpl` (-)
 - 7882690fac 12-27 17:06 `Merge agent/citestsplit: Merge branch 'main' into citestsplit` (citestsplit)
 - fada1aaada 12-27 17:06 `Merge agent/leakimpl: Merge branch 'main' into leakimpl` (leakimpl)
-- 72b30152de 12-27 17:03 `Merge branch 'main' into citestsplit` (-)
-- b78b66824a 12-27 17:03 `Merge branch 'main' into leakimpl` (-)
 <!-- statusgen:end -->
