@@ -473,6 +473,9 @@
 | voiddoor | proposed | - | `internal/bot/goal.go` | - |
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | reportfix | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py` | - |
+| arenareport | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
+| arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
+| doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -526,6 +529,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ed9f93e3fc 12-26 20:04 `Merge agent/lab-cards-2026-12-26i: lab cards: arenareport, arenarow, doorkill` (lab-cards-2026-12-26i)
 - 096013ad41 12-26 19:41 `Merge agent/lab-cards-2026-12-26h: lab cards: reportfix` (lab-cards-2026-12-26h)
 - 053d4508ee 12-26 19:37 `Merge agent/labtrust3: labtrust: third pass, review edits E1-E27 with lab lead deviations` (labtrust3)
 - a2eea97741 12-26 19:16 `Merge agent/barracksexit: Merge branch 'main' into barracksexit` (barracksexit)
@@ -535,5 +539,4 @@
 - b3f52fb3c6 12-26 19:03 `Merge agent/labtrust: labtrust: lab trust report` (labtrust)
 - 93190a5d8a 12-26 18:11 `Merge agent/agentttl: Merge branch 'main' into agentttl` (agentttl)
 - ad1c46a91f 12-26 18:08 `Merge branch 'main' into agentttl` (-)
-- 3dbbe57880 12-26 18:05 `Merge agent/stopwire: Merge branch 'main' into stopwire` (stopwire)
 <!-- statusgen:end -->
