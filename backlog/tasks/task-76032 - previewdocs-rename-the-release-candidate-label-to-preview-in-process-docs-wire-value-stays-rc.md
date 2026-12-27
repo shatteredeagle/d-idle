@@ -1,7 +1,7 @@
 ---
 id: TASK-76032
 title: 'previewdocs: rename the ''release candidate'' label to ''preview'' in process docs (wire value stays rc)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T23:49:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/self-update-didle.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 23:57'
 ---
 
 ## Description
