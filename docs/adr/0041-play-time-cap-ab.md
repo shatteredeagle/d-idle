@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: superseded
 date: 2026-12-14
 decision-makers: user
 ---

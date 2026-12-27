@@ -87,7 +87,9 @@ elif printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/pre
 			case $sp in ""|"#"*) continue ;; esac
 			sentinel_script="$sentinel_script; go test -count=1 -p 1 -run '^($sr)\$' $sp || rc=1"
 		done <tools/preflight-sentinels.txt
-		step "sentinel packages (tools/preflight-sentinels.txt, worker host)" labrun "${D2_LABRUN_HOST:-auto}" -- nice -n 19 sh -c "$sentinel_script; exit \$rc"
+		# CI-equivalent env (tools/ci-env.sh): no game tables, as in the merge gate, so a table-needing test fails here and not at the gate
+		. tools/ci-env.sh
+		step "sentinel packages (tools/preflight-sentinels.txt, worker host, CI env)" labrun "${D2_LABRUN_HOST:-auto}" -- "${CI_ENV[@]}" nice -n 19 sh -c "$sentinel_script; exit \$rc"
 	else
 		echo "warn  labrun not found: sentinel packages SKIPPED (the merge gate runs them)"
 	fi

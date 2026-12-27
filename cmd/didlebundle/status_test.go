@@ -167,7 +167,9 @@ func startLauncher(t *testing.T, d deps, fr *fakeRunner, game string) *launched 
 	t.Helper()
 	d, out, errb := sub(d)
 	d.NewRunner = func(string) Runner { return fr }
-	d.Beat = fast
+	if d.Beat == nil {
+		d.Beat = fast
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	l := &launched{cancel: cancel, done: make(chan int, 1), data: filepath.Join(filepath.Dir(d.Exe), "data"), fr: fr, out: out, errb: errb}
 	go func() { l.done <- run(ctx, []string{"--game", game, "--name", "Zapp", "--class", "4"}, d) }()
@@ -365,7 +367,12 @@ func TestHeartbeatAdvances(t *testing.T) {
 	d, _, _, _, game := setupMachine(t)
 	ck := &fclock{t: t0}
 	d.Now = ck.Now
+	// heartbeat reads its start time before its first wait on Beat; advancing the clock earlier makes that
+	// start time already 6 s late and no write is ever due. So advance only after Beat has been asked once.
+	var beats atomic.Int32
+	d.Beat = func() <-chan time.Time { beats.Add(1); return fast() }
 	l := startLauncher(t, d, newFake(), game)
+	waitFor(t, func() bool { return beats.Load() > 0 })
 	first := l.state(t).Updated
 	ck.Add(6 * time.Second)
 	waitFor(t, func() bool { return l.state(t).Updated != first })

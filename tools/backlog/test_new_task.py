@@ -9,6 +9,9 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import new_task  # noqa: E402
 
+# Tests that do not care about `serves:` run before the cutover; the serves tests below set it explicitly.
+new_task.scheme.SERVES_FROM = "9999-12-31"
+
 FM = "---\nid: TASK-9\ntitle: x\nstatus: Proposed\nordinal: 9000\n---\n\nbody\n"
 
 
@@ -250,3 +253,48 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ServesTests(unittest.TestCase):
+    ARGS = ["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--no-milestone", "x", "--branch", "agent/c"]
+
+    def run_main(self, extra, day):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            run = lambda cmd, **kw: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
+            old = new_task.scheme.SERVES_FROM
+            new_task.scheme.SERVES_FROM = "2026-12-28"
+            try:
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    try:
+                        rc = new_task.main(self.ARGS + extra, run=run, tasks_dir=d, alloc=lambda _r: 0, today=lambda: __import__("datetime").date.fromisoformat(day))
+                    except SystemExit as e:
+                        rc = e.code
+                return rc, err.getvalue(), f.read_text()
+            finally:
+                new_task.scheme.SERVES_FROM = old
+
+    def test_required_after_cutover(self):
+        rc, err, _ = self.run_main([], "2026-12-28")
+        self.assertEqual(rc, 2)
+        self.assertIn("--serves is required", err)
+        self.assertIn("bot-pilot", err)
+
+    def test_optional_before_cutover(self):
+        rc, _, text = self.run_main([], "2026-12-27")
+        self.assertEqual(rc, 0)
+        self.assertNotIn("serves:", text)
+
+    def test_invalid_refused(self):
+        for bad in ("player:", "player:  ", "bot", "Player:x"):
+            rc, err, _ = self.run_main(["--serves", bad], "2026-12-28")
+            self.assertEqual(rc, 2, bad)
+            self.assertIn("not allowed", err)
+
+    def test_valid_written(self):
+        for ok in ("infra", "player:hero drinks potions"):
+            rc, _, text = self.run_main(["--serves", ok], "2026-12-28")
+            self.assertEqual(rc, 0, ok)
+            self.assertIn(f'serves: "{ok}"', text)
