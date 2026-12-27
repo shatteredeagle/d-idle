@@ -8,6 +8,7 @@ created_date: '2026-12-27T20:52:00Z'
 labels:
   - bot
   - chore
+  - lane-bot
 milestone: m-22
 dependencies: []
 priority: medium
