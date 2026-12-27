@@ -1,7 +1,7 @@
 ---
 id: TASK-2028
 title: 'shrinewell: use shrines and wells met on the walk, by rule'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,7 +15,7 @@ priority: low
 ordinal: 2028000
 card: "shrinewell"
 branch: agent/kolbotlane2
-lane: later
+lane: parked
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
 result: "Rule table and pure decision with two-class test landed (shrine.go, shrinerules.json); the lab count of shrines per game (AC 1) and the id map are NOT done and the walk does not call it yet. Offline only (U live)."
@@ -28,7 +28,7 @@ owns:
   - "internal/bot/shrinerules.json"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). Rule table and decision on main; AC 1 lab count and the walk wiring open. Kolbot idea, not on the earned Act 1 path."
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description

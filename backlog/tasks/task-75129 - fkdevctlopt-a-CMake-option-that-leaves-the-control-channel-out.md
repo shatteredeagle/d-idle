@@ -1,7 +1,7 @@
 ---
 id: TASK-75129
 title: 'fkdevctlopt: a CMake option that leaves the control channel out'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 69056000
 card: "fkdevctlopt"
 branch: agent/fkdevctlopt
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 controls: TODO
 owns:
