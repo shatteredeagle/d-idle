@@ -75,17 +75,13 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 
 Pre-stated probe, verdict first (M, lab lead's notes 2026-12-27; tree origin/main e3020cb20a, sxo3010 kit-hp4mp4-pk4, seeds 7500 to 7504, kill = runner GREEN). Rule: repeatable only if at least 4 of 5 seeds agree in both comparisons. Result: FAIL.
 - P1A (23:50, parallel 1) vs P1B (23:56, parallel 1): run length within 0.2 virtual minutes on 2 of 5 seeds, verdict 3 of 5.
-- P1A vs P6 (00:00, parallel 6): length 2 of 5, verdict 3 of 5.
-- Confound check: P1A did not mix starts (the stopped 23:36 start left no finished run).
-
-Post-hoc (labelled; run after the verdict):
+- P1A vs P6 (00:00, parallel 6): length 2 of 5, verdict 3 of 5. Confound check: P1A did not mix starts (the stopped 23:36 start left no finished run).
+Post-hoc (labelled, run after the verdict):
 - P1C (00:17, parallel 1) vs P1A: 2/5 length, 3/5 verdict; vs P1B 1/5 and 3/5; vs P6 0/5 and 3/5. P1B vs P6: 4/5 and 5/5.
 - Q series (declared before running): seed 7503 alone, 10 runs back to back, 00:27 to 00:46: lengths 4.9, 9.3, 4.9, 5.0, 4.9, 9.3, 4.9, 9.3, 4.9, 9.3, all GREEN. Two trajectories (about 2120 to 2160 vs about 4720 to 4730 bot-log lines) alternate, 6:4, on an identical start state. A seed's outcome distribution can be mixed: seed 7503 gave a 40/60 split of run lengths (9.3 vs 4.9 virtual minutes), always a kill. Start state, stage writes, corpus mtime (Dec 22) and slot were checked identical; no hidden host or wall-clock state found. The hidden-state hypothesis was tested and withdrawn.
 - Lead for the cause (M for the line, J for the reading): the first differing bot-log line is an asynchronous ordering line, 'save backup: written' vs 'state idle->in_town Binding hotkeys' at line 38 in P1A vs P1C; the 'ladder on' port lines for P1B vs P6 differ only by slot ports. That a timing race branches the trajectory is reasoned (J), not measured; what is measured is the 6:4 alternation of two trajectories.
 
-Conclusions:
-- Repeatability is NOT supported at the 4 of 5 level. A seed is not a fixed outcome: repeats of one seed are independent draws from a seed-specific distribution.
-- Single-run seed pairing is of little value. Per-arm comparisons need the 60-per-arm Wilson approach already used, with arms run concurrently; that approach remains appropriate.
+Conclusions: repeatability is NOT supported at the 4 of 5 level. A seed is not a fixed outcome: repeats of one seed are independent draws from a seed-specific distribution. Single-run seed pairing is of little value. Per-arm comparisons need the 60-per-arm Wilson approach already used, with arms run concurrently; that approach remains appropriate.
 - The 12-22 result (same binary family, 30 of 30 identical lengths) stays unexplained.
 - Earlier numbers: the 12-26 probe at tip 4f10016767 (parallel 2, 5 seeds: 4 of 5 identical, "PASS") is one sample of a process that fails the same test today. Slow hero, 12-22 baseline vs fireball: 7 of 10 identical; 12-26 slow hero 2 of 10, Paladin 0 of 10 (M). 18 of 78 same-seed pairs on the slow hero have identical length and VOID status agrees at phi 0.49 (M): a seed carries some information, not a fixed result.
 
