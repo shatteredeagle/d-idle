@@ -18,6 +18,8 @@ no_milestone: "option B approved by the owner 2026-12-27 (docs/process/channel-s
 branch: agent/previewdocs
 lane: next
 verified: U
+result: "Docs only: prose label for rc builds now says preview in the two process docs; wire value rc kept; one line added. Nothing verified live."
+evidence: "git diff of docs/self-update-didle.md and docs/process/didle-promote-rc-to-stable.md"
 owns:
   - "docs/process/didle-promote-rc-to-stable.md"
   - "docs/self-update-didle.md"
@@ -33,5 +35,5 @@ Docs only, not on the tag path. Re-filed from chancards (TASK-75991) on its own 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Label text 'release candidate' becomes 'preview' in these docs (rc stays where it is the wire value or a tag suffix; one line in docs/self-update-didle.md says so); historical notes of earlier releases are NOT edited; docs only, preflight clean
+- [x] #1 Label text 'release candidate' becomes 'preview' in these docs (rc stays where it is the wire value or a tag suffix; one line in docs/self-update-didle.md says so); historical notes of earlier releases are NOT edited; docs only, preflight clean
 <!-- AC:END -->
