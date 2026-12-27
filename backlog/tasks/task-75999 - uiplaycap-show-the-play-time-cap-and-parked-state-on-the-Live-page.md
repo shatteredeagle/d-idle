@@ -17,6 +17,8 @@ no_milestone: "owner go 2026-12-27 via coordinator; post-0.1.11"
 branch: agent/uiplaycap
 lane: next
 verified: U
+partial: true
+partial_reason: "Linux goldens done; ui-gates.sh flutter test failed once on live_view_test stall (real-timer test, passes alone, unrelated; box load); macOS goldens need the lab Mac"
 result: "merged-not-verified-live: card, model, tests (60 min and 10 h) and Linux goldens done; app.dart wiring is a patch for the integrator (docs/ui-playcap.md); not verified live; macOS goldens and ui-gates not run"
 evidence: "flutter test test/playcap_test.dart test/playcap_golden_test.dart green on the Linux SDK"
 owns:
