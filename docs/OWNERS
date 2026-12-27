@@ -146,6 +146,7 @@ cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/adapters.go  credit-runner  tslogminute
 cmd/d2bot/boss.go  credit-runner  attemptcause
+cmd/d2bot/boss.go  credit-runner  retreatline
 cmd/d2bot/boss_test.go  credit-runner  attemptcause
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -178,6 +179,7 @@ data/capabilities/proven.json  live-agent  skp-paladin-hammerdinzeal
 data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/boss.retreatPct.json  credit-runner  retreatline
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/doorbench/variants.json  credit-runner  arenarow
 data/gearTiers/assassin.json  credit-runner  gstiers
@@ -221,6 +223,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  census1-bot
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  retreatline
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-paladin-hammerdin
@@ -293,11 +296,15 @@ internal/attempt/attempt.go  credit-runner  attemptcause
 internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
+internal/boss/encclass_test.go  credit-runner  retreatline
+internal/boss/encounter.go  credit-runner  retreatline
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
+internal/boss/encounters.json  credit-runner  retreatline
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
+internal/boss/run.go  credit-runner  retreatline
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
@@ -398,6 +405,7 @@ internal/env/tuning.go  credit-runner  census1-bot
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census1-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
+internal/env/tuning_boss.go  credit-runner  retreatline
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
@@ -535,6 +543,7 @@ internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  retreatline
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
