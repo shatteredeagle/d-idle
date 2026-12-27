@@ -13,6 +13,7 @@ dependencies: []
 priority: high
 ordinal: 69459000
 card: "g1sorc"
+branch: agent/g1sorc
 no_milestone: "G1 per-class evidence, owner gate"
 lane: next
 verified: U
