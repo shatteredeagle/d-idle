@@ -28,13 +28,9 @@ void main() {
     tester.view.physicalSize = const Size(620, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final j =
-        jsonDecode(
-              File(
-                'test/fixtures/playcap/$fixtureName.json',
-              ).readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('test/fixtures/playcap/$fixtureName.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final m = PlayCapModel(() async => j, _NoActions(), poll: Duration.zero);
     await tester.runAsync(m.refresh);
     addTearDown(m.dispose);

@@ -171,10 +171,12 @@ class LivePanel extends StatelessWidget {
       if (playcap != null)
         PlayCapCard(
           model: playcap!,
-          hint: [
-            for (final n in vm.needs)
-              if (n.id == 'playcap:parked') n.sub,
-          ].firstOrNull ?? '',
+          hint:
+              [
+                for (final n in vm.needs)
+                  if (n.id == 'playcap:parked') n.sub,
+              ].firstOrNull ??
+              '',
         ),
       gap,
       Text(

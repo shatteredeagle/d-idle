@@ -84,9 +84,7 @@ void main() {
     expect(find.textContaining('restarts the clock'), findsOneWidget);
   });
 
-  testWidgets('parked, 1 h and 10 h: since, why, hint, Resume', (
-    tester,
-  ) async {
+  testWidgets('parked, 1 h and 10 h: since, why, hint, Resume', (tester) async {
     await pump(
       tester,
       await model(pc('parked_60'), Acts()),

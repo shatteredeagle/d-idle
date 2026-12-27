@@ -24,9 +24,8 @@ class PlayCapView {
   final DateTime? parkedSince;
 
   /// The part of the cap that ran since the last player action (null when the cap length is unknown).
-  int? get elapsedSec => minutes > 0
-      ? (minutes * 60 - remainingSec).clamp(0, minutes * 60)
-      : null;
+  int? get elapsedSec =>
+      minutes > 0 ? (minutes * 60 - remainingSec).clamp(0, minutes * 60) : null;
 
   /// The bot's own "soon" threshold is 10 minutes (cmd/d2bot playcapwire.go playCapSoonSec; S: read from source).
   static const soonSec = 10 * 60;

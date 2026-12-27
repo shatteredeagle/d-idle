@@ -12,7 +12,7 @@ class PlayCapCard extends StatelessWidget {
     required this.model,
     this.hint = '',
     DateTime Function()? now,
-  }) : _now = now;
+  }) : _now = now; // ignore: prefer_initializing_formals
   final PlayCapModel model;
 
   /// What resumes the hero: the Sub of the glance row `playcap:parked`; a generic line when the bot sent none.
@@ -31,14 +31,17 @@ class PlayCapCard extends StatelessWidget {
         PlayCapPhase.parked => (
           'Parked: waiting for you',
           <String>[
-            'The ${cap} play-time cap was reached, so the hero stopped in town${_since(v)}.',
+            'The $cap play-time cap was reached, so the hero stopped in town${_since(v)}.',
             hint.isEmpty ? 'Resume starts a new cap period.' : hint,
           ],
           'warn',
         ),
         PlayCapPhase.soon => (
           'Check-in due soon',
-          <String>[_runLine(v, cap), 'Any tap on the dashboard restarts the clock.'],
+          <String>[
+            _runLine(v, cap),
+            'Any tap on the dashboard restarts the clock.',
+          ],
           'warn',
         ),
         PlayCapPhase.running => (
@@ -59,7 +62,9 @@ class PlayCapCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: t.color('inset'),
                 borderRadius: BorderRadius.circular(t.radius('md')),
-                border: Border.all(color: t.color(tone == 'warn' ? 'warn' : 'line')),
+                border: Border.all(
+                  color: t.color(tone == 'warn' ? 'warn' : 'line'),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
