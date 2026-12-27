@@ -532,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
+- 0c828c432d 12-27 13:55 `Merge branch 'main' into chanchk` (-)
 - 2ce82e8302 12-27 13:49 `Merge agent/labelrule: Merge branch 'main' into labelrule` (labelrule)
 - f35839360d 12-27 13:45 `Merge branch 'main' into labelrule` (-)
 - 9964966e4d 12-27 13:36 `Merge agent/cibreak: TASK-75979: tick boxes, result` (cibreak)
@@ -540,6 +542,4 @@
 - 7231b9054f 12-27 12:13 `Merge branch 'main' into reboot` (-)
 - 7745e5e53a 12-27 12:02 `Merge agent/g1gloss: Merge branch 'main' into g1gloss` (g1gloss)
 - 7d6f4cdd98 12-27 12:02 `Merge agent/rel0111fold: Merge branch 'main' into rel0111fold` (rel0111fold)
-- 8a62da88d9 12-27 11:57 `Merge branch 'main' into g1gloss` (-)
-- 169228c61b 12-27 11:57 `Merge branch 'main' into rel0111fold` (-)
 <!-- statusgen:end -->
