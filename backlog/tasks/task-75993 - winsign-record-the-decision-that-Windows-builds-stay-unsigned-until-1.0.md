@@ -1,7 +1,7 @@
 ---
 id: TASK-75993
 title: 'winsign: record the decision that Windows builds stay unsigned until 1.0'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-27T19:24:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/decisions.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 19:30'
 ---
 
 ## Description

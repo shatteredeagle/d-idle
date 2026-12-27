@@ -2616,6 +2616,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/onepkgcards: Merge branch 'main' into onepkgcards (merged 2026-12-27) <!--sg:agent/onepkgcards-->
 - livepolicy: policy for live-checks rows of all-ticked merged cards (TASK-75325, merged 2026-12-27, acceptance 1 of 3): policy doc written (docs/process/live-checks-policy-2026-12-21.md, AC #1, not verified live); AC #2 (ops patch spec) and AC #3 (live check, not verified live) stay open; owner decision 2026-12-21 in lane_note <!--sg:agent/livepol-->
 - cifast: CI quick wins H1,H2,H3,H5,H7 from the Fable CI review (scripts on the branch, workflow edits as an owner-applied patch) (TASK-75984, merged 2026-12-27, acceptance 3 of 3): Scripts on the branch (check.sh --go-only, batched stat loop, drift.py out, checkscope scopes main pushes by PG_BASE, rerun-cancelled.sh) with shell tests ... <!--sg:agent/cifast-->
+- winsign: record the decision that Windows builds stay unsigned until 1.0 (TASK-75993, merged 2026-12-27, acceptance 1 of 1): decision line added to docs/decisions.md; docs only, not verified live <!--sg:agent/winsign-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

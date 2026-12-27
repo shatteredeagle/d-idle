@@ -531,6 +531,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 442321b793 12-27 14:34 `Merge agent/winsign: winsign: lane-ops label for the hygiene ratchet` (winsign)
 - 0d35c3f61c 12-27 14:20 `Merge agent/cifast: Merge branch 'main' into cifast` (cifast)
 - bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
 - 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
@@ -540,5 +541,4 @@
 - 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
 - ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
 - d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
-- 155643a423 12-27 13:55 `Merge branch 'main' into onepkg` (-)
 <!-- statusgen:end -->
