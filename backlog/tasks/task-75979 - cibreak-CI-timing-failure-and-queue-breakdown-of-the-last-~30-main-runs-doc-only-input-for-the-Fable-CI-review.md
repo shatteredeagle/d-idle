@@ -1,0 +1,37 @@
+---
+id: TASK-75979
+title: 'cibreak: CI timing, failure and queue breakdown of the last ~30 main runs (doc only, input for the Fable CI review)'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-27T18:18:00Z'
+labels:
+  - ops
+  - research
+  - lane-ops
+dependencies: []
+priority: high
+ordinal: 69441000
+card: "cibreak"
+no_milestone: "ops process doc, no milestone"
+branch: agent/cibreak
+lane: next
+verified: U
+owns:
+  - "docs/process/ci-timing-breakdown-2026-12-27.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner popup 2026-12-27 via coordinator: timing breakdown first, then ONE Fable review of the CI (speed + resilience). Data via gh. Done when the doc is committed and preflight is clean.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Doc has per-job wall times (checks, test, changes, ui) over the last ~30 main runs of .github/workflows/ci.yml, every claim tagged V or U
+- [ ] #2 Doc covers failure/flake history with causes, queue pile-up data (pending heads, MERGEQ_NOWAIT_MAX holds, merge ~2 min vs CI 14+ min), merge-queue preflight/gate repeats vs CI, docs-only skip-checks feasibility, state of ops branch agent/nowaitload
+- [ ] #3 No workflow or script changes; tools/preflight-local.sh clean
+<!-- AC:END -->
