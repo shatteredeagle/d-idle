@@ -1,7 +1,7 @@
 ---
 id: TASK-1331
 title: 'fam-dlv: delivery drivers family (parent of the dlv-* slices)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-30T00:18:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 627000
 card: "fam-dlv"
 branch: agent/backlogutil
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ship: on
 evidence: umbrella card, children carry the work
 wireframe: n/a
