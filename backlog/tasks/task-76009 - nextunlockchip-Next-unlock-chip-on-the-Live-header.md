@@ -20,8 +20,16 @@ verified: U
 owns:
   - "ui/lib/panels/shell.dart"
   - "ui/lib/panels/unlocks.dart"
+  - "ui/lib/panels/live.dart"
+  - "ui/lib/state/unlocks_model.dart"
+  - "ui/test/unlock_chip_test.dart"
+  - "ui/test/goldens/linux/unlock_chip.png"
+  - "ui/test/fixtures/automation_locked.json"
+  - "ui/test/fixtures/automation_all_unlocked.json"
 exclusive: []
 contracts: []
+result: "UnlockChip (unlocks.dart) + LivePanel.unlockChip slot (live.dart); chip hides with no data or nothing locked; Linux golden and tests pass; verified live: no; Mac goldens pending; app.dart wiring is the integrator patch"
+evidence: "flutter test test/unlock_chip_test.dart test/uipanels_test.dart test/live_unlocks_golden_test.dart test/live_view_test.dart; flutter analyze clean"
 ---
 
 ## Description
@@ -32,5 +40,5 @@ A chip on the Live header: next unlock and progress (have n of m), reading GET /
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Live header shows the next unlock with progress from GET /api/automation; widget test and golden; no rung literal in Dart
+- [x] #1 Live header shows the next unlock with progress from GET /api/automation; widget test and golden; no rung literal in Dart
 <!-- AC:END -->
