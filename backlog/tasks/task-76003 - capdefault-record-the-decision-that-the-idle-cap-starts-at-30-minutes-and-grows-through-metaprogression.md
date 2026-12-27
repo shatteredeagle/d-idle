@@ -1,7 +1,7 @@
 ---
 id: TASK-76003
 title: 'capdefault: record the decision that the idle cap starts at 30 minutes and grows through metaprogression'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-27T20:46:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/decisions.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 20:52'
 ---
 
 ## Description

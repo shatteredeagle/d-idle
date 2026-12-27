@@ -2619,6 +2619,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - winsign: record the decision that Windows builds stay unsigned until 1.0 (TASK-75993, merged 2026-12-27, acceptance 1 of 1): decision line added to docs/decisions.md; docs only, not verified live <!--sg:agent/winsign-->
 - cifastnote: record in the cifast doc that the first main run''s test red was TestHeartbeatAdvances and checks took ~5 min (TASK-75998, merged 2026-12-27, acceptance 1 of 1): Added '## First main run after applying' to docs/process/cifast-2026-12-27.md (run 52166487217 on a36c3d303b; test red on TestHeartbeatAdvances, the known flake). Facts from the coordinator relay 2026-12-27 (not re-read from CI here). Not verified live ... <!--sg:agent/cifastnote-->
 - relevmodel: scalable release-evidence model (design doc) (TASK-75996, merged 2026-12-27, acceptance 0 of 3): not started: card only <!--sg:agent/lab-cards-2026-12-27-->
+- capdefault: record the decision that the idle cap starts at 30 minutes and grows through metaprogression (TASK-76003, merged 2026-12-27, acceptance 1 of 1): decision line added to docs/decisions.md; docs only, not verified live <!--sg:agent/capdefault-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

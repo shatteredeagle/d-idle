@@ -532,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bee2ff8911 12-27 15:56 `Merge agent/capdefault: Merge branch 'main' into capdefault` (capdefault)
+- 3b897c144d 12-27 15:52 `Merge branch 'main' into capdefault` (-)
 - c12f5667f2 12-27 15:50 `Merge agent/lab-cards-2026-12-27: Merge branch 'main' into lab-cards-2026-12-27` (lab-cards-2026-12-27)
 - d500fcd99c 12-27 15:49 `Merge agent/cifastnote: TASK-75998 cifastnote: result and evidence, box ticked` (cifastnote)
 - a019a29cd5 12-27 15:45 `Merge branch 'main' into lab-cards-2026-12-27` (-)
@@ -540,6 +542,4 @@
 - bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
 - 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
 - 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
-- 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
-- 1ca7d55fe6 12-27 14:08 `Merge branch 'main' into onepkgcards` (-)
 <!-- statusgen:end -->
