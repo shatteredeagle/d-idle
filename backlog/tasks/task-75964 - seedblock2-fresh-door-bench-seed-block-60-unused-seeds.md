@@ -1,10 +1,11 @@
 ---
 id: TASK-75964
 title: 'seedblock2: fresh door-bench seed block (60 unused seeds)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T14:36:00Z'
+updated_date: '2026-12-27T15:06:00Z'
 labels:
   - ops
   - chore

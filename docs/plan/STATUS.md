@@ -474,13 +474,11 @@
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | reportfix | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py` | - |
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
-| doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
-| seedblock2 | proposed | - | `data/seeds/heldout.d/doorbench.json`<br>`tools/provingground/doorbench_test.sh` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -534,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ee7a5791e 12-27 10:00 `Merge agent/doorkill: Merge branch 'main' into doorkill` (doorkill)
+- 0f9685906d 12-27 09:55 `Merge branch 'main' into doorkill` (-)
 - 7aff1b1df4 12-27 09:46 `Merge agent/seedblock: Merge branch 'main' into seedblock` (seedblock)
 - 320f188060 12-27 09:42 `Merge branch 'main' into seedblock` (-)
 - 17a022cb4c 12-27 09:40 `Merge agent/lab-cards-2026-12-27a: lab cards: arenapool` (lab-cards-2026-12-27a)
@@ -542,6 +542,4 @@
 - 0ffce6524b 12-27 09:17 `Merge agent/taunt-r4: Merge branch 'main' into taunt-r4` (taunt-r4)
 - 54ccf4ac30 12-27 09:14 `Merge branch 'main' into taunt-r4` (-)
 - 7c4dc89efc 12-27 09:11 `Merge agent/timedc5: Merge branch 'main' into timedc5` (timedc5)
-- 8705268719 12-27 09:07 `Merge branch 'main' into timedc5` (-)
-- 4850acb0f5 12-27 09:07 `Merge agent/pr855closed: Merge branch 'main' into pr855closed` (pr855closed)
 <!-- statusgen:end -->
