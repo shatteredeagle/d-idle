@@ -1,7 +1,7 @@
 ---
 id: TASK-76015
 title: 'ciwrap: M3: public CI-equivalent env wrapper so preflight and agents'' per-package tests see the game tables a CI run sees'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:09:00Z'
@@ -27,6 +27,7 @@ result: "tools/ci-env.sh (run and source mode) + ci-env_test.sh + preflight sent
 evidence: "bash tools/ci-env_test.sh -> ci-env_test: ok; tools/preflight-local.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:44'
 ---
 
 ## Description

@@ -550,7 +550,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4fc1b9dbb3 12-27 16:50 `Merge agent/ciwrap: Merge branch 'main' into ciwrap` (ciwrap)
 - 3c6d83b0f9 12-27 16:50 `Merge agent/hbflake: Merge branch 'main' into hbflake` (hbflake)
+- aec3aac73a 12-27 16:44 `Merge branch 'main' into ciwrap` (-)
 - dbe6351e4b 12-27 16:44 `Merge branch 'main' into hbflake` (-)
 - 7b2fb7f18b 12-27 16:43 `Merge agent/leakinc: Merge branch 'main' into leakinc` (leakinc)
 - 3e8896b8ea 12-27 16:40 `Merge branch 'main' into leakinc` (-)
@@ -558,6 +560,4 @@
 - 0172709bd8 12-27 16:37 `Merge agent/cidocsrefresh: Merge branch 'main' into cidocsrefresh` (cidocsrefresh)
 - c8f20071ea 12-27 16:37 `Merge agent/pfbudget: Merge branch 'main' into pfbudget` (pfbudget)
 - f175505254 12-27 16:37 `Merge agent/grill0007: Merge branch 'main' into grill0007` (grill0007)
-- a96a8d317c 12-27 16:36 `Merge agent/nowaitretire: Merge branch 'main' into nowaitretire` (nowaitretire)
-- 641e2b5026 12-27 16:36 `Merge agent/adrfollow: Merge branch 'main' into adrfollow` (adrfollow)
 <!-- statusgen:end -->

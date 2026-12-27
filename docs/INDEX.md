@@ -1186,6 +1186,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [channel-simplification-2026-12-27.md](process/channel-simplification-2026-12-27.md): Do we need separate rc and stable release channels? (2026-12-27) (status: analysis for the owner, docs only (card chanchk, TASK-75981). Nothing was changed, tagged, pushed or...)
 - [chunker.md](process/chunker.md): Roadmap chunker (status: current, APPROVED by the maintainer 2026-11-01 (card chunker). One tool, `tools/contrib/chunker.py`, keeps...)
 - [ci-checks.md](process/ci-checks.md): CI checks (the local and queue check set) (status: current since OpenSpec removal stage 4. The old card checks (changecheck, the OpenSpec validator,...)
+- [ci-env-wrapper-2026-12-27.md](process/ci-env-wrapper-2026-12-27.md): CI-equivalent env wrapper (card ciwrap, 2026-12-27) (status: current. Fable CI review item M3 (docs/process/ci-timing-breakdown-2026-12-27.md).)
 - [ci-failures-2026-12-05.md](process/ci-failures-2026-12-05.md): Why the merge queue and CI keep failing (2026-12-05) (status: current. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items...)
 - [ci-runners-plan.md](process/ci-runners-plan.md): CI runners plan (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-plan.md`). Not part of the public tree.)
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
