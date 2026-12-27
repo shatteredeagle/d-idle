@@ -60,7 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1687 | 1243 | 1 | 0 | 174 | 0 | 156 | 74% | 2026-12-27 | 566 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-15 Town and economy | 78 | 57 | 0 | 0 | 7 | 0 | 10 | 73% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-23 Lab ops and tooling | 83 | 78 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-18 Upstream PRs (decomp) | 170 | 168 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-25 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |

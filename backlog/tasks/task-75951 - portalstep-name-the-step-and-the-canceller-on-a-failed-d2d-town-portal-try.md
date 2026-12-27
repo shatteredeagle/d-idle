@@ -1,10 +1,11 @@
 ---
 id: TASK-75951
 title: 'portalstep: name the step and the canceller on a failed d2d town portal try'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T03:33:00Z'
+updated_date: '2026-12-27T04:16:00Z'
 labels:
   - bot
   - bot-fix
