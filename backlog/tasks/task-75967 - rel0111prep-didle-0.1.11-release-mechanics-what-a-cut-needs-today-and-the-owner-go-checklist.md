@@ -8,7 +8,7 @@ created_date: '2026-12-27T15:27:00Z'
 labels:
   - docs
   - research
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: high
 ordinal: 69438000
