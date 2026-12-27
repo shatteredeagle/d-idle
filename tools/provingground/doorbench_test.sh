@@ -177,12 +177,15 @@ ref = ap("kit-hp4mp4-pk4")["pre"]
 a, b = ap("slow-cast"), ap("no-pack-drink")
 assert a["trigger"]["knobs"]["combat.castGapMs"] == 1200 and not a["pre"].get("belt"), a["trigger"]
 assert b["trigger"]["knobs"]["combat.fightRefillN"] == 0 and b["trigger"]["knobs"]["combat.packDrinkPct"] == 0, b["trigger"]
-for n, key in (("pk4-slow-cast", "combat.castGapMs"), ("pk4-no-pack-drink", "combat.packDrinkPct"), ("pk4-slow-potion", "combat.potionGapMs")):
+for n, key in (("pk4-slow-cast", "combat.castGapMs"), ("pk4-no-pack-drink", "combat.packDrinkPct"), ("pk4-slow-potion", "combat.potionGapMs"), ("pk4-cg3", "bot.castGuardMode"), ("pk4-cg3-leave-time", "bot.castGuardMode")):
     c = ap(n)
     assert key in c["trigger"]["knobs"] and c["pre"]["belt"] == ref["belt"] and c["pre"]["pack"] == ref["pack"] and c["expect_label"] == "Unverified", c["pre"]
 assert ap("pk4-slow-potion")["trigger"]["knobs"]["combat.potionGapMs"] == 3000
+assert ap("pk4-cg3")["trigger"]["knobs"]["bot.castGuardMode"] == 3 and "combat.leaveTime" not in ap("pk4-cg3")["trigger"]["knobs"]
+l = ap("pk4-cg3-leave-time")["trigger"]["knobs"]
+assert l["bot.castGuardMode"] == 3 and l["combat.leaveTime"] == 1, l
 row["matrix"]["classes"] = ["Paladin"]
-for n in ("slow-cast", "no-pack-drink", "pk4-slow-potion"):
+for n in ("slow-cast", "no-pack-drink", "pk4-slow-potion", "pk4-cg3", "pk4-cg3-leave-time"):
     assert run(n).returncode != 0, n
 P
 [ "$fails" = 0 ] && echo "doorbench_test: all ok" || { echo "doorbench_test: $fails FAILED"; exit 1; }

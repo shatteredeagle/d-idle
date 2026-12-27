@@ -111,6 +111,35 @@
     "Sorceress"
    ]
   },
+  "pk4-cg3": {
+   "note": "bench-only, no default promotion, leaveTime question for the owner; castGuardMode 3 is the enable-criterion setup of combat.leaveTime (data/darklaunch/combat.leaveTime.json); the owner earlier allowed castGuardMode=2 for one night, so mode 3 may need his ok: bench-only (control: castGuardMode 3 only, on the kit-hp4mp4-pk4 stage)",
+   "knobs": {
+    "bot.castGuardMode": 3
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-cg3-leave-time": {
+   "note": "bench-only, no default promotion, leaveTime question for the owner; castGuardMode 3 is the enable-criterion setup of combat.leaveTime (data/darklaunch/combat.leaveTime.json); the owner earlier allowed castGuardMode=2 for one night, so mode 3 may need his ok: bench-only (castGuardMode 3 plus combat.leaveTime 1, on the kit-hp4mp4-pk4 stage)",
+   "knobs": {
+    "bot.castGuardMode": 3,
+    "combat.leaveTime": 1
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
   "pk4-slow-potion": {
    "note": "bench-only, arena known-bad candidate K3, not yet measured: slower potion use (combat.potionGapMs 3000, the knob's maximum; range 900-3000, default 1000), on the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing)",
    "knobs": {
