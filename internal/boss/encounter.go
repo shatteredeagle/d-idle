@@ -130,6 +130,9 @@ type Encounter struct {
 	// PullMinPotionsTunable (card paldoorknob) lets the lab knob boss.pullMinPotions replace PullMinPotions of this row only; the knob
 	// at 0 (default) keeps the row value. Needs restockVisit, like PullMinPotions itself.
 	PullMinPotionsTunable bool `json:"pullMinPotionsTunable,omitempty"`
+	// RetreatPctTunable (card retreatline) lets the lab knob boss.retreatPct replace RetreatPct of this row only; the knob at 0
+	// (default) keeps the row value.
+	RetreatPctTunable bool `json:"retreatPctTunable,omitempty"`
 	// DoorKnobPotions (card barbdoor) is the door potion line this row takes, together with the restock visit, only while the lab knob
 	// boss.barbDoor is 1 (Opts.BarbDoor); at knob 0 the row is as written (no restock visit). 0 = the row has no such knob line.
 	// With the visit on the row's carryAntidotes also count: a hero holding fewer antidotes than that goes to town too.
@@ -466,6 +469,9 @@ func (r *runner) encounter(h Hero) *Encounter {
 	if e.Stage.Area != 0 && e.Stage.Area != r.s.Arena {
 		r.note("encounter %s: stage area %d is not the arena %d, ignored", e.Boss, e.Stage.Area, r.s.Arena)
 		return nil
+	}
+	if e.RetreatPctTunable && r.o.RetreatPct > 0 && r.o.RetreatPct <= 90 {
+		e.RetreatPct = r.o.RetreatPct
 	}
 	if e.PullMinPotionsTunable && r.o.PullMinPotions > 0 && r.o.PullMinPotions <= 16 {
 		e.PullMinPotions = r.o.PullMinPotions

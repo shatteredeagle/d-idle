@@ -210,7 +210,6 @@ docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decomp-queue.md  credit-runner  decompq
-docs/decomp-queue.md  credit-runner  pr855closed
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -277,14 +276,9 @@ docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
-docs/upstream/MAINTAINER-INDEX.md  credit-runner  pr855closed
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
-docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  pr855closed
-docs/upstream/pack-inventory-2026-12-17.md  credit-runner  pr855closed
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
-docs/upstream/pr921-modding-review-DRAFT.md  credit-runner  pr855closed
-docs/upstream/verifier-ladder2-2026-12-23.md  credit-runner  pr855closed
 internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords

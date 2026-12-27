@@ -977,11 +977,12 @@ jobs:
           path: ui/build/linux/x64/release/bundle/
           if-no-files-found: error
 
+  # Runs on the GitHub-hosted macos-15 runner (arm64), like ffmpeg-mac, mac and mac-sign (card ghmac, docs/process/ghmac-ui-mac-2026-12-27.md).
   ui-mac:
     needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_MAC == 'true' || (vars.DIDLE_UI_PACK == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac))) }}
     continue-on-error: true
-    runs-on: [self-hosted, macOS, ARM64, labmac]
+    runs-on: macos-15
     timeout-minutes: 45
     permissions:
       contents: read
@@ -1001,7 +1002,8 @@ jobs:
       - name: CocoaPods (media_kit runs pod install; docs/ui-build.md)
         run: |
           set -eu
-          pod --version || { echo "CocoaPods missing on the lab runner" >&2; exit 1; }
+          pod --version || brew install cocoapods
+          pod --version
       - name: Pins (SDK commit, pubspec.lock hash, media_kit versions, pub get --enforce-lockfile)
         run: |
           set -eu

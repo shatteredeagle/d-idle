@@ -476,7 +476,6 @@
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
-| pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -532,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1ee7a5791e 12-27 10:00 `Merge agent/doorkill: Merge branch 'main' into doorkill` (doorkill)
-- 0f9685906d 12-27 09:55 `Merge branch 'main' into doorkill` (-)
-- 7aff1b1df4 12-27 09:46 `Merge agent/seedblock: Merge branch 'main' into seedblock` (seedblock)
-- 320f188060 12-27 09:42 `Merge branch 'main' into seedblock` (-)
-- 17a022cb4c 12-27 09:40 `Merge agent/lab-cards-2026-12-27a: lab cards: arenapool` (lab-cards-2026-12-27a)
-- f7356fa1c7 12-27 09:20 `Merge agent/decis855: Merge branch 'main' into decis855` (decis855)
-- df2463683a 12-27 09:17 `Merge branch 'main' into decis855` (-)
-- 0ffce6524b 12-27 09:17 `Merge agent/taunt-r4: Merge branch 'main' into taunt-r4` (taunt-r4)
-- 54ccf4ac30 12-27 09:14 `Merge branch 'main' into taunt-r4` (-)
-- 7c4dc89efc 12-27 09:11 `Merge agent/timedc5: Merge branch 'main' into timedc5` (timedc5)
+- 442321b793 12-27 14:34 `Merge agent/winsign: winsign: lane-ops label for the hygiene ratchet` (winsign)
+- 0d35c3f61c 12-27 14:20 `Merge agent/cifast: Merge branch 'main' into cifast` (cifast)
+- bf52d94049 12-27 14:17 `Merge branch 'main' into cifast` (-)
+- 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
+- 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
+- 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
+- 1ca7d55fe6 12-27 14:08 `Merge branch 'main' into onepkgcards` (-)
+- 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
+- ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
+- d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
 <!-- statusgen:end -->

@@ -46,6 +46,28 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- winsign: lane-ops label for the hygiene ratchet <!--sg:agent/winsign-->
+- Merge branch 'main' into cifast <!--sg:agent/cifast-->
+- Merge branch 'main' into livepol <!--sg:agent/livepol-->
+- Merge branch 'main' into onepkgcards <!--sg:agent/onepkgcards-->
+- Merge branch 'main' into onepkg <!--sg:agent/onepkg-->
+- Merge branch 'main' into ghmac <!--sg:agent/ghmac-->
+- Merge branch 'main' into chanchk <!--sg:agent/chanchk-->
+- Merge branch 'main' into labelrule <!--sg:agent/labelrule-->
+- TASK-75979: tick boxes, result <!--sg:agent/cibreak-->
+- sr-p6-split: reopened and rescoped, answer the maintainer outline 100% (owner 2026-12-27) <!--sg:agent/sr-p6-split-->
+- Merge branch 'main' into reboot <!--sg:agent/reboot-->
+- Merge branch 'main' into g1gloss <!--sg:agent/g1gloss-->
+- Merge branch 'main' into rel0111fold <!--sg:agent/rel0111fold-->
+- Merge branch 'main' into impactpal <!--sg:agent/impactpal-->
+- Merge branch 'main' into armsg1 <!--sg:agent/armsg1-->
+- Merge branch 'main' into g1consist <!--sg:agent/g1consist-->
+- Merge branch 'main' into g1decision <!--sg:agent/g1decision-->
+- Merge branch 'main' into uipubver <!--sg:agent/uipubver-->
+- Merge branch 'main' into decisionlog <!--sg:agent/decisionlog-->
+- uigoldlive: card wording (no host name) <!--sg:agent/uigoldlive-->
+- Merge branch 'main' into rel0111prep <!--sg:agent/rel0111prep-->
+- Merge branch 'main' into retreatline <!--sg:agent/retreatline-->
 - Merge branch 'main' into doorkill <!--sg:agent/doorkill-->
 - Merge branch 'main' into seedblock <!--sg:agent/seedblock-->
 - lab cards: arenapool <!--sg:agent/lab-cards-2026-12-27a-->

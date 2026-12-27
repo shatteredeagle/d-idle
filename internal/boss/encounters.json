@@ -139,6 +139,7 @@
       "portalBeforePull": true,
       "retreat": "portal",
       "retreatPct": 40,
+      "retreatPctTunable": true,
       "drinkPct": 60,
       "noPotionRetreatPct": 60,
       "noRetreatBossPct": 25,

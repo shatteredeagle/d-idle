@@ -29,6 +29,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
 | boss.barbDoor | dark | 2026-12-26 | 2027-01-15 | Fixed-seed lab pair on the Barbarian Andariel row, knob 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels (and no more deaths) in the treatment arm; then write restockVisit and pullMinPotions 6 into the row and retire the knob. |
 | boss.pullMinPotions | dark | 2026-12-25 | 2027-01-15 | Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json. |
+| boss.retreatPct | dark | 2026-12-27 | 2027-01-27 | Earned arms (about 6 per option, one option per night): clusters of failed town portal tries followed by a death within 20 s (baseline 10 of 41, mn8) and deaths per virtual minute fall with the knob at about 50 against 0; no rise in retreat trips per run beyond maxTrips. Then write the winning value into the Sorceress row of encounters.json and retire the knob. |
 | boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
 | bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
@@ -59,15 +60,15 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1695 | 1251 | 1 | 0 | 175 | 0 | 155 | 74% | 2026-12-27 | 566 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1717 | 1266 | 1 | 0 | 178 | 0 | 159 | 74% | 2026-12-27 | 573 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-18 Upstream PRs (decomp) | 172 | 169 | 0 | 0 | 1 | 0 | 2 | 98% | 2026-12-27 | 5 | TASK-75958 pr855closed, TASK-75797 ledgerfresh |
+| m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
+| m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
 | m-23 Lab ops and tooling | 83 | 78 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
 | m-14 Proving Ground and lab | 259 | 199 | 0 | 0 | 15 | 0 | 36 | 77% | 2026-12-23 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 5 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
-| m-21 Bot core and arbiter | 219 | 192 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-23 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 12 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-22 Agency, ladder and epics | 59 | 35 | 0 | 0 | 3 | 0 | 9 | 59% | 2026-12-22 | 108 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 3 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock, TASK-75168 tsdocs |
