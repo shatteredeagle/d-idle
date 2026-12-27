@@ -21,6 +21,8 @@ owns:
   - "docs/process/redimpl-2026-12-27.md"
 exclusive: []
 contracts: []
+result: "implemented in the ops repo on agent/redimpl-ops (not deployed, not verified live: fake-gh tests only); design and deploy/rollback in docs/process/redimpl-2026-12-27.md"
+evidence: "python3 -m unittest test_mergeq_redclass (15 ok), test_mergeq, test_procq; git merge-tree with agent/pfbudget-ops clean"
 ---
 
 ## Description
@@ -31,6 +33,6 @@ Owner chose option B after ciwrap merged (done). Read docs/process/red-class-hol
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ops-repo worktree branch agent/redimpl-ops (own worktree, primary ops checkout stays on master, not deployed) makes red_hold class-scoped at job/step level: docs-only items may pass a Go-class red, ui-only items stay held (shared wirecheck), everything else held; keyed on the failed JOB names of the head sha's runs (not run-level); env switch MERGEQ_RED_CLASS=0 restores today's hold-everything; events.jsonl line; tests for docs item passes Go red, ui item held, Go item held, hygiene/leakcheck/checks red holds all, switch off
-- [ ] #2 docs/process/redimpl-2026-12-27.md: design, V file:line, risks (hygiene inside test job; _fixed_by clearing), exact deploy and rollback commands, verification greps; public branch preflight clean
+- [x] #1 Ops-repo worktree branch agent/redimpl-ops (own worktree, primary ops checkout stays on master, not deployed) makes red_hold class-scoped at job/step level: docs-only items may pass a Go-class red, ui-only items stay held (shared wirecheck), everything else held; keyed on the failed JOB names of the head sha's runs (not run-level); env switch MERGEQ_RED_CLASS=0 restores today's hold-everything; events.jsonl line; tests for docs item passes Go red, ui item held, Go item held, hygiene/leakcheck/checks red holds all, switch off
+- [x] #2 docs/process/redimpl-2026-12-27.md: design, V file:line, risks (hygiene inside test job; _fixed_by clearing), exact deploy and rollback commands, verification greps; public branch preflight clean
 <!-- AC:END -->
