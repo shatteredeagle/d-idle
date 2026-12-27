@@ -482,7 +482,6 @@
 | decisionlog | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/decisionlog_test.go`<br>`internal/combat/fighter.go` | - |
 | uigoldlive | proposed | - | `ui/test/characters_replay_test.dart`<br>`ui/test/goldens/linux/live_data.png`<br>`ui/test/goldens/linux/live_disconnected.png` | - |
 | rel0111fold | proposed | - | `docs/process/cut-0.1.11-checklist.md`<br>`docs/releases/0.1.11.md` | - |
-| g1consist | proposed | - | `docs/process/variable-control.md`<br>`release/gates.json`<br>`docs/probes/andariel-gate-readiness-2026-12-10.md`<br>`docs/process/barbarian-0.1.9-card-spec-2026-12-10.md`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py` | - |
 | armsg1 | proposed | - | `tools/provingground/arms.txt` | - |
 | impactpal | proposed | - | `docs/probes/g1-impact-paladin-2026-12-27.md` | - |
 | g1gloss | proposed | - | `GLOSSARY.md`<br>`docs/decisions.md` | - |

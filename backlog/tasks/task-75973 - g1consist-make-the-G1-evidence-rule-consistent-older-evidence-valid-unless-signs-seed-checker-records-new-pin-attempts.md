@@ -1,10 +1,13 @@
 ---
 id: TASK-75973
-title: 'g1consist: make the G1 evidence rule consistent (older evidence valid unless signs; seed checker records new-pin attempts)'
-status: Proposed
+title: >-
+  g1consist: make the G1 evidence rule consistent (older evidence valid unless
+  signs; seed checker records new-pin attempts)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T16:01:00Z'
+updated_date: '2026-12-27T17:06:00Z'
 labels:
   - ops
   - chore
