@@ -417,6 +417,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(emitter, why, in)
 	}
+	f.noteDecision(emitter, in, a)
 	if a != SafetyNone {
 		return a
 	}
