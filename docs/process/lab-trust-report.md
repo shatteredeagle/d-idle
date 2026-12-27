@@ -101,7 +101,7 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 
 ## 8. What would make the lab trusted
 
-Status: the ladder recheck, the repeat probe and the sabotage panel (K1, K2) have run (sections 4, 5 and below). K3 (combat.potionGapMs 3000) is being run next: PENDING. The arena row, the one reader and the trust set are not built.
+Status: the ladder recheck, the repeat probe and the sabotage panel (K1, K2, K3) have run (sections 4, 5 and below). K3 has run (below); the leaveTime panel is PENDING. The arena row, the one reader and the trust set are not built.
 
 Pre-registration, stated honestly. Fixed before any TRUST result was read: the 3 fast heroes, blocks baseline+slot2, arms hp4mp4/pk4/pk8, the first (30-per-cell) rule. NOT fixed before: the amendment (VOID as non-kill, 60 per arm, 30-80% band, Wilson non-overlap) was written 18:57 EST after 31 of the first 38 started runs had finished; the single-kill definition and the power figures were fixed after that too. This recheck is therefore NOT a pre-registered test; it is a descriptive re-measurement. The recheck of section 4 is the descriptive re-measurement meant here. The rule for the next set goes into git with its hash before the first run (the driver should refuse to start without it: card to be filed). Re-run rule: one attempt per bot binary; a failed set is reported as failed; a second attempt needs a fresh seed block and is labelled second attempt.
 
@@ -117,7 +117,9 @@ Acceptance for the next set (60 started runs per arm, 3 hero keys x 20 seeds, bl
 Sabotage panel (tree 4b709fa269, 60 started per arm, control rerun in the same batch; M, lab lead's notes): control kit-hp4mp4-pk4 34/60 = 57%.
 - K1 pk4-slow-cast (combat.castGapMs 1200): 15/60 = 25%, 32 points lower, Fisher p 0.0007, DIFFERENT; mechanism exercised (casts per second 0.70 vs 1.01). PASS.
 - K2 pk4-no-pack-drink (combat.fightRefillN 0 + combat.packDrinkPct 0): 40/60 = 67%, +10 points, p 0.35, NOT SEPARATED and NOT EXERCISED (pack drinks per run 9.5 vs 10.7): those knobs do not switch off pack drinking, another path drinks. Gives no information; a note goes to the hero lane.
-- K3 (combat.potionGapMs 3000): PENDING, being run next.
+- K3 (combat.potionGapMs 3000 on pk4, 60 started per arm over both blocks, control rerun interleaved, tree d5809fa3b5): control 37/60 = 62%, K3 35/60 = 58%, -4 points, Fisher p 0.85, NOT SEPARATED and NOT EXERCISED. Potions per 100 fight-seconds 3.85 vs 3.68: the drink rate did not fall. A 3000 ms gap allows about 33 drinks per 100 s and the bot drinks about 3.7, so the gap almost never binds. No conclusion about a potion-gap effect. The "median gap between potion: drank lines" measure is unusable (several log lines per drink within 0.03 s).
+- Summary: of K1, K2 and K3 only K1 (castGapMs 1200, -32 points) is a known-bad. A CT-15 orrery window overlapped the K3 panel: 1 VOID in 120 runs, no outliers.
+- leaveTime panel (combat.leaveTime 1 with castGuardMode 3, bench-only): RUNNING, result PENDING. leaveTime is inert on a staged boss fight by design (leaveTimeDecide), so the arena sees only the walk.
 
 Standing must-fail: K1 combat.castGapMs 1200 on pk4, 60 started per arm over both blocks (baseline+slot2). One block cannot resolve 20 points (control blocks read 20/30 vs 14/30).
 
@@ -149,3 +151,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: second pass. Door-bench verdict narrowed to the 2730 hero; fast-hero ladder named as candidate arena; VOID counted as non-kill; repeatability loss recorded. Ladder recheck at today's pin and repeat probe PENDING.
 - 2026-12-26: third pass after an independent review: BAD baseline corrected, one kill definition (runner GREEN), leveler-kill class, repeatability section reworded, section 8 rule restated and the recheck marked as not pre-registered, mn7 recorded as done, section 10 added. Recheck and same-binary repeat probe PENDING.
 - 2026-12-26: fourth pass, results in. Ladder recheck FAILED the written rule (45/62/78%, compressed from 27/63/100; descriptive, not pre-registered). Repeat probe: holds on a fast hero (4 of 5 identical), seed 7503 exposed the doorkill bug. Sabotage panel: K1 PASS (25% vs 57%), K2 NOT EXERCISED, K3 PENDING. Trusted descriptively for effects of about 30 points or more.
+- 2026-12-26: fifth pass. K3 potion gap NOT SEPARATED and NOT EXERCISED (62% vs 58%, drink rate unchanged); only K1 is a known-bad. leaveTime panel RUNNING, PENDING.
