@@ -17,6 +17,8 @@ no_milestone: "one-package follow-up of TASK-75982 (docs/process/one-package-sco
 branch: agent/launchstamp
 lane: next
 verified: U
+result: "tested offline (vet, unit test TestOpenUIStampEnv, GOOS=windows vet), not verified live. Vars: VERSION=bundleVersion, COMMIT=botCommit or vcs.revision, DATE=vcs.time; empty ones are not exported, never \"unknown\"."
+evidence: "go vet ./cmd/didlebundle; go test -p 1 ./cmd/didlebundle; GOOS=windows go vet of the package and its d2lod-bot deps"
 owns:
   - "cmd/didlebundle/"
 exclusive: []
@@ -31,5 +33,5 @@ Section 6 card D. MERGE AFTER THE 0.1.11 CUT: changes the content of the 0.1.11 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The launcher passes DIDLE_BUNDLE_VERSION, DIDLE_BUNDLE_COMMIT, DIDLE_BUNDLE_DATE to the window process at start (RunUI env, cmd/didlebundle main.go/uiapp); test in cmd/didlebundle; per-package go vet and go test -p 1; GOOS=windows go vet ./cmd/didlebundle plus its imports
+- [x] #1 The launcher passes DIDLE_BUNDLE_VERSION, DIDLE_BUNDLE_COMMIT, DIDLE_BUNDLE_DATE to the window process at start (RunUI env, cmd/didlebundle main.go/uiapp); test in cmd/didlebundle; per-package go vet and go test -p 1; GOOS=windows go vet ./cmd/didlebundle plus its imports
 <!-- AC:END -->
