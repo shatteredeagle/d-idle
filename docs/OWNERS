@@ -180,7 +180,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.arbiterShadow.json  credit-runner  shadowout
 data/doorbench/variants.json  credit-runner  arenarow
-data/doorbench/variants.json  credit-runner  sabvars
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
@@ -562,7 +561,6 @@ tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
-tools/provingground/doorbench_test.sh  credit-runner  sabvars
 tools/provingground/exp/report.py  credit-runner  reportfix
 tools/provingground/exp/report_test.py  credit-runner  reportfix
 tools/provingground/golden  live-agent  act2quests

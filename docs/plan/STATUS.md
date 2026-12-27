@@ -473,7 +473,6 @@
 | voiddoor | proposed | - | `internal/bot/goal.go` | - |
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | reportfix | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py` | - |
-| sabvars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh` | - |
 | arenareport | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
 | doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |

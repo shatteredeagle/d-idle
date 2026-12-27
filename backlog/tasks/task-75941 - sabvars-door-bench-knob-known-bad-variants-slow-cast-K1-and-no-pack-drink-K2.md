@@ -1,10 +1,13 @@
 ---
 id: TASK-75941
-title: 'sabvars: door-bench knob known-bad variants slow-cast (K1) and no-pack-drink (K2)'
-status: Proposed
+title: >-
+  sabvars: door-bench knob known-bad variants slow-cast (K1) and no-pack-drink
+  (K2)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T00:51:00Z'
+updated_date: '2026-12-27T01:41:00Z'
 labels:
   - ops
   - chore
