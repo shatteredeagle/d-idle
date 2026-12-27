@@ -1,10 +1,11 @@
 ---
 id: TASK-75945
 title: 'labtrust2: trust report results (ladder, probe, panel)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T02:00:00Z'
+updated_date: '2026-12-27T02:15:00Z'
 labels:
   - docs
   - research
