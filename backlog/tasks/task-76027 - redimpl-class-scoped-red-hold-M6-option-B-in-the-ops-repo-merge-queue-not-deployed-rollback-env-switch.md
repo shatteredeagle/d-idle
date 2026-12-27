@@ -1,7 +1,7 @@
 ---
 id: TASK-76027
 title: 'redimpl: class-scoped red hold (M6 option B) in the ops-repo merge queue, not deployed, rollback env switch'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T22:03:00Z'
@@ -23,6 +23,7 @@ exclusive: []
 contracts: []
 result: "implemented in the ops repo on agent/redimpl-ops (not deployed, not verified live: fake-gh tests only); design and deploy/rollback in docs/process/redimpl-2026-12-27.md"
 evidence: "python3 -m unittest test_mergeq_redclass (15 ok), test_mergeq, test_procq; git merge-tree with agent/pfbudget-ops clean"
+updated_date: '2026-12-27 22:15'
 ---
 
 ## Description

@@ -550,6 +550,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83845f6381 12-27 17:17 `Merge agent/redimpl: Merge branch 'main' into redimpl` (redimpl)
+- 45532f082e 12-27 17:15 `Merge branch 'main' into redimpl` (-)
 - 7882690fac 12-27 17:06 `Merge agent/citestsplit: Merge branch 'main' into citestsplit` (citestsplit)
 - fada1aaada 12-27 17:06 `Merge agent/leakimpl: Merge branch 'main' into leakimpl` (leakimpl)
 - 72b30152de 12-27 17:03 `Merge branch 'main' into citestsplit` (-)
@@ -558,6 +560,4 @@
 - 3c6d83b0f9 12-27 16:50 `Merge agent/hbflake: Merge branch 'main' into hbflake` (hbflake)
 - aec3aac73a 12-27 16:44 `Merge branch 'main' into ciwrap` (-)
 - dbe6351e4b 12-27 16:44 `Merge branch 'main' into hbflake` (-)
-- 7b2fb7f18b 12-27 16:43 `Merge agent/leakinc: Merge branch 'main' into leakinc` (leakinc)
-- 3e8896b8ea 12-27 16:40 `Merge branch 'main' into leakinc` (-)
 <!-- statusgen:end -->
