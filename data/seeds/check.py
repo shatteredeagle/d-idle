@@ -89,8 +89,8 @@ if __name__ == "__main__":
                 seen.add(key)
             else:
                 note = r.get("impact_note")
-                if not (isinstance(note, str) and note.startswith("docs/") and ".." not in note and os.path.isfile(os.path.join(ROOT, note))):
-                    bad.append(f"{who}: carried_forward needs impact_note, an existing path under docs/")
+                if not (isinstance(note, str) and re.fullmatch(r"docs/probes/g1-impact-[a-z]+-\d{4}-\d{2}-\d{2}\.md", note) and os.path.isfile(os.path.join(ROOT, note))):
+                    bad.append(f"{who}: carried_forward needs impact_note, an existing docs/probes/g1-impact-<class>-<date>.md (owner, 2026-12-27)")
                 if not r.get("evidence_pin") or r.get("evidence_pin") == r.get("pin"):
                     bad.append(f"{who}: carried_forward needs evidence_pin, an older pin than `pin`")
     for b in bad:

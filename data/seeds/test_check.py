@@ -80,9 +80,14 @@ class T(unittest.TestCase):
         self.assertEqual(run(doc(rel, dict(rel))).returncode, 1)
         self.assertEqual(run(doc(dict(rel, attempts=2))).returncode, 1)
         self.assertEqual(run(doc(dict(rel, outcome="9 of 10"))).returncode, 1)
-        # carry-forward needs an older pin and an impact note that exists under docs/
-        cf = dict(rel, pin="bbb", evidence_pin="aaa", carried_forward=True, impact_note="docs/process/variable-control.md")
+        # carry-forward needs an older pin and an existing impact note named docs/probes/g1-impact-<class>-<date>.md
+        note = "docs/probes/g1-impact-testclass-2099-01-01.md"
+        npath = os.path.join(os.path.dirname(os.path.dirname(HERE)), note)
+        open(npath, "w").write("test impact note\n")
+        self.addCleanup(os.remove, npath)
+        cf = dict(rel, pin="bbb", evidence_pin="aaa", carried_forward=True, impact_note=note)
         self.assertEqual(run(doc(cf)).returncode, 0)
+        self.assertEqual(run(doc(dict(cf, impact_note="docs/process/variable-control.md"))).returncode, 1)  # not the convention
         self.assertEqual(run(doc(dict(cf, impact_note=None))).returncode, 1)
         self.assertEqual(run(doc(dict(cf, impact_note="docs/nope-missing.md"))).returncode, 1)
         self.assertEqual(run(doc(dict(cf, impact_note="README.md"))).returncode, 1)
