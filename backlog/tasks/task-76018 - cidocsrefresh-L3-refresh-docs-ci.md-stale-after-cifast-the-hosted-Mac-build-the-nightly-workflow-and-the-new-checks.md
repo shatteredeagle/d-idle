@@ -18,6 +18,7 @@ branch: agent/cidocsrefresh
 lane: next
 verified: U
 result: "docs/ci.md rewritten to the current ci.yml, ci-nightly.yml and didle-release.yml (every claim V with file:line or U); docs only, not run live"
+evidence: "read ci.yml, ci-nightly.yml, didle-release.yml, check.sh, checkscope.py, rerun-cancelled.sh at 7cb055303e; tools/preflight-local.sh"
 owns:
   - "docs/ci.md"
 exclusive: []
