@@ -1,7 +1,7 @@
 ---
 id: TASK-75998
 title: 'cifastnote: record in the cifast doc that the first main run''s test red was TestHeartbeatAdvances and checks took ~5 min'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:34:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/cifast-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 20:38'
 ---
 
 ## Description
