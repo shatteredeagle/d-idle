@@ -73,7 +73,7 @@ Why the coordinator goes LAST on start (decision): on boot it reads the board an
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | `post` stops at "terminal app answers" | app not open or not logged in yet | open the app window, rerun `post --go` (idempotent: running lanes are skipped) |
-| `LANESUP_APP_BIN is not set` | start-time env of the owner's shell is gone after reboot (U how it was set before) | put `LANESUP_APP_BIN=<terminal app binary>` in `local.env`; `supervise.sh` reads it via `tools/env.sh` |
+| `LANESUP_APP_BIN is not set` | the owner's shell does not carry it after a reboot (V 2026-12-27: the user unit `d2-lanewatch.service` sets `LANESUP_APP_BIN=<app binary named in the unit>`; the lane loops started by hand did not carry it, and a `start` without it fails after `stop` succeeded) | run `start` as `LANESUP_APP_BIN=<app binary named in the unit> bash tools/lanes/supervise.sh start <lane>` or put `LANESUP_APP_BIN=<app binary named in the unit>` in `local.env`; `supervise.sh` reads it through `tools/env.sh`. Always `start` right after `stop`, in two separate commands, not one chained call |
 | lane "not running" but a pid file exists | stale pid (V: `loop_alive` checks the cmdline, so a stale pid reads as not running) | `post` starts it; if start refuses, `supervise.sh reset <lane>` |
 | `STOPPED: too many restarts` in a handoff, or launches >= 3 | rate limit (`LANESUP_MAX_RESTARTS`, 3 per hour) | `post` resets and starts; if it trips again read the handoff for the cause first |
 | lane starts but sits at a login or trust prompt | claude login expired or new worktree trust | open the lane's space in the app, answer, it continues; the supervisor does not answer prompts |
