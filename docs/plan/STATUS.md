@@ -470,6 +470,9 @@
 | onehandwire | proposed | - | `internal/leveler/score.go`<br>`internal/leveler/gearscore.go`<br>`internal/leveler/onehandwire_test.go` | - |
 | attemptcause | proposed | - | `internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/boss_test.go` | - |
 | agentttl | proposed | - | `tools/agentrun.sh`<br>`tools/agentreap.sh`<br>`tools/agentrun_test.sh`<br>`tools/agentreap_test.sh` | - |
+| labtrust | proposed | - | `docs/process/lab-trust-report.md` | - |
+| voiddoor | proposed | - | `internal/bot/goal.go` | - |
+| voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -523,6 +526,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f50f07995 12-26 19:12 `Merge agent/lab-cards-2026-12-26g: Merge branch 'main' into lab-cards-2026-12-26g` (lab-cards-2026-12-26g)
+- cdc3265dbc 12-26 19:07 `Merge branch 'main' into lab-cards-2026-12-26g` (-)
+- b3f52fb3c6 12-26 19:03 `Merge agent/labtrust: labtrust: lab trust report` (labtrust)
 - 93190a5d8a 12-26 18:11 `Merge agent/agentttl: Merge branch 'main' into agentttl` (agentttl)
 - ad1c46a91f 12-26 18:08 `Merge branch 'main' into agentttl` (-)
 - 3dbbe57880 12-26 18:05 `Merge agent/stopwire: Merge branch 'main' into stopwire` (stopwire)
@@ -530,7 +536,4 @@
 - 2bed348601 12-26 17:59 `Merge agent/badvars2: Merge branch 'main' into badvars2` (badvars2)
 - 6508943c4f 12-26 17:53 `Merge branch 'main' into badvars2` (-)
 - 10519d70c3 12-26 17:41 `Merge agent/runsai: Merge branch 'main' into runsai` (runsai)
-- 05731e86d3 12-26 17:39 `Merge origin/main into agent/badvars2` (-)
-- 873a48aab2 12-26 17:38 `Merge branch 'main' into runsai` (-)
-- 5868395526 12-26 17:03 `Merge agent/stallblock: Merge branch 'main' into stallblock` (stallblock)
 <!-- statusgen:end -->
