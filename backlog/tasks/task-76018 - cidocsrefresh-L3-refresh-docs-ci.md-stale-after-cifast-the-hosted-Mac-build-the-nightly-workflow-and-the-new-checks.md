@@ -17,6 +17,7 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/cidocsrefresh
 lane: next
 verified: U
+result: "docs/ci.md rewritten to the current ci.yml, ci-nightly.yml and didle-release.yml (every claim V with file:line or U); docs only, not run live"
 owns:
   - "docs/ci.md"
 exclusive: []
@@ -31,5 +32,5 @@ Fable L3: docs/ci.md is stale.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/ci.md describes the CI as it is on main today: jobs and what each guards, cifast changes (no sha-keyed group on main, --go-only, PG_BASE scoping, nightly, timeouts, path filter), where the gate-equivalent env lives, how a red is handled; every claim V (cite workflow lines) or marked U; preflight clean
+- [x] #1 docs/ci.md describes the CI as it is on main today: jobs and what each guards, cifast changes (no sha-keyed group on main, --go-only, PG_BASE scoping, nightly, timeouts, path filter), where the gate-equivalent env lives, how a red is handled; every claim V (cite workflow lines) or marked U; preflight clean
 <!-- AC:END -->
