@@ -531,6 +531,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f273d3faa0 12-27 13:17 `Merge agent/sr-p6-split: sr-p6-split: reopened and rescoped, answer the maintainer outline 100% (owner 2026-12-27)` (sr-p6-split)
 - 8575b8487b 12-27 12:17 `Merge agent/reboot: Merge branch 'main' into reboot` (reboot)
 - 7231b9054f 12-27 12:13 `Merge branch 'main' into reboot` (-)
 - 7745e5e53a 12-27 12:02 `Merge agent/g1gloss: Merge branch 'main' into g1gloss` (g1gloss)
@@ -540,5 +541,4 @@
 - 615ee4f198 12-27 11:53 `Merge agent/impactpal: Merge branch 'main' into impactpal` (impactpal)
 - cecc618198 12-27 11:53 `Merge agent/armsg1: Merge branch 'main' into armsg1` (armsg1)
 - bc716f268b 12-27 11:48 `Merge branch 'main' into impactpal` (-)
-- 4e1236e55e 12-27 11:48 `Merge branch 'main' into armsg1` (-)
 <!-- statusgen:end -->
