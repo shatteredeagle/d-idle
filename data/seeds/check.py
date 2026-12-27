@@ -13,6 +13,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
 
 
 def load(p):
@@ -56,6 +57,7 @@ if __name__ == "__main__":
     if not (isinstance(rr, dict) and rr.get("seeds_per_class") == 10 and rr.get("min_kills") == 8 and rr.get("attempts") and rr.get("judge")):
         bad.append("release_rule must carry seeds_per_class 10, min_kills 8, attempts and judge")
         rr = {}
+    seen = set()
     for r in d.get("results", []):
         if r.get("status") == "pending":
             continue
@@ -77,8 +79,20 @@ if __name__ == "__main__":
         won = sum(1 for v in ps.values() if v == "killed")
         if r.get("outcome") != f"{won} of {len(ps)}":
             bad.append(f"{who}: outcome does not match per_seed")
-        if tier == "release" and r.get("attempts") != 1:
-            bad.append(f"{who}: a release result is one attempt per code version (attempts: 1)")
+        if tier == "release":
+            if r.get("attempts") != 1:
+                bad.append(f"{who}: a release result is one attempt per class per pin per seed set (attempts: 1)")
+            key = (who, r.get("pin"), tuple(sorted(ps)), bool(r.get("carried_forward")))
+            if not r.get("carried_forward"):
+                if key in seen:
+                    bad.append(f"{who}: second attempt on pin {r.get('pin')} with the same seed set")
+                seen.add(key)
+            else:
+                note = r.get("impact_note")
+                if not (isinstance(note, str) and note.startswith("docs/") and ".." not in note and os.path.isfile(os.path.join(ROOT, note))):
+                    bad.append(f"{who}: carried_forward needs impact_note, an existing path under docs/")
+                if not r.get("evidence_pin") or r.get("evidence_pin") == r.get("pin"):
+                    bad.append(f"{who}: carried_forward needs evidence_pin, an older pin than `pin`")
     for b in bad:
         print("heldout:", b)
     sys.exit(1 if bad else 0)
