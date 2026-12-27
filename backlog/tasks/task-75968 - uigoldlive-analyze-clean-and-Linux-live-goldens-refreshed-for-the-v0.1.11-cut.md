@@ -1,11 +1,11 @@
 ---
 id: TASK-75968
 title: 'uigoldlive: analyze clean and Linux live goldens refreshed for the v0.1.11 cut'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T15:31:00Z'
-updated_date: '2026-12-27T15:33:00Z'
+updated_date: '2026-12-27T17:30:00Z'
 labels:
   - docs
   - chore

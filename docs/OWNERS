@@ -621,9 +621,6 @@ tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
-ui/test/characters_replay_test.dart  credit-runner  uigoldlive
 ui/test/fixtures/  credit-runner  uiclient
-ui/test/goldens/linux/live_data.png  credit-runner  uigoldlive
-ui/test/goldens/linux/live_disconnected.png  credit-runner  uigoldlive
 ui/test/sse_test.dart  credit-runner  uiclient
 # END GENERATED OWNERS
