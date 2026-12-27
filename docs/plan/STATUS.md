@@ -476,7 +476,6 @@
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
-| pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | reboot | proposed | - | `docs/process/reboot-runbook.md`<br>`tools/lanes/bootstrap.sh`<br>`tools/lanes/bootstrap_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |

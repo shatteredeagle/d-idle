@@ -1,10 +1,11 @@
 ---
 id: TASK-75958
 title: 'pr855closed: record #855 closed 2026-12-27 in decomp docs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T13:43:00Z'
+updated_date: '2026-12-27T17:30:00Z'
 labels:
   - docs
   - chore
