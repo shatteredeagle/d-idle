@@ -1,7 +1,7 @@
 ---
 id: TASK-76024
 title: 'grill0007: prebrief for the unlock ladder and metaprogression grill'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-27T21:24:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/grills/README.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:29'
 ---
 
 ## Description

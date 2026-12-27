@@ -89,6 +89,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [outcome.md](grills/0006-idle-vs-play-balance/outcome.md): Grill 0006 outcome: idle versus play balance
 - [prebrief.md](grills/0006-idle-vs-play-balance/prebrief.md): Prebrief for grill 0006: idle versus play balance (how much is automatic, how much is the player's)
 
+`grills/0007-unlock-ladder/`
+
+- [prebrief.md](grills/0007-unlock-ladder/prebrief.md): Prebrief for grill 0007: the unlock ladder and metaprogression (what the player earns, and how the idle...
+
 `grills/`
 
 - [grills/README.md](grills/README.md): Grills

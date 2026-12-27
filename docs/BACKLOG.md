@@ -2629,6 +2629,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - relevmodel: scalable release-evidence model (design doc) (TASK-75996, merged 2026-12-27, acceptance 3 of 3): design doc docs/process/release-evidence-model-2026-12-27.md written (tiers T0-T4, lab cost V/U, carry risk, recommendation); docs only, not verified live <!--sg:agent/relevmodel-->
 - adrfollow: accept ADR 0040, close ADR 0041, record the earned-unlock rule (TASK-76023, merged 2026-12-27, acceptance 1 of 1): ADR 0040 accepted, ADR 0041 superseded, two decisions lines added; docs only, not verified live <!--sg:agent/adrfollow-->
 - nowaitretire: L1: retire or merge ops-repo branch agent/nowaitload (moot at MERGEQ_NOWAIT_MAX 10) (TASK-76019, merged 2026-12-27, acceptance 1 of 1): Recommend retire; branch not in master, merges clean, moot at MERGEQ_NOWAIT_MAX=10; owner delete command in docs/process/nowaitload-decision-2026-12-27.md. Docs only, not verified live. <!--sg:agent/nowaitretire-->
+- grill0007: prebrief for the unlock ladder and metaprogression grill (TASK-76024, merged 2026-12-27, acceptance 1 of 1): prebrief written and listed in docs/grills/README.md; docs only, grill not run yet <!--sg:agent/grill0007-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
