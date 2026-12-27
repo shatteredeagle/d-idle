@@ -61,7 +61,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1691 | 1246 | 1 | 0 | 175 | 0 | 156 | 74% | 2026-12-27 | 565 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-18 Upstream PRs (decomp) | 171 | 168 | 0 | 0 | 1 | 0 | 2 | 98% | 2026-12-27 | 5 | TASK-75957 pr4merged, TASK-75797 ledgerfresh |
+| m-18 Upstream PRs (decomp) | 172 | 168 | 0 | 0 | 1 | 0 | 3 | 98% | 2026-12-27 | 5 | TASK-75957 pr4merged, TASK-75958 pr855closed, TASK-75797 ledgerfresh |
 | m-23 Lab ops and tooling | 83 | 78 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-25 Fidelity gates | 35 | 26 | 0 | 0 | 0 | 0 | 3 | 74% | 2026-12-25 | 29 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75796 act5ai-cells |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
