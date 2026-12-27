@@ -1,7 +1,7 @@
 ---
 id: TASK-76014
 title: 'readyqueue: record the 2026-12-27 ready-queue regroom (8 player-facing cards filed, 49 cards deferred)'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-27T21:05:00Z'
@@ -23,6 +23,7 @@ owns:
   - "backlog/tasks"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:21'
 ---
 
 ## Description
