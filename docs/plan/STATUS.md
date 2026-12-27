@@ -478,6 +478,7 @@
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
+| labelrule | in-progress | - | `docs/contracts/upstream-pr.md`<br>`docs/process/upstream-pr-standard.md`<br>`docs/upstream/MAINTAINER-INDEX.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ce82e8302 12-27 13:49 `Merge agent/labelrule: Merge branch 'main' into labelrule` (labelrule)
+- f35839360d 12-27 13:45 `Merge branch 'main' into labelrule` (-)
 - 9964966e4d 12-27 13:36 `Merge agent/cibreak: TASK-75979: tick boxes, result` (cibreak)
 - f273d3faa0 12-27 13:17 `Merge agent/sr-p6-split: sr-p6-split: reopened and rescoped, answer the maintainer outline 100% (owner 2026-12-27)` (sr-p6-split)
 - 8575b8487b 12-27 12:17 `Merge agent/reboot: Merge branch 'main' into reboot` (reboot)
@@ -539,6 +542,4 @@
 - 7d6f4cdd98 12-27 12:02 `Merge agent/rel0111fold: Merge branch 'main' into rel0111fold` (rel0111fold)
 - 8a62da88d9 12-27 11:57 `Merge branch 'main' into g1gloss` (-)
 - 169228c61b 12-27 11:57 `Merge branch 'main' into rel0111fold` (-)
-- 615ee4f198 12-27 11:53 `Merge agent/impactpal: Merge branch 'main' into impactpal` (impactpal)
-- cecc618198 12-27 11:53 `Merge agent/armsg1: Merge branch 'main' into armsg1` (armsg1)
 <!-- statusgen:end -->
