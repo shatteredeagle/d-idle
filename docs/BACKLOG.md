@@ -2581,6 +2581,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - portalstep: name the step and the canceller on a failed d2d town portal try (TASK-75951, merged 2026-12-26, acceptance 1 of 1): DIAGNOSTIC only, no behaviour change. 1124 of 1124 i/o timeout lines in doorbench-TRUST are a cancelled context (d2dctl forces the conn deadline into the past on ctx end), zero are real socket timeouts; the line did not say which step or who cancelled. ... <!--sg:agent/portalstep-->
 - sidecarreap: sidecars start in d2-arms.slice and stop with their arm (TASK-75952, merged 2026-12-26, acceptance 0 of 2): not started: card only <!--sg:agent/lab-cards-2026-12-26k-->
 - labtrust5: correct town portal findings (shutdown noise) (TASK-75953, merged 2026-12-26, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust7-->
+- supquiet: supervise.sh loop prints no job notices in the caller''s terminal (TASK-75954, merged 2026-12-27, acceptance 3 of 4): fixed: loop sleeps go through nap() whose group redirect swallows bash's Terminated notice; test added (fails before, passes after); not verified in the owner pane <!--sg:agent/supquiet-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

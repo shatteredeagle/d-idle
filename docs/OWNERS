@@ -549,6 +549,8 @@ tools/emu/act5ai_cells.sh  credit-runner  act5ai-cells
 tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
+tools/lanes/supervise.sh  credit-runner  supquiet
+tools/lanes/supervise_test.sh  credit-runner  supquiet
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
