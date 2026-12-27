@@ -1,7 +1,7 @@
 ---
 id: TASK-75997
 title: 'hbflake: TestHeartbeatAdvances (cmd/didlebundle/status_test.go:371) must not depend on a wall-clock wait (fake clock or race guard)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:33:00Z'
@@ -23,6 +23,7 @@ owns:
   - "cmd/didlebundle/status_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:44'
 ---
 
 ## Description
