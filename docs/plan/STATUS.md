@@ -532,14 +532,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- add710e574 12-27 16:14 `Merge agent/driftrep: Merge branch 'main' into driftrep` (driftrep)
 - 93c2ffbb7d 12-27 16:13 `Merge agent/serveskey: Merge branch 'main' into serveskey` (serveskey)
 - 0e6b87e5c9 12-27 16:13 `Merge agent/g1stale: Merge branch 'main' into g1stale` (g1stale)
 - 38ae7a70b6 12-27 16:13 `Merge agent/rel0111cut: Merge branch 'main' into rel0111cut` (rel0111cut)
+- 7977e3cd71 12-27 16:04 `Merge branch 'main' into driftrep` (-)
 - df5acb6dca 12-27 16:04 `Merge branch 'main' into serveskey` (-)
 - c88137c071 12-27 16:04 `Merge branch 'main' into g1stale` (-)
 - eb71bb5828 12-27 16:04 `Merge branch 'main' into rel0111cut` (-)
 - bccc046f34 12-27 16:03 `Merge agent/polishbudget: Merge branch 'main' into polishbudget` (polishbudget)
 - 7a01e36d32 12-27 15:57 `Merge branch 'main' into polishbudget` (-)
-- bee2ff8911 12-27 15:56 `Merge agent/capdefault: Merge branch 'main' into capdefault` (capdefault)
-- 3b897c144d 12-27 15:52 `Merge branch 'main' into capdefault` (-)
 <!-- statusgen:end -->

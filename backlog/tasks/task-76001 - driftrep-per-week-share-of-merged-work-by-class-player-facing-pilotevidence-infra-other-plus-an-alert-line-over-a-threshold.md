@@ -1,7 +1,7 @@
 ---
 id: TASK-76001
 title: 'driftrep: per-week share of merged work by class (player-facing / pilot+evidence / infra / other) plus an alert line over a threshold'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:42:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "tools/backlog/drift_report.py: per-week merged and NOW/NEXT split by class, ALERT over drift-thresholds.json; run on the real repo (W52 74% pilot+evidence, NOW/NEXT 82%); not wired into the tick (patch in script header); class rule for cards without serves: is U (derived, ADR 0036 audit rule not in repo)"
 evidence: "python3 -I tools/backlog/test_drift_report.py (4 tests OK); python3 -I tools/backlog/drift_report.py"
+updated_date: '2026-12-27 21:04'
 ---
 
 ## Description
