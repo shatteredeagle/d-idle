@@ -531,14 +531,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9964966e4d 12-27 13:36 `Merge agent/cibreak: TASK-75979: tick boxes, result` (cibreak)
-- f273d3faa0 12-27 13:17 `Merge agent/sr-p6-split: sr-p6-split: reopened and rescoped, answer the maintainer outline 100% (owner 2026-12-27)` (sr-p6-split)
-- 8575b8487b 12-27 12:17 `Merge agent/reboot: Merge branch 'main' into reboot` (reboot)
-- 7231b9054f 12-27 12:13 `Merge branch 'main' into reboot` (-)
-- 7745e5e53a 12-27 12:02 `Merge agent/g1gloss: Merge branch 'main' into g1gloss` (g1gloss)
-- 7d6f4cdd98 12-27 12:02 `Merge agent/rel0111fold: Merge branch 'main' into rel0111fold` (rel0111fold)
-- 8a62da88d9 12-27 11:57 `Merge branch 'main' into g1gloss` (-)
-- 169228c61b 12-27 11:57 `Merge branch 'main' into rel0111fold` (-)
-- 615ee4f198 12-27 11:53 `Merge agent/impactpal: Merge branch 'main' into impactpal` (impactpal)
-- cecc618198 12-27 11:53 `Merge agent/armsg1: Merge branch 'main' into armsg1` (armsg1)
+- 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
+- 1ca7d55fe6 12-27 14:08 `Merge branch 'main' into onepkgcards` (-)
+- 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
+- ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
+- d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
+- 155643a423 12-27 13:55 `Merge branch 'main' into onepkg` (-)
+- 946dee6fea 12-27 13:55 `Merge branch 'main' into ghmac` (-)
+- 0c828c432d 12-27 13:55 `Merge branch 'main' into chanchk` (-)
+- 2ce82e8302 12-27 13:49 `Merge agent/labelrule: Merge branch 'main' into labelrule` (labelrule)
+- f35839360d 12-27 13:45 `Merge branch 'main' into labelrule` (-)
 <!-- statusgen:end -->
