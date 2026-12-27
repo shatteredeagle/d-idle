@@ -1,7 +1,7 @@
 ---
 id: TASK-1333
 title: 'fam-vaulttabs: vault tabs build family (parent of the tab, shop, cube cards)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-30T00:20:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 629000
 card: "fam-vaulttabs"
 branch: agent/backlogutil
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ship: on
 evidence: umbrella card, children carry the work
 wireframe: n/a
