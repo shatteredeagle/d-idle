@@ -49,7 +49,7 @@ func TestToTownFromTheBarracksTakesTheJailWaypoint(t *testing.T) {
 	}
 }
 
-// Jail Level 1 with the waypoint not activated: still ErrNoPortal-class failure (no worse than before), no loop.
+// Jail Level 1 whose waypoint cannot be used (nav.TakeWaypoint failed; an unactivated waypoint is fine, the walk opens and activates it): still ErrNoPortal-class failure (no worse than before), no loop.
 func TestToTownFromTheBarracksWithoutTheJailWaypointFails(t *testing.T) {
 	r := newRig(t)
 	fm := &farSideMover{Mover: r.Mv, wp: map[int]bool{}}

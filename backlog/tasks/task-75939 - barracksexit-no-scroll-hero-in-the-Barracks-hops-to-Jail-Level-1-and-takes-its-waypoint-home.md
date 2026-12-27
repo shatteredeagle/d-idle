@@ -20,12 +20,13 @@ no_milestone: "door-bench VOID fix from lane-lab logs"
 branch: agent/barracksexit
 lane: next
 verified: U
-result: 'merged, not verified live: ToTown from the Barracks with no scroll hops to Jail Level 1 and takes its waypoint (rig test, real tables; table test runs in CI). Not build-specific (area hop table, internal/town/trip.go). Files widened by owner blanket allow: internal/town/trip.go, internal/town/barracksexit_test.go, internal/town/barracksexit_table_test.go. proof: fail-before/pass-after'
+result: 'merged, not verified live: ToTown from the Barracks with no scroll hops to Jail Level 1 and takes its waypoint (rig test, real tables; table test runs in CI). Not build-specific (area hop table, internal/town/trip.go). Files widened by owner blanket allow: internal/resource/town.go (comment only), internal/town/trip.go, internal/town/barracksexit_test.go, internal/town/barracksexit_table_test.go. proof: fail-before/pass-after'
 evidence: 'go test -run FromTheBarracks|HopToNeighbour ./internal/town ok; base fails'
 owns:
   - "internal/town/trip.go"
   - "internal/town/barracksexit_table_test.go"
   - "internal/town/barracksexit_test.go"
+  - "internal/resource/town.go"
 exclusive: []
 contracts: []
 ---
