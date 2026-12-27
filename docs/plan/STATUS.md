@@ -526,6 +526,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 053d4508ee 12-26 19:37 `Merge agent/labtrust3: labtrust: third pass, review edits E1-E27 with lab lead deviations` (labtrust3)
 - a2eea97741 12-26 19:16 `Merge agent/barracksexit: Merge branch 'main' into barracksexit` (barracksexit)
 - 33f25056a6 12-26 19:12 `Merge branch 'main' into barracksexit` (-)
 - 8f50f07995 12-26 19:12 `Merge agent/lab-cards-2026-12-26g: Merge branch 'main' into lab-cards-2026-12-26g` (lab-cards-2026-12-26g)
@@ -535,5 +536,4 @@
 - ad1c46a91f 12-26 18:08 `Merge branch 'main' into agentttl` (-)
 - 3dbbe57880 12-26 18:05 `Merge agent/stopwire: Merge branch 'main' into stopwire` (stopwire)
 - 9e7254165a 12-26 18:01 `Merge branch 'main' into stopwire` (-)
-- 2bed348601 12-26 17:59 `Merge agent/badvars2: Merge branch 'main' into badvars2` (badvars2)
 <!-- statusgen:end -->

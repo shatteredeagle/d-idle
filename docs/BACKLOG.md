@@ -2568,6 +2568,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - labtrust: lab trust report (what the harness can and cannot see) (TASK-75936, merged 2026-12-26, acceptance 2 of 2): docs only, not run live <!--sg:agent/labtrust-->
 - voiddoor: door-bench VOID, bot loops on a shut door with no town portal and never reaches Andariel (TASK-75937, merged 2026-12-26, acceptance 0 of 1) <!--sg:agent/lab-cards-2026-12-26g-->
 - barracksexit: no-scroll hero in the Barracks hops to Jail Level 1 and takes its waypoint home (TASK-75939, merged 2026-12-26, acceptance 1 of 1): merged, not verified live: ToTown from the Barracks with no scroll hops to Jail Level 1 and takes its waypoint (rig test, real tables; table test runs in CI). Not build-specific (area hop table, internal/town/trip.go). ... <!--sg:agent/barracksexit-->
+- labtrust: lab trust report (what the harness can and cannot see) (TASK-75936, merged 2026-12-26, acceptance 2 of 2): docs only, not run live <!--sg:agent/labtrust3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
