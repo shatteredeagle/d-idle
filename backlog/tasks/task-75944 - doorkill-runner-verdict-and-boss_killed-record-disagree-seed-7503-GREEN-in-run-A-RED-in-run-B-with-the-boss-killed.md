@@ -14,7 +14,7 @@ priority: high
 ordinal: 69426000
 card: "doorkill"
 no_milestone: "lab trust"
-branch: agent/lab-cards-2026-12-26i
+branch: agent/doorkill
 lane: next
 verified: U
 partial: true
