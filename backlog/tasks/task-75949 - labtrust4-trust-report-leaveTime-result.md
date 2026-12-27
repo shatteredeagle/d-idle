@@ -1,10 +1,11 @@
 ---
 id: TASK-75949
 title: 'labtrust4: trust report leaveTime result'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T03:28:00Z'
+updated_date: '2026-12-27T03:43:00Z'
 labels:
   - docs
   - research
