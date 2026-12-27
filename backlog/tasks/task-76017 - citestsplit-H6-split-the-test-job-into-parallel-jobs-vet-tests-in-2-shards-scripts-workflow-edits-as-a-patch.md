@@ -1,7 +1,7 @@
 ---
 id: TASK-76017
 title: 'citestsplit: H6: split the test job into parallel jobs (vet, tests in 2 shards, scripts); workflow edits as a patch'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:11:00Z'
@@ -25,6 +25,7 @@ owns:
   - "tools/ci/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 22:03'
 ---
 
 ## Description
