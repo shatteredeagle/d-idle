@@ -550,6 +550,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 175ef989ca 12-27 18:55 `Merge agent/pub0111: Merge branch 'main' into pub0111` (pub0111)
+- 603349b35a 12-27 18:53 `Merge branch 'main' into pub0111` (-)
 - f150e96daa 12-27 18:44 `Merge agent/uiplaycap: uiplaycap: wire PlayCapModel into app.dart (integrator patch)` (uiplaycap)
 - e9099036fe 12-27 18:44 `Merge agent/ciscope: Merge branch 'main' into ciscope` (ciscope)
 - 583d9b53c1 12-27 18:37 `Merge branch 'main' into ciscope` (-)
@@ -558,6 +560,4 @@
 - 219ea00636 12-27 17:35 `Merge branch 'main' into cirollout` (-)
 - 6a20c00042 12-27 17:35 `Merge branch 'main' into relnotesfix` (-)
 - 3869375b94 12-27 17:20 `Merge agent/questautoflake: Merge branch 'main' into questautoflake` (questautoflake)
-- 716bf6ed87 12-27 17:19 `Merge origin/main into ciscope: scope first, then shard (shard.py --only)` (-)
-- 3882bb126c 12-27 17:18 `Merge branch 'main' into questautoflake` (-)
 <!-- statusgen:end -->
