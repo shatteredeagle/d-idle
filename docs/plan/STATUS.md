@@ -473,6 +473,7 @@
 | voiddoor | proposed | - | `internal/bot/goal.go` | - |
 | voidgate | proposed | - | `internal/bot/areaskip.go` | - |
 | reportfix | proposed | - | `tools/provingground/exp/report.py`<br>`tools/provingground/exp/report_test.py` | - |
+| sabvars | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh` | - |
 | arenareport | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
 | doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
@@ -529,6 +530,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4791496283 12-26 20:24 `Merge agent/sabvars: Merge branch 'main' into sabvars` (sabvars)
+- 7c01566d93 12-26 20:18 `Merge branch 'main' into sabvars` (-)
 - ed9f93e3fc 12-26 20:04 `Merge agent/lab-cards-2026-12-26i: lab cards: arenareport, arenarow, doorkill` (lab-cards-2026-12-26i)
 - 096013ad41 12-26 19:41 `Merge agent/lab-cards-2026-12-26h: lab cards: reportfix` (lab-cards-2026-12-26h)
 - 053d4508ee 12-26 19:37 `Merge agent/labtrust3: labtrust: third pass, review edits E1-E27 with lab lead deviations` (labtrust3)
@@ -537,6 +540,4 @@
 - 8f50f07995 12-26 19:12 `Merge agent/lab-cards-2026-12-26g: Merge branch 'main' into lab-cards-2026-12-26g` (lab-cards-2026-12-26g)
 - cdc3265dbc 12-26 19:07 `Merge branch 'main' into lab-cards-2026-12-26g` (-)
 - b3f52fb3c6 12-26 19:03 `Merge agent/labtrust: labtrust: lab trust report` (labtrust)
-- 93190a5d8a 12-26 18:11 `Merge agent/agentttl: Merge branch 'main' into agentttl` (agentttl)
-- ad1c46a91f 12-26 18:08 `Merge branch 'main' into agentttl` (-)
 <!-- statusgen:end -->
