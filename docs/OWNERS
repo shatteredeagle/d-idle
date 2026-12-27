@@ -209,7 +209,6 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
-docs/decisions.md  credit-runner  decis855
 docs/decomp-queue.md  credit-runner  decompq
 docs/decomp-queue.md  credit-runner  pr855closed
 docs/epics/epic-act1.md  live-agent  epic-act1

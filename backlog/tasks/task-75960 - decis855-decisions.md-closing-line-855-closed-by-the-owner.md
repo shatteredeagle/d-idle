@@ -1,10 +1,11 @@
 ---
 id: TASK-75960
 title: 'decis855: decisions.md closing line, #855 closed by the owner'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T14:04:00Z'
+updated_date: '2026-12-27T14:30:00Z'
 labels:
   - docs
   - chore
