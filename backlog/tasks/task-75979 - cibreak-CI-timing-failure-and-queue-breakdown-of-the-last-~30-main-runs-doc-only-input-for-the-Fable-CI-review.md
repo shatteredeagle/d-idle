@@ -1,10 +1,13 @@
 ---
 id: TASK-75979
-title: 'cibreak: CI timing, failure and queue breakdown of the last ~30 main runs (doc only, input for the Fable CI review)'
-status: To Do
+title: >-
+  cibreak: CI timing, failure and queue breakdown of the last ~30 main runs (doc
+  only, input for the Fable CI review)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:18:00Z'
+updated_date: '2026-12-27T18:44:00Z'
 labels:
   - ops
   - research
