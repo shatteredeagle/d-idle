@@ -279,3 +279,30 @@ func TestPullMinPotionsKnobMovesTheDoorLine(t *testing.T) {
 		}
 	}
 }
+
+// Card retreatline: the knob boss.retreatPct replaces the retreat line of the Sorceress Andariel row only (retreatPctTunable);
+// knob 0 keeps the row (40), and the other class rows (Barbarian, Paladin, Amazon, Necromancer) ignore it. Two builds.
+func TestRetreatPctKnobRow(t *testing.T) {
+	for _, knob := range []int{0, 50} {
+		r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{RetreatForce: true, RetreatPct: knob}}
+		sor := r.encounter(Hero{Class: "sorceress"})
+		want := 40
+		if knob > 0 {
+			want = knob
+		}
+		if sor == nil || sor.RetreatPct != want || !sor.RetreatPctTunable {
+			t.Fatalf("sorceress knob %d: %+v", knob, sor)
+		}
+		if err := sor.Validate(); err != nil {
+			t.Error(err)
+		}
+		bar := r.encounter(Hero{Class: "barbarian", Melee: true})
+		if bar == nil || bar.RetreatPct != 40 || bar.RetreatPctTunable {
+			t.Errorf("barbarian knob %d: the row must not move: %+v", knob, bar)
+		}
+		pal := r.encounter(Hero{Class: "paladin", Melee: true})
+		if pal == nil || pal.RetreatPct != 45 {
+			t.Errorf("paladin knob %d: the row must not move: %+v", knob, pal)
+		}
+	}
+}
