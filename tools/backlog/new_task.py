@@ -10,7 +10,7 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
       [-l T0|tester|d2d-skills|lane-ui|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
       (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
-      [--branch agent/x]
+      [--branch agent/x] --serves player:<outcome>|evidence|infra|bot-pilot|upstream   # required from 2026-12-28 (check.SERVES_FROM)
       [--worker --live "what proves it live"]   # a worker's card by construction, see below
 
 --worker writes the keys a worker card always needs (docs/backlog-howto.md, "For agents"): `branch:`, `verify: live`, ONE unticked
@@ -144,8 +144,10 @@ WORKER_NO_MS = "worker card: no initiative milestone fits the branch prefix"
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None, started=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None, started=None, serves=None):
     out = [f"card: {dq(card)}"]
+    if serves:
+        out.append(f"serves: {dq(serves)}")
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
     if branch:
@@ -253,6 +255,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--knob", action="append", default=[], help="ship dark: the default-0 knob(s) with a row in data/darklaunch/")
     ap.add_argument("--fixes", choices=["main-red"], help="only on a card whose branch fixes a red main: the merge queue --fix-red lane requires it")
     ap.add_argument("--branch", help="agent/<name> the card merges with (default: the current git branch when it is agent/*)")
+    ap.add_argument("--serves", help="who the card serves: player:<outcome>, " + ", ".join(sorted(scheme.SERVES_FIXED)) + f" (required from {scheme.SERVES_FROM})")
     ap.add_argument("--ac", action="append", default=[])
     ap.add_argument("--worker", action="store_true", help="worker card by construction: verify live, one live-check box, partial, result 'not started' (needs --live)")
     ap.add_argument("--live", help="--worker: what proves the change live (becomes live_check: and the one live-check box)")
@@ -264,6 +267,10 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         ap.error("--live is only for --worker")
     if a.worker and a.verify not in (None, "live"):
         ap.error("--worker means verify: live")
+    if a.serves is None and today().isoformat() >= scheme.SERVES_FROM:
+        ap.error("--serves is required for new cards: player:<outcome> (non-empty text after the colon), " + ", ".join(sorted(scheme.SERVES_FIXED)))
+    if a.serves is not None and scheme.serves_error(a.serves):
+        ap.error("--serves " + scheme.serves_error(a.serves))
     extra = [x for x in a.label if x not in scheme.KNOWN]
     if extra:
         ap.error(f"unknown label(s) {extra}; the closed set is in docs/backlog-howto.md (component and kind have their own flags)")
@@ -327,7 +334,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
                                                                        no_ms, "live" if a.worker else a.verify, a.wireframe, fixes=a.fixes,
-                                                                       worker_live=(a.live.strip() if a.worker else None), started=today().isoformat(),
+                                                                       worker_live=(a.live.strip() if a.worker else None), started=today().isoformat(), serves=a.serves and a.serves.strip(),
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:

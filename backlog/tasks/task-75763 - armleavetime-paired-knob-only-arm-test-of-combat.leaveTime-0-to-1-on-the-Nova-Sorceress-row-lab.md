@@ -1,7 +1,7 @@
 ---
 id: TASK-75763
 title: 'armleavetime: paired knob-only arm test of combat.leaveTime (0 to 1) on the Nova Sorceress row (lab)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:36:00Z'
@@ -15,7 +15,8 @@ ordinal: 69370000
 card: "armleavetime"
 no_milestone: "class-survival study agent/classsurvival 9b8cd9b4bd, coordinator request 2026-12-24"
 branch: agent/lab-cards-2026-12-24
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing run yet"
 result: "not started: card only"
