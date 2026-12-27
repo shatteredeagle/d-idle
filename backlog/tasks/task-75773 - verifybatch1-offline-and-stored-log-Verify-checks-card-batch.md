@@ -1,7 +1,7 @@
 ---
 id: TASK-75773
 title: 'verifybatch1: offline and stored-log Verify checks, card batch'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-25T00:39:00Z'
@@ -16,7 +16,8 @@ ordinal: 69375000
 card: "verifybatch1"
 no_milestone: "ops Verify backlog sweep"
 branch: agent/verifybatch1
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: offline
 result: "2026-12-24 worker run, tip 8c98abb7e5: fightcheck.py regex fixed (6 ok per class); Done with verified: 320, 3870, 391, 378, 497, 4231, 10710 (stored Earned log reads) and 5600, 17300 (offline), 17800 (pagechecks x3 + delayed, live); the rest stay Verify with a note on the card (6110 25769 1817 2469 2476 5420 6850 2440 1608 8601 1732 233 4010 11400 25755 846 4910 7200 7020 8417 4163 1734 239 2420 4300 6450 1597 8560 1143 8330 and class 1 536 1960 1100 414 9610 14650 1415 18300). Not verified live: no new run was made."

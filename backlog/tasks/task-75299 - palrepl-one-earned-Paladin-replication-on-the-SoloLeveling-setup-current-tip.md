@@ -1,7 +1,7 @@
 ---
 id: TASK-75299
 title: 'palrepl: one earned Paladin replication on the SoloLeveling setup, current tip'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-21T18:09:00Z'
@@ -15,7 +15,8 @@ ordinal: 69172000
 card: "palrepl"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/palrepl2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "Seeds replaced offline: the first five (6146 6147 6160 6161 6162) were run 2026-12-18 and are spent; the row now carries five never-run seeds 6393-6397, registered in data/seeds/heldout.d/palrepl.json before any run. Not verified live: the lane-lab 5-seed run on one pinned tip is still open (AC2)."
 partial: true

@@ -1,7 +1,7 @@
 ---
 id: TASK-75096
 title: 'leavetime: portal on time left, not on life percent (including while walking)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:06:00Z'
@@ -16,7 +16,8 @@ priority: high
 ordinal: 69031000
 card: "leavetime"
 branch: agent/leavetime
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 owns:
   - "internal/combat/safety.go"

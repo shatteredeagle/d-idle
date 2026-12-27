@@ -26,11 +26,13 @@ var dungeonMouths = map[int]bool{areaDenOfEvil: true, 9: true, 13: true, 17: tru
 // potions (belt, pack and rejuvenation) and, for a build that needs mana, mana potions in the belt. The minimums are the
 // knobs resource.kitMinHP and resource.kitMinMP; rejuvenation and identify scrolls are not required.
 type kit struct {
-	TP     bool
-	HP, MP int
-	minHP  int
-	noHP   bool // the belt plan has no healing column (docs/belt-plan.md): healing potions are not asked for
-	minMP  int  // 0 for a build that needs no mana (resource.ManaNeed), so no class is named here
+	TP       bool
+	HP, MP   int
+	minHP    int
+	AmmoGold int  // price of the ammo line (resource.Input.AmmoGold)
+	Ammo     bool // town.ammoFirst: the quiver or thrown stack is empty (resource.Input.AmmoEmpty), so the kit lacks ammo
+	noHP     bool // the belt plan has no healing column (docs/belt-plan.md): healing potions are not asked for
+	minMP    int  // 0 for a build that needs no mana (resource.ManaNeed), so no class is named here
 }
 
 // beltTrigger is town.beltTrigger for the hero's class: the global knob while town.classSupply is 0 (the default), the
@@ -52,7 +54,7 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	}
 	in := r.resInput(s)
 	rt := r.e.Tune.Resource
-	k = kit{TP: in.HasTP, HP: in.Belt.HP + in.Belt.RV, MP: in.Belt.MP, minHP: rt.KitMinHP}
+	k = kit{TP: in.HasTP, HP: in.Belt.HP + in.Belt.RV, MP: in.Belt.MP, minHP: rt.KitMinHP, Ammo: in.AmmoEmpty, AmmoGold: in.AmmoGold}
 	if resource.ManaNeedFor(in.Class, in.Build) >= 2 {
 		k.minMP = rt.KitMinMP
 	}
@@ -101,6 +103,9 @@ func (k kit) missing() []string {
 	if !k.TP {
 		m = append(m, "town portal")
 	}
+	if k.Ammo {
+		m = append(m, "ammo")
+	}
 	if k.HP < k.minHP {
 		m = append(m, fmt.Sprintf("healing potions %d/%d", k.HP, k.minHP))
 	}
@@ -115,7 +120,7 @@ func (k kit) missing() []string {
 func (r *Runner) kitMissing(s *d2.Snapshot) bool {
 	k, known := r.kitRead(s)
 	// F6: healing potions waiting in the pack count; the belt fill (town chores and the field step) belts them
-	return known && (k.HP < 1 && !k.noHP || !k.TP)
+	return known && (k.HP < 1 && !k.noHP || !k.TP || k.Ammo)
 }
 
 // kitBandOpen reports a character at or above KitGateLevel: the band where an incomplete kit is a town trip, not a hold.
@@ -193,6 +198,7 @@ func (r *Runner) kitTripWhy(s *d2.Snapshot) (string, bool, *Refused) {
 	if !k.TP && k.HP >= k.minHP {
 		price = rt.KitTPGold
 	}
+	price += k.AmmoGold // town.ammoFirst: the arrows are bought first, so a visit needs their gold too
 	// treatment (town.beltTrigger): the trip needs a portal source and a purse above env.BeltTriggerGold (clvl is the band);
 	// without them the hero goes on, as in the prior art, instead of being held back.
 	if r.beltTrigger(s) && (!k.TP || s.Player.Gold <= env.BeltTriggerGold) {

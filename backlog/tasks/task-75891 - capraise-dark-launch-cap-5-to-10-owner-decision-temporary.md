@@ -1,10 +1,11 @@
 ---
 id: TASK-75891
 title: 'capraise: dark-launch cap 5 to 10 (owner decision, temporary)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T13:31:00Z'
+updated_date: '2026-12-26T14:55:00Z'
 labels:
   - docs
   - chore

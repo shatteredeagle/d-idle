@@ -3,7 +3,7 @@ id: TASK-75731
 title: >-
   slretreat: why Sorc/Necro/Barb retreat at the Andariel door at 45-54% life 20k
   times (read-only research)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T09:36:00Z'
@@ -18,7 +18,8 @@ ordinal: 69356000
 card: "slretreat"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slretreat
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc written, read-only research: retreat rule is ours (encounters.json rows, encounter.go retreatLine), SoloLeveling has none; 20k lines is a log-grep artifact; cause is no potions/TP at the door, stale portal return and no damage; not verified live"

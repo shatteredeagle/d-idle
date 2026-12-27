@@ -3,7 +3,7 @@ id: TASK-75776
 title: >-
   manapoints: Necromancer Bone Spear band and Amazon energy for the mana classes
   (hero half)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:03:00Z'
@@ -18,7 +18,8 @@ ordinal: 69376000
 card: "manapoints"
 no_milestone: "owner A6 decision 2026-12-24 relayed by the coordinator, class-survival study item 5 scoped to Necromancer and Amazon"
 branch: agent/manapoints
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 verify: live
 verified: U

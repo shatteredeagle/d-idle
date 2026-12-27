@@ -144,6 +144,16 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add(fmt.Sprintf("quest record %d", q.Record), fmt.Sprintf("debug quest set %d 0x%04x", q.Record, q.Word))
 		tags["quest-word"] = true
 	}
+	if p.ClearKit {
+		add("empty the belt (door bench no-kit)", "debug belt clear")
+		add("empty the pack (door bench no-kit)", "debug clearinv")
+		tags["given-item"] = true
+	}
+	if p.ClearGold {
+		add("empty the purse (door bench no-kit-nogold)", "debug stat 14 0")
+		add("empty the stash gold (door bench no-kit-nogold)", "debug stat 15 0")
+		tags["stat-write"] = true
+	}
 	var lateKit []Seed    // pack items of a scenario with a gear tier: the tier's `debug clearinv` runs after the verbs, so they are given after it (card bossbehaviour, V clips 2026-12-04: the potions were wiped)
 	var floor [][2]string // ground items, dropped after the position verb: a drop before it lands where the hero stood (the town)
 	items := append(append([]Item(nil), p.Items...), p.Pack...)
@@ -440,23 +450,27 @@ type GearPlan struct {
 // HeroName is the throwaway character name of one run: stable per scenario, class and seed, valid for the board store
 // (2 to 24 letters, digits, '_' and '-', starting with a letter) and distinct from any played hero.
 func HeroName(scenarioID, class string, seed int64) string {
-	var b []byte
-	b = append(b, 'P', 'g')
-	for _, r := range scenarioID {
-		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' {
-			b = append(b, byte(r))
-		}
-		if len(b) >= 10 {
-			break
-		}
-	}
-	b = append(b, class[0]|0x20)
 	n := fmt.Sprint(seed)
 	if len(n) > 5 {
 		n = n[len(n)-5:]
 	}
+	// A d2s name holds 15 characters: d2d's writer cuts at 15, so a longer one fails its read-back check with "the written
+	// save didn't read back" (V: a 5-digit seed on a long id made 16, stallstop runs 2026-12-26). The id part gives way.
+	room := heroNameMax - 1 - len(n)
+	b := []byte("Pg")
+	for _, r := range scenarioID {
+		if len(b) >= room {
+			break
+		}
+		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' {
+			b = append(b, byte(r))
+		}
+	}
+	b = append(b, class[0]|0x20)
 	return string(b) + n
 }
+
+const heroNameMax = 15
 
 // Seed kinds.
 const (

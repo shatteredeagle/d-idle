@@ -29,7 +29,8 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 1
+      "pullMinPotions": 1,
+      "pullMinPotionsTunable": true
     },
     {
       "boss": "Andariel",
@@ -62,7 +63,8 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 1
+      "pullMinPotions": 1,
+      "pullMinPotionsTunable": true
     },
     {
       "boss": "Andariel",
@@ -126,7 +128,8 @@
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 8,
-      "carryAntidotes": 8
+      "carryAntidotes": 8,
+      "doorKnobPotions": 6
     },
     {
       "boss": "Andariel",
@@ -156,7 +159,8 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 1
+      "pullMinPotions": 1,
+      "pullMinPotionsTunable": true
     },
     {
       "boss": "Andariel",
@@ -188,7 +192,8 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 4
+      "pullMinPotions": 4,
+      "pullMinPotionsTunable": true
     },
     {
       "boss": "The Smith",

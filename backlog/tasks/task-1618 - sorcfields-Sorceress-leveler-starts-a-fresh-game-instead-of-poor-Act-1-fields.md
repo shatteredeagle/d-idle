@@ -1,7 +1,7 @@
 ---
 id: TASK-1618
 title: 'sorcfields: Sorceress leveler starts a fresh game instead of poor Act 1 fields'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-04T13:50:00Z'
@@ -27,9 +27,9 @@ owns:
 exclusive: []
 result: "Cause: no fresh game while a poorer field is open inside its window. Fix: fresh_xp_ratio 0.5 from clvl 15 on the Sorceress row (data), Pick refuses a fallback under that share of the best cleared in-window field. Offline replay of the clvl 15+ logged picks: 29 percent of minutes redirected. Lab before/after minutes NOT run (slots), checklist in the doc. Verified offline only."
 contracts: []
-lane: "later"
+lane: parked
 live_check: "lab: Sorceress fresh Andariel row (tools/provingground/run.sh -id level.fresh-andariel-sorc-b-recert) two arms (fresh_xp_ratio 0.5 vs old); success: game minutes for clvl 14 to 18 shorter with the ratio, fresh game started instead of poor Act 1 fields. See andyrecert night 2026-12-18-L row RN6180 run level.fresh-andariel-sorc-b-recert-6180 (Sorceress seed 6180, tip 169d67da8, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
-lane_note: "kept in Verify: live check still wanted: before/after lab minutes for clvl 14 to 18 were never run; the Sorceress GREEN run reached 'starting a fresh game' at clvl 9 (no area left to pick), below the card's clvl 15 gate."
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ---
 
 ## Description
