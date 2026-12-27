@@ -1,7 +1,7 @@
 ---
 id: TASK-75994
 title: 'rel0111cut: release card for 0.1.11 (release.json 0.1.11 seq 12 rc, notes, docs/releases/0.1.11.md; gates.json titles as a patch)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:14:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 result: "Done offline, not verified live (no tag, no dry run on GitHub). release.json is 0.1.11 seq 12 rc; notes and docs/releases/0.1.11.md finalised; gates title fixes in docs/process/rel0111-gates-titles.patch (git apply --check clean). config hash 54e671621ef6 equals gates.json, no re-pin. didle-gate-check for didle-v0.1.11: MISSING G2 G3 G4 G5 (soak Linux/Mac, Windows smoke, update drill), PARTIAL G6 G8."
 evidence: "tools/didle-release-meta.sh didle-v0.1.11 --dry-run (version=0.1.11 seq=12); tools/didle-gate-check.sh didle-v0.1.11; go run ./cmd/effcfg --app --check"
 contracts: []
+updated_date: '2026-12-27 21:04'
 ---
 
 ## Description
