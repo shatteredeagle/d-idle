@@ -111,6 +111,20 @@
     "Sorceress"
    ]
   },
+  "pk4-slow-potion": {
+   "note": "bench-only, arena known-bad candidate K3, not yet measured: slower potion use (combat.potionGapMs 3000, the knob's maximum; range 900-3000, default 1000), on the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing)",
+   "knobs": {
+    "combat.potionGapMs": 3000
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
   "pk4-no-pack-drink": {
    "note": "[arena known-bad candidate K2, not yet measured] bench-only, never a default: no refill and no pack drink (combat.fightRefillN 0 and combat.packDrinkPct 0; ranges 0-16 default 4, 0-80 default 55), so the pack potions are never drunk mid-fight; carries the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing) so it composes with the arena baseline in one entry",
    "knobs": {
