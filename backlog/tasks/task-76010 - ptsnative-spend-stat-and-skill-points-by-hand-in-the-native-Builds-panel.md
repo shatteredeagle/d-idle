@@ -20,8 +20,19 @@ verified: U
 owns:
   - "ui/lib/panels/builds.dart"
   - "ui/lib/state/progress_model.dart"
+  - "ui/lib/state/panel_models.dart"
+  - "ui/test/ptsnative_test.dart"
+  - "ui/test/fixtures/points_hand_paladin.json"
+  - "ui/test/fixtures/points_hand_sorc.json"
+  - "ui/test/fixtures/points_hand_none.json"
+  - "ui/test/fixtures/points_auto_on.json"
+  - "ui/test/fixtures/skills_hand_paladin.json"
+  - "ui/test/fixtures/skills_hand_sorc.json"
+  - "ui/test/goldens/linux/builds_by_hand.png"
 exclusive: []
 contracts: []
+result: "Builds panel shows a plus per attribute and per skill while Auto-spend is off (POST /api/hero/points/stat and /skill); disabled with the bot's reason when it says canAdd false; needsConfirm asks then confirms. Widget tests on Paladin and Sorceress plus a Linux golden; Mac golden not run. Verified live: no."
+evidence: "cd ui; flutter test test/ptsnative_test.dart test/builds_test.dart test/tripwire_test.dart; flutter analyze clean"
 ---
 
 ## Description
@@ -32,5 +43,5 @@ With Auto-spend off the player chooses the build: native stat and skill point sp
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/lib/panels/builds.dart and ui/lib/state/progress_model.dart allow spending points when Auto-spend is off; tests and goldens
+- [x] #1 ui/lib/panels/builds.dart and ui/lib/state/progress_model.dart allow spending points when Auto-spend is off; tests and goldens
 <!-- AC:END -->
