@@ -1,10 +1,11 @@
 ---
 id: TASK-75955
 title: 'labtrust6: repeat probe failed its pre-stated rule'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T05:46:00Z'
+updated_date: '2026-12-27T06:05:00Z'
 labels:
   - docs
   - research
