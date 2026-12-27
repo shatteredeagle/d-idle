@@ -8,6 +8,7 @@ created_date: '2026-12-27T13:32:00Z'
 labels:
   - docs
   - chore
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
