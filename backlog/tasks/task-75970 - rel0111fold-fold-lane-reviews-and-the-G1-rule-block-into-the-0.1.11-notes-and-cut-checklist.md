@@ -9,8 +9,7 @@ labels:
   - docs
   - research
   - lane-ship
-dependencies:
-  - TASK-75967
+dependencies: []
 priority: high
 ordinal: 69439000
 card: "rel0111fold"

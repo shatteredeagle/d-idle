@@ -30,12 +30,14 @@ These three rules are final; the checklist below follows them.
 
 Gate file: `release/gates.json` entry G1 and a probe doc line `GATE G1: MET` under `docs/probes/`. Both are protected paths: the owner or the coordinator applies them, an agent does not. The app version for the window (`ui/pubspec.yaml` to `0.1.11+1`) is card uipubver (TASK-75969, branch agent/uipubver).
 
-### PROPOSED test for "signs it may be affected" (for the coordinator to confirm with the owner; not a rule yet)
+### FINAL test for "signs it may be affected" (owner confirmed 2026-12-27, exactly as proposed)
 A class's older earned evidence stays valid unless one of these holds:
 - (i) a merge since that evidence's pin touched that class's behaviour paths: combat, town, nav or boss rows, the class profile, build or plan data, knobs that default on, or anything that moves the class's effective config (`go run ./cmd/effcfg --app`, and a per-class effective-config diff between the pin and the candidate);
 - (ii) a lab run shows a regression signal: a drop in kill rate, a new stall class, or a red canary.
 
-Who judges: the lead of the owning lane writes a per-class impact note (the diff of touched paths since the pin, and a verdict: stays valid or must be re-run); lane-lab confirms. Where to keep the notes (suggestion): `docs/probes/g1-impact-<class>-<date>.md`.
+Who judges: the lead of the owning lane writes a per-class impact note (the diff of touched paths since the pin, and a verdict: stays valid or must be re-run); lane-lab confirms. Where to keep the notes (owner, 2026-12-27): `docs/probes/g1-impact-<class>-<date>.md`.
+
+First note: `docs/probes/g1-impact-paladin-2026-12-27.md` (lane-lab writes it through its own card; not on main when this was written). The seed checker (`data/seeds/check.py`, card g1consist) accepts a carried-forward release result only when its `impact_note` is an existing file of this name form.
 
 ### Rule text elsewhere that still says "one attempt per code version" or "older kills never count"
 NOT EDITED here; the owner or coordinator decides what to change. Line numbers read on origin/main (V, `git show origin/main:<path>`, 2026-12-27):
