@@ -17,6 +17,7 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/leakinc
 lane: next
 verified: U
+result: "proposal doc written, no implementation; one timing run (full 6m51 wall under load, 139 s CPU; -base 0.14 s); not verified live"
 owns:
   - "docs/process/leakcheck-incremental-proposal-2026-12-27.md"
 exclusive: []
@@ -31,5 +32,5 @@ Fable M2: leakcheck (90 s) could go incremental with full scan on rule change + 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Short proposal doc (option, risk, what stays always-on, expected saving of the ~90 s leakcheck, how a rule change forces a full scan, the nightly full scan, last full scan before the public tree) V/U tagged; consumer: owner decision via the coordinator; no implementation
+- [x] #1 Short proposal doc (option, risk, what stays always-on, expected saving of the ~90 s leakcheck, how a rule change forces a full scan, the nightly full scan, last full scan before the public tree) V/U tagged; consumer: owner decision via the coordinator; no implementation
 <!-- AC:END -->
