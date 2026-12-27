@@ -14,7 +14,7 @@ priority: high
 ordinal: 69438000
 card: "relevmodel"
 no_milestone: "owner-approved design doc, one-off"
-branch: agent/lab-cards-2026-12-27
+branch: agent/relevmodel
 lane: next
 verified: U
 evidence: 'wall_sec from results.json of exp-g1-sorc-2026-12-27, table of g1-paladin-current-tip probe'
