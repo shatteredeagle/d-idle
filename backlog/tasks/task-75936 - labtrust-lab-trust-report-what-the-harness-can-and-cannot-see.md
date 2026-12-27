@@ -15,7 +15,7 @@ priority: high
 ordinal: 69419000
 card: "labtrust"
 no_milestone: "lab lane doc"
-branch: agent/labtrust
+branch: agent/labtrust3
 lane: next
 verified: U
 owns:
