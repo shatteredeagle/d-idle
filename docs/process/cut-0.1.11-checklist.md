@@ -8,6 +8,29 @@
 2. **The Mac window runner is offline.** `DIDLE_UI_PACK` is `false` today (V: `gh variable list`, set 2026-12-16 after the 0.1.10 cut). With it on, the job `ui-mac` needs the self-hosted runner `labmac-1`, which GitHub reports `offline` right now (V: `gh api .../actions/runners`). With the pack on and the runner off the run FAILS ("DIDLE_UI_PACK is on but job ui-mac never appeared", workflow lines 174 to 196). With the pack off the tars have no app window.
 3. **The earned Andariel gate is an owner decision, not a tooling step** (section 3, G1).
 
+## 0b. G1 rule for 0.1.11 (FINAL owner rules, owner popup 2026-12-27)
+
+These three rules are final; the checklist below follows them.
+1. **Per class, not aggregate.** All SEVEN classes that have a SoloLeveling default build need 8 of 10 earned Andariel kills EACH, on fresh seeds, runner-judged. It is not 5 of 10 (that was the 0.1.9 reading) and not a pooled count over classes. "Earned" is `docs/process/run-labels.md` section 1: a clean run (runner GREEN or RED, zero writes after the start observed, a registered seed, a clean tree, the commit on origin/main), a fresh hero, items from play, `gearDecisions` 1 and `gearScore` 1.
+2. **The evidence pin.** The commit the evidence ran on (the pin) may differ from the tagged commit only by non-code files: docs, notes, the version bump, `release/release.json`, `ui/pubspec.yaml`. Nothing that changes the config hash or touches any Go or data path. The pin is main after the decision-log merges and is the release candidate commit.
+3. **Principle.** A new version does not by default clear previous evidence; it does only when there are signs the class may be affected (`docs/decisions.md` line 273, as amended in card g1decision on branch agent/g1decision, not merged when this was written; cite it by card, then by line once merged).
+
+Gate file: `release/gates.json` entry G1 and a probe doc line `GATE G1: MET` under `docs/probes/`. Both are protected paths: the owner or the coordinator applies them, an agent does not. The app version for the window (`ui/pubspec.yaml` to `0.1.11+1`) is card uipubver (TASK-75969, branch agent/uipubver).
+
+### PROPOSED test for "signs it may be affected" (for the coordinator to confirm with the owner; not a rule yet)
+A class's older earned evidence stays valid unless one of these holds:
+- (i) a merge since that evidence's pin touched that class's behaviour paths: combat, town, nav or boss rows, the class profile, build or plan data, knobs that default on, or anything that moves the class's effective config (`go run ./cmd/effcfg --app`, and a per-class effective-config diff between the pin and the candidate);
+- (ii) a lab run shows a regression signal: a drop in kill rate, a new stall class, or a red canary.
+
+Who judges: the lead of the owning lane writes a per-class impact note (the diff of touched paths since the pin, and a verdict: stays valid or must be re-run); lane-lab confirms. Where to keep the notes (suggestion): `docs/probes/g1-impact-<class>-<date>.md`.
+
+### Rule text elsewhere that still says "one attempt per code version" or "older kills never count"
+NOT EDITED here; the owner or coordinator decides what to change. Line numbers read on origin/main (V, `git show origin/main:<path>`, 2026-12-27):
+- `GLOSSARY.md` line 321 ("8 of 10 fresh seeds per class, one attempt per code version").
+- `data/seeds/heldout.json` line 16 (`"attempts": "one attempt per code version"`), `data/seeds/check.py` line 81 (code that REJECTS a second attempt: "a release result is one attempt per code version (attempts: 1)") and `data/seeds/test_check.py` line 6 (the test fixture with that wording). A second attempt cannot be recorded until this code changes.
+- `docs/process/variable-control.md` line 22 (first-release pass rule, one attempt per code version).
+- `release/gates.json`: the `config_hash` note and the hash-bound evidence it implies; hash-bound evidence statements in `docs/probes/andariel-gate-readiness-2026-12-10.md` line 103 and `docs/process/barbarian-0.1.9-card-spec-2026-12-10.md` line 137 (a hash-moving change invalidates all earlier evidence). Also `docs/decisions.md` line 273 (2026-12-20, "one attempt per code version") is the line card g1decision amends.
+
 ## 1. State today (answers a to e)
 
 ### a) CI state of main (V, `gh run list --branch main`, 2026-12-27 about 15:30 UTC)
@@ -51,6 +74,7 @@ Definite answer: `ui/pubspec.yaml` `version: 0.1.8+1` is stale and should be bum
 - The app reads that BUILD file for its About line: `AboutInfo.line` gives `d.idle window <version> (<commit>)` (`ui/lib/data/connection.dart`). So the 0.1.10 Mac window says `0.1.8` (S: derived from the code; U: I did not open a 0.1.10 download). The Linux window has no BUILD stamp step (nothing in the workflow writes one), so it shows "development build" (U).
 - `docs/ui-rc.md` row 9 already says the owner of this bump is unknown (U) and step 7 says "bump per release"; nobody did for 0.1.9 or 0.1.10.
 - The Go launcher (`didle --version`) is stamped from the tag/`release.json` and is correct; only the window differs. Updates are not affected: the updater compares `release.json` versions, not the window's.
+- The bump itself is card uipubver (TASK-75969, branch agent/uipubver, pubspec to `0.1.11+1`); check that it has merged before the release commit.
 - Ask lane-ui to also give `tools/macsign.sh --stamp-ui` the release version in the workflow (a one-line `--version "$VERSION"`; workflow files are the owner's), so pubspec can never lag again. Not done here.
 
 ## 2. What the cut needs, in one line each
@@ -60,10 +84,10 @@ Definite answer: `ui/pubspec.yaml` `version: 0.1.8+1` is stale and should be bum
 - One lab-Mac UI gate run before the cut: `UI_GATES_MAC=1 tools/ci/ui-gates.sh` plus `ui/tools/gates.sh` (lane-ui runs it; V command text from the brief and `tools/ci/ui-gates.sh` line 88). Not run by this card.
 
 ## 3. The earned Andariel gate (G1), what it needs and where the evidence is
-- Gate text: 5 of 10 earned Andariel kills (and, in `release/gates.json`, Andariel kill 8 of 10 seeds per class on the shipping engine). "Earned" = zero gameplay writes after the start, the run labeled Earned by the runner (AGENTS.md EARNED EVIDENCE; `docs/process/run-labels.md`). Cheated or setup-written heroes never count.
+- Gate text: 8 of 10 earned Andariel kills for EACH of the seven classes with a SoloLeveling default build (section 0b; `release/gates.json` states the same 8 of 10 per class on the shipping engine). "Earned" = zero gameplay writes after the start, the run labeled Earned by the runner (AGENTS.md EARNED EVIDENCE; `docs/process/run-labels.md`). Cheated or setup-written heroes never count.
 - The gate check wants a file under `docs/probes/` whose line matches `^GATE G1: (MET|WAIVED)`. Today the only matching file is `docs/probes/waiver-G1-0.1.10-2026-12-15.md`, and it covers 0.1.10 only (its own text: "The waiver covers 0.1.10 only"). `tools/didle-gate-check.sh didle-v0.1.10` prints G1 MET (via the waiver), G2 to G5 MISSING (V, run today).
-- Evidence on main since the tag: single earned kills are documented (Paladin seed 6140, `docs/probes/earned-andariel-f6140-2026-12-18.md`; Sorceress seed 3007, `docs/probes/earned-andariel-sorc3007-2026-12-18.md`; earlier Paladin 6102 in `earned-andariel-treatment-2026-12-16.md`). I found NO document on main that aggregates 5 of 10 earned kills on the shipping engine (U: more runs may sit in the lab cache; the run dirs live in the andyrecert cache on the worker host, runbook `docs/probes/andyrecert-runbook.md`). One kill is not a rate.
-- To meet it: an earned batch of 10 on the exact release commit (the lab lane's andyrecert run), summarised in a new `docs/probes/` file ending `GATE G1: MET` (or `GATE G1: WAIVED` with the owner's words). Then update the `files` list of G1 in `release/gates.json` (the current entry hardcodes the 0.1.10 waiver file name) and its title. Not met by 0.1.11 unless that batch exists.
+- Evidence on main since the tag: single earned kills are documented (Paladin seed 6140, `docs/probes/earned-andariel-f6140-2026-12-18.md`; Sorceress seed 3007, `docs/probes/earned-andariel-sorc3007-2026-12-18.md`; earlier Paladin 6102 in `earned-andariel-treatment-2026-12-16.md`). I found NO document on main that shows 8 of 10 earned kills for every class on the shipping engine (U: more runs may sit in the lab cache; the run dirs live in the andyrecert cache on the worker host, runbook `docs/probes/andyrecert-runbook.md`). One kill is not a rate. A Paladin batch of 10 of 10 on ten fresh seeds on a pre-release build is reported by lane-bot (`docs/probes/g1-paladin-current-tip-2026-12.md`, on main; S: not read in this pass).
+- To meet it: an earned batch of 10 fresh seeds per class on the evidence pin (section 0b rule 2; the lab lane's andyrecert run), summarised in a new `docs/probes/` file ending `GATE G1: MET` (or `GATE G1: WAIVED` with the owner's words). Then update the `files` list of G1 in `release/gates.json` (the current entry hardcodes the 0.1.10 waiver file name) and its title. Not met by 0.1.11 unless that batch exists.
 - A waiver is the owner's decision: it needs the owner's own words recorded in a `waiver-G1-0.1.11-<date>.md` (form of the 0.1.10 one) and the notes must say plainly that the gate is not met. Do not write a waiver on the owner's behalf.
 - The other gates for an rc only warn: G2 Linux 8 h soak, G3 Mac 8 h soak, G4 Windows 30 min smoke, G5 update drill (0.1.10 to 0.1.11, only possible after publish, so it stays open for the first publish). All four were MISSING for 0.1.10 and it shipped as an rc; a stable release needs them MET or waived.
 - Recommendation (S, not a decision): 0.1.11 as another rc (seq 12, `prerelease:true`), because G2 to G5 are open and G1 has no earned rate. Stable is a different cut (docs/process/didle-promote-rc-to-stable.md).
