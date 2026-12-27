@@ -60,10 +60,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1695 | 1251 | 1 | 0 | 175 | 0 | 155 | 74% | 2026-12-27 | 566 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1698 | 1251 | 1 | 0 | 175 | 0 | 158 | 74% | 2026-12-27 | 566 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 9 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 169 | 0 | 0 | 1 | 0 | 2 | 98% | 2026-12-27 | 5 | TASK-75958 pr855closed, TASK-75797 ledgerfresh |
-| m-21 Bot core and arbiter | 220 | 192 | 0 | 0 | 18 | 0 | 4 | 87% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
 | m-23 Lab ops and tooling | 83 | 78 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-26 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |

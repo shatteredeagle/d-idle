@@ -1,10 +1,13 @@
 ---
 id: TASK-75966
-title: 'retreatline: Sorceress Andariel retreat line behind a dark knob boss.retreatPct'
-status: Proposed
+title: >-
+  retreatline: Sorceress Andariel retreat line behind a dark knob
+  boss.retreatPct
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T14:55:00Z'
+updated_date: '2026-12-27T16:03:00Z'
 labels:
   - bot
   - bot-fix
