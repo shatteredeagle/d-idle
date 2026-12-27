@@ -1,10 +1,13 @@
 ---
 id: TASK-75970
-title: 'rel0111fold: fold lane reviews and the G1 rule block into the 0.1.11 notes and cut checklist'
-status: Proposed
+title: >-
+  rel0111fold: fold lane reviews and the G1 rule block into the 0.1.11 notes and
+  cut checklist
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T15:49:00Z'
+updated_date: '2026-12-27T17:30:00Z'
 labels:
   - docs
   - research
