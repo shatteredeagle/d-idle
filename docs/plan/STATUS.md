@@ -531,6 +531,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1265088c01 12-27 14:15 `Merge agent/livepol: Merge branch 'main' into livepol` (livepol)
+- 38c2d78efd 12-27 14:12 `Merge branch 'main' into livepol` (-)
 - 98323aa888 12-27 14:11 `Merge agent/onepkgcards: Merge branch 'main' into onepkgcards` (onepkgcards)
 - 1ca7d55fe6 12-27 14:08 `Merge branch 'main' into onepkgcards` (-)
 - 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
@@ -539,6 +541,4 @@
 - 155643a423 12-27 13:55 `Merge branch 'main' into onepkg` (-)
 - 946dee6fea 12-27 13:55 `Merge branch 'main' into ghmac` (-)
 - 0c828c432d 12-27 13:55 `Merge branch 'main' into chanchk` (-)
-- 2ce82e8302 12-27 13:49 `Merge agent/labelrule: Merge branch 'main' into labelrule` (labelrule)
-- f35839360d 12-27 13:45 `Merge branch 'main' into labelrule` (-)
 <!-- statusgen:end -->
