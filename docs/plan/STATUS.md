@@ -485,6 +485,7 @@
 | g1consist | proposed | - | `docs/process/variable-control.md`<br>`release/gates.json`<br>`docs/probes/andariel-gate-readiness-2026-12-10.md`<br>`docs/process/barbarian-0.1.9-card-spec-2026-12-10.md`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py` | - |
 | armsg1 | proposed | - | `tools/provingground/arms.txt` | - |
 | impactpal | proposed | - | `docs/probes/g1-impact-paladin-2026-12-27.md` | - |
+| g1gloss | proposed | - | `GLOSSARY.md`<br>`docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -538,7 +539,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7745e5e53a 12-27 12:02 `Merge agent/g1gloss: Merge branch 'main' into g1gloss` (g1gloss)
 - 7d6f4cdd98 12-27 12:02 `Merge agent/rel0111fold: Merge branch 'main' into rel0111fold` (rel0111fold)
+- 8a62da88d9 12-27 11:57 `Merge branch 'main' into g1gloss` (-)
 - 169228c61b 12-27 11:57 `Merge branch 'main' into rel0111fold` (-)
 - 615ee4f198 12-27 11:53 `Merge agent/impactpal: Merge branch 'main' into impactpal` (impactpal)
 - cecc618198 12-27 11:53 `Merge agent/armsg1: Merge branch 'main' into armsg1` (armsg1)
@@ -546,6 +549,4 @@
 - 4e1236e55e 12-27 11:48 `Merge branch 'main' into armsg1` (-)
 - 93131a18a9 12-27 11:41 `Merge agent/g1consist: Merge branch 'main' into g1consist` (g1consist)
 - 39ce2768bb 12-27 11:33 `Merge branch 'main' into g1consist` (-)
-- b44a8954c2 12-27 11:19 `Merge branch 'main' into rel0111fold` (-)
-- 19bc3aec6c 12-27 11:10 `Merge agent/g1decision: Merge branch 'main' into g1decision` (g1decision)
 <!-- statusgen:end -->
