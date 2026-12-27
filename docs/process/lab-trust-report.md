@@ -67,6 +67,7 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
   Rule check: pk4 inside 30-80% PASS; order hp4mp4 < pk4 < pk8 PASS; non-overlapping Wilson FAIL for both adjacent pairs; DIFFERENT (p < 0.05 and at least 20 points) FAIL for both (17 points each, Fisher p 0.099 and 0.072); hp4mp4 vs pk8 is 33 points, p < 0.001. A/A, pk4 19/30 vs pk4@slot2 18/30: -3 points, 95% interval about -28 to +21, Fisher 1.0, NOT DIFFERENT (rules out artefacts of about 25 points or more only). Per hero at pk4: sxm3010 12/20, sxn3010 11/20, sxo3010 14/20. Control blocks differ by 20 points inside one arm of the panel (20/30 vs 14/30), so use both blocks.
   Verdict: FAIL as written. The curve is compressed from 12-22 (27/63/100 to 45/62/78). This is a descriptive re-measurement, not a pre-registered test (section 8).
 - Labels: the stage write is CHEATED, and the staged Super potions are not obtainable at this point of play (IMPOSSIBLE under the test-character rule). The run records do not carry that word: they say setup EARNED, label Unverified, and a belt-only or life-only stage (kit-hp4, kit-hp4mp4, potions-low, half-life) has no tag at all. Select staged runs by the row's pre.bench_stage, never by setup or tags. The arena calibrates the instrument; it is not evidence about play.
+- The bench stops the bot with SIGTERM at the boss kill while a town trip can still start. Harmless per lane-bot; bench-stop-timing is a lab matter.
 - Every door run records tree_clean false, on_main false, seed_registered false, which is why all are Unverified. The RUN.txt tip line therefore does not identify the code that ran; bot_sha256 does.
 - Sample size at 60 per arm, under the section 8 rule (p < 0.05 and at least 20 points): about 89% power for a 30-point shift, 54% for 20 points, 32% for 15, 15% for 10 (J, exact binomial from 62%; runs sharing a seed are not independent, so the true figures are lower).
 
@@ -133,12 +134,13 @@ What trusted licenses: the arena is a Sorceress potion and cast instrument, trus
 
 ## Findings outside the arena question
 
-- Town portal failures (M, stored bot logs, lab lead's notes): 'd2d town portal attempt failed' 1580 lines in 419 arena runs (3.77 per run; the recheck alone 662 in 180 runs).
-  - Errors: 1283 (81%) 'context canceled (read|write unix ...d2d.sock: i/o timeout)'; 144 'dNd portal: the player is dead, the click cannot work'; 125 'cast cancelled before click' (other); 15 'portal cast cancelled (character died)'; 10 'no object after the click'.
-  - Retries by try number: 1: 763, 2: 409, 3: 408. Per hero 3.45 to 4.09 per run; per stage 3.4 to 4.5 per run, so the stage does not drive it.
-  - 'use-item verb unavailable, clicking' 756 lines (1.8 per run), entered right after the same socket timeout: not a missing verb. 'no town portal: taking the waypoint to town' 113 in 419 arena runs (152 in 30 slow-hero runs).
-  - Earned arms show the same lines (mn3 Paladin arms 5 to 16 failed each, 50 to 85% the same timeout; mn7 Sorceress 78 failed in 2 arms) at about 5 to 30 times lower rate per game minute, so it is not an arena artefact.
-  - Related cards: TASK-75937 (voiddoor, the shut-door loop with no town portal), TASK-75939 (barracksexit, merged), TASK-75950 (portalio). Real bug found by the lab, fix with lane-bot.
+- CORRECTED 2026-12-26 (eighth pass). Earlier claim, kept visible: ~~'d2d town portal attempt failed' 1580 lines in 419 arena runs, 81% 'd2d.sock i/o timeout', a real bug found by the lab, fix with lane-bot; the earned-arm lines reproduced at 5 to 30 times lower rate, so not an arena artefact.~~ Why it is wrong: the 81% family is mostly run-shutdown noise, not an in-run bug.
+- Corrected finding (M, lab lead's notes; 60 arena runs, kit-hp4mp4-pk4, at a tree with the portalstep diagnostic, e3020cb20a):
+  - 'd2d town portal attempt failed' 208 lines, 3.47 per run. 161 (77%) are 'key i' with [cause: terminated signal received], all in the last 60 s of the run log, plus 4 'move' with the same cause. The bench SIGTERMs the bot at the boss kill or first death, and the run context cancel shows as an i/o timeout.
+  - In-run failures are about 0.8 per run: player dead 14, cancelled with nothing clicked 14, itemat [cause: bot: safety crowd-abandon] 7, character died 4, no object after the click 3, safety town-portal 1.
+  - 'use-item verb unavailable' 108 lines: 56 terminated signal, 52 empty err.
+  - Conclusion, agreed with lane-bot: mostly shutdown noise; in-run failures about 0.8 per run, by design per lane-bot. TASK-75950 (portalio) is retitled shutdown noise vs in-run, no bug. TASK-75937 (voiddoor) and TASK-75939 (barracksexit, merged) stand on their own causes.
+  - The earned-arm comparison (the 5 to 30 times lower rate on mn3 and mn7) is PENDING a fresh earned arm at a portalstep tree, because those logs predate the cause tag.
 - No further real question for the arena was found among the dark Sorceress cast and potion knobs.
 
 ## 10. Tool fixes owed
@@ -164,3 +166,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: fifth pass. K3 potion gap NOT SEPARATED and NOT EXERCISED (62% vs 58%, drink rate unchanged); only K1 is a known-bad. leaveTime panel RUNNING, PENDING.
 - 2026-12-26: sixth pass. leaveTime panel NOT SEPARATED (60% vs 60%) and INERT in the arena by design; says nothing about leaveTime at the boss. Town-portal failure lines noted as a finding outside the arena question.
 - 2026-12-26: seventh pass. Town portal failure counts expanded (1580 lines in 419 arena runs, 81% socket timeout, also on Earned arms); cards TASK-75937, TASK-75939, TASK-75950 named; fix with lane-bot.
+- 2026-12-26: eighth pass, CORRECTION. The seventh-pass finding that town portal failures were a real in-run bug (81% socket timeout) is withdrawn: with the portalstep cause tag 77% are terminated-signal at run shutdown and in-run failures are about 0.8 per run, by design per lane-bot. Earned-arm comparison PENDING a fresh arm at a portalstep tree. Struck text kept in the findings section.
