@@ -14,12 +14,12 @@ priority: high
 ordinal: 69194000
 card: "livepolicy"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
-branch: agent/board-1221j
+branch: agent/livepol
 lane: waiting-owner
 lane_note: "OWNER DECIDED 2026-12-21: play-change merged cards (bot, combat, nav, town, pickit, plan, game) stay Verify with a docs/live-checks.md row; all other all-ticked cards close Done. The policy doc does not exist yet, so AC #1 stays open until it is written."
 verify: live
 verified: U
-result: "not started: card only; owner decision 2026-12-21 recorded in lane_note (play-change merged cards stay Verify with a live-checks row, all other all-ticked cards close Done); policy doc not written"
+result: "policy doc written (docs/process/live-checks-policy-2026-12-21.md, AC #1, not verified live); AC #2 (ops patch spec) and AC #3 (live check, not verified live) stay open; owner decision 2026-12-21 in lane_note"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "the next 5 queue merges of all-ticked play-change cards each leave a docs/live-checks.md row (or stay Verify), per the owner's decided rule"
@@ -37,7 +37,7 @@ Stage 2 of the process wave needs a policy. A merged card with every box ticked 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Owner answers the QUESTION in lane_note; the policy (which cards need a live-checks row, how the row is written) is a doc here
+- [x] #1 Owner answers the QUESTION in lane_note; the policy (which cards need a live-checks row, how the row is written) is a doc here
 - [ ] #2 Ops patch spec for auto_done.py (live_rows rule) written as the exact change list, not applied
 - [ ] #3 Live check: the next 5 queue merges of all-ticked play-change cards each leave a docs/live-checks.md row (or stay Verify), per the owner's decided rule (live check)
 <!-- AC:END -->
