@@ -1,8 +1,8 @@
 # Lab trust report: what the harness can and cannot see
 
-> status: current (card labtrust, TASK-75936, third pass 2026-12-26). Facts from the lab lead's run records, the trust arena design review and an independent review of this report, all of 2026-12-26. Docs only, not run live by this card. Append later entries to the Update log at the bottom.
+> status: current (card labtrust, TASK-75936, fourth pass 2026-12-26). Facts from the lab lead's notes and run records, the trust arena design review and an independent review of this report, all of 2026-12-26. Docs only, not run live by this card. Append later entries to the Update log at the bottom.
 
-Short version: on the manifest path the cap, the stall block and the minute-600 stop have each fired as designed in the few arms that tested them (cap 5 arms, stall 1, stop 2). The door bench path has none of the three. The door bench on the slow campaign hero (`sorc-earned-before-andariel-2730`) cannot tell a good bot from a bad one. A different arena (fast Sorceress heroes with a pack-buffer ladder) discriminated on 12-22; it is not yet re-measured at today's bot binary, and repeatability has not been measured on the arena heroes (it is weaker on the slow hero and the Paladin). Until the arena is re-measured and the acceptance rule in section 8 passes, no kill-rate or variant claim comes from the door bench.
+Short version: on the manifest path the cap, the stall block and the minute-600 stop have each fired as designed in the few arms that tested them (cap 5 arms, stall 1, stop 2). The door bench path has none of the three. The door bench on the slow campaign hero (`sorc-earned-before-andariel-2730`) cannot tell a good bot from a bad one. A different arena (fast Sorceress heroes with a pack-buffer ladder) is trusted descriptively for effects of about 30 points or more in kill per started run, at this bot binary, for a Sorceress Fire Ball pack-buffer and cast lever, as calibration only (CHEATED, stage-written; not play evidence). The recheck FAILED the written rule (section 4), the repeat probe holds on a fast hero (section 5), and the sabotage panel found one working must-fail (K1, section 8). The 15 to 30 point band is untested. No kill-rate or variant claim comes from the slow-hero door bench.
 
 Tags: M recomputed from stored run records, J reasoned, PENDING a run is not finished. M tags in this file are taken from the lab lead's records and the reviews; this card recomputed nothing. Kill means the runner's verdict (status GREEN), the one definition used here. "Pin" means the bot binary (bot_sha256); the engine pin e882f88b did not change between 12-22 and 12-26.
 
@@ -56,19 +56,28 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 
 - Per hero at pk4: sxm3010 4/10, sxn3010 6/10, sxo3010 9/10 (heterogeneity p 0.065, M). Same heroes in every arm; a stratified test costs nothing.
 - Binary kill per started run separates the rung pairs at least as well as the boss-damage score (5 of 6 pairs by the runner verdict, three of them by a hair; M). Life lost wins 2 of 6. The kill bit is used because it is no worse and simpler.
-- Today's bot binary NOT yet re-measured: the recheck (hp4mp4, pk4, pk8, 60 per arm) started 18:48 EST on 12-26 in doorbench-TRUST and is PENDING. No result is written here.
+- Recheck at today's bot binary (tip 4f10016767, blocks baseline+slot2, 60 started per arm, 0 harness faults, 0 leveler-kill, 4 no-engage; M, lab lead's notes), runner verdict:
+
+| Rung | Kills | Rate (Wilson) |
+|---|---|---|
+| hp4mp4 | 27/60 | 45% (33-58) |
+| pk4 | 37/60 | 62% (49-73) |
+| pk8 | 47/60 | 78% (66-87) |
+
+  Rule check: pk4 inside 30-80% PASS; order hp4mp4 < pk4 < pk8 PASS; non-overlapping Wilson FAIL for both adjacent pairs; DIFFERENT (p < 0.05 and at least 20 points) FAIL for both (17 points each, Fisher p 0.099 and 0.072); hp4mp4 vs pk8 is 33 points, p < 0.001. A/A, pk4 19/30 vs pk4@slot2 18/30: -3 points, 95% interval about -28 to +21, Fisher 1.0, NOT DIFFERENT (rules out artefacts of about 25 points or more only). Per hero at pk4: sxm3010 12/20, sxn3010 11/20, sxo3010 14/20. Control blocks differ by 20 points inside one arm of the panel (20/30 vs 14/30), so use both blocks.
+  Verdict: FAIL as written. The curve is compressed from 12-22 (27/63/100 to 45/62/78). This is a descriptive re-measurement, not a pre-registered test (section 8).
 - Labels: the stage write is CHEATED, and the staged Super potions are not obtainable at this point of play (IMPOSSIBLE under the test-character rule). The run records do not carry that word: they say setup EARNED, label Unverified, and a belt-only or life-only stage (kit-hp4, kit-hp4mp4, potions-low, half-life) has no tag at all. Select staged runs by the row's pre.bench_stage, never by setup or tags. The arena calibrates the instrument; it is not evidence about play.
 - Every door run records tree_clean false, on_main false, seed_registered false, which is why all are Unverified. The RUN.txt tip line therefore does not identify the code that ran; bot_sha256 does.
 - Sample size at 60 per arm, under the section 8 rule (p < 0.05 and at least 20 points): about 89% power for a 30-point shift, 54% for 20 points, 32% for 15, 15% for 10 (J, exact binomial from 62%; runs sharing a seed are not independent, so the true figures are lower).
 
-## 5. Repeatability: not measured on the arena
+## 5. Repeatability: holds on a fast hero with one binary; open on the slow hero and the Paladin
 
 - 12-22, fast heroes: one bot binary (726329475b) run in two batches gave the same virtual length (to 0.2 minutes) in 30 of 30 runs and the same verdict in 29 of 30 (M). The two tips differ only in docs and backlog files.
+- 12-26 repeat probe (sxo3010, pk4, seeds 7500 to 7504, same tip, same binary, two runs, parallel 2; M, lab lead's notes): run length identical within 0.1 virtual minutes in 4 of 5 (5.64/5.65, 33.54/33.45, 7.44/7.45, 21.39/21.38); seed 7503 differs (4.95 vs 9.32). Runner verdict identical in 4 of 5. Seed 7503 is GREEN in one run and RED in the other although the boss-killed record says killed in both: a kill-definition bug (card TASK-75944 doorkill). "Repeatability lost" is therefore NOT supported on the arena. The parallel-1 vs parallel-6 variant was not run.
 - 12-22, slow hero, one binary, baseline vs fireball: 7 of 10 identical; the three long runs diverged (M).
-- 12-26, one binary, baseline vs noop-a: slow hero 2 of 10 identical, Paladin 0 of 10 (M). There is no 12-22 Paladin pair on one binary to compare with, and no fast-hero pair today.
-- Seeds still carry information today: 18 of 78 same-seed pairs on the slow hero have identical length, and VOID status agrees at phi 0.49; kill verdicts agree at phi 0.10 overall, 0.32 on one binary (M).
-- Cause of the drop on the slow hero and the Paladin: unknown. The same-binary repeat probe on a fast hero (same hero, seed, variant and binary; parallel 1 vs 6; today's binary vs 726329475b) is RUNNING, result PENDING, and decides this section.
-- Consequence: keep the paired design. Analyse unpaired and hero-stratified until the probe passes, and read intervals as too narrow, because runs that share a seed are not independent.
+- 12-26, one binary, baseline vs noop-a: slow hero 2 of 10 identical, Paladin 0 of 10 (M). The cause is unknown and stays open for the slow hero and the Paladin.
+- Seeds still carry information: 18 of 78 same-seed pairs on the slow hero have identical length, and VOID status agrees at phi 0.49 (M).
+- Consequence: keep the paired design; analyse hero-stratified and read intervals as too narrow, because runs that share a seed are not independent.
 
 ## 6. Manifest nights and harness parts
 
@@ -92,20 +101,27 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 
 ## 8. What would make the lab trusted
 
-Status: the ladder recheck is running (doorbench-TRUST, started 18:48 EST); nothing else has run. Order: repeat probe, recheck at today's bot binary, then the arena row, one reader and the trust set.
+Status: the ladder recheck, the repeat probe and the sabotage panel (K1, K2) have run (sections 4, 5 and below). K3 (combat.potionGapMs 3000) is being run next: PENDING. The arena row, the one reader and the trust set are not built.
 
-Pre-registration, stated honestly. Fixed before any TRUST result was read: the 3 fast heroes, blocks baseline+slot2, arms hp4mp4/pk4/pk8, the first (30-per-cell) rule. NOT fixed before: the amendment (VOID as non-kill, 60 per arm, 30-80% band, Wilson non-overlap) was written 18:57 EST after 31 of the first 38 started runs had finished; the single-kill definition and the power figures were fixed after that too. This recheck is therefore NOT a pre-registered test; it is a descriptive re-measurement. The rule for the next set goes into git with its hash before the first run (the driver should refuse to start without it: card to be filed). Re-run rule: one attempt per bot binary; a failed set is reported as failed; a second attempt needs a fresh seed block and is labelled second attempt.
+Pre-registration, stated honestly. Fixed before any TRUST result was read: the 3 fast heroes, blocks baseline+slot2, arms hp4mp4/pk4/pk8, the first (30-per-cell) rule. NOT fixed before: the amendment (VOID as non-kill, 60 per arm, 30-80% band, Wilson non-overlap) was written 18:57 EST after 31 of the first 38 started runs had finished; the single-kill definition and the power figures were fixed after that too. This recheck is therefore NOT a pre-registered test; it is a descriptive re-measurement. The recheck of section 4 is the descriptive re-measurement meant here. The rule for the next set goes into git with its hash before the first run (the driver should refuse to start without it: card to be filed). Re-run rule: one attempt per bot binary; a failed set is reported as failed; a second attempt needs a fresh seed block and is labelled second attempt.
 
 Acceptance for the next set (60 started runs per arm, 3 hero keys x 20 seeds, blocks baseline and slot2). Kill: runner status GREEN; leveler-kills are non-kills (section 3). DIFFERENT: hero-stratified two-sided test p < 0.05 and a pooled difference of at least 20 points; otherwise NOT SEPARATED. One bot_sha256, one d2d_sha256.
 
 1. Arena baseline pk4 between 30% and 80%; pk4 vs pk8 and pk4 vs hp4mp4 each DIFFERENT, in the 12-22 directions.
 2. A/A (pk4 vs pk4 under a second label, same seeds, interleaved): reported as the difference with its 95% interval, not as a pass. Fail if DIFFERENT. One night shows only that the harness adds less than about 25 points (a 10-point artefact passes 85% of the time); keep a tally per night.
 3. Repeat on blocks slot3 and slot4: NOT SEPARATED and inside 20 points.
-4. A knob-based known-bad (K1 cast gap or K2 pack drink off) reads DIFFERENT with the treatment lower, a mechanism check shows the knob changed behaviour, and one confirming run on a fresh block agrees. Without it the label "trusted for knob-sized changes" is not given; the arena is "trusted for kit-sized changes only" and its header says so.
+4. A knob-based known-bad (K1 cast gap; K2 is NOT EXERCISED) reads DIFFERENT with the treatment lower, a mechanism check shows the knob changed behaviour, and one confirming run on a fresh block agrees. Met by K1 on this binary (panel below); without it the arena would be "trusted for kit-sized changes only".
 5. Guards: harness faults at most 5% of an arm and within 3 runs between arms; writes after start 0 apart from the declared stage; belt and pack counts at the first boss decision printed per arm; five same-seed repeats per batch with the count of identical lengths.
 6. A perfect arena still fails this set about four times in ten (J), so a second attempt is expected; it follows the re-run rule above.
 
-Passing licenses one sentence: at this bot binary the door bench on these three keys can see a change of about 25 points or more in kill per started run, in a Sorceress Fire Ball fight where the pack potion buffer is the lever. It licenses nothing about play, balance, a release, another class, a smaller effect or another bot binary. Until then, door bench output is mechanics evidence (does it run, cap, stall), not play evidence.
+Sabotage panel (tree 4b709fa269, 60 started per arm, control rerun in the same batch; M, lab lead's notes): control kit-hp4mp4-pk4 34/60 = 57%.
+- K1 pk4-slow-cast (combat.castGapMs 1200): 15/60 = 25%, 32 points lower, Fisher p 0.0007, DIFFERENT; mechanism exercised (casts per second 0.70 vs 1.01). PASS.
+- K2 pk4-no-pack-drink (combat.fightRefillN 0 + combat.packDrinkPct 0): 40/60 = 67%, +10 points, p 0.35, NOT SEPARATED and NOT EXERCISED (pack drinks per run 9.5 vs 10.7): those knobs do not switch off pack drinking, another path drinks. Gives no information; a note goes to the hero lane.
+- K3 (combat.potionGapMs 3000): PENDING, being run next.
+
+Standing must-fail: K1 combat.castGapMs 1200 on pk4, 60 started per arm over both blocks (baseline+slot2). One block cannot resolve 20 points (control blocks read 20/30 vs 14/30).
+
+What trusted licenses: the arena is a Sorceress potion and cast instrument, trusted for effects of about 30 points or more in kill per started run, at this bot binary, Sorceress Fire Ball with the pack-buffer and cast lever. It is CHEATED (stage-written), calibration only, not play evidence. The 15 to 30 point band is untested. It licenses nothing about play, balance, a release, another class, a smaller effect or another bot binary. The slow-hero door bench stays frozen; its output is mechanics evidence (does it run, cap, stall).
 
 ## 9. Not covered yet
 
@@ -122,6 +138,8 @@ Card to be filed: reportfix.
 - It prints a stopped arm (no rc line) as running.
 - It does not refuse mixed tips or binaries, has no per-hero table and no test, and its kill is the assert, not the runner verdict.
 - `doorbench.sh summary` undercounts VOID (section 3).
+- The arena trust set (arenareport card TASK-75942, a future `tools/provingground/arena.py`) must include the K1 must-fail with the 60-per-arm, both-blocks rule.
+- The kill-definition bug of card TASK-75944 (doorkill): GREEN and RED for the same boss-killed record (section 5).
 
 ## Update log
 
@@ -130,3 +148,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: report created. mn7 PENDING. VOID fixes (TASK-75937, TASK-75938) not started.
 - 2026-12-26: second pass. Door-bench verdict narrowed to the 2730 hero; fast-hero ladder named as candidate arena; VOID counted as non-kill; repeatability loss recorded. Ladder recheck at today's pin and repeat probe PENDING.
 - 2026-12-26: third pass after an independent review: BAD baseline corrected, one kill definition (runner GREEN), leveler-kill class, repeatability section reworded, section 8 rule restated and the recheck marked as not pre-registered, mn7 recorded as done, section 10 added. Recheck and same-binary repeat probe PENDING.
+- 2026-12-26: fourth pass, results in. Ladder recheck FAILED the written rule (45/62/78%, compressed from 27/63/100; descriptive, not pre-registered). Repeat probe: holds on a fast hero (4 of 5 identical), seed 7503 exposed the doorkill bug. Sabotage panel: K1 PASS (25% vs 57%), K2 NOT EXERCISED, K3 PENDING. Trusted descriptively for effects of about 30 points or more.
