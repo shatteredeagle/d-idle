@@ -7,11 +7,11 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-26T23:47:00Z'
-updated_date: '2026-12-26T23:56:00Z'
+updated_date: '2026-12-27T00:03:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: high
 ordinal: 69419000
