@@ -1,7 +1,7 @@
 ---
 id: TASK-1254
 title: 'dark-bot.arbiterFamilies: dark-launch knob bot.arbiterFamilies (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
@@ -21,8 +21,8 @@ owns:
   - "data/darklaunch/bot.arbiterFamilies.json"
 exclusive: []
 contracts: []
-lane: next
-lane_note: "backlog cleanup 2026-12-20: ledger row bot.arbiterFamilies is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-17 is past; enabled rows do not fail the ledger check (only dark and trial do), but the date is stale. Recommendation (coordinator, owner of the row): decide together with bot.arbiterControl (TASK-1253); the mask default 3 is already the code default."
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description

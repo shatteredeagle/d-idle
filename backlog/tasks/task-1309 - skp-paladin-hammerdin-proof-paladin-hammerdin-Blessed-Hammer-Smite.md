@@ -1,7 +1,7 @@
 ---
 id: TASK-1309
 title: 'skp-paladin-hammerdin: proof paladin hammerdin: Blessed Hammer, Smite, ...'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-29T18:50:00Z'
@@ -17,7 +17,8 @@ priority: medium
 ordinal: 614000
 card: "skp-paladin-hammerdin"
 branch: agent/skillmatrix
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ship: on
 evidence: "run: loadout.paladin-hammerdin-guide-cheated seed 11 (CHEATED, 1 seed): Blessed Hammer 827 and Smite 153 kills, Concentration 1 aura line; docs/probes/skill-proof-assassin-paladin-2026-12-01.md section 2"
 verify: live

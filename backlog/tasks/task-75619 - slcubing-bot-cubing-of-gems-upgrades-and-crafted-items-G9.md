@@ -1,7 +1,7 @@
 ---
 id: TASK-75619
 title: 'slcubing: bot cubing of gems, upgrades and crafted items (G9)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:40:00Z'
@@ -15,7 +15,8 @@ ordinal: 69340000
 card: "slcubing"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slcubing
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

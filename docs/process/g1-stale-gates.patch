@@ -1,0 +1,65 @@
+diff --git a/release/gates.json b/release/gates.json
+index 61ce6507cf..749cd828e8 100644
+--- a/release/gates.json
++++ b/release/gates.json
+@@ -7,11 +7,55 @@
+   "gates": [
+     {
+       "id": "G1",
+-      "title": "WAIVED for 0.1.10 (owner 2026-12-15): Andariel kill, 8 of 10 seeds per class, bot-equipped, measured-run paths; and the earned Act 1 gate (5 of 10)",
+-      "files": [
+-        "docs/probes/waiver-G1-0.1.10-2026-12-15.md"
+-      ],
+-      "marker": "^GATE G1: (MET|WAIVED)"
++      "title": "Andariel kill, 8 of 10 earned per class on fresh seeds, per class MET | STALE | MISSING (owner 2026-12-27; STALE = cleared on an older pin, impact note says must be re-run: rc warns, stable blocks)",
++      "marker": "^GATE G1: MET",
++      "classes": [
++        {
++          "class": "Amazon",
++          "files": [
++            "docs/probes/g1-amazon-*.md"
++          ]
++        },
++        {
++          "class": "Assassin",
++          "files": [
++            "docs/probes/g1-assassin-*.md"
++          ]
++        },
++        {
++          "class": "Barbarian",
++          "files": [
++            "docs/probes/g1-barbarian-*.md"
++          ]
++        },
++        {
++          "class": "Druid",
++          "files": [
++            "docs/probes/g1-druid-*.md"
++          ]
++        },
++        {
++          "class": "Necromancer",
++          "files": [
++            "docs/probes/g1-necromancer-*.md"
++          ]
++        },
++        {
++          "class": "Paladin",
++          "files": [
++            "docs/probes/g1-paladin-current-tip-2026-12.md"
++          ],
++          "marker": "^Result: 10 of 10 kills",
++          "pin": "cf5d8010d9",
++          "impact_note": "docs/probes/g1-impact-paladin-2026-12-27.md"
++        },
++        {
++          "class": "Sorceress",
++          "files": [
++            "docs/probes/g1-sorceress-*.md"
++          ]
++        }
++      ]
+     },
+     {
+       "id": "G2",
