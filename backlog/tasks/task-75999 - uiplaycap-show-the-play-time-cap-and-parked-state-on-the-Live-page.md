@@ -1,7 +1,7 @@
 ---
 id: TASK-75999
 title: 'uiplaycap: show the play-time cap and parked state on the Live page'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:41:00Z'
@@ -35,6 +35,7 @@ owns:
   - "docs/ui-playcap.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 23:35'
 ---
 
 ## Description

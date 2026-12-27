@@ -863,6 +863,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
 - [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux,...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
+- [ui-playcap.md](ui-playcap.md): UI: the play-time cap card (card uiplaycap, TASK-75999)
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 - [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
