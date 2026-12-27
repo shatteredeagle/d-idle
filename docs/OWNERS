@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+GLOSSARY.md  credit-runner  g1gloss
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -209,6 +210,7 @@ docs/d2d-container/design.md  credit-runner  tsdocs
 docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decisions.md  credit-runner  g1gloss
 docs/decomp-queue.md  credit-runner  decompq
 docs/decomp-queue.md  credit-runner  pr855closed
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -245,6 +247,7 @@ docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
 docs/probes/firebladeprobe-2026-12-22.md  credit-runner  firebladeprobe
+docs/probes/g1-impact-paladin-2026-12-27.md  credit-runner  impactpal
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/hash-classdata-2026-12-22.md  credit-runner  hashclassdata
 docs/probes/herostat-live-2026-12.md  live-agent  herostatlive
@@ -264,11 +267,13 @@ docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
+docs/process/cut-0.1.11-checklist.md  credit-runner  rel0111fold
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/releases/0.1.11.md  credit-runner  rel0111fold
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
@@ -355,10 +360,13 @@ internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
+internal/combat/decisionlog.go  credit-runner  decisionlog
+internal/combat/decisionlog_test.go  credit-runner  decisionlog
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/escapelog.go  credit-runner  escapetotal
 internal/combat/escapelog_test.go  credit-runner  escapetotal
 internal/combat/fight.go  credit-runner  amakite
+internal/combat/fighter.go  credit-runner  decisionlog
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
 internal/combat/portalverb.go  credit-runner  portalio
@@ -512,8 +520,6 @@ internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
-internal/scenario/doorbench.go  credit-runner  doorkill
-internal/scenario/official.go  credit-runner  doorkill
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/slnecroab_test.go  live-agent  necro-ab
@@ -567,6 +573,9 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarreap
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/andyrecert_drain_test.sh  credit-runner  sidecarreap
+tools/provingground/arena.py  credit-runner  arenapool
+tools/provingground/arena_test.py  credit-runner  arenapool
+tools/provingground/arms.txt  credit-runner  armsg1
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
@@ -616,6 +625,9 @@ tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
+ui/test/characters_replay_test.dart  credit-runner  uigoldlive
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/goldens/linux/live_data.png  credit-runner  uigoldlive
+ui/test/goldens/linux/live_disconnected.png  credit-runner  uigoldlive
 ui/test/sse_test.dart  credit-runner  uiclient
 # END GENERATED OWNERS

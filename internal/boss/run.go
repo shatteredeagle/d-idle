@@ -36,6 +36,9 @@ type Opts struct {
 	// PullMinPotions (knob boss.pullMinPotions, card paldoorknob [dark-launch]) replaces PullMinPotions of the picked row when that row
 	// is marked pullMinPotionsTunable; 0 = the row value.
 	PullMinPotions int
+	// RetreatPct (knob boss.retreatPct, card retreatline [dark-launch]) replaces RetreatPct of the picked row when that row is marked
+	// retreatPctTunable; 0 = the row value.
+	RetreatPct int
 	// BarbDoor (knob boss.barbDoor, card barbdoor [dark-launch]) gives a row with doorKnobPotions its restock visit and door potion line.
 	BarbDoor bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.

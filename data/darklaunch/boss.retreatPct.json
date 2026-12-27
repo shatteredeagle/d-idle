@@ -1,0 +1,18 @@
+{
+ "name": "boss.retreatPct",
+ "built_by": "retreatline",
+ "dark_since": "2026-12-27",
+ "why_off": "Default 0 keeps the row value (Sorceress Andariel retreat line 40). Owner chose the test 2026-12-27 (portal safety design, option B); effect is U until the earned nights read it. Moves the CFG hash only when set.",
+ "enable_criteria": "Earned arms (about 6 per option, one option per night): clusters of failed town portal tries followed by a death within 20 s (baseline 10 of 41, mn8) and deaths per virtual minute fall with the knob at about 50 against 0; no rise in retreat trips per run beyond maxTrips. Then write the winning value into the Sorceress row of encounters.json and retire the knob.",
+ "owner": "owner",
+ "default_if_silent": "keep",
+ "reviewed_on": "2026-12-27",
+ "review_by": "2027-01-27",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "boss",
+  "window": "2h"
+ },
+ "note": "Card retreatline. Applies only to encounter rows marked retreatPctTunable (the Sorceress Andariel row). Needs boss.retreat 1 (the staged retreat is off by default). Test value about 50."
+}
