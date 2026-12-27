@@ -1,10 +1,13 @@
 ---
 id: TASK-75962
-title: 'reboot: owner runbook and tools/lanes/bootstrap.sh to restart coordinator and all lanes after a host reboot'
-status: Proposed
+title: >-
+  reboot: owner runbook and tools/lanes/bootstrap.sh to restart coordinator and
+  all lanes after a host reboot
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T14:34:00Z'
+updated_date: '2026-12-27T17:31:00Z'
 labels:
   - ops
   - feature
