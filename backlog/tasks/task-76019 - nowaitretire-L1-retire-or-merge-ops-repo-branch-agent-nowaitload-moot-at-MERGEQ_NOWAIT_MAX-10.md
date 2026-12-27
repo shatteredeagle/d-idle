@@ -17,6 +17,8 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/nowaitretire
 lane: next
 verified: U
+result: "Recommend retire; branch not in master, merges clean, moot at MERGEQ_NOWAIT_MAX=10; owner delete command in docs/process/nowaitload-decision-2026-12-27.md. Docs only, not verified live."
+evidence: "ops repo: git log, rev-list --left-right --count, diff --stat/diff, merge-tree --write-tree (exit 0), git show master:tools/mergeq.py"
 owns:
   - "docs/process/nowaitload-decision-2026-12-27.md"
 exclusive: []
@@ -31,5 +33,5 @@ Fable L1.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc compares agent/nowaitload (ops repo ~/code/d2lod-ops: 2 ahead, 22 behind master at 12-27) with MERGEQ_NOWAIT_MAX=10 now set and the cifast changes; recommends retire or merge with the reason (V/U); if retire, gives the exact owner command to delete the branch (do not delete it); nothing in the ops repo is changed
+- [x] #1 Doc compares agent/nowaitload (ops repo ~/code/d2lod-ops: 2 ahead, 22 behind master at 12-27) with MERGEQ_NOWAIT_MAX=10 now set and the cifast changes; recommends retire or merge with the reason (V/U); if retire, gives the exact owner command to delete the branch (do not delete it); nothing in the ops repo is changed
 <!-- AC:END -->
