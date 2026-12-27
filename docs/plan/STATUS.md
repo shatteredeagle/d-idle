@@ -478,6 +478,7 @@
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | pr855closed | proposed | - | `docs/decomp-queue.md`<br>`docs/upstream/MAINTAINER-INDEX.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/upstream/verifier-ladder2-2026-12-23.md`<br>`docs/upstream/pr921-modding-review-DRAFT.md` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
+| reboot | proposed | - | `docs/process/reboot-runbook.md`<br>`tools/lanes/bootstrap.sh`<br>`tools/lanes/bootstrap_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | decisionlog | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/decisionlog_test.go`<br>`internal/combat/fighter.go` | - |
 | uigoldlive | proposed | - | `ui/test/characters_replay_test.dart`<br>`ui/test/goldens/linux/live_data.png`<br>`ui/test/goldens/linux/live_disconnected.png` | - |
@@ -538,6 +539,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8575b8487b 12-27 12:17 `Merge agent/reboot: Merge branch 'main' into reboot` (reboot)
+- 7231b9054f 12-27 12:13 `Merge branch 'main' into reboot` (-)
 - 7745e5e53a 12-27 12:02 `Merge agent/g1gloss: Merge branch 'main' into g1gloss` (g1gloss)
 - 7d6f4cdd98 12-27 12:02 `Merge agent/rel0111fold: Merge branch 'main' into rel0111fold` (rel0111fold)
 - 8a62da88d9 12-27 11:57 `Merge branch 'main' into g1gloss` (-)
@@ -546,6 +549,4 @@
 - cecc618198 12-27 11:53 `Merge agent/armsg1: Merge branch 'main' into armsg1` (armsg1)
 - bc716f268b 12-27 11:48 `Merge branch 'main' into impactpal` (-)
 - 4e1236e55e 12-27 11:48 `Merge branch 'main' into armsg1` (-)
-- 93131a18a9 12-27 11:41 `Merge agent/g1consist: Merge branch 'main' into g1consist` (g1consist)
-- 39ce2768bb 12-27 11:33 `Merge branch 'main' into g1consist` (-)
 <!-- statusgen:end -->

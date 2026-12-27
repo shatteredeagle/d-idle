@@ -272,7 +272,9 @@ docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
+docs/process/lane-supervisor.md  credit-runner  reboot
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
+docs/process/reboot-runbook.md  credit-runner  reboot
 docs/releases/0.1.11.md  credit-runner  rel0111fold
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
@@ -563,6 +565,8 @@ tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/emu/taunt_r4.py  credit-runner  taunt-r4
 tools/emu/taunt_r4.sh  credit-runner  taunt-r4
+tools/lanes/bootstrap.sh  credit-runner  reboot
+tools/lanes/bootstrap_test.sh  credit-runner  reboot
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
