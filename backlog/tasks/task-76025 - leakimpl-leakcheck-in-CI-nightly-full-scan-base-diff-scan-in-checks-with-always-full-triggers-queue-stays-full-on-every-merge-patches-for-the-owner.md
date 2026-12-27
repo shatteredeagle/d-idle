@@ -1,7 +1,7 @@
 ---
 id: TASK-76025
 title: 'leakimpl: leakcheck in CI: nightly full scan, -base diff scan in checks with always-full triggers, queue stays full on every merge (patches for the owner)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:38:00Z'
@@ -27,6 +27,7 @@ owns:
   - "docs/ci.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 22:03'
 ---
 
 ## Description
