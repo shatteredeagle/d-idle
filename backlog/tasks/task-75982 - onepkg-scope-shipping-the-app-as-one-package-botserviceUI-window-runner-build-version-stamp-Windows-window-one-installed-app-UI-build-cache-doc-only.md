@@ -1,10 +1,14 @@
 ---
 id: TASK-75982
-title: 'onepkg: scope shipping the app as one package (bot+service+UI window): runner build, version stamp, Windows window, one installed app, UI build cache (doc only)'
-status: To Do
+title: >-
+  onepkg: scope shipping the app as one package (bot+service+UI window): runner
+  build, version stamp, Windows window, one installed app, UI build cache (doc
+  only)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:37:00Z'
+updated_date: '2026-12-27T19:17:00Z'
 labels:
   - ops
   - research
