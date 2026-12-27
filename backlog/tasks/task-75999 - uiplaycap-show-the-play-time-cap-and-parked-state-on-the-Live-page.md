@@ -17,6 +17,8 @@ no_milestone: "owner go 2026-12-27 via coordinator; post-0.1.11"
 branch: agent/uiplaycap
 lane: next
 verified: U
+result: "merged-not-verified-live: card, model, tests (60 min and 10 h) and Linux goldens done; app.dart wiring is a patch for the integrator (docs/ui-playcap.md); not verified live; macOS goldens and ui-gates not run"
+evidence: "flutter test test/playcap_test.dart test/playcap_golden_test.dart green on the Linux SDK"
 owns:
   - "ui/lib/panels/live.dart"
   - "ui/lib/panels/playcap_card.dart"
@@ -40,7 +42,7 @@ Owner go (popup 2026-12-27, ADR 0036 audit): ui/lib has no playcap reference; on
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Live page shows the cap state from GET /api/playcap: running (time since last action, remaining), soon, parked (since, why, hint) and off/503 (nothing shown); cap minutes read from data, never a literal (ADR 0041)
-- [ ] #2 Resume/Start button POSTs /api/playcap/resume via the answer listener and updates the card from the reply; tests for both builds of the state (60 min and a long cap)
+- [x] #1 Live page shows the cap state from GET /api/playcap: running (time since last action, remaining), soon, parked (since, why, hint) and off/503 (nothing shown); cap minutes read from data, never a literal (ADR 0041)
+- [x] #2 Resume/Start button POSTs /api/playcap/resume via the answer listener and updates the card from the reply; tests for both builds of the state (60 min and a long cap)
 - [ ] #3 Goldens for running and parked, ui-gates.sh PASS on a Flutter SDK, tools/preflight-local.sh clean
 <!-- AC:END -->
