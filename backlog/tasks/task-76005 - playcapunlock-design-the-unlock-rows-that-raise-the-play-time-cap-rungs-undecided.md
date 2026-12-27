@@ -17,6 +17,7 @@ branch: agent/playcapunlock
 lane: next
 verified: U
 partial: true
+result: "card only, nothing built; not verified live"
 partial_reason: "card only; the design doc is the next step, started after playcap30 merges"
 owns:
   - "docs/design/playcap-unlock-rows-2026-12-27.md"
