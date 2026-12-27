@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- labtrust3: K3 result, sabotage summary, leaveTime pending <!--sg:agent/labtrust5-->
 - Merge branch 'main' into sabvars4 <!--sg:agent/sabvars4-->
 - Merge branch 'main' into sabvars3 <!--sg:agent/sabvars3-->
 - labtrust2: trust report results (ladder, probe, panel) <!--sg:agent/labtrust4-->
