@@ -478,6 +478,7 @@
 | doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
+| labtrust7 | proposed | - | `docs/process/lab-trust-report.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -531,6 +532,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 781385c40b 12-27 01:33 `Merge agent/labtrust9: labtrust7: earned-arm town portal comparison, family closed` (labtrust9)
 - 1cbcf2cf06 12-27 00:58 `Merge agent/labtrust8: labtrust6: line budget` (labtrust8)
 - 433d384fd7 12-27 00:38 `Merge agent/supquiet: Merge branch 'main' into supquiet` (supquiet)
 - e2dffdf75a 12-27 00:35 `Merge branch 'main' into supquiet` (-)
@@ -540,5 +542,4 @@
 - e0f2b8ae60 12-26 22:50 `Merge branch 'main' into portalstep` (-)
 - 3546a63f02 12-26 22:41 `Merge agent/lab-cards-2026-12-26j: portalio: lane label follows the owned files (lane-hero)` (lab-cards-2026-12-26j)
 - c1f9ce0293 12-26 22:36 `Merge agent/labtrust6: labtrust4: full town portal failure numbers` (labtrust6)
-- a31c17a01c 12-26 22:08 `Merge agent/labtrust5: labtrust3: K3 result, sabotage summary, leaveTime pending` (labtrust5)
 <!-- statusgen:end -->

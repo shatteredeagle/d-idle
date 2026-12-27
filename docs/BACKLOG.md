@@ -2583,6 +2583,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - labtrust5: correct town portal findings (shutdown noise) (TASK-75953, merged 2026-12-26, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust7-->
 - supquiet: supervise.sh loop prints no job notices in the caller''s terminal (TASK-75954, merged 2026-12-27, acceptance 3 of 4): fixed: loop sleeps go through nap() whose group redirect swallows bash's Terminated notice; test added (fails before, passes after); not verified in the owner pane <!--sg:agent/supquiet-->
 - labtrust6: repeat probe failed its pre-stated rule (TASK-75955, merged 2026-12-27, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust8-->
+- labtrust7: earned-arm town portal comparison (TASK-75956, merged 2026-12-27, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust9-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
