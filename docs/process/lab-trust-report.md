@@ -101,7 +101,7 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 
 ## 8. What would make the lab trusted
 
-Status: the ladder recheck, the repeat probe and the sabotage panel (K1, K2, K3) have run (sections 4, 5 and below). K3 has run (below); the leaveTime panel is PENDING. The arena row, the one reader and the trust set are not built.
+Status: the ladder recheck, the repeat probe and the sabotage panel (K1, K2, K3) have run (sections 4, 5 and below). K3 has run (below); the leaveTime panel has run (below). The arena row, the one reader and the trust set are not built.
 
 Pre-registration, stated honestly. Fixed before any TRUST result was read: the 3 fast heroes, blocks baseline+slot2, arms hp4mp4/pk4/pk8, the first (30-per-cell) rule. NOT fixed before: the amendment (VOID as non-kill, 60 per arm, 30-80% band, Wilson non-overlap) was written 18:57 EST after 31 of the first 38 started runs had finished; the single-kill definition and the power figures were fixed after that too. This recheck is therefore NOT a pre-registered test; it is a descriptive re-measurement. The recheck of section 4 is the descriptive re-measurement meant here. The rule for the next set goes into git with its hash before the first run (the driver should refuse to start without it: card to be filed). Re-run rule: one attempt per bot binary; a failed set is reported as failed; a second attempt needs a fresh seed block and is labelled second attempt.
 
@@ -119,7 +119,7 @@ Sabotage panel (tree 4b709fa269, 60 started per arm, control rerun in the same b
 - K2 pk4-no-pack-drink (combat.fightRefillN 0 + combat.packDrinkPct 0): 40/60 = 67%, +10 points, p 0.35, NOT SEPARATED and NOT EXERCISED (pack drinks per run 9.5 vs 10.7): those knobs do not switch off pack drinking, another path drinks. Gives no information; a note goes to the hero lane.
 - K3 (combat.potionGapMs 3000 on pk4, 60 started per arm over both blocks, control rerun interleaved, tree d5809fa3b5): control 37/60 = 62%, K3 35/60 = 58%, -4 points, Fisher p 0.85, NOT SEPARATED and NOT EXERCISED. Potions per 100 fight-seconds 3.85 vs 3.68: the drink rate did not fall. A 3000 ms gap allows about 33 drinks per 100 s and the bot drinks about 3.7, so the gap almost never binds. No conclusion about a potion-gap effect. The "median gap between potion: drank lines" measure is unusable (several log lines per drink within 0.03 s).
 - Summary: of K1, K2 and K3 only K1 (castGapMs 1200, -32 points) is a known-bad. A CT-15 orrery window overlapped the K3 panel: 1 VOID in 120 runs, no outliers.
-- leaveTime panel (combat.leaveTime 1 with castGuardMode 3, bench-only): RUNNING, result PENDING. leaveTime is inert on a staged boss fight by design (leaveTimeDecide), so the arena sees only the walk.
+- leaveTime panel (combat.leaveTime 1 vs control, both with bot.castGuardMode 3; bench-only, owner authorised for this run, nothing promoted; kit-hp4mp4-pk4 stage, 60 started per arm over both blocks, 0 harness faults): 36/60 = 60% vs 36/60 = 60%, 0 points, Fisher p 1.0, NOT SEPARATED. Mechanism: town-portal log lines per run 8.98 vs 9.58 (equal), so INERT in this arena, as expected because leaveTimeDecide returns early for a staged boss fight. Licence: says nothing about leaveTime at the boss and nothing about its cost or benefit; it is NOT "no cost". The knob still needs the paired Earned arms of its enable criterion. Benefit side, descriptive only: mean lowest life per run 39.0 vs 35.7 (+3.3, bootstrap 95% -2.4 to +9.3, includes 0).
 
 Standing must-fail: K1 combat.castGapMs 1200 on pk4, 60 started per arm over both blocks (baseline+slot2). One block cannot resolve 20 points (control blocks read 20/30 vs 14/30).
 
@@ -130,6 +130,16 @@ What trusted licenses: the arena is a Sorceress potion and cast instrument, trus
 - Seeds 7500 to 7509 have been used in nine batches since 12-22; every hero, rung and threshold here was chosen on them. A change tuned on this block is confirmed on a fresh one, and the block's VOID rate is a count of bad maps among 20 fixed maps, not a rate.
 - The runner and exp/report.py disagree on whether the seeds are registered.
 - The driver checks the engine pin by file name only; the sha256 is in results.json and the reader should print it and refuse a mix.
+
+## Findings outside the arena question
+
+- Town portal failures (M, stored bot logs, lab lead's notes): 'd2d town portal attempt failed' 1580 lines in 419 arena runs (3.77 per run; the recheck alone 662 in 180 runs).
+  - Errors: 1283 (81%) 'context canceled (read|write unix ...d2d.sock: i/o timeout)'; 144 'dNd portal: the player is dead, the click cannot work'; 125 'cast cancelled before click' (other); 15 'portal cast cancelled (character died)'; 10 'no object after the click'.
+  - Retries by try number: 1: 763, 2: 409, 3: 408. Per hero 3.45 to 4.09 per run; per stage 3.4 to 4.5 per run, so the stage does not drive it.
+  - 'use-item verb unavailable, clicking' 756 lines (1.8 per run), entered right after the same socket timeout: not a missing verb. 'no town portal: taking the waypoint to town' 113 in 419 arena runs (152 in 30 slow-hero runs).
+  - Earned arms show the same lines (mn3 Paladin arms 5 to 16 failed each, 50 to 85% the same timeout; mn7 Sorceress 78 failed in 2 arms) at about 5 to 30 times lower rate per game minute, so it is not an arena artefact.
+  - Related cards: TASK-75937 (voiddoor, the shut-door loop with no town portal), TASK-75939 (barracksexit, merged), TASK-75950 (portalio). Real bug found by the lab, fix with lane-bot.
+- No further real question for the arena was found among the dark Sorceress cast and potion knobs.
 
 ## 10. Tool fixes owed
 
@@ -152,3 +162,5 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: third pass after an independent review: BAD baseline corrected, one kill definition (runner GREEN), leveler-kill class, repeatability section reworded, section 8 rule restated and the recheck marked as not pre-registered, mn7 recorded as done, section 10 added. Recheck and same-binary repeat probe PENDING.
 - 2026-12-26: fourth pass, results in. Ladder recheck FAILED the written rule (45/62/78%, compressed from 27/63/100; descriptive, not pre-registered). Repeat probe: holds on a fast hero (4 of 5 identical), seed 7503 exposed the doorkill bug. Sabotage panel: K1 PASS (25% vs 57%), K2 NOT EXERCISED, K3 PENDING. Trusted descriptively for effects of about 30 points or more.
 - 2026-12-26: fifth pass. K3 potion gap NOT SEPARATED and NOT EXERCISED (62% vs 58%, drink rate unchanged); only K1 is a known-bad. leaveTime panel RUNNING, PENDING.
+- 2026-12-26: sixth pass. leaveTime panel NOT SEPARATED (60% vs 60%) and INERT in the arena by design; says nothing about leaveTime at the boss. Town-portal failure lines noted as a finding outside the arena question.
+- 2026-12-26: seventh pass. Town portal failure counts expanded (1580 lines in 419 arena runs, 81% socket timeout, also on Earned arms); cards TASK-75937, TASK-75939, TASK-75950 named; fix with lane-bot.
