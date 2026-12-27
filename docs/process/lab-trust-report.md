@@ -96,6 +96,7 @@ Conclusions: repeatability is NOT supported at the 4 of 5 level. A seed is not a
 
 - Cap works, late: 337 to 358 for a cap of 300, 703 to 722 for 700. Finding: a capped arm leaves a ledger line with verdict VOID (or BLOCKED at minute 0 for the sentinel), label Unverified, writes-after-start empty; it is not a judged line.
 - Stall works. Stall v2 replay (lab lead's count, not recomputed here): 20 fired, 17 true stalls, 3 fires on runs that were not stalled. A fire ends a run RED, so a benign fire costs a healthy run.
+- Sidecars: the sidecar of the last mn8 arm started, was alive while the arm ran and exited by itself, unlike the mn7 sidecars, which outlived their stopped arms. Whether a sidecar may start outside its slice and whether it stops with its arm stay open in TASK-75952 (sidecarreap).
 - Stopread fires and stops by registered name (mn7, 2 arms). It rewrites its RUN.txt lines on every poll, a stopped arm leaves no rc line, and the ledger of a stopped or capped arm has no writes-after-start value.
 - None of cap, stall or stopread exists on the door bench path (`doorbench.sh`): its only stops are kill, first death or park and a 600 virtual-minute budget.
 
@@ -131,26 +132,23 @@ Standing must-fail: K1 combat.castGapMs 1200 on pk4, 60 started per arm over bot
 What trusted licenses: the arena is a Sorceress potion and cast instrument, trusted for effects of about 30 points or more in kill per started run, at this bot binary, Sorceress Fire Ball with the pack-buffer and cast lever. It is CHEATED (stage-written), calibration only, not play evidence. The 15 to 30 point band is untested. It licenses nothing about play, balance, a release, another class, a smaller effect or another bot binary. The slow-hero door bench stays frozen; its output is mechanics evidence (does it run, cap, stall).
 
 ## 9. Not covered yet
-
 - Seeds 7500 to 7509 have been used in nine batches since 12-22; every hero, rung and threshold here was chosen on them. A change tuned on this block is confirmed on a fresh one, and the block's VOID rate is a count of bad maps among 20 fixed maps, not a rate.
 - The runner and exp/report.py disagree on whether the seeds are registered.
 - The driver checks the engine pin by file name only; the sha256 is in results.json and the reader should print it and refuse a mix.
 
 ## Findings outside the arena question
-
 - CORRECTED 2026-12-26 (eighth pass). Earlier claim, kept visible: ~~'d2d town portal attempt failed' 1580 lines in 419 arena runs, 81% 'd2d.sock i/o timeout', a real bug found by the lab, fix with lane-bot; the earned-arm lines reproduced at 5 to 30 times lower rate, so not an arena artefact.~~ Why it is wrong: the 81% family is mostly run-shutdown noise, not an in-run bug.
 - Corrected finding (M, lab lead's notes; 60 arena runs, kit-hp4mp4-pk4, at a tree with the portalstep diagnostic, e3020cb20a):
   - 'd2d town portal attempt failed' 208 lines, 3.47 per run. 161 (77%) are 'key i' with [cause: terminated signal received], all in the last 60 s of the run log, plus 4 'move' with the same cause. The bench SIGTERMs the bot at the boss kill or first death, and the run context cancel shows as an i/o timeout.
   - In-run failures are about 0.8 per run: player dead 14, cancelled with nothing clicked 14, itemat [cause: bot: safety crowd-abandon] 7, character died 4, no object after the click 3, safety town-portal 1.
   - 'use-item verb unavailable' 108 lines: 56 terminated signal, 52 empty err.
   - Conclusion, agreed with lane-bot: mostly shutdown noise; in-run failures about 0.8 per run, by design per lane-bot. TASK-75950 (portalio) is retitled shutdown noise vs in-run, no bug. TASK-75937 (voiddoor) and TASK-75939 (barracksexit, merged) stand on their own causes.
-  - The earned-arm comparison (the 5 to 30 times lower rate on mn3 and mn7) is PENDING a fresh earned arm at a portalstep tree, because those logs predate the cause tag.
+  - Earned arms, measured (M, lab lead 2026-12-27; tree origin/main b0dd0a39e4 with the portalstep diagnostic; 3 Sorceress arms of level.fresh-andariel-sorc-b, seeds 129342 to 129344, capped at virtual minute 328, 303, 301): 58 failure lines in about 935 virtual minutes (6.2 per 100): cancelled nothing clicked 16, itemat [bot: safety crowd-abandon] 12, player dead 12, itemat [bot: safety town-portal] 7, character died 7, no object after the click 4. ZERO terminated-signal lines, no 'key i' lines, 3 of 58 in the last 60 s, 'use-item verb unavailable' 0.
+  - Conclusion: the arena's 77% terminated-signal family is the arena's bench-stop path (SIGTERM at the boss kill or first death) and is absent on earned arms. The in-run classes are the same and the rate is the same order (arena about 8 per 100 virtual minutes, earned 6.2). The earlier "5 to 30 times lower on earned arms" compared shutdown noise without cause tags (mn3 and mn7 logs predate portalstep). The portal family is closed.
 - No further real question for the arena was found among the dark Sorceress cast and potion knobs.
 
 ## 10. Tool fixes owed
-
 Card to be filed: reportfix.
-
 - `exp/report.py` counts every door run as a death (the stop rule is named boss_killed_or_death).
 - It pools Paladin and Sorceress into one variant group ("baseline 13 of 16" is ten Paladin and six Sorceress runs).
 - It prints a stopped arm (no rc line) as running.
@@ -172,3 +170,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: seventh pass. Town portal failure counts expanded (1580 lines in 419 arena runs, 81% socket timeout, also on Earned arms); cards TASK-75937, TASK-75939, TASK-75950 named; fix with lane-bot.
 - 2026-12-26: eighth pass, CORRECTION. The seventh-pass finding that town portal failures were a real in-run bug (81% socket timeout) is withdrawn: with the portalstep cause tag 77% are terminated-signal at run shutdown and in-run failures are about 0.8 per run, by design per lane-bot. Earned-arm comparison PENDING a fresh arm at a portalstep tree. Struck text kept in the findings section.
 - 2026-12-27: ninth pass, CORRECTION. The fourth-pass claim that repeatability holds on a fast hero (probe 4 of 5 identical, tip 4f10016767, parallel 2) is withdrawn: the pre-stated probe at tip e3020cb20a FAILED (2 of 5 lengths, 3 of 5 verdicts, parallel 1 vs 1 and 1 vs 6) and seed 7503 alternates 6:4 between two trajectories on identical start state. Cause unknown (J: a timing race). Seed pairing buys little.
+- 2026-12-27: tenth pass. Earned-arm town portal comparison done (6.2 per 100 virtual minutes, zero terminated-signal lines): the arena's shutdown-noise family is the bench-stop path, the portal family is closed. Eighth-pass correction kept above. Sidecar note: mn8 sidecar exited by itself; mn7 sidecars outlived their arms; TASK-75952 open.
