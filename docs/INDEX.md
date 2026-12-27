@@ -89,6 +89,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [outcome.md](grills/0006-idle-vs-play-balance/outcome.md): Grill 0006 outcome: idle versus play balance
 - [prebrief.md](grills/0006-idle-vs-play-balance/prebrief.md): Prebrief for grill 0006: idle versus play balance (how much is automatic, how much is the player's)
 
+`grills/0007-unlock-ladder/`
+
+- [prebrief.md](grills/0007-unlock-ladder/prebrief.md): Prebrief for grill 0007: the unlock ladder and metaprogression (what the player earns, and how the idle...
+
 `grills/`
 
 - [grills/README.md](grills/README.md): Grills
@@ -735,7 +739,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.0.md](releases/0.1.0.md): d.idle friends release 0.1.0 (status: RE-CUT 2026-11-12 (TASK-359, agent/cut010b) from main 0f049a66 with the lock-ordering fix (TASK-358); the...)
 - [0.1.1.md](releases/0.1.1.md): d.idle friends release 0.1.1 (status: BUILT AND VERIFIED on the worker host 2026-11-12 (card cut011, TASK-393), staged, NOT published, NOT sent....)
 - [0.1.10.md](releases/0.1.10.md): d.idle 0.1.10 (release candidate) (status: DRAFT, prepared 2026-12-16 on agent/rel0110; not tagged, not published. The notes of 0.1.9 stay in...)
-- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (release candidate) (status: DRAFT, prepared 2026-12-27 on agent/rel0111prep from origin/main `72405e3dbe`; not tagged, not published,...)
+- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (preview) (status: preview (rc channel), to be built from tag didle-v0.1.11 on the rc channel; prepared 2026-12-27 on...)
 - [0.1.2-drills.md](releases/0.1.2-drills.md): friends 0.1.2 pre-release drills (2026-11-14) (status: RUN, all four drills PASS. Tags: V = run and seen, S = read in source, U = not run. Run on the worker host...)
 - [0.1.2.md](releases/0.1.2.md): d.idle friends release 0.1.2 (status: BUILT AND STAGED 2026-11-14, NOT PUBLISHED, and the live drills have NOT run (they need docker with real...)
 - [0.1.3-drills.md](releases/0.1.3-drills.md): friends 0.1.3 pre-release drills (2026-11-15) (status: RUN, all drills PASS. Tags: V = run and seen, U = not run. Run on the worker host in its own docker...)
@@ -1140,7 +1144,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [boardhost.md](boardhost.md): Status board host (status: moved to the private ops repo (d2lod-ops, `docs/boardhost.md`). Not part of the public tree.)
 - [botlogs.md](botlogs.md): Countable guard lines
 - [branding.md](branding.md): d.idle branding (status: DECIDED. The user chose the cursor concept on 2026-11-01 ("brand: cursor"). The final set is in...)
-- [ci.md](ci.md): CI (GitHub Actions) (status: CI is `.github/workflows/ci.yml` on GitHub (`shatteredeagle/d-idle`, branch `main`). The earlier...)
+- [ci.md](ci.md): CI (GitHub Actions) (status: current, rewritten 2026-12-27 (card cidocsrefresh, TASK-76018) against `.github/workflows/` on main at...)
 - [container.md](container.md): Real Diablo II 1.14d headless in the container (agent CONTAINERGAME, VERIFIED 2026-10-28/29 on the worker... (status: STALE: Wine container work is PAUSED (docs/decisions.md); d2d is the primary backend (ADR 0009,...)
 
 `d2d-container/`
@@ -1182,11 +1186,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [channel-simplification-2026-12-27.md](process/channel-simplification-2026-12-27.md): Do we need separate rc and stable release channels? (2026-12-27) (status: analysis for the owner, docs only (card chanchk, TASK-75981). Nothing was changed, tagged, pushed or...)
 - [chunker.md](process/chunker.md): Roadmap chunker (status: current, APPROVED by the maintainer 2026-11-01 (card chunker). One tool, `tools/contrib/chunker.py`, keeps...)
 - [ci-checks.md](process/ci-checks.md): CI checks (the local and queue check set) (status: current since OpenSpec removal stage 4. The old card checks (changecheck, the OpenSpec validator,...)
+- [ci-env-wrapper-2026-12-27.md](process/ci-env-wrapper-2026-12-27.md): CI-equivalent env wrapper (card ciwrap, 2026-12-27) (status: current. Fable CI review item M3 (docs/process/ci-timing-breakdown-2026-12-27.md).)
 - [ci-failures-2026-12-05.md](process/ci-failures-2026-12-05.md): Why the merge queue and CI keep failing (2026-12-05) (status: current. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items...)
+- [ci-rollout-2026-12-27.md](process/ci-rollout-2026-12-27.md): CI rollout: one script for the workflow patches, one ordered ops-repo deploy list (TASK-76028) (status: tooling and runbook, 2026-12-27. Nothing is applied or deployed by this card. Tags: V = read or run just...)
 - [ci-runners-plan.md](process/ci-runners-plan.md): CI runners plan (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-plan.md`). Not part of the public tree.)
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [ci-timing-breakdown-2026-12-27.md](process/ci-timing-breakdown-2026-12-27.md): CI timing, failure and queue breakdown, 2026-12-27 (status: current, 2026-12-27. Data base for one independent review of the CI (speed and resilience). No workflow or...)
 - [cifast-2026-12-27.md](process/cifast-2026-12-27.md): cifast: CI quick wins H1, H2, H3, H5, H7 (2026-12-27) (status: current. Card TASK-75984. Source: the Fable CI review of 2026-12-27 (H-numbers are its) and...)
+- [citestsplit-2026-12-27.md](process/citestsplit-2026-12-27.md): citestsplit: H6 split the `test` job into parallel jobs (2026-12-27) (status: proposal plus a patch for the owner to apply. Card TASK-76017. Source: the Fable CI review H6 and...)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
 - [codegraph-verdict-2026-12-22.md](process/codegraph-verdict-2026-12-22.md): codegraph verdict, 2026-12-22 (status: tally of the codegraph measurement (cards TASK-75261 pilot, TASK-75277 deploy); proposes one decision...)
@@ -1261,6 +1268,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lane-queue-plan.md](process/lane-queue-plan.md): Lane queue plan: a ui-only class and a per-lane red hold (status: plan, implemented in the private ops repo behind a flag that is OFF (card laneq, TASK-74488; ops branch...)
 - [lane-supervisor.md](process/lane-supervisor.md): Lane session supervisor (status: new (card lanesup, 2026-12-16). Script `tools/lanes/supervise.sh`, test `tools/lanes/supervise_test.sh`....)
 - [layout-read.md](process/layout-read.md): Level layout read (K1, ADR 0022) (status: current (2026-11-20). Tags: V = verified (say how), U = unverified.)
+- [leakcheck-incremental-proposal-2026-12-27.md](process/leakcheck-incremental-proposal-2026-12-27.md): Proposal: incremental leakcheck in CI (Fable M2), owner decision (status: proposal, no implementation. Tags: V = read in the tree or run (file:line / command), U = unverified.)
+- [leakimpl-2026-12-27.md](process/leakimpl-2026-12-27.md): leakimpl: incremental leakcheck in CI (owner accepted M2, 2026-12-27) (status: ready for the owner to apply (two workflow patches). Tags: V = read or run (file:line / command), U =...)
 - [levelplan-all-classes-program-2026-12-10.md](process/levelplan-all-classes-program-2026-12-10.md): Program spec: a level plan for every class (0.1.9 Group 2) (status: plan, docs only, nothing run, no data changed. Tags: V = read in a file this run (named), S = from a doc...)
 - [live-checks-policy-2026-12-21.md](process/live-checks-policy-2026-12-21.md): Live-checks policy for all-ticked merged cards (status: current policy as of 2026-12-27 (card TASK-75325, livepolicy). Owner decision 2026-12-21, re-confirmed...)
 - [long-rows-switch-2026-12-11.md](process/long-rows-switch-2026-12-11.md): Long Paladin rows: the switch and the three owner options (status: proposal, switch built but OFF (card TASK-67500). Context: paladin-recert-plan-2026-12-11.md section on...)
@@ -1281,6 +1290,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [night-rehearsal-2026-12-11.md](process/night-rehearsal-2026-12-11.md): Night rehearsal, 2026-12-11 (dry runs only) (status: rehearsal record for the night of 2026-12-12 (window 00:00 to 08:30 EST). Sheet:...)
 - [night-review-2026-12-11.md](process/night-review-2026-12-11.md): Night review, 2026-12-11 (adversarial read of the 2026-12-12 00:00 to 08:30 EST plan) (status: review, docs only (card nightreview, TASK-69100). Nothing was started, stopped, pinned or changed; no...)
 - [night-runbook-2026-12-10.md](process/night-runbook-2026-12-10.md): Night runbook 2026-12-10 (tools/night.sh)
+- [nowaitload-decision-2026-12-27.md](process/nowaitload-decision-2026-12-27.md): Decision: retire or merge ops branch agent/nowaitload (Fable item L1) (status: recommendation for the owner; nothing in the ops repo was changed (read-only git commands only).)
 - [one-package-scope-2026-12-27.md](process/one-package-scope-2026-12-27.md): One package: scope (2026-12-27) (status: scoping doc, nothing applied (card onepkg, TASK-75982). Owner GO 2026-12-27 via the coordinator to ship...)
 - [openspec-fit-notes.md](process/openspec-fit-notes.md): OpenSpec fit notes for d2lod-bot (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [openspec-reference.md](process/openspec-reference.md): OpenSpec reference (SME notes for setting it up and writing its documents) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
@@ -1290,6 +1300,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [outside-prs.md](process/outside-prs.md): Outside pull requests: the proposed review gate (status: policy text APPROVED by the maintainer 2026-11-01 (card communitywork); its proposed repository settings...)
 - [owner-decision-brief-2026-12-12.md](process/owner-decision-brief-2026-12-12.md): Owner decision brief for the morning of 2026-12-12 (status: current, docs only, nothing run. Written 2026-12-11 evening from the repo docs and the coordinator log....)
 - [paladin-recert-plan-2026-12-11.md](process/paladin-recert-plan-2026-12-11.md): Paladin G1 recert plan for the 0.1.8 release candidate (2026-12-11) (status: current, docs only, nothing run, nothing started. Classic 1.14d, engine d2d (not D2R). Tags: V = read in...)
+- [pfbudget-2026-12-27.md](process/pfbudget-2026-12-27.md): Preflight budget: hold and retry (card pfbudget, Fable review M4) (status: proposal plus an undeployed ops-repo branch `agent/pfbudget-ops`. Nothing is applied.)
 - [pg-ledger-ops.md](process/pg-ledger-ops.md): Proving Ground results ledger: how it is turned on (card pgledgeron) (status: current, 2026-11-21. Code of the ledger line and the status page: `internal/scenario/ledger.go`,...)
 - [pg-ops-mgcache.md](process/pg-ops-mgcache.md): Cached whole-repo gate: measurement, and the nightly uncached race run (card mgcache, TASK-747) (status: current, 2026-11-21. Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 4.2 and...)
 - [pg-ops-mglanes.md](process/pg-ops-mglanes.md): Lane policy on the builder: quotas, merge priority, two long slots (card mglanes, TASK-749) (status: current, rolled out 2026-11-21 (warn-only for one day, then enforced). Design:...)
@@ -1299,6 +1310,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pipeline-audit-2026-11-24.md](process/pipeline-audit-2026-11-24.md): Pipeline audit, 2026-11-24 (status: current (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran...)
 - [plugin-pin.md](process/plugin-pin.md): Matt Pocock skills plugin: pin
 - [points-verbs-devp14.md](process/points-verbs-devp14.md): Fork additions wanted for stat and skill points (devp14), and what the bot does without them (status: proposal for the fork-rebase routine (card agencyp0, 2026-11-19). Tags: V verified in the source of the...)
+- [polish-budget.md](process/polish-budget.md): Polish budget: how much pilot polish may run at once (status: PROPOSAL, numbers are placeholders, the owner sets them after the grill)
 - [potion-spend-policy-proposal-2026-12-11.md](process/potion-spend-policy-proposal-2026-12-11.md): Potion spend policy: proposal for the owner (2026-12-11) (status: proposal, no policy picked. D3 (potions before the first scroll) is a contract decision; every option...)
 - [prior-art-sweep.md](process/prior-art-sweep.md): Prior art sweep: monthly checklist and row rules (status: current (card `priorartaudit`, TASK-2000; the recurring run is card `priorartprocess`, TASK-2001). Origin:...)
 - [progression-levers-2026-12-11.md](process/progression-levers-2026-12-11.md): Progression levers: why fresh Sorceress heroes stall at clvl 15-17, ranked for the owner (2026-12-11) (status: current, docs only (card levers, task 65212; the brief said 66500, `new_task.py` allocated the next free...)
@@ -1313,7 +1325,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
 - [reboot-runbook.md](process/reboot-runbook.md): Reboot runbook: take the worker host down and bring the coordinator and all lanes back (status: new (card reboot, 2026-12-27). Script `tools/lanes/bootstrap.sh`, offline test...)
 - [recert-plan-0.1.9-2026-12-12.md](process/recert-plan-0.1.9-2026-12-12.md): Recert plan for the 0.1.9 stack: proving the "death is inevitable" design (2026-12-12) (status: PLAN, docs only (card recert19, task 71915; brief asked id 73500, `new_task.py` allocated the next free...)
+- [red-class-hold-proposal-2026-12-27.md](process/red-class-hold-proposal-2026-12-27.md): Proposal: class-scoped red hold (Fable M6, TASK-76022) (status: proposal for an owner decision, 2026-12-27. No implementation. Tags: V = read in the code or data just...)
 - [red-main-prevention-2026-12-11.md](process/red-main-prevention-2026-12-11.md): Red-main prevention: two deadlocks on 2026-12-11 and what to change (status: PROPOSAL (card redprevent). Nothing here is implemented; every item needs an owner or coordinator...)
+- [redimpl-2026-12-27.md](process/redimpl-2026-12-27.md): Class-scoped red hold in the merge queue (TASK-76027) (status: implemented in the ops repo on branch `agent/redimpl-ops`, NOT deployed (2026-12-27). Owner chose option B...)
+- [release-evidence-model-2026-12-27.md](process/release-evidence-model-2026-12-27.md): Release evidence model: carry forward, mark STALE, re-run cheaply (2026-12-27) (status: design proposal, card relevmodel (TASK-75996). Docs only: no gate, script or `release/` change. Tags: V =...)
 - [retired-terms-20261104.md](process/retired-terms-20261104.md): Retired-terms banner pass (2026-11-04) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [route-sweeps.md](process/route-sweeps.md): Standing route sweeps: prove every Act 1 and Act 2 quest and area (status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S =...)
 - [run-labels.md](process/run-labels.md): Run labels: Unverified, Verified from gate, Verified, Earned (status: current (owner decision 2026-12-06, card runlabels). Code: `internal/scenario/runlabel.go`. The internal...)

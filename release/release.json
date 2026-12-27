@@ -1,9 +1,9 @@
 {
-  "version": "0.1.10",
-  "seq": 11,
+  "version": "0.1.11",
+  "seq": 12,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Release candidate (test version) for 0.1.10. New: the Flutter app window is inside the Linux and Mac downloads (the Windows download has no app window); the launcher opens it and falls back to the browser. Nobody has launched the Mac app from a notarized download yet, and the update from 0.1.9 has not been run. The earned Act 1 gate (5 of 10 Andariel kills) is not met; the owner has not yet decided whether the 0.1.9 waiver carries over. Use it only on the rc update channel.",
+  "notes": "Preview (test version) of 0.1.11. New: the app window gets Builds and Characters sections, a Hero sheet that looks like the game's and a resizable layout; the bot got many fixes to shopping, potions, town portals and the Andariel start. The Mac window now ships in the Mac download, the first build of it on a hosted runner; the Windows download has no app window. Windows binaries are not code-signed (Authenticode does not apply). Nobody has launched the Mac app from a notarized download yet, so its notarized launch is unproven. The earned Act 1 gate G1 (8 of 10 Andariel kills per class) is not met and is not waived: the Paladin has 10 of 10 from an earlier build that must be re-run (marked stale), the Sorceress is being re-run, and the other classes have no recorded evidence yet. The soaks, the Windows smoke run and the update drill (G2 to G5) have not been run. Use it only on the rc update channel.",
   "prerelease": true
 }

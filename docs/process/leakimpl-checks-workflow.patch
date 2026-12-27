@@ -1,0 +1,20 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -39,8 +39,15 @@
+         with:
+           go-version: "1.27.3"   # AGENTS.md; go.mod only holds the language floor
+           cache: false
+-      - name: leakcheck (fail on any hit)
+-        run: go run ./cmd/leakcheck -mode fail
++      - name: leakcheck (changed files; FULL when a rule input changed, see tools/ci/leakscope.sh)
++        env:
++          LEAK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
++        run: |
++          plan=$(tools/ci/leakscope.sh "$LEAK_BASE"); echo "leakcheck plan: $plan"
++          case $plan in
++            diff\ *) go run ./cmd/leakcheck -mode fail -base "${plan#diff }" ;;
++            *) go run ./cmd/leakcheck -mode fail ;;
++          esac
+       - name: Hygiene (no MPQ/saves/keys, no big files)
+         env:
+           PG_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}   # H3: scopes the self-tests/env matrix on main too, and keeps the Proving Ground smoke the test job used to run with this

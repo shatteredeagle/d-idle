@@ -1,7 +1,7 @@
 ---
 id: TASK-75601
 title: 'slpotlock: potion lock arm, no emergency exception (M15)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:30:00Z'
@@ -15,7 +15,8 @@ ordinal: 69322000
 card: "slpotlock"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slpotlock
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

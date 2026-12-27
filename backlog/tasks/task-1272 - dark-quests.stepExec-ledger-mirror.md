@@ -1,7 +1,7 @@
 ---
 id: TASK-1272
 title: 'dark-quests.stepExec: dark-launch knob quests.stepExec (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
@@ -21,8 +21,8 @@ owns:
   - "data/darklaunch/quests.stepExec.json"
 exclusive: []
 contracts: []
-lane: next
-lane_note: "backlog cleanup 2026-12-20: ledger row quests.stepExec is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-14 is past; enabled rows do not fail the ledger check (only dark and trial do), but the date is stale. Recommendation (coordinator, owner of the row): run the four stepexec scenarios (2 of 3 green each) and the 24 h sandbox watch, or extend with a reason; Act 2 Duriel scenario is fine to run (Paladin Act 2 work is open)."
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description
