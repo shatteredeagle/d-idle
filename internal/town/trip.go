@@ -154,7 +154,11 @@ var townNeighbour = map[int]int{2: 1}
 // hopToNeighbour is the walk chain for fields that border Blood Moor (nav/route.go: Den of Evil is a dead end off
 // Blood Moor, Cold Plains is its other neighbour). Used when there is no scroll and no usable waypoint (the Den has
 // none; found live: the Den claim trip failed 5 times with ErrNoPortal).
-var hopToNeighbour = map[int]int{8: 2, 3: 2, 17: 3, 9: 3}
+//
+// Barracks (28) hops to Jail Level 1 (29): the way back to the Outer Cloister is a door that opens only from the Outer
+// Cloister side (door_far_side, docs/nav-transitions.md: "28 to 27 is 22"), so the chain walk ends there; Jail Level 1 has
+// a waypoint (V: doorbench chicken-high-7501 2026-12-26, eight "no town portal available" lines at 28 with the way on).
+var hopToNeighbour = map[int]int{8: 2, 3: 2, 17: 3, 9: 3, 28: 29}
 
 // walkToTown is the no-scroll fallback of ToTown (found live on i4, 2026-10-28: a level 3 Booti with no potions and
 // no scroll abandoned every emergency trip and fought on at 0 potions). It returns noPortal when it does not apply.
