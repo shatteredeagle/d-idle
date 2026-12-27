@@ -1,10 +1,13 @@
 ---
 id: TASK-75946
-title: 'sabvars3: door-bench known-bad variant pk4-slow-potion (K3, combat.potionGapMs 3000)'
-status: Proposed
+title: >-
+  sabvars3: door-bench known-bad variant pk4-slow-potion (K3, combat.potionGapMs
+  3000)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T02:00:00Z'
+updated_date: '2026-12-27T02:30:00Z'
 labels:
   - ops
   - chore
