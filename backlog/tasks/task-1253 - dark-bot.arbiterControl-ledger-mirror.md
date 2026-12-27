@@ -1,7 +1,7 @@
 ---
 id: TASK-1253
 title: 'dark-bot.arbiterControl: dark-launch knob bot.arbiterControl (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
@@ -21,8 +21,8 @@ owns:
   - "data/darklaunch/bot.arbiterControl.json"
 exclusive: []
 contracts: []
-lane: next
-lane_note: "backlog cleanup 2026-12-20: ledger row bot.arbiterControl is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-17 is past; enabled rows do not fail the ledger check (only dark and trial do), but the date is stale. Recommendation (coordinator, owner of the row): extend with a dated reason or retire; graduation needs the per-family replay verdicts plus a 24 h sandbox watch and an owner go per family (enable_criteria)."
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description
