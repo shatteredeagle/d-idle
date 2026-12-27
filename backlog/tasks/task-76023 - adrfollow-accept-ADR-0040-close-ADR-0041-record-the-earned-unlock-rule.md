@@ -1,7 +1,7 @@
 ---
 id: TASK-76023
 title: 'adrfollow: accept ADR 0040, close ADR 0041, record the earned-unlock rule'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-27T21:19:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/adr/0041-play-time-cap-ab.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:28'
 ---
 
 ## Description

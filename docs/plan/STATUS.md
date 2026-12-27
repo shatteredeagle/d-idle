@@ -550,6 +550,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 641e2b5026 12-27 16:36 `Merge agent/adrfollow: Merge branch 'main' into adrfollow` (adrfollow)
+- f819d2f2d9 12-27 16:28 `Merge branch 'main' into adrfollow` (-)
 - 805cab82af 12-27 16:26 `Merge agent/relevmodel: Merge branch 'main' into relevmodel` (relevmodel)
 - 6d866dacc9 12-27 16:25 `Merge agent/readyqueue: Merge branch 'main' into readyqueue` (readyqueue)
 - 1d581d9ab9 12-27 16:21 `Merge branch 'main' into relevmodel` (-)
@@ -558,6 +560,4 @@
 - 93c2ffbb7d 12-27 16:13 `Merge agent/serveskey: Merge branch 'main' into serveskey` (serveskey)
 - 0e6b87e5c9 12-27 16:13 `Merge agent/g1stale: Merge branch 'main' into g1stale` (g1stale)
 - 38ae7a70b6 12-27 16:13 `Merge agent/rel0111cut: Merge branch 'main' into rel0111cut` (rel0111cut)
-- 7977e3cd71 12-27 16:04 `Merge branch 'main' into driftrep` (-)
-- df5acb6dca 12-27 16:04 `Merge branch 'main' into serveskey` (-)
 <!-- statusgen:end -->
