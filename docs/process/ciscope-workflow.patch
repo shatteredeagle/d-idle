@@ -43,21 +43,12 @@
      runs-on: ubuntu-latest
      timeout-minutes: 20
      strategy:
-@@ -136,11 +138,20 @@ jobs:
+@@ -136,11 +138,12 @@ jobs:
        - name: Tests, shard ${{ matrix.shard }} (short, -p 2, no game data, tests that need tables skip)
          env:
            SHARD: ${{ matrix.shard }}
--        run: PAR=2 tools/ci/test.sh
-+          SCOPE: ${{ needs.changes.outputs.go_scope }}
-+          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: the packages when SCOPE is pkgs; ignored by test.sh while SHARD is set
-+        run: |
-+          # A scoped run is small: shard 1/N runs all of PKGS (no shard.py), the other shards have nothing to do.
-+          if [ "$SCOPE" = pkgs ]; then
-+            case "$SHARD" in 1/*) unset SHARD ;; *) echo "scoped run: shard $SHARD not needed"; exit 0 ;; esac
-+          else
-+            unset PKGS
-+          fi
-+          PAR=2 tools/ci/test.sh
++          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: empty (full) means ./...; test.sh shards the in-scope packages, a shard with none exits 0
+         run: PAR=2 tools/ci/test.sh
  
    test-scripts:
      needs: changes
@@ -66,7 +57,7 @@
      runs-on: ubuntu-latest
      timeout-minutes: 10
      steps:
-@@ -201,6 +212,10 @@ jobs:
+@@ -201,6 +204,10 @@ jobs:
        ui: ${{ steps.scope.outputs.ui }}
        go: ${{ steps.goscope.outputs.go }}
        code: ${{ steps.codescope.outputs.code }}
@@ -77,7 +68,7 @@
      steps:
        - uses: actions/checkout@v4
          timeout-minutes: 3
-@@ -234,22 +249,17 @@ jobs:
+@@ -234,22 +241,17 @@ jobs:
            else
              echo "go=false" >> "$GITHUB_OUTPUT"
            fi
