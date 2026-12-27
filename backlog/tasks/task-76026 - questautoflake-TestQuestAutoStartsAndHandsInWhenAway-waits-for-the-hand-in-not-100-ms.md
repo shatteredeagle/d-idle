@@ -1,7 +1,7 @@
 ---
 id: TASK-76026
 title: 'questautoflake: TestQuestAutoStartsAndHandsInWhenAway waits for the hand-in, not 100 ms'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T22:01:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/bot/questauto_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 22:18'
 ---
 
 ## Description
