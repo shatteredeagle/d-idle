@@ -1,11 +1,11 @@
 ---
 id: TASK-75980
 title: 'labelrule: label scheme for our open and new upstream PRs'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:31:00Z'
-updated_date: '2026-12-27T18:32:00Z'
+updated_date: '2026-12-27T19:08:00Z'
 labels:
   - docs
   - chore

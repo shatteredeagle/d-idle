@@ -201,7 +201,6 @@ docs/agents/lane-worktrees.md  credit-runner  lanesafe
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
-docs/contracts/upstream-pr.md  credit-runner  labelrule
 docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-container-bot.md  credit-runner  tsdocs
@@ -269,7 +268,6 @@ docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
-docs/process/upstream-pr-standard.md  credit-runner  labelrule
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
@@ -278,7 +276,6 @@ docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
-docs/upstream/MAINTAINER-INDEX.md  credit-runner  labelrule
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
