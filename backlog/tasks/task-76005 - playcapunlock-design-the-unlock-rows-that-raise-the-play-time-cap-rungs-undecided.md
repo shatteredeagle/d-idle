@@ -8,6 +8,7 @@ created_date: '2026-12-27T20:53:00Z'
 labels:
   - docs
   - research
+  - lane-bot
 milestone: m-22
 dependencies: []
 priority: medium
