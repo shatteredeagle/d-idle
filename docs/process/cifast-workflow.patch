@@ -1,0 +1,184 @@
+diff --git a/.github/workflows/ci-nightly.yml b/.github/workflows/ci-nightly.yml
+new file mode 100644
+index 0000000..d59a8da
+--- /dev/null
++++ b/.github/workflows/ci-nightly.yml
+@@ -0,0 +1,30 @@
++# Nightly full hygiene (card cifast H3). The ci.yml checks job scopes the checker self-tests and the generators env matrix by the diff
++# (tools/ci/checkscope.py, also on main); this run forces them (FULL_CHECKS=1) and adds the drift report (DRIFT=1), so a path the
++# scope missed is found within a day. Failures are red on the Actions page; nothing else reads this workflow.
++name: ci-nightly
++on:
++  schedule:
++    - cron: "37 7 * * *"
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  full-hygiene:
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@v4
++        timeout-minutes: 3
++        with:
++          fetch-depth: 0
++      - uses: actions/setup-go@v5
++        with:
++          go-version: "1.27.3"
++          cache: false
++      - name: Full hygiene (self-tests, env matrix, drift report)
++        env:
++          FULL_CHECKS: "1"
++          DRIFT: "1"
++        run: tools/ci/check.sh --hygiene-only
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index efa1ae1..b75f9a0 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -18,7 +18,8 @@ on:
+         default: false
+ 
+ concurrency:
+-  group: ci-${{ github.ref }}
++  # H1 (card cifast): a push to main gets its own group per commit, so no run waits for or cancels another (every head is tested).
++  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+ 
+ permissions:
+@@ -27,11 +28,13 @@ permissions:
+ jobs:
+   checks:
+     runs-on: ubuntu-latest
+-    timeout-minutes: 15
++    timeout-minutes: 10   # H5, after H3 (good runs were 5 to 8 min; the two hangs hit the old 15)
+     steps:
+       - uses: actions/checkout@v4
++        timeout-minutes: 3   # H5: a hung fetch fails in 3 min, not 15 (good runs 12 to 21 s)
+         with:
+           fetch-depth: 0
++          filter: blob:none   # H5: history without blobs (pack 373 MiB); the working tree still has every file
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"   # AGENTS.md; go.mod only holds the language floor
+@@ -39,6 +42,8 @@ jobs:
+       - name: leakcheck (fail on any hit)
+         run: go run ./cmd/leakcheck -mode fail
+       - name: Hygiene (no MPQ/saves/keys, no big files)
++        env:
++          PG_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}   # H3: scopes the self-tests/env matrix on main too, and keeps the Proving Ground smoke the test job used to run with this
+         run: tools/ci/check.sh --hygiene-only
+       - name: ui job wiring (non-blocking, scoped by tools/lanes/lanes.tsv)
+         run: tools/ci/ui-gates.sh --check-workflow
+@@ -50,10 +55,13 @@ jobs:
+         run: go vet ./cmd/leakcheck
+ 
+   crossbuild:
++    needs: changes
++    if: needs.changes.outputs.go == 'true'   # H7
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+       - uses: actions/checkout@v4
++        timeout-minutes: 3
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+@@ -63,6 +71,8 @@ jobs:
+   # The Windows launcher and updater are the shipped code of the Windows bundle; their unit tests run on Windows
+   # itself (card wintests). The native two-launcher update test (e2e_windows_test.go) needs built launchers and is run by hand.
+   test-windows:
++    needs: changes
++    if: needs.changes.outputs.go == 'true'   # H7
+     runs-on: windows-latest
+     timeout-minutes: 20
+     steps:
+@@ -70,6 +80,7 @@ jobs:
+       - name: Allow long paths
+         run: git config --system core.longpaths true
+       - uses: actions/checkout@v4
++        timeout-minutes: 3
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+@@ -81,8 +92,10 @@ jobs:
+     timeout-minutes: 30
+     steps:
+       - uses: actions/checkout@v4
++        timeout-minutes: 3
+         with:
+           fetch-depth: 0
++          filter: blob:none
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+@@ -96,16 +109,14 @@ jobs:
+           if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+             echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
+           fi
+-          if git diff --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
++          if git diff --no-renames --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
+             echo "code=true" >> "$GITHUB_OUTPUT"
+           else
+             echo "docs/cards only: skipping the heavy steps"; echo "code=false" >> "$GITHUB_OUTPUT"
+           fi
+-      - name: Gate (gofmt, go vet ./...)
++      - name: Gate (gofmt, go vet ./...; the hygiene body runs in checks on the same sha, H2)
+         if: steps.scope.outputs.code == 'true'
+-        env:
+-          PG_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+-        run: tools/ci/check.sh
++        run: tools/ci/check.sh --go-only
+       - name: Tests (short, -p 2, no game data, tests that need tables skip)
+         if: steps.scope.outputs.code == 'true'
+         run: PAR=2 tools/ci/test.sh
+@@ -122,8 +133,10 @@ jobs:
+     continue-on-error: true
+     steps:
+       - uses: actions/checkout@v4
++        timeout-minutes: 3
+         with:
+           fetch-depth: 0
++          filter: blob:none
+       - uses: actions/setup-go@v5
+         with:
+           go-version: "1.27.3"
+@@ -140,10 +153,13 @@ jobs:
+     timeout-minutes: 5
+     outputs:
+       ui: ${{ steps.scope.outputs.ui }}
++      go: ${{ steps.goscope.outputs.go }}
+     steps:
+       - uses: actions/checkout@v4
++        timeout-minutes: 3
+         with:
+           fetch-depth: 0
++          filter: blob:none
+       - name: Does the diff touch the ui lane?
+         id: scope
+         env:
+@@ -155,6 +171,22 @@ jobs:
+             echo "ui=true" >> "$GITHUB_OUTPUT"; exit 0
+           fi
+           if tools/ci/ui-gates.sh --touches-ui "$base"; then echo "ui=true" >> "$GITHUB_OUTPUT"; else echo "ui=false" >> "$GITHUB_OUTPUT"; fi
++      # H7: crossbuild and test-windows run only for a diff with Go or build-relevant paths. Unsure (dispatch, tag, unknown base) is true.
++      - name: Does the diff touch Go or the build?
++        id: goscope
++        env:
++          BEFORE: ${{ github.event.before }}
++          BASE: ${{ github.event.pull_request.base.sha }}
++        run: |
++          base="${BASE:-$BEFORE}"
++          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
++            echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
++          fi
++          if git diff --no-renames --name-only "$base" HEAD | grep -qE '\.go$|^go\.(mod|sum)$|^\.github/|^tools/ci/|^packaging/'; then
++            echo "go=true" >> "$GITHUB_OUTPUT"
++          else
++            echo "go=false" >> "$GITHUB_OUTPUT"
++          fi
+ 
+   # Non-blocking Flutter gates (owner decision 2026-12-14). Not in release/notify-failure needs; becomes required only through card uici-required.
+   # Goldens run on Linux from ui/test/goldens/linux (generated in the debian:13 image, card goldens-linux); GOLDEN_STRICT=1 makes a missing file red.

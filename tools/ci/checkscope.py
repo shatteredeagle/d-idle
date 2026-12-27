@@ -7,7 +7,8 @@ branch's own content still runs. `full` is the default: it is printed whenever t
 
   python3 -I tools/ci/checkscope.py [--base REF] [--files F...]   exit 0 always; stdout is the verdict
 
-Full when: FULL_CHECKS=1; main CI (GITHUB_REF is refs/heads/main, or HEAD is the base); the base or the diff cannot be read; the
+Full when: FULL_CHECKS=1 (the nightly run sets it); main CI without a base (GITHUB_REF is refs/heads/main and PG_BASE is unset: a
+push to main that names the head before the push in PG_BASE is judged by its diff like a branch, card cifast H3), or HEAD is the base; the base or the diff cannot be read; the
 diff is empty; or any changed path starts with a SCOPE_PREFIXES entry (see SCOPE_PREFIXES) or is one
 of SCOPE_FILES. Standard library only.
 """
@@ -60,7 +61,8 @@ def main(argv):
     ap.add_argument("--files", nargs="*", help="decide on this list instead of a git diff (tests)")
     a = ap.parse_args(argv)
     forced = os.environ.get("FULL_CHECKS") == "1"
-    on_main = os.environ.get("GITHUB_REF") == "refs/heads/main"
+    # A push to main whose CI passes PG_BASE (the pre-push head) is scoped by that diff; main without one stays full.
+    on_main = os.environ.get("GITHUB_REF") == "refs/heads/main" and not os.environ.get("PG_BASE")
     if a.files is not None:
         print(verdict(a.files, forced, on_main))
         return 0
