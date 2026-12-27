@@ -2577,6 +2577,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - sabvars4: door-bench pair pk4-cg3 (control) and pk4-cg3-leave-time (combat.leaveTime 1) (TASK-75947, merged 2026-12-26, acceptance 2 of 2): merged-ready, not run live <!--sg:agent/sabvars4-->
 - labtrust3: trust report K3 result and leaveTime pending (TASK-75948, merged 2026-12-26, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust5-->
 - labtrust4: trust report leaveTime result (TASK-75949, merged 2026-12-26, acceptance 1 of 1): docs only, not run live <!--sg:agent/labtrust6-->
+- portalio: town portal casts fail on d2d socket i/o timeout (81% of failures; also on earned arms) (TASK-75950, merged 2026-12-26, acceptance 0 of 2): not started: card only <!--sg:agent/lab-cards-2026-12-26j-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -356,6 +356,7 @@ internal/combat/escapelog_test.go  credit-runner  escapetotal
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
+internal/combat/portalverb.go  credit-runner  portalio
 internal/combat/potioneffect_test.go  live-agent  potiondrink2
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
@@ -525,6 +526,7 @@ internal/town/chores.go  credit-runner  slstamina
 internal/town/gamble.go  credit-runner  slgamble
 internal/town/imbue.go  credit-runner  slimbue
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/portalverb.go  credit-runner  portalio
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
