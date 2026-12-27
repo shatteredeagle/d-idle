@@ -534,6 +534,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ee7a5791e 12-27 10:00 `Merge agent/doorkill: Merge branch 'main' into doorkill` (doorkill)
+- 0f9685906d 12-27 09:55 `Merge branch 'main' into doorkill` (-)
 - 7aff1b1df4 12-27 09:46 `Merge agent/seedblock: Merge branch 'main' into seedblock` (seedblock)
 - 320f188060 12-27 09:42 `Merge branch 'main' into seedblock` (-)
 - 17a022cb4c 12-27 09:40 `Merge agent/lab-cards-2026-12-27a: lab cards: arenapool` (lab-cards-2026-12-27a)
@@ -542,6 +544,4 @@
 - 0ffce6524b 12-27 09:17 `Merge agent/taunt-r4: Merge branch 'main' into taunt-r4` (taunt-r4)
 - 54ccf4ac30 12-27 09:14 `Merge branch 'main' into taunt-r4` (-)
 - 7c4dc89efc 12-27 09:11 `Merge agent/timedc5: Merge branch 'main' into timedc5` (timedc5)
-- 8705268719 12-27 09:07 `Merge branch 'main' into timedc5` (-)
-- 4850acb0f5 12-27 09:07 `Merge agent/pr855closed: Merge branch 'main' into pr855closed` (pr855closed)
 <!-- statusgen:end -->
