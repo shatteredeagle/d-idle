@@ -17,6 +17,7 @@ no_milestone: "owner GO 2026-12-27 via coordinator after the Fable CI review (do
 branch: agent/leakinc
 lane: next
 verified: U
+evidence: "go build cmd/leakcheck; time leakcheck -mode fail full and -base origin/main under nice -n 19"
 result: "proposal doc written, no implementation; one timing run (full 6m51 wall under load, 139 s CPU; -base 0.14 s); not verified live"
 owns:
   - "docs/process/leakcheck-incremental-proposal-2026-12-27.md"
