@@ -1,0 +1,38 @@
+--- a/release/gates.json	2026-12-27 15:16:14.487565317 -0500
++++ b/release/gates.json	2026-12-27 15:16:14.489371498 -0500
+@@ -15,7 +15,7 @@
+     },
+     {
+       "id": "G2",
+-      "title": "8 h soak, Linux, shipped config (not run for 0.1.9 yet)",
++      "title": "8 h soak, Linux, shipped config (not run for 0.1.11 yet)",
+       "files": [
+         "docs/probes/linux-soak-{soaked}-rc-bound-*.md",
+         "docs/probes/linux-soak-{soaked}-standin-*.md"
+@@ -24,7 +24,7 @@
+     },
+     {
+       "id": "G3",
+-      "title": "8 h soak, Mac, final bundle (not run for 0.1.9 yet)",
++      "title": "8 h soak, Mac, final bundle (not run for 0.1.11 yet)",
+       "files": [
+         "docs/probes/mac-soak-{soaked}-*.md"
+       ],
+@@ -32,7 +32,7 @@
+     },
+     {
+       "id": "G4",
+-      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.9 yet); the 8 h Windows soak is not a gate",
++      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.11 yet); the 8 h Windows soak is not a gate",
+       "files": [
+         "docs/probes/windows-smoke-{soaked}-*.md"
+       ],
+@@ -40,7 +40,7 @@
+     },
+     {
+       "id": "G5",
+-      "title": "Update path drill on a real client (0.1.8 to 0.1.9, after publish)",
++      "title": "Update path drill on a real client (0.1.10 to 0.1.11, after publish)",
+       "files": [
+         "docs/probes/update-drill-real-0.1.9-*.md"
+       ],

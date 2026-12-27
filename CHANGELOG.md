@@ -46,6 +46,29 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into cirollout <!--sg:agent/cirollout-->
+- Merge branch 'main' into relnotesfix <!--sg:agent/relnotesfix-->
+- Merge branch 'main' into questautoflake <!--sg:agent/questautoflake-->
+- Merge branch 'main' into redimpl <!--sg:agent/redimpl-->
+- Merge branch 'main' into citestsplit <!--sg:agent/citestsplit-->
+- Merge branch 'main' into leakimpl <!--sg:agent/leakimpl-->
+- Merge branch 'main' into ciwrap <!--sg:agent/ciwrap-->
+- Merge branch 'main' into hbflake <!--sg:agent/hbflake-->
+- Merge branch 'main' into leakinc <!--sg:agent/leakinc-->
+- Merge branch 'main' into redclass <!--sg:agent/redclass-->
+- Merge branch 'main' into cidocsrefresh <!--sg:agent/cidocsrefresh-->
+- Merge branch 'main' into pfbudget <!--sg:agent/pfbudget-->
+- Merge branch 'main' into grill0007 <!--sg:agent/grill0007-->
+- Merge branch 'main' into nowaitretire <!--sg:agent/nowaitretire-->
+- Merge branch 'main' into adrfollow <!--sg:agent/adrfollow-->
+- Merge branch 'main' into relevmodel <!--sg:agent/relevmodel-->
+- Merge branch 'main' into readyqueue <!--sg:agent/readyqueue-->
+- Merge branch 'main' into driftrep <!--sg:agent/driftrep-->
+- Merge branch 'main' into serveskey <!--sg:agent/serveskey-->
+- Merge branch 'main' into g1stale <!--sg:agent/g1stale-->
+- Merge branch 'main' into rel0111cut <!--sg:agent/rel0111cut-->
+- Merge branch 'main' into polishbudget <!--sg:agent/polishbudget-->
+- Merge branch 'main' into capdefault <!--sg:agent/capdefault-->
 - Merge branch 'main' into lab-cards-2026-12-27 <!--sg:agent/lab-cards-2026-12-27-->
 - TASK-75998 cifastnote: result and evidence, box ticked <!--sg:agent/cifastnote-->
 - winsign: lane-ops label for the hygiene ratchet <!--sg:agent/winsign-->

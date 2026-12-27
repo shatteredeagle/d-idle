@@ -1,7 +1,7 @@
 ---
 id: TASK-75135
 title: 'dxviewsrc: the viewer reads frames through a source interface'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:11:00Z'
@@ -15,7 +15,8 @@ priority: low
 ordinal: 69062000
 card: "dxviewsrc"
 branch: agent/dxviewsrc
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 owns:
   - "cmd/d2dview/frames.go"

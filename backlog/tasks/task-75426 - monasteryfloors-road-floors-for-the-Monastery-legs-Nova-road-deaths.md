@@ -1,7 +1,7 @@
 ---
 id: TASK-75426
 title: 'monasteryfloors: road floors for the Monastery legs (Nova road deaths)'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-22T18:49:00Z'
@@ -15,7 +15,8 @@ ordinal: 69234000
 card: "monasteryfloors"
 no_milestone: "scoped from the lab death-by-area read (act1floors family)"
 branch: agent/deathcards
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verify: live
 verified: U
 result: "not started: card only"
