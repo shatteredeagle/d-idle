@@ -1,10 +1,13 @@
 ---
 id: TASK-75972
-title: 'g1decision: amend decisions.md line 273 (G1 older evidence stays valid unless signs)'
-status: Proposed
+title: >-
+  g1decision: amend decisions.md line 273 (G1 older evidence stays valid unless
+  signs)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T15:54:00Z'
+updated_date: '2026-12-27T16:27:00Z'
 labels:
   - docs
   - chore
