@@ -532,14 +532,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 405f1e6593 12-27 14:04 `Merge agent/onepkg: Merge branch 'main' into onepkg` (onepkg)
 - ce6b6833e5 12-27 14:04 `Merge agent/ghmac: Merge branch 'main' into ghmac` (ghmac)
 - d2ffa08cc9 12-27 14:04 `Merge agent/chanchk: Merge branch 'main' into chanchk` (chanchk)
+- 155643a423 12-27 13:55 `Merge branch 'main' into onepkg` (-)
 - 946dee6fea 12-27 13:55 `Merge branch 'main' into ghmac` (-)
 - 0c828c432d 12-27 13:55 `Merge branch 'main' into chanchk` (-)
 - 2ce82e8302 12-27 13:49 `Merge agent/labelrule: Merge branch 'main' into labelrule` (labelrule)
 - f35839360d 12-27 13:45 `Merge branch 'main' into labelrule` (-)
 - 9964966e4d 12-27 13:36 `Merge agent/cibreak: TASK-75979: tick boxes, result` (cibreak)
 - f273d3faa0 12-27 13:17 `Merge agent/sr-p6-split: sr-p6-split: reopened and rescoped, answer the maintainer outline 100% (owner 2026-12-27)` (sr-p6-split)
-- 8575b8487b 12-27 12:17 `Merge agent/reboot: Merge branch 'main' into reboot` (reboot)
-- 7231b9054f 12-27 12:13 `Merge branch 'main' into reboot` (-)
 <!-- statusgen:end -->
