@@ -566,8 +566,6 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarreap
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/andyrecert_drain_test.sh  credit-runner  sidecarreap
-tools/provingground/arena.py  credit-runner  arenareport
-tools/provingground/arena_test.py  credit-runner  arenareport
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow

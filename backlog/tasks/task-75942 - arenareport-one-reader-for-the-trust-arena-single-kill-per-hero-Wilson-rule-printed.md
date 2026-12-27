@@ -1,10 +1,13 @@
 ---
 id: TASK-75942
-title: 'arenareport: one reader for the trust arena (single kill, per hero, Wilson, rule printed)'
-status: Proposed
+title: >-
+  arenareport: one reader for the trust arena (single kill, per hero, Wilson,
+  rule printed)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T00:52:00Z'
+updated_date: '2026-12-27T14:07:00Z'
 labels:
   - ops
   - chore
