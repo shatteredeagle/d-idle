@@ -560,13 +560,16 @@ tools/provingground/  credit-runner  dumpinstr
 tools/provingground/andyrecert.py  credit-runner  andyrecertclass
 tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
+tools/provingground/andyrecert.sh  credit-runner  sidecarreap
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
+tools/provingground/andyrecert_drain_test.sh  credit-runner  sidecarreap
 tools/provingground/arena.py  credit-runner  arenareport
 tools/provingground/arena_test.py  credit-runner  arenareport
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
+tools/provingground/exp/launch.sh  credit-runner  sidecarreap
 tools/provingground/exp/report.py  credit-runner  reportfix
 tools/provingground/exp/report_test.py  credit-runner  reportfix
 tools/provingground/golden  live-agent  act2quests
@@ -605,6 +608,9 @@ tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  tspilot1
 tools/provingground/scenarios/tiers.json  live-agent  necro-ab
 tools/provingground/sidecar  credit-runner  sidecarwire
+tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
+tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
+tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
