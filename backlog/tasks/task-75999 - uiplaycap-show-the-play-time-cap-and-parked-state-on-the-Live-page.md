@@ -22,6 +22,7 @@ partial_reason: "Linux goldens done; ui-gates.sh flutter test failed once on liv
 result: "merged-not-verified-live: card, model, tests (60 min and 10 h) and Linux goldens done; app.dart wiring is a patch for the integrator (docs/ui-playcap.md); not verified live; macOS goldens and ui-gates not run"
 evidence: "flutter test test/playcap_test.dart test/playcap_golden_test.dart green on the Linux SDK"
 owns:
+  - "ui/lib/app.dart"
   - "ui/lib/panels/live.dart"
   - "ui/lib/panels/playcap_card.dart"
   - "ui/lib/state/playcap_model.dart"
