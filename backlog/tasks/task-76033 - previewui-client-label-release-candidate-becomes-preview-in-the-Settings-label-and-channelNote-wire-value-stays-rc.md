@@ -24,6 +24,8 @@ owns:
   - "cmd/didlebundle/update_test.go"
 exclusive: []
 contracts: []
+result: "channelNote and the settings.go comment say preview; wire values stable and rc untouched. Tested offline, not verified live; merge after launchstamp (same package)."
+evidence: "go vet ./cmd/didlebundle; go test -p 1 ./cmd/didlebundle ok; GOOS=windows go vet of didlebundle, didleupdate and deps clean"
 ---
 
 ## Description
@@ -34,5 +36,5 @@ Bundle content change, lands after the 0.1.11 cut. Shares cmd/didlebundle with c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 User-visible strings say preview; update_channel and manifest channel values stay stable and rc (manifest.go:160, settings.go:106-107 untouched); tests updated; go vet and go test -p 1 for cmd/didlebundle; GOOS=windows go vet ./cmd/didlebundle plus its imports
+- [x] #1 User-visible strings say preview; update_channel and manifest channel values stay stable and rc (manifest.go:160, settings.go:106-107 untouched); tests updated; go vet and go test -p 1 for cmd/didlebundle; GOOS=windows go vet ./cmd/didlebundle plus its imports
 <!-- AC:END -->

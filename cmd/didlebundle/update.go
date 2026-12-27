@@ -198,7 +198,7 @@ func (u *updater) cmdUpdate(ctx context.Context, checkOnly bool) int {
 
 func channelNote(c string) string {
 	if c == didleupdate.ChannelRC {
-		return " [release candidate]"
+		return " [preview]"
 	}
 	return ""
 }
