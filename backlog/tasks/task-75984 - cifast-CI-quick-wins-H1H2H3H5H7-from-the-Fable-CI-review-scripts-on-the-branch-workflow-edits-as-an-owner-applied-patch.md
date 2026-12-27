@@ -1,10 +1,13 @@
 ---
 id: TASK-75984
-title: 'cifast: CI quick wins H1,H2,H3,H5,H7 from the Fable CI review (scripts on the branch, workflow edits as an owner-applied patch)'
-status: To Do
+title: >-
+  cifast: CI quick wins H1,H2,H3,H5,H7 from the Fable CI review (scripts on the
+  branch, workflow edits as an owner-applied patch)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:45:00Z'
+updated_date: '2026-12-27T19:47:00Z'
 labels:
   - ops
   - chore
