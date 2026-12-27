@@ -1,10 +1,13 @@
 ---
 id: TASK-75983
-title: 'ghmac: build the Mac window (ui-mac) on a GitHub-hosted macos-15 runner for 0.1.11; exact workflow patch prepared for the owner'
-status: To Do
+title: >-
+  ghmac: build the Mac window (ui-mac) on a GitHub-hosted macos-15 runner for
+  0.1.11; exact workflow patch prepared for the owner
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:39:00Z'
+updated_date: '2026-12-27T19:16:00Z'
 labels:
   - ops
   - chore
