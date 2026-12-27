@@ -480,7 +480,6 @@
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | decisionlog | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/decisionlog_test.go`<br>`internal/combat/fighter.go` | - |
-| retreatline | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encclass_test.go`<br>`internal/boss/run.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`data/darklaunch/boss.retreatPct.json`<br>`cmd/d2bot/boss.go` | - |
 | rel0111prep | proposed | - | `docs/process/cut-0.1.11-checklist.md`<br>`docs/releases/0.1.11.md` | - |
 | uigoldlive | proposed | - | `ui/test/characters_replay_test.dart`<br>`ui/test/goldens/linux/live_data.png`<br>`ui/test/goldens/linux/live_disconnected.png` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
