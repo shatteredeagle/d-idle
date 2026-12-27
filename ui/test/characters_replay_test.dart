@@ -86,7 +86,7 @@ void main() {
         }
         rq.add(bytes);
         final rs = await rq.close();
-        return utf8.decoder.bind(rs).join();
+        return await utf8.decoder.bind(rs).join();
       } finally {
         c.close();
       }

@@ -1,10 +1,13 @@
 ---
 id: TASK-75967
-title: 'rel0111prep: didle 0.1.11 release mechanics, what a cut needs today and the owner-go checklist'
-status: Proposed
+title: >-
+  rel0111prep: didle 0.1.11 release mechanics, what a cut needs today and the
+  owner-go checklist
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T15:27:00Z'
+updated_date: '2026-12-27T16:19:00Z'
 labels:
   - docs
   - research
