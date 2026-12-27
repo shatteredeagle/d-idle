@@ -3,11 +3,11 @@ id: TASK-75939
 title: >-
   barracksexit: no-scroll hero in the Barracks hops to Jail Level 1 and takes
   its waypoint home
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T23:47:00Z'
-updated_date: '2026-12-27T00:03:00Z'
+updated_date: '2026-12-27T00:48:00Z'
 labels:
   - bot
   - bot-fix

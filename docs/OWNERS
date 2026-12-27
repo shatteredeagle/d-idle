@@ -501,7 +501,6 @@ internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
-internal/resource/town.go  credit-runner  barracksexit
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -514,8 +513,6 @@ internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc
 internal/town/ammo_test.go  credit-runner  amazonslammo
-internal/town/barracksexit_table_test.go  credit-runner  barracksexit
-internal/town/barracksexit_test.go  credit-runner  barracksexit
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
@@ -528,7 +525,6 @@ internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
-internal/town/trip.go  credit-runner  barracksexit
 release/gates.json  credit-runner  census1-bot
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
