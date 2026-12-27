@@ -210,6 +210,7 @@ docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decomp-queue.md  credit-runner  decompq
+docs/decomp-queue.md  credit-runner  pr855closed
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -272,14 +273,19 @@ docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/pr-ladder4-runner-evidence-pack.md  credit-runner  pr4merged
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/sldeathread-2026-12-23.md  credit-runner  sldeathread
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/research/timedstate-d4-c5-trace.md  credit-runner  timedc5
+docs/upstream/MAINTAINER-INDEX.md  credit-runner  pr855closed
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
+docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  pr855closed
+docs/upstream/pack-inventory-2026-12-17.md  credit-runner  pr855closed
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
+docs/upstream/pr921-modding-review-DRAFT.md  credit-runner  pr855closed
+docs/upstream/verifier-ladder2-2026-12-23.md  credit-runner  pr855closed
 internal/admit/admit_test.go  live-agent  cave1
 internal/admit/admit_test.go  live-agent  monasteryfloors
 internal/advisor/advisor.go  credit-runner  slrunewords
@@ -550,6 +556,8 @@ tools/emu/act5ai_cells.sh  credit-runner  act5ai-cells
 tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
+tools/emu/taunt_r4.py  credit-runner  taunt-r4
+tools/emu/taunt_r4.sh  credit-runner  taunt-r4
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
@@ -560,8 +568,6 @@ tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarreap
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
 tools/provingground/andyrecert_drain_test.sh  credit-runner  sidecarreap
-tools/provingground/arena.py  credit-runner  arenareport
-tools/provingground/arena_test.py  credit-runner  arenareport
 tools/provingground/arms.txt  credit-runner  recipearms
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow

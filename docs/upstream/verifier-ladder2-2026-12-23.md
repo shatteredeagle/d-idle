@@ -72,6 +72,7 @@ Together with the pack's M1 to M5: of 11 mutants, the PR's own in-tree tests kil
 6. **LOW: the "Refusal (exit 2)" is checked by hand only** (N4 survives). No fix without a non-headless launch. Keep it as a stated limit and say in L2 that the refusal has no test.
 7. **LOW: body details.** "Labels: test, documentation" are the maintainer's to set (the standing go excludes labels), so word it as a suggestion. "How to re-check" needs `-DD2D_WERROR=OFF` on GCC 16 (the pack's own build note).
 8. **OWNER (L7): flag or seam only.** The public `--frame-clock` flag is an app-level commitment that the maintainer's #855 comment did not ask for. It is the main thing he might object to. Decide before opening: keep it and say it is removable, or have a seam-only variant ready.
+> update 2026-12-27: PR #855 (lockstep clock) was closed by the owner on 2026-12-27 (V, gh read); it no longer counts toward the cap of 5 open PRs.
 
 ## Not done (U)
 

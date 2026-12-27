@@ -1,10 +1,11 @@
 ---
 id: TASK-75957
 title: 'pr4merged: record PR4 #1309 merged in the evidence pack'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T13:32:00Z'
+updated_date: '2026-12-27T14:14:00Z'
 labels:
   - docs
   - chore
