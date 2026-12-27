@@ -477,6 +477,7 @@
 | arenarow | proposed | - | `tools/provingground/doorbench.sh`<br>`tools/provingground/doorbench.py`<br>`tools/provingground/doorbench_test.sh`<br>`tools/provingground/scenarios/doorbench.json`<br>`data/doorbench/variants.json` | - |
 | doorkill | proposed | - | `internal/scenario/official.go`<br>`internal/scenario/doorbench.go` | - |
 | portalio | proposed | - | `internal/town/portalverb.go`<br>`internal/combat/portalverb.go` | - |
+| portalstep | proposed | - | `cmd/d2bot/d2dwire.go`<br>`internal/d2dctl/client.go`<br>`internal/d2dctl/ctxcause_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -530,6 +531,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 19d4cde6e7 12-26 22:52 `Merge agent/portalstep: Merge branch 'main' into portalstep` (portalstep)
+- e0f2b8ae60 12-26 22:50 `Merge branch 'main' into portalstep` (-)
 - 3546a63f02 12-26 22:41 `Merge agent/lab-cards-2026-12-26j: portalio: lane label follows the owned files (lane-hero)` (lab-cards-2026-12-26j)
 - c1f9ce0293 12-26 22:36 `Merge agent/labtrust6: labtrust4: full town portal failure numbers` (labtrust6)
 - a31c17a01c 12-26 22:08 `Merge agent/labtrust5: labtrust3: K3 result, sabotage summary, leaveTime pending` (labtrust5)
@@ -538,6 +541,4 @@
 - 1f29dc46d3 12-26 21:14 `Merge agent/sabvars3: Merge branch 'main' into sabvars3` (sabvars3)
 - f70bca11a0 12-26 21:08 `Merge branch 'main' into sabvars3` (-)
 - 42919ca3c2 12-26 21:07 `Merge agent/labtrust4: labtrust2: trust report results (ladder, probe, panel)` (labtrust4)
-- 4791496283 12-26 20:24 `Merge agent/sabvars: Merge branch 'main' into sabvars` (sabvars)
-- 7c01566d93 12-26 20:18 `Merge branch 'main' into sabvars` (-)
 <!-- statusgen:end -->
