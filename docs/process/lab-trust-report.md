@@ -72,7 +72,6 @@ Also kit-mid-hp3 40% (12/30) and potions-high 90% (27/30). The bot log line "bos
 - Sample size at 60 per arm, under the section 8 rule (p < 0.05 and at least 20 points): about 89% power for a 30-point shift, 54% for 20 points, 32% for 15, 15% for 10 (J, exact binomial from 62%; runs sharing a seed are not independent, so the true figures are lower).
 
 ## 5. Repeatability: pre-stated probe FAILED; a seed is not a fixed outcome
-
 Pre-stated probe, verdict first (M, lab lead's notes 2026-12-27; tree origin/main e3020cb20a, sxo3010 kit-hp4mp4-pk4, seeds 7500 to 7504, kill = runner GREEN). Rule: repeatable only if at least 4 of 5 seeds agree in both comparisons. Result: FAIL.
 - P1A (23:50, parallel 1) vs P1B (23:56, parallel 1): run length within 0.2 virtual minutes on 2 of 5 seeds, verdict 3 of 5.
 - P1A vs P6 (00:00, parallel 6): length 2 of 5, verdict 3 of 5. Confound check: P1A did not mix starts (the stopped 23:36 start left no finished run).
