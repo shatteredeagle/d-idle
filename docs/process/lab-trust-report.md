@@ -133,7 +133,12 @@ What trusted licenses: the arena is a Sorceress potion and cast instrument, trus
 
 ## Findings outside the arena question
 
-- 'd2d town portal attempt failed' appears 431 times in 119 arena runs (about 3.6 per run), 'use-item verb unavailable, clicking' 110 times, and 'no town portal: taking the waypoint to town' 36 times. Possibly the same family as the VOID shut-door loop (TASK-75937). Not investigated here.
+- Town portal failures (M, stored bot logs, lab lead's notes): 'd2d town portal attempt failed' 1580 lines in 419 arena runs (3.77 per run; the recheck alone 662 in 180 runs).
+  - Errors: 1283 (81%) 'context canceled (read|write unix ...d2d.sock: i/o timeout)'; 144 'dNd portal: the player is dead, the click cannot work'; 125 'cast cancelled before click' (other); 15 'portal cast cancelled (character died)'; 10 'no object after the click'.
+  - Retries by try number: 1: 763, 2: 409, 3: 408. Per hero 3.45 to 4.09 per run; per stage 3.4 to 4.5 per run, so the stage does not drive it.
+  - 'use-item verb unavailable, clicking' 756 lines (1.8 per run), entered right after the same socket timeout: not a missing verb. 'no town portal: taking the waypoint to town' 113 in 419 arena runs (152 in 30 slow-hero runs).
+  - Earned arms show the same lines (mn3 Paladin arms 5 to 16 failed each, 50 to 85% the same timeout; mn7 Sorceress 78 failed in 2 arms) at about 5 to 30 times lower rate per game minute, so it is not an arena artefact.
+  - Related cards: TASK-75937 (voiddoor, the shut-door loop with no town portal), TASK-75939 (barracksexit, merged), TASK-75950 (portalio). Real bug found by the lab, fix with lane-bot.
 - No further real question for the arena was found among the dark Sorceress cast and potion knobs.
 
 ## 10. Tool fixes owed
@@ -158,3 +163,4 @@ Append entries below, newest last. One line each: date, what changed, link to th
 - 2026-12-26: fourth pass, results in. Ladder recheck FAILED the written rule (45/62/78%, compressed from 27/63/100; descriptive, not pre-registered). Repeat probe: holds on a fast hero (4 of 5 identical), seed 7503 exposed the doorkill bug. Sabotage panel: K1 PASS (25% vs 57%), K2 NOT EXERCISED, K3 PENDING. Trusted descriptively for effects of about 30 points or more.
 - 2026-12-26: fifth pass. K3 potion gap NOT SEPARATED and NOT EXERCISED (62% vs 58%, drink rate unchanged); only K1 is a known-bad. leaveTime panel RUNNING, PENDING.
 - 2026-12-26: sixth pass. leaveTime panel NOT SEPARATED (60% vs 60%) and INERT in the arena by design; says nothing about leaveTime at the boss. Town-portal failure lines noted as a finding outside the arena question.
+- 2026-12-26: seventh pass. Town portal failure counts expanded (1580 lines in 419 arena runs, 81% socket timeout, also on Earned arms); cards TASK-75937, TASK-75939, TASK-75950 named; fix with lane-bot.
