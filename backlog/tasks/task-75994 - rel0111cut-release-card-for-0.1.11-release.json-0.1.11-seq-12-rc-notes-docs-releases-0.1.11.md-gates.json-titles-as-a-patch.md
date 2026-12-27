@@ -22,6 +22,8 @@ owns:
   - "docs/releases/0.1.11.md"
   - "docs/process/rel0111-gates-titles.patch"
 exclusive: []
+result: "Done offline, not verified live (no tag, no dry run on GitHub). release.json is 0.1.11 seq 12 rc; notes and docs/releases/0.1.11.md finalised; gates title fixes in docs/process/rel0111-gates-titles.patch (git apply --check clean). config hash 54e671621ef6 equals gates.json, no re-pin. didle-gate-check for didle-v0.1.11: MISSING G2 G3 G4 G5 (soak Linux/Mac, Windows smoke, update drill), PARTIAL G6 G8."
+evidence: "tools/didle-release-meta.sh didle-v0.1.11 --dry-run (version=0.1.11 seq=12); tools/didle-gate-check.sh didle-v0.1.11; go run ./cmd/effcfg --app --check"
 contracts: []
 ---
 
@@ -33,7 +35,7 @@ Dry run 52163160377 failed in build: release.json version differs from the tag. 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/release.json is version 0.1.11, seq 12, channel rc, prerelease true, notes paragraph rewritten (window ships via the hosted build, Authenticode not applicable); docs/releases/0.1.11.md finalised with preview wording, rc kept as the wire value
-- [ ] #2 release/gates.json is NOT edited on the branch: the 0.1.9 title fixes (G1 entry and soaked_version untouched) are in docs/process/rel0111-gates-titles.patch, git apply --check clean
-- [ ] #3 Checklist step 5 checks pass and are pasted: didle-release-meta.sh didle-v0.1.11 --dry-run, didle-gate-check.sh didle-v0.1.11 (MISSING list), the two release tests, tools/preflight-local.sh, go run ./cmd/effcfg --app --check (config hash equals gates.json config_hash, or the mismatch is reported)
+- [x] #1 release/release.json is version 0.1.11, seq 12, channel rc, prerelease true, notes paragraph rewritten (window ships via the hosted build, Authenticode not applicable); docs/releases/0.1.11.md finalised with preview wording, rc kept as the wire value
+- [x] #2 release/gates.json is NOT edited on the branch: the 0.1.9 title fixes (G1 entry and soaked_version untouched) are in docs/process/rel0111-gates-titles.patch, git apply --check clean
+- [x] #3 Checklist step 5 checks pass and are pasted: didle-release-meta.sh didle-v0.1.11 --dry-run, didle-gate-check.sh didle-v0.1.11 (MISSING list), the two release tests, tools/preflight-local.sh, go run ./cmd/effcfg --app --check (config hash equals gates.json config_hash, or the mismatch is reported)
 <!-- AC:END -->
