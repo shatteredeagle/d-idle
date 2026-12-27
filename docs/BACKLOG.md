@@ -2566,6 +2566,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - stopwire: launcher writes SIGNALS.min600.json before stopread enforce (TASK-75935, merged 2026-12-26, acceptance 2 of 2): launch.sh write_signals(): per poll, for each live arm whose newest pace line (tail read) is >= 600 game min and with no SIGNALS.min600.json, runs rowmetrics.py --panel --write-signals (EXP_ROWMETRICS_CMD override, max 3 tries, marker .signals-try-N), then ... <!--sg:agent/stopwire-->
 - agentttl: agentrun.sh kills its TTL watchdog sleep on job exit, agentreap.sh kills it on reap (570 orphan sleeps) (TASK-75933, merged 2026-12-26, acceptance 0 of 4): not started: card only <!--sg:agent/agentttl-->
 - labtrust: lab trust report (what the harness can and cannot see) (TASK-75936, merged 2026-12-26, acceptance 2 of 2): docs only, not run live <!--sg:agent/labtrust-->
+- voiddoor: door-bench VOID, bot loops on a shut door with no town portal and never reaches Andariel (TASK-75937, merged 2026-12-26, acceptance 0 of 1) <!--sg:agent/lab-cards-2026-12-26g-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -295,6 +295,7 @@ internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
+internal/bot/areaskip.go  credit-runner  voidgate
 internal/bot/boardmode.go  credit-runner  slpalholdwake
 internal/bot/bossgold.go  credit-runner  bossgold
 internal/bot/bossgold_test.go  credit-runner  bossgold
@@ -306,6 +307,7 @@ internal/bot/counters.go  credit-runner  tslogminute
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/earlyroute.go  credit-runner  stallroot2
 internal/bot/fieldpause.go  credit-runner  stallroot2
+internal/bot/goal.go  credit-runner  voiddoor
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants.go  live-agent  potiondrink2
