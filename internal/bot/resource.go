@@ -9,12 +9,14 @@ import (
 
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/merc"
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/supply"
+	"d2lod-bot/internal/town"
 )
 
 // resInput fills the policy input from a snapshot outside a fight (docs/resource.md: TownTripTrigger every idle tick).
@@ -44,6 +46,7 @@ func (r *Runner) resInputOpt(s *d2.Snapshot, judge bool) resource.Input {
 		in.Sellable = r.sellableCached()
 	}
 	in.HasTP = r.hasPortalSource(s)
+	in.AmmoGold, in.AmmoEmpty = r.ammoNeed(s)
 	mc := d2.FindMerc(s)
 	in.SetMerc(mc, r.merc.observe(mc, p.InTown(), r.e.Clock.Now()))
 	c, known := r.supplyCount(s)
@@ -63,10 +66,36 @@ func (r *Runner) resInputOpt(s *d2.Snapshot, judge bool) resource.Input {
 	return in
 }
 
+// ammoNeeder is the optional Townsman half that prices the ammo restock (town.Town.AmmoFirst, knob town.ammoFirst).
+type ammoNeeder interface {
+	AmmoFirst(s *d2.Snapshot, act int) town.AmmoNeed
+}
+
+// ammoNeed is the price of one full ammo stack in the hero's act and whether the quiver is empty (an empty quiver cannot
+// attack: card ammowire, row 26 B1/B3). Zero with the knob off, no Town or a Town that cannot price ammo, so the
+// resource policy sees today's input.
+func (r *Runner) ammoNeed(s *d2.Snapshot) (gold int, empty bool) {
+	an, ok := r.d.Town.(ammoNeeder)
+	if !ok || s == nil || s.Player == nil {
+		return 0, false
+	}
+	n := an.AmmoFirst(s, data.ActOfArea(s.Player.Area))
+	return n.Gold, n.Empty
+}
+
 // tripVerdict is the resource policy's answer to "is a town trip worth it now".
 func (r *Runner) tripVerdict(s *d2.Snapshot) resource.Trip {
 	in, rt := r.resInput(s), r.snapTuning(s)
 	trip := resource.TownTripTrigger(in, rt)
+	if !trip.Go && in.AmmoEmpty && in.Gold >= in.AmmoGold && !in.InTown && in.Hostiles == 0 {
+		// never at 0 ammo (row 26 B1): the arrows are paid, so fetch them before the quiver costs a fight
+		switch {
+		case in.HasTP:
+			trip = resource.Trip{Go: true, Method: resource.ByPortal, Reason: "empty quiver, ammo affordable"}
+		case in.NearTown:
+			trip = resource.Trip{Go: true, Method: resource.ByWalk, Reason: "empty quiver, ammo affordable"}
+		}
+	}
 	return r.askTrip(s, in, rt, trip)
 }
 

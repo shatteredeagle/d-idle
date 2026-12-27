@@ -62,6 +62,7 @@ func (r *Runner) lifetimeKills(name string) int64 {
 type refusalTally struct {
 	seen  map[string]refusalSeen // last ring state per ring key
 	total map[string]int         // cumulative by ring key ("step:<need>", "hold:<need>")
+	eps   map[string]int         // runs of one hold reason: a new ring entry, a changed reason or a count that dropped
 }
 
 type refusalSeen struct {
@@ -74,7 +75,7 @@ type refusalSeen struct {
 // anything else is a new refusal run and adds its whole count.
 func (t *refusalTally) update(refs map[string]*ExplainRefusal) {
 	if t.seen == nil {
-		t.seen, t.total = map[string]refusalSeen{}, map[string]int{}
+		t.seen, t.total, t.eps = map[string]refusalSeen{}, map[string]int{}, map[string]int{}
 	}
 	for k, e := range refs {
 		if !strings.HasPrefix(k, "step:") && !strings.HasPrefix(k, "hold:") {
@@ -84,6 +85,8 @@ func (t *refusalTally) update(refs map[string]*ExplainRefusal) {
 		add := e.Count
 		if ok && prev.code == e.Code && prev.need == e.Need && e.Count >= prev.count {
 			add = e.Count - prev.count
+		} else if strings.HasPrefix(k, "hold:") {
+			t.eps[k]++
 		}
 		t.seen[k] = refusalSeen{code: e.Code, need: e.Need, count: e.Count}
 		if add > 0 {
@@ -92,14 +95,17 @@ func (t *refusalTally) update(refs map[string]*ExplainRefusal) {
 	}
 }
 
-// minuteKV is "refusedStep", "refusedHold" (cumulative sums) and "refusedBy" (sorted "step:<need>:n,hold:<need>:n", no spaces or equals so slog never quotes it),
+// minuteKV is "refusedStep", "refusedHold" (cumulative sums; a hold is counted per tick it stands, "refusedHoldEp" per run of one reason) and "refusedBy" (sorted "step:<need>:n,hold:<need>:n", no spaces or equals so slog never quotes it),
 // nothing before the first refusal so a quiet line is unchanged.
 func (t *refusalTally) minuteKV() []any {
 	if len(t.total) == 0 {
 		return nil
 	}
 	keys := make([]string, 0, len(t.total))
-	step, hold := 0, 0
+	step, hold, eps := 0, 0, 0
+	for _, n := range t.eps {
+		eps += n
+	}
 	for k, n := range t.total {
 		keys = append(keys, k)
 		if strings.HasPrefix(k, "step:") {
@@ -113,7 +119,7 @@ func (t *refusalTally) minuteKV() []any {
 	for i, k := range keys {
 		parts[i] = k + ":" + strconv.Itoa(t.total[k])
 	}
-	return []any{"refusedStep", step, "refusedHold", hold, "refusedBy", strings.Join(parts, ",")}
+	return []any{"refusedStep", step, "refusedHold", hold, "refusedHoldEp", eps, "refusedBy", strings.Join(parts, ",")}
 }
 
 // weaponStater is the optional part of a Fighter that classifies the worn weapon (combat.Fighter.WeaponState).

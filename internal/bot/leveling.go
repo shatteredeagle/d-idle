@@ -208,7 +208,11 @@ func (r *Runner) updateStarvation(s *d2.Snapshot) bool {
 		r.ob.sellLeft = 0
 	}
 	r.obMu.Unlock()
-	r.pushPoverty(v.On, adv.MaxPackDanger)
+	if in.AmmoEmpty && !v.On {
+		r.pushPoverty(true, 0) // row 26 B3: an empty quiver cannot attack, so no pack is engaged until the arrows are bought
+	} else {
+		r.pushPoverty(v.On, adv.MaxPackDanger)
+	}
 	return v.On
 }
 

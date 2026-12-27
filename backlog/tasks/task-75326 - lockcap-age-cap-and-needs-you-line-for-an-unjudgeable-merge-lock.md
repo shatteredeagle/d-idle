@@ -1,7 +1,7 @@
 ---
 id: TASK-75326
 title: 'lockcap: age cap and needs-you line for an unjudgeable merge lock'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:15:00Z'
@@ -16,7 +16,8 @@ ordinal: 69195000
 card: "lockcap"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
 branch: agent/lockcap
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: U
 result: "design note and exact patch spec for mergeq.py (private ops repo, not applied) with 8 test cases; live check open"

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Helper of tools/provingground/doorbench.sh (card doorbench): the job list, the per-run scenario row, the per-run record and the summary.
 
+A variant may be written VARIANT@BLOCK (baseline@slot2): the variant unchanged, its seeds the registered BLOCK of the seeds file.
+results.tsv keeps that spelling in the variant column; grouping by the part before @ pools the blocks of one variant.
+
   doorbench.py plan [--keys K[=Class],..] [--variants v,..] [--seeds N]    one `KEY CLASS VARIANT SEED` per line
   doorbench.py row KEY CLASS VARIANT SEED OUTDIR                           writes OUTDIR/doorbench.json (+ the id on stdout)
   doorbench.py record RUNDIR                                               one tab-separated result line of a finished run folder
@@ -46,13 +49,22 @@ def variants():
     return v["variants"]
 
 
-def seed_block(variant):
-    """The registered seeds of a variant, in order; NO-GO (exit 2) when the register does not hold them."""
+def split_ref(ref):
+    """VARIANT or VARIANT@BLOCK -> (variant, block or ""): the variant unchanged, only its seed block replaced."""
+    base, at, block = ref.partition("@")
+    if at and not re.fullmatch(r"[a-z0-9_]+", block):
+        die("NO-GO: variant %r: block name %r is not a registered block name" % (ref, block))
+    return base, block
+
+
+def seed_block(ref):
+    """The registered seeds of a variant (or of VARIANT@BLOCK: that block's), in order; NO-GO (exit 2) when the register does not hold them."""
+    variant, block = split_ref(ref)
     vs = variants()
     if variant not in vs:
         die("NO-GO: variant %r is not in %s (known: %s)" % (variant, VARIANTS, ", ".join(sorted(vs))))
     reg = load(SEEDS).get("doorbench_andariel", {})
-    block = vs[variant].get("seed_block", "")  # the loader of internal/scenario requires it; a missing one is NO-GO below
+    block = block or vs[variant].get("seed_block", "")  # the loader of internal/scenario requires it; a missing one is NO-GO below
     seeds = reg.get("seeds", {}).get(block)
     if not reg.get("registered_before_any_run") or not seeds:
         die("NO-GO: variant %r names seed block %r that %s does not register" % (variant, block, SEEDS))
@@ -63,11 +75,11 @@ def key_class(item):
     key, _, cls = item.partition("=")
     if not cls:
         low = key.lower()
-        cls = "Sorceress" if low.startswith("sorc") else "Paladin" if low.startswith("pal") else ""
+        cls = "Sorceress" if low.startswith("sorc") else "Paladin" if low.startswith("pal") else "Barbarian" if low.startswith("bar") else ""
     if not cls:
         die("key %r: class unknown, write it KEY=Class (Sorceress or Paladin)" % key)
-    if cls not in ("Sorceress", "Paladin"):
-        die("key %r: class %r has no door bench template row (only Sorceress and Paladin)" % (key, cls))
+    if cls not in ("Sorceress", "Paladin", "Barbarian"):
+        die("key %r: class %r has no door bench template row (only Sorceress, Paladin and Barbarian)" % (key, cls))
     if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
         die("key %r is not a valid corpus key" % key)
     return key, cls
@@ -85,7 +97,7 @@ def cmd_plan(args):
         key, cls = key_class(item)
         for v in [x for x in vs.split(",") if x]:
             block = seed_block(v)
-            only = variants()[v].get("classes")
+            only = variants()[split_ref(v)[0]].get("classes")
             if only and cls not in only:
                 print("doorbench: plan skips %s for %s (variant is only for %s)" % (v, key, ", ".join(only)), file=sys.stderr)
                 continue
@@ -93,10 +105,10 @@ def cmd_plan(args):
                 print(key, cls, v, s)
 
 
-def apply_variant(row, variant):
+def apply_variant(row, variant):  # variant may be VARIANT@BLOCK: door-apply validates the block against SEEDS
     """The one applier is Go (scenario.DoorVariants.Apply through `d2scenario door-apply`), so the driver and its tests cannot drift from it.
     DB_APPLY overrides the command (a prebuilt d2scenario on the worker host)."""
-    cmd = os.environ.get("DB_APPLY", "go run ./cmd/d2scenario").split() + ["door-apply", "-variants", VARIANTS, variant]
+    cmd = os.environ.get("DB_APPLY", "go run ./cmd/d2scenario").split() + ["door-apply", "-variants", VARIANTS, "-seeds", SEEDS, variant]
     p = subprocess.run(cmd, input=json.dumps(row), capture_output=True, text=True, cwd=REPO)
     if p.returncode != 0:
         die("NO-GO: variant %s: %s" % (variant, p.stderr.strip() or "door-apply failed"))
@@ -112,7 +124,7 @@ def cmd_row(args):
     f = load(ROWS)
     rows = {s["id"]: s for s in f["scenarios"]}
     base = "doorbench.andariel." + cls.lower()
-    row = rows.get(base + "." + variant) or rows.get(base + ".baseline") or die("no template row for %s" % cls)
+    row = rows.get(base + "." + split_ref(variant)[0]) or rows.get(base + ".baseline") or die("no template row for %s" % cls)
     row = json.loads(json.dumps(row))
     row["id"] = base
     row["pre"]["from_save"] = key  # before the applier: a stage write on a from_save row sets pre.bench_stage

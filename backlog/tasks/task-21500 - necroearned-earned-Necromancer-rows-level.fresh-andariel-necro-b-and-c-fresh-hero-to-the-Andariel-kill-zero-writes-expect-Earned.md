@@ -1,7 +1,7 @@
 ---
 id: TASK-21500
 title: 'necroearned: earned Necromancer rows level.fresh-andariel-necro-b and -c (fresh hero to the Andariel kill, zero writes, expect Earned)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-08T18:20:00Z'
@@ -16,8 +16,8 @@ priority: medium
 ordinal: 18207000
 card: "necroearned"
 branch: agent/lab-cards-2026-12-22b
-lane: next
-lane_note: "owner 2026-12-20: get all classes ready for Act 1; the audit docs/probes/act1-ready-necromancer-2026-12-20.md says no earned Necromancer run exists yet"
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 live_check: "Run Earned rows level.fresh-andariel-necro-b (seeds 2860-2865) and level.fresh-andariel-necro-c (2866-2871) through the andyrecert drain; success: ledger run_label Earned, writes after start 0, a boss_killed assert or a judged RED with the log. docs/probes/act1-ready-necromancer-2026-12-20.md lists the data gaps to close first."
 verified: U
 owns:

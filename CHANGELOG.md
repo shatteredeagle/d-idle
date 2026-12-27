@@ -46,6 +46,68 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pr4merged <!--sg:agent/pr4merged-->
+- Merge branch 'main' into board-1227b <!--sg:agent/board-1227b-->
+- Merge branch 'main' into arenareport <!--sg:agent/arenareport-->
+- epic-scenariorunner: owner withdrew ladder PR 5 (app tier stays ours) <!--sg:agent/board-1227-->
+- labtrust7: earned-arm town portal comparison, family closed <!--sg:agent/labtrust9-->
+- labtrust6: line budget <!--sg:agent/labtrust8-->
+- Merge branch 'main' into supquiet <!--sg:agent/supquiet-->
+- labtrust5: correct town portal findings (shutdown noise) <!--sg:agent/labtrust7-->
+- lab cards: sidecarreap <!--sg:agent/lab-cards-2026-12-26k-->
+- Merge branch 'main' into portalstep <!--sg:agent/portalstep-->
+- portalio: lane label follows the owned files (lane-hero) <!--sg:agent/lab-cards-2026-12-26j-->
+- labtrust4: full town portal failure numbers <!--sg:agent/labtrust6-->
+- labtrust3: K3 result, sabotage summary, leaveTime pending <!--sg:agent/labtrust5-->
+- Merge branch 'main' into sabvars4 <!--sg:agent/sabvars4-->
+- Merge branch 'main' into sabvars3 <!--sg:agent/sabvars3-->
+- labtrust2: trust report results (ladder, probe, panel) <!--sg:agent/labtrust4-->
+- Merge branch 'main' into sabvars <!--sg:agent/sabvars-->
+- lab cards: arenareport, arenarow, doorkill <!--sg:agent/lab-cards-2026-12-26i-->
+- lab cards: reportfix <!--sg:agent/lab-cards-2026-12-26h-->
+- labtrust: third pass, review edits E1-E27 with lab lead deviations <!--sg:agent/labtrust3-->
+- Merge branch 'main' into barracksexit <!--sg:agent/barracksexit-->
+- Merge branch 'main' into lab-cards-2026-12-26g <!--sg:agent/lab-cards-2026-12-26g-->
+- labtrust: lab trust report <!--sg:agent/labtrust-->
+- Merge branch 'main' into agentttl <!--sg:agent/agentttl-->
+- Merge branch 'main' into stopwire <!--sg:agent/stopwire-->
+- Merge branch 'main' into badvars2 <!--sg:agent/badvars2-->
+- Merge branch 'main' into runsai <!--sg:agent/runsai-->
+- Merge branch 'main' into stallblock <!--sg:agent/stallblock-->
+- Merge branch 'main' into slotblocks <!--sg:agent/slotblocks-->
+- onehand2h: merge origin/main (beltstrip), re-pin config_hash <!--sg:agent/onehand2h-->
+- beltstrip: merge origin/main, regen knobs <!--sg:agent/beltstrip-->
+- Merge branch 'main' into badvars <!--sg:agent/badvars-->
+- Merge branch 'main' into expreport <!--sg:agent/expreport-->
+- Merge branch 'main' into prequeue <!--sg:agent/prequeue-->
+- Merge branch 'main' into launchfail <!--sg:agent/launchfail-->
+- Merge branch 'main' into stallv2 <!--sg:agent/stallv2-->
+- Merge branch 'main' into ammowire <!--sg:agent/ammowire-->
+- Merge branch 'main' into aavars <!--sg:agent/aavars-->
+- Merge branch 'main' into bankedprep <!--sg:agent/bankedprep-->
+- Merge branch 'main' into sentinelfix <!--sg:agent/sentinelfix-->
+- Merge branch 'main' into holdep <!--sg:agent/holdep-->
+- Merge branch 'main' into doorbarbdoor <!--sg:agent/doorbarbdoor-->
+- Merge origin/main into portalnow; re-pin config hash ef3753f74655 <!--sg:agent/portalnow-->
+- Merge origin/main into barbdoor; re-pin config hash 9f37abfb88d4 <!--sg:agent/barbdoor-->
+- Merge branch 'main' into lab-segseeds-2026-12-26 <!--sg:agent/lab-segseeds-2026-12-26-->
+- Merge branch 'main' into doorlevers <!--sg:agent/doorlevers-->
+- Merge branch 'main' into doorfinish <!--sg:agent/doorfinish-->
+- Merge branch 'main' into cpureserve <!--sg:agent/cpureserve-->
+- Merge branch 'main' into doorbarb <!--sg:agent/doorbarb-->
+- Merge branch 'main' into cloudgates <!--sg:agent/cloudgates-->
+- Merge branch 'main' into pr4pack3 <!--sg:agent/pr4pack3-->
+- Merge branch 'main' into expmanifest <!--sg:agent/expmanifest-->
+- Merge branch 'main' into segrows <!--sg:agent/segrows-->
+- Merge branch 'main' into snapkeep <!--sg:agent/snapkeep-->
+- Merge branch 'main' into stallstop <!--sg:agent/stallstop-->
+- Merge branch 'main' into attempts <!--sg:agent/attempts-->
+- Merge branch 'main' into labpool <!--sg:agent/labpool-->
+- Merge branch 'main' into labscope <!--sg:agent/labscope-->
+- doorbarb: card for a Barbarian door-bench row <!--sg:agent/lab-cards-2026-12-26e-->
+- Merge branch 'main' into attemptcause <!--sg:agent/attemptcause-->
+- Merge branch 'main' into lab-cards-2026-12-26f <!--sg:agent/lab-cards-2026-12-26f-->
+- Merge branch 'main' into labdesign <!--sg:agent/labdesign-->
 - Merge branch 'main' into capraise <!--sg:agent/capraise-->
 - segrows: card for S2 segment rows from earned saves <!--sg:agent/lab-cards-2026-12-26d-->
 - Merge branch 'main' into ammofirst <!--sg:agent/ammofirst-->

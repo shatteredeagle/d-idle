@@ -3,7 +3,7 @@ id: TASK-75748
 title: >-
   adrglossary1224: record the ladder differential exception (PR1 to PR3, not
   PR4) in decisions.md and add the new glossary terms
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T18:24:00Z'
@@ -19,7 +19,8 @@ allow-adr: true
 card: "adrglossary1224"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/adrglossary1224
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "decisions.md has the 2026-12-24 ladder exception line (PR1 to PR3 covered, PR4 needs a real differential); GLOSSARY.md has the eight terms with V/S/U tags; docs only, nothing run live"

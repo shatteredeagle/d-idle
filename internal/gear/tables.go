@@ -438,7 +438,8 @@ func generate(read func(string) ([]byte, error)) (*table, map[string]Armor, erro
 			if c == "" || !keep(r["type"]) {
 				continue
 			}
-			t.Bases[c] = Base{Name: r["name"], Type: r["type"], TwoHanded: r["2handed"] == "1",
+			t.Bases[c] = Base{Name: r["name"], Type: r["type"], TwoHanded: r["2handed"] == "1", OneOrTwo: r["1or2handed"] == "1",
+				MinDam: num(r["mindam"]), MaxDam: num(r["maxdam"]),
 				ReqStr: num(r["reqstr"]), ReqDex: num(r["reqdex"]), LevelReq: num(r["levelreq"]),
 				Stackable: r["stackable"] == "1", MinStack: num(r["minstack"]), MaxStack: num(r["maxstack"]),
 				Cost: num(r["cost"]), PermStore: r["PermStoreItem"] == "1"}

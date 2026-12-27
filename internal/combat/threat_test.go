@@ -156,7 +156,7 @@ func TestRunnerAndStander(t *testing.T) {
 		t.Fatal("stander")
 	}
 	hs := []Target{{Dist: 8, Mon: &data.Monster{AI: "Brute", Run: 3}}, {Dist: 2, Mon: &data.Monster{AI: "Skeleton"}}}
-	if !anyRunner(hs, 10) || anyRunner(hs, 5) {
+	if !anyRunner(hs, 10, false) || anyRunner(hs, 5, false) {
 		t.Fatal("anyRunner distance")
 	}
 }

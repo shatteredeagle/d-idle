@@ -331,6 +331,10 @@ func tripTolerant(ctx context.Context) (context.Context, func()) {
 	return dctx, func() { stop(); cancelC(nil); cancel() }
 }
 
+// portalStep names the step of the pack click that failed, so the "attempt failed" line says where a transport error
+// (a socket read cut by a cancelled context) hit. Log text only: the wrapped error keeps its type.
+func portalStep(step string, err error) error { return fmt.Errorf("d2d portal %s: %w", step, err) }
+
 func portalDead(ctx context.Context) error {
 	return fmt.Errorf("d2d portal: cancelled, nothing clicked (%v): %w", context.Cause(ctx), town.ErrPortalCancelled)
 }
@@ -366,6 +370,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 		}
 		return
 	}
+	noWait := func() bool { return e.Tune != nil && e.Tune.Bot.PortalNoWait == 1 } // bot.portalNoWait, read per call
 	// idle waits (bounded) until the player is out of every mode that drops the click: nil, errPortalBusy or the dead ctx.
 	idle := func(ctx context.Context) error {
 		for waited := time.Duration(0); ; waited += portalIdlePoll {
@@ -376,7 +381,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 				if deadPMode(s.Player.Mode) {
 					return errPlayerDead
 				}
-				if !busyPMode(s.Player.Mode) {
+				if !busyPMode(s.Player.Mode) || noWait() {
 					return nil
 				}
 			}
@@ -441,7 +446,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 					return err
 				}
 				if err := e.In.Key("i"); err != nil {
-					return err
+					return portalStep("key i", err)
 				}
 				defer e.In.Key("i")
 				e.Clock.Sleep(700 * time.Millisecond)
@@ -450,17 +455,17 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 				}
 				x, y, err := itemAt(ctx, int(it.ID))
 				if err != nil {
-					return err
+					return portalStep("itemat", err)
 				}
 				if err := e.In.MoveMouse(x, y); err != nil {
-					return err
+					return portalStep("move", err)
 				}
 				e.Clock.Sleep(150 * time.Millisecond)
 				if err := idle(ctx); err != nil { // hit while the panel opened: the click would be dropped
 					return err
 				}
 				if err := e.In.Click(input.Right, x, y); err != nil {
-					return err
+					return portalStep("click", err)
 				}
 				for i := 0; i < 8; i++ {
 					e.Clock.Sleep(200 * time.Millisecond)
