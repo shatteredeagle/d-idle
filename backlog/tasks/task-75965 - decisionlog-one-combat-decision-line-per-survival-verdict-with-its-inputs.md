@@ -1,11 +1,11 @@
 ---
 id: TASK-75965
 title: 'decisionlog: one combat decision line per survival verdict with its inputs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T14:49:00Z'
-updated_date: '2026-12-27T14:50:00Z'
+updated_date: '2026-12-27T17:30:00Z'
 labels:
   - bot
   - chore
