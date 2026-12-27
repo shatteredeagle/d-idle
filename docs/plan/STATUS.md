@@ -532,7 +532,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0e6b87e5c9 12-27 16:13 `Merge agent/g1stale: Merge branch 'main' into g1stale` (g1stale)
 - 38ae7a70b6 12-27 16:13 `Merge agent/rel0111cut: Merge branch 'main' into rel0111cut` (rel0111cut)
+- c88137c071 12-27 16:04 `Merge branch 'main' into g1stale` (-)
 - eb71bb5828 12-27 16:04 `Merge branch 'main' into rel0111cut` (-)
 - bccc046f34 12-27 16:03 `Merge agent/polishbudget: Merge branch 'main' into polishbudget` (polishbudget)
 - 7a01e36d32 12-27 15:57 `Merge branch 'main' into polishbudget` (-)
@@ -540,6 +542,4 @@
 - 3b897c144d 12-27 15:52 `Merge branch 'main' into capdefault` (-)
 - c12f5667f2 12-27 15:50 `Merge agent/lab-cards-2026-12-27: Merge branch 'main' into lab-cards-2026-12-27` (lab-cards-2026-12-27)
 - d500fcd99c 12-27 15:49 `Merge agent/cifastnote: TASK-75998 cifastnote: result and evidence, box ticked` (cifastnote)
-- a019a29cd5 12-27 15:45 `Merge branch 'main' into lab-cards-2026-12-27` (-)
-- 442321b793 12-27 14:34 `Merge agent/winsign: winsign: lane-ops label for the hygiene ratchet` (winsign)
 <!-- statusgen:end -->

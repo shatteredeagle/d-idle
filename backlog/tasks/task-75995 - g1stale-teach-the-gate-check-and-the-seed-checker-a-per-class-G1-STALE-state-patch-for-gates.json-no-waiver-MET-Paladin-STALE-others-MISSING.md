@@ -1,7 +1,7 @@
 ---
 id: TASK-75995
 title: 'g1stale: teach the gate check and the seed checker a per-class G1 STALE state; patch for gates.json (no waiver MET, Paladin STALE, others MISSING)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:29:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "Gate check and seed checker know per-class G1 STALE (rc warns, stable blocks); patch docs/process/g1-stale-gates.patch for the protected release/gates.json (Paladin STALE, six classes MISSING, waiver text removed); checklist 0b rule 4 and section 3 updated. Offline tools change, not verified live (no game involved); patch not applied by this branch."
 evidence: "bash tools/didle-gate-check_test.sh; python3 -I data/seeds/test_check.py; git apply --check of the patch; gate check run on a patched copy of the tree for rc (exit 0) and stable (exit 1)"
+updated_date: '2026-12-27 21:04'
 ---
 
 ## Description
