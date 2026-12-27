@@ -18,7 +18,8 @@ branch: agent/supquiet
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "fixed: loop sleeps go through nap() whose group redirect swallows bash's Terminated notice; test added (fails before, passes after); not verified in the owner pane"
+evidence: "bash tools/lanes/supervise_test.sh (new bash -i two-lane case red on old script, ok on new)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner runs supervise.sh restart for a lane from his terminal pane and sees no Terminated sleep lines"
@@ -38,8 +39,8 @@ Owner's terminal pane fills with 'Terminated   sleep "$POLL"' lines from the run
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A killed or stopped loop sleep prints no 'Terminated' job notice in the caller's terminal
-- [ ] #2 supervise_test.sh covers start/restart from an interactive bash: no job notices on stderr/stdout
-- [ ] #3 claude still gets the pane tty (no setsid on the claude child); tools/preflight-local.sh clean
+- [x] #1 A killed or stopped loop sleep prints no 'Terminated' job notice in the caller's terminal
+- [x] #2 supervise_test.sh covers start/restart from an interactive bash: no job notices on stderr/stdout
+- [x] #3 claude still gets the pane tty (no setsid on the claude child); tools/preflight-local.sh clean
 - [ ] #4 Live check: owner runs supervise.sh restart for a lane from his terminal pane and sees no Terminated sleep lines (live check)
 <!-- AC:END -->
