@@ -16,6 +16,7 @@ no_milestone: "owner decision record"
 branch: agent/winsign
 lane: next
 verified: U
+result: "decision line added to docs/decisions.md; docs only, not verified live"
 allow-adr: true
 owns:
   - "docs/decisions.md"
@@ -31,5 +32,5 @@ Owner 2026-12-27 (relayed by the coordinator): Windows builds are not Authentico
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/decisions.md carries the one-line entry (owner decision 2026-12-27, amends ADR 0032 D7)
+- [x] #1 docs/decisions.md carries the one-line entry (owner decision 2026-12-27, amends ADR 0032 D7)
 <!-- AC:END -->
