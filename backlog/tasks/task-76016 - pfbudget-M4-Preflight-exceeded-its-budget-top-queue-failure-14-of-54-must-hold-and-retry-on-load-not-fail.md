@@ -1,7 +1,7 @@
 ---
 id: TASK-76016
 title: 'pfbudget: M4: ''Preflight exceeded its budget'' (top queue failure, 14 of 54) must hold and retry on load, not fail'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T21:10:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/process/pfbudget-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-27 21:29'
 ---
 
 ## Description
