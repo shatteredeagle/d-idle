@@ -183,6 +183,7 @@ data/doorbench/variants.json  credit-runner  arenarow
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/act2.json  credit-runner  act2summfloor
+data/seeds/check.py  credit-runner  g1consist
 data/seeds/heldout.d/act2quests.json  live-agent  act2quests
 data/seeds/heldout.d/amazonrecert.json  live-agent  amazonrecert
 data/seeds/heldout.d/assassinrecert.json  live-agent  assassinrecert
@@ -193,6 +194,8 @@ data/seeds/heldout.d/paldoorproof.json  credit-runner  paldoorproof
 data/seeds/heldout.d/portalmsproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/quiverproof.json  credit-runner  portalmsproof
 data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
+data/seeds/heldout.json  credit-runner  g1consist
+data/seeds/test_check.py  credit-runner  g1consist
 data/smoke/rules.json  credit-runner  tspilot1
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
@@ -228,6 +231,7 @@ docs/probes/  live-agent  skp-paladin-hammerdinzeal
 docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/andariel-gate-readiness-2026-12-10.md  credit-runner  g1consist
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armdangerscore-2026-12-24.md  credit-runner  armdangerscore
 docs/probes/armleavetime-2026-12-24.md  credit-runner  armleavetime
@@ -264,13 +268,13 @@ docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  firebladeprobe
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
-docs/process/cut-0.1.11-checklist.md  credit-runner  rel0111prep
+docs/process/barbarian-0.1.9-card-spec-2026-12-10.md  credit-runner  g1consist
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
 docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
-docs/releases/0.1.11.md  credit-runner  rel0111prep
+docs/process/variable-control.md  credit-runner  g1consist
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
@@ -540,6 +544,7 @@ internal/town/runewords.go  credit-runner  slrunewords
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 release/gates.json  credit-runner  census1-bot
+release/gates.json  credit-runner  g1consist
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl

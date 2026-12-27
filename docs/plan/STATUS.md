@@ -480,8 +480,8 @@
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | decisionlog | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/decisionlog_test.go`<br>`internal/combat/fighter.go` | - |
-| rel0111prep | proposed | - | `docs/process/cut-0.1.11-checklist.md`<br>`docs/releases/0.1.11.md` | - |
 | uigoldlive | proposed | - | `ui/test/characters_replay_test.dart`<br>`ui/test/goldens/linux/live_data.png`<br>`ui/test/goldens/linux/live_disconnected.png` | - |
+| g1consist | proposed | - | `docs/process/variable-control.md`<br>`release/gates.json`<br>`docs/probes/andariel-gate-readiness-2026-12-10.md`<br>`docs/process/barbarian-0.1.9-card-spec-2026-12-10.md`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -535,14 +535,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 93131a18a9 12-27 11:41 `Merge agent/g1consist: Merge branch 'main' into g1consist` (g1consist)
+- 39ce2768bb 12-27 11:33 `Merge branch 'main' into g1consist` (-)
+- 19bc3aec6c 12-27 11:10 `Merge agent/g1decision: Merge branch 'main' into g1decision` (g1decision)
+- 7351315458 12-27 11:09 `Merge agent/uipubver: Merge branch 'main' into uipubver` (uipubver)
+- 2dfe450c3b 12-27 11:03 `Merge branch 'main' into g1decision` (-)
+- 723046b8a2 12-27 11:03 `Merge branch 'main' into uipubver` (-)
 - 21215a59c4 12-27 10:55 `Merge agent/decisionlog: Merge branch 'main' into decisionlog` (decisionlog)
 - 6ebe9f91d2 12-27 10:55 `Merge agent/uigoldlive: uigoldlive: card wording (no host name)` (uigoldlive)
 - 4c4e75972c 12-27 10:51 `Merge branch 'main' into decisionlog` (-)
 - df899affa5 12-27 10:50 `Merge agent/rel0111prep: Merge branch 'main' into rel0111prep` (rel0111prep)
-- 4f8b8f20b1 12-27 10:46 `Merge branch 'main' into rel0111prep` (-)
-- 8926e37edc 12-27 10:31 `Merge agent/retreatline: Merge branch 'main' into retreatline` (retreatline)
-- 6271b546af 12-27 10:26 `Merge branch 'main' into retreatline` (-)
-- 20696cf3fd 12-27 10:06 `Merge remote-tracking branch 'origin/main' into agent/decisionlog` (-)
-- 1ee7a5791e 12-27 10:00 `Merge agent/doorkill: Merge branch 'main' into doorkill` (doorkill)
-- 0f9685906d 12-27 09:55 `Merge branch 'main' into doorkill` (-)
 <!-- statusgen:end -->
