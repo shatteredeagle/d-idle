@@ -1,10 +1,11 @@
 ---
 id: TASK-75948
 title: 'labtrust3: trust report K3 result and leaveTime pending'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T03:03:00Z'
+updated_date: '2026-12-27T03:18:00Z'
 labels:
   - docs
   - research
