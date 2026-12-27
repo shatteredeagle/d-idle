@@ -17,6 +17,9 @@ no_milestone: "owner-approved design doc, one-off"
 branch: agent/lab-cards-2026-12-27
 lane: next
 verified: U
+partial: true
+partial_reason: 'card filed, work not started'
+result: 'not started: card only'
 owns:
   - "docs/process/release-evidence-model-2026-12-27.md"
 exclusive: []
