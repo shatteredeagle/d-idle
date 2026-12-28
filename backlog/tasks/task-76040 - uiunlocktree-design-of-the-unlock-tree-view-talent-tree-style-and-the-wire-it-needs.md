@@ -1,7 +1,7 @@
 ---
 id: TASK-76040
 title: 'uiunlocktree: design of the unlock tree view (talent-tree style) and the wire it needs'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:23:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/ui-unlock-tree.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 02:25'
 ---
 
 ## Description
