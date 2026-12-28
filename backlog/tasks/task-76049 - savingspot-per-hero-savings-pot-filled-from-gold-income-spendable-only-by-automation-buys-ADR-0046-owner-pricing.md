@@ -26,6 +26,7 @@ owns:
   - "internal/savingspot"
   - "docs/savings-pot.md"
   - "data/savingspot"
+  - "tools/areas/areas.tsv"
 exclusive: []
 contracts: []
 ---
