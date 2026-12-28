@@ -1,7 +1,7 @@
 ---
 id: TASK-76045
 title: 'ladderspend: gold and Ether spenders for the unlock engine (ADR 0046)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:27:00Z'
@@ -35,6 +35,7 @@ owns:
   - "tools/uishots/fixtures_actions.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 03:20'
 ---
 
 ## Description
