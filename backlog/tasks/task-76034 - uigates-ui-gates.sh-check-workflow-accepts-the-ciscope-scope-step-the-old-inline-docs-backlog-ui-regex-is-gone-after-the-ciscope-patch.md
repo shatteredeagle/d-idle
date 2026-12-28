@@ -1,7 +1,7 @@
 ---
 id: TASK-76034
 title: 'uigatescope: ui-gates.sh --check-workflow accepts the ciscope scope step (the old inline docs/|backlog/|ui/ regex is gone after the ciscope patch)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T23:58:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "ui-gates.sh --check-workflow accepts the old inline regex or tools/ci/ciscope.py in the changes job (then asserts go=none for ui/ and experiments/ paths); offline, nothing verified live"
 evidence: "bash tools/ci/ui-gates_test.sh; bash tools/ci/ci-apply-patches_test.sh; ci-apply-patches.sh --check-only --from <throwaway repo of this HEAD>"
+updated_date: '2026-12-28 00:35'
 ---
 
 ## Description

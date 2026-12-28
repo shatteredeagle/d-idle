@@ -551,14 +551,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb5457e8c3 12-27 19:43 `Merge agent/uigatescope: Merge branch 'main' into uigatescope` (uigatescope)
 - c708a5c43a 12-27 19:42 `Merge agent/uistamp: Merge branch 'main' into uistamp` (uistamp)
 - 0d59df9e32 12-27 19:42 `Merge agent/launchstamp: Merge branch 'main' into launchstamp` (launchstamp)
 - b72f08927d 12-27 19:42 `Merge agent/pubcheck: Merge branch 'main' into pubcheck` (pubcheck)
+- 89f14bc0d2 12-27 19:35 `Merge branch 'main' into uigatescope` (-)
 - d8761e4011 12-27 19:35 `Merge branch 'main' into uistamp` (-)
 - e5a12afb0c 12-27 19:35 `Merge branch 'main' into launchstamp` (-)
 - e71ed7d0df 12-27 19:35 `Merge branch 'main' into pubcheck` (-)
 - a134617a07 12-27 19:35 `Merge agent/g1sorc: Merge branch 'main' into g1sorc` (g1sorc)
 - 825fae0e6f 12-27 19:03 `Merge branch 'main' into uistamp` (-)
-- 7281a68869 12-27 19:03 `Merge branch 'main' into launchstamp` (-)
-- 81c5d70e0d 12-27 19:03 `Merge branch 'main' into pubcheck` (-)
 <!-- statusgen:end -->
