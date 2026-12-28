@@ -2,6 +2,7 @@
 """Path-scoped CI (card ciscope, Fable M1): which Go packages and which jobs a diff needs.
 
   python3 -I tools/ci/ciscope.py [--base REF] [--files F...] [--github-output] [--root DIR]
+  python3 -I tools/ci/ciscope.py --filter PKG...   (check.sh and test.sh: drops build-tag-only packages such as tools/rigs/*, see filter_pkgs)
 
 Go test packages are scoped by the IMPORT GRAPH, not by lane: lanes are ownership, not dependency. A changed Go file selects its package and every
 package that imports it, directly or through others, test files included (a port of the ops repo's gate_scope.py). tools/lanes/lanes.tsv is used
@@ -190,13 +191,35 @@ def changed_from(base):
     return None if d is None else sorted(x for x in d.splitlines() if x)
 
 
+def filter_pkgs(pkgs, root="."):
+    """Drop build-tag-only packages (no Go file under the default tags, e.g. tools/rigs/* carrying //go:build rigs): `go vet` and `go test` on
+    one fail with 'build constraints exclude all Go files', which the old `go vet ./...` skipped silently. A changed file in such a package
+    therefore selects nothing here: it cannot be vetted or tested by default tags (the rigs build only with -tags rigs, run by hand).
+    Returns pkgs unchanged when go is absent or `go list` fails, so the gate never gets weaker by accident. Order is kept."""
+    if not pkgs:
+        return []
+    try:
+        r = subprocess.run(["go", "list", "-e", "-f", "{{if or .GoFiles .TestGoFiles .XTestGoFiles}}{{.Dir}}{{end}}"] + list(pkgs),
+                           cwd=root, capture_output=True, text=True)
+    except OSError:
+        return list(pkgs)
+    if r.returncode != 0:
+        return list(pkgs)
+    keep = {os.path.realpath(d) for d in r.stdout.split("\n") if d.strip()}
+    return [p for p in pkgs if os.path.realpath(os.path.join(root, p)) in keep]
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base")
     ap.add_argument("--files", nargs="*", help="decide on this list instead of a git diff (tests)")
     ap.add_argument("--root", default=".")
     ap.add_argument("--github-output", action="store_true")
+    ap.add_argument("--filter", nargs="*", metavar="PKG", help="print PKGS without the build-tag-only packages (space separated, may be empty) and exit")
     a = ap.parse_args(argv)
+    if a.filter is not None:
+        print(" ".join(filter_pkgs(a.filter, a.root)))
+        return 0
     forced = os.environ.get("FULL_CHECKS") == "1" or os.environ.get("CISCOPE_FULL") == "1"
     files = a.files if a.files is not None else changed_from(a.base or os.environ.get("CISCOPE_BASE"))
     if files is None:

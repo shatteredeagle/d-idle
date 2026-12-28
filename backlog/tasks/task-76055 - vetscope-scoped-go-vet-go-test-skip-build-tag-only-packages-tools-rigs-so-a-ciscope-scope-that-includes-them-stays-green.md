@@ -26,6 +26,8 @@ owns:
   - "tools/ci/test_testsh_scope.sh"
 exclusive: []
 contracts: []
+result: "offline: ciscope.py --filter (filter_pkgs, go list -e) drops build-tag-only packages from the scoped list in check.sh go_gate and test.sh (before shard.py --only); empty scope exits 0; PKGS unset/./... unchanged. A changed file in a tag-only package selects nothing (cannot be vetted by default tags). Not verified live."
+evidence: "bash tools/ci/test_testsh_scope.sh; python3 -I tools/ci/test_ciscope.py; bash tools/ci/check_goonly_test.sh; PKGS=\"./tools/rigs/classsmoke ./internal/mem\" tools/ci/check.sh --go-only -> go gate ok"
 ---
 
 ## Description
@@ -36,5 +38,5 @@ Scoped go vet gets packages that only exist under a build tag (tools/rigs/classs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A scope containing tools/rigs/classsmoke (and the other tag-only packages) yields a vet and test list without them and go vet on the list does not print 'build constraints exclude all Go files'; test in tools/ci proves it; existing ciscope, shard and testsh scope tests still pass; preflight clean
+- [x] #1 A scope containing tools/rigs/classsmoke (and the other tag-only packages) yields a vet and test list without them and go vet on the list does not print 'build constraints exclude all Go files'; test in tools/ci proves it; existing ciscope, shard and testsh scope tests still pass; preflight clean
 <!-- AC:END -->

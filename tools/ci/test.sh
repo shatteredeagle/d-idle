@@ -10,11 +10,16 @@ set -u
 cd "$(dirname "$0")/../.."
 pkgs="${PKGS:-./...}"; par="${PAR:-4}"
 retries=1
+if [ -n "${PKGS:-}" ] && [ "$PKGS" != "./..." ]; then
+  # drop build-tag-only packages (tools/rigs/*): go test on one fails with 'build constraints exclude all Go files'; before shard.py --only
+  pkgs=$(python3 -I tools/ci/ciscope.py --filter $PKGS) || { echo "FAIL: ciscope --filter"; exit 2; }
+  [ -n "$pkgs" ] || { echo "scoped run: no package with Go files under the default tags"; exit 0; }
+fi
 if [ -n "${SHARD:-}" ]; then
   case "$SHARD" in [0-9]*/[0-9]*) ;; *) echo "bad SHARD=$SHARD (want I/N)"; exit 2 ;; esac
   scoped=0; [ -n "${PKGS:-}" ] && [ "$PKGS" != "./..." ] && scoped=1
   if [ $scoped = 1 ]; then
-    pkgs=$(python3 -I tools/ci/shard.py "${SHARD%/*}" "${SHARD#*/}" --only $PKGS) || { echo "FAIL: shard.py $SHARD --only"; exit 2; }
+    pkgs=$(python3 -I tools/ci/shard.py "${SHARD%/*}" "${SHARD#*/}" --only $pkgs) || { echo "FAIL: shard.py $SHARD --only"; exit 2; }
     [ -n "$pkgs" ] || { echo "scoped run: shard $SHARD has no package"; exit 0; }
   else
     pkgs=$(python3 -I tools/ci/shard.py "${SHARD%/*}" "${SHARD#*/}") || { echo "FAIL: shard.py $SHARD"; exit 2; }
