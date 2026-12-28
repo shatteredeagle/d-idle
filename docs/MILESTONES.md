@@ -29,12 +29,9 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | campaign.denNoKitMinLevel | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control |
 | combat.buffByLevel | dark | 2026-12-25 |  | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
-| combat.dangerHitClass | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
-| combat.dangerScore | by_design | 2026-12-05 |  | arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills |
 | combat.darkMarks | by_design | 2026-12-24 |  | Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse |
 | combat.leaveTime | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, same pin and seeds, expect_label Earned, writes after start 0) at combat.leaveTime 0 and 1, with bot.castGuardMode 3 in both: deaths per 100 game minutes at 1 not higher than at 0, fewer deaths while moving with no fight, and no rise in portal trips that start with more than 50 percent life; then set the default to 1. |
 | combat.noPotionHomePct | dark | 2026-12-25 |  | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
-| combat.packDangerNormal | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
 | ladder.enabled | by_design | 2026-11-05 |  | None: permanent mode switch |
 | loot.vaultTidyAuto | by_design | 2026-12-09 |  | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
 | quests.autoAll | by_design | 2026-12-09 |  | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
@@ -53,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1791 | 1335 | 1 | 0 | 226 | 0 | 128 | 75% | 2026-12-28 | 585 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1792 | 1335 | 1 | 0 | 227 | 0 | 128 | 74% | 2026-12-28 | 585 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 265 | 204 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |

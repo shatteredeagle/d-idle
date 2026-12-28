@@ -493,6 +493,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9cb8eb6270 12-28 17:00 `Merge agent/dangerretire: dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c)` (dangerretire)
 - 90cce0aedf 12-28 16:42 `Merge agent/retireknobs: Merge branch 'main' into retireknobs` (retireknobs)
 - 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
 - c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
@@ -502,5 +503,4 @@
 - 4efba62371 12-28 16:21 `Merge agent/escapeor: Merge branch 'main' into escapeor` (escapeor)
 - 3b84232776 12-28 16:19 `Merge branch 'main' into escapeor` (-)
 - 8c1c3c743d 12-28 16:18 `Merge agent/snapkeep3: Merge branch 'main' into snapkeep3` (snapkeep3)
-- e6c7aa8946 12-28 16:16 `Merge branch 'main' into snapkeep3` (-)
 <!-- statusgen:end -->

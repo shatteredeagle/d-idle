@@ -1,7 +1,7 @@
 ---
 id: TASK-76102
 title: 'dangerretire: retire combat.dangerScore, dangerHitClass, packDangerNormal'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:25:00Z'
@@ -62,6 +62,7 @@ knob:
   - "combat.dangerScore"
   - "combat.dangerHitClass"
   - "combat.packDangerNormal"
+updated_date: '2026-12-28 21:54'
 ---
 
 ## Description
