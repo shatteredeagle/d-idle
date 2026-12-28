@@ -28,6 +28,7 @@ owns:
   - "internal/combat/dodge_test.go"
   - "internal/combat/evidence_test.go"
   - "internal/combat/castfirst.go"
+  - "release/gates.json"
   - "internal/env/retired_combat_missileDodge.go"
   - "backlog/tasks/task-76079 - missiledodge-core-register-retired-key-combat.missileDodge.md"
   - "internal/env/tuning_combat.go"
