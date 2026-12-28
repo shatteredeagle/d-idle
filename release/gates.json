@@ -19,8 +19,11 @@
         {
           "class": "Assassin",
           "files": [
-            "docs/probes/g1-assassin-*.md"
-          ]
+            "docs/probes/g1-assassin-2026-12-28.md"
+          ],
+          "marker": "^Result: 8 of 10 kills",
+          "pin": "d07a200e9c",
+          "impact_note": "docs/probes/g1-impact-assassin-d07a200e9c-2026-12-28.md"
         },
         {
           "class": "Barbarian",
