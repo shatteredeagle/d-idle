@@ -370,12 +370,6 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
 	in.CastGuard.ObsDps, in.CastGuard.ObsKnown = obsDps, obsKnown
-	if t.DangerScore != 0 && in.InFight {
-		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
-		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
-			in.CanRetreat = f.canRetreat(snap, hs)
-		}
-	}
 	if in.InFight && in.Softcore && !in.CanRetreat && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 {
 		in.CanRetreat = f.canRetreat(snap, hs) // card leavefall: the potionless abandon (meleeCastGuard) needs a step to take
 	}
@@ -397,9 +391,6 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if a == DrinkLife || a == DrinkRejuv || a == DrinkMana {
 		rule, src := drinkRuleOf(in, a)
 		f.noteDrinkWhy(a, rule, src)
-	}
-	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
-		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
 	f.noteCastGuard(emitter, in, a)
 	f.noteObsDps(in)
