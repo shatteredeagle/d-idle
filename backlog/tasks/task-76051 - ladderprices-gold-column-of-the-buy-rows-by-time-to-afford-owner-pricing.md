@@ -1,7 +1,7 @@
 ---
 id: TASK-76051
 title: 'ladderprices: gold column of the buy rows by time to afford (owner pricing)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:18:00Z'
@@ -27,6 +27,7 @@ owns:
   - "internal/automation/automation_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 04:06'
 ---
 
 ## Description
