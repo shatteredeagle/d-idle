@@ -21,7 +21,7 @@ Shared framework behind the watch screen's unlocks: the senses tiers (`docs/rese
 | `quest_stage` | `quest` (id), `min` (stage 1 started, 2 cleared, 3 done) | a goals quest event with `Stage >= min` (the bot's quest reader, `pollQuests`) |
 | `item_quality` | `qualities` | an identified-item event of that quality (no shipped row uses it since the card flow was removed, docs/unlock-idreveal.md) |
 | `seen` | `what` | a viewer-side moment (`Unlocks.Seen`): `expedition_card`, `near_death_survived` |
-| `tally_spend` | none; the entry's `price` | `POST /api/unlocks/buy` |
+| `gold_spend` | none; the entry's `price` in GOLD (owner 2026-12-27; was `tally_spend`) | `POST /api/unlocks/buy` |
 
 Counts carry the running total, so a repeated event can never count twice. Replay safety for the rest comes from "open once".
 
@@ -37,11 +37,11 @@ Counts carry the running total, so a repeated event can never count twice. Repla
 | `atlas` | ui | the first waypoint taken (Codex `waypoint`) | `docs/unlock-atlas.md` |
 | `risk` | ui | `near_death_survived`: life under 25 percent, then back to 50 percent | `docs/unlock-risk.md` |
 | `orderqueue` | ui | Den of Evil cleared (`quest_stage` 2) | `docs/unlock-orderqueue.md` |
-| `orderqueue2` | ui | Blood Raven's reward quest done (`sisters_burial` 3), or Tools of the Trade done, or 30 tally | `docs/unlock-orderqueue.md` |
-| `orderqueue3` | ui | Deckard Cain rescued (`search_for_cain` 3), or 75 tally | `docs/unlock-orderqueue.md` |
-| `senses_map` .. `senses_hero` | senses, tiers 1 to 7 | map: first area or level 2; dots, bars: first monster; elites: first champion or a named boss; loot (40 tally) and danger (80 tally) are bought; hero: level 12 or Andariel | `docs/senses-unlock.md` |
+| `orderqueue2` | ui | Blood Raven's reward quest done (`sisters_burial` 3), or Tools of the Trade done, or 220 gold | `docs/unlock-orderqueue.md` |
+| `orderqueue3` | ui | Deckard Cain rescued (`search_for_cain` 3), or 540 gold | `docs/unlock-orderqueue.md` |
+| `senses_map` .. `senses_hero` | senses, tiers 1 to 7 | map: first area or level 2; dots, bars: first monster; elites: first champion or a named boss; loot (290 gold) and danger (80 tally) are bought; hero: level 12 or Andariel | `docs/senses-unlock.md` |
 | `pact_andariel_first_kill`, `pact_baal_normal` | pacts | the first Andariel kill; Baal killed on Normal | `docs/pact-ui.md` |
-| `alerts` | ui | bought with 60 tally (`tally_spend`) | `docs/unlock-alerts.md` |
+| `alerts` | ui | bought with 430 gold (`gold_spend`) | `docs/unlock-alerts.md` |
 
 ## Wiring in the live bot (TASK-185, `cmd/d2bot/funwire.go`)
 
@@ -80,3 +80,6 @@ Basics are never entries (nothing in the table may gate a view the first session
 ## Verified
 
 V offline: `go test ./internal/unlock ./internal/watch` (table-driven trigger kinds, replay, reload, profiles apart, buy short/accepted/again/after crash, ledger entry, token/origin/method gates, return section, two classes). U live: nothing run against a game.
+
+## Gold prices (ADR 0046, owner 2026-12-27, card ladderpartb)
+Every `gold_spend` entry is priced in gold by hours to afford at about 430 gold per game hour: repair_break 220, orderqueue2 220, senses_loot 290, repair_hour 360, alerts 430, repair_half 500, orderqueue3 540, senses_danger 570, worthmaking 860 (nine rows; the ADR text says twelve, it is nine). `POST /api/unlocks/buy` pays through `watch.GoldSpender`, which calls the bot's buy payer (`automation.Payer`, cmd/d2bot/automationpay.go): the price comes out of the hero's savings pot (`docs/savings-pot.md`) and the stash through the ADR 0029 path, after the bot's own reserve. A refusal (pot, stash or reserve short; `automation.Refusal`) answers 402 `insufficient` with the player's sentence and books nothing; no payer (no hero yet, a measured run) answers 503 `buy-off`. The order key is `unlock/<profile>/<id>`, so a retry after a crash pays once. The tally strip, the Pacts and the old tally ledger rows are untouched until the tally retirement card.
