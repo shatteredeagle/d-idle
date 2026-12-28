@@ -1,7 +1,7 @@
 ---
 id: TASK-76047
 title: 'ladderpayer: the bot''s gold and Ether payer for buy rows (ADR 0046, ADR 0029)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:08:00Z'
@@ -31,6 +31,7 @@ owns:
   - "docs/savings-pot.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 04:57'
 ---
 
 ## Description

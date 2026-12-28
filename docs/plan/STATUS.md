@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3102f23f22 12-28 00:01 `Merge agent/ladderpayer: ladderpayer: fix the data race in TestSavingsFeedFromSnapshots (atomic gold, reading count instead of a sleep)` (ladderpayer)
+- 0b406bd6c5 12-27 23:44 `Merge remote-tracking branch 'origin/main' into agent/ladderpayer` (-)
 - 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
 - 3001f540c3 12-27 23:30 `Merge branch 'main' into diffstepnodes` (-)
 - fbb89f1e53 12-27 23:21 `Merge agent/vetscope: Merge branch 'main' into vetscope` (vetscope)
@@ -552,6 +554,4 @@
 - 53d3c1de36 12-27 23:13 `Merge branch 'main' into vetscope` (-)
 - 92d05d3e90 12-27 23:13 `Merge branch 'main' into killwords` (-)
 - 597394a2cc 12-27 23:13 `Merge branch 'main' into ladderplaycap` (-)
-- ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
-- b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
 <!-- statusgen:end -->
