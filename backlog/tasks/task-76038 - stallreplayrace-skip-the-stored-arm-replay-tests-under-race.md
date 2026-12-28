@@ -1,11 +1,11 @@
 ---
 id: TASK-76038
 title: 'stallreplayrace: skip the stored-arm replay tests under -race'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T01:31:00Z'
-updated_date: '2026-12-28T01:36:00Z'
+updated_date: '2026-12-28 01:43'
 labels:
   - bot
   - bug

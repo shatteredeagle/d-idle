@@ -547,6 +547,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
+- 161729606f 12-27 20:43 `Merge branch 'main' into stallreplayrace` (-)
 - 8a630f63a9 12-27 20:36 `Merge agent/playcap30: Merge branch 'main' into playcap30` (playcap30)
 - 78bd0ae257 12-27 20:36 `Merge agent/previewui: Merge branch 'main' into previewui` (previewui)
 - ffc5df946c 12-27 20:36 `Merge agent/firstrunnative: Merge branch 'main' into firstrunnative` (firstrunnative)
@@ -555,6 +557,4 @@
 - 3671e26bef 12-27 20:33 `Merge branch 'main' into firstrunnative` (-)
 - 31b318e075 12-27 20:30 `Merge remote-tracking branch 'origin/main' into agent/playcap30` (-)
 - 228d7ed79c 12-27 20:27 `Merge agent/tidynative: Merge branch 'main' into tidynative` (tidynative)
-- d3a3fcc5c1 12-27 20:27 `Merge agent/ptsnative: Merge branch 'main' into ptsnative` (ptsnative)
-- 83287cc00e 12-27 20:27 `Merge agent/nextunlockchip: Merge branch 'main' into nextunlockchip` (nextunlockchip)
 <!-- statusgen:end -->
