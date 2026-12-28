@@ -19,7 +19,6 @@ card: "slretreat"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slretreat
 lane: parked
-lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc written, read-only research: retreat rule is ours (encounters.json rows, encounter.go retreatLine), SoloLeveling has none; 20k lines is a log-grep artifact; cause is no potions/TP at the door, stale portal return and no damage; not verified live"
@@ -32,6 +31,7 @@ owns:
   - "docs/research/sl-andariel-retreat-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner decision 2026-12-28 (drift triage Q15): align Andariel retreat with SoloLeveling (no percent retreat, fix the potion/TP cause); work card andretreat (TASK-76110)"
 ---
 
 ## Description

@@ -19,7 +19,6 @@ card: "safetybands"
 no_milestone: "study first, fbsafety S-6; no code or data edits"
 branch: agent/safetybands
 lane: parked
-lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc only; not verified live"
@@ -32,6 +31,7 @@ owns:
   - "docs/probes/safetybands-sl-vs-ours-2026-12-23.md"
 exclusive: []
 contracts: []
+lane_note: "owner 2026-12-28 (drift triage Q17): adopt the top-ranked SoloLeveling safety-band items as cards; work card slsafety (TASK-76112)"
 ---
 
 ## Description

@@ -19,7 +19,6 @@ card: "slresupply"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slresupply
 lane: parked
-lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "research doc written (docs/research/sl-resupply-stall-2026-12-24.md): the stall is the Act 2 healer and shop NPC not found (no unit, no preset), not gold; low-life town hold then trips the 240 s failsafe; six ranked NEEDS OWNER changes; read-only, from arm logs, not verified live"
@@ -32,6 +31,7 @@ owns:
   - "docs/research/sl-resupply-stall-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner decision 2026-12-28 (drift triage Q14): fix NPC lookup in Lut Gholein only (the Act 2 healer/shop NPC not found); no other ranked change; card stays open for that fix"
 ---
 
 ## Description
