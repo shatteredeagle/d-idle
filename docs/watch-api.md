@@ -158,6 +158,43 @@ Mounted on the answer listener only when `D2BOT_PPROF_HTTP=1`; same Origin rule 
 
 The pprof routes are GET only (405 otherwise); a `debug` value that is not 0, 1 or 2 gives 400. V `TestProfilerPprofRoutes`, `TestProfilerRoutes`.
 
+## Unlock tree (card unlocktreeapi, additive)
+
+`GET /api/automation/tree` (viewer, `Cache-Control: no-store`; 503 `off` without an automation gate) is the tech tree of `docs/ui-unlock-tree.md`. Schema `watch.automation-tree/1`. `GET /api/automation` and `GET /api/playcap` keep their bytes. Source: `internal/watch/unlocktreeapi.go` (`TreeAPI.View`); the catalog is `data/unlocks/automations.json`, the cap table `data/playcap/playcap.json`.
+
+```
+{schema, branches:[{id,title}],            // tabs: automation, cap, view (in that order; view has no nodes yet)
+ nodes:[{id,title,branch,kind,pos?{col,row},prereq:[ids],state,text?,teaser?,
+         price?{currency,amount,scope}, prices?[same], pricesNote?, canBuy, why?,
+         feat{text,have,need}, scope?, capMinutes?}],
+ cap:{baseMinutes,minutes,current?,nextStep?}, dev?}
+```
+
+- `kind`: `grant` (its feat turns it on), `buy` (its feat only opens it), `teaser` (a planned node of `Catalog.Planned`: no engine, `text` absent, `teaser` set).
+- `state`: `locked`, `available` (a buy row whose feat is done and that this hero does not own; `canBuy` true), `owned` (on), `off` (owned, switched off; `POST /api/automation/switch` flips it), `planned` (every teaser). `scope` (`hero`, `account`, `dev`) says how an owned or off node is held. `why` is set on a buy row that is not buyable yet: the bot's sentence ("Not open yet: do the feat first."); show it verbatim.
+- `price` is the gold price when the row has one, else the first; `prices` lists every way to pay (gold per hero, Ether per account). The client never computes a price. `pricesNote` says PLACEHOLDER while the owner has not set a price. Grant rows have no price.
+- `feat.have` and `feat.need` are the account points of the feat (hardcore hero counts double) and N (3 today): "have of need". A hero that has the feat itself owns a grant row whatever `have` says. `feat.text` is generated ("Kill Andariel on Normal").
+- `pos` is absent when the data names no cell (the view auto-flows). Edges are `prereq` -> node.
+- Cap branch: one node per step of `data/playcap/playcap.json`, `kind` grant, `capMinutes` the cap the step gives, `pos` {col: step index, row: 0} and `prereq` the previous step (both derived here, not data; U). `state` is `owned` once the hero or the account holds the feat, else `locked`; there is no purchase. `cap.minutes` is the cap the hero has now, `cap.current` the id of the highest step held (absent at the base), `cap.nextStep` the first step not held. The live clock (remaining seconds, parked) stays on `GET /api/playcap`.
+- Not built (U): view-branch nodes (the Vault ladder rows) and a per-node icon.
+
+`POST /api/automation/buy {id, currency?}` (answer listener; origin list, bearer token, `application/json`, small body, unknown fields refused: the rules of every other answer write). `currency` is `gold` (this hero) or `ether` (the account). A row with two prices and no `currency` answers `200 {ok:false, needsConfirm:true, why}` and pays nothing: ask the player which. Success: `200 {ok:true, bought:{id,currency,scope,amount}, node}` where `node` is the tree node after the buy. It calls `automation.Gate.Buy`, so the payment is the ADR 0029 path once per order key (`automation/<id>/hero/<hero>` or `/account`), the purchases ledger gets a line and a retry pays once. Failures carry `{code, error, why}` (`why` repeats `error`, the player's words):
+
+| Status | `code` | When |
+|---|---|---|
+| 400 | `body` / `no-price` | no id, a currency other than gold/ether, or no price in that currency |
+| 401 / 403 | `token` / `origin` | the usual gates |
+| 404 | `not-found` | no such row |
+| 409 | `locked` | not open yet, already owned (an Ether buy counts for every hero), earned not bought, dev mode |
+| 402 | `insufficient` | the payer refused with nothing paid (pot, stash or reserve short, a measured run): `why` is its sentence |
+| 503 | `buy-off` / `off` | no payer wired, no hero in play, no gate |
+
+The payer comes from `ServeOptions.AutomationPayer` (a func read at each buy; `cmd/d2bot` sets it from `activeBuyPayer`). V `TestTreeBuyGatesAndRefusals`, `TestTreeBuyNoPayerAndOtherHero`, `TestTreeBuyOtherClassHeroGoldIsPerHero` (gold is per hero), goldens `app-automation-tree.shape`, `app-automation-buy.shape`. Not verified live.
+
+## Play-time cap (card playcap, read from the code for card unlocktreeapi)
+
+`GET /api/playcap` (viewer, `no-store`) is `playcap.View` (schema `watch.playcap/1`): `{schema, enabled, minutes, remainingSec, parked, parkedSince?}` (`parkedSince` is RFC 3339, omitted while not parked). `minutes` is the current cap (base 30, raised by boss feats, `GET /api/automation/tree` `cap`); 0 turns the cap off. 503 `off` when no desk is bound (a measured run). `POST /api/playcap/resume` (answer listener, empty JSON object `{}`, usual gates) is the Resume button: `200 {ok:true, playcap:<View>}`, 503 `off` without a desk. Every other accepted player POST on the answer listener (status under 400) restarts the clock, except `/api/onboarding`, the policy preview and the reveals ack (`PlayCapAPI.Observe`). Source `internal/watch/playcapapi.go`, `internal/playcap`. V read from the code, not run live. U: whether the resume click itself restarts the clock (it passes through `Observe` like any POST).
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).

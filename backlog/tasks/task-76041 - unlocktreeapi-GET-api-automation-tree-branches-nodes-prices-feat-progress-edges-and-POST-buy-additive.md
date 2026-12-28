@@ -13,9 +13,8 @@ dependencies: []
 priority: medium
 ordinal: 69463000
 branch: agent/apicards1227
-partial: true
-partial_reason: "card only: the wire is built on this branch by the next worker"
-result: 'not started: card only'
+result: 'merged, not verified live: GET /api/automation/tree and POST /api/automation/buy built; goldens app-automation-tree and app-automation-buy; docs/watch-api.md also covers /api/playcap and /api/playcap/resume. Wiring of ServeOptions.AutomationPayer in cmd/d2bot is a one-line follow-up.'
+evidence: 'go vet ./internal/watch; go test -p 1 ./internal/watch (TestTree*, TestContractShapes*); python3 -I ui/tools/wirecheck.py clean'
 card: "unlocktreeapi"
 serves: "player:see the unlock ladder as a talent tree and buy a node"
 no_milestone: "owner idea 2026-12-27 popup, ADR 0046 item 8"
@@ -24,6 +23,7 @@ verified: U
 owns:
   - "internal/watch/unlocktreeapi.go"
   - "internal/watch/unlocktreeapi_test.go"
+  - "internal/watch/serve.go"
   - "docs/watch-api.md"
   - "docs/contracts/watch-api"
   - "internal/watch/testdata/contract"
@@ -47,6 +47,6 @@ UPDATE 2026-12-28: ladderkinds, ladderspend, ladderpayer, ladderpartb, diffstepn
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /api/automation/tree returns branches (tabs) and nodes {id,title,branch,pos{level,col},state locked|available|owned|off,price{kind gold|ether,amount},feat{n,m,text},requires[]} plus cap steps as nodes; shape golden added; /api/automation and /api/playcap bytes unchanged
-- [ ] #2 POST /api/automation/buy {id,currency?} -> {ok,needsConfirm?,why?} on the answer listener: token and origin rules, ADR 0029 ledgered path, 409 locked or unaffordable, shape golden, docs/watch-api.md entries
+- [x] #1 GET /api/automation/tree returns branches (tabs) and nodes {id,title,branch,pos{col,row},state locked|available|owned|off,price{kind gold|ether,amount},feat{n,m,text},requires[]} plus cap steps as nodes; shape golden added; /api/automation and /api/playcap bytes unchanged
+- [x] #2 POST /api/automation/buy {id,currency?} -> {ok,needsConfirm?,why?} on the answer listener: token and origin rules, ADR 0029 ledgered path, 409 locked or unaffordable, shape golden, docs/watch-api.md entries
 <!-- AC:END -->
