@@ -218,6 +218,7 @@ docs/probes/slbossflat-2026-12-23.md  credit-runner  slbossflat
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/slrespecrepl-2026-12-23.md  credit-runner  slrespecrepl
 docs/probes/snapkeep-corpus-2026-12-28.md  credit-runner  snapkeep2
+docs/probes/snapkeep-promote-gap-2026-12-28.md  credit-runner  snapkeep3
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
@@ -464,7 +465,9 @@ tools/provingground/andyrecert.py  live-agent  slclassrecert-launch
 tools/provingground/andyrecert.sh  credit-runner  andyrecertclass
 tools/provingground/andyrecert.sh  credit-runner  sidecarreap
 tools/provingground/andyrecert.sh  credit-runner  sidecarwire
+tools/provingground/andyrecert.sh  credit-runner  snapkeep3
 tools/provingground/andyrecert_drain_test.sh  credit-runner  sidecarreap
+tools/provingground/andyrecert_drain_test.sh  credit-runner  snapkeep3
 tools/provingground/arena.py  credit-runner  arenapool
 tools/provingground/arena_test.py  credit-runner  arenapool
 tools/provingground/doorbench.py  credit-runner  arenarow
