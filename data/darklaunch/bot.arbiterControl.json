@@ -6,5 +6,5 @@
  "enable_criteria": "Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family",
  "owner": "coordinator",
  "status": "by_design",
- "note": "owner decision 2026-12-28: by_design, a lab lever; the owner enables it per family later, no sandbox flip window."
+ "note": "owner decision 2026-12-28: no family enabled by default now; revisit when a night window is free | owner decision 2026-12-28: by_design, a lab lever; the owner enables it per family later, no sandbox flip window."
 }
