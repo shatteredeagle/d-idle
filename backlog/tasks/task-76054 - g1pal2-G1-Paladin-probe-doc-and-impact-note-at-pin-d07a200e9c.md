@@ -1,7 +1,7 @@
 ---
 id: TASK-76054
 title: 'g1pal2: G1 Paladin probe doc and impact note at pin d07a200e9c'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:41:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/probes/g1-impact-paladin-d07a200e9c-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 03:48'
 ---
 
 ## Description

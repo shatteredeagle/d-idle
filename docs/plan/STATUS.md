@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f4c33bf9e 12-27 22:51 `Merge agent/g1pal2: Merge branch 'main' into g1pal2` (g1pal2)
+- b92619eb82 12-27 22:48 `Merge branch 'main' into g1pal2` (-)
 - cc11d84217 12-27 22:42 `Merge agent/savingspot: Merge branch 'main' into savingspot` (savingspot)
 - ce997acb3d 12-27 22:42 `Merge agent/uigoldmac2: Merge branch 'main' into uigoldmac2` (uigoldmac2)
 - b32bfc60a1 12-27 22:37 `Merge branch 'main' into savingspot` (-)
@@ -552,6 +554,4 @@
 - 9f0f5a5194 12-27 22:31 `Merge branch 'main' into trayflake` (-)
 - c61eb08e6b 12-27 22:31 `Merge remote-tracking branch 'origin/main' into agent/savingspot` (-)
 - da4eb000b2 12-27 22:23 `Merge agent/ladderspend: Merge branch 'main' into ladderspend` (ladderspend)
-- c0fbe5cf13 12-27 22:20 `Merge branch 'main' into ladderspend` (-)
-- 03e0bf5a22 12-27 22:19 `Merge agent/pricerule: pricerule: ADR 0046 pricing rule recorded (owner 2026-12-28)` (pricerule)
 <!-- statusgen:end -->
