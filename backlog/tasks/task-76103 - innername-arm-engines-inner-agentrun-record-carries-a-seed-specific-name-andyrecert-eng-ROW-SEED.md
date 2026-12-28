@@ -1,7 +1,7 @@
 ---
 id: TASK-76103
 title: 'innername: arm engine''s inner agentrun record carries a seed-specific name (andyrecert-eng-ROW-SEED)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:28:00Z'
@@ -25,6 +25,7 @@ result: "engine D2D_AGENT is now andyrecert-eng-ROW-SEED (was plain andyrecert);
 evidence: "tools/provingground/andyrecert_drain_test.sh all ok; new case FAILs on the old line (agent name andyrecert), passes after"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 21:31'
 ---
 
 ## Description
