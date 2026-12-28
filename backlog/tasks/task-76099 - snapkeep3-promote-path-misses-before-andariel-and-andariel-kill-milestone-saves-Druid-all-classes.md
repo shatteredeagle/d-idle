@@ -17,6 +17,8 @@ card: "snapkeep3"
 serves: "evidence"
 branch: agent/snapkeep3
 lane: next
+partial: true
+partial_reason: "promote-cap ordering fixed with a drain-test case; the Druid clvl-18 town split and the missing andariel split are bot/scenario side and proposed as a card in docs/probes/snapkeep-promote-gap-2026-12-28.md; boxes stay unticked until that lands"
 verified: U
 result: "Promote cap of five cut before_andariel and andariel by name order (fixed, drain-test case added). Druid never reaches clvl 18 in town so before_andariel never fires, and the andariel split is rarely logged before the run ends (bot side, card proposed in the probe doc). Not verified live."
 evidence: "bash tools/provingground/andyrecert_drain_test.sh: all ok, new case fails on the old script; bot logs of exp-g1-dru-2026-12-28 read only"
