@@ -1,0 +1,39 @@
+---
+id: TASK-76035
+title: 'uigoldfix: Linux goldens regenerated in the CI image; playcap parked golden red on main'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-28T00:09:00Z'
+labels:
+  - docs
+  - bug
+  - lane-ui
+dependencies: []
+priority: high
+ordinal: 69460000
+card: "uigoldfix"
+serves: infra
+no_milestone: "red ui job on main run 52190920154 (owner-relayed coordinator ask 2026-12-27)"
+branch: agent/uigoldfix
+lane: next
+verified: U
+owns:
+  - "ui/test/goldens/linux"
+  - "tools/ci/ui-goldens-regen.sh"
+  - "docs/ui-linux-build.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+CI ui job on main (run 52190920154, head f69e195c89) failed ONE test: playcap_golden_test 'parked': Golden playcap_parked_60.png pixel diff 0.21% (1152px). 584 passed. Cause (hypothesis, U): the golden was generated on the box's Linux, not the debian:13 CI image. At risk on unmerged branches (box-made goldens): live_unlocks_1280/800 + unlock_chip (nextunlockchip), vault_bulk_* (tidynative), builds_by_hand (ptsnative), onboarding_welcome (firstrunnative), capresume goldens.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 tools/ci/ui-goldens-regen.sh regenerates Linux goldens inside the same debian:13 image CI uses (docker via labrun on a worker host, never local docker build on the small dev box)
+- [ ] #2 playcap_parked_60.png regenerated in that image; ui job green on a branch run; docs/ui-linux-build.md says how and that box-made Linux goldens are not valid
+<!-- AC:END -->
