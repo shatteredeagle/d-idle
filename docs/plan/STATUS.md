@@ -492,14 +492,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 01e4f468fa 12-28 15:18 `Merge agent/evmatrix: Merge branch 'main' into evmatrix` (evmatrix)
 - 657857cea5 12-28 15:17 `Merge agent/ownerdec1228: Merge branch 'main' into ownerdec1228` (ownerdec1228)
 - 989ddc98b9 12-28 15:17 `Merge agent/labcanary: Merge branch 'main' into labcanary` (labcanary)
 - fddccbf00b 12-28 15:17 `Merge agent/g1necro2: Merge branch 'main' into g1necro2` (g1necro2)
+- 514141d255 12-28 15:12 `Merge branch 'main' into evmatrix` (-)
 - 0dd25e65d8 12-28 15:12 `Merge branch 'main' into ownerdec1228` (-)
 - 487aef8d3d 12-28 15:12 `Merge branch 'main' into labcanary` (-)
 - 32695af81f 12-28 15:12 `Merge branch 'main' into g1necro2` (-)
 - 6b8dade1c8 12-28 15:11 `Merge agent/darkaudit1228: Merge branch 'main' into darkaudit1228` (darkaudit1228)
 - 43223ca77e 12-28 15:09 `Merge branch 'main' into darkaudit1228` (-)
-- 7f44eda2ba 12-28 15:06 `Merge agent/etherlive: etherlive: card for the live Ether credit-path drill` (etherlive)
-- 72d21d802a 12-28 14:54 `Merge agent/fablerev1228: fablerev1228: lane label` (fablerev1228)
 <!-- statusgen:end -->

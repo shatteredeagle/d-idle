@@ -1,7 +1,7 @@
 ---
 id: TASK-76096
 title: 'evmatrix: evidence matrix floor of 2 classes and 3 seeds replaces the 2-of-3 flake rule (proposal)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:08:00Z'
@@ -25,6 +25,7 @@ contracts: []
 result: "proposal written, read-only analysis, not verified live: fix10 text is not in the repo (only the audit index); the 2-of-3 lives as a smoke bar in heldout.json, GLOSSARY 321, variable-control.md line 22; floor rule, RED/VOID handling, file list and 7 open questions in the probe doc"
 evidence: "git grep over docs, tools, data, release, ops repo; seedpool.py, run-labels.md, heldout.json read"
 controls: "free: read-only analysis"
+updated_date: '2026-12-28 20:12'
 ---
 
 ## Description
