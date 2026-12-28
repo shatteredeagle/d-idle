@@ -493,7 +493,6 @@
 | andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
-| nextunlockchip | proposed | - | `ui/lib/panels/shell.dart`<br>`ui/lib/panels/unlocks.dart` | - |
 | ptsnative | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/progress_model.dart` | - |
 | tidynative | proposed | - | `ui/lib/panels/vault_actions.dart` | - |
 | firstrunnative | proposed | - | `ui/lib/panels/onboarding.dart` | - |
@@ -551,7 +550,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83287cc00e 12-27 20:27 `Merge agent/nextunlockchip: Merge branch 'main' into nextunlockchip` (nextunlockchip)
 - 547901e786 12-27 20:26 `Merge agent/uigoldfix: Merge branch 'main' into uigoldfix` (uigoldfix)
+- 293e3dd5ec 12-27 20:22 `Merge branch 'main' into nextunlockchip` (-)
 - 4fe0c3bc75 12-27 20:22 `Merge branch 'main' into uigoldfix` (-)
 - a98eb955ad 12-27 20:21 `Merge agent/impactsorc: Merge branch 'main' into impactsorc` (impactsorc)
 - 1340f68d05 12-27 20:20 `Merge branch 'main' into impactsorc` (-)
@@ -559,6 +560,4 @@
 - ad3f002779 12-27 19:50 `Merge branch 'main' into grill0007adr` (-)
 - eb5457e8c3 12-27 19:43 `Merge agent/uigatescope: Merge branch 'main' into uigatescope` (uigatescope)
 - c708a5c43a 12-27 19:42 `Merge agent/uistamp: Merge branch 'main' into uistamp` (uistamp)
-- 0d59df9e32 12-27 19:42 `Merge agent/launchstamp: Merge branch 'main' into launchstamp` (launchstamp)
-- b72f08927d 12-27 19:42 `Merge agent/pubcheck: Merge branch 'main' into pubcheck` (pubcheck)
 <!-- statusgen:end -->

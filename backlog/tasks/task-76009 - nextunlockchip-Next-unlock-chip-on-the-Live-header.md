@@ -1,7 +1,7 @@
 ---
 id: TASK-76009
 title: 'nextunlockchip: Next unlock chip on the Live header'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:01:00Z'
@@ -33,6 +33,7 @@ exclusive: []
 contracts: []
 result: "UnlockChip (unlocks.dart) + LivePanel.unlockChip slot (live.dart); chip hides with no data or nothing locked; Linux golden and tests pass; verified live: no; Mac goldens pending; app.dart wiring is the integrator patch"
 evidence: "flutter test test/unlock_chip_test.dart test/uipanels_test.dart test/live_unlocks_golden_test.dart test/live_view_test.dart; flutter analyze clean"
+updated_date: '2026-12-28 01:22'
 ---
 
 ## Description
