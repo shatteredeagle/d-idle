@@ -23,7 +23,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.arbiterControl | by_design | 2026-11-26 |  | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | by_design | 2026-11-26 |  | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
-| bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
 | bot.monDmgPct | by_design | 2026-12-08 |  | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
 | bot.portalNoWait | dark | 2026-12-26 |  | Lab pair arm: earned arms (writes after start 0), knob on vs off, same class and row: portal opens on the first click (no 'player busy' refusals), time from the town-trip decision to the open portal shorter, deaths per run not up |
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
@@ -50,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1792 | 1335 | 1 | 0 | 227 | 0 | 128 | 74% | 2026-12-28 | 585 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1793 | 1335 | 1 | 0 | 228 | 0 | 128 | 74% | 2026-12-28 | 586 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 265 | 204 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |

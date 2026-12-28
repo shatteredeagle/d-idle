@@ -1,7 +1,7 @@
 ---
 id: TASK-76105
 title: 'deathpause30: bot.deathPauseResumeMin ships at 30 (owner 2026-12-28), config hash moves once'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:33:00Z'
@@ -79,6 +79,7 @@ owns:
   - "backlog/tasks/task-76101 - retireknobs-retire-six-dark-and-default-0-knobs-in-one-config-hash-move.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 22:07'
 ---
 
 ## Description
