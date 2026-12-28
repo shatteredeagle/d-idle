@@ -27,6 +27,9 @@ type Status struct {
 	Title      string `json:"title"`
 	Text       string `json:"text"`
 	UnlockText string `json:"unlockText"`
+	Kind       string `json:"kind,omitempty"`   // grant | buy (ADR 0046)
+	Branch     string `json:"branch,omitempty"` // tree tab; automation when the row names none
+	Open       bool   `json:"open,omitempty"`   // a buy row whose feat is done (hero or account scope): it can be bought
 	Unlocked   bool   `json:"unlocked"`
 	Scope      string `json:"scope,omitempty"` // hero, account or dev, when unlocked
 	On         bool   `json:"on"`              // the per-hero switch (default On); meaningful when Unlocked
@@ -45,6 +48,9 @@ type Gate struct {
 	Ledger *Ledger
 	Hero   func() string // the hero's name, "" until known
 	Dev    bool          // DIDLE_DEV=1
+	// Bought says whether a buy row was bought for this hero (gold) or the account (Ether). The spenders of card ladderspend
+	// set it; nil means nothing was bought, so a buy row stays locked.
+	Bought func(id string) bool
 	file   *store.File[switches]
 	mu     sync.Mutex
 }
@@ -93,13 +99,21 @@ func (g *Gate) Statuses() []Status {
 	for _, a := range g.Cat.Automations {
 		heroes := Heroes(entries, a.Feat)
 		pts := Points(entries, a.Feat, g.Cat.HardcoreWeight)
-		s := Status{ID: a.ID, Title: a.Title, Text: a.Text, UnlockText: a.UnlockText, Have: pts, Need: g.Cat.AccountHeroes, On: !off[a.ID]}
+		s := Status{ID: a.ID, Title: a.Title, Text: a.Text, UnlockText: a.UnlockText, Kind: a.Kind, Branch: a.Branch, Have: pts, Need: g.Cat.AccountHeroes, On: !off[a.ID]}
+		featHero := hero != "" && contains(heroes, hero)
+		featAcct := pts >= g.Cat.AccountHeroes
 		switch {
 		case g.Dev:
 			s.Unlocked, s.Scope = true, ScopeDev
-		case hero != "" && contains(heroes, hero):
+		case a.Kind == KindBuy:
+			// A feat only opens a buy row; it is on after a purchase. Any hero with the feat opens it for every hero.
+			s.Open = pts > 0
+			if s.Open && g.Bought != nil && g.Bought(a.ID) {
+				s.Unlocked, s.Scope = true, ScopeHero
+			}
+		case featHero:
 			s.Unlocked, s.Scope = true, ScopeHero
-		case pts >= g.Cat.AccountHeroes:
+		case featAcct:
 			s.Unlocked, s.Scope = true, ScopeAccount
 		}
 		s.Active = s.Unlocked && s.On
