@@ -1,7 +1,7 @@
 ---
 id: TASK-76044
 title: 'ladderkinds: automation row kinds, prices and tree-layout keys (ADR 0046)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:26:00Z'
@@ -30,6 +30,7 @@ owns:
   - "tools/uishots/fixtures_actions.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 02:47'
 ---
 
 ## Description

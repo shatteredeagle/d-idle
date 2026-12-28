@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5f87bd69a6 12-27 21:54 `Merge agent/ladderkinds: Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (ladderkinds)
+- bda91b5421 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
 - b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
 - 9c422c8bc1 12-27 21:34 `Merge branch 'main' into ciscopeenv` (-)
+- 48ed8ff358 12-27 21:33 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
 - fe5ca269f9 12-27 21:30 `Merge agent/loadoutedit: Merge branch 'main' into loadoutedit` (loadoutedit)
 - 348724e0d3 12-27 21:28 `Merge branch 'main' into loadoutedit` (-)
 - ac4796b58f 12-27 21:27 `Merge agent/uiunlocktree: Merge branch 'main' into uiunlocktree` (uiunlocktree)
 - d6af89dfc9 12-27 21:25 `Merge branch 'main' into uiunlocktree` (-)
 - 7759b454d8 12-27 21:22 `Merge agent/capresume: Merge branch 'main' into capresume` (capresume)
-- d684c6704c 12-27 21:21 `Merge branch 'main' into capresume` (-)
-- b1630627e6 12-27 21:11 `Merge agent/andyquest: Merge branch 'main' into andyquest` (andyquest)
-- c547297938 12-27 21:09 `Merge branch 'main' into andyquest` (-)
 <!-- statusgen:end -->
