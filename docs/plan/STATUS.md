@@ -551,14 +551,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0d59df9e32 12-27 19:42 `Merge agent/launchstamp: Merge branch 'main' into launchstamp` (launchstamp)
 - b72f08927d 12-27 19:42 `Merge agent/pubcheck: Merge branch 'main' into pubcheck` (pubcheck)
+- e5a12afb0c 12-27 19:35 `Merge branch 'main' into launchstamp` (-)
 - e71ed7d0df 12-27 19:35 `Merge branch 'main' into pubcheck` (-)
 - a134617a07 12-27 19:35 `Merge agent/g1sorc: Merge branch 'main' into g1sorc` (g1sorc)
+- 7281a68869 12-27 19:03 `Merge branch 'main' into launchstamp` (-)
 - 81c5d70e0d 12-27 19:03 `Merge branch 'main' into pubcheck` (-)
 - 647f34b86e 12-27 19:00 `Merge branch 'main' into g1sorc` (-)
 - 0738170ed8 12-27 18:59 `Merge agent/previewdocs: Merge branch 'main' into previewdocs` (previewdocs)
 - 89b0ef2e30 12-27 18:57 `Merge branch 'main' into previewdocs` (-)
-- e972aa1a77 12-27 18:56 `Merge agent/playcapunlock: Merge branch 'main' into playcapunlock` (playcapunlock)
-- 175ef989ca 12-27 18:55 `Merge agent/pub0111: Merge branch 'main' into pub0111` (pub0111)
-- 913ffb4721 12-27 18:53 `Merge branch 'main' into playcapunlock` (-)
 <!-- statusgen:end -->
