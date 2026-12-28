@@ -33,6 +33,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+Order: savingspot (TASK-76049) first; the gold Payer reads the savings pot, not the stash gold directly (owner pricing, 2026-12-27).
 Split from ladderspend (coordinator 2026-12-27): 1a. Needs ladderspend (TASK-76045) merged first. 1b POST /api/automation/buy is lane-api's, 1c the Buy button is lane-ui's tree build.
 <!-- SECTION:DESCRIPTION:END -->
 
