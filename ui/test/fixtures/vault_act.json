@@ -1,0 +1,18 @@
+{
+  "sell": {
+    "enabled": true,
+    "instant": true,
+    "all": {"n": 12, "tabs": {"main": 7, "gems": 5}}
+  },
+  "reveal": {
+    "enabled": true,
+    "methods": ["gold"],
+    "gold": {
+      "on": true,
+      "scrollGold": 100,
+      "stash": 450,
+      "unrevealed": 9,
+      "unrevealedTabs": {"main": 6, "gems": 3}
+    }
+  }
+}

@@ -20,8 +20,8 @@ func (c *clock) run(cp *Cap, d time.Duration) {
 
 func TestShippedValue(t *testing.T) {
 	m, err := Minutes()
-	if err != nil || m != 60 {
-		t.Fatalf("Minutes() = %d, %v; want 60 (ADR 0036 item 6)", m, err)
+	if err != nil || m != 30 {
+		t.Fatalf("Minutes() = %d, %v; want 30 (owner 2026-12-27, supersedes ADR 0036 item 6)", m, err)
 	}
 }
 

@@ -33,6 +33,7 @@ import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'state/pause_model.dart';
+import 'state/onboarding_model.dart';
 import 'state/playcap_model.dart';
 import 'state/panel_models.dart';
 import 'state/away_model.dart';
@@ -57,6 +58,7 @@ class Services {
     required this.liveVm,
     this.pause,
     this.playcap,
+    this.onboarding,
     this.makeVideo,
     this.h264Backend,
     this.makeH264,
@@ -98,6 +100,10 @@ class Services {
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       playcap: PlayCapModel(() => api.getJson('/api/playcap'), liveApi),
+      onboarding: OnboardingModel(
+        () => api.getJson('/api/onboarding'),
+        liveApi,
+      ),
       makeVideo: () => HttpFrameSource(api),
       h264Backend: h264Backend,
       makeH264: h264Backend == null ? null : () => ApiH264Setup(api),
@@ -134,6 +140,7 @@ class Services {
 
   /// The play-time cap card of the Live page; null leaves it out.
   final PlayCapModel? playcap;
+  final OnboardingModel? onboarding;
 
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
@@ -262,6 +269,7 @@ class Services {
     live.run();
     pause?.run();
     playcap?.run();
+    onboarding?.run();
   }
 
   bool _disposed = false;
@@ -276,6 +284,7 @@ class Services {
     _journal?.dispose();
     pause?.dispose();
     playcap?.dispose();
+    onboarding?.dispose();
     _loadout?.dispose();
     _codex?.dispose();
     _characters?.dispose();
@@ -400,6 +409,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                     vm: sv.liveVm,
                     pause: sv.pause,
                     playcap: sv.playcap,
+                    onboarding: sv.onboarding,
                     video: _video,
                     progress: _progress,
                     whyline: sv.why == null
@@ -410,6 +420,9 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                     unlocks: sv.unlocks == null
                         ? null
                         : UnlocksPanel(model: sv.unlocks!),
+                    unlockChip: sv.unlocks == null
+                        ? null
+                        : UnlockChip(model: sv.unlocks!),
                   ),
                 ),
                 'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
