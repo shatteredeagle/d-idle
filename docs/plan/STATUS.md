@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5761e98b74 12-27 22:34 `Merge agent/trayflake: Merge branch 'main' into trayflake` (trayflake)
-- 9f0f5a5194 12-27 22:31 `Merge branch 'main' into trayflake` (-)
-- da4eb000b2 12-27 22:23 `Merge agent/ladderspend: Merge branch 'main' into ladderspend` (ladderspend)
-- c0fbe5cf13 12-27 22:20 `Merge branch 'main' into ladderspend` (-)
-- 03e0bf5a22 12-27 22:19 `Merge agent/pricerule: pricerule: ADR 0046 pricing rule recorded (owner 2026-12-28)` (pricerule)
-- 5f87bd69a6 12-27 21:54 `Merge agent/ladderkinds: Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (ladderkinds)
-- 4862639e5e 12-27 21:51 `Merge branch 'agent/ladderkinds' into agent/ladderspend` (ladderkinds)
-- bda91b5421 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
-- 3618186faf 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderspend` (-)
-- b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
+- 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
+- 3001f540c3 12-27 23:30 `Merge branch 'main' into diffstepnodes` (-)
+- fbb89f1e53 12-27 23:21 `Merge agent/vetscope: Merge branch 'main' into vetscope` (vetscope)
+- 9bc4705e99 12-27 23:21 `Merge agent/killwords: Merge branch 'main' into killwords` (killwords)
+- d5a8945e93 12-27 23:21 `Merge agent/ladderplaycap: Merge branch 'main' into ladderplaycap` (ladderplaycap)
+- 53d3c1de36 12-27 23:13 `Merge branch 'main' into vetscope` (-)
+- 92d05d3e90 12-27 23:13 `Merge branch 'main' into killwords` (-)
+- 597394a2cc 12-27 23:13 `Merge branch 'main' into ladderplaycap` (-)
+- ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
+- b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
 <!-- statusgen:end -->

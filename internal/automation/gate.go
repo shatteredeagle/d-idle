@@ -48,6 +48,9 @@ type Gate struct {
 	Ledger *Ledger
 	Hero   func() string // the hero's name, "" until known
 	Dev    bool          // DIDLE_DEV=1
+	// ExtraFeats are feats other data wants kept in the account ledger beside the catalog's (the play-time cap steps, ADR 0046 item
+	// 4). Only a boss with a kill word is read; the rest are skipped, never an error.
+	ExtraFeats []Feat
 	// Buys is the purchase ledger (gold for a hero, Ether for the account); nil means nothing was bought.
 	Buys *Purchases
 	// Bought overrides Buys when set (fixtures and tests).
@@ -223,7 +226,7 @@ func (g *Gate) ObserveAs(hero string, r quest.Reader, hardcore bool, now time.Ti
 		return nil, nil
 	}
 	var added []Feat
-	for _, f := range g.Cat.Feats() {
+	for _, f := range g.feats() {
 		st, err := quest.BossDead(r, f.Boss, f.Difficulty)
 		if err != nil {
 			return added, err
@@ -240,4 +243,34 @@ func (g *Gate) ObserveAs(hero string, r quest.Reader, hardcore bool, now time.Ti
 		}
 	}
 	return added, nil
+}
+
+// feats is every feat to keep in the ledger: the catalog's, then the extras whose boss has a kill word, without repeats.
+func (g *Gate) feats() []Feat {
+	out := g.Cat.Feats()
+	have := map[string]bool{}
+	for _, f := range out {
+		have[f.Key()] = true
+	}
+	for _, f := range g.ExtraFeats {
+		if !have[f.Key()] && f.Kind == "boss_killed" && quest.BossQuest(f.Boss) != "" {
+			have[f.Key()] = true
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// HasFeat says whether the current hero holds the feat itself or the account holds it (Need heroes' points). It reads the
+// ledger, never the game.
+func (g *Gate) HasFeat(f Feat) bool {
+	if g.Ledger == nil {
+		return false
+	}
+	entries, _ := g.Ledger.Entries()
+	hero := ""
+	if g.Hero != nil {
+		hero = g.Hero()
+	}
+	return hero != "" && contains(Heroes(entries, f), hero) || Points(entries, f, g.Cat.HardcoreWeight) >= g.Cat.AccountHeroes
 }

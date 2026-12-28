@@ -120,6 +120,25 @@ class T(unittest.TestCase):
                        capture_output=True, text=True, env=env)
         self.assertIn("go=full", go.read_text())
 
+    def test_filter_drops_build_tag_only_packages(self):
+        # real go in a tiny module: a //go:build rigs package has no GoFiles under the default tags and must not stay in a vet/test scope
+        import shutil
+        if not shutil.which("go"):
+            self.skipTest("go is not on PATH")
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "go.mod").write_text("module m\n\ngo 1.21\n")
+            for name, body in (("a", "package a\n"), ("rigs/r", "//go:build rigs\n\npackage r\n")):
+                Path(d, name).mkdir(parents=True)
+                Path(d, name, "x.go").write_text(body)
+            self.assertEqual(ciscope.filter_pkgs(["./rigs/r", "./a"], d), ["./a"])
+            self.assertEqual(ciscope.filter_pkgs(["./rigs/r"], d), [])
+            r = subprocess.run([sys.executable, "-I", str(HERE / "ciscope.py"), "--root", d, "--filter", "./a", "./rigs/r"], capture_output=True, text=True)
+            self.assertEqual(r.stdout.strip(), "./a")
+
+    def test_filter_keeps_list_when_go_list_fails(self):
+        with unittest.mock.patch("subprocess.run", side_effect=OSError):
+            self.assertEqual(ciscope.filter_pkgs(["./x"]), ["./x"])
+
 
 if __name__ == "__main__":
     unittest.main()
