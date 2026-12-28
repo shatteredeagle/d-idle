@@ -3,7 +3,7 @@
 > status: current (card playcap, 0.1.6). Decision: [ADR 0036](adr/0036-idle-vs-play-balance.md).
 
 ## What it does
-- One clock, `internal/playcap`, counted from the player's last action. Value in data: `data/playcap/playcap.json` (`minutes`, shipped 60; 0 turns the cap off). Runs ON in the packaged app (no dark knob).
+- One clock, `internal/playcap`, counted from the player's last action. Value in data: `data/playcap/playcap.json` (`minutes`, shipped 30 since 2026-12-27 (owner; was 60), raised later through unlocks; 0 turns the cap off). Runs ON in the packaged app (no dark knob).
 - A player action is any answer-listener POST, PUT or DELETE the server accepted (status under 400): a quest Start, an equip, a vault tap, an order, the Resume route. Not counted: the onboarding checklist, the policy preview and a reveal acknowledgement (`internal/watch/playcapapi.go`, `playCapQuiet`). A quest the board starts by itself never calls the clock, so it does not reset it.
 - Time under the player's own Pause is not counted; a gap between two ticks over 2 minutes (a suspended machine) adds only 2 minutes. The used time is stored in `<state>/playcap.json`, so a restart keeps it and closed time does not count.
 - At the cap the runner (`internal/bot/playcap.go`, right after the player's pause step) waits for a safe moment, goes to town and idles like the board's Idle mode (town chores, no field work, stall watchdog quiet). A running quest is not touched: its record stays accepted and the board continues it after the next player action. The next action also clears the park.
