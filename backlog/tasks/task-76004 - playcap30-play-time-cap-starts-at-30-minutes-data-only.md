@@ -1,7 +1,7 @@
 ---
 id: TASK-76004
 title: 'playcap30: play-time cap starts at 30 minutes (data only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T20:52:00Z'
@@ -29,6 +29,7 @@ owns:
   - "cmd/d2scenario/tap.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 01:33'
 ---
 
 ## Description
