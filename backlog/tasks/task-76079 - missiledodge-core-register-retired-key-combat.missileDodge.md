@@ -1,7 +1,7 @@
 ---
 id: TASK-76079
 title: 'missiledodge-core: register retired key combat.missileDodge'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:56:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 knob:
   - "combat.missileDodge"
+updated_date: '2026-12-28 18:40'
 ---
 
 ## Description

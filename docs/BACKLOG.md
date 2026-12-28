@@ -2049,6 +2049,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/missiledodge-cards: missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081) (merged 2026-12-28) <!--sg:agent/missiledodge-cards-->
 - armsorrery: requirements note for running the d.idle lab arms on Orrery (TASK-76082, merged 2026-12-28, acceptance 1 of 1): docs only, partial: note written with V/U tags per arm kind; U items remain (group kill, pause of gate arms, shim behaviour on labgate outage, per-arm RSS); not verified live <!--sg:agent/arms-orrery-->
 - etherincome: Ether income estimate per class (TASK-76083, merged 2026-12-28, acceptance 2 of 2): Replay of the shipped earn rules over 64 existing G1 and Amazon arm logs: first hero Act 1 pool 713 to 2067 Ether per class, later heroes 457 to 960, repeatable trickle 10 per day; the credit path never fired (measured runs switch the wallet off) ... <!--sg:agent/etherincome-->
+- missiledodgecore: register retired key combat.missileDodge (TASK-76079, merged 2026-12-28, acceptance 1 of 1): merged, not verified live (card ships first; key still live, retire() only registers it) <!--sg:agent/missiledodge-core-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
