@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fbb89f1e53 12-27 23:21 `Merge agent/vetscope: Merge branch 'main' into vetscope` (vetscope)
 - 9bc4705e99 12-27 23:21 `Merge agent/killwords: Merge branch 'main' into killwords` (killwords)
 - d5a8945e93 12-27 23:21 `Merge agent/ladderplaycap: Merge branch 'main' into ladderplaycap` (ladderplaycap)
+- 53d3c1de36 12-27 23:13 `Merge branch 'main' into vetscope` (-)
 - 92d05d3e90 12-27 23:13 `Merge branch 'main' into killwords` (-)
 - 597394a2cc 12-27 23:13 `Merge branch 'main' into ladderplaycap` (-)
 - ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
 - b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
 - 2a8560cc32 12-27 22:52 `Merge branch 'main' into ladderprices` (-)
 - 8f4c33bf9e 12-27 22:51 `Merge agent/g1pal2: Merge branch 'main' into g1pal2` (g1pal2)
-- b92619eb82 12-27 22:48 `Merge branch 'main' into g1pal2` (-)
-- 9697a249fd 12-27 22:43 `Merge origin/main into ladderplaycap (gate.go and automation_test.go kept both sides)` (-)
 <!-- statusgen:end -->

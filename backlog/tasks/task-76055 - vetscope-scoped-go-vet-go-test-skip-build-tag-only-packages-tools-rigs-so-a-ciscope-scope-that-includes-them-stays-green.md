@@ -1,7 +1,7 @@
 ---
 id: TASK-76055
 title: 'vetscope: scoped go vet / go test skip build-tag-only packages (tools/rigs/*) so a ciscope scope that includes them stays green'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T04:02:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "offline: ciscope.py --filter (filter_pkgs, go list -e) drops build-tag-only packages from the scoped list in check.sh go_gate and test.sh (before shard.py --only); empty scope exits 0; PKGS unset/./... unchanged. A changed file in a tag-only package selects nothing (cannot be vetted by default tags). Not verified live."
 evidence: "bash tools/ci/test_testsh_scope.sh; python3 -I tools/ci/test_ciscope.py; bash tools/ci/check_goonly_test.sh; PKGS=\"./tools/rigs/classsmoke ./internal/mem\" tools/ci/check.sh --go-only -> go gate ok"
+updated_date: '2026-12-28 04:13'
 ---
 
 ## Description
