@@ -1,7 +1,7 @@
 ---
 id: TASK-76013
 title: 'loadoutedit: edit the fighting loadout in the native hero section'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:04:00Z'
@@ -36,6 +36,7 @@ exclusive: []
 contracts: []
 result: "Loadout editing in the native Hero section: preset follow, Make it mine, move/remove/add, preview, Confirm, Undo; fixture-backed, verified live no (merged, not verified live). Linux golden needs regeneration with tools/ci/ui-goldens-regen.sh; no Mac golden."
 evidence: "flutter test test/loadout_edit_test.dart test/loadout_api_test.dart plus the hero/panels/shell tests; flutter analyze clean"
+updated_date: '2026-12-28 02:28'
 ---
 
 ## Description
