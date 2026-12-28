@@ -1,7 +1,7 @@
 ---
 id: TASK-76101
 title: 'retireknobs: retire six dark and default-0 knobs in one config-hash move'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:19:00Z'
@@ -82,6 +82,7 @@ knob:
   - "route.brokeWaiveMin"
   - "town.tripMaxPerHour"
   - "route.catacombsMinHealing"
+updated_date: '2026-12-28 21:39'
 ---
 
 ## Description

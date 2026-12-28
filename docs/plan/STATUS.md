@@ -94,9 +94,7 @@
 | dark-boss.retreat | deferred | - | `data/darklaunch/boss.retreat.json` | - |
 | macdmg | deferred | - | `.github/workflows/didle-release.yml`<br>`docs/standalone-macos.md`<br>`tools/didle-release-files.sh`<br>`tools/didle-release-files_test.sh`<br>`tools/ci/scripts.sh` | - |
 | notiftray | deferred | - | `cmd/didlebundle/`<br>`internal/watch/web/`<br>`internal/watch/http_view.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/testdata/notifytab_test.cjs`<br>`docs/standalone-bundle.md` | - |
-| dark-bot.savePointCapMin | deferred | - | `data/darklaunch/bot.savePointCapMin.json` | - |
 | dark-bot.savePointInPlace | deferred | - | `data/darklaunch/bot.savePointInPlace.json` | - |
-| dark-bot.savePointRiskPct | deferred | - | `data/darklaunch/bot.savePointRiskPct.json` | - |
 | sorcfields | deferred | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | arenagates | deferred | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`cmd/d2scenario/arenastats.go`<br>`cmd/d2scenario/arenastats_test.go`<br>`tools/provingground/bossarena.sh`<br>`data/gearTiers/sorceress.json`<br>`data/gearTiers/paladin.json`<br>`data/seeds/heldout.json`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/geartier_test.go`<br>`internal/scenario/setup_test.go`<br>`docs/probes/arena-gates-2026-12-04.md`<br>`docs/process/boss-arena.md`<br>`tools/provingground/golden/setup-played.tsv`<br>`cmd/d2scenario/seed_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/scenarios/loadout-atk.json` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -495,14 +493,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90cce0aedf 12-28 16:42 `Merge agent/retireknobs: Merge branch 'main' into retireknobs` (retireknobs)
+- 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
 - c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
+- d8b55b59ed 12-28 16:31 `Merge origin/main into retireknobs; re-pin config hash fe2662d03e38 -> 69be50ed1e60` (-)
 - 5d830bab2c 12-28 16:31 `Merge branch 'main' into innername` (-)
 - 20352189eb 12-28 16:25 `Merge origin/main` (-)
 - 4efba62371 12-28 16:21 `Merge agent/escapeor: Merge branch 'main' into escapeor` (escapeor)
 - 3b84232776 12-28 16:19 `Merge branch 'main' into escapeor` (-)
 - 8c1c3c743d 12-28 16:18 `Merge agent/snapkeep3: Merge branch 'main' into snapkeep3` (snapkeep3)
 - e6c7aa8946 12-28 16:16 `Merge branch 'main' into snapkeep3` (-)
-- 277c14b169 12-28 16:10 `Merge agent/portalguard: Merge branch 'main' into portalguard` (portalguard)
-- cb3db0a57b 12-28 16:08 `Merge branch 'main' into portalguard` (-)
-- fda7afbccb 12-28 16:02 `Merge agent/salerelease: Merge branch 'main' into salerelease` (salerelease)
 <!-- statusgen:end -->

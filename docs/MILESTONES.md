@@ -8,17 +8,14 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
-| route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
 | combat.moveEscapeOr | dark | 2026-12-28 | 2026-12-31 | Paired earned arms (a Sorceress and a Barbarian, same pin and seeds, expect_label Earned, writes after start 0) at combat.moveEscapeOr 0 and 1: deaths per 100 game minutes at 1 not higher than at 0, escape hops per fight not above 3 times the arm at 0, no rise in cast-refusal storms; then set the default to 1 and delete the knob. |
 | combat.runsByAI | dark | 2026-12-26 | 2027-01-04 | Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met |
 | items.oneHand2h | dark | 2026-12-26 | 2027-01-04 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
 | town.beltStripClick | dark | 2026-12-26 | 2027-01-04 | Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse |
-| boss.andarielGateFromPlan | dark | 2026-12-14 | 2027-01-13 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2027-01-13 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.standOK | enabled | 2026-11-01 | 2027-01-13 | Live drill with a standing Fallen |
 | quests.stepExec | enabled | 2026-11-26 | 2027-01-13 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | town.plan | enabled | 2026-11-20 | 2027-01-13 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
-| town.tripMaxPerHour | dark | 2026-12-14 | 2027-01-13 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
 | boss.barbDoor | dark | 2026-12-26 | 2027-01-15 | Fixed-seed lab pair on the Barbarian Andariel row, knob 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels (and no more deaths) in the treatment arm; then write restockVisit and pullMinPotions 6 into the row and retire the knob. |
 | boss.pullMinPotions | dark | 2026-12-25 | 2027-01-15 | Lab-only A/B knob: nothing to enable. Retire once card paldoorproof has its verdict and the winning value is written into the row of encounters.json. |
 | boss.retreatPct | dark | 2026-12-27 | 2027-01-27 | Earned arms (about 6 per option, one option per night): clusters of failed town portal tries followed by a death within 20 s (baseline 10 of 41, mn8) and deaths per virtual minute fall with the knob at about 50 against 0; no rise in retreat trips per run beyond maxTrips. Then write the winning value into the Sorceress row of encounters.json and retire the knob. |
@@ -29,9 +26,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
 | bot.monDmgPct | by_design | 2026-12-08 |  | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
 | bot.portalNoWait | dark | 2026-12-26 |  | Lab pair arm: earned arms (writes after start 0), knob on vs off, same class and row: portal opens on the first click (no 'player busy' refusals), time from the town-trip decision to the open portal shorter, deaths per run not up |
-| bot.savePointCapMin | by_design | 2026-12-03 |  | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
-| bot.savePointRiskPct | by_design | 2026-12-03 |  | Same arm as bot.savePointCapMin. |
 | campaign.denNoKitMinLevel | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control |
 | combat.buffByLevel | dark | 2026-12-25 |  | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
 | combat.dangerHitClass | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
@@ -47,7 +42,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | resource.gearDecisions | by_design | 2026-11-10 |  | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
-| route.brokeWaiveMin | by_design | 2026-12-18 |  | A paired earned arm on a seed that hits the deadlock (GA6188-like: clvl 20, gold under the scroll price, no scroll, level step blocked for the portal): N 30 against N 0, the treatment levels past the stall and its deaths and scroll gold are not worse |
 | route.roadFloorsOff | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
 | town.ammoFirst | dark | 2026-12-25 |  | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
 | town.classSupply | dark | 2026-12-24 |  | Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first |
@@ -59,7 +53,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1790 | 1335 | 1 | 0 | 225 | 0 | 128 | 75% | 2026-12-28 | 584 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1791 | 1335 | 1 | 0 | 226 | 0 | 128 | 75% | 2026-12-28 | 585 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 265 | 204 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |
@@ -72,7 +66,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
-| m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 1 | 0 | 56% | 2026-12-18 | 16 | - |
+| m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 5 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 48 | 0 | 0 | 1 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 119 | 0 | 0 | 20 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
