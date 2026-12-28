@@ -177,6 +177,30 @@
         {"currency": "ether", "amount": 150, "scope": "account"}
       ],
       "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "difficulty_step_nm",
+      "title": "Auto-advance to Nightmare",
+      "teaser": "The hero moves on to Nightmare by itself",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 4, "row": 2},
+      "prereq": [
+        "auto_imbue"
+      ]
+    },
+    {
+      "id": "difficulty_step_hell",
+      "title": "Auto-advance to Hell",
+      "teaser": "The hero moves on to Hell by itself",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 5, "row": 2},
+      "prereq": [
+        "difficulty_step_nm"
+      ]
     }
   ]
 }

@@ -302,7 +302,9 @@ func TestShippedKindsAndTree(t *testing.T) {
 		}
 	}
 	for _, p := range cat.Planned {
-		if p.Kind != KindBuy || len(p.Prices) != 2 || !strings.Contains(p.PricesNote, "PLACEHOLDER") || p.Pos == nil {
+		buyOK := p.Kind == KindBuy && len(p.Prices) == 2 && strings.Contains(p.PricesNote, "PLACEHOLDER")
+		grantOK := p.Kind == KindGrant && len(p.Prices) == 0
+		if !(buyOK || grantOK) || p.Pos == nil {
 			t.Errorf("planned %s: %+v", p.ID, p)
 		}
 	}
@@ -489,6 +491,57 @@ func TestShippedGoldPrices(t *testing.T) {
 	for id, n := range want {
 		if got[id] != n {
 			t.Errorf("%s gold %d, want %d", id, got[id], n)
+		}
+	}
+}
+
+// Owner 2026-12-27: the difficulty steps are two PLANNED grant nodes with no engine. Every planned node carries the state
+// "planned"; the gate never lists it, never lays a knob for it and a dev unlock does not turn it on.
+func TestPlannedNodesHaveNoEngine(t *testing.T) {
+	cat, err := Shipped()
+	if err != nil {
+		t.Fatal(err)
+	}
+	byID := map[string]Planned{}
+	for _, p := range cat.Planned {
+		byID[p.ID] = p
+		if p.State != StatePlanned {
+			t.Errorf("%s state %q, want planned", p.ID, p.State)
+		}
+	}
+	nm, hell := byID["difficulty_step_nm"], byID["difficulty_step_hell"]
+	if nm.Kind != KindGrant || nm.Feat.Boss != "baal" || nm.Feat.Difficulty != 0 || len(nm.Prereq) != 1 || nm.Prereq[0] != "auto_imbue" {
+		t.Errorf("nightmare step: %+v", nm)
+	}
+	if hell.Kind != KindGrant || hell.Feat.Boss != "baal" || hell.Feat.Difficulty != 1 || len(hell.Prereq) != 1 || hell.Prereq[0] != "difficulty_step_nm" {
+		t.Errorf("hell step: %+v", hell)
+	}
+	if nm.Pos == nil || hell.Pos == nil || nm.Branch != BranchAutomation || hell.Branch != BranchAutomation {
+		t.Errorf("pos/branch: %+v %+v", nm, hell)
+	}
+	g, led := gateFor(t, "Anna", true)
+	for _, s := range g.Statuses() {
+		if _, planned := byID[s.ID]; planned {
+			t.Errorf("planned node %s listed as a status", s.ID)
+		}
+	}
+	for k := range g.Knobs() {
+		for _, p := range cat.Planned {
+			if k == p.ID {
+				t.Errorf("knob %s laid for a planned node", k)
+			}
+		}
+	}
+	// The feat is kept in the ledger even so (Baal on Normal and Nightmare are readable), so the achievement exists later.
+	g2, _ := gateFor(t, "Anna", false)
+	g2.Ledger = led
+	if _, err := g2.Observe(baalWords(true, true), false, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	es, _ := led.Entries()
+	for _, d := range []int{0, 1} {
+		if len(Heroes(es, Feat{Kind: "boss_killed", Boss: "baal", Difficulty: d})) != 1 {
+			t.Errorf("Baal difficulty %d is not kept in the ledger", d)
 		}
 	}
 }
