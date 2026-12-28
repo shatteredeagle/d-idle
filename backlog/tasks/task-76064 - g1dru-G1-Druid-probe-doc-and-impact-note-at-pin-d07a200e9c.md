@@ -1,7 +1,7 @@
 ---
 id: TASK-76064
 title: 'g1dru: G1 Druid probe doc and impact note at pin d07a200e9c'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T13:08:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/probes/g1-impact-druid-d07a200e9c-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 13:11'
 ---
 
 ## Description

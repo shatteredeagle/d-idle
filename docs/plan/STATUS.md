@@ -544,6 +544,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
 - 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
 - f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
 - 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
@@ -553,5 +554,4 @@
 - 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
 - 3d0f62e685 12-28 00:33 `Merge agent/barbsafety: Merge branch 'main' into barbsafety` (barbsafety)
 - 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
-- 9f41372003 12-28 00:30 `Merge branch 'main' into barbsafety` (-)
 <!-- statusgen:end -->
