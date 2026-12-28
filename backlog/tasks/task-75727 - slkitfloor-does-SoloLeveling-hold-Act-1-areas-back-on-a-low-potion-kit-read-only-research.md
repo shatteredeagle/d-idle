@@ -19,7 +19,6 @@ card: "slkitfloor"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slkitfloor
 lane: parked
-lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
 verified: U
 result: "doc docs/research/sl-kit-floor-2026-12-24.md: SL trips to town on an empty belt only and never holds an area; our self-heal floor is bypassed when town.beltTrigger 1 (default) so only its log runs; recommendation NEEDS OWNER (align). Not verified live; arm config not read."
@@ -32,6 +31,7 @@ owns:
   - "docs/research/sl-kit-floor-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner decision 2026-12-28 (drift triage Q16): remove the kit self-heal road floor; work card kitfloor (TASK-76111)"
 ---
 
 ## Description

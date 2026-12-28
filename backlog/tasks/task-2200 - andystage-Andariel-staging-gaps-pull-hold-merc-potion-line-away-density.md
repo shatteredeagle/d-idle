@@ -16,7 +16,6 @@ card: "andystage"
 no_milestone: "owner priority 2026-12-05: implement what the research found"
 branch: agent/andystage
 lane: parked
-lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 partial: true
 partial_reason: "the no-regression arena runs (6 arms of 8) are queued behind a full Mac lab; launcher and handoff in the lab dir; box 3 stays open"
@@ -46,6 +45,7 @@ exclusive: []
 contracts:
   - "docs/contracts/merc-policy.md"
 updated_date: '2026-12-07 21:47'
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric within the ten-card outcome cap. Owner 2026-12-28 (drift triage Q21): stays parked."
 ---
 
 ## Description

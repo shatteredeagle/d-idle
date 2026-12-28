@@ -1,7 +1,7 @@
 ---
 id: TASK-124
 title: "updkey: generate the signing key and set up the CI environment, secret and tag protection"
-status: Done
+status: Deferred
 assignee:
   - user
 created_date: '2026-11-07T23:28:00Z'
@@ -10,6 +10,7 @@ labels:
   - ops
   - chore
   - tester
+  - lane-ship
 milestone: m-1
 dependencies: []
 priority: high
@@ -22,6 +23,8 @@ contracts: []
 result: "Status sync 2026-11-08 (stays open): AC1 open: user steps (key, GitHub settings) not done; merge was the decision record, not this card. closecards3 Remaining (not live): #1, #2 open, user steps (key, GitHub settings)."
 partial: true
 partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
+lane: "parked"
+lane_note: "defer to 1.0 (owner 2026-12-28, drift triage Q6): the signing key and GitHub environment steps are owner steps before the first public release"
 ---
 
 ## Description

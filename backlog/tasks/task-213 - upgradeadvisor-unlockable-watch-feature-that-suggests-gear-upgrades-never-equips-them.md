@@ -19,9 +19,11 @@ owns:
   - "docs/unlock-upgradeadvisor.md"
 exclusive: []
 contracts: []
-result: " closecards3 Remaining (not live): #1, #2, #3, #4, #5 open, tiers T0 to T3 and docs/unlock-upgradeadvisor.md are not on main, only the Advice hook and GearAdviceFor exist (U): reopen or split if the feature is still wanted."
+result: "dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10). The board has no Cancelled status; closed Done with partial: true. T0 to T3 were never built."
+evidence: "owner decision 2026-12-28, drift triage Q10; task-280 gearplayer"
+verified: U
 partial: true
-partial_reason: "closed Done with acceptance box(es) #1,#2,#3,#4,#5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
+partial_reason: "owner 2026-12-28: dropped, gearplayer covers the need; boxes #1 to #5 will not be built"
 ---
 
 ## Description
