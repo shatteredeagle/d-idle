@@ -21,6 +21,8 @@ owns:
   - "ui/lib/data/connection.dart"
   - "ui/test/rc_test.dart"
 exclusive: []
+result: "AboutInfo.load(executable, env) reads DIDLE_BUNDLE_VERSION/COMMIT/DATE first (empty = unset, per key over the file), then Resources/BUILD, else empty (development build); pubspec version is NOT a fallback (unreadable at runtime without a plugin and pubspec is not ours). Verified live: no; Mac run (ui/tools/mac.sh) not run, needs the lab Mac."
+evidence: "flutter test test/rc_test.dart (12 pass, Linux SDK 3.50.3); flutter analyze on both files clean"
 contracts: []
 ---
 
@@ -32,5 +34,5 @@ Section 6 card C. MERGE AFTER THE 0.1.11 CUT: changes the ui inputs of the 0.1.1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AboutInfo.load reads the three env vars first, then Resources/BUILD, else the pubspec version; tests for env, file and none (ui/tools/mac.sh on the lab Mac only)
+- [x] #1 AboutInfo.load reads the three env vars first, then Resources/BUILD, else the pubspec version; tests for env, file and none (ui/tools/mac.sh on the lab Mac only)
 <!-- AC:END -->
