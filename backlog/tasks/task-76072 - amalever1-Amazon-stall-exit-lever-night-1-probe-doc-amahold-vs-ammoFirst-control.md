@@ -1,0 +1,38 @@
+---
+id: TASK-76072
+title: 'amalever1: Amazon stall-exit lever night 1 probe doc (amahold vs ammoFirst control)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-28T16:26:00Z'
+labels:
+  - docs
+  - probe
+  - lane-lab
+milestone: m-14
+dependencies: []
+priority: medium
+ordinal: 69475000
+card: "amalever1"
+serves: "evidence"
+branch: agent/amalever1
+lane: next
+verified: U
+controls: TODO
+owns:
+  - "docs/probes/amazon-lever-night1-2026-12-28.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 docs/probes/amazon-lever-night1-2026-12-28.md with per-seed table for both arms (clvl/kills/deaths at vmin 250/500/1000, minutes at 0 arrows, longest 0-arrow gold<81 stretch, kills/h, writes after start)
+- [ ] #2 Verdict against the pass rule (stretch<=60, kills/h>300, >=3 of 4 green): amahold 1/4 vs control 1/4, no measurable gain
+<!-- AC:END -->
