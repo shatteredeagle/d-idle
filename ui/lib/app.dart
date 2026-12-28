@@ -8,6 +8,7 @@ import 'data/connection.dart';
 import 'data/session.dart';
 import 'data/token.dart';
 import 'effects/budget.dart';
+import 'live/loadout_api.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
@@ -67,6 +68,7 @@ class Services {
     this.makeAlerts,
     this.makeJournal,
     this.makeLoadout,
+    this.loadoutApi,
     this.makeCodex,
     this.makeCharacters,
     this.makeCommands,
@@ -112,6 +114,7 @@ class Services {
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
       makeLoadout: () => loadoutModel(api, session),
+      loadoutApi: liveApi,
       makeCodex: () => codexModel(api, session),
       makeCharacters: () => charactersModel(api, session),
       makeCommands: () => commandsModel(api, session),
@@ -153,6 +156,9 @@ class Services {
   final AlertsModel Function()? makeAlerts;
   final JournalModel Function()? makeJournal;
   final LoadoutModel Function()? makeLoadout;
+
+  /// The loadout write calls of the Hero section; null keeps the loadout read-only.
+  final LoadoutApi? loadoutApi;
   final CodexModel Function()? makeCodex;
   final CharactersModel Function()? makeCharacters;
   final CommandsModel Function()? makeCommands;
@@ -416,7 +422,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                         ? null
                         : (n, w) =>
                               WhyPanel(model: sv.why!, needs: n, worst: w),
-                    away: sv.away == null ? null : AwayPanel(model: sv.away!),
+                    away: sv.away == null
+                        ? null
+                        : AwayPanel(
+                            model: sv.away!,
+                            playcap: sv.playcap,
+                            hint: () =>
+                                [
+                                  for (final n in sv.liveVm.needs)
+                                    if (n.id == 'playcap:parked') n.sub,
+                                ].firstOrNull ??
+                                '',
+                          ),
                     unlocks: sv.unlocks == null
                         ? null
                         : UnlocksPanel(model: sv.unlocks!),
@@ -470,6 +487,7 @@ Widget _heroSection(Services sv) {
   final merc = sv.merc;
   return HeroSection(
     loadout: sv.loadout,
+    edit: sv.loadoutApi,
     codex: sv.codex,
     live: sv.live,
     art: sv.art,

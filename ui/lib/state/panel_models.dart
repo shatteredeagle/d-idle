@@ -19,23 +19,59 @@ class LoadoutSlot {
   LoadoutSlot(Map<String, dynamic> j)
     : skill = _s(j['skill']),
       label = _s(j['label']),
-      state = _s(j['state']);
+      state = _s(j['state']),
+      words = [for (final w in (j['words'] as List?) ?? const []) '$w'],
+      amounts = {
+        for (final e in ((j['amounts'] as Map?) ?? const {}).entries)
+          '${e.key}': (e.value as num?)?.toInt() ?? 0,
+      };
 
   /// [label] is the role of the slot ("Attack", "Keep up", "Aura"), [state] "usable" or "not-learned" (V, real reply).
+  /// [words] and [amounts] are an own slot's conditions; an edit carries them along unchanged (V loadoutapi.go LoadoutRow).
   final String skill, label, state;
+  final List<String> words;
+  final Map<String, int> amounts;
+}
+
+/// One skill the hero has (the tray): [usable] ones can be slotted (V loadoutapi.go LoadoutSkill).
+class LoadoutTray {
+  LoadoutTray(Map<String, dynamic> j)
+    : skill = _s(j['skill']),
+      label = _s(j['label']),
+      state = _s(j['state']);
+  final String skill, label, state;
+  bool get usable => state == 'usable';
 }
 
 /// The Fighting summary already carries survival, gear and the mercenary as sentences (V, real reply), so only it and
-/// the slot order are shown.
+/// the slot order are shown. The rest is what the editor needs: [rev] to write against, [cls] for the file it writes,
+/// [follow] ("" is the player's own list), [editable], [canUndo], the [tray] and the preset picker (all U on an older
+/// bot: absent means not editable).
 class LoadoutView {
   LoadoutView(Map<String, dynamic> j)
     : ceiling = _s(j['ceiling']),
       problem = _s(j['problem']),
       summary = [for (final x in (j['summary'] as List?) ?? const []) '$x'],
-      slots = _l(j['slots']).map(LoadoutSlot.new).toList();
-  final String ceiling, problem;
+      slots = _l(j['slots']).map(LoadoutSlot.new).toList(),
+      rev = _s(j['rev']),
+      cls = _s(j['class']),
+      follow = _s(j['follow']),
+      editable = j['editable'] == true,
+      canUndo = j['canUndo'] == true,
+      tray = _l(j['tray']).map(LoadoutTray.new).toList(),
+      presets = [
+        for (final p in _l(j['presets']))
+          (follow: _s(p['follow']), label: _s(p['label'])),
+      ];
+  final String ceiling, problem, rev, cls, follow;
   final List<String> summary;
   final List<LoadoutSlot> slots;
+  final bool editable, canUndo;
+  final List<LoadoutTray> tray;
+  final List<({String follow, String label})> presets;
+
+  /// The hero plays its own list (not a shipped one).
+  bool get own => follow == '';
 }
 
 class CodexEntry {

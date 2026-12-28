@@ -1,0 +1,12 @@
+{
+ "schema": "watch.loadoutpreview/1",
+ "preset": "melee",
+ "tweaks": {},
+ "lanes": [],
+ "cast": "Zeal",
+ "aura": "Vigor",
+ "savedCast": "Smite",
+ "savedAura": "",
+ "same": false,
+ "notes": []
+}

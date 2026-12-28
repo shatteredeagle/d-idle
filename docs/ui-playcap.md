@@ -11,3 +11,5 @@ Where: the Live page, under the Pause bar (`ui/lib/panels/live.dart`, parameter 
 - Wiring (hot file `ui/lib/app.dart`, not touched here): the integrator adds `playcap: PlayCapModel(() => api.getJson('/api/playcap'), liveApi)` next to `pause:` (line ~97), `playcap?.run()` / `playcap?.dispose()` next to the pause calls, and `playcap: sv.playcap` at the `LivePanel(` call (~393). Until then the card is not shown.
 - API gaps (api lane): no shape golden for /api/playcap; docs/watch-api.md does not list the route; the resume reply body is not specified (the UI tolerates any `ok` reply).
 - Tests: `test/playcap_test.dart` (60 min and 10 h caps, fixtures in `test/fixtures/playcap/`), goldens `test/playcap_golden_test.dart` (Linux only; macOS goldens need the lab Mac, not run).
+
+- Away card (card capresume, TASK-76008): `AwayPanel(playcap:, hint:)` draws `PlayCapCard(parkedOnly: true)` above the digest, even when the digest is empty; app.dart passes `sv.playcap` and the `playcap:parked` Sub. Test: `test/away_playcap_test.dart` (30 min and 10 h), Linux golden `away_playcap_parked.png` (Mac goldens not run).

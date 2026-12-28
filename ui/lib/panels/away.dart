@@ -6,17 +6,53 @@
 import 'package:flutter/widgets.dart';
 
 import '../state/away_model.dart';
+import '../state/playcap_model.dart';
 import '../state/scoped_loader.dart';
 import '../theme/tokens.dart';
+import 'playcap_card.dart';
 import 'section_bits.dart';
 import 'whyline.dart' show Disclosure;
 
 class AwayPanel extends StatelessWidget {
-  const AwayPanel({super.key, required this.model});
+  const AwayPanel({
+    super.key,
+    required this.model,
+    this.playcap,
+    this.hint,
+    this.now,
+  });
   final ScopedLoader<AwayView> model;
 
+  /// The play-time cap model of the Live page (card capresume): when the hero is parked the card says why and offers
+  /// Resume, even when nothing else happened while you were away. null leaves it out.
+  final PlayCapModel? playcap;
+
+  /// The hint under the parked line (Sub of the glance row `playcap:parked`); evaluated at each build.
+  final String Function()? hint;
+
+  /// Clock of the parked line; tests pin it.
+  final DateTime Function()? now;
+
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
+  Widget build(BuildContext context) {
+    final cap = playcap;
+    final away = _away();
+    if (cap == null) return away;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PlayCapCard(
+          model: cap,
+          hint: hint?.call() ?? '',
+          parkedOnly: true,
+          now: now,
+        ),
+        away,
+      ],
+    );
+  }
+
+  Widget _away() => ListenableBuilder(
     listenable: model,
     builder: (c, _) {
       final v = model.value;
