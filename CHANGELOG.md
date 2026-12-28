@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into trayflake <!--sg:agent/trayflake-->
+- Merge branch 'main' into ladderspend <!--sg:agent/ladderspend-->
+- pricerule: ADR 0046 pricing rule recorded (owner 2026-12-28) <!--sg:agent/pricerule-->
+- Merge remote-tracking branch 'origin/main' into agent/ladderkinds <!--sg:agent/ladderkinds-->
 - Merge branch 'main' into ciscopeenv <!--sg:agent/ciscopeenv-->
 - Merge branch 'main' into loadoutedit <!--sg:agent/loadoutedit-->
 - Merge branch 'main' into uiunlocktree <!--sg:agent/uiunlocktree-->

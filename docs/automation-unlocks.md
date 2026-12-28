@@ -2,13 +2,13 @@
 
 > status: current. Decision record: [ADR 0036](adr/0036-idle-vs-play-balance.md) item 5.
 
-The packaged app starts every hero with the player's choices manual. Four automations are earned; all ship in the build and wait behind an unlock (owner decisions 2026-12-09); a fourth, Mercenary care, was added 2026-12-10.
+The packaged app starts every hero with the player's choices manual. Four automations are earned (ADR 0046: three grant rows and one buy row); all ship in the build and wait behind an unlock (owner decisions 2026-12-09); a fourth, Mercenary care, was added 2026-12-10.
 
 | Automation (id) | Knobs it lays | Hero unlock | Account unlock |
 |---|---|---|---|
 | Auto-equip (`auto_equip`) | `resource.gearDecisions` (1) | Baal killed on Nightmare | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
 | Quest auto-start (`auto_quests`) | `quests.autoAll` (1), `quests.autoGapMin` (10), `quests.autoDayCap` (24) | Andariel killed on Normal (ADR 0040 accepted, owner 2026-12-27; data changed by card andyquest, was Baal on Normal) | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
-| Vault tidy (`auto_vault_tidy`) | `loot.vaultTidyAuto` (1) | Baal killed on Normal (PLACEHOLDER rung, TBD: the unlock ladder is parked for a later grill; the row's `note` says so) | the same feat counting 3 |
+| Vault tidy (`auto_vault_tidy`) | `loot.vaultTidyAuto` (1) | a BUY row (ADR 0046 item 5): Andariel killed on Normal opens it for every hero; it is on after a purchase (gold for the hero, Ether for the account; spenders are card ladderspend, prices are placeholders) | opened by the same feat counting 3 |
 | Mercenary care (`auto_merc`) | `merc.auto` (1), `merc.revivePursePct` (50) | Andariel killed on Normal (U: the quest word, see below) | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
 
 One exception to "quest Start is the player's" (owner 2026-12-10, ADR 0036 item 2): the Act 3 to 4 hop (`act3_done`, "Take the red portal to Act 4") is automatic after the character's first Mephisto kill (policy `firstKill`), shown on the board, never taken while farming Mephisto. It needs no unlock; all other hops and Start taps stay the player's unless `auto_quests` is earned.
@@ -33,3 +33,22 @@ Until the Andariel kill the mercenary is the player's (`merc.auto` 0 in the app 
 Not built (spec cards 2 to 4, 7 and 9): the `merc:dead` and `merc:hire` rows, the player Hire route and the hire window reader, the tapper rows, the buy-best auto hire (`auto_merc_hire`, unlock point is the Duriel kill, a later card). With `merc.auto` 1 the bot's own hire steps run as they always did; the spec's "hire stays manual after the unlock" (section 3.3) needs the `merc.autoHire` card. The claim order does not send the hero home by itself (no errand trip yet): it acts when the hero is in the Rogue Encampment or the campaign step walks there.
 
 auto_merc word check (card mercplayer2): the unlock fires on Done or reward-pending (`quest.BossDead`, internal/quest/baaldone.go), the same predicate as the Act 2 hop: `QuestDone || Stage >= StageCleared` (internal/task/act1.go:343), where Cleared is Started plus the pending bit (cmd/d2bot/task.go:233-234). V read, not run on a saved Andariel kill.
+
+## Rows, kinds and the tree (ADR 0046, card ladderkinds)
+Every row of `data/unlocks/automations.json` is a node of the tech tree. New keys per row (all strict: `Parse` rejects what is wrong):
+- `kind`: `grant` (the feat turns it on: the hero who did it, or every hero at N feats) or `buy` (the feat only OPENS it for every hero; it is on after a purchase). Required.
+- `branch`: `automation` (default) | `cap` | `view`, the tab of the tree. Cap steps and view rows keep their own files (cards ladderplaycap and the ladder rows) and use the same node keys.
+- `pos`: `{col, row}`, the grid cell. Absent: the view auto-flows the node. Two nodes of one branch never share a cell. Cells are layout data authored with the rows (column = the boss tier, today), not a game rule; changing one needs no ADR.
+- `prereq`: ids of the nodes that lead to it; the edges are derived from it (prereq -> node). Ids must exist in the same file, never the node itself, no cycle. Absent: no line.
+- `prices` (buy rows only; a grant row has none): a list of `{currency, amount, scope}`; gold is per hero, Ether per account, so a buy row lists both. `prices_note` says PLACEHOLDER while the owner has not set them (ADR 0046 parks every price).
+- `planned` (top-level list): deferred automations of ADR 0046 item 6. A planned node has `id`, `title`, `teaser` (never the text), `feat`, `kind`, `branch`, `pos`, `prereq`, `prices`; it lays no knob, is never unlocked or bought and is not in `Statuses()`. Its real row replaces it with its feature card. A planned feat whose boss has a kill word (Baal today) is still recorded in the account ledger, so the achievement exists when the row ships.
+
+Engine: `Status` gains `kind`, `branch` and `open` (a buy row whose feat is done by any hero of the account). A buy row is `unlocked` only after a purchase (below); until then it stays off, and `DIDLE_DEV=1` still unlocks everything. Prices are not yet on `Status`: the wire ask of lane-api is `docs/ui-unlock-tree.md` section 4.
+
+The shipped layout (placeholders, V from the data file): column 0 Andariel Normal (`auto_quests` row 0, `auto_merc` row 1, `auto_vault_tidy` row 2); column 1 Duriel Normal (planned `route_picker`, `merc_swap`, `auto_cube`); column 2 Mephisto (`route_rotations`); column 3 Diablo (`auto_gamble`); column 4 Baal Normal (`auto_imbue`, `auto_runewords`); column 5 Baal Nightmare (`auto_equip`). Prereqs chain each row to the row it builds on.
+
+## Buying a buy row (ADR 0046 item 2, card ladderspend)
+- `Gate.Buy(ctx, id, currency, payer, now)` buys an OPEN buy row: `gold` pays the hero's price and owns the row for that hero (a new hero does not inherit it, the rule of ADR 0046 item 9 for a retired or dead hardcore hero); `ether` pays the account price and owns the row for every hero. It refuses with a player-worded error: unknown row, not a buy row, not open, already owned (an Ether purchase counts for every hero), no price in that currency, no payer, no hero (gold), dev mode.
+- The money side is the `Payer` interface: `PayGold(ctx, amount, order)` is the ADR 0029 path (the fork's paygold verb, `d2dctl.Pay`, once per order id, never in a measured run) and `SpendEther(key, amount)` is `ether.Wallet.SpendKey`. Both book a key once, so a crash between the payment and the ledger line costs nothing on the retry. Order keys: `automation/<id>/hero/<hero>` and `automation/<id>/account`.
+- Purchases ledger: `<data dir>/automation-purchases.jsonl` (`PurchasesFile`), one line per purchase `{id, currency, scope, hero?, amount, key, at}`, append-only, next to `account-feats.jsonl`; `cmd/d2bot` sets `Gate.Buys`. Prices come from the row (`prices`, PLACEHOLDER until the owner sets them).
+- Not built (U): the real `Payer` adapter in the bot (vaultkeep gold payer plus the Ether wallet, where the stash gold is read), the `POST /api/automation/buy` route and the tree's Buy button (lane-api, lane-ui; `docs/ui-unlock-tree.md` section 4), and part B of the card: the ladder rows' `tally_spend` becoming gold (`data/unlocks/ladder.json`, `internal/unlock`, `/api/unlocks/buy`).
