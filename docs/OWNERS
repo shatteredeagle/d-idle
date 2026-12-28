@@ -435,6 +435,8 @@ internal/town/portalverb.go  credit-runner  portalio
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+internal/vaultkeep/sale.go  credit-runner  salerelease
+internal/vaultkeep/sale_test.go  credit-runner  salerelease
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
