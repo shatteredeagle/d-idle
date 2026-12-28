@@ -1,7 +1,7 @@
 ---
 id: TASK-76037
 title: 'impactsorc: G1 Sorceress impact note since pin d07a200e9c'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T01:04:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/g1-impact-sorceress-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 01:20'
 ---
 
 ## Description
