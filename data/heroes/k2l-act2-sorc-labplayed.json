@@ -13,7 +13,6 @@
  "why": "Same rows as K2 but with a hero whose gear, spec and history come from play: allowed as behaviour evidence, also for combat beyond Act 1 when the spec matches the plan. Cheaper per rebuild once green (one nightly row, no prep, no risk check 2), dearer to obtain today (8 h wall per attempt, not yet reaching Act 2).",
  "serves": [
   {"row": "bot.cubeJobs", "effect": "close", "criteria": "mechanics", "combat": false},
-  {"row": "combat.missileDodge", "effect": "unblock", "criteria": "behaviour", "combat": true},
   {"row": "combat.deliveryUpkeep", "effect": "unblock", "criteria": "behaviour", "combat": true}
  ],
  "hero": {"name": "Sorlab", "class": "sorceress", "difficulty": "normal", "act": 2, "clvl": 24, "location": "Lut Gholein (wherever the run ends)"},
