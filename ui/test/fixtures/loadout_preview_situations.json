@@ -1,0 +1,14 @@
+{
+ "schema": "watch.loadoutpreview/1",
+ "intro": "i",
+ "tweaks": [],
+ "presets": [
+  {
+   "id": "melee",
+   "label": "Melee",
+   "tweaks": {
+    "range": "near"
+   }
+  }
+ ]
+}
