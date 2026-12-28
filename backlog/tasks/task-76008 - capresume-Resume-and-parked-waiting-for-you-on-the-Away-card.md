@@ -17,8 +17,15 @@ no_milestone: "owner order 2026-12-27 player-facing ready queue"
 branch: agent/capresume
 lane: next
 verified: U
+result: "merged-ready, verified live no: Away card shows the parked card and Resume (reuses PlayCapModel/PlayCapCard, cap from GET /api/playcap minutes); widget tests with 30 min and 10 h caps, Linux golden; Mac goldens not run"
+evidence: "flutter test test/away_playcap_test.dart test/uipanels_test.dart test/playcap_test.dart; flutter analyze clean"
 owns:
   - "ui/lib/panels/away.dart"
+  - "ui/lib/panels/playcap_card.dart"
+  - "ui/lib/app.dart"
+  - "ui/test/away_playcap_test.dart"
+  - "ui/test/goldens/linux/away_playcap_parked.png"
+  - "docs/ui-playcap.md"
 exclusive: []
 contracts: []
 ---
@@ -31,5 +38,5 @@ Show why the hero stopped (idle cap reached) and a one-tap Resume on the native 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/lib/panels/away.dart shows the parked state and a Resume action; goldens and widget tests cover it; cap value read from data
+- [x] #1 ui/lib/panels/away.dart shows the parked state and a Resume action; goldens and widget tests cover it; cap value read from data
 <!-- AC:END -->
