@@ -1,7 +1,7 @@
 ---
 id: TASK-76062
 title: 'amasupply: why the Amazon plays with no arrows (empty quiver, not a missing bind)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T10:52:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/amazon-ammo-gate-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 10:55'
 ---
 
 ## Description
