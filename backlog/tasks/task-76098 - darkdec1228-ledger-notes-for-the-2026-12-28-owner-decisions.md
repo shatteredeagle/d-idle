@@ -2,6 +2,8 @@
 id: TASK-76098
 title: 'darkdec1228: ledger notes for the 2026-12-28 owner decisions'
 status: Proposed
+result: 'ledger notes written for 10 rows, darkMarks by_design; check.py --strict ok; docs only, not live'
+evidence: 'python3 -I tools/darklaunch/check.py --strict --today 2026-12-28: darklaunch ok'
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:11:00Z'
@@ -42,5 +44,5 @@ Note-only ledger edits for the popup decisions of 2026-12-28. Done when check.py
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ledger rows carry the owner decision notes; darkMarks is by_design; check.py --strict ok
+- [x] #1 Ledger rows carry the owner decision notes; darkMarks is by_design; check.py --strict ok
 <!-- AC:END -->
