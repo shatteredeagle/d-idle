@@ -37,6 +37,9 @@ class ReadModel<T> extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Takes a reply the caller already has (a write answers with the new view) instead of asking again.
+  void replace(T v) => seed(v);
+
   Future<void> run() async {
     _sub = session?.changes.listen((c) {
       if (!topics.any(c.has)) return;
