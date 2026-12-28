@@ -9,7 +9,7 @@ updated_date: '2026-12-28T01:36:00Z'
 labels:
   - bot
   - bug
-  - lane-bot
+  - lane-lab
 milestone: m-22
 dependencies: []
 priority: medium
