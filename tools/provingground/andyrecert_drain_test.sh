@@ -146,5 +146,10 @@ o=$T/sk6; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capbad ANDY_SNAP_POOL=$sk P
 capfake capnol ''; rm -rf "$sk" "$T/pcalls"
 o=$T/sk7; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/capnol ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
 [ ! -e "$T/pcalls" ] && grep -q 'run not judged' "$W/RUN.txt" && ok "capped run, no ledger: not promoted" || bad "capped noledger: $(cat "$W/RUN.txt")"
+# card innername: the engine's inner agentrun record is named per row and seed (andyrecert-eng-ROW-SEED), never the shared 'andyrecert' and never the outer andyrecert-ROW-SEED
+printf '#!/bin/sh\necho "$D2D_AGENT" >> "%s/agents"\nexit 0\n' "$T" > "$T/fakeagent"; chmod +x "$T/fakeagent"; rm -f "$T/agents"
+rowx=level.fresh-andariel-b-recert
+for sd in 6110 6111; do ANDY_OUT=$T/nm PG_D2D_BIN=$T/d2d.$pin ANDY_RUN_CMD=$T/fakeagent ANDY_BREAKER_N=0 ANDY_END_EPOCH=$(( $(date +%s) + 600 * 60 )) "$A" run $rowx Sorceress $sd >/dev/null 2>&1; done
+[ "$(sort -u "$T/agents" | wc -l)" = 2 ] && grep -qx "andyrecert-eng-$rowx-6110" "$T/agents" && grep -qx "andyrecert-eng-$rowx-6111" "$T/agents" && ! grep -qx andyrecert "$T/agents" && ! grep -qx "andyrecert-$rowx-6110" "$T/agents" && ok "engine D2D_AGENT carries row and seed: two seeds, two distinct names, not the outer name" || bad "agent names: $(cat "$T/agents" 2>&1)"
 [ "$(nside)" -le "$side0" ] && ok "no sidecar process left behind ($side0 before, $(nside) after)" || bad "sidecar processes grew: $side0 -> $(nside)"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
