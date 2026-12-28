@@ -1,7 +1,7 @@
 ---
 id: TASK-76063
 title: 'ammoextend: extend town.ammoFirst dark-launch row by 14 days'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T10:55:00Z'
@@ -28,6 +28,7 @@ owns:
   - "data/darklaunch/combat.buffByLevel.json"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 11:04'
 ---
 
 ## Description

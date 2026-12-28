@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
+- f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
 - 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
 - 96a346b832 12-28 05:55 `Merge remote-tracking branch 'origin/main' into agent/amasupply` (-)
 - e770410cc8 12-28 05:54 `Merge agent/amapace: amapace: where the Amazon levelling time goes` (amapace)
@@ -552,6 +554,4 @@
 - 3d0f62e685 12-28 00:33 `Merge agent/barbsafety: Merge branch 'main' into barbsafety` (barbsafety)
 - 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
 - 9f41372003 12-28 00:30 `Merge branch 'main' into barbsafety` (-)
-- d443242d7a 12-28 00:30 `Merge branch 'main' into seeddrift` (-)
-- 7485da7ef2 12-28 00:22 `Merge agent/ladderpartb: ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046)` (ladderpartb)
 <!-- statusgen:end -->
