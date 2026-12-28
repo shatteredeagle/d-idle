@@ -65,12 +65,12 @@ func TestLockedByDefault(t *testing.T) {
 
 func TestHeroUnlockByQuestRecord(t *testing.T) {
 	g, led := gateFor(t, "Anna", false)
-	// Baal dead on Normal only: quests unlock, equip does not.
-	added, err := g.Observe(baalWords(true, false), false, time.Unix(1e9, 0))
+	// Andariel dead on Normal only (ADR 0040, owner 2026-12-27): quests unlock, equip does not.
+	added, err := g.Observe(andarielWord(0x0002, 0), false, time.Unix(1e9, 0))
 	if err != nil || len(added) != 1 {
 		t.Fatalf("observe: %v %v", added, err)
 	}
-	if a := active(g); !a["auto_quests"] || a["auto_equip"] {
+	if a := active(g); !a["auto_quests"] || a["auto_equip"] || a["auto_vault_tidy"] {
 		t.Fatalf("hero unlock: %v", a)
 	}
 	if k := g.Knobs(); k["quests.autoAll"] != 1 || k["resource.gearDecisions"] != 0 {
@@ -86,7 +86,7 @@ func TestHeroUnlockByQuestRecord(t *testing.T) {
 	if added, _ := g.Observe(baalWords(true, true), false, time.Unix(1e9, 0)); len(added) != 0 {
 		t.Errorf("duplicate written: %v", added)
 	}
-	if es, _ := led.Entries(); len(es) != 2 {
+	if es, _ := led.Entries(); len(es) != 3 { // Andariel Normal, Baal Normal, Baal Nightmare
 		t.Errorf("ledger %v", es)
 	}
 	// Another hero of the account is not unlocked by it.
@@ -165,8 +165,12 @@ func TestSwitchOffAndOn(t *testing.T) {
 	if ok, _ := g.SetSwitch("auto_equip", false); ok {
 		t.Fatal("a locked automation has no switch")
 	}
-	g.Observe(baalWords(true, true), false, time.Now())
-	if s := g.Signature(); s != "auto_equip,auto_quests,auto_vault_tidy," {
+	ms := &quest.MapSource{Ev: quest.EvSave}
+	ms.Set(0, quest.BaalQuest, 0x8001)
+	ms.Set(1, quest.BaalQuest, 0x8001)
+	ms.Set(0, quest.AndarielQuest, 0x0002)
+	g.Observe(quest.NewReader(ms), false, time.Now())
+	if s := g.Signature(); s != "auto_equip,auto_quests,auto_vault_tidy,auto_merc," {
 		t.Fatalf("signature %q", s)
 	}
 	if ok, err := g.SetSwitch("auto_equip", false); !ok || err != nil {

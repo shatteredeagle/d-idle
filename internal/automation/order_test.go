@@ -20,7 +20,7 @@ func TestShippedAutomationYieldsToDashboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	ms := &quest.MapSource{Ev: quest.EvSave}
-	ms.Set(0, quest.BaalQuest, 0x8001)
+	ms.Set(0, quest.AndarielQuest, 0x0002) // quest auto-start is earned at the Andariel kill (ADR 0040)
 	for _, hero := range []string{"Anna", "Bea"} {
 		dir := t.TempDir()
 		g := automation.NewGate(cat, &automation.Ledger{Path: filepath.Join(dir, automation.LedgerFile)}, func() string { return hero }, "", nil)

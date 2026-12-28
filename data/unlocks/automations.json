@@ -16,8 +16,8 @@
       "id": "auto_quests",
       "title": "Quest auto-start",
       "text": "The quest board starts the next safe quest by itself.",
-      "unlock_text": "Kill Baal on Normal to unlock quest auto-start",
-      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "unlock_text": "Kill Andariel to unlock quest auto-start",
+      "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0},
       "knobs": {"quests.autoAll": 1, "quests.autoGapMin": 10, "quests.autoDayCap": 24}
     },
     {
