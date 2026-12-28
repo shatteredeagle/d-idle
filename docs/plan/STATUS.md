@@ -544,6 +544,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5642986e26 12-28 08:43 `Merge agent/amafloor: amafloor: Amazon arrow floor and stall exit (research note, card)` (amafloor)
 - 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
 - 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
 - f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
@@ -553,5 +554,4 @@
 - 19496b818b 12-28 04:48 `Merge agent/g1ass2: g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10` (g1ass2)
 - 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
 - 3d0f62e685 12-28 00:33 `Merge agent/barbsafety: Merge branch 'main' into barbsafety` (barbsafety)
-- 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
 <!-- statusgen:end -->

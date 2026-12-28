@@ -1,7 +1,7 @@
 ---
 id: TASK-76065
 title: 'amafloor: Amazon arrow floor, stall exit and one data change for the lab'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T13:39:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/amazon-arrow-floor-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 13:39'
 ---
 
 ## Description
