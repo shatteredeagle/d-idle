@@ -18,14 +18,13 @@ serves: "player:unlock ladder"
 branch: agent/ladderprices
 lane: next
 verified: U
-partial: true
-partial_reason: "card only: not started, filed in order"
-result: "card only, nothing built; not verified live"
-evidence: "coordinator brief 2026-12-27, owner pricing (pricerule #4545), ADR 0046"
+result: "Gold column of the eight buy rows set to the owner prices (900, 1300, 2200, 3400, 5200, 7800, 10300, 10300); the Ether column stays PLACEHOLDER and the prices_note says which is which; the Buy test now reads the price from the catalog. effcfg --app hash c2b1ba0fd83f before and after: prices are outside the hash, so this is not a CFG move and gates.json is unchanged. Not verified live."
+evidence: "go test -count=1 -p 1 ./internal/automation ok (TestShippedGoldPrices); go run ./cmd/effcfg --app hash c2b1ba0fd83f == release/gates.json config_hash"
 owns:
   - "data/unlocks/automations.json"
   - "release/gates.json"
   - "docs/automation-unlocks.md"
+  - "internal/automation/automation_test.go"
 exclusive: []
 contracts: []
 ---
@@ -38,6 +37,6 @@ Owner pricing, coordinator 2026-12-27: hours to afford 2/3/5/8/12/18/24/24 at ab
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gold prices set: vault tidy 900, route picker 1300, merc swap 2200, auto-cube 3400, rotations 5200, auto-gamble 7800, auto-imbue 10300, auto-runewords 10300; Ether stays PLACEHOLDER and marked
-- [ ] #2 effcfg --app hash checked before and after (prices are outside the hash: expected unmoved); if it moves, re-pin gates.json and ask lane-lab for the verdict (CFG alone)
+- [x] #1 gold prices set: vault tidy 900, route picker 1300, merc swap 2200, auto-cube 3400, rotations 5200, auto-gamble 7800, auto-imbue 10300, auto-runewords 10300; Ether stays PLACEHOLDER and marked
+- [x] #2 effcfg --app hash checked before and after (prices are outside the hash: expected unmoved); if it moves, re-pin gates.json and ask lane-lab for the verdict (CFG alone)
 <!-- AC:END -->
