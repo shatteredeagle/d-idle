@@ -18,10 +18,9 @@ no_milestone: "G1 Amazon evidence"
 branch: agent/amapace
 lane: next
 verified: U
-partial: true
-partial_reason: 'card filed, work not started'
-result: 'not started: card only'
-controls: TODO
+result: 'docs/probes/amazon-pace-2026-12-28.md written: Amazon arms spend 57-70 pct of minutes in town and 59-63 pct paused by the no-progress failsafe, broke (ammo 0 on 81-93 pct, gold <50 on 86-95 pct), with no attack skill bound; kills per clvl is the same as green arms. Read-only log analysis, not verified live.'
+controls: 'read-only analysis of finished arm logs; no game; V/U tags in the doc'
+evidence: 'python3 -I over zstdcat of the eight bot.log.zst files (minute, state, boss run, town entry, failsafe lines)'
 owns:
   - "docs/probes/amazon-pace-2026-12-28.md"
 exclusive: []
@@ -36,5 +35,5 @@ Coordinator 2026-12-28: Amazon levels far too slowly (clvl 10-16 at the 4000 vmi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/amazon-pace-2026-12-28.md: where the time goes (areas, kills per clvl, first 1000 vmin) for the Amazon arms vs a green Sorceress and Assassin arm, V/U tagged, read-only
+- [x] #1 docs/probes/amazon-pace-2026-12-28.md: where the time goes (areas, kills per clvl, first 1000 vmin) for the Amazon arms vs a green Sorceress and Assassin arm, V/U tagged, read-only
 <!-- AC:END -->
