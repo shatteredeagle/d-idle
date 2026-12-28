@@ -23,6 +23,8 @@ owns:
   - "cmd/didlebundle/tray_model.go"
 exclusive: []
 contracts: []
+result: "offline, not verified live. Test-side fix: the fake PidAlive now blocks the stop until State was read. Old test did not reproduce in 300 runs (-race -cpu 1); cause by reading the code. No production change."
+evidence: "go test -count=300 -race -cpu 1,2 -run TestQuitStopsThenExits ./cmd/didlebundle ok; go test -p 1 ./cmd/didlebundle ok; GOOS=windows go vet ok"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ tray_model_test.go:303 'Quit shows the busy icon at once': got {Level:running Ic
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Failure reproduced (or shown not reproducible with the count used, say which) on a clean tree; test waits for the state change properly; go test -count=300 -race -cpu 1 -run TestQuitStopsThenExits ./cmd/didlebundle passes; go vet and go test -p 1 ./cmd/didlebundle; GOOS=windows go vet ./cmd/didlebundle plus its imports; preflight clean
+- [x] #1 Failure reproduced (or shown not reproducible with the count used, say which) on a clean tree; test waits for the state change properly; go test -count=300 -race -cpu 1 -run TestQuitStopsThenExits ./cmd/didlebundle passes; go vet and go test -p 1 ./cmd/didlebundle; GOOS=windows go vet ./cmd/didlebundle plus its imports; preflight clean
 <!-- AC:END -->
