@@ -1,7 +1,7 @@
 ---
 id: TASK-76034
 title: 'uigatescope: ui-gates.sh --check-workflow accepts the ciscope scope step (the old inline docs/|backlog/|ui/ regex is gone after the ciscope patch)'
-status: Proposed
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-27T23:58:00Z'
@@ -23,6 +23,8 @@ owns:
   - "tools/ci/ui-gates_test.sh"
 exclusive: []
 contracts: []
+result: "ui-gates.sh --check-workflow accepts the old inline regex or tools/ci/ciscope.py in the changes job (then asserts go=none for ui/ and experiments/ paths); offline, nothing verified live"
+evidence: "bash tools/ci/ui-gates_test.sh; bash tools/ci/ci-apply-patches_test.sh; ci-apply-patches.sh --check-only --from <throwaway repo of this HEAD>"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ ci-apply-patches.sh --check-only applies all five patches but step 2 fails: ui-g
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui-gates.sh --check-workflow passes on ci.yml with the whole patch chain applied AND on today's ci.yml; still fails when the test job has neither the old regex nor a ciscope.py scope step; shell test (new tools/ci/ui-gates_test.sh or extend an existing one) covers the three cases; ci-apply-patches.sh --check-only --from <origin/main clone> exits 0; preflight clean
+- [x] #1 ui-gates.sh --check-workflow passes on ci.yml with the whole patch chain applied AND on today's ci.yml; still fails when the test job has neither the old regex nor a ciscope.py scope step; shell test (new tools/ci/ui-gates_test.sh or extend an existing one) covers the three cases; ci-apply-patches.sh --check-only --from <origin/main clone> exits 0; preflight clean
 <!-- AC:END -->

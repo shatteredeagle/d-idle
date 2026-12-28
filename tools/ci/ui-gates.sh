@@ -54,8 +54,16 @@ if ch is None or "ui-gates.sh --touches-ui" not in ch:
     bad.append("changes job missing or does not call ui-gates.sh --touches-ui")
 if re.search(r"^\s+paths(-ignore)?:", wf.split("\njobs:")[0], re.M):
     bad.append("an on.paths filter is set (a skipped workflow leaves a required check pending)")
-if "^(docs/|backlog/|ui/|experiments/|" not in wf:
-    bad.append("test job scope does not skip ui/ and experiments/")
+# test-job scope: the old inline regex, or (card ciscope) the changes job calling tools/ci/ciscope.py
+if "^(docs/|backlog/|ui/|experiments/|" in wf:
+    pass
+elif ch is not None and "tools/ci/ciscope.py" in ch:
+    for f in ("ui/lib/app.dart", "experiments/x.txt"):
+        r = subprocess.run(["python3", "-I", "tools/ci/ciscope.py", "--files", f], capture_output=True, text=True)
+        if "go=none" not in r.stdout.split():
+            bad.append("ciscope.py does not give go=none for " + f)
+else:
+    bad.append("test job scope does not skip ui/ and experiments/ (no inline regex, no tools/ci/ciscope.py in the changes job)")
 for need in ("release", "notify-failure"):
     j = job(need)
     if j and re.search(r"needs:.*\bui\b", j):
