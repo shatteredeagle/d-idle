@@ -2074,6 +2074,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - drifttriage1228: triage of Verify and owner-waiting cards (TASK-76106, merged 2026-12-28, acceptance 2 of 2): docs only, merged, not verified live <!--sg:agent/drifttriage1228-->
 - armsdb: derived arm database spike (TASK-76107, merged 2026-12-28, acceptance 2 of 2): spike built, 167 of 168 published cells reproduced by SQL (one published median wrong), recommend keep as derived file; not verified live (offline read of the corpus, no game) <!--sg:agent/armsdb-->
 - triageans: apply the 22 owner answers of the 2026-12-28 drift triage (TASK-76108, merged 2026-12-28, acceptance 0 of 0): DONE: 22 owner answers applied, docs only, merged not verified live <!--sg:agent/board-triageans-->
+- toolingcards1228: file tooling improvement cards (docs only) (TASK-76113, merged 2026-12-28, acceptance 1 of 1): DONE: tooling improvement cards filed, docs only <!--sg:agent/board-tooling1228-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

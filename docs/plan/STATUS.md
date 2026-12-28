@@ -442,6 +442,19 @@
 | kitfloor | proposed | - | `internal/bot/kitrelax.go` | - |
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
+| cfgautopin | proposed | - | `backlog/tasks/` | - |
+| preflightparity | proposed | - | `tools/preflight-local.sh` | - |
+| folddeps | proposed | - | `backlog/tasks/` | - |
+| mergeqwait | proposed | - | `backlog/tasks/` | - |
+| g1impactgen | proposed | - | `tools/g1impact.py` | - |
+| coordstatus | proposed | - | `tools/coordstatus.sh` | - |
+| seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
+| newcardinfer | proposed | - | `tools/backlog/new_task.py` | - |
+| worktreegc | proposed | - | `tools/worktreegc.sh` | - |
+| armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
+| alertwire | proposed | - | `backlog/tasks/` | - |
+| testflake17 | proposed | - | `backlog/tasks/` | - |
+| leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -495,6 +508,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
+- ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
 - bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
 - 79962f6791 12-28 18:22 `Merge agent/armsdb: armsdb: derived arm database spike, comparison and recommendation` (armsdb)
 - afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
@@ -503,6 +518,4 @@
 - 9cb8eb6270 12-28 17:00 `Merge agent/dangerretire: dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c)` (dangerretire)
 - 90cce0aedf 12-28 16:42 `Merge agent/retireknobs: Merge branch 'main' into retireknobs` (retireknobs)
 - 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
-- c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
-- d8b55b59ed 12-28 16:31 `Merge origin/main into retireknobs; re-pin config hash fe2662d03e38 -> 69be50ed1e60` (-)
 <!-- statusgen:end -->
