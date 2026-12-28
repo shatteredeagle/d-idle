@@ -2046,6 +2046,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - darkcap1228: extend five dark rows, overdue enabled-row table (TASK-76074, merged 2026-12-28, acceptance 2 of 2): merged, not verified live: five dark rows extended (three to 2027-01-04 with reviewed_on, two to 2027-01-13), overdue table written, no status changed <!--sg:agent/darkcap1228-->
 - darkcap2: owner decisions on overdue enabled dark rows (TASK-76077, merged 2026-12-28, acceptance 2 of 2): merged, not verified live: ledger rows updated per owner decisions, two cards filed <!--sg:agent/darkcap2-1228-->
 - g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c (TASK-76078, merged 2026-12-28, acceptance 2 of 2): G1 Necromancer at pin d07a200e9c: 8 of 8 judged arms GREEN Earned (129408-129415), 0 RED, writes after start 0; 129416/129417 pending at drafting; row hash 2a03d1f7653c identical at pin and main, verdict stays valid. Docs only, not verified live by this card. <!--sg:agent/g1necro-->
+- agent/missiledodge-cards: missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081) (merged 2026-12-28) <!--sg:agent/missiledodge-cards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

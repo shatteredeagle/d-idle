@@ -494,6 +494,9 @@
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
 | townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
+| missiledodgecore | proposed | - | `internal/env/retired_combat_missileDodge.go` | - |
+| missiledodgehero | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
+| missiledodgecommons | proposed | - | `tools/provingground/scenarios/evidence.json`<br>`tools/provingground/scenarios/readycombat.json`<br>`docs/knobs.md`<br>`tools/provingground/golden/`<br>`data/darklaunch/combat.missileDodge.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -547,6 +550,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b16caac975 12-28 13:00 `Merge agent/missiledodge-cards: missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081)` (missiledodge-cards)
 - 40d02ec198 12-28 12:52 `Merge agent/g1necro: g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c` (g1necro)
 - 89c9e53d6d 12-28 12:40 `Merge agent/darkcap2-1228: Merge branch 'main' into darkcap2-1228` (darkcap2-1228)
 - 2e82d23075 12-28 12:36 `Merge branch 'main' into darkcap2-1228` (-)
@@ -556,5 +560,4 @@
 - 2aaa05b1bd 12-28 11:32 `Merge branch 'main' into amalever1` (-)
 - ea1fa63f6c 12-28 11:32 `Merge branch 'main' into autopayerwire` (-)
 - b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
-- d95b9c6e75 12-28 11:14 `Merge remote-tracking branch 'origin/main' into agent/apicards1227` (-)
 <!-- statusgen:end -->
