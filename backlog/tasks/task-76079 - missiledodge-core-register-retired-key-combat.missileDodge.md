@@ -23,6 +23,7 @@ verified: U
 result: merged, not verified live (card ships first; key still live, retire() only registers it)
 owns:
   - "internal/env/retired_combat_missileDodge.go"
+  - "backlog/tasks/task-76080 - missiledodge-hero-delete-combat.missileDodge-knob-and-sidestep-code.md"
 exclusive: []
 contracts: []
 knob:
