@@ -90,7 +90,7 @@ type file struct {
 // Path is the per-profile file, next to the ledger and the Codex.
 func Path(dir, profile string) string { return filepath.Join(dir, "unlocks-"+profile+".json") }
 
-// Spender pays for a tally_spend entry. Key is stable per profile and entry, so a retry after a crash books once
+// Spender pays for a gold_spend entry. Key is stable per profile and entry, so a retry after a crash books once
 // (a Spender treats an already booked key as paid). A short balance returns an error that wraps the ledger's
 // ErrInsufficient; the engine never clamps or goes negative.
 type Spender interface {
@@ -402,7 +402,7 @@ func (e *Engine) Pending() []State {
 	return out
 }
 
-// Buy pays for a tally_spend entry and opens it. Open already: ErrAlreadyOpen. Not for sale: ErrNotBuyable. A short
+// Buy pays for a gold_spend entry and opens it. Open already: ErrAlreadyOpen. Not for sale: ErrNotBuyable. A short
 // balance is refused by the Spender and nothing opens. The key is stable, so a crash between the spend and the save is
 // repaired by buying again.
 func (e *Engine) Buy(id string, sp Spender) (Entry, error) {
@@ -421,7 +421,7 @@ func (e *Engine) Buy(id string, sp Spender) (Entry, error) {
 	if err := sp.Spend("unlock/"+e.profile+"/"+id, en.Price, "unlock "+en.Reveal.Title); err != nil {
 		return Entry{}, err
 	}
-	e.openLocked(id, ByBuying, TallySpend, nil)
+	e.openLocked(id, ByBuying, GoldSpend, nil)
 	if err := e.saveLocked(); err != nil {
 		e.rollbackLocked([]string{id}, "", false)
 		return Entry{}, err
