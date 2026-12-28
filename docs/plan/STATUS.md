@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
+- 3001f540c3 12-27 23:30 `Merge branch 'main' into diffstepnodes` (-)
 - fbb89f1e53 12-27 23:21 `Merge agent/vetscope: Merge branch 'main' into vetscope` (vetscope)
 - 9bc4705e99 12-27 23:21 `Merge agent/killwords: Merge branch 'main' into killwords` (killwords)
 - d5a8945e93 12-27 23:21 `Merge agent/ladderplaycap: Merge branch 'main' into ladderplaycap` (ladderplaycap)
@@ -552,6 +554,4 @@
 - 597394a2cc 12-27 23:13 `Merge branch 'main' into ladderplaycap` (-)
 - ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
 - b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
-- 2a8560cc32 12-27 22:52 `Merge branch 'main' into ladderprices` (-)
-- 8f4c33bf9e 12-27 22:51 `Merge agent/g1pal2: Merge branch 'main' into g1pal2` (g1pal2)
 <!-- statusgen:end -->

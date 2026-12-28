@@ -1,7 +1,7 @@
 ---
 id: TASK-76056
 title: 'diffstepnodes: two planned difficulty-step nodes in the unlock tree (owner 2026-12-27)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T04:20:00Z'
@@ -28,6 +28,7 @@ owns:
   - "backlog/tasks/task-75616*"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 04:30'
 ---
 
 ## Description
