@@ -60,7 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1763 | 1311 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1764 | 1312 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-22 Agency, ladder and epics | 64 | 38 | 0 | 0 | 4 | 0 | 6 | 59% | 2026-12-28 | 110 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-14 Proving Ground and lab | 260 | 199 | 0 | 0 | 16 | 0 | 36 | 77% | 2026-12-27 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 8 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

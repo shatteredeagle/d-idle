@@ -1,7 +1,7 @@
 ---
 id: TASK-76046
 title: 'uigoldmac2: macOS goldens for the native player cards after the Linux image fix; Mac gate'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:56:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "Added 9 macOS goldens (away_playcap_parked, builds_by_hand, loadout_edit, onboarding_welcome, playcap_parked_60, playcap_running_60, unlock_chip, vault_bulk_armed, vault_bulk_bar) and refreshed 4 (live_data, live_disconnected, live_unlocks_1280, live_unlocks_800) on the lab Mac via ui/tools/mac.sh. UI_GATES_MAC=1 tools/ci/ui-gates.sh exit 0 (last line: 00:20 +629 ~1: All tests passed!); ui/tools/gates.sh last line RESULT: PASS (all CPU and RSS gates). Fixture data only, not verified live."
 evidence: "flutter test --update-goldens on the lab Mac; UI_GATES_MAC=1 tools/ci/ui-gates.sh; ui/tools/gates.sh"
+updated_date: '2026-12-28 03:37'
 ---
 
 ## Description

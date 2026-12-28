@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce997acb3d 12-27 22:42 `Merge agent/uigoldmac2: Merge branch 'main' into uigoldmac2` (uigoldmac2)
+- 6cd55b4728 12-27 22:37 `Merge branch 'main' into uigoldmac2` (-)
 - 5761e98b74 12-27 22:34 `Merge agent/trayflake: Merge branch 'main' into trayflake` (trayflake)
 - 9f0f5a5194 12-27 22:31 `Merge branch 'main' into trayflake` (-)
 - da4eb000b2 12-27 22:23 `Merge agent/ladderspend: Merge branch 'main' into ladderspend` (ladderspend)
@@ -552,6 +554,4 @@
 - 5f87bd69a6 12-27 21:54 `Merge agent/ladderkinds: Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (ladderkinds)
 - 4862639e5e 12-27 21:51 `Merge branch 'agent/ladderkinds' into agent/ladderspend` (ladderkinds)
 - bda91b5421 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
-- 3618186faf 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderspend` (-)
-- b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
 <!-- statusgen:end -->
