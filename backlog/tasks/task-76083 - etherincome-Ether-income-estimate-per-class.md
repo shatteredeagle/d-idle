@@ -1,7 +1,7 @@
 ---
 id: TASK-76083
 title: 'etherincome: Ether income estimate per class'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T18:33:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/probes/ether-income-estimate-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 18:38'
 ---
 
 ## Description
