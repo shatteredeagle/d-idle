@@ -1,7 +1,7 @@
 ---
 id: TASK-76091
 title: 'darkaudit1228: dark ledger audit report, 45 rows by verdict'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:06:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/dark-ledger-audit-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 20:09'
 ---
 
 ## Description
