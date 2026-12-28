@@ -1,0 +1,57 @@
+{
+ "_card": "ptsnative",
+ "_note": "hand-written from pointsView/Sheet (internal/points/sheet.go) and the road of pointsapi.go, not recorded",
+ "schema": "didle.points/1",
+ "enabled": true,
+ "hero": "Handpal",
+ "class": "Paladin",
+ "level": 17,
+ "statPoints": 3,
+ "skillPoints": 2,
+ "banked": 5,
+ "autopilot": false,
+ "road": {
+  "plan": "Hand plan",
+  "status": {
+   "code": "on_plan",
+   "label": "On plan",
+   "reason": ""
+  },
+  "autoSpend": {
+   "on": false,
+   "rev": 3,
+   "label": "Let the bot spend my points",
+   "text": "Off: you place the points."
+  }
+ },
+ "stats": [
+  {
+   "key": "str",
+   "name": "Strength",
+   "now": 52,
+   "base": 52,
+   "canAdd": true
+  },
+  {
+   "key": "dex",
+   "name": "Dexterity",
+   "now": 21,
+   "base": 21,
+   "canAdd": true
+  },
+  {
+   "key": "vit",
+   "name": "Vitality",
+   "now": 77,
+   "base": 77,
+   "canAdd": true
+  },
+  {
+   "key": "ene",
+   "name": "Energy",
+   "now": 15,
+   "base": 15,
+   "canAdd": true
+  }
+ ]
+}
