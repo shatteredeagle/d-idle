@@ -18,7 +18,9 @@ serves: "evidence"
 branch: agent/g1necro3
 lane: next
 verified: U
-controls: TODO
+controls: 'free: read-only analysis'
+result: 'Verdict lines updated to stays valid (docs only). tools/didle-gate-check.sh didle-v0.1.11 shows Necromancer PARTIAL, not MET; criterion #1 left unticked.'
+evidence: 'tools/didle-gate-check.sh didle-v0.1.11 | grep -i necro -> G1 Necromancer PARTIAL (exit 0)'
 owns:
   - "docs/probes/g1-impact-necro-d07a200e9c-2026-12-28.md"
 exclusive: []
@@ -28,7 +30,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: keep the Necromancer impact note verdict consistent with the gate check. Done when: the banner and VERDICT line read stays valid and the gate check shows Necromancer MET (currently PARTIAL, so not done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
