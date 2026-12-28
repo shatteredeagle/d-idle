@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- drifttriage1228: reword host token <!--sg:agent/drifttriage1228-->
 - Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979 <!--sg:agent/deathpause30-->
 - dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c) <!--sg:agent/dangerretire-->
 - Merge branch 'main' into retireknobs <!--sg:agent/retireknobs-->

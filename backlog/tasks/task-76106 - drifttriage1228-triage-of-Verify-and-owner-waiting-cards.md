@@ -1,7 +1,7 @@
 ---
 id: TASK-76106
 title: 'drifttriage1228: triage of Verify and owner-waiting cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:01:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/drift-live-owner-triage-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 23:03'
 ---
 
 ## Description
