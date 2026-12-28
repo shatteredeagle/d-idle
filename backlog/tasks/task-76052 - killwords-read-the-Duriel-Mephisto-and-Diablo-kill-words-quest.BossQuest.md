@@ -1,7 +1,7 @@
 ---
 id: TASK-76052
 title: 'killwords: read the Duriel, Mephisto and Diablo kill words (quest.BossQuest)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:19:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/automation-unlocks.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 04:13'
 ---
 
 ## Description
