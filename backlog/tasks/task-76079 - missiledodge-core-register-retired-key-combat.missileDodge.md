@@ -1,7 +1,7 @@
 ---
 id: TASK-76079
 title: 'missiledodge-core: register retired key combat.missileDodge'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:56:00Z'
@@ -18,10 +18,12 @@ no_milestone: "coordinator housekeeping batch"
 branch: agent/missiledodge-core
 lane: next
 ship: on
-evidence: go test ./internal/env; no combat.missileDodge key in tuning
+evidence: go vet ./internal/env && go test -p 1 ./internal/env (ok); file is one line identical in form to retired_combat_threatDodge.go
 verified: U
+result: merged, not verified live (card ships first; key still live, retire() only registers it)
 owns:
   - "internal/env/retired_combat_missileDodge.go"
+  - "backlog/tasks/task-76080 - missiledodge-hero-delete-combat.missileDodge-knob-and-sidestep-code.md"
 exclusive: []
 contracts: []
 knob:
@@ -36,5 +38,5 @@ Core slice of TASK-76076 (pattern a8ff35deeb). Ships first; harmless while the k
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 retired_combat_missileDodge.go registers combat.missileDodge via retire(); go test ./internal/env green
+- [x] #1 retired_combat_missileDodge.go registers combat.missileDodge via retire(); go test ./internal/env green
 <!-- AC:END -->
