@@ -1,7 +1,7 @@
 ---
 id: TASK-76041
 title: 'unlocktreeapi: GET /api/automation/tree (branches, nodes, prices, feat progress, edges) and POST buy, additive'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:23:00Z'
@@ -29,6 +29,7 @@ owns:
   - "internal/watch/testdata/contract"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 16:21'
 ---
 
 ## Description
