@@ -73,3 +73,7 @@ Contract version `1.6` -> `1.7`. MJPEG `/stream` and `/shot.jpg` are unchanged a
   Absent when H.264 is not served; a client that does not find `video.h264 == true` uses `frameUrl` (MJPEG). `frameUrl`
   keeps pointing at `/stream`.
 - Tests: `internal/watch/h264` (fake ffmpeg), `internal/watch/h264wire_test.go`, `cmd/d2bot` `TestWatchVideoCodecChoice`.
+
+## Unlock tree (card unlocktreeapi, additive)
+
+`GET /api/automation/tree` and `POST /api/automation/buy` are documented in `docs/watch-api.md` ("Unlock tree"); their pinned shapes are the goldens `app-automation-tree` and `app-automation-buy` in `internal/watch/testdata/contract/`. The existing `/api/automation` and `/api/playcap` replies are unchanged.

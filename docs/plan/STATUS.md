@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
+- d95b9c6e75 12-28 11:14 `Merge remote-tracking branch 'origin/main' into agent/apicards1227` (-)
 - 2fd7a31326 12-28 09:30 `Merge agent/amastall: amastall: Amazon stall exit design note (options costed, A/B spec)` (amastall)
 - 5642986e26 12-28 08:43 `Merge agent/amafloor: amafloor: Amazon arrow floor and stall exit (research note, card)` (amafloor)
 - 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
@@ -552,6 +554,4 @@
 - 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
 - 96a346b832 12-28 05:55 `Merge remote-tracking branch 'origin/main' into agent/amasupply` (-)
 - e770410cc8 12-28 05:54 `Merge agent/amapace: amapace: where the Amazon levelling time goes` (amapace)
-- 19496b818b 12-28 04:48 `Merge agent/g1ass2: g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10` (g1ass2)
-- 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
 <!-- statusgen:end -->
