@@ -419,7 +419,12 @@ func buyGate(t *testing.T, hero string) (*Gate, *Ledger, string) {
 // a short wallet buys nothing; a retry pays once; another hero does not inherit a gold purchase.
 func TestBuyRowGoldAndEther(t *testing.T) {
 	g, led, dir := buyGate(t, "Anna")
-	p := &fakePayer{gold: 12000, ether: 12, keys: map[string]bool{}}
+	tidy, _ := g.Cat.Find("auto_vault_tidy")
+	price := map[string]int{}
+	for _, pr := range tidy.Prices {
+		price[pr.Currency] = pr.Amount
+	}
+	p := &fakePayer{gold: price["gold"] + 2000, ether: price["ether"] + 2, keys: map[string]bool{}}
 	ctx := context.Background()
 	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now()); err != ErrNotOpen {
 		t.Fatalf("closed row: %v", err)
@@ -442,7 +447,7 @@ func TestBuyRowGoldAndEther(t *testing.T) {
 		t.Fatalf("a short wallet must buy nothing: %v", err)
 	}
 	r, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now())
-	if err != nil || r.Amount != 10000 || r.Scope != "hero" || p.gold != 2000 {
+	if err != nil || r.Amount != price["gold"] || r.Scope != "hero" || p.gold != 2000 {
 		t.Fatalf("gold buy: %+v %v gold left %d", r, err, p.gold)
 	}
 	if st := statusOf(g, "auto_vault_tidy"); !st.Unlocked || st.Scope != ScopeHero || !st.Active || g.Knobs()["loot.vaultTidyAuto"] != 1 {
@@ -488,5 +493,31 @@ func TestBuyNeedsHeroPayerAndOffDev(t *testing.T) {
 	g.Dev = true
 	if _, err := g.Buy(context.Background(), "auto_vault_tidy", "ether", p, time.Now()); err != ErrDevUnlocked {
 		t.Errorf("dev: %v", err)
+	}
+}
+
+// Owner pricing 2026-12-27: the gold column is hours to afford at about 430 gold per hour; Ether is still a placeholder.
+func TestShippedGoldPrices(t *testing.T) {
+	cat, _ := Shipped()
+	want := map[string]int{"auto_vault_tidy": 900, "route_picker": 1300, "merc_swap": 2200, "auto_cube": 3400, "route_rotations": 5200, "auto_gamble": 7800, "auto_imbue": 10300, "auto_runewords": 10300}
+	gold := func(ps []Price) int {
+		for _, p := range ps {
+			if p.Currency == "gold" {
+				return p.Amount
+			}
+		}
+		return 0
+	}
+	got := map[string]int{}
+	for _, a := range cat.Automations {
+		got[a.ID] = gold(a.Prices)
+	}
+	for _, p := range cat.Planned {
+		got[p.ID] = gold(p.Prices)
+	}
+	for id, n := range want {
+		if got[id] != n {
+			t.Errorf("%s gold %d, want %d", id, got[id], n)
+		}
 	}
 }

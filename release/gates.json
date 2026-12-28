@@ -43,11 +43,11 @@
         {
           "class": "Paladin",
           "files": [
-            "docs/probes/g1-paladin-current-tip-2026-12.md"
+            "docs/probes/g1-paladin-2026-12-27.md"
           ],
-          "marker": "^Result: 10 of 10 kills",
-          "pin": "cf5d8010d9",
-          "impact_note": "docs/probes/g1-impact-paladin-2026-12-27.md"
+          "marker": "^Result: 8 of 10 kills",
+          "pin": "d07a200e9c",
+          "impact_note": "docs/probes/g1-impact-paladin-d07a200e9c-2026-12-27.md"
         },
         {
           "class": "Sorceress",

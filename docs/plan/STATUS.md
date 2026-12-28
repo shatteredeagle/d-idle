@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5761e98b74 12-27 22:34 `Merge agent/trayflake: Merge branch 'main' into trayflake` (trayflake)
-- 9f0f5a5194 12-27 22:31 `Merge branch 'main' into trayflake` (-)
-- da4eb000b2 12-27 22:23 `Merge agent/ladderspend: Merge branch 'main' into ladderspend` (ladderspend)
-- c0fbe5cf13 12-27 22:20 `Merge branch 'main' into ladderspend` (-)
-- 03e0bf5a22 12-27 22:19 `Merge agent/pricerule: pricerule: ADR 0046 pricing rule recorded (owner 2026-12-28)` (pricerule)
-- 5f87bd69a6 12-27 21:54 `Merge agent/ladderkinds: Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (ladderkinds)
-- 4862639e5e 12-27 21:51 `Merge branch 'agent/ladderkinds' into agent/ladderspend` (ladderkinds)
-- bda91b5421 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
-- 3618186faf 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderspend` (-)
-- b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
+- ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
+- b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
+- 2a8560cc32 12-27 22:52 `Merge branch 'main' into ladderprices` (-)
+- 8f4c33bf9e 12-27 22:51 `Merge agent/g1pal2: Merge branch 'main' into g1pal2` (g1pal2)
+- b92619eb82 12-27 22:48 `Merge branch 'main' into g1pal2` (-)
+- cc11d84217 12-27 22:42 `Merge agent/savingspot: Merge branch 'main' into savingspot` (savingspot)
+- ce997acb3d 12-27 22:42 `Merge agent/uigoldmac2: Merge branch 'main' into uigoldmac2` (uigoldmac2)
+- b32bfc60a1 12-27 22:37 `Merge branch 'main' into savingspot` (-)
+- 6cd55b4728 12-27 22:37 `Merge branch 'main' into uigoldmac2` (-)
+- ea9e17a04b 12-27 22:37 `Merge remote-tracking branch 'origin/main' into agent/ladderprices` (-)
 <!-- statusgen:end -->
