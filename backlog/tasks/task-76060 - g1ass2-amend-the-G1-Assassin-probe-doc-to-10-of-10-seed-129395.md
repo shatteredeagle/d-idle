@@ -1,7 +1,7 @@
 ---
 id: TASK-76060
 title: 'g1ass2: amend the G1 Assassin probe doc to 10 of 10 (seed 129395)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T09:42:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/g1-assassin-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 09:43'
 ---
 
 ## Description
