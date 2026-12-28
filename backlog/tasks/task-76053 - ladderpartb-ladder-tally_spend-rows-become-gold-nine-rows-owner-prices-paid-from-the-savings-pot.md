@@ -1,7 +1,7 @@
 ---
 id: TASK-76053
 title: 'ladderpartb: ladder tally_spend rows become gold (nine rows, owner prices) paid from the savings pot'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:29:00Z'
@@ -30,6 +30,7 @@ owns:
   - "cmd/d2bot/funwire.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 05:17'
 ---
 
 ## Description
