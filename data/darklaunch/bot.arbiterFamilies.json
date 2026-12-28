@@ -6,5 +6,5 @@
  "enable_criteria": "Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip)",
  "owner": "coordinator",
  "status": "by_design",
- "note": "owner decision 2026-12-28: by_design, a lab lever; the owner enables it per family later, no sandbox flip window."
+ "note": "owner decision 2026-12-28: no family enabled by default now; revisit when a night window is free | owner decision 2026-12-28: by_design, a lab lever; the owner enables it per family later, no sandbox flip window."
 }
