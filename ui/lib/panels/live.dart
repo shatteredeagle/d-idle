@@ -41,6 +41,7 @@ class LivePanel extends StatelessWidget {
     this.whyline,
     this.away,
     this.unlocks,
+    this.unlockChip,
   });
   final LiveViewModel vm;
 
@@ -61,6 +62,9 @@ class LivePanel extends StatelessWidget {
 
   /// The welcome-back digest (AwayPanel) and the automation card (UnlocksPanel); null leaves them out.
   final Widget? away, unlocks;
+
+  /// The next-unlock chip (UnlockChip) under the hero header; null leaves it out.
+  final Widget? unlockChip;
 
   @override
   Widget build(BuildContext context) =>
@@ -167,6 +171,7 @@ class LivePanel extends StatelessWidget {
         gap,
       ],
       _header(t, h, dim),
+      if (unlockChip != null) ...[SizedBox(height: t.space('x2')), unlockChip!],
       if (pause != null) _PauseBar(model: pause!),
       if (playcap != null)
         PlayCapCard(
