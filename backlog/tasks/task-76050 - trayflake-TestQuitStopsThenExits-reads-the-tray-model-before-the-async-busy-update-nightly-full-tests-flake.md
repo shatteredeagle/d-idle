@@ -1,7 +1,7 @@
 ---
 id: TASK-76050
 title: 'trayflake: TestQuitStopsThenExits reads the tray model before the async busy update (nightly full-tests flake)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:17:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "offline, not verified live. Test-side fix: the fake PidAlive now blocks the stop until State was read. Old test did not reproduce in 300 runs (-race -cpu 1); cause by reading the code. No production change."
 evidence: "go test -count=300 -race -cpu 1,2 -run TestQuitStopsThenExits ./cmd/didlebundle ok; go test -p 1 ./cmd/didlebundle ok; GOOS=windows go vet ok"
+updated_date: '2026-12-28 03:31'
 ---
 
 ## Description
