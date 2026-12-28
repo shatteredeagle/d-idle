@@ -184,10 +184,8 @@ data/seeds/heldout.d/slnecroab.json  live-agent  necro-ab
 data/smoke/rules.json  credit-runner  tspilot1
 data/stepgrounds/verdicts/drill.tools.json  credit-runner  act1rowrefresh
 data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
-data/unlocks/automations.json  live-agent  andyquest
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
-docs/automation-unlocks.md  live-agent  andyquest
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract

@@ -162,18 +162,18 @@ func TestSyntheticBaalUnlock(t *testing.T) {
 			t.Errorf("%s: quests scope %q, want %q", hero, s["auto_quests"].Scope, scope)
 		}
 	}
-	check("SynSorcN", false, true, true, "hero") // Normal kill: quests and tidy by hero; equip needs Nightmare or the account
-	check("SynPalNM", true, true, true, "hero")  // Nightmare kill adds equip
-	check("SynHcPal", false, true, true, "hero")
+	check("SynSorcN", false, false, true, "") // Baal on Normal: tidy by hero; quests moved to Andariel (ADR 0040, covered by internal/automation); equip needs Nightmare or the account
+	check("SynPalNM", true, false, true, "")  // Nightmare kill adds equip
+	check("SynHcPal", false, false, true, "")
 	// The control hero has no kill of its own, so only the account scope (4 Normal points >= 3) unlocks it.
-	check("SynCtrl", false, true, true, "account")
+	check("SynCtrl", false, false, true, "")
 	// Account: Normal has 4 points (>= 3), Nightmare 1 (< 3): any hero gets quests and tidy; equip stays locked until 3 points.
-	check("Newbie", false, true, true, "account")
+	check("Newbie", false, false, true, "")
 	if s := state("Newbie")["auto_equip"]; s.Have != 1 || s.Need != 3 {
 		t.Errorf("equip progress for a new hero: have %d need %d, want 1 of 3", s.Have, s.Need)
 	}
 	// Knobs follow the unlock.
-	if k := gateAt(t, dir, "Newbie", nil).Knobs(); k["quests.autoAll"] != 1 || k["loot.vaultTidyAuto"] != 1 || k["resource.gearDecisions"] != 0 {
+	if k := gateAt(t, dir, "Newbie", nil).Knobs(); k["quests.autoAll"] != 0 || k["loot.vaultTidyAuto"] != 1 || k["resource.gearDecisions"] != 0 {
 		t.Errorf("Newbie knobs %v", k)
 	}
 	if k := gateAt(t, dir, "SynPalNM", nil).Knobs(); k["resource.gearDecisions"] != 1 {
