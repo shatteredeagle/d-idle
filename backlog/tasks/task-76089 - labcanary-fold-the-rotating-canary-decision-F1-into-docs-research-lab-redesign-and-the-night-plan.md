@@ -22,6 +22,9 @@ owns:
   - "docs/research/lab-redesign-2026-12-26.md"
 exclusive: []
 contracts: []
+result: "F.1 answered in docs/research/lab-redesign-2026-12-26.md (owner 2026-12-28 via the coordinator): attempt rates accepted, rotating canary every second night, 2-night plan table added. Docs only, not verified live."
+evidence: "preflight-local.sh run on the committed tree; sources: docs/probes/arms-on-orrery-requirements-2026-12-28.md sections 2, 8, 14"
+controls: "free: read-only analysis"
 ---
 
 ## Description
@@ -32,5 +35,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/lab-redesign-2026-12-26.md F.1 records the owner decision 2026-12-28: attempt-level rates accepted as evidence for boss cards and class readiness, rotating canary (each class a fresh canary every second night, long classes Sorceress earned/Barbarian/Necromancer first, runs may carry into the day), 8-of-10 release rule unchanged, and a night-plan table
+- [x] #1 docs/research/lab-redesign-2026-12-26.md F.1 records the owner decision 2026-12-28: attempt-level rates accepted as evidence for boss cards and class readiness, rotating canary (each class a fresh canary every second night, long classes Sorceress earned/Barbarian/Necromancer first, runs may carry into the day), 8-of-10 release rule unchanged, and a night-plan table
 <!-- AC:END -->
