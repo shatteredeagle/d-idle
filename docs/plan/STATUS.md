@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 3d0f62e685 12-28 00:33 `Merge agent/barbsafety: Merge branch 'main' into barbsafety` (barbsafety)
-- 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
-- 9f41372003 12-28 00:30 `Merge branch 'main' into barbsafety` (-)
-- d443242d7a 12-28 00:30 `Merge branch 'main' into seeddrift` (-)
-- 7485da7ef2 12-28 00:22 `Merge agent/ladderpartb: ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046)` (ladderpartb)
-- 3354a94c2c 12-28 00:14 `Merge remote-tracking branch 'origin/main' into agent/ladderpartb` (-)
-- 3102f23f22 12-28 00:01 `Merge agent/ladderpayer: ladderpayer: fix the data race in TestSavingsFeedFromSnapshots (atomic gold, reading count instead of a sleep)` (ladderpayer)
-- a7ea067cb8 12-27 23:48 `Merge remote-tracking branch 'origin/main' into agent/ladderpartb` (-)
-- 0b406bd6c5 12-27 23:44 `Merge remote-tracking branch 'origin/main' into agent/ladderpayer` (-)
-- 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
+- 2fd7a31326 12-28 09:30 `Merge agent/amastall: amastall: Amazon stall exit design note (options costed, A/B spec)` (amastall)
+- 5642986e26 12-28 08:43 `Merge agent/amafloor: amafloor: Amazon arrow floor and stall exit (research note, card)` (amafloor)
+- 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
+- 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
+- f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
+- 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
+- 96a346b832 12-28 05:55 `Merge remote-tracking branch 'origin/main' into agent/amasupply` (-)
+- e770410cc8 12-28 05:54 `Merge agent/amapace: amapace: where the Amazon levelling time goes` (amapace)
+- 19496b818b 12-28 04:48 `Merge agent/g1ass2: g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10` (g1ass2)
+- 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
 <!-- statusgen:end -->

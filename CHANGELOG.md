@@ -46,6 +46,14 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- amastall: Amazon stall exit design note (options costed, A/B spec) <!--sg:agent/amastall-->
+- amafloor: Amazon arrow floor and stall exit (research note, card) <!--sg:agent/amafloor-->
+- g1dru: card result and evidence <!--sg:agent/g1dru-->
+- Merge branch 'main' into ammoextend <!--sg:agent/ammoextend-->
+- Merge remote-tracking branch 'origin/main' into agent/amasupply <!--sg:agent/amasupply-->
+- amapace: where the Amazon levelling time goes <!--sg:agent/amapace-->
+- g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10 <!--sg:agent/g1ass2-->
+- g1ass: Assassin impact note and card result <!--sg:agent/g1ass-->
 - Merge branch 'main' into barbsafety <!--sg:agent/barbsafety-->
 - Merge branch 'main' into seeddrift <!--sg:agent/seeddrift-->
 - ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046) <!--sg:agent/ladderpartb-->

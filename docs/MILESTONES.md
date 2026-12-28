@@ -15,12 +15,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-26 | Live drill with a standing Fallen |
-| combat.darkMarks | dark | 2026-12-24 | 2026-12-27 | Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse |
-| town.classSupply | dark | 2026-12-24 | 2026-12-27 | Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first |
-| combat.buffByLevel | dark | 2026-12-25 | 2026-12-28 | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
-| combat.noPotionHomePct | dark | 2026-12-25 | 2026-12-28 | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| town.ammoFirst | dark | 2026-12-25 | 2026-12-28 | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
 | combat.runsByAI | dark | 2026-12-26 | 2026-12-29 | Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met |
 | items.oneHand2h | dark | 2026-12-26 | 2026-12-29 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
 | town.beltStripClick | dark | 2026-12-26 | 2026-12-29 | Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse |
@@ -39,9 +34,12 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | by_design | 2026-12-03 |  | Same arm as bot.savePointCapMin. |
 | campaign.denNoKitMinLevel | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control |
+| combat.buffByLevel | dark | 2026-12-25 |  | Arena pair with the knob at 1 vs 0 on a Sorceress with armor group rows, writes after start: 0, survival and mana not worse |
 | combat.dangerHitClass | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
 | combat.dangerScore | by_design | 2026-12-05 |  | arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills |
+| combat.darkMarks | dark | 2026-12-24 |  | Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse |
 | combat.leaveTime | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, same pin and seeds, expect_label Earned, writes after start 0) at combat.leaveTime 0 and 1, with bot.castGuardMode 3 in both: deaths per 100 game minutes at 1 not higher than at 0, fewer deaths while moving with no fight, and no rise in portal trips that start with more than 50 percent life; then set the default to 1. |
+| combat.noPotionHomePct | dark | 2026-12-25 |  | Barbarian pair with the knob at 70 vs 0 (and town.classSupply 1 vs 0), writes after start: 0, deaths on flat low-life walks fewer and gold spent on scrolls not higher |
 | combat.packDangerNormal | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
 | ladder.enabled | by_design | 2026-11-05 |  | None: permanent mode switch |
 | loot.vaultTidyAuto | by_design | 2026-12-09 |  | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
@@ -52,6 +50,8 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | route.brokeWaiveMin | by_design | 2026-12-18 |  | A paired earned arm on a seed that hits the deadlock (GA6188-like: clvl 20, gold under the scroll price, no scroll, level step blocked for the portal): N 30 against N 0, the treatment levels past the stall and its deaths and scroll gold are not worse |
 | route.roadFloorsOff | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
+| town.ammoFirst | dark | 2026-12-25 |  | Lab card: Amazon bow arm pair, knob on vs off, fresh seeds, earned (writes after start 0): no run sits at 0 arrows under 100 gold for more than 60 vmin, clvl at 6 vmin-hours not down; bot card wiring merged first |
+| town.classSupply | dark | 2026-12-24 |  | Lab card supplyarm: earned arms (writes after start 0) of the three classes, knob on vs off, 3 seeds each, deaths per run down and potions drunk not down; bot card wiring town.SupplyPolicy into the kit gates merged first |
 | town.identifyTome | by_design | 2026-11-15 |  | None: permanent player option |
 
 ## Milestones
@@ -60,8 +60,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1767 | 1315 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-22 Agency, ladder and epics | 72 | 45 | 0 | 0 | 5 | 0 | 6 | 62% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| (none) no milestone | 1771 | 1319 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 5 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-14 Proving Ground and lab | 260 | 199 | 0 | 0 | 16 | 0 | 36 | 77% | 2026-12-27 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 8 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
