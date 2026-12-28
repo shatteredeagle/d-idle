@@ -1,7 +1,7 @@
 ---
 id: TASK-75277
 title: 'codegraphdeploy: deploy the code-graph helper (pinned install, MCP entry, how-to) for the lane sessions on the worker host'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T14:07:00Z'

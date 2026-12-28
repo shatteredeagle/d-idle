@@ -3,7 +3,7 @@ id: TASK-75151
 title: >-
   laneworker: supervise.sh worker opens a card's worker as a tab in the lane
   space and settles it when done
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:07:00Z'

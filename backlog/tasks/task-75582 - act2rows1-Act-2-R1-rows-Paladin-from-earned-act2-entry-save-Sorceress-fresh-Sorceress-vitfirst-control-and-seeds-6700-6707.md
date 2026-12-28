@@ -1,7 +1,7 @@
 ---
 id: TASK-75582
 title: 'act2rows1: Act 2 R1 rows (Paladin from earned act2 entry save, Sorceress fresh, Sorceress vitfirst control) and seeds 6700-6707'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-23T16:10:00Z'

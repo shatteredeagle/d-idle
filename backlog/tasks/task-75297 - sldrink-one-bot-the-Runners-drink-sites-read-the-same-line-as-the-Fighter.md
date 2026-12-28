@@ -1,7 +1,7 @@
 ---
 id: TASK-75297
 title: 'sldrink-one-bot: the Runner''s drink sites read the same line as the Fighter'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'

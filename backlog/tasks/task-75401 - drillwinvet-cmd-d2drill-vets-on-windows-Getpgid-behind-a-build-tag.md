@@ -37,6 +37,6 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 GOOS=windows go vet ./cmd/d2drill clean
-- [ ] #2 native vet and tests of cmd/d2drill pass, no Unix behaviour change
+- [x] #2 native vet and tests of cmd/d2drill pass, no Unix behaviour change
 - [x] #3 Live check: GOOS=windows go vet ./cmd/d2drill is clean (live check)
 <!-- AC:END -->

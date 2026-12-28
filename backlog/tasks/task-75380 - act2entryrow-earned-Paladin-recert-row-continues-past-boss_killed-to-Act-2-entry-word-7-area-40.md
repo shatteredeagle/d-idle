@@ -1,7 +1,7 @@
 ---
 id: TASK-75380
 title: 'act2entryrow: earned Paladin recert row continues past boss_killed to Act 2 entry (word 7, area 40)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:05:00Z'

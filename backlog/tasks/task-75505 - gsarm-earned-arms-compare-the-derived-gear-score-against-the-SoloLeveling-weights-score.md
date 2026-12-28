@@ -3,7 +3,7 @@ id: TASK-75505
 title: >-
   gsarm: earned arms compare the derived gear score against the
   SoloLeveling-weights score
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:51:00Z'

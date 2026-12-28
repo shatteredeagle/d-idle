@@ -1,7 +1,7 @@
 ---
 id: TASK-75871
 title: 'decompq: oracle queue rows for portal cast under attack, arrows/quiver, monster crit'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:36:00Z'

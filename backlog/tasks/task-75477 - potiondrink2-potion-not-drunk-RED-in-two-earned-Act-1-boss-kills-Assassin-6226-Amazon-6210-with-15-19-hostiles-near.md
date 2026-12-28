@@ -1,7 +1,7 @@
 ---
 id: TASK-75477
 title: 'potiondrink2: potion-not-drunk RED in two earned Act 1 boss kills (Assassin 6226, Amazon 6210) with 15-19 hostiles near'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-23T01:41:00Z'

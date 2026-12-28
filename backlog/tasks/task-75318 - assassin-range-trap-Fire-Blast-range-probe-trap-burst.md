@@ -1,7 +1,7 @@
 ---
 id: TASK-75318
 title: 'assassin-range-trap: Fire Blast range probe, trap burst'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:13:00Z'

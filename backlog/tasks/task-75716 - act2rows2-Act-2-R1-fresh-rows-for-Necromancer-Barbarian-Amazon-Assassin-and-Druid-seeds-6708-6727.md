@@ -3,7 +3,7 @@ id: TASK-75716
 title: >-
   act2rows2: Act 2 R1 fresh rows for Necromancer, Barbarian, Amazon, Assassin
   and Druid, seeds 6708-6727
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T02:30:00Z'

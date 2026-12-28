@@ -1,7 +1,7 @@
 ---
 id: TASK-75986
 title: 'launcher-stamp-env: launcher sets DIDLE_BUNDLE_VERSION/COMMIT/DATE when it starts the UI window (merge after the 0.1.11 cut)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:55:00Z'

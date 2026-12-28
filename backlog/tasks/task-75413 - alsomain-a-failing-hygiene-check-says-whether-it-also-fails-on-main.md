@@ -1,7 +1,7 @@
 ---
 id: TASK-75413
 title: 'alsomain: a failing hygiene check says whether it also fails on main'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:25:00Z'

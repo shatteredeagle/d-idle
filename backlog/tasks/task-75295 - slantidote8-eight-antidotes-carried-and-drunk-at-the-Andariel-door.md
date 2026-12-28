@@ -1,7 +1,7 @@
 ---
 id: TASK-75295
 title: 'slantidote8: eight antidotes carried and drunk at the Andariel door'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'
