@@ -18,10 +18,8 @@ serves: "player:unlock ladder"
 branch: agent/ladderpartb
 lane: next
 verified: U
-partial: true
-partial_reason: "the bot wiring (cmd/d2bot/funwire.go: cfg.Spend = GoldSpender over activeBuyPayer) waits for ladderpayer to be on main; until then /api/unlocks/buy answers 503 buy-off for everyone"
-result: "Nine ladder rows priced in gold (owner-confirmed 2026-12-27: repair_break 220, orderqueue2 220, senses_loot 290, repair_hour 360, alerts 430, repair_half 500, orderqueue3 540, senses_danger 570, worthmaking 860); trigger kind tally_spend renamed gold_spend in data/unlocks/ladder.json, internal/unlock and the tests; teasers say gold; watch.GoldSpender pays through automation.Payer and BuyHandler answers a typed automation.Refusal as 402 insufficient and no payer as 503 buy-off (was tally-off); FunConfig.Spend replaces the tally strip as the unlock spender; goldens of senses ladder regenerated; three buy tests moved to a fake gold payer. The ADR 0046 text twelve rows is nine. NOT wired in cmd/d2bot yet (needs ladderpayer on main), so for players buying answers 503 until then; tally strip, pacts and ledger untouched (tally retirement is a later card). Not verified live."
-evidence: "go test -count=1 -p 1 ./internal/unlock ./internal/automation ./internal/watch ./tools/uishots ./internal/effcfg ok; golden senses-ladder-step0..3 regenerated with -update"
+result: "Nine ladder rows priced in gold (owner-confirmed 2026-12-27: repair_break 220, orderqueue2 220, senses_loot 290, repair_hour 360, alerts 430, repair_half 500, orderqueue3 540, senses_danger 570, worthmaking 860); trigger kind tally_spend renamed gold_spend in data/unlocks/ladder.json, internal/unlock and the tests; teasers say gold; watch.GoldSpender pays through automation.Payer and BuyHandler answers a typed automation.Refusal as 402 insufficient and no payer as 503 buy-off (was tally-off); FunConfig.Spend replaces the tally strip as the unlock spender; goldens of senses ladder regenerated; three buy tests moved to a fake gold payer. The ADR 0046 text twelve rows is nine. Wired in cmd/d2bot/funwire.go: cfg.Spend = watch.GoldSpender over activeBuyPayer (ladderpayer, on main), so a hero in play buys from the savings pot and stash; before the payer exists, or in a measured run, buying answers 503 buy-off; tally strip, pacts and ledger untouched (tally retirement is a later card). Not verified live."
+evidence: "go test -count=1 -p 1 ./internal/unlock ./internal/automation ./internal/watch ./tools/uishots ./internal/effcfg ok; golden senses-ladder-step0..3 regenerated with -update; go test -count=1 -p 1 ./cmd/d2bot full ok; -race -count=3 over TestUnlocksBuy, TestSensesLadderBuyTiers, TestOrderQueueBuySlotWithGoldOnce, TestAlertsAPI, TestBuyPayer, TestSavingsFeed ok"
 owns:
   - "data/unlocks/ladder.json"
   - "internal/unlock"
@@ -29,6 +27,7 @@ owns:
   - "docs/senses-unlock.md"
   - "internal/automation/spend.go"
   - "internal/watch"
+  - "cmd/d2bot/funwire.go"
 exclusive: []
 contracts: []
 ---
@@ -42,5 +41,5 @@ ADR 0046 part B, owner pricing 2026-12-27. Order after ladderspend, savingspot, 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 the nine tally_spend rows price in gold (owner 2026-12-27): repair_break 220, orderqueue2 220, senses_loot 290, repair_hour 360, alerts 430, repair_half 500, orderqueue3 540, senses_danger 570, worthmaking 860; trigger kind renamed, tests with two heroes
-- [ ] #2 /api/unlocks/buy pays from the savings pot (savingspot TASK-76049 first) with lane-api; the ADR 0046 text says twelve rows, it is nine
+- [x] #2 /api/unlocks/buy pays from the savings pot (savingspot TASK-76049 first) with lane-api; the ADR 0046 text says twelve rows, it is nine
 <!-- AC:END -->
