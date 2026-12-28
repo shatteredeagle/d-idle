@@ -1,6 +1,6 @@
 # G1 impact note: Necromancer carry-forward from pin d07a200e9c, 2026-12-28
 
-> status: re-run at origin/main `e4843819f3` (card g1necro2, TASK-76090). Verdict: valid as a behaviour-neutral retirement of the default-off knob `combat.missileDodge`; the row hash MOVED (2a03d1f7653c to c5ee7b16c7f8) only because that knob row left the dump. Read-only analysis, not a played run; confirmation by lane-hero and lane-bot pending. Modelled on [g1-impact-druid-d07a200e9c-2026-12-28.md](g1-impact-druid-d07a200e9c-2026-12-28.md).
+> status: re-run at origin/main `e4843819f3` (card g1necro2, TASK-76090). Verdict: valid as a behaviour-neutral retirement of the default-off knob `combat.missileDodge`; the row hash MOVED (2a03d1f7653c to c5ee7b16c7f8) only because that knob row left the dump. Read-only analysis, not a played run; confirmed in writing by lane-hero and lane-bot on 2026-12-28 (see Confirmation). Modelled on [g1-impact-druid-d07a200e9c-2026-12-28.md](g1-impact-druid-d07a200e9c-2026-12-28.md).
 
 Card g1necro (TASK-76078). The owner's principle: earlier evidence carries forward unless there are signs it may be cleared. Tags: V = measured (git, `go run ./cmd/effcfg`), J = reasoned from reading code, U = unverified. Read-only work; nothing was run on the game.
 
@@ -50,4 +50,4 @@ The note says the code on the Andariel path behaves the same, not that the gate 
 
 ## Confirmation
 
-lane-hero and lane-bot have not yet confirmed this path-level read in writing. Pending.
+Confirmed in writing on 2026-12-28 by both lanes. lane-hero (combat and hero paths): the path list, the cause (#4578/#4582/#4583, commit 02a81f0191) and the behaviour-neutrality read match its own change; checked at 02a81f0191^: sidestepMissiles returns (false, nil) first when MissileDodge == 0 or the mover is nil, and noteMissilesUnmet returns first when MissileDodge == 0, so at the default 0 neither moved the hero nor wrote evidence; the data/heroes edits are Sorceress act 2 fixtures, not the Necromancer row. This is a J read from the diff, not a played run; lane-hero did not recompute the arm hash d9b54f41dfe4 or the effcfg dumps (those are the lab lane results above). lane-bot (internal/bot): d07a200e9c..origin/main changes only internal/bot/questauto_test.go, a test.
