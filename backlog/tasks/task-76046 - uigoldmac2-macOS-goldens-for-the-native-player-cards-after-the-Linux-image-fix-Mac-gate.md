@@ -23,6 +23,8 @@ owns:
   - "docs/ui-build.md"
 exclusive: []
 contracts: []
+result: "Added 9 macOS goldens (away_playcap_parked, builds_by_hand, loadout_edit, onboarding_welcome, playcap_parked_60, playcap_running_60, unlock_chip, vault_bulk_armed, vault_bulk_bar) and refreshed 4 (live_data, live_disconnected, live_unlocks_1280, live_unlocks_800) on the lab Mac via ui/tools/mac.sh. UI_GATES_MAC=1 tools/ci/ui-gates.sh exit 0 (last line: 00:20 +629 ~1: All tests passed!); ui/tools/gates.sh last line RESULT: PASS (all CPU and RSS gates). Fixture data only, not verified live."
+evidence: "flutter test --update-goldens on the lab Mac; UI_GATES_MAC=1 tools/ci/ui-gates.sh; ui/tools/gates.sh"
 ---
 
 ## Description
@@ -33,6 +35,6 @@ Linux goldens of the six player-facing cards are green in CI; macOS goldens were
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 macOS goldens exist and pass for every golden test that has a Linux golden (playcap, unlock_chip, live_unlocks, vault_bulk, builds_by_hand, onboarding_welcome, away_playcap, loadout_edit, live_data), regenerated on the lab Mac
-- [ ] #2 UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS and ui/tools/gates.sh RESULT PASS on the lab Mac, last lines in the card result
+- [x] #1 macOS goldens exist and pass for every golden test that has a Linux golden (playcap, unlock_chip, live_unlocks, vault_bulk, builds_by_hand, onboarding_welcome, away_playcap, loadout_edit, live_data), regenerated on the lab Mac
+- [x] #2 UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS and ui/tools/gates.sh RESULT PASS on the lab Mac, last lines in the card result
 <!-- AC:END -->
