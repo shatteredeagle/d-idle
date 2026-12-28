@@ -869,6 +869,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 - [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
+- [ui-unlock-tree.md](ui-unlock-tree.md): The unlock tree view (design, card uiunlocktree) (status: design, not built. Owner idea 2026-12-27 (popup via the coordinator), ADR 0046 item 8 and card 5. Nothing...)
 - [ui-vault.md](ui-vault.md): Flutter vault: art and grid (card uivaultart) (status: current for ui/lib/panels/vault.dart. The reference is the web vault (internal/watch/web/vault.js,...)
 
 `ui/`
@@ -2214,6 +2215,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [BACKLOG-2026-10-30.md](archive/BACKLOG-2026-10-30.md): Archived 2026-10-31 (doctrim): the backlog as of 2026-10-30 evening, before the trim. Done items were not...
 - [BACKLOG-merged-2026-11-02.md](archive/BACKLOG-merged-2026-11-02.md): BACKLOG lines merged in 2026-11 (part 2) (status: continuation of BACKLOG-merged-2026-11.md; generated, do not edit.)
 - [BACKLOG-merged-2026-11.md](archive/BACKLOG-merged-2026-11.md): BACKLOG lines merged in 2026-11 (status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.)
+- [BACKLOG-merged-2026-12-02.md](archive/BACKLOG-merged-2026-12-02.md): BACKLOG lines merged in 2026-12 (part 2) (status: continuation of BACKLOG-merged-2026-12.md; generated, do not edit.)
 - [BACKLOG-merged-2026-12.md](archive/BACKLOG-merged-2026-12.md): BACKLOG lines merged in 2026-12 (status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.)
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive

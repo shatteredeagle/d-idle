@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -86,7 +87,7 @@ func TestHeroUnlockByQuestRecord(t *testing.T) {
 	if added, _ := g.Observe(baalWords(true, true), false, time.Unix(1e9, 0)); len(added) != 0 {
 		t.Errorf("duplicate written: %v", added)
 	}
-	if es, _ := led.Entries(); len(es) != 3 { // Andariel Normal, Baal Normal, Baal Nightmare
+	if es, _ := led.Entries(); len(es) != 3 { // Andariel Normal, Baal Normal (a planned row's feat, kept for the account), Baal Nightmare
 		t.Errorf("ledger %v", es)
 	}
 	// Another hero of the account is not unlocked by it.
@@ -125,6 +126,12 @@ func TestAccountUnlockAndDeletedHeroes(t *testing.T) {
 		led.Record("H3", f, true, time.Now())
 	}
 	for _, s := range g.Statuses() {
+		if s.Kind == KindBuy { // a feat only opens a buy row, however many heroes have it
+			if s.Unlocked || !s.Open {
+				t.Errorf("buy row open but not on: %+v", s)
+			}
+			continue
+		}
 		if !s.Unlocked || s.Scope != ScopeAccount {
 			t.Errorf("3 heroes unlock the account from clvl 1: %+v", s)
 		}
@@ -134,11 +141,12 @@ func TestAccountUnlockAndDeletedHeroes(t *testing.T) {
 	}
 }
 
-// The vault tidy row (card vaulttab): locked by default, a per-hero switch once unlocked, laid knob loot.vaultTidyAuto, dev unlocks it.
+// The vault tidy row (card vaulttab, ADR 0046 item 5): a buy row, closed by default, opened by Andariel on Normal, on only after a
+// purchase (the Bought hook of card ladderspend), then a per-hero switch with the laid knob loot.vaultTidyAuto; dev unlocks it.
 func TestVaultTidyRow(t *testing.T) {
 	g, _ := gateFor(t, "Anna", false)
 	a, ok := g.Cat.Find("auto_vault_tidy")
-	if !ok || a.Knobs["loot.vaultTidyAuto"] != 1 || a.Note == "" || a.UnlockText == "" {
+	if !ok || a.Knobs["loot.vaultTidyAuto"] != 1 || a.Note == "" || a.UnlockText == "" || a.Kind != KindBuy || len(a.Prices) != 2 || a.PricesNote == "" {
 		t.Fatalf("row %+v %v", a, ok)
 	}
 	if active(g)["auto_vault_tidy"] || g.Knobs()["loot.vaultTidyAuto"] != 0 {
@@ -147,7 +155,16 @@ func TestVaultTidyRow(t *testing.T) {
 	if ok, _ := g.SetSwitch("auto_vault_tidy", false); ok {
 		t.Fatal("a locked automation has no switch")
 	}
-	g.Observe(baalWords(true, false), false, time.Now()) // the placeholder rung: Baal on Normal
+	g.Observe(baalWords(true, false), false, time.Now()) // the old stand-in rung: Baal on Normal opens nothing now
+	if st := statusOf(g, "auto_vault_tidy"); st.Open || st.Unlocked {
+		t.Fatalf("Baal on Normal is not the rung any more: %+v", st)
+	}
+	g.Observe(andarielWord(0x0002, 0), false, time.Now())
+	if st := statusOf(g, "auto_vault_tidy"); !st.Open || st.Unlocked || active(g)["auto_vault_tidy"] {
+		t.Fatalf("Andariel opens it, nothing bought: %+v", st)
+	}
+	bought := true
+	g.Bought = func(id string) bool { return bought && id == "auto_vault_tidy" }
 	if !active(g)["auto_vault_tidy"] || g.Knobs()["loot.vaultTidyAuto"] != 1 {
 		t.Fatalf("unlocked: %v %v", active(g), g.Knobs())
 	}
@@ -170,7 +187,7 @@ func TestSwitchOffAndOn(t *testing.T) {
 	ms.Set(1, quest.BaalQuest, 0x8001)
 	ms.Set(0, quest.AndarielQuest, 0x0002)
 	g.Observe(quest.NewReader(ms), false, time.Now())
-	if s := g.Signature(); s != "auto_equip,auto_quests,auto_vault_tidy,auto_merc," {
+	if s := g.Signature(); s != "auto_quests,auto_merc,auto_equip," {
 		t.Fatalf("signature %q", s)
 	}
 	if ok, err := g.SetSwitch("auto_equip", false); !ok || err != nil {
@@ -241,7 +258,7 @@ func TestHardcoreCountsDouble(t *testing.T) {
 			fh.Close()
 		}
 		for _, a := range g.Cat.Automations {
-			if a.Feat.Key() != f.Key() {
+			if a.Feat.Key() != f.Key() || a.Kind == KindBuy {
 				continue
 			}
 			for _, s := range g.Statuses() {
@@ -254,8 +271,70 @@ func TestHardcoreCountsDouble(t *testing.T) {
 			}
 		}
 	}
-	cat, _ := Parse([]byte(`{"schema":"unlock.automations/1","account_heroes":3,"automations":[{"id":"x","title":"x","unlock_text":"x","feat":{"kind":"boss_killed","boss":"baal","difficulty":0},"knobs":{"a":1}}]}`))
+	cat, _ := Parse([]byte(`{"schema":"unlock.automations/1","account_heroes":3,"automations":[{"id":"x","title":"x","unlock_text":"x","kind":"grant","feat":{"kind":"boss_killed","boss":"baal","difficulty":0},"knobs":{"a":1}}]}`))
 	if cat.HardcoreWeight != 2 {
 		t.Errorf("default weight %d", cat.HardcoreWeight)
+	}
+}
+
+func statusOf(g *Gate, id string) Status {
+	for _, s := range g.Statuses() {
+		if s.ID == id {
+			return s
+		}
+	}
+	return Status{}
+}
+
+// The shipped tree data (ADR 0046): the four rows by kind, every buy row priced in gold per hero and Ether per account with the
+// PLACEHOLDER note, every edge and cell valid (Parse checks them), the planned rows lay no knob and are never unlocked.
+func TestShippedKindsAndTree(t *testing.T) {
+	cat, err := Shipped()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"auto_quests": KindGrant, "auto_merc": KindGrant, "auto_equip": KindGrant, "auto_vault_tidy": KindBuy}
+	for id, k := range want {
+		if a, ok := cat.Find(id); !ok || a.Kind != k || a.Pos == nil {
+			t.Errorf("%s: %+v %v, want kind %s with a pos", id, a, ok, k)
+		}
+	}
+	for _, p := range cat.Planned {
+		if p.Kind != KindBuy || len(p.Prices) != 2 || !strings.Contains(p.PricesNote, "PLACEHOLDER") || p.Pos == nil {
+			t.Errorf("planned %s: %+v", p.ID, p)
+		}
+	}
+	g, _ := gateFor(t, "Anna", true) // dev unlocks every automation; a planned row is not one
+	if len(g.Statuses()) != len(cat.Automations) {
+		t.Errorf("statuses list planned rows: %d", len(g.Statuses()))
+	}
+}
+
+func TestParseRejectsBadKindsAndEdges(t *testing.T) {
+	row := func(extra string) []byte {
+		return []byte(`{"schema":"unlock.automations/1","account_heroes":3,"automations":[{"id":"a","title":"a","unlock_text":"u","feat":{"kind":"boss_killed","boss":"baal","difficulty":0},"knobs":{"k":1}` + extra + `},{"id":"b","title":"b","unlock_text":"u","kind":"grant","feat":{"kind":"boss_killed","boss":"baal","difficulty":0},"knobs":{"k":1},"prereq":["a"]}]}`)
+	}
+	for name, extra := range map[string]string{
+		"no kind":            ``,
+		"unknown kind":       `,"kind":"rent"`,
+		"buy without price":  `,"kind":"buy"`,
+		"grant with price":   `,"kind":"grant","prices":[{"currency":"gold","amount":5,"scope":"hero"}]`,
+		"gold per account":   `,"kind":"buy","prices":[{"currency":"gold","amount":5,"scope":"account"}]`,
+		"zero amount":        `,"kind":"buy","prices":[{"currency":"ether","amount":0,"scope":"account"}]`,
+		"bad branch":         `,"kind":"grant","branch":"sky"`,
+		"edge to a stranger": `,"kind":"grant","prereq":["zz"]`,
+		"cycle":              `,"kind":"grant","prereq":["b"]`,
+		"shared cell":        `,"kind":"grant","pos":{"col":0,"row":0}`,
+	} {
+		in := row(extra)
+		if name == "shared cell" { // b takes the same cell as a
+			in = []byte(strings.Replace(string(in), `"prereq":["a"]`, `"prereq":["a"],"pos":{"col":0,"row":0}`, 1))
+		}
+		if _, err := Parse(in); err == nil {
+			t.Errorf("%s: Parse accepted it", name)
+		}
+	}
+	if _, err := Parse(row(`,"kind":"grant"`)); err != nil {
+		t.Errorf("a valid pair: %v", err)
 	}
 }
