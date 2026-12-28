@@ -41,58 +41,5 @@ func DangerParamsOf(t env.CombatTuning) DangerParams {
 		HitChance: float64(t.DangerHitChance) / 100, EliteMult: float64(t.DangerEliteMult) / 100,
 		MeleeReach: float64(t.DangerMeleeReach), RangedReach: float64(t.DangerRangedReach), RunsByAI: t.RunsByAI != 0,
 	}
-	if t.DangerHitClass != 0 {
-		pr.HitSecOf = HitSecOfFamily
-	}
 	return pr
-}
-
-// chickenLifeOf is the life at which the chicken line fires for the hero's difficulty.
-func chickenLifeOf(p *d2.Player, t env.CombatTuning) int {
-	c := t.ChickenPct
-	if p.Difficulty == d2.Hell {
-		c = t.ChickenHellPct
-	}
-	return p.MaxLife * c / 100
-}
-
-// dangerDecide is the danger part of decideBase: ok is false when the score has nothing to say (knob off, no data, not
-// in a fight, score below the early drink line) and the crowd and life rules go on unchanged.
-//
-//	score >= leave line:  drink if a potion is ready (and life is at or below the drink ceiling), else the portal when a
-//	                      cast is not too exposed, else a step away when one exists; else the old rules (fight in place)
-//	score >= drink line:  a healing potion early, when one is ready and life is at or below the ceiling
-func dangerDecide(in SafetyInput, lp int, heal, rejuv bool) (SafetyAction, bool) {
-	t := in.Tune
-	if t.DangerScore == 0 || !in.Danger.Known || !in.InFight || in.Staged {
-		return SafetyNone, false
-	}
-	score := int(in.Danger.Score * 100)
-	drink := func() (SafetyAction, bool) {
-		if lp > t.DangerDrinkMaxPct {
-			return SafetyNone, false
-		}
-		switch {
-		case heal && in.HealReady:
-			return DrinkLife, true
-		case rejuv && in.RejuvReady && lp < t.DrinkLifePct:
-			return DrinkRejuv, true
-		}
-		return SafetyNone, false
-	}
-	switch {
-	case score >= t.DangerLeaveAt:
-		if a, ok := drink(); ok {
-			return a, true
-		}
-		if blocked, _ := in.castBlocked(); in.HasPortal && !blocked {
-			return TownPortal, true
-		}
-		if in.CanRetreat {
-			return CrowdRetreat, true
-		}
-	case score >= t.DangerDrinkAt:
-		return drink()
-	}
-	return SafetyNone, false
 }

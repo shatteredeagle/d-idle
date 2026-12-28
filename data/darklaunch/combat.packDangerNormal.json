@@ -5,6 +5,11 @@
  "why_off": "Treatment arm of a paired earned-run test: the Normal affix rating (decomp50) feeds the poverty pack skip and the unique-fight ladder, so it changes what the bot fights. Main keeps today's rating until the paired rows are judged.",
  "enable_criteria": "Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0",
  "owner": "owner",
- "status": "by_design",
- "note": "by_design: a treatment arm of paired earned rows; the owner decides after the runs, no sandbox flip window. Design note docs/research/decomp-arms-2026-12-09.md."
+ "status": "retired",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "pack-danger-normal",
+  "window": "2h"
+ },
+ "note": "owner 2026-12-28 dark ledger audit (card dangerretire, 2026-12-28): code path deleted, knob key retired (internal/env/retired_combat_packDangerNormal.go); behaviour equals the old default 0. Earlier note: by_design: a treatment arm of paired earned rows; the owner decides after the runs, no sandbox flip window. Design note docs/research/decomp-arms-2026-12-09.md."
 }
