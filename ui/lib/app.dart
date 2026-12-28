@@ -33,6 +33,7 @@ import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'state/pause_model.dart';
+import 'state/playcap_model.dart';
 import 'state/panel_models.dart';
 import 'state/away_model.dart';
 import 'state/progress_model.dart';
@@ -55,6 +56,7 @@ class Services {
     required this.live,
     required this.liveVm,
     this.pause,
+    this.playcap,
     this.makeVideo,
     this.h264Backend,
     this.makeH264,
@@ -95,6 +97,7 @@ class Services {
       live: live,
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
+      playcap: PlayCapModel(() => api.getJson('/api/playcap'), liveApi),
       makeVideo: () => HttpFrameSource(api),
       h264Backend: h264Backend,
       makeH264: h264Backend == null ? null : () => ApiH264Setup(api),
@@ -128,6 +131,9 @@ class Services {
 
   /// The Pause/Resume model of the Live header; null leaves the control out.
   final PauseModel? pause;
+
+  /// The play-time cap card of the Live page; null leaves it out.
+  final PlayCapModel? playcap;
 
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
@@ -255,6 +261,7 @@ class Services {
     session.run();
     live.run();
     pause?.run();
+    playcap?.run();
   }
 
   bool _disposed = false;
@@ -268,6 +275,7 @@ class Services {
     _alerts?.dispose();
     _journal?.dispose();
     pause?.dispose();
+    playcap?.dispose();
     _loadout?.dispose();
     _codex?.dispose();
     _characters?.dispose();
@@ -391,6 +399,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                   LivePanel(
                     vm: sv.liveVm,
                     pause: sv.pause,
+                    playcap: sv.playcap,
                     video: _video,
                     progress: _progress,
                     whyline: sv.why == null
