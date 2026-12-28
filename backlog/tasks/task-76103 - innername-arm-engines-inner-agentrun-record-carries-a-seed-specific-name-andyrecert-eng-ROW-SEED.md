@@ -21,6 +21,8 @@ verified: U
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"
+result: "engine D2D_AGENT is now andyrecert-eng-ROW-SEED (was plain andyrecert); not verified live, offline drain test only"
+evidence: "tools/provingground/andyrecert_drain_test.sh all ok; new case FAILs on the old line (agent name andyrecert), passes after"
 exclusive: []
 contracts: []
 ---
@@ -33,5 +35,5 @@ Orrery arms trial blocker (PR #200 review): a job-scope SIGKILL leaves the engin
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 andyrecert.sh exports D2D_AGENT=andyrecert-eng-<row>-<seed> (not plain andyrecert) so the second agentrun that d2dslot.sh starts for the engine is registered per seed; slotkeeper2's 'andyrecert-level.* alive' count and g1-stoploss exact-name reaping are unchanged (the new prefix does not match them); drain test covers the name
+- [x] #1 andyrecert.sh exports D2D_AGENT=andyrecert-eng-<row>-<seed> (not plain andyrecert) so the second agentrun that d2dslot.sh starts for the engine is registered per seed; slotkeeper2's 'andyrecert-level.* alive' count and g1-stoploss exact-name reaping are unchanged (the new prefix does not match them); drain test covers the name
 <!-- AC:END -->
