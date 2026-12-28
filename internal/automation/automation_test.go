@@ -343,6 +343,35 @@ func TestParseRejectsBadKindsAndEdges(t *testing.T) {
 	}
 }
 
+// ADR 0046 item 4: a cap step reads the ledger through HasFeat (the hero's own feat, or the account's at N points), and the
+// extra feats are kept in the ledger when their boss has a kill word (Baal on Hell today), never an error for the others.
+func TestHasFeatAndExtraFeats(t *testing.T) {
+	g, led := gateFor(t, "Anna", false)
+	hell := Feat{Kind: "boss_killed", Boss: "baal", Difficulty: 2}
+	duriel := Feat{Kind: "boss_killed", Boss: "duriel", Difficulty: 0}
+	g.ExtraFeats = []Feat{hell, duriel}
+	if g.HasFeat(hell) {
+		t.Fatal("no feat yet")
+	}
+	ms := &quest.MapSource{Ev: quest.EvSave}
+	ms.Set(2, quest.BaalQuest, 0x8001)
+	if _, err := g.Observe(quest.NewReader(ms), false, time.Now()); err != nil {
+		t.Fatalf("an unreadable extra boss must not fail the scan: %v", err)
+	}
+	if !g.HasFeat(hell) || g.HasFeat(duriel) {
+		t.Fatalf("hell %v duriel %v", g.HasFeat(hell), g.HasFeat(duriel))
+	}
+	other := NewGate(g.Cat, led, func() string { return "Bea" }, "", func(string) string { return "" })
+	if other.HasFeat(hell) {
+		t.Fatal("one hero's feat is not another's")
+	}
+	led.Record("H2", hell, false, time.Now())
+	led.Record("H3", hell, true, time.Now())
+	if !other.HasFeat(hell) {
+		t.Fatal("the feat counting 3 is the account's")
+	}
+}
+
 type fakePayer struct {
 	gold, ether int
 	keys        map[string]bool
