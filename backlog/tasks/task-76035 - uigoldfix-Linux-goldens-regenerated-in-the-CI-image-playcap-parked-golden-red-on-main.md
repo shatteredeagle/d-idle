@@ -1,7 +1,7 @@
 ---
 id: TASK-76035
 title: 'uigoldfix: Linux goldens regenerated in the CI image; playcap parked golden red on main'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T00:09:00Z'
@@ -28,6 +28,7 @@ partial_reason: "the ui job green on a branch run needs a pushed branch; agents 
 result: "tools/ci/ui-goldens-regen.sh added; run on the worker host (docker). Hypothesis held: the committed playcap_parked_60.png also failed in debian:13 (box-made). Regenerated in debian:13; playcap_running unchanged; GOLDEN_STRICT=1 flutter test test/playcap_golden_test.dart passes in debian:13 and in ubuntu:24.04. Box 2 partial: the ui job on a pushed branch run is not verifiable by an agent (no push). Not run: the other goldens in the image."
 evidence: "labrun <worker host> -- tools/ci/ui-goldens-regen.sh --check test/playcap_golden_test.dart (2 pass, debian:13 and UI_GOLDENS_IMAGE=ubuntu:24.04)"
 contracts: []
+updated_date: '2026-12-28 01:22'
 ---
 
 ## Description

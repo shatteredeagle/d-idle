@@ -551,6 +551,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 547901e786 12-27 20:26 `Merge agent/uigoldfix: Merge branch 'main' into uigoldfix` (uigoldfix)
+- 4fe0c3bc75 12-27 20:22 `Merge branch 'main' into uigoldfix` (-)
 - a98eb955ad 12-27 20:21 `Merge agent/impactsorc: Merge branch 'main' into impactsorc` (impactsorc)
 - 1340f68d05 12-27 20:20 `Merge branch 'main' into impactsorc` (-)
 - 9b3b68069f 12-27 19:52 `Merge agent/grill0007adr: Merge branch 'main' into grill0007adr` (grill0007adr)
@@ -559,6 +561,4 @@
 - c708a5c43a 12-27 19:42 `Merge agent/uistamp: Merge branch 'main' into uistamp` (uistamp)
 - 0d59df9e32 12-27 19:42 `Merge agent/launchstamp: Merge branch 'main' into launchstamp` (launchstamp)
 - b72f08927d 12-27 19:42 `Merge agent/pubcheck: Merge branch 'main' into pubcheck` (pubcheck)
-- 89f14bc0d2 12-27 19:35 `Merge branch 'main' into uigatescope` (-)
-- d8761e4011 12-27 19:35 `Merge branch 'main' into uistamp` (-)
 <!-- statusgen:end -->
