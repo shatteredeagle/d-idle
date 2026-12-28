@@ -550,12 +550,10 @@ tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/away.dart  live-agent  capresume
-ui/lib/panels/builds.dart  live-agent  ptsnative
 ui/lib/panels/hero_section.dart  live-agent  loadoutedit
 ui/lib/panels/onboarding.dart  live-agent  firstrunnative
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/lib/panels/vault_actions.dart  live-agent  tidynative
-ui/lib/state/progress_model.dart  live-agent  ptsnative
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/sse_test.dart  credit-runner  uiclient

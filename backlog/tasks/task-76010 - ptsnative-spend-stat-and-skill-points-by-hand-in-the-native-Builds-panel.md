@@ -1,7 +1,7 @@
 ---
 id: TASK-76010
 title: 'ptsnative: spend stat and skill points by hand in the native Builds panel'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:02:00Z'
@@ -33,6 +33,7 @@ exclusive: []
 contracts: []
 result: "Builds panel shows a plus per attribute and per skill while Auto-spend is off (POST /api/hero/points/stat and /skill); disabled with the bot's reason when it says canAdd false; needsConfirm asks then confirms. Widget tests on Paladin and Sorceress plus a Linux golden; Mac golden not run. Verified live: no."
 evidence: "cd ui; flutter test test/ptsnative_test.dart test/builds_test.dart test/tripwire_test.dart; flutter analyze clean"
+updated_date: '2026-12-28 01:22'
 ---
 
 ## Description
