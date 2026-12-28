@@ -288,9 +288,15 @@ func TestTransitionPollsFastUntilSettled(t *testing.T) {
 func TestQuitStopsThenExits(t *testing.T) {
 	d, data, sp := bgDeps(t)
 	// the fake launcher goes away once a stop is requested, like the real one after its ordered stop
+	// The stop only completes once the test has read the busy state: otherwise the stop goroutine can finish and clear
+	// the pending transition before State runs (the nightly flake).
+	hold := make(chan struct{})
 	d.PidAlive = func(p int) bool {
-		_, err := os.Stat(filepath.Join(data, stopRequestFile))
-		return p == 4242 && err != nil
+		if _, err := os.Stat(filepath.Join(data, stopRequestFile)); err != nil {
+			return p == 4242
+		}
+		<-hold
+		return false
 	}
 	_, _ = sp.spawn("x", nil, "")
 	exited := make(chan struct{}, 1)
@@ -302,6 +308,7 @@ func TestQuitStopsThenExits(t *testing.T) {
 	if s := a.State(Status{Level: lvRunning, Running: true}); s.Icon != iconBusy {
 		t.Errorf("Quit shows the busy icon at once: %+v", s)
 	}
+	close(hold)
 	select {
 	case <-exited:
 	case <-time.After(10 * time.Second):
