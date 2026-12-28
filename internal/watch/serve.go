@@ -3,6 +3,7 @@ package watch
 import (
 	"context"
 	"crypto/subtle"
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/buildinfo"
 	"errors"
 	"fmt"
@@ -49,17 +50,18 @@ func Origins(flagVal, viewAddr string) []string {
 type ServeOptions struct {
 	ViewAddr, AnswerAddr string
 	Token                string
-	Origins              string          // comma list; empty: the viewer's port on localhost
-	Video                *Video          // game video on the viewer (/stream, /shot.jpg); nil: off
-	H264                 H264            // H.264 encoder behind /stream.h264 (h264wire.go); nil: the route answers 404 in plain words
-	Access               *Access         // passcode choice (access.json); nil: token only. A passcode record replaces the token gate.
-	Senses               *Senses         // side-panel minimap (/api/senses); nil: off
-	Fun                  *Fun            // return screen, tally strip and Codex (funwire.go); nil: the plain live screen only
-	PalFeed              *PalFeed        // lossless picture feed (palfeed.go); nil: MJPEG only
-	Update               Updater         // self-update status, banner and answer routes (update.go); nil: no update UI
-	Automation           AutomationDesk  // earned automations of the options (automationapi.go); nil: no Automation section
-	Notices              func() []string // standing operator warnings shown as a banner (notices.go); nil: none
-	Profiler             *Profiler       // on-demand CPU profile routes on the answer listener (pprofapi.go); nil: off
+	Origins              string                  // comma list; empty: the viewer's port on localhost
+	Video                *Video                  // game video on the viewer (/stream, /shot.jpg); nil: off
+	H264                 H264                    // H.264 encoder behind /stream.h264 (h264wire.go); nil: the route answers 404 in plain words
+	Access               *Access                 // passcode choice (access.json); nil: token only. A passcode record replaces the token gate.
+	Senses               *Senses                 // side-panel minimap (/api/senses); nil: off
+	Fun                  *Fun                    // return screen, tally strip and Codex (funwire.go); nil: the plain live screen only
+	PalFeed              *PalFeed                // lossless picture feed (palfeed.go); nil: MJPEG only
+	Update               Updater                 // self-update status, banner and answer routes (update.go); nil: no update UI
+	AutomationPayer      func() automation.Payer // the buy route's payer of the unlock tree (unlocktreeapi.go); nil: buying answers 503
+	Automation           AutomationDesk          // earned automations of the options (automationapi.go); nil: no Automation section
+	Notices              func() []string         // standing operator warnings shown as a banner (notices.go); nil: none
+	Profiler             *Profiler               // on-demand CPU profile routes on the answer listener (pprofapi.go); nil: off
 }
 
 // Served names the addresses that were bound.
@@ -153,6 +155,9 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		for _, p := range AutomationRoutes {
 			m.Handle(p, ah)
 		}
+		if tr := o.treeAPI(); tr != nil {
+			m.Handle(AutomationTreeRoute, tr.Handler())
+		}
 	}
 	if o.Notices != nil {
 		nh := NoticesHandler(o.Notices)
@@ -189,6 +194,9 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		aah := AutomationAnswerHandler(o.Automation, ansOpts)
 		for _, p := range AutomationPostRoutes {
 			am.Handle(p, aah)
+		}
+		if tr := o.treeAPI(); tr != nil {
+			am.Handle(AutomationBuyRoute, tr.BuyHandler(ansOpts))
 		}
 		ansH = am
 	}
