@@ -1694,6 +1694,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [g1-impact-paladin-2026-12-27.md](probes/g1-impact-paladin-2026-12-27.md): G1 impact note: Paladin carry-forward test, 2026-12-27 (status: verdict: must be re-run; confirmation by lane-hero and lane-bot pending.)
 - [g1-paladin-current-tip-2026-12.md](probes/g1-paladin-current-tip-2026-12.md): G1 Paladin reading on the current tip, 2026-12-22
 - [g1-recert-meaning-2026-12-10.md](probes/g1-recert-meaning-2026-12-10.md): What the G1 recertification claims, and whether tonight's rows can pass (2026-12-10) (status: current, docs only, nothing run (card g1meaning). Tags: V = read in the named file or `ps`/`ls` this...)
+- [g1-sorceress-2026-12-27.md](probes/g1-sorceress-2026-12-27.md): G1 Sorceress reading on pin d07a200e9c, 2026-12-27
 - [gate-precheck-group1-2026-12-11.md](probes/gate-precheck-group1-2026-12-11.md): Gate precheck, held Group 1 stack (2026-12-11)
 - [gidbinn-guardian-verification-2026-12-11.md](probes/gidbinn-guardian-verification-2026-12-11.md): Verification: the Gidbinn guardian roll PR candidate (2026-12-11) (status: current (card gidgverify, docs only). Independent verification of prnext2 (task-55400): trace...)
 - [gidbinn-pr-verification-2026-12-10.md](probes/gidbinn-pr-verification-2026-12-10.md): Gidbinn drop trigger PR candidate: independent verification (2026-12-10) (status: current (card gidverify, Opus verifier, docs only). Subject: card gidpr (task-50800), draft...)
