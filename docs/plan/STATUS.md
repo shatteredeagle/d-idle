@@ -494,7 +494,6 @@
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
 | townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
-| missiledodgecommons | proposed | - | `tools/provingground/scenarios/evidence.json`<br>`tools/provingground/scenarios/readycombat.json`<br>`docs/knobs.md`<br>`tools/provingground/golden/`<br>`data/darklaunch/combat.missileDodge.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -548,6 +547,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 606583c036 12-28 14:04 `Merge agent/missiledodge-commons: Merge branch 'main' into missiledodge-commons` (missiledodge-commons)
+- f30c91704a 12-28 14:01 `Merge branch 'main' into missiledodge-commons` (-)
 - e24571c482 12-28 13:54 `Merge agent/missiledodge-hero: Merge branch 'main' into missiledodge-hero` (missiledodge-hero)
 - 833d4c810c 12-28 13:51 `Merge branch 'main' into missiledodge-hero` (-)
 - 9d9d626726 12-28 13:50 `Merge agent/amalever2: Merge branch 'main' into amalever2` (amalever2)
@@ -556,6 +557,4 @@
 - 7b37474372 12-28 13:40 `Merge branch 'main' into missiledodge-core` (-)
 - 162456a843 12-28 13:40 `Merge agent/etherincome: Merge branch 'main' into etherincome` (etherincome)
 - 847caa3677 12-28 13:38 `Merge branch 'main' into etherincome` (-)
-- 372dce572b 12-28 13:33 `Merge branch 'main' into missiledodge-core` (-)
-- 37b3979119 12-28 13:31 `Merge agent/arms-orrery: armsorrery: lab rules on pause and measured arms (owner decisions 2026-12-28)` (arms-orrery)
 <!-- statusgen:end -->

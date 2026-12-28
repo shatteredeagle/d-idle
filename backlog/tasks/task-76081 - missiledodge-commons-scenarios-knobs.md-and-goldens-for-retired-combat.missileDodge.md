@@ -1,7 +1,7 @@
 ---
 id: TASK-76081
 title: 'missiledodge-commons: scenarios, knobs.md and goldens for retired combat.missileDodge'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:57:00Z'
@@ -45,6 +45,7 @@ exclusive: []
 contracts: []
 knob:
   - "combat.missileDodge"
+updated_date: '2026-12-28 19:01'
 ---
 
 ## Description
