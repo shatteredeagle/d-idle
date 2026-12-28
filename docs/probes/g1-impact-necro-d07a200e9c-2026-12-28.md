@@ -1,6 +1,6 @@
 # G1 impact note: Necromancer carry-forward from pin d07a200e9c, 2026-12-28
 
-> status: re-run at origin/main `e4843819f3` (card g1necro2, TASK-76090). Verdict: valid as a behaviour-neutral retirement of the default-off knob `combat.missileDodge`; the row hash MOVED (2a03d1f7653c to c5ee7b16c7f8) only because that knob row left the dump. Read-only analysis, not a played run; confirmed in writing by lane-hero and lane-bot on 2026-12-28 (see Confirmation). Modelled on [g1-impact-druid-d07a200e9c-2026-12-28.md](g1-impact-druid-d07a200e9c-2026-12-28.md).
+> status: re-run at origin/main `e4843819f3` (card g1necro2, TASK-76090). Verdict: stays valid (behaviour-neutral retirement of the default-off knob `combat.missileDodge`); the row hash MOVED (2a03d1f7653c to c5ee7b16c7f8) only because that knob row left the dump. Read-only analysis, not a played run; confirmed in writing by lane-hero and lane-bot on 2026-12-28 (see Confirmation). Modelled on [g1-impact-druid-d07a200e9c-2026-12-28.md](g1-impact-druid-d07a200e9c-2026-12-28.md).
 
 Card g1necro (TASK-76078). The owner's principle: earlier evidence carries forward unless there are signs it may be cleared. Tags: V = measured (git, `go run ./cmd/effcfg`), J = reasoned from reading code, U = unverified. Read-only work; nothing was run on the game.
 
@@ -42,7 +42,7 @@ J: read of `git diff d07a200e9c..origin/main` for `internal/combat/dodge.go`, `f
 
 ## Verdict
 
-VERDICT: valid. The change in the range that touches combat is a behaviour-neutral retirement of the default-off knob `combat.missileDodge` (`internal/combat/{castfirst,dodge,fight}.go`, `internal/env/{tuning_combat,retired_combat_missileDodge}.go`). The Necromancer row hash moved from `2a03d1f7653c` to `c5ee7b16c7f8` solely because the value-0 knob row left the effective-config dump (V: two-hunk diff); plan tables hash is unchanged (V). Neutrality of the code is J (read-only analysis); lane-hero and lane-bot say the same, and lane-bot reports only `internal/bot/questauto_test.go` changed in `internal/bot`, which matches V. Earlier evidence therefore carries forward, with the new row hash `c5ee7b16c7f8` as the current identity of the row. No run was made.
+VERDICT: stays valid. The change in the range that touches combat is a behaviour-neutral retirement of the default-off knob `combat.missileDodge` (`internal/combat/{castfirst,dodge,fight}.go`, `internal/env/{tuning_combat,retired_combat_missileDodge}.go`). The Necromancer row hash moved from `2a03d1f7653c` to `c5ee7b16c7f8` solely because the value-0 knob row left the effective-config dump (V: two-hunk diff); plan tables hash is unchanged (V). Neutrality of the code is J (read-only analysis); lane-hero and lane-bot say the same, and lane-bot reports only `internal/bot/questauto_test.go` changed in `internal/bot`, which matches V. Earlier evidence therefore carries forward, with the new row hash `c5ee7b16c7f8` as the current identity of the row. No run was made.
 
 ## Caveat
 
