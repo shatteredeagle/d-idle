@@ -15,10 +15,9 @@ ordinal: 69494000
 card: "playsession4h"
 serves: "player:play-session"
 no_milestone: "owner decisions 2026-12-28"
-branch: agent/board-triageans
 lane: next
 verified: U
-controls: TODO
+controls: "free: owner and friend play session, no measured run"
 owns:
   - "backlog/tasks"
 exclusive: []

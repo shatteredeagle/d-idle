@@ -15,7 +15,6 @@ ordinal: 69495000
 card: "andretreat"
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
-branch: agent/board-triageans
 lane: next
 verified: U
 owns:

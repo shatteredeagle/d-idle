@@ -15,7 +15,6 @@ ordinal: 69496000
 card: "kitfloor"
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
-branch: agent/board-triageans
 lane: next
 verified: U
 owns:

@@ -15,7 +15,6 @@ ordinal: 69497000
 card: "slsafety"
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
-branch: agent/board-triageans
 lane: next
 verified: U
 owns:
