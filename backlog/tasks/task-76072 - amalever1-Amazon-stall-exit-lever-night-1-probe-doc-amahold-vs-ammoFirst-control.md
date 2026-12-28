@@ -1,7 +1,7 @@
 ---
 id: TASK-76072
 title: 'amalever1: Amazon stall-exit lever night 1 probe doc (amahold vs ammoFirst control)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T16:26:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "doc written from re-run stats; amahold 1/4 vs control 1/4, no measurable gain; writes after start not obtained; not verified live (Unverified lever arms, docs only)"
 evidence: "python3 -I lever_stats.py over the 8 bot.log.zst files; tools/preflight-local.sh"
+updated_date: '2026-12-28 16:32'
 ---
 
 ## Description

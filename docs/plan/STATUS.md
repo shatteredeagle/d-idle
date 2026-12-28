@@ -545,7 +545,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f08526859b 12-28 11:35 `Merge agent/amalever1: Merge branch 'main' into amalever1` (amalever1)
 - 2a5ebce2b9 12-28 11:35 `Merge agent/autopayerwire: Merge branch 'main' into autopayerwire` (autopayerwire)
+- 2aaa05b1bd 12-28 11:32 `Merge branch 'main' into amalever1` (-)
 - ea1fa63f6c 12-28 11:32 `Merge branch 'main' into autopayerwire` (-)
 - b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
 - d95b9c6e75 12-28 11:14 `Merge remote-tracking branch 'origin/main' into agent/apicards1227` (-)
@@ -553,6 +555,4 @@
 - 5642986e26 12-28 08:43 `Merge agent/amafloor: amafloor: Amazon arrow floor and stall exit (research note, card)` (amafloor)
 - 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
 - 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
-- f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
-- 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
 <!-- statusgen:end -->
