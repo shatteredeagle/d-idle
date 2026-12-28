@@ -1,7 +1,7 @@
 ---
 id: TASK-75990
 title: 'pubcheck: tools/didle-publish-check.sh, after Publish assert the GitHub prerelease flag equals release.json prerelease and the signed manifest channel (the 0.1.10 hole)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T19:17:00Z'
@@ -24,6 +24,7 @@ owns:
   - "tools/didle-publish-check_test.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 00:35'
 ---
 
 ## Description
