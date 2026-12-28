@@ -141,8 +141,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.kiteLifePct | 60 | 40..100 | % | 40 | 2 | Step back from a single melee monster only below this life percent (and falling). |
 | combat.kiteMaxSteps | 6 | 0..12 | count | 0 | 4 | Retreat steps per target before standing to fight. |
 | combat.kiteRetreat | 12 | 6..20 | subtiles | 6 | 10 | Length of one retreat step. |
-| combat.dodgeRadius | 4 | 0..8 | subtiles | 0 | 6 | Step away from hostile missiles closer than this. |
-| combat.missileDodge | 0 | 0..1 | bool | 0 | 2 | 1 sidesteps fire walls, lightning, hydra and chaos missiles (unverified live, off by default). |
+| combat.dodgeRadius | 4 | 0..8 | subtiles | 0 | 4 | Step away from hostile missiles closer than this. |
 | combat.runsByAI | 0 | 0..1 | bool | 0 | 3 | [dark-launch] 1: a monster counts as a runner only when its AI can run (decomp table V: 465 of 557 rows with Run above 0 have an AI that never runs or paces, so they only walk); never-AI rows stop inflating the approach speed and the runner-close test; conditional AIs stay counted (U until the decomp oracle cells run); an AI the table lacks is logged once and counted as today. 0 = every Run above 0 row runs (today). |
 | combat.dodgeReactMs | 400 | 100..800 | ms | 100 | 2 | Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29). |
 | combat.shooterKillMin | 0 | 0..200 | pts | 0 | 4 | Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U). |

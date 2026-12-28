@@ -1,7 +1,7 @@
 ---
 id: TASK-76080
 title: 'missiledodge-hero: delete combat.missileDodge knob and sidestep code'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:56:00Z'
@@ -37,6 +37,7 @@ exclusive: []
 contracts: []
 knob:
   - "combat.missileDodge"
+updated_date: '2026-12-28 18:51'
 ---
 
 ## Description

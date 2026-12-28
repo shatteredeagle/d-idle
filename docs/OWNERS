@@ -311,17 +311,13 @@ internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
 internal/combat/classdata/skills.json  credit-runner  assassin-range-trap
-internal/combat/dodge.go  credit-runner  missiledodgehero
 internal/combat/dodge.go  credit-runner  missiledodgeretire
-internal/combat/dodge_test.go  credit-runner  missiledodgehero
 internal/combat/dodge_test.go  credit-runner  missiledodgeretire
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/escapelog.go  credit-runner  escapetotal
 internal/combat/escapelog_test.go  credit-runner  escapetotal
-internal/combat/evidence_test.go  credit-runner  missiledodgehero
 internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
-internal/combat/fight.go  credit-runner  missiledodgehero
 internal/combat/fight.go  credit-runner  missiledodgeretire
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/fighter.go  live-agent  potiondrink2
@@ -363,7 +359,6 @@ internal/env/tuning_bot.go  credit-runner  census1-bot
 internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  shadowout
 internal/env/tuning_combat.go  credit-runner  census1-hero
-internal/env/tuning_combat.go  credit-runner  missiledodgehero
 internal/env/tuning_combat.go  credit-runner  missiledodgeretire
 internal/env/tuning_combat.go  credit-runner  slchicken10
 internal/env/tuning_ladder.go  credit-runner  census1-bot
