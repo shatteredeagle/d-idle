@@ -58,22 +58,22 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1781 | 1324 | 1 | 0 | 182 | 0 | 141 | 74% | 2026-12-28 | 582 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-14 Proving Ground and lab | 263 | 202 | 0 | 0 | 16 | 0 | 36 | 77% | 2026-12-28 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
-| m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 5 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
-| m-23 Lab ops and tooling | 84 | 79 | 0 | 0 | 0 | 0 | 2 | 94% | 2026-12-28 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
+| (none) no milestone | 1782 | 1331 | 1 | 0 | 223 | 0 | 126 | 75% | 2026-12-28 | 577 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| m-14 Proving Ground and lab | 263 | 202 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| m-23 Lab ops and tooling | 84 | 79 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-28 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 8 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
-| m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 18 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 20 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
-| m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 0 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
+| m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 1 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
 | m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 5 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 20 | 0 | 0 | 0 | 1 | 0 | 56% | 2026-12-18 | 16 | - |
 | m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 5 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 48 | 0 | 0 | 0 | 0 | 4 | 74% | 2026-12-17 | 45 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
+| m-6 Combat loadout | 65 | 48 | 0 | 0 | 1 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 119 | 0 | 0 | 20 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 3 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |

@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- board1228d: card for the drift cleanup branch <!--sg:agent/board-1228d-->
 - Merge branch 'main' into missiledodge-commons <!--sg:agent/missiledodge-commons-->
 - Merge branch 'main' into missiledodge-hero <!--sg:agent/missiledodge-hero-->
 - Merge branch 'main' into amalever2 <!--sg:agent/amalever2-->
