@@ -112,5 +112,41 @@ void main() {
         contains('development'),
       );
     });
+    test('env vars win; empty counts as unset', () {
+      final a = AboutInfo.load(
+        executable: '/nonexistent/x/y',
+        env: {
+          AboutInfo.envVersion: '0.1.11',
+          AboutInfo.envCommit: 'abcdef0123456789',
+          AboutInfo.envDate: '2026-12-27',
+        },
+      );
+      expect(a.line, 'd.idle window 0.1.11 (abcdef012)');
+      final b = AboutInfo.load(
+        executable: '/nonexistent/x/y',
+        env: {AboutInfo.envVersion: '', AboutInfo.envCommit: '  '},
+      );
+      expect(b.known, isFalse);
+    });
+    test('BUILD file is read when env is unset, env overrides per key', () {
+      final d = Directory.systemTemp.createTempSync('rc_about');
+      addTearDown(() => d.deleteSync(recursive: true));
+      Directory('${d.path}/Contents/Resources').createSync(recursive: true);
+      Directory('${d.path}/Contents/MacOS').createSync();
+      File('${d.path}/Contents/Resources/BUILD')
+          .writeAsStringSync('version=0.1.8\ncommit=0123456789abcdef\n');
+      final exe = '${d.path}/Contents/MacOS/x';
+      expect(
+        AboutInfo.load(executable: exe, env: {}).line,
+        'd.idle window 0.1.8 (012345678)',
+      );
+      expect(
+        AboutInfo.load(
+          executable: exe,
+          env: {AboutInfo.envVersion: '0.2.0'},
+        ).version,
+        '0.2.0',
+      );
+    });
   });
 }

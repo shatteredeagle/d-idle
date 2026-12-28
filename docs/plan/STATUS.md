@@ -493,10 +493,6 @@
 | andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
-| nextunlockchip | proposed | - | `ui/lib/panels/shell.dart`<br>`ui/lib/panels/unlocks.dart` | - |
-| ptsnative | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/progress_model.dart` | - |
-| tidynative | proposed | - | `ui/lib/panels/vault_actions.dart` | - |
-| firstrunnative | proposed | - | `ui/lib/panels/onboarding.dart` | - |
 | loadoutedit | proposed | - | `ui/lib/panels/hero_section.dart` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
@@ -551,14 +547,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0738170ed8 12-27 18:59 `Merge agent/previewdocs: Merge branch 'main' into previewdocs` (previewdocs)
-- 89b0ef2e30 12-27 18:57 `Merge branch 'main' into previewdocs` (-)
-- e972aa1a77 12-27 18:56 `Merge agent/playcapunlock: Merge branch 'main' into playcapunlock` (playcapunlock)
-- 175ef989ca 12-27 18:55 `Merge agent/pub0111: Merge branch 'main' into pub0111` (pub0111)
-- 913ffb4721 12-27 18:53 `Merge branch 'main' into playcapunlock` (-)
-- 603349b35a 12-27 18:53 `Merge branch 'main' into pub0111` (-)
-- f150e96daa 12-27 18:44 `Merge agent/uiplaycap: uiplaycap: wire PlayCapModel into app.dart (integrator patch)` (uiplaycap)
-- e9099036fe 12-27 18:44 `Merge agent/ciscope: Merge branch 'main' into ciscope` (ciscope)
-- 583d9b53c1 12-27 18:37 `Merge branch 'main' into ciscope` (-)
-- de34e4c8dc 12-27 18:35 `Merge origin/main into playcapunlock` (-)
+- e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
+- 161729606f 12-27 20:43 `Merge branch 'main' into stallreplayrace` (-)
+- 8a630f63a9 12-27 20:36 `Merge agent/playcap30: Merge branch 'main' into playcap30` (playcap30)
+- 78bd0ae257 12-27 20:36 `Merge agent/previewui: Merge branch 'main' into previewui` (previewui)
+- ffc5df946c 12-27 20:36 `Merge agent/firstrunnative: Merge branch 'main' into firstrunnative` (firstrunnative)
+- 2301b0ef16 12-27 20:33 `Merge branch 'main' into playcap30` (-)
+- 31fac87cc4 12-27 20:33 `Merge branch 'main' into previewui` (-)
+- 3671e26bef 12-27 20:33 `Merge branch 'main' into firstrunnative` (-)
+- 31b318e075 12-27 20:30 `Merge remote-tracking branch 'origin/main' into agent/playcap30` (-)
+- 228d7ed79c 12-27 20:27 `Merge agent/tidynative: Merge branch 'main' into tidynative` (tidynative)
 <!-- statusgen:end -->

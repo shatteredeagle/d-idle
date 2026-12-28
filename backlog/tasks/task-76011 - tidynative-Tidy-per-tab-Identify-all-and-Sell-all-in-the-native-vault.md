@@ -1,7 +1,7 @@
 ---
 id: TASK-76011
 title: 'tidynative: Tidy, per-tab Identify all and Sell all in the native vault'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:03:00Z'
@@ -19,8 +19,16 @@ lane: next
 verified: U
 owns:
   - "ui/lib/panels/vault_actions.dart"
+  - "ui/lib/panels/vault.dart"
+  - "ui/test/vault_bulk_test.dart"
+  - "ui/test/fixtures/vault_act.json"
+  - "ui/test/goldens/linux/vault_bulk_bar.png"
+  - "ui/test/goldens/linux/vault_bulk_armed.png"
 exclusive: []
 contracts: []
+result: "VaultBulkBar (Tidy, Identify all, Sell all for the open tab) gated by act of GET /api/vault; widget tests + Linux golden; verified live: no (fixture-backed, Mac goldens not run)"
+evidence: "cd ui; flutter test test/vault_*.dart test/uiresp4_vault_test.dart; flutter analyze"
+updated_date: '2026-12-28 01:22'
 ---
 
 ## Description
@@ -31,5 +39,5 @@ Check what the native vault already has (U in the draft: grep did not show Tidy)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 native vault offers Tidy, Identify all and Sell all per tab, gated by the bot's existing orders; tests and goldens
+- [x] #1 native vault offers Tidy, Identify all and Sell all per tab, gated by the bot's existing orders; tests and goldens
 <!-- AC:END -->

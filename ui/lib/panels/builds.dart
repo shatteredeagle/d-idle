@@ -84,6 +84,7 @@ class _BuildsPanelState extends State<BuildsPanel> {
                 Note(desk.failed ? 'Builds unavailable' : 'Loading builds...')
               else ...[
                 _Current(v: v),
+                if (v.stats.isNotEmpty) _Attrs(v: v, desk: desk),
                 _HeroSkills(desk: desk),
                 if (v.skills.isNotEmpty || v.unspentSkill > 0) _Skills(v: v),
                 const Heading('Plans'),
@@ -175,7 +176,7 @@ class _HeroSkillsState extends State<_HeroSkills> {
         final wide = box.maxWidth >= 720;
         final t = TokenScope.of(c);
         final tab = _tab < trees.length ? _tab : 0;
-        Widget tree(int i) => _TreeBox(i: i, tree: trees[i]);
+        Widget tree(int i) => _TreeBox(i: i, tree: trees[i], desk: widget.desk);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -214,11 +215,18 @@ class _HeroSkillsState extends State<_HeroSkills> {
 }
 
 class _TreeBox extends StatelessWidget {
-  const _TreeBox({required this.i, required this.tree});
+  const _TreeBox({required this.i, required this.tree, required this.desk});
   final int i;
   final SkillTree tree;
+  final BuildsDesk desk;
   @override
   Widget build(BuildContext context) {
+    // A plus only while the player places the points: Auto-spend off, a point to spend, the bot serving the verb, and
+    // its own legality answer for this skill (canAdd). Ids come from the served nodes, never from a table here.
+    final hand =
+        desk.view?.byHand == true &&
+        desk.skills?.allocate == true &&
+        (desk.skills?.unspent ?? 0) > 0;
     return CardBox(
       label: '${tree.title(i)}, ${tree.spent} points',
       children: [
@@ -232,6 +240,14 @@ class _TreeBox extends StatelessWidget {
                 n.bonus > 0 ? '${n.base}+${n.bonus}' : '${n.base}',
                 dim: n.level == 0,
               ),
+              if (hand && n.id > 0)
+                PanelButton(
+                  desk.confirmSkill == n.id ? 'Spend anyway' : '+',
+                  n.canAdd && !desk.busy ? () => desk.spendSkill(n.id) : null,
+                  semanticLabel: n.canAdd
+                      ? 'Add one point to ${n.name}'
+                      : 'Cannot add a point to ${n.name}: ${n.why}',
+                ),
             ],
           ),
       ],
@@ -330,6 +346,54 @@ class _PlanCardState extends State<_PlanCard> {
                     ],
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// The four attributes with a plus each while the player places the points (Auto-spend off); read-only otherwise.
+class _Attrs extends StatelessWidget {
+  const _Attrs({required this.v, required this.desk});
+  final BuildsView v;
+  final BuildsDesk desk;
+  @override
+  Widget build(BuildContext context) {
+    final head = v.statPoints > 0
+        ? 'Attributes, ${v.statPoints} points left'
+        : 'Attributes';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Heading(head),
+        CardBox(
+          label: head,
+          children: [
+            for (final r in v.stats)
+              Row(
+                key: ValueKey('stat-${r.key}'),
+                children: [
+                  Expanded(child: Line(r.name)),
+                  Line('${r.now}'),
+                  if (v.byHand)
+                    PanelButton(
+                      '+',
+                      r.canAdd && !desk.busy
+                          ? () => desk.spendStat(r.key)
+                          : null,
+                      semanticLabel: r.canAdd
+                          ? 'Add one point to ${r.name}'
+                          : 'Cannot add a point to ${r.name}: ${r.why}',
+                    ),
+                ],
+              ),
+            if (!v.byHand && v.statPoints > 0)
+              const Line(
+                'The plan places these points. Turn Auto-spend off to place them yourself.',
+                dim: true,
+                small: true,
+              ),
+          ],
+        ),
       ],
     );
   }

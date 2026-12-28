@@ -1,4 +1,4 @@
 {
-  "minutes": 60,
-  "note": "ADR 0036 item 6: minutes of play time after the player's last action before the hero parks in town and waits for the player; 0 turns the cap off. The packaged app only; lab runs (D2BOT_RUN) never park."
+  "minutes": 30,
+  "note": "Owner 2026-12-27 (supersedes ADR 0036 item 6 value 60 and the ADR 0041 tester default): starts at 30, raised through unlocks. ADR 0036 item 6: minutes of play time after the player's last action before the hero parks in town and waits for the player; 0 turns the cap off. The packaged app only; lab runs (D2BOT_RUN) never park."
 }

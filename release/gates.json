@@ -52,8 +52,11 @@
         {
           "class": "Sorceress",
           "files": [
-            "docs/probes/g1-sorceress-*.md"
-          ]
+            "docs/probes/g1-sorceress-2026-12-27.md"
+          ],
+          "marker": "^Result: 8 of 10 kills",
+          "pin": "d07a200e9c",
+          "impact_note": "docs/probes/g1-impact-sorceress-2026-12-27.md"
         }
       ]
     },
