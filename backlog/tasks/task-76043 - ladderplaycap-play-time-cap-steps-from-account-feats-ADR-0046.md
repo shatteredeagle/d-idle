@@ -20,13 +20,18 @@ branch: agent/ladderplaycap
 lane: next
 verified: U
 partial: true
-partial_reason: "card only: ADR 0046 work not started, filed so lanes can pick it up in order"
-result: "card only, nothing built; not verified live"
-evidence: "ADR 0046 outcome, docs/grills/0007-unlock-ladder/outcome.md, proposed cards 1 to 3"
+partial_reason: "steps for Duriel, Mephisto and Diablo cannot be earned until their kill words are read (quest.BossQuest knows only Andariel and Baal); the cap card shows the next step is card playcapunlock"
+result: "playcap.json carries base 30 plus the seven feat steps (60, 90, 120, 150, 180, 360, 480 min); playcap.Steps validates them; the cap of the hero in play is the highest step the hero or the account (3 heroes) holds, read from the account ledger through Gate.HasFeat and applied by Cap.SetMinutesFn within 30 s, a raise never releases a parked hero; the ledger keeps the step feats (Gate.ExtraFeats). Earnable today: Andariel Normal, Baal Normal, Nightmare, Hell; Duriel, Mephisto and Diablo steps wait for kill words (U). Not an effcfg hash mover (playcap.json is outside the hash; checked). Merged gate-risk: none in cmd/d2scenario. Not verified live."
+evidence: "go test -count=1 -p 1 ./internal/playcap ./internal/automation ok; ./cmd/d2bot -run PlayCap|Playcap|Automation|Synthetic ok; effcfg --app hash c2b1ba0fd83f equals the gates.json pin on origin/main (no hash move)"
 owns:
   - "data/playcap/playcap.json"
   - "internal/playcap"
   - "docs/playcap.md"
+  - "cmd/d2bot/playcapwire.go"
+  - "cmd/d2bot/playcapwire_test.go"
+  - "cmd/d2bot/d2dbackend.go"
+  - "internal/automation/gate.go"
+  - "internal/automation/automation_test.go"
 exclusive: []
 contracts: []
 ---
@@ -39,7 +44,7 @@ ADR 0046 round 3. Extends the playcapunlock design (TASK-76005). Data first. Ste
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 data/playcap/playcap.json: base 30 plus the feat step table (+30 per Normal act boss to 180, 6 h at Baal Nightmare, 8 h ceiling at Baal Hell); values are data
-- [ ] #2 internal/playcap reads the account ledger and returns the cap for the account; test against two classes
-- [ ] #3 docs/playcap.md says where the steps live; effcfg hash impact checked
+- [x] #1 data/playcap/playcap.json: base 30 plus the feat step table (+30 per Normal act boss to 180, 6 h at Baal Nightmare, 8 h ceiling at Baal Hell); values are data
+- [x] #2 internal/playcap reads the account ledger and returns the cap for the account; test against two classes
+- [x] #3 docs/playcap.md says where the steps live; effcfg hash impact checked
 <!-- AC:END -->
