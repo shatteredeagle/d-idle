@@ -15,7 +15,9 @@ import '../theme/typography.dart';
 import 'section_bits.dart';
 import '../state/health_model.dart';
 import '../state/pause_model.dart';
+import '../state/onboarding_model.dart';
 import '../state/playcap_model.dart';
+import 'onboarding.dart';
 import 'playcap_card.dart';
 import 'health_strip.dart';
 import 'whyline.dart' show worstOf;
@@ -38,6 +40,7 @@ class LivePanel extends StatelessWidget {
     this.progress,
     this.pause,
     this.playcap,
+    this.onboarding,
     this.whyline,
     this.away,
     this.unlocks,
@@ -50,6 +53,9 @@ class LivePanel extends StatelessWidget {
 
   /// The play-time cap card (card uiplaycap); null leaves it out. The glance row `playcap:parked` supplies the hint.
   final PlayCapModel? playcap;
+
+  /// The first-run welcome card (card firstrunnative); null leaves it out.
+  final OnboardingModel? onboarding;
 
   /// The game video (VideoPanel); null leaves it out (tests, a bot without video wiring).
   final Widget? video;
@@ -173,6 +179,7 @@ class LivePanel extends StatelessWidget {
       _header(t, h, dim),
       if (unlockChip != null) ...[SizedBox(height: t.space('x2')), unlockChip!],
       if (pause != null) _PauseBar(model: pause!),
+      if (onboarding != null) OnboardingCard(model: onboarding!),
       if (playcap != null)
         PlayCapCard(
           model: playcap!,
