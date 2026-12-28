@@ -550,6 +550,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 37b3979119 12-28 13:31 `Merge agent/arms-orrery: armsorrery: lab rules on pause and measured arms (owner decisions 2026-12-28)` (arms-orrery)
 - b16caac975 12-28 13:00 `Merge agent/missiledodge-cards: missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081)` (missiledodge-cards)
 - 40d02ec198 12-28 12:52 `Merge agent/g1necro: g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c` (g1necro)
 - 89c9e53d6d 12-28 12:40 `Merge agent/darkcap2-1228: Merge branch 'main' into darkcap2-1228` (darkcap2-1228)
@@ -559,5 +560,4 @@
 - 2a5ebce2b9 12-28 11:35 `Merge agent/autopayerwire: Merge branch 'main' into autopayerwire` (autopayerwire)
 - 2aaa05b1bd 12-28 11:32 `Merge branch 'main' into amalever1` (-)
 - ea1fa63f6c 12-28 11:32 `Merge branch 'main' into autopayerwire` (-)
-- b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
 <!-- statusgen:end -->
