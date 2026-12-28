@@ -24,7 +24,7 @@ type Settings struct {
 	Iface  string `json:"iface,omitempty"`  // access "lan": the interface to listen on when there are several
 
 	UpdateCheck   bool   `json:"update_check,omitempty"`   // opt-in: one startup request that only prints a message; absent means off
-	UpdateChannel string `json:"update_channel,omitempty"` // "rc" shows release candidates; empty or "stable" does not
+	UpdateChannel string `json:"update_channel,omitempty"` // "rc" shows previews; empty or "stable" does not
 
 	// Notify chooses the desktop notifications (notify.go). Absent: crash and update-ready only. Additive to schema 1;
 	// an older didle ignores it (and drops it when it saves the file).
