@@ -115,6 +115,17 @@ snapfake fakesnapj 1 0
 printf '#!/bin/sh\nexit 1\n' > "$T/failpromote"; chmod +x "$T/failpromote"; rm -rf "$sk" "$T/pcalls"
 o=$T/sk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakesnapj ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/failpromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
 grep -q 'promote of .* refused' "$W/RUN.txt" && grep -q '^rc 0' "$W/RUN.txt" && ok "a refused promote is logged, the run result stays rc 0" || bad "refuse: $(cat "$W/RUN.txt")"
+# card snapkeep3: seven milestones in the pool, cap five: the latest (andariel, before_andariel) are promoted, not cut by name order
+cat > "$T/fakeseven" <<'FEOF'
+#!/bin/bash
+while [ $# -gt 0 ]; do [ "$1" = -out ] && d=$2; shift; done
+mkdir -p "$d"
+for s in den cain blood_raven countess smith before_andariel andariel; do mkdir -p "$D2SCEN_SNAP_ROOT/x__$s"; echo "{\"split\": \"$s\"}" > "$D2SCEN_SNAP_ROOT/x__$s/manifest.json"; done
+echo "{}" > "$d/results.json"; exit 0
+FEOF
+chmod +x "$T/fakeseven"; rm -rf "$sk" "$T/pcalls" "$T/pargs"
+o=$T/sk8; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakeseven ANDY_SNAP_POOL=$sk PG_HERO_CORPUS=$T/corpus ANDY_PROMOTE_CMD=$T/fakepromote ANDY_BREAKER_N=0); W=$(echo "$o"/level.*-6110)
+[ "$(grep -c -- 'sor-earned-.*-6110$' "$T/pargs")" = 5 ] && grep -q 'sor-earned-andariel-6110' "$T/pargs" && grep -q 'sor-earned-before-andariel-6110' "$T/pargs" && ! grep -q 'sor-earned-den-6110' "$T/pargs" && ok "seven milestones, cap five: andariel and before_andariel are promoted, den is cut" || bad "seven: $(cat "$W/RUN.txt")"
 # capped (deliberate stop) run: promotes only when its ledger says writes_after_start 0 and run_label Earned
 capfake() { # NAME LEDGER-LINE or empty: the fake logs CAPPED itself, like cappoll does, and exits 143
 	cat > "$T/$1" <<FEOF
