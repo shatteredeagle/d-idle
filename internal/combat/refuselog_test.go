@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"strings"
 	"testing"
+	"time"
 )
 
 // card refuselog: the portal refusal line carries the terms that show whether the observed-damage cap engaged. Log only.
@@ -37,6 +38,41 @@ func TestCastRefusedLogTerms(t *testing.T) {
 				if !strings.Contains(out, w) {
 					t.Errorf("missing %q in %q", w, out)
 				}
+			}
+		})
+	}
+}
+
+// card portalguard: one line per refusal episode, not per tick, even though the text changes every tick; a new
+// episode after a quiet gap. Two builds (necromancer and lightning sorceress harnesses).
+func TestCastRefusedOncePerEpisode(t *testing.T) {
+	mk := map[string]func() *harness{
+		"necromancer": func() *harness { h, _ := newNecro(t); return h },
+		"sorceress":   func() *harness { return lightningHarness(t) },
+	}
+	for name, f := range mk {
+		t.Run(name, func(t *testing.T) {
+			h := f()
+			var buf bytes.Buffer
+			h.f.e.Log = slog.New(slog.NewTextHandler(&buf, nil))
+			clk := h.s
+			in := SafetyInput{Life: 40, Max: 100}
+			in.CastGuard.Mode = 1
+			for i := 0; i < 20; i++ {
+				in.Life = 40 - i
+				h.f.noteCastRefused("test", "expected damage varying", in)
+				clk.advance(250 * time.Millisecond)
+			}
+			if n := strings.Count(buf.String(), "portal cast refused"); n != 1 {
+				t.Fatalf("one episode logged %d lines", n)
+			}
+			clk.advance(castRefusedGap + time.Second)
+			h.f.noteCastRefused("test", "expected damage varying", in)
+			if n := strings.Count(buf.String(), "portal cast refused"); n != 2 {
+				t.Fatalf("second episode: %d lines", n)
+			}
+			if !strings.Contains(buf.String(), "prevRepeats=19") {
+				t.Errorf("missing prevRepeats=19 in %q", buf.String())
 			}
 		})
 	}

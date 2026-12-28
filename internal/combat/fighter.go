@@ -158,6 +158,8 @@ type Fighter struct {
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
 	skipAt           time.Time
+	castRefAt        time.Time            // last refused portal cast, any text (noteCastRefused episodes)
+	castRefRepeats   int                  // refusals of the running episode that were not logged
 	drinkWhy         drinkWhy             // the rule that asked for the next drink (drinklog.go, diagMu)
 	hitTrail         resource.HitTrail    // damage actually taken, bounds the cast guard estimate (card threatobs)
 	lossRate         atomic.Uint64        // float64 bits: observed life loss per second at the last safety tick (healLosing)
@@ -1351,21 +1353,30 @@ func (f *Fighter) noteDrinkSkip(emitter, why string, in SafetyInput) {
 	f.log().Info(fmt.Sprintf("potion: not drinking because %s life=%d%% belt=%s", why, pct(in.Life, in.Max), in.Belt), "emitter", emitter, "cause", why)
 }
 
-// noteCastRefused logs, at most every 2 s per reason, that the portal guard refused a town portal cast (the survival
-// action then is a potion or leaving the game).
+// castRefusedGap is the quiet time after which a refused portal cast starts a new episode.
+const castRefusedGap = 5 * time.Second
+
+// noteCastRefused logs one line per refusal episode (card portalguard): a hero under attack asks the guard every
+// decision tick, and the old key (the text with its changing damage and life numbers, shared with the drink skip line)
+// let a line through nearly every tick, so the lab count of "portal cast refused" lines per virtual hour counted ticks,
+// not decisions. An episode ends after castRefusedGap without a refusal; "repeats" is the number of refusals of the
+// previous episode that were not logged.
 func (f *Fighter) noteCastRefused(emitter, why string, in SafetyInput) {
 	why = "portal cast refused: " + why
 	now := f.now()
 	f.diagMu.Lock()
-	if why == f.skipWhy && now.Sub(f.skipAt) < 2*time.Second {
+	if !f.castRefAt.IsZero() && now.Sub(f.castRefAt) < castRefusedGap {
+		f.castRefAt = now
+		f.castRefRepeats++
 		f.diagMu.Unlock()
 		return
 	}
-	f.skipWhy, f.skipAt = why, now
+	repeats := f.castRefRepeats
+	f.castRefAt, f.castRefRepeats = now, 0
 	f.diagMu.Unlock()
 	g := in.CastGuard
 	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), g.Mode), "emitter", emitter, "cause", strings.TrimPrefix(why, "portal cast refused: "),
-		"obsKnown", g.ObsKnown, "obsDps", int(g.ObsDps), "static", int(g.Incoming), "exposureSec", g.ExposureSec, "lifeFrac", g.LifeFrac)
+		"obsKnown", g.ObsKnown, "obsDps", int(g.ObsDps), "static", int(g.Incoming), "exposureSec", g.ExposureSec, "lifeFrac", g.LifeFrac, "prevRepeats", repeats)
 }
 
 // lifeLossRate records the life of this snapshot and returns the recent loss per second (card leavetime). The trail is

@@ -98,6 +98,7 @@ type CombatTuning struct {
 	DarkMarks       int // 1 = mark rows flagged dark in the profile data act (card kolbotbarbmarks; off until a live drill)
 	StandOK         int // 1 = a standing Fallen is not dropped as "never in range" (S, mon-wake-trace; off until a live drill)
 	RunsByAI        int // [dark-launch] 1: combat.Runs reads the decomp AI table (classdata/runai.json) instead of the monstats Run column alone; 0 = today
+	MoveEscapeOr    int // [dark-launch] 1: the move-row escape fires on contact OR low life; 0 = both together (today)
 	CurseRetreatPct int // an Amplify/Iron Maiden curse on the player counts as danger and retreats below this life %
 	MaxApproaches   int // approach steps per target before it is dropped as unreachable
 	ReachSec        int // engaged this long without a single cast at a target: ignore it ("no-shot")
@@ -135,7 +136,7 @@ func DefaultCombatTuning() CombatTuning {
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
-		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, RunsByAI: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, BuffByLevel: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
+		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, RunsByAI: 0, MoveEscapeOr: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, BuffByLevel: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
 		SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
 	}
@@ -212,6 +213,7 @@ func combatKnobs() []Knob {
 		k("kiteMaxSteps", "Kite steps per target", "count", "Retreat steps per target before standing to fight.", float64(d.KiteMaxSteps), 0, 12, true),
 		k("kiteRetreat", "Kite step length", "subtiles", "Length of one retreat step.", float64(d.KiteRetreat), 6, 20, true),
 		k("dodgeRadius", "Missile dodge radius", "subtiles", "Step away from hostile missiles closer than this.", float64(d.DodgeRadius), 0, 8, true),
+		k("moveEscapeOr", "Move-row escape: contact OR low life", "bool", "[dark-launch] 1: the escape hop (move row, uses escape) fires when EITHER escapeSurround hostiles are in contact OR life is under escapeLifePct (an arm whose value is 0, or a life pct of 100 or more, is disabled, so OR never means always); 0 = both together, as today (owner decision 2026-12-28, finding r1128-03-5).", float64(d.MoveEscapeOr), 0, 1, true),
 		k("runsByAI", "Runs from the AI table", "bool", "[dark-launch] 1: a monster counts as a runner only when its AI can run (decomp table V: 465 of 557 rows with Run above 0 have an AI that never runs or paces, so they only walk); never-AI rows stop inflating the approach speed and the runner-close test; conditional AIs stay counted (U until the decomp oracle cells run); an AI the table lacks is logged once and counted as today. 0 = every Run above 0 row runs (today).", float64(d.RunsByAI), 0, 1, true),
 		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),
