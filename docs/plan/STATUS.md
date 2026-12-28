@@ -547,6 +547,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 40d02ec198 12-28 12:52 `Merge agent/g1necro: g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c` (g1necro)
 - 89c9e53d6d 12-28 12:40 `Merge agent/darkcap2-1228: Merge branch 'main' into darkcap2-1228` (darkcap2-1228)
 - 2e82d23075 12-28 12:36 `Merge branch 'main' into darkcap2-1228` (-)
 - 2c12ff0065 12-28 12:31 `Merge agent/darkcap1228: darkcap1228: overdue table and card` (darkcap1228)
@@ -556,5 +557,4 @@
 - ea1fa63f6c 12-28 11:32 `Merge branch 'main' into autopayerwire` (-)
 - b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
 - d95b9c6e75 12-28 11:14 `Merge remote-tracking branch 'origin/main' into agent/apicards1227` (-)
-- 2fd7a31326 12-28 09:30 `Merge agent/amastall: amastall: Amazon stall exit design note (options costed, A/B spec)` (amastall)
 <!-- statusgen:end -->

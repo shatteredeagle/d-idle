@@ -1,7 +1,7 @@
 ---
 id: TASK-76078
 title: 'g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:47:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/probes/g1-impact-necro-d07a200e9c-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 17:49'
 ---
 
 ## Description
