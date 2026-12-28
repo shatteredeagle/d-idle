@@ -13,6 +13,9 @@ dependencies: []
 priority: medium
 ordinal: 69463000
 branch: agent/apicards1227
+partial: true
+partial_reason: "card only: the wire is built on this branch by the next worker"
+result: 'not started: card only'
 card: "unlocktreeapi"
 serves: "player:see the unlock ladder as a talent tree and buy a node"
 no_milestone: "owner idea 2026-12-27 popup, ADR 0046 item 8"
