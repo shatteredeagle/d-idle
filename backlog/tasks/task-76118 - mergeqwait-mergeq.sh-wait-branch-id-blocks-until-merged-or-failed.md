@@ -15,7 +15,7 @@ ordinal: 69497000
 card: "mergeqwait"
 serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/mergeqwait
 lane: next
 verified: U
 owns:

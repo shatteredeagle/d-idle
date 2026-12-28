@@ -15,7 +15,7 @@ ordinal: 69503000
 card: "armsdbfollow"
 serves: "evidence"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/armsdbfollow
 lane: later
 verified: U
 owns:

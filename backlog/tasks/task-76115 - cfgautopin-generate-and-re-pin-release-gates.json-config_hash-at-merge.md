@@ -15,7 +15,7 @@ ordinal: 69494000
 card: "cfgautopin"
 serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/cfgautopin
 lane: next
 verified: U
 owns:

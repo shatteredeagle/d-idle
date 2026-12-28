@@ -15,7 +15,7 @@ ordinal: 69495000
 card: "preflightparity"
 serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/preflightparity
 lane: next
 verified: U
 owns:

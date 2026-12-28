@@ -15,7 +15,7 @@ ordinal: 69505000
 card: "testflake17"
 serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/testflake17
 lane: later
 verified: U
 owns:

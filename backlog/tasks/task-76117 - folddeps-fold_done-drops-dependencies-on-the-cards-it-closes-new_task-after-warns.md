@@ -15,7 +15,7 @@ ordinal: 69496000
 card: "folddeps"
 serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
-branch: agent/board-tooling1228
+branch: agent/folddeps
 lane: next
 verified: U
 owns:
