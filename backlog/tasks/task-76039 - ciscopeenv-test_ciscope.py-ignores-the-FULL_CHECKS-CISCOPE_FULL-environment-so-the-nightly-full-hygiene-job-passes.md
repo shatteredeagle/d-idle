@@ -22,6 +22,8 @@ owns:
   - "tools/ci/test_ciscope.py"
 exclusive: []
 contracts: []
+result: "offline: test_ciscope.py now clears FULL_CHECKS, CISCOPE_FULL, CISCOPE_BASE in setUp; new test asserts FULL_CHECKS=1 gives go=full; 12 tests pass plain, with FULL_CHECKS=1 DRIFT=1 and with CISCOPE_FULL=1. Not verified live."
+evidence: "python3 -I tools/ci/test_ciscope.py under the three env settings"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ Cause (reproduced locally): ci-nightly.yml full-hygiene sets FULL_CHECKS=1; cisc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 FULL_CHECKS=1 DRIFT=1 python3 -I tools/ci/test_ciscope.py passes, and passes without the env; a test asserts FULL_CHECKS=1 forces go=full; preflight clean
+- [x] #1 FULL_CHECKS=1 DRIFT=1 python3 -I tools/ci/test_ciscope.py passes, and passes without the env; a test asserts FULL_CHECKS=1 forces go=full; preflight clean
 <!-- AC:END -->
