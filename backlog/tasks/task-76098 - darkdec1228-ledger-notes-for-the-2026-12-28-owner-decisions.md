@@ -1,7 +1,7 @@
 ---
 id: TASK-76098
 title: 'darkdec1228: ledger notes for the 2026-12-28 owner decisions'
-status: Proposed
+status: Done
 result: 'ledger notes written for 10 rows, darkMarks by_design; check.py --strict ok; docs only, not live'
 evidence: 'python3 -I tools/darklaunch/check.py --strict --today 2026-12-28: darklaunch ok'
 assignee:
@@ -34,6 +34,7 @@ owns:
   - "data/darklaunch/respec.driver.json"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 20:34'
 ---
 
 ## Description
