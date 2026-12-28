@@ -491,7 +491,6 @@
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
-| capresume | proposed | - | `ui/lib/panels/away.dart` | - |
 | loadoutedit | proposed | - | `ui/lib/panels/hero_section.dart` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
@@ -546,6 +545,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7759b454d8 12-27 21:22 `Merge agent/capresume: Merge branch 'main' into capresume` (capresume)
+- d684c6704c 12-27 21:21 `Merge branch 'main' into capresume` (-)
 - b1630627e6 12-27 21:11 `Merge agent/andyquest: Merge branch 'main' into andyquest` (andyquest)
 - c547297938 12-27 21:09 `Merge branch 'main' into andyquest` (-)
 - e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
@@ -554,6 +555,4 @@
 - 78bd0ae257 12-27 20:36 `Merge agent/previewui: Merge branch 'main' into previewui` (previewui)
 - ffc5df946c 12-27 20:36 `Merge agent/firstrunnative: Merge branch 'main' into firstrunnative` (firstrunnative)
 - 2301b0ef16 12-27 20:33 `Merge branch 'main' into playcap30` (-)
-- 31fac87cc4 12-27 20:33 `Merge branch 'main' into previewui` (-)
-- 3671e26bef 12-27 20:33 `Merge branch 'main' into firstrunnative` (-)
 <!-- statusgen:end -->

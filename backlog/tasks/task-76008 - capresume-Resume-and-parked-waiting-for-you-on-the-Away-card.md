@@ -1,7 +1,7 @@
 ---
 id: TASK-76008
 title: 'capresume: Resume and parked: waiting for you on the Away card'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:01:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/ui-playcap.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 02:21'
 ---
 
 ## Description
