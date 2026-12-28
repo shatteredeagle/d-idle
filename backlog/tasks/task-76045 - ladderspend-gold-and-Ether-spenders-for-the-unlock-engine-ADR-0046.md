@@ -20,13 +20,19 @@ branch: agent/ladderspend
 lane: next
 verified: U
 partial: true
-partial_reason: "card only: ADR 0046 work not started, filed so lanes can pick it up in order"
-result: "card only, nothing built; not verified live"
-evidence: "ADR 0046 outcome, docs/grills/0007-unlock-ladder/outcome.md, proposed cards 1 to 3"
+partial_reason: "part A built (automation buy engine); part B (ladder tally_spend rows to gold, internal/unlock, /api/unlocks/buy) and the real payer adapter and buy route are not built"
+result: "Part A: Gate.Buy buys an open buy row with gold (hero) or Ether (account) through a Payer (ADR 0029 PayGold, Wallet.SpendKey; both idempotent by order key), purchases ledger automation-purchases.jsonl, a gold buy is the hero's and an Ether buy the account's, errors in the player's words, tests with two heroes and a retry after a crash; cmd/d2bot sets Gate.Buys. Vault tidy auto is now buyable in the engine but nothing calls Buy yet (no route, no real payer): it stays off for players until the route lands. Part B (ladder tally_spend -> gold) and the payer adapter are NOT built. Not verified live."
+evidence: "go test -count=1 -p 1 ./internal/automation ./cmd/d2bot ok (TestBuyRowGoldAndEther, TestBuyNeedsHeroPayerAndOffDev)"
 owns:
   - "internal/automation"
-  - "internal/vault"
+  - "cmd/d2bot/automation.go"
   - "docs/automation-unlocks.md"
+  - "backlog/tasks/task-76044*"
+  - "cmd/d2bot/automation_baal_synth_test.go"
+  - "data/unlocks/automations.json"
+  - "release/features.json"
+  - "release/gates.json"
+  - "tools/uishots/fixtures_actions.go"
 exclusive: []
 contracts: []
 ---
@@ -39,6 +45,6 @@ ADR 0046 rounds 2, 2c. Depends on the ladderkinds data shape.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gold spender (per hero) and Ether spender (account) via the ADR 0029 path; buy row bought once, per-hero switch default On
+- [x] #1 gold spender (per hero) and Ether spender (account) via the ADR 0029 path; buy row bought once, per-hero switch default On
 - [ ] #2 ladder tally_spend rows move to gold; test against two classes
 <!-- AC:END -->
