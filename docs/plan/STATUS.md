@@ -94,9 +94,7 @@
 | dark-boss.retreat | deferred | - | `data/darklaunch/boss.retreat.json` | - |
 | macdmg | deferred | - | `.github/workflows/didle-release.yml`<br>`docs/standalone-macos.md`<br>`tools/didle-release-files.sh`<br>`tools/didle-release-files_test.sh`<br>`tools/ci/scripts.sh` | - |
 | notiftray | deferred | - | `cmd/didlebundle/`<br>`internal/watch/web/`<br>`internal/watch/http_view.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/testdata/notifytab_test.cjs`<br>`docs/standalone-bundle.md` | - |
-| dark-bot.savePointCapMin | deferred | - | `data/darklaunch/bot.savePointCapMin.json` | - |
 | dark-bot.savePointInPlace | deferred | - | `data/darklaunch/bot.savePointInPlace.json` | - |
-| dark-bot.savePointRiskPct | deferred | - | `data/darklaunch/bot.savePointRiskPct.json` | - |
 | sorcfields | deferred | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | arenagates | deferred | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`cmd/d2scenario/arenastats.go`<br>`cmd/d2scenario/arenastats_test.go`<br>`tools/provingground/bossarena.sh`<br>`data/gearTiers/sorceress.json`<br>`data/gearTiers/paladin.json`<br>`data/seeds/heldout.json`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/geartier_test.go`<br>`internal/scenario/setup_test.go`<br>`docs/probes/arena-gates-2026-12-04.md`<br>`docs/process/boss-arena.md`<br>`tools/provingground/golden/setup-played.tsv`<br>`cmd/d2scenario/seed_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/scenarios/loadout-atk.json` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -439,6 +437,9 @@
 | townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
+| snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
+| salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
+| snapkeep3 | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`docs/probes/snapkeep-promote-gap-2026-12-28.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -492,14 +493,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6b8dade1c8 12-28 15:11 `Merge agent/darkaudit1228: Merge branch 'main' into darkaudit1228` (darkaudit1228)
-- 43223ca77e 12-28 15:09 `Merge branch 'main' into darkaudit1228` (-)
-- 7f44eda2ba 12-28 15:06 `Merge agent/etherlive: etherlive: card for the live Ether credit-path drill` (etherlive)
-- 72d21d802a 12-28 14:54 `Merge agent/fablerev1228: fablerev1228: lane label` (fablerev1228)
-- df1da4c98c 12-28 14:34 `Merge agent/board-1228d: board1228d: card for the drift cleanup branch` (board-1228d)
-- 606583c036 12-28 14:04 `Merge agent/missiledodge-commons: Merge branch 'main' into missiledodge-commons` (missiledodge-commons)
-- f30c91704a 12-28 14:01 `Merge branch 'main' into missiledodge-commons` (-)
-- e24571c482 12-28 13:54 `Merge agent/missiledodge-hero: Merge branch 'main' into missiledodge-hero` (missiledodge-hero)
-- 833d4c810c 12-28 13:51 `Merge branch 'main' into missiledodge-hero` (-)
-- 9d9d626726 12-28 13:50 `Merge agent/amalever2: Merge branch 'main' into amalever2` (amalever2)
+- 9cb8eb6270 12-28 17:00 `Merge agent/dangerretire: dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c)` (dangerretire)
+- 90cce0aedf 12-28 16:42 `Merge agent/retireknobs: Merge branch 'main' into retireknobs` (retireknobs)
+- 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
+- c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
+- d8b55b59ed 12-28 16:31 `Merge origin/main into retireknobs; re-pin config hash fe2662d03e38 -> 69be50ed1e60` (-)
+- 5d830bab2c 12-28 16:31 `Merge branch 'main' into innername` (-)
+- 20352189eb 12-28 16:25 `Merge origin/main` (-)
+- 4efba62371 12-28 16:21 `Merge agent/escapeor: Merge branch 'main' into escapeor` (escapeor)
+- 3b84232776 12-28 16:19 `Merge branch 'main' into escapeor` (-)
+- 8c1c3c743d 12-28 16:18 `Merge agent/snapkeep3: Merge branch 'main' into snapkeep3` (snapkeep3)
 <!-- statusgen:end -->

@@ -13,7 +13,7 @@ import (
 func TestSoftcoreNeverLeavesWithATome(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		build := func(hardcore, tome, hostile bool) (*harness, *d2.Snapshot) {
-			h := dangerHarness(t, class, false)
+			h := dangerHarness(t, class)
 			h.f.SetHardcore(hardcore)
 			h.s.noTP = !tome
 			if hostile {
@@ -54,7 +54,7 @@ func TestFailedCastSoftKeepsTome(t *testing.T) {
 		for _, c := range []struct {
 			hardcore, tome, keeps bool
 		}{{false, true, true}, {true, true, false}} {
-			h := dangerHarness(t, class, false)
+			h := dangerHarness(t, class)
 			h.f.SetHardcore(c.hardcore)
 			h.s.noTP = !c.tome
 			if got := h.f.softKeepsTome(); got != c.keeps {

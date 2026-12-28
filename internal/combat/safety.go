@@ -132,7 +132,6 @@ type SafetyInput struct {
 	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
 	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
 	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
-	Danger          Danger  // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
 	Tune            env.CombatTuning
 }
 
@@ -398,9 +397,6 @@ func decideBase(in SafetyInput) SafetyAction {
 		if blocked, _ := in.castBlocked(); !blocked {
 			return TownPortal
 		}
-	}
-	if a, ok := dangerDecide(in, lp, heal, rejuv); ok {
-		return a
 	}
 	if a, ok := crowdDecide(in, lp, heal, rejuv); ok {
 		return a
