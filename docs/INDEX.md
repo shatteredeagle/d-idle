@@ -56,6 +56,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
 - [0044-lanes-first-revision.md](adr/0044-lanes-first-revision.md): 0044: Lanes, first revision: work is split by path into session lanes
 - [0045-bot-lane-split.md](adr/0045-bot-lane-split.md): 0045: The bot lane splits into bot (campaign and orchestration) and hero (combat and economy)
+- [0046-unlock-ladder-and-metaprogression.md](adr/0046-unlock-ladder-and-metaprogression.md): 0046: The unlock ladder: feats grant or open automation, gold and Ether buy it, the cap grows by boss feats
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -91,6 +92,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `grills/0007-unlock-ladder/`
 
+- [outcome.md](grills/0007-unlock-ladder/outcome.md): Grill 0007 outcome: the unlock ladder and metaprogression
 - [prebrief.md](grills/0007-unlock-ladder/prebrief.md): Prebrief for grill 0007: the unlock ladder and metaprogression (what the player earns, and how the idle...
 
 `grills/`
@@ -739,7 +741,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.0.md](releases/0.1.0.md): d.idle friends release 0.1.0 (status: RE-CUT 2026-11-12 (TASK-359, agent/cut010b) from main 0f049a66 with the lock-ordering fix (TASK-358); the...)
 - [0.1.1.md](releases/0.1.1.md): d.idle friends release 0.1.1 (status: BUILT AND VERIFIED on the worker host 2026-11-12 (card cut011, TASK-393), staged, NOT published, NOT sent....)
 - [0.1.10.md](releases/0.1.10.md): d.idle 0.1.10 (release candidate) (status: DRAFT, prepared 2026-12-16 on agent/rel0110; not tagged, not published. The notes of 0.1.9 stay in...)
-- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (preview) (status: preview (rc channel), to be built from tag didle-v0.1.11 on the rc channel; prepared 2026-12-27 on...)
+- [0.1.11.md](releases/0.1.11.md): d.idle 0.1.11 (preview) (status: published by the owner on 2026-12-27 as a pre-release: tag `didle-v0.1.11` on commit `e7d75780074b`, the...)
 - [0.1.2-drills.md](releases/0.1.2-drills.md): friends 0.1.2 pre-release drills (2026-11-14) (status: RUN, all four drills PASS. Tags: V = run and seen, S = read in source, U = not run. Run on the worker host...)
 - [0.1.2.md](releases/0.1.2.md): d.idle friends release 0.1.2 (status: BUILT AND STAGED 2026-11-14, NOT PUBLISHED, and the live drills have NOT run (they need docker with real...)
 - [0.1.3-drills.md](releases/0.1.3-drills.md): friends 0.1.3 pre-release drills (2026-11-15) (status: RUN, all drills PASS. Tags: V = run and seen, U = not run. Run on the worker host in its own docker...)
@@ -863,6 +865,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
 - [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux,...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
+- [ui-playcap.md](ui-playcap.md): UI: the play-time cap card (card uiplaycap, TASK-75999)
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 - [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
@@ -1193,6 +1196,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [ci-timing-breakdown-2026-12-27.md](process/ci-timing-breakdown-2026-12-27.md): CI timing, failure and queue breakdown, 2026-12-27 (status: current, 2026-12-27. Data base for one independent review of the CI (speed and resilience). No workflow or...)
 - [cifast-2026-12-27.md](process/cifast-2026-12-27.md): cifast: CI quick wins H1, H2, H3, H5, H7 (2026-12-27) (status: current. Card TASK-75984. Source: the Fable CI review of 2026-12-27 (H-numbers are its) and...)
+- [ciscope-2026-12-27.md](process/ciscope-2026-12-27.md): Path-scoped CI (ciscope, Fable item M1), 2026-12-27 (status: proposal plus tooling, 2026-12-27. The script and its tests are in the tree; the workflow change is a...)
 - [citestsplit-2026-12-27.md](process/citestsplit-2026-12-27.md): citestsplit: H6 split the `test` job into parallel jobs (2026-12-27) (status: proposal plus a patch for the owner to apply. Card TASK-76017. Source: the Fable CI review H6 and...)
 - [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
@@ -1227,7 +1231,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [didle-0.1.8-group1-status-2026-12-10.md](process/didle-0.1.8-group1-status-2026-12-10.md): d.idle 0.1.8 Group 1: status after decomp72, 75, 76, sealcheck and the held integration check (2026-12-10) (status: current, docs only (card g1status). Updates `docs/process/didle-0.1.8-group1-cards-2026-12-10.md`...)
 - [didle-0.1.8-plan.md](process/didle-0.1.8-plan.md): d.idle 0.1.8 release plan (status: plan, written 2026-12-10, refreshed 2026-12-10 (notes018b) from card results (S: read from the cards and...)
 - [didle-cut-0.1.7-from-rc.md](process/didle-cut-0.1.7-from-rc.md): Cutting d.idle 0.1.7 from the 0.1.6 rc code (2026-12-10) (status: analysis, docs only, nothing tagged, pushed or run. Tags: V = read or run this session (file, script or...)
-- [didle-promote-rc-to-stable.md](process/didle-promote-rc-to-stable.md): Promoting d.idle from rc to stable (checklist, 2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V...)
+- [didle-promote-rc-to-stable.md](process/didle-promote-rc-to-stable.md): Promoting d.idle from preview (rc) to stable (checklist, 2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
@@ -1692,6 +1696,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [g1-impact-paladin-2026-12-27.md](probes/g1-impact-paladin-2026-12-27.md): G1 impact note: Paladin carry-forward test, 2026-12-27 (status: verdict: must be re-run; confirmation by lane-hero and lane-bot pending.)
 - [g1-paladin-current-tip-2026-12.md](probes/g1-paladin-current-tip-2026-12.md): G1 Paladin reading on the current tip, 2026-12-22
 - [g1-recert-meaning-2026-12-10.md](probes/g1-recert-meaning-2026-12-10.md): What the G1 recertification claims, and whether tonight's rows can pass (2026-12-10) (status: current, docs only, nothing run (card g1meaning). Tags: V = read in the named file or `ps`/`ls` this...)
+- [g1-sorceress-2026-12-27.md](probes/g1-sorceress-2026-12-27.md): G1 Sorceress reading on pin d07a200e9c, 2026-12-27
 - [gate-precheck-group1-2026-12-11.md](probes/gate-precheck-group1-2026-12-11.md): Gate precheck, held Group 1 stack (2026-12-11)
 - [gidbinn-guardian-verification-2026-12-11.md](probes/gidbinn-guardian-verification-2026-12-11.md): Verification: the Gidbinn guardian roll PR candidate (2026-12-11) (status: current (card gidgverify, docs only). Independent verification of prnext2 (task-55400): trace...)
 - [gidbinn-pr-verification-2026-12-10.md](probes/gidbinn-pr-verification-2026-12-10.md): Gidbinn drop trigger PR candidate: independent verification (2026-12-10) (status: current (card gidverify, Opus verifier, docs only). Subject: card gidpr (task-50800), draft...)

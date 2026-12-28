@@ -15,6 +15,8 @@ import '../theme/typography.dart';
 import 'section_bits.dart';
 import '../state/health_model.dart';
 import '../state/pause_model.dart';
+import '../state/playcap_model.dart';
+import 'playcap_card.dart';
 import 'health_strip.dart';
 import 'whyline.dart' show worstOf;
 import 'quest_strip.dart';
@@ -35,6 +37,7 @@ class LivePanel extends StatelessWidget {
     this.video,
     this.progress,
     this.pause,
+    this.playcap,
     this.whyline,
     this.away,
     this.unlocks,
@@ -43,6 +46,9 @@ class LivePanel extends StatelessWidget {
 
   /// The Pause/Resume control; null leaves it out (tests, a bot without the route).
   final PauseModel? pause;
+
+  /// The play-time cap card (card uiplaycap); null leaves it out. The glance row `playcap:parked` supplies the hint.
+  final PlayCapModel? playcap;
 
   /// The game video (VideoPanel); null leaves it out (tests, a bot without video wiring).
   final Widget? video;
@@ -162,6 +168,16 @@ class LivePanel extends StatelessWidget {
       ],
       _header(t, h, dim),
       if (pause != null) _PauseBar(model: pause!),
+      if (playcap != null)
+        PlayCapCard(
+          model: playcap!,
+          hint:
+              [
+                for (final n in vm.needs)
+                  if (n.id == 'playcap:parked') n.sub,
+              ].firstOrNull ??
+              '',
+        ),
       gap,
       Text(
         h.activity,
