@@ -15,6 +15,8 @@
 9. Press Publish (0.1.10 went out with the pre-release flag off: check the flag).
 10. Bump `release/release.json` (0.1.11, seq 12) and the pins through a PR.
 
+**Published 2026-12-27 (owner):** steps 7 (tag `didle-v0.1.11` on `e7d75780074b`) and 9 (Publish, as a pre-release) are done; the post-publish steps are in the section "Post-publish" at the end. Steps 1 to 6 and 8 and 10 are not re-checked here (U).
+
 ## 0. Read this first (the three things that can bite)
 
 1. **Signing is unattended.** The environment `app-release` holds the secret `D2SIGN_PRIVATE_KEY` and has NO required reviewer (V: `gh api .../environments/app-release` today shows one protection rule, `branch_policy`, nothing else). So the `sign` job runs without a person the moment a tag `didle-v*` exists. What limits it: only a repository admin can create such a tag (V: ruleset "didle release tags", rules creation/update/deletion/non_fast_forward, only bypass actor is the Admin role). It is the owner's key and tag, but a stray tag still signs. Recommended before the real tag: Settings, Environments, app-release, Required reviewers (owner). The draft release is still only a draft: a person presses Publish.
@@ -154,3 +156,8 @@ Legend: A = an agent (branch, no publishing), O = the owner, W = the workflow (r
 - Whether the update 0.1.10 to 0.1.11 works on a real machine (never run for any version since 0.1.6).
 - Branch protection details beyond the API reply above.
 - The aggregated count of earned Andariel kills in the lab cache (section 3).
+
+## 6. Post-publish (open; nothing below has been run)
+1. Publish check: run `tools/didle-publish-check.sh didle-v0.1.11` once it is on main (the script lands with card pubcheck). Paste its output into the card.
+2. Update drill G5, on a real rc install of 0.1.10 (the owner's machine): run `didle --update --check`, then do the update itself (Settings, Updates, Check now, or `didle --update`). Write the result into `docs/probes/` as the G5 evidence (command block: cut-0.1.7-owner-checklist section 1, adapted to the 0.1.10 install).
+3. dmg Gatekeeper test on the Neo (the owner's laptop, by hand): download `d.idle-0.1.11.dmg` from the release, open it, drag the app out and launch it; Gatekeeper must accept it without a "cannot be verified" warning. The notarization job passed, but nobody has launched the dmg from a download (U).
