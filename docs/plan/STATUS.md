@@ -50,6 +50,7 @@
 | clsfix | deferred | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | ghcrpublish | deferred | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | updboot | deferred | - | `cmd/didleboot`<br>`docs/self-update-drill.md`<br>`deploy/d2d-container/Dockerfile.d2d`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/update_image_test.go`<br>`internal/selfupdate`<br>`tools/release` | - |
+| updkey | deferred | - | `docs/self-update-keys.md` | - |
 | dark-bot.arbiterControl | deferred | - | `data/darklaunch/bot.arbiterControl.json` | - |
 | dark-bot.arbiterFamilies | deferred | - | `data/darklaunch/bot.arbiterFamilies.json` | - |
 | dark-bot.checkpointEnable | deferred | - | `data/darklaunch/bot.checkpointEnable.json` | - |
@@ -179,8 +180,6 @@
 | andyrecert | deferred | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert.py`<br>`tools/provingground/andyrecert_test.py`<br>`data/seeds/heldout.d/andyrecert.json`<br>`docs/probes/andyrecert-runbook.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | stashany | deferred | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
-| w-act3 | deferred | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
-| w-act4 | deferred | - | `internal/saves/progress.go`<br>`internal/saves/saves_test.go`<br>`internal/cheat/save_progress.go`<br>`internal/task/act4.go`<br>`internal/task/act45_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_room_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/hops_act4_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`docs/saves.md`<br>`docs/act5.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | abmerc | deferred | - | `tools/ab/prep`<br>`tools/ab/mercrun.sh`<br>`tools/ab/mercab.sh`<br>`tools/ab/mercan.py`<br>`tools/ab/test_mercan.py`<br>`docs/ab-merc.md`<br>`docs/ab-design.md`<br>`docs/backlog-howto.md` | - |
 | support | deferred | - | `internal/support`<br>`internal/watch/supportapi.go`<br>`internal/watch/supportapi_test.go`<br>`internal/watch/web/supportui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/funwire.go`<br>`internal/watch/http_view.go`<br>`internal/watch/supportui_test.go`<br>`cmd/d2bot/supportwire_test.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots`<br>`tools/uishots.sh`<br>`tools/friendpack/compose.yml`<br>`tools/friendpack/install.sh`<br>`docs/friend-guide.md`<br>`docs/process/leakcheck-allow.txt`<br>`cmd/d2supportrecv`<br>`cmd/d2bot/supportwire.go`<br>`docs/support-bundle.md` | - |
@@ -309,7 +308,6 @@
 | effcfghelp | proposed | - | `cmd/effcfg/main.go` | - |
 | drillwinvet | proposed | - | `cmd/d2drill/` | - |
 | necrokitlive | proposed | - | `tools/probes/necrokitlive.md` | - |
-| codegraphdoc | deferred | - | `docs/process/codegraph-verdict-2026-12-22.md` | - |
 | epiclabels | proposed | - | `backlog/tasks/` | - |
 | beltlift | proposed | - | `internal/town/beltlift_test.go` | - |
 | cgdecision | deferred | - | `docs/agents/codegraph.md` | - |
@@ -387,7 +385,6 @@
 | groom1224 | deferred | - | `docs/research/backlog-groom-2026-12-24.md` | - |
 | pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
-| adrglossary1224 | deferred | - | `docs/decisions.md`<br>`GLOSSARY.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
 | mercstatsrc | proposed | - | `internal/d2dsrc/items.go`<br>`internal/d2dsrc/items_test.go` | - |
@@ -440,6 +437,11 @@
 | snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
 | salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
 | snapkeep3 | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`docs/probes/snapkeep-promote-gap-2026-12-28.md` | - |
+| playsession4h | proposed | - | `backlog/tasks` | - |
+| andretreat | proposed | - | `internal/boss/encounter.go` | - |
+| kitfloor | proposed | - | `internal/bot/kitrelax.go` | - |
+| slsafety | proposed | - | `internal/boss/encounter.go` | - |
+| classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -493,6 +495,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
 - 79962f6791 12-28 18:22 `Merge agent/armsdb: armsdb: derived arm database spike, comparison and recommendation` (armsdb)
 - afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
 - 9739164949 12-28 17:13 `Merge agent/deathpause30: Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (deathpause30)
@@ -502,5 +505,4 @@
 - 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
 - c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
 - d8b55b59ed 12-28 16:31 `Merge origin/main into retireknobs; re-pin config hash fe2662d03e38 -> 69be50ed1e60` (-)
-- 5d830bab2c 12-28 16:31 `Merge branch 'main' into innername` (-)
 <!-- statusgen:end -->

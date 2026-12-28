@@ -2073,6 +2073,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - deathpause30: bot.deathPauseResumeMin ships at 30 (owner 2026-12-28), config hash moves once (TASK-76105, merged 2026-12-28, acceptance 3 of 4): bot.deathPauseResumeMin default 0 -> 30 (owner 2026-12-28); config_hash b05d8030615d -> 7bdc7dbedd7f re-pinned; ledger row default-on; lab arms already carry =30, none needed a pin to 0; merged, not verified live <!--sg:agent/deathpause30-->
 - drifttriage1228: triage of Verify and owner-waiting cards (TASK-76106, merged 2026-12-28, acceptance 2 of 2): docs only, merged, not verified live <!--sg:agent/drifttriage1228-->
 - armsdb: derived arm database spike (TASK-76107, merged 2026-12-28, acceptance 2 of 2): spike built, 167 of 168 published cells reproduced by SQL (one published median wrong), recommend keep as derived file; not verified live (offline read of the corpus, no game) <!--sg:agent/armsdb-->
+- triageans: apply the 22 owner answers of the 2026-12-28 drift triage (TASK-76108, merged 2026-12-28, acceptance 0 of 0): DONE: 22 owner answers applied, docs only, merged not verified live <!--sg:agent/board-triageans-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

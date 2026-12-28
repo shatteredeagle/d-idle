@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
+backlog/tasks  user  playsession4h
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
@@ -162,6 +163,7 @@ cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/didlebundle/main.go  credit-runner  shipwire
 cmd/didlebundle/main_test.go  credit-runner  shipwire
+cmd/effcfg/main.go  credit-runner  classhash
 cmd/effcfg/main.go  credit-runner  effcfghelp
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/doorbench/variants.json  credit-runner  arenarow
@@ -242,6 +244,8 @@ internal/attempt/attempt.go  credit-runner  attemptcause
 internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
+internal/boss/encounter.go  credit-runner  andretreat
+internal/boss/encounter.go  credit-runner  slsafety
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
@@ -264,6 +268,7 @@ internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
+internal/bot/kitrelax.go  credit-runner  kitfloor
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
