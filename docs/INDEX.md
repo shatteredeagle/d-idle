@@ -786,7 +786,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [roamspacing.md](roamspacing.md): Roam coverage spacing (TASK-301) (status: CURRENT. Tags: V = measured (log read-only, or the simulator run in this worktree on the worker host), S =...)
 - [running.md](running.md): How to run d.idle (status: current as of 2026-11-01 (card readmedocs; Teleport and `--build` note added by card capdocs). Every...)
 - [safety-latency.md](safety-latency.md): Safety latency and cancellation latency (status: current (card reflex1a, 2026-11-26). Source: docs/research/fable-logic-review-2026-11-25.md sections 3.1...)
-- [savings-pot.md](savings-pot.md): The savings pot (ADR 0046, owner pricing 2026-12-27) (status: current. Engine built (card savingspot); the bot wiring and the spend side are card ladderpayer.)
+- [savings-pot.md](savings-pot.md): The savings pot (ADR 0046, owner pricing 2026-12-27) (status: current. Engine built (card savingspot); wired by card ladderpayer (`cmd/d2bot/automationpay.go`: feed...)
 - [scenarios.md](scenarios.md): Scenario corpus
 - [self-update-client.md](self-update-client.md): Self-update client (Tier 2, part 2) (status: CURRENT for the code; nothing here has run against real GitHub or in a real container. Design:...)
 - [self-update-didle.md](self-update-didle.md): Stand-alone release workflow and the user's setup steps (status: DRAFT, inert (card upd7ci). Workflow `.github/workflows/didle-release.yml` has never run on GitHub (U)....)

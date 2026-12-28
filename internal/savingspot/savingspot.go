@@ -124,6 +124,19 @@ func (p *Pot) add(kind string, n int, key, note string, now time.Time) (bool, er
 	return err == nil, err
 }
 
+// Has says whether the key is already booked (a spend that went through before a crash).
+func (p *Pot) Has(key string) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	es, _ := p.read()
+	for _, e := range es {
+		if e.Key == key {
+			return true
+		}
+	}
+	return false
+}
+
 // Credit adds n to the pot once per key. It reports whether a line was written.
 func (p *Pot) Credit(key string, n int, note string, now time.Time) (bool, error) {
 	p.mu.Lock()
