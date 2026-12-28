@@ -410,6 +410,9 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                     unlocks: sv.unlocks == null
                         ? null
                         : UnlocksPanel(model: sv.unlocks!),
+                    unlockChip: sv.unlocks == null
+                        ? null
+                        : UnlockChip(model: sv.unlocks!),
                   ),
                 ),
                 'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
