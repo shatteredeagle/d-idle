@@ -1,7 +1,7 @@
 ---
 id: TASK-76031
 title: 'g1sorc: G1 Sorceress probe doc (8 of 10 earned, pin d07a200e9c)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T23:46:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/probes/g1-sorceress-2026-12-27.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 00:00'
 ---
 
 ## Description
