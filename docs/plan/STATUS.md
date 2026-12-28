@@ -493,7 +493,6 @@
 | andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
-| firstrunnative | proposed | - | `ui/lib/panels/onboarding.dart` | - |
 | loadoutedit | proposed | - | `ui/lib/panels/hero_section.dart` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
@@ -548,6 +547,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ffc5df946c 12-27 20:36 `Merge agent/firstrunnative: Merge branch 'main' into firstrunnative` (firstrunnative)
+- 3671e26bef 12-27 20:33 `Merge branch 'main' into firstrunnative` (-)
 - 228d7ed79c 12-27 20:27 `Merge agent/tidynative: Merge branch 'main' into tidynative` (tidynative)
 - d3a3fcc5c1 12-27 20:27 `Merge agent/ptsnative: Merge branch 'main' into ptsnative` (ptsnative)
 - 83287cc00e 12-27 20:27 `Merge agent/nextunlockchip: Merge branch 'main' into nextunlockchip` (nextunlockchip)
@@ -556,6 +557,4 @@
 - af293a4eb4 12-27 20:22 `Merge branch 'main' into ptsnative` (-)
 - 293e3dd5ec 12-27 20:22 `Merge branch 'main' into nextunlockchip` (-)
 - 4fe0c3bc75 12-27 20:22 `Merge branch 'main' into uigoldfix` (-)
-- a98eb955ad 12-27 20:21 `Merge agent/impactsorc: Merge branch 'main' into impactsorc` (impactsorc)
-- 1340f68d05 12-27 20:20 `Merge branch 'main' into impactsorc` (-)
 <!-- statusgen:end -->

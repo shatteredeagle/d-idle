@@ -551,7 +551,6 @@ tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/away.dart  live-agent  capresume
 ui/lib/panels/hero_section.dart  live-agent  loadoutedit
-ui/lib/panels/onboarding.dart  live-agent  firstrunnative
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient

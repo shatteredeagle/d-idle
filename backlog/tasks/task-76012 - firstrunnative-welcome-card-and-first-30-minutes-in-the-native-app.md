@@ -1,7 +1,7 @@
 ---
 id: TASK-76012
 title: 'firstrunnative: welcome card and first 30 minutes in the native app'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:03:00Z'
@@ -30,6 +30,7 @@ owns:
   - "ui/test/goldens/linux/onboarding_welcome.png"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 01:33'
 ---
 
 ## Description
