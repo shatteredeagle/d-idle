@@ -60,8 +60,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1762 | 1310 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-22 Agency, ladder and epics | 63 | 38 | 0 | 0 | 3 | 0 | 6 | 60% | 2026-12-28 | 109 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
+| (none) no milestone | 1766 | 1314 | 1 | 0 | 180 | 0 | 138 | 74% | 2026-12-28 | 574 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| m-22 Agency, ladder and epics | 69 | 42 | 0 | 0 | 5 | 0 | 6 | 61% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-14 Proving Ground and lab | 260 | 199 | 0 | 0 | 16 | 0 | 36 | 77% | 2026-12-27 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 8 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |

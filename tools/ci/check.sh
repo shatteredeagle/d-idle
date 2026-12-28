@@ -14,7 +14,13 @@ go_gate() {
   [ -n "$out" ] && bad "gofmt differs:"$'\n'"$out"
   # --- vet ---
   # PKGS (go list style, space separated) narrows vet to the scope of tools/ci/ciscope.py; unset means the whole repo.
-  go vet ${PKGS:-./...} || bad "go vet"
+  # Build-tag-only packages (tools/rigs/*, //go:build rigs) are dropped from a scoped list: go vet on one fails with 'build constraints exclude all Go files'.
+  local pk=${PKGS:-./...}
+  if [ "$pk" != "./..." ]; then
+    pk=$(python3 -I tools/ci/ciscope.py --filter $pk) || { echo "FAIL: ciscope --filter"; bad "go vet"; return; }
+    [ -n "$pk" ] || { echo "scoped vet: no package with Go files under the default tags"; return; }
+  fi
+  go vet $pk || bad "go vet"
 }
 if [ "${1:-}" = "--go-only" ]; then
   go_gate
