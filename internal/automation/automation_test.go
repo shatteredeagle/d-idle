@@ -1,6 +1,8 @@
 package automation
 
 import (
+	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -336,5 +338,126 @@ func TestParseRejectsBadKindsAndEdges(t *testing.T) {
 	}
 	if _, err := Parse(row(`,"kind":"grant"`)); err != nil {
 		t.Errorf("a valid pair: %v", err)
+	}
+}
+
+type fakePayer struct {
+	gold, ether int
+	keys        map[string]bool
+	calls       int
+}
+
+func (f *fakePayer) PayGold(_ context.Context, n int, order string) error {
+	f.calls++
+	if f.keys[order] {
+		return nil
+	}
+	if f.gold < n {
+		return errors.New("short on gold")
+	}
+	f.gold -= n
+	f.keys[order] = true
+	return nil
+}
+
+func (f *fakePayer) SpendEther(key string, n int) error {
+	f.calls++
+	if f.keys[key] {
+		return nil
+	}
+	if f.ether < n {
+		return errors.New("short on ether")
+	}
+	f.ether -= n
+	f.keys[key] = true
+	return nil
+}
+
+func buyGate(t *testing.T, hero string) (*Gate, *Ledger, string) {
+	t.Helper()
+	dir := t.TempDir()
+	cat, err := Shipped()
+	if err != nil {
+		t.Fatal(err)
+	}
+	led := &Ledger{Path: filepath.Join(dir, LedgerFile)}
+	g := NewGate(cat, led, func() string { return hero }, "", func(string) string { return "" })
+	g.Buys = &Purchases{Path: filepath.Join(dir, PurchasesFile)}
+	return g, led, dir
+}
+
+// ADR 0046 items 2 and 3: a feat opens a buy row for every hero; gold buys it for the hero who pays, Ether for the account;
+// a short wallet buys nothing; a retry pays once; another hero does not inherit a gold purchase.
+func TestBuyRowGoldAndEther(t *testing.T) {
+	g, led, dir := buyGate(t, "Anna")
+	p := &fakePayer{gold: 12000, ether: 12, keys: map[string]bool{}}
+	ctx := context.Background()
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now()); err != ErrNotOpen {
+		t.Fatalf("closed row: %v", err)
+	}
+	led.Record("Zed", Feat{Kind: "boss_killed", Boss: "andariel"}, false, time.Now()) // another hero of the account did the feat
+	if st := statusOf(g, "auto_vault_tidy"); !st.Open || st.Unlocked {
+		t.Fatalf("any hero's feat opens it for every hero: %+v", st)
+	}
+	if _, err := g.Buy(ctx, "auto_quests", "gold", p, time.Now()); err != ErrNotBuyable {
+		t.Errorf("grant row: %v", err)
+	}
+	if _, err := g.Buy(ctx, "nope", "gold", p, time.Now()); err != ErrUnknownRow {
+		t.Errorf("unknown: %v", err)
+	}
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "silver", p, time.Now()); err != ErrNoPrice {
+		t.Errorf("no such currency: %v", err)
+	}
+	short := &fakePayer{gold: 5, keys: map[string]bool{}}
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", short, time.Now()); err == nil || statusOf(g, "auto_vault_tidy").Unlocked {
+		t.Fatalf("a short wallet must buy nothing: %v", err)
+	}
+	r, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now())
+	if err != nil || r.Amount != 10000 || r.Scope != "hero" || p.gold != 2000 {
+		t.Fatalf("gold buy: %+v %v gold left %d", r, err, p.gold)
+	}
+	if st := statusOf(g, "auto_vault_tidy"); !st.Unlocked || st.Scope != ScopeHero || !st.Active || g.Knobs()["loot.vaultTidyAuto"] != 1 {
+		t.Fatalf("bought: %+v", st)
+	}
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now()); err != ErrAlreadyOwn {
+		t.Errorf("second buy: %v", err)
+	}
+	// A crash between the payment and the ledger line: the retry pays once (the key books once).
+	os.Remove(filepath.Join(dir, PurchasesFile))
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", p, time.Now()); err != nil || p.gold != 2000 {
+		t.Fatalf("retry paid again: %v gold %d", err, p.gold)
+	}
+	// Another hero has not bought it; Ether buys it for the account, so every hero has it.
+	g2 := NewGate(g.Cat, led, func() string { return "Bea" }, "", func(string) string { return "" })
+	g2.Buys = g.Buys
+	if st := statusOf(g2, "auto_vault_tidy"); st.Unlocked || !st.Open {
+		t.Fatalf("a gold buy is the hero's: %+v", st)
+	}
+	if _, err := g2.Buy(ctx, "auto_vault_tidy", "ether", p, time.Now()); err != nil || p.ether != 2 {
+		t.Fatalf("ether buy: %v ether %d", err, p.ether)
+	}
+	g3 := NewGate(g.Cat, led, func() string { return "Cyd" }, "", func(string) string { return "" })
+	g3.Buys = g.Buys
+	if st := statusOf(g3, "auto_vault_tidy"); !st.Unlocked || st.Scope != ScopeAccount {
+		t.Fatalf("ether is account-wide: %+v", st)
+	}
+	if _, err := g.Buy(ctx, "auto_vault_tidy", "gold", nil, time.Now()); err != ErrAlreadyOwn {
+		t.Errorf("owned beats no payer: %v", err)
+	}
+}
+
+func TestBuyNeedsHeroPayerAndOffDev(t *testing.T) {
+	g, led, _ := buyGate(t, "")
+	led.Record("Zed", Feat{Kind: "boss_killed", Boss: "andariel"}, false, time.Now())
+	p := &fakePayer{gold: 99999, ether: 99, keys: map[string]bool{}}
+	if _, err := g.Buy(context.Background(), "auto_vault_tidy", "gold", p, time.Now()); err != ErrNoHero || p.calls != 0 {
+		t.Errorf("gold needs a hero: %v", err)
+	}
+	if _, err := g.Buy(context.Background(), "auto_vault_tidy", "ether", nil, time.Now()); err != ErrNoPayer {
+		t.Errorf("no payer: %v", err)
+	}
+	g.Dev = true
+	if _, err := g.Buy(context.Background(), "auto_vault_tidy", "ether", p, time.Now()); err != ErrDevUnlocked {
+		t.Errorf("dev: %v", err)
 	}
 }
