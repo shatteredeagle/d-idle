@@ -41,3 +41,6 @@ Done when: predicate as KS, test on two classes.
 <!-- AC:BEGIN -->
 - [ ] #1 Predicate as KS Globals.js:815-840, no consent step, two-class test
 <!-- AC:END -->
+
+## Note (lane-bot, 2026-12-27)
+Its feat and data nodes now exist as planned nodes in `data/unlocks/automations.json`: `difficulty_step_nm` (Baal Normal feat) and `difficulty_step_hell` (Baal Nightmare feat), card diffstepnodes. The engine is still this card (deferred); the gate never lays knobs for a planned node.

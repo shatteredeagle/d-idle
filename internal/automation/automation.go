@@ -67,9 +67,13 @@ type Automation struct {
 	Knobs      map[string]float64 `json:"knobs"`                 // laid into the hero's tuning while the automation is unlocked and switched on
 }
 
+// StatePlanned is the state of every planned node: no engine, never unlocked, bought or laid (the wire says "planned").
+const StatePlanned = "planned"
+
 // Planned is a deferred automation of ADR 0046 item 6: a node of the tree with no feature behind it yet. It lays no knob, is
 // never unlocked or bought, and ships its real row with its feature card.
 type Planned struct {
+	State      string   `json:"state,omitempty"` // "planned" (the only value; Parse fills it): the tree draws a node with no engine behind it
 	ID         string   `json:"id"`
 	Title      string   `json:"title"`
 	Teaser     string   `json:"teaser"`
@@ -139,7 +143,7 @@ func Parse(b []byte) (Catalog, error) {
 		}
 		seen[a.ID] = true
 	}
-	for _, p := range c.Planned {
+	for i, p := range c.Planned {
 		switch {
 		case p.ID == "" || p.Title == "" || p.Teaser == "":
 			return c, fmt.Errorf("automation: a planned entry lacks id, title or teaser: %+v", p)
@@ -149,6 +153,10 @@ func Parse(b []byte) (Catalog, error) {
 		if err := checkNode(p.ID, p.Feat, false, p.Kind, p.Branch, p.Prices, p.Pos); err != nil {
 			return c, err
 		}
+		if p.State != "" && p.State != StatePlanned {
+			return c, fmt.Errorf("automation: planned entry %q has state %q, want %q", p.ID, p.State, StatePlanned)
+		}
+		c.Planned[i].State = StatePlanned
 		seen[p.ID] = true
 	}
 	if err := checkEdges(c, seen); err != nil {
