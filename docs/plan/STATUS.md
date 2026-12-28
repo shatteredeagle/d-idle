@@ -440,6 +440,7 @@
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
 | snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
+| salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -493,14 +494,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 277c14b169 12-28 16:10 `Merge agent/portalguard: Merge branch 'main' into portalguard` (portalguard)
+- cb3db0a57b 12-28 16:08 `Merge branch 'main' into portalguard` (-)
+- fda7afbccb 12-28 16:02 `Merge agent/salerelease: Merge branch 'main' into salerelease` (salerelease)
+- 313ac59d10 12-28 15:48 `Merge branch 'main' into portalguard` (-)
+- 2af0443b9b 12-28 15:48 `Merge branch 'main' into salerelease` (-)
 - b79d80da27 12-28 15:47 `Merge agent/g1necro3: Merge branch 'main' into g1necro3` (g1necro3)
 - c87a8d366d 12-28 15:44 `Merge branch 'main' into g1necro3` (-)
 - 5fe350eabf 12-28 15:37 `Merge agent/darkdec1228: Merge branch 'main' into darkdec1228` (darkdec1228)
 - 4eaecf4890 12-28 15:37 `Merge agent/snapkeep2: Merge branch 'main' into snapkeep2` (snapkeep2)
 - fc9167703c 12-28 15:34 `Merge branch 'main' into darkdec1228` (-)
-- 59611f80d7 12-28 15:34 `Merge branch 'main' into snapkeep2` (-)
-- 86543ae1ce 12-28 15:21 `Merge branch 'main' into darkdec1228` (-)
-- be2c82c87f 12-28 15:21 `Merge branch 'main' into snapkeep2` (-)
-- 01e4f468fa 12-28 15:18 `Merge agent/evmatrix: Merge branch 'main' into evmatrix` (evmatrix)
-- 657857cea5 12-28 15:17 `Merge agent/ownerdec1228: Merge branch 'main' into ownerdec1228` (ownerdec1228)
 <!-- statusgen:end -->
