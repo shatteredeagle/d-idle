@@ -1,7 +1,7 @@
 ---
 id: TASK-76107
 title: 'armsdb: derived arm database spike'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:13:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: 'spike built, 167 of 168 published cells reproduced by SQL (one published median wrong), recommend keep as derived file; not verified live (offline read of the corpus, no game)'
 evidence: 'python3 -I tools/provingground/armsdb.py build + query lever/g1; python3 -m unittest tools/provingground/armsdb_test.py; docs/probes/armsdb-spike-2026-12-28.md'
+updated_date: '2026-12-28 23:14'
 ---
 
 ## Description

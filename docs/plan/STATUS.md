@@ -493,6 +493,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 79962f6791 12-28 18:22 `Merge agent/armsdb: armsdb: derived arm database spike, comparison and recommendation` (armsdb)
 - afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
 - 9739164949 12-28 17:13 `Merge agent/deathpause30: Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (deathpause30)
 - f291a5aa29 12-28 17:07 `Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (-)
@@ -502,5 +503,4 @@
 - c6ad383661 12-28 16:35 `Merge agent/innername: Merge branch 'main' into innername` (innername)
 - d8b55b59ed 12-28 16:31 `Merge origin/main into retireknobs; re-pin config hash fe2662d03e38 -> 69be50ed1e60` (-)
 - 5d830bab2c 12-28 16:31 `Merge branch 'main' into innername` (-)
-- 20352189eb 12-28 16:25 `Merge origin/main` (-)
 <!-- statusgen:end -->
