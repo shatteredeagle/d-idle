@@ -5,6 +5,7 @@ import (
 	"errors"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -159,21 +160,28 @@ func TestBuyPayerEther(t *testing.T) {
 
 func TestSavingsFeedFromSnapshots(t *testing.T) {
 	pot := &savingspot.Pot{Path: filepath.Join(t.TempDir(), savingspot.FileName)}
-	gold := 1000
+	var gold, reads atomic.Int64 // read by the feed's goroutine, written here
+	gold.Store(1000)
 	f := &savingspot.Feed{Pot: pot, RatePct: 10}
-	snap := func() *d2.Snapshot { return &d2.Snapshot{Player: &d2.Player{Gold: gold / 2, StashGold: gold - gold/2}} }
+	snap := func() *d2.Snapshot {
+		reads.Add(1)
+		g := int(gold.Load())
+		return &d2.Snapshot{Player: &d2.Player{Gold: g / 2, StashGold: g - g/2}}
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	startSavings(ctx, f, snap, 5*time.Millisecond, nil)
-	time.Sleep(30 * time.Millisecond) // the baseline reading
-	gold = 1400                       // +400 income
-	deadline := time.Now().Add(5 * time.Second)
-	for time.Now().Before(deadline) {
-		if b, _ := pot.Balance(); b == 40 {
-			return
+	waitFor := func(what string, ok func() bool) {
+		t.Helper()
+		deadline := time.Now().Add(5 * time.Second)
+		for !ok() {
+			if time.Now().After(deadline) {
+				t.Fatalf("timed out waiting for %s", what)
+			}
+			time.Sleep(2 * time.Millisecond)
 		}
-		time.Sleep(10 * time.Millisecond)
 	}
-	b, _ := pot.Balance()
-	t.Fatalf("pot %d, want 40 (10 percent of +400)", b)
+	waitFor("the baseline reading", func() bool { return reads.Load() >= 2 })
+	gold.Store(1400) // +400 income
+	waitFor("10 percent of +400 in the pot", func() bool { b, _ := pot.Balance(); return b == 40 })
 }
