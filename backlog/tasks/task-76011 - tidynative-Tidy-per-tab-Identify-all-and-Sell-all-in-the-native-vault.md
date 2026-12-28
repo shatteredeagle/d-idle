@@ -1,7 +1,7 @@
 ---
 id: TASK-76011
 title: 'tidynative: Tidy, per-tab Identify all and Sell all in the native vault'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T21:03:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "VaultBulkBar (Tidy, Identify all, Sell all for the open tab) gated by act of GET /api/vault; widget tests + Linux golden; verified live: no (fixture-backed, Mac goldens not run)"
 evidence: "cd ui; flutter test test/vault_*.dart test/uiresp4_vault_test.dart; flutter analyze"
+updated_date: '2026-12-28 01:22'
 ---
 
 ## Description
