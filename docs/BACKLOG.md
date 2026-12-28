@@ -2064,6 +2064,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - snapkeep2: evidence for TASK-75898 AC2 (corpus holds an Earned save per class and milestone reached) (TASK-76092, merged 2026-12-28, acceptance 1 of 1): docs/probes/snapkeep-corpus-2026-12-28.md: class x milestone table, gaps listed, drain test all ok (stopped arm not promoted), verdict AC2 partly met; read-only, not a live run <!--sg:agent/snapkeep2-->
 - darkdec1228: ledger notes for the 2026-12-28 owner decisions (TASK-76098, merged 2026-12-28, acceptance 1 of 1): ledger notes written for 10 rows, darkMarks by_design; check.py --strict ok; docs only, not live <!--sg:agent/darkdec1228-->
 - g1necro3: Necro impact note verdict line matches the gate check (stays valid) (TASK-76104, merged 2026-12-28, acceptance 1 of 1): verdict lines now say stays valid; tools/didle-gate-check.sh didle-v0.1.11 shows G1 Necromancer MET at this tip (G1 row MISSING only for Amazon and Barbarian) <!--sg:agent/g1necro3-->
+- salerelease: a queued vault sale ends failed and frees its records when the sale is off (r1128-14-M3) (TASK-76094, merged 2026-12-28, acceptance 0 of 3): not started: card only <!--sg:agent/salerelease-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
