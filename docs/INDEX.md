@@ -56,6 +56,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
 - [0044-lanes-first-revision.md](adr/0044-lanes-first-revision.md): 0044: Lanes, first revision: work is split by path into session lanes
 - [0045-bot-lane-split.md](adr/0045-bot-lane-split.md): 0045: The bot lane splits into bot (campaign and orchestration) and hero (combat and economy)
+- [0046-unlock-ladder-and-metaprogression.md](adr/0046-unlock-ladder-and-metaprogression.md): 0046: The unlock ladder: feats grant or open automation, gold and Ether buy it, the cap grows by boss feats
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -91,6 +92,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `grills/0007-unlock-ladder/`
 
+- [outcome.md](grills/0007-unlock-ladder/outcome.md): Grill 0007 outcome: the unlock ladder and metaprogression
 - [prebrief.md](grills/0007-unlock-ladder/prebrief.md): Prebrief for grill 0007: the unlock ladder and metaprogression (what the player earns, and how the idle...
 
 `grills/`

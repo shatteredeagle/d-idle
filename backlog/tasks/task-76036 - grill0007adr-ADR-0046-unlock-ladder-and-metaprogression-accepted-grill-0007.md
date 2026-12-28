@@ -1,7 +1,7 @@
 ---
 id: TASK-76036
 title: 'grill0007adr: ADR 0046 unlock ladder and metaprogression accepted (grill 0007)'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-28T00:42:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/grills/0007-unlock-ladder/outcome.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 00:50'
 ---
 
 ## Description
