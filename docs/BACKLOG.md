@@ -2057,6 +2057,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fablerev1228: audit of fable review items against main (TASK-76086, merged 2026-12-28, acceptance 1 of 1): docs only, merged, not verified live <!--sg:agent/fablerev1228-->
 - etherlive: live Ether credit-path drill on a non-measured sandbox hero (lab) (TASK-76087, merged 2026-12-28, acceptance 0 of 4): not started: card only <!--sg:agent/etherlive-->
 - darkaudit1228: dark ledger audit report, 45 rows by verdict (TASK-76091, merged 2026-12-28, acceptance 2 of 2): docs only, merged, not verified live <!--sg:agent/darkaudit1228-->
+- g1necro2: Necromancer impact note re-run at current main (missiledodge retirement) (TASK-76090, merged 2026-12-28, acceptance 1 of 1): Note re-run at origin/main e4843819f3: Necro row hash moved 2a03d1f7653c to c5ee7b16c7f8 only because the default-0 knob combat.missileDodge left the dump; verdict valid as behaviour-neutral retirement (read-only analysis, not a played run; not verified live). <!--sg:agent/g1necro2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

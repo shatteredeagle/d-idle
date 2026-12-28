@@ -492,6 +492,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fddccbf00b 12-28 15:17 `Merge agent/g1necro2: Merge branch 'main' into g1necro2` (g1necro2)
+- 32695af81f 12-28 15:12 `Merge branch 'main' into g1necro2` (-)
 - 6b8dade1c8 12-28 15:11 `Merge agent/darkaudit1228: Merge branch 'main' into darkaudit1228` (darkaudit1228)
 - 43223ca77e 12-28 15:09 `Merge branch 'main' into darkaudit1228` (-)
 - 7f44eda2ba 12-28 15:06 `Merge agent/etherlive: etherlive: card for the live Ether credit-path drill` (etherlive)
@@ -500,6 +502,4 @@
 - 606583c036 12-28 14:04 `Merge agent/missiledodge-commons: Merge branch 'main' into missiledodge-commons` (missiledodge-commons)
 - f30c91704a 12-28 14:01 `Merge branch 'main' into missiledodge-commons` (-)
 - e24571c482 12-28 13:54 `Merge agent/missiledodge-hero: Merge branch 'main' into missiledodge-hero` (missiledodge-hero)
-- 833d4c810c 12-28 13:51 `Merge branch 'main' into missiledodge-hero` (-)
-- 9d9d626726 12-28 13:50 `Merge agent/amalever2: Merge branch 'main' into amalever2` (amalever2)
 <!-- statusgen:end -->

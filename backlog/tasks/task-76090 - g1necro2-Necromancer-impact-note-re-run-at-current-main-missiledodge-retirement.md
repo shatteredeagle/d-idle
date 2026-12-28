@@ -1,7 +1,7 @@
 ---
 id: TASK-76090
 title: 'g1necro2: Necromancer impact note re-run at current main (missiledodge retirement)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:05:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/g1-impact-necro-d07a200e9c-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 20:12'
 ---
 
 ## Description
