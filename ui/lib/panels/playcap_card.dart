@@ -11,12 +11,16 @@ class PlayCapCard extends StatelessWidget {
     super.key,
     required this.model,
     this.hint = '',
+    this.parkedOnly = false,
     DateTime Function()? now,
   }) : _now = now; // ignore: prefer_initializing_formals
   final PlayCapModel model;
 
   /// What resumes the hero: the Sub of the glance row `playcap:parked`; a generic line when the bot sent none.
   final String hint;
+
+  /// Draw only the parked state (the Away card; the Live page shows every phase).
+  final bool parkedOnly;
   final DateTime Function()? _now;
 
   @override
@@ -24,7 +28,9 @@ class PlayCapCard extends StatelessWidget {
     listenable: model,
     builder: (c, _) {
       final v = model.view;
-      if (v == null || !v.enabled) return const SizedBox.shrink();
+      if (v == null || !v.enabled || (parkedOnly && !v.parked)) {
+        return const SizedBox.shrink();
+      }
       final t = TokenScope.of(c);
       final cap = PlayCapView.span(v.minutes * 60);
       final (title, lines, tone) = switch (v.phase) {
