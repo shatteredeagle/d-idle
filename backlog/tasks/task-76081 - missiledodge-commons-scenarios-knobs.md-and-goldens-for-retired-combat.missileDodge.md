@@ -9,8 +9,8 @@ labels:
   - bot
   - chore
   - lane-hero
-dependencies:
-  - TASK-76080
+dependencies: []
+lane_note: "ships after missiledodge-hero (76080); order is by queueing, not by card dependency"
 priority: low
 ordinal: 69483000
 card: "missiledodgecommons"

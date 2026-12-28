@@ -70,7 +70,6 @@ type fightState struct {
 	haveExp      bool
 	pendingXP    int64
 	dodges       int
-	mdodges      int // missile sidesteps (knob combat.missileDodge)
 	kites        int // retreat steps in the current burst; resets after 10 quiet seconds
 	lastKite     time.Time
 	casts        int // attack casts of this fight (telemetry)
@@ -229,7 +228,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if ft.Area != 0 && st != nil {
 			f.noteEnd(&ft, st, sp, endSnap, err)
 			f.egEnd(st, res, ft.End)
-			ft.Dodges = st.dodges + st.mdodges
+			ft.Dodges = st.dodges
 			ft.Casts, ft.Kites, ft.Approaches = st.casts, st.kitesAll, st.approach
 			ft.Novas, ft.Forced = st.novas, st.forced
 			ft.Starved = st.starved
@@ -673,15 +672,6 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			return f.evade(ctx, me, pt)
 		}
 		f.noteThreat(inc, false)
-	}
-
-	if f.evadeOK(st) {
-		if moved, err := f.sidestepMissiles(ctx, snap, &st.mdodges); moved || err != nil {
-			f.decision(st, "sidestep", "dangerous missile")
-			return err
-		}
-	} else {
-		f.noteMissilesUnmet(snap, me, "seen-no-cast")
 	}
 
 	hard := p.Difficulty != d2.Normal
