@@ -551,6 +551,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a98eb955ad 12-27 20:21 `Merge agent/impactsorc: Merge branch 'main' into impactsorc` (impactsorc)
+- 1340f68d05 12-27 20:20 `Merge branch 'main' into impactsorc` (-)
 - 9b3b68069f 12-27 19:52 `Merge agent/grill0007adr: Merge branch 'main' into grill0007adr` (grill0007adr)
 - ad3f002779 12-27 19:50 `Merge branch 'main' into grill0007adr` (-)
 - eb5457e8c3 12-27 19:43 `Merge agent/uigatescope: Merge branch 'main' into uigatescope` (uigatescope)
@@ -559,6 +561,4 @@
 - b72f08927d 12-27 19:42 `Merge agent/pubcheck: Merge branch 'main' into pubcheck` (pubcheck)
 - 89f14bc0d2 12-27 19:35 `Merge branch 'main' into uigatescope` (-)
 - d8761e4011 12-27 19:35 `Merge branch 'main' into uistamp` (-)
-- e5a12afb0c 12-27 19:35 `Merge branch 'main' into launchstamp` (-)
-- e71ed7d0df 12-27 19:35 `Merge branch 'main' into pubcheck` (-)
 <!-- statusgen:end -->
