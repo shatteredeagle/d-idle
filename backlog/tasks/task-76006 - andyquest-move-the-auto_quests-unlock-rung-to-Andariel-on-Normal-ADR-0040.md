@@ -1,7 +1,7 @@
 ---
 id: TASK-76006
 title: 'andyquest: move the auto_quests unlock rung to Andariel on Normal (ADR 0040)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-27T20:59:00Z'
@@ -32,6 +32,7 @@ owns:
   - "cmd/d2bot/automation_baal_synth_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 02:09'
 ---
 
 ## Description

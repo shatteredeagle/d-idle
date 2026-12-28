@@ -490,7 +490,6 @@
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
-| andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
 | loadoutedit | proposed | - | `ui/lib/panels/hero_section.dart` | - |
@@ -547,6 +546,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1630627e6 12-27 21:11 `Merge agent/andyquest: Merge branch 'main' into andyquest` (andyquest)
+- c547297938 12-27 21:09 `Merge branch 'main' into andyquest` (-)
 - e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
 - 161729606f 12-27 20:43 `Merge branch 'main' into stallreplayrace` (-)
 - 8a630f63a9 12-27 20:36 `Merge agent/playcap30: Merge branch 'main' into playcap30` (playcap30)
@@ -555,6 +556,4 @@
 - 2301b0ef16 12-27 20:33 `Merge branch 'main' into playcap30` (-)
 - 31fac87cc4 12-27 20:33 `Merge branch 'main' into previewui` (-)
 - 3671e26bef 12-27 20:33 `Merge branch 'main' into firstrunnative` (-)
-- 31b318e075 12-27 20:30 `Merge remote-tracking branch 'origin/main' into agent/playcap30` (-)
-- 228d7ed79c 12-27 20:27 `Merge agent/tidynative: Merge branch 'main' into tidynative` (tidynative)
 <!-- statusgen:end -->
