@@ -489,6 +489,7 @@
 | sidecarreap | proposed | - | `tools/provingground/sidecar/start.sh`<br>`tools/provingground/sidecar/wire.sh`<br>`tools/provingground/sidecar/test_sidecar.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/exp/launch.sh` | - |
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
+| playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | andyquest | proposed | - | `data/unlocks/automations.json`<br>`docs/automation-unlocks.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | capresume | proposed | - | `ui/lib/panels/away.dart` | - |
@@ -550,14 +551,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1a8a2d13b7 12-27 17:38 `Merge agent/cirollout: Merge branch 'main' into cirollout` (cirollout)
-- b1fd5d89a7 12-27 17:38 `Merge agent/relnotesfix: Merge branch 'main' into relnotesfix` (relnotesfix)
-- 219ea00636 12-27 17:35 `Merge branch 'main' into cirollout` (-)
-- 6a20c00042 12-27 17:35 `Merge branch 'main' into relnotesfix` (-)
-- 3869375b94 12-27 17:20 `Merge agent/questautoflake: Merge branch 'main' into questautoflake` (questautoflake)
-- 3882bb126c 12-27 17:18 `Merge branch 'main' into questautoflake` (-)
-- 83845f6381 12-27 17:17 `Merge agent/redimpl: Merge branch 'main' into redimpl` (redimpl)
-- 45532f082e 12-27 17:15 `Merge branch 'main' into redimpl` (-)
-- 7882690fac 12-27 17:06 `Merge agent/citestsplit: Merge branch 'main' into citestsplit` (citestsplit)
-- fada1aaada 12-27 17:06 `Merge agent/leakimpl: Merge branch 'main' into leakimpl` (leakimpl)
+- 0738170ed8 12-27 18:59 `Merge agent/previewdocs: Merge branch 'main' into previewdocs` (previewdocs)
+- 89b0ef2e30 12-27 18:57 `Merge branch 'main' into previewdocs` (-)
+- e972aa1a77 12-27 18:56 `Merge agent/playcapunlock: Merge branch 'main' into playcapunlock` (playcapunlock)
+- 175ef989ca 12-27 18:55 `Merge agent/pub0111: Merge branch 'main' into pub0111` (pub0111)
+- 913ffb4721 12-27 18:53 `Merge branch 'main' into playcapunlock` (-)
+- 603349b35a 12-27 18:53 `Merge branch 'main' into pub0111` (-)
+- f150e96daa 12-27 18:44 `Merge agent/uiplaycap: uiplaycap: wire PlayCapModel into app.dart (integrator patch)` (uiplaycap)
+- e9099036fe 12-27 18:44 `Merge agent/ciscope: Merge branch 'main' into ciscope` (ciscope)
+- 583d9b53c1 12-27 18:37 `Merge branch 'main' into ciscope` (-)
+- de34e4c8dc 12-27 18:35 `Merge origin/main into playcapunlock` (-)
 <!-- statusgen:end -->
