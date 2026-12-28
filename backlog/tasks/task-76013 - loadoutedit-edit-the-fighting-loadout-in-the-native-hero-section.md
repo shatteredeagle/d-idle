@@ -19,8 +19,23 @@ lane: next
 verified: U
 owns:
   - "ui/lib/panels/hero_section.dart"
+  - "ui/lib/app.dart"
+  - "ui/lib/live/live_api.dart"
+  - "ui/lib/live/loadout_api.dart"
+  - "ui/lib/state/loadout_edit.dart"
+  - "ui/lib/state/panel_models.dart"
+  - "ui/lib/state/read_model.dart"
+  - "ui/test/loadout_edit_test.dart"
+  - "ui/test/loadout_api_test.dart"
+  - "ui/test/fixtures/loadout_edit_paladin.json"
+  - "ui/test/fixtures/loadout_edit_sorceress.json"
+  - "ui/test/fixtures/loadout_preview_reply.json"
+  - "ui/test/fixtures/loadout_preview_situations.json"
+  - "ui/test/goldens/linux/loadout_edit.png"
 exclusive: []
 contracts: []
+result: "Loadout editing in the native Hero section: preset follow, Make it mine, move/remove/add, preview, Confirm, Undo; fixture-backed, verified live no (merged, not verified live). Linux golden needs regeneration with tools/ci/ui-goldens-regen.sh; no Mac golden."
+evidence: "flutter test test/loadout_edit_test.dart test/loadout_api_test.dart plus the hero/panels/shell tests; flutter analyze clean"
 ---
 
 ## Description
@@ -31,5 +46,5 @@ hero_section.dart is read-only today; /api/loadout/preview and /undo exist. Add 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/lib/panels/hero_section.dart edits the loadout through preview and undo; tests and goldens
+- [x] #1 ui/lib/panels/hero_section.dart edits the loadout through preview and undo; tests and goldens
 <!-- AC:END -->

@@ -68,7 +68,11 @@ class LoadoutEditor extends ChangeNotifier {
 
   Map<String, dynamic> _file(LoadoutView v) {
     if (pendingFollow.isNotEmpty) {
-      return {'schema': 'didle.loadout/1', 'class': v.cls, 'follow': pendingFollow};
+      return {
+        'schema': 'didle.loadout/1',
+        'class': v.cls,
+        'follow': pendingFollow,
+      };
     }
     return {
       'schema': 'didle.loadout/1',
@@ -126,9 +130,7 @@ class LoadoutEditor extends ChangeNotifier {
   });
 
   void add(LoadoutView v, LoadoutTray t) => _edit(v, (d) {
-    d.add(
-      LoadoutSlot({'skill': t.skill, 'label': t.label, 'state': t.state}),
-    );
+    d.add(LoadoutSlot({'skill': t.skill, 'label': t.label, 'state': t.state}));
   });
 
   void cancel() {
@@ -225,7 +227,8 @@ class LoadoutEditor extends ChangeNotifier {
         draft = null;
         pendingFollow = '';
         preview = null;
-        message = 'The loadout changed since you loaded it. Reloaded; try again.';
+        message =
+            'The loadout changed since you loaded it. Reloaded; try again.';
         model.load();
       } else {
         message = r.line('Loadout');
