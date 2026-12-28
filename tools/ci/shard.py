@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic shard selector for the CI Go tests (card citestsplit).
 
-Usage: python3 -I tools/ci/shard.py I N      (1 <= I <= N) prints the import paths of shard I, one per line.
+Usage: python3 -I tools/ci/shard.py I N [--only DIR...]  (1 <= I <= N) prints the import paths of shard I, one per line.
+       --only restricts the split to those packages (./dir, go list style: the scope of tools/ci/ciscope.py); the rest are not split.
        python3 -I tools/ci/shard.py --check N  checks that the N shards are disjoint and cover `go list ./...`.
 
 Packages are weighed, then placed largest first on the lightest shard (LPT), ties by name, so every run of the same tree
@@ -64,6 +65,10 @@ def main(argv):
         ok = sorted(flat) == sorted(p for p, _ in pkgs) and len(set(flat)) == len(flat)
         print("shards %s packages %d weights %s ok=%s" % (n, len(flat), ["%.0f" % x for x in load], ok))
         return 0 if ok else 1
+    only = None
+    if len(argv) > 4 and argv[3] == "--only":
+        only = {os.path.normpath(d) for d in argv[4:]}
+        argv = argv[:3]
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
@@ -71,7 +76,10 @@ def main(argv):
     if not 1 <= i <= n:
         print("shard index must be 1..N", file=sys.stderr)
         return 2
-    shards, _ = split(packages(), n, known)
+    pkgs = packages()
+    if only is not None:
+        pkgs = [(p, d) for p, d in pkgs if os.path.relpath(d) in only]
+    shards, _ = split(pkgs, n, known)
     print("\n".join(shards[i - 1]))
     return 0
 
