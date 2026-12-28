@@ -544,6 +544,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
 - 3d0f62e685 12-28 00:33 `Merge agent/barbsafety: Merge branch 'main' into barbsafety` (barbsafety)
 - 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
 - 9f41372003 12-28 00:30 `Merge branch 'main' into barbsafety` (-)
@@ -553,5 +554,4 @@
 - 3102f23f22 12-28 00:01 `Merge agent/ladderpayer: ladderpayer: fix the data race in TestSavingsFeedFromSnapshots (atomic gold, reading count instead of a sleep)` (ladderpayer)
 - a7ea067cb8 12-27 23:48 `Merge remote-tracking branch 'origin/main' into agent/ladderpartb` (-)
 - 0b406bd6c5 12-27 23:44 `Merge remote-tracking branch 'origin/main' into agent/ladderpayer` (-)
-- 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
 <!-- statusgen:end -->
