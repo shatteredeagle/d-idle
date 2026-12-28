@@ -18,7 +18,7 @@ import (
 )
 
 const alertsLadder = `{"schema":"unlock.ladder/1","entries":[
- {"id":"alerts","group":"ui","trigger":{"kind":"tally_spend"},"price":10,"reveal":{"title":"Alerts and pings","text":"Pings.","teaser":"Costs 10 tally."}}
+ {"id":"alerts","group":"ui","trigger":{"kind":"gold_spend"},"price":10,"reveal":{"title":"Alerts and pings","text":"Pings.","teaser":"Costs 10 tally."}}
 ]}`
 
 func alertsRig(t *testing.T, class string, ac *AlertsConfig) (*funRig, *unlock.Engine) {
@@ -491,7 +491,7 @@ func TestShippedLadderHasTheAlertsRow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e.Trigger.Kind != "tally_spend" || e.Price <= 0 || e.Group != "ui" {
+	if e.Trigger.Kind != "gold_spend" || e.Price <= 0 || e.Group != "ui" {
 		t.Fatalf("%+v", e)
 	}
 	// every shipped rule is reachable from a free path or the row; the free ones never name the row

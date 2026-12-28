@@ -75,6 +75,7 @@ type FunConfig struct {
 	Quests  func() []string // quest board park lines (questboard.Desk.ParkLines); nil: no quests section
 	Advice  func() []string // runeword and cube advice lines (items.advisor); nil: no advice section
 	Strip   *TallyStrip     // nil: /api/tally says tally is off
+	Spend   unlock.Spender  // pays a gold-priced unlock (GoldSpender in the bot); nil: buying answers 503
 	Codex   *decide.Codex
 	Table   *decide.Firsts
 	Clock   decide.Clock
@@ -322,7 +323,7 @@ func NewFun(c FunConfig) (*Fun, error) {
 		return f.Points.desk()
 	}))
 	if c.Unlock != nil {
-		f.Unlocks = &Unlocks{Engine: c.Unlock, Hub: c.Hub, Spend: c.Strip.UnlockSpender()}
+		f.Unlocks = &Unlocks{Engine: c.Unlock, Hub: c.Hub, Spend: c.Spend}
 		sec.Register(UnlocksSectionID, f.Unlocks.Section())
 		if c.Unlock.Has(ChronicleID) || c.Unlock.Has(ChronicleTapeID) {
 			h := c.Hub

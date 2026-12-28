@@ -113,6 +113,12 @@ type Payer interface {
 	SpendEther(key string, amount int) error
 }
 
+// Refusal is a purchase the payer refused with nothing paid (the pot, the stash or the bot's reserve fell short, a measured run,
+// no wallet). Msg is the player's sentence; the routes answer it as "cannot afford" (402) and show it verbatim.
+type Refusal struct{ Msg string }
+
+func (r *Refusal) Error() string { return r.Msg }
+
 // Why a buy was refused. The messages are the player's words.
 var (
 	ErrUnknownRow  = errors.New("There is no such automation.")
