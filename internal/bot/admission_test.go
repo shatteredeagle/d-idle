@@ -3,7 +3,6 @@ package bot
 import (
 	"strings"
 	"testing"
-	"time"
 
 	"d2lod-bot/internal/admit"
 	"d2lod-bot/internal/d2"
@@ -128,34 +127,5 @@ func TestAdmissionNoteKeepsTheLastRefusal(t *testing.T) {
 	ex := g.r.admissionExplain()
 	if ex.Last != "area 3 level: new words" || ex.Row != "row" || ex.Need != "needs_potions" {
 		t.Fatalf("admission line %+v", ex)
-	}
-}
-
-// Card brokefarm (RK6186): admitEnter keeps the Pit road life floor for a waived hero (the waiver drops the portal only); the
-// level floor and a hero with a real scroll are unchanged. Two families (floors 180 melee, 100 caster).
-func TestAdmissionBrokeWaiveKeepsRoadLifeFloor(t *testing.T) {
-	const pit = 10
-	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		g := brokeRig(t, class, 30, 10, nil) // clvl 30, no scroll, broke
-		g.w.set(func(w *world) { w.maxL, w.life = 80, 80 })
-		g.r.poll()
-		if got := g.r.admitEnter(g.r.latest(), pit); !strings.Contains(got, "life ") {
-			t.Fatalf("%v first ask %q, want the life refusal", class, got)
-		}
-		g.clock.Sleep(31 * time.Minute)
-		g.r.poll()
-		if got := g.r.admitEnter(g.r.latest(), pit); !strings.Contains(got, "life ") {
-			t.Errorf("%v waived: %q, want the life refusal to stay", class, got)
-		}
-		g.w.set(func(w *world) { w.maxL, w.life = 300, 300 })
-		g.r.poll()
-		if got := g.r.admitEnter(g.r.latest(), pit); got != "" {
-			t.Errorf("%v waived with life: %q, want open (the scroll is waived)", class, got)
-		}
-		g.w.set(func(w *world) { w.level = 1 })
-		g.r.poll()
-		if got := g.r.admitEnter(g.r.latest(), pit); !strings.Contains(got, "level ") {
-			t.Errorf("%v waived at clvl 1: %q, want the level refusal", class, got)
-		}
 	}
 }

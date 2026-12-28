@@ -149,8 +149,6 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 			return refuse(rd.ID, NeedTooWeak, fmt.Sprintf("level %d needed for the %s road (clvl %d)", min, rd.ID, v.Level), false)
 		}
 		if min := rd.MinMaxLife[v.Archetype]; min > 0 && v.MaxLife > 0 && v.MaxLife < min {
-			// Not waived for a broke hero: route.brokeWaiveMin drops the scroll of the kit only (card brokefarm; RK6186: waived
-			// heroes with 138 max life died in the Catacombs).
 			return refuse(rd.ID, NeedTooWeak, fmt.Sprintf("life %d needed for the %s road (max life %d)", min, rd.ID, v.MaxLife), false)
 		}
 		if rd.NeedMerc[v.Archetype] && v.MercKnown && !v.MercAlive {
@@ -271,7 +269,7 @@ func (r Rows) MayLeaveTown(v View, p Purpose) Verdict {
 
 // PortalWhy is the portal half of the road kit, asked by this package and by the bot's early route guard so both give the
 // same verdict and the same words (card tpbuyfirst: RK6186, one refused a scroll the other waived). hasTP is the pack's
-// portal source or the broke-route waiver (route.brokeWaiveMin), which the caller has already folded in.
+// portal source.
 func PortalWhy(road string, need int, hasTP bool) (why string, lacks bool) {
 	if need > 0 && !hasTP {
 		return "no town portal for the " + road + " road", true

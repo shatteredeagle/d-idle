@@ -363,7 +363,6 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
 	r.fillKit(&w, s)
 	r.fillAndariel(&w, p.Class)
-	r.fillAndarielPlan(&w, p.Class)
 	w.AndarielHold = r.e.Tune.Boss.AndarielHold != 0
 	w.Antidotes = r.antidotes(s)
 	if task.MercAlive != nil {
@@ -404,7 +403,7 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 		w.BanNote[task.Area(a)] = r.banNote(a)
 	}
 	w.HasMerc = d2.FindMerc(s).Alive
-	r.fillRouteTP(&w, p.Class, p, r.routeHasTP(s, in.HasTP))
+	r.fillRouteTP(&w, p.Class, p, in.HasTP)
 	w.DenMinLevel = r.denFloor(s)
 	w.DenNoKitMinLevel = r.e.Tune.Campaign.DenNoKitMinLevel
 	w.KitMinPotions = r.e.Tune.Campaign.KitMinPotions

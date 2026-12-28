@@ -6,13 +6,12 @@
 #                                      text, knobs declared on top of the row, legacy=1 only for an arm that already ran
 # An arm may carry a knob only if the row, its declared= list or an allow line names it; `knobs3way.sh check` fails otherwise.
 dropped bot.castGuardMode
-dropped route.brokeWaiveMin
-# Amended A3 (owner 2026-12-22): bot.deathPauseResumeMin=30 returns to every new lab arm; the other three stay dropped.
+# Amended A3 (owner 2026-12-22): bot.deathPauseResumeMin=30 returns to every new lab arm; the other two stay dropped.
 allow bot.deathPauseResumeMin
 dropped quests.autoRetryNoCap
-# The arm baseline of the Nova and RT groups (night launcher, E3-levers.md section 3): the four dropped knobs. Legacy: it ran
+# The arm baseline of the Nova and RT groups (night launcher, E3-levers.md section 3): the dropped knobs (route.brokeWaiveMin retired 2026-12-28, no longer set). Legacy: it ran
 # before A3; a new arm copies none of it.
-arm legacy-rkk - bot.castGuardMode=0,route.brokeWaiveMin=30,bot.deathPauseResumeMin=30,quests.autoRetryNoCap=1 declared=bot.castGuardMode,route.brokeWaiveMin,bot.deathPauseResumeMin,quests.autoRetryNoCap legacy=1
+arm legacy-rkk - bot.castGuardMode=0,bot.deathPauseResumeMin=30,quests.autoRetryNoCap=1 declared=bot.castGuardMode,bot.deathPauseResumeMin,quests.autoRetryNoCap legacy=1
 # Lab arms carrying the amended-A3 knob (row id in the second column). level.fresh-andariel-b-recert-act2b has no scenario row yet: add its line with the row.
 arm lightning level.fresh-andariel-sorc-b-recert bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm fire level.fresh-andariel-sorc-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
