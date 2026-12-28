@@ -276,9 +276,9 @@ func (f *Fighter) fightTick(ft *FightTelemetry, st *fightState, start time.Time,
 	if st.casts > 0 {
 		first = st.firstCast.Seconds()
 	}
-	moves := st.approach + st.kitesAll + st.dodges + st.mdodges + st.backoffsAll
+	moves := st.approach + st.kitesAll + st.dodges + st.backoffsAll
 	args := []any{"ticks", st.ticks, "attacks", st.casts, "moves", moves, "backoffs", st.backoffsAll,
-		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges + st.mdodges, "maxHostiles", st.maxHostiles,
+		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges, "maxHostiles", st.maxHostiles,
 		"firstAttackSec", first, "sec", int(el.Seconds()), "kills", res.Kills, "killsPerMin", perMin(res.Kills, el)}
 	// Only a decided retreat is logged: an empty key on every line made a plain grep count thousands of retreats.
 	if st.retreatWhy != "" {

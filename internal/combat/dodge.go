@@ -1,30 +1,25 @@
 package combat
 
 import (
-	"context"
 	"fmt"
 	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
-	"d2lod-bot/internal/input"
 )
 
-// Curse awareness, bounded missile sidestep and the per-fight telemetry line (docs/difficulty.md P2/P3).
+// Curse awareness, and the per-fight telemetry line (docs/difficulty.md P2/P3).
 // Nothing here is called by the fight loop yet; the wiring points are listed in docs/difficulty.md "Wiring (MISSILES)".
 
 var curseIDs = d2.DefaultCurseIDs
-
-// missileKinds maps a missile class to its kind; nil means unknown, which never dodges.
-var missileKinds func(class int) d2.MissileKind
 
 // threatTable is the missile threat table of the loaded data (threat.go); nil until SetTables ran with a DB.
 var threatTable ThreatTable
 
 // SetTables resolves the curse state ids and the missile names from the loaded data tables. A nil DB keeps the S
-// defaults and disables the sidestep.
+// defaults.
 func SetTables(db *data.DB) {
-	curseIDs, missileKinds, threatTable = d2.DefaultCurseIDs, nil, nil
+	curseIDs, threatTable = d2.DefaultCurseIDs, nil
 	setDangerTables(nil)
 	if db == nil {
 		return
@@ -37,12 +32,6 @@ func SetTables(db *data.DB) {
 	})
 	threatTable = BuildThreatTable(db)
 	setDangerTables(db)
-	missileKinds = func(class int) d2.MissileKind {
-		if m := db.MissileByID(class); m != nil {
-			return d2.MissileKindByName(m.Name)
-		}
-		return d2.MissileOther
-	}
 }
 
 // CurseDanger raises a pack danger when the player carries an enemy curse: Amplify Damage, Decrepify, Iron Maiden and
@@ -63,90 +52,6 @@ func CurseRetreat(p *d2.Player, pct int) bool {
 	}
 	c := p.Curses(curseIDs)
 	return (c.Amplify || c.IronMaiden) && p.Life*100 < pct*p.MaxLife
-}
-
-const maxMissileDodges = 6 // per fight: a bounded sidestep, never a dance
-
-// dangerousMissiles are the hostile missiles of a dangerous kind within radius of me.
-func dangerousMissiles(snap *d2.Snapshot, me input.Point, radius int) []input.Point {
-	if missileKinds == nil || snap == nil || snap.Player == nil || radius <= 0 {
-		return nil
-	}
-	friendly := Friendlies(snap, nil)
-	var out []input.Point
-	for _, m := range snap.Missiles {
-		if _, ok := friendly[m.OwnerID]; ok || (m.OwnerID == snap.Player.ID && m.OwnerType == 0) {
-			continue
-		}
-		if missileKinds(m.Class) == d2.MissileOther {
-			continue
-		}
-		pt := input.Point{X: m.X, Y: m.Y}
-		if pdist(me, pt) < float64(radius) {
-			out = append(out, pt)
-		}
-	}
-	return out
-}
-
-// sidestepMissiles moves out of the way of a dangerous missile when the MissileDodge knob is on. It returns true
-// when it moved. done is the caller's per-fight counter: at most maxMissileDodges per fight and one per 800 ms.
-func (f *Fighter) sidestepMissiles(ctx context.Context, snap *d2.Snapshot, done *int) (bool, error) {
-	t := f.tune()
-	if t.MissileDodge == 0 || f.mv == nil {
-		return false, nil
-	}
-	me := input.Point{X: snap.Player.X, Y: snap.Player.Y}
-	near := dangerousMissiles(snap, me, max(t.DodgeRadius, 6))
-	if len(near) == 0 {
-		f.noteMissilesUnmet(snap, me, "seen-far")
-		return false, nil
-	}
-	if !f.mayEvade() || *done >= maxMissileDodges || f.now().Sub(f.lastDodge) < 800*time.Millisecond {
-		f.evidence("missileDodge", "held", "missiles", len(near), "done", *done)
-		return false, nil
-	}
-	pt, ok := awayPoint(me, near, nil, max(t.DodgeRadius, 6)+4, f.valid)
-	if !ok {
-		f.evidence("missileDodge", "no-room", "missiles", len(near))
-		return false, nil
-	}
-	f.lastDodge = f.now()
-	*done++
-	f.info("sidestepping missile", "to", pt, "missiles", len(near))
-	f.evidence("missileDodge", "sidestep", "missiles", len(near))
-	return true, f.evade(ctx, me, pt)
-}
-
-// noteMissilesUnmet writes why the sidestep did not meet its case although hostile missiles are listed: none of a
-// dangerous kind (seen-other-kind), or a dangerous one the rule did not act on (outcome: seen-far outside the radius,
-// seen-no-cast when the fight may not evade). Lab 2026-11-28 (evid.missile-dodge, both classes): missiles were listed
-// in 6 of 2532 reads and no line said which gate dropped them. The Gloam's rows are willowisplightningbolt and
-// chainlightning (V mpqcat monstats.txt MissC and Skill1, 1.14d tables), both of the lightning kind.
-func (f *Fighter) noteMissilesUnmet(snap *d2.Snapshot, me input.Point, outcome string) {
-	if f.tune().MissileDodge == 0 || missileKinds == nil {
-		return
-	}
-	dangerous, other, nearest, class := 0, 0, -1.0, 0
-	for _, m := range hostileMissileUnits(snap) {
-		if missileKinds(m.Class) == d2.MissileOther {
-			other++
-			if dangerous == 0 {
-				class = m.Class
-			}
-			continue
-		}
-		if d := pdist(me, input.Point{X: m.X, Y: m.Y}); dangerous == 0 || d < nearest {
-			nearest, class = d, m.Class
-		}
-		dangerous++
-	}
-	switch {
-	case dangerous > 0:
-		f.evidence("missileDodge", outcome, "missiles", dangerous, "nearest", int(nearest), "class", class)
-	case other > 0:
-		f.evidence("missileDodge", "seen-other-kind", "missiles", other, "class", class)
-	}
 }
 
 // FightTelemetry accumulates one fight for the soak report: kills, damage taken, potions, sidesteps.
