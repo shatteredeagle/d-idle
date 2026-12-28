@@ -51,8 +51,9 @@ type Gate struct {
 	// ExtraFeats are feats other data wants kept in the account ledger beside the catalog's (the play-time cap steps, ADR 0046 item
 	// 4). Only a boss with a kill word is read; the rest are skipped, never an error.
 	ExtraFeats []Feat
-	// Bought says whether a buy row was bought for this hero (gold) or the account (Ether). The spenders of card ladderspend
-	// set it; nil means nothing was bought, so a buy row stays locked.
+	// Buys is the purchase ledger (gold for a hero, Ether for the account); nil means nothing was bought.
+	Buys *Purchases
+	// Bought overrides Buys when set (fixtures and tests).
 	Bought func(id string) bool
 	file   *store.File[switches]
 	mu     sync.Mutex
@@ -111,8 +112,8 @@ func (g *Gate) Statuses() []Status {
 		case a.Kind == KindBuy:
 			// A feat only opens a buy row; it is on after a purchase. Any hero with the feat opens it for every hero.
 			s.Open = pts > 0
-			if s.Open && g.Bought != nil && g.Bought(a.ID) {
-				s.Unlocked, s.Scope = true, ScopeHero
+			if sc := g.owns(a.ID, hero); s.Open && sc != "" {
+				s.Unlocked, s.Scope = true, sc
 			}
 		case featHero:
 			s.Unlocked, s.Scope = true, ScopeHero
@@ -123,6 +124,26 @@ func (g *Gate) Statuses() []Status {
 		out = append(out, s)
 	}
 	return out
+}
+
+// owns is the scope a buy row is bought at for hero (ScopeHero, ScopeAccount) or "".
+func (g *Gate) owns(id, hero string) string {
+	if g.Bought != nil {
+		if g.Bought(id) {
+			return ScopeHero
+		}
+		return ""
+	}
+	if g.Buys == nil {
+		return ""
+	}
+	switch g.Buys.Owned(id, hero) {
+	case "account":
+		return ScopeAccount
+	case "hero":
+		return ScopeHero
+	}
+	return ""
 }
 
 func contains(l []string, s string) bool {

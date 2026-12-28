@@ -37,7 +37,9 @@ func newAutomationGate(o options, stateDir string) (*automation.Gate, error) {
 	}
 	led := &automation.Ledger{Path: filepath.Join(root, automation.LedgerFile)}
 	name := d2dCharName(o)
-	return automation.NewGate(cat, led, func() string { return name }, filepath.Join(stateDir, "automation.json"), nil), nil
+	g := automation.NewGate(cat, led, func() string { return name }, filepath.Join(stateDir, "automation.json"), nil)
+	g.Buys = &automation.Purchases{Path: filepath.Join(root, automation.PurchasesFile)} // bought buy rows (ADR 0046), account-wide file
+	return g, nil
 }
 
 // automationPost lays the active automations' knobs on every tuning the Tuner builds. A knob the config file names wins,
