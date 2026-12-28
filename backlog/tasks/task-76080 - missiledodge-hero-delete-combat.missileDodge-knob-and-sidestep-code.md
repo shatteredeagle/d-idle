@@ -1,0 +1,46 @@
+---
+id: TASK-76080
+title: 'missiledodge-hero: delete combat.missileDodge knob and sidestep code'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-28T17:56:00Z'
+labels:
+  - bot
+  - chore
+  - lane-hero
+dependencies:
+  - TASK-76079
+priority: low
+ordinal: 69482000
+card: "missiledodgehero"
+serves: "bot-pilot"
+no_milestone: "coordinator housekeeping batch"
+branch: agent/missiledodge-hero
+lane: next
+ship: on
+evidence: go test ./internal/env; no combat.missileDodge key in tuning
+verified: U
+owns:
+  - "internal/combat/dodge.go"
+  - "internal/combat/fight.go"
+  - "internal/combat/dodge_test.go"
+  - "internal/combat/evidence_test.go"
+  - "internal/env/tuning_combat.go"
+exclusive: []
+contracts: []
+knob:
+  - "combat.missileDodge"
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Hero slice of TASK-76076. After the core card. docs/knobs.md is generated: regenerate it here only if the hygiene check demands, else the commons card.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 knob and sidestep code deleted, behaviour equals today's default 0
+- [ ] #2 go vet and go test -p 1 ./internal/combat ./internal/env green
+<!-- AC:END -->
