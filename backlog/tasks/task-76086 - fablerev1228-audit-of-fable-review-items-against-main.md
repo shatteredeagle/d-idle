@@ -1,7 +1,7 @@
 ---
 id: TASK-76086
 title: 'fablerev1228: audit of fable review items against main'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T19:47:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: 'docs only, merged, not verified live'
 evidence: 'python3 -I tools/backlog/check.py clean; report generated from the assessment data'
+updated_date: '2026-12-28 19:51'
 ---
 
 ## Description

@@ -58,7 +58,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1782 | 1331 | 1 | 0 | 223 | 0 | 126 | 75% | 2026-12-28 | 577 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1783 | 1332 | 1 | 0 | 223 | 0 | 126 | 75% | 2026-12-28 | 577 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 263 | 202 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 84 | 79 | 0 | 0 | 2 | 0 | 2 | 94% | 2026-12-28 | 7 | TASK-75045 d2botreprof, TASK-75055 slotgc |
