@@ -1,7 +1,7 @@
 ---
 id: TASK-76067
 title: 'amastall: Amazon stall exit, design options costed and an A/B spec'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T14:26:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/amazon-stall-exit-design-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 14:26'
 ---
 
 ## Description
