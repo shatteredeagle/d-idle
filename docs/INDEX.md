@@ -1461,6 +1461,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
 - [amazon-andariel-2026-12-06.md](probes/amazon-andariel-2026-12-06.md): Amazon Andariel from town: audit, kit tiers and levels (card amazonfull, 2026-12-06)
 - [amazon-lever-night1-2026-12-28.md](probes/amazon-lever-night1-2026-12-28.md): Amazon stall-exit lever, night 1, 2026-12-28
+- [amazon-lever-night2-2026-12-28.md](probes/amazon-lever-night2-2026-12-28.md): Amazon stall-exit lever, night 2 (amajab), 2026-12-28
 - [amazon-pace-2026-12-28.md](probes/amazon-pace-2026-12-28.md): Where the Amazon levelling time goes, G1 pin d07a200e9c, 2026-12-28
 - [amazonboss-cause-2026-12-23.md](probes/amazonboss-cause-2026-12-23.md): Amazon seed 6210, Andariel: why both board boss runs ended `behaviour/misfire/retreat`, and what the... (status: study (card amazonbossstudy, TASK-75514), doc only; nothing here is verified live and no code, data or...)
 - [amazonboss2-cause-2026-12-23.md](probes/amazonboss2-cause-2026-12-23.md): Amazon seed 6212, Andariel: why 34 board runs killed nothing (status: study (card amazonboss2, TASK-75542), doc only; nothing here is verified live and no code, data or knob...)

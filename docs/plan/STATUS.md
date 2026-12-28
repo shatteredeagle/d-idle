@@ -549,6 +549,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9d9d626726 12-28 13:50 `Merge agent/amalever2: Merge branch 'main' into amalever2` (amalever2)
+- 38256a269d 12-28 13:47 `Merge branch 'main' into amalever2` (-)
 - 58af69c201 12-28 13:42 `Merge agent/missiledodge-core: Merge branch 'main' into missiledodge-core` (missiledodge-core)
 - 7b37474372 12-28 13:40 `Merge branch 'main' into missiledodge-core` (-)
 - 162456a843 12-28 13:40 `Merge agent/etherincome: Merge branch 'main' into etherincome` (etherincome)
@@ -557,6 +559,4 @@
 - 37b3979119 12-28 13:31 `Merge agent/arms-orrery: armsorrery: lab rules on pause and measured arms (owner decisions 2026-12-28)` (arms-orrery)
 - b16caac975 12-28 13:00 `Merge agent/missiledodge-cards: missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081)` (missiledodge-cards)
 - 40d02ec198 12-28 12:52 `Merge agent/g1necro: g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c` (g1necro)
-- 89c9e53d6d 12-28 12:40 `Merge agent/darkcap2-1228: Merge branch 'main' into darkcap2-1228` (darkcap2-1228)
-- 2e82d23075 12-28 12:36 `Merge branch 'main' into darkcap2-1228` (-)
 <!-- statusgen:end -->

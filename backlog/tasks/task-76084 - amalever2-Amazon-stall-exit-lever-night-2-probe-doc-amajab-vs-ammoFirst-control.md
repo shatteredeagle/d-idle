@@ -1,7 +1,7 @@
 ---
 id: TASK-76084
 title: 'amalever2: Amazon stall-exit lever night 2 probe doc (amajab vs ammoFirst control)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T18:39:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/amazon-lever-night2-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 18:47'
 ---
 
 ## Description
