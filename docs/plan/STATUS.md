@@ -439,6 +439,9 @@
 | townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
+| snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
+| salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
+| snapkeep3 | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`docs/probes/snapkeep-promote-gap-2026-12-28.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -492,14 +495,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7f44eda2ba 12-28 15:06 `Merge agent/etherlive: etherlive: card for the live Ether credit-path drill` (etherlive)
-- 72d21d802a 12-28 14:54 `Merge agent/fablerev1228: fablerev1228: lane label` (fablerev1228)
-- df1da4c98c 12-28 14:34 `Merge agent/board-1228d: board1228d: card for the drift cleanup branch` (board-1228d)
-- 606583c036 12-28 14:04 `Merge agent/missiledodge-commons: Merge branch 'main' into missiledodge-commons` (missiledodge-commons)
-- f30c91704a 12-28 14:01 `Merge branch 'main' into missiledodge-commons` (-)
-- e24571c482 12-28 13:54 `Merge agent/missiledodge-hero: Merge branch 'main' into missiledodge-hero` (missiledodge-hero)
-- 833d4c810c 12-28 13:51 `Merge branch 'main' into missiledodge-hero` (-)
-- 9d9d626726 12-28 13:50 `Merge agent/amalever2: Merge branch 'main' into amalever2` (amalever2)
-- 38256a269d 12-28 13:47 `Merge branch 'main' into amalever2` (-)
-- 58af69c201 12-28 13:42 `Merge agent/missiledodge-core: Merge branch 'main' into missiledodge-core` (missiledodge-core)
+- 8c1c3c743d 12-28 16:18 `Merge agent/snapkeep3: Merge branch 'main' into snapkeep3` (snapkeep3)
+- e6c7aa8946 12-28 16:16 `Merge branch 'main' into snapkeep3` (-)
+- 277c14b169 12-28 16:10 `Merge agent/portalguard: Merge branch 'main' into portalguard` (portalguard)
+- cb3db0a57b 12-28 16:08 `Merge branch 'main' into portalguard` (-)
+- fda7afbccb 12-28 16:02 `Merge agent/salerelease: Merge branch 'main' into salerelease` (salerelease)
+- 3e294348d0 12-28 15:48 `Merge branch 'main' into snapkeep3` (-)
+- 313ac59d10 12-28 15:48 `Merge branch 'main' into portalguard` (-)
+- 2af0443b9b 12-28 15:48 `Merge branch 'main' into salerelease` (-)
+- b79d80da27 12-28 15:47 `Merge agent/g1necro3: Merge branch 'main' into g1necro3` (g1necro3)
+- c87a8d366d 12-28 15:44 `Merge branch 'main' into g1necro3` (-)
 <!-- statusgen:end -->
