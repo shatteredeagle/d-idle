@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
+- 9c422c8bc1 12-27 21:34 `Merge branch 'main' into ciscopeenv` (-)
 - fe5ca269f9 12-27 21:30 `Merge agent/loadoutedit: Merge branch 'main' into loadoutedit` (loadoutedit)
 - 348724e0d3 12-27 21:28 `Merge branch 'main' into loadoutedit` (-)
 - ac4796b58f 12-27 21:27 `Merge agent/uiunlocktree: Merge branch 'main' into uiunlocktree` (uiunlocktree)
@@ -552,6 +554,4 @@
 - d684c6704c 12-27 21:21 `Merge branch 'main' into capresume` (-)
 - b1630627e6 12-27 21:11 `Merge agent/andyquest: Merge branch 'main' into andyquest` (andyquest)
 - c547297938 12-27 21:09 `Merge branch 'main' into andyquest` (-)
-- e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
-- 161729606f 12-27 20:43 `Merge branch 'main' into stallreplayrace` (-)
 <!-- statusgen:end -->
