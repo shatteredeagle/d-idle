@@ -492,7 +492,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 989ddc98b9 12-28 15:17 `Merge agent/labcanary: Merge branch 'main' into labcanary` (labcanary)
 - fddccbf00b 12-28 15:17 `Merge agent/g1necro2: Merge branch 'main' into g1necro2` (g1necro2)
+- 487aef8d3d 12-28 15:12 `Merge branch 'main' into labcanary` (-)
 - 32695af81f 12-28 15:12 `Merge branch 'main' into g1necro2` (-)
 - 6b8dade1c8 12-28 15:11 `Merge agent/darkaudit1228: Merge branch 'main' into darkaudit1228` (darkaudit1228)
 - 43223ca77e 12-28 15:09 `Merge branch 'main' into darkaudit1228` (-)
@@ -500,6 +502,4 @@
 - 72d21d802a 12-28 14:54 `Merge agent/fablerev1228: fablerev1228: lane label` (fablerev1228)
 - df1da4c98c 12-28 14:34 `Merge agent/board-1228d: board1228d: card for the drift cleanup branch` (board-1228d)
 - 606583c036 12-28 14:04 `Merge agent/missiledodge-commons: Merge branch 'main' into missiledodge-commons` (missiledodge-commons)
-- f30c91704a 12-28 14:01 `Merge branch 'main' into missiledodge-commons` (-)
-- e24571c482 12-28 13:54 `Merge agent/missiledodge-hero: Merge branch 'main' into missiledodge-hero` (missiledodge-hero)
 <!-- statusgen:end -->
