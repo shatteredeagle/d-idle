@@ -493,6 +493,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b79d80da27 12-28 15:47 `Merge agent/g1necro3: Merge branch 'main' into g1necro3` (g1necro3)
+- c87a8d366d 12-28 15:44 `Merge branch 'main' into g1necro3` (-)
 - 5fe350eabf 12-28 15:37 `Merge agent/darkdec1228: Merge branch 'main' into darkdec1228` (darkdec1228)
 - 4eaecf4890 12-28 15:37 `Merge agent/snapkeep2: Merge branch 'main' into snapkeep2` (snapkeep2)
 - fc9167703c 12-28 15:34 `Merge branch 'main' into darkdec1228` (-)
@@ -501,6 +503,4 @@
 - be2c82c87f 12-28 15:21 `Merge branch 'main' into snapkeep2` (-)
 - 01e4f468fa 12-28 15:18 `Merge agent/evmatrix: Merge branch 'main' into evmatrix` (evmatrix)
 - 657857cea5 12-28 15:17 `Merge agent/ownerdec1228: Merge branch 'main' into ownerdec1228` (ownerdec1228)
-- 989ddc98b9 12-28 15:17 `Merge agent/labcanary: Merge branch 'main' into labcanary` (labcanary)
-- fddccbf00b 12-28 15:17 `Merge agent/g1necro2: Merge branch 'main' into g1necro2` (g1necro2)
 <!-- statusgen:end -->

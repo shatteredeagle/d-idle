@@ -1,7 +1,7 @@
 ---
 id: TASK-76104
 title: 'g1necro3: Necro impact note verdict line matches the gate check (stays valid)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:29:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/g1-impact-necro-d07a200e9c-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 20:44'
 ---
 
 ## Description
