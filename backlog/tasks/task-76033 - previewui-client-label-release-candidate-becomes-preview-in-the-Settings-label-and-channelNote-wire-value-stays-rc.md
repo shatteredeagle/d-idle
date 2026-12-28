@@ -1,7 +1,7 @@
 ---
 id: TASK-76033
 title: 'previewui: client label ''release candidate'' becomes ''preview'' in the Settings label and channelNote (wire value stays rc)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-27T23:50:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "channelNote and the settings.go comment say preview; wire values stable and rc untouched. Tested offline, not verified live; merge after launchstamp (same package)."
 evidence: "go vet ./cmd/didlebundle; go test -p 1 ./cmd/didlebundle ok; GOOS=windows go vet of didlebundle, didleupdate and deps clean"
+updated_date: '2026-12-28 01:33'
 ---
 
 ## Description
