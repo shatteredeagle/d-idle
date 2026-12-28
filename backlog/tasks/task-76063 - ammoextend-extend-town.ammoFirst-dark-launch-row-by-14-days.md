@@ -18,10 +18,14 @@ serves: "bot-pilot"
 branch: agent/ammoextend
 lane: next
 verified: U
-result: "town.ammoFirst row: review_by replaced by review_after 2027-01-11 (the 3-day review_by cap after dark_since forbids a 14-day extension; docs/process/dark-launch.md review_after rule), note names amasupply 76062. check.py: row waiting, no FAIL for it. Data only, not verified live."
+result: "Five dark-launch rows (town.ammoFirst, town.classSupply, combat.darkMarks, combat.noPotionHomePct, combat.buffByLevel): review_by replaced by review_after 2027-01-11 (documented earned-run rule; the 3-day review_by cap forbids a 14-day extension), note says earned arm pending, owner decision at the weekly dark-cap ratchet. Knobs stay default 0, no behaviour change. check.py: no FAIL. Data only, not verified live."
 evidence: "python3 -I tools/darklaunch/check.py; tools/preflight-local.sh"
 owns:
   - "data/darklaunch/town.ammoFirst.json"
+  - "data/darklaunch/town.classSupply.json"
+  - "data/darklaunch/combat.darkMarks.json"
+  - "data/darklaunch/combat.noPotionHomePct.json"
+  - "data/darklaunch/combat.buffByLevel.json"
 exclusive: []
 contracts: []
 ---
