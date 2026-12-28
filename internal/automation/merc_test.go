@@ -69,7 +69,7 @@ func TestCatalogAcceptsAndarielAndRejectsUnknownBosses(t *testing.T) {
 	if a, ok := cat.Find("auto_merc"); !ok || a.Feat.Boss != "andariel" || a.Feat.Difficulty != 0 {
 		t.Fatalf("catalog row: %+v %v", a, ok)
 	}
-	bad := strings.Replace(string(unlockdata.AutomationsJSON), `"boss": "andariel"`, `"boss": "diablo"`, 1)
+	bad := strings.Replace(string(unlockdata.AutomationsJSON), `"boss": "andariel"`, `"boss": "izual"`, 1)
 	if _, err := Parse([]byte(bad)); err == nil || !strings.Contains(err.Error(), "unsupported feat") {
 		t.Errorf("unknown boss accepted: %v", err)
 	}

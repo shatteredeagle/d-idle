@@ -19,12 +19,13 @@ branch: agent/killwords
 lane: next
 verified: U
 partial: true
-partial_reason: "card only: not started, filed in order"
-result: "card only, nothing built; not verified live"
-evidence: "coordinator brief 2026-12-27, owner pricing (pricerule #4545), ADR 0046"
+partial_reason: "the three words are U: none was read against a character that killed the boss (a live or real-save check is the open item); the cap steps become earnable once ladderplaycap is on main"
+result: "quest.BossQuest now names seven_tombs (Duriel), guardian (Mephisto) and terrors_end (Diablo); BossDead reads them like Andariel (Done or reward-pending, any difficulty 0 to 2), so the catalog validator and Gate.ExtraFeats accept them and the ledger starts keeping those feats. Tags: quest ids V (docs/progression/quests.md rows 14, 22, 27), the kill setting the word U (not read on a real kill, same live check as Baal and Andariel). Test-only fallout: the unknown-boss catalog test uses izual. No hash move (effcfg unchanged). Not verified live."
+evidence: "go test -count=1 -p 1 ./internal/quest ./internal/automation ./internal/questboard ./cmd/d2bot ./internal/bot ok (TestBossKillWordsOfTheOtherActBosses)"
 owns:
   - "internal/quest"
-  - "docs/quest-words.md"
+  - "internal/automation/merc_test.go"
+  - "docs/automation-unlocks.md"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +38,6 @@ From ladderplaycap: steps for Duriel, Mephisto and Diablo cannot be earned until
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 BossQuest and BossDead know duriel, mephisto and diablo on Normal, Nightmare and Hell, each tagged V (read on a real save) or U
-- [ ] #2 the play-time cap steps for those bosses (ladderplaycap) become earnable; tests on synthetic saves
+- [x] #1 BossQuest and BossDead know duriel, mephisto and diablo on Normal, Nightmare and Hell, each tagged V (read on a real save) or U
+- [x] #2 the play-time cap steps for those bosses (ladderplaycap) become earnable; tests on synthetic saves
 <!-- AC:END -->
