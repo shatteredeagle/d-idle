@@ -483,6 +483,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.pause = pauseDesk(runner, ip.State())
 	ref.pc = newPlayCap(runner, ip.State(), be.Clock.Now, log, gate)
 	o.ladder.playcap = capDesk(ref.pc)
+	wireBuyPayer(ctx, gate, ref, ip.State(), o.ladder.currencyDir, log)
 	o.ladder.recall = recallDesk(runner)
 	if labels != nil {
 		o.ladder.labels = labels
