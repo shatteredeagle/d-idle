@@ -9,6 +9,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
 | route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
+| combat.moveEscapeOr | dark | 2026-12-28 | 2026-12-31 | Paired earned arms (a Sorceress and a Barbarian, same pin and seeds, expect_label Earned, writes after start 0) at combat.moveEscapeOr 0 and 1: deaths per 100 game minutes at 1 not higher than at 0, escape hops per fight not above 3 times the arm at 0, no rise in cast-refusal storms; then set the default to 1 and delete the knob. |
 | combat.runsByAI | dark | 2026-12-26 | 2027-01-04 | Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met |
 | items.oneHand2h | dark | 2026-12-26 | 2027-01-04 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
 | town.beltStripClick | dark | 2026-12-26 | 2027-01-04 | Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse |
@@ -58,7 +59,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1789 | 1335 | 1 | 0 | 224 | 0 | 128 | 75% | 2026-12-28 | 584 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1790 | 1335 | 1 | 0 | 225 | 0 | 128 | 75% | 2026-12-28 | 584 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 265 | 204 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 88 | 81 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |
