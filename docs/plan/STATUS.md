@@ -491,7 +491,6 @@
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
-| loadoutedit | proposed | - | `ui/lib/panels/hero_section.dart` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -545,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
+- 9c422c8bc1 12-27 21:34 `Merge branch 'main' into ciscopeenv` (-)
+- fe5ca269f9 12-27 21:30 `Merge agent/loadoutedit: Merge branch 'main' into loadoutedit` (loadoutedit)
+- 348724e0d3 12-27 21:28 `Merge branch 'main' into loadoutedit` (-)
+- ac4796b58f 12-27 21:27 `Merge agent/uiunlocktree: Merge branch 'main' into uiunlocktree` (uiunlocktree)
+- d6af89dfc9 12-27 21:25 `Merge branch 'main' into uiunlocktree` (-)
 - 7759b454d8 12-27 21:22 `Merge agent/capresume: Merge branch 'main' into capresume` (capresume)
 - d684c6704c 12-27 21:21 `Merge branch 'main' into capresume` (-)
 - b1630627e6 12-27 21:11 `Merge agent/andyquest: Merge branch 'main' into andyquest` (andyquest)
 - c547297938 12-27 21:09 `Merge branch 'main' into andyquest` (-)
-- e16e13b082 12-27 20:45 `Merge agent/stallreplayrace: Merge branch 'main' into stallreplayrace` (stallreplayrace)
-- 161729606f 12-27 20:43 `Merge branch 'main' into stallreplayrace` (-)
-- 8a630f63a9 12-27 20:36 `Merge agent/playcap30: Merge branch 'main' into playcap30` (playcap30)
-- 78bd0ae257 12-27 20:36 `Merge agent/previewui: Merge branch 'main' into previewui` (previewui)
-- ffc5df946c 12-27 20:36 `Merge agent/firstrunnative: Merge branch 'main' into firstrunnative` (firstrunnative)
-- 2301b0ef16 12-27 20:33 `Merge branch 'main' into playcap30` (-)
 <!-- statusgen:end -->
