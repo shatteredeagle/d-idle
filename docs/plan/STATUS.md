@@ -439,6 +439,7 @@
 | townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
+| snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -492,14 +493,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fe350eabf 12-28 15:37 `Merge agent/darkdec1228: Merge branch 'main' into darkdec1228` (darkdec1228)
+- 4eaecf4890 12-28 15:37 `Merge agent/snapkeep2: Merge branch 'main' into snapkeep2` (snapkeep2)
+- fc9167703c 12-28 15:34 `Merge branch 'main' into darkdec1228` (-)
+- 59611f80d7 12-28 15:34 `Merge branch 'main' into snapkeep2` (-)
+- 86543ae1ce 12-28 15:21 `Merge branch 'main' into darkdec1228` (-)
+- be2c82c87f 12-28 15:21 `Merge branch 'main' into snapkeep2` (-)
 - 01e4f468fa 12-28 15:18 `Merge agent/evmatrix: Merge branch 'main' into evmatrix` (evmatrix)
 - 657857cea5 12-28 15:17 `Merge agent/ownerdec1228: Merge branch 'main' into ownerdec1228` (ownerdec1228)
 - 989ddc98b9 12-28 15:17 `Merge agent/labcanary: Merge branch 'main' into labcanary` (labcanary)
 - fddccbf00b 12-28 15:17 `Merge agent/g1necro2: Merge branch 'main' into g1necro2` (g1necro2)
-- 514141d255 12-28 15:12 `Merge branch 'main' into evmatrix` (-)
-- 0dd25e65d8 12-28 15:12 `Merge branch 'main' into ownerdec1228` (-)
-- 487aef8d3d 12-28 15:12 `Merge branch 'main' into labcanary` (-)
-- 32695af81f 12-28 15:12 `Merge branch 'main' into g1necro2` (-)
-- 6b8dade1c8 12-28 15:11 `Merge agent/darkaudit1228: Merge branch 'main' into darkaudit1228` (darkaudit1228)
-- 43223ca77e 12-28 15:09 `Merge branch 'main' into darkaudit1228` (-)
 <!-- statusgen:end -->

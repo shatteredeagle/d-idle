@@ -217,6 +217,7 @@ docs/probes/refuselogread-2026-12-25.md  credit-runner  refuselogread
 docs/probes/slbossflat-2026-12-23.md  credit-runner  slbossflat
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/slrespecrepl-2026-12-23.md  credit-runner  slrespecrepl
+docs/probes/snapkeep-corpus-2026-12-28.md  credit-runner  snapkeep2
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
