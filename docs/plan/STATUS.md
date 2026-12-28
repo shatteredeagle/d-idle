@@ -545,6 +545,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c12ff0065 12-28 12:31 `Merge agent/darkcap1228: darkcap1228: overdue table and card` (darkcap1228)
 - f08526859b 12-28 11:35 `Merge agent/amalever1: Merge branch 'main' into amalever1` (amalever1)
 - 2a5ebce2b9 12-28 11:35 `Merge agent/autopayerwire: Merge branch 'main' into autopayerwire` (autopayerwire)
 - 2aaa05b1bd 12-28 11:32 `Merge branch 'main' into amalever1` (-)
@@ -554,5 +555,4 @@
 - 2fd7a31326 12-28 09:30 `Merge agent/amastall: amastall: Amazon stall exit design note (options costed, A/B spec)` (amastall)
 - 5642986e26 12-28 08:43 `Merge agent/amafloor: amafloor: Amazon arrow floor and stall exit (research note, card)` (amafloor)
 - 24e0de13d0 12-28 08:14 `Merge agent/g1dru: g1dru: card result and evidence` (g1dru)
-- 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
 <!-- statusgen:end -->

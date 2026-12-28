@@ -1,7 +1,7 @@
 ---
 id: TASK-76074
 title: 'darkcap1228: extend five dark rows, overdue enabled-row table'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:23:00Z'
@@ -29,6 +29,7 @@ exclusive: []
 contracts: []
 result: 'merged, not verified live: five dark rows extended (three to 2027-01-04 with reviewed_on, two to 2027-01-13), overdue table written, no status changed'
 evidence: 'python3 -I tools/darklaunch/check.py --today 2026-12-28 ok; tools/preflight-local.sh'
+updated_date: '2026-12-28 17:23'
 ---
 
 ## Description
