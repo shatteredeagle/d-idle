@@ -494,14 +494,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 277c14b169 12-28 16:10 `Merge agent/portalguard: Merge branch 'main' into portalguard` (portalguard)
+- cb3db0a57b 12-28 16:08 `Merge branch 'main' into portalguard` (-)
 - fda7afbccb 12-28 16:02 `Merge agent/salerelease: Merge branch 'main' into salerelease` (salerelease)
+- 313ac59d10 12-28 15:48 `Merge branch 'main' into portalguard` (-)
 - 2af0443b9b 12-28 15:48 `Merge branch 'main' into salerelease` (-)
 - b79d80da27 12-28 15:47 `Merge agent/g1necro3: Merge branch 'main' into g1necro3` (g1necro3)
 - c87a8d366d 12-28 15:44 `Merge branch 'main' into g1necro3` (-)
 - 5fe350eabf 12-28 15:37 `Merge agent/darkdec1228: Merge branch 'main' into darkdec1228` (darkdec1228)
 - 4eaecf4890 12-28 15:37 `Merge agent/snapkeep2: Merge branch 'main' into snapkeep2` (snapkeep2)
 - fc9167703c 12-28 15:34 `Merge branch 'main' into darkdec1228` (-)
-- 59611f80d7 12-28 15:34 `Merge branch 'main' into snapkeep2` (-)
-- 86543ae1ce 12-28 15:21 `Merge branch 'main' into darkdec1228` (-)
-- be2c82c87f 12-28 15:21 `Merge branch 'main' into snapkeep2` (-)
 <!-- statusgen:end -->
