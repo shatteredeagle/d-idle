@@ -36,10 +36,10 @@
       "branch": "automation",
       "pos": {"col": 0, "row": 2},
       "prices": [
-        {"currency": "gold", "amount": 10000, "scope": "hero"},
+        {"currency": "gold", "amount": 900, "scope": "hero"},
         {"currency": "ether", "amount": 10, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run",
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)",
       "knobs": {"loot.vaultTidyAuto": 1},
       "note": "Owner 2026-12-27 (ADR 0046 item 5): a buy row opened by Andariel on Normal (was the Baal on Normal stand-in). It stays off until bought; the spenders are card ladderspend."
     },
@@ -71,10 +71,10 @@
         "auto_quests"
       ],
       "prices": [
-        {"currency": "gold", "amount": 25000, "scope": "hero"},
+        {"currency": "gold", "amount": 1300, "scope": "hero"},
         {"currency": "ether", "amount": 25, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "merc_swap",
@@ -88,10 +88,10 @@
         "auto_merc"
       ],
       "prices": [
-        {"currency": "gold", "amount": 25000, "scope": "hero"},
+        {"currency": "gold", "amount": 2200, "scope": "hero"},
         {"currency": "ether", "amount": 25, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "auto_cube",
@@ -105,10 +105,10 @@
         "auto_vault_tidy"
       ],
       "prices": [
-        {"currency": "gold", "amount": 40000, "scope": "hero"},
+        {"currency": "gold", "amount": 3400, "scope": "hero"},
         {"currency": "ether", "amount": 40, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "route_rotations",
@@ -122,10 +122,10 @@
         "route_picker"
       ],
       "prices": [
-        {"currency": "gold", "amount": 60000, "scope": "hero"},
+        {"currency": "gold", "amount": 5200, "scope": "hero"},
         {"currency": "ether", "amount": 60, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "auto_gamble",
@@ -139,10 +139,10 @@
         "route_rotations"
       ],
       "prices": [
-        {"currency": "gold", "amount": 100000, "scope": "hero"},
+        {"currency": "gold", "amount": 7800, "scope": "hero"},
         {"currency": "ether", "amount": 100, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "auto_imbue",
@@ -156,10 +156,10 @@
         "auto_gamble"
       ],
       "prices": [
-        {"currency": "gold", "amount": 150000, "scope": "hero"},
+        {"currency": "gold", "amount": 10300, "scope": "hero"},
         {"currency": "ether", "amount": 150, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     },
     {
       "id": "auto_runewords",
@@ -173,10 +173,10 @@
         "auto_cube"
       ],
       "prices": [
-        {"currency": "gold", "amount": 150000, "scope": "hero"},
+        {"currency": "gold", "amount": 10300, "scope": "hero"},
         {"currency": "ether", "amount": 150, "scope": "account"}
       ],
-      "prices_note": "PLACEHOLDER: the owner sets every buy price (ADR 0046, parked); these amounts only let the tree and the spenders run"
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
     }
   ]
 }

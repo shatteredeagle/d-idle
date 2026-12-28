@@ -786,6 +786,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [roamspacing.md](roamspacing.md): Roam coverage spacing (TASK-301) (status: CURRENT. Tags: V = measured (log read-only, or the simulator run in this worktree on the worker host), S =...)
 - [running.md](running.md): How to run d.idle (status: current as of 2026-11-01 (card readmedocs; Teleport and `--build` note added by card capdocs). Every...)
 - [safety-latency.md](safety-latency.md): Safety latency and cancellation latency (status: current (card reflex1a, 2026-11-26). Source: docs/research/fable-logic-review-2026-11-25.md sections 3.1...)
+- [savings-pot.md](savings-pot.md): The savings pot (ADR 0046, owner pricing 2026-12-27) (status: current. Engine built (card savingspot); the bot wiring and the spend side are card ladderpayer.)
 - [scenarios.md](scenarios.md): Scenario corpus
 - [self-update-client.md](self-update-client.md): Self-update client (Tier 2, part 2) (status: CURRENT for the code; nothing here has run against real GitHub or in a real container. Design:...)
 - [self-update-didle.md](self-update-didle.md): Stand-alone release workflow and the user's setup steps (status: DRAFT, inert (card upd7ci). Workflow `.github/workflows/didle-release.yml` has never run on GitHub (U)....)
@@ -1695,7 +1696,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [fork-rebase-20261221-switch.md](probes/fork-rebase-20261221-switch.md): Switch plan: lab default binary to the fork rebase 20261221 (plan only, NOT switched) (status: plan written 2026-12-23 (card rebaseswitch, TASK-75526). Nothing in `bin/` was changed, no link moved. The...)
 - [fork-rebase-20261221-tests.md](probes/fork-rebase-20261221-tests.md): Fork rebase 20261221: the three python failures and the test patches (status: note for the round on `didle/rebase-20261221` (tip before the fix `94f590c99`). Steps 4 and 6 of the...)
 - [g1-impact-paladin-2026-12-27.md](probes/g1-impact-paladin-2026-12-27.md): G1 impact note: Paladin carry-forward test, 2026-12-27 (status: verdict: must be re-run; confirmation by lane-hero and lane-bot pending.)
+- [g1-impact-paladin-d07a200e9c-2026-12-27.md](probes/g1-impact-paladin-d07a200e9c-2026-12-27.md): G1 impact note: Paladin carry-forward from pin d07a200e9c, 2026-12-27 (status: verdict: stays valid; confirmation by lane-hero and lane-bot pending (J on code paths). Supersedes...)
 - [g1-impact-sorceress-2026-12-27.md](probes/g1-impact-sorceress-2026-12-27.md): G1 impact note: Sorceress carry-forward test, 2026-12-27 (status: verdict: stays valid; confirmation by lane-hero and lane-bot pending (J on code paths).)
+- [g1-paladin-2026-12-27.md](probes/g1-paladin-2026-12-27.md): G1 Paladin reading on pin d07a200e9c, 2026-12-27
 - [g1-paladin-current-tip-2026-12.md](probes/g1-paladin-current-tip-2026-12.md): G1 Paladin reading on the current tip, 2026-12-22
 - [g1-recert-meaning-2026-12-10.md](probes/g1-recert-meaning-2026-12-10.md): What the G1 recertification claims, and whether tonight's rows can pass (2026-12-10) (status: current, docs only, nothing run (card g1meaning). Tags: V = read in the named file or `ps`/`ls` this...)
 - [g1-sorceress-2026-12-27.md](probes/g1-sorceress-2026-12-27.md): G1 Sorceress reading on pin d07a200e9c, 2026-12-27
