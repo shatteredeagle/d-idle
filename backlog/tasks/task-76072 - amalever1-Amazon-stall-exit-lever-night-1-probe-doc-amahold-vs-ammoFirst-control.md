@@ -18,7 +18,7 @@ serves: "evidence"
 branch: agent/amalever1
 lane: next
 verified: U
-controls: TODO
+controls: "free: read-only analysis of already finished lever arms; no new run, nothing measured here"
 owns:
   - "docs/probes/amazon-lever-night1-2026-12-28.md"
 exclusive: []
