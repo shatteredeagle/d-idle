@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +48,13 @@ class T(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def setUp(self):
+        p = unittest.mock.patch.dict(os.environ)
+        p.start()
+        self.addCleanup(p.stop)
+        for k in ("FULL_CHECKS", "CISCOPE_FULL", "CISCOPE_BASE"):
+            os.environ.pop(k, None)
 
     def d(self, *files, forced=False):
         return ciscope.decide(list(files), self.root, forced)
@@ -95,7 +103,7 @@ class T(unittest.TestCase):
 
     def test_cli_unknown_base_is_full(self):
         out = subprocess.run([sys.executable, "-I", str(HERE / "ciscope.py"), "--root", self.root, "--base", "0" * 40],
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, env=dict(os.environ)).stdout
         self.assertIn("go=full", out)
 
     def test_cli_files_and_github_output(self):
@@ -104,6 +112,13 @@ class T(unittest.TestCase):
         subprocess.run([sys.executable, "-I", str(HERE / "ciscope.py"), "--root", self.root, "--files", "docs/a.md", "--github-output"],
                        capture_output=True, text=True, env=env)
         self.assertIn("go=none", go.read_text())
+
+    def test_cli_full_checks_env_forces_full(self):
+        go = Path(self.root, "gh_out_full")
+        env = dict(os.environ, GITHUB_OUTPUT=str(go), FULL_CHECKS="1")
+        subprocess.run([sys.executable, "-I", str(HERE / "ciscope.py"), "--root", self.root, "--files", "docs/a.md", "--github-output"],
+                       capture_output=True, text=True, env=env)
+        self.assertIn("go=full", go.read_text())
 
 
 if __name__ == "__main__":
