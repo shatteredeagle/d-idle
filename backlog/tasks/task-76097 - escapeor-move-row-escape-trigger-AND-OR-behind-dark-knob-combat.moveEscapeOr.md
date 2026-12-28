@@ -1,7 +1,7 @@
 ---
 id: TASK-76097
 title: 'escapeor: move-row escape trigger AND -> OR behind dark knob combat.moveEscapeOr'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:08:00Z'
@@ -32,6 +32,7 @@ result: "merged, not verified live: combat.moveEscapeOr (default 0 = AND; 1 = OR
 evidence: "go test -p 1 ./internal/combat ./internal/env (TestEscapeTriggerOr, TestEscapeTriggeredDisabledArms); cfgpin ok fe2662d03e38; tools/preflight-local.sh"
 knob:
   - "combat.moveEscapeOr"
+updated_date: '2026-12-28 21:19'
 ---
 
 ## Description
