@@ -240,3 +240,42 @@ func TestUIModeKnob(t *testing.T) {
 		t.Error("DIDLE_UI=app with no app must say so and not open the browser")
 	}
 }
+
+func TestOpenUIStampEnv(t *testing.T) {
+	oldV, oldC := bundleVersion, botCommit
+	bundleVersion, botCommit = "9.9.9", "abc123"
+	t.Cleanup(func() { bundleVersion, botCommit = oldV, oldC })
+	d, tok, runs := uiDeps(t, "linux")
+	d.Environ = []string{"A=1", "DIDLE_BUNDLE_VERSION=old", "DIDLE_BUNDLE_COMMIT=old", "DIDLE_BUNDLE_DATE=old"}
+	dir := filepath.Join(filepath.Dir(d.Exe), "bin", "didle-ui")
+	os.MkdirAll(dir, 0o755)
+	os.WriteFile(filepath.Join(dir, "didle-ui"), []byte("x"), 0o755)
+	d.RunUI = func(name string, args, env []string, dir string) (<-chan struct{}, error) {
+		*runs = append(*runs, env)
+		return nil, nil
+	}
+	d.GOOS = "linux"
+	d.openUI("http://127.0.0.1:9", tok)
+	if len(*runs) != 1 {
+		t.Skipf("window not started here: %v", *runs)
+	}
+	count := map[string]int{}
+	got := map[string]string{}
+	for _, e := range (*runs)[0] {
+		if k, v, ok := strings.Cut(e, "="); ok && strings.HasPrefix(k, "DIDLE_BUNDLE_") {
+			count[k]++
+			got[k] = v
+		}
+	}
+	if got["DIDLE_BUNDLE_VERSION"] != "9.9.9" || got["DIDLE_BUNDLE_COMMIT"] != "abc123" {
+		t.Errorf("stamp: %v", got)
+	}
+	for k, n := range count {
+		if n != 1 || got[k] == "old" {
+			t.Errorf("%s: %d entries, value %q", k, n, got[k])
+		}
+	}
+	if len(count) < 2 {
+		t.Errorf("stamp vars missing: %v", count)
+	}
+}
