@@ -56,6 +56,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
 - [0044-lanes-first-revision.md](adr/0044-lanes-first-revision.md): 0044: Lanes, first revision: work is split by path into session lanes
 - [0045-bot-lane-split.md](adr/0045-bot-lane-split.md): 0045: The bot lane splits into bot (campaign and orchestration) and hero (combat and economy)
+- [0046-unlock-ladder-and-metaprogression.md](adr/0046-unlock-ladder-and-metaprogression.md): 0046: The unlock ladder: feats grant or open automation, gold and Ether buy it, the cap grows by boss feats
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -91,6 +92,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `grills/0007-unlock-ladder/`
 
+- [outcome.md](grills/0007-unlock-ladder/outcome.md): Grill 0007 outcome: the unlock ladder and metaprogression
 - [prebrief.md](grills/0007-unlock-ladder/prebrief.md): Prebrief for grill 0007: the unlock ladder and metaprogression (what the player earns, and how the idle...
 
 `grills/`
@@ -1692,8 +1694,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [fork-rebase-20261221-switch.md](probes/fork-rebase-20261221-switch.md): Switch plan: lab default binary to the fork rebase 20261221 (plan only, NOT switched) (status: plan written 2026-12-23 (card rebaseswitch, TASK-75526). Nothing in `bin/` was changed, no link moved. The...)
 - [fork-rebase-20261221-tests.md](probes/fork-rebase-20261221-tests.md): Fork rebase 20261221: the three python failures and the test patches (status: note for the round on `didle/rebase-20261221` (tip before the fix `94f590c99`). Steps 4 and 6 of the...)
 - [g1-impact-paladin-2026-12-27.md](probes/g1-impact-paladin-2026-12-27.md): G1 impact note: Paladin carry-forward test, 2026-12-27 (status: verdict: must be re-run; confirmation by lane-hero and lane-bot pending.)
+- [g1-impact-sorceress-2026-12-27.md](probes/g1-impact-sorceress-2026-12-27.md): G1 impact note: Sorceress carry-forward test, 2026-12-27 (status: verdict: stays valid; confirmation by lane-hero and lane-bot pending (J on code paths).)
 - [g1-paladin-current-tip-2026-12.md](probes/g1-paladin-current-tip-2026-12.md): G1 Paladin reading on the current tip, 2026-12-22
 - [g1-recert-meaning-2026-12-10.md](probes/g1-recert-meaning-2026-12-10.md): What the G1 recertification claims, and whether tonight's rows can pass (2026-12-10) (status: current, docs only, nothing run (card g1meaning). Tags: V = read in the named file or `ps`/`ls` this...)
+- [g1-sorceress-2026-12-27.md](probes/g1-sorceress-2026-12-27.md): G1 Sorceress reading on pin d07a200e9c, 2026-12-27
 - [gate-precheck-group1-2026-12-11.md](probes/gate-precheck-group1-2026-12-11.md): Gate precheck, held Group 1 stack (2026-12-11)
 - [gidbinn-guardian-verification-2026-12-11.md](probes/gidbinn-guardian-verification-2026-12-11.md): Verification: the Gidbinn guardian roll PR candidate (2026-12-11) (status: current (card gidgverify, docs only). Independent verification of prnext2 (task-55400): trace...)
 - [gidbinn-pr-verification-2026-12-10.md](probes/gidbinn-pr-verification-2026-12-10.md): Gidbinn drop trigger PR candidate: independent verification (2026-12-10) (status: current (card gidverify, Opus verifier, docs only). Subject: card gidpr (task-50800), draft...)
