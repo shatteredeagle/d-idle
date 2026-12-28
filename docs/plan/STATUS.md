@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 41b1787e83 12-28 00:33 `Merge agent/seeddrift: Merge branch 'main' into seeddrift` (seeddrift)
+- d443242d7a 12-28 00:30 `Merge branch 'main' into seeddrift` (-)
 - 7485da7ef2 12-28 00:22 `Merge agent/ladderpartb: ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046)` (ladderpartb)
 - 3354a94c2c 12-28 00:14 `Merge remote-tracking branch 'origin/main' into agent/ladderpartb` (-)
 - 3102f23f22 12-28 00:01 `Merge agent/ladderpayer: ladderpayer: fix the data race in TestSavingsFeedFromSnapshots (atomic gold, reading count instead of a sleep)` (ladderpayer)
@@ -552,6 +554,4 @@
 - 754bab605a 12-27 23:32 `Merge agent/diffstepnodes: Merge branch 'main' into diffstepnodes` (diffstepnodes)
 - 3001f540c3 12-27 23:30 `Merge branch 'main' into diffstepnodes` (-)
 - fbb89f1e53 12-27 23:21 `Merge agent/vetscope: Merge branch 'main' into vetscope` (vetscope)
-- 9bc4705e99 12-27 23:21 `Merge agent/killwords: Merge branch 'main' into killwords` (killwords)
-- d5a8945e93 12-27 23:21 `Merge agent/ladderplaycap: Merge branch 'main' into ladderplaycap` (ladderplaycap)
 <!-- statusgen:end -->
