@@ -19,8 +19,8 @@ branch: agent/g1necro3
 lane: next
 verified: U
 controls: 'free: read-only analysis'
-result: 'Verdict lines updated to stays valid (docs only). tools/didle-gate-check.sh didle-v0.1.11 shows Necromancer PARTIAL, not MET; criterion #1 left unticked.'
-evidence: 'tools/didle-gate-check.sh didle-v0.1.11 | grep -i necro -> G1 Necromancer PARTIAL (exit 0)'
+result: 'verdict lines now say stays valid; tools/didle-gate-check.sh didle-v0.1.11 shows G1 Necromancer MET at this tip (G1 row MISSING only for Amazon and Barbarian)'
+evidence: "tools/didle-gate-check.sh didle-v0.1.11 2>&1 | grep -E 'Necromancer' -> '    G1  Necromancer  MET' (exit 0)"
 owns:
   - "docs/probes/g1-impact-necro-d07a200e9c-2026-12-28.md"
 exclusive: []
@@ -35,5 +35,5 @@ Why: keep the Necromancer impact note verdict consistent with the gate check. Do
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 banner line reads 'Verdict: stays valid (behaviour-neutral retirement of the default-off knob combat.missileDodge; ...)' and tools/didle-gate-check.sh didle-v0.1.11 shows Necromancer MET
+- [x] #1 banner line reads 'Verdict: stays valid (behaviour-neutral retirement of the default-off knob combat.missileDodge; ...)' and tools/didle-gate-check.sh didle-v0.1.11 shows Necromancer MET
 <!-- AC:END -->
