@@ -11,17 +11,19 @@ import (
 	"d2lod-bot/internal/env"
 )
 
-// The death-rate pause ends by itself only with bot.deathPauseResumeMin set (default 0 = today).
+// The death-rate pause ends by itself only with bot.deathPauseResumeMin set (default 30 since 2026-12-28; an explicit 0 never resumes).
 func TestDeathPauseResumeKnob(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		for _, tc := range []struct {
 			min     int
 			resumed bool
-		}{{0, false}, {30, true}} {
+		}{{-1, true}, {0, false}, {30, true}} { // -1 = the shipped default
 			g := newRig(t, func(_ *Config, _ *Deps, tu *env.Tuning) {
 				tu.Bot.PauseDeathsPerHour = 2
 				tu.Bot.SpiralDeaths = 99
-				tu.Bot.DeathPauseResumeMin = tc.min
+				if tc.min >= 0 {
+					tu.Bot.DeathPauseResumeMin = tc.min
+				}
 			})
 			buf := &bytes.Buffer{}
 			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
