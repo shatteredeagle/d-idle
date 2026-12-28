@@ -1,7 +1,7 @@
 ---
 id: TASK-76093
 title: 'ownerdec1228: record the owner decisions of 2026-12-28 and retire seven review items'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:07:00Z'
@@ -28,6 +28,7 @@ owns:
 allow-adr: true
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 20:12'
 ---
 
 ## Description
