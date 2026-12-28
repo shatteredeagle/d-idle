@@ -544,6 +544,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
+- 96a346b832 12-28 05:55 `Merge remote-tracking branch 'origin/main' into agent/amasupply` (-)
 - e770410cc8 12-28 05:54 `Merge agent/amapace: amapace: where the Amazon levelling time goes` (amapace)
 - 19496b818b 12-28 04:48 `Merge agent/g1ass2: g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10` (g1ass2)
 - 1ab1d035b1 12-28 04:22 `Merge agent/g1ass: g1ass: Assassin impact note and card result` (g1ass)
@@ -552,6 +554,4 @@
 - 9f41372003 12-28 00:30 `Merge branch 'main' into barbsafety` (-)
 - d443242d7a 12-28 00:30 `Merge branch 'main' into seeddrift` (-)
 - 7485da7ef2 12-28 00:22 `Merge agent/ladderpartb: ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046)` (ladderpartb)
-- 3354a94c2c 12-28 00:14 `Merge remote-tracking branch 'origin/main' into agent/ladderpartb` (-)
-- 3102f23f22 12-28 00:01 `Merge agent/ladderpayer: ladderpayer: fix the data race in TestSavingsFeedFromSnapshots (atomic gold, reading count instead of a sleep)` (ladderpayer)
 <!-- statusgen:end -->
