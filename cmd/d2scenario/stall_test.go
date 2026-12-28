@@ -124,6 +124,9 @@ func TestStallReplayStoredArms(t *testing.T) {
 	if testing.Short() {
 		t.Skip("replay of the stored arm logs takes minutes; run without -short")
 	}
+	if raceEnabled {
+		t.Skip("replay of host log files takes minutes and the gate bound is 20 min under -race (docs/process/timing-tests.md)")
+	}
 	home, _ := os.UserHomeDir()
 	logs, _ := filepath.Glob(filepath.Join(home, ".cache", "andyrecert", "night-2026-12-2*", "SX*", "*", "out", "*.bot.log.zst"))
 	zstd, err := exec.LookPath("zstd")
@@ -325,6 +328,9 @@ func TestStallV2SilentGapWithFakeClock(t *testing.T) {
 func TestStallV2ReplayStoredArms(t *testing.T) {
 	if testing.Short() {
 		t.Skip("replay of the stored arm logs takes minutes; run without -short")
+	}
+	if raceEnabled {
+		t.Skip("replay of host log files takes minutes and the gate bound is 20 min under -race (docs/process/timing-tests.md)")
 	}
 	home, _ := os.UserHomeDir()
 	logs, _ := filepath.Glob(filepath.Join(home, ".cache", "andyrecert", "night-2026-12-2*", "SX*", "*", "out", "*.bot.log.zst"))
