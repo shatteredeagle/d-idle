@@ -1,7 +1,7 @@
 ---
 id: TASK-76048
 title: 'pricerule: record the ADR 0046 pricing rule (time to afford, 10 percent savings pot, hours per row)'
-status: Proposed
+status: Done
 assignee:
   - user
 created_date: '2026-12-28T03:13:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/decisions.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 03:14'
 ---
 
 ## Description

@@ -544,6 +544,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 03e0bf5a22 12-27 22:19 `Merge agent/pricerule: pricerule: ADR 0046 pricing rule recorded (owner 2026-12-28)` (pricerule)
 - 5f87bd69a6 12-27 21:54 `Merge agent/ladderkinds: Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (ladderkinds)
 - bda91b5421 12-27 21:47 `Merge remote-tracking branch 'origin/main' into agent/ladderkinds` (-)
 - b22b4be8c1 12-27 21:37 `Merge agent/ciscopeenv: Merge branch 'main' into ciscopeenv` (ciscopeenv)
@@ -553,5 +554,4 @@
 - 348724e0d3 12-27 21:28 `Merge branch 'main' into loadoutedit` (-)
 - ac4796b58f 12-27 21:27 `Merge agent/uiunlocktree: Merge branch 'main' into uiunlocktree` (uiunlocktree)
 - d6af89dfc9 12-27 21:25 `Merge branch 'main' into uiunlocktree` (-)
-- 7759b454d8 12-27 21:22 `Merge agent/capresume: Merge branch 'main' into capresume` (capresume)
 <!-- statusgen:end -->
