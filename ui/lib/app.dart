@@ -416,7 +416,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                         ? null
                         : (n, w) =>
                               WhyPanel(model: sv.why!, needs: n, worst: w),
-                    away: sv.away == null ? null : AwayPanel(model: sv.away!),
+                    away: sv.away == null
+                        ? null
+                        : AwayPanel(
+                            model: sv.away!,
+                            playcap: sv.playcap,
+                            hint: () =>
+                                [
+                                  for (final n in sv.liveVm.needs)
+                                    if (n.id == 'playcap:parked') n.sub,
+                                ].firstOrNull ??
+                                '',
+                          ),
                     unlocks: sv.unlocks == null
                         ? null
                         : UnlocksPanel(model: sv.unlocks!),
