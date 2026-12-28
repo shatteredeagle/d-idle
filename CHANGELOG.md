@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into missiledodge-hero <!--sg:agent/missiledodge-hero-->
+- Merge branch 'main' into amalever2 <!--sg:agent/amalever2-->
+- Merge branch 'main' into missiledodge-core <!--sg:agent/missiledodge-core-->
+- Merge branch 'main' into etherincome <!--sg:agent/etherincome-->
 - armsorrery: lab rules on pause and measured arms (owner decisions 2026-12-28) <!--sg:agent/arms-orrery-->
 - missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081) <!--sg:agent/missiledodge-cards-->
 - g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c <!--sg:agent/g1necro-->
