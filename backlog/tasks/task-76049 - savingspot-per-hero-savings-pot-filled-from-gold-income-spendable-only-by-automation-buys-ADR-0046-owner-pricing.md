@@ -1,7 +1,7 @@
 ---
 id: TASK-76049
 title: 'savingspot: per-hero savings pot filled from gold income, spendable only by automation buys (ADR 0046, owner pricing)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T03:17:00Z'
@@ -29,6 +29,7 @@ owns:
   - "tools/areas/areas.tsv"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 03:37'
 ---
 
 ## Description
