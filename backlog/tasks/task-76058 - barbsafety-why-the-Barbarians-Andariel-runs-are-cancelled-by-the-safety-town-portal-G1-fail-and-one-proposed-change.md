@@ -1,7 +1,7 @@
 ---
 id: TASK-76058
 title: 'barbsafety: why the Barbarian''s Andariel runs are cancelled by the safety town-portal (G1 fail) and one proposed change'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T05:24:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/barb-andariel-safety-portal-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 05:30'
 ---
 
 ## Description
