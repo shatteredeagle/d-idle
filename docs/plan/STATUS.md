@@ -544,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d5a8945e93 12-27 23:21 `Merge agent/ladderplaycap: Merge branch 'main' into ladderplaycap` (ladderplaycap)
+- 597394a2cc 12-27 23:13 `Merge branch 'main' into ladderplaycap` (-)
 - ac59269a0a 12-27 23:08 `Merge agent/ladderprices: Merge branch 'main' into ladderprices` (ladderprices)
 - b96c0b88b9 12-27 23:06 `Merge branch 'main' into ladderprices` (-)
 - 2a8560cc32 12-27 22:52 `Merge branch 'main' into ladderprices` (-)
 - 8f4c33bf9e 12-27 22:51 `Merge agent/g1pal2: Merge branch 'main' into g1pal2` (g1pal2)
 - b92619eb82 12-27 22:48 `Merge branch 'main' into g1pal2` (-)
+- 9697a249fd 12-27 22:43 `Merge origin/main into ladderplaycap (gate.go and automation_test.go kept both sides)` (-)
 - cc11d84217 12-27 22:42 `Merge agent/savingspot: Merge branch 'main' into savingspot` (savingspot)
 - ce997acb3d 12-27 22:42 `Merge agent/uigoldmac2: Merge branch 'main' into uigoldmac2` (uigoldmac2)
-- b32bfc60a1 12-27 22:37 `Merge branch 'main' into savingspot` (-)
-- 6cd55b4728 12-27 22:37 `Merge branch 'main' into uigoldmac2` (-)
-- ea9e17a04b 12-27 22:37 `Merge remote-tracking branch 'origin/main' into agent/ladderprices` (-)
 <!-- statusgen:end -->

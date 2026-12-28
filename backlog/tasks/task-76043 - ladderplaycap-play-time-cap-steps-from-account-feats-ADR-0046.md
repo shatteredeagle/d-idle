@@ -1,7 +1,7 @@
 ---
 id: TASK-76043
 title: 'ladderplaycap: play-time cap steps from account feats (ADR 0046)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:25:00Z'
@@ -34,6 +34,7 @@ owns:
   - "internal/automation/automation_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 04:13'
 ---
 
 ## Description
