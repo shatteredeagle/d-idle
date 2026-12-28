@@ -1,6 +1,6 @@
 # The savings pot (ADR 0046, owner pricing 2026-12-27)
 
-> status: current. Engine built (card savingspot); the bot wiring and the spend side are card ladderpayer.
+> status: current. Engine built (card savingspot); wired by card ladderpayer (`cmd/d2bot/automationpay.go`: feed every 30 s from the snapshot gold, the payer that spends it).
 
 Gold-priced buy rows (docs/automation-unlocks.md) are paid from a per-hero pot, not from whatever the hero holds. A share of the gold the hero earns is set aside, upkeep first, and only an automation buy can spend it.
 
