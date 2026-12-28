@@ -1,7 +1,7 @@
 ---
 id: TASK-76061
 title: 'amapace: where the Amazon levelling time goes (G1 pin d07a200e9c)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T10:46:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/amazon-pace-2026-12-28.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 10:50'
 ---
 
 ## Description
