@@ -42,7 +42,7 @@ Kolbot recasts a precast buff when its state is gone or under 25 percent of the 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Recast margin as profile data per buff with a source tag, default today's behaviour; tests on two classes fail first
-- [ ] #2 Armor and aura groups can pick by skill level, not only list order
+- [x] #2 Armor and aura groups can pick by skill level, not only list order
 - [x] #3 Holy Shield wear check as a precondition row
 - [ ] #4 Bone Armor absorb threshold needs a stat read: card says the stat id is verified or leaves it open
 - [ ] #5 Anything that changes uptime ships dark behind a knob with a data/darklaunch row; arena pair before enabling

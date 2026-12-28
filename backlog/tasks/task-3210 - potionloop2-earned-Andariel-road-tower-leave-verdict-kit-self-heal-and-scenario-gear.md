@@ -51,7 +51,7 @@ Why: earned Paladin runs on tip f55babbfb still sat at clvl 19-20 between town a
 <!-- AC:BEGIN -->
 - [x] #1 Offline tests on two classes: Forgotten Tower leave verdict halves the kit, relax lowers the floor by one never below one, self-heal clock fires after the knob minutes, restarts when the floor is held, knob 0 is off
 - [x] #2 Scenario rows level.fresh-andariel-a/-b set resource.gearDecisions 1, setup golden regenerated
-- [ ] #3 Live fresh-Paladin earned run on the Mac lab: route guard open, then the Andariel fight starts (writes after start 0)
+- [x] #3 Live fresh-Paladin earned run on the Mac lab: route guard open, then the Andariel fight starts (writes after start 0)
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

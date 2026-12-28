@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies:
-  - TASK-75814
+dependencies: []
 priority: medium
 ordinal: 69395000
 card: "tslogescape"

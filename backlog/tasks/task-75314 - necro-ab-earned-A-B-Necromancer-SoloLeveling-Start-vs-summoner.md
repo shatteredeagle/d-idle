@@ -1,7 +1,7 @@
 ---
 id: TASK-75314
 title: 'necro-ab: earned A/B Necromancer SoloLeveling Start vs summoner'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:12:00Z'

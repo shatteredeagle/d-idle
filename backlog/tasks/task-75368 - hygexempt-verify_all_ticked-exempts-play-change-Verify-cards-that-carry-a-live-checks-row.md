@@ -3,7 +3,7 @@ id: TASK-75368
 title: >-
   hygexempt: verify_all_ticked exempts play-change Verify cards that carry a
   live-checks row
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:24:00Z'

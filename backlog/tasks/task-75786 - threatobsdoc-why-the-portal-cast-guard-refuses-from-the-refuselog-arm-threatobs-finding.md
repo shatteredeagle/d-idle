@@ -37,6 +37,6 @@ Write-up of the finding sent to the coordinator 2026-12-25.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc states the 730-line evidence, the obsDps x exposure vs life/12 rule and the three options
-- [ ] #2 Live check: none: research doc; lane-lab measures the real cast and walk time (live check)
+- [x] #1 Doc states the 730-line evidence, the obsDps x exposure vs life/12 rule and the three options
+- [x] #2 Live check: none: research doc; lane-lab measures the real cast and walk time (live check)
 <!-- AC:END -->

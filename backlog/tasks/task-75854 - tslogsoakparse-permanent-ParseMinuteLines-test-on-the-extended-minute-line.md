@@ -9,8 +9,7 @@ labels:
   - bot
   - chore
   - lane-lab
-dependencies:
-  - TASK-75814
+dependencies: []
 priority: low
 ordinal: 69396000
 card: "tslogsoakparse"

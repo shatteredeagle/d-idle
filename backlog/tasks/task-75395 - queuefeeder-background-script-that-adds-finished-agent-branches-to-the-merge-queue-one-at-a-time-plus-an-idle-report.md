@@ -1,7 +1,7 @@
 ---
 id: TASK-75395
 title: 'queuefeeder: background script that adds finished agent/* branches to the merge queue one at a time, plus an idle report'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:38:00Z'

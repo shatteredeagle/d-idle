@@ -1,7 +1,7 @@
 ---
 id: TASK-75307
 title: 'drustartband-hero: Druid SoloLeveling attack bands'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:10:00Z'

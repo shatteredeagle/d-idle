@@ -34,6 +34,6 @@ OWNER DECISION 2026-12-23 (popup): derived gear scores must MATCH SoloLeveling f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Derived +skills scorer exists behind leveler.gearScore 2; gearScore 1 behaviour unchanged
+- [x] #1 Derived +skills scorer exists behind leveler.gearScore 2; gearScore 1 behaviour unchanged
 - [x] #2 Agreement rate against the gscorpus SoloLeveling arm is reported per sololeveling_* build, with the disagreement list
 <!-- AC:END -->

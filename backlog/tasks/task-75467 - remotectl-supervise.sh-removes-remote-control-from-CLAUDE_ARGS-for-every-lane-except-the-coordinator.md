@@ -1,7 +1,7 @@
 ---
 id: TASK-75467
 title: 'remotectl: supervise.sh removes --remote-control from CLAUDE_ARGS for every lane except the coordinator'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T23:20:00Z'
