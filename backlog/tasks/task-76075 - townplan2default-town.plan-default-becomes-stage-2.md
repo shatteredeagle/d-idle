@@ -20,9 +20,12 @@ lane: next
 ship: on
 evidence: "'town plan (shadow)' and stage 2 guard lines in the canary log; invariant monitor shows no new hard breach"
 verified: U
+result: "town.plan code default is stage 2 (Plan: 2 in DefaultTownTuning); stages 3 to 5 stay off. config_hash re-pinned c2b1ba0fd83f -> 8241fb750bb4; effcfg --app and tools/ci/cfgpin_check.sh agree. Merged, not verified live. AC2 open: the stage 2 scenario set (tools/provingground/scenarios/townplan.json, run.sh -id town.plan.) needs the lab and this lane has no live games; last recorded run is docs/probes/darklaunch-ready-town-quests-vault-2026-12-03.md 1.1 (6 RED rows, scenario suspects)."
 owns:
   - "internal/env/tuning_town.go"
   - "internal/town/"
+  - "release/gates.json"
+  - "docs/knobs.md"
 exclusive: []
 contracts: []
 knob:
@@ -37,7 +40,7 @@ Owner decision 2026-12-28: town.plan default becomes stage 2 (the only stage wit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 town.plan code default is stage 2; stages 3, 4, 5 stay off and unproven
+- [x] #1 town.plan code default is stage 2; stages 3, 4, 5 stay off and unproven
 - [ ] #2 Stage 2 scenario set green (scenario run named in the result)
-- [ ] #3 config_hash re-pinned in release/gates.json (ship lane file, owns widened by the lead) in the same branch; effcfg --app --check holds
+- [x] #3 config_hash re-pinned in release/gates.json (ship lane file, owns widened by the lead) in the same branch; effcfg --app --check holds
 <!-- AC:END -->
