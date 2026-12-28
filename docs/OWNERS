@@ -147,6 +147,7 @@ cmd/d2bot/boss_test.go  credit-runner  attemptcause
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
+cmd/d2bot/ladder.go  credit-runner  autopayerwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans

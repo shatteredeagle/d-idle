@@ -491,6 +491,7 @@
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
+| autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -544,6 +545,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2a5ebce2b9 12-28 11:35 `Merge agent/autopayerwire: Merge branch 'main' into autopayerwire` (autopayerwire)
+- ea1fa63f6c 12-28 11:32 `Merge branch 'main' into autopayerwire` (-)
 - b2c9d91272 12-28 11:25 `Merge agent/apicards1227: unlocktreeapi: owns serve.go (route registration)` (apicards1227)
 - d95b9c6e75 12-28 11:14 `Merge remote-tracking branch 'origin/main' into agent/apicards1227` (-)
 - 2fd7a31326 12-28 09:30 `Merge agent/amastall: amastall: Amazon stall exit design note (options costed, A/B spec)` (amastall)
@@ -552,6 +555,4 @@
 - 90cca40208 12-28 06:07 `Merge agent/ammoextend: Merge branch 'main' into ammoextend` (ammoextend)
 - f2aa644ca3 12-28 06:04 `Merge branch 'main' into ammoextend` (-)
 - 44b7cfbd47 12-28 06:04 `Merge agent/amasupply: Merge remote-tracking branch 'origin/main' into agent/amasupply` (amasupply)
-- 96a346b832 12-28 05:55 `Merge remote-tracking branch 'origin/main' into agent/amasupply` (-)
-- e770410cc8 12-28 05:54 `Merge agent/amapace: amapace: where the Amazon levelling time goes` (amapace)
 <!-- statusgen:end -->
