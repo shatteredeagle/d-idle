@@ -32,6 +32,7 @@ owns:
   - "internal/env/retired_combat_missileDodge.go"
   - "backlog/tasks/task-76079 - missiledodge-core-register-retired-key-combat.missileDodge.md"
   - "internal/env/tuning_combat.go"
+  - "backlog/tasks/task-76081 - missiledodge-commons-scenarios-knobs.md-and-goldens-for-retired-combat.missileDodge.md"
 exclusive: []
 contracts: []
 knob:
