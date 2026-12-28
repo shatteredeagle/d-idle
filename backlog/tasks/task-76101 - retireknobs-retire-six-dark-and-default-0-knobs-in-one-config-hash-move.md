@@ -19,12 +19,10 @@ no_milestone: "coordinator housekeeping batch"
 branch: agent/retireknobs
 lane: next
 ship: on
-evidence: go vet + go test -p 1 of internal/env bot task admit green; knob keys in env.RetiredKnobs
+evidence: go vet + go test -p 1 ./internal/env ./internal/task ./internal/admit ./internal/bot ./tools/knobdump green; tools/preflight-local.sh
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: six knobs removed (code reads, tuning, specs); keys in RetiredKnobs; ledger rows retired; behaviour equals the old defaults (all 0); config_hash b4620a12c2b4 -> b05d8030615d; merged, not verified live
 live_check: "none: behaviour equals default 0"
 started: 2026-12-28
 owns:
@@ -94,7 +92,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 six knobs removed from code, tuning and ledger; keys kept in RetiredKnobs
-- [ ] #2 behaviour equals the old defaults (all 0)
+- [x] #1 six knobs removed from code, tuning and ledger; keys kept in RetiredKnobs
+- [x] #2 behaviour equals the old defaults (all 0)
 - [ ] #3 Live check: none: behaviour equals default 0 (live check)
 <!-- AC:END -->
