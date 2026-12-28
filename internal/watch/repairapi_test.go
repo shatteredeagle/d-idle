@@ -130,7 +130,7 @@ func TestShippedRepairRowMatchesModesAndLadder(t *testing.T) {
 			continue
 		}
 		e, err := l.Entry(o.Unlock)
-		if err != nil || e.Trigger.Kind != "tally_spend" || e.Price <= 0 || e.Group != "ui" {
+		if err != nil || e.Trigger.Kind != "gold_spend" || e.Price <= 0 || e.Group != "ui" {
 			t.Errorf("unlock %q: %+v %v", o.Unlock, e, err)
 		}
 	}

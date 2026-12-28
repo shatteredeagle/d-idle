@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/api"
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/data"
@@ -78,6 +79,14 @@ func runID() string {
 func newFun(l ladderOptions, stateDir string, hub *watch.Hub, wallet *currency.Wallet, st *decide.Store, cat *decide.Catalogue, clk decide.Clock, notes watch.NotesSink, status func() goals.Status, halt func() string) (*watch.Fun, error) {
 	run := runID()
 	cfg := watch.FunConfig{Hub: hub, Speed: 1, Notes: notes, Rules: []string{"ladder runewords: " + map[bool]string{false: "off", true: "on"}[l.ladderRunewords]}}
+	// Gold-priced unlocks are paid by the bot's buy payer (savings pot and stash, card ladderpayer); nil before it is wired or in
+	// a measured run, and the route then answers 503.
+	cfg.Spend = watch.GoldSpender{Payer: func() automation.Payer {
+		if p := activeBuyPayer.Load(); p != nil {
+			return p
+		}
+		return nil
+	}}
 	if stateDir != "" {
 		hub.SetLayoutPath(filepath.Join(stateDir, "layout-"+l.storeProfile()+".json"))
 		cfg.Visit = watch.NewVisit(filepath.Join(stateDir, "visit.json"), nil)

@@ -1,12 +1,14 @@
 package watch
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"mime"
 	"net/http"
 	"sync"
 
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
@@ -34,7 +36,7 @@ const (
 type Unlocks struct {
 	Engine *unlock.Engine
 	Hub    *Hub
-	Spend  unlock.Spender // nil: tally is off, buying answers 503
+	Spend  unlock.Spender // nil: nothing can pay, buying answers 503
 	// Words also sees every event, for the hero's own word reveals (card wordsreveal, internal/loadoutwords); nil: none.
 	Words func(unlock.Event) error
 
@@ -214,7 +216,7 @@ type unlockReply struct {
 	Unlocked *unlock.State `json:"unlocked,omitempty"`
 }
 
-// BuyHandler is POST /api/unlocks/buy {id}: pays a tally_spend entry from the ledger. Same gate as the other answer
+// BuyHandler is POST /api/unlocks/buy {id}: pays a gold_spend entry from the ledger. Same gate as the other answer
 // routes (origin list, token, JSON only, small body). 402 when the tally is short, nothing is booked then.
 func (u *Unlocks) BuyHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -228,7 +230,7 @@ func (u *Unlocks) BuyHandler(o AnswerOptions) http.Handler {
 			return
 		}
 		if u.Spend == nil {
-			fail(http.StatusServiceUnavailable, "tally-off", TallyOffText)
+			fail(http.StatusServiceUnavailable, "buy-off", GoldBuyOffText)
 			return
 		}
 		e, err := u.Engine.Buy(b.ID, u.Spend)
@@ -249,12 +251,40 @@ func (u *Unlocks) BuyHandler(o AnswerOptions) http.Handler {
 			fail(http.StatusConflict, "already-open", err.Error())
 		case errors.Is(err, currency.ErrInsufficient):
 			fail(http.StatusPaymentRequired, "insufficient", err.Error())
+		case errors.As(err, new(*automation.Refusal)):
+			fail(http.StatusPaymentRequired, "insufficient", err.Error())
 		case errors.Is(err, currency.ErrVanilla), errors.Is(err, currency.ErrNeedsOverlay):
 			fail(http.StatusServiceUnavailable, "tally-off", TallyOffText)
 		default:
 			fail(http.StatusInternalServerError, "internal", err.Error())
 		}
 	})
+}
+
+// GoldBuyOffText is the 503 of a buy when nothing can pay (no hero in play yet, or a measured run).
+const GoldBuyOffText = "Buying is not available right now."
+
+// GoldSpender pays a gold-priced entry from the hero's savings pot and the stash (ADR 0046): Payer is automation.Payer's gold
+// side and is read at each buy, so a payer wired after the screen is used. The key is the order id; the payer books it once.
+type GoldSpender struct {
+	Payer func() automation.Payer
+	Ctx   func() context.Context // nil: Background
+}
+
+// Spend implements unlock.Spender.
+func (g GoldSpender) Spend(key string, price int64, _ string) error {
+	var p automation.Payer
+	if g.Payer != nil {
+		p = g.Payer()
+	}
+	if p == nil {
+		return &automation.Refusal{Msg: GoldBuyOffText}
+	}
+	ctx := context.Background()
+	if g.Ctx != nil {
+		ctx = g.Ctx()
+	}
+	return p.PayGold(ctx, int(price), key)
 }
 
 // LedgerSpender books an unlock as a tally spend in the profile's ledger. A key already booked counts as paid

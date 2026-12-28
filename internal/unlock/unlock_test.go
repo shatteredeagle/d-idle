@@ -18,7 +18,7 @@ const fixture = `{"schema":"unlock.ladder/1","entries":[
  {"id":"quest","group":"ui","trigger":{"kind":"quest","args":{"quest":"Den of Evil"}},"reveal":{"title":"Quest log","text":"Q"}},
  {"id":"best","group":"ui","trigger":{"kind":"kills_of_kind","args":{"kind":"Fallen","min":10}},"reveal":{"title":"Bestiary","text":"B"}},
  {"id":"hall","group":"ui","trigger":{"kind":"retire_count","args":{"min":1}},"reveal":{"title":"Hall","text":"H"}},
- {"id":"loot","group":"senses","tier":5,"trigger":{"kind":"tally_spend"},"price":40,"reveal":{"title":"Eye for loot","text":"L","teaser":"Costs tally."}}
+ {"id":"loot","group":"senses","tier":5,"trigger":{"kind":"gold_spend"},"price":40,"reveal":{"title":"Eye for loot","text":"L","teaser":"Costs tally."}}
 ]}`
 
 func mustLadder(t *testing.T, s string) *Ladder {

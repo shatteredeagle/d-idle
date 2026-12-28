@@ -132,7 +132,7 @@ func TestSensesLadderTriggers(t *testing.T) {
 	}
 }
 
-// Tiers 5 and 6 are bought: refused short, accepted with the ledger entry, then the senses reply lists them.
+// Tiers 5 and 6 are bought with gold (owner prices 290 and 570): refused short, accepted once, then the senses reply lists them.
 func TestSensesLadderBuyTiers(t *testing.T) {
 	r, eng := unlockRigShipped(t, "Sorceress")
 	for _, ev := range funStream() {
@@ -141,26 +141,23 @@ func TestSensesLadderBuyTiers(t *testing.T) {
 		}
 	}
 	r.fun.Settle()
-	before, _ := r.ledger.Balance("tally")
+	pot := newFakeGold(400) // between the two prices
+	r.fun.Unlocks.Spend = pot.spender()
 	post := func(id string) int {
 		resp, _ := r.do("POST", r.answer, UnlocksBuyRoute, funToken, `{"id":"`+id+`"}`)
 		return resp.StatusCode
 	}
-	if before.Spendable < 40 || before.Spendable >= 80 {
-		t.Fatalf("fixture balance %d must sit between the two prices", before.Spendable)
+	if post("senses_danger") != http.StatusPaymentRequired || eng.SenseTier(6) || pot.took != 0 {
+		t.Fatal("short balance must be refused with nothing paid")
 	}
-	if post("senses_danger") != http.StatusPaymentRequired || eng.SenseTier(6) {
-		t.Fatal("short balance must be refused")
-	}
-	if post("senses_loot") != 200 || !eng.SenseTier(5) { // 40
+	if post("senses_loot") != 200 || !eng.SenseTier(5) { // 290
 		t.Fatal("tier 5 not bought")
 	}
 	if post("senses_loot") != http.StatusConflict {
 		t.Fatal("second buy")
 	}
-	bal, _ := r.ledger.Balance("tally")
-	if bal.Spendable != before.Spendable-40 {
-		t.Fatalf("balance %d", bal.Spendable)
+	if pot.gold != 110 || pot.took != 290 {
+		t.Fatalf("gold left %d, took %d, want 110 and 290 once", pot.gold, pot.took)
 	}
 }
 
