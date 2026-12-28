@@ -1,7 +1,7 @@
 ---
 id: TASK-76077
 title: 'darkcap2: owner decisions on overdue enabled dark rows'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:31:00Z'
@@ -40,6 +40,7 @@ exclusive: []
 contracts: []
 result: 'merged, not verified live: ledger rows updated per owner decisions, two cards filed'
 evidence: 'python3 -I tools/darklaunch/check.py ok; tools/preflight-local.sh'
+updated_date: '2026-12-28 17:36'
 ---
 
 ## Description
