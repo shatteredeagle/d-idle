@@ -502,8 +502,11 @@ func (e *Executor) run(ctx context.Context, w World, plan Plan, s Step, r Result
 	why := fmt.Sprintf("%s ran but is still needed (evidence %d)", s.ID, ev)
 	if s.Optional {
 		// A clean Do that changed nothing the readers can see will not change it the second time either (LIVE G1 attempt
-		// 14: the Charsi greeting ran twice, 25 s, before it was skipped).
-		r.Err = errors.New(why)
+		// 14: the Charsi greeting ran twice, 25 s, before it was skipped). It is a skip, not a failure: the line says so and
+		// does not carry the failure wording, which the Proving Ground reads as a chores step that cannot close its line
+		// (town.plan.guard-blocked-restock, card guardrestock).
+		skip := fmt.Sprintf("%s: optional step ran clean, nothing changed that the readers see (evidence %d): skipped", s.ID, ev)
+		r.Err = errors.New(skip)
 		return e.end(s, e.escape(plan, s, r, why))
 	}
 	if e.via != "" {
