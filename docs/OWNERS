@@ -453,7 +453,6 @@ tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  agentttl
-tools/backlog/new_task.py  credit-runner  newcardinfer
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly

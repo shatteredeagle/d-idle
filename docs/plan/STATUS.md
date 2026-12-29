@@ -444,7 +444,6 @@
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
 | seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
-| newcardinfer | proposed | - | `tools/backlog/new_task.py` | - |
 | worktreegc | proposed | - | `tools/worktreegc.sh` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
 | alertwire | proposed | - | `backlog/tasks/` | - |
@@ -506,14 +505,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
 - a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
 - c229b98b1a 12-29 09:21 `Merge agent/quitflake: Merge branch 'main' into quitflake` (quitflake)
 - 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
+- 11f78ad471 12-29 09:16 `Merge branch 'main' into newcardinfer` (-)
 - 48bc23c217 12-29 09:15 `Merge branch 'main' into coordstatus` (-)
 - 252fd2eb6e 12-29 09:15 `Merge branch 'main' into quitflake` (-)
 - 56e017370a 12-29 09:15 `Merge branch 'main' into onboardgolden` (-)
 - 909b218765 12-29 09:15 `Merge agent/pgfollow: Merge branch 'main' into pgfollow` (pgfollow)
 - a5d12015ba 12-29 09:13 `Merge branch 'main' into pgfollow` (-)
-- 13d676f638 12-29 09:10 `Merge agent/pgact1: Merge branch 'main' into pgact1` (pgact1)
-- 1073e81d29 12-29 09:09 `Merge agent/pgrows: Merge branch 'main' into pgrows` (pgrows)
 <!-- statusgen:end -->

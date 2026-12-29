@@ -1,7 +1,7 @@
 ---
 id: TASK-76122
 title: 'newcardinfer: new_task.py infers lane label, component and kind from --owns and warns on common mistakes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:38:00Z'
@@ -25,6 +25,7 @@ owns:
   - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:16'
 ---
 
 ## Description
