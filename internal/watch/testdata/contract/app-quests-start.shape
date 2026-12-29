@@ -1,0 +1,11 @@
+.changed:array
+.changed[].chunk:string
+.changed[].quest:string
+.changed[].state:string
+.changed[]:object
+.chunk:string
+.ok:bool
+.quest:string
+.reason:string
+.state:string
+:object

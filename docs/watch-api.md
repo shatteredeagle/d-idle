@@ -231,6 +231,14 @@ Each route below has a golden `internal/watch/testdata/contract/app-<name>.shape
 - `GET /api/hello?n=<nonce, 8 to 128 chars>` (token-less, `no-store`; golden `app-hello`): `{hello:"didle", proof}` with `proof` = hex HMAC-SHA256(token, "hello:"+nonce). `400` for a bad nonce. Only mounted when a token is set. Source `rebind.go`.
 - Not covered: `GET /api/away` is not a registered route (the nocards test asks for it and ignores the 404). `GET /api/unlocks` is not registered either; only `/api/unlocks/next` and `POST /api/unlocks/buy` are.
 
+### Shape goldens, batch 3 (card wiregoldens3)
+
+Test `internal/watch/wiregoldens3_contract_test.go`; goldens `internal/watch/testdata/contract/`. Reply fields read from the handler code (V `invapi.go`, `vaultapi.go`, `questsapi.go`, `update.go`).
+- `POST /api/inventory/{equip,trash,stash,take,gold,identify,buyid,cain,unequip,sets/save,sets/apply,sellnow}` (answer listener; goldens `app-inventory-equip`, `-trash`, `-stash`, `-gold`, `-sets-save`): `200 {ok:true, request:<object>}`; the `request` object is the desk's own type and its paths are not pinned (U). `mark`, `unpin`, `cancel`, `sets/rename`, `sets/delete` and `sets/cancel` answer `{ok:true, request:null}` and have no golden. A refusal is `409 {code, error}` (golden `app-inventory-refusal`). `GET /api/inventory` has no golden: its view comes from the desk built in `cmd/d2bot`, and the watch tests only serve a fake.
+- `POST /api/vault/pin` (golden `app-vault-pin`, union of a clean and a partly failed batch): `{ok, done:[id], failed:[{id, code, error}]?}`; `failed` appears only when an id was refused, and a batch where nothing worked is `409`. `POST /api/vault/discard` (golden `app-vault-discard`, needs `confirm:true`): `{ok, done:[id]}`. `unpin` has the same reply as `pin`.
+- `POST /api/quests/<id>/start` (golden `app-quests-start`): `{ok, quest, chunk, state, reason?, changed:[{quest, chunk, state}]}`; `POST /api/quests/mode` (golden `app-quests-mode`, body `{"mode":"farm"}`): `{ok, mode, reason}`. Other quest verbs (`try`, `handin`, `cancel`, `retry`, `auto`, `choose`) share the `questboard.Reply` type and are covered by the text goldens under `testdata/` only.
+- `POST /api/update/apply` (golden `app-update-apply`, body `{"confirm":"<version>"}`) and `download`, `cancel`, `rollback`, `inbox`, `seen` (golden `app-update-action`, body `{}`): `200 {ok:true, status:{state, running, available?, progress?, check_enabled?, last_check?}}`. `download` runs on past the reply; the page polls the status. A refusal is `409 {code, error, status}` (golden `app-update-refusal`; codes `not-safe`, `state`, `offline`, `refused`, `update`). The status fields in the goldens come from a fake status filled to the maximum (the real one leaves empty fields out).
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).
