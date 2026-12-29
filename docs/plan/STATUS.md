@@ -464,14 +464,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4566dc9d92 12-29 13:16 `Merge agent/pointrow: Merge branch 'main' into pointrow` (pointrow)
+- 5490c80995 12-29 13:13 `Merge branch 'main' into pointrow` (-)
+- c938da0e36 12-29 13:07 `Merge agent/gocachecap: Merge branch 'main' into gocachecap` (gocachecap)
+- 98b8892ec6 12-29 13:03 `Merge branch 'main' into gocachecap` (-)
 - f71bced20a 12-29 12:47 `Merge agent/andretreat: Merge branch 'main' into andretreat` (andretreat)
 - 9e82025546 12-29 12:44 `Merge branch 'main' into andretreat` (-)
 - 2f08ae2762 12-29 12:42 `Merge agent/board-drift-1229b: board-drift-1229b: mark obsolete boxes on 55 Done cards where the card says so` (board-drift-1229b)
 - 54a2e9eb82 12-29 12:25 `Merge remote-tracking branch 'origin/main' into agent/andretreat` (-)
 - e0dd7e4009 12-29 12:16 `Merge agent/barbpurse: Merge branch 'main' into barbpurse` (barbpurse)
 - b6a0409a5b 12-29 12:13 `Merge branch 'main' into barbpurse` (-)
-- 9948a3f1ab 12-29 12:08 `Merge agent/board-drift-1229: board-drift-1229: board card for the branch` (board-drift-1229)
-- c9e919598e 12-29 12:08 `Merge agent/barlever: Merge branch 'main' into barlever` (barlever)
-- 594359ee3d 12-29 12:05 `Merge branch 'main' into barlever` (-)
-- 95379fe659 12-29 12:05 `Merge origin/main into barbpurse; keep meleeExit and potionsFirstGold 700; re-pin config_hash 92bd3f3e7778` (-)
 <!-- statusgen:end -->
