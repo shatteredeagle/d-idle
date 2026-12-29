@@ -203,6 +203,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
+docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
 docs/probes/baregoldproof-2026-12-25.md  credit-runner  baregoldproof
 docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
@@ -255,6 +256,7 @@ internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
+internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
@@ -367,6 +369,7 @@ internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
+internal/nav  credit-runner  pgnav
 internal/nav/  credit-runner  census2-bot
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/padseed_test.go  live-agent  padseeddrill
@@ -451,12 +454,10 @@ tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  agentttl
-tools/backlog/new_task.py  credit-runner  newcardinfer
 tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/coordstatus.sh  credit-runner  coordstatus
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
 tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells
@@ -482,6 +483,8 @@ tools/provingground/andyrecert_drain_test.sh  credit-runner  snapkeep3
 tools/provingground/arena.py  credit-runner  arenapool
 tools/provingground/arena_test.py  credit-runner  arenapool
 tools/provingground/armsdb.py  credit-runner  armsdbfollow
+tools/provingground/armsdb_refresh.sh  credit-runner  armsdbfollow
+tools/provingground/armsdb_test.py  credit-runner  armsdbfollow
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
@@ -490,6 +493,8 @@ tools/provingground/exp/report.py  credit-runner  reportfix
 tools/provingground/exp/report_test.py  credit-runner  reportfix
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/board.json  credit-runner  pgscen
+tools/provingground/scenarios/cain.json  credit-runner  pgscen
 tools/provingground/scenarios/doorbench.json  credit-runner  arenarow
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
@@ -507,12 +512,11 @@ tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
-tools/provingground/seedpool.py  credit-runner  seedrelease
+tools/provingground/scenarios/tiers.json  credit-runner  pgscen
 tools/provingground/sidecar  credit-runner  sidecarwire
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
-tools/worktreegc.sh  credit-runner  worktreegc
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
