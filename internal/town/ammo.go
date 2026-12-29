@@ -375,9 +375,21 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 	if off == nil {
 		return nil
 	}
-	r, ok := lay.Slots["lArm"]
+	id := off.ID
+	if err := t.liftWorn(ctx, lay, "lArm", id, "left hand item"); err != nil {
+		return err
+	}
+	if err := t.h.ClearCursor(ctx); err != nil {
+		return fmt.Errorf("town: left hand item %d could not go to the pack: %w", id, err)
+	}
+	return nil
+}
+
+// liftWorn clicks the worn item id in layout slot onto the cursor and waits until it is there.
+func (t *Town) liftWorn(ctx context.Context, lay *panel.Layout, slot string, id uint32, what string) error {
+	r, ok := lay.Slots[slot]
 	if !ok {
-		return fmt.Errorf("town: no screen position for slot lArm")
+		return fmt.Errorf("town: no screen position for slot %s", slot)
 	}
 	c := r.Center()
 	if err := t.e.In.MoveMouse(c.X, c.Y); err != nil {
@@ -387,7 +399,6 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 	if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
 		return err
 	}
-	id := off.ID
 	_, done, err := t.h.Wait(ctx, 2*time.Second, func(s *d2.Snapshot) bool {
 		return s.Inventory.Cursor != nil && s.Inventory.Cursor.ID == id
 	})
@@ -395,10 +406,7 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 		return err
 	}
 	if !done {
-		return fmt.Errorf("town: left hand item %d did not come to the cursor", id)
-	}
-	if err := t.h.ClearCursor(ctx); err != nil {
-		return fmt.Errorf("town: left hand item %d could not go to the pack: %w", id, err)
+		return fmt.Errorf("town: %s %d did not come to the cursor", what, id)
 	}
 	return nil
 }
@@ -559,10 +567,6 @@ func (t *Town) stowLauncher(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	r, ok := lay.Slots["rArm"]
-	if !ok {
-		return fmt.Errorf("town: no screen position for slot rArm")
-	}
 	w := s.Inventory.Equipped(d2.BodyRHand)
 	if w == nil {
 		return nil
@@ -572,23 +576,9 @@ func (t *Town) stowLauncher(ctx context.Context) error {
 			return fmt.Errorf("cursor not empty: %w", err)
 		}
 	}
-	c := r.Center()
-	if err := t.e.In.MoveMouse(c.X, c.Y); err != nil {
-		return err
-	}
-	t.e.Clock.Sleep(equipHover)
-	if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
-		return err
-	}
 	id := w.ID
-	_, done, err := t.h.Wait(ctx, 2*time.Second, func(s *d2.Snapshot) bool {
-		return s.Inventory.Cursor != nil && s.Inventory.Cursor.ID == id
-	})
-	if err != nil {
+	if err := t.liftWorn(ctx, lay, "rArm", id, "launcher"); err != nil {
 		return err
-	}
-	if !done {
-		return fmt.Errorf("town: launcher %d did not come to the cursor", id)
 	}
 	t.e.Log.Info("town: broke with an empty quiver, launcher taken off to fight bare-handed", "item", id)
 	if err := t.h.ClearCursor(ctx); err != nil {
