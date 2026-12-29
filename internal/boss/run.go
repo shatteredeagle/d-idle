@@ -238,6 +238,11 @@ func (r *runner) run(ctx context.Context) error {
 			return err
 		}
 	}
+	if r.o.Behaviour {
+		if err := r.doorGate(v); err != nil {
+			return err
+		}
+	}
 	if r.stageFirst() {
 		// the portal before the door crowd, a top-up trip when the walk down hurt, the crowd fought with the retreat line live
 		if err := r.stageUp(ctx); err != nil {
