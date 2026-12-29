@@ -1,7 +1,7 @@
 ---
 id: TASK-76117
 title: 'folddeps: fold_done drops dependencies on the cards it closes; new_task --after warns'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:36:00Z'
@@ -28,6 +28,7 @@ result: 'built, not verified live: ops fold drops dependencies on the cards it c
 partial: true
 partial_reason: 'box 3 (hygiene run on a real folded two-card branch) waits for the ops hand merge and a live queue run'
 evidence: 'python3 -m unittest tools.test_ops4.FoldDropsDeps (ops); python3 -m unittest tools.backlog.test_new_task'
+updated_date: '2026-12-29 00:27'
 ---
 
 ## Description

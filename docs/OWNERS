@@ -132,7 +132,6 @@ backlog/tasks/  credit-runner  alertwire
 backlog/tasks/  credit-runner  cfgautopin
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
-backlog/tasks/  credit-runner  folddeps
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  sorcfloors

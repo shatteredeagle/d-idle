@@ -443,7 +443,6 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| folddeps | proposed | - | `backlog/tasks/` | - |
 | g1impactgen | proposed | - | `tools/g1impact.py` | - |
 | coordstatus | proposed | - | `tools/coordstatus.sh` | - |
 | seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
@@ -506,6 +505,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
+- 380542d612 12-28 19:27 `Merge branch 'main' into folddeps` (-)
 - 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
 - e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
 - 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
@@ -514,6 +515,4 @@
 - bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
 - 79962f6791 12-28 18:22 `Merge agent/armsdb: armsdb: derived arm database spike, comparison and recommendation` (armsdb)
 - afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
-- 9739164949 12-28 17:13 `Merge agent/deathpause30: Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (deathpause30)
-- f291a5aa29 12-28 17:07 `Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (-)
 <!-- statusgen:end -->
