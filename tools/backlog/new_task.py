@@ -289,6 +289,9 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     deps, unknown = resolve_after(tasks_dir, a.dep)
     if unknown:
         ap.error(f"--after/--dep {unknown}: no card key or task id like that in {tasks_dir}")
+    if deps:
+        sys.stderr.write(f"warning: dependencies {', '.join(deps)} die when the root card closes (the merge fold sets it Done and hygiene then reports dead_dependency); "
+                         "the queue drops them at the fold, so put the order in lane_note text, not only in dependencies:\n")
     branch, note = pick_branch(a.branch, "" if a.branch else git_branch())
     if note:
         sys.stderr.write(note + "\n")
