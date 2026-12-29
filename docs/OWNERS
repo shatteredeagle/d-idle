@@ -153,7 +153,6 @@ cmd/d2bot/ladder.go  credit-runner  autopayerwire
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
-cmd/d2drill/  credit-runner  drillwinvet
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
@@ -200,7 +199,6 @@ docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  census2-bot
-docs/knobs.md  credit-runner  kitfloor
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
@@ -211,7 +209,6 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/earnedkitarm-2026-12-22.md  credit-runner  earnedkitarm
-docs/probes/ether-live-drill-2026-12-28.md  credit-runner  etherlive
 docs/probes/g1-paladin-current-tip-2026-12.md  live-agent  g1pal
 docs/probes/hash-classdata-2026-12-22.md  credit-runner  hashclassdata
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -275,9 +272,6 @@ internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
-internal/bot/kitrelax.go  credit-runner  kitfloor
-internal/bot/kitrelax_test.go  credit-runner  kitfloor
-internal/bot/kitrelaxdefault_test.go  credit-runner  kitfloor
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
@@ -287,10 +281,7 @@ internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/resource.go  credit-runner  ammolean
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecset.go  credit-runner  slrespecon
-internal/bot/routeguard.go  credit-runner  kitfloor
 internal/bot/routeguard.go  credit-runner  towernomerc
-internal/bot/runner.go  credit-runner  kitfloor
-internal/bot/supplywire_test.go  credit-runner  kitfloor
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
@@ -330,7 +321,6 @@ internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
 internal/d2dsrc/items.go  credit-runner  mercstatsrc
 internal/d2dsrc/items_test.go  credit-runner  mercstatsrc
-internal/env/retired_route_kitRelaxMin.go  credit-runner  kitfloor
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
@@ -348,7 +338,6 @@ internal/env/tuning_resource.go  credit-runner  sloutofmana
 internal/env/tuning_respec.go  credit-runner  census2-bot
 internal/env/tuning_respec.go  credit-runner  slrespecon
 internal/env/tuning_route.go  credit-runner  census2-bot
-internal/env/tuning_route.go  credit-runner  kitfloor
 internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  census1-hero
@@ -441,10 +430,7 @@ internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
-internal/task/kitslack_test.go  credit-runner  kitfloor
-internal/task/route.go  credit-runner  kitfloor
 internal/task/route.go  credit-runner  towernomerc
-internal/task/world.go  credit-runner  kitfloor
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
@@ -458,13 +444,10 @@ internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
-release/gates.json  credit-runner  kitfloor
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  agentttl
-tools/backlog/plan.py  credit-runner  planmerged
-tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans

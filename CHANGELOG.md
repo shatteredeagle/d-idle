@@ -46,6 +46,9 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into barbpurse <!--sg:agent/barbpurse-->
+- board-drift-1229: board card for the branch <!--sg:agent/board-drift-1229-->
+- Merge branch 'main' into barlever <!--sg:agent/barlever-->
 - Merge branch 'main' into amameleeexit <!--sg:agent/amameleeexit-->
 - Merge branch 'main' into wiregoldens4 <!--sg:agent/wiregoldens4-->
 - Merge branch 'main' into kitfloor <!--sg:agent/kitfloor-->
