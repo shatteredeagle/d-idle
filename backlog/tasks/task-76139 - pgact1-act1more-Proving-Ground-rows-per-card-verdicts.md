@@ -1,7 +1,7 @@
 ---
 id: TASK-76139
 title: 'pgact1: act1more Proving Ground rows, per-card verdicts'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T11:17:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/pg-act1more-rows-2026-12-29.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:01'
 ---
 
 ## Description
