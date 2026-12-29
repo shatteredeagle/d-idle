@@ -1,0 +1,12 @@
+.classes:array
+.classes[].id:string
+.classes[].name:string
+.classes[]:object
+.hardcore:bool
+.name.foldCase:bool
+.name.max:number
+.name.min:number
+.name.separators:string
+.name:object
+.schema:string
+:object

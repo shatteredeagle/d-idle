@@ -1,0 +1,5 @@
+.code:string
+.error:string
+.ok:bool
+.seq:number
+:object

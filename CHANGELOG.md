@@ -46,6 +46,35 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into amameleeexit <!--sg:agent/amameleeexit-->
+- Merge branch 'main' into wiregoldens4 <!--sg:agent/wiregoldens4-->
+- Merge branch 'main' into kitfloor <!--sg:agent/kitfloor-->
+- Merge branch 'main' into wiregoldens3 <!--sg:agent/wiregoldens3-->
+- Merge branch 'main' into lab-cards-1229 <!--sg:agent/lab-cards-1229-->
+- Merge branch 'main' into wiregoldens2 <!--sg:agent/wiregoldens2-->
+- Merge branch 'main' into testflake17 <!--sg:agent/testflake17-->
+- Merge branch 'main' into wiregoldens <!--sg:agent/wiregoldens-->
+- Merge branch 'main' into pgnav <!--sg:agent/pgnav-->
+- Merge branch 'main' into townplan2default <!--sg:agent/townplan2default-->
+- Merge branch 'main' into queuespeedflags <!--sg:agent/queuespeedflags-->
+- Merge branch 'main' into alertwire <!--sg:agent/alertwire-->
+- Merge branch 'main' into unlocktreeview <!--sg:agent/unlocktreeview-->
+- Merge branch 'main' into resupplynpc <!--sg:agent/resupplynpc-->
+- Merge branch 'main' into guardrestock <!--sg:agent/guardrestock-->
+- Merge branch 'main' into armsdbfollow <!--sg:agent/armsdbfollow-->
+- Merge branch 'main' into seedrelease <!--sg:agent/seedrelease-->
+- Merge branch 'main' into worktreegc <!--sg:agent/worktreegc-->
+- Merge branch 'main' into newcardinfer <!--sg:agent/newcardinfer-->
+- Merge branch 'main' into coordstatus <!--sg:agent/coordstatus-->
+- Merge branch 'main' into quitflake <!--sg:agent/quitflake-->
+- Merge branch 'main' into onboardgolden <!--sg:agent/onboardgolden-->
+- Merge branch 'main' into pgfollow <!--sg:agent/pgfollow-->
+- Merge branch 'main' into pgact1 <!--sg:agent/pgact1-->
+- Merge branch 'main' into pgrows <!--sg:agent/pgrows-->
+- Merge branch 'main' into pgcapture <!--sg:agent/pgcapture-->
+- Merge branch 'main' into b3night <!--sg:agent/b3night-->
+- Merge branch 'main' into replan1143 <!--sg:agent/replan1143-->
+- barbloop: card result and evidence <!--sg:agent/barbloop-->
 - Merge branch 'main' into g1impactgen <!--sg:agent/g1impactgen-->
 - Merge branch 'main' into folddeps <!--sg:agent/folddeps-->
 - Merge branch 'main' into preflightparity <!--sg:agent/preflightparity-->

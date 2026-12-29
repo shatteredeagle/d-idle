@@ -362,10 +362,10 @@ func TowerKitLeaveWhy(w World) string {
 }
 
 // KitHealingFloor is the healing floor the road guards compare against for w (the plan's clamped minimum less its slack
-// and the self-heal relax, or the constant), before the mid-route halving.
+// or the constant), before the mid-route halving.
 func KitHealingFloor(w World) int {
 	if k := w.KitPlan; k != nil {
-		return max(k.Healing-k.HealingSlack-k.Relax, 1)
+		return max(k.Healing-k.HealingSlack, 1)
 	}
 	return routeHealing
 }
