@@ -160,6 +160,9 @@ func (t *Town) ammoTodo(s *d2.Snapshot) bool {
 	if len(t.ammoPlan(class, e, codes)) > 0 {
 		return true
 	}
+	if t.meleeExitDue(s, e, pk) {
+		return true
+	}
 	return len(t.equipTodo(class, e, pk)) > 0
 }
 
@@ -246,6 +249,11 @@ func (t *Town) buyAmmo(ctx context.Context, a *Act, rep *ChoreReport) error {
 		codes[c] = true
 	}
 	class := s.Player.Class.String()
+	if t.meleeExitDue(s, e, pk) {
+		// Broke with an empty quiver: the bow cannot shoot, so take it off and fight bare-handed for the arrow gold
+		// (knob town.ammoMeleeExit). The bow stays in the pack; the visit that can pay the arrows wears it again below.
+		return t.stowLauncher(ctx)
+	}
 	buys := t.ammoPlan(class, e, codes)
 	var first error
 	if len(buys) > 0 {
@@ -474,4 +482,117 @@ func (t *Town) wantsBow(s *d2.Snapshot) bool {
 		}
 	}
 	return true
+}
+
+// meleeExitOn is true when the broke-start melee exit applies to this hero's class and gear policy (knob
+// town.ammoMeleeExit, supplypolicy.json meleeExit): a bow-path hero of a class whose row opts in, on bot-decided gear
+// with the weapon hand not pinned by the player.
+func (t *Town) meleeExitOn(class d2.Class) bool {
+	row, ok := supplyRows[class.String()]
+	return t.tune().AmmoMeleeExit != 0 && ok && row.MeleeExit != nil && *row.MeleeExit &&
+		t.ammoPath == "bow" && t.botGear() && !t.isPinned(d2.BodyRHand)
+}
+
+// meleeExitDue says the launcher must come off now: a launcher worn with no round to shoot, no ammo in the pack, no
+// thrown stack in the pack (that is the javelin fallback's case, not this one) and gold, purse plus stash, under the
+// vendor price of the restock. Everything is read, nothing is written (card amameleeexit).
+func (t *Town) meleeExitDue(s *d2.Snapshot, e gear.Equipped, pack map[string]d2.Unit) bool {
+	if s == nil || s.Player == nil || !t.meleeExitOn(s.Player.Class) || !e.Launcher() || ammoRounds(e) != 0 {
+		return false
+	}
+	_, ammo, ok := gear.AmmoFor(e.Weapon)
+	if !ok || hasCode(pack, ammo) {
+		return false
+	}
+	for code := range pack {
+		if (gear.Equipped{Weapon: code}).Thrower() {
+			return false
+		}
+	}
+	a := ActOfLevel(s.Player.Area)
+	if a == nil {
+		return false
+	}
+	v, vok := gear.VendorForAct(a.No)
+	if !vok {
+		return false
+	}
+	codes := map[string]bool{}
+	for c := range pack {
+		codes[c] = true
+	}
+	plan := t.ammoPlan(s.Player.Class.String(), e, codes)
+	price := 0
+	for _, p := range plan {
+		price += purchaseCost(v.NPC, p)
+	}
+	return price > 0 && s.Player.Gold+s.Player.StashGold < price
+}
+
+// meleeExitHeld is the state after the exit: the knob is on, the weapon hand is empty and the bow waits in the pack.
+// Every visit then runs the ammo chore so the bow goes back on as soon as the arrows are paid.
+func (t *Town) meleeExitHeld(s *d2.Snapshot) bool {
+	if s == nil || s.Player == nil || s.Inventory == nil || !t.meleeExitOn(s.Player.Class) {
+		return false
+	}
+	e, ok := t.gearOf(s)
+	if !ok || e.Weapon != "" {
+		return false
+	}
+	for code := range t.packCodes(s) {
+		if (gear.Equipped{Weapon: code}).Launcher() {
+			return true
+		}
+	}
+	return false
+}
+
+// stowLauncher clicks the worn launcher onto the cursor and puts it in the pack, leaving the weapon hand empty so the
+// basic attack can hit (a bow in hand without arrows swings at nothing; V bot logs of arms 129444 and 129447).
+func (t *Town) stowLauncher(ctx context.Context) error {
+	s, err := t.h.OpenInventory(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = t.h.CloseAll(ctx) }()
+	lay, err := t.layout(s)
+	if err != nil {
+		return err
+	}
+	r, ok := lay.Slots["rArm"]
+	if !ok {
+		return fmt.Errorf("town: no screen position for slot rArm")
+	}
+	w := s.Inventory.Equipped(d2.BodyRHand)
+	if w == nil {
+		return nil
+	}
+	if s.Inventory.Cursor != nil {
+		if err := t.h.ClearCursor(ctx); err != nil {
+			return fmt.Errorf("cursor not empty: %w", err)
+		}
+	}
+	c := r.Center()
+	if err := t.e.In.MoveMouse(c.X, c.Y); err != nil {
+		return err
+	}
+	t.e.Clock.Sleep(equipHover)
+	if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
+		return err
+	}
+	id := w.ID
+	_, done, err := t.h.Wait(ctx, 2*time.Second, func(s *d2.Snapshot) bool {
+		return s.Inventory.Cursor != nil && s.Inventory.Cursor.ID == id
+	})
+	if err != nil {
+		return err
+	}
+	if !done {
+		return fmt.Errorf("town: launcher %d did not come to the cursor", id)
+	}
+	t.e.Log.Info("town: broke with an empty quiver, launcher taken off to fight bare-handed", "item", id)
+	if err := t.h.ClearCursor(ctx); err != nil {
+		return fmt.Errorf("town: launcher %d could not go to the pack: %w", id, err)
+	}
+	return nil
 }

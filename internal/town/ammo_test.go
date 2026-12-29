@@ -263,3 +263,69 @@ func TestAmmoReservesArrowMoney(t *testing.T) {
 		t.Errorf("Sorceress bought %v", bought)
 	}
 }
+
+// meleeHand is the base code worn in the fake world's right hand, "" when empty.
+func meleeHand(r *rig) string {
+	for _, u := range r.W.Items {
+		if u.Item != nil && u.Item.Where == d2.ContEquipment && u.Item.Body == d2.BodyRHand {
+			if b := r.Env.Data.Items[u.Class]; b != nil {
+				return b.Code
+			}
+		}
+	}
+	return ""
+}
+
+// Card amameleeexit: with the knob on a broke Amazon (empty quiver, gold under the 81 gold arrow price) takes the bow
+// off and keeps it in the pack; with the knob off, with the gold in hand, and for the classes without a meleeExit row
+// (Sorceress, Paladin: the control builds, a stray bow stays) nothing changes. The next visit with the gold buys the
+// arrows and wears the bow again.
+func TestAmmoMeleeExit(t *testing.T) {
+	geartest.Need(t)
+	for _, c := range []struct {
+		name       string
+		class      d2.Class
+		gold, knob int
+		wantHand   string
+	}{
+		{"amazon broke off", d2.Amazon, 40, 0, "sbw"},
+		{"amazon broke on", d2.Amazon, 40, 1, ""},
+		{"amazon rich on", d2.Amazon, 600, 1, "sbw"},
+		{"sorceress broke on", d2.Sorceress, 40, 1, "sbw"},
+		{"paladin broke on", d2.Paladin, 40, 1, "sbw"},
+	} {
+		r := ammoHero(t, c.class, "bow", 0, c.gold, 0)
+		r.Env.Tune.Town.AmmoMeleeExit = c.knob
+		r.Env.Tune.Town.AmmoFirst = 0
+		if _, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true}); err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if got := meleeHand(r); got != c.wantHand {
+			t.Errorf("%s: right hand %q, want %q", c.name, got, c.wantHand)
+		}
+		if r.W.Cursor != nil || r.W.UI.AnyPanelOpen() {
+			t.Errorf("%s: cursor %v panels %v", c.name, r.W.Cursor, r.W.UI)
+		}
+	}
+}
+
+func TestAmmoMeleeExitRewear(t *testing.T) {
+	geartest.Need(t)
+	r := ammoHero(t, d2.Amazon, "bow", 0, 40, 0)
+	r.Env.Tune.Town.AmmoMeleeExit = 1
+	if _, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true}); err != nil {
+		t.Fatal(err)
+	}
+	if meleeHand(r) != "" {
+		t.Fatalf("bow still worn: %q", meleeHand(r))
+	}
+	r.W.Player.Gold = 600
+	// A plain visit (no Ammo in the plan) still tries the arrows while the bow waits in the pack.
+	rep, err := r.T.Chores(context.Background(), town.ChorePlan{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if boughtLike(rep, "Arrows") < 1 || meleeHand(r) != "sbw" {
+		t.Errorf("bought %v, right hand %q, want arrows and the bow back", rep.Bought, meleeHand(r))
+	}
+}

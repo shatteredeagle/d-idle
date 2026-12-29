@@ -18,6 +18,9 @@ type SupplyRow struct {
 	// AmmoFirstQty (knob town.ammoFirst): a launcher or thrower hero at or under this many rounds in the quiver or stack
 	// puts ammo before potions and scrolls. Nil or 0 = no ammo priority for the class.
 	AmmoFirstQty *int `json:"ammoFirstQty"`
+	// MeleeExit (knob town.ammoMeleeExit): a bow-path hero of this class whose quiver is empty and whose gold is under the
+	// arrow price takes the launcher off and fights bare-handed until the arrows are affordable. Nil or false = never.
+	MeleeExit *bool `json:"meleeExit"`
 }
 
 //go:embed supplypolicy.json
