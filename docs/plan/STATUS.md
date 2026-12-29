@@ -443,7 +443,6 @@
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
-| testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
 | pgfight | proposed | - | `internal/bot` | - |
 | pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
@@ -501,6 +500,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1dbfbf53e9 12-29 10:29 `Merge agent/testflake17: Merge branch 'main' into testflake17` (testflake17)
+- 0cfa4e3d3e 12-29 10:26 `Merge branch 'main' into testflake17` (-)
 - 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
 - f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
 - 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
@@ -509,6 +510,4 @@
 - 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
 - df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
 - c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
-- cfdc7693d8 12-29 10:03 `Merge agent/alertwire: Merge branch 'main' into alertwire` (alertwire)
-- 5ed77bcd98 12-29 09:54 `Merge branch 'main' into alertwire` (-)
 <!-- statusgen:end -->
