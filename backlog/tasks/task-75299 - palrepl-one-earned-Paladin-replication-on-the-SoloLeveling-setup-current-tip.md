@@ -1,7 +1,7 @@
 ---
 id: TASK-75299
 title: 'palrepl: one earned Paladin replication on the SoloLeveling setup, current tip'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:09:00Z'
@@ -17,13 +17,14 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/palrepl2
 lane: parked
 lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
-verified: U
-result: "Seeds replaced offline: the first five (6146 6147 6160 6161 6162) were run 2026-12-18 and are spent; the row now carries five never-run seeds 6393-6397, registered in data/seeds/heldout.d/palrepl.json before any run. Not verified live: the lane-lab 5-seed run on one pinned tip is still open (AC2)."
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check (lane-lab): 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `wr); closed by board-drift-1229d after a git check of the merge. Earlier result: Seeds replaced offline: the first five (6146 6147 6160 6161 6162) were run 2026-12-18 and are spent; the row now carries five never-run seeds 6393-6397, registered in data/seeds/heldout.d/palrepl.json before any run. Not verified live: the lane-lab 5-seed run on one pinned tip is still open (AC2)."
 partial: true
 partial_reason: 'AC1 offline done; AC2 live box is lane-lab'
 live_check: "lane-lab: 5 registered seeds, one pinned tip, earned label (docs/process/run-labels.md); line `writes after start: 0`."
 controls: TODO
-evidence: "offline: python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ok; seeds 6393-6397 absent from every data/seeds register, git grep of the repo, ~/.cache/andyrecert and ~/.cache/tick names (python scan + find); paladin-b-recert spares 6142-6145 6163-6166 6168 6169 all have run records, 6167 had none but is a registered andyrecert spare"
+evidence: "merge 3eee5676ab on origin/main changed files under the card owns (git diff --name-only 3eee5676ab^1 3eee5676ab); drift.py code D before; board-drift-1229d"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "tools/provingground/scenarios/palrepl.json"
   - "tools/provingground/scenarios/tiers.json"

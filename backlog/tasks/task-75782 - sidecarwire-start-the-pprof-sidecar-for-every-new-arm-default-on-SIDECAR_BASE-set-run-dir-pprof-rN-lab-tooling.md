@@ -1,7 +1,7 @@
 ---
 id: TASK-75782
 title: 'sidecarwire: start the pprof sidecar for every new arm (default on, SIDECAR_BASE set, run dir pprof-rN) (lab tooling)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T03:53:00Z'
@@ -18,9 +18,10 @@ branch: agent/sidecarwire
 lane: next
 partial: true
 partial_reason: "wired and tested offline; AC #1 needs a live arm (registered process, pprof-rN, no orphan)"
-result: "wire.sh hook + wire_test.sh, called from andyrecert.sh run_one after mkdir W/out (fallback logs to run.log, never stops an arm); SIDECAR=0 opts out; not verified live"
-verified: U
-evidence: "bash -n andyrecert.sh ok; wire_test.sh 5 ok; test_sidecar.py 8 ok; andyrecert_test.py ok; andyrecert_drain_test.sh all ok (one earlier run printed 1 failed, two reruns clean); not verified live"
+result: "merged, not verified live: open box needs a live or lab run (A new arm started through andyrecert.sh gets a registered pprof_sidecar2.py process by default, SIDECAR_BASE s); closed by board-drift-1229d after a git check of the merge. Earlier result: wire.sh hook + wire_test.sh, called from andyrecert.sh run_one after mkdir W/out (fallback logs to run.log, never stops an arm); SIDECAR=0 opts out; not verified live"
+verified: offline
+evidence: "merge 8f57cac918 on origin/main changed files under the card owns (git diff --name-only 8f57cac918^1 8f57cac918); drift.py code D before; board-drift-1229d"
+live_check: "A new arm started through andyrecert.sh gets a registered pprof_sidecar2.py process by default, SIDECAR_BASE set, run dir pprof-rN present, and no orphan after the arm ends (tools/agentreap.sh --list empty)"
 owns:
   - "tools/provingground/sidecar"
   - "tools/provingground/andyrecert.sh"

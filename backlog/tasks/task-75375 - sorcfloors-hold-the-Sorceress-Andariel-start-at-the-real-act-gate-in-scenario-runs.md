@@ -1,7 +1,7 @@
 ---
 id: TASK-75375
 title: 'sorcfloors: hold the Sorceress Andariel start at the real act gate in scenario runs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:57:00Z'
@@ -17,11 +17,13 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/sorcfloors
 lane: next
 verify: live
-verified: U
-result: "closed by owner decision 2026-12-22: keep slgate-none, Fix B declined; Fix A runs as lab card agent/tapsafe (tap.go); design note kept, no code"
+verified: offline
+result: "closed obsolete, not verified live: superseded by owner decision 2026-12-22 (keep slgate-none, Fix B declined); Fix A moved to lab card tapsafe (tap.go); design note kept, no code"
 partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+partial_reason: "closed as superseded by owner decision 2026-12-22 (keep slgate-none, Fix B declined); Fix A moved to lab card tapsafe (tap.go); design note kept, no code: open boxes will not be built"
 live_check: "a Sorceress recert arm shows no Andariel attempt below the gate level"
+evidence: "commit b91366bd99 on origin/main records the decision; closed by board-drift-1229d"
+board_note: "closed obsolete/superseded by board-drift-1229d (verified against git)"
 owns:
   - "backlog/tasks/"
 exclusive: []

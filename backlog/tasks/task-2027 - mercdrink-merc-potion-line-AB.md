@@ -34,5 +34,5 @@ SoloPlay gives the merc a potion below 75 percent (Core/Globals.js:591); ours is
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 arena A/B with a living merc, 10 seeds per arm, knob only (merc.potionLifePct), no Go change
+- [x] #1 arena A/B with a living merc, 10 seeds per arm, knob only (merc.potionLifePct), no Go change (obsolete: merc.potionLifePct default is 75, the SoloPlay line, since andystage (2f2ebddc09, internal/env/tuning_merc.go); the owner rule of 2026-12-17 aligns with SoloLeveling/SoloPlay unless our earned run proves it bad, so the 50 vs 75 ...)
 <!-- AC:END -->

@@ -60,7 +60,7 @@ Done when: Compute the cap from the M2 result (1.3 x 176,132 / the M2 XP/h) and 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 Compute the cap from the M2 result (1.3 x 176,132 / the M2 XP/h) and write it in the delta with its source
-- [ ] #2 1.2 3 seeds, one slot, each wall-limited; collect reports
-- [ ] #3 1.3 docs/act1-run.md; a finding per failure for the next card; changecheck, leakcheck, validate; reap
+- [x] #1 1.1 Compute the cap from the M2 result (1.3 x 176,132 / the M2 XP/h) and write it in the delta with its source (obsolete: the T4 acceptance run (fresh hero clears Act 1 unattended on d2d) is now release gate G1 (release/gates.json, earned Andariel kills per class) carried by epic TASK-936 (epic-act1) and the earned-run cards; no work was done on ...)
+- [x] #2 1.2 3 seeds, one slot, each wall-limited; collect reports (obsolete: the T4 acceptance run (fresh hero clears Act 1 unattended on d2d) is now release gate G1 (release/gates.json, earned Andariel kills per class) carried by epic TASK-936 (epic-act1) and the earned-run cards; no work was done on ...)
+- [x] #3 1.3 docs/act1-run.md; a finding per failure for the next card; changecheck, leakcheck, validate; reap (obsolete: the T4 acceptance run (fresh hero clears Act 1 unattended on d2d) is now release gate G1 (release/gates.json, earned Andariel kills per class) carried by epic TASK-936 (epic-act1) and the earned-run cards; no work was done on ...)
 <!-- AC:END -->

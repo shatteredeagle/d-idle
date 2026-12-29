@@ -40,6 +40,6 @@ Source: docs/research/priorart/reading-round2-2026-12-05.md. Consumer: the plan 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded
-- [ ] #2 Result and a proposal for the plan data or profile, not made in this card
+- [x] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded (obsolete: the town-loop rule is built: stage2 commit fca2e262ce 'bot.townLoopTrips town loop guard (townloopguard)' (internal/bot/townloop.go, docs/knobs.md bot.townLoopTrips 3), plus the town stall watchdog bot.townStallMin (20119014c5) ...)
+- [x] #2 Result and a proposal for the plan data or profile, not made in this card (obsolete: the town-loop rule is built: stage2 commit fca2e262ce 'bot.townLoopTrips town loop guard (townloopguard)' (internal/bot/townloop.go, docs/knobs.md bot.townLoopTrips 3), plus the town stall watchdog bot.townStallMin (20119014c5) ...)
 <!-- AC:END -->

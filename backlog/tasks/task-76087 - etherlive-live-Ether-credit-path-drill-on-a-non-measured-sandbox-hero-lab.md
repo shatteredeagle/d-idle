@@ -1,7 +1,7 @@
 ---
 id: TASK-76087
 title: 'etherlive: live Ether credit-path drill on a non-measured sandbox hero (lab)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:00:00Z'
@@ -18,11 +18,9 @@ no_milestone: "owner HOLD on Ether prices 2026-12-28 until the live check is don
 branch: agent/etherlive
 lane: next
 verify: live
-verified: V
+verified: live
 result: "verified live (non-measured sandbox Paladins, lockstep, zero game writes): ether.jsonl and GET /api/ether match the replay rules for first, boss, kills, milestone and quest; unknown 4 settled; 130 Ether per game hour over 167 game min (clvl10), 75 over 568 (clvl13); Den of Evil hand-in paid only when the board started it (key quest/den_of_evil/-/normal); clvl20, difficulties and Acts 2 to 5 not reached"
 evidence: "docs/probes/ether-live-drill-2026-12-28.md sections 3 to 5: ledgers old/cur3 and old/cur2 under the run folder, run3-api.json; quoted ledger lines"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "ether.jsonl and GET /api/ether from a non-measured sandbox hero match the replay rules in docs/probes/ether-income-estimate-2026-12-28.md section 8"
 started: 2026-12-28
 controls: TODO
@@ -30,6 +28,7 @@ owns:
   - "docs/probes/ether-live-drill-2026-12-28.md"
 exclusive: []
 contracts: []
+board_note: "closed by board-drift 2026-12-29: merged on origin/main, all boxes ticked; stale partial lines dropped"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1142
 title: 'clsfix: aura-off watches only toggled auras; thrown path rebuys a gone stack; amazon.level-1-30 runs with the bot gear policy'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T11:59:00Z'
@@ -15,6 +15,10 @@ dependencies: []
 priority: medium
 ordinal: 540000
 card: "clsfix"
+evidence: "merge 765e0d2251 on origin/main changed files under the card owns (git diff --name-only 765e0d2251^1 765e0d2251); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines"
 owns:
   - "internal/bot/"
   - "internal/town/"
@@ -24,7 +28,7 @@ owns:
   - "tools/provingground/golden/"
 exclusive: []
 contracts: []
-result: "NOT verified live (offline tests only). TASK-1139: Sword, Axe and Mace Mastery carry aura=1 passive=1 in skills.txt (V extracted table), auraFacts now needs a toggled aura. TASK-1137 cause V from the lab log: gear.decisions=player drops the bow purchase and the start Javelin left slot 4 in the field; the thrown path now rebuys and wears a gone stack (bot gear policy only; build-specific part is the table ammo key), and amazon.level-1-30 sets resource.gearDecisions 1. Druid clvl 14: not fixed; lead: 6096 to 11188 action cancelled re-plan (character level changed) lines per class run. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: lab amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines."
+result: "merged, not verified live: open box needs a live or lab run (lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines); closed by board-drift-1229d after a git check of the merge. Earlier result: NOT verified live (offline tests only). TASK-1139: Sword, Axe and Mace Mastery carry aura=1 passive=1 in skills.txt (V extracted table), auraFacts now needs a toggled aura. TASK-1137 cause V from the lab log: gear.decisions=player drops the bow purchase and the start Javelin left slot 4 in the field; the thrown path now rebuys and wears a gone stack (bot gear policy only; build-specific part is the table ammo key), and amazon.level-1-30 sets resource.gearDecisions 1. Druid clvl 14: not fixed; lead: 6096 to 11188 action cancelled re-plan (character level changed) lines per class run. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: lab amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines."
 partial: true
 partial_reason: "merged on origin/main (765e0d225 Merge agent/clsfix: clsfix: toggled-aura facts for); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30"
 merge_hash: "765e0d225"

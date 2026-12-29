@@ -1,7 +1,7 @@
 ---
 id: TASK-123
 title: 'updboot: boot shim, automatic rollback and update drills'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-07T23:28:00Z'
@@ -16,6 +16,10 @@ dependencies: []
 priority: high
 ordinal: 116000
 card: "updboot"
+evidence: "merge 0ed59c31f0 on origin/main changed files under the card owns (git diff --name-only 0ed59c31f0^1 0ed59c31f0); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "worker host drills: update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image upgrade over newer release; result says verified live or not, writes after start 0"
 owns:
   - "cmd/didleboot"
   - "docs/self-update-drill.md"
@@ -26,7 +30,7 @@ owns:
   - "tools/release"
 exclusive: []
 contracts: []
-result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: worker host drills update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image. Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Boot shim code and offline tests are merged; the container drills were never run and the product ships as the stand-alone app (ADR 0032)."
+result: "merged, not verified live: open box needs a live or lab run (worker host drills: update, bad update rolls back, hash mismatch refused, bad signature refused, offline, imag); closed by board-drift-1229d after a git check of the merge. Earlier result: Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: worker host drills update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image. Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Boot shim code and offline tests are merged; the container drills were never run and the product ships as the stand-alone app (ADR 0032)."
 lane: "parked"
 lane_note: "container drills (update, bad update rolls back, hash mismatch, bad signature, offline, image upgrade) need a built tester image; docs/self-update-drill.md says no image was built; the container is the second packaging (ADR 0032); unfreeze: container packaging is revived"
 ---

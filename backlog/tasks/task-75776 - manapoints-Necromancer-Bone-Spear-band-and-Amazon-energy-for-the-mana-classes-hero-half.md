@@ -3,7 +3,7 @@ id: TASK-75776
 title: >-
   manapoints: Necromancer Bone Spear band and Amazon energy for the mana classes
   (hero half)
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:03:00Z'
@@ -22,13 +22,14 @@ lane: parked
 lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 verify: live
-verified: U
-result: "merged, not verified live: bonespear Bone Spear band drops minLevel 18 (the requires gate stays); Amazon unchanged, energy points are a bot-lane plan patch"
-evidence: "castsPerSec and mana-end fight share from the combat fight lines per class arm (live check open); go test -p 1 ./internal/combat/... ok; TestBoneSpearBandNotLevelGated"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: earned arm per class: castsPerSec and mana-end fight share from the combat fight lines (lab card)); closed by board-drift-1229d after a git check of the merge. Earlier result: merged, not verified live: bonespear Bone Spear band drops minLevel 18 (the requires gate stays); Amazon unchanged, energy points are a bot-lane plan patch"
+evidence: "merge d99887fbca on origin/main changed files under the card owns (git diff --name-only d99887fbca^1 d99887fbca); drift.py code D before; board-drift-1229d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned arm per class: castsPerSec and mana-end fight share from the combat fight lines (lab card)"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/manapoints_test.go"

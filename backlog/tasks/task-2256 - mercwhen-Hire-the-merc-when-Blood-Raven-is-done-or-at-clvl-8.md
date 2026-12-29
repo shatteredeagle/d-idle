@@ -40,6 +40,6 @@ Source: docs/research/priorart/reading-round2-2026-12-05.md. Consumer: the plan 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded
-- [ ] #2 Result and a proposal for the plan data or profile, not made in this card
+- [x] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded (obsolete: decided by the owner: the free Rogue is claimed automatically at the Blood Raven reward and paid hire stays player-managed (ADR 0039, docs/decisions.md 2026-12-14 line, merc.auto 0); there is no bot hire trigger left to tune)
+- [x] #2 Result and a proposal for the plan data or profile, not made in this card (obsolete: decided by the owner: the free Rogue is claimed automatically at the Blood Raven reward and paid hire stays player-managed (ADR 0039, docs/decisions.md 2026-12-14 line, merc.auto 0); there is no bot hire trigger left to tune)
 <!-- AC:END -->

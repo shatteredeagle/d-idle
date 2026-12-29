@@ -34,5 +34,5 @@ The Rush script stages at 22582,9612 and holds a radius 40 clear for 3 seconds b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one lab read of the arrival tile in three Andariel runs, no code
+- [x] #1 one lab read of the arrival tile in three Andariel runs, no code (obsolete: the pre-pull hold at the stage point was built default-on by andystage (2f2ebddc09: boss.pullHold 1, pullHoldMs in internal/boss/encounters.json, docs/research/andariel-staging-2026-12-05.md) and the Paladin kills Andariel in ...)
 <!-- AC:END -->

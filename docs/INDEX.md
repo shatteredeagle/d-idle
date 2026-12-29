@@ -1252,6 +1252,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
 - [ghmac-ui-mac-2026-12-27.md](process/ghmac-ui-mac-2026-12-27.md): ghmac: build the Mac window (job ui-mac) on a hosted macos-15 runner (2026-12-27) (status: prepared for the owner. Nothing under `.github/` is edited on this branch (workflow files are applied by...)
+- [gocache-cap.md](process/gocache-cap.md): Go build cache cap on the worker host (status: current (TASK-76157). Script: `tools/ci/gocache_cap.sh`, test: `tools/ci/gocache_cap_test.sh`.)
 - [grill-agent.md](process/grill-agent.md): The grill agent: one command to be interviewed
 - [grill-queue-2026-11-11.md](process/grill-queue-2026-11-11.md): Grill queue 2026-11-11: paste-ready decisions, ADR drafts and glossary text (status: input for the user's next grill session (TASK-342). Docs only. Nothing here is written to...)
 - [grill-workflow.md](process/grill-workflow.md): Grill workflow: deciding with the user in a dedicated session (status: the "create change cards with changecheck new" step is retired for new work (OpenSpec retired, user...)
@@ -1515,8 +1516,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
 - [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 - [barbarian-andariel-2026-12-05.md](probes/barbarian-andariel-2026-12-05.md): Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
+- [barbarian-burst-lever-2026-12-29.md](probes/barbarian-burst-lever-2026-12-29.md): Barbarian potion-burst lever probe, 2026-12-29 (status: lever night judged, control night RUNNING (results pending). Card TASK-76153. Not a G1 attempt: no gate...)
 - [barbarian-levers-2026-12-06.md](probes/barbarian-levers-2026-12-06.md): Barbarian Andariel levers 1 to 3 (card barbsmelevers, TASK-2472, 2026-12-06)
 - [barbarian-sme-review-2026-12-06.md](probes/barbarian-sme-review-2026-12-06.md): Barbarian Andariel: veteran review and five levers (card barbsme, 2026-12-06)
+- [barbpurse-2026-12-29.md](probes/barbpurse-2026-12-29.md): barbpurse: Barbarian potions-first purse (2026-12-29) (status: probe note, card barbpurse. Source: `docs/research/barb-fight-loop-fix-2026-12-29.md` (branch...)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
 `probes/baseline-runs/20261102/`

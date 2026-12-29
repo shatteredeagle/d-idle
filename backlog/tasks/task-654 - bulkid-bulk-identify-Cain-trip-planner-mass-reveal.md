@@ -1,7 +1,7 @@
 ---
 id: TASK-654
 title: 'bulkid: bulk identify, Cain trip planner, mass reveal'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-18T21:49:00Z'
@@ -15,6 +15,9 @@ dependencies: []
 priority: medium
 ordinal: 325000
 card: "bulkid"
+verified: offline
+result: "merged, not verified live: offline: bulk identify planner and Cain trip are tested on fakes and not wired to the town click path. Earlier result: B1-B5 built offline: identify.* knobs and filter table, planner, chunked stash-pack moves with journal, Cain trip orchestrator on fakes, mass reveal preview and Cain-not-rescued note in the vault view and page. NOT wired to the town click path and NOT run live (design section 9 drill). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Town adapters for Mover, Lister and CainTalk wired into the town visit (live-dependent, left for the drill). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check. Box 5 (town adapters wired) is met by TASK-658, which built the adapters."
+evidence: "merged on origin/main; offline tests named in the result; no live run (board-drift-1229c)"
 owns:
   - "internal/bulkid"
   - "data/bulkid"
@@ -32,7 +35,6 @@ owns:
   - "cmd/d2bot/vaultpage.go"
 exclusive: []
 contracts: []
-result: "B1-B5 built offline: identify.* knobs and filter table, planner, chunked stash-pack moves with journal, Cain trip orchestrator on fakes, mass reveal preview and Cain-not-rescued note in the vault view and page. NOT wired to the town click path and NOT run live (design section 9 drill). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Town adapters for Mover, Lister and CainTalk wired into the town visit (live-dependent, left for the drill). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check. Box 5 (town adapters wired) is met by TASK-658, which built the adapters."
 lane: "later"
 live_check: "same Cain drill as TASK-658 (design sections 9 and 11): success = bulk identify Cain trip runs, journal written, Cain-not-rescued note shown"
 ---

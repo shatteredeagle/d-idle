@@ -40,6 +40,6 @@ Done when: Per row write the one-line reason it changes no gated metric: Static 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per row write the one-line reason it changes no gated metric: Static Field legacy only (SK10), skills the bot never casts (SK15), merc life regen/auras before Act 2 (ME05), RNG streams differ by design (EN02), Cain/Tristram skipped until T4 (PR03)
-- [ ] #2 Re-open PR03 when T4 'clear Act 1' starts
+- [x] #1 Per row write the one-line reason it changes no gated metric: Static Field legacy only (SK10), skills the bot never casts (SK15), merc life regen/auras before Act 2 (ME05), RNG streams differ by design (EN02), Cain/Tristram skipped until T4 (PR03) (obsolete: one-line reasons for low-value matrix rows add nothing under ADR 0023 (rules are run on demand); its PR03 trigger (T4 clear Act 1) is now gate G1 work)
+- [x] #2 Re-open PR03 when T4 'clear Act 1' starts (obsolete: one-line reasons for low-value matrix rows add nothing under ADR 0023 (rules are run on demand); its PR03 trigger (T4 clear Act 1) is now gate G1 work)
 <!-- AC:END -->

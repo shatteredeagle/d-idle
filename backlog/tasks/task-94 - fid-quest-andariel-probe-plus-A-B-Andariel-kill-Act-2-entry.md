@@ -41,7 +41,7 @@ Done when: Save with Andariel dead, in Lut Gholein: difficulty unlock, Warriv ac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Save with Andariel dead, in Lut Gholein: difficulty unlock, Warriv act change on both sides; tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
-- [ ] #2 Act 2 town layout and waypoint list (scenario 12), Lut Gholein tile mismatch recorded
-- [ ] #3 Statistical check only within tolerance: docs/contracts/fidelity-gate.md gap rule (20 %)
+- [x] #1 Save with Andariel dead, in Lut Gholein: difficulty unlock, Warriv act change on both sides; tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: the A:B verdict is replaced by per-rule differentials (ADR 0023) and the Andariel kill and Act 2 entry are measured by earned runs on d2d for gate G1 (release/gates.json; docs/probes/earned-andariel-f6140-2026-12-18.md))
+- [x] #2 Act 2 town layout and waypoint list (scenario 12), Lut Gholein tile mismatch recorded (obsolete: the A:B verdict is replaced by per-rule differentials (ADR 0023) and the Andariel kill and Act 2 entry are measured by earned runs on d2d for gate G1 (release/gates.json; docs/probes/earned-andariel-f6140-2026-12-18.md))
+- [x] #3 Statistical check only within tolerance: docs/contracts/fidelity-gate.md gap rule (20 %) (obsolete: the A:B verdict is replaced by per-rule differentials (ADR 0023) and the Andariel kill and Act 2 entry are measured by earned runs on d2d for gate G1 (release/gates.json; docs/probes/earned-andariel-f6140-2026-12-18.md))
 <!-- AC:END -->

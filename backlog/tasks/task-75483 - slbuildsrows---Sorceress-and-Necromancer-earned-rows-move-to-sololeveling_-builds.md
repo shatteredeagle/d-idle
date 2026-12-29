@@ -1,7 +1,7 @@
 ---
 id: TASK-75483
 title: "slbuildsrows: Sorceress and Necromancer earned rows move to sololeveling_* builds"
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T01:56:00Z'
@@ -16,10 +16,12 @@ ordinal: 69268000
 card: "slbuildsrows"
 branch: agent/slbuildsrows
 partial: true
-partial_reason: "AC1 unmet by decision: rows stay as labelled controls; SL-build arena/door rows need a sorc-b earned save"
-result: 'scoped down 2026-12-22: rows kept as labelled controls (notes only); SL-build arena/door rows need a save earned by sorc-b (lab follow-up); merged, not verified live'
+partial_reason: "closed as superseded: open boxes will not be built"
+result: "closed obsolete, not verified live: superseded: scoped down by owner decision 2026-12-22 (rows kept as labelled controls, notes only); SL-build arena rows need a sorc-b earned save (lab follow-up)"
 lane: next
-verified: U
+verified: offline
+evidence: "commit a427c27096 on origin/main records the decision; closed by board-drift-1229d"
+board_note: "closed obsolete/superseded by board-drift-1229d (verified against git)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/doorbench.json"

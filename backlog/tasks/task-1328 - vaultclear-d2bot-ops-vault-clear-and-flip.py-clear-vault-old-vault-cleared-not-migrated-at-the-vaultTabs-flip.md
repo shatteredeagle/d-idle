@@ -3,7 +3,7 @@ id: TASK-1328
 title: >-
   vaultclear: d2bot ops vault clear and flip.py --clear-vault (old vault
   cleared, not migrated, at the vaultTabs flip)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T23:02:00Z'
@@ -21,8 +21,10 @@ ordinal: 624000
 card: "vaultclear"
 branch: agent/vaultclear
 ship: on
-evidence: go test ./cmd/d2bot -run OpsVaultClear and python3 -I tools/flip/test_vault_reset.py (temp dirs, fake docker, no sandbox touched)
 wireframe: n/a
+verified: offline
+result: "merged, not verified live: offline/tooling: the ops vault-clear verb and flip flag were tested on temp dirs with a fake docker, never on a sandbox. Earlier result: Verb and flip flag built and tested offline (temp dirs, fake docker); NOT run on any sandbox, NOT verified live. Build-specific: none (hero dir layout only)."
+evidence: "go test ./cmd/d2bot -run OpsVaultClear and python3 -I tools/flip/test_vault_reset.py (temp dirs, fake docker, no sandbox touched)"
 owns:
   - "cmd/d2bot/opsvaultclear.go"
   - "cmd/d2bot/opsvaultclear_test.go"
@@ -31,7 +33,6 @@ owns:
   - "docs/vault.md"
 exclusive: []
 contracts: []
-result: "Verb and flip flag built and tested offline (temp dirs, fake docker); NOT run on any sandbox, NOT verified live. Build-specific: none (hero dir layout only)."
 lane: "later"
 live_check: "sandbox with a copy hero: `d2bot ops vault-clear` and `flip.py clear-vault`; success: old vault cleared, not migrated at the vaultTabs flip, hero intact."
 lane_note: "kept in Verify: live check still wanted: verb built offline with fake docker only."

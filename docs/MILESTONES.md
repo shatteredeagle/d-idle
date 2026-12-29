@@ -9,6 +9,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
 | combat.moveEscapeOr | dark | 2026-12-28 | 2026-12-31 | Paired earned arms (a Sorceress and a Barbarian, same pin and seeds, expect_label Earned, writes after start 0) at combat.moveEscapeOr 0 and 1: deaths per 100 game minutes at 1 not higher than at 0, escape hops per fight not above 3 times the arm at 0, no rise in cast-refusal storms; then set the default to 1 and delete the knob. |
+| town.potionsFirst | dark | 2026-12-29 | 2026-12-31 | Lab arm on row level.fresh-andariel-bar-b, run after the potionBurstN=7 arm, town.potionsFirst=1 alone (potionBurstN left at 5), 10 seeds, Earned (writes after start 0) vs the 1-of-4-GREEN baseline: trips, scroll spend, gold at trip down or equal, Andariel runs cancelled not up, kills not down |
 | town.ammoMeleeExit | dark | 2026-12-29 | 2027-01-01 | Lab card amameleeexit: 4 treatment seeds plus 2 forced-broke seeds, earned (writes after start 0): no stall stretch (0 arrows, gold under 81) over 60 vmin, kills/h above 300 on at least 3 of 4, no arm flat at clvl 8 to 9 at 1000 vmin, deaths at most 18 on green arms; forced-broke seeds reach gold 81 and ammo above 0 by vmin 60 |
 | combat.runsByAI | dark | 2026-12-26 | 2027-01-04 | Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met |
 | items.oneHand2h | dark | 2026-12-26 | 2027-01-04 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
@@ -50,28 +51,28 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1826 | 1360 | 1 | 0 | 232 | 0 | 135 | 74% | 2026-12-29 | 591 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-14 Proving Ground and lab | 272 | 208 | 0 | 0 | 18 | 0 | 38 | 76% | 2026-12-29 | 137 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
-| m-15 Town and economy | 80 | 59 | 0 | 0 | 8 | 0 | 8 | 74% | 2026-12-29 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-21 Bot core and arbiter | 221 | 193 | 0 | 0 | 20 | 0 | 4 | 87% | 2026-12-29 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| (none) no milestone | 1835 | 1397 | 0 | 0 | 256 | 0 | 125 | 76% | 2026-12-29 | 581 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
+| m-14 Proving Ground and lab | 272 | 211 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-29 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-15 Town and economy | 81 | 60 | 0 | 0 | 10 | 0 | 8 | 74% | 2026-12-29 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-21 Bot core and arbiter | 221 | 195 | 0 | 0 | 21 | 0 | 4 | 88% | 2026-12-29 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
-| m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |
+| m-23 Lab ops and tooling | 89 | 83 | 0 | 0 | 2 | 0 | 3 | 93% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76099 snapkeep3 |
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
-| m-10 Backlog and merge tooling | 110 | 104 | 0 | 0 | 1 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-19 Watch screen and UI | 239 | 216 | 0 | 0 | 5 | 0 | 6 | 90% | 2026-12-23 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
+| m-10 Backlog and merge tooling | 110 | 105 | 0 | 0 | 2 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
+| m-19 Watch screen and UI | 239 | 217 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-23 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
-| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock |
+| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
-| m-17 Combat (legacy) | 92 | 72 | 0 | 0 | 8 | 0 | 5 | 78% | 2026-12-18 | 29 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 48 | 0 | 0 | 1 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
-| m-16 Quests and navigation | 148 | 119 | 0 | 0 | 20 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
+| m-17 Combat (legacy) | 92 | 75 | 0 | 0 | 8 | 0 | 5 | 82% | 2026-12-18 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
+| m-6 Combat loadout | 65 | 48 | 0 | 0 | 2 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
+| m-16 Quests and navigation | 148 | 119 | 0 | 0 | 28 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 3 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
-| m-1 Friends build | 59 | 55 | 0 | 0 | 0 | 0 | 0 | 93% | 2026-12-13 | 11 | - |
-| m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
-| m-5 Vault tabs | 43 | 40 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-10 | 1 | - |
-| m-20 Loot and vault (legacy) | 60 | 52 | 0 | 0 | 5 | 0 | 0 | 87% | 2026-12-09 | 8 | - |
+| m-1 Friends build | 59 | 56 | 0 | 0 | 1 | 0 | 0 | 95% | 2026-12-13 | 8 | - |
+| m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
+| m-5 Vault tabs | 43 | 41 | 0 | 0 | 1 | 0 | 0 | 95% | 2026-12-10 | 1 | - |
+| m-20 Loot and vault (legacy) | 60 | 54 | 0 | 0 | 5 | 0 | 0 | 90% | 2026-12-09 | 6 | - |
 | m-4 Find the fun | 91 | 78 | 0 | 0 | 3 | 0 | 0 | 86% | 2026-11-30 | 21 | - |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 0 | 94% | 2026-11-07 | 1 | - |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |

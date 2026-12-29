@@ -83,3 +83,43 @@ func TestPotionsFirstGoldScrolls(t *testing.T) {
 		}
 	}
 }
+
+// town.potionsFirst enables the purse rule alone (classSupply 0); the Barbarian row is 700, the Sorceress has none.
+func TestPotionsFirstKnobAlone(t *testing.T) {
+	for _, c := range []struct {
+		class   d2.Class
+		gold    int
+		pf      int
+		oneOnly bool
+	}{
+		{d2.Barbarian, 600, 1, true}, {d2.Barbarian, 800, 1, false}, {d2.Barbarian, 600, 0, false},
+		{d2.Sorceress, 600, 1, false},
+	} {
+		r, _ := healBeltRig(t, c.class, c.gold)
+		r.Env.Tune.Resource.TripGoldFloor = 0
+		r.Env.Tune.Town.ClassSupply, r.Env.Tune.Town.PotionsFirst = 0, c.pf
+		r.Env.Tune.Town.TPScrollTarget, r.Env.Tune.Town.MinGoldReserve = 4, 0
+		rep, err := r.T.Chores(context.Background(), town.ChorePlan{Scrolls: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := boughtLike(rep, "Town Portal")
+		if c.oneOnly && n > 1 || !c.oneOnly && n < 2 {
+			t.Errorf("%v gold %d potionsFirst=%d: bought %d portal scrolls, oneOnly=%v", c.class, c.gold, c.pf, n, c.oneOnly)
+		}
+	}
+}
+
+func TestPotionsFirstGoldRows(t *testing.T) {
+	tn := &env.TownTuning{}
+	if got := town.PotionsFirstGold(tn, d2.Barbarian); got != 0 {
+		t.Errorf("both knobs 0: %d", got)
+	}
+	tn.PotionsFirst = 1
+	if got := town.PotionsFirstGold(tn, d2.Barbarian); got != 700 {
+		t.Errorf("Barbarian row: %d", got)
+	}
+	if got := town.PotionsFirstGold(tn, d2.Sorceress); got != 0 {
+		t.Errorf("Sorceress row: %d", got)
+	}
+}
