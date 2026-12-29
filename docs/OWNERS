@@ -510,7 +510,6 @@ tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
 tools/provingground/scenarios/tiers.json  credit-runner  pgscen
-tools/provingground/seedpool.py  credit-runner  seedrelease
 tools/provingground/sidecar  credit-runner  sidecarwire
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap

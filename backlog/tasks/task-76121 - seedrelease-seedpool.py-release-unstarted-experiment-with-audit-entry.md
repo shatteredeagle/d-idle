@@ -1,7 +1,7 @@
 ---
 id: TASK-76121
 title: 'seedrelease: seedpool.py release-unstarted <experiment> with audit entry'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:37:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "seedpool.py release-unstarted EXPERIMENT --reason TEXT [--dry-run]: appends a released audit line (ledger never rewritten), refuses without reason, with any arm trace under exp-EXPERIMENT or a process naming it; tests in seedpool_test.py; merged, not verified live (not run against the real ledger)"
 evidence: "python3 -I tools/provingground/seedpool_test.py (13 tests ok); tools/preflight-local.sh"
+updated_date: '2026-12-29 14:28'
 ---
 
 ## Description

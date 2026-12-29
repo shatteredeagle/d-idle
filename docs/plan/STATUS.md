@@ -443,7 +443,6 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
 | alertwire | proposed | - | `backlog/tasks/` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
@@ -504,7 +503,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
 - b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
+- ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
 - 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
 - e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
 - a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
@@ -512,6 +513,4 @@
 - 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
 - 11f78ad471 12-29 09:16 `Merge branch 'main' into newcardinfer` (-)
 - 48bc23c217 12-29 09:15 `Merge branch 'main' into coordstatus` (-)
-- 252fd2eb6e 12-29 09:15 `Merge branch 'main' into quitflake` (-)
-- 56e017370a 12-29 09:15 `Merge branch 'main' into onboardgolden` (-)
 <!-- statusgen:end -->
