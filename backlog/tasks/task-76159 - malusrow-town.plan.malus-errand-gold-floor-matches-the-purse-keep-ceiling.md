@@ -18,7 +18,7 @@ no_milestone: "scenario data fix from TASK-74864, lab runs it later"
 branch: agent/malusrow
 lane: next
 verified: U
-controls: TODO
+controls: "pending: scenario data fix, no run here; the lab lead fills the ten lines when the row is scheduled"
 owns:
   - "tools/provingground/scenarios/townplan.json"
   - "internal/town/purse_ceiling_test.go"
