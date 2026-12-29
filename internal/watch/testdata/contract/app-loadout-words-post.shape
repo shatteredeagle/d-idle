@@ -1,0 +1,12 @@
+.ok:bool
+.order.at:number
+.order.ended:number
+.order.hero:string
+.order.key:string
+.order.payId:string
+.order.price:number
+.order.stashAfter:number
+.order.state:string
+.order.word:string
+.order:object
+:object

@@ -250,6 +250,18 @@ Test `internal/watch/wiregoldens4_contract_test.go`; goldens `internal/watch/tes
 - `GET /api/lootrules` (golden `app-lootrules`), `GET /api/lootrules/export` (golden `app-lootrules-export`, the rule set as a download), `PUT /api/lootrules` (golden `app-lootrules-put`: `{ok, seq}`), `POST /api/lootrules/undo` (golden `app-lootrules-undo`: `{ok, seq}`) and the stale-seq refusal (golden `app-lootrules-conflict`: `409 {ok:false, code, error, seq}`). Source `lootrulesapi.go`.
 - Not covered (leftovers): `POST /api/quests/<id>/retry` and `/choose[/cancel|skip]` (no rig state reaches a failed or choosing chunk without the choice rig), `POST /api/lootrules/preview` and `/import`, `GET /api/lootrules/shadow` (desk-built values are fakes in the rigs), `/api/loadout/{advisor,survival,preview,undo,words}`, `GET /api/hero/points` (has `app-points-*`), and the `POST /api/hero/build*` routes.
 
+## Shape goldens, batch 5 (card wiregoldens5): loadout panels, loot rules tools, quest choose and hero build POSTs
+
+Test `internal/watch/wiregoldens5_contract_test.go`; goldens `internal/watch/testdata/contract/app-<name>.shape`. U: the fields are read from the handlers and the fake desks of their own tests, not from a live bot; paths a fake leaves null are not pinned.
+- `GET /api/loadout/preview` (golden `app-loadout-preview-situations`): `{schema, intro, tweaks, presets}`. `POST /api/loadout/preview` (viewer, read-only; golden `app-loadout-preview`, body `{loadout, preset, tweaks?}`): `{schema, preset, tweaks, lanes, cast, aura}`. Source `loadoutpanels.go`.
+- `GET /api/loadout/advisor` (golden `app-loadout-advisor`) and `PUT /api/loadout/advisor` (answer listener; golden `app-loadout-advisor-put`, body `{show}` or `{dismiss}`): `200 {ok, view}`. `GET /api/loadout/survival` (golden `app-loadout-survival`) and `PUT` (golden `app-loadout-survival-put`, body `{rev, dial, base?, stops?}`): `200 {ok, view:{schema, rev, choice, table}}`.
+- `PUT /api/loadout` (golden `app-loadout-put`) and `POST /api/loadout/undo` (golden `app-loadout-undo`): `200 {ok, rev, view}`; a refusal is `{ok:false, code, error, rev?, problems?}` (golden `app-loadout-refusal`, `409 no-undo`).
+- `GET /api/loadout/words` (golden `app-loadout-words`, the real account with a fake payer) and `POST /api/loadout/words` (golden `app-loadout-words-post`, body `{word, key, price?}`; refusal golden `app-loadout-words-refusal`, `403 locked`).
+- `POST /api/lootrules/preview` (golden `app-lootrules-preview`; the reply is the fake desk's `PreviewDoc`, U) and `POST /api/lootrules/import?seq=N` (golden `app-lootrules-import`: `{ok, seq}`); a missing `seq` is `400 invalid` (golden `app-lootrules-tools-refusal`).
+- `POST /api/quests/<id>/choose`, `/choose/cancel`, `/choose/skip` (golden `app-quests-choose`, union; `choose` answers `202` with `pending`, skip and cancel `200`): the `questboard.Reply`. A second pick while one is recorded is `409 choice_taken` (golden `app-quests-choose-refusal`).
+- `POST /api/hero/build` and `POST /api/hero/build/autospend` (golden `app-hero-build-post`, union of a lock and a pause): `{ok, rev, tier}` plus the desk's own fields; a missing `rev` is `400 body` (golden `app-hero-build-refusal`).
+- Not covered (leftovers): `POST /api/quests/<id>/retry` (no rig reaches a parked chunk), `GET /api/lootrules/shadow` (the bound report is a fake map in its test; real type is built in `internal/loot`), `GET /api/hero/points`.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).
