@@ -20,8 +20,14 @@ lane: next
 verified: U
 owns:
   - "backlog/tasks/"
+  - "tools/backlog/new_task.py"
+  - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
+result: 'built, not verified live: ops fold drops dependencies on the cards it closes (ops branch agent/folddeps-ops, hand merge); new_task --after warns. AC3 not ticked: no end-to-end hygiene run on a real folded branch.'
+partial: true
+partial_reason: 'box 3 (hygiene run on a real folded two-card branch) waits for the ops hand merge and a live queue run'
+evidence: 'python3 -m unittest tools.test_ops4.FoldDropsDeps (ops); python3 -m unittest tools.backlog.test_new_task'
 ---
 
 ## Description
@@ -32,7 +38,7 @@ Problem (2026-12-28): when fold_done closes a card, dependencies on it stay in o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 auto_done.py fold drops dependencies on cards closed in the same fold, with a test (ops repo)
-- [ ] #2 new_task.py --after warns that the dependency dies when the root closes, with a test in tools/backlog/test_new_task.py
+- [x] #1 auto_done.py fold drops dependencies on cards closed in the same fold, with a test (ops repo)
+- [x] #2 new_task.py --after warns that the dependency dies when the root closes, with a test in tools/backlog/test_new_task.py
 - [ ] #3 hygiene reports no dead_dependency for a folded two-card branch
 <!-- AC:END -->
