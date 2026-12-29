@@ -28,6 +28,8 @@ owns:
   - "docs/ui-unlock-tree.md"
 exclusive: []
 contracts: []
+result: "Built and widget-tested against fixtures; NOT verified live (no bot). Golden: Linux only, Mac pending."
+evidence: "flutter test test/unlock_tree_test.dart (14 tests, one per node state, buy confirm, needsConfirm re-POST, entry points)"
 ---
 
 ## Description
@@ -38,7 +40,7 @@ Build per docs/ui-unlock-tree.md and docs/watch-api.md (GET /api/automation/tree
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tabs per branch (automation, cap, view) with a node canvas: nodes by pos (auto-flow when absent), lines from prereq; states locked, available, owned, off, planned (teaser) drawn from data
-- [ ] #2 Detail pane: feat text and have of need, price, Buy with confirm (bot refusal why shown verbatim; needsConfirm asks gold vs ether and re-POSTs with currency), Switch for owned/off; cap steps never buyable
-- [ ] #3 Widget tests with a fixture for each state, and a golden; ui-gates and tools/preflight-local.sh clean
+- [x] #1 Tabs per branch (automation, cap, view) with a node canvas: nodes by pos (auto-flow when absent), lines from prereq; states locked, available, owned, off, planned (teaser) drawn from data
+- [x] #2 Detail pane: feat text and have of need, price, Buy with confirm (bot refusal why shown verbatim; needsConfirm asks gold vs ether and re-POSTs with currency), Switch for owned/off; cap steps never buyable
+- [x] #3 Widget tests with a fixture for each state, and a golden; ui-gates and tools/preflight-local.sh clean
 <!-- AC:END -->
