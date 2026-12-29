@@ -74,6 +74,7 @@ type trayApp struct {
 	lastMu  sync.Mutex // guards last: the menu goroutine (Model) and the poll loop (Tick, Interval) both touch it
 	last    Status
 	tr      transition
+	stopRun sync.WaitGroup // the stop run Quit started; stopAndExit does not wait for it past QuitWait, tests join it
 
 	OnExit   func()                               // the front end ends the tray (Quit d.idle after a completed stop)
 	QuitWait time.Duration                        // how long Quit waits for the stop; 0: trayQuitWait
