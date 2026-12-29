@@ -431,7 +431,6 @@
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
-| townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
 | snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
@@ -443,14 +442,12 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| coordstatus | proposed | - | `tools/coordstatus.sh` | - |
-| seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
-| newcardinfer | proposed | - | `tools/backlog/new_task.py` | - |
-| worktreegc | proposed | - | `tools/worktreegc.sh` | - |
-| armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
-| alertwire | proposed | - | `backlog/tasks/` | - |
-| testflake17 | proposed | - | `backlog/tasks/` | - |
+| armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
+| pgfight | proposed | - | `internal/bot` | - |
+| pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
+| queuespeedflags | proposed | - | `backlog/tasks/` | - |
+| ckptrows | proposed | - | `tools/provingground/scenarios/evidence.json`<br>`backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -504,14 +501,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
-- 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
-- 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
-- 380542d612 12-28 19:27 `Merge branch 'main' into folddeps` (-)
-- 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
-- e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
-- 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
-- e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
-- ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
-- bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
+- 60c69e8d2b 12-29 10:55 `Merge agent/lab-cards-1229: Merge branch 'main' into lab-cards-1229` (lab-cards-1229)
+- a2414065f6 12-29 10:53 `Merge branch 'main' into lab-cards-1229` (-)
+- e760f19c06 12-29 10:44 `Merge agent/wiregoldens2: Merge branch 'main' into wiregoldens2` (wiregoldens2)
+- 3722de9e40 12-29 10:29 `Merge branch 'main' into wiregoldens2` (-)
+- 1dbfbf53e9 12-29 10:29 `Merge agent/testflake17: Merge branch 'main' into testflake17` (testflake17)
+- 0cfa4e3d3e 12-29 10:26 `Merge branch 'main' into testflake17` (-)
+- 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
+- f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
+- 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
+- 6e7591ef3b 12-29 10:09 `Merge branch 'main' into wiregoldens` (-)
 <!-- statusgen:end -->
