@@ -1,7 +1,7 @@
 ---
 id: TASK-76158
 title: 'pointrow: combat.point-spell-hits scenario gets mana potions and asserts aim hits over several fights'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T17:56:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "Scenario data only, not verified live (lab runs the rows later). (1) combat.point-spell-hits now has 12 mp2 in pre.items and 4 in pre.belt (SETUP) and asserts the aim summary line (hits>=1) in at least 2 fights (min 2), no longer a one-cast mana coin. (2) combat.traps-stand: checked offline on main with fb86e1e851 in tree; the row is coherent (marker 'combat trap skill=' still logged, setup points via skills), unchanged; needs a lab re-run on current main."
 evidence: "python3 json load of combatdrills.json; tools/preflight-local.sh; pin test TestPointSpellRowAimsOnlyWithMana (existing)"
+updated_date: '2026-12-29 18:13'
 ---
 
 ## Description
