@@ -158,6 +158,23 @@ Mounted on the answer listener only when `D2BOT_PPROF_HTTP=1`; same Origin rule 
 
 The pprof routes are GET only (405 otherwise); a `debug` value that is not 0, 1 or 2 gives 400. V `TestProfilerPprofRoutes`, `TestProfilerRoutes`.
 
+## Onboarding (card onboardgolden)
+
+`GET /api/onboarding` (viewer) is `OnboardingView` (schema `watch.onboarding/1`), the welcome card, first-30-minutes checklist and reconnect data of `docs/onboarding.md`. State is per hero name. Source `internal/watch/onboarding.go` (`Onboarding.View`); texts are `data/onboarding/en.json`. Shape golden `internal/watch/testdata/contract/app-onboarding.shape` (`TestContractShapeOnboarding`).
+
+```
+{schema, boot,                                  // boot changes when the bot process restarts
+ hero,                                          // "" while the hero is unknown
+ showWelcome, showList, collapsed, allDone, done,
+ steps:[{id,label,hint?,href?,tickOnOpen?,done}],
+ away:{absent,seconds},
+ art?{state,done,total},                        // only while the item pictures are being prepared
+ chickens,                                      // chicken exits in the recent window, 0 when none or no source
+ texts:{schema,welcome,help,checklist,steps,reconnect,art}}   // data/onboarding/en.json as it is
+```
+
+`POST /api/onboarding` (answer listener, usual gates) takes `{action, step?}` with `action` one of `dismiss_welcome`, `show_welcome`, `collapse`, `expand`, `show_list`, `tick` (needs a known `step`); `200 {ok:true}`, `400 {code:"body"}` for an unknown action or step. U: written from the code, not run live; the POST reply is not pinned by a golden.
+
 ## Unlock tree (card unlocktreeapi, additive)
 
 `GET /api/automation/tree` (viewer, `Cache-Control: no-store`; 503 `off` without an automation gate) is the tech tree of `docs/ui-unlock-tree.md`. Schema `watch.automation-tree/1`. `GET /api/automation` and `GET /api/playcap` keep their bytes. Source: `internal/watch/unlocktreeapi.go` (`TreeAPI.View`); the catalog is `data/unlocks/automations.json`, the cap table `data/playcap/playcap.json`.
@@ -195,6 +212,33 @@ The payer comes from `ServeOptions.AutomationPayer` (a func read at each buy; `c
 
 `GET /api/playcap` (viewer, `no-store`) is `playcap.View` (schema `watch.playcap/1`): `{schema, enabled, minutes, remainingSec, parked, parkedSince?}` (`parkedSince` is RFC 3339, omitted while not parked). `minutes` is the current cap (base 30, raised by boss feats, `GET /api/automation/tree` `cap`); 0 turns the cap off. 503 `off` when no desk is bound (a measured run). `POST /api/playcap/resume` (answer listener, empty JSON object `{}`, usual gates) is the Resume button: `200 {ok:true, playcap:<View>}`, 503 `off` without a desk. Every other accepted player POST on the answer listener (status under 400) restarts the clock, except `/api/onboarding`, the policy preview and the reveals ack (`PlayCapAPI.Observe`). Source `internal/watch/playcapapi.go`, `internal/playcap`. V read from the code, not run live. U: whether the resume click itself restarts the clock (it passes through `Observe` like any POST).
 
+## Read routes pinned by shape goldens (card wiregoldens, written from the code, not run live)
+
+Each route below has a golden `internal/watch/testdata/contract/app-<name>.shape` (test `TestContractShape<Route>` in `internal/watch/wiregoldens_contract_test.go`; the idle rig is the floor, optional fields come from a loaded rig, the union is pinned). U: every field list is read from the handler and its tests, not checked against a live bot. Failure replies are `{code, error}` unless noted.
+
+- `GET /api/automation` (viewer; golden `app-automation`): `{automations:[{id, title, text, unlockText, kind?, branch?, open?, unlocked, scope?, on, have, need, active}], dev?}`. `dev` is true when a dev-scope row exists. The tree (`/api/automation/tree`) is the richer read; this one keeps its bytes. Source `internal/watch/automationapi.go`.
+- `POST /api/automation/switch` (answer listener; golden `app-automation-switch`): body `{id, on}` (both required, unknown fields refused). `200 {ok:true, automations:[...as above]}`; `409 locked` for a locked or unknown id; `500 save`. Same gates as the other answer writes.
+- `GET /api/playcap` and `POST /api/playcap/resume` (goldens `app-playcap`, `app-playcap-resume`): described under "Play-time cap" above; the golden pins the running clock and the parked one (`parkedSince`).
+- `GET /api/plans?class=<name>` (viewer, `no-store`; golden `app-plans`): schema `watch.setup.plans/1`, `{schema, class, default, plans:[...], community:[...]}`. Vetted plans come first in catalogue order, the first has `default` true; community orders are listed apart. `400 class` without `?class=`, `400 bad_class` for an unknown class (no fallback class), `503 off`. Source `setupapi.go` (`plansFor`).
+- `GET /api/orders` (viewer; golden `app-orders`): schema `watch.orders/1`, `{schema, seq, now, orders:[...], areas:[string], kinds:[string], maxMinutes}`; `orders` is `[]` when idle. Source `views.go` (`Hub.OrdersView`). The map read `/api/orders/map` is not in this batch.
+- `GET /api/thoughts` (viewer; golden `app-thoughts`): schema `watch.thoughts/1`, `{schema, seq, now, fadeSec, speed, thoughts:[...], feed:[...]}`. On the bot's own listener a poll counts as a look at the live screen (Visit, for the return screen). Source `views.go`.
+- `GET /api/whyline` (viewer, GET and HEAD; golden `app-whyline`): schema `whyline/1`, `{schema, text, since, history:[...], code?}`; the line changes at most once a second. Source `whyline.go`.
+- `GET /api/explain` (viewer, GET and HEAD; golden `app-explain`): `{enabled:false}` until the bot sets a source, then `{enabled:true, explain:<bot.ExplainView>}`. The golden pins only `.explain:object`; the inside belongs to the bot (U: not pinned).
+- `GET /api/return[?hours=N | ?since=<seconds back>]` (viewer; golden `app-return`): schema `watch.return/1`, the "while you were away" digest: `{schema, since, now, headline, class, areas, levelsGained, stats, moments, drops, decided, deaths, deathRecords, trips, quests, gaps, waiting, sections}`. It never counts as a look. `deathNotes` and `questNames` are null when empty and are left out of the golden. Source `returnscreen.go`.
+- `GET /api/skills` (viewer, `no-store`; golden `app-skills`): schema `watch.skills/1`, `{schema, class, level, spent, unspent, available, allocate, trees:[...]}` (see also "Skill tree tab name"). `503 off` until the hero is known. `allocate` is false while `POST /api/skills/allocate` answers 501. The golden is built from the fake tables of `skillsFixture`.
+- `GET /api/merc` (viewer, `no-store`; golden `app-merc`): schema `watch.merc/1`, `{schema, state, gold, level?, price, need, lifePct?, name?, kind?, button:{action, label, enabled, reason}}`; `503 off` until a desk is bound. `POST /api/merc/revive` (answer listener; golden `app-merc-revive`, body `{}`): `200 {ok:true, request:{state, at}}`; a refusal is `409 {code, error}` (`queued`, short of gold and so on).
+- `GET /api/unlocks/next` (viewer; golden `app-unlocks-next`): schema `watch.unlocks.next/1`, `{schema, next:{id, group, title, teaser, open}|null}`: the first locked ladder entry, teaser only (never its text). `next` is null when every entry is open; the golden pins the object form.
+- `GET /api/hello?n=<nonce, 8 to 128 chars>` (token-less, `no-store`; golden `app-hello`): `{hello:"didle", proof}` with `proof` = hex HMAC-SHA256(token, "hello:"+nonce). `400` for a bad nonce. Only mounted when a token is set. Source `rebind.go`.
+- Not covered: `GET /api/away` is not a registered route (the nocards test asks for it and ignores the 404). `GET /api/unlocks` is not registered either; only `/api/unlocks/next` and `POST /api/unlocks/buy` are.
+
+### Shape goldens, batch 3 (card wiregoldens3)
+
+Test `internal/watch/wiregoldens3_contract_test.go`; goldens `internal/watch/testdata/contract/`. Reply fields read from the handler code (V `invapi.go`, `vaultapi.go`, `questsapi.go`, `update.go`).
+- `POST /api/inventory/{equip,trash,stash,take,gold,identify,buyid,cain,unequip,sets/save,sets/apply,sellnow}` (answer listener; goldens `app-inventory-equip`, `-trash`, `-stash`, `-gold`, `-sets-save`): `200 {ok:true, request:<object>}`; the `request` object is the desk's own type and its paths are not pinned (U). `mark`, `unpin`, `cancel`, `sets/rename`, `sets/delete` and `sets/cancel` answer `{ok:true, request:null}` and have no golden. A refusal is `409 {code, error}` (golden `app-inventory-refusal`). `GET /api/inventory` has no golden: its view comes from the desk built in `cmd/d2bot`, and the watch tests only serve a fake.
+- `POST /api/vault/pin` (golden `app-vault-pin`, union of a clean and a partly failed batch): `{ok, done:[id], failed:[{id, code, error}]?}`; `failed` appears only when an id was refused, and a batch where nothing worked is `409`. `POST /api/vault/discard` (golden `app-vault-discard`, needs `confirm:true`): `{ok, done:[id]}`. `unpin` has the same reply as `pin`.
+- `POST /api/quests/<id>/start` (golden `app-quests-start`): `{ok, quest, chunk, state, reason?, changed:[{quest, chunk, state}]}`; `POST /api/quests/mode` (golden `app-quests-mode`, body `{"mode":"farm"}`): `{ok, mode, reason}`. Other quest verbs (`try`, `handin`, `cancel`, `retry`, `auto`, `choose`) share the `questboard.Reply` type and are covered by the text goldens under `testdata/` only.
+- `POST /api/update/apply` (golden `app-update-apply`, body `{"confirm":"<version>"}`) and `download`, `cancel`, `rollback`, `inbox`, `seen` (golden `app-update-action`, body `{}`): `200 {ok:true, status:{state, running, available?, progress?, check_enabled?, last_check?}}`. `download` runs on past the reply; the page polls the status. A refusal is `409 {code, error, status}` (golden `app-update-refusal`; codes `not-safe`, `state`, `offline`, `refused`, `update`). The status fields in the goldens come from a fake status filled to the maximum (the real one leaves empty fields out).
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).
@@ -202,3 +246,14 @@ The payer comes from `ServeOptions.AutomationPayer` (a func read at each buy; `c
 - Wall-clock times are RFC 3339 strings (V `vaultapi.go` `found`, `charsel.Intent.At`, `questboard` `since`).
 - Durations are seconds (`remainingSec`, `fadeSec`).
 - Pre-formatted strings are sentences meant to be shown (`text`, `sub`, `words.*`, `tip`); a client never parses them.
+
+## Vault shop, cube, recipes, support and update POST replies pinned by shape goldens (card wiregoldens2, written from the code, not run live)
+
+Goldens `internal/watch/testdata/contract/app-<name>.shape`, tests in `internal/watch/wiregoldens2_contract_test.go` (U: field lists read from the handlers and the fakes of their own tests, not checked against a live bot; optional fields come from a second, loaded rig and the union is pinned). Failure replies are `{code, error}`.
+
+- `GET /api/vault/shop` (viewer, `no-store`; golden `app-vault-shop`): `{locked, stash, offers:[{buy, code?, currency?, ok, price, stashAfter, tab?, tier?, why?}]}`; `offers` is empty while locked. `503 off` until a desk is bound. `POST /api/vault/shop` (golden `app-vault-shop-buy`, body `{buy, key, tab?, currency?}`): `200 {ok, order:{buy, key, kind, payId, price, stashAfter, state, tab?, at, ended}, already?}`; refusals are `403 locked`, `409 reserve|broke|kind`, `404 unknown_tab`, `400 key|body`. Source `vaultshopapi.go`.
+- `GET /api/vault/cube` (viewer; golden `app-vault-cube`): `vaultcube.View` `{owned, code?, why?, maxInputs, order?, cols, rows, cver, slots:[{id, code, name, q, x, y, w, h}]}`; the golden unions a no-cube reply and an owned one with a last order. `POST /api/vault/cube` (golden `app-vault-cube-combine`, body `{ids, key}`): `200 {ok, order:{key, id, inputs, raws, state, at, ...}}`; typed refusals (`off`, `nocube`, `input`, `cannot_yet`) are in `vaultcubeapi_test.go`. Source `vaultcubeapi.go`.
+- `GET /api/vault/recipes` (viewer; golden `app-vault-recipes`): `cuberecipes.View` `{ok, mark, hide_name, count, total, unlock:{id, open, caption, how}, groups:[{name, recipes:[{id, name, discovered, ingredients}]}]}`; ingredients of an undiscovered recipe are never sent. `409 tabs_off|nohero`, `503 off`. No POST. Source `vaultrecipesapi.go`.
+- `GET /api/support` (viewer; golden `app-support`): `{schema, configured}`. `POST /api/support/bundle` (golden `app-support-bundle`, body is `support.Options`): the preview `{schema, id, files:[{name, size, lines, excerpt}], logPreview, findings, dropped?, zipSize, canSend, canSave, configured, options:{includeSave, includeScreenshot}}`. `GET /api/support/file?id&name&page` (golden `app-support-file`): `{schema, name, page, more, text}`; `404 gone|file`. `POST /api/support/send` (golden `app-support-send`, body `{id}`): `{schema, code}` of the upload; `404` for an unknown or already sent id, `409` for a blocked bundle. `GET /api/support/download` is a zip, no shape. Source `supportapi.go`.
+- `POST /api/update/check` and `POST /api/update/setting` (answer listener; goldens `app-update-check`, `app-update-setting`): `200 {ok, status:{state, running, progress, check_enabled, last_check, ...}}` (the status shape is `app-update-status`). Source `update.go`.
+- Not covered: `GET /api/inventory` and the `/api/inventory/*` POSTs (the view is built by the desk in `cmd/d2bot/invwire.go`, the watch tests only serve a fake); the other `/api/vault/*` POSTs; the `/api/quests/*` POST replies (U, not read for this batch); `/api/update/apply|download|cancel|rollback|inbox|seen` (U: the same `{ok, status}` reply as `check` by the code, not pinned). `/api/quests` and the update GETs already had goldens.

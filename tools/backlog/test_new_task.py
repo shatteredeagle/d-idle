@@ -313,3 +313,106 @@ class ServesTests(unittest.TestCase):
             rc, _, text = self.run_main(["--serves", ok], "2026-12-28")
             self.assertEqual(rc, 0, ok)
             self.assertIn(f'serves: "{ok}"', text)
+
+
+class InferTests(unittest.TestCase):
+    BASE = ["t", "--card", "c", "--no-milestone", "x", "--branch", "agent/c", "--serves", "infra"]
+
+    def run_main(self, extra, files=()):
+        with tempfile.TemporaryDirectory() as d:
+            for name, body in files:
+                (Path(d) / name).write_text(body)
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            cmds = []
+
+            def run(cmd, **kw):
+                cmds.append(cmd)
+                return SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                try:
+                    rc = new_task.main(self.BASE + extra, run=run, tasks_dir=d, alloc=lambda _r: 0)
+                except SystemExit as e:
+                    rc = e.code
+            return rc, err.getvalue(), cmds
+
+    def labels(self, cmds):
+        c = cmds[0]
+        return [c[i + 1] for i, x in enumerate(c) if x == "-l"]
+
+    def test_infers_lane_component_kind(self):
+        rc, err, cmds = self.run_main(["--owns", "tools/backlog/x.py"])
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(self.labels(cmds), ["ops", "chore", "lane-ops"])
+        self.assertIn("inferred lane-ops", err)
+
+    def test_infers_docs_component(self):
+        rc, err, cmds = self.run_main(["--owns", "docs/a.md"])
+        self.assertEqual(self.labels(cmds)[0], "docs")
+
+    def test_explicit_wins(self):
+        rc, err, cmds = self.run_main(["--owns", "tools/x.py", "--component", "bot", "--kind", "bug", "-l", "lane-lab"])
+        self.assertEqual(self.labels(cmds), ["bot", "bug", "lane-lab"])
+        self.assertNotIn("inferred", err)
+
+    def test_spans_lanes_no_label(self):
+        rc, err, cmds = self.run_main(["--owns", "tools/x.py", "--owns", "ui/lib/a.dart"])
+        self.assertNotIn("lane-ops", self.labels(cmds))
+        self.assertIn("spans lanes", err)
+
+    def test_cannot_infer(self):
+        rc, err, _ = self.run_main(["--owns", "nowhere/x"])
+        self.assertEqual(rc, 2)
+        self.assertIn("could not infer", err)
+
+    def test_lane_in_l_with_kind_word(self):
+        rc, err, _ = self.run_main(["--owns", "a", "-l", "lane-ops", "-l", "chore"])
+        self.assertEqual(rc, 2)
+        self.assertIn("component and kind go in --component and --kind", err)
+
+    def test_bare_lane_word_in_l(self):
+        rc, err, _ = self.run_main(["--owns", "a", "-l", "ui"])
+        self.assertEqual(rc, 2)
+        self.assertIn("lane-ui", err)
+
+    def test_lane_as_component(self):
+        rc, err, _ = self.run_main(["--owns", "a", "--component", "lane-ui"])
+        self.assertEqual(rc, 2)
+        self.assertIn("-l lane-ui", err)
+
+    def test_host_token_warning_does_not_print_token(self):
+        tok = "ori" + "on"
+        rc, err, _ = self.run_main(["--owns", "tools/x.py", "--branch", f"agent/{tok}-fix"])
+        self.assertIn("private host-name token", err)
+        self.assertNotIn(tok, err)
+
+    def test_clean_names_no_host_warning(self):
+        rc, err, _ = self.run_main(["--owns", "tools/x.py"])
+        self.assertNotIn("host-name", err)
+
+    def test_missing_serves_warns_before_cutover(self):
+        old = new_task.scheme.SERVES_FROM
+        new_task.scheme.SERVES_FROM = "9999-12-31"
+        try:
+            args = [x for x in self.BASE if x not in ("--serves", "infra")]
+            with tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "task-9 - x.md"
+                f.write_text(FM)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    new_task.main(args + ["--owns", "tools/x.py"], run=lambda c, **k: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr=""), tasks_dir=d, alloc=lambda _r: 0)
+            self.assertIn("no --serves", err.getvalue())
+        finally:
+            new_task.scheme.SERVES_FROM = old
+
+    def test_branch_collision_warns(self):
+        other = "---\nid: TASK-5\ntitle: o\nstatus: To Do\ncard: other\nbranch: agent/c\n---\n"
+        rc, err, _ = self.run_main(["--owns", "tools/x.py"], files=[("task-5 - o.md", other)])
+        self.assertIn("already used by open card(s) TASK-5", err)
+
+    def test_branch_done_or_same_card_no_collision_warning(self):
+        done = "---\nid: TASK-5\ntitle: o\nstatus: Done\ncard: other\nbranch: agent/c\n---\n"
+        same = "---\nid: TASK-6\ntitle: o\nstatus: To Do\ncard: c\nbranch: agent/c\n---\n"
+        rc, err, _ = self.run_main(["--owns", "tools/x.py"], files=[("task-5 - o.md", done), ("task-6 - o.md", same)])
+        self.assertNotIn("already used", err)
