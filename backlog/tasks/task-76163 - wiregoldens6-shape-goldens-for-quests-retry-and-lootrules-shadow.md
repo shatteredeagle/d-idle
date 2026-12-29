@@ -24,6 +24,8 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+result: "Shape goldens app-quests-retry (a real parked chunk via Exec.Report with CodeOwnExitBudget) and app-lootrules-shadow (real loot.Shadow report, idle: topRules null, not pinned); docs section batch 6. Merged, not verified live."
+evidence: "go test -p 1 ./internal/watch; go test -race -count=3 on the new tests (worker host); tools/preflight-local.sh"
 ---
 
 ## Description
