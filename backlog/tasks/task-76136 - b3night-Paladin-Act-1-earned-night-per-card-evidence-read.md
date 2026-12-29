@@ -17,7 +17,7 @@ card: "b3night"
 serves: "evidence"
 lane: next
 verified: U
-controls: TODO
+controls: "free: offline read of kept logs of an earlier measured run; nothing started or measured here, no claim of a gate reading"
 owns:
   - "docs/probes/b3-paladin-act1-night-2026-12-29.md"
 exclusive: []
