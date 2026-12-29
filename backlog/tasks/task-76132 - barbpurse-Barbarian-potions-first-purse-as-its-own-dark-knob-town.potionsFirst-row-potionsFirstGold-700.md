@@ -1,7 +1,7 @@
 ---
 id: TASK-76132
 title: 'barbpurse: Barbarian potions-first purse as its own dark knob (town.potionsFirst), row potionsFirstGold 700'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:13:00Z'
@@ -35,6 +35,7 @@ knob:
   - "town.potionsFirst"
 result: "merged, not verified live: knob town.potionsFirst dark, Barbarian potionsFirstGold 700, config_hash repinned; lab A/B per docs/probes/barbpurse-2026-12-29.md"
 evidence: "go test -p 1 ./internal/town ./internal/env (TestPotionsFirstKnobAlone, TestPotionsFirstGoldRows); tools/ci/cfgpin_check.sh ok"
+updated_date: '2026-12-29 17:13'
 ---
 
 ## Description

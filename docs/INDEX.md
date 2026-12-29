@@ -1518,6 +1518,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [barbarian-burst-lever-2026-12-29.md](probes/barbarian-burst-lever-2026-12-29.md): Barbarian potion-burst lever probe, 2026-12-29 (status: lever night judged, control night RUNNING (results pending). Card TASK-76153. Not a G1 attempt: no gate...)
 - [barbarian-levers-2026-12-06.md](probes/barbarian-levers-2026-12-06.md): Barbarian Andariel levers 1 to 3 (card barbsmelevers, TASK-2472, 2026-12-06)
 - [barbarian-sme-review-2026-12-06.md](probes/barbarian-sme-review-2026-12-06.md): Barbarian Andariel: veteran review and five levers (card barbsme, 2026-12-06)
+- [barbpurse-2026-12-29.md](probes/barbpurse-2026-12-29.md): barbpurse: Barbarian potions-first purse (2026-12-29) (status: probe note, card barbpurse. Source: `docs/research/barb-fight-loop-fix-2026-12-29.md` (branch...)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
 `probes/baseline-runs/20261102/`
