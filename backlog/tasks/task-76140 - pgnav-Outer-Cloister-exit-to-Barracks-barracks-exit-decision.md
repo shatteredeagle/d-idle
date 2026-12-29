@@ -1,11 +1,11 @@
 ---
 id: TASK-76140
 title: 'pgnav: Outer Cloister exit to Barracks, barracks exit decision'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T14:01:00Z'
-updated_date: '2026-12-29T14:49:00Z'
+updated_date: '2026-12-29 15:09'
 labels:
   - bot
   - bug

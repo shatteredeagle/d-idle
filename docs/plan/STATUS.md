@@ -445,7 +445,6 @@
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
-| pgnav | proposed | - | `internal/nav` | - |
 | pgfight | proposed | - | `internal/bot` | - |
 | pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | queuespeedflags | proposed | - | `backlog/tasks/` | - |
@@ -502,7 +501,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
 - 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
+- f362538eee 12-29 10:09 `Merge branch 'main' into pgnav` (-)
 - 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
 - df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
 - c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
@@ -510,6 +511,4 @@
 - 5ed77bcd98 12-29 09:54 `Merge branch 'main' into alertwire` (-)
 - a1820f3fee 12-29 09:44 `Merge agent/unlocktreeview: Merge branch 'main' into unlocktreeview` (unlocktreeview)
 - 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
-- 90967cd5d3 12-29 09:41 `Merge branch 'main' into unlocktreeview` (-)
-- a8edd02a91 12-29 09:41 `Merge branch 'main' into resupplynpc` (-)
 <!-- statusgen:end -->
