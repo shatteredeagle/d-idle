@@ -108,6 +108,10 @@ fi
 if printf '%s\n' "$changed" | grep -qE '^(cmd/d2scenario/|internal/scenario/|internal/plandata/|internal/combat/classdata/|tools/provingground/)'; then
 	step "setup golden (go run ./cmd/d2scenario setup-golden; regenerate with -write)" go run ./cmd/d2scenario setup-golden
 fi
+# G1 impact notes (card g1impactgen): a changed docs/probes/g1-impact-*.md must hold a verdict line the gate check parses, name its
+# pin and have a Confirmation section (tools/g1impact.py check; draft one with tools/g1impact.py draft).
+impactnotes=$(printf '%s\n' "$changed" | grep -E '^docs/probes/g1-impact-.*\.md$' | while read -r f; do [ -f "$f" ] && echo "$f"; done)
+if [ -n "$impactnotes" ]; then step "g1 impact notes (tools/g1impact.py check)" python3 -I tools/g1impact.py check $impactnotes; fi
 # The release dry run (packaging/release.sh --dry-run ci, which runs packaging/release_test.sh) is a CI-only step in
 # tools/ci/scripts.sh; it turned main red on 2026-12-08 (docs/research/setup-failures-fable-review-2026-12-09.md, R23). Run it
 # here when the diff touches what it checks. A cheap path filter, about a minute.
