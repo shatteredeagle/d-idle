@@ -22,8 +22,8 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
-result: "Root cause: merge.sh tmp guard (MERGE_TMP_MIN_GB default 3 GB free on /tmp) exits 8 and runs the real tmpjanitor when the shared tmpfs runs low under load; test now hermetic (MERGE_TMP_MIN_GB=0, MERGE_TMP_DIR scratch, worker env pinned). Ops repo commit d8347f2cc on agent/testflake17-ops, hand merge by owner. Not a game change."
-evidence: "tools/tests/test_merge_sh.sh with the fix, all 103 ok and 0 FAIL each, box load average 45 to 60: 1 solo run with hostile env MERGE_TMP_MIN_GB=9999; 3 concurrent copies; 8 more as 2 rounds of 4 concurrent copies plus 3 CPU burners (agentrun.sh); 12 runs total. A third round of 4 was stopped unfinished."
+result: "Likely root cause (by code reading, flake not reproduced): merge.sh tmp guard (MERGE_TMP_MIN_GB default 3 GB free on /tmp) exits 8 and runs the real tmpjanitor when the shared tmpfs runs low under load; test now hermetic (MERGE_TMP_MIN_GB=0, MERGE_TMP_DIR scratch, worker env pinned). Ops repo commit d8347f2cc on agent/testflake17-ops, hand merge by owner. Not a game change."
+evidence: "tools/tests/test_merge_sh.sh with the fix, all 103 ok and 0 FAIL each, box load average 45 to 60: 1 solo run with hostile env MERGE_TMP_MIN_GB=9999; 3 concurrent copies; 8 more as 2 rounds of 4 concurrent copies plus 3 CPU burners (agentrun.sh); 12 runs total as reported by the worker. Re-checked by lane lead: 4 concurrent copies with hostile env MERGE_TMP_MIN_GB=9999 on the ops branch tip d8347f2cc, each 103 passed 0 failed. The original 3 FAIL was never reproduced; root cause is by code reading."
 ---
 
 ## Description
