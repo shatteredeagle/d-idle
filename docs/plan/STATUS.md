@@ -443,9 +443,7 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| preflightparity | proposed | - | `tools/preflight-local.sh` | - |
 | folddeps | proposed | - | `backlog/tasks/` | - |
-| mergeqwait | proposed | - | `backlog/tasks/` | - |
 | g1impactgen | proposed | - | `tools/g1impact.py` | - |
 | coordstatus | proposed | - | `tools/coordstatus.sh` | - |
 | seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
@@ -508,6 +506,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
+- e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
+- 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
 - e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
 - ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
 - bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
@@ -515,7 +516,4 @@
 - afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
 - 9739164949 12-28 17:13 `Merge agent/deathpause30: Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (deathpause30)
 - f291a5aa29 12-28 17:07 `Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979` (-)
-- 9cb8eb6270 12-28 17:00 `Merge agent/dangerretire: dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c)` (dangerretire)
-- 90cce0aedf 12-28 16:42 `Merge agent/retireknobs: Merge branch 'main' into retireknobs` (retireknobs)
-- 4023d17823 12-28 16:39 `Merge branch 'main' into retireknobs` (-)
 <!-- statusgen:end -->
