@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Root cause: merge.sh tmp guard (MERGE_TMP_MIN_GB default 3 GB free on /tmp) exits 8 and runs the real tmpjanitor when the shared tmpfs runs low under load; test now hermetic (MERGE_TMP_MIN_GB=0, MERGE_TMP_DIR scratch, worker env pinned). Ops repo commit d8347f2cc on agent/testflake17-ops, hand merge by owner. Not a game change."
-evidence: "12 runs of tools/tests/test_merge_sh.sh, 4 concurrent plus 3 CPU burners via agentrun.sh, hostile env MERGE_TMP_MIN_GB=9999: all 103 ok, 0 FAIL"
+evidence: "tools/tests/test_merge_sh.sh with the fix, all 103 ok and 0 FAIL each, box load average 45 to 60: 1 solo run with hostile env MERGE_TMP_MIN_GB=9999; 3 concurrent copies; 8 more as 2 rounds of 4 concurrent copies plus 3 CPU burners (agentrun.sh); 12 runs total. A third round of 4 was stopped unfinished."
 ---
 
 ## Description
