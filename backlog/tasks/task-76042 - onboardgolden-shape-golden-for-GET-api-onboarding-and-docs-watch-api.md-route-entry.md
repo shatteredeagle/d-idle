@@ -13,9 +13,8 @@ dependencies: []
 priority: low
 ordinal: 69464000
 branch: agent/onboardgolden
-partial: true
-partial_reason: "card only: golden built on this branch by the next worker"
-result: 'not started: card only'
+result: 'merged, not verified live: app-onboarding.shape golden + TestContractShapeOnboarding + docs/watch-api.md Onboarding entry'
+evidence: 'go test -p 1 ./internal/watch; go vet ./internal/watch'
 card: "onboardgolden"
 serves: "player:native clients can read the onboarding checklist"
 no_milestone: "coordinator request 2026-12-27"
@@ -37,5 +36,5 @@ Coordinator relay 2026-12-27: /api/onboarding has no shape golden. Additive docs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/watch-api.md has the /api/onboarding route entry with the reply shape (OnboardingView); a shape golden covers it
+- [x] #1 docs/watch-api.md has the /api/onboarding route entry with the reply shape (OnboardingView); a shape golden covers it
 <!-- AC:END -->
