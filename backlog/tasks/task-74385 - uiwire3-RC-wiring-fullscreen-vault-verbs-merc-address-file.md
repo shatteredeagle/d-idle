@@ -1,7 +1,7 @@
 ---
 id: TASK-74385
 title: 'uiwire3: RC wiring (fullscreen, vault verbs, merc, address file)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:15:00Z'
@@ -18,7 +18,7 @@ card: "uiwire3"
 branch: agent/uiwire
 lane: parked
 lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
-verified: U
+verified: offline
 evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
 live_check: "against a real bot: Vault Sell (quote, confirm), Equip, Identify, merc Claim and Revive from the UI; success = each verb takes effect in the bot (log line) and the window reflects it"
 owns:
@@ -44,6 +44,7 @@ owns:
 exclusive: []
 result: "Shell is the home route under a Navigator (video Fullscreen button now shows); Vault Sell (sellquote, then confirm with ack), Equip and Identify (gold, confirm) on the cursor item; mercenary Claim, Revive (confirm) and Cancel in the Hero section and HeroPanel; ui-addr file fallback re-read per request. flutter analyze clean and 323 tests pass on the lab Mac after merging origin/main. NOT verified against a live bot."
 contracts: []
+board_note: "agent/uiwire card merged to origin/main (62cbf6716a, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

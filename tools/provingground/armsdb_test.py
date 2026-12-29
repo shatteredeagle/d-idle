@@ -73,6 +73,79 @@ class ArmsdbTest(unittest.TestCase):
         armsdb.build(self.root, self.db, ["exp-t"])
         self.assertEqual(sqlite3.connect(self.db).execute("select count(*) from arm").fetchone(), (1,))
 
+    def test_views(self):
+        self.assertEqual(self.one("select label, vmin, minutes, clvl_last, kills_last, deaths_last, died_events, no_bound, no_bound_collapsed "
+                                  "from v_arm_summary"), [("Earned", 5.5, 5, 4, 20, 1, 1, 1, 4)])
+        self.assertEqual(self.one("select count(*) from v_green_lever"), [(0,)])  # not a lever experiment
+        sql = self.one("select sql from sqlite_master where name='v_green_lever'")[0][0]
+        self.assertIn("PENDING OWNER CONFIRMATION", sql)
+        self.assertIn("PENDING OWNER CONFIRMATION", self.one("select doc from view_doc where view='v_green_lever'")[0][0])
+
+    def test_green_lever_still_gaining(self):
+        c = sqlite3.connect(self.db)
+        c.execute("update arm set experiment='exp-lever-x'")
+        # last minute (age 300) is both the 500 and the 1000 mark: kills equal, not gaining
+        self.assertEqual(c.execute("select still_gaining, green from v_green_lever").fetchall(), [(0, "no")])
+        c.execute("update minute set age=700 where idx=5")  # now 500 -> kills 9, 1000 -> kills 20: gaining; kph 240 < 300 keeps green no
+        self.assertEqual(c.execute("select kills500, kills1000, still_gaining, green from v_green_lever").fetchall(), [(9, 20, 1, "no")])
+        c.close()
+
+    def test_discover_and_warnings(self):
+        os.makedirs(os.path.join(self.root, "scratch"))
+        os.makedirs(os.path.join(self.root, "night-x", "a1", "out"))  # arm dir with no results.json
+        os.makedirs(os.path.join(self.root, "night-x", "a2", "out"))
+        open(os.path.join(self.root, "night-x", "a2", "out", "results.json"), "w").write("{broken")
+        bad = os.path.join(self.root, "night-x", "a3", "out")
+        os.makedirs(bad)
+        json.dump({"results": [{"id": "r", "seed": 1}]}, open(os.path.join(bad, "results.json"), "w"))
+        os.mkdir(os.path.join(bad, "x.bot.log"))  # a log that cannot be opened as a file
+        self.assertEqual(armsdb.discover_exps(self.root), ["exp-t", "night-x"])
+        db = os.path.join(self.root, "all.sqlite")
+        armsdb.build(self.root, db, None)
+        c = sqlite3.connect(db)
+        self.assertEqual(c.execute("select count(*) from arm").fetchone(), (1,))  # the bad-log arm was rolled back whole
+        self.assertEqual(sorted(w[0] for w in c.execute("select what from build_warnings")),
+                         ["arm skipped", "no results.json", "unreadable results.json"])
+        self.assertEqual(c.execute("select experiment, arms, warnings from experiment_built order by 1").fetchall(),
+                         [("exp-t", 1, 0), ("night-x", 0, 3)])
+        c.close()
+        # the corpus is untouched and the only write was the sqlite file (plus its .tmp, renamed away)
+        self.assertFalse(os.path.exists(db + ".tmp"))
+
+    def test_since_incremental(self):
+        db = os.path.join(self.root, "inc.sqlite")
+        armsdb.build(self.root, db, None)
+        os.makedirs(os.path.join(self.root, "exp-u", "a", "out"))
+        json.dump({"results": [{"id": "r", "seed": 2, "status": "GREEN"}]}, open(os.path.join(self.root, "exp-u", "a", "out", "results.json"), "w"))
+        old = 1_000_000_000
+        os.utime(os.path.join(self.root, "exp-t"), (old, old))
+        armsdb.build(self.root, db, None, since="2020-01-01")
+        self.assertEqual(armsdb.build.added, ["exp-u"])  # exp-t is old and present: untouched
+        c = sqlite3.connect(db)
+        self.assertEqual(c.execute("select experiment from arm order by 1").fetchall(), [("exp-t",), ("exp-u",)])
+        self.assertEqual(c.execute("select count(*) from minute where arm_id like 'exp-t/%'").fetchone()[0], 5)
+        c.close()
+        # a newer experiment is replaced, not duplicated
+        os.utime(os.path.join(self.root, "exp-t"), None)
+        armsdb.build(self.root, db, None, since="2020-01-01")
+        self.assertIn("exp-t", armsdb.build.added)
+        c = sqlite3.connect(db)
+        self.assertEqual(c.execute("select count(*) from arm").fetchone(), (2,))
+        self.assertEqual(c.execute("select count(*) from minute").fetchone()[0], 5)
+        c.close()
+
+    def test_release_line_in_seed_ledger_skipped(self):
+        open(os.path.join(self.root, "seed-ledger.jsonl"), "a").write(json.dumps({"released": True, "experiment": "t", "seeds": [7]}) + "\n")
+        armsdb.build(self.root, self.db, ["exp-t"])
+        self.assertEqual(sqlite3.connect(self.db).execute("select count(*) from seed_ledger").fetchone(), (1,))
+
+    def test_refresh_script_never_fails(self):
+        import subprocess
+        sh = os.path.join(os.path.dirname(os.path.abspath(__file__)), "armsdb_refresh.sh")
+        self.assertTrue(os.access(sh, os.X_OK))
+        env = dict(os.environ, HOME=self.root)  # empty corpus under HOME/.cache/andyrecert: build still must not fail the caller
+        self.assertEqual(subprocess.run([sh], env=env).returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

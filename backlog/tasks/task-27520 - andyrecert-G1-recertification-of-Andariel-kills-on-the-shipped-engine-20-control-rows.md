@@ -1,7 +1,7 @@
 ---
 id: TASK-27520
 title: "andyrecert: G1 recertification of Andariel kills on the shipped engine, 20 control runs"
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:30:00Z'
@@ -21,7 +21,7 @@ lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe
 result: "Rows level.fresh-andariel-b-recert and -sorc-b-recert (seeds 6100-6119, spares 6120-6123 and 6130-6133, registered), tiers, golden +2 rows, drain script, judge script printing kills x of 10 per class and a GATE G1 line file, runbook. validate and setup-golden clean; judge tested on synthetic results. No run made. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live the 20 runs (live check, docs/live-checks.md)."
 ship: on
 evidence: weekly review 2026-12-09 actions A-2 and A-4; all phase 2 Andariel evidence is on engine d7e6d7769, the shipped line is didle-line-20261209 (e882f88bd)
-verified: U
+verified: offline
 live_check: "G1: the 20 control rows (10 Paladin, 10 Sorceress) through tools/provingground/andyrecert.sh; judge prints 'kills x of 10' per class and the GATE G1 line; one earned Paladin kill so far (docs/probes/earned-andariel-f6140-2026-12-18.md)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
@@ -34,6 +34,7 @@ owns:
   - "docs/probes/andyrecert-runbook.md"
 exclusive: []
 contracts: []
+board_note: "agent/andyrecert card merged to origin/main (3aa84dde41, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

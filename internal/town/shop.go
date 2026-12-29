@@ -651,7 +651,7 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, ke
 				j.target = min(j.target, 2)
 			}
 		}
-		// baregold: a poor class row (supplypolicy.json potionsFirstGold, town.classSupply) keeps one scroll, the gold goes to potions.
+		// baregold: a poor class row (supplypolicy.json potionsFirstGold, town.potionsFirst or town.classSupply) keeps one scroll, the gold goes to potions.
 		if pf := PotionsFirstGold(t.tune(), cur.Player.Class); j.scroll == "tsc" && !keepSpare && pf > 0 && cur.Player.Gold < pf {
 			j.target = min(j.target, 1)
 		}
