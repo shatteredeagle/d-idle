@@ -1,0 +1,13 @@
+.button.action:string
+.button.enabled:bool
+.button.label:string
+.button.reason:string
+.button:object
+.gold:number
+.level:number
+.lifePct:number
+.need:number
+.price:number
+.schema:string
+.state:string
+:object
