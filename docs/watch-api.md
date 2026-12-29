@@ -262,6 +262,13 @@ Test `internal/watch/wiregoldens5_contract_test.go`; goldens `internal/watch/tes
 - `POST /api/hero/build` and `POST /api/hero/build/autospend` (golden `app-hero-build-post`, union of a lock and a pause): `{ok, rev, tier}` plus the desk's own fields; a missing `rev` is `400 body` (golden `app-hero-build-refusal`).
 - Not covered (leftovers): `POST /api/quests/<id>/retry` (no rig reaches a parked chunk), `GET /api/lootrules/shadow` (the bound report is a fake map in its test; real type is built in `internal/loot`), `GET /api/hero/points`.
 
+## Shape goldens, batch 6 (card wiregoldens6): quests retry and loot rules shadow
+
+Test `internal/watch/wiregoldens6_contract_test.go`; goldens `internal/watch/testdata/contract/app-<name>.shape`. U: fields are read from the handlers, not from a live bot.
+- `POST /api/quests/<id>/retry` (golden `app-quests-retry`): the `questboard.Reply` of a parked chunk, `{ok, quest, chunk, state, reason, changed:[{quest, chunk, state}]}`. The rig parks a real chunk: it starts `den_of_evil`, takes the next decision and reports a step with `CodeOwnExitBudget`, which parks it as `gave_up`. The "not stuck" answer (`already:true`, no `changed`) is not pinned.
+- `GET /api/lootrules/shadow` (golden `app-lootrules-shadow`): the real `loot.ShadowReport` of a fresh `loot.NewShadow(lootrules.Starter())`: `{schema, enabled, preset, decisions, disagreements, unique, errors, scopes, last, avgMicros, maxMicros}` (`topRules` is a list of `loot.ShadowRule`). U: a fed shadow needs a looter with data tables (`loot` internals), so `topRules` is null here and left out of the golden, `scopes` is empty and `last` is `[]`; their row shapes are not pinned.
+- Not covered (leftovers): `GET /api/hero/points`.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).

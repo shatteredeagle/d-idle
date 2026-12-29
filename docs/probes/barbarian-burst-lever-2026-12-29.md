@@ -1,6 +1,6 @@
 # Barbarian potion-burst lever probe, 2026-12-29
 
-> status: lever night judged, control night RUNNING (results pending). Card TASK-76153. Not a G1 attempt: no gate reading comes from this page.
+> status: lever night judged, control night judged (all four arms cap-stopped, BLOCKED). Card TASK-76153. Not a G1 attempt: no gate reading comes from this page.
 
 Question: does raising `bot.potionBurstN` from 5 (default) to 7 help the earned Barbarian on `level.fresh-andariel-bar-b`? Tags: V = verified from a named file on the worker host, U = unverified.
 
@@ -41,24 +41,43 @@ Corrections to earlier rough numbers: the burst line counts (68, 41, 66, 51) mat
 
 Burst lines in every arm show the knob fires (V: text "7 drinks in 20s" in seed 129455). Whether 7 changes deaths or kills is not shown here (see below).
 
-## CONTROL night (RUNNING, results pending)
+## CONTROL night (judged: all four arms BLOCKED, cap-stopped)
 
-Setup (V: `bar-burst5-control-2026-12-29.json` and the run directory `exp-bar-burst5-control-2026-12-29`): arm `bar-b`, same row, `bot.potionBurstN` left at the default 5, `bot.deathPauseResumeMin` 30, seeds 129459 to 129462, pin `71faa4268c` (current main, kitfloor merged), same cap 2000 vmin.
+Setup (V: `bar-burst5-control-2026-12-29.json`, the run directory `exp-bar-burst5-control-2026-12-29` and each run's `RUN.txt` on the worker host): arm `bar-b`, row `level.fresh-andariel-bar-b`, class Barbarian, `bot.potionBurstN` left at the default 5, `bot.deathPauseResumeMin` 30, seeds 129459 to 129462, pin `71faa4268c` (current main, kitfloor merged), cap `ANDY_CAP_VMIN` 2000, no stop-loss.
 
-Status when this page was written: running, three of four seed directories exist, first seed at clvl 4 (V: its run.log). No result is judged yet. Results table to be added when the night lands:
+Outcome (V: `RUN.txt` lines "CAPPED at virtual minute N", "rc 3 (stopped at the ANDY_CAP_VMIN cap, deliberate)", "GREEN 0 RED 0 BLOCKED 1"; `results.json` status BLOCKED, reason "no result written (slot or runner failed: exit status 143)", label Unverified; "snapkeep: run not judged, nothing promoted" in the run directory). All four arms were stopped by the deliberate cap and judged BLOCKED/Unverified. No arm is RED or GREEN.
 
-| Seed | Outcome | vmin | clvl | Deaths | Burst lines | Andariel kills |
-|---|---|---|---|---|---|---|
-| 129459 | pending | | | | | |
-| 129460 | pending | | | | | |
-| 129461 | pending | | | | | |
-| 129462 | pending | | | | | |
+Counts, same patterns as the lever night (V: `zstd -dc out/*.bot.log.zst`; deaths and clvl from the last `"msg":"minute"` line; bursts by `grep -c '"msg":"guard: potion burst'`; kills by `"msg":"combat kill"` plus `"monster":"Andariel"`; dead polls by `grep -c '"msg":"dead"'`):
 
-The comparison is confounded: the lever night ran on pin `f7fafdfd41`, the control on `71faa4268c`, so any difference mixes the knob with every change merged between the pins.
+| Seed | Outcome | vmin | clvl | Deaths (counter) | `dead` lines | Burst lines | Andariel kills |
+|---|---|---|---|---|---|---|---|
+| 129459 | BLOCKED, cap | 2013 | 17 | 19 | 26 | 81 | 0 |
+| 129460 | BLOCKED, cap | 2020 | 18 | 9 | 9 | 64 | 0 |
+| 129461 | BLOCKED, cap | 2007 | 16 | 11 | 12 | 67 | 0 |
+| 129462 | BLOCKED, cap | 2015 | 19 | 8 | 9 | 47 | 0 |
+
+Note on clvl: the last minute line gives 17 for seed 129459 and 19 for seed 129462 (V, re-read), not the 15 and 18 from an earlier rough grep; the other two match.
+
+## LEVER (7) vs CONTROL (5): a read, not a result
+
+| | Lever, `potionBurstN` 7 | Control, `potionBurstN` 5 |
+|---|---|---|
+| Pin | `f7fafdfd41` | `71faa4268c` |
+| Arms that killed Andariel | 1 of 4 (seed 129455, RED on one invariant hit) | 0 of 4 |
+| Deaths per arm (counter) | 17, 15, 14, 18 | 19, 9, 11, 8 |
+| Arms stopped by the cap | 3 of 4 | 4 of 4 |
+| Burst lines per arm | 68, 41, 66, 51 | 81, 64, 67, 47 |
+
+Read this table with care:
+- The pin differs (kitfloor merged between the nights), so the knob is mixed with every change between the pins.
+- n is 4 against 4, and almost all runs are censored by the cap, so no rate, difference or significance can be claimed.
+- Deaths were lower on the control pin in three of four arms, but with this n and the pin change that is not attributable to the knob (U).
+- The one Andariel kill in the lever night does not show 7 helps: it is one arm and an invariant failed in it.
 
 ## What is not known
 
-- Whether 7 helps. There is no control result yet, and once it exists the pin change still confounds it (U).
-- Whether the lever arms would have killed Andariel past the cap: three were censored (U).
-- With one judged seed and a one-hit invariant failure, no rate or difference can be claimed.
-- Whether the death counts (14 to 18 per arm) are high or normal for this row on either pin: no baseline at default 5 on the same pin exists yet (U).
+- Whether 7 helps. The control ran on a different pin, so the comparison is confounded (U).
+- A same-pin comparison does not exist; it needs both values on one pin (U).
+- Why 3 of 4 lever arms and all 4 control arms ran to the 2000 vmin cap without an Andariel kill: not examined here (U).
+- Whether the lever arms or control arms would have killed Andariel past the cap: all were censored except one lever arm (U).
+- Whether 8 to 19 deaths per arm is high or normal for this row: no same-pin baseline beyond this control night (U).
