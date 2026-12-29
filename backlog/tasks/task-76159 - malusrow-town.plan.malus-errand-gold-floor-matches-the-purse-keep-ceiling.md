@@ -24,6 +24,8 @@ owns:
   - "internal/town/purse_ceiling_test.go"
 exclusive: []
 contracts: []
+result: "stash_between floor 5000 -> 1500 (end-of-run assert; first-settle ceiling about 5800 pinned in purse_ceiling_test.go). Not verified live, lab runs the row later."
+evidence: "go vet ./internal/town; go test on the worker host -p 1 ./internal/town ok"
 ---
 
 ## Description
@@ -34,6 +36,6 @@ Why: TASK-74864. stash_between min 5000 at the end of 30 vmin cannot hold: stage
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 townplan.json town.plan.malus-errand-gold asserts a stash floor of about 1500 or the stash right after the first settle
-- [ ] #2 purse_ceiling_test.go pins the ceiling the floor relies on
+- [x] #1 townplan.json town.plan.malus-errand-gold asserts a stash floor of about 1500 or the stash right after the first settle
+- [x] #2 purse_ceiling_test.go pins the ceiling the floor relies on
 <!-- AC:END -->
