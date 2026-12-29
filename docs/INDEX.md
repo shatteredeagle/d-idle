@@ -1459,6 +1459,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
+- [amameleeexit-2026-12-29.md](probes/amameleeexit-2026-12-29.md): Amazon broke-start melee exit (card amameleeexit, TASK-76128), 2026-12-29 (status: built dark, offline tests only; lab arms not run. Tags: V = read in code or a test in this branch, S =...)
 - [amazon-andariel-2026-12-06.md](probes/amazon-andariel-2026-12-06.md): Amazon Andariel from town: audit, kit tiers and levels (card amazonfull, 2026-12-06)
 - [amazon-lever-night1-2026-12-28.md](probes/amazon-lever-night1-2026-12-28.md): Amazon stall-exit lever, night 1, 2026-12-28
 - [amazon-lever-night2-2026-12-28.md](probes/amazon-lever-night2-2026-12-28.md): Amazon stall-exit lever, night 2 (amajab), 2026-12-28

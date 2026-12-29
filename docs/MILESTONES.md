@@ -9,6 +9,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
 | combat.moveEscapeOr | dark | 2026-12-28 | 2026-12-31 | Paired earned arms (a Sorceress and a Barbarian, same pin and seeds, expect_label Earned, writes after start 0) at combat.moveEscapeOr 0 and 1: deaths per 100 game minutes at 1 not higher than at 0, escape hops per fight not above 3 times the arm at 0, no rise in cast-refusal storms; then set the default to 1 and delete the knob. |
+| town.ammoMeleeExit | dark | 2026-12-29 | 2027-01-01 | Lab card amameleeexit: 4 treatment seeds plus 2 forced-broke seeds, earned (writes after start 0): no stall stretch (0 arrows, gold under 81) over 60 vmin, kills/h above 300 on at least 3 of 4, no arm flat at clvl 8 to 9 at 1000 vmin, deaths at most 18 on green arms; forced-broke seeds reach gold 81 and ammo above 0 by vmin 60 |
 | combat.runsByAI | dark | 2026-12-26 | 2027-01-04 | Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met |
 | items.oneHand2h | dark | 2026-12-26 | 2027-01-04 | Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down |
 | town.beltStripClick | dark | 2026-12-26 | 2027-01-04 | Lab drill with a worn sash and 2 belt potions, knob on: the belt potion goes to the pack and the worn belt stays equipped (0 'did not lift', 0 worn belt lifts in the log); earned arm pair not worse |
@@ -49,9 +50,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1825 | 1359 | 1 | 0 | 232 | 0 | 135 | 74% | 2026-12-29 | 591 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| (none) no milestone | 1826 | 1360 | 1 | 0 | 232 | 0 | 135 | 74% | 2026-12-29 | 591 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
 | m-14 Proving Ground and lab | 272 | 208 | 0 | 0 | 18 | 0 | 38 | 76% | 2026-12-29 | 137 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
-| m-15 Town and economy | 79 | 59 | 0 | 0 | 7 | 0 | 8 | 75% | 2026-12-29 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-15 Town and economy | 80 | 59 | 0 | 0 | 8 | 0 | 8 | 74% | 2026-12-29 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-21 Bot core and arbiter | 221 | 193 | 0 | 0 | 20 | 0 | 4 | 87% | 2026-12-29 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |
