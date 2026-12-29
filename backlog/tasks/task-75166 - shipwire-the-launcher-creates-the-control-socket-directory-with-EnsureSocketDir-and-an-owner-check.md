@@ -1,10 +1,13 @@
 ---
 id: TASK-75166
-title: 'shipwire: the launcher creates the control-socket directory with EnsureSocketDir and an owner check'
-status: Proposed
+title: >-
+  shipwire: the launcher creates the control-socket directory with
+  EnsureSocketDir and an owner check
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T23:07:00Z'
+updated_date: '2026-12-29 20:22'
 labels:
   - bot
   - bot-fix
@@ -21,8 +24,11 @@ owns:
   - "cmd/didlebundle/main.go"
   - "cmd/didlebundle/main_test.go"
   - "cmd/didlebundle/enginecheck_owner_unix.go"
+  - "cmd/didlebundle/enginecheck_owner_windows.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: launcher calls EnsureSocketDir plus an owner check (Stat_t.Uid) before the shots mkdir; refusal exits exitSetup"
+evidence: "go test -p 1 ./cmd/didlebundle (TestPrepareRunDir: fresh 0700, group bits refused, symlink refused); GOOS=windows go vet clean"
 ---
 
 ## Description
@@ -33,7 +39,7 @@ dxshipcheck audit (docs/probes/dx-shipcheck.md, on main after the batch): the la
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 main.go (line ~444) replaces os.MkdirAll of the run dir with EnsureSocketDir(runDir) then the shots mkdir; a refusal exits with exitSetup and the message of CheckSocketDir
-- [ ] #2 an owner check (Stat_t.Uid equals os.Getuid()) in a !windows file; GOOS=windows vet clean
-- [ ] #3 tests: a pre-existing run dir with group or other bits is refused; a symlink is refused
+- [x] #1 main.go (line ~444) replaces os.MkdirAll of the run dir with EnsureSocketDir(runDir) then the shots mkdir; a refusal exits with exitSetup and the message of CheckSocketDir
+- [x] #2 an owner check (Stat_t.Uid equals os.Getuid()) in a !windows file; GOOS=windows vet clean
+- [x] #3 tests: a pre-existing run dir with group or other bits is refused; a symlink is refused
 <!-- AC:END -->

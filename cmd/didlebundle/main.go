@@ -441,6 +441,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		return exitOK
 	}
 
+	if err := prepareRunDir(runDir); err != nil {
+		return fail(exitSetup, "%v", err)
+	}
 	if err := os.MkdirAll(filepath.Join(runDir, "shots"), 0o700); err != nil {
 		return fail(exitFail, "cannot create %s: %v", runDir, err)
 	}
@@ -752,4 +755,12 @@ func dataAfterWord(args []string) (rest []string, data string, err error) {
 		}
 	}
 	return rest, data, nil
+}
+
+// prepareRunDir creates the control-socket run directory, or refuses an existing one that is not private and ours.
+func prepareRunDir(runDir string) error {
+	if err := EnsureSocketDir(runDir); err != nil {
+		return err
+	}
+	return checkSocketOwner(runDir)
 }
