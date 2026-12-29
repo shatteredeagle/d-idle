@@ -39,8 +39,8 @@ Done when: Table of candidates with claim, evidence file, proof status, and whet
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Table of candidates with claim, evidence file, proof status, and whether the bot's path needs it; one batch chosen
-- [ ] #2 Draft and proof for the chosen batch in docs/research; no PR is opened; no second batch prepared while one waits
+- [x] #1 Table of candidates with claim, evidence file, proof status, and whether the bot's path needs it; one batch chosen (obsolete: superseded by the decomp lane; upstream candidates live in docs/decomp-queue.md and PRs follow docs/contracts/upstream-pr.md under the owner's standing go of 2026-12-17 (AGENTS.md, private d2d fork section) ...)
+- [x] #2 Draft and proof for the chosen batch in docs/research; no PR is opened; no second batch prepared while one waits (obsolete: superseded by the decomp lane; upstream candidates live in docs/decomp-queue.md and PRs follow docs/contracts/upstream-pr.md under the owner's standing go of 2026-12-17 (AGENTS.md, private d2d fork section) ...)
 <!-- AC:END -->
 
 ## Implementation Notes

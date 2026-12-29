@@ -40,6 +40,6 @@ Source: docs/research/priorart/reading-round2-2026-12-05.md. Consumer: the plan 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded
-- [ ] #2 Result and a proposal for the plan data or profile, not made in this card
+- [x] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded (obsolete: the Paladin point order and stats now follow SoloLeveling by owner order (docs/decisions.md 2026-12-17 line) and that setup killed Andariel in earned runs (docs/probes/earned-andariel-f6140-2026-12-18.md); a diff against the ...)
+- [x] #2 Result and a proposal for the plan data or profile, not made in this card (obsolete: the Paladin point order and stats now follow SoloLeveling by owner order (docs/decisions.md 2026-12-17 line) and that setup killed Andariel in earned runs (docs/probes/earned-andariel-f6140-2026-12-18.md); a diff against the ...)
 <!-- AC:END -->

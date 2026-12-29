@@ -34,6 +34,6 @@ Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 choose one d2s parser and StormLib use
-- [ ] #2 recommendation with licence
+- [x] #1 choose one d2s parser and StormLib use (obsolete: no outside parser can be adopted (the Go module is standard library only, AGENTS.md 'Where you work'); save reading is our own (internal/saves, internal/charsel/header.go) and game archives are read by the d2d fork, so there is ...)
+- [x] #2 recommendation with licence (obsolete: no outside parser can be adopted (the Go module is standard library only, AGENTS.md 'Where you work'); save reading is our own (internal/saves, internal/charsel/header.go) and game archives are read by the d2d fork, so there is ...)
 <!-- AC:END -->

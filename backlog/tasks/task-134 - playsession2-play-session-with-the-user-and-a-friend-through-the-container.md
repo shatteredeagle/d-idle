@@ -45,8 +45,8 @@ Why: ADR 0018, fun-ideas.md section 13 card 6; replaces the H1 to H4 sessions of
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One 4-hour unattended realtime run through the tester container with the four cards merged (proposezone if merged); writes after start 0 stated; session record written
-- [ ] #2 The user reads the return screen and sets policies; then the same with the first friend; three sentences each and the H1 to H4 numbers of the direction review logged; verdict: would I leave it running tonight
+- [x] #1 One 4-hour unattended realtime run through the tester container with the four cards merged (proposezone if merged); writes after start 0 stated; session record written (obsolete: superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app)
+- [x] #2 The user reads the return screen and sets policies; then the same with the first friend; three sentences each and the H1 to H4 numbers of the direction review logged; verdict: would I leave it running tonight (obsolete: superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app)
 <!-- AC:END -->
 
 ## Implementation Notes
