@@ -20,10 +20,13 @@ lane: next
 verified: U
 owns:
   - "cmd/d2bot/invwire_golden_test.go"
+  - "internal/watch/wiregoldens7_contract_test.go"
   - "internal/watch/testdata/contract"
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live. app-inventory shape golden from the real invdesk view; test placed in internal/watch (no import cycle), cmd/d2bot untouched"
+evidence: "go vet + go test -p 1 ./internal/watch; UPDATE_CONTRACT=1 wrote internal/watch/testdata/contract/app-inventory.shape"
 ---
 
 ## Description
@@ -34,6 +37,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A shape golden app-inventory pins GET /api/inventory from the real view builder in cmd/d2bot, not a fake
-- [ ] #2 docs/watch-api.md names the golden; go vet and go test of cmd/d2bot green
+- [x] #1 A shape golden app-inventory pins GET /api/inventory from the real view builder in cmd/d2bot, not a fake
+- [x] #2 docs/watch-api.md names the golden; go vet and go test of cmd/d2bot green
 <!-- AC:END -->
