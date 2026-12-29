@@ -40,6 +40,6 @@ Why: placeholder for the third lane and for the core rule. ENTRY CRITERIA (do no
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The entry criteria are quoted in result: with the number or commit that meets each
-- [ ] #2 lanes/bot/CLAUDE.md and lanes/core/CLAUDE.md exist, 80 lines or fewer each
+- [x] #1 The entry criteria are quoted in result: with the number or commit that meets each (obsolete: the bot lane session exists since lanebotdoc (6a96e407a6, lanes/bot/CLAUDE.md, owner decision 2026-12-16) and lanedec-03 (TASK-74468 Done) made core a protected path class with no session, so no lanes/core/CLAUDE.md; the core ...)
+- [x] #2 lanes/bot/CLAUDE.md and lanes/core/CLAUDE.md exist, 80 lines or fewer each (obsolete: the bot lane session exists since lanebotdoc (6a96e407a6, lanes/bot/CLAUDE.md, owner decision 2026-12-16) and lanedec-03 (TASK-74468 Done) made core a protected path class with no session, so no lanes/core/CLAUDE.md; the core ...)
 <!-- AC:END -->

@@ -44,9 +44,9 @@ Deferred 2026-11-07 (ADR 0018): folded into returnscreen (TASK-127, missed quest
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unanswered questions do not fade for the player: the hero acts on its default and the question queues grouped by kind for the return screen; the 45 s fade is removed as a player-facing rule
+- [x] #1 Unanswered questions do not fade for the player: the hero acts on its default and the question queues grouped by kind for the return screen; the 45 s fade is removed as a player-facing rule (obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions; the return-screen queue it asked for shipped as returnscreen TASK-127 and proposezone TASK-131 (both Done))
 - [ ] #2 Test against two builds; go vet and go test -p 1 of internal/decide; docs say built vs verified live
-- [ ] #3 Contract file is new only if the card owner decides; otherwise drop it from owns
+- [x] #3 Contract file is new only if the card owner decides; otherwise drop it from owns (obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions; the return-screen queue it asked for shipped as returnscreen TASK-127 and proposezone TASK-131 (both Done))
 <!-- AC:END -->
 
 ## Implementation Notes

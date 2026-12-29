@@ -40,6 +40,6 @@ Done when: Take the Blood Moor to Den cave mouth and Cold Plains border on both 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Take the Blood Moor to Den cave mouth and Cold Plains border on both sides from a save; expected same arrival subtile within 1 cell
-- [ ] #2 Arrival lies inside or outside the trigger as on game.exe (shim R05 re-checked); tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
+- [x] #1 Take the Blood Moor to Den cave mouth and Cold Plains border on both sides from a save; expected same arrival subtile within 1 cell (obsolete: area transitions and arrival position are covered by docs/probes/fid/fid-warp-arrival.md (TASK-350, one proven d2d deviation in the arrival spot search, fix candidate on the private fork))
+- [x] #2 Arrival lies inside or outside the trigger as on game.exe (shim R05 re-checked); tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: area transitions and arrival position are covered by docs/probes/fid/fid-warp-arrival.md (TASK-350, one proven d2d deviation in the arrival spot search, fix candidate on the private fork))
 <!-- AC:END -->

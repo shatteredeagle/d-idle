@@ -60,8 +60,8 @@ Done when: Hook points placed behind the store interface; with no rule file the 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Hook points placed behind the store interface; with no rule file the behaviour equals today's defaults (regression test on the listed contexts)
-- [ ] #2 T0 drill: fresh clvl 1, order 'Blood Moor', 10 virtual minutes, scripted answers across 3 known profiles and 2 seeded holdouts; invariants hold for every profile (no loop, no crash, no stall); a thought opened mid-fight does not pause the hero
-- [ ] #3 Run record carries the rule-file hash, rules learned, answers given, thoughts faded, and the line 'writes after start: 0'
+- [x] #2 T0 drill: fresh clvl 1, order 'Blood Moor', 10 virtual minutes, scripted answers across 3 known profiles and 2 seeded holdouts; invariants hold for every profile (no loop, no crash, no stall); a thought opened mid-fight does not pause the hero (obsolete: T0 decision points are withdrawn by ADR 0034 (no live questions, ladder.cards 0) and ADR 0036; ladder.enabled is a by_design mode switch (data/darklaunch/ladder.enabled.json, TASK-1266); phase B live drill is moot)
+- [x] #3 Run record carries the rule-file hash, rules learned, answers given, thoughts faded, and the line 'writes after start: 0' (obsolete: T0 decision points are withdrawn by ADR 0034 (no live questions, ladder.cards 0) and ADR 0036; ladder.enabled is a by_design mode switch (data/darklaunch/ladder.enabled.json, TASK-1266); phase B live drill is moot)
 - [x] #4 Two builds: the default Sorceress and one other class or build; class-specific data in profile tables
 - [x] #5 go vet and go test -p 1 of the packages; leakcheck 0; docs/t0-slice.md; say verified live or not
 <!-- AC:END -->

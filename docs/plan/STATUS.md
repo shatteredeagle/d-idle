@@ -465,6 +465,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2f08ae2762 12-29 12:42 `Merge agent/board-drift-1229b: board-drift-1229b: mark obsolete boxes on 55 Done cards where the card says so` (board-drift-1229b)
 - e0dd7e4009 12-29 12:16 `Merge agent/barbpurse: Merge branch 'main' into barbpurse` (barbpurse)
 - b6a0409a5b 12-29 12:13 `Merge branch 'main' into barbpurse` (-)
 - 9948a3f1ab 12-29 12:08 `Merge agent/board-drift-1229: board-drift-1229: board card for the branch` (board-drift-1229)
@@ -474,5 +475,4 @@
 - ef42c51af6 12-29 12:02 `Merge origin/main into board-drift-1229` (-)
 - c7249332fb 12-29 11:54 `Merge agent/amameleeexit: Merge branch 'main' into amameleeexit` (amameleeexit)
 - 091225d237 12-29 11:50 `Merge branch 'main' into amameleeexit` (-)
-- a25d397333 12-29 11:43 `Merge agent/wiregoldens4: Merge branch 'main' into wiregoldens4` (wiregoldens4)
 <!-- statusgen:end -->

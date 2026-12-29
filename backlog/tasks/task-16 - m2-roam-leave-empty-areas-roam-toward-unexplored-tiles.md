@@ -67,8 +67,8 @@ Done when: Read docs/d2d-soak-full-fix.md kill-time section, docs/research/per-k
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 Read docs/d2d-soak-full-fix.md kill-time section, docs/research/per-kill-time-split.md tables 2 and 3, docs/killfix.md; extract the border-crossing and empty-sweep counts of 4 soakfull seeds as the before arm
-- [ ] #2 1.2 Roam and exit changes with offline tests on recorded maps (internal/nav fixtures)
-- [ ] #3 1.3 emptyAreaSec default on; EveryKnob test; docs/knobs.md regenerated
-- [ ] #4 1.4 After arm on the same seeds; docs/roam.md with both tables; changecheck, leakcheck, validate; reap
+- [x] #1 1.1 Read docs/d2d-soak-full-fix.md kill-time section, docs/research/per-kill-time-split.md tables 2 and 3, docs/killfix.md; extract the border-crossing and empty-sweep counts of 4 soakfull seeds as the before arm (obsolete: the behaviour is on main: emptyAreaLeave in internal/bot/goal.go (EmptyAreaSec, internal/bot/config.go) leaves an empty area, and internal/nav/roam.go makes coverage points toward unexplored ground (tyrbot 07b6247284); this ...)
+- [x] #2 1.2 Roam and exit changes with offline tests on recorded maps (internal/nav fixtures) (obsolete: the behaviour is on main: emptyAreaLeave in internal/bot/goal.go (EmptyAreaSec, internal/bot/config.go) leaves an empty area, and internal/nav/roam.go makes coverage points toward unexplored ground (tyrbot 07b6247284); this ...)
+- [x] #3 1.3 emptyAreaSec default on; EveryKnob test; docs/knobs.md regenerated (obsolete: the behaviour is on main: emptyAreaLeave in internal/bot/goal.go (EmptyAreaSec, internal/bot/config.go) leaves an empty area, and internal/nav/roam.go makes coverage points toward unexplored ground (tyrbot 07b6247284); this ...)
+- [x] #4 1.4 After arm on the same seeds; docs/roam.md with both tables; changecheck, leakcheck, validate; reap (obsolete: the behaviour is on main: emptyAreaLeave in internal/bot/goal.go (EmptyAreaSec, internal/bot/config.go) leaves an empty area, and internal/nav/roam.go makes coverage points toward unexplored ground (tyrbot 07b6247284); this ...)
 <!-- AC:END -->

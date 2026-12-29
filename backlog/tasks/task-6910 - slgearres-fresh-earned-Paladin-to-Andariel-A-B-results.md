@@ -37,7 +37,7 @@ Why: owner asked for the SoloLeveling start table with gear score equip measured
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 comparison table of seeds 2600 to 2603 with reasons for non-counting runs
-- [ ] #2 seeds 2604 and 2605 added when their runs finish
+- [x] #2 seeds 2604 and 2605 added when their runs finish (obsolete: obsolete (partial record kept): the SL start table plus gear-score A/B on seeds 2600 to 2603 is written in docs/probes/slgear-earned-2026-12-07.md (EARNED, UNDECIDED, n small); the question it served was decided by the owner ...)
 <!-- AC:END -->
 
 remaining: seeds 2604 and 2605 added when their runs finish. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 10 days (limit 3), not in the merge queue; set In Progress when work restarts.)
