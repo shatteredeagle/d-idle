@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 69496000
 card: "kitfloor"
+branch: agent/kitfloor
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
 lane: next
