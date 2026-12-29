@@ -22,6 +22,8 @@ owns:
   - "cmd/didlebundle/tray.go"
   - "cmd/didlebundle/tray_model.go"
   - "cmd/didlebundle/tray_model_test.go"
+result: 'fixed; 300 runs plain and race cpu 1,4 x100 under load pass; not verified live'
+evidence: 'go test -count=300 -run TestQuitStaysWhenStopFails ./cmd/didlebundle (failed before, passes after)'
 exclusive: []
 contracts: []
 ---
