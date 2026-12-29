@@ -18,8 +18,8 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/gocachecap
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: script, offline test (below/above/gate/go-running/dry-run) and install doc merged; not installed, not verified live
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "on the worker host: unit installed, a dry run logs size and gate state, a real run above threshold clears the cache"
@@ -30,6 +30,7 @@ owns:
   - "docs/process/gocache-cap.md"
 exclusive: []
 contracts: []
+evidence: "bash tools/ci/gocache_cap_test.sh: ok"
 ---
 
 ## Description
@@ -40,8 +41,8 @@ the worker host's ~/.cache/go-build regrew 0 to 20G in about 2 h of gate builds 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 script tools/ci/gocache_cap.sh: dry-run flag, threshold env (default 30G), skips when a merge gate or go build is running, logs one line per run
-- [ ] #2 shell test gocache_cap_test.sh covers below, above, gate-running, dry-run
-- [ ] #3 docs/process/gocache-cap.md has the systemd user service + timer text and the install/rollback commands for the owner
+- [x] #1 script tools/ci/gocache_cap.sh: dry-run flag, threshold env (default 30G), skips when a merge gate or go build is running, logs one line per run
+- [x] #2 shell test gocache_cap_test.sh covers below, above, gate-running, dry-run
+- [x] #3 docs/process/gocache-cap.md has the systemd user service + timer text and the install/rollback commands for the owner
 - [ ] #4 Live check: on the worker host: unit installed, a dry run logs size and gate state, a real run above threshold clears the cache (live check)
 <!-- AC:END -->
