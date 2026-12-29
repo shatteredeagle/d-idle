@@ -1,7 +1,7 @@
 ---
 id: TASK-76118
 title: 'mergeqwait: mergeq.sh wait <branch|id> blocks until merged or failed'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:37:00Z'
@@ -26,6 +26,7 @@ result: "ops repo agent/mergeqwait-ops tip b821de97e: mergeq.sh wait ID|BRANCH [
 evidence: "python3 -m unittest tools/tests/test_mergeq_wait.py (ops repo worktree mergeqwait-ops): 6 tests OK (merged, failed, timeout, unknown, becomes-merged-while-waiting, idle)"
 partial: true
 partial_reason: "AC2: docs/merging.md is updated in the ops repo, but the lane briefs do not point to wait yet (public lane files, a card for each lane) and the ops commit awaits the owner's hand merge"
+updated_date: '2026-12-29 00:14'
 ---
 
 ## Description
