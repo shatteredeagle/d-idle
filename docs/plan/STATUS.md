@@ -500,6 +500,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e760f19c06 12-29 10:44 `Merge agent/wiregoldens2: Merge branch 'main' into wiregoldens2` (wiregoldens2)
+- 3722de9e40 12-29 10:29 `Merge branch 'main' into wiregoldens2` (-)
 - 1dbfbf53e9 12-29 10:29 `Merge agent/testflake17: Merge branch 'main' into testflake17` (testflake17)
 - 0cfa4e3d3e 12-29 10:26 `Merge branch 'main' into testflake17` (-)
 - 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
@@ -508,6 +510,4 @@
 - 6e7591ef3b 12-29 10:09 `Merge branch 'main' into wiregoldens` (-)
 - f362538eee 12-29 10:09 `Merge branch 'main' into pgnav` (-)
 - 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
-- df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
-- c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-76149
 title: 'wiregoldens2: shape goldens and docs entries for vault, inventory, quests, support and update routes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T15:04:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 15:29'
 ---
 
 ## Description
