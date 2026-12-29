@@ -22,6 +22,8 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+result: "ops repo agent/alertwire-ops 98a53cb78: tools/diskfloor.sh (labalerts Prometheus metric, df fallback), launch-floor.sh (refuses --go below floor, wraps the unchanged launcher), versioned slotkeeper.sh; coordstatus already prints labalerts (public tools/coordstatus.sh, no change). Not verified live: scripts run offline with fake curl; one real metric read ok (src=metric)"
+evidence: "bash tools/tests/test_alertwire.sh in the ops worktree: ALL PASS (13 checks: metric below floor refuses, unreachable and empty result fall back to df); tools/diskfloor.sh 52 live printed src=metric"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ Problem (2026-12-28): the disk floor in the arm launcher and slotkeeper reads ad
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Arm launcher and slotkeeper floor check read the labalerts metric with a df fallback
-- [ ] #2 coordstatus prints labalerts output
+- [x] #1 Arm launcher and slotkeeper floor check read the labalerts metric with a df fallback
+- [x] #2 coordstatus prints labalerts output
 <!-- AC:END -->
