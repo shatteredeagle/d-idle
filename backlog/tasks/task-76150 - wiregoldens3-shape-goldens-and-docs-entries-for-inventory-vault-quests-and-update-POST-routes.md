@@ -1,7 +1,7 @@
 ---
 id: TASK-76150
 title: 'wiregoldens3: shape goldens and docs entries for inventory, vault, quests and update POST routes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T15:46:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "merged, not verified live: 13 shape goldens (inventory POSTs and refusal, vault pin/discard, quests start/mode, update actions and refusal); GET /api/inventory not serveable from internal/watch (fake desk only)"
 evidence: "go test -p 1 ./internal/watch; GOOS=windows go vet; wirecheck.py 0 unpinned; tools/preflight-local.sh"
+updated_date: '2026-12-29 16:11'
 ---
 
 ## Description
