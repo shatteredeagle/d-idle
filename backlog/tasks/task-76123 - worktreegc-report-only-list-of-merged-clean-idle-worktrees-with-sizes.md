@@ -17,9 +17,12 @@ serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
 branch: agent/worktreegc
 lane: later
-verified: U
+verified: offline
+result: "tools/worktreegc.sh: report-only table (size, verdict, age) of worktrees of the bot and ops repos, candidates = merged into origin/main|master, clean, idle; lane-* and lanesup protected; remove commands printed as text only; no delete path. Not verified live (run in report mode on the real repos only)."
+evidence: "tools/worktreegc_test.sh on a synthetic repo: ok (merged, dirty, unmerged, busy, protected, detached, main checkout, no deletion)"
 owns:
   - "tools/worktreegc.sh"
+  - "tools/worktreegc_test.sh"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +35,6 @@ Problem (2026-12-28): about 600 worktrees exist across d2lod-wt and wg-wt, most 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Report lists merged, clean, idle worktrees with sizes and a total
-- [ ] #2 Script has no delete path; test on a fixture repo
+- [x] #1 Report lists merged, clean, idle worktrees with sizes and a total
+- [x] #2 Script has no delete path; test on a fixture repo
 <!-- AC:END -->
