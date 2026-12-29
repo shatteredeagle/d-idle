@@ -182,7 +182,6 @@
 | dxreframe | deferred | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
-| shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | deferred | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | deferred | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
@@ -408,14 +407,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f6ef4ecb9 12-29 15:32 `Merge agent/invgolden: Merge branch 'main' into invgolden` (invgolden)
+- 533b488268 12-29 15:30 `Merge branch 'main' into invgolden` (-)
+- 6548db6077 12-29 15:25 `Merge agent/shipwire: Merge branch 'main' into shipwire` (shipwire)
+- febaad3bbe 12-29 15:22 `Merge branch 'main' into shipwire` (-)
+- fe58618ee3 12-29 15:13 `Merge branch 'main' into invgolden` (-)
 - 84a449c002 12-29 15:04 `Merge agent/wiregoldens6: Merge branch 'main' into wiregoldens6` (wiregoldens6)
 - 007593dcb5 12-29 15:02 `Merge branch 'main' into wiregoldens6` (-)
 - 302eed51cb 12-29 15:01 `Merge agent/barlever: Merge branch 'main' into barlever` (barlever)
 - d454d0cad9 12-29 14:58 `Merge branch 'main' into barlever` (-)
 - 70e8e20aa7 12-29 14:49 `Merge agent/board-drift-1229e: board-drift-1229e: close playcapdoc (satisfied on main)` (board-drift-1229e)
-- 55cf604307 12-29 14:30 `Merge agent/board-drift-1229d: board-drift-1229d: live_check line on the Verify cards (hygiene verify_old_unchecked)` (board-drift-1229d)
-- 4fb74f045b 12-29 14:08 `Merge agent/board-drift-1229c: Merge branch 'main' into board-drift-1229c` (board-drift-1229c)
-- 4cbedf98ec 12-29 14:06 `Merge branch 'main' into board-drift-1229c` (-)
-- 7bbfbd6417 12-29 13:53 `Merge agent/wiregoldens5: Merge branch 'main' into wiregoldens5` (wiregoldens5)
-- fb22ee8770 12-29 13:50 `Merge branch 'main' into wiregoldens5` (-)
 <!-- statusgen:end -->

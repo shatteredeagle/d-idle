@@ -160,10 +160,7 @@ cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
-cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
-cmd/didlebundle/main.go  credit-runner  shipwire
-cmd/didlebundle/main_test.go  credit-runner  shipwire
 cmd/effcfg/main.go  credit-runner  classhash
 cmd/effcfg/main.go  credit-runner  effcfghelp
 cmd/leakcheck/main.go  credit-runner  leakwords
