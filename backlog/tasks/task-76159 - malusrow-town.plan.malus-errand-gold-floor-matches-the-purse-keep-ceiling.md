@@ -1,7 +1,7 @@
 ---
 id: TASK-76159
 title: 'malusrow: town.plan.malus-errand-gold floor matches the purse-keep ceiling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T17:57:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "stash_between floor 5000 -> 1500 (end-of-run assert; first-settle ceiling about 5800 pinned in purse_ceiling_test.go). Not verified live, lab runs the row later."
 evidence: "go vet ./internal/town; go test on the worker host -p 1 ./internal/town ok"
+updated_date: '2026-12-29 18:19'
 ---
 
 ## Description
