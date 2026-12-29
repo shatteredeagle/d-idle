@@ -464,6 +464,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b17c88bac 12-29 13:45 `Merge agent/malusrow: Merge branch 'main' into malusrow` (malusrow)
+- 893b94d1f3 12-29 13:19 `Merge branch 'main' into malusrow` (-)
 - 4566dc9d92 12-29 13:16 `Merge agent/pointrow: Merge branch 'main' into pointrow` (pointrow)
 - 5490c80995 12-29 13:13 `Merge branch 'main' into pointrow` (-)
 - c938da0e36 12-29 13:07 `Merge agent/gocachecap: Merge branch 'main' into gocachecap` (gocachecap)
@@ -472,6 +474,4 @@
 - 9e82025546 12-29 12:44 `Merge branch 'main' into andretreat` (-)
 - 2f08ae2762 12-29 12:42 `Merge agent/board-drift-1229b: board-drift-1229b: mark obsolete boxes on 55 Done cards where the card says so` (board-drift-1229b)
 - 54a2e9eb82 12-29 12:25 `Merge remote-tracking branch 'origin/main' into agent/andretreat` (-)
-- e0dd7e4009 12-29 12:16 `Merge agent/barbpurse: Merge branch 'main' into barbpurse` (barbpurse)
-- b6a0409a5b 12-29 12:13 `Merge branch 'main' into barbpurse` (-)
 <!-- statusgen:end -->
