@@ -1,7 +1,7 @@
 ---
 id: TASK-9301
 title: 'itemsvc: bot client for the fork''s item imbue, socket and personalize verbs'
-status: Deferred
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-07T17:55:00Z'
@@ -22,7 +22,7 @@ lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coo
 live_check: "Lab engine built from fork branch didle/item-verbs (private remote): stand a lab hero next to Charsi, send item imbue / item socket / item personalize and item reward-state through d2dctl; success: replies 'spent' and reward-state matches, refusals carry the typed codes (no_such_item, not_in_range, not_eligible, reward_unavailable, cursor_busy). Checklist is in the result line."
 ship: on
 evidence: d2d replies 'item imbue/socket/personalize' result spent and 'item reward-state' on a lab engine built from didle/item-verbs
-verified: U
+verified: offline
 result: "d2dctl.ItemService/ItemRewardState (caps input.item-service; refusals as VerbRefusal with codes no_such_item, not_in_range, not_eligible, reward_unavailable, cursor_busy), input.ItemServiceVerbs + FakeItemService + ItemOutcome, the d2d Controller implements it (SpendReward, RewardStates); offline tests only, NOT verified live. Fork side: didle/item-verbs 1f136abb4 on the private remote (build at a new path, lab binary untouched). Live checklist: build the lab engine from that branch, stand within 50 cells of Charsi with the Tools quest bit 1 set and a plain pack axe, item imbue <id> then item reward-state (pending false, granted true), repeat gives reward_unavailable; same for Larzuk and Anya. Build-specific: none (the NPC and quest per service come from the fork table)."
 owns:
   - "internal/d2dctl/item_service.go"
@@ -34,6 +34,7 @@ owns:
 exclusive:
   - "fork-branch:didle/item-verbs"
 contracts: []
+board_note: "agent/itemsvc card merged to origin/main (5da99c0892, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

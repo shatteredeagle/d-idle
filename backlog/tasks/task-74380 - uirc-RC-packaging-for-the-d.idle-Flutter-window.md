@@ -1,7 +1,7 @@
 ---
 id: TASK-74380
 title: 'uirc: RC packaging for the d.idle Flutter window'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:54:00Z'
@@ -16,7 +16,7 @@ ordinal: 68740000
 card: "uirc"
 branch: agent/uirc
 lane: parked
-verified: U
+verified: offline
 live_check: "on the lab Mac run ui/tools/mac.sh dmg (console unlocked): success = DMG builds and the app opens; the app and dmg steps were not run (console locked)"
 owns:
   - "ui/lib/data/token.dart"
@@ -32,6 +32,7 @@ result: "RC checklist docs/ui-rc.md; token file fallback, adviceFor, AboutInfo, 
 evidence: "merged to main, merge commit 851f732d6 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 contracts: []
 lane_note: "owner 2026-12-26 (popup): parked; reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC. Owner 2026-12-28 (drift triage Q20): stays parked."
+board_note: "agent/uirc card merged to origin/main (1a00ac2d6e, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

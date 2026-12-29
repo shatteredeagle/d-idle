@@ -1,7 +1,7 @@
 ---
 id: TASK-1793
 title: 'linuxtray: Linux tray icon (StatusNotifierItem over a stdlib D-Bus client)'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-05T12:00:00Z'
@@ -40,6 +40,7 @@ contracts: []
 lane: parked
 live_check: "Linux desktop session via tools/guirun.sh private display or a lab Linux box with a StatusNotifier host: `didle tray` ; success: icon with tooltip appears in the host, menu items run didle commands."
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Linux tray needs a desktop session with a StatusNotifier host; reopen at the next tagged release checklist"
+board_note: "agent/linuxtray card merged to origin/main (6909946281, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

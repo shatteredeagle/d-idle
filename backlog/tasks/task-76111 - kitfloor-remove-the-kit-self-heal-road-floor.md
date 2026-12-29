@@ -1,7 +1,7 @@
 ---
 id: TASK-76111
 title: 'kitfloor: remove the kit self-heal road floor'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:35:00Z'
@@ -17,7 +17,7 @@ branch: agent/kitfloor
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
 lane: next
-verified: U
+verified: offline
 result: "merged, not verified live: relaxKit, its log, KitPlan.Relax and knob route.kitRelaxMin removed (retired in env.RetiredKnobs); town.beltTrigger is the only potion rule. With beltTrigger 0 the plan healing floor simply stays unrelaxed (HealingSlack still applies). Tests: kitslack_test runs paladin and sorceress; relax tests deleted. effcfg --app hash moved to bb28fee0bbcf (knob removed). GLOSSARY.md entry on the self-heal is now stale, needs allow-adr."
 evidence: "gofmt, go vet + GOOS=windows go vet internal/env,task,bot; go test -count=1 -p 1 internal/env internal/task internal/bot tools/knobdump; tools/preflight-local.sh"
 owns:
@@ -36,6 +36,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+board_note: "agent/kitfloor card merged to origin/main (93ac0608c8, files in owns changed) despite status Proposed; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description
