@@ -40,8 +40,8 @@ Done when: Scenario 4 save: equip an item above Str/Dex/level requirement on bot
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Scenario 4 save: equip an item above Str/Dex/level requirement on both sides; expected both refuse (code, slot, result); tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
-- [ ] #2 Hand/slot rules: two-hand with shield, swap weapon set; expected equal accept/refuse on both sides
-- [ ] #3 Identify: unid item in pack, ID scroll or tome use; expected same item state and same scroll count after (IT07), Cain not used
-- [ ] #4 Each MISMATCH is written to docs/probes/fid/fid-probe-equip.md with the d2d source line; an upstream PR draft only with the differential proof
+- [x] #1 Scenario 4 save: equip an item above Str/Dex/level requirement on both sides; expected both refuse (code, slot, result); tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #2 Hand/slot rules: two-hand with shield, swap weapon set; expected equal accept/refuse on both sides (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #3 Identify: unid item in pack, ID scroll or tome use; expected same item state and same scroll count after (IT07), Cain not used (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #4 Each MISMATCH is written to docs/probes/fid/fid-probe-equip.md with the d2d source line; an upstream PR draft only with the differential proof (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
 <!-- AC:END -->
