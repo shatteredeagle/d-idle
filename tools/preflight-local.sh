@@ -70,6 +70,9 @@ mb=$(git merge-base "$base" HEAD 2>/dev/null)
 if [ -n "$mb" ] && ! git diff --name-only "$mb" HEAD | grep -qE '^(tools/ci/gamecode_|tools/preflight-local\.sh$)'; then export GAMECODE_BASE=$mb; echo "info  gamecode_guard incremental (changed files vs ${mb:0:9})"; fi
 step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
+# The queue folds closed cards (ops auto_done.py fold) BEFORE its hygiene delta; a card the fold closes can leave a dead_dependency or
+# lane_mismatch that only the queue saw (#4578, card preflightparity). Simulated in a throwaway worktree; skipped with a warning without ops.
+if [ -f tools/preflight-fold.sh ]; then step "fold simulation + hygiene delta (tools/preflight-fold.sh)" tools/preflight-fold.sh --base "$base"; fi
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
 changed0=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)
 # Windows build gate (red main 2026-12-11): a NEW unix-only API or a test file that does not compile on Windows. The hygiene
