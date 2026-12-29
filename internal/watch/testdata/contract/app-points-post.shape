@@ -1,0 +1,6 @@
+.after:number
+.before:number
+.left:number
+.ok:bool
+.tier:string
+:object
