@@ -18,16 +18,15 @@ no_milestone: "scenario row fix for earned-run evidence"
 branch: agent/clvl18tap
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: level.fresh-clvl18 now has driver board-taps (tap_quest radament, an Act 2 quest, so only the Resume tap fires) and virtual_min 3000; merged, not verified live (a lab re-run must show no play-time cap line)
 live_check: "lane-lab re-run of level.fresh-clvl18 Sorceress and Paladin: no 'play-time cap reached' line in the bot log, clvl keeps rising past 5"
 started: 2026-12-29
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
 exclusive: []
 contracts: []
+evidence: "go test -p 1 ./internal/scenario; go vet ./cmd/d2scenario; tools/preflight-local.sh: clean (setup golden unchanged)"
 ---
 
 ## Description
@@ -38,8 +37,8 @@ Cause (V): the 30 min play-time cap parked both E1 clvl18 heroes at minute 31 be
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 level.fresh-clvl18 carries driver board-taps with a tap_quest the hero never reaches by clvl 18, so only the Resume tap fires
-- [ ] #2 budget.virtual_min raised to 3000; notes say why
-- [ ] #3 Scenario check and any goldens are green; preflight clean
+- [x] #1 level.fresh-clvl18 carries driver board-taps with a tap_quest the hero never reaches by clvl 18, so only the Resume tap fires
+- [x] #2 budget.virtual_min raised to 3000; notes say why
+- [x] #3 Scenario check and any goldens are green; preflight clean
 - [ ] #4 Live check: lane-lab re-run of level.fresh-clvl18 Sorceress and Paladin: no 'play-time cap reached' line in the bot log, clvl keeps rising past 5 (live check)
 <!-- AC:END -->
