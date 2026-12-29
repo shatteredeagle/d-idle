@@ -1,7 +1,6 @@
 .areas:array
 .areas[]:string
 .class:string
-.deathNotes:null
 .deathRecords:array
 .deaths:array
 .decided:array
@@ -16,7 +15,6 @@
 .moments[].title:string
 .moments[]:object
 .now:number
-.questNames:null
 .quests:array
 .schema:string
 .sections:array
