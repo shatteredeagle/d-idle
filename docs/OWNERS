@@ -141,6 +141,7 @@ backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs
 backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md  credit-runner  classchain
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
+backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/boss.go  credit-runner  attemptcause
@@ -494,6 +495,7 @@ tools/provingground/scenarios/cain.json  credit-runner  pgscen
 tools/provingground/scenarios/doorbench.json  credit-runner  arenarow
 tools/provingground/scenarios/doorbench.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/earnedsave.json  credit-runner  slbuildsrows
+tools/provingground/scenarios/evidence.json  credit-runner  ckptrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slbuildsrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/levelfresh.json  live-agent  amazonrecert
