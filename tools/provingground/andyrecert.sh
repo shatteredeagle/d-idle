@@ -174,7 +174,12 @@ keep_snaps() { # W CLS SEED RC
 	[ -n "${PG_HERO_CORPUS:-}" ] || { echo "snapkeep: PG_HERO_CORPUS unset, nothing promoted (pool kept)" >> "$W/RUN.txt"; return 0; }
 	case $2 in Barbarian) c3=bar;; Sorceress) c3=sor;; Paladin) c3=pal;; Necromancer) c3=nec;; Amazon) c3=ama;; *) c3=$(echo "$2" | tr 'A-Z' 'a-z' | cut -c1-3);; esac
 	n=0; seen=" "
-	for d in $(ls -1d "$pool/$arm/snaps"/*/ 2>/dev/null | sort -r); do
+	# latest milestone first (card snapkeep3): the cap of five used to cut by directory name, so a run with den, cain, blood_raven,
+	# countess and smith lost before_andariel and andariel, the rarest saves; they now come first
+	for d in $(for dd in $(ls -1d "$pool/$arm/snaps"/*/ 2>/dev/null); do
+		s=$(sed -n 's/.*"split": *"\([^"]*\)".*/\1/p' "$dd/manifest.json" 2>/dev/null | head -1)
+		case $s in andariel*) r=0;; before_andariel*) r=1;; smith*) r=2;; countess*) r=3;; blood_raven*) r=4;; cain*) r=5;; den*) r=6;; *) r=7;; esac
+		echo "$r $dd"; done | sort -s -n -k1,1 | cut -d' ' -f2-); do
 		[ "$n" -lt 5 ] || break
 		k=$(basename "$d"); sp=$(sed -n 's/.*"split": *"\([^"]*\)".*/\1/p' "$d/manifest.json" 2>/dev/null | head -1); [ -n "$sp" ] || continue
 		ck=$c3-earned-$(echo "$sp" | tr 'A-Z_' 'a-z-')-$3
@@ -202,7 +207,7 @@ run_one() {
 	fi
 	mkdir -p "$W/out"
 	SIDECAR_BASE=$out tools/provingground/sidecar/wire.sh "$(basename "$W")" || echo "andyrecert: sidecar not started" >> "$W/run.log"
-	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
+	export PG_DIR=$W/pg D2D_AGENT=andyrecert-eng-$row-$seed D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${tapskip:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
 	t0=$(date +%s)

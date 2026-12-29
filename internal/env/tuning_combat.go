@@ -27,19 +27,13 @@ type CombatTuning struct {
 	CrowdAdjacent  int // subtiles: a hostile this close is in melee reach and counts as adjacent (crowd rule, melee cast guard)
 	CrowdAbandonN  int // hostiles within 8 subtiles on a walk: abandon the walk, retreat 20+ subtiles, then portal
 	CrowdStepSec   int // a crowd-retreat step walk ends after this many seconds and counts as failed when the hero did not move (card nestfight)
-	// Danger score (card dangerscore, internal/combat/danger.go): expected damage over the horizon against the life above the chicken line.
-	DangerScore       int // 0 = off (the crowd count rules and life lines decide alone)
+	// Danger estimator (card dangerscore, internal/combat/danger.go; the guardone cast guard reads it, the safety decision no longer does).
 	DangerHorizonMs   int // damage window
 	DangerHitMs       int // one monster's time between two attacks (U)
-	DangerHitClass    int // 1 = a monster family listed in internal/combat/dangerhit.json uses its own cycle instead of DangerHitMs (card decomparms)
-	PackDangerNormal  int // 1 = the Normal affix rating of internal/combat/affix.go (card decomparms); 0 = today's rating
 	DangerHitChance   int // percent of attacks that land (U: the hero's defence is not read)
 	DangerEliteMult   int // percent: damage of a unique, champion or minion over its base row (U)
 	DangerMeleeReach  int // subtiles a melee monster hits from
 	DangerRangedReach int // subtiles a shooter hits from
-	DangerDrinkAt     int // score in percent from which a potion is drunk before the normal lines
-	DangerLeaveAt     int // score in percent from which the hero drinks, else leaves (portal, else a step away)
-	DangerDrinkMaxPct int // a pre-emptive drink only at or below this life percent (no potion wasted on a full hero)
 	CrowdFailSec      int // a failed retreat within this many seconds blocks another retreat: the potion and the fight come first (card pinfirst)
 	// CrowdAbandonQuestN replaces CrowdAbandonN while a player-started quest chunk runs and its readiness is not "too hard"
 	// (0 = no override). Proving Ground L3: 21 to 30 hostiles stand at the arrival of the Dark Wood and Underground Passage.
@@ -98,7 +92,7 @@ type CombatTuning struct {
 	DarkMarks       int // 1 = mark rows flagged dark in the profile data act (card kolbotbarbmarks; off until a live drill)
 	StandOK         int // 1 = a standing Fallen is not dropped as "never in range" (S, mon-wake-trace; off until a live drill)
 	RunsByAI        int // [dark-launch] 1: combat.Runs reads the decomp AI table (classdata/runai.json) instead of the monstats Run column alone; 0 = today
-	MissileDodge    int // 1 = sidestep fire walls, lightning, hydra and chaos missiles (off: U until verified live)
+	MoveEscapeOr    int // [dark-launch] 1: the move-row escape fires on contact OR low life; 0 = both together (today)
 	CurseRetreatPct int // an Amplify/Iron Maiden curse on the player counts as danger and retreats below this life %
 	MaxApproaches   int // approach steps per target before it is dropped as unreachable
 	ReachSec        int // engaged this long without a single cast at a target: ignore it ("no-shot")
@@ -132,11 +126,11 @@ func (t CombatTuning) AbandonN(quest bool) int {
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
 		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, NoPotionHomePct: 0, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
-		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
+		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
-		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, RunsByAI: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, BuffByLevel: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
+		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, RunsByAI: 0, MoveEscapeOr: 0, DodgeReactMs: 400, ShooterKillMin: 0, StandOK: 0, DarkMarks: 0, BuffByLevel: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
 		SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
 	}
@@ -168,18 +162,12 @@ func combatKnobs() []Knob {
 		k("crowdAdjacent", "Melee reach for adjacent", "subtiles", "A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters.", float64(d.CrowdAdjacent), 3, 12, false),
 		k("crowdAbandonN", "Crowd abandon size", "count", "Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off.", float64(d.CrowdAbandonN), 0, 30, false),
 		k("crowdStepSec", "Crowd retreat step limit", "s", "A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended).", float64(d.CrowdStepSec), 1, 8, false),
-		k("dangerScore", "Danger score", "bool", "[dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore).", float64(d.DangerScore), 0, 1, true),
 		k("dangerHorizonMs", "Danger horizon", "ms", "Damage window of the danger score.", float64(d.DangerHorizonMs), 1000, 4000, false),
 		k("dangerHitMs", "Danger attack interval", "ms", "Time between two attacks of one monster in the danger score (U: monstats has no attack frames; Andariel measured 1500 to 2000).", float64(d.DangerHitMs), 600, 3000, true),
-		k("dangerHitClass", "Danger attack interval per family", "bool", "[dark-launch] 1 = a monster family in the cycle table (Fallen 1000 ms, Shaman 1280, Zombie 1240, Brute 1080, Crow 1040, Rogue 1240, Skeleton 1360, Wraith 1320, Arach 1080; game.exe mode length plus think delay, decomp48, I) uses its own attack interval in the danger score instead of dangerHitMs; other rows keep dangerHitMs. Has no effect while dangerScore is 0. 0 = the flat interval (card decomparms).", float64(d.DangerHitClass), 0, 1, true),
-		k("packDangerNormal", "Normal affix danger rating", "bool", "[dark-launch] 1 = in Normal a Lightning Enchanted pack counts as danger 2 (elite), Cold Enchanted and Cursed as danger 1, Aura Enchanted as danger 1 instead of 2 (decomp50 B1, B2, B4, B5, S); the rating feeds the poverty pack skip and the unique-fight ladder. 0 = today's rating (card decomparms).", float64(d.PackDangerNormal), 0, 1, true),
 		k("dangerHitChance", "Danger hit chance", "%", "Share of attacks that land in the danger score (U: the hero's defence is not read).", float64(d.DangerHitChance), 30, 100, false),
 		k("dangerEliteMult", "Danger elite multiplier", "%", "Damage of a unique, champion or minion in the danger score over its base row (U).", float64(d.DangerEliteMult), 100, 300, false),
 		k("dangerMeleeReach", "Danger melee reach", "subtiles", "A melee monster at most this far hits at once; farther ones lose their walking time from the window.", float64(d.DangerMeleeReach), 1, 6, false),
 		k("dangerRangedReach", "Danger ranged reach", "subtiles", "A shooter at most this far hits at once.", float64(d.DangerRangedReach), 6, 20, false),
-		k("dangerDrinkAt", "Danger early drink at", "%", "Score in percent from which a healing potion is drunk before the normal drink line.", float64(d.DangerDrinkAt), 30, 100, false),
-		k("dangerLeaveAt", "Danger leave at", "%", "Score in percent from which the hero drinks if a potion is ready, else leaves.", float64(d.DangerLeaveAt), 60, 200, false),
-		k("dangerDrinkMaxPct", "Danger drink life ceiling", "%", "The early danger drink only happens at or below this life percent.", float64(d.DangerDrinkMaxPct), 50, 100, false),
 		k("crowdFailSec", "Failed retreat memory", "s", "After a failed crowd retreat the hero does not retreat again for this many seconds: it drinks when a potion is ready, else fights in place.", float64(d.CrowdFailSec), 1, 30, false),
 		k("crowdFarN", "Far crowd size", "count", "Hostiles within crowdFarRadius subtiles (archers and casters stand outside the 8 of crowdN) that make a far crowd: with life at or below crowdFarPct the hero opens a town portal, else drinks. 0 turns the far crowd rule off.", float64(d.CrowdFarN), 0, 20, false),
 		k("crowdFarPct", "Far crowd portal at life", "%", "In a far crowd, leave by portal (else drink a healing potion) at or below this life percent.", float64(d.CrowdFarPct), 30, 90, true),
@@ -213,7 +201,7 @@ func combatKnobs() []Knob {
 		k("kiteMaxSteps", "Kite steps per target", "count", "Retreat steps per target before standing to fight.", float64(d.KiteMaxSteps), 0, 12, true),
 		k("kiteRetreat", "Kite step length", "subtiles", "Length of one retreat step.", float64(d.KiteRetreat), 6, 20, true),
 		k("dodgeRadius", "Missile dodge radius", "subtiles", "Step away from hostile missiles closer than this.", float64(d.DodgeRadius), 0, 8, true),
-		k("missileDodge", "Sidestep dangerous missiles", "bool", "1 sidesteps fire walls, lightning, hydra and chaos missiles (unverified live, off by default).", float64(d.MissileDodge), 0, 1, true),
+		k("moveEscapeOr", "Move-row escape: contact OR low life", "bool", "[dark-launch] 1: the escape hop (move row, uses escape) fires when EITHER escapeSurround hostiles are in contact OR life is under escapeLifePct (an arm whose value is 0, or a life pct of 100 or more, is disabled, so OR never means always); 0 = both together, as today (owner decision 2026-12-28, finding r1128-03-5).", float64(d.MoveEscapeOr), 0, 1, true),
 		k("runsByAI", "Runs from the AI table", "bool", "[dark-launch] 1: a monster counts as a runner only when its AI can run (decomp table V: 465 of 557 rows with Run above 0 have an AI that never runs or paces, so they only walk); never-AI rows stop inflating the approach speed and the runner-close test; conditional AIs stay counted (U until the decomp oracle cells run); an AI the table lacks is logged once and counted as today. 0 = every Run above 0 row runs (today).", float64(d.RunsByAI), 0, 1, true),
 		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),

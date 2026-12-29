@@ -1,7 +1,7 @@
 ---
 id: TASK-75317
 title: 'slmerc-arm: Act 1 merc with and without the free Rogue (no default change)'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:13:00Z'

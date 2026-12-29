@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/telemetry"
 )
 
 // Save points. The game writes the .d2s only on Save and Exit, never on area changes (V: SAVECHECK on i5, docs/
@@ -45,21 +44,6 @@ func (r *Runner) corpseOutstanding(now time.Time) string {
 		return "corpse not retrieved"
 	}
 	return ""
-}
-
-// riskDeferred reports whether the adaptive spacing keeps a save point waiting: the age is below the cap and the xp at
-// risk is under the share of the level's xp span. Unknown span (level 99, no table) never defers.
-func (r *Runner) riskDeferred(level int, age time.Duration, risk int64) bool {
-	t := r.e.Tune.Bot
-	if t.SavePointRiskPct <= 0 || t.SavePointCapMin <= t.SavePointMin || age >= time.Duration(t.SavePointCapMin)*time.Minute {
-		return false
-	}
-	lo, ok1 := telemetry.DefaultExpForLevel(level)
-	hi, ok2 := telemetry.DefaultExpForLevel(level + 1)
-	if !ok1 || !ok2 || hi <= lo {
-		return false
-	}
-	return risk*100 < int64(hi-lo)*int64(t.SavePointRiskPct)
 }
 
 func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPlace bool) (bool, string) {
@@ -118,9 +102,6 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 	r.obMu.Unlock()
 	if risk <= 0 {
 		return false, "nothing to save"
-	}
-	if r.riskDeferred(s.Player.Level, now.Sub(entered), risk) {
-		return false, "low risk"
 	}
 	if r.d.DiskLow != nil && r.d.DiskLow() {
 		return false, "disk low"

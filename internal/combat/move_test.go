@@ -244,3 +244,81 @@ func moveBuild(c d2.Class) string {
 	}
 	return ""
 }
+
+// Card escapeor: combat.moveEscapeOr 0 keeps the AND trigger; 1 escapes on contact alone or on low life alone, for
+// every build with an escape row in the data (Sorceress Teleport and Barbarian Leap Attack), the rows read from the
+// profile data.
+func TestEscapeTriggerOr(t *testing.T) {
+	for _, c := range []struct {
+		class d2.Class
+		build string
+		id    int
+	}{{d2.Sorceress, "fire", idTeleport}, {d2.Barbarian, "frenzy", idLeap}} {
+		probe, pw := moveWorld(t, c.class, c.build, 2, c.id)
+		r, _, _ := probe.f.moveRow(pw.snap.Player, MoveEscape)
+		if r == nil || r.EscapeSurround < 2 || r.EscapeLifePct < 2 {
+			t.Fatalf("%s/%s: no usable escape row: %+v", c.class, c.build, r)
+		}
+		for _, k := range []struct {
+			name    string
+			n       int // hostiles in contact
+			life    int // life of 400
+			and, or bool
+		}{
+			{"both", r.EscapeSurround, 1, true, true},
+			{"contact only", r.EscapeSurround, 400, false, true},
+			{"life only", 1, 1, false, true},
+			{"neither", 1, 400, false, false},
+		} {
+			for _, or := range []int{0, 1} {
+				h, w := moveWorld(t, c.class, c.build, 2, c.id)
+				h.f.e.Tune.Combat.MoveEscapeOr = or
+				surround(w, k.n)
+				w.snap.Player.Life = k.life
+				before := len(w.casts)
+				acted, err := h.f.moveTick(w.snap, newFightState())
+				if err != nil {
+					t.Fatal(err)
+				}
+				want := k.and
+				if or == 1 {
+					want = k.or
+				}
+				if acted != want || (len(w.casts) > before) != want {
+					t.Fatalf("%s/%s %s or=%d: acted %v casts %d, want %v", c.class, c.build, k.name, or, acted, len(w.casts), want)
+				}
+			}
+		}
+	}
+}
+
+// OR never means always: an arm at 0 (or a life pct of 100) is disabled; an escape is not an attack and does not count
+// as a cast of the fight (st.noteCast untouched).
+func TestEscapeTriggeredDisabledArms(t *testing.T) {
+	for _, c := range []struct {
+		r             MoveRule
+		contact, life int
+		want          bool
+	}{
+		{MoveRule{EscapeSurround: 0, EscapeLifePct: 75}, 0, 100, false},
+		{MoveRule{EscapeSurround: 3, EscapeLifePct: 0}, 1, 1, false},
+		{MoveRule{EscapeSurround: 3, EscapeLifePct: 100}, 1, 99, false},
+		{MoveRule{EscapeSurround: 3, EscapeLifePct: 100}, 3, 99, true},
+		{MoveRule{EscapeSurround: 0, EscapeLifePct: 75}, 0, 50, true},
+		{MoveRule{}, 5, 1, false},
+	} {
+		if got := escapeTriggered(c.contact, c.life, &c.r, true); got != c.want {
+			t.Fatalf("%+v contact %d life %d: %v", c.r, c.contact, c.life, got)
+		}
+	}
+	h, w := moveWorld(t, d2.Sorceress, "fire", 2, idTeleport)
+	h.f.e.Tune.Combat.MoveEscapeOr = 1
+	surround(w, 5)
+	st := newFightState()
+	if acted, _ := h.f.moveTick(w.snap, st); !acted {
+		t.Fatal("no escape on contact alone")
+	}
+	if st.casts != 0 {
+		t.Fatalf("escape counted as an attack cast: %d", st.casts)
+	}
+}

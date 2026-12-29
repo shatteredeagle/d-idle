@@ -3,7 +3,7 @@ id: TASK-75321
 title: >-
   prochyg: hygiene ratchet as a hermetic delta against main, check.sh path
   filter for self-tests
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:45:00Z'

@@ -44,6 +44,6 @@ Result on this branch: everything ok except internal/leveler TestGearStateUnknow
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 TestLauncherSlotAndPreferenceNeedTheBuild (internal/leveler) and weaponRig users TestRebuy* (internal/town/rebuy_weapon_test.go) skip with gear.Available() when the tables are absent; verified with D2_TABLES_DIR pointing at an empty dir and D2_DATA_DIR unset
-- [ ] #2 Live check: n/a: tests only (live check)
+- [x] #1 TestLauncherSlotAndPreferenceNeedTheBuild (internal/leveler) and weaponRig users TestRebuy* (internal/town/rebuy_weapon_test.go) skip with gear.Available() when the tables are absent; verified with D2_TABLES_DIR pointing at an empty dir and D2_DATA_DIR unset
+- [x] #2 Live check: n/a: tests only (live check)
 <!-- AC:END -->

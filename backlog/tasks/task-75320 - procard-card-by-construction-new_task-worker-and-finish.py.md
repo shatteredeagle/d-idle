@@ -1,7 +1,7 @@
 ---
 id: TASK-75320
 title: 'procard: card by construction, new_task --worker and finish.py'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:44:00Z'

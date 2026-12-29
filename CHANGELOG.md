@@ -46,6 +46,53 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into g1impactgen <!--sg:agent/g1impactgen-->
+- Merge branch 'main' into folddeps <!--sg:agent/folddeps-->
+- Merge branch 'main' into preflightparity <!--sg:agent/preflightparity-->
+- mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial <!--sg:agent/mergeqwait-->
+- Merge branch 'main' into board-tooling1228 <!--sg:agent/board-tooling1228-->
+- triageans: new cards carry no branch key so the merge does not close them <!--sg:agent/board-triageans-->
+- armsdb: derived arm database spike, comparison and recommendation <!--sg:agent/armsdb-->
+- drifttriage1228: reword host token <!--sg:agent/drifttriage1228-->
+- Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979 <!--sg:agent/deathpause30-->
+- dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c) <!--sg:agent/dangerretire-->
+- Merge branch 'main' into retireknobs <!--sg:agent/retireknobs-->
+- Merge branch 'main' into innername <!--sg:agent/innername-->
+- Merge branch 'main' into escapeor <!--sg:agent/escapeor-->
+- Merge branch 'main' into snapkeep3 <!--sg:agent/snapkeep3-->
+- Merge branch 'main' into salerelease <!--sg:agent/salerelease-->
+- Merge branch 'main' into g1necro3 <!--sg:agent/g1necro3-->
+- Merge branch 'main' into darkdec1228 <!--sg:agent/darkdec1228-->
+- Merge branch 'main' into snapkeep2 <!--sg:agent/snapkeep2-->
+- Merge branch 'main' into evmatrix <!--sg:agent/evmatrix-->
+- Merge branch 'main' into ownerdec1228 <!--sg:agent/ownerdec1228-->
+- Merge branch 'main' into labcanary <!--sg:agent/labcanary-->
+- Merge branch 'main' into g1necro2 <!--sg:agent/g1necro2-->
+- Merge branch 'main' into darkaudit1228 <!--sg:agent/darkaudit1228-->
+- etherlive: card for the live Ether credit-path drill <!--sg:agent/etherlive-->
+- fablerev1228: lane label <!--sg:agent/fablerev1228-->
+- board1228d: card for the drift cleanup branch <!--sg:agent/board-1228d-->
+- Merge branch 'main' into missiledodge-commons <!--sg:agent/missiledodge-commons-->
+- Merge branch 'main' into missiledodge-hero <!--sg:agent/missiledodge-hero-->
+- Merge branch 'main' into amalever2 <!--sg:agent/amalever2-->
+- Merge branch 'main' into missiledodge-core <!--sg:agent/missiledodge-core-->
+- Merge branch 'main' into etherincome <!--sg:agent/etherincome-->
+- armsorrery: lab rules on pause and measured arms (owner decisions 2026-12-28) <!--sg:agent/arms-orrery-->
+- missiledodgeretire: split into core, hero and commons cards (76079, 76080, 76081) <!--sg:agent/missiledodge-cards-->
+- g1necro: G1 Necromancer probe doc and impact note at pin d07a200e9c <!--sg:agent/g1necro-->
+- Merge branch 'main' into darkcap2-1228 <!--sg:agent/darkcap2-1228-->
+- darkcap1228: overdue table and card <!--sg:agent/darkcap1228-->
+- Merge branch 'main' into amalever1 <!--sg:agent/amalever1-->
+- Merge branch 'main' into autopayerwire <!--sg:agent/autopayerwire-->
+- unlocktreeapi: owns serve.go (route registration) <!--sg:agent/apicards1227-->
+- amastall: Amazon stall exit design note (options costed, A/B spec) <!--sg:agent/amastall-->
+- amafloor: Amazon arrow floor and stall exit (research note, card) <!--sg:agent/amafloor-->
+- g1dru: card result and evidence <!--sg:agent/g1dru-->
+- Merge branch 'main' into ammoextend <!--sg:agent/ammoextend-->
+- Merge remote-tracking branch 'origin/main' into agent/amasupply <!--sg:agent/amasupply-->
+- amapace: where the Amazon levelling time goes <!--sg:agent/amapace-->
+- g1ass2: Assassin probe doc counts seed 129395, 10 GREEN Earned of 10 <!--sg:agent/g1ass2-->
+- g1ass: Assassin impact note and card result <!--sg:agent/g1ass-->
 - Merge branch 'main' into barbsafety <!--sg:agent/barbsafety-->
 - Merge branch 'main' into seeddrift <!--sg:agent/seeddrift-->
 - ladderpartb: wire GoldSpender over the buy payer in funwire (ADR 0046) <!--sg:agent/ladderpartb-->

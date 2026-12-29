@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
 )
 
 func playerWith(life, maxLife int, states ...int) *d2.Player {
@@ -42,56 +41,6 @@ func TestResolveCurseIDs(t *testing.T) {
 	if ids.Decrepify != 77 || ids.Amplify != d2.DefaultCurseIDs.Amplify {
 		t.Fatalf("%+v", ids)
 	}
-}
-
-func TestSidestepMissiles(t *testing.T) {
-	missileKinds = func(c int) d2.MissileKind {
-		if c == 1 {
-			return d2.MissileFireWall
-		}
-		return d2.MissileOther
-	}
-	defer func() { missileKinds = nil }()
-	f, s := newDodgeFighter(1)
-	snap := &d2.Snapshot{Player: &d2.Player{ID: 1, X: 100, Y: 100, Life: 100, MaxLife: 100}, Missiles: []d2.Unit{
-		{ID: 9, Class: 1, OwnerID: 50, OwnerType: 1, X: 102, Y: 100}, // fire wall next to us
-		{ID: 10, Class: 2, OwnerID: 50, OwnerType: 1, X: 98, Y: 100}, // harmless kind
-		{ID: 11, Class: 1, OwnerID: 1, X: 100, Y: 102},               // our own
-	}}
-	n := 0
-	moved, err := f.sidestepMissiles(t.Context(), snap, &n)
-	if err != nil || !moved || n != 1 || len(s.moves) != 1 {
-		t.Fatalf("moved=%v err=%v n=%d moves=%v", moved, err, n, s.moves)
-	}
-	if s.moves[0].X >= 100 {
-		t.Fatalf("should step away from x=102: %v", s.moves[0])
-	}
-	// gap and cap
-	f.lastDodge = f.now()
-	if m, _ := f.sidestepMissiles(t.Context(), snap, &n); m {
-		t.Fatal("second dodge inside the gap")
-	}
-	f2, _ := newDodgeFighter(0)
-	n = 0
-	if m, _ := f2.sidestepMissiles(t.Context(), snap, &n); m {
-		t.Fatal("knob off must not dodge")
-	}
-	f3, _ := newDodgeFighter(1)
-	n = maxMissileDodges
-	if m, _ := f3.sidestepMissiles(t.Context(), snap, &n); m {
-		t.Fatal("cap")
-	}
-	missileKinds = nil
-	f4, _ := newDodgeFighter(1)
-	n = 0
-	if m, _ := f4.sidestepMissiles(t.Context(), snap, &n); m {
-		t.Fatal("unknown kinds must not dodge")
-	}
-}
-
-func newDodgeFighter(knob int) (*Fighter, *sim) {
-	h := newHarness(nil, func(t *env.Tuning) { t.Combat.MissileDodge = knob })
-	return h.f, h.s
 }
 
 func TestFightTelemetry(t *testing.T) {
@@ -133,30 +82,5 @@ func TestHostileMissilesRealRows(t *testing.T) {
 	}}
 	if got := hostileMissiles(snap); len(got) != 1 || got[0].X != 104 {
 		t.Fatalf("hostile %v", got)
-	}
-}
-
-// Combat sim with the real hostile row: the shaman bolt (id 22) next to us makes the sidestep fire, our own Fire Bolt
-// (id 58) alone does not.
-func TestSidestepRealRows(t *testing.T) {
-	missileKinds = func(c int) d2.MissileKind {
-		if c == 22 || c == 58 {
-			return d2.MissileFireWall
-		}
-		return d2.MissileOther
-	}
-	defer func() { missileKinds = nil }()
-	pl := &d2.Player{ID: 1, X: 100, Y: 100, Life: 100, MaxLife: 100}
-	own := d2.Unit{Class: 58, OwnerType: 0, OwnerID: 1, X: 102, Y: 100}
-	hostile := d2.Unit{Class: 22, OwnerType: 1, OwnerID: 26, X: 102, Y: 100}
-	f, _ := newDodgeFighter(1)
-	n := 0
-	if m, _ := f.sidestepMissiles(t.Context(), &d2.Snapshot{Player: pl, Missiles: []d2.Unit{own}}, &n); m {
-		t.Fatal("dodged our own bolt")
-	}
-	f, s := newDodgeFighter(1)
-	m, err := f.sidestepMissiles(t.Context(), &d2.Snapshot{Player: pl, Missiles: []d2.Unit{own, hostile}}, &n)
-	if err != nil || !m || len(s.moves) != 1 {
-		t.Fatalf("hostile bolt not dodged: %v %v %v", m, err, s.moves)
 	}
 }

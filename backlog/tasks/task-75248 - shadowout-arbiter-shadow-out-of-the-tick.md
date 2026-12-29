@@ -1,7 +1,7 @@
 ---
 id: TASK-75248
 title: 'shadowout: arbiter shadow out of the tick'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:39:00Z'

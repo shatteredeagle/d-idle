@@ -1,7 +1,7 @@
 ---
 id: TASK-75850
 title: 'escapetotal: cumulative escape-blocked counter for the minute line'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T23:35:00Z'

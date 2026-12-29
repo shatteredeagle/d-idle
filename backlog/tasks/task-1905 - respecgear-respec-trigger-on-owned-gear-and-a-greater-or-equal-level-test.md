@@ -27,6 +27,7 @@ owns:
   - "internal/leveler/respecwhen_test.go"
 exclusive: []
 contracts: []
+lane_note: "owner 2026-12-28: respec.driver stays dark (drift triage Q2); card stays Verify until the driver is enabled"
 ---
 
 ## Description

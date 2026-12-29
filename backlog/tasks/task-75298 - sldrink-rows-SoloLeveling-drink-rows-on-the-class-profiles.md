@@ -1,7 +1,7 @@
 ---
 id: TASK-75298
 title: 'sldrink-rows: SoloLeveling drink rows on the class profiles'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:09:00Z'

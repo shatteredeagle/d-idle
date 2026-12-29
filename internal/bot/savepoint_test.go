@@ -9,7 +9,6 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
-	"d2lod-bot/internal/telemetry"
 )
 
 // spRig is a character in town, in the game since the clock's start, ready for a save point.
@@ -287,40 +286,5 @@ func TestSavePointInPlaceFailureAndFallback(t *testing.T) {
 	g.w.set(func(w *world) { w.exp = 5000 })
 	if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 1 {
 		t.Fatalf("no saver: %s", g.w.log())
-	}
-}
-
-// Adaptive spacing: defers below the risk share until the cap, for two levels (different xp spans).
-func TestSavePointAdaptiveSpacing(t *testing.T) {
-	for _, lvl := range []int{5, 40} {
-		g, c := spRig(t)
-		g.w.set(func(w *world) { w.level = lvl })
-		g.observeAt(g.clock.Now())
-		g.e.Tune.Bot.SavePointRiskPct, g.e.Tune.Bot.SavePointCapMin = 50, 60
-		at := func(m int) (bool, string) {
-			return g.r.savePointDue(spSnap(g), c, g.clock.Now().Add(time.Duration(m)*time.Minute))
-		}
-		if ok, why := at(30); ok || why != "low risk" {
-			t.Errorf("lvl %d 30 min, low risk: %v %q", lvl, ok, why)
-		}
-		if ok, why := at(61); !ok {
-			t.Errorf("lvl %d past the cap: %q", lvl, why)
-		}
-		lo, _ := telemetry.DefaultExpForLevel(lvl)
-		hi, _ := telemetry.DefaultExpForLevel(lvl + 1)
-		g.w.set(func(w *world) { w.exp = lo + (hi-lo)*6/10 })
-		g.observeAt(g.clock.Now())
-		if ok, why := at(30); !ok {
-			t.Errorf("lvl %d risk above the share: %q", lvl, why)
-		}
-		if ok, why := at(10); ok || why != "too soon" {
-			t.Errorf("lvl %d under the minimum: %v %q", lvl, ok, why)
-		}
-		g.e.Tune.Bot.SavePointRiskPct = 0 // off: today's behaviour
-		g.w.set(func(w *world) { w.exp = lo + 1 })
-		g.observeAt(g.clock.Now())
-		if ok, why := at(30); !ok {
-			t.Errorf("lvl %d knob off: %q", lvl, why)
-		}
 	}
 }

@@ -5,6 +5,11 @@
  "why_off": "ADR 0034 says d.idle never waits, but the death-rate pause (bot.pauseDeathsPerHour) asks the player to look at the death log; whether an unattended run should resume by itself is the owner's call, so the default keeps today's behaviour.",
  "enable_criteria": "An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause.",
  "owner": "coordinator",
- "status": "by_design",
- "note": "by_design: a treatment arm of paired runs; the coordinator decides after the runs, no sandbox flip window."
+ "status": "default-on",
+ "note": "Graduated 2026-12-28 (owner decision, via coordinator, card deathpause30): default 30, the [dark-launch] tag is dropped. An unattended freeze is worse than an unreviewed pause. Lab arms already carry bot.deathPauseResumeMin=30 explicitly; a run that needs the old behaviour sets 0.",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "bot",
+  "window": "2h"
+ }
 }

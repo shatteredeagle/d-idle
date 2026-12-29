@@ -15,7 +15,6 @@ import (
 const (
 	DrinkSrcRunner = "runner" // the plain life, rejuv, mana and chicken-line rules and the reflex
 	DrinkSrcCrowd  = "crowd"
-	DrinkSrcDanger = "danger"
 	DrinkSrcBoss   = "boss"
 )
 
@@ -40,9 +39,6 @@ func drinkRuleOf(in SafetyInput, a SafetyAction) (rule, source string) {
 	}
 	if lp <= chicken {
 		return "chicken-line", DrinkSrcRunner
-	}
-	if x, ok := dangerDecide(in, lp, heal, rejuv); ok && x == a {
-		return "danger", DrinkSrcDanger
 	}
 	if x, ok := crowdDecide(in, lp, heal, rejuv); ok && x == a {
 		return "crowd", DrinkSrcCrowd

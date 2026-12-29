@@ -1,7 +1,7 @@
 ---
 id: TASK-75856
 title: 'builddrift4: the points desk must hold the rest when a skill row is held (Paladin Charge, then Zeal)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-26T00:36:00Z'
