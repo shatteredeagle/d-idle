@@ -21,6 +21,7 @@ verified: U
 controls: TODO
 owns:
   - "tools/provingground/scenarios/combatdrills.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 result: "Scenario data only, not verified live (lab runs the rows later). (1) combat.point-spell-hits now has 12 mp2 in pre.items and 4 in pre.belt (SETUP) and asserts the aim summary line (hits>=1) in at least 2 fights (min 2), no longer a one-cast mana coin. (2) combat.traps-stand: checked offline on main with fb86e1e851 in tree; the row is coherent (marker 'combat trap skill=' still logged, setup points via skills), unchanged; needs a lab re-run on current main."
