@@ -350,7 +350,6 @@
 | taunt-r4 | proposed | - | `tools/emu/taunt_r4.py`<br>`tools/emu/taunt_r4.sh` | `d2d-lab-binary`<br>`d2d-control-socket` |
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
-| playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
@@ -409,6 +408,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 302eed51cb 12-29 15:01 `Merge agent/barlever: Merge branch 'main' into barlever` (barlever)
+- d454d0cad9 12-29 14:58 `Merge branch 'main' into barlever` (-)
+- 70e8e20aa7 12-29 14:49 `Merge agent/board-drift-1229e: board-drift-1229e: close playcapdoc (satisfied on main)` (board-drift-1229e)
 - 55cf604307 12-29 14:30 `Merge agent/board-drift-1229d: board-drift-1229d: live_check line on the Verify cards (hygiene verify_old_unchecked)` (board-drift-1229d)
 - 4fb74f045b 12-29 14:08 `Merge agent/board-drift-1229c: Merge branch 'main' into board-drift-1229c` (board-drift-1229c)
 - 4cbedf98ec 12-29 14:06 `Merge branch 'main' into board-drift-1229c` (-)
@@ -416,7 +418,4 @@
 - fb22ee8770 12-29 13:50 `Merge branch 'main' into wiregoldens5` (-)
 - 9b17c88bac 12-29 13:45 `Merge agent/malusrow: Merge branch 'main' into malusrow` (malusrow)
 - 2987ee7401 12-29 13:19 `Merge branch 'main' into wiregoldens5` (-)
-- 893b94d1f3 12-29 13:19 `Merge branch 'main' into malusrow` (-)
-- 4566dc9d92 12-29 13:16 `Merge agent/pointrow: Merge branch 'main' into pointrow` (pointrow)
-- 5490c80995 12-29 13:13 `Merge branch 'main' into pointrow` (-)
 <!-- statusgen:end -->

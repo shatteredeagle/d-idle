@@ -238,7 +238,6 @@ docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
-docs/watch-api.md  live-agent  playcapdoc
 internal/admit/admit_test.go  live-agent  cave1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/attempt/attempt.go  credit-runner  attemptcause
