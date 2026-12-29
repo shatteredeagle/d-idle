@@ -1,7 +1,7 @@
 ---
 id: TASK-76136
 title: 'b3night: Paladin Act 1 earned night, per-card evidence read'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:44:00Z'
@@ -25,6 +25,7 @@ contracts: []
 branch: agent/b3night
 result: "Offline read of the kept logs of the three earned Paladin arms (seeds 129448-50, pin f7fafdfd41, all GREEN Earned, writes after start 0). 35 B3 cards: 13 HIT, 9 NO HIT, 13 NOT TRIGGERED, 0 NEEDS ARENA as primary result; second-night events listed in the doc. Verified live: not applicable, read of existing logs. No card is closed by this task."
 evidence: "docs/probes/b3-paladin-act1-night-2026-12-29.md; zstd -dc of the kept bot.log.zst and jnl.zst files plus python3 -I joins, read-only."
+updated_date: '2026-12-29 14:01'
 ---
 
 ## Description
