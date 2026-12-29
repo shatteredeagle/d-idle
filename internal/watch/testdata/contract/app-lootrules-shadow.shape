@@ -1,0 +1,12 @@
+.avgMicros:number
+.decisions:number
+.disagreements:number
+.enabled:bool
+.errors:number
+.last:array
+.maxMicros:number
+.preset:string
+.schema:string
+.scopes:object
+.unique:number
+:object
