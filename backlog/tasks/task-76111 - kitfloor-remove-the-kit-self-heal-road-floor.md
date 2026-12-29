@@ -33,6 +33,7 @@ owns:
   - "internal/env/tuning_route.go"
   - "internal/env/retired_route_kitRelaxMin.go"
   - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
