@@ -1,7 +1,7 @@
 ---
 id: TASK-76110
 title: 'andretreat: align Andariel retreat with SoloLeveling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:34:00Z'
@@ -32,6 +32,7 @@ exclusive: []
 contracts: []
 result: "Andariel rows Sorceress, Necromancer, Barbarian and the unscoped row (Assassin) carry noPercentRetreat (no line, no-potion line or crowd line; yieldLine and stageRetreat skip them); the same rows carry refusePull (refuseMinPotions 1, pullMinTP 1): a hero short of a potion or a TP ends the run with ErrTooWeak (gate class) before the staging portal and restock visit. Paladin and Amazon rows unchanged. Chicken line untouched. Merged, not verified live. No knob default changed."
 evidence: "go test -count=1 -p 1 ./internal/boss (TestAndarielRowsPercentRetreat, TestNoPercentRetreatRows, TestDoorGateRefusesWithoutPotionsOrTP); GOOS=windows go vet ./internal/boss; tools/preflight-local.sh"
+updated_date: '2026-12-29 17:44'
 ---
 
 ## Description
