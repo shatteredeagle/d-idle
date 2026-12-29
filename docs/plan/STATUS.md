@@ -504,6 +504,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 241b245631 12-29 09:09 `Merge agent/replan1143: Merge branch 'main' into replan1143` (replan1143)
+- f057e2dd1a 12-29 09:01 `Merge branch 'main' into replan1143` (-)
 - 11d4a86fbd 12-29 09:00 `Merge agent/barbloop: barbloop: card result and evidence` (barbloop)
 - efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
 - 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
@@ -512,6 +514,4 @@
 - 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
 - e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
 - 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
-- e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
-- ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
 <!-- statusgen:end -->

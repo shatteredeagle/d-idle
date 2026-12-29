@@ -1,7 +1,7 @@
 ---
 id: TASK-76135
 title: 'replan1143: triage TASK-1143 re-plan burst on the quest-chunk path'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:21:00Z'
@@ -30,6 +30,7 @@ exclusive: []
 contracts: []
 evidence: "zstd -dc bot logs of night-2026-12-18 F 6140 and night-2026-12-23/24 grep 'action cancelled: re-plan'; git merge-base --is-ancestor 07297452e4 6c033f5d1 fails; docs/probes/replan-1143-triage-2026-12-29.md"
 finish_note: dates name the 2026-12-18/24 stored logs examined by this triage
+updated_date: '2026-12-29 14:01'
 ---
 
 ## Description
