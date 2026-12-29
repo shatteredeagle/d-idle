@@ -54,40 +54,41 @@ class UnlockChip extends StatelessWidget {
       if (title == null) return const SizedBox.shrink();
       final t = TokenScope.of(c);
       final prog = row == null ? '' : ' ${row.have}/${row.need}';
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: Semantics(
-          container: true,
-          button: onOpenTree != null,
-          onTap: onOpenTree,
-          label: onOpenTree == null
-              ? unlockSummary(v)
-              : '${unlockSummary(v)}. Open the unlock tree',
-          child: ExcludeSemantics(
-            child: GestureDetector(
-              onTap: onOpenTree,
-              child: Container(
-                key: const ValueKey('unlock-chip'),
-                padding: EdgeInsets.symmetric(
-                  horizontal: t.space('x2'),
-                  vertical: t.space('x1'),
-                ),
-                decoration: BoxDecoration(
-                  color: t.color('inset'),
-                  borderRadius: BorderRadius.circular(t.radius('sm')),
-                  border: Border.all(color: t.color('line')),
-                ),
-                child: Text(
-                  'Next: $title$prog',
-                  style: TextStyle(
-                    color: t.color('textDim'),
-                    fontSize: t.type('small'),
-                  ),
-                ),
-              ),
-            ),
+      Widget chip(bool focus) => Container(
+        key: const ValueKey('unlock-chip'),
+        padding: EdgeInsets.symmetric(
+          horizontal: t.space('x2'),
+          vertical: t.space('x1'),
+        ),
+        decoration: BoxDecoration(
+          color: t.color('inset'),
+          borderRadius: BorderRadius.circular(t.radius('sm')),
+          border: Border.all(
+            color: t.color(focus ? 'focus' : 'line'),
+            width: focus ? 2 : 1,
           ),
         ),
+        child: Text(
+          'Next: $title$prog',
+          style: TextStyle(
+            color: t.color('textDim'),
+            fontSize: t.type('small'),
+          ),
+        ),
+      );
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: onOpenTree != null
+            ? TapTarget(
+                label: '${unlockSummary(v)}. Open the unlock tree',
+                onTap: onOpenTree!,
+                builder: (c, focus) => chip(focus),
+              )
+            : Semantics(
+                container: true,
+                label: unlockSummary(v),
+                child: ExcludeSemantics(child: chip(false)),
+              ),
       );
     },
   );

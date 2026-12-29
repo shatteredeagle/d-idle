@@ -297,30 +297,28 @@ class _Tab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
-    return Semantics(
-      button: true,
-      selected: selected,
+    return TapTarget(
       label: '$label tab',
-      excludeSemantics: true,
+      selected: selected,
       onTap: onTap,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: t.space('x3'),
-            vertical: t.space('x1'),
+      builder: (c, focus) => Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: t.space('x3'),
+          vertical: t.space('x1'),
+        ),
+        decoration: BoxDecoration(
+          color: t.color(selected ? 'inset' : 'panel'),
+          borderRadius: BorderRadius.circular(t.radius('sm')),
+          border: Border.all(
+            color: t.color(focus ? 'focus' : (selected ? 'gold' : 'line')),
+            width: focus ? 2 : 1,
           ),
-          decoration: BoxDecoration(
-            color: t.color(selected ? 'inset' : 'panel'),
-            borderRadius: BorderRadius.circular(t.radius('sm')),
-            border: Border.all(color: t.color(selected ? 'gold' : 'line')),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: t.color(selected ? 'gold' : 'textDim'),
-              fontSize: t.type('body'),
-            ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: t.color(selected ? 'gold' : 'textDim'),
+            fontSize: t.type('body'),
           ),
         ),
       ),
@@ -438,7 +436,7 @@ class _Lines extends CustomPainter {
   }
 }
 
-class _NodeBox extends StatefulWidget {
+class _NodeBox extends StatelessWidget {
   const _NodeBox({
     required this.node,
     required this.selected,
@@ -447,17 +445,11 @@ class _NodeBox extends StatefulWidget {
   final TreeNode node;
   final bool selected;
   final VoidCallback onTap;
-  @override
-  State<_NodeBox> createState() => _NodeBoxState();
-}
-
-class _NodeBoxState extends State<_NodeBox> {
-  bool _focus = false;
 
   @override
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
-    final n = widget.node;
+    final n = node;
     final border = switch (n.state) {
       'available' => 'gold',
       'owned' => 'good',
@@ -467,85 +459,49 @@ class _NodeBoxState extends State<_NodeBox> {
     final price = n.prices.isEmpty ? '' : n.prices.first.label;
     final label =
         '${n.title}: ${stateWord(n)}${n.progress.isEmpty ? '' : ', have ${n.progress}'}${price.isEmpty ? '' : ', $price'}';
-    return Semantics(
-      button: true,
-      selected: widget.selected,
+    TextStyle small(String c) =>
+        TextStyle(color: t.color(c), fontSize: t.type('small'));
+    return TapTarget(
       label: label,
-      excludeSemantics: true,
-      onTap: widget.onTap,
-      child: FocusableActionDetector(
-        onShowFocusHighlight: (v) => setState(() => _focus = v),
-        shortcuts: const {
-          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-        },
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(
-            onInvoke: (_) {
-              widget.onTap();
-              return null;
-            },
+      selected: selected,
+      onTap: onTap,
+      builder: (c, focus) => Container(
+        key: ValueKey('tree-node-${n.id}'),
+        width: _nodeW,
+        height: _nodeH,
+        padding: EdgeInsets.all(t.space('x2')),
+        decoration: BoxDecoration(
+          color: t.color(selected ? 'inset' : 'panel'),
+          borderRadius: BorderRadius.circular(t.radius('md')),
+          border: Border.all(
+            color: t.color(focus ? 'focus' : border),
+            width: focus || selected ? 2 : 1,
           ),
-        },
-        child: GestureDetector(
-          onTap: widget.onTap,
-          child: Container(
-            key: ValueKey('tree-node-${n.id}'),
-            width: _nodeW,
-            height: _nodeH,
-            padding: EdgeInsets.all(t.space('x2')),
-            decoration: BoxDecoration(
-              color: t.color(widget.selected ? 'inset' : 'panel'),
-              borderRadius: BorderRadius.circular(t.radius('md')),
-              border: Border.all(
-                color: t.color(_focus ? 'focus' : border),
-                width: _focus || widget.selected ? 2 : 1,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              n.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: small(dim ? 'textDim' : 'text'),
+            ),
+            Text(
+              stateWord(n),
+              style: small(
+                n.state == 'available'
+                    ? 'gold'
+                    : n.state == 'owned'
+                    ? 'good'
+                    : 'textMute',
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  n.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: t.color(dim ? 'textDim' : 'text'),
-                    fontSize: t.type('small'),
-                  ),
-                ),
-                Text(
-                  stateWord(n),
-                  style: TextStyle(
-                    color: t.color(
-                      n.state == 'available'
-                          ? 'gold'
-                          : n.state == 'owned'
-                          ? 'good'
-                          : 'textMute',
-                    ),
-                    fontSize: t.type('small'),
-                  ),
-                ),
-                if (price.isNotEmpty && n.state != 'owned' && n.state != 'off')
-                  Text(
-                    price,
-                    style: TextStyle(
-                      color: t.color('textMute'),
-                      fontSize: t.type('small'),
-                    ),
-                  ),
-                if (n.progress.isNotEmpty && n.state == 'locked')
-                  Text(
-                    n.progress,
-                    style: TextStyle(
-                      color: t.color('textMute'),
-                      fontSize: t.type('small'),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+            if (price.isNotEmpty && n.state != 'owned' && n.state != 'off')
+              Text(price, style: small('textMute')),
+            if (n.progress.isNotEmpty && n.state == 'locked')
+              Text(n.progress, style: small('textMute')),
+          ],
         ),
       ),
     );

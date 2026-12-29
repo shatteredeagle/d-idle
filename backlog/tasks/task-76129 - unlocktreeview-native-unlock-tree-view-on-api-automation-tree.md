@@ -24,6 +24,7 @@ owns:
   - "ui/test"
   - "ui/lib/data/models.dart"
   - "ui/lib/panels/unlocks.dart"
+  - "ui/lib/panels/section_bits.dart"
   - "ui/lib/app.dart"
   - "docs/ui-unlock-tree.md"
 exclusive: []
