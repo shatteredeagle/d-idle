@@ -21,7 +21,11 @@ verified: U
 controls: TODO
 owns:
   - "tools/provingground/scenarios/evidence.json"
+  - "backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md"
 exclusive: []
+result: 'not started: card only'
+partial: true
+partial_reason: "card only; the rows are written by a lane-bot worker"
 contracts: []
 ---
 
