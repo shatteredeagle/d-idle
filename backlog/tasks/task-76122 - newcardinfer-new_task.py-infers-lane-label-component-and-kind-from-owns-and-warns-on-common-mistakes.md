@@ -17,9 +17,12 @@ serves: "infra"
 no_milestone: "tooling improvements 2026-12-28"
 branch: agent/newcardinfer
 lane: later
-verified: U
+verified: offline
+result: "new_task.py infers lane label, component and kind from --owns (stderr notes; explicit flags win) and warns on a private host-name token in card/branch/title, a missing --serves before the cutover and a branch key already used by an open card; bare lane word or lane as component gets a hint. Not verified live."
+evidence: "python3 -m unittest test_new_task in tools/backlog: 42 tests OK (13 new in InferTests)"
 owns:
   - "tools/backlog/new_task.py"
+  - "tools/backlog/test_new_task.py"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +35,6 @@ Problem (2026-12-28): card creation hit repeated mistakes: lane label vs compone
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lane label, component and kind are inferred from --owns when not given
-- [ ] #2 Warnings for lane label used as component, leakcheck tokens in branch names and missing --serves, with tests
+- [x] #1 Lane label, component and kind are inferred from --owns when not given
+- [x] #2 Warnings for lane label used as component, leakcheck tokens in branch names and missing --serves, with tests
 <!-- AC:END -->
