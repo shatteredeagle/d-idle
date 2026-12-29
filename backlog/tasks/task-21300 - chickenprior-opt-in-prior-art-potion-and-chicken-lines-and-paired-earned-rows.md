@@ -22,6 +22,8 @@ live_check: "Paired Earned rows level.fresh-andariel-b-chicken (seeds 2820-2825)
 verified: offline
 result: "merged, not verified live: dark: non-default knob combat.chickenPct 10, no arm runs it; default behaviour unchanged. Earlier result: combat.chickenPct range 15..45 now 10..45 (default 25 unchanged). Treatment (chickenPct 10, drinkLifePct 75, drinkManaPct 55 from SoloLeveling/SoloPlay softcore, synthesis C01/C04/C05/C10/C11) exists only as scenario knobs on two new rows level.fresh-andariel-b-chicken (Paladin, seeds 2820-2825) and level.fresh-andariel-sorc-b-chicken (Sorceress, 2826-2831), expect_label Earned, seeds registered in data/seeds/heldout.d/chickenprior.json. Hardcore overlay untouched (45 already present, S, design note). Not run: no lab run launched, nothing verified live."
 evidence: "offline: d2scenario validate, go test internal/env internal/scenario internal/bot (zero-diff test, two classes, both modes); no run launched"
+partial: true
+partial_reason: "closed as merged, not verified live (board-drift-1229c): the unticked box needs a live or earned run, tracked in docs/live-checks.md"
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/bot/chickenprior_test.go"

@@ -23,6 +23,8 @@ live_check: "Paired Earned rows level.fresh-andariel-b-nofloor (seeds 2740-2745)
 verified: offline
 result: "merged, not verified live: dark: route.roadFloorsOff defaults 0 and no arm runs the treatment. Earlier result: Knob route.roadFloorsOff (default 0) drops the level and max life floor of every admission road row, kit kept; the Forgotten Tower floors need no code (route.towerMinLevel 1, towerMinLevelMerc 1, towerMinLife 0, towerMinLevelNoLife 1). Two treatment rows level.fresh-andariel-b-nofloor (seeds 2740-2745) and level.fresh-andariel-sorc-b-nofloor (2746-2751), registered in earned15.json. Default off proven by TestRoadFloorsOffTreatment over all shipped roads. Not run live."
 evidence: "go test -p 1 ./internal/admit ./internal/env ./cmd/d2scenario ./tools/knobdump and -run RoadFloors|EarlyRoad ./internal/bot ok; d2scenario validate ok (new rows expect Earned)"
+partial: true
+partial_reason: "closed as merged, not verified live (board-drift-1229c): the unticked box needs a live or earned run, tracked in docs/live-checks.md"
 owns:
   - "internal/admit/"
   - "internal/env/tuning_route.go"

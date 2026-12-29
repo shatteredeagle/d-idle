@@ -11,8 +11,7 @@ labels:
   - feature
   - lane-hero
 milestone: m-17
-dependencies:
-  - TASK-722
+dependencies: []
 priority: low
 parent_task_id: TASK-1331
 ordinal: 346000

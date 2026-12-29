@@ -18,6 +18,8 @@ card: "packfight"
 verified: offline
 result: "merged, not verified live: offline: melee swap-instead-of-back-off rule tested offline, the live remainder was never run. Earlier result: closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin swings in a big pack without mana; Sorceress unchanged. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 evidence: "2026-12-24 verifybatch1, tip 8c98abb7e5: not evaluated from stored logs in this batch: P2 and S2 have about 1000 / 6700 fight.tick lines but filtering mana 0 with a pack of 6 or more needs a field join not done here; stays Verify"
+partial: true
+partial_reason: "closed as merged, not verified live (board-drift-1229c): the unticked box needs a live or earned run, tracked in docs/live-checks.md"
 owns:
   - "internal/resource/"
 exclusive: []

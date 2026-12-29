@@ -24,6 +24,8 @@ wireframe: n/a
 verified: offline
 result: "merged, not verified live: UI: the desk merc and gear lines are covered by offline tests, the live check sits in docs/live-checks.md. Earlier result: The real desk now fills LoadoutView.Merc and .Gear from the snapshot the bot already holds: merc type (hireling table), level and alive from the d2d MercSheet (name and a merc in view from the unit list), worn weapon and armor by base name, and the lowest base tier (normal, exceptional, elite). No new memory reads. Not read: merc name on the memory backend, the scenario gear_tier (a setup tag, never read from the game), a merc out of view. Offline only, not verified live."
 evidence: "go test ./cmd/d2bot (TestLoadoutMercAndGear, TestLoadoutViewCarriesMercAndGear), tools/uishots/pagechecks.sh"
+partial: true
+partial_reason: "closed as merged, not verified live (board-drift-1229c): the unticked box needs a live or earned run, tracked in docs/live-checks.md"
 owns:
   - "cmd/d2bot/loadoutgear.go"
   - "cmd/d2bot/loadoutgear_test.go"
