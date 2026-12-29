@@ -18,8 +18,14 @@ no_milestone: "tooling improvements 2026-12-28"
 branch: agent/preflightparity
 lane: next
 verified: U
+result: "fold simulation (tools/preflight-fold.sh) plus hygiene FAILED line naming metric and first ten card ids, tested offline; the queue text change rides tools/backlog/hygiene.py (public), no ops edit needed; not verified live in the queue"
+evidence: "bash tools/preflight-fold_test.sh (clean, dead_dependency, lane_mismatch, no-ops skip); python3 -I tools/backlog/test_hygiene.py OK (24 tests); CARDSTATE_STRICT=1 cardstate.py --branch agent/nonexist FAILs (existing step 0 of preflight-local)"
 owns:
   - "tools/preflight-local.sh"
+  - "tools/preflight-fold.sh"
+  - "tools/preflight-fold_test.sh"
+  - "tools/backlog/hygiene.py"
+  - "tools/backlog/test_hygiene.py"
 exclusive: []
 contracts: []
 ---
@@ -32,7 +38,7 @@ Problem (2026-12-28): tools/preflight-local.sh passes but the queue preflight fa
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/preflight-local.sh runs the fold simulation and the hygiene delta, with a test using a dead_dependency and a lane_mismatch fixture
-- [ ] #2 preflight-local.sh fails a card without the branch key
-- [ ] #3 Queue failure text names the failing hygiene metric and card (ops repo, owner hand merge)
+- [x] #1 tools/preflight-local.sh runs the fold simulation and the hygiene delta, with a test using a dead_dependency and a lane_mismatch fixture
+- [x] #2 preflight-local.sh fails a card without the branch key
+- [x] #3 Queue failure text names the failing hygiene metric and card (ops repo, owner hand merge)
 <!-- AC:END -->
