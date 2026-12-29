@@ -22,6 +22,8 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+result: "Root cause: merge.sh tmp guard (MERGE_TMP_MIN_GB default 3 GB free on /tmp) exits 8 and runs the real tmpjanitor when the shared tmpfs runs low under load; test now hermetic (MERGE_TMP_MIN_GB=0, MERGE_TMP_DIR scratch, worker env pinned). Ops repo commit d8347f2cc on agent/testflake17-ops, hand merge by owner. Not a game change."
+evidence: "12 runs of tools/tests/test_merge_sh.sh, 4 concurrent plus 3 CPU burners via agentrun.sh, hostile env MERGE_TMP_MIN_GB=9999: all 103 ok, 0 FAIL"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ Problem (2026-12-28): group 17 of tools/tests/test_merge_sh.sh in the ops repo p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Root cause of the group 17 flake identified and fixed (ops repo)
-- [ ] #2 10 consecutive runs under load pass
+- [x] #1 Root cause of the group 17 flake identified and fixed (ops repo)
+- [x] #2 10 consecutive runs under load pass
 <!-- AC:END -->
