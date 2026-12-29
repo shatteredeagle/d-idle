@@ -18,7 +18,7 @@ serves: "evidence"
 branch: agent/pgrows
 lane: next
 verified: U
-controls: n/a
+controls: "no run made: read of existing output; the source rows ran CHEATED, Unverified, one host at pace 15 to 30, bot f7fafdfd41, engine e882f88b, seeds 11 and 3, writes after start 0"
 owns:
   - "docs/probes/pg-cain-board-nav-rows-2026-12-29.md"
 exclusive: []
