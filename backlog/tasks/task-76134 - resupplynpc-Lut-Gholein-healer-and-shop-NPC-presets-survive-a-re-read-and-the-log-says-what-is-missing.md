@@ -1,7 +1,7 @@
 ---
 id: TASK-76134
 title: 'resupplynpc: Lut Gholein healer and shop NPC presets survive a re-read, and the log says what is missing'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:20:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/d2dworld/npcpreset_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:41'
 ---
 
 ## Description

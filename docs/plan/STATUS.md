@@ -503,6 +503,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
+- a8edd02a91 12-29 09:41 `Merge branch 'main' into resupplynpc` (-)
 - ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
 - 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
 - df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
@@ -511,6 +513,4 @@
 - 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
 - ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
 - 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
-- e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
-- a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
 <!-- statusgen:end -->
