@@ -17,6 +17,7 @@ serves: "infra"
 no_milestone: "coordinator ask 2026-12-29: fill golden gaps, batch 2"
 lane: next
 verified: U
+branch: agent/wiregoldens2
 result: "merged, not verified live: shape goldens app-vault-shop(-buy), app-vault-cube(-combine), app-vault-recipes, app-support(-bundle,-file,-send), app-update-check, app-update-setting. Skipped: GET /api/inventory (view built in cmd/d2bot, only a fake in watch tests); quests and update GETs already had goldens; remaining POSTs listed in docs/watch-api.md."
 evidence: "go test -p 1 ./internal/watch; UPDATE_CONTRACT=1 for the new goldens only"
 owns:
