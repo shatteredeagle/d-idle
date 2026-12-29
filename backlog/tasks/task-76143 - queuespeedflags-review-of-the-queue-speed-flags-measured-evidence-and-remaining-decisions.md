@@ -22,6 +22,9 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: 'decision card: the three boxes are open owner or data-gated decisions, the card stays open on purpose'
+result: 'not started: card only, records flags and measured evidence; no code, not verified live'
 ---
 
 ## Description
