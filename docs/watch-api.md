@@ -158,6 +158,23 @@ Mounted on the answer listener only when `D2BOT_PPROF_HTTP=1`; same Origin rule 
 
 The pprof routes are GET only (405 otherwise); a `debug` value that is not 0, 1 or 2 gives 400. V `TestProfilerPprofRoutes`, `TestProfilerRoutes`.
 
+## Onboarding (card onboardgolden)
+
+`GET /api/onboarding` (viewer) is `OnboardingView` (schema `watch.onboarding/1`), the welcome card, first-30-minutes checklist and reconnect data of `docs/onboarding.md`. State is per hero name. Source `internal/watch/onboarding.go` (`Onboarding.View`); texts are `data/onboarding/en.json`. Shape golden `internal/watch/testdata/contract/app-onboarding.shape` (`TestContractShapeOnboarding`).
+
+```
+{schema, boot,                                  // boot changes when the bot process restarts
+ hero,                                          // "" while the hero is unknown
+ showWelcome, showList, collapsed, allDone, done,
+ steps:[{id,label,hint?,href?,tickOnOpen?,done}],
+ away:{absent,seconds},
+ art?{state,done,total},                        // only while the item pictures are being prepared
+ chickens,                                      // chicken exits in the recent window, 0 when none or no source
+ texts:{schema,welcome,help,checklist,steps,reconnect,art}}   // data/onboarding/en.json as it is
+```
+
+`POST /api/onboarding` (answer listener, usual gates) takes `{action, step?}` with `action` one of `dismiss_welcome`, `show_welcome`, `collapse`, `expand`, `show_list`, `tick` (needs a known `step`); `200 {ok:true}`, `400 {code:"body"}` for an unknown action or step. U: written from the code, not run live; the POST reply is not pinned by a golden.
+
 ## Unlock tree (card unlocktreeapi, additive)
 
 `GET /api/automation/tree` (viewer, `Cache-Control: no-store`; 503 `off` without an automation gate) is the tech tree of `docs/ui-unlock-tree.md`. Schema `watch.automation-tree/1`. `GET /api/automation` and `GET /api/playcap` keep their bytes. Source: `internal/watch/unlocktreeapi.go` (`TreeAPI.View`); the catalog is `data/unlocks/automations.json`, the cap table `data/playcap/playcap.json`.
