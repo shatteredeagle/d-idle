@@ -444,7 +444,6 @@
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
-| alertwire | proposed | - | `backlog/tasks/` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
 | pgnav | proposed | - | `internal/nav` | - |
@@ -503,14 +502,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cfdc7693d8 12-29 10:03 `Merge agent/alertwire: Merge branch 'main' into alertwire` (alertwire)
+- 5ed77bcd98 12-29 09:54 `Merge branch 'main' into alertwire` (-)
+- a1820f3fee 12-29 09:44 `Merge agent/unlocktreeview: Merge branch 'main' into unlocktreeview` (unlocktreeview)
+- 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
+- 90967cd5d3 12-29 09:41 `Merge branch 'main' into unlocktreeview` (-)
+- a8edd02a91 12-29 09:41 `Merge branch 'main' into resupplynpc` (-)
 - ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
 - 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
 - df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
 - b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
-- bd87fb8c9e 12-29 09:29 `Merge branch 'main' into guardrestock` (-)
-- 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
-- ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
-- 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
-- e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
-- a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
 <!-- statusgen:end -->

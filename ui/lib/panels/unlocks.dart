@@ -38,8 +38,11 @@ String unlockSummary(UnlocksView v) {
 /// A small chip for the Live header: "Next: Auto vendor 1/3". Hidden until the data is in and while nothing is locked
 /// (also when the routes 404 or 503: the loader then holds no value).
 class UnlockChip extends StatelessWidget {
-  const UnlockChip({super.key, required this.model});
+  const UnlockChip({super.key, required this.model, this.onOpenTree});
   final ScopedLoader<UnlocksView> model;
+
+  /// Opens the unlock tree (card unlocktreeview); null leaves the chip a plain label.
+  final VoidCallback? onOpenTree;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -51,33 +54,41 @@ class UnlockChip extends StatelessWidget {
       if (title == null) return const SizedBox.shrink();
       final t = TokenScope.of(c);
       final prog = row == null ? '' : ' ${row.have}/${row.need}';
-      return Align(
-        alignment: Alignment.centerLeft,
-        child: Semantics(
-          container: true,
-          label: unlockSummary(v),
-          child: ExcludeSemantics(
-            child: Container(
-              key: const ValueKey('unlock-chip'),
-              padding: EdgeInsets.symmetric(
-                horizontal: t.space('x2'),
-                vertical: t.space('x1'),
-              ),
-              decoration: BoxDecoration(
-                color: t.color('inset'),
-                borderRadius: BorderRadius.circular(t.radius('sm')),
-                border: Border.all(color: t.color('line')),
-              ),
-              child: Text(
-                'Next: $title$prog',
-                style: TextStyle(
-                  color: t.color('textDim'),
-                  fontSize: t.type('small'),
-                ),
-              ),
-            ),
+      Widget chip(bool focus) => Container(
+        key: const ValueKey('unlock-chip'),
+        padding: EdgeInsets.symmetric(
+          horizontal: t.space('x2'),
+          vertical: t.space('x1'),
+        ),
+        decoration: BoxDecoration(
+          color: t.color('inset'),
+          borderRadius: BorderRadius.circular(t.radius('sm')),
+          border: Border.all(
+            color: t.color(focus ? 'focus' : 'line'),
+            width: focus ? 2 : 1,
           ),
         ),
+        child: Text(
+          'Next: $title$prog',
+          style: TextStyle(
+            color: t.color('textDim'),
+            fontSize: t.type('small'),
+          ),
+        ),
+      );
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: onOpenTree != null
+            ? TapTarget(
+                label: '${unlockSummary(v)}. Open the unlock tree',
+                onTap: onOpenTree!,
+                builder: (c, focus) => chip(focus),
+              )
+            : Semantics(
+                container: true,
+                label: unlockSummary(v),
+                child: ExcludeSemantics(child: chip(false)),
+              ),
       );
     },
   );
@@ -85,8 +96,11 @@ class UnlockChip extends StatelessWidget {
 
 /// One summary line (the next unlock and its progress) with the full list one PanelButton click away. Collapsed on open.
 class UnlocksPanel extends StatefulWidget {
-  const UnlocksPanel({super.key, required this.model});
+  const UnlocksPanel({super.key, required this.model, this.onOpenTree});
   final ScopedLoader<UnlocksView> model;
+
+  /// Opens the unlock tree (card unlocktreeview); null leaves the button out.
+  final VoidCallback? onOpenTree;
 
   @override
   State<UnlocksPanel> createState() => _UnlocksPanelState();
@@ -109,6 +123,14 @@ class _UnlocksPanelState extends State<UnlocksPanel> {
             children: [
               Expanded(child: Line(unlockSummary(v), small: true)),
               SizedBox(width: t.space('x2')),
+              if (widget.onOpenTree != null) ...[
+                PanelButton(
+                  'Tree',
+                  widget.onOpenTree,
+                  semanticLabel: 'Open the unlock tree',
+                ),
+                SizedBox(width: t.space('x2')),
+              ],
               PanelButton(
                 _open ? 'Hide list' : 'Show all',
                 () => setState(() => _open = !_open),
