@@ -504,6 +504,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11d4a86fbd 12-29 09:00 `Merge agent/barbloop: barbloop: card result and evidence` (barbloop)
 - efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
 - 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
 - 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
@@ -513,5 +514,4 @@
 - 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
 - e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
 - ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
-- bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
 <!-- statusgen:end -->
