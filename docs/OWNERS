@@ -470,7 +470,6 @@ tools/emu/taunt_r4.py  credit-runner  taunt-r4
 tools/emu/taunt_r4.sh  credit-runner  taunt-r4
 tools/g1impact.py  credit-runner  g1impactgen
 tools/preflight-local.sh  credit-runner  pfstamp
-tools/preflight-local.sh  credit-runner  preflightparity
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
 tools/provingground/  credit-runner  dumpinstr

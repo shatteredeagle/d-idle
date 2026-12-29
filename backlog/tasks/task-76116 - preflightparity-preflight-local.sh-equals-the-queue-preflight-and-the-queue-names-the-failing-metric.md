@@ -1,7 +1,7 @@
 ---
 id: TASK-76116
 title: 'preflightparity: preflight-local.sh equals the queue preflight and the queue names the failing metric'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:36:00Z'
@@ -28,6 +28,7 @@ owns:
   - "tools/backlog/test_hygiene.py"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 00:18'
 ---
 
 ## Description
