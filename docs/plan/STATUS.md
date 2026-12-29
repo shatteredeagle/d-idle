@@ -464,14 +464,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7bbfbd6417 12-29 13:53 `Merge agent/wiregoldens5: Merge branch 'main' into wiregoldens5` (wiregoldens5)
+- fb22ee8770 12-29 13:50 `Merge branch 'main' into wiregoldens5` (-)
 - 9b17c88bac 12-29 13:45 `Merge agent/malusrow: Merge branch 'main' into malusrow` (malusrow)
+- 2987ee7401 12-29 13:19 `Merge branch 'main' into wiregoldens5` (-)
 - 893b94d1f3 12-29 13:19 `Merge branch 'main' into malusrow` (-)
 - 4566dc9d92 12-29 13:16 `Merge agent/pointrow: Merge branch 'main' into pointrow` (pointrow)
 - 5490c80995 12-29 13:13 `Merge branch 'main' into pointrow` (-)
+- b42e43078f 12-29 13:13 `Merge remote-tracking branch 'origin/main' into agent/wiregoldens5` (-)
 - c938da0e36 12-29 13:07 `Merge agent/gocachecap: Merge branch 'main' into gocachecap` (gocachecap)
 - 98b8892ec6 12-29 13:03 `Merge branch 'main' into gocachecap` (-)
-- f71bced20a 12-29 12:47 `Merge agent/andretreat: Merge branch 'main' into andretreat` (andretreat)
-- 9e82025546 12-29 12:44 `Merge branch 'main' into andretreat` (-)
-- 2f08ae2762 12-29 12:42 `Merge agent/board-drift-1229b: board-drift-1229b: mark obsolete boxes on 55 Done cards where the card says so` (board-drift-1229b)
-- 54a2e9eb82 12-29 12:25 `Merge remote-tracking branch 'origin/main' into agent/andretreat` (-)
 <!-- statusgen:end -->

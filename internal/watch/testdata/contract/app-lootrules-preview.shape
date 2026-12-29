@@ -1,0 +1,8 @@
+.asOfItems:number
+.changed:number
+.items:array
+.name:string
+.schema:string
+.totals.sold:number
+.totals:object
+:object

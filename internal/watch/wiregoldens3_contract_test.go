@@ -129,8 +129,9 @@ func TestContractShapeUpdateActions(t *testing.T) {
 	}
 	checkShapeUnion(t, "app-update-action", bodies...)
 	// a refusal: 409 {ok:false, code, error, status}
-	u.err = selfupdate.ErrNotReady
-	code, out := req(t, "POST", ans+"/api/update/rollback", "tok", `{}`, nil)
+	// A fresh updater, not u.err = ...: the download handler's goroutine may still read u.err.
+	_, ans2 := serveUpdate(t, "tok", &fakeUpdater{status: u.status, err: selfupdate.ErrNotReady})
+	code, out := req(t, "POST", ans2+"/api/update/rollback", "tok", `{}`, nil)
 	if code != 409 {
 		t.Fatalf("refusal: %d %s", code, out)
 	}

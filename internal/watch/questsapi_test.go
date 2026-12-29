@@ -140,7 +140,7 @@ func TestQuestsRouteEtherGoldens(t *testing.T) {
 			t.Fatalf("handin: %d %s", w.Code, w.Body)
 		}
 		var done string
-		for i := 0; i < 200 && done == ""; i++ {
+		for i := 0; i < 1500 && done == ""; i++ { // 15 s: the hand-in pays on another goroutine, a loaded gate host needs the room
 			time.Sleep(10 * time.Millisecond)
 			if g := r.get(); strings.Contains(g, `"state":"done"`) && strings.Contains(g, `"awarded"`) {
 				done = g
