@@ -1,7 +1,7 @@
 ---
 id: TASK-23901
 title: 'planrespecgold: paid plan-switch respec wired to the fork verb debug respecgold'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:51:00Z'
@@ -20,7 +20,8 @@ lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coo
 live_check: "Lab engine from the private fork branch didle/respec-gold-20261208 (caps vault.paygold and hero.respecgold): a lab hero with the free respec spent switches plan with respec.planSwitch 1; success: stash gold pays once, the reset runs, the free token stays, a second call pays nothing. Knob respec.planSwitch stays default 0 (dark-launch row)."
 ship: dark
 verified: offline
-result: "Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208, commit bd4dcbf6f): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
+result: "merged, not verified live: open box needs a live or lab run (Live drill (a later card)); closed by board-drift-1229d after a git check of the merge. Earlier result: Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208, commit bd4dcbf6f): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/d2dctl/respecgold.go"
   - "internal/d2dctl/respecgold_test.go"
@@ -54,7 +55,7 @@ knob:
   - "respec.planSwitch"
 partial: true
 partial_reason: "AC3 needs a live drill with the knob respec.planSwitch on (ship: dark, default 0) on the private fork build with the verb debug respecgold; not run"
-evidence: "Code: internal/d2dctl/respecgold.go, cmd/d2bot/respecd2d.go, cmd/d2bot/switchwire.go, internal/bot/respec.go; knob row data/darklaunch/respec.planSwitch.json. Tests internal/bot/respecswitch_test.go TestSwitchGoldPaysOnceAndLeavesTheToken and TestSwitchGoldNotWiredPaysNothing: go test -p 1 -count=1 -run TestSwitchGold ./internal/bot passes (ok). Offline fakes only."
+evidence: "merge 1fd1b66e93 on origin/main changed files under the card owns (git diff --name-only 1fd1b66e93^1 1fd1b66e93); drift.py code D before; board-drift-1229d"
 ---
 
 ## Description
