@@ -467,7 +467,6 @@ tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
 tools/emu/taunt_r4.py  credit-runner  taunt-r4
 tools/emu/taunt_r4.sh  credit-runner  taunt-r4
-tools/g1impact.py  credit-runner  g1impactgen
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive

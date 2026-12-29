@@ -1,7 +1,7 @@
 ---
 id: TASK-76119
 title: 'g1impactgen: tool to draft and validate G1 impact notes per class'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:37:00Z'
@@ -26,6 +26,7 @@ owns:
   - "tools/preflight-local.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 00:41'
 ---
 
 ## Description

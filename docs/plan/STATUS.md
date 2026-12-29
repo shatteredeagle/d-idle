@@ -443,7 +443,6 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| g1impactgen | proposed | - | `tools/g1impact.py` | - |
 | coordstatus | proposed | - | `tools/coordstatus.sh` | - |
 | seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
 | newcardinfer | proposed | - | `tools/backlog/new_task.py` | - |
@@ -505,6 +504,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
+- 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
 - 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
 - 380542d612 12-28 19:27 `Merge branch 'main' into folddeps` (-)
 - 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
@@ -513,6 +514,4 @@
 - e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
 - ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
 - bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
-- 79962f6791 12-28 18:22 `Merge agent/armsdb: armsdb: derived arm database spike, comparison and recommendation` (armsdb)
-- afd3d25888 12-28 18:07 `Merge agent/drifttriage1228: drifttriage1228: reword host token` (drifttriage1228)
 <!-- statusgen:end -->
