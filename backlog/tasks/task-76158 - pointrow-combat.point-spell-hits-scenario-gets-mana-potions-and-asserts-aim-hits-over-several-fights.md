@@ -18,7 +18,7 @@ no_milestone: "scenario data fix from TASK-74865, lab runs it later"
 branch: agent/pointrow
 lane: next
 verified: U
-controls: TODO
+controls: "scenario data only, no run yet; CHEATED setup (level, spawn, skill point, mp2 kit), mechanics not balance; seed 11 one cell; assert not yet seen RED, lab runs later"
 owns:
   - "tools/provingground/scenarios/combatdrills.json"
   - "tools/provingground/golden/setup-played.tsv"
