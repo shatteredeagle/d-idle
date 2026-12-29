@@ -128,12 +128,12 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
 backlog/tasks  user  playsession4h
-backlog/tasks/  credit-runner  alertwire
 backlog/tasks/  credit-runner  cfgautopin
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
+backlog/tasks/  credit-runner  queuespeedflags
 backlog/tasks/  credit-runner  sorcfloors
 backlog/tasks/  credit-runner  testflake17
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
