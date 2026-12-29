@@ -501,6 +501,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a25d397333 12-29 11:43 `Merge agent/wiregoldens4: Merge branch 'main' into wiregoldens4` (wiregoldens4)
+- ceded96d23 12-29 11:41 `Merge branch 'main' into wiregoldens4` (-)
 - 93ac0608c8 12-29 11:26 `Merge agent/kitfloor: Merge branch 'main' into kitfloor` (kitfloor)
 - f97d6e46b5 12-29 11:23 `Merge branch 'main' into kitfloor` (-)
 - 5ee7beb883 12-29 11:14 `Merge agent/wiregoldens3: Merge branch 'main' into wiregoldens3` (wiregoldens3)
@@ -509,6 +511,4 @@
 - 60c69e8d2b 12-29 10:55 `Merge agent/lab-cards-1229: Merge branch 'main' into lab-cards-1229` (lab-cards-1229)
 - a2414065f6 12-29 10:53 `Merge branch 'main' into lab-cards-1229` (-)
 - e760f19c06 12-29 10:44 `Merge agent/wiregoldens2: Merge branch 'main' into wiregoldens2` (wiregoldens2)
-- 3722de9e40 12-29 10:29 `Merge branch 'main' into wiregoldens2` (-)
-- 1dbfbf53e9 12-29 10:29 `Merge agent/testflake17: Merge branch 'main' into testflake17` (testflake17)
 <!-- statusgen:end -->

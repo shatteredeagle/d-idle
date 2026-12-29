@@ -1,7 +1,7 @@
 ---
 id: TASK-76152
 title: 'wiregoldens4: shape goldens and docs entries for characters, loadout, lootrules, pacts, hero points and quest verbs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T16:22:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "11 new shape goldens for characters rules and POSTs, hero points POSTs, quest verbs (auto, handin, cancel), pacts POSTs and loot rules; merged, not verified live"
 evidence: "go test -p 1 ./internal/watch; wirecheck 0 unpinned; leftovers listed in docs/watch-api.md batch 4"
+updated_date: '2026-12-29 16:41'
 ---
 
 ## Description
