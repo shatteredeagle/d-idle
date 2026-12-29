@@ -209,6 +209,10 @@ class DeltaGate(unittest.TestCase):
                 r = self.check()
                 self.assertEqual(r.returncode, 1, "%s not caught:\n%s%s" % (metric, r.stdout, r.stderr))
                 self.assertIn("WORSE hygiene %s:" % metric, r.stdout)
+                failed = [ln for ln in r.stdout.splitlines() if ln.startswith("backlog hygiene FAILED")]
+                self.assertEqual(len(failed), 1, r.stdout)
+                self.assertIn("%s " % metric, failed[0])  # the FAILED line itself names the metric and the card id
+                self.assertIn("TASK-50", failed[0])
 
     def test_clock_metrics_block_on_the_worker_host_only(self):
         self.mark_main()

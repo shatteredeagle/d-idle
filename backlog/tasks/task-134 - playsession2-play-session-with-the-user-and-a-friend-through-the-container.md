@@ -28,9 +28,11 @@ owns:
   - "docs/probes/playsession2.md"
 exclusive: []
 contracts: []
-result: "Status sync 2026-11-08 (stays open): AC1 open: the 4-hour realtime session has not run; merge was the guide only (firstsession). closecards3 Remaining (live): #1, #2 need the live game, a browser or a worker-host run; not verified here."
+result: "superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app."
+evidence: "owner decision 2026-12-28, drift triage Q7; ADR 0032; docs/decisions.md 2026-11-03"
+verified: U
 partial: true
-partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
+partial_reason: "superseded, not run: boxes #1,#2 belong to card playsession4h (TASK-76109)"
 ---
 
 ## Description

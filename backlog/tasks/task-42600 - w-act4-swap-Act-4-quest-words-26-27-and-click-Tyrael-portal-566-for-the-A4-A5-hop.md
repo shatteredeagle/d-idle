@@ -1,7 +1,7 @@
 ---
 id: TASK-42600
 title: 'w-act4: swap Act 4 quest words 26/27 to game.exe order and click Tyrael portal 566 for the A4->A5 hop'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'
@@ -18,7 +18,6 @@ card: "w-act4"
 no_milestone: "0.1.8 Group 1 cards W-A4WORDS and W-ACT4PORTAL (docs/process/didle-0.1.8-group1-cards-2026-12-10.md)"
 branch: agent/w-act4
 lane: parked
-verified: U
 lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566."
 owns:
   - "internal/saves/progress.go"
@@ -35,8 +34,11 @@ owns:
   - "docs/act5.md"
 exclusive: []
 contracts: []
-evidence: "unit tests with fakes (Paladin and Sorceress rows); effcfg --app --check prints bfaf8094fdc6; no live game"
 result: "Word 26 = terrors_end and 27 = hellforge in saves (V run decomp73). The A4->A5 hop is one step: Talk on Tyrael (the plain Talk row, which plays the greeting that makes portal 566, V run decomp75 Q5-Q6; the row Travel to Harrogath exists only with word 28 bit 0) then a click on object 566 (objSpecs row, objLeave; hops.go row gets KUseObject). Deviation from the card: one step instead of two nodes, because nothing reads that the talk happened and a restart at every node would loop on the talk. Not verified live; drill.act4.hop is the live check. Build-independent. Red-before (scratch worktree off origin/main, new tests only, compiled unchanged, run with go test -p 1): FAIL on old code: TestAct4QuestWordsFollowGameExe (class 3 and 1: word 26 = 0x2001 gave terrors_end false hellforge true), TestAct4HopClicksTheHarrogathPortal (act stays 4, picks row Travel to Harrogath), TestObjSpecsHarrogathPortalIsALeave (spec missing), TestHopA4A5ClicksObject566 (want KPick < KUseObject < KWaitArea, got 2 -1 3). TestAct4HopPortalClickWithoutTalkIsRefused PASSES on old code (it only exercises the fake's guard, not production); strengthened by TestAct4HopTalkThenClickInOneTickAndNoClickAfterFailedTalk (red on old code: one tick log is [talk:Tyrael:harrogath]; and it fails a mutation that clicks after a failed talk)."
+evidence: "offline tests green (Paladin and Sorceress rows); owner decision 2026-12-28, drift triage Q4: close as offline-verified, the live drill is optional under the Freeze"
+verified: offline
+partial: true
+partial_reason: "live drill optional under the Freeze (owner decision 2026-12-28, drift triage Q4)"
 ---
 
 ## Description

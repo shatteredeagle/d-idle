@@ -46,6 +46,33 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into queuespeedflags <!--sg:agent/queuespeedflags-->
+- Merge branch 'main' into alertwire <!--sg:agent/alertwire-->
+- Merge branch 'main' into unlocktreeview <!--sg:agent/unlocktreeview-->
+- Merge branch 'main' into resupplynpc <!--sg:agent/resupplynpc-->
+- Merge branch 'main' into guardrestock <!--sg:agent/guardrestock-->
+- Merge branch 'main' into armsdbfollow <!--sg:agent/armsdbfollow-->
+- Merge branch 'main' into seedrelease <!--sg:agent/seedrelease-->
+- Merge branch 'main' into worktreegc <!--sg:agent/worktreegc-->
+- Merge branch 'main' into newcardinfer <!--sg:agent/newcardinfer-->
+- Merge branch 'main' into coordstatus <!--sg:agent/coordstatus-->
+- Merge branch 'main' into quitflake <!--sg:agent/quitflake-->
+- Merge branch 'main' into onboardgolden <!--sg:agent/onboardgolden-->
+- Merge branch 'main' into pgfollow <!--sg:agent/pgfollow-->
+- Merge branch 'main' into pgact1 <!--sg:agent/pgact1-->
+- Merge branch 'main' into pgrows <!--sg:agent/pgrows-->
+- Merge branch 'main' into pgcapture <!--sg:agent/pgcapture-->
+- Merge branch 'main' into b3night <!--sg:agent/b3night-->
+- Merge branch 'main' into replan1143 <!--sg:agent/replan1143-->
+- barbloop: card result and evidence <!--sg:agent/barbloop-->
+- Merge branch 'main' into g1impactgen <!--sg:agent/g1impactgen-->
+- Merge branch 'main' into folddeps <!--sg:agent/folddeps-->
+- Merge branch 'main' into preflightparity <!--sg:agent/preflightparity-->
+- mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial <!--sg:agent/mergeqwait-->
+- Merge branch 'main' into board-tooling1228 <!--sg:agent/board-tooling1228-->
+- triageans: new cards carry no branch key so the merge does not close them <!--sg:agent/board-triageans-->
+- armsdb: derived arm database spike, comparison and recommendation <!--sg:agent/armsdb-->
+- drifttriage1228: reword host token <!--sg:agent/drifttriage1228-->
 - Merge origin/main into deathpause30; re-pin config hash b16f6f04299c -> cffd05100979 <!--sg:agent/deathpause30-->
 - dangerretire: re-pin config_hash on top of retireknobs (b16f6f04299c) <!--sg:agent/dangerretire-->
 - Merge branch 'main' into retireknobs <!--sg:agent/retireknobs-->

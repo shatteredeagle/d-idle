@@ -49,11 +49,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1793 | 1335 | 1 | 0 | 228 | 0 | 128 | 74% | 2026-12-28 | 586 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
-| m-14 Proving Ground and lab | 265 | 204 | 0 | 0 | 17 | 0 | 36 | 77% | 2026-12-28 | 132 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| (none) no milestone | 1822 | 1356 | 1 | 0 | 230 | 0 | 137 | 74% | 2026-12-29 | 594 | TASK-75361 planmerged, TASK-2001 priorartprocess, TASK-2044 bandhealth |
+| m-14 Proving Ground and lab | 272 | 208 | 0 | 0 | 17 | 0 | 39 | 76% | 2026-12-29 | 139 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-15 Town and economy | 79 | 59 | 0 | 0 | 7 | 0 | 8 | 75% | 2026-12-29 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-22 Agency, ladder and epics | 76 | 49 | 0 | 0 | 7 | 0 | 6 | 64% | 2026-12-28 | 111 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 82 | 0 | 0 | 2 | 0 | 4 | 92% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76092 snapkeep2 |
-| m-15 Town and economy | 78 | 58 | 0 | 0 | 7 | 0 | 8 | 74% | 2026-12-27 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
 | m-21 Bot core and arbiter | 220 | 193 | 0 | 0 | 20 | 0 | 3 | 88% | 2026-12-27 | 19 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
@@ -67,9 +67,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 65 | 48 | 0 | 0 | 1 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 119 | 0 | 0 | 20 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 3 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
-| m-1 Friends build | 59 | 56 | 0 | 0 | 0 | 0 | 0 | 95% | 2026-12-13 | 9 | - |
+| m-1 Friends build | 59 | 55 | 0 | 0 | 0 | 0 | 0 | 93% | 2026-12-13 | 11 | - |
 | m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 0 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
-| m-5 Vault tabs | 43 | 39 | 0 | 0 | 2 | 0 | 0 | 91% | 2026-12-10 | 2 | - |
+| m-5 Vault tabs | 43 | 40 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-10 | 1 | - |
 | m-20 Loot and vault (legacy) | 60 | 52 | 0 | 0 | 5 | 0 | 0 | 87% | 2026-12-09 | 8 | - |
 | m-4 Find the fun | 91 | 78 | 0 | 0 | 3 | 0 | 0 | 86% | 2026-11-30 | 21 | - |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 0 | 94% | 2026-11-07 | 1 | - |
