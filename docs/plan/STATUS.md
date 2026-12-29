@@ -438,7 +438,7 @@
 | snapkeep3 | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`docs/probes/snapkeep-promote-gap-2026-12-28.md` | - |
 | playsession4h | proposed | - | `backlog/tasks` | - |
 | andretreat | proposed | - | `internal/boss/encounter.go` | - |
-| kitfloor | proposed | - | `internal/bot/kitrelax.go` | - |
+| kitfloor | proposed | - | `internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go`<br>`internal/bot/kitrelaxdefault_test.go`<br>`internal/bot/supplywire_test.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go`<br>`internal/task/world.go`<br>`internal/task/route.go`<br>`internal/task/kitslack_test.go`<br>`internal/env/tuning_route.go`<br>`internal/env/retired_route_kitRelaxMin.go`<br>`docs/knobs.md`<br>`release/gates.json` | - |
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
@@ -501,14 +501,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 93ac0608c8 12-29 11:26 `Merge agent/kitfloor: Merge branch 'main' into kitfloor` (kitfloor)
+- f97d6e46b5 12-29 11:23 `Merge branch 'main' into kitfloor` (-)
 - 5ee7beb883 12-29 11:14 `Merge agent/wiregoldens3: Merge branch 'main' into wiregoldens3` (wiregoldens3)
 - c95fad05e3 12-29 11:11 `Merge branch 'main' into wiregoldens3` (-)
+- df2c22b0e7 12-29 11:11 `Merge origin/main into kitfloor; re-pin config_hash d5bc9cab4d14` (-)
 - 60c69e8d2b 12-29 10:55 `Merge agent/lab-cards-1229: Merge branch 'main' into lab-cards-1229` (lab-cards-1229)
 - a2414065f6 12-29 10:53 `Merge branch 'main' into lab-cards-1229` (-)
 - e760f19c06 12-29 10:44 `Merge agent/wiregoldens2: Merge branch 'main' into wiregoldens2` (wiregoldens2)
 - 3722de9e40 12-29 10:29 `Merge branch 'main' into wiregoldens2` (-)
 - 1dbfbf53e9 12-29 10:29 `Merge agent/testflake17: Merge branch 'main' into testflake17` (testflake17)
-- 0cfa4e3d3e 12-29 10:26 `Merge branch 'main' into testflake17` (-)
-- 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
-- f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
 <!-- statusgen:end -->
