@@ -2088,6 +2088,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - pgnav: Outer Cloister exit to Barracks, barracks exit decision (TASK-76140, merged 2026-12-29, acceptance 0 of 2): not started: card only <!--sg:agent/pgfollow-->
 - onboardgolden: shape golden for GET /api/onboarding and docs/watch-api.md route entry (TASK-76042, merged 2026-12-29, acceptance 1 of 1): merged, not verified live: app-onboarding.shape golden + TestContractShapeOnboarding + docs/watch-api.md Onboarding entry <!--sg:agent/onboardgolden-->
 - quitflake: join the Quit stop run in TestQuitStaysWhenStopFails (TASK-76133, merged 2026-12-29, acceptance 1 of 1): fixed; 300 runs plain and race cpu 1,4 x100 under load pass; not verified live <!--sg:agent/quitflake-->
+- coordstatus: one-command coordinator tick facts and handoff compaction (TASK-76120, merged 2026-12-29, acceptance 2 of 2): tools/coordstatus.sh prints origin/main, merge queue, main CI, load, alerts, plan counts in one block, each source soft-failing; tools/handoff_compact.py keeps tail plus latest HANDOFF block and archives the rest. Tests pass offline with stubs ... <!--sg:agent/coordstatus-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

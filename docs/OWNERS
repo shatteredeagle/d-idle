@@ -458,7 +458,6 @@ tools/backlog/plan.py  credit-runner  planmerged
 tools/backlog/test_plan.py  credit-runner  planmerged
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/coordstatus.sh  credit-runner  coordstatus
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
 tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells
