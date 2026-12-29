@@ -501,14 +501,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c7249332fb 12-29 11:54 `Merge agent/amameleeexit: Merge branch 'main' into amameleeexit` (amameleeexit)
+- 091225d237 12-29 11:50 `Merge branch 'main' into amameleeexit` (-)
 - a25d397333 12-29 11:43 `Merge agent/wiregoldens4: Merge branch 'main' into wiregoldens4` (wiregoldens4)
+- 2297985c68 12-29 11:42 `Merge origin/main into amameleeexit; re-pin config_hash 4c5f6e36e7ff` (-)
 - ceded96d23 12-29 11:41 `Merge branch 'main' into wiregoldens4` (-)
 - 93ac0608c8 12-29 11:26 `Merge agent/kitfloor: Merge branch 'main' into kitfloor` (kitfloor)
 - f97d6e46b5 12-29 11:23 `Merge branch 'main' into kitfloor` (-)
 - 5ee7beb883 12-29 11:14 `Merge agent/wiregoldens3: Merge branch 'main' into wiregoldens3` (wiregoldens3)
 - c95fad05e3 12-29 11:11 `Merge branch 'main' into wiregoldens3` (-)
 - df2c22b0e7 12-29 11:11 `Merge origin/main into kitfloor; re-pin config_hash d5bc9cab4d14` (-)
-- 60c69e8d2b 12-29 10:55 `Merge agent/lab-cards-1229: Merge branch 'main' into lab-cards-1229` (lab-cards-1229)
-- a2414065f6 12-29 10:53 `Merge branch 'main' into lab-cards-1229` (-)
-- e760f19c06 12-29 10:44 `Merge agent/wiregoldens2: Merge branch 'main' into wiregoldens2` (wiregoldens2)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-76128
 title: 'amameleeexit: Amazon broke-start melee exit (dark knob town.ammoMeleeExit)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:00:00Z'
@@ -37,6 +37,7 @@ exclusive: []
 contracts: []
 knob:
   - "town.ammoMeleeExit"
+updated_date: '2026-12-29 16:50'
 ---
 
 ## Description
