@@ -504,14 +504,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1073e81d29 12-29 09:09 `Merge agent/pgrows: Merge branch 'main' into pgrows` (pgrows)
 - 1fab4b1d33 12-29 09:09 `Merge agent/pgcapture: Merge branch 'main' into pgcapture` (pgcapture)
 - 60241958da 12-29 09:09 `Merge agent/etherlive: Merge branch 'main' into etherlive` (etherlive)
 - 3020f1921d 12-29 09:09 `Merge agent/b3night: Merge branch 'main' into b3night` (b3night)
 - 241b245631 12-29 09:09 `Merge agent/replan1143: Merge branch 'main' into replan1143` (replan1143)
+- e22588f226 12-29 09:01 `Merge branch 'main' into pgrows` (-)
 - b155cff07f 12-29 09:01 `Merge branch 'main' into pgcapture` (-)
 - 32d2dc8497 12-29 09:01 `Merge branch 'main' into etherlive` (-)
 - 358e817d76 12-29 09:01 `Merge branch 'main' into b3night` (-)
 - f057e2dd1a 12-29 09:01 `Merge branch 'main' into replan1143` (-)
-- 11d4a86fbd 12-29 09:00 `Merge agent/barbloop: barbloop: card result and evidence` (barbloop)
-- efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
 <!-- statusgen:end -->
