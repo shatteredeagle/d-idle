@@ -1,0 +1,5 @@
+.history:array
+.schema:string
+.since:number
+.text:string
+:object
