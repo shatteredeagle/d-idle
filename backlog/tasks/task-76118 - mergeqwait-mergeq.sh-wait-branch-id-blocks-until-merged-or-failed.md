@@ -22,6 +22,10 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+result: "ops repo agent/mergeqwait-ops tip b821de97e: mergeq.sh wait ID|BRANCH [--timeout S] [--poll S] and wait --idle (read-only, no queue lock; exit 0 merged, 1 failed/dropped, 2 timeout/unknown; one result line); docs/merging.md documents it; lane briefs not yet updated. Verified offline by unit tests only, not verified live; merges in the ops repo by the owner as a hand merge."
+evidence: "python3 -m unittest tools/tests/test_mergeq_wait.py (ops repo worktree mergeqwait-ops): 6 tests OK (merged, failed, timeout, unknown, becomes-merged-while-waiting, idle)"
+partial: true
+partial_reason: "AC2: docs/merging.md is updated in the ops repo, but the lane briefs do not point to wait yet (public lane files, a card for each lane) and the ops commit awaits the owner's hand merge"
 ---
 
 ## Description
@@ -32,6 +36,6 @@ Problem (2026-12-28): lane leads depend on the coordinator relaying 'X merged, r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 mergeq.sh wait <branch|id> [--timeout S] prints result and exits 0 merged, 1 failed, 2 timeout, with tests (ops repo)
+- [x] #1 mergeq.sh wait <branch|id> [--timeout S] prints result and exits 0 merged, 1 failed, 2 timeout, with tests (ops repo)
 - [ ] #2 docs/merging.md documents wait and the lane briefs point to it
 <!-- AC:END -->
