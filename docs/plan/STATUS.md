@@ -464,6 +464,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4fb74f045b 12-29 14:08 `Merge agent/board-drift-1229c: Merge branch 'main' into board-drift-1229c` (board-drift-1229c)
+- 4cbedf98ec 12-29 14:06 `Merge branch 'main' into board-drift-1229c` (-)
 - 7bbfbd6417 12-29 13:53 `Merge agent/wiregoldens5: Merge branch 'main' into wiregoldens5` (wiregoldens5)
 - fb22ee8770 12-29 13:50 `Merge branch 'main' into wiregoldens5` (-)
 - 9b17c88bac 12-29 13:45 `Merge agent/malusrow: Merge branch 'main' into malusrow` (malusrow)
@@ -472,6 +474,4 @@
 - 4566dc9d92 12-29 13:16 `Merge agent/pointrow: Merge branch 'main' into pointrow` (pointrow)
 - 5490c80995 12-29 13:13 `Merge branch 'main' into pointrow` (-)
 - b42e43078f 12-29 13:13 `Merge remote-tracking branch 'origin/main' into agent/wiregoldens5` (-)
-- c938da0e36 12-29 13:07 `Merge agent/gocachecap: Merge branch 'main' into gocachecap` (gocachecap)
-- 98b8892ec6 12-29 13:03 `Merge branch 'main' into gocachecap` (-)
 <!-- statusgen:end -->
