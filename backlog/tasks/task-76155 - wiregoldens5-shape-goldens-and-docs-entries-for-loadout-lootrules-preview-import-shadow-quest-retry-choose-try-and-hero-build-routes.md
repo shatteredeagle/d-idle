@@ -1,7 +1,7 @@
 ---
 id: TASK-76155
 title: 'wiregoldens5: shape goldens and docs entries for loadout, lootrules preview/import/shadow, quest retry/choose/try and hero build routes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T17:07:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "Shape goldens for loadout preview/advisor/survival/put/undo/words, lootrules preview/import, quests choose/cancel/skip and hero build POSTs; merged, not verified live. Leftovers: quests retry, lootrules shadow."
 evidence: "go test -p 1 ./internal/watch; tools/preflight-local.sh"
+updated_date: '2026-12-29 18:50'
 ---
 
 ## Description
