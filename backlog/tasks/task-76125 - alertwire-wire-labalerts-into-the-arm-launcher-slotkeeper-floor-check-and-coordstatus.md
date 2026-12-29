@@ -1,7 +1,7 @@
 ---
 id: TASK-76125
 title: 'alertwire: wire labalerts into the arm launcher, slotkeeper floor check and coordstatus'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:39:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "ops repo agent/alertwire-ops 98a53cb78: tools/diskfloor.sh (labalerts Prometheus metric, df fallback), launch-floor.sh (refuses --go below floor, wraps the unchanged launcher), versioned slotkeeper.sh; coordstatus already prints labalerts (public tools/coordstatus.sh, no change). Not verified live: scripts run offline with fake curl; one real metric read ok (src=metric)"
 evidence: "bash tools/tests/test_alertwire.sh in the ops worktree: ALL PASS (13 checks: metric below floor refuses, unreachable and empty result fall back to df); tools/diskfloor.sh 52 live printed src=metric"
+updated_date: '2026-12-29 14:54'
 ---
 
 ## Description
