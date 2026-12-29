@@ -18,7 +18,7 @@ serves: "evidence"
 branch: agent/pgcapture
 lane: next
 verified: U
-controls: TODO
+controls: "n/a: read of the kept logs of an existing run, no new measured run; counts, not a certified rate"
 owns:
   - "docs/probes/portal-guard-capture-2026-12-29.md"
 exclusive: []
