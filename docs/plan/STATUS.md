@@ -503,14 +503,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
 - 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
 - df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
 - b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
+- bd87fb8c9e 12-29 09:29 `Merge branch 'main' into guardrestock` (-)
 - 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
 - ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
 - 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
 - e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
 - a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
-- c229b98b1a 12-29 09:21 `Merge agent/quitflake: Merge branch 'main' into quitflake` (quitflake)
-- 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
 <!-- statusgen:end -->

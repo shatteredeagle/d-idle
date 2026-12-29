@@ -1,7 +1,7 @@
 ---
 id: TASK-76130
 title: 'guardrestock: fix the talk-charsi quest-step repeat in town.plan.guard-blocked-restock'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:02:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/task/executor_optional_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:29'
 ---
 
 ## Description
