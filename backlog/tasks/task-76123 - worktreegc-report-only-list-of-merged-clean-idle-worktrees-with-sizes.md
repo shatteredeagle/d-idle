@@ -1,7 +1,7 @@
 ---
 id: TASK-76123
 title: 'worktreegc: report-only list of merged, clean, idle worktrees with sizes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T23:38:00Z'
@@ -25,6 +25,7 @@ owns:
   - "tools/worktreegc_test.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:28'
 ---
 
 ## Description
