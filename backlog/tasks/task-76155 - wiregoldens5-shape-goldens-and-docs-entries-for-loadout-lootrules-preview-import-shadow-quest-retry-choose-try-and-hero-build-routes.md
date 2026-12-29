@@ -21,6 +21,7 @@ verified: U
 owns:
   - "internal/watch/testdata/contract"
   - "internal/watch/wiregoldens5_contract_test.go"
+  - "internal/watch/wiregoldens3_contract_test.go"
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
