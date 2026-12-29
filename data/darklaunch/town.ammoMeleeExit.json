@@ -1,0 +1,15 @@
+{
+ "name": "town.ammoMeleeExit",
+ "built_by": "amameleeexit (TASK-76128)",
+ "dark_since": "2026-12-29",
+ "why_off": "Off until a lab arm pair shows the bare-handed exit earns the arrow gold: the stow click and the basic-attack kill rate with empty hands at clvl 8 to 9 are not run live, and the bot-lane saving_for portal loop is unchanged.",
+ "enable_criteria": "Lab card amameleeexit: 4 treatment seeds plus 2 forced-broke seeds, earned (writes after start 0): no stall stretch (0 arrows, gold under 81) over 60 vmin, kills/h above 300 on at least 3 of 4, no arm flat at clvl 8 to 9 at 1000 vmin, deaths at most 18 on green arms; forced-broke seeds reach gold 81 and ammo above 0 by vmin 60",
+ "owner": "coordinator",
+ "review_by": "2027-01-01",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "ammo-melee-exit",
+  "window": "2h"
+ }
+}
