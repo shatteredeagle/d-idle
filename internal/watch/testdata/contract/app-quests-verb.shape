@@ -1,0 +1,8 @@
+.already:bool
+.chunk:string
+.ok:bool
+.pending:bool
+.quest:string
+.reason:string
+.state:string
+:object
