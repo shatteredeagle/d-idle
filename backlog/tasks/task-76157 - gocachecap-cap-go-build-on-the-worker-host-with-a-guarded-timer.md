@@ -1,7 +1,7 @@
 ---
 id: TASK-76157
 title: 'gocachecap: cap ~/.cache/go-build on the worker host with a guarded timer'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T17:52:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "bash tools/ci/gocache_cap_test.sh: ok"
+updated_date: '2026-12-29 18:03'
 ---
 
 ## Description
