@@ -22,12 +22,14 @@ owns:
   - "docs/research/barb-fight-loop-fix-2026-12-29.md"
 exclusive: []
 contracts: []
+result: "research note written, offline, no play code, not verified live"
+evidence: "zstdcat plus python counts over arms 129359 to 129362 bot logs"
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: Barbarian G1 trip and poverty loop. Done when: the note is merged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
