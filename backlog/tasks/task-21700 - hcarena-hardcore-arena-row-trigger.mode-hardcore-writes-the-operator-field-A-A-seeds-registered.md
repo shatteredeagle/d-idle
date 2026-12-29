@@ -22,6 +22,7 @@ lane: parked
 lane_note: "owner 2026-12-20: reopen after Act 1 is green for all classes"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Live: hardcore character created through the OOG flow, flag read back, A/A cell run in the night window (lab step, not done here)"
 owns:
   - "internal/scenario/scenario.go"
   - "internal/scenario/setup.go"

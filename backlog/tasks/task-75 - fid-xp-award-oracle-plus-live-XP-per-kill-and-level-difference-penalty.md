@@ -22,6 +22,7 @@ card: "fid-xp-award"
 evidence: "merge e3526e576a on origin/main changed files under the card owns (git diff --name-only e3526e576a^1 e3526e576a); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Live read of XP before/after a Fallen, Zombie and Dark Hunter kill at clvl 4 to 6 on game.exe (read-only); expected 18/33/known values of docs/research/xp-award-trace.md exactly"
 owns:
   - "docs/probes/fid/fid-xp-award.md"
 exclusive: []

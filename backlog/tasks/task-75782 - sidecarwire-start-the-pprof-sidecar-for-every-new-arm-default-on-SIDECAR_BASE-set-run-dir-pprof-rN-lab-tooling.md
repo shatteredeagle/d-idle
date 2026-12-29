@@ -21,6 +21,7 @@ partial_reason: "wired and tested offline; AC #1 needs a live arm (registered pr
 result: "merged, not verified live: open box needs a live or lab run (A new arm started through andyrecert.sh gets a registered pprof_sidecar2.py process by default, SIDECAR_BASE s); closed by board-drift-1229d after a git check of the merge. Earlier result: wire.sh hook + wire_test.sh, called from andyrecert.sh run_one after mkdir W/out (fallback logs to run.log, never stops an arm); SIDECAR=0 opts out; not verified live"
 verified: offline
 evidence: "merge 8f57cac918 on origin/main changed files under the card owns (git diff --name-only 8f57cac918^1 8f57cac918); drift.py code D before; board-drift-1229d"
+live_check: "A new arm started through andyrecert.sh gets a registered pprof_sidecar2.py process by default, SIDECAR_BASE set, run dir pprof-rN present, and no orphan after the arm ends (tools/agentreap.sh --list empty)"
 owns:
   - "tools/provingground/sidecar"
   - "tools/provingground/andyrecert.sh"

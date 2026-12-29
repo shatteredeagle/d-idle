@@ -18,6 +18,7 @@ card: "survhold3"
 evidence: "merge ee4e898500 on origin/main changed files under the card owns (git diff --name-only ee4e898500^1 ee4e898500); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Sorceress 3-seed screen and 2 more Paladin seeds on the builder long lane, writes after start 0"
 owns:
   - "internal/survival"
   - "docs/probes/survival-holdout3-2026-11-18.md"

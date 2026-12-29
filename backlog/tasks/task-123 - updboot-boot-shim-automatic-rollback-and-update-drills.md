@@ -19,6 +19,7 @@ card: "updboot"
 evidence: "merge 0ed59c31f0 on origin/main changed files under the card owns (git diff --name-only 0ed59c31f0^1 0ed59c31f0); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "worker host drills: update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image upgrade over newer release; result says verified live or not, writes after start 0"
 owns:
   - "cmd/didleboot"
   - "docs/self-update-drill.md"

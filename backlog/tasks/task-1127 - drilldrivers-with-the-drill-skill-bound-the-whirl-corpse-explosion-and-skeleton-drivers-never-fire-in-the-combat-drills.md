@@ -18,6 +18,7 @@ card: "drilldrivers"
 evidence: "merge 9bdb996883 on origin/main changed files under the card owns (git diff --name-only 9bdb996883^1 9bdb996883); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "combat.whirlwind-clears shows at least one 'combat move ... use=whirl' leg, or the card names the gate that holds it with the log line"
 owns:
   - "internal/combat/"
   - "tools/provingground/scenarios/combatdrills.json"

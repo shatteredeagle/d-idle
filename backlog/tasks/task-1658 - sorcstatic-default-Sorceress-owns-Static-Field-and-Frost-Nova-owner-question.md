@@ -22,6 +22,7 @@ partial_reason: "criterion 2: the table row is done and tested offline; the Duri
 result: "merged, not verified live: open box needs a live or lab run (If yes: table row plus Duriel and Mephisto arena cells with and without combat.staticCasts, n >= 8 per cell (v); closed by board-drift-1229d after a git check of the merge. Earlier result: Owner decision 2026-12-04: default Sorceress (sorceress_normal30_atk) buys one Static Field point at clvl 6 (replaces the clvl 6 Fire Bolt point; Warmth at clvl 26 becomes Fire Bolt, so Fire Bolt is 10 from clvl 11 to 25, 11 from 26). Static opener and immune fallback are now live for her; the crowd cast and Frost Nova stay dead (Frost Nova not bought). Offline only (not verified live); Duriel/Mephisto arena cells with and without combat.staticCasts not run. Build-specific data: internal/plandata/build-sorceress_normal30_atk.json."
 controls: "table rows only; stats, gear tiers and knobs unchanged; the cold table sorceress_normal30 untouched (docs/process/variable-control.md)"
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "If yes: table row plus Duriel and Mephisto arena cells with and without combat.staticCasts, n >= 8 per cell (variable-control rules)"
 owns:
   - "internal/plandata/build-sorceress_normal30_atk.json"
   - "internal/leveler/build.go"

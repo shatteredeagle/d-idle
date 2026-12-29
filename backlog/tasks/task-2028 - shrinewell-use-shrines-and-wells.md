@@ -22,6 +22,7 @@ result: "merged, not verified live: open box needs a live or lab run (lab read f
 partial: true
 partial_reason: "lab count of shrines per game needs a live read, not done"
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "lab read first: count shrines and wells per Act 1 game from the existing area metrics before any code"
 owns:
   - "internal/bot/shrine.go"
   - "internal/bot/shrine_test.go"

@@ -17,6 +17,7 @@ ordinal: 540000
 card: "amazonbow"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "amazon.level-1-30 on the lab: kills by a class skill, not only Attack, and the level line of the scenario is met or the remaining gap is named"
 owns:
   - "internal/plandata/"
   - "internal/bot/"

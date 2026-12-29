@@ -18,6 +18,7 @@ card: "clsfix"
 evidence: "merge 765e0d2251 on origin/main changed files under the card owns (git diff --name-only 765e0d2251^1 765e0d2251); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines"
 owns:
   - "internal/bot/"
   - "internal/town/"

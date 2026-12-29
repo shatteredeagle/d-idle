@@ -20,6 +20,7 @@ card: "necro5"
 evidence: "merge 8541d9a997 on origin/main changed files under the card owns (git diff --name-only 8541d9a997^1 8541d9a997); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Live drill with the fork flag --read-combat (lab night window)"
 owns:
   - "internal/combat/minionread.go"
   - "internal/combat/necro.go"

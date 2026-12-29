@@ -18,6 +18,7 @@ card: "durieltyrael"
 evidence: "merge 9ebe774bf4 on origin/main changed files under the card owns (git diff --name-only 9ebe774bf4^1 9ebe774bf4); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "drill.act2.duriel.stepexec GREEN 2 of 3 on the lab (Paladin 11), then the quests.stepExec ledger row is re-read"
 owns:
   - "internal/questboard/"
   - "internal/task/"

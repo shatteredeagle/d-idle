@@ -22,6 +22,7 @@ card: "fid-layout-act1"
 evidence: "merge 3c4750c5fc on origin/main changed files under the card owns (git diff --name-only 3c4750c5fc^1 3c4750c5fc); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Same-save check (scenario 8, Stony Field) first-load monster/object list equals on a pinned seed"
 owns:
   - "docs/probes/fid/fid-layout-act1.md"
 exclusive: []

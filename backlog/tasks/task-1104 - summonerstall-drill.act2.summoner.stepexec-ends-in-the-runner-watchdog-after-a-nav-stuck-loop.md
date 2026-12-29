@@ -18,6 +18,7 @@ card: "summonerstall"
 evidence: "merge f9b1c35516 on origin/main changed files under the card owns (git diff --name-only f9b1c35516^1 f9b1c35516); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "drill.act2.summoner.stepexec Paladin 11 is judged (GREEN or RED), not BLOCKED"
 owns:
   - "internal/bot/"
   - "internal/nav/"

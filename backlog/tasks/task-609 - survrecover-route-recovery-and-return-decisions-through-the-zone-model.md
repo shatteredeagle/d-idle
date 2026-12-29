@@ -17,6 +17,7 @@ card: "survrecover"
 evidence: "merge c4ab423fc3 on origin/main changed files under the card owns (git diff --name-only c4ab423fc3^1 c4ab423fc3); drift.py code D before; board-drift-1229d"
 verified: offline
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "holdout and 8-seed Paladin A/B rerun, Sorceress screen, doc with recommendation"
 owns:
   - "internal/bot/zonemodel.go"
   - "internal/bot/zonerecover_test.go"
