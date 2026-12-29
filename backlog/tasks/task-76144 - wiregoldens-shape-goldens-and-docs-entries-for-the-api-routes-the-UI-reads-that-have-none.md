@@ -19,7 +19,7 @@ branch: agent/wiregoldens
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: 17 shape goldens (app-automation, -switch, playcap, -resume, plans, orders, thoughts, whyline, explain, return, skills, merc, -revive, unlocks-next, hello) + docs section; /api/away and /api/unlocks are not registered routes, so none"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "none: offline contract test, goldens green"
@@ -28,6 +28,7 @@ owns:
   - "internal/watch/testdata/contract"
   - "internal/watch/wiregoldens_contract_test.go"
   - "docs/watch-api.md"
+evidence: "go vet + go test -p 1 ./internal/watch ok; GOOS=windows go vet ok; wirecheck.py 14 pinned 0 unpinned"
 exclusive: []
 contracts: []
 ---
@@ -40,7 +41,7 @@ Audit 2026-12-29: ~180 /api routes registered in internal/watch have no shape go
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 shape goldens + docs entries for POST /api/automation/switch, GET /api/automation, /api/playcap, /api/playcap/resume (golden only)
-- [ ] #2 goldens + docs for the other UI-read routes without one: plans, orders, return, skills, merc (+revive), unlocks, unlocks/next, whyline, explain, thoughts, away, hello
+- [x] #1 shape goldens + docs entries for POST /api/automation/switch, GET /api/automation, /api/playcap, /api/playcap/resume (golden only)
+- [x] #2 goldens + docs for the other UI-read routes without one: plans, orders, return, skills, merc (+revive), unlocks, unlocks/next, whyline, explain, thoughts, away, hello
 - [ ] #3 Live check: none: offline contract test, goldens green (live check)
 <!-- AC:END -->
