@@ -18,6 +18,9 @@ serves: "evidence"
 branch: agent/pgfollow
 lane: next
 verified: U
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
+result: "not started: card only"
 owns:
   - "tools/provingground/scenarios/board.json"
   - "tools/provingground/scenarios/cain.json"
