@@ -34,7 +34,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Shape golden for POST /api/quests/<id>/retry (a minimal rig that parks a chunk) and GET /api/lootrules/shadow, or the card result says why not
-- [ ] #2 docs/watch-api.md names each
-- [ ] #3 Contract test, vet and preflight green
+- [x] #1 Shape golden for POST /api/quests/<id>/retry (a minimal rig that parks a chunk) and GET /api/lootrules/shadow, or the card result says why not
+- [x] #2 docs/watch-api.md names each
+- [x] #3 Contract test, vet and preflight green
 <!-- AC:END -->
