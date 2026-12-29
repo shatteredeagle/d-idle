@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 69513000
 card: "wiregoldens5"
+branch: agent/wiregoldens5
 serves: "infra"
 no_milestone: "coordinator ask 2026-12-29: fill golden gaps, batch 5"
 lane: next
