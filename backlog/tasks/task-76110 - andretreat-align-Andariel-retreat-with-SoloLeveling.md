@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 69495000
 card: "andretreat"
+branch: "agent/andretreat"
 serves: "bot-pilot"
 no_milestone: "owner decisions 2026-12-28"
 lane: next
