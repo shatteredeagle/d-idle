@@ -32,8 +32,7 @@ Totals per log: countess 2 GREEN; countess.sorc 2 GREEN; andariel.slaughter 3 GR
 ## What was and was not run
 
 - Run: the Proving Ground rows above (Countess, Andariel, Malus), once each, no repeat.
-- NOT run (V: no trace in the log or the out dirs): the Countess determinism pair (two runs, equal result; no row was run twice, `d1`/`d2` digests differ between seeds and nothing compares a pair), the Andariel "strip dump" and the fork verb `debug levelmonsters` differential (the verb is only exercised inside the bot, see 710), no Sorceress 3 run of `act1.andariel.slaughter` with a record-6 dump beyond the state block, no earned run.
-- Row ids missing for B17: none of `act1.burial.blood_raven` (not in this batch).
+- NOT run (V: no trace in the log or the out dirs): the Countess determinism pair (two runs, equal result; no row was run twice, `d1`/`d2` digests differ between seeds and nothing compares a pair), the Andariel "strip dump" (only the state block of each row exists) and the fork verb `debug levelmonsters` differential (the verb is only exercised inside the bot, see 710), no earned run.
 
 ## Per card
 
