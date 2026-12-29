@@ -1,7 +1,7 @@
 ---
 id: TASK-75760
 title: 'act2r1enter: R1 means Entered Lut Gholein (earned); drop the Radament kill and quest-bit asserts from the Act 2 R1 rows'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:00:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: d2scenario validate ok, setup-golden ok, go test ./cmd/d2scenario ./internal/scenario ok
+board_note: "agent/act2r1enter card merged to origin/main (f2a4046593, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description
