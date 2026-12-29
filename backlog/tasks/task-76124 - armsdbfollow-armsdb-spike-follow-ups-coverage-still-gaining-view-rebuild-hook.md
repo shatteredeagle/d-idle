@@ -20,8 +20,15 @@ lane: later
 verified: U
 owns:
   - "tools/provingground/armsdb.py"
+  - "tools/provingground/armsdb_test.py"
+  - "tools/provingground/armsdb_refresh.sh"
+  - "docs/probes/armsdb-spike-2026-12-28.md"
 exclusive: []
 contracts: []
+result: "armsdb.py: default corpus is every experiment dir (34 dirs, 147 arms, 13 skipped-arm warnings, 209 s, 98 MB); v_green_lever (definition flagged pending owner confirmation) and v_arm_summary; build --since incremental; armsdb_refresh.sh; both definition findings in the spike doc. AC #3 partial: the script exists but nothing calls it when arms finish yet. Not verified live (offline tool, corpus only read)."
+evidence: "python3 -I tools/provingground/armsdb_test.py (10 tests ok); full build of ~/.cache/andyrecert to a scratch file; tools/preflight-local.sh"
+partial: true
+partial_reason: "AC #3 (hook runs when arms finish): armsdb_refresh.sh is delivered, wiring it into the arm launcher or Orrery is another lane's card"
 ---
 
 ## Description
@@ -32,8 +39,8 @@ Follow-ups of the armsdb spike (docs/probes/armsdb-spike-2026-12-28.md on origin
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Corpus covers more than the 5 spike experiments
-- [ ] #2 Still-gaining-at-1000 view documented after the definition is confirmed
+- [x] #1 Corpus covers more than the 5 spike experiments
+- [x] #2 Still-gaining-at-1000 view documented after the definition is confirmed
 - [ ] #3 Rebuild hook runs when arms finish
-- [ ] #4 Known definition findings recorded in the doc
+- [x] #4 Known definition findings recorded in the doc
 <!-- AC:END -->
