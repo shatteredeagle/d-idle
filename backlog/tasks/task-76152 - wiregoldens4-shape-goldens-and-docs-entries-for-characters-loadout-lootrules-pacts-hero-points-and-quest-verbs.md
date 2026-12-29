@@ -23,6 +23,8 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+result: "11 new shape goldens for characters rules and POSTs, hero points POSTs, quest verbs (auto, handin, cancel), pacts POSTs and loot rules; merged, not verified live"
+evidence: "go test -p 1 ./internal/watch; wirecheck 0 unpinned; leftovers listed in docs/watch-api.md batch 4"
 ---
 
 ## Description
@@ -33,7 +35,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Shape goldens exist for the registered /api characters/*, loadout/*, lootrules/*, pacts, hero/points and quests verb routes that have none
-- [ ] #2 docs/watch-api.md names each new route
-- [ ] #3 Contract test, vet and preflight green
+- [x] #1 Shape goldens exist for the registered /api characters/*, loadout/*, lootrules/*, pacts, hero/points and quests verb routes that have none
+- [x] #2 docs/watch-api.md names each new route
+- [x] #3 Contract test, vet and preflight green
 <!-- AC:END -->
