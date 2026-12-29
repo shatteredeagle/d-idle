@@ -1,0 +1,40 @@
+---
+id: TASK-76163
+title: 'wiregoldens6: shape goldens for quests retry and lootrules shadow'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-29T19:49:00Z'
+labels:
+  - watch
+  - feature
+  - lane-api
+dependencies: []
+priority: medium
+ordinal: 69518000
+card: "wiregoldens6"
+serves: "infra"
+no_milestone: "coordinator ask 2026-12-29: golden gaps, batch 6"
+branch: agent/wiregoldens6
+lane: next
+verified: U
+owns:
+  - "internal/watch/testdata/contract"
+  - "internal/watch/wiregoldens6_contract_test.go"
+  - "docs/watch-api.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Shape golden for POST /api/quests/<id>/retry (a minimal rig that parks a chunk) and GET /api/lootrules/shadow, or the card result says why not
+- [ ] #2 docs/watch-api.md names each
+- [ ] #3 Contract test, vet and preflight green
+<!-- AC:END -->
