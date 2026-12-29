@@ -504,14 +504,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
-- 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
-- 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
-- 380542d612 12-28 19:27 `Merge branch 'main' into folddeps` (-)
-- 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
-- e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
-- 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
-- e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
-- ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
-- bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
+- 13d676f638 12-29 09:10 `Merge agent/pgact1: Merge branch 'main' into pgact1` (pgact1)
+- 1073e81d29 12-29 09:09 `Merge agent/pgrows: Merge branch 'main' into pgrows` (pgrows)
+- 1fab4b1d33 12-29 09:09 `Merge agent/pgcapture: Merge branch 'main' into pgcapture` (pgcapture)
+- 60241958da 12-29 09:09 `Merge agent/etherlive: Merge branch 'main' into etherlive` (etherlive)
+- 3020f1921d 12-29 09:09 `Merge agent/b3night: Merge branch 'main' into b3night` (b3night)
+- 241b245631 12-29 09:09 `Merge agent/replan1143: Merge branch 'main' into replan1143` (replan1143)
+- 9f0967e026 12-29 09:01 `Merge branch 'main' into pgact1` (-)
+- e22588f226 12-29 09:01 `Merge branch 'main' into pgrows` (-)
+- b155cff07f 12-29 09:01 `Merge branch 'main' into pgcapture` (-)
+- 32d2dc8497 12-29 09:01 `Merge branch 'main' into etherlive` (-)
 <!-- statusgen:end -->
