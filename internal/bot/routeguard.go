@@ -662,7 +662,6 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 		return
 	}
 	w.KitPlan = r.kitPlanFor(s, false)
-	r.relaxKit(w, s)
 }
 
 // andarielKitOn: the hero is close enough to Andariel's floor in Normal and has not killed her, so the town visits buy the boss
