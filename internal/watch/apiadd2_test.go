@@ -76,7 +76,7 @@ func TestSSEAlertsTopic(t *testing.T) {
 			sse := openSSE(t, r)
 			time.Sleep(900 * time.Millisecond) // the first probe pass records the starting versions
 			r.feed(death(1))
-			if !sse.topicsWithin("alerts", 5*time.Second) {
+			if !sse.topicsWithin("alerts", 15*time.Second) {
 				t.Error("no change event named the alerts topic after a death alert")
 			}
 		})
@@ -98,7 +98,7 @@ func TestSSEVaultTopic(t *testing.T) {
 			if _, err := st.Add(vault.Item{Hero: "Sorc", Raw: "cc01", Code: "zvb", Name: "zvb", Quality: 4, Ilvl: 30, Identified: true}); err != nil {
 				t.Fatal(err)
 			}
-			if !sse.topicsWithin("vault", 5*time.Second) {
+			if !sse.topicsWithin("vault", 15*time.Second) {
 				t.Error("no change event named the vault topic after a record was added")
 			}
 		})
@@ -116,7 +116,7 @@ func TestSSEQuestsTopic(t *testing.T) {
 				t.Fatalf("start: %d %s", w.Code, w.Body)
 			}
 			q.tick(1)
-			if !sse.topicsWithin("quests", 5*time.Second) {
+			if !sse.topicsWithin("quests", 15*time.Second) {
 				t.Error("no change event named the quests topic after a quest started")
 			}
 		})

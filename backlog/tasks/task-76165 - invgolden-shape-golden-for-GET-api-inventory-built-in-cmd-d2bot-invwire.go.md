@@ -21,6 +21,7 @@ verified: U
 owns:
   - "cmd/d2bot/invwire_golden_test.go"
   - "internal/watch/wiregoldens7_contract_test.go"
+  - "internal/watch/apiadd2_test.go"
   - "internal/watch/testdata/contract"
   - "docs/watch-api.md"
 exclusive: []
