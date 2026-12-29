@@ -222,13 +222,16 @@ class T(unittest.TestCase):
                            "--verify", "live", "--no-milestone", "test", "--branch", "agent/c"], run=run, tasks_dir=d)
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "--dep"], ["TASK-1", "TASK-2"])
             self.assertIn("verify: live\n", f.read_text())
+            f.write_text(FM)
+            del calls[:]
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
                 new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "alpha",
                                "--no-milestone", "test", "--branch", "agent/c"], run=run, tasks_dir=d)
             self.assertIn("die when the root card closes", err.getvalue())
             self.assertIn("lane_note", err.getvalue())
-            self.assertEqual([calls[-1][i + 1] for i, x in enumerate(calls[-1]) if x == "--dep"], ["TASK-1"])  # behaviour unchanged
+            self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "--dep"], ["TASK-1"])  # behaviour unchanged
+            f.write_text(FM)
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
                 new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--no-milestone", "test", "--branch", "agent/c"],

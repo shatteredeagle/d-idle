@@ -25,6 +25,8 @@ owns:
 exclusive: []
 contracts: []
 result: 'built, not verified live: ops fold drops dependencies on the cards it closes (ops branch agent/folddeps-ops, hand merge); new_task --after warns. AC3 not ticked: no end-to-end hygiene run on a real folded branch.'
+partial: true
+partial_reason: 'box 3 (hygiene run on a real folded two-card branch) waits for the ops hand merge and a live queue run'
 evidence: 'python3 -m unittest tools.test_ops4.FoldDropsDeps (ops); python3 -m unittest tools.backlog.test_new_task'
 ---
 
