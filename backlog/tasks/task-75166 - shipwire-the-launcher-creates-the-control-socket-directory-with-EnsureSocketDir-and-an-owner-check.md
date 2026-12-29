@@ -3,11 +3,11 @@ id: TASK-75166
 title: >-
   shipwire: the launcher creates the control-socket directory with
   EnsureSocketDir and an owner check
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T23:07:00Z'
-updated_date: '2026-12-29T20:14:00Z'
+updated_date: '2026-12-29 20:22'
 labels:
   - bot
   - bot-fix

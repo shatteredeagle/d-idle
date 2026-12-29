@@ -62,7 +62,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 110 | 105 | 0 | 0 | 2 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
 | m-19 Watch screen and UI | 239 | 217 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-23 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
-| m-12 Sandboxes and autodeploy | 32 | 28 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-19 | 7 | TASK-75166 shipwire, TASK-75167 d2botsock |
+| m-12 Sandboxes and autodeploy | 32 | 29 | 0 | 0 | 1 | 0 | 1 | 91% | 2026-12-19 | 4 | TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
 | m-17 Combat (legacy) | 92 | 75 | 0 | 0 | 8 | 0 | 5 | 82% | 2026-12-18 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
