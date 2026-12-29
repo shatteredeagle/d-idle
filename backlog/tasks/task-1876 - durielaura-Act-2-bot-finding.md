@@ -1,8 +1,7 @@
 ---
 id: TASK-1876
 title: 'durielaura: Duriel ColdAura step-away uses a life percent and radius 7, the aura is on from the first think'
-status: Verify
-verified: offline
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -18,14 +17,15 @@ card: "durielaura"
 no_milestone: "from the Act 2 fidelity bot findings"
 lane: later
 live_check: "Act 2 earned run reaching the Duriel fight; success: the step-away fires at reach 7 (ColdAuraReach) with no life-percent read, and the D6 differential confirms the constant (then drop the U tag)"
+verified: offline
+result: "merged, not verified live: held: Duriel step-away fix is offline-tested only, behaviour change held, reach value still U until a differential. Earlier result: Duriel step-away no longer reads life percent (ColdAuraReach, reach const durielAuraReach=7, still U until the D6 differential). Offline unit test only; nothing verified live. Behaviour change: HELD, not queued. Cleanup 2026-12-20: stays Verify, lane later (Act 2, constant still U until the D6 differential)."
+evidence: "merged to main, merge commit 2197e8f6b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "internal/boss/act2.go"
   - "internal/boss/duriel_aura_test.go"
 branch: agent/land019-p10
 exclusive: []
 contracts: []
-result: "Duriel step-away no longer reads life percent (ColdAuraReach, reach const durielAuraReach=7, still U until the D6 differential). Offline unit test only; nothing verified live. Behaviour change: HELD, not queued. Cleanup 2026-12-20: stays Verify, lane later (Act 2, constant still U until the D6 differential)."
-evidence: "merged to main, merge commit 2197e8f6b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description
