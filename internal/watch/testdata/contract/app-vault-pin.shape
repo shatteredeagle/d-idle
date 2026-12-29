@@ -1,0 +1,9 @@
+.done:array
+.done[]:string
+.failed:array
+.failed[].code:string
+.failed[].error:string
+.failed[].id:string
+.failed[]:object
+.ok:bool
+:object
