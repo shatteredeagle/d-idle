@@ -1,7 +1,7 @@
 ---
 id: TASK-76165
 title: 'invgolden: shape golden for GET /api/inventory built in cmd/d2bot/invwire.go'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T19:54:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. app-inventory shape golden from the real invdesk view; test placed in internal/watch (no import cycle), cmd/d2bot untouched"
 evidence: "go vet + go test -p 1 ./internal/watch; UPDATE_CONTRACT=1 wrote internal/watch/testdata/contract/app-inventory.shape"
+updated_date: '2026-12-29 20:30'
 ---
 
 ## Description
