@@ -36,11 +36,11 @@ Hook point: invdesk.Config.Advice(item) fills ItemView.Advice, drawn under the i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 T0: ladder row and rough hint line in the hero's voice on the inventory page and journal (hmm, I think this is better), shown only when the unlock row is open
-- [ ] #2 T1: exact delta per stat, damage and defence of the candidate against the equipped item, from the item tables and the stat reader (identified items only; unidentified say so)
-- [ ] #3 T2: where better bases drop: areas, monsters and treasure classes from the TC and item-type tables, per difficulty
-- [ ] #4 T3: further advice (socket count, runeword hints, upgrade by cube recipe) from runeword and recipe data, each line tagged with its source
-- [ ] #5 Never equips or unpins: suggestions only (user decision 2026-11-09); a pinned slot still shows suggestions, marked as such; two-class tests (Sorceress, Paladin)
+- [x] #1 T0: ladder row and rough hint line in the hero's voice on the inventory page and journal (hmm, I think this is better), shown only when the unlock row is open (obsolete: dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10))
+- [x] #2 T1: exact delta per stat, damage and defence of the candidate against the equipped item, from the item tables and the stat reader (identified items only; unidentified say so) (obsolete: dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10))
+- [x] #3 T2: where better bases drop: areas, monsters and treasure classes from the TC and item-type tables, per difficulty (obsolete: dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10))
+- [x] #4 T3: further advice (socket count, runeword hints, upgrade by cube recipe) from runeword and recipe data, each line tagged with its source (obsolete: dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10))
+- [x] #5 Never equips or unpins: suggestions only (user decision 2026-11-09); a pinned slot still shows suggestions, marked as such; two-class tests (Sorceress, Paladin) (obsolete: dropped: gearplayer covers the need (owner decision 2026-12-28, drift triage Q10))
 <!-- AC:END -->
 
 ## Implementation Notes

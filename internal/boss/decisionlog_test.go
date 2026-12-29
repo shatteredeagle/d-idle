@@ -10,6 +10,7 @@ import (
 // Card andlog: every stage retreat and potion abort writes one `boss decision` line with both life percentages and the potion
 // counts. Two builds (Paladin-shaped and Sorceress-shaped hero).
 func TestBossDecisionLines(t *testing.T) {
+	keepPercentRetreat(t)
 	for _, h := range []struct {
 		name      string
 		life, dps int

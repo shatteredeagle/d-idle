@@ -41,7 +41,7 @@ Done when: Save before the last Den monster: kill it on both sides; expected sam
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Save before the last Den monster: kill it on both sides; expected same quest word and Akara skill point reward; tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
-- [ ] #2 Save after Blood Raven: Kashya claim flow reaches the free Rogue on both sides (quest FSM, hireling.txt); expected same merc class and level
-- [ ] #3 Quest/waypoint words (PR05) file == game.exe == d2d
+- [x] #1 Save before the last Den monster: kill it on both sides; expected same quest word and Akara skill point reward; tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #2 Save after Blood Raven: Kashya claim flow reaches the free Rogue on both sides (quest FSM, hireling.txt); expected same merc class and level (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #3 Quest/waypoint words (PR05) file == game.exe == d2d (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
 <!-- AC:END -->

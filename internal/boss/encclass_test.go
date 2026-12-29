@@ -260,7 +260,7 @@ func TestBarbDoorKnobRow(t *testing.T) {
 // knob 0 keeps the row line. The Barbarian row has no restockVisit and stays untunable (play at knob 0 would change).
 func TestPullMinPotionsKnobMovesTheDoorLine(t *testing.T) {
 	for _, class := range []string{"sorceress", "amazon"} {
-		for _, c := range []struct{ knob, pots int }{{0, 0}, {0, 1}, {6, 5}, {6, 6}, {6, 10}} {
+		for _, c := range []struct{ knob, pots int }{{0, 1}, {0, 2}, {6, 5}, {6, 6}, {6, 10}} {
 			d := newDuel(250, 1, 12, false)
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, c.pots
 			s := andariel()
