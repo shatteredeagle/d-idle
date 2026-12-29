@@ -443,14 +443,15 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| coordstatus | proposed | - | `tools/coordstatus.sh` | - |
 | seedrelease | proposed | - | `tools/provingground/seedpool.py` | - |
-| newcardinfer | proposed | - | `tools/backlog/new_task.py` | - |
 | worktreegc | proposed | - | `tools/worktreegc.sh` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
 | alertwire | proposed | - | `backlog/tasks/` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
+| pgnav | proposed | - | `internal/nav` | - |
+| pgfight | proposed | - | `internal/bot` | - |
+| pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -504,14 +505,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- efc0d0dddc 12-28 19:43 `Merge agent/g1impactgen: Merge branch 'main' into g1impactgen` (g1impactgen)
-- 710072b822 12-28 19:41 `Merge branch 'main' into g1impactgen` (-)
-- 32f01dca4d 12-28 19:29 `Merge agent/folddeps: Merge branch 'main' into folddeps` (folddeps)
-- 380542d612 12-28 19:27 `Merge branch 'main' into folddeps` (-)
-- 1207246cfd 12-28 19:21 `Merge agent/preflightparity: Merge branch 'main' into preflightparity` (preflightparity)
-- e57ec162c5 12-28 19:18 `Merge branch 'main' into preflightparity` (-)
-- 1bbdc4945c 12-28 19:17 `Merge agent/mergeqwait: mergeqwait: card result and evidence (ops tip b821de97e), AC1 ticked, partial` (mergeqwait)
-- e2cd1ffa93 12-28 18:49 `Merge agent/board-tooling1228: Merge branch 'main' into board-tooling1228` (board-tooling1228)
-- ad1ebdf869 12-28 18:47 `Merge branch 'main' into board-tooling1228` (-)
-- bcc1acf627 12-28 18:41 `Merge agent/board-triageans: triageans: new cards carry no branch key so the merge does not close them` (board-triageans)
+- e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
+- a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
+- c229b98b1a 12-29 09:21 `Merge agent/quitflake: Merge branch 'main' into quitflake` (quitflake)
+- 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
+- 11f78ad471 12-29 09:16 `Merge branch 'main' into newcardinfer` (-)
+- 48bc23c217 12-29 09:15 `Merge branch 'main' into coordstatus` (-)
+- 252fd2eb6e 12-29 09:15 `Merge branch 'main' into quitflake` (-)
+- 56e017370a 12-29 09:15 `Merge branch 'main' into onboardgolden` (-)
+- 909b218765 12-29 09:15 `Merge agent/pgfollow: Merge branch 'main' into pgfollow` (pgfollow)
+- a5d12015ba 12-29 09:13 `Merge branch 'main' into pgfollow` (-)
 <!-- statusgen:end -->
