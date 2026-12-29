@@ -1,7 +1,7 @@
 ---
 id: TASK-76092
 title: 'snapkeep2: evidence for TASK-75898 AC2 (corpus holds an Earned save per class and milestone reached)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T20:07:00Z'
@@ -17,12 +17,12 @@ card: "snapkeep2"
 serves: "evidence"
 branch: agent/snapkeep2
 lane: next
-verified: V
+verified: offline
 controls: 'free: read-only analysis'
 partial: true
 partial_reason: "AC 2 of TASK-75898 is partly met: corpus holds Earned saves for all 7 classes, but Druid has no before-andariel save and several milestones reached have fewer saves than arms; see the probe"
-result: "docs/probes/snapkeep-corpus-2026-12-28.md: class x milestone table, gaps listed, drain test all ok (stopped arm not promoted), verdict AC2 partly met; read-only, not a live run"
-evidence: "bash tools/provingground/andyrecert_drain_test.sh: all ok (55 ok, 0 FAIL); ls of the hero corpus; RUN.txt snapkeep lines of the G1 arm dirs"
+result: "merged, offline deliverable on main, no open box; closed by board-drift-1229d after a git check of the merge. Earlier result: docs/probes/snapkeep-corpus-2026-12-28.md: class x milestone table, gaps listed, drain test all ok (stopped arm not promoted), verdict AC2 partly met; read-only, not a live run"
+evidence: "merge 4eaecf4890 on origin/main changed files under the card owns (git diff --name-only 4eaecf4890^1 4eaecf4890); drift.py code D before; board-drift-1229d"
 owns:
   - "docs/probes/snapkeep-corpus-2026-12-28.md"
 exclusive: []

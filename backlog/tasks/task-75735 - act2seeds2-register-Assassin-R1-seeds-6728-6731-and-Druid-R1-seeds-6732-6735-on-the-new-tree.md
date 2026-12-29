@@ -1,7 +1,7 @@
 ---
 id: TASK-75735
 title: 'act2seeds2: register Assassin R1 seeds 6728-6731 and Druid R1 seeds 6732-6735 on the new tree'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:12:00Z'
@@ -19,19 +19,20 @@ lane: parked
 lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verify: live
 verified: offline
-result: Seeds 6728-6731 (Assassin) and 6732-6735 (Druid) registered before any run and added to the rows act2v.assassin.r1.fresh and act2v.druid.r1.fresh; data only, setup golden unchanged. Not verified live.
+result: "merged, not verified live: open box needs a live or lab run (Live check: lane-lab starts one Assassin and one Druid arm on the new seeds); closed by board-drift-1229d after a git check of the merge. Earlier result: Seeds 6728-6731 (Assassin) and 6732-6735 (Druid) registered before any run and added to the rows act2v.assassin.r1.fresh and act2v.druid.r1.fresh; data only, setup golden unchanged. Not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab starts one Assassin and one Druid arm on the new seeds"
 started: 2026-12-24
 controls: TODO
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "tools/provingground/scenarios/act2verify.json"
   - "data/seeds/heldout.d/act2verify.json"
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
-evidence: "go run ./cmd/d2scenario validate (ok: 446 scenarios); go run ./cmd/d2scenario setup-golden (ok); go test -short -p 1 ./cmd/d2scenario ./internal/scenario ok; merge 4645115206 of agent/act2seeds2 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "merge 4645115206 on origin/main changed files under the card owns (git diff --name-only 4645115206^1 4645115206); drift.py code D before; board-drift-1229d"
 ---
 
 ## Description

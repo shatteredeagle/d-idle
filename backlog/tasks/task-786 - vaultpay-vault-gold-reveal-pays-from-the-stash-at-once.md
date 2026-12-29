@@ -1,7 +1,7 @@
 ---
 id: TASK-786
 title: 'vaultpay: vault gold reveal pays from the stash at once'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T19:12:00Z'
@@ -16,6 +16,9 @@ dependencies: []
 priority: medium
 ordinal: 361000
 card: "vaultpay"
+evidence: "merge 43dc908bd2 on origin/main changed files under the card owns (git diff --name-only 43dc908bd2^1 43dc908bd2); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/vaultkeep"
   - "internal/bulkid"
@@ -44,7 +47,7 @@ owns:
 exclusive:
   - "fork-branch:didle/devp17-20261121"
 contracts: []
-result: "Gold reveal now PAYS FROM THE STASH AT ONCE (ADR 0029, user popup 2026-11-21): fork verb debug paygold behind --vault-pay (private fork branch didle/devp17-20261121, tests rc 0 incl. paygold_d2d, image d2dbot:devp17 loaded, sandbox untouched, NOT switched); d2dctl.Pay client with a ledger line before the verb and PayFake; the order unlocks held affixes (Ether path), takes the price (vendor price of a Scroll of Identify per item) in ONE paygold call per order id, reveals in the same request, partial in the player's list order, failed with the reason; the scroll-buying path is removed (bulkid chore kept). Built and tested OFFLINE (Paladin and Sorceress, race x20); NOT run against a live game. Scenarios vault.reveal-gold and vault.reveal-gold-short stay pending: a gold reveal is a write that is refused in measured runs, so they need an unmeasured lane first. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check on a --vault-pay d2d with a real hero (not run). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+result: "merged, not verified live: open box needs a live or lab run (Live check on a --vault-pay d2d with a real hero (not run)); closed by board-drift-1229d after a git check of the merge. Earlier result: Gold reveal now PAYS FROM THE STASH AT ONCE (ADR 0029, user popup 2026-11-21): fork verb debug paygold behind --vault-pay (private fork branch didle/devp17-20261121, tests rc 0 incl. paygold_d2d, image d2dbot:devp17 loaded, sandbox untouched, NOT switched); d2dctl.Pay client with a ledger line before the verb and PayFake; the order unlocks held affixes (Ether path), takes the price (vendor price of a Scroll of Identify per item) in ONE paygold call per order id, reveals in the same request, partial in the player's list order, failed with the reason; the scroll-buying path is removed (bulkid chore kept). Built and tested OFFLINE (Paladin and Sorceress, race x20); NOT run against a live game. Scenarios vault.reveal-gold and vault.reveal-gold-short stay pending: a gold reveal is a write that is refused in measured runs, so they need an unmeasured lane first. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check on a --vault-pay d2d with a real hero (not run). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: parked
 live_check: "live check on a --vault-pay d2d (fork branch didle/devp17-20261121 or later) with a played-clone hero: reveal a vault item by gold, success = stash gold drops at once by the quoted cost, ledger entry written (ADR 0029), writes only the player-paid purpose"
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on an engine pin with the vaultpay capability; reopen when a pin carries it"
