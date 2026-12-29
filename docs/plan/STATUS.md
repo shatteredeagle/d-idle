@@ -443,7 +443,7 @@
 | slsafety | proposed | - | `internal/boss/encounter.go` | - |
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
-| armsdbfollow | proposed | - | `tools/provingground/armsdb.py` | - |
+| armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
 | alertwire | proposed | - | `backlog/tasks/` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
@@ -503,14 +503,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
 - df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
 - b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
+- 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
 - ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
 - 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
 - e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
 - a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
 - c229b98b1a 12-29 09:21 `Merge agent/quitflake: Merge branch 'main' into quitflake` (quitflake)
 - 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
-- 11f78ad471 12-29 09:16 `Merge branch 'main' into newcardinfer` (-)
-- 48bc23c217 12-29 09:15 `Merge branch 'main' into coordstatus` (-)
 <!-- statusgen:end -->

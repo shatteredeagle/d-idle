@@ -203,6 +203,7 @@ docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
+docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
 docs/probes/baregoldproof-2026-12-25.md  credit-runner  baregoldproof
 docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
@@ -482,6 +483,8 @@ tools/provingground/andyrecert_drain_test.sh  credit-runner  snapkeep3
 tools/provingground/arena.py  credit-runner  arenapool
 tools/provingground/arena_test.py  credit-runner  arenapool
 tools/provingground/armsdb.py  credit-runner  armsdbfollow
+tools/provingground/armsdb_refresh.sh  credit-runner  armsdbfollow
+tools/provingground/armsdb_test.py  credit-runner  armsdbfollow
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
