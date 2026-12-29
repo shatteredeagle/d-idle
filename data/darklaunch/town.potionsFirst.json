@@ -1,0 +1,16 @@
+{
+ "name": "town.potionsFirst",
+ "built_by": "barbpurse",
+ "dark_since": "2026-12-29",
+ "why_off": "Off: the purse rule (Barbarian potionsFirstGold 700) has never run alone; the only proof cards bundled it with town.classSupply and combat.noPotionHomePct. The 25 to 40 percent scroll-spend drop is a judgement (J), not measured.",
+ "enable_criteria": "Lab arm on row level.fresh-andariel-bar-b, run after the potionBurstN=7 arm, town.potionsFirst=1 alone (potionBurstN left at 5), 10 seeds, Earned (writes after start 0) vs the 1-of-4-GREEN baseline: trips, scroll spend, gold at trip down or equal, Andariel runs cancelled not up, kills not down",
+ "owner": "hero-lane",
+ "review_by": "2026-12-31",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "potions-first",
+  "window": "2h"
+ },
+ "note": "A/B spec in docs/probes/barbpurse-2026-12-29.md"
+}

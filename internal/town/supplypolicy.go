@@ -63,9 +63,9 @@ func SupplyPolicy(tn *env.TownTuning, c d2.Class) (beltTrigger bool, minHP int) 
 }
 
 // PotionsFirstGold is the class's gold floor under which the shop keeps a single portal scroll and leaves the rest of the
-// purse for potions. 0 (no row, no field, or town.classSupply 0) = today's scroll target.
+// purse for potions. 0 (no row, no field, or both town.classSupply and town.potionsFirst 0) = today's scroll target.
 func PotionsFirstGold(tn *env.TownTuning, c d2.Class) int {
-	if tn.ClassSupply == 0 {
+	if tn.ClassSupply == 0 && tn.PotionsFirst == 0 {
 		return 0
 	}
 	if v := supplyRows[c.String()].PotionsFirstGold; v != nil {
