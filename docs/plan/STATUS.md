@@ -431,7 +431,6 @@
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
-| townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
 | snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
@@ -444,12 +443,11 @@
 | classhash | proposed | - | `cmd/effcfg/main.go` | - |
 | cfgautopin | proposed | - | `backlog/tasks/` | - |
 | armsdbfollow | proposed | - | `tools/provingground/armsdb.py`<br>`tools/provingground/armsdb_test.py`<br>`tools/provingground/armsdb_refresh.sh`<br>`docs/probes/armsdb-spike-2026-12-28.md` | - |
-| alertwire | proposed | - | `backlog/tasks/` | - |
 | testflake17 | proposed | - | `backlog/tasks/` | - |
 | leakwords | proposed | - | `cmd/leakcheck/main.go` | - |
-| pgnav | proposed | - | `internal/nav` | - |
 | pgfight | proposed | - | `internal/bot` | - |
 | pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
+| queuespeedflags | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | vaultpay | deferred | - | `internal/vaultkeep`<br>`internal/bulkid`<br>`internal/d2dctl/paygold.go`<br>`internal/d2dctl/paygold_test.go`<br>`internal/d2dctl/vault_verbs.go`<br>`internal/d2dctl/vault_fake.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultapi_gold_test.go`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/town/playerid.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/cheats.md`<br>`docs/adr/0014-memory-writes-allowed-no-crutch.md`<br>`docs/adr/0029-vault-gold-payment.md`<br>`docs/adr/README.md`<br>`docs/decisions.md`<br>`tools/provingground/scenarios/vaultreveal.json` | `fork-branch:didle/devp17-20261121` |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -503,14 +501,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
-- 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
-- df5eae94aa 12-29 09:35 `Merge agent/seedrelease: Merge branch 'main' into seedrelease` (seedrelease)
-- b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
-- bd87fb8c9e 12-29 09:29 `Merge branch 'main' into guardrestock` (-)
-- 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
-- ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
-- 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
-- e3c8fa01c3 12-29 09:22 `Merge agent/newcardinfer: Merge branch 'main' into newcardinfer` (newcardinfer)
-- a36b246ebe 12-29 09:21 `Merge agent/coordstatus: Merge branch 'main' into coordstatus` (coordstatus)
+- 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
+- f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
+- 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
+- 6e7591ef3b 12-29 10:09 `Merge branch 'main' into wiregoldens` (-)
+- f362538eee 12-29 10:09 `Merge branch 'main' into pgnav` (-)
+- 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
+- df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
+- c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
+- cfdc7693d8 12-29 10:03 `Merge agent/alertwire: Merge branch 'main' into alertwire` (alertwire)
+- 5ed77bcd98 12-29 09:54 `Merge branch 'main' into alertwire` (-)
 <!-- statusgen:end -->

@@ -1,6 +1,6 @@
 # The unlock tree view (design, card uiunlocktree)
 
-> status: design, not built. Owner idea 2026-12-27 (popup via the coordinator), ADR 0046 item 8 and card 5. Nothing is built until lane-api settles the data shape (section 4). Tags: V = read in a repo file, D = owner decision, U = unverified.
+> status: built (card unlocktreeview, TASK-76129; not verified live). Owner idea 2026-12-27 (popup via the coordinator), ADR 0046 item 8 and card 5. The wire (section 4) is merged: docs/watch-api.md "Unlock tree" is authoritative. View code: ui/lib/panels/unlock_tree.dart, ui/lib/state/unlock_tree_model.dart; the view branch has no nodes yet, so its tab is hidden. Tags: V = read in a repo file, D = owner decision, U = unverified.
 
 ## 1. What the owner asked (D, 2026-12-27)
 - Unlocks are shown and arranged like a talent tree in the style of the Diablo II skill panel.
