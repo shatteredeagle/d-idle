@@ -408,6 +408,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 84a449c002 12-29 15:04 `Merge agent/wiregoldens6: Merge branch 'main' into wiregoldens6` (wiregoldens6)
+- 007593dcb5 12-29 15:02 `Merge branch 'main' into wiregoldens6` (-)
 - 302eed51cb 12-29 15:01 `Merge agent/barlever: Merge branch 'main' into barlever` (barlever)
 - d454d0cad9 12-29 14:58 `Merge branch 'main' into barlever` (-)
 - 70e8e20aa7 12-29 14:49 `Merge agent/board-drift-1229e: board-drift-1229e: close playcapdoc (satisfied on main)` (board-drift-1229e)
@@ -416,6 +418,4 @@
 - 4cbedf98ec 12-29 14:06 `Merge branch 'main' into board-drift-1229c` (-)
 - 7bbfbd6417 12-29 13:53 `Merge agent/wiregoldens5: Merge branch 'main' into wiregoldens5` (wiregoldens5)
 - fb22ee8770 12-29 13:50 `Merge branch 'main' into wiregoldens5` (-)
-- 9b17c88bac 12-29 13:45 `Merge agent/malusrow: Merge branch 'main' into malusrow` (malusrow)
-- 2987ee7401 12-29 13:19 `Merge branch 'main' into wiregoldens5` (-)
 <!-- statusgen:end -->
