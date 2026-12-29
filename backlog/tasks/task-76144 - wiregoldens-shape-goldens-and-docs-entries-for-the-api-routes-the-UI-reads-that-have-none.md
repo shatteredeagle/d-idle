@@ -1,7 +1,7 @@
 ---
 id: TASK-76144
 title: 'wiregoldens: shape goldens and docs entries for the /api routes the UI reads that have none'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T14:48:00Z'
@@ -31,6 +31,7 @@ owns:
 evidence: "go vet + go test -p 1 ./internal/watch ok; GOOS=windows go vet ok; wirecheck.py 14 pinned 0 unpinned"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 15:09'
 ---
 
 ## Description

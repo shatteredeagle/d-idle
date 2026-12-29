@@ -501,14 +501,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4e3b4166cf 12-29 10:18 `Merge agent/wiregoldens: Merge branch 'main' into wiregoldens` (wiregoldens)
 - f68a02bc84 12-29 10:18 `Merge agent/pgnav: Merge branch 'main' into pgnav` (pgnav)
 - 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
+- 6e7591ef3b 12-29 10:09 `Merge branch 'main' into wiregoldens` (-)
 - f362538eee 12-29 10:09 `Merge branch 'main' into pgnav` (-)
 - 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
 - df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
 - c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
 - cfdc7693d8 12-29 10:03 `Merge agent/alertwire: Merge branch 'main' into alertwire` (alertwire)
 - 5ed77bcd98 12-29 09:54 `Merge branch 'main' into alertwire` (-)
-- a1820f3fee 12-29 09:44 `Merge agent/unlocktreeview: Merge branch 'main' into unlocktreeview` (unlocktreeview)
-- 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
 <!-- statusgen:end -->
