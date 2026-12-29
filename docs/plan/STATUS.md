@@ -407,6 +407,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b039707aaf 12-29 15:43 `Merge agent/clvl18tap: Merge branch 'main' into clvl18tap` (clvl18tap)
+- fb8d916ce6 12-29 15:40 `Merge branch 'main' into clvl18tap` (-)
 - 4f6ef4ecb9 12-29 15:32 `Merge agent/invgolden: Merge branch 'main' into invgolden` (invgolden)
 - 533b488268 12-29 15:30 `Merge branch 'main' into invgolden` (-)
 - 6548db6077 12-29 15:25 `Merge agent/shipwire: Merge branch 'main' into shipwire` (shipwire)
@@ -415,6 +417,4 @@
 - 84a449c002 12-29 15:04 `Merge agent/wiregoldens6: Merge branch 'main' into wiregoldens6` (wiregoldens6)
 - 007593dcb5 12-29 15:02 `Merge branch 'main' into wiregoldens6` (-)
 - 302eed51cb 12-29 15:01 `Merge agent/barlever: Merge branch 'main' into barlever` (barlever)
-- d454d0cad9 12-29 14:58 `Merge branch 'main' into barlever` (-)
-- 70e8e20aa7 12-29 14:49 `Merge agent/board-drift-1229e: board-drift-1229e: close playcapdoc (satisfied on main)` (board-drift-1229e)
 <!-- statusgen:end -->

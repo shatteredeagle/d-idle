@@ -1,7 +1,7 @@
 ---
 id: TASK-76166
 title: 'clvl18tap: level.fresh-clvl18 gets a Resume stand-in so the play-time cap does not park the hero'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-29T20:25:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "go test -p 1 ./internal/scenario; go vet ./cmd/d2scenario; tools/preflight-local.sh: clean (setup golden unchanged)"
+updated_date: '2026-12-29 20:40'
 ---
 
 ## Description
