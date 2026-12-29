@@ -431,7 +431,6 @@
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | playcapdoc | proposed | - | `docs/watch-api.md` | - |
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
-| townplan2default | proposed | - | `internal/env/tuning_town.go`<br>`internal/town/` | - |
 | missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | etherlive | proposed | - | `docs/probes/ether-live-drill-2026-12-28.md` | - |
 | snapkeep2 | proposed | - | `docs/probes/snapkeep-corpus-2026-12-28.md` | - |
@@ -503,6 +502,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57ae495c7e 12-29 10:17 `Merge agent/townplan2default: Merge branch 'main' into townplan2default` (townplan2default)
+- 5f16f213ef 12-29 10:09 `Merge branch 'main' into townplan2default` (-)
 - df280634cc 12-29 10:08 `Merge agent/queuespeedflags: Merge branch 'main' into queuespeedflags` (queuespeedflags)
 - c8ef0414f7 12-29 10:05 `Merge branch 'main' into queuespeedflags` (-)
 - cfdc7693d8 12-29 10:03 `Merge agent/alertwire: Merge branch 'main' into alertwire` (alertwire)
@@ -511,6 +512,4 @@
 - 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
 - 90967cd5d3 12-29 09:41 `Merge branch 'main' into unlocktreeview` (-)
 - a8edd02a91 12-29 09:41 `Merge branch 'main' into resupplynpc` (-)
-- ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
-- 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
 <!-- statusgen:end -->

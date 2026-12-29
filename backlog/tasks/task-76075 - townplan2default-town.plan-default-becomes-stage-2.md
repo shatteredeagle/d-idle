@@ -1,7 +1,7 @@
 ---
 id: TASK-76075
 title: 'townplan2default: town.plan default becomes stage 2'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:29:00Z'
@@ -32,6 +32,7 @@ exclusive: []
 contracts: []
 knob:
   - "town.plan"
+updated_date: '2026-12-29 15:09'
 ---
 
 ## Description
