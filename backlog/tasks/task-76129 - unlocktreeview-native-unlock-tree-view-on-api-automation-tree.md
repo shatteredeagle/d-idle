@@ -1,7 +1,7 @@
 ---
 id: TASK-76129
 title: 'unlocktreeview: native unlock tree view on /api/automation/tree'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:01:00Z'
@@ -31,6 +31,7 @@ exclusive: []
 contracts: []
 result: "Built and widget-tested against fixtures; NOT verified live (no bot). Golden: Linux only, Mac pending."
 evidence: "flutter test test/unlock_tree_test.dart (14 tests, one per node state, buy confirm, needsConfirm re-POST, entry points)"
+updated_date: '2026-12-29 14:41'
 ---
 
 ## Description

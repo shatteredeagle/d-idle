@@ -503,7 +503,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a1820f3fee 12-29 09:44 `Merge agent/unlocktreeview: Merge branch 'main' into unlocktreeview` (unlocktreeview)
 - 7cf337edb7 12-29 09:43 `Merge agent/resupplynpc: Merge branch 'main' into resupplynpc` (resupplynpc)
+- 90967cd5d3 12-29 09:41 `Merge branch 'main' into unlocktreeview` (-)
 - a8edd02a91 12-29 09:41 `Merge branch 'main' into resupplynpc` (-)
 - ca9dfd5502 12-29 09:35 `Merge agent/guardrestock: Merge branch 'main' into guardrestock` (guardrestock)
 - 8ddf7ef178 12-29 09:35 `Merge agent/armsdbfollow: Merge branch 'main' into armsdbfollow` (armsdbfollow)
@@ -511,6 +513,4 @@
 - b4582ae35b 12-29 09:35 `Merge agent/worktreegc: Merge branch 'main' into worktreegc` (worktreegc)
 - bd87fb8c9e 12-29 09:29 `Merge branch 'main' into guardrestock` (-)
 - 115dc7ce91 12-29 09:28 `Merge branch 'main' into armsdbfollow` (-)
-- ce420000b6 12-29 09:28 `Merge branch 'main' into seedrelease` (-)
-- 4dffc837c0 12-29 09:28 `Merge branch 'main' into worktreegc` (-)
 <!-- statusgen:end -->
