@@ -1,0 +1,8 @@
+.ok:bool
+.view.amounts:bool
+.view.apply:bool
+.view.caption:string
+.view.schema:string
+.view.show:bool
+.view:object
+:object

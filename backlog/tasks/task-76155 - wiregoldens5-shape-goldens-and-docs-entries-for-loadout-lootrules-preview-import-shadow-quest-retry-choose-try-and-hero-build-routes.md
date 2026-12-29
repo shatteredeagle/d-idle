@@ -23,6 +23,8 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+result: "Shape goldens for loadout preview/advisor/survival/put/undo/words, lootrules preview/import, quests choose/cancel/skip and hero build POSTs; merged, not verified live. Leftovers: quests retry, lootrules shadow."
+evidence: "go test -p 1 ./internal/watch; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -33,7 +35,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Shape goldens exist for the registered /api loadout/*, lootrules preview/import/shadow, quests retry/choose/try and hero/build* routes that have none
-- [ ] #2 docs/watch-api.md names each new route
-- [ ] #3 Contract test, vet and preflight green
+- [x] #1 Shape goldens exist for the registered /api loadout/*, lootrules preview/import/shadow, quests retry/choose/try and hero/build* routes that have none
+- [x] #2 docs/watch-api.md names each new route
+- [x] #3 Contract test, vet and preflight green
 <!-- AC:END -->

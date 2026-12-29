@@ -1,0 +1,4 @@
+.ok:bool
+.rev:number
+.tier:string
+:object

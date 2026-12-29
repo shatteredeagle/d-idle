@@ -1,0 +1,6 @@
+.amounts:bool
+.apply:bool
+.caption:string
+.schema:string
+.show:bool
+:object

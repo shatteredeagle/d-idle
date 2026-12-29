@@ -1,0 +1,17 @@
+.ok:bool
+.rev:string
+.view.canUndo:bool
+.view.class:string
+.view.editable:bool
+.view.follow:string
+.view.hero:string
+.view.level:number
+.view.origin:string
+.view.rev:string
+.view.saved:bool
+.view.schema:string
+.view.summary:array
+.view.summary[]:string
+.view.survival:string
+.view:object
+:object

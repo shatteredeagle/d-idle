@@ -1,0 +1,7 @@
+.chunk:string
+.code:string
+.ok:bool
+.quest:string
+.reason:string
+.state:string
+:object
