@@ -489,7 +489,7 @@ func (t *Town) wantsBow(s *d2.Snapshot) bool {
 // with the weapon hand not pinned by the player.
 func (t *Town) meleeExitOn(class d2.Class) bool {
 	row, ok := supplyRows[class.String()]
-	return t.tune().AmmoMeleeExit != 0 && ok && row.MeleeExit != nil && *row.MeleeExit &&
+	return t.tune().AmmoMeleeExit != 0 && ok && row.MeleeExit &&
 		t.ammoPath == "bow" && t.botGear() && !t.isPinned(d2.BodyRHand)
 }
 

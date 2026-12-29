@@ -20,7 +20,7 @@ type SupplyRow struct {
 	AmmoFirstQty *int `json:"ammoFirstQty"`
 	// MeleeExit (knob town.ammoMeleeExit): a bow-path hero of this class whose quiver is empty and whose gold is under the
 	// arrow price takes the launcher off and fights bare-handed until the arrows are affordable. Nil or false = never.
-	MeleeExit *bool `json:"meleeExit"`
+	MeleeExit bool `json:"meleeExit"`
 }
 
 //go:embed supplypolicy.json
