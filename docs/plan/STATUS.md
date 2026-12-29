@@ -507,6 +507,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
+- 56e017370a 12-29 09:15 `Merge branch 'main' into onboardgolden` (-)
 - 909b218765 12-29 09:15 `Merge agent/pgfollow: Merge branch 'main' into pgfollow` (pgfollow)
 - a5d12015ba 12-29 09:13 `Merge branch 'main' into pgfollow` (-)
 - 13d676f638 12-29 09:10 `Merge agent/pgact1: Merge branch 'main' into pgact1` (pgact1)
@@ -515,6 +517,4 @@
 - 60241958da 12-29 09:09 `Merge agent/etherlive: Merge branch 'main' into etherlive` (etherlive)
 - 3020f1921d 12-29 09:09 `Merge agent/b3night: Merge branch 'main' into b3night` (b3night)
 - 241b245631 12-29 09:09 `Merge agent/replan1143: Merge branch 'main' into replan1143` (replan1143)
-- 9f0967e026 12-29 09:01 `Merge branch 'main' into pgact1` (-)
-- e22588f226 12-29 09:01 `Merge branch 'main' into pgrows` (-)
 <!-- statusgen:end -->

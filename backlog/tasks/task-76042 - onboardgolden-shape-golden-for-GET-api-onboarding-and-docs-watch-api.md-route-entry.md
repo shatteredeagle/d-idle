@@ -1,7 +1,7 @@
 ---
 id: TASK-76042
 title: 'onboardgolden: shape golden for GET /api/onboarding and docs/watch-api.md route entry'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T02:24:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:15'
 ---
 
 ## Description
