@@ -507,7 +507,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c229b98b1a 12-29 09:21 `Merge agent/quitflake: Merge branch 'main' into quitflake` (quitflake)
 - 3d0817c836 12-29 09:21 `Merge agent/onboardgolden: Merge branch 'main' into onboardgolden` (onboardgolden)
+- 252fd2eb6e 12-29 09:15 `Merge branch 'main' into quitflake` (-)
 - 56e017370a 12-29 09:15 `Merge branch 'main' into onboardgolden` (-)
 - 909b218765 12-29 09:15 `Merge agent/pgfollow: Merge branch 'main' into pgfollow` (pgfollow)
 - a5d12015ba 12-29 09:13 `Merge branch 'main' into pgfollow` (-)
@@ -515,6 +517,4 @@
 - 1073e81d29 12-29 09:09 `Merge agent/pgrows: Merge branch 'main' into pgrows` (pgrows)
 - 1fab4b1d33 12-29 09:09 `Merge agent/pgcapture: Merge branch 'main' into pgcapture` (pgcapture)
 - 60241958da 12-29 09:09 `Merge agent/etherlive: Merge branch 'main' into etherlive` (etherlive)
-- 3020f1921d 12-29 09:09 `Merge agent/b3night: Merge branch 'main' into b3night` (b3night)
-- 241b245631 12-29 09:09 `Merge agent/replan1143: Merge branch 'main' into replan1143` (replan1143)
 <!-- statusgen:end -->

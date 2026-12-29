@@ -1,7 +1,7 @@
 ---
 id: TASK-76133
 title: 'quitflake: join the Quit stop run in TestQuitStaysWhenStopFails'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-29T05:17:00Z'
@@ -26,6 +26,7 @@ result: 'fixed; 300 runs plain and race cpu 1,4 x100 under load pass; not verifi
 evidence: 'go test -count=300 -run TestQuitStaysWhenStopFails ./cmd/didlebundle (failed before, passes after)'
 exclusive: []
 contracts: []
+updated_date: '2026-12-29 14:15'
 ---
 
 ## Description
