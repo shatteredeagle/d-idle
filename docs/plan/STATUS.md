@@ -368,6 +368,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json` | - |
 | scenrunext | proposed | - | `internal/scenario/` | - |
+| scenprecorpse | proposed | - | `internal/scenario/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -412,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8267ada2d7 12-30 10:40 `Merge agent/board-1230b: Merge branch 'main' into board-1230b` (board-1230b)
+- 023805ad5e 12-30 10:37 `Merge branch 'main' into board-1230b` (-)
 - d7511ad4b3 12-30 10:25 `Merge agent/bulkidscen: Merge branch 'main' into bulkidscen` (bulkidscen)
 - 74f3118ec7 12-30 10:22 `Merge branch 'main' into bulkidscen` (-)
 - 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
@@ -420,6 +423,4 @@
 - 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
 - 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
 - 823bab79bb 12-30 09:43 `Merge branch 'main' into corpsescen` (-)
-- 53368394db 12-30 09:41 `Merge agent/board-1230a: scenrunext: owns with trailing slash, partial card` (board-1230a)
-- fcc227f755 12-30 07:34 `Merge agent/brokeseeds: brokeseeds: card controls` (brokeseeds)
 <!-- statusgen:end -->

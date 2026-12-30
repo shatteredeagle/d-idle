@@ -2151,6 +2151,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - savepointlog: log the save point deferral reason once per change (TASK-76191, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: savePointStep logs 'save point: deferred' reason=<r> once per reason change (state in loop.saveWhy) <!--sg:agent/savepointlog-->
 - akaraholdscen: board scenario row, Akara reward held while Cain reward pending (TASK-76188, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: board row board.akara-reward-held (Paladin, Sorceress) added with its tiers row and setup golden; offline tests green <!--sg:agent/akaraholdscen-->
 - bulkidscen: bulk identify town scenario row (TASK-76193, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: one Proving Ground row bulkid.cain-trip (Cain trip, policy 1) as data, with tiers entry and golden lines; scroll path and Ether payer rows left for after its first run <!--sg:agent/bulkidscen-->
+- scenprecorpse: scenario pre.corpse (stage a corpse via deathlog record + dropped gear) (TASK-76192, merged 2026-12-30, acceptance 0 of 2): not started: card only <!--sg:agent/board-1230b-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
