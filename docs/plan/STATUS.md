@@ -366,7 +366,7 @@
 | bossretreatgame | proposed | - | `internal/bot/bossretreat_proposal.md` | - |
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
-| ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json` | - |
+| ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -411,6 +411,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a903d37221 12-30 15:37 `Merge agent/ammoflip: ammoflip: relax town.ammoMeleeExit enable_criteria per owner decision 2026-12-30` (ammoflip)
+- c9fa3dde68 12-30 14:31 `Merge origin/main into ammoflip` (-)
 - 28048ca0d0 12-30 12:49 `Merge agent/savepointrow: savepointrow: scenario rows for the corpse-deferred save point (TASK-1597)` (savepointrow)
 - 3e5c206d2a 12-30 12:16 `Merge agent/scenprecorpse: scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file` (scenprecorpse)
 - bcb431d19c 12-30 11:58 `Merge branch 'main' into scenprecorpse` (-)
@@ -419,6 +421,4 @@
 - 8267ada2d7 12-30 10:40 `Merge agent/board-1230b: Merge branch 'main' into board-1230b` (board-1230b)
 - 023805ad5e 12-30 10:37 `Merge branch 'main' into board-1230b` (-)
 - d7511ad4b3 12-30 10:25 `Merge agent/bulkidscen: Merge branch 'main' into bulkidscen` (bulkidscen)
-- 74f3118ec7 12-30 10:22 `Merge branch 'main' into bulkidscen` (-)
-- 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
 <!-- statusgen:end -->
