@@ -411,6 +411,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 28048ca0d0 12-30 12:49 `Merge agent/savepointrow: savepointrow: scenario rows for the corpse-deferred save point (TASK-1597)` (savepointrow)
 - 3e5c206d2a 12-30 12:16 `Merge agent/scenprecorpse: scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file` (scenprecorpse)
 - bcb431d19c 12-30 11:58 `Merge branch 'main' into scenprecorpse` (-)
 - ed56723dce 12-30 11:53 `Merge agent/lifepctrow: lifepctrow: two-class lifePct poll rows for sensestarget` (lifepctrow)
@@ -420,5 +421,4 @@
 - d7511ad4b3 12-30 10:25 `Merge agent/bulkidscen: Merge branch 'main' into bulkidscen` (bulkidscen)
 - 74f3118ec7 12-30 10:22 `Merge branch 'main' into bulkidscen` (-)
 - 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
-- debc84a4f6 12-30 10:10 `Merge branch 'main' into akaraholdscen` (-)
 <!-- statusgen:end -->

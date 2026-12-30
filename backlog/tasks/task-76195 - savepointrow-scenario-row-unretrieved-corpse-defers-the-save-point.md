@@ -1,7 +1,7 @@
 ---
 id: TASK-76195
 title: 'savepointrow: scenario row, unretrieved corpse defers the save point'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T17:29:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go run ./cmd/d2scenario validate ok; setup-golden -write; go test -p 1 -short ./cmd/d2scenario ./internal/scenario; tools/preflight-local.sh
+updated_date: '2026-12-30 17:33'
 ---
 
 ## Description
