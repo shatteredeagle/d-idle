@@ -1,7 +1,7 @@
 ---
 id: TASK-76184
 title: 'brokenoutoftown: what the hero does when broke with no town portal away from town (Amazon 129502 stall); walk-to-town fallback and proposal'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T09:28:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: bot log of ~/.cache/andyrecert/exp-g1-amazon-andretreat-74d6d90213/level.fresh-andariel-amazon-b-129502 read by a Sonnet worker (findings file broke-away-from-town.md); file:line cited in the result
+updated_date: '2026-12-30 09:53'
 ---
 
 ## Description
