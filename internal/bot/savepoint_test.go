@@ -1,7 +1,9 @@
 package bot
 
 import (
+	"bytes"
 	"context"
+	"log/slog"
 	"strings"
 	"testing"
 	"time"
@@ -286,5 +288,33 @@ func TestSavePointInPlaceFailureAndFallback(t *testing.T) {
 	g.w.set(func(w *world) { w.exp = 5000 })
 	if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 1 {
 		t.Fatalf("no saver: %s", g.w.log())
+	}
+}
+
+// The deferral reason is logged once per change, never per tick, for two classes.
+func TestSavePointDeferralLoggedOncePerReason(t *testing.T) {
+	for _, class := range []d2.Class{0, 1} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		buf := &bytes.Buffer{}
+		g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+		ctx := context.Background()
+		g.clock.Sleep(time.Hour)
+		addCorpse(g, c)
+		for i := 0; i < 5; i++ {
+			if g.r.savePointStep(ctx, spSnap(g), c) {
+				t.Fatalf("class %d: save point ran with a corpse out", class)
+			}
+			g.clock.Sleep(time.Second)
+		}
+		if n := strings.Count(buf.String(), "save point: deferred\" reason=\"corpse not retrieved\""); n != 1 {
+			t.Fatalf("class %d: %d lines for a steady reason, want 1:\n%s", class, n, buf.String())
+		}
+		g.r.corpseTown.set(g.clock.Now(), 3)
+		g.r.savePointStep(ctx, spSnap(g), c)
+		g.r.savePointStep(ctx, spSnap(g), c)
+		if n := strings.Count(buf.String(), "save point: deferred"); n != 2 {
+			t.Fatalf("class %d: %d lines after a reason change, want 2:\n%s", class, n, buf.String())
+		}
 	}
 }
