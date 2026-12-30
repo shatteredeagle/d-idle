@@ -1,14 +1,14 @@
 ---
 id: TASK-76206
 title: 'questwordbit15: quest word with bit 15 and reward pending reads as done, so the Akara reward hold never fires'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:40:00Z'
 labels:
   - bot
   - bot-fix
-  - lane-bot
+  - lane-core
 milestone: m-16
 dependencies: []
 priority: high
@@ -22,7 +22,6 @@ evidence: "board.akara-reward-held live run: log 'quest board: search_for_cain/r
 verified: U
 owns:
   - "internal/quest/state.go"
-  - "internal/quest/state_test.go"
   - "internal/quest/quest_test.go"
 exclusive: []
 contracts: []
