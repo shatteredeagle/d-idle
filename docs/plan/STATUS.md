@@ -367,6 +367,7 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json` | - |
+| scenrunext | proposed | - | `internal/scenario/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -411,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d21f2405b1 12-30 09:55 `Merge agent/savepointlog: Merge branch 'main' into savepointlog` (savepointlog)
+- 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
+- 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
+- 823bab79bb 12-30 09:43 `Merge branch 'main' into corpsescen` (-)
+- 53368394db 12-30 09:41 `Merge agent/board-1230a: scenrunext: owns with trailing slash, partial card` (board-1230a)
 - fcc227f755 12-30 07:34 `Merge agent/brokeseeds: brokeseeds: card controls` (brokeseeds)
 - f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
 - f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
 - 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
 - 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
-- 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
-- 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
-- 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
-- 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
-- f96ad6f07a 12-30 03:40 `Merge agent/ammoexitreview: ammoexitreview: hero-lane card for the ammoMeleeExit review and default flip` (ammoexitreview)
 <!-- statusgen:end -->
