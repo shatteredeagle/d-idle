@@ -407,6 +407,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9ad81278b4 12-29 19:48 `Merge agent/board-drift-1229f: board-drift-1229f: close replan (1143) and levelplan3 (414) on the Earned E1 Paladin run` (board-drift-1229f)
 - 0e9462cb14 12-29 18:33 `Merge agent/clvl18tap: clvl18tap: live check ticked (lab re-run Pal 129481 and Sorc 129480 green, no cap line)` (clvl18tap)
 - b039707aaf 12-29 15:43 `Merge agent/clvl18tap: Merge branch 'main' into clvl18tap` (clvl18tap)
 - fb8d916ce6 12-29 15:40 `Merge branch 'main' into clvl18tap` (-)
@@ -416,5 +417,4 @@
 - febaad3bbe 12-29 15:22 `Merge branch 'main' into shipwire` (-)
 - fe58618ee3 12-29 15:13 `Merge branch 'main' into invgolden` (-)
 - 84a449c002 12-29 15:04 `Merge agent/wiregoldens6: Merge branch 'main' into wiregoldens6` (wiregoldens6)
-- 007593dcb5 12-29 15:02 `Merge branch 'main' into wiregoldens6` (-)
 <!-- statusgen:end -->
