@@ -588,7 +588,7 @@ func (t *Town) tomeQty(s *d2.Snapshot) int {
 // keepSpare is the boss stage kit: the poor-character cap below (one scroll is enough to get home) does not apply, because the
 // staging portal uses a cast and the way home needs a second one (card stageportalfix). It also skips the tpAllowed
 // potionsFirst floor: a boss run needs the scrolls held at the door (card tpkit).
-func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, keepSpare bool) error {
+func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, keepSpare bool, stageCasts int) error {
 	s, err := t.current()
 	if err != nil {
 		return err
@@ -622,6 +622,9 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, ke
 			return err
 		}
 		have, hasTome := t.scrollCount(cur, j.scroll, j.tome)
+		if keepSpare && j.scroll == "tsc" {
+			j.target += max(stageCasts, 0) // the staging casts on top of the scrolls held at the door (card tpstage)
+		}
 		if !hasTome && j.scroll == "tsc" && cur.Player.Gold >= t.tune().TPTomeMinGold && t.aboveReserve(cur.Player.Gold, t.tomeCost(find)) {
 			tu, ok := find(j.tome)
 			if !ok {

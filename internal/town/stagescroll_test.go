@@ -33,3 +33,24 @@ func TestStageKitBuysSpareScrollBeforeBulkPotions(t *testing.T) {
 		}
 	}
 }
+
+// Card tpstage: StageCasts raises the stage kit scroll target on top of TPScrollTarget; the global target is untouched and a
+// plan without the field keeps the old count. Two builds.
+func TestStageCastsRaiseStageKitScrollTarget(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, casts := range []int{0, 1} {
+			r := audit(t, 1000, 3, false)
+			r.Env.Tune.Town.TPTomeMinGold = 1 << 30
+			r.Env.Tune.Resource.TripGoldFloor = 5000
+			r.W.Player.Class = class
+			want := r.Env.Tune.Town.TPScrollTarget + casts
+			rep, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true, Antidotes: 2, StageCasts: casts})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := rep.Bought["Scroll of Town Portal"]; got != want {
+				t.Errorf("%v casts %d: %d scrolls bought, want %d (%v)", class, casts, got, want, rep.Bought)
+			}
+		}
+	}
+}

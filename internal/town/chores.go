@@ -771,7 +771,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	// gold for one of the two bought potions and no way home ended 19 Andariel trips on ErrNoPortal (card stageportalfix).
 	stageKit := plan.Scrolls && plan.Potions && plan.Antidotes > 0
 	if stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, true); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, true, plan.StageCasts); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -781,7 +781,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 		}
 	}
 	if plan.Scrolls && !stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, false); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, false, 0); err != nil && first == nil {
 			first = err
 		}
 	}
