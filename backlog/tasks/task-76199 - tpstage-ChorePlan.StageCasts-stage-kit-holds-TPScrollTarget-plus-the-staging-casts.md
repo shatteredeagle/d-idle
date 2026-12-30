@@ -1,7 +1,7 @@
 ---
 id: TASK-76199
 title: 'tpstage: ChorePlan.StageCasts, stage kit holds TPScrollTarget plus the staging casts'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T21:45:00Z'
@@ -29,6 +29,7 @@ exclusive: []
 contracts: []
 result: "ChorePlan.StageCasts (default 0) added; stage kit target is TPScrollTarget+StageCasts, global target unchanged; merged, not verified live; the bot lane sets StageCasts=1 in a wiring card after this lands"
 evidence: "D2_MPQ_DIR=$HOME/d2d-lab/data go test -p 1 ./internal/town ok incl. TestStageCastsRaiseStageKitScrollTarget (Sorceress+Paladin, casts 0 and 1); go vet ./internal/town ./internal/bot ./cmd/d2bot clean"
+updated_date: '2026-12-30 21:59'
 ---
 
 ## Description
