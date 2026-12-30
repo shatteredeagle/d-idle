@@ -18,8 +18,11 @@ no_milestone: "scenario runner epic TASK-74968"
 branch: agent/board-1230a
 lane: next
 verified: U
+partial: true
+partial_reason: "card only, not started"
+result: 'not started: card only'
 owns:
-  - "internal/scenario"
+  - "internal/scenario/"
 exclusive: []
 contracts: []
 ---
