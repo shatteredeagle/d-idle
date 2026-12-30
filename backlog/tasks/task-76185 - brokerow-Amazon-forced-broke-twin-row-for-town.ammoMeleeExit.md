@@ -1,0 +1,41 @@
+---
+id: TASK-76185
+title: 'brokerow: Amazon forced-broke twin row for town.ammoMeleeExit'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-30T09:35:00Z'
+labels:
+  - bot
+  - probe
+  - lane-hero
+dependencies: []
+priority: medium
+ordinal: 69529000
+card: "brokerow"
+serves: "evidence"
+no_milestone: "scenario data row, lab runs it later"
+branch: agent/brokerow
+lane: next
+verified: U
+controls: TODO
+owns:
+  - "tools/provingground/scenarios/amazonassassin.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/"
+  - "data/seeds/heldout.d/amazonassassin.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: mechanics evidence for the dark knob town.ammoMeleeExit. Done when the row exists, is registered and checks pass.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 row level.fresh-andariel-amazon-broke added with tiers entry and registered seeds
+- [ ] #2 goldens regenerated, scenario tests and preflight clean
+<!-- AC:END -->
