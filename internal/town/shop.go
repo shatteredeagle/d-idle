@@ -680,7 +680,9 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, ke
 				return err
 			}
 			b := t.base(su)
-			if cur.Player.Gold-b.Cost < t.tune().MinGoldReserve && have > 0 || have > 0 && !t.aboveReserve(cur.Player.Gold, b.Cost) {
+			// the stage kit holds its portal scrolls to the target whatever the reserve says (card tpkit); ErrNoMoney still stops it
+			stageTP := keepSpare && j.scroll == "tsc"
+			if !stageTP && (cur.Player.Gold-b.Cost < t.tune().MinGoldReserve && have > 0 || have > 0 && !t.aboveReserve(cur.Player.Gold, b.Cost)) {
 				break
 			}
 			price, err := t.buyUnit(ctx, lay, su)

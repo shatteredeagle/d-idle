@@ -117,8 +117,9 @@ func TestSupplyHoldLine(t *testing.T) {
 // boss stage kit (Antidotes > 0), up to TPScrollTarget (data, not a literal); the plain plan keeps the old order.
 func TestStageKitBuysScrollsToTargetOnPoorHero(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		r := audit(t, 400, 3, false)
+		r := audit(t, 500, 3, false)
 		r.Env.Tune.Town.TPTomeMinGold = 1 << 30
+		r.Env.Tune.Resource.TripGoldFloor = 5000 // poor by the trip floor: the stage kit must still reach the target
 		r.W.Player.Class = class
 		want := r.Env.Tune.Town.TPScrollTarget
 		rep, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true, Antidotes: 2})
