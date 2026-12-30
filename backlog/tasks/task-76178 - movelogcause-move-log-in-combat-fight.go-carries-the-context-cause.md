@@ -28,6 +28,7 @@ started: 2026-12-29
 owns:
   - "internal/combat/fight.go"
   - "internal/combat/fight_test.go"
+  - "backlog/tasks/task-76170 - fightenderr-23-of-64-Andariel-arena-fights-ended-enderror-with-hostiles-left-castfirst.go-318.md"
 exclusive: []
 contracts: []
 ---
