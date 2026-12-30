@@ -586,7 +586,8 @@ func (t *Town) tomeQty(s *d2.Snapshot) int {
 // buyScrolls tops up town portal and identify scrolls (and buys a tome when affordable).
 //
 // keepSpare is the boss stage kit: the poor-character cap below (one scroll is enough to get home) does not apply, because the
-// staging portal uses a cast and the way home needs a second one (card stageportalfix).
+// staging portal uses a cast and the way home needs a second one (card stageportalfix). It also skips the tpAllowed
+// potionsFirst floor: a boss run needs the scrolls held at the door (card tpkit).
 func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, keepSpare bool) error {
 	s, err := t.current()
 	if err != nil {
@@ -656,7 +657,7 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, ke
 			j.target = min(j.target, 1)
 		}
 		// BASICSFIX: identify scrolls only for a likely valuable; the first portal scroll waits for potionsFirst
-		if j.scroll == "isc" && !t.idScrollWanted(cur) || j.scroll == "tsc" && have == 0 && !hasTome && !t.tpAllowed(cur) {
+		if j.scroll == "isc" && !t.idScrollWanted(cur) || j.scroll == "tsc" && have == 0 && !hasTome && !keepSpare && !t.tpAllowed(cur) {
 			continue
 		}
 		su, ok := find(j.scroll)
