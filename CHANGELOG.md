@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossportals2 <!--sg:agent/bossportals2-->
 - ammoflip: relax town.ammoMeleeExit enable_criteria per owner decision 2026-12-30 <!--sg:agent/ammoflip-->
 - savepointrow: scenario rows for the corpse-deferred save point (TASK-1597) <!--sg:agent/savepointrow-->
 - scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file <!--sg:agent/scenprecorpse-->
