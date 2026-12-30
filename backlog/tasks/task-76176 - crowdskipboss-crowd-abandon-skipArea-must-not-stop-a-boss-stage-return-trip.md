@@ -18,10 +18,8 @@ no_milestone: "from earned E2 evidence 2026-12-29"
 branch: agent/crowdskipboss
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "crowd-abandon during a running board boss script (bossRun) no longer skips the arena and the trip returns to it; non-boss unchanged; merged, not verified live: needs an earned E2 Sorceress rerun showing no area_banned after a crowd abandon in the boss arena"
 live_check: "lane-lab earned E2 Sorceress rerun: no 'area_banned' after a crowd abandon in the boss arena"
 started: 2026-12-29
 owns:
@@ -30,6 +28,7 @@ owns:
   - "internal/bot/task.go"
 exclusive: []
 contracts: []
+evidence: TestCrowdAbandonBossRunKeepsArena (Paladin, Sorceress, boss and normal); go test ./internal/bot on the lab
 ---
 
 ## Description
@@ -40,7 +39,7 @@ E2 Sorceress 3600: crowd-abandon set skipArea(area, navSkip*4) and trip returnTo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On SafetyCrowdAbandon during a boss stage trip the 600 s skipArea does not ban the boss area and the trip returns (returnTo not 0)
-- [ ] #2 A test shows normal crowd-abandon (non boss) still skips the area; tests for Paladin and Sorceress
+- [x] #1 On SafetyCrowdAbandon during a boss stage trip the 600 s skipArea does not ban the boss area and the trip returns (returnTo not 0)
+- [x] #2 A test shows normal crowd-abandon (non boss) still skips the area; tests for Paladin and Sorceress
 - [ ] #3 Live check: lane-lab earned E2 Sorceress rerun: no 'area_banned' after a crowd abandon in the boss arena (live check)
 <!-- AC:END -->

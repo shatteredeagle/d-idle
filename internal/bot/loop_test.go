@@ -78,3 +78,32 @@ func TestCrowdAbandonLine(t *testing.T) {
 		}
 	}
 }
+
+// A crowd abandon skips the area and returns nowhere, except while a board boss script runs: then the arena is not
+// banned and the trip returns to it (task crowdskipboss).
+func TestCrowdAbandonBossRunKeepsArena(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, boss := range []bool{false, true} {
+			g := newRig(t)
+			g.w.set(func(w *world) { w.state = d2.StateInGame; w.area = 37; w.class = class; w.life, w.maxL = 60, 100 })
+			g.w.belt()
+			snap, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = snap
+			g.r.obMu.Unlock()
+			g.r.bossRun.Store(boss)
+			g.r.handleSafety(context.Background(), SafetyCrowdAbandon)
+			tr := g.r.loop.trip
+			if tr == nil {
+				t.Fatalf("class %v boss %v: no trip", class, boss)
+			}
+			skipped := g.r.avoidedNow()[37]
+			if boss && (skipped || tr.returnTo != 37) {
+				t.Fatalf("class %v: boss run: skipped=%v returnTo=%d, want no skip and 37", class, skipped, tr.returnTo)
+			}
+			if !boss && (!skipped || tr.returnTo != 0) {
+				t.Fatalf("class %v: normal: skipped=%v returnTo=%d, want skip and 0", class, skipped, tr.returnTo)
+			}
+		}
+	}
+}
