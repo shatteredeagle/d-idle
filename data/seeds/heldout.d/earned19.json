@@ -1,0 +1,10 @@
+{
+ "earned19_from_save": {
+  "key": "earned19",
+  "decided": "2026-12-30 (coordinator go, card e2sorcseeds)",
+  "registered_before_any_run": true,
+  "claim": "Sorceress started from the earned before_andariel save sorc-earned-before-andariel-2730 (pre.from_save, zero setup writes) kills Andariel; fresh seeds for the reruns after the crowdskipboss2, kitMinPotions and doortryctx changes (the eight seeds of earned16.json 3600 to 3607 are all used or VOID)",
+  "seeds": {"sorc-from-earned-save": [3640, 3641, 3642, 3643, 3644, 3645, 3646, 3647]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
