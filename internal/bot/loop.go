@@ -1073,8 +1073,15 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 	case SafetyTownPortal:
 		r.loop.trip = &trip{plan: r.fullChores("emergency town portal"), returnTo: area, stage: 0, emergency: true}
 	case SafetyCrowdAbandon:
-		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd
-		r.skipArea(area, r.navSkip()*4, whyRoute)
+		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd.
+		// A running board boss script (bossRun) is the exception: its arena is the goal, and the skip made the planner
+		// never go back (E2 Sorceress 3600), so the trip returns there after the chores.
+		returnTo := 0
+		if r.bossRun.Load() {
+			returnTo = area
+		} else {
+			r.skipArea(area, r.navSkip()*4, whyRoute)
+		}
 		r.loop.stepArea = 0
 		var pc *combat.PortalCast
 		if d, ok := r.d.Fighter.(fighterDiag); ok {
@@ -1082,7 +1089,7 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 			pc = &c
 		}
 		r.e.Log.Warn(crowdAbandonLine(pc), "area", area, "name", r.areaName(area))
-		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: 0, stage: 0, emergency: true}
+		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: returnTo, stage: 0, emergency: true}
 	}
 }
 
