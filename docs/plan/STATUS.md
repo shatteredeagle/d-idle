@@ -367,7 +367,6 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json` | - |
-| scenprecorpse | proposed | - | `internal/scenario/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -412,6 +411,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3e5c206d2a 12-30 12:16 `Merge agent/scenprecorpse: scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file` (scenprecorpse)
+- bcb431d19c 12-30 11:58 `Merge branch 'main' into scenprecorpse` (-)
 - ed56723dce 12-30 11:53 `Merge agent/lifepctrow: lifepctrow: two-class lifePct poll rows for sensestarget` (lifepctrow)
 - dadcc2b59b 12-30 11:30 `Merge agent/scenrunext: scenrunext: card branch key` (scenrunext)
 - 8267ada2d7 12-30 10:40 `Merge agent/board-1230b: Merge branch 'main' into board-1230b` (board-1230b)
@@ -420,6 +421,4 @@
 - 74f3118ec7 12-30 10:22 `Merge branch 'main' into bulkidscen` (-)
 - 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
 - debc84a4f6 12-30 10:10 `Merge branch 'main' into akaraholdscen` (-)
-- d21f2405b1 12-30 09:55 `Merge agent/savepointlog: Merge branch 'main' into savepointlog` (savepointlog)
-- 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
 <!-- statusgen:end -->

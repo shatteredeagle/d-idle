@@ -1,7 +1,7 @@
 ---
 id: TASK-76192
 title: 'scenpre-corpse: scenario pre.corpse (stage a corpse via deathlog record + dropped gear)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:44:00Z'
@@ -27,6 +27,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 17:09'
 ---
 
 ## Description
