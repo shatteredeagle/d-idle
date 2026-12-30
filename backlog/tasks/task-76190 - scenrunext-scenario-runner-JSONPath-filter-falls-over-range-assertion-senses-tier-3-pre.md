@@ -15,7 +15,7 @@ ordinal: 69532000
 card: "scenrunext"
 serves: "infra"
 no_milestone: "scenario runner epic TASK-74968"
-branch: agent/board-1230a
+branch: agent/scenrunext
 lane: next
 verified: U
 evidence: 'go vet and go test -count=1 -p 1 ./internal/scenario (extend_test.go)'
