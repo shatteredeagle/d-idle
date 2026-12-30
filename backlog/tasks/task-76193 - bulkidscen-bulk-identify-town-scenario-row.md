@@ -1,7 +1,7 @@
 ---
 id: TASK-76193
 title: 'bulkidscen: bulk identify town scenario row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:49:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go run ./cmd/d2scenario validate; setup-golden -write; go test -p 1 -short -count=1 ./cmd/d2scenario ./internal/scenario; tools/preflight-local.sh
+updated_date: '2026-12-30 15:22'
 ---
 
 ## Description
