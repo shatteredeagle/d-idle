@@ -15,7 +15,7 @@ ordinal: 69533000
 card: "scenprecorpse"
 serves: "infra"
 no_milestone: "scenario runner epic TASK-74968"
-branch: agent/board-1230b
+branch: agent/scenprecorpse
 lane: next
 verified: U
 partial: true
