@@ -52,6 +52,10 @@ type Setup struct {
 	Gear *GearPlan `json:"gear,omitempty"`
 	// Ether is the wallet balance to credit before the start.
 	Ether int `json:"ether,omitempty"`
+	// Corpse is pre.corpse: the runner writes the death-log record before the bot starts (cmd/d2scenario).
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Senses is pre.senses: the runner seeds the unlock ladder and the Codex before the bot starts.
+	Senses *SensesSeed `json:"senses,omitempty"`
 	// VaultVerbs is true when the d2d of the run needs --vault-verbs (a vault seed, or the scenario's needs list an item verb).
 	VaultVerbs bool `json:"vault_verbs,omitempty"`
 	// Unsupported lists declared preconditions the builder cannot construct yet (no verb known). A run with any is BLOCKED.
@@ -341,6 +345,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Ether = p.Ether
 		tags["ether"] = true
 	}
+	if p.Corpse != nil {
+		su.Corpse = p.Corpse
+		tags["corpse-record"] = true
+	}
+	su.Senses = p.Senses
 	for _, n := range s.Needs {
 		if strings.HasPrefix(n, "item.") && n != "item.equip" && n != "item.identify" {
 			su.VaultVerbs = true
@@ -383,17 +392,17 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	if su.Summon = p.Summon; len(p.Summon) > 0 {
 		tags["summon"] = true
 	}
-	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
+	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["corpse-record"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after
 	// the start. Anything else falls through to CHEATED as before.
 	gate := gearLabel != "" && p.GateProfile != "" && p.gateFieldsOnly() && !writeNeeds && len(su.Seeds) <= gearN && len(su.Unsupported) == 0 &&
-		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["position"] &&
+		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["corpse-record"] && !tags["position"] &&
 		!tags["given-item"] && !tags["stat-write"] && !tags["difficulty"] && !su.Field && su.Ether == 0 && su.LifePct == 0
 	switch {
 	case gate:
