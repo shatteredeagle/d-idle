@@ -52,6 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1867 | 1407 | 0 | 0 | 274 | 0 | 129 | 75% | 2026-12-30 | 600 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-15 Town and economy | 82 | 60 | 0 | 0 | 11 | 0 | 8 | 73% | 2026-12-30 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-21 Bot core and arbiter | 222 | 196 | 0 | 0 | 20 | 0 | 5 | 88% | 2026-12-30 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-14 Proving Ground and lab | 272 | 211 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-29 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 50 | 0 | 0 | 6 | 0 | 6 | 66% | 2026-12-28 | 110 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
@@ -64,7 +65,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-12 Sandboxes and autodeploy | 32 | 29 | 0 | 0 | 1 | 0 | 1 | 91% | 2026-12-19 | 4 | TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
-| m-17 Combat (legacy) | 92 | 75 | 0 | 0 | 8 | 0 | 5 | 82% | 2026-12-18 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 48 | 0 | 0 | 2 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
 | m-16 Quests and navigation | 148 | 119 | 0 | 0 | 28 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 3 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
