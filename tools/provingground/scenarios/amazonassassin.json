@@ -145,8 +145,8 @@
      "Amazon"
     ],
     "seeds": [
-     6240,
-     6241
+     6244,
+     6245
     ]
    },
    "pre": {
@@ -180,7 +180,7 @@
     "wall_min": 15
    },
    "provenance": "CHEATED: level 8, 5 gold and a worn short bow with no quiver by SETUP verbs before the start. Town start, nothing written after the start. Mechanics only.",
-   "notes": "Card brokerow (TASK-76185): mechanics evidence for the dark knob town.ammoMeleeExit, twin of level.fresh-andariel-amazon-b (same build, driver and base knobs, plus town.ammoMeleeExit 1). Label Unverified: setup writes happen before the start and writes after start must be 0; never an earned claim, not an official row. Proof lines in order: 'town: broke with an empty quiver, launcher taken off to fight bare-handed', then 'shop: bought' Arrows (price 81), then gold >= 81 and arrows > 0 by virtual minute 60. Not run (U).",
+   "notes": "Card brokerow (TASK-76185): mechanics evidence for the dark knob town.ammoMeleeExit, twin of level.fresh-andariel-amazon-b (same build, driver and base knobs, plus town.ammoMeleeExit 1). Label Unverified: setup writes happen before the start and writes after start must be 0; never an earned claim, not an official row. Proof lines in order: 'town: broke with an empty quiver, launcher taken off to fight bare-handed', then 'shop: bought' Arrows (price 81), then gold >= 81 and arrows > 0 by virtual minute 60. Seeds 6240 and 6241 are spent (ran RED before brokefix #4690, never reused for a comparison); fresh seeds 6244 and 6245 (card brokeseeds, registered as amazon-broke). Not run (U).",
    "assert": [
     {
      "kind": "no_writes"
