@@ -412,6 +412,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ed56723dce 12-30 11:53 `Merge agent/lifepctrow: lifepctrow: two-class lifePct poll rows for sensestarget` (lifepctrow)
 - dadcc2b59b 12-30 11:30 `Merge agent/scenrunext: scenrunext: card branch key` (scenrunext)
 - 8267ada2d7 12-30 10:40 `Merge agent/board-1230b: Merge branch 'main' into board-1230b` (board-1230b)
 - 023805ad5e 12-30 10:37 `Merge branch 'main' into board-1230b` (-)
@@ -421,5 +422,4 @@
 - debc84a4f6 12-30 10:10 `Merge branch 'main' into akaraholdscen` (-)
 - d21f2405b1 12-30 09:55 `Merge agent/savepointlog: Merge branch 'main' into savepointlog` (savepointlog)
 - 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
-- 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
 <!-- statusgen:end -->
