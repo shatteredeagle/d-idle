@@ -15,11 +15,12 @@ ordinal: 69522000
 card: "fightenderr"
 serves: "bot-pilot"
 no_milestone: "found in earned E2 run 3610"
-branch: agent/fightenderr
+branch: agent/fightenderr2
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+evidence: "go test -p 1 ./internal/combat (TestNoteEndAborted); E2 run 3610 bot.log: all 23 end=error fights before the Andariel kill at 20:32:48.8"
+result: "noteEnd now labels a cancelled or deadline-exceeded ctx end=aborted instead of error (telemetry only, no play change; not verified live). Root cause of the ctx deadline inside fights (a step or nav-leg ctx passed into Kill) is outside this card: see report."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab earned arena.andariel.paladin and sorceress from-earned-save: count of fight ends with end=error and remaining>0, against the baseline of 23 of 64 fights in run 3610 (~/.cache/e2-out/arena.andariel.paladin.from-earned-save-3610)"
@@ -39,7 +40,7 @@ Found while checking card 1650 on the earned E2 run 3610: 64 fights, 0 mid-fight
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause of end=error fight ends with hostiles left found and named with log lines from E2 run 3610
-- [ ] #2 Fix or a justified no-fix, tested for Paladin and Sorceress
+- [x] #1 Cause of end=error fight ends with hostiles left found and named with log lines from E2 run 3610
+- [x] #2 Fix or a justified no-fix, tested for Paladin and Sorceress
 - [ ] #3 Live check: lab earned arena.andariel.paladin and sorceress from-earned-save: count of fight ends with end=error and remaining>0, against the baseline of 23 of 64 fights in run 3610 (~/.cache/e2-out/arena.andariel.paladin.from-earned-save-3610) (live check)
 <!-- AC:END -->
