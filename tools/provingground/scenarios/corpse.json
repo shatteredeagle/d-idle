@@ -1,0 +1,107 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "corpse.stonyfield.death-retrieve",
+   "title": "Hero dies at clvl 7 in Stony Field (low life, no potions, a pack of Fallen), then the bot retrieves the corpse: the run log must show a retrieval with a true equip delta",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/bot/death.go",
+    "internal/bot/corpsereset.go",
+    "internal/bot/deathlog.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 7,
+    "gold": 150,
+    "start": "field",
+    "area": 5,
+    "belt": [],
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head"
+     },
+     {
+      "code": "qui",
+      "slot": "torso"
+     },
+     {
+      "code": "ssd",
+      "slot": "rhand"
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 8
+     }
+    ],
+    "life_pct": 15
+   },
+   "trigger": {
+    "goals": "farm:Stony Field",
+    "knobs": {}
+   },
+   "budget": {
+    "virtual_min": 40
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: clvl 7, 150 gold, empty belt, worn cap, quilted armor and short sword, life 15 percent by the setup's life_pct, eight Fallen by debug spawn in Stony Field (area 5). Start state follows the live finding of cards corpseretrieve (TASK-4010: the Stony Field body abandoned at clvl 7) and corpseidea (TASK-11400). life_pct and spawn are outside the gate profile: CHEATED, label Unverified, mechanics evidence only, never progress evidence.",
+   "notes": "Card corpsescen. Offline row, never run yet (U). Covers TASK-4010 (reach rule, count before each run, honest retrieved flag) and TASK-11400 (idea 1: a not-found click in the first 3 game seconds in town is not a try; idea 2: nudge to a free ring cell; ideas 3 and 5: pickup baseline and buff before leaving town). Death is not guaranteed by the setup: a run without 'character died' is a void setup, not a pass. The log has no line for the nudge or the baseline: read the 'corpse:' lines around the retrieval by hand (live check list in the card). Two builds: Sorceress and Paladin from the matrix; the default build of each class.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "why": "setup check: the hero died (a run without a death is void, not a pass)",
+     "min": 1,
+     "to_min": 15
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^corpse decision ",
+     "why": "the death produced a corpse decision line (retrieve, why, gearFirst, lost)",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(corpse attempt .*retrieved=true|corpse: recovered in town )",
+     "why": "the measured event: the corpse was retrieved with a true equip delta (field run: retrieved=true means equipAfter above equipBefore or the gear-first owned count rose; town pickup: worn above before)",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^corpse: not found in town, giving up",
+     "why": "idea 1: a not-found click in the first 3 game seconds is not a try, so the three tries are not spent at the load",
+     "max": 0
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^corpse: buff after the pickup failed",
+     "why": "ideas 3 and 5: the post-pickup baseline and buff before leaving town did not fail",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}

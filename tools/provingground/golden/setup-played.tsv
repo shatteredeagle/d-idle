@@ -18,6 +18,8 @@ combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	b8ee024ee144
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	32e5983dae2a
+corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	e4cacf9cff27
+corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	853269efbda9
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	27	a8dd143a2516
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	367bbb671ada

@@ -329,6 +329,7 @@ type loopState struct {
 	stopTries        int
 	lastRecycleCheck time.Time // idle (no goal) recycle polling
 	saveNext         time.Time // earliest next save point after a failed or planned one
+	saveWhy          string    // last logged save point deferral reason ("" when due or not yet deferred)
 	lastPoints       int
 	pointsTryAt      time.Time
 	pointsFails      int
