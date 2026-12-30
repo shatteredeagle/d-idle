@@ -2129,6 +2129,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - board-drift-1229g: E1/E2 proven cards closed, partial notes on others (TASK-76169, merged 2026-12-29, acceptance 1 of 1): DONE: partial notes added to 25755, 2190, 846, 1042, 8330, 6110 and 1650 from the Earned E1/E2 runs (nothing closed; not verified live) <!--sg:agent/board-drift-1229g-->
 - fightenderr: 23 of 64 Andariel-arena fights ended end=error with hostiles left (castfirst.go:318) (TASK-76170, merged 2026-12-29, acceptance 0 of 3): not started: card only <!--sg:agent/fightenderr-->
 - fightenderr: 23 of 64 Andariel-arena fights ended end=error with hostiles left (castfirst.go:318) (TASK-76170, merged 2026-12-29, acceptance 2 of 3): noteEnd now labels a cancelled or deadline-exceeded ctx end=aborted instead of error (telemetry only, no play change; not verified live). Root cause of the ctx deadline inside fights (a step or nav-leg ctx passed into Kill) is outside this card: see report. <!--sg:agent/fightenderr2-->
+- bossretreatgame: boss retreat by Save and Exit resets Andariel: design and investigation, no code before the proposal (TASK-76172, merged 2026-12-29, acceptance 0 of 3): not started: card only <!--sg:agent/bosscards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
