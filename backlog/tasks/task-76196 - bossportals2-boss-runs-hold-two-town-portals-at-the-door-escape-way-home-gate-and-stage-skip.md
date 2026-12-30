@@ -1,7 +1,7 @@
 ---
 id: TASK-76196
 title: 'bossportals2: boss runs hold two town portals at the door (escape + way home), gate and stage skip'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T20:37:00Z'
@@ -31,6 +31,7 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. All 9 portalBeforePull rows set refusePull and pullMinTP 2; stageUp skips the staging portal when it would leave fewer than the door minimum (note 'staging portal skipped (N casts left, the door needs M after it)'); the boss stage restock plan carries StageCasts 1 (bot.ChorePlan.StageCasts -> town.ChorePlan). Build-specific data: internal/boss/encounters.json. Tests run Sorceress and Paladin with 0..4 casts."
 evidence: "go test -count=1 -short -p 1 ./internal/boss ./internal/bot ./cmd/d2bot; GOOS=windows go vet ./internal/boss"
+updated_date: '2026-12-30 23:34'
 ---
 
 ## Description
