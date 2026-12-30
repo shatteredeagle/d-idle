@@ -363,7 +363,6 @@
 | pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | queuespeedflags | proposed | - | `backlog/tasks/` | - |
 | ckptrows | proposed | - | `tools/provingground/scenarios/evidence.json`<br>`backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md` | - |
-| fightenderr | proposed | - | `internal/combat/castfirst.go`<br>`internal/combat/castfirst_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -408,6 +407,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3380bce7d8 12-29 21:16 `Merge agent/fightenderr2: Merge branch 'main' into fightenderr2` (fightenderr2)
+- 3d7b00a9ab 12-29 21:13 `Merge branch 'main' into fightenderr2` (-)
 - cd786e39be 12-29 21:02 `Merge agent/fightenderr: fightenderr: card for end=error fight ends with hostiles left` (fightenderr)
 - 924ba0c2d5 12-29 21:02 `Merge agent/areaborderreplan: areaborderreplan: justified no-fix, numbers corrected (0.015 percent)` (areaborderreplan)
 - 60c0282f6b 12-29 20:57 `Merge agent/board-drift-1229g: board-drift-1229g: keep 25755 and 2190 in Verify (open boxes not run); notes only` (board-drift-1229g)
@@ -416,6 +417,4 @@
 - 9ad81278b4 12-29 19:48 `Merge agent/board-drift-1229f: board-drift-1229f: close replan (1143) and levelplan3 (414) on the Earned E1 Paladin run` (board-drift-1229f)
 - 0e9462cb14 12-29 18:33 `Merge agent/clvl18tap: clvl18tap: live check ticked (lab re-run Pal 129481 and Sorc 129480 green, no cap line)` (clvl18tap)
 - b039707aaf 12-29 15:43 `Merge agent/clvl18tap: Merge branch 'main' into clvl18tap` (clvl18tap)
-- fb8d916ce6 12-29 15:40 `Merge branch 'main' into clvl18tap` (-)
-- 4f6ef4ecb9 12-29 15:32 `Merge agent/invgolden: Merge branch 'main' into invgolden` (invgolden)
 <!-- statusgen:end -->

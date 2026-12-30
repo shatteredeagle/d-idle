@@ -1,7 +1,7 @@
 ---
 id: TASK-76170
 title: 'fightenderr: 23 of 64 Andariel-arena fights ended end=error with hostiles left (castfirst.go:318)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T01:58:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/combat/castfirst_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 02:13'
 ---
 
 ## Description
