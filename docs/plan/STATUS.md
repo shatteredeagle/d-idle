@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
+- debc84a4f6 12-30 10:10 `Merge branch 'main' into akaraholdscen` (-)
 - d21f2405b1 12-30 09:55 `Merge agent/savepointlog: Merge branch 'main' into savepointlog` (savepointlog)
 - 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
 - 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
@@ -420,6 +422,4 @@
 - fcc227f755 12-30 07:34 `Merge agent/brokeseeds: brokeseeds: card controls` (brokeseeds)
 - f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
 - f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
-- 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
-- 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
 <!-- statusgen:end -->

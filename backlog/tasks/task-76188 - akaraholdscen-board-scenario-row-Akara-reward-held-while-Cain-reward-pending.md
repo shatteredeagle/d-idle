@@ -1,11 +1,11 @@
 ---
 id: TASK-76188
 title: 'akaraholdscen: board scenario row, Akara reward held while Cain reward pending'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:22:00Z'
-updated_date: '2026-12-30T14:42:00Z'
+updated_date: '2026-12-30 15:10'
 labels:
   - bot
   - drill

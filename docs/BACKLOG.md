@@ -2149,6 +2149,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - scenrunext: scenario runner JSONPath filter, falls-over-range assertion, senses tier 3 pre (TASK-76190, merged 2026-12-30, acceptance 0 of 3): not started: card only <!--sg:agent/board-1230a-->
 - corpsescen: corpse death scenario row for corpseretrieve and corpseidea (TASK-76189, merged 2026-12-30, acceptance 1 of 2): Row corpse.stonyfield.death-retrieve (Sorceress and Paladin, seeds 11 to 13, CHEATED setup, label Unverified) added for TASK-4010 and TASK-11400; merged, not verified live. <!--sg:agent/corpsescen-->
 - savepointlog: log the save point deferral reason once per change (TASK-76191, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: savePointStep logs 'save point: deferred' reason=<r> once per reason change (state in loop.saveWhy) <!--sg:agent/savepointlog-->
+- akaraholdscen: board scenario row, Akara reward held while Cain reward pending (TASK-76188, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: board row board.akara-reward-held (Paladin, Sorceress) added with its tiers row and setup golden; offline tests green <!--sg:agent/akaraholdscen-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
