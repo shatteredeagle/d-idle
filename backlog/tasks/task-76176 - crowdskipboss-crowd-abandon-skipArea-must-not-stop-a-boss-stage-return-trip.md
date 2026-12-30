@@ -1,7 +1,7 @@
 ---
 id: TASK-76176
 title: 'crowdskipboss: crowd-abandon skipArea must not stop a boss-stage return trip'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:23:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: TestCrowdAbandonBossRunKeepsArena (Paladin, Sorceress, boss and normal); go test ./internal/bot on the lab
+updated_date: '2026-12-30 03:33'
 ---
 
 ## Description

@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b740c1f2d 12-29 22:59 `Merge agent/crowdskipboss: crowdskipboss: crowd abandon in a boss run keeps the arena and returns to it` (crowdskipboss)
+- 3494492bd7 12-29 22:25 `Merge remote-tracking branch 'origin/main' into agent/crowdskipboss` (-)
 - 23e3e6933d 12-29 21:56 `Merge agent/movelogcause: Merge branch 'main' into movelogcause` (movelogcause)
 - 91f306dc38 12-29 21:56 `Merge agent/bossstagekit: Merge branch 'main' into bossstagekit` (bossstagekit)
 - fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
@@ -417,6 +419,4 @@
 - 867871f823 12-29 21:49 `Merge branch 'main' into crowdportallog` (-)
 - 68782e8130 12-29 21:37 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
 - 31e74cb50d 12-29 21:35 `Merge branch 'main' into doortryctx` (-)
-- aac87b8d15 12-29 21:30 `Merge agent/e2retap: e2retap: card result` (e2retap)
-- d33760b2a0 12-29 21:26 `Merge agent/bosscards: bossretreatgame, gatedoorctx: two design and investigation cards from the E2 evidence` (bosscards)
 <!-- statusgen:end -->
