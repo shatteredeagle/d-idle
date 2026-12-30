@@ -411,6 +411,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
+- 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
 - f96ad6f07a 12-30 03:40 `Merge agent/ammoexitreview: ammoexitreview: hero-lane card for the ammoMeleeExit review and default flip` (ammoexitreview)
 - 8ca9beb62a 12-30 03:33 `Merge agent/lab-cards-1230: armlockblk: card for the Orrery arm start-lock block in tools/agentrun.sh (TASK-76182)` (lab-cards-1230)
 - 258d53c1b2 12-30 02:46 `Merge agent/e2sorcseeds: e2sorcseeds: live check ticked (E2 Sorceress 3640, 3641 Earned)` (e2sorcseeds)
@@ -419,6 +421,4 @@
 - 20410858cb 12-30 01:08 `Merge branch 'main' into crowdskipboss2` (-)
 - af1bb7cb80 12-30 00:51 `Merge agent/g1report: g1report: andyrecert report --exp tallies a manifest experiment` (g1report)
 - 7faa1333ac 12-30 00:11 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
-- efb458f8fb 12-30 00:09 `Merge branch 'main' into doortryctx` (-)
-- 2327a22fb7 12-30 00:05 `Merge agent/bossstagekit: bossstagekit: live check ticked (E2 Sorceress 3606, 3607 Earned)` (bossstagekit)
 <!-- statusgen:end -->
