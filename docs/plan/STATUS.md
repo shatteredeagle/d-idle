@@ -409,6 +409,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- af1bb7cb80 12-30 00:51 `Merge agent/g1report: g1report: andyrecert report --exp tallies a manifest experiment` (g1report)
 - 7faa1333ac 12-30 00:11 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
 - efb458f8fb 12-30 00:09 `Merge branch 'main' into doortryctx` (-)
 - 2327a22fb7 12-30 00:05 `Merge agent/bossstagekit: bossstagekit: live check ticked (E2 Sorceress 3606, 3607 Earned)` (bossstagekit)
@@ -418,5 +419,4 @@
 - 23e3e6933d 12-29 21:56 `Merge agent/movelogcause: Merge branch 'main' into movelogcause` (movelogcause)
 - 91f306dc38 12-29 21:56 `Merge agent/bossstagekit: Merge branch 'main' into bossstagekit` (bossstagekit)
 - fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
-- 2dde12f858 12-29 21:49 `Merge branch 'main' into movelogcause` (-)
 <!-- statusgen:end -->

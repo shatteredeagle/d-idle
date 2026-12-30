@@ -1,7 +1,7 @@
 ---
 id: TASK-76179
 title: 'g1report: andyrecert report tallies a manifest experiment'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T05:41:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: 'andyrecert report --exp DIR tallies a manifest experiment (row, seeds, need N of M, engine from the manifest); verdict GATE G1 (exp) PASS|PARTIAL|FAIL; default unchanged; offline tests, not verified live'
 evidence: 'python3 -I tools/provingground/andyrecert_test.py ok; read-only run on the real Sorceress experiment dir: 8 kills, PASS'
+updated_date: '2026-12-30 05:41'
 ---
 
 ## Description
