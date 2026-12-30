@@ -46,6 +46,17 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- savepointrow: scenario rows for the corpse-deferred save point (TASK-1597) <!--sg:agent/savepointrow-->
+- scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file <!--sg:agent/scenprecorpse-->
+- lifepctrow: two-class lifePct poll rows for sensestarget <!--sg:agent/lifepctrow-->
+- scenrunext: card branch key <!--sg:agent/scenrunext-->
+- Merge branch 'main' into board-1230b <!--sg:agent/board-1230b-->
+- Merge branch 'main' into bulkidscen <!--sg:agent/bulkidscen-->
+- Merge branch 'main' into akaraholdscen <!--sg:agent/akaraholdscen-->
+- Merge branch 'main' into savepointlog <!--sg:agent/savepointlog-->
+- Merge branch 'main' into corpsescen <!--sg:agent/corpsescen-->
+- scenrunext: owns with trailing slash, partial card <!--sg:agent/board-1230a-->
+- brokeseeds: card controls <!--sg:agent/brokeseeds-->
 - brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241) <!--sg:agent/brokefix-->
 - Merge branch 'main' into brokerow <!--sg:agent/brokerow-->
 - brokenoutoftown: investigation done <!--sg:agent/brokenoutoftown-->

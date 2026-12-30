@@ -678,6 +678,16 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.Senses != nil { // the profile of a scenario run is the bot's default one (cmd/d2bot ladderOptions.storeProfile)
+		if err := su.Senses.Seed(p.state, "human", nil, nil); err != nil {
+			return seedOut{}, fmt.Sprintf("senses seed: %v", err)
+		}
+	}
+	if su.Corpse != nil { // the bot reads <instance dir>/deaths.json (internal/paths Instance.Deaths); state is its child
+		if err := su.Corpse.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("corpse seed: %v", err)
+		}
+	}
 	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
 		if err := fillAgain(ctx, c, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)

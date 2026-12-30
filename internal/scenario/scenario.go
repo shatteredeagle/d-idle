@@ -204,6 +204,12 @@ type Pre struct {
 	// beside the hero), so a minion drill starts with its army. Played profile and field start only (the handed-over game
 	// keeps the summons; a saved one would not). The self-check wants at least Min summons standing. The run is CHEATED.
 	Summon []Summon `json:"summon,omitempty"`
+	// Senses opens the senses tiers up to Tier and seeds the Codex with the named monsters in the profile's unlock file
+	// before the bot starts (sensesseed.go; the watcher state, no game write). The run keeps its other labels.
+	Senses *SensesSeed `json:"senses,omitempty"`
+	// Corpse stages one unretrieved death in the bot's death log before the start (corpseseed.go): the bot believes a body
+	// with gear is outstanding, the game holds none. The run is CHEATED, mechanics evidence only.
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
 }
 
 // HandBind is one Pre.Bind row: a skills.txt skill name and the hand ("right", the default, or "left").
@@ -652,6 +658,16 @@ func (s Scenario) Validate() error {
 	if s.Pre.Vault != nil {
 		if err := s.Pre.Vault.Validate(); err != nil {
 			return fmt.Errorf("%s: %w", at, err)
+		}
+	}
+	if s.Pre.Senses != nil {
+		if err := s.Pre.Senses.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.senses: %w", at, err)
+		}
+	}
+	if s.Pre.Corpse != nil {
+		if err := s.Pre.Corpse.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.corpse: %w", at, err)
 		}
 	}
 	if s.Pre.Ether < 0 {

@@ -115,10 +115,13 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 func (r *Runner) savePointStep(ctx context.Context, s *d2.Snapshot, c control) bool {
 	now := r.e.Clock.Now()
 	inPlace := r.savePointInPlace()
-	if ok, _ := r.savePointDueFor(s, c, now, inPlace); !ok {
+	ok, why := r.savePointDueFor(s, c, now, inPlace)
+	l := &r.loop
+	if !ok {
+		r.noteSaveDeferred(why)
 		return false
 	}
-	l := &r.loop
+	l.saveWhy = ""
 	l.saveNext = now.Add(savePointRetry)
 	r.logXPAtRisk("save point")
 	if inPlace {
@@ -163,4 +166,14 @@ func (r *Runner) savePointSaveInPlace(s *d2.Snapshot, now time.Time) {
 	r.ob.savesInPlace++
 	r.obMu.Unlock()
 	r.e.Log.Info("save point: saved in place", "level", s.Player.Level, "ageMin", int(age.Minutes()))
+}
+
+// noteSaveDeferred logs why a save point is held back, once per change of reason, so a guard that defers it for hours
+// (an unretrieved corpse, say) is visible without a line per tick.
+func (r *Runner) noteSaveDeferred(why string) {
+	if why == r.loop.saveWhy {
+		return
+	}
+	r.loop.saveWhy = why
+	r.e.Log.Info("save point: deferred", "reason", why)
 }

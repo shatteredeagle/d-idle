@@ -41,6 +41,8 @@ barbarian.earned-act2	Barbarian	1	0	0	-	-	0	e22749426d4a
 barbarian.level-1-30	Barbarian	1	0	0	-	-	0	e22749426d4a
 belt.refill-after-fight	Paladin	10	45	9	-	-	0	d27b4326c823
 belt.refill-after-fight	Sorceress	10	45	9	-	-	0	690a6849a6f8
+board.akara-reward-held	Paladin	17	80	16	-	-	0	40794d73885b
+board.akara-reward-held	Sorceress	17	80	16	-	-	0	09bc38747939
 board.auto.chain-safe-only	Paladin	17	80	16	-	-	0	aeb3af66dcba
 board.auto.chain-safe-only	Sorceress	17	80	16	-	-	0	bb379f4d1f4f
 board.handin.field-tap	Paladin	17	80	16	-	-	0	2a0ce8de0ce6
@@ -88,6 +90,8 @@ board.two-accepted-chunks	Paladin	17	80	16	-	-	0	b049a1be88d6
 board.two-accepted-chunks	Sorceress	17	80	16	-	-	0	22209587ce56
 board.view.reason-always	Paladin	17	80	16	-	-	0	9fcdd0302ec8
 board.view.reason-always	Sorceress	17	80	16	-	-	0	125e5a80ce7f
+bulkid.cain-trip	Paladin	20	95	19	-	-	0	cef2197a4901
+bulkid.cain-trip	Sorceress	20	95	19	-	-	0	7be44051a624
 cain.cage	Paladin	24	115	23	-	-	0	839ae65a2577
 cain.cage	Sorceress	24	115	23	-	-	0	42154b4119ef
 cain.chain	Paladin	32	155	31	-	-	0	3f7b5927cc84
@@ -255,7 +259,7 @@ level.fresh-act2-sorc-nostaffx	Sorceress	1	0	0	-	-	0	3651563bad70
 level.fresh-andariel-a	Paladin	1	0	0	-	-	0	58949ae2db74
 level.fresh-andariel-amazon-b	Amazon	1	0	0	-	-	0	5e0eb25042ae
 level.fresh-andariel-amazon-b-gs2	Amazon	1	0	0	-	-	0	33b74c546e72
-level.fresh-andariel-amazon-broke	Amazon	8	35	7	-	-	0	7796bb329170
+level.fresh-andariel-amazon-broke	Amazon	8	35	7	-	-	0	fb42f82db55f
 level.fresh-andariel-assassin-b	Assassin	1	0	0	-	-	0	d96d611e8907
 level.fresh-andariel-b	Paladin	1	0	0	-	-	0	82538d894cc9
 level.fresh-andariel-b-andy11	Paladin	1	0	0	-	-	0	0e3a92c578b7

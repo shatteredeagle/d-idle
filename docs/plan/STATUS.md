@@ -411,14 +411,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
-- f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
-- 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
-- 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
-- 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
-- 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
-- 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
-- 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
-- f96ad6f07a 12-30 03:40 `Merge agent/ammoexitreview: ammoexitreview: hero-lane card for the ammoMeleeExit review and default flip` (ammoexitreview)
-- 8ca9beb62a 12-30 03:33 `Merge agent/lab-cards-1230: armlockblk: card for the Orrery arm start-lock block in tools/agentrun.sh (TASK-76182)` (lab-cards-1230)
+- 28048ca0d0 12-30 12:49 `Merge agent/savepointrow: savepointrow: scenario rows for the corpse-deferred save point (TASK-1597)` (savepointrow)
+- 3e5c206d2a 12-30 12:16 `Merge agent/scenprecorpse: scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file` (scenprecorpse)
+- bcb431d19c 12-30 11:58 `Merge branch 'main' into scenprecorpse` (-)
+- ed56723dce 12-30 11:53 `Merge agent/lifepctrow: lifepctrow: two-class lifePct poll rows for sensestarget` (lifepctrow)
+- dadcc2b59b 12-30 11:30 `Merge agent/scenrunext: scenrunext: card branch key` (scenrunext)
+- 8267ada2d7 12-30 10:40 `Merge agent/board-1230b: Merge branch 'main' into board-1230b` (board-1230b)
+- 023805ad5e 12-30 10:37 `Merge branch 'main' into board-1230b` (-)
+- d7511ad4b3 12-30 10:25 `Merge agent/bulkidscen: Merge branch 'main' into bulkidscen` (bulkidscen)
+- 74f3118ec7 12-30 10:22 `Merge branch 'main' into bulkidscen` (-)
+- 1c036e6021 12-30 10:13 `Merge agent/akaraholdscen: Merge branch 'main' into akaraholdscen` (akaraholdscen)
 <!-- statusgen:end -->

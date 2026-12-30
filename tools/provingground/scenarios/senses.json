@@ -1,0 +1,361 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "senses.target.lifepct.paladin",
+   "title": "Senses tier 3, Paladin: a Fallen pack in Blood Moor, GET /api/senses every 5 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/watch/senses.go",
+    "cmd/d2bot/sensesfeed.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Paladin/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     },
+     {
+      "code": "tsc",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "full_life": true,
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 8
+     },
+     {
+      "monster": "fallenshaman1",
+      "n": 2
+     }
+    ],
+    "senses": {
+     "tier": 3,
+     "codex": [
+      "Fallen",
+      "Fallen Shaman"
+     ]
+    }
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "api": [
+     {
+      "after_s": 5,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 10,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 15,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 20,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 25,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 30,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 35,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 40,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 45,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 50,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 55,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 60,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     }
+    ]
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     820,
+     821,
+     822
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run.",
+   "assert": [
+    {
+     "kind": "api_falls",
+     "index": 0,
+     "to_index": 11,
+     "path": "units[target=true].lifePct"
+    },
+    {
+     "kind": "api_reply",
+     "index": 11,
+     "path": "units[target=true].lifePct",
+     "max": 99
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "senses.target.lifepct.sorceress",
+   "title": "Senses tier 3, Sorceress: a Fallen pack in Blood Moor, GET /api/senses every 5 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/watch/senses.go",
+    "cmd/d2bot/sensesfeed.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Sorceress/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     },
+     {
+      "code": "tsc",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "full_life": true,
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 8
+     },
+     {
+      "monster": "fallenshaman1",
+      "n": 2
+     }
+    ],
+    "senses": {
+     "tier": 3,
+     "codex": [
+      "Fallen",
+      "Fallen Shaman"
+     ]
+    }
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "api": [
+     {
+      "after_s": 5,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 10,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 15,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 20,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 25,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 30,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 35,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 40,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 45,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 50,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 55,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 60,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     }
+    ]
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     820,
+     821,
+     822
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run.",
+   "assert": [
+    {
+     "kind": "api_falls",
+     "index": 0,
+     "to_index": 11,
+     "path": "units[target=true].lifePct"
+    },
+    {
+     "kind": "api_reply",
+     "index": 11,
+     "path": "units[target=true].lifePct",
+     "max": 99
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
