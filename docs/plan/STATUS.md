@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
+- 823bab79bb 12-30 09:43 `Merge branch 'main' into corpsescen` (-)
 - 53368394db 12-30 09:41 `Merge agent/board-1230a: scenrunext: owns with trailing slash, partial card` (board-1230a)
 - fcc227f755 12-30 07:34 `Merge agent/brokeseeds: brokeseeds: card controls` (brokeseeds)
 - f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
@@ -420,6 +422,4 @@
 - 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
 - 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
 - 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
-- 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
-- 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
 <!-- statusgen:end -->

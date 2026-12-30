@@ -1,7 +1,7 @@
 ---
 id: TASK-76189
 title: 'corpsescen: corpse death scenario row for corpseretrieve and corpseidea'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:22:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go run ./cmd/d2scenario validate ok; setup-golden regenerated; tools/preflight-local.sh
+updated_date: '2026-12-30 14:43'
 ---
 
 ## Description
