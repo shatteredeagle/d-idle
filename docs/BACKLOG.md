@@ -2140,6 +2140,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - crowdskipboss2: crowd-abandon keeps the boss arena by target, not by the live bossRun flag (TASK-76180, merged 2026-12-30, acceptance 2 of 3): merged, not verified live: crowd abandon keeps the arena (no skipArea, trip returns there) when bossRun or the area is the rt.bossArea of a running/held/parked board chunk ... <!--sg:agent/crowdskipboss2-->
 - e2sorcseeds: eight fresh registered seeds (3640-3647) for the E2 Sorceress from-earned-save row (TASK-76181, merged 2026-12-30, acceptance 2 of 3): Seeds 3640-3647 registered in data/seeds/heldout.d/earned19.json and added to the E2 Sorceress row matrix; merged, not verified live (lane-lab run shows no NO-GO) <!--sg:agent/e2sorcseeds-->
 - armlockblk: add the Orrery arm start-lock block to the top of tools/agentrun.sh (Orrery TASK-367.12) (TASK-76182, merged 2026-12-30, acceptance 0 of 2): not started: card only <!--sg:agent/lab-cards-1230-->
+- ammoexitreview: review the town.ammoMeleeExit meleeExit path, trace the Amazon stash gold drain, decide ammoFirst, prepare the default flip (TASK-76183, merged 2026-12-30, acceptance 0 of 4): not started: card only <!--sg:agent/ammoexitreview-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
