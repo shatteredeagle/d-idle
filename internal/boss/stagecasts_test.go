@@ -18,37 +18,50 @@ func (w castWorld) View(ctx context.Context) (View, error) {
 	return v, err
 }
 
-// Card stageportalfix: the staging cast must not use the last cast (it is the way home). 0 casts: no portal source at all;
-// 1: skipped with a note; 2: staged. Two builds (Paladin, Sorceress).
-func TestStageUpKeepsTheLastCast(t *testing.T) {
+// Cards stageportalfix, bossportals2: the staging cast must leave the door minimum (pullMinTP 2: escape plus way home). With the
+// row's 2 the staging portal needs 3 casts; 0 means the adapter does not count (View.HasTP false here: no portal source). Two
+// builds (Paladin, Sorceress).
+func TestStageUpKeepsTheDoorMinimum(t *testing.T) {
+	skip := "staging portal skipped ("
 	for _, c := range []struct {
 		class string
 		melee bool
-		casts int
-		has   bool
-		stage bool
-		note  string
-	}{
-		{"sorceress", false, 0, false, false, "staging portal skipped (stager"},
-		{"sorceress", false, 1, true, false, "staging portal skipped (one cast left)"},
-		{"sorceress", false, 2, true, true, ""},
-		{"paladin", true, 0, false, false, "staging portal skipped (stager"},
-		{"paladin", true, 1, true, false, "staging portal skipped (one cast left)"},
-		{"paladin", true, 2, true, true, ""},
-	} {
-		d := newDuel(250, 1, 12, c.melee)
-		d.class, d.hasTP = c.class, c.has
-		s := andariel()
-		s.Kite = nil
-		res, err := Run(context.Background(), s, castWorld{d.fake, c.casts}, d, Opts{RetreatForce: true})
-		if err != nil {
-			t.Fatalf("%s %d: %v %v", c.class, c.casts, err, d.log)
+	}{{"sorceress", false}, {"paladin", true}} {
+		for _, k := range []struct {
+			casts int
+			has   bool
+			stage bool
+			note  string
+		}{
+			{0, false, false, skip + "stager"},
+			{1, true, false, skip + "1 casts left, the door needs 2"},
+			{2, true, false, skip + "2 casts left, the door needs 2"},
+			{3, true, true, ""},
+			{4, true, true, ""},
+		} {
+			d := newDuel(250, 1, 12, c.melee)
+			d.class, d.hasTP = c.class, k.has
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, castWorld{d.fake, k.casts}, d, Opts{RetreatForce: true})
+			if err != nil {
+				t.Fatalf("%s %d: %v %v", c.class, k.casts, err, d.log)
+			}
+			if got := d.did("open-portal") > 0; got != k.stage {
+				t.Errorf("%s with %d casts: staged %v, want %v (%v)", c.class, k.casts, got, k.stage, res.Notes)
+			}
+			if k.note != "" && !strings.Contains(strings.Join(res.Notes, "|"), k.note) {
+				t.Errorf("%s with %d casts: no note %q in %v", c.class, k.casts, k.note, res.Notes)
+			}
 		}
-		if got := d.did("open-portal") > 0; got != c.stage {
-			t.Errorf("%s with %d casts: staged %v, want %v (%v)", c.class, c.casts, got, c.stage, res.Notes)
-		}
-		if c.note != "" && !strings.Contains(strings.Join(res.Notes, "|"), c.note) {
-			t.Errorf("%s with %d casts: no note %q in %v", c.class, c.casts, c.note, res.Notes)
+	}
+}
+
+// Card bossportals2 (owner decision 2026-12-30): every row that opens a staging portal holds two scrolls at the door.
+func TestPortalRowsHoldTwoScrollsAtTheDoor(t *testing.T) {
+	for _, e := range encAll {
+		if e.PortalBeforePull && (!e.RefusePull || e.PullMinTP != 2) {
+			t.Errorf("%s: refusePull %v pullMinTP %d, want true 2", e.Boss, e.RefusePull, e.PullMinTP)
 		}
 	}
 }
