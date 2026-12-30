@@ -18,10 +18,8 @@ no_milestone: "follow-up to TASK-76176 from earned E2 evidence"
 branch: agent/crowdskipboss2
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "merged, not verified live: crowd abandon keeps the arena (no skipArea, trip returns there) when bossRun or the area is the rt.bossArea of a running/held/parked board chunk; needs an earned E2 Sorceress rerun with no 'area skipped 37' and no area_banned hold after a crowd abandon in Catacombs 4"
 live_check: "lane-lab earned E2 Sorceress rerun: after a crowd abandon in Catacombs 4 no 'area skipped 37' and no 'area_banned' hold"
 started: 2026-12-30
 owns:
@@ -29,6 +27,7 @@ owns:
   - "internal/bot/loop_test.go"
 exclusive: []
 contracts: []
+evidence: go vet ./internal/bot; lab go test -count=1 -p 1 ./internal/bot; TestCrowdAbandonBoardArenaKeepsArena Paladin+Sorceress
 ---
 
 ## Description
@@ -39,7 +38,7 @@ TASK-76176 keyed the exemption on r.bossRun.Load(); in E2 Sorceress 3603 (pin 03
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Crowd-abandon in the arena of an unfinished board boss chunk (or a boss-runner stage trip) does not skipArea and returns there, also when the boss run already ended
-- [ ] #2 Tests: already-ended boss run case for Paladin and Sorceress; normal crowd-abandon in a non-boss area still skips
+- [x] #1 Crowd-abandon in the arena of an unfinished board boss chunk (or a boss-runner stage trip) does not skipArea and returns there, also when the boss run already ended
+- [x] #2 Tests: already-ended boss run case for Paladin and Sorceress; normal crowd-abandon in a non-boss area still skips
 - [ ] #3 Live check: lane-lab earned E2 Sorceress rerun: after a crowd abandon in Catacombs 4 no 'area skipped 37' and no 'area_banned' hold (live check)
 <!-- AC:END -->
