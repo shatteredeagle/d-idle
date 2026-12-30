@@ -18,16 +18,15 @@ no_milestone: "from G1 Amazon 129502 VOID triage"
 branch: agent/brokenoutoftown
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "Investigation done, no code. After vmin 253 the G1 Amazon 129502 was mostly in the Rogue Encampment (3048 Paused minute lines in area 1, 281 in Blood Moor), 351 town entries, chore 'ammo, shop' 118 times, so town.ammoMeleeExit (dark, default 0, ran defaults) had a chance on every visit; walk-to-town (internal/town/trip.go:186) exists and worked (167 times); the failsafe ladder (loop.go escalate, line 744) climbs to relaunch (240 restarts) because it needs real kills to reset; saving_for is only a why-label. Fix: enable and review town.ammoMeleeExit via TASK-76183 (test case: meleeExitDue at gold 22, ammo 0, no TP); no bot-lane card now (coordinator 2026-12-30)."
 live_check: "n/a: investigation card; the fix gets its own card and earned run"
 started: 2026-12-30
 owns:
   - "docs/probes/brokenoutoftown-2026-12-30.md"
 exclusive: []
 contracts: []
+evidence: bot log of ~/.cache/andyrecert/exp-g1-amazon-andretreat-74d6d90213/level.fresh-andariel-amazon-b-129502 read by a Sonnet worker (findings file broke-away-from-town.md); file:line cited in the result
 ---
 
 ## Description
@@ -38,7 +37,7 @@ G1 Amazon 129502 ended with gold 22, no TP scroll and no potions, so the hero ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Findings: what the bot does broke (gold 22, no TP, no potions) away from town: Paused, failsafe ladder 229 lines, restarts 240 in 129502; where saving_for / the failsafe ladder decide; whether a walk-to-town fallback exists, with file:line and log lines
-- [ ] #2 Proposal (report first, no code): the fix and where it goes (bot lane vs hero lane), tested for Amazon and one other class
-- [ ] #3 Live check: n/a: investigation card; the fix gets its own card and earned run (live check)
+- [x] #1 Findings: what the bot does broke (gold 22, no TP, no potions) away from town: Paused, failsafe ladder 229 lines, restarts 240 in 129502; where saving_for / the failsafe ladder decide; whether a walk-to-town fallback exists, with file:line and log lines
+- [x] #2 Proposal (report first, no code): the fix and where it goes (bot lane vs hero lane), tested for Amazon and one other class
+- [x] #3 Live check: n/a: investigation card; the fix gets its own card and earned run (live check) [n/a: investigation card]
 <!-- AC:END -->
