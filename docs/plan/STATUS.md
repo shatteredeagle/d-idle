@@ -411,6 +411,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
+- f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
+- 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
 - 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
 - 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
 - 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
@@ -418,7 +421,4 @@
 - 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
 - f96ad6f07a 12-30 03:40 `Merge agent/ammoexitreview: ammoexitreview: hero-lane card for the ammoMeleeExit review and default flip` (ammoexitreview)
 - 8ca9beb62a 12-30 03:33 `Merge agent/lab-cards-1230: armlockblk: card for the Orrery arm start-lock block in tools/agentrun.sh (TASK-76182)` (lab-cards-1230)
-- 258d53c1b2 12-30 02:46 `Merge agent/e2sorcseeds: e2sorcseeds: live check ticked (E2 Sorceress 3640, 3641 Earned)` (e2sorcseeds)
-- 9176d556b4 12-30 01:55 `Merge agent/e2sorcseeds: e2sorcseeds: register Sorceress E2 seeds 3640-3647` (e2sorcseeds)
-- edefccb10e 12-30 01:10 `Merge agent/crowdskipboss2: Merge branch 'main' into crowdskipboss2` (crowdskipboss2)
 <!-- statusgen:end -->
