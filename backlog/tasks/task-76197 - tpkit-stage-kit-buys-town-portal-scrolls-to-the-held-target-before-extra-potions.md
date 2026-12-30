@@ -1,7 +1,7 @@
 ---
 id: TASK-76197
 title: 'tpkit: stage kit buys town portal scrolls to the held target before extra potions'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T20:45:00Z'
@@ -27,6 +27,7 @@ owns:
   - "internal/town/chores_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 21:31'
 ---
 
 ## Description
