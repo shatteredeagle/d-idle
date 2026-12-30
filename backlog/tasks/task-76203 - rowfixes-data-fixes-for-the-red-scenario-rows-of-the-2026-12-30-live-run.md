@@ -18,7 +18,7 @@ serves: "evidence"
 branch: agent/rowfixes
 lane: next
 verified: U
-controls: TODO
+controls: "not a measurement: scenario data fixes, never run; setup is CHEATED, no gate reading, no baseline, no claim of play progress"
 result: "savepoint.corpse-inplace knobs written as numbers (string decode BLOCKED all 6); bulkid.cain-trip purse assert dropped (gold is banked); senses lifepct polls 1 s apart; merged, not verified live. Code defects listed in the report: board.akara-reward-held word 0x800e reads Done, corpse rows setup spawn before seeds, reset-first on attached d2d."
 evidence: "go run ./cmd/d2scenario validate ok; setup-golden -write; go test -p 1 -short ./cmd/d2scenario ./internal/scenario; tools/preflight-local.sh"
 owns:
