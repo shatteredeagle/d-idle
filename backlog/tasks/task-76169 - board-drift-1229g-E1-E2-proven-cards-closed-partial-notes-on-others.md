@@ -18,7 +18,7 @@ no_milestone: "board maintenance 2026-12-29"
 branch: agent/board-drift-1229g
 lane: next
 verified: offline
-result: "DONE: closed TASK-25755 and TASK-2190 as verified live on Earned E1/E2 runs; partial notes on 846, 1042, 8330, 6110, 1650 (not verified live)"
+result: "DONE: partial notes added to 25755, 2190, 846, 1042, 8330, 6110 and 1650 from the Earned E1/E2 runs (nothing closed; not verified live)"
 evidence: "lane-bot line-by-line read of run bot logs (table e1sorc-e2-rows.md); check.py clean"
 owns:
   - "backlog/tasks"
