@@ -441,7 +441,9 @@ internal/vaultkeep/sale_test.go  credit-runner  salerelease
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
+tools/agentrun.sh  credit-runner  armlockblk
 tools/agentrun_test.sh  credit-runner  agentttl
+tools/agentrun_test.sh  credit-runner  armlockblk
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
