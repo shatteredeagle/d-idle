@@ -1,7 +1,7 @@
 ---
 id: TASK-414
 title: 'levelplan3: level plan v3 as per-class data (XP table, survival gates, sim)'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-11-14T11:59:00Z'
@@ -15,6 +15,7 @@ dependencies: []
 priority: medium
 ordinal: 251000
 card: "levelplan3"
+verified: live
 owns:
   - "internal/levelplan"
   - "internal/plandata/levelplan-normal.json"
@@ -41,10 +42,10 @@ owns:
   - "internal/watch/testdata/campaign"
 exclusive: []
 contracts: []
-result: "Level plan v3 as data (levelplan-normal.json, internal/levelplan): Paladin active (Blood Moor 1-3, Cold Plains 3-6, Stony Field 5-8, Caves 6-9, Black Marsh 7-11, Dark Wood 8-11, Tamoe 9-13, Jail 1 11-14, Catacombs 2/3 12-18, merc +2 from Tamoe; quests named only), Barbarian and Sorceress review rows; bot Pick uses it for the Paladin. Predicted (I) 20.4k XP clvl 6 at 60 min, 63.8k clvl 10 at 120, 170.6k clvl 14 at 240 (plan v2 12.9k / 27.7k on the same model). B1 melee no-kite; Smith journey 14/16; Paladin Andariel 20/18 (floors 17/15). Build-specific: the Paladin slice table (data). Offline only, NOT verified live. closecards3 Remaining (live): #7 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check one measured fresh Paladin hour against the predicted 60-minute XP. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+result: "VERIFIED LIVE 2026-12-29 (Earned run, level.fresh-act2 Paladin seed 129465, pin 5abf9befd2, Earned per lane-lab, writes after start 0, out ~/.cache/andyrecert/exp-e1-fresh-2026-12-29/level.fresh-act2-129465): 956 'level plan: clvl N -> area' lines; windows match docs/levelplan3.md; clvl 6 at 60.9 min against the plan's 60 (log lines 12661, 26345, 32686, 55810; lane-bot re-read)."
 lane: "next"
 live_check: "compare the newest row of docs/probes/firsthour.md (fresh Paladin, 60 realtime minutes, shipping engine, writes after start 0) with the 60-minute XP predicted by docs/levelplan3.md; success = measured clvl within one level of the plan; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
-evidence: "2026-12-24 verifybatch1, tip 8c98abb7e5: newest row of docs/probes/firsthour.md is 2026-11-14 (build 0.0.261113174258, clvl 5 at 60 min, floor met, target 7), an old engine and not a shipping-engine writes-0 row; no fresh 60-minute row exists to compare against docs/levelplan3.md; stays Verify"
+evidence: "bot log of run 129465 lines 12661/26345/32686/55810, read by lane-bot"
 ---
 
 ## Description
@@ -63,7 +64,7 @@ User go 2026-11-14: rewrite the leveling plan guided by kolbot-SoloPlay, the ARE
 - [x] #4 Bot Pick uses the active class plan (Paladin); other classes keep progression-normal.json
 - [x] #5 Boss findings: B1 melee heroes do not kite Andariel; B2/B3 Smith and Andariel floors in data; B4 Countess listed for the task owner
 - [x] #6 docs/levelplan3.md with V/S/I/U tags and kolbot deviations
-- [ ] #7 Live check: one measured fresh Paladin hour against the predicted 60-minute XP
+- [x] #7 Live check: one measured fresh Paladin hour against the predicted 60-minute XP
 <!-- AC:END -->
 
 Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): newest row of docs/probes/firsthour.md is 2026-11-14 (build 0.0.261113174258, clvl 5 at 60 min, floor met, target 7), an old engine and not a shipping-engine writes-0 row; no fresh 60-minute row exists to compare against docs/levelplan3.md; stays Verify
