@@ -58,7 +58,7 @@ func TestNoPercentRetreatRows(t *testing.T) {
 			if r.yieldLine(life, func(int) int { return 9 }) {
 				t.Errorf("%s life %d: yield fired", c.class, life)
 			}
-			acted, err := r.stageRetreat(context.Background(), View{Life: life * 2, Max: 200, Potions: 0})
+			acted, err := r.stageRetreat(context.Background(), View{Life: life * 2, Max: 200, Potions: 9})
 			if acted || err != nil || r.trips != 0 {
 				t.Errorf("%s life %d: stageRetreat acted %v (%v) trips %d", c.class, life, acted, err, r.trips)
 			}

@@ -142,6 +142,12 @@ type Encounter struct {
 	// PullMinTP is the town portal casts the hero must hold at the door (RefusePull rows); 0 = not checked. A View with HasTP and
 	// TPCasts 0 (an adapter that does not count) passes.
 	PullMinTP int `json:"pullMinTP,omitempty"`
+	// KitMinPotions (card bossstagekit, earned E2 Sorceress 3600: the pull went on with 0 healing potions until the emergency trip
+	// was refused by the crowd guard) is the kit floor of the pull: while fewer healing potions than this are held and a staging
+	// portal trip is left, the hero goes back through the staging portal to restock, whatever noPercentRetreat says, and does not
+	// pull or go on pulling. Town portal scrolls stay the door gate's (PullMinTP): an open staging portal needs no scroll to
+	// retreat. 0 = no floor. Needs retreat portal.
+	KitMinPotions int `json:"kitMinPotions,omitempty"`
 	// RetreatPctTunable (card retreatline) lets the lab knob boss.retreatPct replace RetreatPct of this row only; the knob at 0
 	// (default) keeps the row value.
 	RetreatPctTunable bool `json:"retreatPctTunable,omitempty"`
@@ -151,6 +157,29 @@ type Encounter struct {
 	DoorKnobPotions int `json:"doorKnobPotions,omitempty"`
 	// Modes holds optional per-mode value overrides (encmodes.go, ADR 0035); nil = the row as written for every mode.
 	Modes *EncModes `json:"modes,omitempty"`
+}
+
+// kitShort reports that the kit floor (KitMinPotions) calls for a restock trip now: potions held under the floor, the staging
+// portal open and a trip left.
+func (r *runner) kitShort(e *Encounter, v View) bool {
+	if e == nil || e.KitMinPotions <= 0 || e.Retreat != "portal" || !r.portal || r.trips >= e.MaxTrips || v.Potions >= e.KitMinPotions {
+		return false
+	}
+	_, ok := r.a.(Stager)
+	return ok
+}
+
+// KitFloorFor is the healing potion floor of the boss's enabled row for the hero (0 = none). An unknown boss, or one without
+// an enabled row, is an error naming it: the floor is data and nothing falls back to another class's row.
+func KitFloorFor(boss string, h Hero) (int, error) {
+	e, ok, err := pickEncounter(boss, h)
+	if err != nil {
+		return 0, err
+	}
+	if !ok || !e.Enabled {
+		return 0, fmt.Errorf("encounter %s: no enabled row for class %q", boss, h.Class)
+	}
+	return e.KitMinPotions, nil
 }
 
 // percentRetreat reports that the row retreats on a life percent line.
@@ -318,6 +347,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.DoorKnobPotions < 0 || e.DoorKnobPotions > 16 || e.DoorKnobPotions > 0 && e.CarryAntidotes <= 0 {
 		return fmt.Errorf("encounter %s: doorKnobPotions %d (want 0 to 16, and carryAntidotes > 0)", e.Boss, e.DoorKnobPotions)
+	}
+	if e.KitMinPotions < 0 || e.KitMinPotions > 16 || e.KitMinPotions > 0 && (e.Retreat != "portal" || e.MaxTrips < 1) {
+		return fmt.Errorf("encounter %s: kitMinPotions %d (want 0 to 16, and retreat portal with maxTrips >= 1)", e.Boss, e.KitMinPotions)
 	}
 	if e.PullMinPotionsTunable && !e.RestockVisit {
 		return fmt.Errorf("encounter %s: pullMinPotionsTunable needs restockVisit on", e.Boss)
@@ -720,14 +752,15 @@ func (r *runner) slice() time.Duration {
 // script's own lines (escape, drink, chicken), which stay as the last resort once the trips are used up.
 func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 	e := r.enc
-	if e == nil || !e.percentRetreat() {
+	kit := r.kitShort(e, v)
+	if e == nil || !e.percentRetreat() && !kit {
 		return false, nil
 	}
 	line := e.RetreatPct
 	if r.o.Behaviour {
 		line = e.retreatLine(v)
 	}
-	forced := r.yielded && e.Retreat == "portal" // the fighter ended its slice on this line (yieldLine)
+	forced := r.yielded && e.Retreat == "portal" || kit // the fighter ended its slice on this line (yieldLine), or the kit is short
 	r.yielded = false
 	if v.LifePct() >= line && !forced {
 		return false, nil
@@ -736,7 +769,7 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 		r.decide("hold", fmt.Sprintf("no retreat: boss under %d%%", e.NoRetreatBossPct), v)
 		return false, nil
 	}
-	if e.Retreat == "portal" && r.retreatHeld(e, e.crowdAround(v)) {
+	if e.Retreat == "portal" && !kit && r.retreatHeld(e, e.crowdAround(v)) {
 		r.decide("hold", "retreat held: no progress on the boss since the last trip or the pre-attack cap", v)
 		return false, nil
 	}
@@ -752,8 +785,8 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 		}
 		r.trips++
 		r.phase("stage-retreat")
-		r.note("retreat %d/%d at %d%% life: back to the staging portal", r.trips, e.MaxTrips, v.LifePct())
-		r.decide("retreat", fmt.Sprintf("stage line %d%% (forced %v), trip %d/%d", line, forced, r.trips, e.MaxTrips), v)
+		r.note("retreat %d/%d at %d%% life: back to the staging portal (kit short %v: potions %d of %d)", r.trips, e.MaxTrips, v.LifePct(), kit, v.Potions, e.KitMinPotions)
+		r.decide("retreat", fmt.Sprintf("stage line %d%% (forced %v, kit short %v), trip %d/%d", line, forced, kit, r.trips, e.MaxTrips), v)
 		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
 			r.note("stage goto: %v", err)
 		}
