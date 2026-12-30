@@ -1,7 +1,7 @@
 ---
 id: TASK-76168
 title: 'areaborderreplan: re-plan cancel ''exploring crossed an area border'' fires in bursts (263 in one earned Paladin run)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T00:47:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: log analysis of level.fresh-act2 Paladin 129465 and Sorceress 129467 (~/.cache/andyrecert/exp-e1-fresh-2026-12-29), code read of internal/bot/loop.go, staletarget.go, goal.go, task.go; no code changed
+updated_date: '2026-12-30 01:56'
 ---
 
 ## Description
