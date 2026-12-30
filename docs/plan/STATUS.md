@@ -363,6 +363,7 @@
 | pgscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/cain.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | queuespeedflags | proposed | - | `backlog/tasks/` | - |
 | ckptrows | proposed | - | `tools/provingground/scenarios/evidence.json`<br>`backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md` | - |
+| areaborderreplan | proposed | - | `internal/bot/staletarget.go`<br>`internal/bot/staletarget_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -407,6 +408,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4a0310a28f 12-29 19:51 `Merge agent/areaborderreplan: Merge branch 'main' into areaborderreplan` (areaborderreplan)
+- fd0e75816e 12-29 19:48 `Merge branch 'main' into areaborderreplan` (-)
 - 9ad81278b4 12-29 19:48 `Merge agent/board-drift-1229f: board-drift-1229f: close replan (1143) and levelplan3 (414) on the Earned E1 Paladin run` (board-drift-1229f)
 - 0e9462cb14 12-29 18:33 `Merge agent/clvl18tap: clvl18tap: live check ticked (lab re-run Pal 129481 and Sorc 129480 green, no cap line)` (clvl18tap)
 - b039707aaf 12-29 15:43 `Merge agent/clvl18tap: Merge branch 'main' into clvl18tap` (clvl18tap)
@@ -415,6 +418,4 @@
 - 533b488268 12-29 15:30 `Merge branch 'main' into invgolden` (-)
 - 6548db6077 12-29 15:25 `Merge agent/shipwire: Merge branch 'main' into shipwire` (shipwire)
 - febaad3bbe 12-29 15:22 `Merge branch 'main' into shipwire` (-)
-- fe58618ee3 12-29 15:13 `Merge branch 'main' into invgolden` (-)
-- 84a449c002 12-29 15:04 `Merge agent/wiregoldens6: Merge branch 'main' into wiregoldens6` (wiregoldens6)
 <!-- statusgen:end -->
