@@ -245,12 +245,15 @@ internal/attempt/attempt.go  credit-runner  attemptcause
 internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
+internal/boss/encounter.go  credit-runner  bossportals2
 internal/boss/encounter.go  credit-runner  slsafety
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  andydoorpotions
+internal/boss/encounters.json  credit-runner  bossportals2
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
+internal/boss/stagecasts_test.go  credit-runner  bossportals2
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
 internal/bot/admission.go  credit-runner  archetypesrc
