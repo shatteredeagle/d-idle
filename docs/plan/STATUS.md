@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d21f2405b1 12-30 09:55 `Merge agent/savepointlog: Merge branch 'main' into savepointlog` (savepointlog)
+- 32716fc33b 12-30 09:52 `Merge branch 'main' into savepointlog` (-)
 - 39c5564cb0 12-30 09:47 `Merge agent/corpsescen: Merge branch 'main' into corpsescen` (corpsescen)
 - 823bab79bb 12-30 09:43 `Merge branch 'main' into corpsescen` (-)
 - 53368394db 12-30 09:41 `Merge agent/board-1230a: scenrunext: owns with trailing slash, partial card` (board-1230a)
@@ -420,6 +422,4 @@
 - f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
 - 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
 - 3d4822df8e 12-30 05:04 `Merge agent/brokenoutoftown: brokenoutoftown: investigation done` (brokenoutoftown)
-- 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
-- 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
 <!-- statusgen:end -->

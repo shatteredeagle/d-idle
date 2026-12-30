@@ -1,7 +1,7 @@
 ---
 id: TASK-76191
 title: 'savepointlog: log the save point deferral reason once per change'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:34:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go test -p 1 ./internal/bot -run SavePoint (TestSavePointDeferralLoggedOncePerReason, class 0 and 1)
+updated_date: '2026-12-30 14:52'
 ---
 
 ## Description
