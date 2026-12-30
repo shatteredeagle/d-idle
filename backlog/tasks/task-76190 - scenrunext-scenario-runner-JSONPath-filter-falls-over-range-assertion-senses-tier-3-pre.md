@@ -1,7 +1,7 @@
 ---
 id: TASK-76190
 title: 'scenrunext: scenario runner JSONPath filter, falls-over-range assertion, senses tier 3 pre'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T14:30:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/scenario/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 16:25'
 ---
 
 ## Description
