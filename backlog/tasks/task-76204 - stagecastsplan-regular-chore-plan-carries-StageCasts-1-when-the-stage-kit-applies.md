@@ -1,7 +1,7 @@
 ---
 id: TASK-76204
 title: 'stagecastsplan: regular chore plan carries StageCasts 1 when the stage kit applies'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:27:00Z'
@@ -35,6 +35,7 @@ owns:
   - "internal/bot/contracts.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 23:52'
 ---
 
 ## Description
