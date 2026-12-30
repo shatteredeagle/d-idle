@@ -18,7 +18,7 @@ no_milestone: "scenario data row, lab runs it later"
 branch: agent/brokeseeds
 lane: next
 verified: U
-controls: TODO
+controls: "scenario data only, no run; CHEATED setup (level 8, gold 5, worn short bow, no quiver), mechanics not balance; fresh seeds 6244 6245 (6240 6241 spent); knob town.ammoMeleeExit 1 on; label Unverified; lab runs it later"
 result: "data only, fresh seeds 6244 and 6245 for a mechanics-evidence row; not run"
 evidence: "d2scenario setup-golden -write; go test ./internal/scenario ./cmd/d2scenario; data/seeds/check.py; tools/preflight-local.sh"
 owns:
