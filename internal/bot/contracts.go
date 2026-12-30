@@ -204,6 +204,23 @@ type Cycler interface {
 	NewGame(ctx context.Context, difficulty string) error
 }
 
+// NewGameChecker is the optional second face of a Cycler: false says NewGame cannot work on this backend (an attached
+// d2d cannot be restarted), so callers that plan around a fresh game choose another order instead of failing into it.
+type NewGameChecker interface {
+	CanNewGame() bool
+}
+
+// canNewGame is true unless the Cycler says its backend cannot start a fresh game.
+func canNewGame(c Cycler) bool {
+	if c == nil {
+		return false
+	}
+	if k, ok := c.(NewGameChecker); ok {
+		return k.CanNewGame()
+	}
+	return true
+}
+
 // Corpse recovers the corpse after a softcore death. Optional: the bot has a click-the-spot default (UNVERIFIED).
 type Corpse interface {
 	Retrieve(ctx context.Context, area int, at input.Point) error
