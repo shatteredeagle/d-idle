@@ -14,11 +14,11 @@ priority: medium
 ordinal: 69529000
 card: "brokerow"
 serves: "evidence"
+controls: "scenario data only, no run; CHEATED setup (level 8, gold 5, worn short bow, no quiver), mechanics not balance; seeds 6240 6241; knob town.ammoMeleeExit 1 on; label Unverified; lab runs it later"
 no_milestone: "scenario data row, lab runs it later"
 branch: agent/brokerow
 lane: next
 verified: U
-controls: TODO
 owns:
   - "tools/provingground/scenarios/amazonassassin.json"
   - "tools/provingground/scenarios/tiers.json"
