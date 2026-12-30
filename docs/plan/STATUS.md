@@ -411,6 +411,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fcc227f755 12-30 07:34 `Merge agent/brokeseeds: brokeseeds: card controls` (brokeseeds)
 - f0ca48cffe 12-30 07:04 `Merge agent/brokefix: brokefix: melee exit ignores the start Javelin in the pack (seeds 6240/6241)` (brokefix)
 - f931fd803a 12-30 05:10 `Merge agent/brokerow: Merge branch 'main' into brokerow` (brokerow)
 - 1df3d7f1bf 12-30 05:07 `Merge branch 'main' into brokerow` (-)
@@ -420,5 +421,4 @@
 - 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
 - 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
 - f96ad6f07a 12-30 03:40 `Merge agent/ammoexitreview: ammoexitreview: hero-lane card for the ammoMeleeExit review and default flip` (ammoexitreview)
-- 8ca9beb62a 12-30 03:33 `Merge agent/lab-cards-1230: armlockblk: card for the Orrery arm start-lock block in tools/agentrun.sh (TASK-76182)` (lab-cards-1230)
 <!-- statusgen:end -->

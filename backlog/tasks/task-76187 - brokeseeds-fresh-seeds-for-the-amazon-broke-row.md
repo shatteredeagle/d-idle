@@ -1,7 +1,7 @@
 ---
 id: TASK-76187
 title: 'brokeseeds: fresh seeds for the amazon-broke row'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T12:17:00Z'
@@ -27,6 +27,7 @@ owns:
   - "tools/provingground/golden/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 12:25'
 ---
 
 ## Description
