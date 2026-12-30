@@ -412,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
+- d02bad7320 12-30 16:55 `Merge branch 'main' into barbswarm` (-)
 - dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
+- fd565ab9e4 12-30 16:43 `Merge remote-tracking branch 'origin/main' into agent/barbswarm` (-)
 - e9b19a0bae 12-30 16:31 `Merge remote-tracking branch 'origin/main' into agent/tpkit` (-)
 - 691d438de8 12-30 15:51 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
 - 2908dc6704 12-30 15:49 `Merge branch 'main' into bossportals2` (-)
 - a903d37221 12-30 15:37 `Merge agent/ammoflip: ammoflip: relax town.ammoMeleeExit enable_criteria per owner decision 2026-12-30` (ammoflip)
 - c9fa3dde68 12-30 14:31 `Merge origin/main into ammoflip` (-)
 - 28048ca0d0 12-30 12:49 `Merge agent/savepointrow: savepointrow: scenario rows for the corpse-deferred save point (TASK-1597)` (savepointrow)
-- 3e5c206d2a 12-30 12:16 `Merge agent/scenprecorpse: scenprecorpse: regenerate setup-played golden (senses rows now seed pre.senses); owns += golden file` (scenprecorpse)
-- bcb431d19c 12-30 11:58 `Merge branch 'main' into scenprecorpse` (-)
-- ed56723dce 12-30 11:53 `Merge agent/lifepctrow: lifepctrow: two-class lifePct poll rows for sensestarget` (lifepctrow)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-76198
 title: 'barbswarm: why the Barbarian never kills Andariel (research, docs only)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T20:45:00Z'
@@ -29,6 +29,7 @@ exclusive: []
 contracts: []
 result: "Phase 1 done, docs/barbswarm.md: anim_lock idle is not the discriminator (all classes idle 44 to 70 percent); cause is a power/gold deficit plus the act gate sending a clvl 6 to 19 barbarian into Catacombs L4 and Andariel's adds. Phase 2 not started; not verified live."
 evidence: "zstdcat/jq over exp-g1-bar-andretreat-74d6d90213 seeds 129494/96/97, exp-g1-necro-andretreat-5abf9befd2, exp-g1-pal-2026-12-27; commit in branch agent/barbswarm"
+updated_date: '2026-12-30 21:55'
 ---
 
 ## Description
