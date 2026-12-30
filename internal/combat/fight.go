@@ -234,6 +234,9 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			ft.Starved = st.starved
 			f.fightTick(&ft, st, start, res)
 			f.info(ft.Finish(res))
+			if ctx.Err() != nil {
+				f.info("fight cut by its context", "cause", context.Cause(ctx), "err", err)
+			}
 			f.telemSummaries(st, endSnap)
 			f.addFight(&ft, st, res)
 			f.noteFightEnd(&ft, res, err)
@@ -1171,6 +1174,10 @@ func (f *Fighter) move(ctx context.Context, p input.Point) error {
 		// a failed walk must still cost a tick: under a lockstep clock time only moves on sleeps and steps, and
 		// "no path: empty path" returns at once (live: soakfull seed 11 and runab seed 42 spun here with time frozen)
 		return f.sleep(ctx, ms(f.tune().PollMs))
+	}
+	if err != nil {
+		// the walk was cut by its context (a caller's slice or deadline): say who cut it, telemetry only
+		f.info("move cut", "to", p, "err", err, "cause", context.Cause(ctx))
 	}
 	return err
 }

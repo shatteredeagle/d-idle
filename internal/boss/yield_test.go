@@ -57,7 +57,7 @@ func TestYieldLineFollowsTheRow(t *testing.T) {
 		}
 		// the runner acts on the fighter's word even when its own view has the hero above the line (healed by a potion since)
 		d.life = d.max
-		acted, err := r.stageRetreat(context.Background(), View{Life: d.max, Max: d.max})
+		acted, err := r.stageRetreat(context.Background(), View{Life: d.max, Max: d.max, Potions: 9})
 		if err != nil || acted != c.wantForcedAct {
 			t.Errorf("%s life %d crowd %d: stageRetreat after the yield acted %v (%v), want %v", c.class, c.life, c.crowd, acted, err, c.wantForcedAct)
 		}
