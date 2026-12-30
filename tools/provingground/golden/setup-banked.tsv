@@ -88,6 +88,8 @@ board.two-accepted-chunks	Paladin	17	80	16	-	-	0	b049a1be88d6
 board.two-accepted-chunks	Sorceress	17	80	16	-	-	0	22209587ce56
 board.view.reason-always	Paladin	17	80	16	-	-	0	9fcdd0302ec8
 board.view.reason-always	Sorceress	17	80	16	-	-	0	125e5a80ce7f
+bulkid.cain-trip	Paladin	20	95	19	-	-	0	cef2197a4901
+bulkid.cain-trip	Sorceress	20	95	19	-	-	0	7be44051a624
 cain.cage	Paladin	24	115	23	-	-	0	839ae65a2577
 cain.cage	Sorceress	24	115	23	-	-	0	42154b4119ef
 cain.chain	Paladin	32	155	31	-	-	0	3f7b5927cc84
