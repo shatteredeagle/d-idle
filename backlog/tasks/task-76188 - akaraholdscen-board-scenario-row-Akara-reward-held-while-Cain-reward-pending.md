@@ -27,6 +27,7 @@ controls: TODO
 owns:
   - "tools/provingground/scenarios/board.json"
   - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive: []
 contracts: []
 ---
