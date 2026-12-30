@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- fightenderr: card for end=error fight ends with hostiles left <!--sg:agent/fightenderr-->
 - board-drift-1229g: keep 25755 and 2190 in Verify (open boxes not run); notes only <!--sg:agent/board-drift-1229g-->
 - Merge branch 'main' into areaborderreplan <!--sg:agent/areaborderreplan-->
 - board-drift-1229f: close replan (1143) and levelplan3 (414) on the Earned E1 Paladin run <!--sg:agent/board-drift-1229f-->
