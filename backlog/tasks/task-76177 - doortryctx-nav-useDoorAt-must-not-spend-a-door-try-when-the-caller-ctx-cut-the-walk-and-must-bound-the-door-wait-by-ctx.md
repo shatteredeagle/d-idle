@@ -1,7 +1,7 @@
 ---
 id: TASK-76177
 title: 'doortryctx: nav useDoorAt must not spend a door try when the caller ctx cut the walk, and must bound the door wait by ctx'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:23:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "go test -count=1 -p 1 ./internal/nav on the lab: ok; go vet ./internal/nav clean"
+updated_date: '2026-12-30 02:35'
 ---
 
 ## Description
