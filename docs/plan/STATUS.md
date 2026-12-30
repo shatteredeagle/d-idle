@@ -368,6 +368,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | bossportals2 | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/stagecasts_test.go` | - |
+| andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -412,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 25f80b2d83 12-30 18:13 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
+- 31de0d3b04 12-30 18:10 `Merge branch 'main' into andgatehold` (-)
 - fdfc0f88b1 12-30 17:01 `Merge agent/tpstage: Merge branch 'main' into tpstage` (tpstage)
 - 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
 - a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
@@ -420,6 +423,4 @@
 - dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
 - fd565ab9e4 12-30 16:43 `Merge remote-tracking branch 'origin/main' into agent/barbswarm` (-)
 - e9b19a0bae 12-30 16:31 `Merge remote-tracking branch 'origin/main' into agent/tpkit` (-)
-- 691d438de8 12-30 15:51 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
-- 2908dc6704 12-30 15:49 `Merge branch 'main' into bossportals2` (-)
 <!-- statusgen:end -->
