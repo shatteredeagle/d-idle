@@ -26,6 +26,9 @@ owns:
   - "internal/boss/stagecasts_test.go"
 exclusive: []
 contracts: []
+result: "not started: card only (owner decision 2026-12-30, scoped by lane-bot). Depends on the hero card for the shop side; not verified live."
+partial: true
+partial_reason: "card only; code waits for the hero shop card (stage kit buys the scrolls first)"
 ---
 
 ## Description
