@@ -411,6 +411,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 904b44353e 12-30 05:04 `Merge agent/crowdskipboss: crowdskipboss: live check ticked (check run 129512)` (crowdskipboss)
 - 4a741bd4ce 12-30 05:04 `Merge agent/crowdskipboss2: crowdskipboss2: live check ticked (check run 129512)` (crowdskipboss2)
 - 6477bc61d4 12-30 04:58 `Merge agent/ammoexitreview2: Merge branch 'main' into ammoexitreview2` (ammoexitreview2)
 - 81d059f058 12-30 04:56 `Merge branch 'main' into ammoexitreview2` (-)
@@ -420,5 +421,4 @@
 - 9176d556b4 12-30 01:55 `Merge agent/e2sorcseeds: e2sorcseeds: register Sorceress E2 seeds 3640-3647` (e2sorcseeds)
 - edefccb10e 12-30 01:10 `Merge agent/crowdskipboss2: Merge branch 'main' into crowdskipboss2` (crowdskipboss2)
 - 20410858cb 12-30 01:08 `Merge branch 'main' into crowdskipboss2` (-)
-- af1bb7cb80 12-30 00:51 `Merge agent/g1report: g1report: andyrecert report --exp tallies a manifest experiment` (g1report)
 <!-- statusgen:end -->
