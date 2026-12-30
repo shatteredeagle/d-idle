@@ -18,10 +18,8 @@ no_milestone: "scenario data row, lab runs it later"
 branch: agent/bulkidscen
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "merged, not verified live: one Proving Ground row bulkid.cain-trip (Cain trip, policy 1) as data, with tiers entry and golden lines; scroll path and Ether payer rows left for after its first run"
 live_check: "run bulkid.cain-trip on a lab slot unmeasured: grep 'bulkid trip' in the bot log shows identified>=1 and no 'bulkid scrolls' with bought>=1"
 started: 2026-12-30
 controls: TODO
@@ -31,6 +29,7 @@ owns:
   - "tools/provingground/golden/"
 exclusive: []
 contracts: []
+evidence: go run ./cmd/d2scenario validate; setup-golden -write; go test -p 1 -short -count=1 ./cmd/d2scenario ./internal/scenario; tools/preflight-local.sh
 ---
 
 ## Description
@@ -41,7 +40,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 row bulkid.cain-trip added (Cain trip, policy 1) with tiers entry and golden line
-- [ ] #2 scenario validate, runner tests and preflight clean
+- [x] #1 row bulkid.cain-trip added (Cain trip, policy 1) with tiers entry and golden line
+- [x] #2 scenario validate, runner tests and preflight clean
 - [ ] #3 Live check: run bulkid.cain-trip on a lab slot unmeasured: grep 'bulkid trip' in the bot log shows identified>=1 and no 'bulkid scrolls' with bought>=1 (live check)
 <!-- AC:END -->
