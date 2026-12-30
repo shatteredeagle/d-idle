@@ -23,6 +23,7 @@ result: 'merged, not verified live: pre.spawn lines go to Setup.SpawnVerbs, sent
 owns:
   - "internal/scenario/"
   - "tools/provingground/golden/"
+  - "cmd/d2scenario/run.go"
 evidence: "go test -short -count=1 -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write reviewed; TestSpawnAfterSeedsBeforeLife"
 exclusive: []
 contracts: []
