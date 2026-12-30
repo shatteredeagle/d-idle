@@ -1,7 +1,7 @@
 ---
 id: TASK-76178
 title: 'movelogcause: move log in combat fight.go carries the context cause'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:24:00Z'
@@ -31,6 +31,7 @@ owns:
   - "backlog/tasks/task-76170 - fightenderr-23-of-64-Andariel-arena-fights-ended-enderror-with-hostiles-left-castfirst.go-318.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 02:49'
 ---
 
 ## Description
