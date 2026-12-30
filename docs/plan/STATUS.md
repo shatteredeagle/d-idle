@@ -409,7 +409,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 91f306dc38 12-29 21:56 `Merge agent/bossstagekit: Merge branch 'main' into bossstagekit` (bossstagekit)
 - fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
+- 4fad42f84e 12-29 21:49 `Merge branch 'main' into bossstagekit` (-)
 - 867871f823 12-29 21:49 `Merge branch 'main' into crowdportallog` (-)
 - 68782e8130 12-29 21:37 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
 - 31e74cb50d 12-29 21:35 `Merge branch 'main' into doortryctx` (-)
@@ -417,6 +419,4 @@
 - d33760b2a0 12-29 21:26 `Merge agent/bosscards: bossretreatgame, gatedoorctx: two design and investigation cards from the E2 evidence` (bosscards)
 - 3380bce7d8 12-29 21:16 `Merge agent/fightenderr2: Merge branch 'main' into fightenderr2` (fightenderr2)
 - 3d7b00a9ab 12-29 21:13 `Merge branch 'main' into fightenderr2` (-)
-- cd786e39be 12-29 21:02 `Merge agent/fightenderr: fightenderr: card for end=error fight ends with hostiles left` (fightenderr)
-- 924ba0c2d5 12-29 21:02 `Merge agent/areaborderreplan: areaborderreplan: justified no-fix, numbers corrected (0.015 percent)` (areaborderreplan)
 <!-- statusgen:end -->

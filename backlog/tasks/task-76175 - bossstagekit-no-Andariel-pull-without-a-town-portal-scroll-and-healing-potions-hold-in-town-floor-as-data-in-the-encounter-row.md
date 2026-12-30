@@ -1,7 +1,7 @@
 ---
 id: TASK-76175
 title: 'bossstagekit: no Andariel pull without a town-portal scroll and healing potions: hold in town (floor as data in the encounter row)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:22:00Z'
@@ -33,6 +33,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "go test -count=1 -p 1 ./internal/boss ./internal/bot on the lab: ok; TestKitFloorRetreat (Paladin, Sorceress), TestKitFloorNeedsATrip, TestKitFloorUnknownEncounter, TestKitFloorValidation"
+updated_date: '2026-12-30 02:49'
 ---
 
 ## Description
