@@ -165,6 +165,8 @@ cmd/effcfg/main.go  credit-runner  classhash
 cmd/effcfg/main.go  credit-runner  effcfghelp
 cmd/leakcheck/main.go  credit-runner  leakwords
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
+data/darklaunch/town.ammoFirst.json  credit-runner  ammoexitreview
+data/darklaunch/town.ammoMeleeExit.json  credit-runner  ammoexitreview
 data/doorbench/variants.json  credit-runner  arenarow
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
@@ -335,6 +337,7 @@ internal/env/tuning_respec.go  credit-runner  slrespecon
 internal/env/tuning_route.go  credit-runner  census2-bot
 internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census2-bot
+internal/env/tuning_town.go  credit-runner  ammoexitreview
 internal/env/tuning_town.go  credit-runner  census1-hero
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
@@ -425,6 +428,7 @@ internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc
+internal/town/ammo.go  credit-runner  ammoexitreview
 internal/town/ammo_test.go  credit-runner  amazonslammo
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
@@ -436,6 +440,7 @@ internal/town/portalverb.go  credit-runner  portalio
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
+internal/town/supplypolicy.json  credit-runner  ammoexitreview
 internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
 tools/agentreap.sh  credit-runner  agentttl
