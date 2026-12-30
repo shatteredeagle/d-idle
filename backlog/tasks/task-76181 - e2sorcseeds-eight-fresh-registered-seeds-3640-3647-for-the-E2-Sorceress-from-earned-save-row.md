@@ -1,7 +1,7 @@
 ---
 id: TASK-76181
 title: 'e2sorcseeds: eight fresh registered seeds (3640-3647) for the E2 Sorceress from-earned-save row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T06:47:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "python3 -I data/seeds/check.py ok; go run ./cmd/d2scenario setup-golden ok; collision check against all heldout.d files and seed-ledger.jsonl: none"
+updated_date: '2026-12-30 06:48'
 ---
 
 ## Description
