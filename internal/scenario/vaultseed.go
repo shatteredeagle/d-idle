@@ -373,28 +373,99 @@ func (r Resolver) invID(expr string, list func(map[string]json.RawMessage) ([]js
 
 // ---- reading JSON replies ----
 
-// JSONPath reads a dotted path (a.b.0.c) out of a JSON document; ok is false when the path does not exist.
+// JSONPath reads a dotted path (a.b.0.c) out of a JSON document; ok is false when the path does not exist. A segment may
+// carry a filter, units[target=true].lifePct: the list is searched for the first element whose field key equals the value
+// (true, false, null, a number, a "quoted" string or a bare string).
 func JSONPath(doc []byte, path string) (v any, ok bool) {
 	if json.Unmarshal(doc, &v) != nil {
 		return nil, false
 	}
-	for _, p := range strings.Split(path, ".") {
-		switch x := v.(type) {
-		case map[string]any:
-			if v, ok = x[p]; !ok {
-				return nil, false
-			}
-		case []any:
-			i, err := strconv.Atoi(p)
-			if err != nil || i < 0 || i >= len(x) {
-				return nil, false
-			}
-			v = x[i]
-		default:
+	for _, p := range splitPath(path) {
+		name, fkey, fval, filtered, err := parseSegment(p)
+		if err != nil {
 			return nil, false
+		}
+		if name != "" {
+			var found bool
+			if v, found = step(v, name); !found {
+				return nil, false
+			}
+		}
+		if filtered {
+			list, isList := v.([]any)
+			if !isList {
+				return nil, false
+			}
+			v, ok = nil, false
+			for _, el := range list { // the first element whose field matches
+				if f, has := el.(map[string]any); has && jsonEqual(f[fkey], fval) {
+					v, ok = el, true
+					break
+				}
+			}
+			if !ok {
+				return nil, false
+			}
 		}
 	}
 	return v, true
+}
+
+// step takes one name or index out of a decoded JSON value.
+func step(v any, p string) (any, bool) {
+	switch x := v.(type) {
+	case map[string]any:
+		r, ok := x[p]
+		return r, ok
+	case []any:
+		i, err := strconv.Atoi(p)
+		if err != nil || i < 0 || i >= len(x) {
+			return nil, false
+		}
+		return x[i], true
+	}
+	return nil, false
+}
+
+// splitPath splits a path at the dots that are not inside a [filter] (a filter value may be a decimal number).
+func splitPath(path string) []string {
+	var out []string
+	depth, start := 0, 0
+	for i, c := range path {
+		switch c {
+		case '[':
+			depth++
+		case ']':
+			depth--
+		case '.':
+			if depth == 0 {
+				out = append(out, path[start:i])
+				start = i + 1
+			}
+		}
+	}
+	return append(out, path[start:])
+}
+
+// parseSegment reads "name" or "name[key=value]" (name may be empty: a filter on the list reached so far). The value is
+// true, false, null, a number, a "quoted" string or else a bare string.
+func parseSegment(p string) (name, key string, val any, filtered bool, err error) {
+	i := strings.IndexByte(p, '[')
+	if i < 0 {
+		return p, "", nil, false, nil
+	}
+	if !strings.HasSuffix(p, "]") {
+		return "", "", nil, false, fmt.Errorf("path segment %q: unclosed filter", p)
+	}
+	kv := p[i+1 : len(p)-1]
+	k, raw, ok := strings.Cut(kv, "=")
+	if !ok || k == "" {
+		return "", "", nil, false, fmt.Errorf("path segment %q: filter wants key=value", p)
+	}
+	if json.Unmarshal([]byte(raw), &val) != nil {
+		val = raw
+	}
+	return p[:i], k, val, true, nil
 }
 
 // jsonEqual compares two decoded JSON values (numbers as float64, as encoding/json decodes them).
