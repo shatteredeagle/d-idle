@@ -28,7 +28,7 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
-evidence: "python3 -I data/seeds/check.py ok; go run ./cmd/d2scenario setup-golden ok; collision check against all heldout.d files and seed-ledger.jsonl: none"
+evidence: "python3 -I data/seeds/check.py ok; go run ./cmd/d2scenario setup-golden ok; collision check against all heldout.d files and seed-ledger.jsonl: none; lab runs ~/.cache/e2-out/d-arena.andariel.sorceress.from-earned-save-3640 and -3641 (label_basis seed_registered true, writes after start 0)"
 updated_date: '2026-12-30 06:48'
 ---
 
@@ -42,5 +42,5 @@ The eight seeds of earned16.json (3600-3607) are all used or VOID; lane-lab need
 <!-- AC:BEGIN -->
 - [x] #1 earned19.json registers 3640-3647 for sorc-from-earned-save before any run; none of them is in any other heldout.d file or the seed ledger
 - [x] #2 arena.andariel.sorceress.from-earned-save matrix lists the new seeds; seed checker and setup golden green; preflight clean
-- [ ] #3 Live check: lane-lab runs the E2 Sorceress rerun on new seeds without NO-GO unregistered (live check)
+- [x] #3 Live check: lane-lab runs the E2 Sorceress rerun on new seeds without NO-GO unregistered (live check)
 <!-- AC:END -->
