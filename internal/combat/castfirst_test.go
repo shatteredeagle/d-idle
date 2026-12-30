@@ -3,6 +3,8 @@ package combat
 import (
 	"bytes"
 	"context"
+	"errors"
+	"fmt"
 	"log/slog"
 	"strings"
 	"testing"
@@ -184,5 +186,33 @@ func TestFightTickRetreatKeyOnlyWhenDecided(t *testing.T) {
 	h.f.fightTick(&FightTelemetry{}, st, h.f.now(), ClearResult{})
 	if !strings.Contains(buf.String(), "retreat=crowd") {
 		t.Fatalf("decided retreat missing:\n%s", buf.String())
+	}
+}
+
+// noteEnd names a cancelled or timed-out run "aborted", keeps real errors as "error" and leaves the survival ends alone.
+// It reads no class data (nil snapshot), so the same table runs on the default build and a bare fighter.
+func TestNoteEndAborted(t *testing.T) {
+	cases := []struct {
+		err  error
+		want string
+	}{
+		{context.Canceled, "aborted"},
+		{context.DeadlineExceeded, "aborted"},
+		{fmt.Errorf("nav leg: %w", context.DeadlineExceeded), "aborted"},
+		{errors.New("boom"), "error"},
+		{ErrDead, "dead"},
+		{ErrChicken, "chicken"},
+		{ErrTownPortal, "townPortal"},
+		{nil, "cleared"},
+	}
+	for _, build := range []string{"sorceress", "paladin"} {
+		f := newHarness(t).f
+		for _, c := range cases {
+			var ft FightTelemetry
+			f.noteEnd(&ft, &fightState{}, fightSpec{}, nil, c.err)
+			if ft.End != c.want {
+				t.Errorf("%s: err %v: End = %q, want %q", build, c.err, ft.End, c.want)
+			}
+		}
 	}
 }
