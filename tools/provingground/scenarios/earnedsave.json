@@ -46,6 +46,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "sisters_to_the_slaughter",
+    "tap_retry_min": 15,
     "build": "sorceress_leveling_vitfirst"
    },
    "budget": {
@@ -112,6 +113,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "sisters_to_the_slaughter",
+    "tap_retry_min": 15,
     "build": "sololeveling_paladin_start"
    },
    "budget": {
