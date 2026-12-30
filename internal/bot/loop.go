@@ -18,6 +18,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/launch"
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/task"
 	"d2lod-bot/internal/town"
@@ -1074,10 +1075,11 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 		r.loop.trip = &trip{plan: r.fullChores("emergency town portal"), returnTo: area, stage: 0, emergency: true}
 	case SafetyCrowdAbandon:
 		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd.
-		// A running board boss script (bossRun) is the exception: its arena is the goal, and the skip made the planner
-		// never go back (E2 Sorceress 3600), so the trip returns there after the chores.
+		// A board boss arena is the exception: it is the goal, and the skip made the planner never go back (E2 Sorceress
+		// 3600), so the trip returns there after the chores. The target decides, not the live bossRun flag: in E2
+		// Sorceress 3603 the run had already ended when the abandon fired (card crowdskipboss2).
 		returnTo := 0
-		if r.bossRun.Load() {
+		if r.isBossArena(area) {
 			returnTo = area
 		} else {
 			r.skipArea(area, r.navSkip()*4, whyRoute)
@@ -1091,6 +1093,34 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 		r.e.Log.Warn(crowdAbandonLine(pc), "area", area, "name", r.areaName(area))
 		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: returnTo, stage: 0, emergency: true}
 	}
+}
+
+// isBossArena reports whether area is where the bot is working a boss: a boss script is running, or the area is the
+// boss area (rt.bossArea, from the margin query) of a board chunk whose run is unfinished (running, held or parked, so
+// a retry comes back here). A finished, awaiting or stopped chunk and a chunk with no run do not count.
+func (r *Runner) isBossArena(area int) bool {
+	if area == 0 {
+		return false
+	}
+	if r.bossRun.Load() {
+		return true
+	}
+	rt := r.qbRT()
+	if rt == nil || !r.questBoardOn() {
+		return false
+	}
+	runs := rt.exec.SMRuns() // reads the plan file and takes rt.mu itself: never under rt.mu
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	for k, run := range runs {
+		switch run.Status {
+		case questboard.RunRunning, questboard.RunHeld, questboard.RunParked:
+			if rt.bossArea[k] == area {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // crowdAbandonLine words the crowd-abandon log line. carryOut returned nil, so the cast went out; whether the portal
