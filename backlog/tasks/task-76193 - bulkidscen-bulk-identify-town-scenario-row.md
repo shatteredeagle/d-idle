@@ -22,7 +22,7 @@ verified: offline
 result: "merged, not verified live: one Proving Ground row bulkid.cain-trip (Cain trip, policy 1) as data, with tiers entry and golden lines; scroll path and Ether payer rows left for after its first run"
 live_check: "run bulkid.cain-trip on a lab slot unmeasured: grep 'bulkid trip' in the bot log shows identified>=1 and no 'bulkid scrolls' with bought>=1"
 started: 2026-12-30
-controls: TODO
+controls: "scenario data only, no run; CHEATED setup (level 20, gold 2000, Cain quest word 8209, four unid pack jewelry items), mechanics not balance; seeds 11 3; knob identify.policy 1; run must be unmeasured (D2BOT_RUN unset); label Unverified; lab runs it later"
 owns:
   - "tools/provingground/scenarios/bulkid.json"
   - "tools/provingground/scenarios/tiers.json"
