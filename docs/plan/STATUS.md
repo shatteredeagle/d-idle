@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7faa1333ac 12-30 00:11 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
+- efb458f8fb 12-30 00:09 `Merge branch 'main' into doortryctx` (-)
 - 2327a22fb7 12-30 00:05 `Merge agent/bossstagekit: bossstagekit: live check ticked (E2 Sorceress 3606, 3607 Earned)` (bossstagekit)
 - 0b44483520 12-30 00:05 `Merge agent/crowdportallog: crowdportallog: live check ticked (E2 Sorceress 3606, 3607 Earned)` (crowdportallog)
 - 6b740c1f2d 12-29 22:59 `Merge agent/crowdskipboss: crowdskipboss: crowd abandon in a boss run keeps the arena and returns to it` (crowdskipboss)
@@ -417,6 +419,4 @@
 - 91f306dc38 12-29 21:56 `Merge agent/bossstagekit: Merge branch 'main' into bossstagekit` (bossstagekit)
 - fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
 - 2dde12f858 12-29 21:49 `Merge branch 'main' into movelogcause` (-)
-- 4fad42f84e 12-29 21:49 `Merge branch 'main' into bossstagekit` (-)
-- 867871f823 12-29 21:49 `Merge branch 'main' into crowdportallog` (-)
 <!-- statusgen:end -->
