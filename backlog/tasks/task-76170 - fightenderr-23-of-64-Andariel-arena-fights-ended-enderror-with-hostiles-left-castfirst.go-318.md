@@ -20,7 +20,7 @@ lane: next
 verify: live
 verified: U
 evidence: "go test -p 1 ./internal/combat (TestNoteEndAborted); E2 run 3610 bot.log: all 23 end=error fights before the Andariel kill at 20:32:48.8"
-result: "noteEnd now labels a cancelled or deadline-exceeded ctx end=aborted instead of error (telemetry only, no play change; not verified live). Root cause of the ctx deadline inside fights (a step or nav-leg ctx passed into Kill) is outside this card: see report."
+result: "CORRECTION: the 23 end=error fights are not a combat defect. The boss runner's 1000 ms Attack slice (internal/boss/encounter.go:710, cmd/d2bot/boss.go:281) ends the fight; mapKillErr treats a slice end as nil, so it was the normal approach mislabelled end=error. The label is fixed by fightenderr2 (noteEnd now says end=aborted, merged #4668); telemetry only, no play change, not verified live."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab earned arena.andariel.paladin and sorceress from-earned-save: count of fight ends with end=error and remaining>0, against the baseline of 23 of 64 fights in run 3610 (~/.cache/e2-out/arena.andariel.paladin.from-earned-save-3610)"
