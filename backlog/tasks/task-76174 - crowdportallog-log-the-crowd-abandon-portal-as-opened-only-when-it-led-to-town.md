@@ -1,7 +1,7 @@
 ---
 id: TASK-76174
 title: 'crowdportallog: log the crowd-abandon portal as opened only when it led to town'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:22:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go test -count=1 -p 1 ./internal/bot (lab, ok 270s); TestCrowdAbandonLine
+updated_date: '2026-12-30 02:49'
 ---
 
 ## Description

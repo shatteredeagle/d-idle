@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
+- 867871f823 12-29 21:49 `Merge branch 'main' into crowdportallog` (-)
 - 68782e8130 12-29 21:37 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
 - 31e74cb50d 12-29 21:35 `Merge branch 'main' into doortryctx` (-)
 - aac87b8d15 12-29 21:30 `Merge agent/e2retap: e2retap: card result` (e2retap)
@@ -417,6 +419,4 @@
 - 3d7b00a9ab 12-29 21:13 `Merge branch 'main' into fightenderr2` (-)
 - cd786e39be 12-29 21:02 `Merge agent/fightenderr: fightenderr: card for end=error fight ends with hostiles left` (fightenderr)
 - 924ba0c2d5 12-29 21:02 `Merge agent/areaborderreplan: areaborderreplan: justified no-fix, numbers corrected (0.015 percent)` (areaborderreplan)
-- 60c0282f6b 12-29 20:57 `Merge agent/board-drift-1229g: board-drift-1229g: keep 25755 and 2190 in Verify (open boxes not run); notes only` (board-drift-1229g)
-- 4a0310a28f 12-29 19:51 `Merge agent/areaborderreplan: Merge branch 'main' into areaborderreplan` (areaborderreplan)
 <!-- statusgen:end -->
