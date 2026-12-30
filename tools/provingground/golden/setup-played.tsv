@@ -108,5 +108,5 @@ rc.stand-ok.fallen	Barbarian	30	0	0	Frenzy	left	33	e3ca0757a961
 rc.stand-ok.fallen	Sorceress	30	0	0	Blizzard	left	33	b9b671c39941
 rerun.act2.cube.hubs	Paladin	24	0	0	Blessed Hammer	left	27	96b4635b1bc5
 rerun.act2.cube.hubs	Sorceress	24	0	0	Fire Bolt	left	27	fea3603f3119
-senses.target.lifepct.paladin	Paladin	10	0	0	Attack	left	13	591ce8fc3d4a
-senses.target.lifepct.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	57a5e5979462
+senses.target.lifepct.paladin	Paladin	10	0	0	Attack	left	13	8a70a2a01d46
+senses.target.lifepct.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	c00f6c7f3075

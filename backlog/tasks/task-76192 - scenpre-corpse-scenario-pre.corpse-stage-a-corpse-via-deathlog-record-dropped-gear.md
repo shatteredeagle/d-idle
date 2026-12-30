@@ -24,6 +24,7 @@ evidence: 'go test -p 1 ./internal/scenario ./cmd/d2scenario (TestCorpseSeed*, T
 owns:
   - "internal/scenario/"
   - "cmd/d2scenario/"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
