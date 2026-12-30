@@ -25,7 +25,7 @@ func TestInterpretLiveWords(t *testing.T) {
 		w    uint16
 		want Status
 	}{
-		{0x0000, Needed}, {0x0001, Done}, {0x8001, Done}, {0x000c, Started}, {0x0010, Started}, {0x0004, Started}, {0x1000, Needed},
+		{0x0000, Needed}, {0x0001, Done}, {0x8001, Done}, {0x800e, Started}, {0x8002, Needed}, {0x0001 | 0x0002, Done}, {0x000c, Started}, {0x0010, Started}, {0x0004, Started}, {0x1000, Needed},
 	}
 	for _, c := range cases {
 		if got, _ := Interpret(c.w); got != c.want {
@@ -416,6 +416,19 @@ func TestAkaraTalkSubmenuFollowsTheQuestState(t *testing.T) {
 		}
 		if want := fmt.Sprintf("choose 0/%d Talk", c.wantRow); d.Calls[1] != want {
 			t.Errorf("case %d: first click %q, want %q", i, d.Calls[1], want)
+		}
+	}
+}
+
+// A word the game rewrote with bit 15 on Save and Exit while the reward is still waiting (0x800e, the
+// board.akara-reward-held row after a relaunch) must read as pending, not done. Class-independent: the quest
+// word has no class bit, so the Sorceress and Paladin heroes share this reading.
+func TestBit15WithRewardPendingIsNotDone(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		r := NewReader(memWith(0, map[string]uint16{"search_for_cain": 0x800e}))
+		got := r.Quest(0, "search_for_cain")
+		if got.Status == Done || !got.Pending {
+			t.Errorf("%s: 0x800e = %+v, want not done and pending", class, got)
 		}
 	}
 }

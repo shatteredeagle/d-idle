@@ -35,8 +35,11 @@ const (
 // Radament (word 9, V decomp63 B4): his kill sets bits 1, 5, 13 (0x2022), not bit 0; only Atma's thanks sets bit 0.
 func Interpret(w uint16) (st Status, pending bool) {
 	pending = w&saves.QRewardPending != 0
+	// Bit 15 ("completed before") is set by the game on Save and Exit while the reward is still waiting:
+	// 0x800e, 0x8002 (V live, docs/progression/results.md TOWNFIX-1: word 41 reads 0x8002/0xa002 with the
+	// reward unclaimed). Only bit 0 says the reward was taken, so bit 15 with bit 1 set is not Done.
 	switch {
-	case w&(saves.QRewardGranted|saves.QCompletedEarly) != 0:
+	case w&saves.QRewardGranted != 0, w&saves.QCompletedEarly != 0 && !pending:
 		return Done, pending
 	case w&(saves.QStarted|saves.QLeftTown|saves.QEnteredArea) != 0:
 		return Started, pending
