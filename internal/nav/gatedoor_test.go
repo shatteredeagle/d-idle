@@ -1068,3 +1068,33 @@ func TestExitToOpensTheDoorTowardAnUnprovenStrip(t *testing.T) {
 		})
 	}
 }
+
+// A walk the caller's ctx cut is no door try: the boss runner's 1000 ms Attack slice cancelled the walk and the gate door
+// was opened 4 times with maxDoorTries 2 (V live E2 Paladin 3610). Must fail without the refund in useDoorAt.
+func TestUseDoorAtRefundsTheTryWhenTheCallerCtxEnded(t *testing.T) {
+	for _, cls := range []string{"Paladin", "Sorceress"} {
+		t.Run(cls, func(t *testing.T) {
+			s, _ := doorWorld(t)
+			interacts := 0
+			s.onInteract = func(*sim, input.Target) error { interacts++; return nil }
+			n := s.navigator()
+			n.doorFn = func(class int) bool { return class == 24 }
+			o, err := n.observeWait(ctxT(t))
+			if err != nil {
+				t.Fatal(err)
+			}
+			at := input.Point{X: 3002, Y: 3057}
+			ctx, cancel := context.WithCancel(context.Background())
+			cancel()
+			for i := 0; i < 5; i++ {
+				n.useDoorAt(ctx, o, at, 2)
+			}
+			if got := n.doorTried[d2map.Point{X: at.X, Y: at.Y}]; got != 0 {
+				t.Fatalf("doorTried = %d after cancelled walks, want 0", got)
+			}
+			if interacts != 0 {
+				t.Fatalf("door used %d times under a cancelled ctx", interacts)
+			}
+		})
+	}
+}
