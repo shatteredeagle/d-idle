@@ -104,6 +104,13 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 		n.doorTried = map[d2map.Point]int{}
 	}
 	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
+	// a walk the caller's ctx cut (a fight slice, a retreat) is no failed try: refund it (V live E2 Paladin 3610: the boss
+	// runner's 1000 ms Attack slice cut the walk and the gate door (80,135) was opened 4 times with maxDoorTries 2)
+	defer func() {
+		if ctx.Err() != nil {
+			n.refundDoorTry(at)
+		}
+	}()
 	n.doorIntent = doorIntent{at: at, goal: n.doorGoal, until: n.clk.Now().Add(doorIntentFor), level: o.level, uses: n.doorIntent.uses + 1}
 	dest, tol := at, 4.0
 	if c, ok := n.nearestReachableTo(o, at, levelNo); ok && dist(c, at) <= doorUseReach {
@@ -148,7 +155,7 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 	}
 	// A door opens over a second or more (V drill.act2.cube: the cell still read blocked 0.9 s after the use, and the second try,
 	// which used the same door again, may close it): read the grid again until the door's cell is open, up to doorOpenWait.
-	for waited := time.Duration(0); ; waited += doorOpenPoll {
+	for waited := time.Duration(0); ctx.Err() == nil; waited += doorOpenPoll {
 		n.clk.Sleep(doorOpenPoll)
 		if r, ok := n.w.(interface{ Refetch() }); ok {
 			r.Refetch() // the door changed collision cells where the character did not move: read the grid again
@@ -185,6 +192,14 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 		}
 	}
 	return true
+}
+
+// refundDoorTry takes back one try of the door at at (the caller's ctx ended the attempt, not the door).
+func (n *Navigator) refundDoorTry(at input.Point) {
+	k := d2map.Point{X: at.X, Y: at.Y}
+	if n.doorTried[k] > 0 {
+		n.doorTried[k]--
+	}
 }
 
 // doorAfterShortWalk: the walk toward a gate ended at "the closest reachable point" (the plan looked complete when the
@@ -520,7 +535,11 @@ func (n *Navigator) openDoorAtGate(ctx context.Context, o *obs, g gate, levelNo 
 	}
 	n.doorTried[d2map.Point{X: best.X, Y: best.Y}]++
 	n.log.Info("nav: a door shuts the unproven border gate, opening it", "to", levelNo, "door", best, "gate", g.at, "from", o.pos)
-	return n.useDoorAt(ctx, o, best, levelNo)
+	res := n.useDoorAt(ctx, o, best, levelNo)
+	if ctx.Err() != nil {
+		n.refundDoorTry(best) // the caller's try above, like the one useDoorAt refunds
+	}
+	return res
 }
 
 // gateDoorNear is how close (subtiles) a door must be to an unproven border gate to count as shutting it.
@@ -610,5 +629,9 @@ func (n *Navigator) openContactDoor(ctx context.Context, o *obs, levelNo int) bo
 	}
 	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
 	n.log.Info("nav: a door shuts the border contact, opening it", "to", levelNo, "door", at, "from", o.pos)
-	return n.useDoorAt(ctx, o, at, levelNo)
+	res := n.useDoorAt(ctx, o, at, levelNo)
+	if ctx.Err() != nil {
+		n.refundDoorTry(at)
+	}
+	return res
 }
