@@ -53,7 +53,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1867 | 1407 | 0 | 0 | 274 | 0 | 129 | 75% | 2026-12-30 | 600 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-15 Town and economy | 83 | 60 | 0 | 0 | 12 | 0 | 8 | 72% | 2026-12-30 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 222 | 196 | 0 | 0 | 20 | 0 | 5 | 88% | 2026-12-30 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
+| m-21 Bot core and arbiter | 223 | 196 | 0 | 0 | 20 | 0 | 6 | 88% | 2026-12-30 | 24 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-14 Proving Ground and lab | 272 | 211 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-29 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-22 Agency, ladder and epics | 76 | 50 | 0 | 0 | 6 | 0 | 6 | 66% | 2026-12-28 | 110 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 83 | 0 | 0 | 2 | 0 | 3 | 93% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76099 snapkeep3 |
