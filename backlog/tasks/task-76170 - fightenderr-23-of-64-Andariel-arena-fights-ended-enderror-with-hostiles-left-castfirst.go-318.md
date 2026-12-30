@@ -15,7 +15,7 @@ ordinal: 69522000
 card: "fightenderr"
 serves: "bot-pilot"
 no_milestone: "found in earned E2 run 3610"
-branch: agent/fightenderr
+branch: agent/fightenderr2
 lane: next
 verify: live
 verified: U
