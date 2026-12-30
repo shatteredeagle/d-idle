@@ -15,11 +15,11 @@ ordinal: 69528000
 card: "ammoexitreview"
 serves: "bot-pilot"
 no_milestone: "from G1 Amazon 129502 VOID triage"
-branch: agent/ammoexitreview2
+branch: agent/ammoflip
 lane: next
 verify: live
 verified: U
-result: "review and stash-gold trace in the card; default flip PREPARED (town.ammoMeleeExit 1, row default-on, config_hash e30ae07c8ffc, knobs.md regenerated): play-behaviour change when flipped; merged, not verified live; DO NOT MERGE before earned lab arms meet the enable_criteria"
+result: "FLIP BRANCH (not for merge before earned lab arms meet the enable_criteria): town.ammoMeleeExit default 1, row default-on, config_hash re-pinned, knobs.md regenerated, test TestAmmoMeleeExitDefault and TestAmmoMeleeExitNoScrollNoPotions; play-behaviour change when flipped; merged, not verified live; the review and trace are on agent/ammoexitreview2"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab G1 Amazon treatment arms with town.ammoMeleeExit=1 meet the enable_criteria (4 treatment + 2 forced-broke seeds, earned, no stall over 60 vmin, kills/h above 300 on 3 of 4)"
@@ -33,6 +33,7 @@ owns:
   - "internal/town/ammo_test.go"
   - "docs/knobs.md"
   - "release/gates.json"
+  - "docs/MILESTONES.md"
 exclusive: []
 contracts: []
 ---
@@ -47,13 +48,11 @@ G1 Amazon 129502 (pin 74d6d90213, VOID) stalled ~3750 vmin broke with an empty q
 <!-- AC:BEGIN -->
 - [x] #1 Review of internal/town/ammo.go and supplypolicy.json meleeExit against the enable_criteria in data/darklaunch/town.ammoMeleeExit.json, findings written in the card
 - [x] #2 Stash gold 5111 -> 536 between vmin 91 and 228 in G1 Amazon 129502 traced (potions/TPs?) with log lines, and a recommendation whether town.ammoFirst should be on too
-- [x] #3 Default-flip change prepared (data/darklaunch row, knob default 1, test with the Amazon and one other class), NOT merged until the lab treatment arms meet the enable criteria
+- [ ] #3 Default-flip change prepared (data/darklaunch row, knob default 1, test with the Amazon and one other class), NOT merged until the lab treatment arms meet the enable criteria
 - [ ] #4 Live check: lab G1 Amazon treatment arms with town.ammoMeleeExit=1 meet the enable_criteria (4 treatment + 2 forced-broke seeds, earned, no stall over 60 vmin, kills/h above 300 on 3 of 4) (live check)
 <!-- AC:END -->
 
 ## Review (steps 1 and 2; tags V verified in code or log, U unverified)
-
-- Test TestAmmoMeleeExitNoScrollNoPotions (internal/town/ammo_test.go, V passes): Amazon with purse 22 or 5, stash 0, bow worn, no quiver, no town portal scroll, no potions takes the bow off; Paladin keeps it (case of run 129502).
 
 ### Step 1: meleeExit path against data/darklaunch/town.ammoMeleeExit.json
 Code read: internal/town/ammo.go (meleeExitOn 498, meleeExitDue 507, meleeExitHeld 542, stowLauncher 560, buyAmmo 252), chores.go:429, supplypolicy.json.
