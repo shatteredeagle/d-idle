@@ -277,6 +277,7 @@ type ChorePlan struct {
 	BossPurse                                                   int         // > 0: the purse the trip leaves town with when the stash has it (the boss kit, supply profile gold_carry); the bank chore keeps it too
 	Revive                                                      MercReviver // non-nil: the merc revive runs again right after the repair (step mercrevive, card mercchores)
 	Profile                                                     string      // supply profile of the next excursion for the town plan (internal/supply; empty = field); only read while town.plan > 0
+	StageCasts                                                  int         // > 0: the boss stage kit also holds this many scrolls for the staging casts, on top of TPScrollTarget held at the door (card tpstage)
 }
 
 // MercReviver is the merc wiring's revive as a town chore (cmd/d2bot mercwire): ReviveDue says the merc is owned and dead,

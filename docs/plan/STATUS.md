@@ -412,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdfc0f88b1 12-30 17:01 `Merge agent/tpstage: Merge branch 'main' into tpstage` (tpstage)
+- 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
 - a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
 - d02bad7320 12-30 16:55 `Merge branch 'main' into barbswarm` (-)
+- fe61ed6b31 12-30 16:52 `Merge origin/main into tpstage` (-)
 - dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
 - fd565ab9e4 12-30 16:43 `Merge remote-tracking branch 'origin/main' into agent/barbswarm` (-)
 - e9b19a0bae 12-30 16:31 `Merge remote-tracking branch 'origin/main' into agent/tpkit` (-)
 - 691d438de8 12-30 15:51 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
 - 2908dc6704 12-30 15:49 `Merge branch 'main' into bossportals2` (-)
-- a903d37221 12-30 15:37 `Merge agent/ammoflip: ammoflip: relax town.ammoMeleeExit enable_criteria per owner decision 2026-12-30` (ammoflip)
-- c9fa3dde68 12-30 14:31 `Merge origin/main into ammoflip` (-)
-- 28048ca0d0 12-30 12:49 `Merge agent/savepointrow: savepointrow: scenario rows for the corpse-deferred save point (TASK-1597)` (savepointrow)
 <!-- statusgen:end -->
