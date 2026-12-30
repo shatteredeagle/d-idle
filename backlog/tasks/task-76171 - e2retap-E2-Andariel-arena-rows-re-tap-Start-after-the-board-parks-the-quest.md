@@ -1,7 +1,7 @@
 ---
 id: TASK-76171
 title: 'e2retap: E2 Andariel arena rows re-tap Start after the board parks the quest'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T02:10:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "lab job lg-01MB2BE91J7MVH59TZXR3QSAYT: go test -p 1 ./internal/scenario ok, d2scenario setup-golden ok; preflight below"
+updated_date: '2026-12-30 02:11'
 ---
 
 ## Description
