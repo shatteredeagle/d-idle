@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/town"
 )
@@ -327,5 +328,28 @@ func TestAmmoMeleeExitRewear(t *testing.T) {
 	}
 	if boughtLike(rep, "Arrows") < 1 || meleeHand(r) != "sbw" {
 		t.Errorf("bought %v, right hand %q, want arrows and the bow back", rep.Bought, meleeHand(r))
+	}
+}
+
+// Card ammoexitreview: the default flip. With no override the Amazon (the class row) exits to melee when broke and the
+// Paladin (no meleeExit row, the other class) keeps its bow; the knob override 0 is the old behaviour.
+func TestAmmoMeleeExitDefault(t *testing.T) {
+	geartest.Need(t)
+	if got := env.DefaultTownTuning().AmmoMeleeExit; got != 1 {
+		t.Fatalf("town.ammoMeleeExit default %d, want 1", got)
+	}
+	for _, c := range []struct {
+		class    d2.Class
+		wantHand string
+	}{{d2.Amazon, ""}, {d2.Paladin, "sbw"}} {
+		r := ammoHero(t, c.class, "bow", 0, 40, 0)
+		r.Env.Tune.Town.AmmoMeleeExit = env.DefaultTownTuning().AmmoMeleeExit
+		r.Env.Tune.Town.AmmoFirst = 0
+		if _, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true}); err != nil {
+			t.Fatal(err)
+		}
+		if got := meleeHand(r); got != c.wantHand {
+			t.Errorf("%v: right hand %q, want %q", c.class, got, c.wantHand)
+		}
 	}
 }

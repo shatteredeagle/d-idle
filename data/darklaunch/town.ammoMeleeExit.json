@@ -6,10 +6,11 @@
  "enable_criteria": "Lab card amameleeexit. TREATMENT: 4 seeds, Earned (writes after start 0): no stall stretch (0 arrows, gold under 81) over 60 vmin, kills/h above 300 on at least 3 of 4, no arm flat at clvl 8 to 9 at 1000 vmin, deaths at most 18 on green arms. FORCED-BROKE: 2 seeds, mechanism evidence only (label Verified from gate, or Unverified mechanics evidence when the start uses pre.worn): the log line 'town: broke with an empty quiver, launcher taken off to fight bare-handed' then gold 81 and ammo above 0 by vmin 60. Forced-broke runs are never counted as an earned claim.",
  "owner": "coordinator",
  "review_by": "2027-01-01",
- "status": "dark",
+ "status": "default-on",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "ammo-melee-exit",
   "window": "2h"
- }
+ },
+ "note": "Default flipped to 1 by card ammoexitreview (TASK-76183); DO NOT MERGE until the lab arms meet enable_criteria (4 treatment Earned, 2 forced-broke mechanism evidence). Revert this commit if they do not."
 }

@@ -15,11 +15,11 @@ ordinal: 69528000
 card: "ammoexitreview"
 serves: "bot-pilot"
 no_milestone: "from G1 Amazon 129502 VOID triage"
-branch: agent/ammoexitreview
+branch: agent/ammoexitreview2
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "review and stash-gold trace in the card; default flip PREPARED (town.ammoMeleeExit 1, row default-on, config_hash e30ae07c8ffc, knobs.md regenerated): play-behaviour change when flipped; merged, not verified live; DO NOT MERGE before earned lab arms meet the enable_criteria"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab G1 Amazon treatment arms with town.ammoMeleeExit=1 meet the enable_criteria (4 treatment + 2 forced-broke seeds, earned, no stall over 60 vmin, kills/h above 300 on 3 of 4)"
@@ -30,6 +30,9 @@ owns:
   - "internal/env/tuning_town.go"
   - "data/darklaunch/town.ammoMeleeExit.json"
   - "data/darklaunch/town.ammoFirst.json"
+  - "internal/town/ammo_test.go"
+  - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
@@ -42,9 +45,9 @@ G1 Amazon 129502 (pin 74d6d90213, VOID) stalled ~3750 vmin broke with an empty q
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Review of internal/town/ammo.go and supplypolicy.json meleeExit against the enable_criteria in data/darklaunch/town.ammoMeleeExit.json, findings written in the card
-- [ ] #2 Stash gold 5111 -> 536 between vmin 91 and 228 in G1 Amazon 129502 traced (potions/TPs?) with log lines, and a recommendation whether town.ammoFirst should be on too
-- [ ] #3 Default-flip change prepared (data/darklaunch row, knob default 1, test with the Amazon and one other class), NOT merged until the lab treatment arms meet the enable criteria
+- [x] #1 Review of internal/town/ammo.go and supplypolicy.json meleeExit against the enable_criteria in data/darklaunch/town.ammoMeleeExit.json, findings written in the card
+- [x] #2 Stash gold 5111 -> 536 between vmin 91 and 228 in G1 Amazon 129502 traced (potions/TPs?) with log lines, and a recommendation whether town.ammoFirst should be on too
+- [x] #3 Default-flip change prepared (data/darklaunch row, knob default 1, test with the Amazon and one other class), NOT merged until the lab treatment arms meet the enable criteria
 - [ ] #4 Live check: lab G1 Amazon treatment arms with town.ammoMeleeExit=1 meet the enable_criteria (4 treatment + 2 forced-broke seeds, earned, no stall over 60 vmin, kills/h above 300 on 3 of 4) (live check)
 <!-- AC:END -->
 
