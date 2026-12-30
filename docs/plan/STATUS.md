@@ -367,7 +367,6 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
-| bossportals2 | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/stagecasts_test.go` | - |
 | andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
 | mercrevprio | proposed | - | `internal/survival/revive.go`<br>`internal/survival/revive_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -414,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 09f3a1b721 12-30 18:37 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
+- 67c62b5b42 12-30 18:34 `Merge branch 'main' into bossportals2` (-)
 - 5fef881db8 12-30 18:26 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
 - 143722d5d3 12-30 18:22 `Merge branch 'main' into mercrevprio` (-)
 - 25f80b2d83 12-30 18:13 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
@@ -422,6 +423,4 @@
 - 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
 - a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
 - d02bad7320 12-30 16:55 `Merge branch 'main' into barbswarm` (-)
-- fe61ed6b31 12-30 16:52 `Merge origin/main into tpstage` (-)
-- dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
 <!-- statusgen:end -->
