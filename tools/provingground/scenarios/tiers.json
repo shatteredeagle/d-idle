@@ -2230,6 +2230,16 @@
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
+  },
+  "savepoint.corpse-defer": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "savepoint.corpse-inplace": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
   }
  }
 }

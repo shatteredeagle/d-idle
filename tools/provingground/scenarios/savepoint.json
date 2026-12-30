@@ -1,0 +1,124 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "savepoint.corpse-defer",
+   "title": "Town start with one staged unretrieved corpse (value 3000): the relaunch save point is deferred with reason 'corpse not retrieved' and never relaunches (card savepointrow, TASK-1597)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/bot/savepoint.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 12,
+    "gold": 500,
+    "start": "town",
+    "corpse": {
+     "value": 3000
+    }
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {}
+   },
+   "budget": {
+    "virtual_min": 10
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: clvl 12, 500 gold, start in town, pre.corpse value 3000 (one unretrieved death record, 10 min old, in the bot's death log; the game holds no body). CHEATED, label Unverified, mechanics evidence only (does the save point defer), never progress evidence.",
+   "notes": "Card savepointrow. Offline row, never run (U). The corpse check in savePointDueFor runs before the 'too soon' and 'nothing to save' checks, so the deferral line needs only the hero idle in town (not mid-trip, life >= 50, no hostile, no backoff), not a 20 minute game; budget 10 virtual min is enough, but if the bot leaves town at once the line may not appear (a void setup, not a pass). The log line is written once per reason change (noteSaveDeferred).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "save point: deferred.*corpse",
+     "why": "the corpse guard defers the relaunch save point while a worthwhile corpse is unretrieved (TASK-1597 AC 1)",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "saving and re-entering",
+     "why": "no Save and Exit relaunch while the corpse stands",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "savepoint.corpse-inplace",
+   "title": "Same staged corpse with bot.savePointInPlace 1: no relaunch save point (card savepointrow, TASK-1597)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/bot/savepoint.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 12,
+    "gold": 500,
+    "start": "town",
+    "corpse": {
+     "value": 3000
+    }
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "bot.savePointInPlace": "1",
+     "bot.savePointMin": "2"
+    }
+   },
+   "budget": {
+    "virtual_min": 10
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: clvl 12, 500 gold, start in town, pre.corpse value 3000 (one unretrieved death record, 10 min old, in the bot's death log; the game holds no body). CHEATED, label Unverified, mechanics evidence only (does the save point defer), never progress evidence.",
+   "notes": "Card savepointrow. Offline row, never run (U). Deliberately NO 'saved in place max 0' and no 'deferred.*corpse max 0': savePointDueFor skips the corpse check when inPlace (an in-place save does not lose the body, internal/bot/savepoint.go), so with the d2d channel the bot saves in place despite the corpse; without a Saver the knob is off and the relaunch is deferred by the guard. Either way no relaunch. savePointMin 2 lets a due save point arrive inside the budget (needs XP earned since entry).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "saving and re-entering",
+     "why": "with bot.savePointInPlace 1 a due save point never relaunches (d2d save verb, or no save at all when the control channel is absent)",
+     "max": 0
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
