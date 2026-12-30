@@ -501,9 +501,10 @@ func (t *Town) meleeExitOn(class d2.Class) bool {
 		t.ammoPath == "bow" && t.botGear() && !t.isPinned(d2.BodyRHand)
 }
 
-// meleeExitDue says the launcher must come off now: a launcher worn with no round to shoot, no ammo in the pack, no
-// thrown stack in the pack (that is the javelin fallback's case, not this one) and gold, purse plus stash, under the
-// vendor price of the restock. Everything is read, nothing is written (card amameleeexit).
+// meleeExitDue says the launcher must come off now: a launcher worn with no round to shoot, no ammo in the pack and
+// gold, purse plus stash, under the vendor price of the restock. A Javelin in the pack does not hold the exit back:
+// meleeExitOn is bow path only and the start Javelin of the broke start (seeds 6240, 6241) sits there unused.
+// Everything is read, nothing is written (card amameleeexit).
 func (t *Town) meleeExitDue(s *d2.Snapshot, e gear.Equipped, pack map[string]d2.Unit) bool {
 	if s == nil || s.Player == nil || !t.meleeExitOn(s.Player.Class) || !e.Launcher() || ammoRounds(e) != 0 {
 		return false
@@ -511,11 +512,6 @@ func (t *Town) meleeExitDue(s *d2.Snapshot, e gear.Equipped, pack map[string]d2.
 	_, ammo, ok := gear.AmmoFor(e.Weapon)
 	if !ok || hasCode(pack, ammo) {
 		return false
-	}
-	for code := range pack {
-		if (gear.Equipped{Weapon: code}).Thrower() {
-			return false
-		}
 	}
 	a := ActOfLevel(s.Player.Area)
 	if a == nil {
