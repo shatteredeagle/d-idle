@@ -17,19 +17,18 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/akaraholdscen
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "merged, not verified live: board row board.akara-reward-held (Paladin, Sorceress) added with its tiers row and setup golden; offline tests green"
 live_check: "Proving Ground row board.akara-reward-held on a sandbox hero: run log has 'quest board: search_for_cain/report waits for your hand-in tap' and no 'npc: talk' Akara reward pick"
 started: 2026-12-30
-controls: TODO
+controls: "free: a scenario row, not a measured run. Claim: the row exists and validates offline. Measured event, seeds 11 and 3, Paladin and Sorceress, clvl 17 banked hero (setup writes, mechanics evidence only); can-fail and decision rule: the log_line assert reads RED without the hold line, the live run decides"
 owns:
   - "tools/provingground/scenarios/board.json"
   - "tools/provingground/golden/"
   - "tools/provingground/scenarios/tiers.json"
 exclusive: []
 contracts: []
+evidence: "go test ./internal/scenario ./cmd/d2scenario on the worker host; live grep: quest board: search_for_cain/report waits for your hand-in tap"
 ---
 
 ## Description
@@ -40,7 +39,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 board.json row board.akara-reward-held validates and the setup golden is regenerated
-- [ ] #2 tools/preflight-local.sh clean
+- [x] #1 board.json row board.akara-reward-held validates and the setup golden is regenerated
+- [x] #2 tools/preflight-local.sh clean
 - [ ] #3 Live check: Proving Ground row board.akara-reward-held on a sandbox hero: run log has 'quest board: search_for_cain/report waits for your hand-in tap' and no 'npc: talk' Akara reward pick (live check)
 <!-- AC:END -->
