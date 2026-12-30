@@ -419,6 +419,7 @@ internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/  credit-runner  scenrunext
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/runlabel.go  live-agent  gsmode
