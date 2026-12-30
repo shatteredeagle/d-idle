@@ -19,7 +19,7 @@ branch: agent/ammoflip
 lane: next
 verify: live
 verified: U
-result: "FLIP BRANCH (not for merge before earned lab arms meet the enable_criteria): town.ammoMeleeExit default 1, row default-on, config_hash re-pinned, knobs.md regenerated, test TestAmmoMeleeExitDefault and TestAmmoMeleeExitNoScrollNoPotions; play-behaviour change when flipped; merged, not verified live; the review and trace are on agent/ammoexitreview2"
+result: "Default town.ammoMeleeExit flipped to 1 (tuning_town.go, gates.json config_hash, knobs.md) under owner decision 2026-12-30 with relaxed enable_criteria; test TestAmmoMeleeExitDefault and TestAmmoMeleeExitNoScrollNoPotions; merged, not verified live beyond G1 Amazon treatment arms; rollback: set knob town.ammoMeleeExit to 0; gates.json is CFG, goes through the queue alone"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab G1 Amazon treatment arms with town.ammoMeleeExit=1 meet the enable_criteria (4 treatment + 2 forced-broke seeds, earned, no stall over 60 vmin, kills/h above 300 on 3 of 4)"
