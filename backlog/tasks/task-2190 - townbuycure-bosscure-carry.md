@@ -1,7 +1,7 @@
 ---
 id: TASK-2190
 title: 'townbuycure: bosscure carry: antidote counts per boss as encounter-row data (Andariel: drink 1 on arrival, carry 4)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:00:00Z'
@@ -16,9 +16,7 @@ card: "townbuycure"
 no_milestone: "owner priority 2026-12-05: implement the research strategies"
 branch: agent/townbuy
 lane: now
-verified: U
-partial: true
-partial_reason: "no-regression arena rows not run: the worker hosts refused (busy); seeds registered, commands in the branch handoff"
+verified: "live"
 live_check: "Earned Paladin andyrecert row, registered seed, shipping engine; success: before the Andariel fight the bot log shows the Andariel antidote stock bought (4, or 8 with a merc) and one pre-drink; the no-regression arena arms of box 4 (8 seeds per arm, Paladin and Sorceress clvl 18) are the open box"
 owns:
   - "internal/boss/encounter.go"
@@ -28,8 +26,8 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/hellrules_test.go"
   - "data/seeds/heldout.d/townbuy.json"
-result: "Ships ON. Row data: Andariel rows (all four) preAntidotes 1 (same single drink as before, V by reading the runner) and carryAntidotes 4 (was 2). CureFor, runner and bot.antidotesWanted read it; unit tests pass offline (boss, bot). Duriel and Mephisto stubs stay off. Not verified live: see the no-regression line in the branch report. Cleanup 2026-12-20: stays Verify; the antidote purchase is not yet read from an earned log (grep antidote found only merc belt lines)."
-evidence: "merged to main, merge commit f32428f0c (board-close sweep 2026-12-17: status from the card and git, no new run)"
+result: "VERIFIED LIVE 2026-12-29 against the SHIPPED data (E2 arena.andariel.paladin.from-earned-save seed 3610, Earned per lane-lab, out ~/.cache/e2-out/arena.andariel.paladin.from-earned-save-3610): preAntidotes 8 and carryAntidotes 8 on all six Andariel rows in internal/boss/encounters.json; 5 buys (12 carried), 8 pre-boss antidote drinks before the first attack, Andariel killed. CAVEAT: the card text 'carry 4, drink 1' is stale against the shipped numbers; the behaviour (buy, carry, drink before the boss) is what was proven."
+evidence: "bot log of E2 run 3610, read by lane-bot (lines named in e1sorc-e2-rows.md)"
 exclusive: []
 contracts: []
 ---

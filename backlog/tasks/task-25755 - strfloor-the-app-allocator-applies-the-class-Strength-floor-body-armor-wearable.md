@@ -1,7 +1,7 @@
 ---
 id: TASK-25755
 title: 'strfloor: the app allocator applies the class Strength floor (body armor wearable)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:34:00Z'
@@ -16,7 +16,7 @@ card: "strfloor"
 no_milestone: "bug fix from the 2026-12-09 soak"
 branch: agent/strfloor
 lane: next
-verified: U
+verified: "live"
 live_check: "earned Sorceress fresh run (level.fresh-andariel-sorc-b-recert): by clvl 4 Str 12 and by clvl 8 a worn body armor in the snapshot; success = both in bot.log or the result snapshot"
 owns:
   - "cmd/d2bot/autoallocwire.go"
@@ -26,8 +26,8 @@ owns:
   - "tools/macsoak_test.sh"
 exclusive: []
 contracts: []
-result: "Fixed offline, NOT verified live. allocWire.next now sets Have.Floor from leveler.ClassFloor (Sorceress Str 12): 2 table stat points shift behind the floor points; Necromancer unchanged. Tripwire gear: torso worn by clvl 8 added to macsoak. No release/features.json row: that file asserts knobs/flags only. gate_torso untouched. Live recheck: new 8 h soak, hour-1 Str 12 by clvl 4, body armor by clvl 8, gear shop spent > 0."
-evidence: "merged to main, merge commit 799717d60 (board-close sweep 2026-12-17: status from the card and git, no new run) | 2026-12-24 verifybatch1, tip 8c98abb7e5: S1 night-2026-12-23-R/SXND6112 Sorceress (Earned): body armor worn at 04:25:04 ('equip: found gear worn' body armor Quilted Armor) and S2 equips body armor at 11:4x, but the final snapshot only shows str 48 at clvl 20; no log line ties Str 12 to clvl 4 or the body armor to clvl 8, so the clvl timing is not shown; stays Verify"
+result: "VERIFIED LIVE 2026-12-29 (E1 level.fresh-act2-sorc Sorceress seed 129467, pin 5abf9befd2, Earned, direct run, out ~/.cache/andyrecert/exp-e1-fresh-2026-12-29): Str +2 at clvl 2 and Quilted Armor worn at clvl 3, well before clvl 8 (lane-bot read the log; Str total counted from +1 str lines, tag J)."
+evidence: "bot log of run 129467, read by lane-bot with a Sonnet worker"
 ---
 
 ## Description

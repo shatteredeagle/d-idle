@@ -17,6 +17,7 @@ dependencies: []
 priority: medium
 ordinal: 384000
 card: "allocfix"
+board_note: "2026-12-29 Earned runs 129465 (Pal) and 129467 (Sorc): proven AC1 only (skills before stats at every clvl 2..25, 117 auto-alloc lines). Missing: AC2 summoner Vit-first, AC3 Points page (UI), AC4 necro scenario."
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/autoallocwire_test.go"
