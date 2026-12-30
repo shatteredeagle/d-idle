@@ -19,7 +19,8 @@ branch: agent/movelogcause
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "telemetry only, no play change; not verified live. move() logs \"move cut\" with to, err and context.Cause(ctx) when the ctx ended the walk, and fight() logs \"fight cut by its context\" with the cause after the fight-end line. Test uses the harness catalog and sim, not shipped class data (move reads none); two builds: Paladin default and Blizzard."
+evidence: "go test -p 1 ./internal/combat (TestMoveLogsContextCause); go vet ./internal/combat; fightenderr2 (#4668) touched noteEnd only, no collision"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "telemetry only"
@@ -39,7 +40,7 @@ E2 Paladin 3610: the 16-fight zero-kill burst at the gate door is the boss runne
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 move() logs context.Cause when the ctx ended the walk (fight.go:1169 currently logs only when ctx.Err()==nil)
-- [ ] #2 Test; coordinate with fightenderr2 (end=aborted telemetry, #4668) so the two do not collide
+- [x] #1 move() logs context.Cause when the ctx ended the walk (fight.go:1169 currently logs only when ctx.Err()==nil)
+- [x] #2 Test; coordinate with fightenderr2 (end=aborted telemetry, #4668) so the two do not collide
 - [ ] #3 Live check: telemetry only (live check)
 <!-- AC:END -->
