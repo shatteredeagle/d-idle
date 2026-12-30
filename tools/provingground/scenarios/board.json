@@ -1768,6 +1768,102 @@
     }
    ],
    "status": "active"
+  },
+  {
+   "id": "board.akara-reward-held",
+   "title": "Hero passes Akara with the Cain reward pending (claim player): the board waits for the tap, no reward talk",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "search_for_cain",
+    "chunk": "report"
+   },
+   "step": {
+    "action": "interact",
+    "target": "Tree of Inifuss",
+    "nodes": [
+     "wp-dark-wood",
+     "to-wood",
+     "tree"
+    ]
+   },
+   "covers": [],
+   "touches": [
+    "internal/bot/rewardhold.go",
+    "internal/bot/questboard.go",
+    "internal/bot/stepexec.go",
+    "data/questspec/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 17,
+    "gold": 5000,
+    "waypoints": [
+     1,
+     2,
+     3
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 14
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "api": [
+     {
+      "after_s": 20,
+      "path": "/api/quests/search_for_cain/start",
+      "body": {
+       "chunk": "report"
+      }
+     }
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "Hero created fresh, clvl 17 by stat verbs, purse 5000, waypoints Cold Plains to Dark Wood, record 4 (Search for Cain) set to 0x000e: pending bit plus started bits, which the quest reader maps to Cleared. CHEATED: waypoints, level and the quest word are SETUP writes (mechanics evidence only, never balance).",
+   "notes": "Owner decision 2026-11-28 (TASK-1144): the Search for Cain report to Akara is `claim: player` (data/questspec/act1.json); the bot never claims it, town service still runs. The tapper taps Start on the report chunk and never taps Hand in. Expected log line (internal/bot/questboard.go boardAwait): 'quest board: search_for_cain/report waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)'. U: the brief called it 'reward held'; no log line has that text, this is the line the hold writes. U: whether the board reaches boardAwait from this word is not proven offline.",
+   "assert": [
+    {
+     "kind": "api_reply",
+     "index": 0,
+     "ok": true
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest board: search_for_cain/report waits for your hand-in tap",
+     "min": 1,
+     "why": "the reward hold fired: the hero stands and waits (the live line lane-lab greps)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^npc: talk .*npc=Akara.*pick=\"?reward",
+     "max": 0,
+     "why": "the bot never claims the Cain reward from Akara"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ],
+   "status": "active"
   }
  ]
 }
