@@ -409,6 +409,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 258d53c1b2 12-30 02:46 `Merge agent/e2sorcseeds: e2sorcseeds: live check ticked (E2 Sorceress 3640, 3641 Earned)` (e2sorcseeds)
 - 9176d556b4 12-30 01:55 `Merge agent/e2sorcseeds: e2sorcseeds: register Sorceress E2 seeds 3640-3647` (e2sorcseeds)
 - edefccb10e 12-30 01:10 `Merge agent/crowdskipboss2: Merge branch 'main' into crowdskipboss2` (crowdskipboss2)
 - 20410858cb 12-30 01:08 `Merge branch 'main' into crowdskipboss2` (-)
@@ -418,5 +419,4 @@
 - 2327a22fb7 12-30 00:05 `Merge agent/bossstagekit: bossstagekit: live check ticked (E2 Sorceress 3606, 3607 Earned)` (bossstagekit)
 - 0b44483520 12-30 00:05 `Merge agent/crowdportallog: crowdportallog: live check ticked (E2 Sorceress 3606, 3607 Earned)` (crowdportallog)
 - 6b740c1f2d 12-29 22:59 `Merge agent/crowdskipboss: crowdskipboss: crowd abandon in a boss run keeps the arena and returns to it` (crowdskipboss)
-- 3494492bd7 12-29 22:25 `Merge remote-tracking branch 'origin/main' into agent/crowdskipboss` (-)
 <!-- statusgen:end -->
