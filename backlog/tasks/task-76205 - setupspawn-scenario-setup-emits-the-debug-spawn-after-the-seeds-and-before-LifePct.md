@@ -1,7 +1,7 @@
 ---
 id: TASK-76205
 title: 'setupspawn: scenario setup emits the debug spawn after the seeds and before LifePct'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:35:00Z'
@@ -18,12 +18,12 @@ no_milestone: "scenario runner epic TASK-74968"
 branch: agent/setupspawn
 lane: next
 verified: U
-partial: true
-partial_reason: "card only, not started"
-result: 'not started: card only'
+partial: false
+result: 'merged, not verified live: pre.spawn lines go to Setup.SpawnVerbs, sent by prepHero after the seeds and fills and right before hurtLast (cmd/d2scenario/run.go); 48 golden rows with a spawn moved (hash only), no others'
 owns:
   - "internal/scenario/"
   - "tools/provingground/golden/"
+evidence: "go test -short -count=1 -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write reviewed; TestSpawnAfterSeedsBeforeLife"
 exclusive: []
 contracts: []
 ---
@@ -36,6 +36,6 @@ From lane-bot rowfixes triage: corpse.stonyfield.death-retrieve seeds 13: setup 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 setup order: worn-item/purse seeds, then debug spawn, then LifePct step
-- [ ] #2 unit test pins the order for a row with spawn and life_pct
+- [x] #1 setup order: worn-item/purse seeds, then debug spawn, then LifePct step
+- [x] #2 unit test pins the order for a row with spawn and life_pct
 <!-- AC:END -->
