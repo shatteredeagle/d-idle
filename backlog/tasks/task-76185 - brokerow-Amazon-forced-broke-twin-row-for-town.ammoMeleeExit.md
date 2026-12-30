@@ -26,6 +26,8 @@ owns:
   - "data/seeds/heldout.d/amazonassassin.json"
 exclusive: []
 contracts: []
+result: "Data only, scenario row for mechanics evidence; not run; label Unverified (setup writes pre-start, writes after start must be 0)."
+evidence: "d2scenario setup-golden -write; go test ./internal/scenario ./cmd/d2scenario; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -36,6 +38,6 @@ Why: mechanics evidence for the dark knob town.ammoMeleeExit. Done when the row 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 row level.fresh-andariel-amazon-broke added with tiers entry and registered seeds
-- [ ] #2 goldens regenerated, scenario tests and preflight clean
+- [x] #1 row level.fresh-andariel-amazon-broke added with tiers entry and registered seeds
+- [x] #2 goldens regenerated, scenario tests and preflight clean
 <!-- AC:END -->
