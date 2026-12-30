@@ -409,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- edefccb10e 12-30 01:10 `Merge agent/crowdskipboss2: Merge branch 'main' into crowdskipboss2` (crowdskipboss2)
+- 20410858cb 12-30 01:08 `Merge branch 'main' into crowdskipboss2` (-)
 - af1bb7cb80 12-30 00:51 `Merge agent/g1report: g1report: andyrecert report --exp tallies a manifest experiment` (g1report)
 - 7faa1333ac 12-30 00:11 `Merge agent/doortryctx: Merge branch 'main' into doortryctx` (doortryctx)
 - efb458f8fb 12-30 00:09 `Merge branch 'main' into doortryctx` (-)
@@ -417,6 +419,4 @@
 - 6b740c1f2d 12-29 22:59 `Merge agent/crowdskipboss: crowdskipboss: crowd abandon in a boss run keeps the arena and returns to it` (crowdskipboss)
 - 3494492bd7 12-29 22:25 `Merge remote-tracking branch 'origin/main' into agent/crowdskipboss` (-)
 - 23e3e6933d 12-29 21:56 `Merge agent/movelogcause: Merge branch 'main' into movelogcause` (movelogcause)
-- 91f306dc38 12-29 21:56 `Merge agent/bossstagekit: Merge branch 'main' into bossstagekit` (bossstagekit)
-- fea20260fe 12-29 21:56 `Merge agent/crowdportallog: Merge branch 'main' into crowdportallog` (crowdportallog)
 <!-- statusgen:end -->

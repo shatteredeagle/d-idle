@@ -1,7 +1,7 @@
 ---
 id: TASK-76180
 title: 'crowdskipboss2: crowd-abandon keeps the boss arena by target, not by the live bossRun flag'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T05:45:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go vet ./internal/bot; lab go test -count=1 -p 1 ./internal/bot; TestCrowdAbandonBoardArenaKeepsArena Paladin+Sorceress
+updated_date: '2026-12-30 06:08'
 ---
 
 ## Description
