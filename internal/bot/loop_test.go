@@ -2,9 +2,11 @@ package bot
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
+	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 )
 
@@ -54,5 +56,25 @@ func TestGuardRegistersBeforeTheActionRuns(t *testing.T) {
 	}
 	if sc.calls != 3 {
 		t.Fatalf("guard fired %d times, want 3 (one per chunk)", sc.calls)
+	}
+}
+
+func TestCrowdAbandonLine(t *testing.T) {
+	ok := combat.PortalCast{Started: true, OK: true}
+	bad := combat.PortalCast{Started: true, OK: false}
+	cases := []struct {
+		name string
+		pc   *combat.PortalCast
+		want string
+	}{
+		{"no diag", nil, "cast a portal"},
+		{"cast ok", &ok, "cast a portal"},
+		{"cast failed", &bad, "portal cast failed"},
+		{"never started", &combat.PortalCast{}, "cast a portal"},
+	}
+	for _, c := range cases {
+		if got := crowdAbandonLine(c.pc); !strings.Contains(got, c.want) || strings.Contains(got, "opened a portal") {
+			t.Errorf("%s: %q", c.name, got)
+		}
 	}
 }
