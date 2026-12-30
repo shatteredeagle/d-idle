@@ -408,6 +408,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60c0282f6b 12-29 20:57 `Merge agent/board-drift-1229g: board-drift-1229g: keep 25755 and 2190 in Verify (open boxes not run); notes only` (board-drift-1229g)
 - 4a0310a28f 12-29 19:51 `Merge agent/areaborderreplan: Merge branch 'main' into areaborderreplan` (areaborderreplan)
 - fd0e75816e 12-29 19:48 `Merge branch 'main' into areaborderreplan` (-)
 - 9ad81278b4 12-29 19:48 `Merge agent/board-drift-1229f: board-drift-1229f: close replan (1143) and levelplan3 (414) on the Earned E1 Paladin run` (board-drift-1229f)
@@ -417,5 +418,4 @@
 - 4f6ef4ecb9 12-29 15:32 `Merge agent/invgolden: Merge branch 'main' into invgolden` (invgolden)
 - 533b488268 12-29 15:30 `Merge branch 'main' into invgolden` (-)
 - 6548db6077 12-29 15:25 `Merge agent/shipwire: Merge branch 'main' into shipwire` (shipwire)
-- febaad3bbe 12-29 15:22 `Merge branch 'main' into shipwire` (-)
 <!-- statusgen:end -->
