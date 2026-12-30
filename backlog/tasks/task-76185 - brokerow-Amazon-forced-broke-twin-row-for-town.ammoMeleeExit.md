@@ -1,7 +1,7 @@
 ---
 id: TASK-76185
 title: 'brokerow: Amazon forced-broke twin row for town.ammoMeleeExit'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T09:35:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "Data only, scenario row for mechanics evidence; not run; label Unverified (setup writes pre-start, writes after start must be 0)."
 evidence: "d2scenario setup-golden -write; go test ./internal/scenario ./cmd/d2scenario; tools/preflight-local.sh"
+updated_date: '2026-12-30 10:07'
 ---
 
 ## Description
