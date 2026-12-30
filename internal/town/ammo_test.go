@@ -353,3 +353,42 @@ func TestAmmoMeleeExitDefault(t *testing.T) {
 		}
 	}
 }
+
+// Card ammoflip, case G1 Amazon run 129502: the purse holds 22 gold, the stash none, the bow is worn with no quiver, and
+// the pack and belt hold no town portal scroll and no potion. meleeExitDue reads only the launcher, the ammo, the
+// thrown stacks, the act's vendor price and purse plus stash gold (not the scroll or the potions), so the ammo chore
+// takes the bow off (knob on, Amazon); the Paladin (no meleeExit row) keeps it. Gold 5 (the forced-broke row) and 22
+// behave the same: both are under the 81 gold arrow price. Snapshot fields set: Player.Gold, StashGold 0, Class, the
+// worn sbw, no quiver (aqv absent), pack and belt emptied of tsc, mp1 and rvs.
+func TestAmmoMeleeExitNoScrollNoPotions(t *testing.T) {
+	geartest.Need(t)
+	for _, c := range []struct {
+		class    d2.Class
+		gold     int
+		wantHand string
+	}{
+		{d2.Amazon, 22, ""}, {d2.Amazon, 5, ""}, {d2.Paladin, 22, "sbw"}, {d2.Paladin, 5, "sbw"},
+	} {
+		r := ammoHero(t, c.class, "bow", 0, c.gold, 0)
+		r.Env.Tune.Town.AmmoMeleeExit = 1
+		r.Env.Tune.Town.AmmoFirst = 0
+		items := r.W.Items[:0]
+		for _, u := range r.W.Items {
+			if b := r.Env.Data.Items[u.Class]; u.Item != nil && b != nil {
+				switch b.Code {
+				case "tsc", "mp1", "rvs", "hp1", "aqv": // scroll, potions, the quiver
+					continue
+				}
+			}
+			items = append(items, u)
+		}
+		r.W.Items = items
+		r.W.Player.StashGold = 0
+		if _, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true}); err != nil {
+			t.Fatalf("%v gold %d: %v", c.class, c.gold, err)
+		}
+		if got := meleeHand(r); got != c.wantHand {
+			t.Errorf("%v gold %d: right hand %q, want %q", c.class, c.gold, got, c.wantHand)
+		}
+	}
+}

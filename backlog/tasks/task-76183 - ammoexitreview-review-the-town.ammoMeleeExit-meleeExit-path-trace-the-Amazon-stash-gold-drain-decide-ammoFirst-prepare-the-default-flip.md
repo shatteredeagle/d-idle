@@ -53,6 +53,8 @@ G1 Amazon 129502 (pin 74d6d90213, VOID) stalled ~3750 vmin broke with an empty q
 
 ## Review (steps 1 and 2; tags V verified in code or log, U unverified)
 
+- Test TestAmmoMeleeExitNoScrollNoPotions (internal/town/ammo_test.go, V passes): Amazon with purse 22 or 5, stash 0, bow worn, no quiver, no town portal scroll, no potions takes the bow off; Paladin keeps it (case of run 129502).
+
 ### Step 1: meleeExit path against data/darklaunch/town.ammoMeleeExit.json
 Code read: internal/town/ammo.go (meleeExitOn 498, meleeExitDue 507, meleeExitHeld 542, stowLauncher 560, buyAmmo 252), chores.go:429, supplypolicy.json.
 - Data vs code (V): the class switch is data, `supplypolicy.json` Amazon `meleeExit: true`; knob `town.ammoMeleeExit` default 0. Code gates: knob on, class row, `ammoPath == "bow"`, bot gear (not a player-owned set), right hand not pinned. Price is the vendor price of the ammoPlan lines (Arrows 81 gold, V log `shop: bought ... price 81`). No class name in Go. `ammoFirstQty` (60 here, 140 on the ammoqty branch) is data and belongs to town.ammoFirst, not to the exit.
