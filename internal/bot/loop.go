@@ -1076,9 +1076,24 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd
 		r.skipArea(area, r.navSkip()*4, whyRoute)
 		r.loop.stepArea = 0
-		r.e.Log.Warn("crowd: walk abandoned, retreated and opened a portal", "area", area, "name", r.areaName(area))
+		var pc *combat.PortalCast
+		if d, ok := r.d.Fighter.(fighterDiag); ok {
+			c := d.LastPortalCast()
+			pc = &c
+		}
+		r.e.Log.Warn(crowdAbandonLine(pc), "area", area, "name", r.areaName(area))
 		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: 0, stage: 0, emergency: true}
 	}
+}
+
+// crowdAbandonLine words the crowd-abandon log line. carryOut returned nil, so the cast went out; whether the portal
+// led to town is only known to the trip that follows (it logs "open portal did not lead to town" when it did not), so the
+// line must not claim an arrival. A fighter that recorded its last cast as started but not ok says the portal failed.
+func crowdAbandonLine(pc *combat.PortalCast) string {
+	if pc != nil && pc.Started && !pc.OK {
+		return "crowd: walk abandoned and retreated, the portal cast failed (the trip walks home)"
+	}
+	return "crowd: walk abandoned, retreated and cast a portal (the trip logs whether it led to town)"
 }
 
 func (r *Runner) fullChores(reason string) ChorePlan {
