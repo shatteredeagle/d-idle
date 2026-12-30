@@ -18,10 +18,8 @@ no_milestone: "from earned E2 evidence 2026-12-29"
 branch: agent/doortryctx
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "useDoorAt refunds its door try when the caller ctx ended the attempt (also the extra try of openDoorAtGate/openContactDoor) and the door-open wait stops on ctx; table test with a cancelled ctx (Paladin, Sorceress); merged, not verified live (play-relevant: needs an earned E2 Paladin rerun showing the door opened at most maxDoorTries times)"
 live_check: "lane-lab earned E2 Paladin rerun: the gate door (80,135) is opened at most maxDoorTries times in the log"
 started: 2026-12-29
 owns:
@@ -29,6 +27,7 @@ owns:
   - "internal/nav/gatedoor_test.go"
 exclusive: []
 contracts: []
+evidence: "go test -count=1 -p 1 ./internal/nav on the lab: ok; go vet ./internal/nav clean"
 ---
 
 ## Description
@@ -39,7 +38,7 @@ E2 Paladin 3610: the gate door (80,135) was opened 4 times though maxDoorTries i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A ctx cut during the door walk or wait does not count as a door try (maxDoorTries 2); the door-open wait is bounded by ctx
-- [ ] #2 Test with a cancelled ctx; existing door tests stay green
+- [x] #1 A ctx cut during the door walk or wait does not count as a door try (maxDoorTries 2); the door-open wait is bounded by ctx
+- [x] #2 Test with a cancelled ctx; existing door tests stay green
 - [ ] #3 Live check: lane-lab earned E2 Paladin rerun: the gate door (80,135) is opened at most maxDoorTries times in the log (live check)
 <!-- AC:END -->
