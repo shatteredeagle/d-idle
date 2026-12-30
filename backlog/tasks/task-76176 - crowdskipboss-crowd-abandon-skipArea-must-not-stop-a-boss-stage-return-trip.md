@@ -19,7 +19,7 @@ branch: agent/crowdskipboss
 lane: next
 verify: live
 verified: offline
-result: "crowd-abandon during a running board boss script (bossRun) no longer skips the arena and the trip returns to it; non-boss unchanged; merged, not verified live: needs an earned E2 Sorceress rerun showing no area_banned after a crowd abandon in the boss arena"
+result: "Verified live (Earned, writes after start 0, pin bbde249d6c; small sample): superseded by TASK-76180 (target-based discriminator); run 129512 had 4 area-37 crowd abandons with 0 crowd-skips; the 3 area skipped 37 lines are repeat-site death skips, unrelated. crowd-abandon during a running board boss script (bossRun) no longer skips the arena and the trip returns to it; non-boss unchanged; merged, not verified live: needs an earned E2 Sorceress rerun showing no area_banned after a crowd abandon in the boss arena"
 live_check: "lane-lab earned E2 Sorceress rerun: no 'area_banned' after a crowd abandon in the boss arena"
 started: 2026-12-29
 owns:
@@ -42,5 +42,5 @@ E2 Sorceress 3600: crowd-abandon set skipArea(area, navSkip*4) and trip returnTo
 <!-- AC:BEGIN -->
 - [x] #1 On SafetyCrowdAbandon during a boss stage trip the 600 s skipArea does not ban the boss area and the trip returns (returnTo not 0)
 - [x] #2 A test shows normal crowd-abandon (non boss) still skips the area; tests for Paladin and Sorceress
-- [ ] #3 Live check: lane-lab earned E2 Sorceress rerun: no 'area_banned' after a crowd abandon in the boss arena (live check)
+- [x] #3 Live check: lane-lab earned E2 Sorceress rerun: no 'area_banned' after a crowd abandon in the boss arena (live check)
 <!-- AC:END -->
