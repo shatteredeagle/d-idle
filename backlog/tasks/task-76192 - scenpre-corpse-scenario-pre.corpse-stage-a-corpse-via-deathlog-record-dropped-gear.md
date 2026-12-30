@@ -23,6 +23,7 @@ partial_reason: "card only, not started"
 result: 'not started: card only'
 owns:
   - "internal/scenario/"
+  - "cmd/d2scenario/"
 exclusive: []
 contracts: []
 ---
