@@ -18,6 +18,7 @@ branch: agent/strfloor
 lane: next
 verified: U
 live_check: "earned Sorceress fresh run (level.fresh-andariel-sorc-b-recert): by clvl 4 Str 12 and by clvl 8 a worn body armor in the snapshot; success = both in bot.log or the result snapshot"
+board_note: "2026-12-29 Earned run 129467 (Sorc): Str +2 at clvl 2 and Quilted Armor worn at clvl 3, before clvl 8 (J on Str total). Box #3 asks an 8 h soak with hour-1 Str 12 by clvl 4 and gear shop spent > 0: not run, so the card stays Verify."
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/autoallocwire_test.go"

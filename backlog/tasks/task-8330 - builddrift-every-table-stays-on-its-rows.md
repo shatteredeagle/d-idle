@@ -22,6 +22,7 @@ lane_note: "needs-triage: the invariant fires 6 times in the earned Paladin run 
 live_check: "Triage first: the runtime invariant fired in an Earned Paladin run. In the bot log of level.fresh-andariel-b-recert seed 6140 (night-2026-12-18/F, zstd -dc *.bot.log.zst | grep 'invariant build-drift') 6 lines: 'table sololeveling_paladin_start: skills off the first 13 table points: Charge 0 (table 1), Zeal 2 (table 1); next table point clvl 14 Zeal' (clvl 13 to 15). Decide: false positive of the invariant or a real planner drift. Close when an Earned Paladin run on a fixed pin shows 0 such lines (Sorceress seed 3007: 0 lines, already clean)."
 ship: on
 verified: U
+board_note: "2026-12-29 Earned run 129465: absence proof only (0 build-drift lines in 2,278,123 while other invariants fired; the clvl 13-15 zone that failed 2026-12-24 passed). Missing: a positive line per level-up."
 owns:
   - "internal/leveler/plan.go"
   - "internal/leveler/autoalloc.go"
