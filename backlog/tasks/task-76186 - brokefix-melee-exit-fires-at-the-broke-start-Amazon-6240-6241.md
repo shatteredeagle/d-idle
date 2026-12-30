@@ -1,7 +1,7 @@
 ---
 id: TASK-76186
 title: 'brokefix: melee exit fires at the broke start (Amazon 6240/6241)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T11:39:00Z'
@@ -25,6 +25,7 @@ owns:
   - "internal/town/brokefix_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-30 11:51'
 ---
 
 ## Description
