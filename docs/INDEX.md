@@ -320,6 +320,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [beltfix.md](beltfix.md): beltfix: healing columns, belt repair, pack drink (SURVIVAL bug) (status: built and tested offline; nothing ran live. Tags: V = verified (how is said), S = secondary, U =...)
 - [boss-staging.md](boss-staging.md): Boss staging portal and encounter rows (card bossstage) (status: current for the offline part; nothing here ran live. Source: user input 2026-12-02 (veteran practice) and...)
 - [boss.md](boss.md): Boss scripts: internal/boss (agent BOSSRUNS) (status: partly stale (2026-10-30). Andariel's level floor is the knob `boss.andarielMinLevel` (docs/knobs.md,...)
+- [bosspurse.md](bosspurse.md): bosspurse: vendor gear buys leave the boss-trip purse alone
 - [bot-small.md](bot-small.md): Bot small fixes (change botsmall) (status: notes of one small change card; offline only, nothing here is verified live.)
 - [bot.md](bot.md): bot: the core that ties the layers together (agent BOT)
 - [botsupply.md](botsupply.md): Bot supply: per-kill rates and where the code reads them (status: current (card botsupply, 2026-11-02). Offline; not verified live. Source: docs/research/treasure-trace.md...)

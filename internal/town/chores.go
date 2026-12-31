@@ -401,6 +401,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	rep = ChoreReport{Bought: map[string]int{}}
 	t.withdrew = false
 	t.reserveGold, t.kitHealing, t.kitMana = 0, plan.KitHealing, plan.KitMana
+	t.purseFloor = max(plan.BossPurse, 0)
 	if t.tune().MercReserve != 0 {
 		t.reserveGold = plan.ReserveGold
 	}
