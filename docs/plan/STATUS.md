@@ -175,7 +175,6 @@
 | fkjournal | deferred | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | deferred | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | deferred | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
-| dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxhashfirstb | deferred | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
 | dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
 | dxsetupflip | deferred | - | `internal/scenario/d2dargs.go`<br>`tools/provingground/scenarios/`<br>`docs/probes/dx-setupflip.md` | - |
@@ -420,6 +419,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 734c65cde1 12-31 12:43 `Merge agent/dxhashfirsta: Merge branch 'main' into dxhashfirsta` (dxhashfirsta)
+- a0233c003e 12-31 12:41 `Merge branch 'main' into dxhashfirsta` (-)
 - 871a446d50 12-31 12:19 `Merge agent/barbweapon: Merge branch 'main' into barbweapon` (barbweapon)
 - 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
 - 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
@@ -428,6 +429,4 @@
 - 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
 - e763b35e06 12-31 11:27 `Merge agent/barbdual: Merge branch 'main' into barbdual` (barbdual)
 - c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
-- f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
-- ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
 <!-- statusgen:end -->

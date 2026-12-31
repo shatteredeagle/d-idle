@@ -1,11 +1,11 @@
 ---
 id: TASK-75137
 title: 'dxhashfirsta: the journal requires the engine hash when the engine has it'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:11:00Z'
-updated_date: '2026-12-31T16:45:00Z'
+updated_date: '2026-12-31 17:41'
 labels:
   - bot
   - chore

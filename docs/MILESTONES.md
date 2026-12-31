@@ -62,7 +62,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
 | m-10 Backlog and merge tooling | 110 | 105 | 0 | 0 | 2 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
+| m-8 Fork and upstream sync | 43 | 30 | 0 | 0 | 2 | 0 | 5 | 70% | 2026-12-22 | 29 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-12 Sandboxes and autodeploy | 32 | 29 | 0 | 0 | 1 | 0 | 1 | 91% | 2026-12-19 | 4 | TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
