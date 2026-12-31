@@ -1,7 +1,7 @@
 ---
 id: TASK-76208
 title: 'savepointnewgame: no relaunch save point when the backend cannot start a fresh game'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:57:00Z'
@@ -31,6 +31,7 @@ owns:
   - "backlog/tasks/task-76207*"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 03:10'
 ---
 
 ## Description
