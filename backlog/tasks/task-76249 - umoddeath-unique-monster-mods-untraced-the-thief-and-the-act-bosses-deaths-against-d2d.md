@@ -1,7 +1,7 @@
 ---
 id: TASK-76249
 title: 'umoddeath: unique monster mods untraced, the thief and the act bosses'' deaths, against d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T20:46:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/unique-mods-thief-bossdeath-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 23:05'
 ---
 
 ## Description
