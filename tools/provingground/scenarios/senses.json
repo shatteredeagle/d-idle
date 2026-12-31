@@ -3,7 +3,7 @@
  "scenarios": [
   {
    "id": "senses.target.lifepct.paladin",
-   "title": "Senses tier 3, Paladin: a Fallen pack in Blood Moor, GET /api/senses every 5 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
+   "title": "Senses tier 3, Paladin: a Fallen pack in Blood Moor, GET /api/senses every 1 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -64,7 +64,55 @@
     "goals": "farm:Blood Moor",
     "api": [
      {
+      "after_s": 1,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 2,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 3,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 4,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
       "after_s": 5,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 6,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 7,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 8,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 9,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
@@ -76,61 +124,13 @@
       "path": "/api/senses"
      },
      {
-      "after_s": 15,
+      "after_s": 11,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
      },
      {
-      "after_s": 20,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 25,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 30,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 35,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 40,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 45,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 50,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 55,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 60,
+      "after_s": 12,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
@@ -154,7 +154,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s.",
    "assert": [
     {
      "kind": "api_falls",
@@ -181,7 +181,7 @@
   },
   {
    "id": "senses.target.lifepct.sorceress",
-   "title": "Senses tier 3, Sorceress: a Fallen pack in Blood Moor, GET /api/senses every 5 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
+   "title": "Senses tier 3, Sorceress: a Fallen pack in Blood Moor, GET /api/senses every 1 s; the attacked target's lifePct falls across polls (card lifepctrow, TASK-186 AC 2)",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -242,7 +242,55 @@
     "goals": "farm:Blood Moor",
     "api": [
      {
+      "after_s": 1,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 2,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 3,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 4,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
       "after_s": 5,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 6,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 7,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 8,
+      "method": "GET",
+      "listener": "view",
+      "path": "/api/senses"
+     },
+     {
+      "after_s": 9,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
@@ -254,61 +302,13 @@
       "path": "/api/senses"
      },
      {
-      "after_s": 15,
+      "after_s": 11,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
      },
      {
-      "after_s": 20,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 25,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 30,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 35,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 40,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 45,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 50,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 55,
-      "method": "GET",
-      "listener": "view",
-      "path": "/api/senses"
-     },
-     {
-      "after_s": 60,
+      "after_s": 12,
       "method": "GET",
       "listener": "view",
       "path": "/api/senses"
@@ -332,7 +332,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s.",
    "assert": [
     {
      "kind": "api_falls",
