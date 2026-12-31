@@ -1,7 +1,7 @@
 ---
 id: TASK-76243
 title: 'shrined4: shrine row roll (FUN_0054f9d0) against d2d roll_shrine'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T19:27:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "clean: dc38 already ran game.exe vs roll_shrine, 2x100,000 cases, 0 differ; no PR candidate; not verified live, nothing re-run, d2d source not on this box"
 evidence: "docs/research/shrine-roll-d4-trace.md; docs/research/dc38-lane-d.md section 2"
+updated_date: '2026-12-31 20:59'
 ---
 
 ## Description
