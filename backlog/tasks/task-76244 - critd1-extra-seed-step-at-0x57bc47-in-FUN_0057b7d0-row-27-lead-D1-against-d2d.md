@@ -1,7 +1,7 @@
 ---
 id: TASK-76244
 title: 'critd1: extra seed step at 0x57bc47 in FUN_0057b7d0 (row 27 lead D1) against d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T19:36:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/monster-record-seedstep-d1-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 21:10'
 ---
 
 ## Description
