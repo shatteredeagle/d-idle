@@ -20,7 +20,8 @@ branch: agent/barbmana
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+evidence: "go vet and go test -p 1 ./internal/resource ./internal/town/belt; local run with manaNeed 1 passes resource and belt, fails only the bot-lane pins listed in docs/barbmana.md"
+result: "belt columns already follow manaNeed (colsForNeed, no Go change); tests pin need 1 gives hp hp hp mp and need 0 hp hp hp hp; the data patch Barbarian.manaNeed 0 -> 1 in classtraits.json (bot lane) is in docs/barbmana.md; merged, not verified live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned Barbarian run whose belt line shows one mana column from clvl 6 and Double Swing casts not stopped by mana"
@@ -41,8 +42,8 @@ Owner go 2026-12-31 (lanedec-barbalign TASK-76223): row 5 / C2 of the SL-vs-ours
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SL cited V: config/Builds/Barbarian.Start.js:108 hp hp hp mp from clvl 6 (C2 in docs/probes/sololeveling-rowbyrow-barbarian-2026-12-21.md)
-- [ ] #2 Belt column choice gives the Barbarian one mana column from clvl 6, read from data (class traits manaNeed or a per-build belt row), no class check in Go; if the data change is in internal/d2/classtraits.json (bot lane) the report carries the patch
-- [ ] #3 Tests on two builds: Barbarian gets hp hp hp mp at clvl 6+, a class with manaNeed 0 and no row keeps hp hp hp hp
+- [x] #1 SL cited V: config/Builds/Barbarian.Start.js:108 hp hp hp mp from clvl 6 (C2 in docs/probes/sololeveling-rowbyrow-barbarian-2026-12-21.md)
+- [x] #2 Belt column choice gives the Barbarian one mana column from clvl 6, read from data (class traits manaNeed or a per-build belt row), no class check in Go; if the data change is in internal/d2/classtraits.json (bot lane) the report carries the patch
+- [x] #3 Tests on two builds: Barbarian gets hp hp hp mp at clvl 6+, a class with manaNeed 0 and no row keeps hp hp hp hp
 - [ ] #4 Live check: earned Barbarian run whose belt line shows one mana column from clvl 6 and Double Swing casts not stopped by mana (live check)
 <!-- AC:END -->
