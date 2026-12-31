@@ -22,7 +22,7 @@ owns:
   - "ui/test/goldens/macos"
 exclusive: []
 contracts: []
-result: 'Verified on the lab Mac: macOS playcap_parked_60.png regenerated (0.24 percent diff, 1321px: stale since the Linux-side uiplaycap/uigoldfix render changes, layout unchanged, image viewed and sane) and the missing macOS unlock_tree.png added (viewed, sane). Full Mac check 647 pass, 0 fail; UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS.'
+result: 'Verified on the lab Mac: macOS playcap_parked_60.png regenerated (0.24 percent diff, 1321px: cause not determined (S: render drift like the Linux one fixed by uigoldfix; I did not diff the images), layout looks unchanged, image viewed and sane) and the missing macOS unlock_tree.png added (viewed, sane). Full Mac check 647 pass, 0 fail; UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS.'
 evidence: 'UI_MAC_DIR=maclab/uiwordsmac ui/tools/mac.sh sync, flutter test --update-goldens for the two tests, mac.sh check rc=0, UI_GATES_MAC=1 tools/ci/ui-gates.sh rc=0'
 ---
 
