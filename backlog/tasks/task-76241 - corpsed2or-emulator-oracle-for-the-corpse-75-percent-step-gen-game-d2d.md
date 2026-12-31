@@ -18,6 +18,7 @@ no_milestone: "oracle for decomp card corpsed2"
 branch: agent/corpsed2or
 lane: next
 verified: U
+evidence: "tools/emu/cd2_corpse_step.py gen/game/d2d, seeds 1 and 7"
 owns:
   - "tools/emu/cd2_corpse_step.py"
 exclusive: []
@@ -32,5 +33,5 @@ Split from corpsed2 (one lane per card). Docs-only decomp card corpsed2 cites th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 oracle runs gen/game/d2d for seeds 1 and 7 as cited in docs/research/death-corpse-d2-trace.md
+- [x] #1 oracle runs gen/game/d2d for seeds 1 and 7 as cited in docs/research/death-corpse-d2-trace.md
 <!-- AC:END -->
