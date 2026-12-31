@@ -399,8 +399,9 @@ var vendorStep = map[string]bool{"sell": true, "ammo": true, "shop": true, "idto
 // game" and context errors abort. Every panel is closed at the end.
 func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ error) {
 	rep = ChoreReport{Bought: map[string]int{}}
-	t.withdrew = false
+	t.withdrew, t.manaWanted = false, false
 	t.reserveGold, t.kitHealing, t.kitMana = 0, plan.KitHealing, plan.KitMana
+	t.purseFloor = max(plan.BossPurse, 0)
 	if t.tune().MercReserve != 0 {
 		t.reserveGold = plan.ReserveGold
 	}
@@ -826,6 +827,9 @@ func (t *Town) logManaTrip(rep *ChoreReport) {
 		if strings.Contains(name, "Mana Potion") {
 			bought += n
 		}
+	}
+	if bought == 0 && !t.manaWanted {
+		return // a visit for scrolls, repair or healing that never wanted mana is not a mana trip (it counted as "bought 0")
 	}
 	beltMP := belt.Read(t.e.Data, s.Inventory).Count[belt.MP]
 	t.e.Log.Info(fmt.Sprintf("mana trip: bought %d (belt %d)", bought, beltMP), "pack", belt.PackCount(t.e.Data, s.Inventory, belt.MP),
