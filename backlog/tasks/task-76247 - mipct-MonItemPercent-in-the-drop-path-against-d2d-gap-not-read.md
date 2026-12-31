@@ -1,7 +1,7 @@
 ---
 id: TASK-76247
 title: 'mipct: MonItemPercent in the drop path against d2d (gap: not read)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T20:07:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/monitempercent-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 21:35'
 ---
 
 ## Description
