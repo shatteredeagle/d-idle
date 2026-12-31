@@ -370,6 +370,7 @@
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
 | rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
+| rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -414,6 +415,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11cfe6b9f5 12-31 02:51 `Merge agent/rowround4: rowround4: row fixes for senses lifepct, corpse death-retrieve, akara hold (data only)` (rowround4)
 - 12526a94b7 12-31 01:10 `Merge agent/corpseretry: Merge branch 'main' into corpseretry` (corpseretry)
 - 5feb14e73a 12-31 01:08 `Merge branch 'main' into corpseretry` (-)
 - 201a724f93 12-31 01:02 `Merge agent/akararow: Merge branch 'main' into akararow` (akararow)
@@ -423,5 +425,4 @@
 - b4356941ba 12-31 00:20 `Merge agent/rowdesign: rowdesign: card for three Proving Ground rows that cannot pass as written` (rowdesign)
 - 6e93a14bbe 12-30 22:57 `Merge agent/questwordbit15: Merge branch 'main' into questwordbit15` (questwordbit15)
 - 4f8f2500fa 12-30 22:55 `Merge branch 'main' into questwordbit15` (-)
-- 7ff4020c14 12-30 22:41 `Merge agent/diffnewgame: Merge branch 'main' into diffnewgame` (diffnewgame)
 <!-- statusgen:end -->
