@@ -32,7 +32,7 @@ docs/research/d2d-fidelity-riskmap.md todo 'MonItemPercent not read' (drops). Do
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 game.exe use of MonItemPercent (and the surrounding drop chain it gates) named with addresses; d2d side read with file:line; every claim tagged V/D/S/I/U
-- [ ] #2 Verdict finding / PR candidate / clean, with the bot effect (drops, potions, gold) and a lab/oracle plan if a differential is needed
-- [ ] #3 preflight clean
+- [x] #1 game.exe use of MonItemPercent (and the surrounding drop chain it gates) named with addresses; d2d side read with file:line; every claim tagged V/D/S/I/U
+- [x] #2 Verdict finding / PR candidate / clean, with the bot effect (drops, potions, gold) and a lab/oracle plan if a differential is needed
+- [x] #3 preflight clean
 <!-- AC:END -->
