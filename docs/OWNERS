@@ -492,14 +492,17 @@ tools/provingground/exp/report_test.py  credit-runner  reportfix
 tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  akararow
 tools/provingground/golden/  credit-runner  rowround4
+tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  akararow
 tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
+tools/provingground/scenarios/board.json  credit-runner  rowround5
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
+tools/provingground/scenarios/corpse.json  credit-runner  rowround5
 tools/provingground/scenarios/doorbench.json  credit-runner  arenarow
 tools/provingground/scenarios/evidence.json  credit-runner  ckptrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
@@ -512,6 +515,7 @@ tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots2
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
 tools/provingground/scenarios/senses.json  credit-runner  rowdesign
 tools/provingground/scenarios/senses.json  credit-runner  rowround4
+tools/provingground/scenarios/senses.json  credit-runner  rowround5
 tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
