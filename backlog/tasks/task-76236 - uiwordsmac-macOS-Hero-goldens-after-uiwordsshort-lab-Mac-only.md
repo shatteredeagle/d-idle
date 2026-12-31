@@ -15,7 +15,7 @@ ordinal: 69549000
 card: "uiwordsmac"
 serves: "player:readable-hero"
 no_milestone: "follow-up of TASK-76232 uiwordsshort (agent/uiwordsshort b6ec39ef21), asked by coordinator 2026-12-31"
-branch: agent/uiwordsfollow
+branch: agent/uiwordsmac
 lane: next
 verified: U
 owns:
@@ -23,8 +23,9 @@ owns:
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "card only, not started"
-result: 'not started: card only'
+partial_reason: "Hero goldens verified unchanged; Mac gates FAIL on two unrelated pre-existing goldens (playcap parked, unlock_tree missing macos png)"
+result: 'Verified on the lab Mac (private dir, own window not needed: widget tests only): the Hero goldens (hero_panel.png, loadout_edit.png) and hero_lines, hero_panel_golden and panels tests PASS unchanged after uiwordsshort, so no macOS golden is regenerated. Mac full test run and UI_GATES_MAC=1 gates FAIL, not because of this change: playcap_golden_test parked (0.24 percent pixel diff) and unlock_tree_golden_test (no goldens/macos/unlock_tree.png) fail identically with hero_section.dart reverted to before b6ec39ef21. Follow-up: separate card for those two goldens.'
+evidence: 'UI_MAC_DIR=maclab/uiwordsmac ui/tools/mac.sh sync then check (645 pass, 2 fail), same two fail with hero_section.dart at b6ec39ef21^; UI_GATES_MAC=1 tools/ci/ui-gates.sh rc=1, same two failures'
 ---
 
 ## Description
