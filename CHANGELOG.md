@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into corpseretry2 <!--sg:agent/corpseretry2-->
+- Merge branch 'main' into dxhashfirsta <!--sg:agent/dxhashfirsta-->
+- Merge branch 'main' into barbweapon <!--sg:agent/barbweapon-->
+- Merge branch 'main' into lab-cards-2026-12-31 <!--sg:agent/lab-cards-2026-12-31-->
+- Merge branch 'main' into barbdual <!--sg:agent/barbdual-->
+- barbstats: re-pin config_hash, drop dead dependency, own gates.json <!--sg:agent/barbstats-->
 - Merge branch 'main' into akararow2 <!--sg:agent/akararow2-->
 - Merge branch 'main' into rowround6 <!--sg:agent/rowround6-->
 - board-1231b: branch key <!--sg:agent/board-1231b-->
