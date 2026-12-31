@@ -1,7 +1,7 @@
 ---
 id: TASK-76209
 title: 'diffnewgame: ensureDifficulty makes no NewGame attempt when the backend cannot start a fresh game'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T00:21:00Z'
@@ -31,6 +31,7 @@ owns:
   - "internal/d2denv/proc.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 03:39'
 ---
 
 ## Description
