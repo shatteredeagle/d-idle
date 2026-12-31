@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d31b7c83c0 12-31 15:38 `Merge agent/corpseretry4: Merge branch 'main' into corpseretry4` (corpseretry4)
+- f6d3f49d11 12-31 15:37 `Merge branch 'main' into corpseretry4` (-)
 - 60b73eee7f 12-31 15:23 `Merge agent/corpsed2or: Merge branch 'main' into corpsed2or` (corpsed2or)
 - 58f6cfc13f 12-31 15:20 `Merge branch 'main' into corpsed2or` (-)
 - a211d906fe 12-31 15:19 `Merge agent/corpsed2: Merge branch 'main' into corpsed2` (corpsed2)
@@ -431,6 +433,4 @@
 - af7a7dded0 12-31 14:56 `Merge branch 'main' into uiwordsmac` (-)
 - 9097be6137 12-31 14:30 `Merge agent/corpseretry3: Merge branch 'main' into corpseretry3` (corpseretry3)
 - 514ea107a3 12-31 14:28 `Merge branch 'main' into corpseretry3` (-)
-- 2b643219b1 12-31 14:16 `Merge agent/coord-1231b: coord-1231b: cards partial with result (cardstate)` (coord-1231b)
-- db37231f35 12-31 14:08 `Merge branch 'main' into coord-1231b` (-)
 <!-- statusgen:end -->
