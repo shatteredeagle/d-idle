@@ -419,6 +419,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1de11416f1 12-31 13:13 `Merge agent/revivecap: Merge branch 'main' into revivecap` (revivecap)
+- 33ff9ef8a5 12-31 13:11 `Merge branch 'main' into revivecap` (-)
 - efed590b66 12-31 12:58 `Merge agent/corpseretry2: Merge branch 'main' into corpseretry2` (corpseretry2)
 - becb659fed 12-31 12:57 `Merge branch 'main' into corpseretry2` (-)
 - 734c65cde1 12-31 12:43 `Merge agent/dxhashfirsta: Merge branch 'main' into dxhashfirsta` (dxhashfirsta)
@@ -427,6 +429,4 @@
 - 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
 - 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
 - ff940ff038 12-31 11:56 `Merge branch 'main' into apiwordsshort` (-)
-- f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
-- 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
 <!-- statusgen:end -->

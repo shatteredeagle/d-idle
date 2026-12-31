@@ -1,7 +1,7 @@
 ---
 id: TASK-76230
 title: 'revivecap: Act 1 merc revive leaves the full kit floor (no 53k gold burn on 76 revives)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T16:17:00Z'
@@ -31,6 +31,7 @@ owns:
   - "internal/survival/sleconrevive_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 18:11'
 ---
 
 ## Description
