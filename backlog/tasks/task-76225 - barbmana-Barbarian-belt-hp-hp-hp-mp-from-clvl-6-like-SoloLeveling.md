@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-76223
+dependencies: []
 priority: medium
 ordinal: 69547000
 card: "barbmana"
