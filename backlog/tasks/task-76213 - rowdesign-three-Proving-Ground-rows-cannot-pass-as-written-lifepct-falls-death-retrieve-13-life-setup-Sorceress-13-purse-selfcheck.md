@@ -28,6 +28,7 @@ owns:
   - "tools/provingground/scenarios/senses.json"
   - "tools/provingground/scenarios/corpse.json"
   - "tools/provingground/golden/setup-played.tsv"
+  - "backlog/tasks/task-76260*.md"
 exclusive: []
 contracts: []
 ---
