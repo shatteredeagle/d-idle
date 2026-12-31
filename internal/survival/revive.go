@@ -11,7 +11,7 @@ type ReviveInput struct {
 	Base          Input // Cands is ignored
 	With, Without []Candidate
 	Quote         int // gold the revive costs
-	Reserve       int // gold the kit rule keeps back after the purchase
+	Reserve       int // gold the kit rule keeps back after the purchase: potions plus the portal scroll of the next trip
 	Gold          int
 }
 
@@ -69,7 +69,7 @@ func (l *Ledger) Revive(in ReviveInput) ReviveDecision {
 	d := ReviveDecision{Gain: (vWith - vWithout) * minutes, Cost: float64(in.Quote) * l.P.ValuePerGold * (1 + lam), Zone: zone}
 	switch {
 	case in.Gold-in.Quote < in.Reserve:
-		d.Why = Why{WhyMercDead, "left dead: the kit comes first and the purse cannot cover both"}
+		d.Why = Why{WhyMercDead, fmt.Sprintf("left dead: the kit comes first; %d gold less the quote %d leaves under the kit floor %d", in.Gold, in.Quote, in.Reserve)}
 	case d.Gain <= d.Cost:
 		d.Why = Why{WhyMercDead, fmt.Sprintf("left dead: in %s he adds too little for what he costs", zone)}
 	default:

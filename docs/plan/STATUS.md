@@ -367,9 +367,7 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
-| bossportals2 | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/stagecasts_test.go` | - |
-| andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
-| mercrevprio | proposed | - | `internal/survival/revive.go`<br>`internal/survival/revive_test.go` | - |
+| reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -414,14 +412,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5fef881db8 12-30 18:26 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
-- 143722d5d3 12-30 18:22 `Merge branch 'main' into mercrevprio` (-)
-- 25f80b2d83 12-30 18:13 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
-- 31de0d3b04 12-30 18:10 `Merge branch 'main' into andgatehold` (-)
-- fdfc0f88b1 12-30 17:01 `Merge agent/tpstage: Merge branch 'main' into tpstage` (tpstage)
-- 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
-- a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
-- d02bad7320 12-30 16:55 `Merge branch 'main' into barbswarm` (-)
-- fe61ed6b31 12-30 16:52 `Merge origin/main into tpstage` (-)
-- dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
+- 7ff4020c14 12-30 22:41 `Merge agent/diffnewgame: Merge branch 'main' into diffnewgame` (diffnewgame)
+- 790b1400e2 12-30 22:39 `Merge branch 'main' into diffnewgame` (-)
+- 89b047a158 12-30 22:12 `Merge agent/savepointnewgame: Merge branch 'main' into savepointnewgame` (savepointnewgame)
+- 4d19f748ce 12-30 22:10 `Merge branch 'main' into savepointnewgame` (-)
+- 96f78c4f21 12-30 21:40 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
+- 30a5faaa14 12-30 21:38 `Merge branch 'main' into andgatehold` (-)
+- 5fb2f747be 12-30 21:13 `Merge agent/corpseresetlab: Merge branch 'main' into corpseresetlab` (corpseresetlab)
+- f468f595cf 12-30 21:12 `Merge branch 'main' into corpseresetlab` (-)
+- 4023e05f66 12-30 20:54 `Merge agent/standintap: standintap: X-Board-Caller: standin sets Caller on the board start/try audit event (TASK-76210)` (standintap)
+- e0086fc44a 12-30 20:39 `Merge agent/reflexdrink: Merge branch 'main' into reflexdrink` (reflexdrink)
 <!-- statusgen:end -->

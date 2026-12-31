@@ -318,3 +318,42 @@ func TestSavePointDeferralLoggedOncePerReason(t *testing.T) {
 		}
 	}
 }
+
+// Card savepointnewgame: a backend that cannot start a fresh game gets no relaunch save point (no failing NewGame every
+// retry); one deferral line per reason, and the in-place save still works. Two classes, can and cannot.
+func TestSavePointNotRelaunchedWhenBackendCannotRestart(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		buf := &bytes.Buffer{}
+		g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+		g.r.d.Cycler = noRestartCycler{fakeCycler{g.w}}
+		g.clock.Sleep(25 * time.Minute)
+		for i := 0; i < 4; i++ {
+			if g.r.savePointStep(context.Background(), spSnap(g), c) {
+				t.Fatalf("class %d: relaunch save point ran: %s", class, g.w.log())
+			}
+			g.clock.Sleep(time.Second)
+		}
+		if g.w.count("newgame") != 0 || strings.Contains(buf.String(), "trying again later") {
+			t.Fatalf("class %d: NewGame attempted:\n%s", class, buf.String())
+		}
+		if n := strings.Count(buf.String(), "save point: deferred\" reason=\"backend cannot restart\""); n != 1 {
+			t.Fatalf("class %d: %d deferral lines, want 1:\n%s", class, n, buf.String())
+		}
+		// in place: the saver still runs
+		g.e.Tune.Bot.SavePointInPlace = 1
+		g.r.d.Saver = &fakeSaver{}
+		if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.r.ob.savesInPlace != 1 {
+			t.Fatalf("class %d: in-place save did not run", class)
+		}
+		// a backend that can restart still relaunches
+		g, c = spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		g.r.d.Cycler = menuObserver{fakeCycler{g.w}, g}
+		g.clock.Sleep(25 * time.Minute)
+		if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 1 {
+			t.Fatalf("class %d: capable backend did not relaunch: %s", class, g.w.log())
+		}
+	}
+}

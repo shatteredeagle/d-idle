@@ -436,6 +436,11 @@ func (r *Runner) resetFirst(rec *recovery) bool {
 	if r.d.Cycler == nil || r.d.CorpseTake == nil {
 		return false
 	}
+	if !canNewGame(r.d.Cycler) {
+		// Live 2026-12-30 (corpse.stonyfield.death-retrieve): the attached d2d cannot restart, the reset abandoned the body.
+		r.e.Log.Info("corpse: reset first skipped, the backend cannot start a fresh game; fetching the body in the field")
+		return false
+	}
 	if rec.target.IsZero() {
 		return r.corpseWorthChasing(rec)
 	}

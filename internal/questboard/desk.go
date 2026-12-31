@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"sync"
@@ -964,10 +965,44 @@ func (d *Desk) title(quest string) string {
 
 // Start accepts the current chunk of a quest (the player's Start tap; it never covers the next part).
 func (d *Desk) Start(quest, chunk string) Reply {
-	return d.noteRefusal(quest, chunk, d.start(quest, chunk))
+	return d.StartFrom(quest, chunk, "")
 }
 
-func (d *Desk) start(quest, chunk string) Reply {
+// CallerStandin is the Caller of the harness board stand-in (header X-Board-Caller, audit event Caller). Any other value is a human.
+const CallerStandin = "standin"
+
+// StartFrom is Start with the caller of the tap. Only the stand-in is ever held, and only by a chunk whose readiness carries
+// the reason gate_hold (the act gate row holds the boss, card andgatehold); the word stays and a human's tap starts it.
+func (d *Desk) StartFrom(quest, chunk, caller string) Reply {
+	return d.noteRefusal(quest, chunk, d.start(quest, chunk, caller))
+}
+
+// gateHolds returns the reasons of the chunk's readiness when it carries gate_hold, else nil.
+func (d *Desk) gateHolds(quest, chunk string) []Reason {
+	if d.cfg.Explain == nil {
+		return nil
+	}
+	q, err := d.b.Quest(quest)
+	if err != nil {
+		return nil
+	}
+	c, err := d.b.Chunk(quest, chunk)
+	if err != nil {
+		return nil
+	}
+	rd, ok := d.cfg.Explain(q, c)
+	if !ok {
+		return nil
+	}
+	for _, r := range rd.Reasons {
+		if r.Code == ReasonGateHold {
+			return rd.Reasons
+		}
+	}
+	return nil
+}
+
+func (d *Desk) start(quest, chunk, caller string) Reply {
 	x, st, bad := d.gate()
 	if bad != nil {
 		return *bad
@@ -990,6 +1025,19 @@ func (d *Desk) start(quest, chunk string) Reply {
 	}
 	if d.paused() {
 		return withBase(base, refuse(http.StatusConflict, CodePaused, "The bot is paused; resume it before starting %s.", d.title(quest)))
+	}
+	if caller == CallerStandin {
+		if rs := d.gateHolds(quest, chunk); rs != nil {
+			var why []string
+			for _, r := range rs {
+				if r.Code != ReasonGateMet {
+					why = append(why, r.Text)
+				}
+			}
+			msg := strings.Join(why, "; ")
+			log.Printf("quests: act gate holds the stand-in: quest=%s chunk=%s: %s", quest, chunk, msg)
+			return withBase(base, refuse(http.StatusConflict, CodeNotReady, "The act gate holds the board stand-in on %s: the hero would %s.", d.title(quest), msg))
+		}
 	}
 	if m, merr := st.Mode(); merr == nil {
 		x.SetMode(m) // the record carries the mode the player picked, also after a restart
