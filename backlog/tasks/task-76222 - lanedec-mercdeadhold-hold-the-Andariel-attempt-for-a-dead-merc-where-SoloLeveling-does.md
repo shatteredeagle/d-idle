@@ -18,7 +18,7 @@ serves: "bot-pilot"
 branch: agent/board-1231
 lane: next
 verified: offline
-result: "Owner decision 2026-12-31: a dead merc HOLDS the act boss attempt in exactly the cases where SoloLeveling holds for it (amends the 2026-12-06 direction in internal/bot/actgate.go gateOverWall: dead merc never holds by itself); where SoloLeveling does not hold, the 2026-12-06 rule stands. Implementation is a lane-bot card; the SL cases come from lane-hero's SoloLeveling-vs-ours Barbarian table and the SoloLeveling source."
+result: "Owner decision 2026-12-31: a dead merc HOLDS the act boss attempt in exactly the cases where SoloLeveling holds for it (amends the 2026-12-06 direction in internal/bot/actgate.go gateOverWall: dead merc never holds by itself); where SoloLeveling does not hold, the 2026-12-06 rule stands. SL source read by lane-bot 2026-12-31 (isid0re/SoloLeveling e938a70): SL hires no Act 1 merc (Mercenary.js:81), so there is NO dead-merc hold for Andariel; in Acts 2+ every ClassAttack.doAttack visits town to revive a dead merc when gold covers the revive (ClassAttackOverrides.js, MercWatch true in all class configs; not at the Ancients). That hold lands with the first Act 2 board quest and Duriel gate row, as a bot card then. Implementation is a lane-bot card; the SL cases come from lane-hero's SoloLeveling-vs-ours Barbarian table and the SoloLeveling source."
 evidence: "owner answer in the coordinator chat 2026-12-31 ('Hold for dead merc where SL does'); no code, no ADR"
 owns:
   - "backlog/tasks/"
