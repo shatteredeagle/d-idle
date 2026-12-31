@@ -19,7 +19,8 @@ branch: agent/bosspurse
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "weapon/gear shop reserves now include plan.BossPurse (Town.purseFloor); GearDecisions workaround removed from TestBossPurseStaysInThePack; merged, not verified live"
+evidence: "go test on the worker host -p 1 ./internal/town ok"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned G1 row: boss-trip purse stays at the plan BossPurse after a weapon buy"
@@ -41,7 +42,7 @@ Follow-up to barbweapon (TASK-76227, agent/barbweapon efd28d7807): start only af
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The weapon shop buy (shop.go stockUpgrade, weaponShopReserve) leaves plan.BossPurse in the purse; the weapon buy never drops gold below it
-- [ ] #2 TestBossPurseStaysInThePack and choresAtRouteStage run with GearDecisions at its default again (remove the GearDecisions=0 workaround added by barbweapon)
+- [x] #1 The weapon shop buy (shop.go stockUpgrade, weaponShopReserve) leaves plan.BossPurse in the purse; the weapon buy never drops gold below it
+- [x] #2 TestBossPurseStaysInThePack and choresAtRouteStage run with GearDecisions at its default again (remove the GearDecisions=0 workaround added by barbweapon)
 - [ ] #3 Live check: earned G1 row: boss-trip purse stays at the plan BossPurse after a weapon buy (live check)
 <!-- AC:END -->

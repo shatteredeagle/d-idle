@@ -68,6 +68,7 @@ type Town struct {
 	pickupErr     atomic.Pointer[string]    // last plan error the pickup logged
 	purseSpend    int                       // town.plan >= 3: the gold the visit under way plans to spend (plan.Spent); the purse keeps it on top of the carry line
 	weaponTried   atomic.Pointer[weaponTry] // the (level, worn weapon) the gear shop last visited for a melee weapon (shop.go)
+	purseFloor    int                       // ChorePlan.BossPurse of the visit under way: vendor gear buys never dip below it
 	reserveGold   int                       // ChorePlan.ReserveGold of the visit under way: optional shop buys stay above it
 	sellMarksOnly bool                      // set while a visit sells the player's marks but not the pickit's junk
 	marks         ItemMarks                 // the player's sell and keep marks (SetItemMarks)
