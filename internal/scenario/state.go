@@ -163,7 +163,7 @@ type Assert struct {
 	ReasonOr   []string `json:"reason_or,omitempty"`
 	When       string   `json:"when,omitempty"`
 	Index      *int     `json:"index,omitempty"`
-	ToIndex    *int     `json:"to_index,omitempty"` // api_falls: the last reply of the range that starts at Index
+	ToIndex    *int     `json:"to_index,omitempty"` // api_falls, api_any: the last reply of the range that starts at Index
 	Status     int      `json:"status,omitempty"`
 	OKIs       *bool    `json:"ok,omitempty"`
 	AlreadyIs  *bool    `json:"already,omitempty"`
@@ -251,7 +251,7 @@ func (a Assert) Validate() error {
 		if a.Code == "" {
 			return fmt.Errorf("boss_killed needs code (the boss name, e.g. andariel)")
 		}
-	case ABoard, ABoardHeadsLE, ABoardReasons, AAPIReply, AAPIFalls:
+	case ABoard, ABoardHeadsLE, ABoardReasons, AAPIReply, AAPIFalls, AAPIAny:
 		return a.validateBoard()
 	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold, AVaultCheck:
 		return a.validateVault()
@@ -462,6 +462,8 @@ func evalOne(a Assert, st State) AssertResult {
 		return evalAPIReply(a, st)
 	case AAPIFalls:
 		return evalAPIFalls(a, st)
+	case AAPIAny:
+		return evalAPIAny(a, st)
 	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold, AVaultCheck:
 		return evalVault(a, st)
 	case ANoWrites:
