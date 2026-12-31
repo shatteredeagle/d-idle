@@ -48,7 +48,8 @@ func TestShrinePick(t *testing.T) {
 		{"low life takes the well", d2.Paladin, 40, 100, []d2.Unit{well}, nil, 1},
 		{"full life leaves it", d2.Paladin, 100, 100, []d2.Unit{well}, nil, 0},
 		{"mana shrine for a caster", d2.Sorceress, 100, 20, []d2.Unit{mana}, nil, 2},
-		{"mana shrine not for a melee class", d2.Barbarian, 100, 20, []d2.Unit{mana}, nil, 0},
+		{"mana shrine not for a melee class below clvl 6", d2.Barbarian, 100, 20, []d2.Unit{mana}, nil, 0},
+		{"mana shrine for a melee class from clvl 6", d2.Barbarian, 100, 20, []d2.Unit{mana}, nil, 2},
 		{"used well", d2.Paladin, 40, 100, []d2.Unit{obj(1, 111, 110, 100, 1)}, nil, 0},
 		{"unknown mode -1 well is taken", d2.Paladin, 40, 100, []d2.Unit{obj(1, 111, 110, 100, -1)}, nil, 1},
 		{"unknown mode -1 mana shrine for a caster", d2.Sorceress, 100, 20, []d2.Unit{obj(2, 249, 105, 100, -1)}, nil, 2},
@@ -59,8 +60,9 @@ func TestShrinePick(t *testing.T) {
 		{"tried twice", d2.Paladin, 40, 100, []d2.Unit{well}, map[uint32]int{1: shrineTries}, 0},
 		{"the nearer of two", d2.Sorceress, 40, 20, []d2.Unit{well, mana}, nil, 2},
 	}
+	levels := map[string]int{"mana shrine for a melee class from clvl 6": 6} // the others run below any manaFromClvl
 	for _, c := range cases {
-		u, _, ok, err := shrinePick(c.objs, shrineNames, c.tries, hero, ShrineNeed{Class: c.class, LifePct: c.life, ManaPct: c.mana})
+		u, _, ok, err := shrinePick(c.objs, shrineNames, c.tries, hero, ShrineNeed{Class: c.class, Level: levels[c.name], LifePct: c.life, ManaPct: c.mana})
 		if err != nil {
 			t.Fatalf("%s: %v", c.name, err)
 		}

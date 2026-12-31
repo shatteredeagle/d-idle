@@ -77,7 +77,6 @@ func TestManaBurnWatchGates(t *testing.T) {
 		class d2.Class
 		dist  float64
 	}{
-		{"barbarian", d2.Barbarian, 4},
 		{"mana burn monster out of melee reach", d2.Sorceress, 20},
 	} {
 		h := newHarness(t)
