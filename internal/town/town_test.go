@@ -593,6 +593,7 @@ func choresAtRouteStage(t *testing.T, cls d2.Class) {
 	r := newRig(t)
 	r.Env.Tune.Town.TPTomeMinGold = 1 << 30 // no tome is bought first (keeps the potions-first order): this test is about the chore pass, the tome order is sleconportal_test.go
 	r.Env.Tune.Town.Plan = 5
+	r.Env.Tune.Resource.GearDecisions = 0 // a better magic sword would be kept for the bot to wear (barbweapon); this test sells it
 	w := r.W
 	w.Player.Class = cls
 	dressed(w)
