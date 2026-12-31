@@ -376,7 +376,6 @@
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
 | corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
-| manatrip2 | proposed | - | `internal/town/chores.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -423,14 +422,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
+- a569afabcb 12-31 18:18 `Merge branch 'main' into leavefall3` (-)
+- e0cac39146 12-31 18:06 `Merge agent/umoddeath: Merge branch 'main' into umoddeath` (umoddeath)
+- 1facf342c9 12-31 18:05 `Merge branch 'main' into umoddeath` (-)
+- 62c7aad108 12-31 17:58 `Merge agent/barbmana: Merge branch 'main' into barbmana` (barbmana)
+- ba273ce1b4 12-31 17:56 `Merge branch 'main' into barbmana` (-)
+- b5f9a0945c 12-31 17:42 `Merge agent/manatrip2: Merge branch 'main' into manatrip2` (manatrip2)
+- fe1712f778 12-31 17:40 `Merge branch 'main' into manatrip2` (-)
 - c0d60ce939 12-31 17:28 `Merge agent/tppos: Merge branch 'main' into tppos` (tppos)
 - 0268b2e5b3 12-31 17:26 `Merge branch 'main' into tppos` (-)
-- 1e812df1a1 12-31 17:08 `Merge agent/leavefall2: Merge branch 'main' into leavefall2` (leavefall2)
-- 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
-- 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
-- 196b910259 12-31 16:57 `Merge branch 'main' into rowdesign2` (-)
-- 78fa89e1ae 12-31 16:48 `Merge agent/bosspurse: Merge branch 'main' into bosspurse` (bosspurse)
-- 5c0f28ce47 12-31 16:46 `Merge branch 'main' into bosspurse` (-)
-- 459e3e8ee7 12-31 16:37 `Merge agent/mipct: Merge branch 'main' into mipct` (mipct)
-- 09c3a247b0 12-31 16:35 `Merge branch 'main' into mipct` (-)
 <!-- statusgen:end -->
