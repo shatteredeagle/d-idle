@@ -38,10 +38,10 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 8
+      "n": 4
      }
     ],
-    "life_pct": 15
+    "life_pct": 30
    },
    "trigger": {
     "goals": "farm:Stony Field",
@@ -64,8 +64,8 @@
    "needs": [
     "lab-verbs-attach"
    ],
-   "provenance": "SETUP: clvl 7, 150 gold, empty belt, worn cap, quilted armor and short sword, life 15 percent by the setup's life_pct, eight Fallen by debug spawn in Stony Field (area 5). Start state follows the live finding of cards corpseretrieve (TASK-4010: the Stony Field body abandoned at clvl 7) and corpseidea (TASK-11400). life_pct and spawn are outside the gate profile: CHEATED, label Unverified, mechanics evidence only, never progress evidence.",
-   "notes": "Card corpsescen. Offline row, never run yet (U). Covers TASK-4010 (reach rule, count before each run, honest retrieved flag) and TASK-11400 (idea 1: a not-found click in the first 3 game seconds in town is not a try; idea 2: nudge to a free ring cell; ideas 3 and 5: pickup baseline and buff before leaving town). Death is not guaranteed by the setup: a run without 'character died' is a void setup, not a pass. The log has no line for the nudge or the baseline: read the 'corpse:' lines around the retrieval by hand (live check list in the card). Two builds: Sorceress and Paladin from the matrix; the default build of each class.",
+   "provenance": "SETUP: clvl 7, 150 gold, empty belt, worn cap, quilted armor and short sword, life 30 percent by the setup's life_pct, four Fallen by debug spawn in Stony Field (area 5). Start state follows the live finding of cards corpseretrieve (TASK-4010: the Stony Field body abandoned at clvl 7) and corpseidea (TASK-11400). life_pct and spawn are outside the gate profile: CHEATED, label Unverified, mechanics evidence only, never progress evidence.",
+   "notes": "Card corpsescen. Offline row, never run yet (U). Covers TASK-4010 (reach rule, count before each run, honest retrieved flag) and TASK-11400 (idea 1: a not-found click in the first 3 game seconds in town is not a try; idea 2: nudge to a free ring cell; ideas 3 and 5: pickup baseline and buff before leaving town). Death is not guaranteed by the setup: a run without 'character died' is a void setup, not a pass. The log has no line for the nudge or the baseline: read the 'corpse:' lines around the retrieval by hand (live check list in the card). Two builds: Sorceress and Paladin from the matrix; the default build of each class. Row fix 2026-12-31 (card rowdesign): reruns 2026-12-30 were BLOCKED at setup (Paladin 13: asked 15%, read 2%; Sorceress 13: purse selfcheck). Cause (S, read from cmd/d2scenario/run.go): the spawn precedes hurtLast, so eight Fallen hit the hero at 15% during the read-back and the 50-frame settle; the Sorceress died before the selfcheck and lost gold (purse floor 150). Now 30% life and four Fallen: the hero survives the setup and still dies with an empty belt in the field. U: not rerun.",
    "assert": [
     {
      "kind": "log_line",
