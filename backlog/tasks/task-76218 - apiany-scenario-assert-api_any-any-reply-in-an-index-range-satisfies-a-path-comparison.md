@@ -14,14 +14,12 @@ dependencies: []
 priority: medium
 ordinal: 69544000
 card: "apiany"
-result: "not started: card only"
-partial: true
-partial_reason: "card filed for the lab lane worker; code not started"
+result: "api_any scenario assert added (board.go evalAPIAny, validation like api_falls, state.go dispatch); offline unit tests only, not verified live"
 serves: "evidence"
 branch: agent/apiany-code
 lane: next
 ship: on
-evidence: go test ./internal/scenario (new api_any tests) plus senses.target.lifepct rows green in a lab rerun
+evidence: "go vet and go test -short -count=1 -p 1 ./internal/scenario (TestAPIAny, hit, no hit, missing path, no replies in range, bad range)"
 verified: U
 owns:
   - "internal/scenario/board.go"
@@ -39,7 +37,7 @@ senses.target.lifepct.* cannot pass with api_reply (one index) or api_falls (nee
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 api_any assert kind added to internal/scenario/board.go with the fields and validation above
-- [ ] #2 unit tests in internal/scenario/board_test.go cover a hit, no hit, missing path and a bad range
-- [ ] #3 go vet and go test ./internal/scenario pass; docs line for the kind where api_falls is documented
+- [x] #1 api_any assert kind added to internal/scenario/board.go with the fields and validation above
+- [x] #2 unit tests in internal/scenario/board_test.go cover a hit, no hit, missing path and a bad range
+- [x] #3 go vet and go test ./internal/scenario pass; docs line for the kind where api_falls is documented
 <!-- AC:END -->
