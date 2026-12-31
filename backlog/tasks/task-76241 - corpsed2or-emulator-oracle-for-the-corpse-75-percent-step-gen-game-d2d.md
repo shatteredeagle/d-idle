@@ -18,6 +18,7 @@ no_milestone: "oracle for decomp card corpsed2"
 branch: agent/corpsed2or
 lane: next
 verified: U
+result: "oracle file moved from card corpsed2 (one lane per card); its seed 1 and 7 runs (240,000 cases) are in docs/research/death-corpse-d2-trace.md on agent/corpsed2. Not verified live."
 evidence: "tools/emu/cd2_corpse_step.py gen/game/d2d, seeds 1 and 7"
 owns:
   - "tools/emu/cd2_corpse_step.py"
