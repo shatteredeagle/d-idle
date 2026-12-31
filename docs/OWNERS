@@ -493,6 +493,7 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/golden/  credit-runner  akararow
 tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
+tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
@@ -504,6 +505,7 @@ tools/provingground/scenarios/cain.json  credit-runner  pgscen
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
 tools/provingground/scenarios/corpse.json  credit-runner  rowround5
+tools/provingground/scenarios/corpse.json  credit-runner  rowround6
 tools/provingground/scenarios/doorbench.json  credit-runner  arenarow
 tools/provingground/scenarios/evidence.json  credit-runner  ckptrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop

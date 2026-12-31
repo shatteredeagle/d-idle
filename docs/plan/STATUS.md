@@ -373,6 +373,7 @@
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
+| rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -417,6 +418,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
+- 1071131166 12-31 09:38 `Merge branch 'main' into rowround6` (-)
 - e921b2c1aa 12-31 09:34 `Merge agent/board-1231b: board-1231b: branch key` (board-1231b)
 - c9b454081b 12-31 08:40 `Merge agent/board-1231: board-1231: lanedec-mercdeadhold owner decision (dead merc holds where SoloLeveling does)` (board-1231)
 - 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
@@ -425,6 +428,4 @@
 - 3d4bd75aca 12-31 04:14 `Merge agent/rowround5: rowround5: row fixes from rerun6 evidence (senses lifepct, corpse death-retrieve, akara reward hold)` (rowround5)
 - 11cfe6b9f5 12-31 02:51 `Merge agent/rowround4: rowround4: row fixes for senses lifepct, corpse death-retrieve, akara hold (data only)` (rowround4)
 - 12526a94b7 12-31 01:10 `Merge agent/corpseretry: Merge branch 'main' into corpseretry` (corpseretry)
-- 5feb14e73a 12-31 01:08 `Merge branch 'main' into corpseretry` (-)
-- 201a724f93 12-31 01:02 `Merge agent/akararow: Merge branch 'main' into akararow` (akararow)
 <!-- statusgen:end -->
