@@ -272,6 +272,7 @@ type Runner struct {
 	wall           func() time.Time             // wall clock of the pause cap and its display; nil: time.Now (tests set it)
 	freshBusy      atomic.Bool                  // startFreshGame is running (task.go)
 	mlvlFn         func(int, d2.Difficulty) int // test hook for areaMLvl
+	corpseWalk     atomic.Bool                  // retrieveCorpse is walking to the body: the destitution gear gate does not refuse hops (card corpseretry2)
 	corpseRun      atomic.Bool                  // a corpse decision or run is under way: the early road guard does not apply
 	corpseTown     corpseTownState              // a corpse waits in town after a fresh game (corpsereset.go)
 	freshEnd       atomic.Int64                 // clock nanos when the last startFreshGame ended

@@ -100,6 +100,7 @@ func TestBossPurseStaysInThePack(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		r, c := withdrawRig(t, 859, 1100000, 20, true)
 		r.W.Player.Class = class
+		r.Env.Tune.Resource.GearDecisions = 0 // a vendor weapon would be bought out of the purse (barbweapon); the purse test is about the stash chore
 		if _, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true, Gold: true, Stash: true, BossPurse: 3000}); err != nil {
 			t.Fatalf("%v: %v", class, err)
 		}

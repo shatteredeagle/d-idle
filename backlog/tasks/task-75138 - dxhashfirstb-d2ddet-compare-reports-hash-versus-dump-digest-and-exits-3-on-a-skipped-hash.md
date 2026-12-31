@@ -10,8 +10,7 @@ labels:
   - chore
   - lane-lab
 milestone: m-8
-dependencies:
-  - TASK-75137
+dependencies: []
 priority: medium
 ordinal: 69065000
 card: "dxhashfirstb"

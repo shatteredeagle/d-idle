@@ -99,6 +99,7 @@ type Client struct {
 	pre         map[string]prefetched // replies fetched ahead by Prefetch, consumed by the matching Do
 	lineBuf     []byte                // readReply scratch, reused across replies
 	lineEnds    []int
+	capsSeen    []string            // the last `caps` list Caps read (the journal asks whether the engine has the hash)
 	jr          *Journal            // command journal for the determinism finder (OpenJournal), nil: off
 	delay       time.Duration       // D2DCTL_DELAY_MS: wall sleep after every exchange (determinism runs), 0: off
 	sleep       func(time.Duration) // time.Sleep; a test swaps in a fake clock

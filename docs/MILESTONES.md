@@ -50,10 +50,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1879 | 1409 | 0 | 0 | 276 | 0 | 137 | 75% | 2026-12-31 | 605 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
+| (none) no milestone | 1882 | 1410 | 0 | 0 | 278 | 0 | 137 | 75% | 2026-12-31 | 607 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-15 Town and economy | 86 | 61 | 0 | 0 | 14 | 0 | 8 | 71% | 2026-12-31 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 151 | 121 | 0 | 0 | 29 | 0 | 1 | 80% | 2026-12-31 | 32 | TASK-74618 zonepick |
-| m-19 Watch screen and UI | 240 | 218 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-31 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
+| m-19 Watch screen and UI | 240 | 219 | 0 | 0 | 14 | 0 | 5 | 91% | 2026-12-31 | 19 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74628 uiattachver |
 | m-21 Bot core and arbiter | 228 | 197 | 0 | 0 | 25 | 0 | 5 | 86% | 2026-12-31 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
@@ -62,7 +62,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 172 | 170 | 0 | 0 | 1 | 0 | 1 | 99% | 2026-12-27 | 5 | TASK-75797 ledgerfresh |
 | m-25 Fidelity gates | 36 | 26 | 0 | 0 | 0 | 0 | 4 | 72% | 2026-12-27 | 35 | TASK-75794 revivemode-cell, TASK-75795 act2fam-cells, TASK-75961 taunt-r4 |
 | m-10 Backlog and merge tooling | 110 | 105 | 0 | 0 | 2 | 0 | 3 | 95% | 2026-12-24 | 9 | TASK-74501 areadec-07, TASK-75758 lanesafe, TASK-74504 uici-required |
-| m-8 Fork and upstream sync | 43 | 29 | 0 | 0 | 2 | 0 | 6 | 67% | 2026-12-22 | 31 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
+| m-8 Fork and upstream sync | 43 | 30 | 0 | 0 | 2 | 0 | 5 | 70% | 2026-12-22 | 29 | TASK-75128 fkline, TASK-75132 dxshipcheck, TASK-75126 dxcontract |
 | m-12 Sandboxes and autodeploy | 32 | 29 | 0 | 0 | 1 | 0 | 1 | 91% | 2026-12-19 | 4 | TASK-75167 d2botsock |
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
