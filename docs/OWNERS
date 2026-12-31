@@ -448,7 +448,6 @@ internal/town/ammo_test.go  credit-runner  ammoexitreview
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/chores.go  credit-runner  manatrip2
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/mercplan_wire.go  credit-runner  mercwire
