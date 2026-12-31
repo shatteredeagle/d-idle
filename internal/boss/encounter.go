@@ -666,9 +666,9 @@ func (r *runner) stageUp(ctx context.Context) error {
 		r.note("staging portal skipped (stager %v, portal %v)", ok, v.HasTP)
 		return nil
 	}
-	if v.TPCasts == 1 {
-		// the staging cast would use the only one and the way home would be gone (Andariel recert, 19 trips ended no-portal)
-		r.note("staging portal skipped (one cast left)")
+	if need := max(r.enc.PullMinTP, 1); v.TPCasts > 0 && v.TPCasts-1 < need {
+		// the staging cast must leave the door minimum (escape plus way home, card bossportals2); Andariel recert: 19 trips ended no-portal
+		r.note("staging portal skipped (%d casts left, the door needs %d after it)", v.TPCasts, need)
 		return nil
 	}
 	r.phase("stage")
