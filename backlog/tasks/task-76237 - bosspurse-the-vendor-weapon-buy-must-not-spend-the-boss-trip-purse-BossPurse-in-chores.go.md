@@ -28,6 +28,7 @@ started: 2026-12-31
 owns:
   - "internal/town/chores.go"
   - "internal/town/shop.go"
+  - "internal/town/town.go"
   - "internal/town/purserig_test.go"
   - "docs/bosspurse.md"
 exclusive: []
