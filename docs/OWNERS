@@ -134,6 +134,7 @@ backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  queuespeedflags
+backlog/tasks/  credit-runner  tunesheet
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
 backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md  credit-runner  classchain
 backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md  credit-runner  classchain
@@ -226,6 +227,7 @@ docs/probes/snapkeep-promote-gap-2026-12-28.md  credit-runner  snapkeep3
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
+docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
@@ -536,6 +538,7 @@ tools/provingground/scenarios/tiers.json  credit-runner  pgscen
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
+tools/rowmetrics  credit-runner  admissionscript
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient

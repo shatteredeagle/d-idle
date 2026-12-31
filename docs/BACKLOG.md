@@ -2195,6 +2195,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uiwordsshort: show the short wire texts (loadout summary, why lines, codex tips, plan facts) without UI-side clipping (TASK-76232, merged 2026-12-31, acceptance 1 of 1): merged-not-verified-live: Hero shows up to 4 loadout.summary lines in full (More only above 4); why lines, codex tips and plan facts already render unclipped (Line wraps). New test ui/test/uiwordsshort_test.dart ... <!--sg:agent/uiwordsshort-->
 - uiwordsrerec: re-record the loadout_real fixture from a live bot (short loadout wording) (TASK-76235, merged 2026-12-31, acceptance 0 of 1): not started: card only <!--sg:agent/uiwordsfollow-->
 - agent/lab-cards-2026-12-31b: leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read (merged 2026-12-31) <!--sg:agent/lab-cards-2026-12-31b-->
+- tunesheet: per-class tunable sheet (R3 4.2 row 7, trigger met by merge 2026-12-25) (TASK-76239, merged 2026-12-31, acceptance 0 of 1): card only: not started; not verified live <!--sg:agent/coord-1231b-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
