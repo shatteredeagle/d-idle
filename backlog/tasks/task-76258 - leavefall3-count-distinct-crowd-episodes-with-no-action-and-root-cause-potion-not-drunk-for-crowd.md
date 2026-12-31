@@ -27,6 +27,7 @@ live_check: "lab read on a sorc-b group: distinct crowd episodes with no action 
 started: 2026-12-31
 owns:
   - "internal/combat/safety.go"
+  - "internal/combat/crowd.go"
   - "internal/combat/leavefalllog_test.go"
   - "docs/leavefall3.md"
 exclusive: []
