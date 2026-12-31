@@ -102,8 +102,8 @@ type Inputs struct {
 
 // verdict says whether a revive could start now and, when not, the reason for the button.
 func verdict(in Inputs) (ok bool, price, need int, reason string) {
-	in.Ctx.SpendCapped = false // the bot's own caps never block the player's order
-	in.Ctx.Knobs.RevivePursePct = 0
+	in.Ctx.SpendCapped = false                                    // the bot's own caps never block the player's order
+	in.Ctx.Knobs.RevivePursePct, in.Ctx.Knobs.ReviveKitPct = 0, 0 // the player pays knowingly: no kit floor
 	dec, price := ShouldRevive(in.State, in.Ctx, in.Quote)
 	if price > 0 {
 		need = ReviveNeed(in.Ctx, price)
