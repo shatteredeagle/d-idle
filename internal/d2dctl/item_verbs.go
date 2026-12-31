@@ -62,7 +62,11 @@ func (c *Client) Caps(ctx context.Context) ([]string, error) {
 	}
 	for _, l := range append(append([]string(nil), r.Lines...), r.Rest) {
 		if v, ok := ParseKV(l).Get("caps"); ok {
-			return strings.Split(v, ","), nil
+			caps := strings.Split(v, ",")
+			c.mu.Lock()
+			c.capsSeen = caps
+			c.mu.Unlock()
+			return caps, nil
 		}
 	}
 	return nil, nil
