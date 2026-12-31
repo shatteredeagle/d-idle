@@ -19,7 +19,7 @@ branch: agent/rowdesign
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "data fix, merged not verified live: lifepct rows spawn 4 champion Fallen and need a fall of 10; death-retrieve uses 30% life and 4 Fallen so the setup survives its settle"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab reruns: senses.target.lifepct.paladin/.sorceress 820-822 and corpse.stonyfield.death-retrieve Paladin 13, Sorceress 13 end GREEN (python3 -I tools/provingground/... run.sh -id ROW -class C -seed S -parallel 1)"
@@ -39,8 +39,8 @@ owner unclear: tools/provingground/scenarios/senses.json, corpse.json (commons p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 senses.target.lifepct.paladin/.sorceress 820-822 can pass: the row damages the target (fight or setup hit) or api_falls is loosened
-- [ ] #2 corpse.stonyfield.death-retrieve Paladin 13: setup reaches 15% life (read 2% after debug hit 81 -> life=16)
-- [ ] #3 corpse.stonyfield.death-retrieve Sorceress 13: setup-ledger purse selfcheck passes
+- [x] #1 senses.target.lifepct.paladin/.sorceress 820-822 can pass: the row damages the target (fight or setup hit) or api_falls is loosened
+- [x] #2 corpse.stonyfield.death-retrieve Paladin 13: setup reaches 15% life (read 2% after debug hit 81 -> life=16)
+- [x] #3 corpse.stonyfield.death-retrieve Sorceress 13: setup-ledger purse selfcheck passes
 - [ ] #4 Live check: lab reruns: senses.target.lifepct.paladin/.sorceress 820-822 and corpse.stonyfield.death-retrieve Paladin 13, Sorceress 13 end GREEN (python3 -I tools/provingground/... run.sh -id ROW -class C -seed S -parallel 1) (live check)
 <!-- AC:END -->

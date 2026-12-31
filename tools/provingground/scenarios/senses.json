@@ -45,7 +45,12 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 8
+      "n": 4
+     },
+     {
+      "monster": "fallen1",
+      "n": 4,
+      "mod": "champion"
      },
      {
       "monster": "fallenshaman1",
@@ -154,19 +159,14 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U).",
    "assert": [
     {
      "kind": "api_falls",
      "index": 0,
      "to_index": 11,
-     "path": "units[target=true].lifePct"
-    },
-    {
-     "kind": "api_reply",
-     "index": 11,
      "path": "units[target=true].lifePct",
-     "max": 99
+     "min": 10
     },
     {
      "kind": "log_line",
@@ -223,7 +223,12 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 8
+      "n": 4
+     },
+     {
+      "monster": "fallen1",
+      "n": 4,
+      "mod": "champion"
      },
      {
       "monster": "fallenshaman1",
@@ -332,19 +337,14 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U).",
    "assert": [
     {
      "kind": "api_falls",
      "index": 0,
      "to_index": 11,
-     "path": "units[target=true].lifePct"
-    },
-    {
-     "kind": "api_reply",
-     "index": 11,
      "path": "units[target=true].lifePct",
-     "max": 99
+     "min": 10
     },
     {
      "kind": "log_line",
