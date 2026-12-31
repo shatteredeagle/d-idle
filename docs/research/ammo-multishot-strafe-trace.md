@@ -20,7 +20,7 @@
 
 ## Q2 Strafe (skill 26, srvstfunc 8, srvdofunc 12, decquant empty = 0; D)
 
-- Start function FUN_005dacd0 (V read): first FUN_0056c4e0 (the ammo check of row26 Q2); an answer of 0 runs FUN_00580310 / FUN_00580380 and the start returns 0 (0x5dad11..0x5dad37), so Strafe is refused at 0 ammo like every bow skill. It then counts the monsters within aurarange, clamps to calc3..calc1, stores the count and the first target (FUN_00644560 / FUN_005445a0 / FUN_006445e0), and its LAST act is FUN_0056c3f0 (0x5dae1d): one ammo point.
+- Start function FUN_005dacd0 (V read): first FUN_0056c4e0 (the ammo check of row26 Q2); an answer of 0 runs FUN_00580310 / FUN_00580380 and the start returns 0 (0x5dad11..0x5dad37), so Strafe is refused at 0 ammo like every bow skill. It then counts the monsters within aurarange, clamps to calc3..calc1, stores the count and the first target (FUN_00644560 / FUN_006445a0 / FUN_006445e0), and its LAST act is FUN_0056c3f0 (0x5dae1d): one ammo point.
 - Do function 12 FUN_005dba40 (V read, 186 instructions): spawns one arrow per call with FUN_0059fa30 (0x5dbbd2) and picks the next target (FUN_0056bd10); its calls contain no FUN_0056c3f0 and no FUN_0056ecb0. The decquant column is empty for Strafe, so the wrapper's spend does not apply either (D).
 - Result: Strafe costs 1 ammo point per use whatever the number of arrows (up to calc1, 10 at L10..L20), taken at the start, and needs 1 point before it starts (V read).
 - FUN_005daa40 (0x5daaa8) is a different function: a stat-0x2d chance test with an RNG roll then FUN_0056c3f0; not Strafe's (meaning U, not traced: it is not in the Strafe or Multiple Shot path).

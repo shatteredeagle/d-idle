@@ -22,6 +22,8 @@ owns:
   - "docs/research/ammo-multishot-strafe-trace.md"
 exclusive: []
 contracts: []
+result: "Finding: Multiple Shot and Strafe cost 1 ammo per use in game.exe (V read); d2d matches for Multiple Shot but spends none for Strafe and does not refuse at 0 ammo (D1). No PR candidate (no differential run). Docs only, not verified live."
+evidence: "disasm of FUN_0056f7f0, 5db410, 5dacd0, 5dba40 on the worker host; d2d main read via tarball; docs/research/ammo-multishot-strafe-trace.md"
 ---
 
 ## Description
@@ -32,7 +34,7 @@ Open U in docs/decomp-queue.md row 26 (docs/research/decomp-row26-trace.md, sk_a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 game.exe ammo consumption for Multiple Shot / Strafe (FUN_0056ecb0 and the skill do path) named with addresses; d2d side read with file:line; every claim tagged V/D/S/I/U
-- [ ] #2 Verdict finding / PR candidate / clean, with the Amazon bot effect stated (arrows used per cast, restock/shop cadence), oracle plan if a differential is needed
-- [ ] #3 preflight clean
+- [x] #1 game.exe ammo consumption for Multiple Shot / Strafe (FUN_0056ecb0 and the skill do path) named with addresses; d2d side read with file:line; every claim tagged V/D/S/I/U
+- [x] #2 Verdict finding / PR candidate / clean, with the Amazon bot effect stated (arrows used per cast, restock/shop cadence), oracle plan if a differential is needed
+- [x] #3 preflight clean
 <!-- AC:END -->
