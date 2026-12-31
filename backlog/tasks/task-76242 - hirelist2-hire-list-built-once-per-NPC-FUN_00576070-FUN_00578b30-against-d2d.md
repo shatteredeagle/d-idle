@@ -18,6 +18,8 @@ no_milestone: "decomp lane docs, no milestone"
 branch: agent/hirelist2
 lane: next
 verified: U
+result: "clean on once-vs-every-open (d2d keeps the list, shared.cpp:508 V read); talk-join roll order in game.exe still U (E1 proposed); no PR candidate; not verified live, nothing run"
+evidence: "read-only API reads of d2d tick.cpp, shared.cpp, commands.cpp plus earlier packs; see the trace doc"
 owns:
   - "docs/research/hire-list-once-trace.md"
 exclusive: []
