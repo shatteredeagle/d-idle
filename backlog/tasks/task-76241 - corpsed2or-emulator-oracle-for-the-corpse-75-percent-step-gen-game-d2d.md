@@ -1,0 +1,36 @@
+---
+id: TASK-76241
+title: 'corpsed2or: emulator oracle for the corpse 75 percent step (gen/game/d2d)'
+status: In Progress
+assignee:
+  - credit-runner
+created_date: '2026-12-31T18:49:00Z'
+labels:
+  - d2d
+  - oracle
+  - lane-lab
+dependencies: []
+priority: low
+ordinal: 69549000
+card: "corpsed2or"
+serves: "upstream"
+no_milestone: "oracle for decomp card corpsed2"
+branch: agent/corpsed2or
+lane: next
+verified: U
+owns:
+  - "tools/emu/cd2_corpse_step.py"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Split from corpsed2 (one lane per card). Docs-only decomp card corpsed2 cites this file.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 oracle runs gen/game/d2d for seeds 1 and 7 as cited in docs/research/death-corpse-d2-trace.md
+<!-- AC:END -->
