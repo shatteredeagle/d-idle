@@ -15,7 +15,7 @@ ordinal: 69548000
 card: "uiwordsrerec"
 serves: "player:readable-hero"
 no_milestone: "follow-up of TASK-76232 uiwordsshort (agent/uiwordsshort b6ec39ef21), asked by coordinator 2026-12-31"
-branch: agent/uiwordsrerec
+branch: agent/uiwordsfollow
 lane: next
 verified: U
 owns:
