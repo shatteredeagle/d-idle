@@ -1,6 +1,7 @@
 package resource
 
 import (
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -38,9 +39,14 @@ func TestManaBuyByClass(t *testing.T) {
 		{"paladin kit unaffordable after", d2.Paladin, cost + 20, tu.HPFirst, false},
 		{"paladin ok", d2.Paladin, cost + 200, tu.HPFirst, true},
 		{"sorceress short healing", d2.Sorceress, 100, 0, true}, // her shop reserve rule applies elsewhere
-		{"barbarian never", d2.Barbarian, 5000, 9, false},
+		{"barbarian below clvl 6 never", d2.Barbarian, 5000, 9, false},
+		{"barbarian from clvl 6 like a low-mana class", d2.Barbarian, cost + 200, tu.HPFirst, true},
 	} {
-		r := ManaBuy(ManaNeed(tc.class), tu)
+		lvl := 30
+		if strings.Contains(tc.name, "below") {
+			lvl = 5
+		}
+		r := ManaBuy(tc.class.ManaNeedAt(lvl), tu)
 		if got := ManaBuyOK(r, tu, tc.gold, 60, tc.heal, 0); got != tc.want {
 			t.Errorf("%s: got %v want %v", tc.name, got, tc.want)
 		}

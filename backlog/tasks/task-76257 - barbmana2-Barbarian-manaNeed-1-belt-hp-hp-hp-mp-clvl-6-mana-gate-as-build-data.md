@@ -23,6 +23,19 @@ owns:
   - "internal/d2/classtraits_test.go"
   - "internal/bot/shrine_test.go"
   - "internal/bot/shrinestep_test.go"
+  - "internal/d2/classtraits.go"
+  - "internal/bot/shrine.go"
+  - "internal/bot/shrinestep.go"
+  - "internal/resource/**"
+  - "internal/combat/hard.go"
+  - "internal/combat/rules.go"
+  - "internal/combat/hard_test.go"
+  - "internal/combat/rules_test.go"
+  - "internal/combat/elside_test.go"
+  - "internal/town/shop.go"
+  - "internal/town/planshadow.go"
+result: "merged, not verified live. classtraits.json Barbarian manaNeed 0 -> 1 plus new trait manaFromClvl (Barbarian 6, every other class 0 = no gate; d2.ManaNeedAt, resource.ManaNeedAtLevel, unknown class errors). Below clvl 6 the Barbarian is as before (need 0). From clvl 6, per consumer: belt hp hp hp mp (PlanFor/PlanForBuild); mana potion drinking in a fight (PotionPolicy, Hell mana-burn refill); mana shrine and refilling shrine taken (ShrineNeed.Level); shop buys mana as a low-use class (ManaBuy need 1: after HPFirst healing, kit affordable, max 2 per visit) and the supply shadow asks need 1; mana-burn watch and Mana Burn plan (kill first, reserve 40, no melee in Nightmare/Hell). Unchanged because they ask need >= 2: kit gate, route guard, pack buffer mana, town trip on empty mana, tower kit mana, caster shop rule. Sorceress unchanged at every level. Files: classtraits.json/.go, resource manaheavy/potion, combat hard/rules, town shop/planshadow, bot shrine/shrinestep and their tests."
+evidence: "go test -p 1 internal/d2 resource combat bot supply town pass; TestManaNeedAt, TestPlanFor, TestShrineWanted, TestShrinePick, TestPotionPolicy cover Sorceress and Barbarian at clvl 5 and 6"
 exclusive: []
 contracts: []
 ---
@@ -35,6 +48,6 @@ From lane-hero barbmana finding TASK-76225 (branch agent/barbmana 48f5346cd0, te
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/d2/classtraits.json Barbarian.manaNeed is 1 and the clvl from which the mana belt column and mana drinking start is a per-build data field (default = today's behaviour, Barbarian 6)
-- [ ] #2 tests pinning manaNeed 0 are updated and the new rule is tested against Sorceress and Barbarian; the result says whether a melee Barbarian takes mana shrines and drinks mana (SL does)
+- [x] #1 internal/d2/classtraits.json Barbarian.manaNeed is 1 and the clvl from which the mana belt column and mana drinking start is a per-build data field (default = today's behaviour, Barbarian 6)
+- [x] #2 tests pinning manaNeed 0 are updated and the new rule is tested against Sorceress and Barbarian; the result says whether a melee Barbarian takes mana shrines and drinks mana (SL does)
 <!-- AC:END -->
