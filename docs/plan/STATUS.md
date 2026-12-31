@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 25356c4e04 12-30 19:22 `Merge agent/setupspawn: Merge branch 'main' into setupspawn` (setupspawn)
+- 1a185f24f1 12-30 19:19 `Merge branch 'main' into setupspawn` (-)
 - cced7e404c 12-30 18:55 `Merge agent/stagecastsplan: Merge branch 'main' into stagecastsplan` (stagecastsplan)
 - 9833880733 12-30 18:52 `Merge branch 'main' into stagecastsplan` (-)
 - 09f3a1b721 12-30 18:37 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
@@ -421,6 +423,4 @@
 - 143722d5d3 12-30 18:22 `Merge branch 'main' into mercrevprio` (-)
 - 25f80b2d83 12-30 18:13 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
 - 31de0d3b04 12-30 18:10 `Merge branch 'main' into andgatehold` (-)
-- fdfc0f88b1 12-30 17:01 `Merge agent/tpstage: Merge branch 'main' into tpstage` (tpstage)
-- 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-76205
 title: 'setupspawn: scenario setup emits the debug spawn after the seeds and before LifePct'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:35:00Z'
@@ -27,6 +27,7 @@ owns:
 evidence: "go test -short -count=1 -p 1 ./internal/scenario ./cmd/d2scenario; setup-golden -write reviewed; TestSpawnAfterSeedsBeforeLife"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 00:19'
 ---
 
 ## Description
