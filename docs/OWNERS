@@ -308,8 +308,10 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fight.go  credit-runner  missiledodgeretire
+internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/portalverb.go  credit-runner  portalio
+internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -442,6 +444,7 @@ internal/town/ammo_test.go  credit-runner  ammoexitreview
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
+internal/town/chores.go  credit-runner  manatrip2
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/mercplan_wire.go  credit-runner  mercwire
