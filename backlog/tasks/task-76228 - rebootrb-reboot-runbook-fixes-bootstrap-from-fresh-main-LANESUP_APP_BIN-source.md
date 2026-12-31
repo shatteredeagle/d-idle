@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 69409000
 card: "rebootrb"
+branch: agent/rebootrb
 no_milestone: "ops process fix"
 lane: next
 verified: U
