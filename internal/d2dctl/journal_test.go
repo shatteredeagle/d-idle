@@ -371,3 +371,36 @@ func TestLeanKeepsEveryWriteVerb(t *testing.T) {
 		}
 	}
 }
+
+// With the hash capability in caps, an err reply to hash is a skipped:hash record and no checkpoint hash; without
+// the capability it stays the optional verb (marker comment, checkpoint hashed with the absent token).
+func TestJournalHashRequiredWhenCapListed(t *testing.T) {
+	old := d2dctl.CheckpointVerbs
+	d2dctl.CheckpointVerbs = []string{"monsters", "hash"}
+	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
+	run := func(caps string) string {
+		srv, c := start(t, fake.Options{})
+		srv.Fix.Caps = caps
+		if _, err := c.Caps(ctx()); err != nil {
+			t.Fatal(err)
+		}
+		path := filepath.Join(t.TempDir(), "a.jnl")
+		if err := c.OpenJournal(path, 100); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := c.Step(ctx(), 120); err != nil {
+			t.Fatal(err)
+		}
+		_ = c.CloseJournal()
+		b, _ := os.ReadFile(path)
+		return string(b)
+	}
+	with := run("item.equip," + d2dctl.CapReadHash)
+	if !strings.Contains(with, "\nC\t120\tskipped:hash\n") || strings.Contains(with, "hash absent") {
+		t.Fatalf("capability listed, want skipped:hash:\n%s", with)
+	}
+	without := run("item.equip")
+	if strings.Contains(without, "skipped:hash") || !strings.Contains(without, "# hash absent at tick 120") {
+		t.Fatalf("capability not listed, want today's optional verb:\n%s", without)
+	}
+}

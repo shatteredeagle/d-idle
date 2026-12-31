@@ -175,7 +175,6 @@
 | fkjournal | deferred | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | deferred | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | deferred | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
-| dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxhashfirstb | deferred | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
 | dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
 | dxsetupflip | deferred | - | `internal/scenario/d2dargs.go`<br>`tools/provingground/scenarios/`<br>`docs/probes/dx-setupflip.md` | - |
@@ -374,6 +373,12 @@
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
+| akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
+| manatrip2 | proposed | - | `internal/town/chores.go` | - |
+| tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
+| admissionscript | proposed | - | `tools/rowmetrics` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -418,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
-- 1071131166 12-31 09:38 `Merge branch 'main' into rowround6` (-)
-- e921b2c1aa 12-31 09:34 `Merge agent/board-1231b: board-1231b: branch key` (board-1231b)
-- c9b454081b 12-31 08:40 `Merge agent/board-1231: board-1231: lanedec-mercdeadhold owner decision (dead merc holds where SoloLeveling does)` (board-1231)
-- 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
-- aa735ffaa5 12-31 04:34 `Merge agent/apiany-code: Merge branch 'main' into apiany-code` (apiany-code)
-- cf5eaa4ede 12-31 04:32 `Merge branch 'main' into apiany-code` (-)
-- 3d4bd75aca 12-31 04:14 `Merge agent/rowround5: rowround5: row fixes from rerun6 evidence (senses lifepct, corpse death-retrieve, akara reward hold)` (rowround5)
-- 11cfe6b9f5 12-31 02:51 `Merge agent/rowround4: rowround4: row fixes for senses lifepct, corpse death-retrieve, akara hold (data only)` (rowround4)
-- 12526a94b7 12-31 01:10 `Merge agent/corpseretry: Merge branch 'main' into corpseretry` (corpseretry)
+- 459e3e8ee7 12-31 16:37 `Merge agent/mipct: Merge branch 'main' into mipct` (mipct)
+- 09c3a247b0 12-31 16:35 `Merge branch 'main' into mipct` (-)
+- d9e2f77874 12-31 16:12 `Merge agent/critd1: Merge branch 'main' into critd1` (critd1)
+- 48d45ebd0c 12-31 16:10 `Merge branch 'main' into critd1` (-)
+- afcfc09629 12-31 16:01 `Merge agent/shrined4: Merge branch 'main' into shrined4` (shrined4)
+- adf6a116df 12-31 15:59 `Merge branch 'main' into shrined4` (-)
+- 634b3ee598 12-31 15:58 `Merge agent/hirelist2: Merge branch 'main' into hirelist2` (hirelist2)
+- bcc67eed9a 12-31 15:56 `Merge branch 'main' into hirelist2` (-)
+- d31b7c83c0 12-31 15:38 `Merge agent/corpseretry4: Merge branch 'main' into corpseretry4` (corpseretry4)
+- f6d3f49d11 12-31 15:37 `Merge branch 'main' into corpseretry4` (-)
 <!-- statusgen:end -->
