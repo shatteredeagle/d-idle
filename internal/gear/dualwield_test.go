@@ -137,3 +137,17 @@ func TestDualWieldFallbackForTablesWithoutMainAttack(t *testing.T) {
 		t.Error("Double Swing must stay unusable with a shield")
 	}
 }
+
+// TestPairSkillWithoutTables: with no game tables a plan table outside buildNames answers "no pair" and does not panic
+// (the merge gate runs without tables).
+func TestPairSkillWithoutTables(t *testing.T) {
+	once.Do(func() {})
+	oldTab, oldErr := tab, loadErr
+	tab, loadErr = table{}, ErrNoTables
+	t.Cleanup(func() { tab, loadErr = oldTab, oldErr })
+	for _, b := range []string{"sololeveling_barbarian_start", "sololeveling_paladin_start", "no_such_build"} {
+		if NeedsPair(b, 20) || SecondWeapon(b, 20, Equipped{Weapon: "ssd", Offhand: "buc"}, []string{"hax"}) != "" {
+			t.Errorf("%s: want no pair without tables", b)
+		}
+	}
+}

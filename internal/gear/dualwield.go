@@ -50,6 +50,10 @@ func pairSkill(build string, clvl int) string {
 		return ""
 	}
 	sk := dualWieldSkill(f.Class)
+	// No class row, or no game tables (the merge gate has none): no pair, never a panic from load().
+	if sk == "" || Available() != nil {
+		return ""
+	}
 	if r, ok := skillReq(sk); !ok || len(r.ItypeB) == 0 || clvl < r.ReqLevel {
 		return ""
 	}
