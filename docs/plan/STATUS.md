@@ -374,7 +374,11 @@
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
-| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
+| manatrip2 | proposed | - | `internal/town/chores.go` | - |
+| tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
+| admissionscript | proposed | - | `tools/rowmetrics` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -419,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 56345f303b 12-31 13:24 `Merge agent/uiwordsshort: Merge branch 'main' into uiwordsshort` (uiwordsshort)
-- 8f8ff0cfb8 12-31 13:23 `Merge branch 'main' into uiwordsshort` (-)
-- 1de11416f1 12-31 13:13 `Merge agent/revivecap: Merge branch 'main' into revivecap` (revivecap)
-- 33ff9ef8a5 12-31 13:11 `Merge branch 'main' into revivecap` (-)
-- efed590b66 12-31 12:58 `Merge agent/corpseretry2: Merge branch 'main' into corpseretry2` (corpseretry2)
-- becb659fed 12-31 12:57 `Merge branch 'main' into corpseretry2` (-)
-- 734c65cde1 12-31 12:43 `Merge agent/dxhashfirsta: Merge branch 'main' into dxhashfirsta` (dxhashfirsta)
-- a0233c003e 12-31 12:41 `Merge branch 'main' into dxhashfirsta` (-)
-- 871a446d50 12-31 12:19 `Merge agent/barbweapon: Merge branch 'main' into barbweapon` (barbweapon)
-- 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
+- a211d906fe 12-31 15:19 `Merge agent/corpsed2: Merge branch 'main' into corpsed2` (corpsed2)
+- 3fa0204ee2 12-31 15:18 `Merge branch 'main' into corpsed2` (-)
+- 08d0c4865c 12-31 14:58 `Merge agent/uiwordsmac: Merge branch 'main' into uiwordsmac` (uiwordsmac)
+- af7a7dded0 12-31 14:56 `Merge branch 'main' into uiwordsmac` (-)
+- 9097be6137 12-31 14:30 `Merge agent/corpseretry3: Merge branch 'main' into corpseretry3` (corpseretry3)
+- 514ea107a3 12-31 14:28 `Merge branch 'main' into corpseretry3` (-)
+- 2b643219b1 12-31 14:16 `Merge agent/coord-1231b: coord-1231b: cards partial with result (cardstate)` (coord-1231b)
+- db37231f35 12-31 14:08 `Merge branch 'main' into coord-1231b` (-)
+- b9617d7676 12-31 13:59 `Merge agent/lab-cards-2026-12-31b: leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read` (lab-cards-2026-12-31b)
+- 000abf5400 12-31 13:50 `Merge agent/uiwordsfollow: Merge branch 'main' into uiwordsfollow` (uiwordsfollow)
 <!-- statusgen:end -->

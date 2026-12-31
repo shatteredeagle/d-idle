@@ -134,6 +134,7 @@ backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  queuespeedflags
+backlog/tasks/  credit-runner  tunesheet
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
 backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md  credit-runner  classchain
 backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md  credit-runner  classchain
@@ -226,6 +227,7 @@ docs/probes/snapkeep-promote-gap-2026-12-28.md  credit-runner  snapkeep3
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
+docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
@@ -264,6 +266,7 @@ internal/bot/bossretreat_proposal.md  credit-runner  bossretreatgame
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/corpsegate_test.go  credit-runner  corpseretry2
+internal/bot/corpseretryheal_test.go  credit-runner  corpseretry2
 internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/death.go  credit-runner  corpseretry2
 internal/bot/death_test.go  credit-runner  corpseretry2
@@ -308,8 +311,10 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fight.go  credit-runner  missiledodgeretire
+internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/portalverb.go  credit-runner  portalio
+internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -442,6 +447,7 @@ internal/town/ammo_test.go  credit-runner  ammoexitreview
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
+internal/town/chores.go  credit-runner  manatrip2
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -533,6 +539,7 @@ tools/provingground/scenarios/tiers.json  credit-runner  pgscen
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
+tools/rowmetrics  credit-runner  admissionscript
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient
