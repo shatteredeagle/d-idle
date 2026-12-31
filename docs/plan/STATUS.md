@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a211d906fe 12-31 15:19 `Merge agent/corpsed2: Merge branch 'main' into corpsed2` (corpsed2)
+- 3fa0204ee2 12-31 15:18 `Merge branch 'main' into corpsed2` (-)
 - 08d0c4865c 12-31 14:58 `Merge agent/uiwordsmac: Merge branch 'main' into uiwordsmac` (uiwordsmac)
 - af7a7dded0 12-31 14:56 `Merge branch 'main' into uiwordsmac` (-)
 - 9097be6137 12-31 14:30 `Merge agent/corpseretry3: Merge branch 'main' into corpseretry3` (corpseretry3)
@@ -431,6 +433,4 @@
 - db37231f35 12-31 14:08 `Merge branch 'main' into coord-1231b` (-)
 - b9617d7676 12-31 13:59 `Merge agent/lab-cards-2026-12-31b: leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read` (lab-cards-2026-12-31b)
 - 000abf5400 12-31 13:50 `Merge agent/uiwordsfollow: Merge branch 'main' into uiwordsfollow` (uiwordsfollow)
-- b89f675540 12-31 13:48 `Merge branch 'main' into uiwordsfollow` (-)
-- 56345f303b 12-31 13:24 `Merge agent/uiwordsshort: Merge branch 'main' into uiwordsshort` (uiwordsshort)
 <!-- statusgen:end -->

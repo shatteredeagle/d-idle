@@ -1,11 +1,11 @@
 ---
 id: TASK-76238
 title: 'corpsed2: death corpse D2, the 75 percent step (FUN_0057f700) against d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T17:21:00Z'
-updated_date: '2026-12-31T18:52:00Z'
+updated_date: '2026-12-31 20:18'
 labels:
   - docs
   - research
