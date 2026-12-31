@@ -1,7 +1,7 @@
 ---
 id: TASK-76218
 title: 'apiany: scenario assert api_any (any reply in an index range satisfies a path comparison)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T09:13:00Z'
@@ -27,6 +27,7 @@ owns:
   - "internal/scenario/state.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 09:32'
 ---
 
 ## Description
