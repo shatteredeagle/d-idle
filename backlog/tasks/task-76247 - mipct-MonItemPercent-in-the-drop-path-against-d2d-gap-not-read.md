@@ -18,6 +18,8 @@ no_milestone: "decomp lane docs, no milestone"
 branch: agent/mipct
 lane: next
 verified: U
+result: "clean: game.exe never reads MonItemPercent (S upstream proof), d2d does not either; riskmap row mislabeled; no PR candidate. Docs only, not verified live."
+evidence: "read-only grep of the upstream main tarball plus upstream proof docs; docs/research/monitempercent-trace.md"
 owns:
   - "docs/research/monitempercent-trace.md"
 exclusive: []
