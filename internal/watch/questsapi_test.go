@@ -55,6 +55,8 @@ func newQuestRigWith(t *testing.T, class string, clvl int, led questboard.Ledger
 }
 
 // newQuestRigLevel is the rig with the desk's hero level source wired (nil: left out, as the older goldens have it).
+var questRigExplain func(q questboard.Quest, c questboard.Chunk) (questboard.Readiness, bool)
+
 func newQuestRigLevel(t *testing.T, class string, clvl int, led questboard.Ledger, level func() int) *questRig {
 	t.Helper()
 	b, err := questboard.Load()
@@ -69,10 +71,11 @@ func newQuestRigLevel(t *testing.T, class string, clvl int, led questboard.Ledge
 	x := questboard.NewExec(b, st, f, f, questboard.Options{Enabled: true, Ledger: func() questboard.Ledger { return led }})
 	r := &questRig{t: t, f: f, x: x, api: NewQuestsAPI(), now: time.Date(2026, 11, 17, 12, 0, 0, 0, time.UTC)}
 	r.desk = questboard.NewDesk(b, questboard.DeskConfig{
-		Exec:  func() (*questboard.Exec, *questboard.Store) { return x, st },
-		Class: func() string { return class },
-		Level: level,
-		Now:   func() time.Time { r.mu.Lock(); defer r.mu.Unlock(); return r.now },
+		Exec:    func() (*questboard.Exec, *questboard.Store) { return x, st },
+		Class:   func() string { return class },
+		Level:   level,
+		Explain: questRigExplain,
+		Now:     func() time.Time { r.mu.Lock(); defer r.mu.Unlock(); return r.now },
 	})
 	r.api.Bind(r.desk)
 	o := AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}}
@@ -348,6 +351,36 @@ func TestQuestsCallerHeader(t *testing.T) {
 	for _, b := range bodies[1:] {
 		if b != bodies[0] {
 			t.Errorf("reply differs by caller:\n%s\n%s", bodies[0], b)
+		}
+	}
+}
+
+// Card andgatehold: the act gate hold (reason gate_hold) refuses the stand-in only; no header, another value, or a human tap
+// starts the chunk and the audit Caller stays as the header said.
+func TestQuestsStandinHeldByGate(t *testing.T) {
+	questRigExplain = func(q questboard.Quest, c questboard.Chunk) (questboard.Readiness, bool) {
+		return questboard.Readiness{Word: questboard.ReadyRisky, Reasons: []questboard.Reason{
+			{Code: "gate_potions", Text: "carry 0 healing potions of the 1 the boss wants"},
+			{Code: questboard.ReasonGateHold, Text: "carry 0 healing potions, under the 4 the board stand-in waits for"}}}, true
+	}
+	t.Cleanup(func() { questRigExplain = nil })
+	for _, class := range []string{"Sorceress", "Barbarian"} {
+		for _, c := range []struct {
+			hdr  string
+			code int
+		}{{"standin", 409}, {"", 200}, {"human", 200}} {
+			r := newQuestRig(t, class, 1)
+			hdr := map[string]string{"Authorization": "Bearer tok"}
+			if c.hdr != "" {
+				hdr["X-Board-Caller"] = c.hdr
+			}
+			w := invPost(r.post, "/api/quests/den_of_evil/start", `{}`, hdr)
+			if w.Code != c.code {
+				t.Errorf("%s header %q: %d %s, want %d", class, c.hdr, w.Code, w.Body, c.code)
+			}
+			if c.code == 409 && !strings.Contains(w.Body.String(), "act gate holds") {
+				t.Errorf("refusal does not name the gate: %s", w.Body)
+			}
 		}
 	}
 }
