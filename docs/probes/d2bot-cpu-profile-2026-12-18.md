@@ -52,6 +52,20 @@ unit as `FriendlyWhyOf` did, Sorceress and Paladin, owner chain, hireling), plus
    handlers, `display`, `nav`.
 4. Compare to the same two windows on this branch.
 
+## 5a. Live profile result (V for this setup, 2026-12-31, run by the lab lane)
+Setup: d2bot at origin/main 5980a95726, `D2BOT_PPROF_HTTP=1`, lockstep d2d slot 3, throwaway clvl 1 Necromancer, nice 19, load about 2.5.
+Idle = town, no goal (60 s). Fight = `farm:Blood Moor`, state clearing (60 s). Files: `cpu-idle.pprof`, `cpu-fight.pprof` and the two `top -H`
+dumps (kept in the lane-bot cache, not in the repo).
+| Window | CPU samples in 60 s | Share of one core | `top -H` d2bot threads |
+|---|---|---|---|
+| idle | 170 ms | 0.28 percent | 0.0 to 0.1 percent each |
+| fight | 360 ms | 0.6 percent | 0.0 to 0.1 percent each |
+Top cumulative (fight): `Runner.Run` 56 percent, `runGoal` to `step` to `do` 47 to 53 percent, `sweep` 33 percent, `flailHold` and
+`nav.Navigator.explore` 25 percent; nothing in `cmd/d2bot`, no GC worker above noise. Idle top is `Runner.Run` at 53 percent of 170 ms.
+Result: the 110 to 125 percent per slot does NOT reproduce at clvl 1 in a lockstep (stepped, not real time) slot; there is no cheap hot spot to fix
+in `cmd/d2bot` from this data. U: an early-game hero has few monsters and small snapshots, and lockstep d2d is not real time; the figure was seen at
+Andariel-scale arms on the worker host. Next if the owner still wants the number: profile a running Andariel arm (needs the owner's go and a free slot).
+
 ## 6. Follow-up cards (proposals, outside cmd/d2bot)
 | Title | Owns | Why |
 |---|---|---|
