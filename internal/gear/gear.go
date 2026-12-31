@@ -462,12 +462,7 @@ func MainAttackAt(build string, clvl int) (MainAttack, error) {
 // decomp80: Double Swing, Frenzy, Double Throw). The rule comes from the build's main_attack row and the skill table,
 // so no class or skill name sits in Go.
 func NeedsPair(build string, clvl int) bool {
-	m, err := MainAttackAt(build, clvl)
-	if err != nil {
-		return false
-	}
-	r, ok := skillReq(m.Skill)
-	return ok && len(r.ItypeB) > 0
+	return pairSkill(build, clvl) != ""
 }
 
 // SecondWeapon picks the item to wear in the off-hand so the build's main attack is castable: the first of pack (base
@@ -478,15 +473,15 @@ func SecondWeapon(build string, clvl int, e Equipped, pack []string) string {
 	if !NeedsPair(build, clvl) || e.Weapon == "" || load().Bases[e.Weapon].TwoHanded {
 		return ""
 	}
-	m, _ := MainAttackAt(build, clvl)
-	if ok, _ := SkillHandsOK(m.Skill, e); ok {
+	skill := pairSkill(build, clvl)
+	if ok, _ := SkillHandsOK(skill, e); ok {
 		return ""
 	}
 	for _, c := range pack {
 		if b, ok := load().Bases[c]; !ok || b.TwoHanded || b.Stackable {
 			continue
 		}
-		if ok, _ := SkillHandsOK(m.Skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
+		if ok, _ := SkillHandsOK(skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
 			return c
 		}
 	}
