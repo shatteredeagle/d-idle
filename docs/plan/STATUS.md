@@ -375,6 +375,7 @@
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -419,6 +420,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
+- 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
 - e763b35e06 12-31 11:27 `Merge agent/barbdual: Merge branch 'main' into barbdual` (barbdual)
 - c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
 - f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
@@ -427,6 +430,4 @@
 - fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
 - 1071131166 12-31 09:38 `Merge branch 'main' into rowround6` (-)
 - e921b2c1aa 12-31 09:34 `Merge agent/board-1231b: board-1231b: branch key` (board-1231b)
-- c9b454081b 12-31 08:40 `Merge agent/board-1231: board-1231: lanedec-mercdeadhold owner decision (dead merc holds where SoloLeveling does)` (board-1231)
-- 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
 <!-- statusgen:end -->

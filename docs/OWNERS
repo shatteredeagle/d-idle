@@ -264,6 +264,8 @@ internal/bot/bossretreat_proposal.md  credit-runner  bossretreatgame
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/counters.go  credit-runner  tslogescape
+internal/bot/death.go  credit-runner  corpseretry2
+internal/bot/death_test.go  credit-runner  corpseretry2
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
 internal/bot/goal.go  credit-runner  voiddoor
