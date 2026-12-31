@@ -419,6 +419,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 000abf5400 12-31 13:50 `Merge agent/uiwordsfollow: Merge branch 'main' into uiwordsfollow` (uiwordsfollow)
+- b89f675540 12-31 13:48 `Merge branch 'main' into uiwordsfollow` (-)
 - 56345f303b 12-31 13:24 `Merge agent/uiwordsshort: Merge branch 'main' into uiwordsshort` (uiwordsshort)
 - 8f8ff0cfb8 12-31 13:23 `Merge branch 'main' into uiwordsshort` (-)
 - 1de11416f1 12-31 13:13 `Merge agent/revivecap: Merge branch 'main' into revivecap` (revivecap)
@@ -427,6 +429,4 @@
 - becb659fed 12-31 12:57 `Merge branch 'main' into corpseretry2` (-)
 - 734c65cde1 12-31 12:43 `Merge agent/dxhashfirsta: Merge branch 'main' into dxhashfirsta` (dxhashfirsta)
 - a0233c003e 12-31 12:41 `Merge branch 'main' into dxhashfirsta` (-)
-- 871a446d50 12-31 12:19 `Merge agent/barbweapon: Merge branch 'main' into barbweapon` (barbweapon)
-- 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
 <!-- statusgen:end -->
