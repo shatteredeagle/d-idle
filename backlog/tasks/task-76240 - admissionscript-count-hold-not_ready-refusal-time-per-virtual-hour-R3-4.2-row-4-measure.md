@@ -18,6 +18,9 @@ no_milestone: "fabletrack TASK-75278 box 14: R3-final 4.2 row 4 is unmeasured, n
 branch: agent/coord-1231b
 lane: next
 verified: U
+result: "card only: not started; not verified live"
+partial: true
+partial_reason: "card filed from fabletrack TASK-75278; work not started"
 owns:
   - "tools/rowmetrics"
 exclusive: []
