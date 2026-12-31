@@ -1,7 +1,7 @@
 ---
 id: TASK-76245
 title: 'uimacgoldfix: regenerate the macOS playcap parked golden and add the missing unlock_tree macOS golden'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T19:38:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: 'Verified on the lab Mac: macOS playcap_parked_60.png regenerated (0.24 percent diff, 1321px: cause not determined (S: render drift like the Linux one fixed by uigoldfix; I did not diff the images), layout looks unchanged, image viewed and sane) and the missing macOS unlock_tree.png added (viewed, sane). Full Mac check 647 pass, 0 fail; UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS.'
 evidence: 'UI_MAC_DIR=maclab/uiwordsmac ui/tools/mac.sh sync, flutter test --update-goldens for the two tests, mac.sh check rc=0, UI_GATES_MAC=1 tools/ci/ui-gates.sh rc=0'
+updated_date: '2026-12-31 19:56'
 ---
 
 ## Description
