@@ -112,6 +112,10 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w0 http.ResponseWriter, r *http.Request) {
 		w := &statusWriter{ResponseWriter: w0, code: http.StatusOK}
 		ev := questboard.AuditEvent{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent())}
+		// only the exact value standin marks the harness stand-in; anything else is a human (owner 2026-12-30)
+		if r.Header.Get("X-Board-Caller") == "standin" {
+			ev.Caller = "standin"
+		}
 		var rep questboard.Reply
 		var d QuestsDesk
 		ran := false

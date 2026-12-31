@@ -26,6 +26,7 @@ type AuditEvent struct {
 	Path    string    `json:"path"`
 	Remote  string    `json:"remote"`            // loopback, lan or other
 	Agent   string    `json:"agent,omitempty"`   // user agent family
+	Caller  string    `json:"caller,omitempty"`  // "standin" for the harness board stand-in (X-Board-Caller); empty is a human
 	Confirm bool      `json:"confirm,omitempty"` // the two-tap confirm flag was on the request
 	OK      bool      `json:"ok"`
 	Already bool      `json:"already,omitempty"`

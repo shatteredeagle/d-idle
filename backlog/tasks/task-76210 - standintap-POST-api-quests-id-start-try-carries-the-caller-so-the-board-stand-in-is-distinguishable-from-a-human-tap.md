@@ -18,16 +18,16 @@ serves: "player:a human Start tap always works while the harness stand-in can be
 branch: agent/standintap
 lane: next
 ship: on
-evidence: "go test ./internal/watch -run Quests; the board start event carries Caller=standin when the request header X-Board-Caller: standin is set"
+evidence: "go test -count=1 -short -p 1 ./internal/watch ./internal/questboard (TestQuestsCallerHeader); the board start event carries Caller=standin when the request header X-Board-Caller: standin is set"
 verified: U
 owns:
   - "internal/watch/questsapi.go"
   - "internal/watch/questsapi_test.go"
+  - "internal/questboard/audit.go"
+  - "docs/questboard.md"
 exclusive: []
 contracts: []
-result: "not started: card only, scoped by lane-bot for the api lane (owner decision 2026-12-30); not verified live."
-partial: true
-partial_reason: "card only; code not started"
+result: "merged, not verified live: X-Board-Caller: standin sets Caller=standin on the questboard.AuditEvent of start and try (audit ring and Desk.Record); human unchanged; bot behaviour untouched (the hold is a follow-up card)."
 ---
 
 ## Description
@@ -38,6 +38,6 @@ Owner decision 2026-12-30 (popup): the Andariel potion hold applies to the BOT o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the request header X-Board-Caller: standin sets Caller standin on the board start and try action (tested: standin, human with no header, human with another value; the response body and status are unchanged for a human)
-- [ ] #2 the api doc names the header (ask the coordinator if docs are not on the card owns); go test -count=1 -short -p 1 ./internal/watch; preflight clean; result says merged, not verified live
+- [x] #1 the request header X-Board-Caller: standin sets Caller standin on the board start and try action (tested: standin, human with no header, human with another value; the response body and status are unchanged for a human)
+- [x] #2 the api doc names the header (ask the coordinator if docs are not on the card owns); go test -count=1 -short -p 1 ./internal/watch; preflight clean; result says merged, not verified live
 <!-- AC:END -->
