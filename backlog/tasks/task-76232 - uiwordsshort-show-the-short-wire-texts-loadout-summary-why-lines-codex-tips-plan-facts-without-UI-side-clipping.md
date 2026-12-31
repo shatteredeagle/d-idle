@@ -1,7 +1,7 @@
 ---
 id: TASK-76232
 title: 'uiwordsshort: show the short wire texts (loadout summary, why lines, codex tips, plan facts) without UI-side clipping'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T16:23:00Z'
@@ -29,6 +29,7 @@ partial: true
 partial_reason: "fixtures not re-recorded (no new recorded bot reply; recorded loadout_real keeps the old wording), Mac goldens pending"
 result: 'merged-not-verified-live: Hero shows up to 4 loadout.summary lines in full (More only above 4); why lines, codex tips and plan facts already render unclipped (Line wraps). New test ui/test/uiwordsshort_test.dart; hero/loadout/panels tests and the Linux hero golden pass. Fixtures not refreshed, Mac goldens pending.'
 evidence: "flutter test test/uiwordsshort_test.dart test/loadout_edit_test.dart test/hero_panel_golden_test.dart test/hero_lines_test.dart test/hero_data_test.dart test/panels_test.dart"
+updated_date: '2026-12-31 18:23'
 ---
 
 ## Description
