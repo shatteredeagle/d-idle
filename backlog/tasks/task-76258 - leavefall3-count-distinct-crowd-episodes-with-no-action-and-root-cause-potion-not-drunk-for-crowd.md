@@ -1,7 +1,7 @@
 ---
 id: TASK-76258
 title: 'leavefall3: count distinct crowd episodes with no action, and root-cause potion-not-drunk-for-crowd'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T22:32:00Z'
@@ -32,6 +32,7 @@ owns:
   - "docs/leavefall3.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 23:18'
 ---
 
 ## Description
