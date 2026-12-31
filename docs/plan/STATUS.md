@@ -417,6 +417,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e921b2c1aa 12-31 09:34 `Merge agent/board-1231b: board-1231b: branch key` (board-1231b)
+- c9b454081b 12-31 08:40 `Merge agent/board-1231: board-1231: lanedec-mercdeadhold owner decision (dead merc holds where SoloLeveling does)` (board-1231)
 - 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
 - aa735ffaa5 12-31 04:34 `Merge agent/apiany-code: Merge branch 'main' into apiany-code` (apiany-code)
 - cf5eaa4ede 12-31 04:32 `Merge branch 'main' into apiany-code` (-)
@@ -425,6 +427,4 @@
 - 12526a94b7 12-31 01:10 `Merge agent/corpseretry: Merge branch 'main' into corpseretry` (corpseretry)
 - 5feb14e73a 12-31 01:08 `Merge branch 'main' into corpseretry` (-)
 - 201a724f93 12-31 01:02 `Merge agent/akararow: Merge branch 'main' into akararow` (akararow)
-- 2c4dc3a761 12-31 01:00 `Merge branch 'main' into akararow` (-)
-- 37a6dcd8cf 12-31 00:52 `Merge agent/rowdesignfix: Merge branch 'main' into rowdesignfix` (rowdesignfix)
 <!-- statusgen:end -->
