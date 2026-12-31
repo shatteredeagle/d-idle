@@ -19,6 +19,10 @@ type Verb struct {
 // (no clock, no random, no checked-in save blob).
 type Setup struct {
 	Verbs []Verb `json:"verbs"`
+	// SpawnVerbs are the pre.spawn lines. The runner sends them AFTER the seeds (worn items, purse) and the fills, right before
+	// the LifePct step: spawned at the front of Verbs the monsters killed the hero during setup (card setupspawn, row
+	// corpse.stonyfield.death-retrieve seeds 13).
+	SpawnVerbs []Verb `json:"spawn_verbs,omitempty"`
 	// Board is the chunk the player accepted; the runner writes it with the real questboard store (<hero>.quests.json).
 	Board *QuestRef `json:"board,omitempty"`
 	// BoardAlso are further accepted chunks, written after Board in order.
@@ -84,6 +88,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	}
 	su := Setup{HeroProfile: s.HeroProfile()}
 	add := func(what, line string) { su.Verbs = append(su.Verbs, Verb{Line: line, Reason: reason(what)}) }
+	addSpawn := func(what, line string) { su.SpawnVerbs = append(su.SpawnVerbs, Verb{Line: line, Reason: reason(what)}) }
 	tags := map[string]bool{}
 
 	if p.Level > 1 {
@@ -251,7 +256,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			if sp.Monster != "" || sp.N > 1 || sp.Mod != "" {
 				return Setup{}, fmt.Errorf("scenario %s: a super spawn takes only the name", s.ID)
 			}
-			add("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
+			addSpawn("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
 			tags["spawn"] = true
 			continue
 		}
@@ -268,7 +273,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if sp.Mod != "" {
 			line += " " + sp.Mod
 		}
-		add(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
+		addSpawn(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
 		tags["spawn"] = true
 	}
 	for _, o := range p.Objects {
@@ -396,7 +401,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.SpawnVerbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after
@@ -417,7 +422,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		// the row asks for a verb that writes the game after the start (item create, direct equip, a gold payment, the item verbs
 		// flag): the bot phase can write, so the hero is not the bot's own work
 		su.Tags = append(su.Tags, "SETUP-only")
-	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
+	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.SpawnVerbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
 		// a fresh hero with no setup write at all, or an earned save with none: the hero is the bot's own work
 		su.Tags = append(su.Tags, SetupEarned)
 	default:

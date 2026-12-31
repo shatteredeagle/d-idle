@@ -74,15 +74,9 @@
           "pattern": "^bulkid scrolls .*bought=[1-9]",
           "max": 0,
           "why": "policy 1 is Cain-free: no scroll is bought (town.identifyTome stays 0)"
-        },
-        {
-          "kind": "gold_between",
-          "min": 1500,
-          "max": 100000,
-          "why": "the purse stays near its 2000: Cain costs nothing, the bot's own town spending is small"
         }
       ],
-      "notes": "Hero in town with Cain rescued by the quest word, 4 unidentified magic jewelry items in the pack, identify.policy 1 (cain-free). Expected: the planned town visit runs the bulkid chore, one `bulkid trip` line with identified>=1, no `bulkid scrolls` purchase, gold untouched. RED: the chore never runs (policy forced manual, Cain not open); GREEN: the trip line shows the identifies. Scroll path (policy 2 with town.identifyTome 1, Cain closed) and the Ether payer are separate rows once this one has run.",
+      "notes": "Hero in town with Cain rescued by the quest word, 4 unidentified magic jewelry items in the pack, identify.policy 1 (cain-free). Expected: the planned town visit runs the bulkid chore, one `bulkid trip` line with identified>=1, no `bulkid scrolls` purchase, gold untouched. RED: the chore never runs (policy forced manual, Cain not open); GREEN: the trip line shows the identifies. Scroll path (policy 2 with town.identifyTome 1, Cain closed) and the Ether payer are separate rows once this one has run. Run 2026-12-30: the purse assertion was dropped: the trip sells the identified jewelry and the bank chore moves the gold to the stash (Paladin 11 ended with purse 0 and 10683+ in the stash), so the purse says nothing about Cain.",
       "needs": [
         "item.create"
       ]

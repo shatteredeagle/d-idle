@@ -698,6 +698,9 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
 	}
+	if err := applyVerbs(ctx, c, su.SpawnVerbs, p.ledger); err != nil { // monsters last: before the seeds they killed the hero (card setupspawn)
+		return seedOut{}, fmt.Sprintf("spawn: %v", err)
+	}
 	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
 	}
@@ -793,7 +796,19 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 	}
 	defer lf.Close()
 	enc := json.NewEncoder(lf)
-	for _, v := range su.Verbs {
+	if err := doVerbs(ctx, c, su.Verbs, enc); err != nil {
+		return err
+	}
+	if su.FullLife {
+		if err := fillLife(ctx, c, enc); err != nil {
+			return err
+		}
+	}
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+}
+
+func doVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, enc *json.Encoder) error {
+	for _, v := range vs {
 		l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.Line, Reason: v.Reason}
 		rep, err := c.Do(ctx, v.Line)
 		if rep != nil {
@@ -804,12 +819,20 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return fmt.Errorf("%s: %w", v.Line, err)
 		}
 	}
-	if su.FullLife {
-		if err := fillLife(ctx, c, enc); err != nil {
-			return err
-		}
+	return nil
+}
+
+// applyVerbs ledgers and sends a verb list on its own (the spawn step, after the seeds).
+func applyVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, ledger string) error {
+	if len(vs) == 0 {
+		return nil
 	}
-	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	return doVerbs(ctx, c, vs, json.NewEncoder(lf))
 }
 
 // fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
