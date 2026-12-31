@@ -44,12 +44,12 @@ func (g *denGame) Talk(ctx context.Context, npc, pick string) error {
 }
 
 func TestDenClaimProbeFixtureWords(t *testing.T) {
-	// V (docs: quest.dialog subWhen): 0x001c is started without the pending bit, 0x001e is the reward pending, 0x8002 / 0x0001 done.
+	// V (docs: quest.dialog subWhen): 0x001c is started without the pending bit, 0x001e is the reward pending, 0x0001 done; 0x8002 is word 41 (respec) in the live notes, not a Den word, so bit 15 with bit 1 reads started+pending (questwordbit15).
 	for _, tc := range []struct {
 		w       uint16
 		st      quest.Status
 		pending bool
-	}{{0x001c, quest.Started, false}, {0x001e, quest.Started, true}, {0x8002, quest.Done, true}, {0x0001, quest.Done, false}} {
+	}{{0x001c, quest.Started, false}, {0x001e, quest.Started, true}, {0x8002, quest.Started, true}, {0x0001, quest.Done, false}} {
 		if st, p := quest.Interpret(tc.w); st != tc.st || p != tc.pending {
 			t.Errorf("word %#06x: got %v/%v want %v/%v", tc.w, st, p, tc.st, tc.pending)
 		}
