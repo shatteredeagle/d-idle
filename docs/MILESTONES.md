@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1874 | 1409 | 0 | 0 | 274 | 0 | 134 | 75% | 2026-12-31 | 602 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
+| (none) no milestone | 1877 | 1409 | 0 | 0 | 275 | 0 | 136 | 75% | 2026-12-31 | 603 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-15 Town and economy | 86 | 61 | 0 | 0 | 14 | 0 | 8 | 71% | 2026-12-31 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 151 | 121 | 0 | 0 | 29 | 0 | 1 | 80% | 2026-12-31 | 32 | TASK-74618 zonepick |
 | m-19 Watch screen and UI | 240 | 218 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-31 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
