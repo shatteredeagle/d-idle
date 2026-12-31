@@ -15,11 +15,11 @@ ordinal: 69541000
 card: "rowdesign"
 serves: "evidence"
 no_milestone: "lab row data, no milestone"
-branch: agent/rowdesignfix
+branch: agent/rowdesign2
 lane: next
 verify: live
 verified: U
-result: "data fix, merged not verified live: lifepct rows spawn 4 champion Fallen and need a fall of 10; death-retrieve uses 30% life and 4 Fallen so the setup survives its settle"
+result: "data fix, merged not verified live: lifepct rows spawn 4 champion Fallen and need a fall of 10; death-retrieve uses 30% life and 4 Fallen so the setup survives its settle; follow-up rowdesign2: the corpse row starts with one hp1 in the belt and one tsc in the pack (clear_kit then the gives) so the retrieval is possible, same shape for Sorceress and Paladin, seeds 11 and 12, trigger and asserts unchanged; U: the hero may now survive (void setup, park the row then). Reruns open: corpse.stonyfield.death-retrieve Sorceress 12 and 13, Paladin 12 and 13"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab reruns: senses.target.lifepct.paladin/.sorceress 820-822 and corpse.stonyfield.death-retrieve Paladin 13, Sorceress 13 end GREEN (python3 -I tools/provingground/... run.sh -id ROW -class C -seed S -parallel 1)"
