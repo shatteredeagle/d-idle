@@ -368,7 +368,6 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
-| mercrevprio | proposed | - | `internal/survival/revive.go`<br>`internal/survival/revive_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -413,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ed57b01f7b 12-30 19:55 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
+- dc8b09ee3b 12-30 19:53 `Merge branch 'main' into mercrevprio` (-)
 - c0dd655ff8 12-30 19:40 `Merge agent/rowfixes: Merge branch 'main' into rowfixes` (rowfixes)
 - 0c440f66b3 12-30 19:38 `Merge branch 'main' into rowfixes` (-)
 - 25356c4e04 12-30 19:22 `Merge agent/setupspawn: Merge branch 'main' into setupspawn` (setupspawn)
@@ -421,6 +422,4 @@
 - 9833880733 12-30 18:52 `Merge branch 'main' into stagecastsplan` (-)
 - 09f3a1b721 12-30 18:37 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
 - 67c62b5b42 12-30 18:34 `Merge branch 'main' into bossportals2` (-)
-- 5fef881db8 12-30 18:26 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
-- 143722d5d3 12-30 18:22 `Merge branch 'main' into mercrevprio` (-)
 <!-- statusgen:end -->

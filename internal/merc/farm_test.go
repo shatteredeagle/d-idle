@@ -23,6 +23,7 @@ func TestSpendingOrderReserve(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			c := ctx()
 			c.Kit = tc.kit
+			c.Knobs.ReviveKitPct = 0 // these cases pin the rule without the kit floor (merc.reviveKitPct 0)
 			if got := GoldNeed(c, 750); got != 750+tc.kit {
 				t.Fatalf("hire need %d, want price + 100%% kit = %d", got, 750+tc.kit)
 			}
@@ -121,6 +122,7 @@ func TestReviveReserveBands(t *testing.T) {
 				c := ctx()
 				c.PlayerClass, c.KitFull, c.Kit, c.Level = class, full, KitRefill(100, 30, 4, 3), tc.clvl
 				c.Knobs = DefaultKnobs()
+				c.Knobs.ReviveKitPct = 0
 				c = withGold(c, tc.gold)
 				if got := ReviveNeed(c, 1920); got != tc.need {
 					t.Fatalf("%s full=%v clvl %d: need %d, want %d", class, full, tc.clvl, got, tc.need)
@@ -134,12 +136,14 @@ func TestReviveReserveBands(t *testing.T) {
 	// the stop rule is neutral by default: merc.stopGoldMult 1, so a death streak raises no bar (the old 5x is restorable)
 	c := ctx()
 	c.Knobs, c.Level, c.DeathsLastHour = DefaultKnobs(), 14, 13
+	c.Knobs.ReviveKitPct = 0
 	if got := ReviveNeed(c, 750); got != 750+50 {
 		t.Errorf("stop bar %d", got)
 	}
 	// a hire still applies kitReservePct (and the full-kit pct) whatever the clvl
 	c = ctx()
 	c.Knobs, c.Kit, c.Level = DefaultKnobs(), 310, 12
+	c.Knobs.ReviveKitPct = 0
 	if got := GoldNeed(c, 400); got != 710 {
 		t.Errorf("hire need %d want 710", got)
 	}
