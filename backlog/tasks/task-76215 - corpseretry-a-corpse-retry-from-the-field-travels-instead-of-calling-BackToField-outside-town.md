@@ -1,7 +1,7 @@
 ---
 id: TASK-76215
 title: 'corpseretry: a corpse retry from the field travels instead of calling BackToField outside town'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T05:51:00Z'
@@ -26,6 +26,7 @@ owns:
   - "internal/bot/corpsereset_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 06:08'
 ---
 
 ## Description

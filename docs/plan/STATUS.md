@@ -414,6 +414,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 12526a94b7 12-31 01:10 `Merge agent/corpseretry: Merge branch 'main' into corpseretry` (corpseretry)
+- 5feb14e73a 12-31 01:08 `Merge branch 'main' into corpseretry` (-)
 - 201a724f93 12-31 01:02 `Merge agent/akararow: Merge branch 'main' into akararow` (akararow)
 - 2c4dc3a761 12-31 01:00 `Merge branch 'main' into akararow` (-)
 - 37a6dcd8cf 12-31 00:52 `Merge agent/rowdesignfix: Merge branch 'main' into rowdesignfix` (rowdesignfix)
@@ -422,6 +424,4 @@
 - 6e93a14bbe 12-30 22:57 `Merge agent/questwordbit15: Merge branch 'main' into questwordbit15` (questwordbit15)
 - 4f8f2500fa 12-30 22:55 `Merge branch 'main' into questwordbit15` (-)
 - 7ff4020c14 12-30 22:41 `Merge agent/diffnewgame: Merge branch 'main' into diffnewgame` (diffnewgame)
-- 790b1400e2 12-30 22:39 `Merge branch 'main' into diffnewgame` (-)
-- 89b047a158 12-30 22:12 `Merge agent/savepointnewgame: Merge branch 'main' into savepointnewgame` (savepointnewgame)
 <!-- statusgen:end -->
