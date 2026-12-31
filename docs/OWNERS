@@ -448,6 +448,8 @@ internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/supplypolicy.json  credit-runner  ammoexitreview
 internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
+internal/watch/questsapi.go  credit-runner  standintap
+internal/watch/questsapi_test.go  credit-runner  standintap
 release/gates.json  credit-runner  ammoexitreview
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
