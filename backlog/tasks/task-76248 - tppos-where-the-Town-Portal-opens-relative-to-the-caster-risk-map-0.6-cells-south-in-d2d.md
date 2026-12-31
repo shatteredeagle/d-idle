@@ -1,7 +1,7 @@
 ---
 id: TASK-76248
 title: 'tppos: where the Town Portal opens relative to the caster (risk map: 0.6 cells south in d2d)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T20:20:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/town-portal-position-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 22:26'
 ---
 
 ## Description

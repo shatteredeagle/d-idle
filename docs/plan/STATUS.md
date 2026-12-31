@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0d60ce939 12-31 17:28 `Merge agent/tppos: Merge branch 'main' into tppos` (tppos)
+- 0268b2e5b3 12-31 17:26 `Merge branch 'main' into tppos` (-)
 - 1e812df1a1 12-31 17:08 `Merge agent/leavefall2: Merge branch 'main' into leavefall2` (leavefall2)
 - 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
 - 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
@@ -431,6 +433,4 @@
 - 5c0f28ce47 12-31 16:46 `Merge branch 'main' into bosspurse` (-)
 - 459e3e8ee7 12-31 16:37 `Merge agent/mipct: Merge branch 'main' into mipct` (mipct)
 - 09c3a247b0 12-31 16:35 `Merge branch 'main' into mipct` (-)
-- 06b50c7a8b 12-31 16:26 `Merge remote-tracking branch 'origin/main' into agent/bosspurse` (-)
-- d9e2f77874 12-31 16:12 `Merge agent/critd1: Merge branch 'main' into critd1` (critd1)
 <!-- statusgen:end -->
