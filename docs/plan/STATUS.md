@@ -375,7 +375,7 @@
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
 | corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
-| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatrip2 | proposed | - | `internal/town/chores.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e812df1a1 12-31 17:08 `Merge agent/leavefall2: Merge branch 'main' into leavefall2` (leavefall2)
+- 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
 - 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
 - 196b910259 12-31 16:57 `Merge branch 'main' into rowdesign2` (-)
 - 78fa89e1ae 12-31 16:48 `Merge agent/bosspurse: Merge branch 'main' into bosspurse` (bosspurse)
@@ -431,6 +433,4 @@
 - 09c3a247b0 12-31 16:35 `Merge branch 'main' into mipct` (-)
 - 06b50c7a8b 12-31 16:26 `Merge remote-tracking branch 'origin/main' into agent/bosspurse` (-)
 - d9e2f77874 12-31 16:12 `Merge agent/critd1: Merge branch 'main' into critd1` (critd1)
-- 48d45ebd0c 12-31 16:10 `Merge branch 'main' into critd1` (-)
-- afcfc09629 12-31 16:01 `Merge agent/shrined4: Merge branch 'main' into shrined4` (shrined4)
 <!-- statusgen:end -->
