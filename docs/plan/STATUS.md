@@ -367,7 +367,6 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
-| andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
@@ -413,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 96f78c4f21 12-30 21:40 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
+- 30a5faaa14 12-30 21:38 `Merge branch 'main' into andgatehold` (-)
 - 5fb2f747be 12-30 21:13 `Merge agent/corpseresetlab: Merge branch 'main' into corpseresetlab` (corpseresetlab)
 - f468f595cf 12-30 21:12 `Merge branch 'main' into corpseresetlab` (-)
 - 4023e05f66 12-30 20:54 `Merge agent/standintap: standintap: X-Board-Caller: standin sets Caller on the board start/try audit event (TASK-76210)` (standintap)
@@ -421,6 +422,4 @@
 - 3fdfd95432 12-30 20:25 `Merge agent/standintaptap: Merge branch 'main' into standintaptap` (standintaptap)
 - 90ee848e47 12-30 20:23 `Merge branch 'main' into standintaptap` (-)
 - 1d8251c22f 12-30 20:10 `Merge agent/standintap: Merge branch 'main' into standintap` (standintap)
-- 286db7fcc4 12-30 20:08 `Merge branch 'main' into standintap` (-)
-- ed57b01f7b 12-30 19:55 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
 <!-- statusgen:end -->

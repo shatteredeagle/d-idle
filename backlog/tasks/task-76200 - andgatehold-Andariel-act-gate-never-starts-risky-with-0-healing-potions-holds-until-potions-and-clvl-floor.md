@@ -1,7 +1,7 @@
 ---
 id: TASK-76200
 title: 'andgatehold: Andariel act gate never starts risky with 0 healing potions; holds until potions and clvl floor'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T22:05:00Z'
@@ -36,6 +36,7 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live: Andariel Normal rows carry holdPotions 4; below it the chunk carries reason gate_hold (word unchanged, risky) and Desk.StartFrom refuses only the stand-in (X-Board-Caller: standin); a human tap starts at 0 potions. Dead-merc hold stays a reason only (owner question open)."
+updated_date: '2026-12-31 02:38'
 ---
 
 ## Description
