@@ -112,6 +112,10 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w0 http.ResponseWriter, r *http.Request) {
 		w := &statusWriter{ResponseWriter: w0, code: http.StatusOK}
 		ev := questboard.AuditEvent{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent())}
+		// only the exact value standin marks the harness stand-in; anything else is a human (owner 2026-12-30)
+		if r.Header.Get("X-Board-Caller") == "standin" {
+			ev.Caller = "standin"
+		}
 		var rep questboard.Reply
 		var d QuestsDesk
 		ran := false
@@ -182,7 +186,14 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 			}
 			rep = d.SetAuto(parts[0], *b.On)
 		case parts[1] == "start":
-			rep = d.Start(parts[0], b.Chunk)
+			// the harness stand-in alone can be held by the act gate (card andgatehold); a desk without StartFrom (a fake) is Start
+			if sf, ok := d.(interface {
+				StartFrom(quest, chunk, caller string) questboard.Reply
+			}); ok {
+				rep = sf.StartFrom(parts[0], b.Chunk, ev.Caller)
+			} else {
+				rep = d.Start(parts[0], b.Chunk)
+			}
 		case parts[1] == "try":
 			// the owner's try-anyway start (ADR 0030, amended 2026-11-24): same auth as Start (policyGate above), never in a
 			// measured run, and only with the second tap that stated the risk

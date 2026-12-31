@@ -36,8 +36,8 @@ func TestAndarielRowsPercentRetreat(t *testing.T) {
 		if e.NoPercentRetreat != c.off || e.percentRetreat() == c.off {
 			t.Errorf("%s: noPercentRetreat %v, want %v", c.class, e.NoPercentRetreat, c.off)
 		}
-		if e.RefusePull != c.off {
-			t.Errorf("%s: refusePull %v, want %v", c.class, e.RefusePull, c.off)
+		if !e.RefusePull || e.PullMinTP != 2 { // card bossportals2: every staged row holds two scrolls at the door
+			t.Errorf("%s: refusePull %v pullMinTP %d, want true 2", c.class, e.RefusePull, e.PullMinTP)
 		}
 	}
 }

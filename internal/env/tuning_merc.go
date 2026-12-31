@@ -30,13 +30,17 @@ type MercTuning struct {
 	ClaimErrandClvl      int // the free Rogue errand (one trip home) leaves at once below this clvl; 0 = never by level
 	ClaimErrandWaitMin   int // ... and at any clvl once the claim has been open this many virtual minutes; 0 = never by wait
 	ReviveAfterKit       int // 1: the town visit revives the merc AFTER the potion kit is bought (SoloLeveling order); 0: before the shop
+	ReviveKitPct         int // a revive keeps back this % of the kit reserve (portal scroll and potions of the next trip); 0 = off
+	QuickDeathSec        int // a merc dying within this many seconds of a revive is a quick death; 0 = no back-off
+	QuickDeathCap        int // this many quick deaths in the last hour start the back-off
+	BackoffMin           int // minutes without an automatic revive after the cap is hit
 	RevivePursePct       int // an automatic revive may take at most this % of the gold held; 0 = no share limit
 }
 
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 12, ReviveGoldMult: 1, StopDeathsPerHour: 12, StopGoldMult: 1, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ReviveAfterKit: 1, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ReviveKitPct: 100, QuickDeathSec: 120, QuickDeathCap: 3, BackoffMin: 10, ReviveAfterKit: 1, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
 }
 
 func mercKnobs() []Knob {
@@ -91,6 +95,14 @@ func mercKnobs() []Knob {
 			Desc: "1 (SoloLeveling order, card sleconrevive): a town visit buys the potion kit first and then revives the merc with what is left; a broke hero leaves him dead until gold allows. 0: the old order, a revive before the shop and again after the repair (the purse is short: sell junk first)."},
 		{Key: "merc.revivePursePct", Label: "Merc revive share of purse", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "An AUTOMATIC revive (merc.auto 1) is refused while its price is more than this percent of the gold held (pack plus stash): the 22 revives for 19.4k gold of docs/research/earned-hero-broke-2026-12-10.md passed every other limit. The player's own Revive order ignores it. 0 (default, lab and measured runs: unchanged) = no share limit; the earned automation auto_merc lays 50. U: 50 is a first value, the spec leaves the number to the owner (Q3)."},
+		{Key: "merc.reviveKitPct", Label: "Merc revive kit floor", Unit: "%", Default: 100, Min: 0, Max: 500, NoHandicap: true,
+			Desc: "An automatic revive also keeps this percent of the kit reserve (merc.kitReservePct, or merc.kitReservePctFullKit with a full kit, of the portal scroll plus resource.kitMinHP and kitMinMP potions) in the purse, on top of merc.reviveReserveLow/High (the larger of the two applies). Evidence: docs/barbswarm.md on agent/barbswarm (G1 Barbarian seed 129494: purse near 0, revives 46-67k gold, scrolls 110k, potions 90k). 0 = the old small reserve only. U: 100 is a first value; the g2f seed 17 note of ReviveReserve warns a big reserve can keep a merc dead for hours."},
+		{Key: "merc.quickDeathSec", Label: "Merc quick death window", Unit: "s", Default: 120, Min: 0, Max: 3600, NoHandicap: true,
+			Desc: "A merc that dies within this many seconds of its last revive counts as a quick death. 120: the study median revive-to-death was 16 to 76 s (docs/barbswarm.md, V), so 120 catches the flapping and not a normal stay. 0 = no back-off."},
+		{Key: "merc.quickDeathCap", Label: "Merc quick deaths before back-off", Unit: "count", Default: 3, Min: 1, Max: 50, NoHandicap: true,
+			Desc: "This many quick deaths (merc.quickDeathSec) within the last hour stop automatic revives for merc.backoffMin minutes; the log line 'merc: back off' names why. The player's own revive ignores it. U: 3 is a first value."},
+		{Key: "merc.backoffMin", Label: "Merc revive back-off", Unit: "min", Default: 10, Min: 0, Max: 240, NoHandicap: true,
+			Desc: "Minutes without an automatic revive after merc.quickDeathCap quick deaths, counted from the last quick death. 0 = no back-off."},
 		{Key: "merc.claimErrandClvl", Label: "Free Rogue errand below clvl", Unit: "levels", Default: 20, Min: 0, Max: 99, NoHandicap: true,
 			Desc: "A Normal Act 1 hero in the field whose free Rogue claim is open (Blood Raven dead, no merc ever seen) goes home once at the next safe moment when its clvl is below this; the claim then runs in town. Town trips for chores claim on arrival anyway. 0 = no level trigger."},
 		{Key: "merc.claimErrandWaitMin", Label: "Free Rogue errand wait", Unit: "min", Default: 15, Min: 0, Max: 600, NoHandicap: true,

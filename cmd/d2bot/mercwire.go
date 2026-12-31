@@ -212,6 +212,7 @@ type mercWire struct {
 	wasAlive   bool
 	deaths     []time.Time
 	revives    []time.Time
+	quick      []time.Time // deaths within merc.quickDeathSec of a revive (mu)
 	lastLine   time.Time
 	lastDec    string
 
@@ -302,11 +303,39 @@ func (w *mercWire) observe(st merc.MercState) {
 			w.quote = 0
 			w.deaths = append(w.deaths, w.now())
 			w.log.Info(merc.Prefix + "died")
+			w.noteQuickDeath()
 		}
 		w.wasAlive, w.seen = false, true
 	default:
 		w.wasAlive = false
 	}
+}
+
+// noteQuickDeath records a death that came within merc.quickDeathSec of the last revive and logs when the cap starts the
+// back-off. Caller holds mu.
+func (w *mercWire) noteQuickDeath() {
+	k := w.knobs
+	if w.e != nil && w.e.Tune != nil {
+		t := w.e.Tune.Merc
+		k.QuickDeathSec, k.QuickDeathCap, k.BackoffMin = t.QuickDeathSec, t.QuickDeathCap, t.BackoffMin
+	}
+	now := w.now()
+	if k.QuickDeathSec <= 0 || len(w.revives) == 0 || now.Sub(w.revives[len(w.revives)-1]) > time.Duration(k.QuickDeathSec)*time.Second {
+		return
+	}
+	w.quick = append(within(w.quick, now), now)
+	if len(w.quick) == k.QuickDeathCap {
+		w.log.Warn(merc.LogBackoff(len(w.quick), k.QuickDeathSec, k.BackoffMin))
+	}
+}
+
+// backoffLeft is the time an automatic revive still waits after too many quick deaths. Caller holds mu.
+func (w *mercWire) backoffLeft(now time.Time, k merc.Knobs) time.Duration {
+	w.quick = within(w.quick, now)
+	if k.QuickDeathSec <= 0 || k.BackoffMin <= 0 || len(w.quick) < k.QuickDeathCap {
+		return 0
+	}
+	return max(0, time.Duration(k.BackoffMin)*time.Minute-now.Sub(w.quick[len(w.quick)-1]))
 }
 
 // AliveHook is task.MercAlive: guards read it; an unemployed merc counts as unknown (merc.AliveHook).
@@ -455,8 +484,13 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	c := merc.Ctx{RevivesLastHour: len(w.revives), DeathsLastHour: len(w.deaths), Knobs: w.knobs}
 	w.mu.Unlock()
 	if w.e != nil && w.e.Tune != nil {
-		c.Knobs.Auto, c.Knobs.RevivePursePct = w.e.Tune.Merc.Auto != 0, w.e.Tune.Merc.RevivePursePct
+		t := w.e.Tune.Merc
+		c.Knobs.Auto, c.Knobs.RevivePursePct = t.Auto != 0, t.RevivePursePct
+		c.Knobs.ReviveKitPct, c.Knobs.QuickDeathSec, c.Knobs.QuickDeathCap, c.Knobs.BackoffMin = t.ReviveKitPct, t.QuickDeathSec, t.QuickDeathCap, t.BackoffMin
 	}
+	w.mu.Lock()
+	c.BackoffLeft = w.backoffLeft(now, c.Knobs)
+	w.mu.Unlock()
 	c.Gold, c.Difficulty = s.Player.Gold+s.Player.StashGold, merc.Difficulty(s.Player.Difficulty)
 	c.Act = s.Player.Act + 1
 	c.PlayerClass = s.Player.Class.String()
@@ -469,7 +503,7 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 		c.SpendCapped = (*f)()
 	}
 	if w.order.Load() {
-		c.SpendCapped, c.Knobs.RevivePursePct = false, 0 // the player's own order: the same rule as merc.PlayerRevive's button
+		c.SpendCapped, c.Knobs.RevivePursePct, c.BackoffLeft = false, 0, 0 // the player's own order: the same rule as merc.PlayerRevive's button
 	}
 	return c
 }

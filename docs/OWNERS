@@ -245,19 +245,14 @@ internal/attempt/attempt.go  credit-runner  attemptcause
 internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
 internal/boss/cure.go  credit-runner  act2thawing
-internal/boss/encounter.go  credit-runner  bossportals2
 internal/boss/encounter.go  credit-runner  slsafety
 internal/boss/encounters.json  credit-runner  act2thawing
 internal/boss/encounters.json  credit-runner  andydoorpotions
-internal/boss/encounters.json  credit-runner  bossportals2
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
-internal/boss/stagecasts_test.go  credit-runner  bossportals2
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
-internal/bot/actgate.go  credit-runner  andgatehold
-internal/bot/actgate_test.go  credit-runner  andgatehold
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
 internal/bot/areaskip.go  credit-runner  voidgate
@@ -286,6 +281,8 @@ internal/bot/resource.go  credit-runner  ammolean
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  towernomerc
+internal/bot/safetylat.go  credit-runner  reflexdrink
+internal/bot/safetylat_test.go  credit-runner  reflexdrink
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
@@ -432,8 +429,6 @@ internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
-internal/survival/revive.go  credit-runner  mercrevprio
-internal/survival/revive_test.go  credit-runner  mercrevprio
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc

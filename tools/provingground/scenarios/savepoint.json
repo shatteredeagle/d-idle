@@ -85,8 +85,8 @@
    "trigger": {
     "goals": "farm:Blood Moor",
     "knobs": {
-     "bot.savePointInPlace": "1",
-     "bot.savePointMin": "2"
+     "bot.savePointInPlace": 1,
+     "bot.savePointMin": 2
     }
    },
    "budget": {

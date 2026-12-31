@@ -11,14 +11,18 @@ import (
 // ActGate is the readiness the quest board needs before it starts an act boss quest by itself. It is data per archetype
 // (the board's class family) and difficulty; a class row overrides its archetype. It never blocks a player's tap.
 type ActGate struct {
-	Level      int  `json:"level"`                // character level without a living merc
-	LevelMerc  int  `json:"levelMerc"`            // with a living merc
-	Potions    int  `json:"potions"`              // healing potions (belt and pack)
-	Torso      bool `json:"torso"`                // the body-armour slot must not be empty
-	MinResist  int  `json:"minResist"`            // lowest of the four resists; 0 passes in Normal
-	MinLife    int  `json:"minLife,omitempty"`    // max life the hero stands at (0: not checked)
-	Antidotes  int  `json:"antidotes,omitempty"`  // antidote potions carried (0: not checked)
-	TwoWeapons bool `json:"twoWeapons,omitempty"` // a melee item in both hands (the dual-wield skills, decomp80)
+	Level     int `json:"level"`     // character level without a living merc
+	LevelMerc int `json:"levelMerc"` // with a living merc
+	Potions   int `json:"potions"`   // healing potions (belt and pack)
+	// HoldPotions is the carried-potion count under which the board refuses its own tap stand-in (the chunk carries the reason
+	// gate_hold; the word is unchanged and a human's tap still starts it); 0: no hold. Potions stays the soft floor. The wall
+	// relief lowers it to the wall's potions.
+	HoldPotions int  `json:"holdPotions,omitempty"`
+	Torso       bool `json:"torso"`                // the body-armour slot must not be empty
+	MinResist   int  `json:"minResist"`            // lowest of the four resists; 0 passes in Normal
+	MinLife     int  `json:"minLife,omitempty"`    // max life the hero stands at (0: not checked)
+	Antidotes   int  `json:"antidotes,omitempty"`  // antidote potions carried (0: not checked)
+	TwoWeapons  bool `json:"twoWeapons,omitempty"` // a melee item in both hands (the dual-wield skills, decomp80)
 	// RequiresRetreat marks a row whose Level and LevelMerc are only safe with the staged boss retreat on (knob boss.retreat
 	// or the class row's onByDefault in internal/boss/encounters.json). With it off the gate wants NoRetreatLevel and
 	// NoRetreatLevelMerc instead.
@@ -53,6 +57,7 @@ func (g ActGate) Relieved() ActGate {
 		return g
 	}
 	g.Potions = min(g.Potions, g.Wall.Potions)
+	g.HoldPotions = min(g.HoldPotions, g.Wall.Potions)
 	g.Torso = g.Torso && g.Wall.Torso
 	return g
 }
@@ -120,7 +125,7 @@ func actGateParse(b []byte, gate, diff, archetype, class string) (ActGate, error
 }
 
 func (r ActGate) check(gate, who string) error {
-	if r.Level <= 0 || r.LevelMerc <= 0 || r.LevelMerc > r.Level || r.Potions < 0 {
+	if r.Level <= 0 || r.LevelMerc <= 0 || r.LevelMerc > r.Level || r.Potions < 0 || r.HoldPotions < 0 || r.HoldPotions != 0 && r.HoldPotions < r.Potions {
 		return fmt.Errorf("plandata: act gate %q row %q is inconsistent: %+v", gate, who, r)
 	}
 	if r.RequiresRetreat && (r.NoRetreatLevelMerc < r.LevelMerc || r.NoRetreatLevel < r.Level || r.NoRetreatLevelMerc > r.NoRetreatLevel) {
@@ -180,6 +185,12 @@ func (g ActGate) Short(h ActHero) []ActShort {
 		out = append(out, ActShort{"gate_level", fmt.Sprintf("are %d under the level %d the bot wants to attempt the boss alone", want-h.Level, want)})
 	}
 	return out
+}
+
+// Holds reports that h carries fewer healing potions than the row's hold line. An unread belt (Potions < 0) never holds
+// here: Short already fails it closed as risky.
+func (g ActGate) Holds(h ActHero) bool {
+	return g.HoldPotions > 0 && h.Potions >= 0 && h.Potions < g.HoldPotions
 }
 
 // WithLevel returns the row with both character levels set to n (n <= 0 keeps the row), for the knob quests.andarielGateLevel.
