@@ -1,7 +1,7 @@
 ---
 id: TASK-76203
 title: 'rowfixes: data fixes for the red scenario rows of the 2026-12-30 live run'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:18:00Z'
@@ -28,6 +28,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 00:38'
 ---
 
 ## Description
