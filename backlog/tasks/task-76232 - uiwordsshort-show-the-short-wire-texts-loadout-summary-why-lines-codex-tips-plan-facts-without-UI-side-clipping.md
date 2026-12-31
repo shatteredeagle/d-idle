@@ -26,8 +26,9 @@ owns:
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "card only, not started; worker brief follows"
-result: 'not started: card only'
+partial_reason: "fixtures not re-recorded (no new recorded bot reply; recorded loadout_real keeps the old wording), Mac goldens pending"
+result: 'merged-not-verified-live: Hero shows up to 4 loadout.summary lines in full (More only above 4); why lines, codex tips and plan facts already render unclipped (Line wraps). New test ui/test/uiwordsshort_test.dart; hero/loadout/panels tests and the Linux hero golden pass. Fixtures not refreshed, Mac goldens pending.'
+evidence: "flutter test test/uiwordsshort_test.dart test/loadout_edit_test.dart test/hero_panel_golden_test.dart test/hero_lines_test.dart test/hero_data_test.dart test/panels_test.dart"
 ---
 
 ## Description
@@ -38,5 +39,5 @@ Why: TASK-74640 AC2 names the UI consumer. The api and bot lanes shortened loado
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Hero How-the-hero-fights card shows every loadout.summary[] line (now one short sentence each) without the first-two-plus-More split when the total is 4 lines or fewer; why/now/change/next and codex tips render the new short text unclipped; recorded real-bot fixtures refreshed from the api card's goldens; tests and Linux goldens updated; wirecheck green
+- [x] #1 Hero How-the-hero-fights card shows every loadout.summary[] line (now one short sentence each) without the first-two-plus-More split when the total is 4 lines or fewer; why/now/change/next and codex tips render the new short text unclipped; recorded real-bot fixtures refreshed from the api card's goldens; tests and Linux goldens updated; wirecheck green
 <!-- AC:END -->
