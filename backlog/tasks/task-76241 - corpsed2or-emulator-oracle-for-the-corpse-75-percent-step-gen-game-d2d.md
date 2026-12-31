@@ -1,7 +1,7 @@
 ---
 id: TASK-76241
 title: 'corpsed2or: emulator oracle for the corpse 75 percent step (gen/game/d2d)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T18:49:00Z'
@@ -24,6 +24,7 @@ owns:
   - "tools/emu/cd2_corpse_step.py"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 20:20'
 ---
 
 ## Description
