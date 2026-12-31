@@ -21,8 +21,14 @@ verified: U
 owns:
   - "internal/bot/death.go"
   - "internal/bot/death_test.go"
+  - "internal/bot/geargate.go"
+  - "internal/bot/loop.go"
+  - "internal/bot/runner.go"
+  - "internal/bot/corpsegate_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: retrieveCorpse sets Runner.corpseWalk and areaRulesWhyFrom waives the destitute gear gate while it is set (bans and route guard stay); owns widened to geargate.go, loop.go, runner.go, corpsegate_test.go. Lab command not run."
+evidence: "go test -p 1 ./internal/bot ./internal/resource ok; TestCorpseWalkWaivesTheDestituteGate (2 classes)"
 ---
 
 ## Description
