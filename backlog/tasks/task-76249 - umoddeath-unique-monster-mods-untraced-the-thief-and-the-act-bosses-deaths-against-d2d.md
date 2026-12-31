@@ -36,5 +36,5 @@ docs/research/d2d-fidelity-riskmap.md todo 'unique monster mods untraced: the th
 <!-- AC:BEGIN -->
 - [x] #1 game.exe behaviour for the thief unique and the act bosses' death hooks named with addresses; d2d side read with file:line; every claim tagged V/D/S/I/U
 - [x] #2 Verdict finding / PR candidate / clean per item, bot effect, oracle plan if a differential is needed
-- [ ] #3 preflight clean
+- [x] #3 preflight clean
 <!-- AC:END -->
