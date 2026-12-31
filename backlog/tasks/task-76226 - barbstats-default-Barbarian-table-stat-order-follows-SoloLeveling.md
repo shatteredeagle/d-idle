@@ -9,8 +9,7 @@ labels:
   - bot
   - chore
   - lane-bot
-dependencies:
-  - TASK-76223
+dependencies: []
 priority: medium
 ordinal: 69547000
 card: "barbstats"
@@ -28,6 +27,7 @@ started: 2026-12-31
 owns:
   - "internal/plandata/build-barbarian_melee_normal30.json"
   - "tools/provingground/golden/setup-played.tsv"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 evidence: "python3 -I stat-column compare of the two tables identical; go test -p 1 -count=1 plandata leveler agency power loot resource bot buildlint buildfile town gear gearscore all ok; prequeue: only setup golden differs (7 hash rows)"
