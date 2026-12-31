@@ -1551,6 +1551,8 @@ func equipCount(s *d2.Snapshot) int {
 func (r *Runner) retrieveCorpse(ctx context.Context, area int, at input.Point) error {
 	r.corpseRun.Store(true)
 	defer r.corpseRun.Store(false)
+	r.corpseWalk.Store(true)
+	defer r.corpseWalk.Store(false)
 	if r.d.Corpse != nil {
 		return r.d.Corpse.Retrieve(ctx, area, at)
 	}

@@ -131,6 +131,12 @@ func (r *Runner) areaRulesWhyFrom(s *d2.Snapshot, area, cur int) string {
 	if why := r.hopGuardWhy(s, area, cur); why != "" {
 		return "route guard (" + why + ")"
 	}
+	// The body lies behind the gated hop: a destitute hero (no potions, no gold) was refused Cold Plains on the way back to
+	// Stony Field in under 2 ms three times and the corpse was abandoned (lane-lab rerun 2026-12-31). Bans and the route
+	// guard above/in routeAllowed still apply; only the gear gate is waived while the corpse run walks.
+	if r.corpseWalk.Load() {
+		return ""
+	}
 	if v := r.gearVerdict(s); v.Gated && area != r.safeFarmArea(s) {
 		return v.Reason + ": only the first field is open"
 	}
