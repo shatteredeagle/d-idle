@@ -524,6 +524,9 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			runAt = rec.target
 		}
 		for try := 1; try <= tries && !retrieved; try++ {
+			if try > 1 && !r.healBeforeRetry(ctx, c, try, tries) {
+				break
+			}
 			rec.tries++
 			rec.attempting = true
 			// Counted from just before the run: the after-death chores may already have equipped rebought or stashed gear
@@ -667,4 +670,28 @@ func (r *Runner) corpseGuardWhy(s *d2.Snapshot, a int) string {
 		}
 	}
 	return why
+}
+
+// healBeforeRetry readies a later corpse try (card corpseretry3): a chickened or failed try leaves the hero in town hurt, and
+// the next try used to start at 4/40 life and chicken within milliseconds (lab rerun 2026-12-31, three tries in one second).
+// A hurt hero in town gets a heal-only visit first; false means life is still below the resume line afterwards, so the
+// remaining tries would only repeat the chicken. A healthy hero, or one still in the field, costs no extra step.
+func (r *Runner) healBeforeRetry(ctx context.Context, c control, try, tries int) bool {
+	s := r.poll()
+	if s == nil || s.Player == nil || !s.Player.InTown() || !r.belowResume(s.Player) {
+		return true
+	}
+	r.e.Log.Info("corpse: healing before the next try", "try", try, "of", tries, "life", s.Player.Life, "maxLife", s.Player.MaxLife)
+	plan := ChorePlan{Heal: true, Reason: "heal before the next corpse try", GoldFloor: r.e.Tune.Bot.GoldFloor}
+	r.do(ctx, c, StateRecovering, "Healing before the corpse retry", sec(r.cfg.TownTimeoutSec), "corpse retry heal", func(ctx context.Context) error {
+		_, err := r.townChores(ctx, plan)
+		return err
+	})
+	s = r.poll()
+	if s == nil || s.Player == nil || !r.belowResume(s.Player) {
+		return ctx.Err() == nil
+	}
+	r.e.Log.Info("corpse: later tries skipped, life still below the resume line after the heal", "try", try, "of", tries,
+		"life", s.Player.Life, "maxLife", s.Player.MaxLife, "resumeLine", r.resumeLifePct())
+	return false
 }
