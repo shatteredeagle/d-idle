@@ -22,9 +22,8 @@ owns:
   - "ui/test/goldens/macos"
 exclusive: []
 contracts: []
-partial: true
-partial_reason: "card only, not started"
-result: 'not started: card only'
+result: 'Verified on the lab Mac: macOS playcap_parked_60.png regenerated (0.24 percent diff, 1321px: stale since the Linux-side uiplaycap/uigoldfix render changes, layout unchanged, image viewed and sane) and the missing macOS unlock_tree.png added (viewed, sane). Full Mac check 647 pass, 0 fail; UI_GATES_MAC=1 tools/ci/ui-gates.sh PASS.'
+evidence: 'UI_MAC_DIR=maclab/uiwordsmac ui/tools/mac.sh sync, flutter test --update-goldens for the two tests, mac.sh check rc=0, UI_GATES_MAC=1 tools/ci/ui-gates.sh rc=0'
 ---
 
 ## Description
@@ -35,5 +34,5 @@ uiwordsmac control run (hero_section reverted) failed the same two tests, so the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 macOS goldens playcap_parked_60 (0.24% diff, cause unchecked) and unlock_tree (file missing) fixed on the lab Mac; Mac gates PASS
+- [x] #1 macOS goldens playcap_parked_60 (0.24% diff, cause unchecked) and unlock_tree (file missing) fixed on the lab Mac; Mac gates PASS
 <!-- AC:END -->
