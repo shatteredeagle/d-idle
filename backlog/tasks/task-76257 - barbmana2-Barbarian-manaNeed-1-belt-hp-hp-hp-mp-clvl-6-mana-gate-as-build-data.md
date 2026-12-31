@@ -1,7 +1,7 @@
 ---
 id: TASK-76257
 title: 'barbmana2: Barbarian manaNeed 1 (belt hp hp hp mp), clvl 6 mana gate as build data'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T22:29:00Z'
@@ -38,6 +38,7 @@ result: "merged, not verified live. classtraits.json Barbarian manaNeed 0 -> 1 p
 evidence: "go test -p 1 internal/d2 resource combat bot supply town pass; TestManaNeedAt, TestPlanFor, TestShrineWanted, TestShrinePick, TestPotionPolicy cover Sorceress and Barbarian at clvl 5 and 6"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 23:49'
 ---
 
 ## Description
