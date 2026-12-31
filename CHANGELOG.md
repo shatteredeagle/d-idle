@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into shrined4 <!--sg:agent/shrined4-->
+- Merge branch 'main' into hirelist2 <!--sg:agent/hirelist2-->
+- Merge branch 'main' into corpseretry4 <!--sg:agent/corpseretry4-->
+- Merge branch 'main' into corpsed2or <!--sg:agent/corpsed2or-->
+- Merge branch 'main' into corpsed2 <!--sg:agent/corpsed2-->
 - Merge branch 'main' into uiwordsmac <!--sg:agent/uiwordsmac-->
 - Merge branch 'main' into corpseretry3 <!--sg:agent/corpseretry3-->
 - coord-1231b: cards partial with result (cardstate) <!--sg:agent/coord-1231b-->
