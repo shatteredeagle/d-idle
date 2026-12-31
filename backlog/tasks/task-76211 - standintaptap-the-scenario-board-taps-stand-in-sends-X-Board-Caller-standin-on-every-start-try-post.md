@@ -18,9 +18,8 @@ no_milestone: "scenario runner epic TASK-74968"
 branch: agent/standintaptap
 lane: next
 verified: U
-partial: true
-partial_reason: "card only, not started"
-result: 'not started: card only'
+result: 'merged-ready, not verified live: every stand-in board post (start, try, choose, needs-row verb) is built by tapper.newPost in cmd/d2scenario/tap.go, which sets X-Board-Caller: standin; unit test TestStandinPostsCarryCallerHeader'
+evidence: 'go vet ./cmd/d2scenario; go test -short -count=1 -p 1 ./cmd/d2scenario ok'
 owns:
   - "cmd/d2scenario/"
 exclusive: []
@@ -35,6 +34,6 @@ Owner decision 2026-12-30: a human Start tap must always work; the bot's board s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 every post of the stand-in in cmd/d2scenario/tap.go carries header X-Board-Caller: standin
-- [ ] #2 unit test: a stand-in start/try post carries the header; non-board posts do not need it
+- [x] #1 every post of the stand-in in cmd/d2scenario/tap.go carries header X-Board-Caller: standin
+- [x] #2 unit test: a stand-in start/try post carries the header; non-board posts do not need it
 <!-- AC:END -->
