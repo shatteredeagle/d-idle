@@ -61,6 +61,16 @@ func WearSlot(db *data.DB, b *data.ItemBase) (body int, ok bool) {
 // 2 to Hunter's Bow 5; the ladder rises by 2 to 8 per step). Town and the pickit share it.
 const MinLauncherGain = 2
 
+// MinMeleeGain is the average base damage a one-hand melee weapon must add over the worn one to be kept or bought
+// (Hand Axe 4 to Scepter 8; the ladder rises by 2 to 6 per step). Town and the pickit share it.
+const MinMeleeGain = 2
+
+// MeleeOneHand reports whether b is a one-hand melee weapon base: no launcher, no thrown or missile weapon, no two-hander.
+func MeleeOneHand(db *data.DB, b *data.ItemBase) bool {
+	return b != nil && b.Kind == data.KindWeapon && !b.TwoHanded && LauncherFamily(db, b) == "" &&
+		!db.IsA(b.Type, "miss") && !db.IsA(b.Type, "thro")
+}
+
 // LauncherFamily names the ammo family of a bow or crossbow base ("bow" shoots arrows, "xbow" bolts), "" for anything else.
 func LauncherFamily(db *data.DB, b *data.ItemBase) string {
 	for _, f := range []string{"bow", "xbow"} {
