@@ -1803,6 +1803,16 @@
      2,
      3
     ],
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 8
+     }
+    ],
     "quests": [
      {
       "record": 4,
@@ -1840,7 +1850,7 @@
     ]
    },
    "provenance": "Hero created fresh, clvl 17 by stat verbs, purse 5000, waypoints Cold Plains to Dark Wood, record 4 (Search for Cain) set to 0x000e: pending bit plus started bits, which the quest reader maps to Cleared. CHEATED: waypoints, level and the quest word are SETUP writes (mechanics evidence only, never balance).",
-   "notes": "Owner decision 2026-11-28 (TASK-1144): the Search for Cain report to Akara is `claim: player` (data/questspec/act1.json); the bot never claims it, town service still runs. The tapper taps Start on the report chunk and never taps Hand in. Expected log line (internal/bot/questboard.go boardAwait): 'quest board: search_for_cain/report waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)'. U: the brief called it 'reward held'; no log line has that text, this is the line the hold writes. U: whether the board reaches boardAwait from this word is not proven offline.",
+   "notes": "Owner decision 2026-11-28 (TASK-1144): the Search for Cain report to Akara is `claim: player` (data/questspec/act1.json); the bot never claims it, town service still runs. The tapper taps Start on the report chunk and never taps Hand in. Setup kit (2026-12-31, card akararow): 8 light healing and 8 light mana potions in the pack, so no pack-buffer town trip (resource/town.go packBufferLow) sends the hero to Akara at the start; the live rerun with the default kit paid the reward by shop contact within 3 s (state resupplying, word 0x800e to 0x800d; owner decision 2026-12-07, rewardhold.go: the reward never blocks a service chore). Expected log line (internal/bot/questboard.go boardAwait): 'quest board: search_for_cain/report waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)'. U: the brief called it 'reward held'; no log line has that text, this is the line the hold writes. U: whether the board reaches boardAwait from this word is not proven offline.",
    "assert": [
     {
      "kind": "api_reply",
