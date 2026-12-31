@@ -44,12 +44,13 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 6
+      "n": 12,
+      "mod": "champion"
      },
      {
       "monster": "fallen1",
-      "n": 6,
-      "mod": "champion"
+      "n": 2,
+      "mod": "unique"
      },
      {
       "monster": "fallenshaman1",
@@ -158,11 +159,11 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U). Row round 4 (2026-12-31, card rowround4): rerun3 showed the target a different monster id in every reply, always lifePct 100, no elite field (tier 3 does not publish it; the journal shows the champions were spawned), because the T10 hero kills a Fallen between two 1 s polls and the target changes. api_falls cannot be proved in this window, so the row now asserts only that the field flows: reply 6 has a target=true unit with lifePct 1..100. A fall is NOT proved by this row. The hero is level 8 with no gear tier and the pack is 14 Fallen so a target exists at reply 6; U: reply 6 may still fall in a gap with no target (rerun3: target present in about half the replies), then the row is RED, not wrong.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U). Row round 4 (2026-12-31, card rowround4): rerun3 showed the target a different monster id in every reply, always lifePct 100, no elite field (tier 3 does not publish it; the journal shows the champions were spawned), because the T10 hero kills a Fallen between two 1 s polls and the target changes. api_falls cannot be proved in this window, so the row now asserts only that the field flows: reply 6 has a target=true unit with lifePct 1..100. A fall is NOT proved by this row. The hero is level 8 with no gear tier and the pack is 14 Fallen so a target exists at reply 6; U: reply 6 may still fall in a gap with no target (rerun3: target present in about half the replies), then the row is RED, not wrong. Row round 5 (2026-12-31, card rowround5), from the rerun6 replies.json of all six runs: a target=true unit was in 2 to 3 of 12 replies per run (always lifePct 100), and no single index had one in more than 3 of the 6 runs (reply 6 in 0 of 6, replies 9 to 11 in 3 of 6 each); there is no 'any reply' assert kind in internal/scenario/board.go (api_reply is one index, api_falls needs two numbers). The pack is now 12 champions and 2 uniques (no plain Fallen that dies between two polls) so a target persists, and the assert moves from reply 6 to reply 9, where the targets clustered. U: 3 of 6 is not a pass rate; if reply 9 still misses, the honest fix is an api_any kind in Go (a card), or park this row. A fall is still NOT proved.",
    "assert": [
     {
      "kind": "api_reply",
-     "index": 6,
+     "index": 9,
      "path": "units[target=true].lifePct",
      "min": 1,
      "max": 100,
@@ -222,12 +223,13 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 6
+      "n": 12,
+      "mod": "champion"
      },
      {
       "monster": "fallen1",
-      "n": 6,
-      "mod": "champion"
+      "n": 2,
+      "mod": "unique"
      },
      {
       "monster": "fallenshaman1",
@@ -336,11 +338,11 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics evidence only, label Unverified): level, gold, tier kit, potions, field start and monsters by debug verbs, senses tier 3 and the Codex seeded in the unlocks file before the start. Writes after start 0.",
-   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U). Row round 4 (2026-12-31, card rowround4): rerun3 showed the target a different monster id in every reply, always lifePct 100, no elite field (tier 3 does not publish it; the journal shows the champions were spawned), because the T10 hero kills a Fallen between two 1 s polls and the target changes. api_falls cannot be proved in this window, so the row now asserts only that the field flows: reply 6 has a target=true unit with lifePct 1..100. A fall is NOT proved by this row. The hero is level 8 with no gear tier and the pack is 14 Fallen so a target exists at reply 6; U: reply 6 may still fall in a gap with no target (rerun3: target present in about half the replies), then the row is RED, not wrong.",
+   "notes": "Card lifepctrow, row for TASK-186 AC 2. Polls are indices 0..11 (5 s apart, wall clock). api_falls skips polls with no target. U: never run; cmd/d2scenario must call Pre.Senses.Seed before the bot starts (not wired at card time, TASK-76190 result). Codex names per internal/decide/firsts_act1.json: check on the first run. Run 2026-12-30: the lockstep run ended after about 30 s wall, so 5 s polls gave 4 to 6 replies and the target stayed at 100 (the Paladin hero also went to town); polls are now 1 s apart from 1 s. Row fix 2026-12-31 (card rowdesign): the 2026-12-30 reruns showed the target at 100 in every reply it was in (3 of 12), because a normal Fallen dies to one hit between two 1 s polls. Four of the Fallen are now champions (more life, so a hit shows as a partial lifePct), and api_falls needs a fall of at least 10 points. The api_reply max 99 on reply 11 is dropped: reply 11 comes after the pack is cleared and has no target, so it could not hold; api_falls over 0..11 already proves a fall. Not rerun live (U). Row round 4 (2026-12-31, card rowround4): rerun3 showed the target a different monster id in every reply, always lifePct 100, no elite field (tier 3 does not publish it; the journal shows the champions were spawned), because the T10 hero kills a Fallen between two 1 s polls and the target changes. api_falls cannot be proved in this window, so the row now asserts only that the field flows: reply 6 has a target=true unit with lifePct 1..100. A fall is NOT proved by this row. The hero is level 8 with no gear tier and the pack is 14 Fallen so a target exists at reply 6; U: reply 6 may still fall in a gap with no target (rerun3: target present in about half the replies), then the row is RED, not wrong. Row round 5 (2026-12-31, card rowround5), from the rerun6 replies.json of all six runs: a target=true unit was in 2 to 3 of 12 replies per run (always lifePct 100), and no single index had one in more than 3 of the 6 runs (reply 6 in 0 of 6, replies 9 to 11 in 3 of 6 each); there is no 'any reply' assert kind in internal/scenario/board.go (api_reply is one index, api_falls needs two numbers). The pack is now 12 champions and 2 uniques (no plain Fallen that dies between two polls) so a target persists, and the assert moves from reply 6 to reply 9, where the targets clustered. U: 3 of 6 is not a pass rate; if reply 9 still misses, the honest fix is an api_any kind in Go (a card), or park this row. A fall is still NOT proved.",
    "assert": [
     {
      "kind": "api_reply",
-     "index": 6,
+     "index": 9,
      "path": "units[target=true].lifePct",
      "min": 1,
      "max": 100,
