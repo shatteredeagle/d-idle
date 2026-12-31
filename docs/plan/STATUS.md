@@ -412,6 +412,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6e93a14bbe 12-30 22:57 `Merge agent/questwordbit15: Merge branch 'main' into questwordbit15` (questwordbit15)
+- 4f8f2500fa 12-30 22:55 `Merge branch 'main' into questwordbit15` (-)
 - 7ff4020c14 12-30 22:41 `Merge agent/diffnewgame: Merge branch 'main' into diffnewgame` (diffnewgame)
 - 790b1400e2 12-30 22:39 `Merge branch 'main' into diffnewgame` (-)
 - 89b047a158 12-30 22:12 `Merge agent/savepointnewgame: Merge branch 'main' into savepointnewgame` (savepointnewgame)
@@ -420,6 +422,4 @@
 - 30a5faaa14 12-30 21:38 `Merge branch 'main' into andgatehold` (-)
 - 5fb2f747be 12-30 21:13 `Merge agent/corpseresetlab: Merge branch 'main' into corpseresetlab` (corpseresetlab)
 - f468f595cf 12-30 21:12 `Merge branch 'main' into corpseresetlab` (-)
-- 4023e05f66 12-30 20:54 `Merge agent/standintap: standintap: X-Board-Caller: standin sets Caller on the board start/try audit event (TASK-76210)` (standintap)
-- e0086fc44a 12-30 20:39 `Merge agent/reflexdrink: Merge branch 'main' into reflexdrink` (reflexdrink)
 <!-- statusgen:end -->

@@ -55,6 +55,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-21 Bot core and arbiter | 228 | 197 | 0 | 0 | 25 | 0 | 5 | 86% | 2026-12-31 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-15 Town and economy | 84 | 60 | 0 | 0 | 13 | 0 | 8 | 71% | 2026-12-30 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-16 Quests and navigation | 149 | 119 | 0 | 0 | 29 | 0 | 1 | 80% | 2026-12-30 | 32 | TASK-74618 zonepick |
 | m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-22 Agency, ladder and epics | 76 | 50 | 0 | 0 | 6 | 0 | 6 | 66% | 2026-12-28 | 110 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 83 | 0 | 0 | 2 | 0 | 3 | 93% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76099 snapkeep3 |
@@ -66,7 +67,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 103 | 101 | 0 | 0 | 0 | 0 | 0 | 98% | 2026-12-19 | 6 | - |
 | m-13 Dark ledger | 36 | 22 | 0 | 0 | 0 | 1 | 0 | 61% | 2026-12-18 | 14 | - |
 | m-6 Combat loadout | 65 | 48 | 0 | 0 | 2 | 0 | 4 | 74% | 2026-12-17 | 44 | TASK-1677 paladinrow, TASK-2121 kolbotbuffs, TASK-2125 kolbotbarbmarks |
-| m-16 Quests and navigation | 148 | 119 | 0 | 0 | 28 | 0 | 1 | 80% | 2026-12-16 | 31 | TASK-74618 zonepick |
 | m-26 Skill proof | 54 | 31 | 0 | 1 | 0 | 0 | 3 | 57% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 56 | 0 | 0 | 1 | 0 | 0 | 95% | 2026-12-13 | 8 | - |
 | m-2 Fidelity Gate A | 40 | 31 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-12-10 | 22 | - |
