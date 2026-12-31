@@ -15,7 +15,7 @@ priority: high
 ordinal: 69546000
 card: "barbalign"
 serves: "bot-pilot"
-branch: agent/board-1231
+branch: agent/board-1231b
 lane: next
 verified: offline
 result: "Owner decisions 2026-12-31 (popup): (a) Act 1 merc revive spend is CAPPED: keep the free Rogue, revive only when the gold left after the revive still covers the potion and TP kit; (b) file the SoloLeveling alignment cards for the Barbarian divergences in ~/.cache/tick/barb-sl-vs-ours-2026-12-31.md (owner said ok); the second weapon / Double Swing card goes FIRST (owner: likely the whole reason Barbarian G1 stayed red); then potion tier, stat order after clvl 13, mana column."
