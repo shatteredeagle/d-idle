@@ -55,6 +55,9 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 	if r.d.Cycler == nil {
 		return false, "no cycler"
 	}
+	if !inPlace && !canNewGame(r.d.Cycler) {
+		return false, "backend cannot restart" // attached d2d: NewGame only errors; the in-place save is unaffected
+	}
 	if s == nil || s.Player == nil || !s.Player.InTown() || isDead(s.Player) {
 		return false, "not in town"
 	}
