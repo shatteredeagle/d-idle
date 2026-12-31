@@ -1,7 +1,7 @@
 ---
 id: TASK-76207
 title: 'corpseresetlab: corpse reset-first is not chosen when the attached backend cannot restart the game'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-30T23:45:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/d2denv/proc.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 02:12'
 ---
 
 ## Description
