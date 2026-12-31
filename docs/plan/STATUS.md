@@ -175,7 +175,6 @@
 | fkjournal | deferred | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | deferred | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | deferred | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
-| dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxhashfirstb | deferred | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
 | dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
 | dxsetupflip | deferred | - | `internal/scenario/d2dargs.go`<br>`tools/provingground/scenarios/`<br>`docs/probes/dx-setupflip.md` | - |
@@ -375,7 +374,9 @@
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
-| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
+| manatrip2 | proposed | - | `internal/town/chores.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -420,14 +421,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
-- ff940ff038 12-31 11:56 `Merge branch 'main' into apiwordsshort` (-)
-- f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
-- 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
-- e763b35e06 12-31 11:27 `Merge agent/barbdual: Merge branch 'main' into barbdual` (barbdual)
-- c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
-- f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
-- ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
-- 9a8c43b67e 12-31 09:56 `Merge branch 'main' into akararow2` (-)
-- fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
+- b9617d7676 12-31 13:59 `Merge agent/lab-cards-2026-12-31b: leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read` (lab-cards-2026-12-31b)
+- 000abf5400 12-31 13:50 `Merge agent/uiwordsfollow: Merge branch 'main' into uiwordsfollow` (uiwordsfollow)
+- b89f675540 12-31 13:48 `Merge branch 'main' into uiwordsfollow` (-)
+- 56345f303b 12-31 13:24 `Merge agent/uiwordsshort: Merge branch 'main' into uiwordsshort` (uiwordsshort)
+- 8f8ff0cfb8 12-31 13:23 `Merge branch 'main' into uiwordsshort` (-)
+- 1de11416f1 12-31 13:13 `Merge agent/revivecap: Merge branch 'main' into revivecap` (revivecap)
+- 33ff9ef8a5 12-31 13:11 `Merge branch 'main' into revivecap` (-)
+- efed590b66 12-31 12:58 `Merge agent/corpseretry2: Merge branch 'main' into corpseretry2` (corpseretry2)
+- becb659fed 12-31 12:57 `Merge branch 'main' into corpseretry2` (-)
+- 734c65cde1 12-31 12:43 `Merge agent/dxhashfirsta: Merge branch 'main' into dxhashfirsta` (dxhashfirsta)
 <!-- statusgen:end -->

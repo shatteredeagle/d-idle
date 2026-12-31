@@ -347,7 +347,7 @@ func TestReviveStopsAtTheSpendCap(t *testing.T) {
 func TestShouldRevivePurseShare(t *testing.T) {
 	st := MercState{Known: true, Owned: true, Level: 10} // price 750
 	for _, cls := range []string{"Sorceress", "Paladin"} {
-		c := Ctx{Gold: 1000, PlayerClass: cls, Knobs: DefaultKnobs()}
+		c := Ctx{Gold: 1100, PlayerClass: cls, Knobs: DefaultKnobs()}
 		if d, _ := ShouldRevive(st, c, 0); !d.Do {
 			t.Fatalf("%s: no limit by default: %+v", cls, d)
 		}

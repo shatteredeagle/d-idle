@@ -46,6 +46,13 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read <!--sg:agent/lab-cards-2026-12-31b-->
+- Merge branch 'main' into uiwordsfollow <!--sg:agent/uiwordsfollow-->
+- Merge branch 'main' into uiwordsshort <!--sg:agent/uiwordsshort-->
+- Merge branch 'main' into revivecap <!--sg:agent/revivecap-->
+- Merge branch 'main' into corpseretry2 <!--sg:agent/corpseretry2-->
+- Merge branch 'main' into dxhashfirsta <!--sg:agent/dxhashfirsta-->
+- Merge branch 'main' into barbweapon <!--sg:agent/barbweapon-->
 - Merge branch 'main' into lab-cards-2026-12-31 <!--sg:agent/lab-cards-2026-12-31-->
 - Merge branch 'main' into barbdual <!--sg:agent/barbdual-->
 - barbstats: re-pin config_hash, drop dead dependency, own gates.json <!--sg:agent/barbstats-->

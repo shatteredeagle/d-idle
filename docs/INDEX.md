@@ -313,6 +313,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [automation-unlocks.md](automation-unlocks.md): Earned automation (ADR 0036, 0.1.6) (status: current. Decision record: ADR 0036 item 5.)
 - [barbdual.md](barbdual.md): Barbarian dual wield (card barbdual, TASK-76224)
 - [barbswarm.md](barbswarm.md): Barbarian vs the Catacombs swarm: why Andariel is never killed (card barbswarm, TASK-076198) (status: PHASE 1 (study, no code). Logs: the worker host, `exp-g1-bar-andretreat-74d6d90213` seeds 129494/96/97,...)
+- [barbweapon.md](barbweapon.md): Barbarian keeps and buys a better one-hand weapon (card barbweapon, TASK-76227)
 - [basics-audit.md](basics-audit.md): Basics audit: town and inventory scenarios against the code (agent BASICSAUDIT, 2026-10-31) (status: current. Offline audit for the milestone in BACKLOG.md section 0. Read-only on production code; no game,...)
 - [belt-plan.md](belt-plan.md): Belt plan knob (TASK-164) (status: built and tested offline; the live drill is below. Tags: V = proven by a test in this tree, S = from a...)
 - [beltfill.md](beltfill.md): Belt fill (BELTFILL)
@@ -783,6 +784,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [2026-12-03.md](reviews/weekly/2026-12-03.md): Weekly project review 1: 2026-12-03 (status: current (card weeklyreview, TASK-1531). First of a weekly series. Read-only review: no product code...)
 - [2026-12-09-actions-status.md](reviews/weekly/2026-12-09-actions-status.md): Weekly review 2026-12-09: actions A-1..A-5 and decisions U-2, U-3, status on 2026-12-10 (status: record, docs only. Source of the actions: 2026-12-09.md sections "Actions" and "Owner decisions"....)
 - [2026-12-09.md](reviews/weekly/2026-12-09.md): Weekly project review 2: 2026-12-09 (status: current (card weeklyreview2, TASK-25779). Second of the weekly series. Read-only review: no product code...)
+- [revivecap.md](revivecap.md): revivecap: the revive keeps the FULL kit floor
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)
 - [roamleg.md](roamleg.md): ROAMLEG: a mouth-gate hold is not a failed roam target (status: offline fix, tests pass, verified live in DRILLS23 (docs/probes/drills/README.md): 0 failed legs (was 50),...)
 - [roamspacing.md](roamspacing.md): Roam coverage spacing (TASK-301) (status: CURRENT. Tags: V = measured (log read-only, or the simulator run in this worktree on the worker host), S =...)
