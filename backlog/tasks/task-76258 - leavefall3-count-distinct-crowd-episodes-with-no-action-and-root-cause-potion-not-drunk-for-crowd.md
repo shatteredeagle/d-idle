@@ -19,7 +19,8 @@ branch: agent/leavefall3
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: leave-episode counter (one line per crowd episode) and drink-first below the drink line in crowdDecide; lab read on a sorc-b group is the live check"
+evidence: "go test (on the worker host) -p 1 ./internal/combat ok; docs/leavefall3.md"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab read on a sorc-b group: distinct crowd episodes with no action per vh at least 80 percent below the old pin, and potion-not-drunk-for-crowd lines per vh back near 2.4 to 4.6"
@@ -40,8 +41,8 @@ Owner/coordinator decision 2026-12-31: leavefall2 (TASK-76233, a43affb472 then d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The gate counter is distinct crowd episodes with no action (one per episode, not raw leave-fall lines); a log or read tool emits it
-- [ ] #2 potion-not-drunk-for-crowd lines (11-22 vs 2.4-4.6 per vh) get a root cause and a fix or a written reason
-- [ ] #3 Two-build test (Sorceress plus one other class); no class check in Go
+- [x] #1 The gate counter is distinct crowd episodes with no action (one per episode, not raw leave-fall lines); a log or read tool emits it
+- [x] #2 potion-not-drunk-for-crowd lines (11-22 vs 2.4-4.6 per vh) get a root cause and a fix or a written reason
+- [x] #3 Two-build test (Sorceress plus one other class); no class check in Go
 - [ ] #4 Live check: lab read on a sorc-b group: distinct crowd episodes with no action per vh at least 80 percent below the old pin, and potion-not-drunk-for-crowd lines per vh back near 2.4 to 4.6 (live check)
 <!-- AC:END -->
