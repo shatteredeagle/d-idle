@@ -1,6 +1,8 @@
 package scenario
 
 import (
+	"bytes"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -264,5 +266,106 @@ func TestDoorVariantsOnCommittedRows(t *testing.T) {
 				t.Errorf("%s %s: staged row label %q, want Unverified", row.ID, name, s.ExpectLabel)
 			}
 		}
+	}
+}
+
+// The known-bad controls no-kit and half-life validate on the from_save row and build the verbs that do the damage.
+func TestDoorKnownBadControls(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	for _, name := range []string{"no-kit", "half-life"} {
+		s, err := v.Apply(doorBase(t), name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := s.Validate(); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		su, err := BuildSetup(s, s.Matrix.Classes[0], s.Matrix.Seeds[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		var clear bool
+		for _, vb := range su.Verbs {
+			clear = clear || vb.Line == "debug clearinv"
+		}
+		if clear != (name == "no-kit") || (su.LifePct == 50) != (name == "half-life") {
+			t.Errorf("%s: clearinv %v life_pct %d", name, clear, su.LifePct)
+		}
+	}
+}
+
+// no-kit-nogold writes both purse and stash gold to 0 on top of the kit clear; chicken-high only sets the knob.
+func TestDoorNoKitNoGold(t *testing.T) {
+	v, _ := LoadDoorVariants(doorVariantsFile)
+	s, err := v.Apply(doorBase(t), "no-kit-nogold")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	su, err := BuildSetup(s, s.Matrix.Classes[0], s.Matrix.Seeds[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	var purse, stash bool
+	for _, vb := range su.Verbs {
+		purse = purse || vb.Line == "debug stat 14 0"
+		stash = stash || vb.Line == "debug stat 15 0"
+	}
+	if !purse || !stash {
+		t.Errorf("purse %v stash %v", purse, stash)
+	}
+	c, err := v.Apply(doorBase(t), "chicken-high")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Trigger.Knobs["combat.chickenPct"] != 45.0 && c.Trigger.Knobs["combat.chickenPct"] != 45 {
+		t.Errorf("knobs %v", c.Trigger.Knobs)
+	}
+}
+
+// VARIANT@BLOCK is the variant unchanged with a registered seed block: the row equals the plain variant's row but for id and variant.
+func TestDoorVariantAtBlock(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := LoadFile("../../tools/provingground/scenarios/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	row := f.Scenarios[0]
+	row.Pre.FromSave = "doorbench-test-key"
+	if _, err := v.Apply(row, "noop-a@slot2"); err == nil || !strings.Contains(err.Error(), "not registered") {
+		t.Errorf("no register loaded must refuse: %v", err)
+	}
+	if v.SeedBlocks, err = LoadDoorSeedBlocks("../../data/seeds/heldout.d/doorbench.json"); err != nil {
+		t.Fatal(err)
+	}
+	plain, err := v.Apply(row, "noop-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	at, err := v.Apply(row, "noop-a@slot2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if at.ID != plain.ID+"_at_slot2" || at.Variant != "noop-a@slot2" {
+		t.Errorf("id %q variant %q", at.ID, at.Variant)
+	}
+	at.ID, at.Variant = plain.ID, plain.Variant
+	a, _ := json.Marshal(at)
+	b, _ := json.Marshal(plain)
+	if !bytes.Equal(a, b) {
+		t.Error("noop-a@slot2 differs from noop-a beyond id and variant")
+	}
+	for _, bad := range []string{"noop-a@slot9", "noop-a@", "noop-a@Slot2", "noop-a@x_y_z\u002e1", "nosuch@slot2"} {
+		if _, err := v.Apply(row, bad); err == nil {
+			t.Errorf("%s must be refused", bad)
+		}
+	}
+	if _, err := v.Apply(row, "noop-a@slot9"); err == nil || !strings.Contains(err.Error(), `"slot9"`) {
+		t.Errorf("unregistered block must be refused by name: %v", err)
 	}
 }

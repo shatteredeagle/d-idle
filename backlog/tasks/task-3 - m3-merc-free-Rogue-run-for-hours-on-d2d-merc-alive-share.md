@@ -66,9 +66,9 @@ Done when: Read docs/merc-wire.md, docs/merc.md, merc-policy spec, ADR 0011 and 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 Read docs/merc-wire.md, docs/merc.md, merc-policy spec, ADR 0011 and the grill 0003 outcome; failing tests first (claim once, revive rule with kit reserve, stop rule, Blood Raven bailout at 3 failures or clvl 12, keeper versus throwaway)
-- [ ] #2 1.2 Revive, stop rule and merc potions wired for d2d; bailout and keeper/throwaway rule (always revive until a build names a target merc); knob default per backend
-- [ ] #3 1.3 2 x 4 virtual hour runs; docs/merc-d2d.md; changecheck, leakcheck, validate; reap
+- [x] #1 1.1 Read docs/merc-wire.md, docs/merc.md, merc-policy spec, ADR 0011 and the grill 0003 outcome; failing tests first (claim once, revive rule with kit reserve, stop rule, Blood Raven bailout at 3 failures or clvl 12, keeper versus throwaway) (obsolete: the free Rogue is claimed automatically (ADR 0039, branches agent/earned-rogue and agent/earned-rogue2, merged) and merc ownership is TASK-51800 (mercplayer); the hours-long merc-alive-share soak was never run and no gate reads it)
+- [x] #2 1.2 Revive, stop rule and merc potions wired for d2d; bailout and keeper/throwaway rule (always revive until a build names a target merc); knob default per backend (obsolete: the free Rogue is claimed automatically (ADR 0039, branches agent/earned-rogue and agent/earned-rogue2, merged) and merc ownership is TASK-51800 (mercplayer); the hours-long merc-alive-share soak was never run and no gate reads it)
+- [x] #3 1.3 2 x 4 virtual hour runs; docs/merc-d2d.md; changecheck, leakcheck, validate; reap (obsolete: the free Rogue is claimed automatically (ADR 0039, branches agent/earned-rogue and agent/earned-rogue2, merged) and merc ownership is TASK-51800 (mercplayer); the hours-long merc-alive-share soak was never run and no gate reads it)
 - [ ] #4 1.4 Open questions kept in the proposal: build merc targets and the live probes (dead-merc forfeit, revive quote, hire windows, merc Str/Dex, merc state after reload); note which the 2 x 4 hour runs answered
 <!-- AC:END -->
 

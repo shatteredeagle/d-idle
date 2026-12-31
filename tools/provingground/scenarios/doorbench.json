@@ -138,6 +138,75 @@
     }
    ],
    "variant": "baseline"
+  },
+  {
+   "id": "doorbench.andariel.barbarian.baseline",
+   "expect_label": "Earned",
+   "title": "Door bench, baseline variant: Barbarian from an earned before_andariel save (template row; the driver substitutes from_save and seed) and fights Andariel only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     7500,
+     7501,
+     7502,
+     7503,
+     7504,
+     7505,
+     7506,
+     7507,
+     7508,
+     7509
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "bar-earned-before-andariel-6807"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sololeveling_barbarian_start"
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 360,
+    "stop_on": "boss_killed_or_death",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: the hero is a byte-identical copy of a corpus set (pre.from_save; default here the promoted key bar-earned-before-andariel-6807, Barbarian clvl 18, from arm act2v.barbarian.r1.fresh seed 6807, a doorbench-* key replaces it per run through tools/provingground/doorbench.sh), staged by pre.from_save. Knob pin: the trigger block is a verbatim copy of the Paladin template row plus the build sololeveling_barbarian_start of the act2v.barbarian.r1.fresh row that played the hero (NOT barbarian_melee_normal30); the act2v row also ran quests.autoRetryNoCap 1 and quests.andarielGateLevel 0 (U: not copied, the fight-only bench does not level or gate). The kit (town portal scroll and tome) is whatever the saved hero carries, so a safety town-portal can fire (U until a live run). One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load.",
+   "notes": "Card doorbarb (Barbarian kill-rate regression bisect, lab-redesign A.3). Template row of the door bench, same shape as the Paladin row; the driver rewrites pre.from_save, variant and the matrix per run. Seeds 7500 to 7509 (variant baseline) are the existing registered block. Fight only: stop_on boss_killed_or_death, the kill is the measured event (assert boss_killed Andariel). The run keeps the full per-run bot.log, where the cancel lines 'boss run cancelled from outside' (cause=), 'town trip due' and 'safety town-portal' are read (not asserted: a log_line min 0 would prove nothing). Staged-retreat row and Rogue merc: not carried by this row (the save decides the merc; the staged retreat is the boss.retreat knob only, no separate staged row).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
+    }
+   ],
+   "variant": "baseline"
   }
  ]
 }

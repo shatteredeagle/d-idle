@@ -71,6 +71,10 @@ type Build struct {
 	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
 	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
 	Unproven bool
+	// StartSkills names skills the class gives free at level 1 that this table buys points in (data key "start_skills"):
+	// SelectBuild reads a hero as having begun on this table only when it owns them above level 1, because level 1 is
+	// the free start skill every hero of the class has (the Necromancer's Raise Skeleton, charstats StartSkill).
+	StartSkills []string
 }
 
 // Hotkey is one entry of a build's hotkey plan: bind Skill to Key on Hand ("left" or "right") from clvl FromClvl
@@ -84,14 +88,15 @@ type Hotkey struct {
 }
 
 type rawBuild struct {
-	Build      string   `json:"build"`
-	Class      string   `json:"class"`
-	Combat     string   `json:"combat"`
-	Ammo       string   `json:"ammo"`
-	Hotkeys    []Hotkey `json:"hotkeys"`
-	LadderOnly []string `json:"ladder_only"`
-	Unproven   bool     `json:"unproven"`
-	Rows       []struct {
+	Build       string   `json:"build"`
+	Class       string   `json:"class"`
+	Combat      string   `json:"combat"`
+	Ammo        string   `json:"ammo"`
+	Hotkeys     []Hotkey `json:"hotkeys"`
+	LadderOnly  []string `json:"ladder_only"`
+	Unproven    bool     `json:"unproven"`
+	StartSkills []string `json:"start_skills"`
+	Rows        []struct {
 		Clvl      int `json:"clvl"`
 		Strength  int `json:"strength"`
 		Dexterity int `json:"dexterity"`
@@ -137,7 +142,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven, StartSkills: rb.StartSkills}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
@@ -294,9 +299,18 @@ const (
 	// SorceressNormal30 is the cold Charged Bolt table, the fresh Sorceress table from sorcready2 (2026-11-10) to
 	// 2026-12-04; now an opt-in selected by name (owner decision 2026-12-04, card sorcfireball).
 	SorceressNormal30 = "sorceress_normal30"
-	// SorceressFireBall is the fresh Sorceress table since 2026-12-04 (owner decision, card sorcfireball; evidence
-	// docs/probes/sorceress-atk-arena-2026-12-03.md): Fire Bolt then Fire Ball, profile sorceress/fire.
+	// SorceressFireBall is the fresh Sorceress table from 2026-12-04 to 2026-12-24 (owner decision, card sorcfireball;
+	// evidence docs/probes/sorceress-atk-arena-2026-12-03.md): Fire Bolt then Fire Ball, profile sorceress/fire. Now the
+	// table an existing hero keeps (SelectBuild) and an opt-in by name.
 	SorceressFireBall = "sorceress_normal30_atk"
+	// SorceressSoloLeveling is the fresh Sorceress table since 2026-12-24 (owner decision A6, card slsorcdefault): the
+	// SoloLeveling Fire Ball line, profile sorceress/fire. Its data still says "unproven" (picker label only).
+	SorceressSoloLeveling = "sololeveling_sorceress_leveling"
+	// NecromancerSoloLeveling is the fresh Necromancer table since card necroslstart (owner rule 2026-12-08 and
+	// 2026-12-20: align with SoloLeveling unless an earned run proves it bad; none has): Teeth, then Bone Spear,
+	// profile bonespear. It supersedes the pin of card necrodefault. necromancer_summoner_normal30 stays the opt-in arm by
+	// name and the table of a hero that owns a skill the new table never buys (Raise Skeleton, from clvl 2): SelectBuild.
+	NecromancerSoloLeveling = "sololeveling_necromancer_start"
 	// DruidFireV2 buys Arctic Blast and Cyclone Armor at clvl 17 and 18 (owner decision 2026-12-14, card drudefault).
 	DruidFireV2 = "druid_fire_normal30-v2"
 	// AssassinFireblastV2 buys one Fade point at clvl 18 (card assfade; owner no objection 2026-12-15).
@@ -307,7 +321,10 @@ const (
 const v2Rows = 15
 
 // freshBuild is the BUILDV2 table of a class that has one; a fresh character gets it, an existing one keeps its table.
-var freshBuild = map[string]string{"sorceress": SorceressFireBall, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2}
+var freshBuild = map[string]string{"sorceress": SorceressSoloLeveling, "paladin": PaladinV2, "druid": DruidFireV2, "assassin": AssassinFireblastV2, "necromancer": NecromancerSoloLeveling}
+
+// prevFresh is the fresh table a class had before its current one; a hero already running it keeps it (SelectBuild).
+var prevFresh = map[string]string{"sorceress": SorceressFireBall}
 
 // OwnedSkills maps the skills the player owns to their levels by skills.txt name (nil without tables).
 func OwnedSkills(db *data.DB, p *d2.Player) map[string]int {
@@ -352,17 +369,66 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 			inNew[s.Skill] = true
 		}
 	}
+	startLevel := map[string]int{}
+	for _, n := range lb.StartSkills {
+		startLevel[n] = 1
+	}
 	for _, r := range lb.Rows {
 		if r.Clvl > v2Rows {
 			break
 		}
 		for _, s := range r.Skills {
-			if owned[s.Skill] > 0 && !inNew[s.Skill] {
+			if owned[s.Skill] > startLevel[s.Skill] && !inNew[s.Skill] {
 				return legacy
 			}
 		}
 	}
+	if old := prevFresh[class]; old != "" && level > 1 && onPrevious(old, v2, level, owned) {
+		return old
+	}
 	return v2
+}
+
+// onPrevious reports whether a hero of this level runs the earlier fresh table old rather than v2: it owns skills
+// and every one of them is bought by old, while v2 has by now (rows up to the previous level, so a point not spent
+// yet does not count) bought a skill old never does. The Fire Ball line and the SoloLeveling line share every
+// skill the first buys, so the skill check of SelectBuild cannot tell them apart; a hero of the second owns Warmth
+// from clvl 4 on, a hero of the first never does (card slsorcdefault, owner rule: a hero keeps its table).
+func onPrevious(old, v2 string, level int, owned map[string]int) bool {
+	ob, err1 := LoadBuild(old, "")
+	nb, err2 := LoadBuild(v2, "")
+	if err1 != nil || err2 != nil {
+		return false
+	}
+	inOld := map[string]bool{}
+	for _, r := range ob.Rows {
+		for _, s := range r.Skills {
+			inOld[s.Skill] = true
+		}
+	}
+	have := false
+	for sk, n := range owned {
+		if n > 0 {
+			have = true
+			if !inOld[sk] {
+				return false
+			}
+		}
+	}
+	if !have {
+		return false
+	}
+	for _, r := range nb.Rows {
+		if r.Clvl >= level {
+			break
+		}
+		for _, s := range r.Skills {
+			if !inOld[s.Skill] {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // defaultBuild is the build a class gets when the config names none. Sorceress stays on "fallback" (unchanged behaviour).

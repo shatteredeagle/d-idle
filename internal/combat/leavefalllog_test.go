@@ -36,9 +36,17 @@ func TestLeaveFallLogLine(t *testing.T) {
 		if Decide(in) != before || before != SafetyNone {
 			t.Errorf("max %d: decision %v", max, before)
 		}
+		// card leavefall2: a none verdict is not written again after the short gap, only after leaveFallNoneGap
 		h.f.diagMu.Lock()
 		k := "leaveFall/crowd-abandon/none"
 		h.f.evidAt[k] = h.f.evidAt[k].Add(-leaveFallGap - time.Second)
+		h.f.diagMu.Unlock()
+		h.f.noteLeaveFall(in)
+		if n := len(leaveFallLines(buf.String())); n != 1 {
+			t.Errorf("max %d: %d lines after the short gap", max, n)
+		}
+		h.f.diagMu.Lock()
+		h.f.evidAt[k] = h.f.evidAt[k].Add(-leaveFallNoneGap - time.Second)
 		h.f.diagMu.Unlock()
 		h.f.noteLeaveFall(in)
 		if n := len(leaveFallLines(buf.String())); n != 2 {

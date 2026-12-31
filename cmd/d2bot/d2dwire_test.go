@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -11,6 +12,8 @@ import (
 	"time"
 
 	"d2lod-bot/internal/bot"
+	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dctl/fake"
 	"d2lod-bot/internal/d2denv"
@@ -333,5 +336,64 @@ func TestD2DPortalOtherCancelsStillStop(t *testing.T) {
 	w.onClick = func(w *portalWorld, id uint32) { cancel(errors.New("bot: stop requested")); <-tctx.Done(); w.spend(id) }
 	if err := run(tctx); err == nil || !strings.Contains(err.Error(), "cut after the click") {
 		t.Fatalf("err %v, want portalCut", err)
+	}
+}
+
+// classWorld stamps a class on the player of the scripted portal world. The portal verb never reads the class (the
+// busy-mode logic is class-free); the fixture only proves that.
+type classWorld struct {
+	*portalWorld
+	class d2.Class
+}
+
+func (c classWorld) Snapshot() (*d2.Snapshot, error) {
+	s, err := c.portalWorld.Snapshot()
+	s.Player.Class = c.class
+	return s, err
+}
+
+// bot.portalNoWait: 0 is today's busy wait then errPortalBusy, 1 clicks in a busy mode, a dead player still refuses.
+func TestD2DPortalNoWaitKnob(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
+		for _, mode := range []int{4, 7, 10} { // get hit, attack, cast
+			t.Run(fmt.Sprintf("%v/mode%d", class, mode), func(t *testing.T) {
+				// knob 0: waits the full portalIdleWait on the fake clock, never clicks
+				w, _, run := newPortalWorld(7)
+				w.mode = mode
+				start := w.now
+				if err := run(t.Context()); !errors.Is(err, errPortalBusy) || len(w.clicks) != 0 || w.now.Sub(start) < portalIdleWait {
+					t.Fatalf("knob 0: err %v clicks %v waited %v, want errPortalBusy after %v", err, w.clicks, w.now.Sub(start), portalIdleWait)
+				}
+				// knob 1: clicks at once while still busy
+				w, e, _ := newPortalWorld(7)
+				e.Tune = &env.Tuning{}
+				e.Tune.Bot.PortalNoWait = 1
+				w.mode = mode
+				cw := classWorld{w, class}
+				e.Read = cw
+				itemAt := func(_ context.Context, id int) (int, int, error) { w.itemID = uint32(id); return 10, 10, nil }
+				cat := combat.MapCatalog{Items: map[int]combat.ItemClass{1: {Portal: true}}}
+				var modeAtClick int
+				w.onClick = func(w *portalWorld, id uint32) { modeAtClick = w.mode; w.spend(id); w.portal = true }
+				if err := d2dPortalWith(e, itemAt, cat)(t.Context()); err != nil {
+					t.Fatal(err)
+				}
+				if len(w.clicks) != 1 || modeAtClick != mode {
+					t.Fatalf("knob 1: clicks %v mode at click %d, want one click in mode %d", w.clicks, modeAtClick, mode)
+				}
+			})
+		}
+		t.Run(fmt.Sprintf("%v/dead", class), func(t *testing.T) {
+			w, e, _ := newPortalWorld(7)
+			e.Tune = &env.Tuning{}
+			e.Tune.Bot.PortalNoWait = 1
+			w.mode = 0 // death
+			e.Read = classWorld{w, class}
+			itemAt := func(_ context.Context, id int) (int, int, error) { return 10, 10, nil }
+			cat := combat.MapCatalog{Items: map[int]combat.ItemClass{1: {Portal: true}}}
+			if err := d2dPortalWith(e, itemAt, cat)(t.Context()); !errors.Is(err, errPlayerDead) || len(w.clicks) != 0 {
+				t.Fatalf("err %v clicks %v, want errPlayerDead and no click", err, w.clicks)
+			}
+		})
 	}
 }

@@ -1,7 +1,7 @@
 ---
 id: TASK-3870
 title: 'mercchores: Act 1 merc never blocks progress, revive as a town chore'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T23:30:00Z'
@@ -18,7 +18,7 @@ card: "mercchores"
 no_milestone: "owner direction 2026-12-06 (Kolbot and SoloLeveling merc handling)"
 branch: agent/mercchores
 lane: next
-verified: U
+verified: live
 partial: true
 partial_reason: "paid Act 1 hire not wired (no hire window reader); lab results pending when the card was handed in"
 ship: on
@@ -46,7 +46,7 @@ owns:
   - "internal/combat/fighter.go"
   - "internal/combat/mercfield_test.go"
   - "data/seeds/heldout.d/mercchores.json"
-evidence: "bot log line 'act gate met over the margin wall: the boss may start' and the Andariel chunk starting without a living merc; town chore step mercrevive with 'merc: revived'"
+evidence: "bot log line 'act gate met over the margin wall: the boss may start' and the Andariel chunk starting without a living merc; town chore step mercrevive with 'merc: revived' | 2026-12-24 verifybatch1, tip 8c98abb7e5: stored Earned logs (run_label Earned, writes_after_start 0, GREEN): P2 night-2026-12-23-R/SXAB6210 Paladin 6210 pin 34dbb43e24: 41 'act gate met over the margin wall: the boss may start' lines, first 02:39:54, then 'quest board: starting chunk sisters_to_the_slaughter/andariel' at 2026-12-23T02:52:57; S2 night-2026-12-24-AD/SXA6114 Sorceress 6114 pin f72e6fe6d2: 490 lines, chunk start at 2026-12-24T12:02:59. Paid hire still unwired (card caveat), not part of the live_check"
 result: "Offline, not verified live yet. Act gate met (merc-less level while no merc lives) turns a margin wall into risky (quests.gateOverWall 1, reasons gate_met and margin_low; auto-start still safe only); town step mercrevive runs the revive again right after the repair; Andariel script MercWatchOff (merc-down leave off for her run); merc-down leave at most once per merc.leaveGapSec 5 s. Build-specific: none (act gate levels stay in plandata actgates.json; MercWatchOff is boss data on the Andariel script). Tests Paladin and Sorceress (merc dead, none, alive; under gate; knob off). Lab started: fresh earned Paladin seed 2601 on M4 job 20261206-183352-61d8d-c306c6; arena base vs tip clvl 18 on M1, seeds data/seeds/heldout.d/mercchores.json, Paladin base 20261206-182942-543f5-8dbbed, the other arms queued (~/.cache/mercchores/jobs.txt). NOT done: paid Act 1 hire (no hire window reader in d2d; production hirer is nil). Cleanup 2026-12-20: stays Verify (partial): the gate-met line fires 218 times in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006; the paid hire is not built."
 exclusive: []
 contracts: []
@@ -69,3 +69,5 @@ Done when: a met act gate lifts the margin wall to risky (merc dead, none or ali
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): stored Earned logs (run_label Earned, writes_after_start 0, GREEN): P2 night-2026-12-23-R/SXAB6210 Paladin 6210 pin 34dbb43e24: 41 'act gate met over the margin wall: the boss may start' lines, first 02:39:54, then 'quest board: starting chunk sisters_to_the_slaughter/andariel' at 2026-12-23T02:52:57; S2 night-2026-12-24-AD/SXA6114 Sorceress 6114 pin f72e6fe6d2: 490 lines, chunk start at 2026-12-24T12:02:59. Paid hire still unwired (card caveat), not part of the live_check

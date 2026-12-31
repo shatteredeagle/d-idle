@@ -50,12 +50,17 @@ class Sidecar:
             self.log('%s was not empty, kept as %s-r%d' % (self.pdir, self.pdir, n))
         os.makedirs(self.pdir, exist_ok=True)
 
+    def rowfiles(self, pat):
+        # wired layout: base is the run dir (base/out/); older layout: base/<row>/out/. pprof* never hold out/
+        g = glob.glob(self.base + '/out/' + pat) + glob.glob(self.base + '/*/out/' + pat)
+        return sorted(f for f in g if not os.path.basename(os.path.dirname(os.path.dirname(f))).startswith('pprof'))
+
     def botlog(self):
-        g = glob.glob(self.base + '/level*/out/*.bot.log')
+        g = self.rowfiles('*.bot.log')
         return g[0] if g else None
 
     def done(self):
-        return bool(glob.glob(self.base + '/level*/out/results.json'))
+        return bool(self.rowfiles('results.json'))
 
     def call(self, path, post=False):
         req = urllib.request.Request('http://%s%s' % (self.addr, path), method='POST' if post else 'GET',

@@ -28,14 +28,13 @@ type DangerTables struct {
 
 // DangerParams are the knobs of the score (env.CombatTuning Danger* fields).
 type DangerParams struct {
-	HorizonSec float64 // damage window
-	HitSec     float64 // one monster's time between two attacks (U: monstats has no attack frames; Andariel V about 1.5 to 2 s)
-	// HitSecOf, when set, gives one monster's own interval (0 = use HitSec); nil keeps the flat HitSec for all.
-	HitSecOf    func(*data.Monster) float64
+	HorizonSec  float64 // damage window
+	HitSec      float64 // one monster's time between two attacks (U: monstats has no attack frames; Andariel V about 1.5 to 2 s)
 	HitChance   float64 // chance an attack lands (U: the hero's defence is not read)
 	EliteMult   float64 // damage of a unique, champion or minion over the base row (U)
 	MeleeReach  float64 // subtiles a melee monster hits from
 	RangedReach float64 // subtiles a shooter hits from
+	RunsByAI    bool    // combat.runsByAI: a monster runs only when its AI can (RunsBy)
 }
 
 // Danger is the result of one evaluation.
@@ -102,9 +101,9 @@ func HitDamage(m *data.Monster, d d2.Difficulty, mlvl int, p *d2.Player, tb Dang
 
 // monsterSpeed is the walking speed in subtiles per second from the monstats Velocity (U: the missile conversion of
 // threat.go, vel x 0.046875 x 25, is borrowed; a runner uses its Run column).
-func monsterSpeed(m *data.Monster) float64 {
+func monsterSpeed(m *data.Monster, byAI bool) float64 {
 	v := m.Velocity
-	if Runs(m) && m.Run > v {
+	if RunsBy(m, byAI) && m.Run > v {
 		v = m.Run
 	}
 	return float64(v) * subtilesPerVel * framesPerSec
@@ -132,7 +131,7 @@ func DangerScore(p *d2.Player, hs []Target, chickenLife int, tb DangerTables, pr
 		if h.Dist > reach {
 			sp := 0.0
 			if h.Mon != nil {
-				sp = monsterSpeed(h.Mon)
+				sp = monsterSpeed(h.Mon, pr.RunsByAI)
 			}
 			if sp <= 0 {
 				if h.Mon == nil {
@@ -162,13 +161,7 @@ func DangerScore(p *d2.Player, hs []Target, chickenLife int, tb DangerTables, pr
 		if h.Elite || h.Boss || h.Champion {
 			hit *= pr.EliteMult
 		}
-		hitSec := pr.HitSec
-		if pr.HitSecOf != nil {
-			if v := pr.HitSecOf(h.Mon); v > 0 {
-				hitSec = v
-			}
-		}
-		out.Damage += window / hitSec * pr.HitChance * hit
+		out.Damage += window / pr.HitSec * pr.HitChance * hit
 		out.Hostiles++
 	}
 	out.Known = true

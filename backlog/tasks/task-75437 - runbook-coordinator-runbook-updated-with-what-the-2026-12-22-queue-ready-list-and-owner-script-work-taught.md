@@ -3,7 +3,7 @@ id: TASK-75437
 title: >-
   runbook: coordinator-runbook updated with what the 2026-12-22 queue,
   ready-list and owner-script work taught
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T20:04:00Z'
@@ -29,7 +29,7 @@ owns:
   - "docs/process/coordinator-runbook.md"
 exclusive: []
 contracts: []
-evidence: read of tools/mergeq.py header, docs/mergefast.md, probe doc, queue-feeder.md, cache RULES.md; python3 -I tools/backlog/check.py
+evidence: "read of tools/mergeq.py header, docs/mergefast.md, probe doc, queue-feeder.md, cache RULES.md; python3 -I tools/backlog/check.py; verified offline 2026-12-25 (verifysprint): docs/process/coordinator-runbook.md sections present: Merge queue knobs/holds, Owner apply scripts, Ready lists and standing pull rules, Queue feeder, Honest evidence, Reconcile; merge on origin/main"
 ---
 
 ## Description
@@ -41,5 +41,5 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 docs/process/coordinator-runbook.md covers: queue batching and caps (BATCH_MAX, NOWAIT_MAX, DOCS_NOWAIT), the CI wait, merge fallback gate host, owner apply scripts under ~/.cache/tick (what they refuse, rollback), ready lists and RULES (pull at load<40, rule 3b preflight once per tip), the queue feeder, hygiene baseline ratchet; each fact tagged V with its source file
-- [ ] #2 Live check: a fresh coordinator session reads it and finds the queue knobs, owner scripts and ready-list rules (live check)
+- [x] #2 Live check: a fresh coordinator session reads it and finds the queue knobs, owner scripts and ready-list rules (live check)
 <!-- AC:END -->

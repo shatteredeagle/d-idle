@@ -28,6 +28,9 @@ type World struct {
 	// BeltSlotLifts: a click on the paper-doll belt slot lifts the worn belt, never a belt potion (d2d, V lab run 2026-12-07,
 	// card sorcearned); off keeps the old belt-box model (game.exe, U).
 	BeltSlotLifts bool
+	// BeltStrip: a click on a bottom-row box of the HUD belt strip (belts.txt, panel.BeltBox) with an empty cursor lifts that
+	// box's potion (game.exe 0x24, V read in the decomp q1 note; U live for d2d).
+	BeltStrip bool
 
 	Player  d2.Player
 	Items   []d2.Unit // player inventory lists: backpack, belt, stash, equipment

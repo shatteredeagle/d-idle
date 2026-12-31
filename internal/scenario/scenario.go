@@ -124,6 +124,12 @@ type Pre struct {
 	// BenchStage lets a from_save row also write the door bench stage (belt, pack, merc; doorbench.go). Only the door bench rows
 	// set it: the row is CHEATED and bench-only (never Earned, never counted toward a gate; the label is Unverified).
 	BenchStage bool `json:"bench_stage,omitempty"`
+	// ClearKit empties the belt and the pack (`debug belt clear`, `debug clearinv`) before any give: the door bench's no-kit stage.
+	// U: that clearinv leaves worn gear alone (the gear tier path relies on it the same way, setup.go).
+	ClearKit bool `json:"clear_kit,omitempty"`
+	// ClearGold zeroes the purse and the stash gold (`debug stat 14 0`, `debug stat 15 0`): the door bench's no-kit-nogold stage,
+	// so the bot's town chores cannot restock. U: the stat 14/15 write with 0 behaves as with other values (not run live).
+	ClearGold bool `json:"clear_gold,omitempty"`
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
@@ -198,6 +204,12 @@ type Pre struct {
 	// beside the hero), so a minion drill starts with its army. Played profile and field start only (the handed-over game
 	// keeps the summons; a saved one would not). The self-check wants at least Min summons standing. The run is CHEATED.
 	Summon []Summon `json:"summon,omitempty"`
+	// Senses opens the senses tiers up to Tier and seeds the Codex with the named monsters in the profile's unlock file
+	// before the bot starts (sensesseed.go; the watcher state, no game write). The run keeps its other labels.
+	Senses *SensesSeed `json:"senses,omitempty"`
+	// Corpse stages one unretrieved death in the bot's death log before the start (corpseseed.go): the bot believes a body
+	// with gear is outstanding, the game holds none. The run is CHEATED, mechanics evidence only.
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
 }
 
 // HandBind is one Pre.Bind row: a skills.txt skill name and the hand ("right", the default, or "left").
@@ -410,6 +422,21 @@ type Budget struct {
 	// ends the run StopGraceS after the first player death or first board park of the boss chunk: a first-fight loss.
 	StopOn     string `json:"stop_on,omitempty"`
 	StopGraceS int    `json:"stop_grace_s,omitempty"`
+	// StallLines ends the run RED ("stalled", official.go StalledPrefix) when that many consecutive PLAYED minute lines of
+	// the bot log (wall minutes of a game that advances, not virtual minutes) show none of StallSignals moving; 0 is off
+	// (card stallstop, docs/research/lab-redesign-2026-12-26.md A.5: 300). StallSignals are "xp" (xp or clvl), "kills",
+	// "gold", "area", comma separated (a string, so Budget stays comparable); empty means xp.
+	StallLines   int    `json:"stall_lines,omitempty"`
+	StallSignals string `json:"stall_signals,omitempty"`
+	// StallV2 (card stallv2) makes StallLines the window of the state-aware detector: progress is a new high-water of xp or
+	// clvl, gold or kills (StallSignals empty), waiting rows (state "waiting": Paused, "banned for N min") do not advance the
+	// window but StallWaitLines of them since the last progress fire (default 180), the first StallMinLines lines never fire
+	// (default 60), and StallSilentMin wall minutes with no new minute line while the log lives fire class SILENT (default 8,
+	// 0 off). Recommended: stall_lines 30. Replay: tools/provingground/stallreplay.py.
+	StallV2        bool `json:"stall_v2,omitempty"`
+	StallWaitLines int  `json:"stall_wait_lines,omitempty"`
+	StallMinLines  int  `json:"stall_min_lines,omitempty"`
+	StallSilentMin int  `json:"stall_silent_min,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the
@@ -631,6 +658,16 @@ func (s Scenario) Validate() error {
 	if s.Pre.Vault != nil {
 		if err := s.Pre.Vault.Validate(); err != nil {
 			return fmt.Errorf("%s: %w", at, err)
+		}
+	}
+	if s.Pre.Senses != nil {
+		if err := s.Pre.Senses.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.senses: %w", at, err)
+		}
+	}
+	if s.Pre.Corpse != nil {
+		if err := s.Pre.Corpse.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.corpse: %w", at, err)
 		}
 	}
 	if s.Pre.Ether < 0 {

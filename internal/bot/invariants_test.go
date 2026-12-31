@@ -231,12 +231,12 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 				got = &cs[i]
 			}
 		}
-		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift"} {
+		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift", "call-stall"} {
 			if !hard[n] {
 				t.Errorf("%s: %s is not hard", h.name, n)
 			}
 		}
-		if hard["town-thrash"] || len(hard) != 8 {
+		if hard["town-thrash"] || len(hard) != 9 {
 			t.Errorf("%s: hard set %v", h.name, hard)
 		}
 		if got == nil || got.Count == 0 || got.Since.IsZero() || got.First.IsZero() || got.Last.Before(got.First) {
@@ -684,5 +684,107 @@ func TestInvTickWritesStallEvent(t *testing.T) {
 	}
 	if g.r.InvariantHits()["no-state-read"] != 1 {
 		t.Fatalf("%v", g.r.InvariantHits())
+	}
+}
+
+// card invclock (SXPC6683, 2026-12-25): the virtual clock moved 33383 s while one input call blocked across a death and a
+// fresh-game relaunch; the first tick afterwards fired mode-no-exit for=33383s. A clock step is no progress signal; real
+// consecutive ticks still accumulate.
+func TestInvariantClockStepIsNotAStall(t *testing.T) {
+	if invStepGap != invRowOf("no-state-read").dur() {
+		t.Fatalf("invStepGap %v differs from the no-state-read row %v", invStepGap, invRowOf("no-state-read").dur())
+	}
+	for _, h := range invHeroes {
+		for _, c := range []struct {
+			state, step string
+			inTown      bool
+		}{
+			{string(StateResupplying), "Going to town (crowd abandon)", false},
+			{string(StateClearing), "Quest: fighting (Level up to 13)", false},
+		} {
+			setup := func() (*invMon, invFacts) {
+				m := &invMon{}
+				f := h.facts(t0)
+				f.state, f.step, f.inTown = c.state, c.step, c.inTown
+				runInv(m, f, 20, nil)
+				f.now = f.now.Add(20 * time.Second)
+				return m, f
+			}
+			m, f := setup()
+			f.now = f.now.Add(33383 * time.Second) // the jump, then a fresh game (area back to town, same state and step)
+			f.area = 1
+			got := map[string]int{}
+			for _, x := range m.tick(f) {
+				got[x.Name]++
+			}
+			for _, name := range []string{"mode-no-exit", "xp-frozen", "no-earn"} {
+				if got[name] != 0 {
+					t.Errorf("%s/%s: %s fired after a clock step: %v", h.name, c.state, name, got)
+				}
+			}
+			if got["no-state-read"] != 1 {
+				t.Errorf("%s/%s: no-state-read must still report the gap: %v", h.name, c.state, got)
+			}
+			// after the step the timers run again: 1300 s of ordinary ticks is a real stall
+			real := runInv(m, f, 1300, nil)
+			if real["mode-no-exit"] == 0 {
+				t.Errorf("%s/%s: a real stall of 1300 ticks after the step did not hit: %v", h.name, c.state, real)
+			}
+		}
+	}
+	// without any step, 1200+ s of consecutive ticks hits in both states
+	for _, st := range []string{string(StateResupplying), string(StateClearing)} {
+		m := &invMon{}
+		f := invHeroes[0].facts(t0)
+		f.state, f.step = st, "stuck"
+		if got := runInv(m, f, 1300, nil); got["mode-no-exit"] == 0 {
+			t.Errorf("%s: real stall did not hit: %v", st, got)
+		}
+	}
+}
+
+// call-stall (card invwatch): a long virtual gap in the field is one Hard hit although the since-timers restart across it.
+func TestInvariantCallStall(t *testing.T) {
+	if !invRowOf("call-stall").Hard {
+		t.Fatal("call-stall must be Hard")
+	}
+	for _, h := range invHeroes {
+		for _, c := range []struct {
+			name   string
+			gap    time.Duration
+			inTown bool
+			want   int
+		}{
+			{"33383s field", 33383 * time.Second, false, 1},
+			{"601s field", 601 * time.Second, false, 1},
+			{"100s field", 100 * time.Second, false, 0},
+			{"300s town", 300 * time.Second, true, 0},
+			{"33383s town", 33383 * time.Second, true, 0},
+		} {
+			for _, state := range []string{string(StateResupplying), string(StateClearing)} {
+				m := &invMon{}
+				f := h.facts(t0)
+				f.state, f.step, f.inTown = state, "stuck", c.inTown
+				runInv(m, f, 20, nil)
+				f.now = f.now.Add(20*time.Second + c.gap)
+				got := map[string]int{}
+				for _, x := range m.tick(f) {
+					got[x.Name]++
+				}
+				if got["call-stall"] != c.want {
+					t.Errorf("%s/%s/%s: call-stall=%d want %d: %v", h.name, state, c.name, got["call-stall"], c.want, got)
+				}
+				for _, name := range []string{"mode-no-exit", "xp-frozen", "no-earn"} {
+					if got[name] != 0 {
+						t.Errorf("%s/%s/%s: %s fired: %v", h.name, state, c.name, name, got)
+					}
+				}
+				if c.want == 1 {
+					if again := runInv(m, f, 5, nil); again["call-stall"] != 0 {
+						t.Errorf("%s/%s/%s: fired again: %v", h.name, state, c.name, again)
+					}
+				}
+			}
+		}
 	}
 }

@@ -1,20 +1,20 @@
 ---
 id: TASK-44100
 title: 'baalrestart: answer the character select difficulty box (decomp76 B1, B2)'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
-updated_date: '2026-12-10T20:00:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix
   - merged-not-verified
   - lane-bot
 dependencies: []
-no_milestone: "decomp76 follow-up fix, held"
 priority: high
 ordinal: 441000
+no_milestone: "decomp76 follow-up fix, held"
 card: "baalrestart"
 branch: agent/w-baalrestart
 verified: U

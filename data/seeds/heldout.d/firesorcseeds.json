@@ -1,0 +1,16 @@
+{
+ "firesorcrows_r1": {
+  "key": "firesorcrows",
+  "decided": "2026-12-24 (owner decision: Fire Ball, build sololeveling_sorceress_leveling, is the Sorceress reference; card firesorcrows)",
+  "registered_before_any_run": true,
+  "claim": "Earned Act 2 rung R1 for the Fire Ball Sorceress: fresh Sorceress on the SoloLeveling leveling table (sololeveling_sorceress_leveling), fresh seeds, nothing spent. Row act2v.sorceress.r1.fresh. Seeds 6704-6707 ran on the Nova start table and are not evidence for this row.",
+  "seeds": {
+   "sorc-fireball-act2v-r1-fresh": [
+    6736,
+    6737,
+    6738,
+    6739
+   ]
+  }
+ }
+}

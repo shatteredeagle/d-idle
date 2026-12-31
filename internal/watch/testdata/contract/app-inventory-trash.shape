@@ -1,0 +1,4 @@
+.ok:bool
+.request.kind:string
+.request:object
+:object

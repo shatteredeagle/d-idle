@@ -1,5 +1,5 @@
 # CI for the public repository, on GitHub-hosted runners (ubuntu-latest). No secrets beyond the built-in GITHUB_TOKEN and, in notify-failure only, DISCORD_PROGRESS_WEBHOOK.
-# `checks` is light and always runs; `test` is heavy and skipped when only docs, cards or markdown changed;
+# `checks` is light and always runs; `test` aggregates test-vet, test-go (2 shards) and test-scripts (H6), which run only for the Go packages a diff reaches through the import graph (M1, card ciscope: tools/ci/ciscope.py in the `changes` job; docs, cards and ui-only diffs skip them);
 # `changes` + `ui` run the Flutter gates (tools/ci/ui-gates.sh) when a diff touches a ui-lane path (tools/lanes/lanes.tsv); `ui` is NON-BLOCKING
 # (continue-on-error) until card uici-required promotes it (docs/ci.md); `notify-failure` posts a failed non-PR run to the progress feed (secret DISCORD_PROGRESS_WEBHOOK, only in that job);
 # `release` builds the tarball and publishes a GitHub release on a v* tag. What runs and the local commands: docs/ci.md.
@@ -18,7 +18,8 @@ on:
         default: false
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # H1 (card cifast): a push to main gets its own group per commit, so no run waits for or cancels another (every head is tested).
+  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -27,18 +28,29 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10   # H5, after H3 (good runs were 5 to 8 min; the two hangs hit the old 15)
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3   # H5: a hung fetch fails in 3 min, not 15 (good runs 12 to 21 s)
         with:
           fetch-depth: 0
+          filter: blob:none   # H5: history without blobs (pack 373 MiB); the working tree still has every file
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.3"   # AGENTS.md; go.mod only holds the language floor
           cache: false
-      - name: leakcheck (fail on any hit)
-        run: go run ./cmd/leakcheck -mode fail
+      - name: leakcheck (changed files; FULL when a rule input changed, see tools/ci/leakscope.sh)
+        env:
+          LEAK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          plan=$(tools/ci/leakscope.sh "$LEAK_BASE"); echo "leakcheck plan: $plan"
+          case $plan in
+            diff\ *) go run ./cmd/leakcheck -mode fail -base "${plan#diff }" ;;
+            *) go run ./cmd/leakcheck -mode fail ;;
+          esac
       - name: Hygiene (no MPQ/saves/keys, no big files)
+        env:
+          PG_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}   # H3: scopes the self-tests/env matrix on main too, and keeps the Proving Ground smoke the test job used to run with this
         run: tools/ci/check.sh --hygiene-only
       - name: ui job wiring (non-blocking, scoped by tools/lanes/lanes.tsv)
         run: tools/ci/ui-gates.sh --check-workflow
@@ -50,10 +62,13 @@ jobs:
         run: go vet ./cmd/leakcheck
 
   crossbuild:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'   # H7
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.3"
@@ -63,6 +78,8 @@ jobs:
   # The Windows launcher and updater are the shipped code of the Windows bundle; their unit tests run on Windows
   # itself (card wintests). The native two-launcher update test (e2e_windows_test.go) needs built launchers and is run by hand.
   test-windows:
+    needs: changes
+    if: needs.changes.outputs.windows == 'true'   # H7, scoped by the import graph in M1 (didleupdate, didlebundle or something they import)
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -70,48 +87,91 @@ jobs:
       - name: Allow long paths
         run: git config --system core.longpaths true
       - uses: actions/checkout@v4
+        timeout-minutes: 3
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.3"
       - name: Windows unit tests (didleupdate, didlebundle)
         run: go test -count=1 -p 2 ./internal/didleupdate ./cmd/didlebundle
 
-  test:
+  # H6 (card citestsplit): the old serial `test` job (gate, tests, scripts; 921 s median) is four parallel parts plus an aggregator that keeps
+  # the name `test`, so `release`, `notify-failure`, the docs and the queue still see one job called test. The scope (do code files differ
+  # from the base?) is the `code` output of the `changes` job; docs and cards-only diffs skip the three parts and `test` is green.
+  test-vet:
+    needs: changes
+    if: needs.changes.outputs.go_scope != 'none'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
         with:
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.3"
-      - name: Do code files differ from the base? (docs/cards-only changes skip the rest)
-        id: scope
+      - name: Gate (gofmt, go vet of the scope; the hygiene body runs in checks on the same sha, H2)
         env:
-          BEFORE: ${{ github.event.before }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          base="${BASE:-$BEFORE}"
-          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
-            echo "code=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          if git diff --name-only "$base" HEAD | grep -qvE '^(docs/|backlog/|ui/|experiments/|[^/]*\.md$|\.github/ISSUE|tools/(emu|spec|backlog|shims|floors)/)'; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "docs/cards only: skipping the heavy steps"; echo "code=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Gate (gofmt, go vet ./...)
-        if: steps.scope.outputs.code == 'true'
+          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: empty (full) means ./...
+        run: tools/ci/check.sh --go-only
+
+  # Two shards of the Go packages, split by tools/ci/shard.py (deterministic, balanced by tools/ci/shard-weights.tsv or a test-size proxy).
+  test-go:
+    needs: changes
+    if: needs.changes.outputs.go_scope != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/2", "2/2"]
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+      - name: Tests, shard ${{ matrix.shard }} (short, -p 2, no game data, tests that need tables skip)
         env:
-          PG_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: tools/ci/check.sh
-      - name: Tests (short, -p 2, no game data, tests that need tables skip)
-        if: steps.scope.outputs.code == 'true'
+          SHARD: ${{ matrix.shard }}
+          PKGS: ${{ needs.changes.outputs.go_pkgs }}   # M1: empty (full) means ./...; test.sh shards the in-scope packages, a shard with none exits 0
         run: PAR=2 tools/ci/test.sh
+
+  test-scripts:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'   # M1: go_scope != none, or a file that is not prose, ui, board or decomp changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
       - name: Scripts (bash -n, winereap_test, container-checklist, release dry run)
-        if: steps.scope.outputs.code == 'true'
         run: tools/ci/scripts.sh
+
+  # The one gate the rest of the workflow names. always() so it also reports when a part failed or the scope job failed; skipped parts
+  # (docs/cards-only) count as green, failure or cancelled in any needed job is red.
+  test:
+    needs: [changes, test-vet, test-go, test-scripts]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All test parts green or skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "parts: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) echo "a test part did not pass"; exit 1 ;; esac
 
   # Area tests (docs/research/areas-proposal-2026-12-14.md, card areavault-ci). For each closed area of tools/areas/rules.tsv
   # that the diff touches: the area's own vet and short tests, no game tables, one package at a time. NON-BLOCKING while
@@ -122,8 +182,10 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
         with:
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.3"
@@ -140,10 +202,18 @@ jobs:
     timeout-minutes: 5
     outputs:
       ui: ${{ steps.scope.outputs.ui }}
+      go: ${{ steps.goscope.outputs.go }}
+      code: ${{ steps.codescope.outputs.code }}
+      # M1 (card ciscope): go_scope none|pkgs|full, go_pkgs the packages when pkgs, windows true when the Windows tests are in the scope.
+      go_scope: ${{ steps.codescope.outputs.go }}
+      go_pkgs: ${{ steps.codescope.outputs.go_pkgs }}
+      windows: ${{ steps.codescope.outputs.windows }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
         with:
           fetch-depth: 0
+          filter: blob:none
       - name: Does the diff touch the ui lane?
         id: scope
         env:
@@ -155,6 +225,33 @@ jobs:
             echo "ui=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if tools/ci/ui-gates.sh --touches-ui "$base"; then echo "ui=true" >> "$GITHUB_OUTPUT"; else echo "ui=false" >> "$GITHUB_OUTPUT"; fi
+      # H7: crossbuild and test-windows run only for a diff with Go or build-relevant paths. Unsure (dispatch, tag, unknown base) is true.
+      - name: Does the diff touch Go or the build?
+        id: goscope
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$BEFORE}"
+          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] || [ -z "$base" ] || echo "$base" | grep -q '^0*$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git diff --no-renames --name-only "$base" HEAD | grep -qE '\.go$|^go\.(mod|sum)$|^\.github/|^tools/ci/|^packaging/'; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+      # M1 (card ciscope): Go packages by the import graph, never by lane (lanes are ownership, not dependency; lanes.tsv only names the
+      # Go-free classes). Full when unsure: no base (dispatch, tag, first push), go.mod, .github/, tools/ci/, tools/lanes/, packaging/.
+      - name: Which Go packages does the diff reach? (tools/ci/ciscope.py)
+        id: codescope
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$BEFORE}"
+          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then base=; fi
+          python3 -I tools/ci/ciscope.py ${base:+--base "$base"} --github-output
 
   # Non-blocking Flutter gates (owner decision 2026-12-14). Not in release/notify-failure needs; becomes required only through card uici-required.
   # Goldens run on Linux from ui/test/goldens/linux (generated in the debian:13 image, card goldens-linux); GOLDEN_STRICT=1 makes a missing file red.

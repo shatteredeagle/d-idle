@@ -1,7 +1,7 @@
 ---
 id: TASK-75140
 title: 'dxsetupflip: file set-up becomes the default for measured rows'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:12:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 69067000
 card: "dxsetupflip"
 branch: agent/dxsetupflip
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 owns:
   - "internal/scenario/d2dargs.go"

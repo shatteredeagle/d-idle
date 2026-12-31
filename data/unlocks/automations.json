@@ -5,29 +5,15 @@
   "hardcore_weight": 2,
   "automations": [
     {
-      "id": "auto_equip",
-      "title": "Auto-equip",
-      "text": "The hero wears the better item by the gear score, buys gear and fills empty slots.",
-      "unlock_text": "Kill Baal on Nightmare to unlock auto-equip",
-      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1},
-      "knobs": {"resource.gearDecisions": 1}
-    },
-    {
       "id": "auto_quests",
       "title": "Quest auto-start",
       "text": "The quest board starts the next safe quest by itself.",
-      "unlock_text": "Kill Baal on Normal to unlock quest auto-start",
-      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "unlock_text": "Kill Andariel to unlock quest auto-start",
+      "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 0, "row": 0},
       "knobs": {"quests.autoAll": 1, "quests.autoGapMin": 10, "quests.autoDayCap": 24}
-    },
-    {
-      "id": "auto_vault_tidy",
-      "title": "Vault tidy",
-      "text": "At a town visit the vault sorts itself: items move to the tab they belong in and each tab is put in order. Nothing is sold or thrown away.",
-      "unlock_text": "Kill Baal on Normal to unlock vault tidy",
-      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
-      "knobs": {"loot.vaultTidyAuto": 1},
-      "note": "TBD: PLACEHOLDER rung (owner decision 2026-12-09: the unlock ladder is parked for a later grill); the feat above is a stand-in, not the final one."
     },
     {
       "id": "auto_merc",
@@ -35,7 +21,186 @@
       "text": "The hero claims the free Rogue and revives his mercenary by himself, within a share of the gold he holds.",
       "unlock_text": "Kill Andariel to unlock mercenary care",
       "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 0, "row": 1},
       "knobs": {"merc.auto": 1, "merc.revivePursePct": 50}
+    },
+    {
+      "id": "auto_vault_tidy",
+      "title": "Vault tidy",
+      "text": "At a town visit the vault sorts itself: items move to the tab they belong in and each tab is put in order. Nothing is sold or thrown away.",
+      "unlock_text": "Kill Andariel to open vault tidy for purchase",
+      "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 0, "row": 2},
+      "prices": [
+        {"currency": "gold", "amount": 900, "scope": "hero"},
+        {"currency": "ether", "amount": 10, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)",
+      "knobs": {"loot.vaultTidyAuto": 1},
+      "note": "Owner 2026-12-27 (ADR 0046 item 5): a buy row opened by Andariel on Normal (was the Baal on Normal stand-in). It stays off until bought; the spenders are card ladderspend."
+    },
+    {
+      "id": "auto_equip",
+      "title": "Auto-equip",
+      "text": "The hero wears the better item by the gear score, buys gear and fills empty slots.",
+      "unlock_text": "Kill Baal on Nightmare to unlock auto-equip",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 5, "row": 0},
+      "prereq": [
+        "auto_quests"
+      ],
+      "knobs": {"resource.gearDecisions": 1}
+    }
+  ],
+  "planned": [
+    {
+      "id": "route_picker",
+      "title": "Route picker",
+      "teaser": "Farm by goal",
+      "feat": {"kind": "boss_killed", "boss": "duriel", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 1, "row": 0},
+      "prereq": [
+        "auto_quests"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 1300, "scope": "hero"},
+        {"currency": "ether", "amount": 25, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "merc_swap",
+      "title": "Merc swap",
+      "teaser": "Swap the mercenary by plan",
+      "feat": {"kind": "boss_killed", "boss": "duriel", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 1, "row": 1},
+      "prereq": [
+        "auto_merc"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 2200, "scope": "hero"},
+        {"currency": "ether", "amount": 25, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "auto_cube",
+      "title": "Auto-cube",
+      "teaser": "Cube recipes by themselves",
+      "feat": {"kind": "boss_killed", "boss": "duriel", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 1, "row": 2},
+      "prereq": [
+        "auto_vault_tidy"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 3400, "scope": "hero"},
+        {"currency": "ether", "amount": 40, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "route_rotations",
+      "title": "Route rotations",
+      "teaser": "Rotate farm routes",
+      "feat": {"kind": "boss_killed", "boss": "mephisto", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 2, "row": 0},
+      "prereq": [
+        "route_picker"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 5200, "scope": "hero"},
+        {"currency": "ether", "amount": 60, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "auto_gamble",
+      "title": "Auto-gamble",
+      "teaser": "Gamble spare gold",
+      "feat": {"kind": "boss_killed", "boss": "diablo", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 3, "row": 0},
+      "prereq": [
+        "route_rotations"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 7800, "scope": "hero"},
+        {"currency": "ether", "amount": 100, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "auto_imbue",
+      "title": "Auto-imbue",
+      "teaser": "Imbue by plan",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 4, "row": 0},
+      "prereq": [
+        "auto_gamble"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 10300, "scope": "hero"},
+        {"currency": "ether", "amount": 150, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "auto_runewords",
+      "title": "Auto-runewords",
+      "teaser": "Make runewords by plan",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "kind": "buy",
+      "branch": "automation",
+      "pos": {"col": 4, "row": 1},
+      "prereq": [
+        "auto_cube"
+      ],
+      "prices": [
+        {"currency": "gold", "amount": 10300, "scope": "hero"},
+        {"currency": "ether", "amount": 150, "scope": "account"}
+      ],
+      "prices_note": "Gold: owner 2026-12-27, hours to afford at about 430 gold per game hour (vault tidy 2, route picker 3, merc swap 5, auto-cube 8, rotations 12, auto-gamble 18, auto-imbue 24, auto-runewords 24). Ether: PLACEHOLDER until a live measurement of Ether income (owner, 2026-12-27)"
+    },
+    {
+      "id": "difficulty_step_nm",
+      "title": "Auto-advance to Nightmare",
+      "teaser": "The hero moves on to Nightmare by itself",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 4, "row": 2},
+      "prereq": [
+        "auto_imbue"
+      ]
+    },
+    {
+      "id": "difficulty_step_hell",
+      "title": "Auto-advance to Hell",
+      "teaser": "The hero moves on to Hell by itself",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1},
+      "kind": "grant",
+      "branch": "automation",
+      "pos": {"col": 5, "row": 2},
+      "prereq": [
+        "difficulty_step_nm"
+      ]
     }
   ]
 }

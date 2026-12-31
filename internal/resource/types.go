@@ -48,7 +48,9 @@ type Input struct {
 	ChainHome     bool // ChainHomeArea: the level-chain walk home works, for the no-healing emergency trip only
 	InTown        bool
 	Gold          int
-	LastTripGold  int // gold when the last town trip ended; -1 when none yet
+	AmmoGold      int  // town.ammoFirst: price of the ammo restock a launcher or thrower hero needs first (0 = none needed or knob off)
+	AmmoEmpty     bool // the quiver or thrown stack is empty: the hero cannot attack, so ammo outranks every potion
+	LastTripGold  int  // gold when the last town trip ended; -1 when none yet
 	Level         int
 	Sellable      int // sellable pack items (junk worth gold), 0 when unknown
 	TripsRecent   int // finished town trips inside the trip-budget window (Tuning.TripWindowMin)

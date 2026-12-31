@@ -33,7 +33,7 @@ owns:
   - "data/seeds/heldout.d/beltgrade.json"
   - "docs/probes/beltgrade-2026-12-06.md"
   - "docs/knobs.md"
-evidence: "go test -p 1 ./internal/town/ ./internal/combat/ ./internal/env/ ok; M4 lab arms in docs/probes/beltgrade-2026-12-06.md"
+evidence: "go test -p 1 ./internal/town/ ./internal/combat/ ./internal/env/ ok; M4 lab arms in docs/probes/beltgrade-2026-12-06.md | 2026-12-24 verifybatch1, tip 8c98abb7e5: newer pins P2 (34dbb43e24) and S2 (f72e6fe6d2): 0 'belt grade: swapping' and 0 'could not move a potion out'; the engine now logs 'belt grade: N belt potions could be swapped for a better grade, skipped (this input cannot lift a belt potion)' and 'drinking a weak belt potion for a better pack grade', so a swap into the belt was not exercised; the old 27 swaps vs 27 failures in P1 (6c033f5d1) were the bug; stays Verify"
 result: "Town swaps weaker belt potions for a better pack grade and pulls a weaker front potion below a better one (town.beltUpgradeMax 8, 0 = off), combat column tier is the front potion; tested on Paladin and Sorceress in the sim. NOT verified live on d2d: the lab cannot lift a belt potion (verb refuses, click fails), so Barbarian clvl 22 Andariel A 1/8, B 1/8, A/A 0/8 show no effect; Paladin clvl 18 A 1/8, B 0/8 (not the potgrade cell); writes after start 0 on all runs. Cleanup 2026-12-20: stays Verify with a finding (every swap failed in earned runs)."
 exclusive: []
 contracts: []
@@ -53,3 +53,5 @@ Why: the Barbarian chickens at 20-28 percent life with a belt of Minor Healing w
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): newer pins P2 (34dbb43e24) and S2 (f72e6fe6d2): 0 'belt grade: swapping' and 0 'could not move a potion out'; the engine now logs 'belt grade: N belt potions could be swapped for a better grade, skipped (this input cannot lift a belt potion)' and 'drinking a weak belt potion for a better pack grade', so a swap into the belt was not exercised; the old 27 swaps vs 27 failures in P1 (6c033f5d1) were the bug; stays Verify

@@ -18,19 +18,21 @@ ordinal: 69361000
 card: "groom1224"
 no_milestone: "board work, backlog hygiene (owner 2026-12-24)"
 branch: agent/groom1224
-lane: next
+lane: parked
 verify: live
-verified: U
-result: "docs/research/backlog-groom-2026-12-24.md written: 6 sections, nothing applied, no card edited; not run live, docs only. Counts: 320 Proposed/To Do split into 18 Done candidates, 54 to Verify, 37 partial, 45 card-only, 19 other, 147 unmerged; 95 all-ticked Verify; 233 Verify with an open box grouped into 14 run groups; 11 hygiene exceptions with a recommendation; NOW 8 and NEXT 20"
-evidence: "python3 -I tools/backlog/plan.py, board.py, hygiene.py --json, drift.py --summary on origin/main a308b6962a; git log origin/main --merges mapped to card owns paths; sample checks stated in section 0"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: owner reads the proposal and picks the actions to apply in phase 2); closed by board-drift-1229d after a git check of the merge. Earlier result: docs/research/backlog-groom-2026-12-24.md written: 6 sections, nothing applied, no card edited; not run live, docs only. Counts: 320 Proposed/To Do split into 18 Done candidates, 54 to Verify, 37 partial, 45 card-only, 19 other, 147 unmerged; 95 all-ticked Verify; 233 Verify with an open box grouped into 14 run groups; 11 hygiene exceptions with a recommendation; NOW 8 and NEXT 20"
+evidence: "merge 4669fac401 on origin/main changed files under the card owns (git diff --name-only 4669fac401^1 4669fac401); drift.py code D before; board-drift-1229d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner reads the proposal and picks the actions to apply in phase 2"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/research/backlog-groom-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner 2026-12-28 (drift triage Q13): refresh first; apply none of the 12-24 actions as written (the board has moved)"
 ---
 
 ## Description

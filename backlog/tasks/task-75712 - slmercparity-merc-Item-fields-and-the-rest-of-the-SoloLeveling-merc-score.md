@@ -1,10 +1,11 @@
 ---
 id: TASK-75712
 title: 'slmercparity: merc Item fields and the rest of the SoloLeveling merc score'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T01:19:00Z'
+updated_date: '2026-12-24T20:33:00Z'
 labels:
   - bot
   - feature

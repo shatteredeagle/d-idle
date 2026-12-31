@@ -10,8 +10,7 @@ labels:
   - feature
   - lane-bot
 milestone: m-15
-dependencies:
-  - TASK-74864
+dependencies: []
 priority: high
 parent_task_id: TASK-1332
 ordinal: 345000

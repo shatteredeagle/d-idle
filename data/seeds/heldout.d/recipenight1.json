@@ -1,0 +1,15 @@
+{
+ "recipenight1": {
+  "key": "recipenight1",
+  "decided": "2026-12-26 (coordinator brief, card recipeseeds TASK-75874)",
+  "registered_before_any_run": true,
+  "claim": "Fresh seed block of the first recipe night (night-2026-12-26-recipe3), one seed per arm, never reused. Control paladin-recert on level.fresh-andariel-b-recert: 6801 6802 6803. Control barbarian-r1 on act2v.barbarian.r1.fresh: 6805 6807 6808. Treatment barbarian-r1-supply (town.classSupply 1, one knob over the pin) on act2v.barbarian.r1.fresh: 6809 6810 6814. Control amazon-r1 on act2v.amazon.r1.fresh: 6815 6816. Spares, unassigned, used only to replace a failed slot of the same row after a start failure: 6817 6818. Earned, writes after start 0. One group is a read, not a verdict.",
+  "rows": {
+   "level.fresh-andariel-b-recert": {"control": [6801, 6802, 6803]},
+   "act2v.barbarian.r1.fresh": {"control": [6805, 6807, 6808], "treatment": [6809, 6810, 6814]},
+   "act2v.amazon.r1.fresh": {"control": [6815, 6816]}
+  },
+  "unspent_proof": "absent from every data/seeds register and from the andyrecert cache names (ls night-*/ | grep -w), git grep -w over data, backlog and docs/probes finds only the card text (checked 2026-12-26; docs/research holds unrelated numbers in decomp tables and logs, not seeds)",
+  "seeds": {"control": [6801, 6802, 6803, 6805, 6807, 6808, 6815, 6816], "treatment": [6809, 6810, 6814], "spare": [6817, 6818]}
+ }
+}

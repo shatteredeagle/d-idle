@@ -145,7 +145,7 @@
   {
    "id": "level.slmerc-sorc-control",
    "expect_label": "Earned",
-   "title": "Fresh Sorceress, SoloLeveling start table, earned Andariel run, free Act 1 Rogue claimed (shipped policy, control); zero setup writes",
+   "title": "Fresh Sorceress, SoloLeveling leveling table (Fire Ball), earned Andariel run, free Act 1 Rogue claimed (shipped policy, control); zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -191,7 +191,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
-    "build": "sololeveling_sorceress_start"
+    "build": "sololeveling_sorceress_leveling"
    },
    "budget": {
     "virtual_min": 4000,
@@ -215,7 +215,7 @@
   {
    "id": "level.slmerc-sorc-nohire",
    "expect_label": "Earned",
-   "title": "Fresh Sorceress, SoloLeveling start table, earned Andariel run, no Act 1 hire: the free Rogue is never claimed (merc.enabled 0); zero setup writes",
+   "title": "Fresh Sorceress, SoloLeveling leveling table (Fire Ball), earned Andariel run, no Act 1 hire: the free Rogue is never claimed (merc.enabled 0); zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -262,7 +262,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
-    "build": "sololeveling_sorceress_start"
+    "build": "sololeveling_sorceress_leveling"
    },
    "budget": {
     "virtual_min": 4000,

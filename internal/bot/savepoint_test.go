@@ -1,7 +1,9 @@
 package bot
 
 import (
+	"bytes"
 	"context"
+	"log/slog"
 	"strings"
 	"testing"
 	"time"
@@ -9,7 +11,6 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
-	"d2lod-bot/internal/telemetry"
 )
 
 // spRig is a character in town, in the game since the clock's start, ready for a save point.
@@ -290,37 +291,69 @@ func TestSavePointInPlaceFailureAndFallback(t *testing.T) {
 	}
 }
 
-// Adaptive spacing: defers below the risk share until the cap, for two levels (different xp spans).
-func TestSavePointAdaptiveSpacing(t *testing.T) {
-	for _, lvl := range []int{5, 40} {
+// The deferral reason is logged once per change, never per tick, for two classes.
+func TestSavePointDeferralLoggedOncePerReason(t *testing.T) {
+	for _, class := range []d2.Class{0, 1} {
 		g, c := spRig(t)
-		g.w.set(func(w *world) { w.level = lvl })
-		g.observeAt(g.clock.Now())
-		g.e.Tune.Bot.SavePointRiskPct, g.e.Tune.Bot.SavePointCapMin = 50, 60
-		at := func(m int) (bool, string) {
-			return g.r.savePointDue(spSnap(g), c, g.clock.Now().Add(time.Duration(m)*time.Minute))
+		g.w.set(func(w *world) { w.class = class })
+		buf := &bytes.Buffer{}
+		g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+		ctx := context.Background()
+		g.clock.Sleep(time.Hour)
+		addCorpse(g, c)
+		for i := 0; i < 5; i++ {
+			if g.r.savePointStep(ctx, spSnap(g), c) {
+				t.Fatalf("class %d: save point ran with a corpse out", class)
+			}
+			g.clock.Sleep(time.Second)
 		}
-		if ok, why := at(30); ok || why != "low risk" {
-			t.Errorf("lvl %d 30 min, low risk: %v %q", lvl, ok, why)
+		if n := strings.Count(buf.String(), "save point: deferred\" reason=\"corpse not retrieved\""); n != 1 {
+			t.Fatalf("class %d: %d lines for a steady reason, want 1:\n%s", class, n, buf.String())
 		}
-		if ok, why := at(61); !ok {
-			t.Errorf("lvl %d past the cap: %q", lvl, why)
+		g.r.corpseTown.set(g.clock.Now(), 3)
+		g.r.savePointStep(ctx, spSnap(g), c)
+		g.r.savePointStep(ctx, spSnap(g), c)
+		if n := strings.Count(buf.String(), "save point: deferred"); n != 2 {
+			t.Fatalf("class %d: %d lines after a reason change, want 2:\n%s", class, n, buf.String())
 		}
-		lo, _ := telemetry.DefaultExpForLevel(lvl)
-		hi, _ := telemetry.DefaultExpForLevel(lvl + 1)
-		g.w.set(func(w *world) { w.exp = lo + (hi-lo)*6/10 })
-		g.observeAt(g.clock.Now())
-		if ok, why := at(30); !ok {
-			t.Errorf("lvl %d risk above the share: %q", lvl, why)
+	}
+}
+
+// Card savepointnewgame: a backend that cannot start a fresh game gets no relaunch save point (no failing NewGame every
+// retry); one deferral line per reason, and the in-place save still works. Two classes, can and cannot.
+func TestSavePointNotRelaunchedWhenBackendCannotRestart(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		buf := &bytes.Buffer{}
+		g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+		g.r.d.Cycler = noRestartCycler{fakeCycler{g.w}}
+		g.clock.Sleep(25 * time.Minute)
+		for i := 0; i < 4; i++ {
+			if g.r.savePointStep(context.Background(), spSnap(g), c) {
+				t.Fatalf("class %d: relaunch save point ran: %s", class, g.w.log())
+			}
+			g.clock.Sleep(time.Second)
 		}
-		if ok, why := at(10); ok || why != "too soon" {
-			t.Errorf("lvl %d under the minimum: %v %q", lvl, ok, why)
+		if g.w.count("newgame") != 0 || strings.Contains(buf.String(), "trying again later") {
+			t.Fatalf("class %d: NewGame attempted:\n%s", class, buf.String())
 		}
-		g.e.Tune.Bot.SavePointRiskPct = 0 // off: today's behaviour
-		g.w.set(func(w *world) { w.exp = lo + 1 })
-		g.observeAt(g.clock.Now())
-		if ok, why := at(30); !ok {
-			t.Errorf("lvl %d knob off: %q", lvl, why)
+		if n := strings.Count(buf.String(), "save point: deferred\" reason=\"backend cannot restart\""); n != 1 {
+			t.Fatalf("class %d: %d deferral lines, want 1:\n%s", class, n, buf.String())
+		}
+		// in place: the saver still runs
+		g.e.Tune.Bot.SavePointInPlace = 1
+		g.r.d.Saver = &fakeSaver{}
+		if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.r.ob.savesInPlace != 1 {
+			t.Fatalf("class %d: in-place save did not run", class)
+		}
+		// a backend that can restart still relaunches
+		g, c = spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		g.r.d.Cycler = menuObserver{fakeCycler{g.w}, g}
+		g.clock.Sleep(25 * time.Minute)
+		if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 1 {
+			t.Fatalf("class %d: capable backend did not relaunch: %s", class, g.w.log())
 		}
 	}
 }

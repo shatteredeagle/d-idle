@@ -3,7 +3,7 @@ id: TASK-75260
 title: >-
   darkrows: close the dark rows of respec.planSwitch and loot.rulesEngineLate
   (owner 2026-12-20: retire the row, keep what ships)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T03:43:00Z'
@@ -20,9 +20,9 @@ no_milestone: "dark-launch review dates 12-23 and 12-25"
 branch: agent/darkrows
 lane: next
 ship: on
-evidence: "go test -count=1 -p 1 ./internal/env ./internal/loot ./internal/effcfg ./tools/knobdump ok; python3 -I tools/darklaunch/check.py ok; go run ./cmd/effcfg --app hash unchanged e328955b7c52"
+evidence: "go test -count=1 -p 1 ./internal/env ./internal/loot ./internal/effcfg ./tools/knobdump ok; python3 -I tools/darklaunch/check.py ok; go run ./cmd/effcfg --app hash unchanged e328955b7c52; verified offline 2026-12-25 (verifysprint): go test -p 1 ./internal/env ./internal/loot ./internal/effcfg ./tools/knobdump ok; python3 -I tools/darklaunch/check.py ok; merge 4212f9a630"
 result: "merged, not verified live (offline row retirement; no play behaviour change). Both dark rows are retired with a note; the planSwitch description loses its dark marker (knob and app-preset 1 unchanged), the rulesEngineLate knob max is now 1 (sell value 2 clamps to tidy, default 1 unchanged) and EngineStage clamps the late value."
-verified: U
+verified: offline
 owns:
   - "data/darklaunch/respec.planSwitch.json"
   - "data/darklaunch/loot.rulesEngineLate.json"

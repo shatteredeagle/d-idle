@@ -22,7 +22,7 @@ Prices are U (a first guess, to be tuned with the tally rows; the info-unlocks n
 - Precedence with knob `senses.tier`: 0 means no panel (no `Senses` is mounted). Without a ladder the knob is `FixedTier(n)` as before. With the ladder, `Cap` (0 = none) is a maximum on top of it, meant for an explicit override; the knob's default 1 is NOT passed as a cap (it would pin the ladder to tier 1), so wiring passes `Cap` only when the tuner value was set by hand (U: the tuner cannot tell yet; see "Not done").
 - `GET /api/senses` returns `tiers_unlocked`, the data of the open tiers (`map` and `hero` with tier 1, `units` with tier 2) and `locked` (id, tier, title, teaser, price; no spoiler text) plus `next` (the lowest locked tier). A locked tier's data keys are absent from the bytes. Tier 3 to 7 have no data keys yet (TASK-151, TASK-152 and later cards add them); the gate is ready for them.
 - Reveal and return screen: the generic ladder reveal (Chronicle line `Unlocked: <title>. New sense: ...`, section "Unlocked since you left"). Opening a tier raises no question.
-- Tiers 5 and 6 are bought with `POST /api/unlocks/buy {id}`; the ledger books a `spend` entry (key `unlock/<profile>/<id>`).
+- Tiers 5 and 6 are bought with gold (290 and 570, owner 2026-12-27) through `POST /api/unlocks/buy {id}`; the savings pot and the stash pay (docs/unlock-ladder.md, Gold prices), keyed `unlock/<profile>/<id>`.
 
 ## Verified
 

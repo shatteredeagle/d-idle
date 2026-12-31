@@ -8,6 +8,7 @@
 # must say its class: --keys doorbench-x=Sorceress. Class and variant rows: tools/provingground/scenarios/doorbench.json (template rows;
 # the driver rewrites pre.from_save, variant and the seed per run), variants: data/doorbench/variants.json, seeds: data/seeds/heldout.d/doorbench.json
 # (a seed outside the variant's registered block is NO-GO, exit 2). --seeds N takes the first N of the block (default all 10).
+# A variant may be VARIANT@BLOCK (baseline@slot2, potions-low@slot3): the variant unchanged, its seeds the registered block (folder name uses _at_).
 # Result: one tab-separated line per run in $DB_OUT/results.tsv (key class variant seed end kill death life_lost virtual_min status rc);
 # `end` is killed, died, timeout or void (a run with no judged result is void: not a miss, rerun it). Delete a run's folder to redo it.
 # Env: DB_OUT (default ~/.cache/doorbench), DB_PAR, PG_D2D_BIN (must be a build of the pin in release/fork-pins.json),
@@ -27,12 +28,12 @@ run_one() {
 	key=$1; cls=$2; var=$3; seed=$4
 	case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "doorbench: PG_D2D_BIN must be a build of the shipped engine $pin (release/fork-pins.json), got '${PG_D2D_BIN:-}'" >&2; return 2 ;; esac
 	[ -x "$PG_D2D_BIN" ] || { echo "doorbench: $PG_D2D_BIN is not executable" >&2; return 2; }
-	W=$out/$key-$var-$seed
+	W=$out/$key-${var//@/_at_}-$seed
 	grep -qsE '^rc ' "$W/RUN.txt" && { echo "doorbench: $W already done, skipped"; return 0; }
 	rm -rf "$W"; mkdir -p "$W/out"
 	rid=$(py row "$key" "$cls" "$var" "$seed" "$W/scen") || { rm -rf "$W"; return 2; }
 	{ echo "tip $(git rev-parse HEAD 2>/dev/null || echo none)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $rid class $cls seed $seed key $key variant $var"; echo "start $(date -u +%FT%TZ)"; } > "$W/RUN.txt"
-	export PG_DIR=$W/pg D2D_AGENT=doorbench PG_JOB=doorbench-$key-$var-$seed
+	export PG_DIR=$W/pg D2D_AGENT=doorbench PG_JOB=doorbench-$key-${var//@/_at_}-$seed
 	nice -n 19 ${DB_RUN_CMD:-tools/provingground/run.sh} -dir "$W/scen" -id "$rid" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1
 	rc=$?
 	echo "rc $rc" >> "$W/RUN.txt"

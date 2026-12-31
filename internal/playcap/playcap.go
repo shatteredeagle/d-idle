@@ -38,6 +38,83 @@ func Minutes() (int, error) {
 	return f.Minutes, nil
 }
 
+// Step is one raise of the cap (ADR 0046 item 4): the cap is Minutes once the feat is held. Key is the account ledger's feat key
+// (internal/automation Feat.Key: "boss_killed:andariel:0").
+type Step struct {
+	ID      string `json:"id"`
+	Feat    Feat   `json:"feat"`
+	Minutes int    `json:"minutes"`
+}
+
+// Feat is the feat of a step; the same three fields as the account ledger's.
+type Feat struct {
+	Kind       string `json:"kind"`
+	Boss       string `json:"boss"`
+	Difficulty int    `json:"difficulty"`
+}
+
+// Key is the ledger key of the feat.
+func (f Feat) Key() string { return fmt.Sprintf("%s:%s:%d", f.Kind, f.Boss, f.Difficulty) }
+
+// Ceiling is the highest cap any step may name (ADR 0046 item 4: 8 h, the overnight ceiling).
+const Ceiling = 8 * 60
+
+// Steps reads the step table of the shipped data, validated: ids unique, minutes above the base and at most the ceiling,
+// each feat a boss_killed on a difficulty 0 to 2, and no step lower than an earlier one (the table climbs).
+func Steps() ([]Step, error) {
+	var f struct {
+		Minutes int    `json:"minutes"`
+		Steps   []Step `json:"steps"`
+	}
+	if err := json.Unmarshal(playcapdata.JSON, &f); err != nil {
+		return nil, fmt.Errorf("playcap data: %w", err)
+	}
+	seen := map[string]bool{}
+	prev := f.Minutes
+	for _, s := range f.Steps {
+		switch {
+		case s.ID == "" || seen[s.ID]:
+			return nil, fmt.Errorf("playcap data: step id %q is empty or repeated", s.ID)
+		case s.Feat.Kind != "boss_killed" || s.Feat.Boss == "" || s.Feat.Difficulty < 0 || s.Feat.Difficulty > 2:
+			return nil, fmt.Errorf("playcap data: step %q has an unsupported feat %+v", s.ID, s.Feat)
+		case s.Minutes <= prev || s.Minutes > Ceiling:
+			return nil, fmt.Errorf("playcap data: step %q minutes %d must climb above %d and stay within %d", s.ID, s.Minutes, prev, Ceiling)
+		}
+		seen[s.ID] = true
+		prev = s.Minutes
+	}
+	return f.Steps, nil
+}
+
+// MinutesFor is the cap of a hero: base, raised to the highest step whose feat has says is held (by the hero or the account).
+// base 0 (the cap is off) stays 0.
+func MinutesFor(base int, steps []Step, has func(Feat) bool) int {
+	if base <= 0 {
+		return base
+	}
+	m := base
+	for _, s := range steps {
+		if s.Minutes > m && has(s.Feat) {
+			m = s.Minutes
+		}
+	}
+	return m
+}
+
+// SetMinutesFn makes the limit follow f (read at most every 30 s of the clock inside Tick, so a feat earned in play raises the
+// cap within the minute). A raise never releases a parked hero: only the player's action does.
+func (c *Cap) SetMinutesFn(f func() int) { c.mu.Lock(); c.minutesFn = f; c.mu.Unlock() }
+
+func (c *Cap) refreshLocked(now time.Time) {
+	if c.minutesFn == nil || now.Sub(c.checked) < saveEvery {
+		return
+	}
+	c.checked = now
+	if m := c.minutesFn(); m > 0 {
+		c.limit = time.Duration(m) * time.Minute
+	}
+}
+
 // View is what GET /api/playcap shows.
 type View struct {
 	Schema       string     `json:"schema"`
@@ -66,6 +143,9 @@ type Cap struct {
 	parked bool
 	since  time.Time
 	onPark func()
+	// minutesFn, when set, gives the current cap in minutes (the feat steps of ADR 0046); checked is its last read.
+	minutesFn func() int
+	checked   time.Time
 }
 
 // New returns a cap of minutes (0: off). A state file at path (may be "") carries the used time across restarts: time the
@@ -113,6 +193,7 @@ func (c *Cap) Tick(active bool) bool {
 		c.used += d
 	}
 	c.last = now
+	c.refreshLocked(now)
 	var fire func()
 	if !c.parked && c.used >= c.limit {
 		c.parked, c.since = true, now

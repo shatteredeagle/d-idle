@@ -25,7 +25,7 @@ owns:
   - "internal/env/tuning_nav.go"
   - "internal/bot/goal.go"
   - "docs/nav-transitions.md"
-evidence: "grep the canary log for 'nav: obstacle on the way to the gate', 'walking around through it', 'crossing ended on another level'; offline: NAV_CORPUS=<raw dir> go test -run TestCorpusCrossings ./internal/nav/ (old 88.5 %, executor 91.0 % of 4608 Act 1 crossings)"
+evidence: "grep the canary log for 'nav: obstacle on the way to the gate', 'walking around through it', 'crossing ended on another level'; offline: NAV_CORPUS=<raw dir> go test -run TestCorpusCrossings ./internal/nav/ (old 88.5 %, executor 91.0 % of 4608 Act 1 crossings) | 2026-12-24 verifybatch1, tip 8c98abb7e5: not run: TestCorpusCrossings needs the navinfer raw corpus directory on a lab host (NAV_CORPUS), not available in this batch; stays Verify"
 result: "Transition table (internal/nav/transitions/act1.json, 74 rows) and Cross executor behind nav.executor (default 1, 0 = old ExitTo for one release): one obstacle handler (first door/breakable on the freed plan), far-side rows fail fast, detour through a neighbour when the gate's part joins only through it (Monastery Gate south rim), local border gate, ErrArrivedElsewhere with one reason line and a replan (nav, then travelTo). Offline corpus 31 seeds: 88.5 % -> 91.0 %; Monastery Gate to Outer Cloister 83 -> 167 of 169, Barracks 17 -> 27 of 27. NOT verified live (coordinator schedules the smoke). Build-specific: none (no class read; tests run a walking and a Teleport hero)."
 exclusive: []
 contracts: []
@@ -46,3 +46,5 @@ Why: owner asked why nav keeps having one-off issues; the root-cause review (nav
 - [x] #5 Failure path: arrival on an unexpected level replans from that level and logs one reason
 - [ ] #6 Live smoke (coordinator)
 <!-- AC:END -->
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): not run: TestCorpusCrossings needs the navinfer raw corpus directory on a lab host (NAV_CORPUS), not available in this batch; stays Verify

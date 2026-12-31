@@ -53,6 +53,6 @@ Done when: list the Game.exe-only criteria no d2d run covers; regression soak on
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 list the Game.exe-only criteria no d2d run covers
-- [ ] #2 1.2 regression soak on Game.exe when original-game work resumes
+- [x] #1 1.1 list the Game.exe-only criteria no d2d run covers (obsolete: ADR 0023 (2026-11-19) ends planning to play on game.exe; game.exe is the oracle only, so no retire soak is left to run)
+- [x] #2 1.2 regression soak on Game.exe when original-game work resumes (obsolete: ADR 0023 (2026-11-19) ends planning to play on game.exe; game.exe is the oracle only, so no retire soak is left to run)
 <!-- AC:END -->

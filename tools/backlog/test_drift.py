@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -119,6 +120,39 @@ class Drift(unittest.TestCase):
         self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 1, "F": 0})
         self.assertEqual(j["ids"]["A"], ["TASK-2"])
         self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
+
+    def merge_branch(self, branch, files, msg):
+        subprocess.run(G + ["checkout", "-q", "-b", branch], cwd=self.r, check=True)
+        for f in files:
+            (self.r / f).parent.mkdir(parents=True, exist_ok=True)
+            (self.r / f).write_text("x")
+        self.commit("work")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        subprocess.run(G + ["merge", "-q", "--no-ff", "-m", msg, branch], cwd=self.r, check=True)
+
+    def test_d_skips_card_only_merge_flags_code_merge(self):
+        self.put(1, "cardy", "Proposed", [0])
+        self.put(2, "codey", "Proposed", [0])
+        self.commit("base")
+        self.merge_branch("agent/cardy", ["backlog/merge-lines/cardy.txt", "docs/BACKLOG.md", "CHANGELOG.md", "docs/INDEX.md", "docs/OWNERS", "docs/plan/STATUS.md"], "Merge agent/cardy: cards")
+        self.merge_branch("agent/codey", ["backlog/x.md", "internal/a.go"], "Merge agent/codey: code")
+        self.assertEqual([l.split()[1] for l in self.rep() if l.startswith("D ")], ["TASK-2"])
+
+    def test_recent_open_counts_young_unclosed_code_merges(self):
+        self.put(1, "cardy", "Proposed", [0])
+        self.put(2, "codey", "In Progress", [0])
+        self.put(3, "done", "Done", [1])
+        self.commit("base")
+        self.merge_branch("agent/cardy", ["backlog/a.md"], "Merge agent/cardy: cards")
+        self.merge_branch("agent/codey", ["internal/a.go"], "Merge agent/codey: code")
+        self.merge_branch("agent/done", ["internal/b.go"], "Merge agent/done: code")
+        now = time.time()
+        self.assertEqual(drift.recent_open(self.r, "main", now=now), ["TASK-2"])
+        self.assertEqual(drift.recent_open(self.r, "main", now=now + 8 * 86400), [])
+        r = subprocess.run([sys.executable, "-I", drift.__file__, "--repo", str(self.r), "--ref", "main"], capture_output=True, text=True)
+        self.assertIn("merged < 7 days ago, not Done: 1", r.stdout)
+        r = subprocess.run([sys.executable, "-I", drift.__file__, "--repo", str(self.r), "--ref", "main", "--summary"], capture_output=True, text=True)
+        self.assertIn("merged <7d ago, not Done 1;", r.stdout)
 
     def test_e_stale_in_progress(self):
         self.put(1, "idle", "In Progress", [0], updated="2020-01-01")

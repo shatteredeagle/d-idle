@@ -102,4 +102,51 @@ with tempfile.TemporaryDirectory() as d:
     assert rd(os.path.join(sumd, "level.x-6211-r1", "out", "results.json")) == "first"
     assert rd(os.path.join(sumd, "level.x-6211-r2", "out", "results.json")) == "second"
     assert rd(os.path.join(sumd, "level.x-6211", "out", "results.json")) == "third"
+
+# card g1report: report --exp DIR tallies the experiment's own row and seeds
+XROW = "level.x-sorc"
+
+
+def xmk(d, seed, killed=True, label="Earned", writes=0, eng="e882f88b", cause=""):
+    p = os.path.join(d, "%s-%d" % (XROW, seed)); os.makedirs(os.path.join(p, "out"))
+    open(os.path.join(p, "RUN.txt"), "w").write("engine %s\n" % eng)
+    r = {"id": XROW, "class": "Sorceress", "seed": seed, "status": "GREEN" if killed else "RED", "virtual_min": 100,
+         "asserts": [{"kind": "boss_killed", "ok": killed, "got": "x"}], "state": {"writes_after_start": writes}}
+    if cause:
+        r["cause"] = cause
+    json.dump({"results": [r]}, open(os.path.join(p, "out", "results.json"), "w"))
+    open(os.path.join(p, "out", "ledger.jsonl"), "w").write(json.dumps({"scenario": XROW, "class": "Sorceress", "seed": seed, "run_label": label}) + "\n")
+
+
+def xexp(d, seeds, bad=None, skip=()):
+    bad = bad or {}
+    json.dump({"andyrecert_g1": {"seeds": {"manifest": seeds}}}, open(os.path.join(d, "seeds.json"), "w"))
+    json.dump({"arms": [{"row": XROW, "class": "Sorceress"}], "claim": "need 8 of 10", "env": {"PG_D2D_BIN": "/b/d2d.line-e882f88b-linuxbuild"}},
+              open(os.path.join(d, "MANIFEST.json"), "w"))
+    for s in seeds:
+        if s not in skip:
+            xmk(d, s, **bad.get(s, {}))
+    o = subprocess.run([sys.executable, "-I", tool, "report", "--exp", d], capture_output=True, text=True)
+    return o.stdout
+
+
+with tempfile.TemporaryDirectory() as d:                              # 8 Earned kills, one RED: PASS; the 10th seed still running
+    out = xexp(d, list(range(500, 510)), skip=(509,), bad={503: {"killed": False}})
+    assert "Sorceress: kills 8 of 10" in out and out.rstrip().endswith("GATE G1 (exp): PASS"), out
+with tempfile.TemporaryDirectory() as d:                              # 7 kills, 2 RED, 1 running: PARTIAL; a third RED makes 8 unreachable: FAIL
+    out = xexp(d, list(range(500, 510)), skip=(509,), bad={501: {"killed": False}, 502: {"killed": False}})
+    assert "kills 7 of 10" in out and out.rstrip().endswith("GATE G1 (exp): PARTIAL"), out
+with tempfile.TemporaryDirectory() as d:
+    out = xexp(d, list(range(500, 510)), bad={i: {"killed": False} for i in (501, 502, 503)})
+    assert out.rstrip().endswith("GATE G1 (exp): FAIL"), out
+with tempfile.TemporaryDirectory() as d:                              # VOID is listed and replaced by the next manifest seed
+    out = xexp(d, list(range(500, 512)), bad={505: {"cause": "wall_cap"}})
+    assert "VOID 1 505" in out and "| 505 | VOID" in out and "| 510 | KILL" in out and out.rstrip().endswith("PASS"), out
+with tempfile.TemporaryDirectory() as d:                              # Unverified label and writes>0 kills do not count
+    out = xexp(d, list(range(500, 510)), bad={500: {"label": "Unverified"}, 501: {"writes": 3}})
+    assert "kills 8 of 10" in out and "| 500 | MISS | killed but label Unverified" in out and "writes after start 3" in out, out
+    assert out.rstrip().endswith("PASS"), out
+with tempfile.TemporaryDirectory() as d:                              # wrong engine: all VOID
+    out = xexp(d, list(range(500, 510)), bad={i: {"eng": "d7e6d776"} for i in range(500, 510)})
+    assert "kills 0 of 10" in out and out.rstrip().endswith("PARTIAL"), out
 print("ok")

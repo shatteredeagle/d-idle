@@ -153,3 +153,42 @@ func TestWornShieldCheck(t *testing.T) {
 		t.Fatal("sorceress row")
 	}
 }
+
+// Card kolbotbuffs AC1: the recast margin is row data (seconds or percent of the real duration); no row is today's
+// knob. Two classes: the shipped Barbarian shout rows and synthetic Paladin and Sorceress rows.
+func TestBuffMarginRowLimits(t *testing.T) {
+	h := newHarness(t)
+	cat := testCatalog()
+	cat.Skills[40] = frozenArmorRow(true) // 120 s at level 1
+	h.f.SetCatalog(cat)
+	sp := SkillSpec{ID: 40, Name: "Frozen Armor", Level: 1}
+	knob, timed := h.f.buffLimitRow(nil, sp)
+	if want, _ := h.f.buffLimit(sp); !timed || knob != want || knob != 114*time.Second {
+		t.Fatalf("no row must keep the knob (114 s): %v", knob)
+	}
+	bar, err := LookupProfile(d2.Barbarian, "frenzy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := map[string]struct {
+		row  *SkillRow
+		want time.Duration
+	}{
+		"barbarian shipped marginSec 30": {skillRow(bar, "Shout"), 90 * time.Second},
+		"sorceress marginPct 25":         {&SkillRow{Name: "Frozen Armor", MarginPct: 25, Source: "S Kolbot Precast.js:47-50"}, 90 * time.Second},
+		"paladin marginPct 50":           {&SkillRow{Name: "Frozen Armor", MarginPct: 50, Source: "U test"}, 60 * time.Second},
+		"pct wins over sec":              {&SkillRow{Name: "Frozen Armor", MarginSec: 10, MarginPct: 25, Source: "U test"}, 90 * time.Second},
+	}
+	for name, c := range cases {
+		if c.row == nil {
+			t.Fatalf("%s: no row", name)
+		}
+		if got, ok := h.f.buffLimitRow(c.row, sp); !ok || got != c.want {
+			t.Errorf("%s: limit %v ok %v, want %v", name, got, ok, c.want)
+		}
+	}
+	sk := map[string]skillMeta{"Frozen Armor": {}}
+	if validateSkillRows([]Profile{{Class: "sorceress", SkillRows: []SkillRow{{Name: "Frozen Armor", MarginPct: 95, Source: "U x"}}}}, sk) == nil {
+		t.Error("marginPct 95 accepted")
+	}
+}

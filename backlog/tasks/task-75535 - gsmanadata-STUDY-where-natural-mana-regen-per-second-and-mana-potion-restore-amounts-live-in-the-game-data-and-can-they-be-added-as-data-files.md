@@ -3,7 +3,7 @@ id: TASK-75535
 title: >-
   gsmanadata: STUDY, where natural mana regen per second and mana potion restore
   amounts live in the game data, and can they be added as data files
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-23T11:01:00Z'
@@ -20,12 +20,12 @@ no_milestone: "data gap of the gswire study (ManaModel)"
 branch: agent/gsderivecards
 lane: next
 verify: live
-verified: U
+verified: offline
 result: "study doc committed (docs/probes/gsmanadata-study-2026-12-23.md); doc only, no code or data; not verified live (n/a)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "n/a: doc only"
-evidence: "doc read against file:line citations in the doc; no commands run (doc only)"
+evidence: "doc read against file:line citations in the doc; no commands run (doc only); verified offline 2026-12-25 (verifysprint): docs-only study; docs/probes/gsmanadata-study-2026-12-23.md present, merge 2fd2f44725"
 started: 2026-12-23
 owns:
   - "docs/probes/gsmanadata-study-2026-12-23.md"
@@ -43,5 +43,5 @@ Source: docs/probes/gswire-study-2026-12-23.md (agent/gswire 6eaf228868, V file:
 <!-- AC:BEGIN -->
 - [x] #1 doc says where natural mana regeneration per second (by energy, level, class) and mana potion restore amounts (minor/light/regular/greater/super, flat plus percent, per potion tick) live: the game tables (mpq data: ItemStatCost, Misc/potion rows, Skills), the prior art checkout (read-only), the fork data, with file and line; V or U, NO guessing
 - [x] #2 doc says whether they can be added as data files in the repo (which file, which package, hashed or not) or are unavailable (then the adapter errors naming the table); no code or data edited
-- [ ] #3 Live check: n/a: doc only (live check)
+- [x] #3 Live check: n/a: doc only (live check)
 <!-- AC:END -->

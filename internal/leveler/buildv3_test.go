@@ -137,8 +137,8 @@ func TestBuildV3SpentInTableOrder(t *testing.T) {
 // The legacy and v2 tables are not touched by BUILDV3: v2 stays the default of a fresh Sorceress and Soaky's table
 // (Static Field at clvl 6) stays loadable; since sorcstd a Static Field owner is no longer kept on it (see below).
 func TestBuildV3IsOptIn(t *testing.T) {
-	if got := SelectBuild("sorceress", 1, nil); got != SorceressFireBall {
-		t.Errorf("fresh sorceress default %q, want %q (owner decision 2026-12-04, card sorcfireball)", got, SorceressFireBall)
+	if got := SelectBuild("sorceress", 1, nil); got != SorceressSoloLeveling {
+		t.Errorf("fresh sorceress default %q, want %q (owner decision A6 2026-12-24, card slsorcdefault)", got, SorceressSoloLeveling)
 	}
 	// Since 2026-12-04 the fresh table drops Charged Bolt and Static Field, so an existing hero that owns them keeps the
 	// class default table (never re-spends points differently from what it bought); a hero started on the cold table

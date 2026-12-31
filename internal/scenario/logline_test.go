@@ -1,6 +1,7 @@
 package scenario
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 	"testing"
@@ -40,6 +41,39 @@ func TestLogLineCapIsPerPattern(t *testing.T) {
 		for i, r := range rs {
 			if !r.OK || r.Unobserved {
 				t.Errorf("%s assert %d: %+v", tc.class, i, r)
+			}
+		}
+	}
+}
+
+func TestLogLineExplicitMinZero(t *testing.T) {
+	var as []Assert
+	if err := json.Unmarshal([]byte(`[{"kind":"log_line","pattern":"^fight","min":0,"max":1},{"kind":"log_line","pattern":"^fight","max":1},{"kind":"log_line","pattern":"^fight","max":0}]`), &as); err != nil {
+		t.Fatal(err)
+	}
+	if !as[0].MinSet || as[1].MinSet || as[2].MinSet {
+		t.Fatalf("MinSet %v %v %v", as[0].MinSet, as[1].MinSet, as[2].MinSet)
+	}
+	b, _ := json.Marshal(as[0])
+	if !strings.Contains(string(b), `"min":0`) {
+		t.Errorf("round trip lost min 0: %s", b)
+	}
+	// want: explicit min 0 (max 1), missing min (max 1), missing min with max 0
+	cases := []struct {
+		n    int
+		want [3]bool
+	}{{0, [3]bool{true, false, true}}, {1, [3]bool{true, true, false}}, {2, [3]bool{false, false, false}}}
+	for _, class := range []string{"Paladin", "Barbarian"} {
+		for _, c := range cases {
+			var lines []LogLine
+			for i := 0; i < c.n; i++ {
+				lines = append(lines, LogLine{T: 1, Text: "fight start"})
+			}
+			rs := Evaluate(as, State{Class: class, Has: []string{"log"}, LogLines: lines})
+			for i, r := range rs {
+				if r.OK != c.want[i] {
+					t.Errorf("%s n=%d assert %d: OK %v want %v", class, c.n, i, r.OK, c.want[i])
+				}
 			}
 		}
 	}

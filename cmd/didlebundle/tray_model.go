@@ -282,7 +282,8 @@ func (a *trayApp) runArgv(ctx context.Context, argv []string) int {
 func (a *trayApp) stopAndExit(ctx context.Context, argv []string) {
 	if s := a.D.status(a.Data); s.Running || s.Level == lvStopping || s.Level == lvStarting {
 		done := make(chan int, 1)
-		go func() { done <- a.runArgv(ctx, argv) }()
+		a.stopRun.Add(1)
+		go func() { defer a.stopRun.Done(); done <- a.runArgv(ctx, argv) }()
 		wait := a.QuitWait
 		if wait <= 0 {
 			wait = trayQuitWait

@@ -1,5 +1,5 @@
 {
-  "cap": 5,
-  "ratchet_by": "2026-12-11",
-  "note": "Hard cap on rows with status dark in git (data/darklaunch/<knob>.json) owned by the coordinator; trial is the runtime state of a dark row and counts (docs/process/dark-launch.md). Lower cap by one each week."
+  "cap": 10,
+  "ratchet_by": "2027-01-02",
+  "note": "Hard cap on rows with status dark in git (data/darklaunch/<knob>.json) owned by the coordinator; trial is the runtime state of a dark row and counts (docs/process/dark-launch.md). Owner decision 2026-12-26: temporary 10 for the dark-knob rollout, ratchet down weekly."
 }

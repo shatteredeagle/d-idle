@@ -183,7 +183,7 @@ func TestShippedAndarielRowBarbarian(t *testing.T) {
 	}
 }
 
-// Card necrokit: the Necromancer door check wants 4 potions and the full antidote kit; the Paladin row keeps its own numbers.
+// Card necrokit: the Necromancer door check wants 4 potions and the full antidote kit; the Paladin row keeps its own numbers except the door potion line (card paldoor: 1).
 func TestNecromancerAndarielKitRow(t *testing.T) {
 	nec, _, err := pickEncounter(NameAndariel, Hero{Class: "necromancer"})
 	if err != nil || nec.Class != "necromancer" {
@@ -193,7 +193,116 @@ func TestNecromancerAndarielKitRow(t *testing.T) {
 		t.Errorf("necromancer kit: pre %d carry %d pullMinPotions %d restock %v", nec.PreAntidotes, nec.CarryAntidotes, nec.PullMinPotions, nec.RestockVisit)
 	}
 	pal, _, err := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true})
-	if err != nil || pal.Class != "paladin" || pal.PreAntidotes != 8 || pal.CarryAntidotes != 8 || pal.PullMinPotions != 6 {
+	if err != nil || pal.Class != "paladin" || pal.PreAntidotes != 8 || pal.CarryAntidotes != 8 || pal.PullMinPotions != 1 {
 		t.Errorf("paladin row changed: %+v err=%v", pal, err)
+	}
+}
+
+// Card paldoorknob: knob boss.pullMinPotions replaces the door potion line of a pullMinPotionsTunable row only; 0 keeps the row.
+func TestPullMinPotionsKnobTunableRowOnly(t *testing.T) {
+	for _, c := range []struct {
+		class  string
+		melee  bool
+		row    int
+		tunned bool
+	}{{"paladin", true, 1, true}, {"necromancer", false, 4, true}, {"sorceress", false, 1, true}, {"amazon", false, 1, true}, {"barbarian", true, 0, false}} {
+		for _, knob := range []int{0, 6} {
+			r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{PullMinPotions: knob, RetreatForce: true}}
+			e := r.encounter(Hero{Class: c.class, Melee: c.melee})
+			if e == nil || e.Class != c.class {
+				t.Fatalf("%s knob %d: row %+v", c.class, knob, e)
+			}
+			want := c.row
+			if c.tunned && knob > 0 {
+				want = knob
+			}
+			if e.PullMinPotions != want || e.PullMinPotionsTunable != c.tunned {
+				t.Errorf("%s knob %d: pullMinPotions %d tunable %v, want %d %v", c.class, knob, e.PullMinPotions, e.PullMinPotionsTunable, want, c.tunned)
+			}
+		}
+	}
+}
+
+func TestPullMinPotionsTunableNeedsRestockVisit(t *testing.T) {
+	e := Encounter{Boss: "x", Enabled: true, Stage: Stage{At: "arrival"}, PortalBeforePull: true, Retreat: "portal", RetreatPct: 40, MaxTrips: 2, ChickenPct: 10, PullMinPotionsTunable: true}
+	if e.Validate() == nil {
+		t.Error("tunable without restockVisit passed validation")
+	}
+	e.RestockVisit, e.CarryAntidotes, e.PullMinPotions = true, 8, 17
+	if e.Validate() == nil {
+		t.Error("pullMinPotions 17 passed validation")
+	}
+	e.PullMinPotions = 16
+	if err := e.Validate(); err != nil {
+		t.Errorf("valid tunable row: %v", err)
+	}
+}
+
+// Card barbdoor: the Barbarian row picks up restockVisit and the door line only with the knob; the shipped row itself is unchanged.
+func TestBarbDoorKnobRow(t *testing.T) {
+	for _, knob := range []bool{false, true} {
+		r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{RetreatForce: true, BarbDoor: knob}}
+		bar := r.encounter(Hero{Class: "barbarian", Melee: true})
+		if bar == nil || bar.DoorKnobPotions != 6 || bar.RestockVisit != knob || bar.PullMinPotions != map[bool]int{false: 0, true: 6}[knob] {
+			t.Errorf("barbarian knob %v: %+v", knob, bar)
+		}
+		if err := bar.Validate(); err != nil {
+			t.Error(err)
+		}
+		sor := r.encounter(Hero{Class: "sorceress"})
+		if sor == nil || sor.DoorKnobPotions != 0 || sor.PullMinPotions != 1 {
+			t.Errorf("sorceress knob %v: %+v", knob, sor)
+		}
+	}
+}
+
+// Card doorfinish: the knob sends a belt under N to the restock visit and a belt at N goes on, for two builds (Sorceress, Amazon);
+// knob 0 keeps the row line. The Barbarian row has no restockVisit and stays untunable (play at knob 0 would change).
+func TestPullMinPotionsKnobMovesTheDoorLine(t *testing.T) {
+	for _, class := range []string{"sorceress", "amazon"} {
+		for _, c := range []struct{ knob, pots int }{{0, 1}, {0, 2}, {6, 5}, {6, 6}, {6, 10}} {
+			d := newDuel(250, 1, 12, false)
+			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, c.pots
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, PullMinPotions: c.knob})
+			if err != nil {
+				t.Fatalf("%s %+v: %v %v", class, c, err, d.log)
+			}
+			line := 1
+			if c.knob > 0 {
+				line = c.knob
+			}
+			if want := c.pots < line; has(res, "restock-visit") != want {
+				t.Errorf("%s knob %d potions %d: restock-visit %v, want %v", class, c.knob, c.pots, has(res, "restock-visit"), want)
+			}
+		}
+	}
+}
+
+// Card retreatline: the knob boss.retreatPct replaces the retreat line of the Sorceress Andariel row only (retreatPctTunable);
+// knob 0 keeps the row (40), and the other class rows (Barbarian, Paladin, Amazon, Necromancer) ignore it. Two builds.
+func TestRetreatPctKnobRow(t *testing.T) {
+	for _, knob := range []int{0, 50} {
+		r := &runner{s: &Script{Name: NameAndariel, Arena: 37}, o: Opts{RetreatForce: true, RetreatPct: knob}}
+		sor := r.encounter(Hero{Class: "sorceress"})
+		want := 40
+		if knob > 0 {
+			want = knob
+		}
+		if sor == nil || sor.RetreatPct != want || !sor.RetreatPctTunable {
+			t.Fatalf("sorceress knob %d: %+v", knob, sor)
+		}
+		if err := sor.Validate(); err != nil {
+			t.Error(err)
+		}
+		bar := r.encounter(Hero{Class: "barbarian", Melee: true})
+		if bar == nil || bar.RetreatPct != 40 || bar.RetreatPctTunable {
+			t.Errorf("barbarian knob %d: the row must not move: %+v", knob, bar)
+		}
+		pal := r.encounter(Hero{Class: "paladin", Melee: true})
+		if pal == nil || pal.RetreatPct != 45 {
+			t.Errorf("paladin knob %d: the row must not move: %+v", knob, pal)
+		}
 	}
 }

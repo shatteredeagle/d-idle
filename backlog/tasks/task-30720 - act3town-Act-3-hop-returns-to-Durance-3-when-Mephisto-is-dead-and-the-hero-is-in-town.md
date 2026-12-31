@@ -1,11 +1,13 @@
 ---
 id: TASK-30720
-title: 'act3town: Act 3 hop returns to Durance 3 when Mephisto is dead and the hero is in town'
-status: Deferred
+title: >-
+  act3town: Act 3 hop returns to Durance 3 when Mephisto is dead and the hero is
+  in town
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:00:00Z'
-updated_date: '2026-12-10T18:00:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - chore

@@ -1,7 +1,7 @@
 ---
 id: TASK-75394
 title: 'skpevidence: give the 21 skp-* proof cards a real evidence line'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T17:37:00Z'
@@ -16,7 +16,8 @@ ordinal: 69231000
 card: "skpevidence"
 no_milestone: "follow-up of planmerged (TASK-75361) AC2; Fable gap closure tracker TASK-75278"
 branch: agent/skpevidence
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 owns:
   - "backlog/tasks/"
 exclusive: []
@@ -38,3 +39,7 @@ planmerged AC2: prefilled skp-* evidence lines read as results. Clearing them fa
 <!-- AC:BEGIN -->
 - [x] #1 Each skp-* card with ship on has an evidence: line naming a real command, log or run, or the card ships dark; check.py clean
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): not a log-read card; 11 skp cards still have no run to cite (partial). Left in Verify.

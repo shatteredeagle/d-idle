@@ -1,12 +1,15 @@
-// Hero section (read-only): the fighting Loadout and the Codex of firsts. Data: GET /api/loadout and GET /api/codex.
-// No buttons: editing the loadout stays on the bot's own page. Game art (frame, class) only through the ArtCache, drawn placeholders otherwise; no emoji.
+// Hero section: the fighting Loadout and the Codex of firsts. Data: GET /api/loadout and GET /api/codex.
+// The Loadout is editable when the bot says so (view.editable) and an [HeroSection.edit] api is given: choose a change, see the
+// preview, Confirm, Undo (state/loadout_edit.dart). The Codex is read-only. Game art (frame, class) only through the ArtCache, drawn placeholders otherwise; no emoji.
 import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
 import '../art/art_cache.dart' show ArtCache, ArtImage;
+import '../live/loadout_api.dart';
 import '../state/live_model.dart';
+import '../state/loadout_edit.dart';
 import '../state/panel_models.dart';
 import '../layout/panel_zoom.dart' show zoomStepFor;
 import '../theme/tokens.dart';
@@ -547,8 +550,12 @@ class HeroSection extends StatelessWidget {
     this.top,
     this.art,
     this.frameBackdrop = heroFrameBackdrop,
+    this.edit,
   });
   final LoadoutModel loadout;
+
+  /// The loadout write calls; null keeps the Loadout read-only (an old bot, a test).
+  final LoadoutApi? edit;
 
   /// Game art from the bot (panel-char frame, class art) for the sheet; null or a miss draws the placeholders.
   final ArtCache? art;
@@ -589,11 +596,7 @@ class HeroSection extends StatelessWidget {
       ];
       final plan = <Widget>[
         const Heading('Loadout'),
-        ModelBody<LoadoutView>(
-          model: loadout,
-          what: 'Loadout',
-          builder: (v) => _Loadout(v: v),
-        ),
+        _LoadoutBlock(model: loadout, api: edit),
         const Heading('Codex'),
         ModelBody<CodexView>(
           model: codex,
@@ -632,11 +635,56 @@ class HeroSection extends StatelessWidget {
   );
 }
 
+/// Keeps the editor (the pending change) across the model's reloads.
+class _LoadoutBlock extends StatefulWidget {
+  const _LoadoutBlock({required this.model, required this.api});
+  final LoadoutModel model;
+  final LoadoutApi? api;
+  @override
+  State<_LoadoutBlock> createState() => _LoadoutBlockState();
+}
+
+class _LoadoutBlockState extends State<_LoadoutBlock> {
+  LoadoutEditor? _ed;
+
+  @override
+  void initState() {
+    super.initState();
+    final a = widget.api;
+    if (a != null) _ed = LoadoutEditor(a, widget.model);
+  }
+
+  @override
+  void dispose() {
+    _ed?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ModelBody<LoadoutView>(
+    model: widget.model,
+    what: 'Loadout',
+    builder: (v) {
+      final ed = _ed;
+      if (ed == null) return _Loadout(v: v);
+      return ListenableBuilder(
+        listenable: ed,
+        builder: (c, _) => _Loadout(v: v, ed: ed),
+      );
+    },
+  );
+}
+
 class _Loadout extends StatelessWidget {
-  const _Loadout({required this.v});
+  const _Loadout({required this.v, this.ed});
   final LoadoutView v;
 
+  /// Null: read-only.
+  final LoadoutEditor? ed;
+
   /// Lines the page shows elsewhere (the mercenary bar, the gear) or that repeat the refusal above.
+  static const _fullLines = 4;
+
   static bool _skip(String s) =>
       s.startsWith('Mercenary:') || s.startsWith('Gear:');
 
@@ -648,6 +696,9 @@ class _Loadout extends StatelessWidget {
       for (final s in v.summary)
         if (!_skip(s) && s != note) s,
     ];
+    final e = v.editable ? ed : null;
+    final slots = e == null ? v.slots : e.slotsOf(v);
+    final editing = e != null && (v.own || e.draft != null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -656,35 +707,156 @@ class _Loadout extends StatelessWidget {
           label: 'How the hero fights',
           children: [
             if (sum.isEmpty) const Line('No fighting summary yet.', dim: true),
-            for (final s in sum.take(2)) Line(s),
-            if (sum.length > 2)
+            // The wire lines are one short sentence each (TASK-74640): up to 4 show in full, a longer list folds.
+            for (final s in sum.take(_fullLines)) Line(s),
+            if (sum.length > _fullLines)
               Disclosure(
-                label: 'More (${sum.length - 2})',
+                label: 'More (${sum.length - _fullLines})',
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final s in sum.skip(2))
+                    for (final s in sum.skip(_fullLines))
                       Line(s, dim: true, small: true),
                   ],
                 ),
               ),
           ],
         ),
-        if (v.slots.isNotEmpty)
+        if (slots.isNotEmpty || editing)
           CardBox(
             label: 'Skill order',
             children: [
-              for (var i = 0; i < v.slots.length; i++)
-                Line(
-                  '${i + 1}. ${v.slots[i].skill}'
-                  '${v.slots[i].label.isEmpty ? '' : ' (${v.slots[i].label})'}'
-                  '${v.slots[i].state == 'usable' ? '' : ', not learned yet'}',
-                  dim: v.slots[i].state != 'usable',
+              if (slots.isEmpty)
+                const Line('No skills in the list.', dim: true),
+              for (var i = 0; i < slots.length; i++)
+                _slotRow(context, i, slots[i], editing ? e : null),
+              if (editing && e.addable(v).isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final t in e.addable(v))
+                      PanelButton(
+                        'Add ${t.skill}',
+                        e.busy ? null : () => e.add(v, t),
+                      ),
+                  ],
                 ),
+              ],
             ],
           ),
+        if (e != null) _tools(e),
       ],
     );
+  }
+
+  Widget _slotRow(BuildContext c, int i, LoadoutSlot s, LoadoutEditor? e) {
+    final line = Line(
+      '${i + 1}. ${s.skill}'
+      '${s.label.isEmpty ? '' : ' (${s.label})'}'
+      '${s.state == 'usable' ? '' : ', not learned yet'}',
+      dim: s.state != 'usable',
+    );
+    if (e == null) return line;
+    final on = !e.busy;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          Expanded(child: line),
+          PanelButton(
+            'Up',
+            on && i > 0 ? () => e.move(v, i, -1) : null,
+            semanticLabel: 'Move ${s.skill} up',
+          ),
+          const SizedBox(width: 4),
+          PanelButton(
+            'Down',
+            on && i < e.slotsOf(v).length - 1 ? () => e.move(v, i, 1) : null,
+            semanticLabel: 'Move ${s.skill} down',
+          ),
+          const SizedBox(width: 4),
+          PanelButton(
+            'Remove',
+            on ? () => e.remove(v, i) : null,
+            danger: true,
+            semanticLabel: 'Remove ${s.skill}',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _tools(LoadoutEditor e) {
+    final pv = e.preview;
+    return CardBox(
+      label: 'Change the loadout',
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final p in v.presets)
+              PanelButton(
+                p.follow == v.follow && !e.pending
+                    ? '${p.label} (now)'
+                    : p.label,
+                e.busy || p.follow == v.follow && !e.pending
+                    ? null
+                    : () => e.chooseFollow(v, p.follow),
+                semanticLabel: 'Follow ${p.label}',
+              ),
+            if (!v.own && e.draft == null)
+              PanelButton(
+                'Make it mine',
+                e.busy ? null : () => e.makeMine(v),
+                semanticLabel: 'Make it mine: start your own list',
+              ),
+          ],
+        ),
+        if (e.pending) ...[
+          const SizedBox(height: 8),
+          if (e.pendingFollow.isNotEmpty)
+            Line(
+              'Pending: follow ${_presetLabel(e.pendingFollow)}.',
+              small: true,
+            )
+          else
+            const Line('Pending: your own list as edited above.', small: true),
+          if (pv != null) ...[
+            Line(pv.head),
+            Line(pv.diff, dim: true, small: true),
+          ] else if (e.previewError.isNotEmpty)
+            Line(e.previewError, dim: true, small: true)
+          else
+            const Line('Checking what it would do...', dim: true, small: true),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            children: [
+              PanelButton('Confirm', e.busy ? null : () => e.confirm(v)),
+              PanelButton('Cancel', e.busy ? null : e.cancel),
+            ],
+          ),
+        ],
+        if (!e.pending && v.canUndo) ...[
+          const SizedBox(height: 6),
+          PanelButton('Undo last change', e.busy ? null : () => e.undo(v)),
+        ],
+        if (e.message.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Line(e.message, dim: true, small: true),
+        ],
+      ],
+    );
+  }
+
+  String _presetLabel(String follow) {
+    for (final p in v.presets) {
+      if (p.follow == follow) return p.label;
+    }
+    return follow;
   }
 }
 

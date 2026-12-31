@@ -36,11 +36,11 @@ func TestAutoMercUnlocksAtAndarielOnNormal(t *testing.T) {
 		t.Fatalf("observe: %v %v", added, err)
 	}
 	a := active(g)
-	if !a["auto_merc"] || a["auto_quests"] || a["auto_equip"] {
+	if !a["auto_merc"] || !a["auto_quests"] || a["auto_equip"] { // the same feat unlocks quest auto-start (ADR 0040)
 		t.Fatalf("active %v", a)
 	}
 	k := g.Knobs()
-	if k["merc.auto"] != 1 || k["merc.revivePursePct"] <= 0 || len(k) != 2 {
+	if k["merc.auto"] != 1 || k["merc.revivePursePct"] <= 0 || k["quests.autoAll"] != 1 || len(k) != 5 {
 		t.Errorf("knobs %v", k)
 	}
 	if ok, _ := g.SetSwitch("auto_merc", false); !ok || g.Knobs()["merc.auto"] != 0 {
@@ -69,7 +69,7 @@ func TestCatalogAcceptsAndarielAndRejectsUnknownBosses(t *testing.T) {
 	if a, ok := cat.Find("auto_merc"); !ok || a.Feat.Boss != "andariel" || a.Feat.Difficulty != 0 {
 		t.Fatalf("catalog row: %+v %v", a, ok)
 	}
-	bad := strings.Replace(string(unlockdata.AutomationsJSON), `"boss": "andariel"`, `"boss": "diablo"`, 1)
+	bad := strings.Replace(string(unlockdata.AutomationsJSON), `"boss": "andariel"`, `"boss": "izual"`, 1)
 	if _, err := Parse([]byte(bad)); err == nil || !strings.Contains(err.Error(), "unsupported feat") {
 		t.Errorf("unknown boss accepted: %v", err)
 	}

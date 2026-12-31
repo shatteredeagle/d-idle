@@ -18,8 +18,8 @@ const unlockFixture = `{"schema":"unlock.ladder/1","entries":[
  {"id":"dots","group":"ui","trigger":{"kind":"codex_first","args":{"sub":"monster"}},"reveal":{"title":"Enemy dots","text":"Red dots.","teaser":"Meet a monster."}},
  {"id":"elite","group":"ui","trigger":{"kind":"codex_first","args":{"sub":"champion"}},"reveal":{"title":"Elites","text":"Gold rings.","teaser":"Meet a champion."}},
  {"id":"qlog","group":"ui","trigger":{"kind":"quest","args":{"quest":"den_of_evil"}},"reveal":{"title":"Quest log","text":"Quests.","teaser":"Finish a quest."}},
- {"id":"loot","group":"ui","trigger":{"kind":"tally_spend"},"price":20,"reveal":{"title":"Eye for loot","text":"Loot markers.","teaser":"Costs 20 tally."}},
- {"id":"danger","group":"ui","trigger":{"kind":"tally_spend"},"price":1000,"reveal":{"title":"Danger","text":"Rating.","teaser":"Costs 1000 tally."}}
+ {"id":"loot","group":"ui","trigger":{"kind":"gold_spend"},"price":20,"reveal":{"title":"Eye for loot","text":"Loot markers.","teaser":"Costs 20 tally."}},
+ {"id":"danger","group":"ui","trigger":{"kind":"gold_spend"},"price":1000,"reveal":{"title":"Danger","text":"Rating.","teaser":"Costs 1000 tally."}}
 ]}`
 
 func unlockRig(t *testing.T, class string) (*funRig, *unlock.Engine) {
@@ -183,12 +183,12 @@ func TestUnlocksBuy(t *testing.T) {
 	}
 }
 
-func TestUnlocksBuyWithoutTally(t *testing.T) {
+func TestUnlocksBuyWithoutAPayer(t *testing.T) {
 	l, _ := unlock.Parse([]byte(unlockFixture))
 	eng, _ := unlock.Open("", "p", l, nil)
-	r := newFunRigWith(t, "Sorceress", 1, func(_ *funRig, fc *FunConfig) { fc.Unlock = eng; fc.Strip = nil })
+	r := newFunRigWith(t, "Sorceress", 1, func(_ *funRig, fc *FunConfig) { fc.Unlock = eng; fc.Strip = nil; fc.Spend = nil })
 	resp, b := r.do("POST", r.answer, UnlocksBuyRoute, funToken, `{"id":"loot"}`)
-	if resp.StatusCode != http.StatusServiceUnavailable || !strings.Contains(string(b), "tally-off") {
+	if resp.StatusCode != http.StatusServiceUnavailable || !strings.Contains(string(b), "buy-off") {
 		t.Fatalf("%d %s", resp.StatusCode, b)
 	}
 }

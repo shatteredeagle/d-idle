@@ -1,7 +1,7 @@
 ---
 id: TASK-75424
 title: 'epichyg: hygiene.py exempts epic cards from no_lane_label'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:42:00Z'
@@ -25,7 +25,7 @@ owns:
   - "tools/backlog/test_hygiene.py"
 exclusive: []
 contracts: []
-evidence: "python3 -I tools/backlog/test_hygiene.py OK (24); hygiene.py shows no_lane_label 0; merge 4c34455ae3 of agent/epichyg on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "python3 -I tools/backlog/test_hygiene.py OK (24); hygiene.py shows no_lane_label 0; merge 4c34455ae3 of agent/epichyg on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open; verified offline 2026-12-25 (verifysprint): python3 -I tools/backlog/hygiene.py on 2026-12-25 shows no_lane_label 0; test_hygiene.py OK; merge 4c34455ae3"
 ---
 
 ## Description
@@ -37,5 +37,5 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 hygiene.py no_lane_label skips epic cards (how epics are identified: card key or label epic; read the code), with a test for epic and non-epic
-- [ ] #2 Live check: hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge (live check)
+- [x] #2 Live check: hygiene.py no_lane_label no longer lists TASK-936/945 on main after merge (live check)
 <!-- AC:END -->

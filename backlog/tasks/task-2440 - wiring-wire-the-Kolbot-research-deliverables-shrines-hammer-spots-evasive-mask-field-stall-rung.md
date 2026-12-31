@@ -16,7 +16,7 @@ ordinal: 2440000
 card: "wiredeliv"
 branch: agent/wiring
 lane: next
-evidence: docs/probes/wiring-2026-12.md
+evidence: "docs/probes/wiring-2026-12.md | 2026-12-24 verifybatch1, tip 8c98abb7e5: S2 Sorceress 6114 (Earned, writes 0): 'shrine used' 23 (first 2026-12-24T11:39:41 manaWell, mana 6); P2 Paladin 6210: 0 used. The card wants a Paladin run, so the Paladin half is not shown; stays Verify"
 verified: U
 partial: true
 partial_reason: "shrines per game and the arena cells need lab runs (labs were busy at the time)"
@@ -66,3 +66,5 @@ Owner priority 2026-12-05: several Kolbot deliverables landed as data or a choos
 - [ ] #6 no-regression cells (Paladin and Sorceress clvl 18 Andariel, 8 seeds per arm, A/A) run and judged
 - [ ] #7 shrines per game measured in a lab log (needs a live or lab run)
 <!-- AC:END -->
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): S2 Sorceress 6114 (Earned, writes 0): 'shrine used' 23 (first 2026-12-24T11:39:41 manaWell, mana 6); P2 Paladin 6210: 0 used. The card wants a Paladin run, so the Paladin half is not shown; stays Verify

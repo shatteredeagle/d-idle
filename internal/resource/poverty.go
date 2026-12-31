@@ -17,14 +17,14 @@ type Poverty struct {
 // until gold reaches KitCost+PovertyMargin or the kit is complete (hysteresis, so a sale that barely reaches the cost
 // does not flap).
 func PovertyCheck(in Input, t Tuning, was bool) Poverty {
-	cost := KitCost(t)
+	cost := KitCost(t) + in.AmmoGold
 	healing := in.Belt.HP + in.Belt.RV
-	incomplete := !in.HasTP || healing < t.HPFirst
+	incomplete := !in.HasTP || healing < t.HPFirst || in.AmmoGold > 0
 	if !was {
 		// Entry needs an empty healing belt (or no portal): one potion drunk below HPFirst is the normal run of a
 		// fight, not poverty. Exit still needs the full HPFirst, so the two edges are a band, not one line (the 53
 		// flips of the 11.7 h sandbox log came from one potion more or less).
-		incomplete = !in.HasTP || healing < min(t.HPFirst, 1)
+		incomplete = !in.HasTP || healing < min(t.HPFirst, 1) || in.AmmoGold > 0
 	}
 	miss := max(cost-in.Gold, 0)
 	switch {
@@ -42,19 +42,32 @@ func PovertyCheck(in Input, t Tuning, was bool) Poverty {
 	if healing < t.HPFirst {
 		why += fmt.Sprintf(", %d healing potions", healing)
 	}
+	if in.AmmoGold > 0 {
+		why += fmt.Sprintf(", ammo %d gold", in.AmmoGold)
+	}
 	return Poverty{On: true, Reason: why, Missing: miss}
 }
 
 // KitBuy is how to spend gold on the minimal kit: the town portal scroll first (it is the way out of a bad fight and
 // the way home to spend the rest), then healing potions, as many as the gold buys up to HPFirst.
 type KitBuy struct {
-	TP bool
-	HP int
+	Ammo bool // the ammo restock, bought before everything else (Input.AmmoGold > 0)
+	TP   bool
+	HP   int
 }
 
 func BuyKit(in Input, t Tuning) KitBuy {
 	gold := in.Gold
 	var k KitBuy
+	if in.AmmoGold > 0 {
+		switch {
+		case gold >= in.AmmoGold:
+			k.Ammo = true
+			gold -= in.AmmoGold
+		case in.AmmoEmpty:
+			return k // an empty quiver cannot fight: the gold waits for the arrows, no potion first
+		}
+	}
 	if !in.HasTP && gold >= t.KitTPGold {
 		k.TP = true
 		gold -= t.KitTPGold
@@ -91,8 +104,14 @@ func PovertyAdvice(in Input, p Poverty, sellMin int) PovertyPlan {
 	if !p.On {
 		return PovertyPlan{Reason: p.Reason}
 	}
+	if in.AmmoEmpty && in.AmmoGold > in.Gold {
+		sellMin = min(sellMin, 1) // no ammo and no gold for it: any loot is worth the trip, the hero kills nothing otherwise
+	}
 	if in.Sellable >= sellMin && in.IdleTrips < 2 && (in.HasTP || in.NearTown || in.InTown) {
 		return PovertyPlan{Action: SellTrip, MaxPackDanger: 0, Reason: fmt.Sprintf("poor (%s), %d items to sell", p.Reason, in.Sellable)}
+	}
+	if in.AmmoEmpty && in.AmmoGold > in.Gold {
+		return PovertyPlan{Action: PlayLean, MaxPackDanger: 0, Reason: fmt.Sprintf("poor (%s), no ammo and nothing to sell: needs a fallback attack (bot lane)", p.Reason)}
 	}
 	return PovertyPlan{Action: PlayLean, MaxPackDanger: 0, Reason: fmt.Sprintf("poor (%s), nothing worth a sell trip", p.Reason)}
 }

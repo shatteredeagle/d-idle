@@ -15,7 +15,8 @@ ordinal: 69168000
 card: "slantidote8"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slantidote8
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "merged, not verified live: Andariel rows preAntidotes 1 -> 8 and carryAntidotes 4 -> 8 (all five class rows, data only, no knob); the gate takes the stock from the row (max with the plan), so gate.go is unchanged; two-build tests (Sorceress, Paladin) drink 8 and read 8/8 (12 with a living merc, mercShare 4 on top, unchanged)"
 evidence: "go test -p 1 -count=1 -short ./internal/boss ./internal/task ./internal/plandata ./internal/effcfg ./internal/combat ./internal/bot; effcfg --app hash unchanged 74cf2b26a97d; merge 5ece095880 of agent/slantidote8 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"

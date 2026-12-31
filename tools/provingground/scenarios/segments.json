@@ -1,0 +1,323 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "seg.act2.paladin.from-earned-save",
+   "expect_label": "Earned",
+   "title": "S2 segment: Paladin starts in Lut Gholein from earned save pal-earned-act2-entry (clvl 18), plays on 90 virtual minutes, supply visit, no death, zero setup writes",
+   "kind": "e2e",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/",
+    "internal/town/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     129300,
+     129301,
+     129302
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-earned-act2-entry"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "radament",
+    "build": "sololeveling_paladin_start",
+    "acts": [
+     1,
+     2
+    ]
+   },
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 60
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set pal-earned-act2-entry (hero Pglevelfrep2628, clvl 18, lab-played, sha256 set 1d1599da9b10, writes after start 0), staged by pre.from_save. Same build as the row act2v.paladin.r1.from-earned-save.",
+   "notes": "Card segrows. The 90 minute twin of act2v.paladin.r1.from-earned-save (3000 vmin). No boss_killed assert, so no stop rule: the budget ends it. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry",
+     "min": 1,
+     "why": "U: the segment returns to town at least once"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit",
+     "min": 1,
+     "why": "U: the segment makes a supply visit (town.supplyVisitLine)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death in the segment"
+    }
+   ]
+  },
+  {
+   "id": "seg.act2.sorceress.from-earned-save",
+   "expect_label": "Earned",
+   "title": "S2 segment: Sorceress starts in Lut Gholein from earned save sorc-earned-act2-entry (clvl 18, vitfirst build), plays on 90 virtual minutes, supply visit, no death, zero setup writes",
+   "kind": "e2e",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/",
+    "internal/town/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     129303,
+     129304,
+     129305
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "sorc-earned-act2-entry"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "radament",
+    "build": "sorceress_leveling_vitfirst",
+    "acts": [
+     1,
+     2
+    ]
+   },
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 60
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set sorc-earned-act2-entry (hero Pglevelfres2730, clvl 18, lab-played, sha256 set cb6b8fb49c99, writes after start 0), staged by pre.from_save. Played on our own build sorceress_leveling_vitfirst.",
+   "notes": "Card segrows. Control-class segment (vitfirst build is not R1 evidence, see act2v.sorceress.r1.from-vitfirst-save). No Necromancer or Amazon row: the hero corpus holds no earned save of those classes (as of 2026-12-26). Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry",
+     "min": 1,
+     "why": "U: the segment returns to town at least once"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit",
+     "min": 1,
+     "why": "U: the segment makes a supply visit (town.supplyVisitLine)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death in the segment"
+    }
+   ]
+  },
+  {
+   "id": "seg.andariel.barbarian.from-earned-save-6807",
+   "expect_label": "Earned",
+   "title": "S2 segment: Barbarian starts from earned save bar-earned-before-andariel-6807 (clvl 18, town of Act 1, game minute 2029), kills Andariel, makes a supply visit, no death, zero setup writes (about 90 virtual minutes instead of a fresh 6000 minute arm)",
+   "kind": "e2e",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/",
+    "internal/town/"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     129306,
+     129307,
+     129308
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "bar-earned-before-andariel-6807"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter,act1_done",
+    "build": "sololeveling_barbarian_start"
+   },
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 60,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set bar-earned-before-andariel-6807 (lab-played, run act2v.barbarian.r1.fresh_Barbarian_6807, before_andariel split snapshot, label EARNED, writes after start 0 per the set's provenance), staged by pre.from_save. Build sololeveling_barbarian_start as the run that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
+   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the segment's measured event: Andariel killed from the earned save; the run ends itself on this line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry",
+     "min": 1,
+     "why": "U: the segment returns to town at least once"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit",
+     "min": 1,
+     "why": "U: the segment makes a supply visit (town.supplyVisitLine)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death in the segment"
+    }
+   ]
+  },
+  {
+   "id": "seg.andariel.barbarian.from-earned-save-6814",
+   "expect_label": "Earned",
+   "title": "S2 segment: Barbarian starts from earned save bar-earned-before-andariel-6814 (clvl 18, town of Act 1, game minute 2150), kills Andariel, makes a supply visit, no death, zero setup writes (about 90 virtual minutes instead of a fresh 6000 minute arm)",
+   "kind": "e2e",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/bot/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/task/",
+    "internal/town/"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     129309,
+     129310,
+     129311
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "bar-earned-before-andariel-6814"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.autoRetryNoCap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter,act1_done",
+    "build": "sololeveling_barbarian_start"
+   },
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 60,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: byte copy of corpus set bar-earned-before-andariel-6814 (lab-played, run act2v.barbarian.r1.fresh_Barbarian_6814, before_andariel split snapshot, label EARNED, writes after start 0 per the set's provenance), staged by pre.from_save. Build sololeveling_barbarian_start as the run that played it. One saved hero is one character: seeds vary only dungeon and fight RNG after the load.",
+   "notes": "Card segrows (plan action 9, docs/research/test-scope-plan-2026-12-25.md section 8 row 9). The Barbarian corpus has only before_andariel saves at clvl 18 (no clvl 19 and no Act 2 entry save exists as of 2026-12-26). Replaces long fresh arms for Barbarian fixes (ammofirst, ammowire, portalnow, beltstrip): same 'town: supply visit' evidence from a hero that already earned its levels. Assert wording U until a live pass. Seeds drawn from labpool-2027w01 (seedpool.py draw seg-rows-2026-12-26).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the segment's measured event: Andariel killed from the earned save; the run ends itself on this line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town entry",
+     "min": 1,
+     "why": "U: the segment returns to town at least once"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: supply visit",
+     "min": 1,
+     "why": "U: the segment makes a supply visit (town.supplyVisitLine)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death in the segment"
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 > status: draft for the user's go (card pr921, TASK-1519). Nothing is posted, commented or reviewed on GitHub. Tags: V = read or measured by us (source named), S = secondary (a PR or issue text we read), U = unverified. Target: classic 1.14d; the doc is about d2d, so D2R does not come up. The comment below is the text to paste; the appendix is evidence and stays in this repo unless asked for.
 
+> update 2026-12-27: PR #855 (lockstep clock) was closed by the owner on 2026-12-27 (V, gh read); the "merge #855" advice below is moot and it no longer counts toward the cap of 5 open PRs.
+
 ## Comment text
 
 Thanks for the draft, and for asking us. We are the biggest outside consumer of d2d's automation surface (an idle bot that drives d2d headless), so this is from that side. The shape is right. Our concerns: 1.8 (determinism is more than the wall clock), the 1.7 event model, and a sequencing gap between the runner and removing devctl. Evidence and exact wording are in the appendix of our notes; we can post it on request.

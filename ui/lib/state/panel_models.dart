@@ -19,23 +19,59 @@ class LoadoutSlot {
   LoadoutSlot(Map<String, dynamic> j)
     : skill = _s(j['skill']),
       label = _s(j['label']),
-      state = _s(j['state']);
+      state = _s(j['state']),
+      words = [for (final w in (j['words'] as List?) ?? const []) '$w'],
+      amounts = {
+        for (final e in ((j['amounts'] as Map?) ?? const {}).entries)
+          '${e.key}': (e.value as num?)?.toInt() ?? 0,
+      };
 
   /// [label] is the role of the slot ("Attack", "Keep up", "Aura"), [state] "usable" or "not-learned" (V, real reply).
+  /// [words] and [amounts] are an own slot's conditions; an edit carries them along unchanged (V loadoutapi.go LoadoutRow).
   final String skill, label, state;
+  final List<String> words;
+  final Map<String, int> amounts;
+}
+
+/// One skill the hero has (the tray): [usable] ones can be slotted (V loadoutapi.go LoadoutSkill).
+class LoadoutTray {
+  LoadoutTray(Map<String, dynamic> j)
+    : skill = _s(j['skill']),
+      label = _s(j['label']),
+      state = _s(j['state']);
+  final String skill, label, state;
+  bool get usable => state == 'usable';
 }
 
 /// The Fighting summary already carries survival, gear and the mercenary as sentences (V, real reply), so only it and
-/// the slot order are shown.
+/// the slot order are shown. The rest is what the editor needs: [rev] to write against, [cls] for the file it writes,
+/// [follow] ("" is the player's own list), [editable], [canUndo], the [tray] and the preset picker (all U on an older
+/// bot: absent means not editable).
 class LoadoutView {
   LoadoutView(Map<String, dynamic> j)
     : ceiling = _s(j['ceiling']),
       problem = _s(j['problem']),
       summary = [for (final x in (j['summary'] as List?) ?? const []) '$x'],
-      slots = _l(j['slots']).map(LoadoutSlot.new).toList();
-  final String ceiling, problem;
+      slots = _l(j['slots']).map(LoadoutSlot.new).toList(),
+      rev = _s(j['rev']),
+      cls = _s(j['class']),
+      follow = _s(j['follow']),
+      editable = j['editable'] == true,
+      canUndo = j['canUndo'] == true,
+      tray = _l(j['tray']).map(LoadoutTray.new).toList(),
+      presets = [
+        for (final p in _l(j['presets']))
+          (follow: _s(p['follow']), label: _s(p['label'])),
+      ];
+  final String ceiling, problem, rev, cls, follow;
   final List<String> summary;
   final List<LoadoutSlot> slots;
+  final bool editable, canUndo;
+  final List<LoadoutTray> tray;
+  final List<({String follow, String label})> presets;
+
+  /// The hero plays its own list (not a shipped one).
+  bool get own => follow == '';
 }
 
 class CodexEntry {
@@ -525,7 +561,10 @@ class SwitchLine {
 /// One skill square of GET /api/skills (skilltree.Node): the points are `base` (hard) plus `bonus` (+skills) = `level`.
 class SkillNode {
   SkillNode(Map<String, dynamic> j)
-    : name = _s(j['name']),
+    : id = _i(j['id']),
+      name = _s(j['name']),
+      canAdd = j['canAdd'] == true,
+      why = _s(j['why']),
       row = _i(j['row']),
       col = _i(j['col']),
       base = _i(j['base']),
@@ -534,7 +573,11 @@ class SkillNode {
           ? _i(j['level'])
           : _i(j['base']) + _i(j['bonus']);
   final String name;
-  final int row, col, base, bonus, level;
+  final int id, row, col, base, bonus, level;
+
+  /// The bot's own legality answer for one more point, and its reason when false (served, never computed here).
+  final bool canAdd;
+  final String why;
 }
 
 class SkillTree {
@@ -558,17 +601,37 @@ class SkillTree {
 class SkillsView {
   SkillsView(Map<String, dynamic> j)
     : available = j['available'] != false,
+      allocate = j['allocate'] == true,
       unspent = _i(j['unspent']),
       trees = [for (final t in _l(j['trees'])) SkillTree(t)]
         ..sort((a, b) => a.tab - b.tab);
   final bool available;
   final int unspent;
+
+  /// The bot serves skill spending (feature flag skills.allocate); absent reads as off.
+  final bool allocate;
   final List<SkillTree> trees;
   bool get empty => !available || trees.every((t) => t.nodes.isEmpty);
 }
 
+/// One attribute row of GET /api/hero/points `stats[]`; `key` is what POST /api/hero/points/stat takes.
+class StatRow {
+  StatRow(Map<String, dynamic> j)
+    : key = _s(j['key']),
+      name = _s(j['name']),
+      now = _i(j['now']),
+      canAdd = j['canAdd'] == true,
+      why = _s(j['why']);
+  final String key, name, why;
+  final int now;
+  final bool canAdd;
+}
+
 class BuildsView {
   BuildsView({
+    this.byHand = false,
+    this.statPoints = 0,
+    this.stats = const [],
     required this.hero,
     required this.cls,
     required this.level,
@@ -585,7 +648,11 @@ class BuildsView {
     required this.community,
   });
   final String hero, cls, plan, status, meter, next;
-  final int level, unspentSkill;
+  final int level, unspentSkill, statPoints;
+
+  /// Auto-spend is off (road.autoSpend.on false, or the road is held): the player places the points.
+  final bool byHand;
+  final List<StatRow> stats;
   final List<PlanSkill> skills;
 
   /// A plan is chosen (a change is a respec); false while the hero follows the app's default or none.
@@ -674,6 +741,11 @@ class BuildsDesk extends ChangeNotifier {
       meter: _s((road?['meter'] as Map?)?['text']),
       next: _s((road?['next'] as Map?)?['text']),
       unspentSkill: _i(pts?['skillPoints']),
+      statPoints: _i(pts?['statPoints']),
+      stats: pts?['enabled'] == false
+          ? const []
+          : [for (final r in _l(pts?['stats'])) StatRow(r)],
+      byHand: _byHand(road),
       skills: planSkills.values.toList(),
       locked: st['locked'] == true,
       isDefault: _s(st['source']) == 'default',
@@ -683,6 +755,69 @@ class BuildsDesk extends ChangeNotifier {
     );
     loading = false;
     _poke();
+  }
+
+  /// Same rule as the web Points page: only an explicit Auto-spend off (or a held road) hands the points to the player.
+  static bool _byHand(Map<String, dynamic>? road) {
+    final sw = road?['autoSpend'];
+    final st = road?['status'];
+    return (sw is Map && sw['on'] == false) ||
+        (st is Map && st['code'] == 'held');
+  }
+
+  /// The skill whose point needs a second press (the bot said needsConfirm), 0 for none.
+  int confirmSkill = 0;
+
+  /// One stat point (POST /api/hero/points/stat {stat}); the bot's refusal stays as worded.
+  Future<bool> spendStat(String key) =>
+      _spend('/api/hero/points/stat', {'stat': key});
+
+  /// One skill point (POST /api/hero/points/skill {skill, confirm}). An attack the hero cannot use yet answers
+  /// needsConfirm: the first press only asks, the second sends confirm.
+  Future<bool> spendSkill(int id) async {
+    final confirm = confirmSkill == id;
+    return _spend('/api/hero/points/skill', {
+      'skill': id,
+      'confirm': confirm,
+    }, skill: id);
+  }
+
+  Future<bool> _spend(
+    String path,
+    Map<String, dynamic> body, {
+    int? skill,
+  }) async {
+    if (busy) return false;
+    if (!actions.hasToken) {
+      note = 'Needs the access token.';
+      _poke();
+      return false;
+    }
+    busy = true;
+    note = '';
+    _poke();
+    var ok = false;
+    try {
+      final r = await actions.send(path, body);
+      if (skill != null &&
+          r.body['needsConfirm'] == true &&
+          confirmSkill != skill) {
+        confirmSkill = skill;
+        note =
+            '${r.reason} Press the skill again to spend the point there anyway.';
+      } else {
+        confirmSkill = 0;
+        ok = r.ok;
+        note = ok ? '' : (r.reason.isNotEmpty ? r.reason : r.line('Failed'));
+      }
+    } catch (_) {
+      note = 'The bot did not answer.';
+    } finally {
+      busy = false;
+    }
+    _poke();
+    if (ok) await load();
+    return ok;
   }
 
   /// Does [p] look like the plan the hero follows now? The road names it in words, the catalogue by name.

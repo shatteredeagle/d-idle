@@ -36,6 +36,13 @@ func baal(norm, nm bool) quest.Reader {
 	return quest.NewReader(ms)
 }
 
+// andarielKill is the Andariel Normal reward-pending word: the feat that unlocks quest auto-start (ADR 0040).
+func andarielKill() quest.Reader {
+	ms := &quest.MapSource{Ev: quest.EvSave}
+	ms.Set(0, quest.AndarielQuest, 0x0002)
+	return quest.NewReader(ms)
+}
+
 // tuningFor builds the tuning the app lays for a profile (the two classes of the class table stand for two builds: the knobs
 // are class-free) with the app preset and the gate's post hook, as runD2D does.
 func tuningFor(t *testing.T, profile string, g *automation.Gate) env.Tuning {
@@ -65,13 +72,13 @@ func TestAutomationLockedHeroAccountSwitch(t *testing.T) {
 		if a, c := on(tuningFor(t, profile, g)); a || c {
 			t.Fatalf("%s: a fresh hero has automation on", profile)
 		}
-		// Hero unlock: Baal dead on Normal turns on quests only.
-		if _, err := g.Observe(baal(true, false), false, time.Now()); err != nil {
+		// Hero unlock: Andariel dead on Normal turns on quests only.
+		if _, err := g.Observe(andarielKill(), false, time.Now()); err != nil {
 			t.Fatal(err)
 		}
 		tn := tuningFor(t, profile, g)
 		if a, c := on(tn); a || !c || tn.Quests.AutoGapMin != 10 || tn.Quests.AutoDayCap != 24 {
-			t.Fatalf("%s: normal Baal: %v %v %+v", profile, a, c, tn.Quests)
+			t.Fatalf("%s: normal Andariel: %v %v %+v", profile, a, c, tn.Quests)
 		}
 		// Nightmare Baal adds auto-equip.
 		g.Observe(baal(true, true), false, time.Now())
@@ -88,6 +95,7 @@ func TestAutomationLockedHeroAccountSwitch(t *testing.T) {
 		// Account: a new hero of an account with 3 heroes that did it starts unlocked from clvl 1.
 		for _, h := range []string{"H2", "H3"} {
 			g.ObserveAs(h, baal(true, true), false, time.Now())
+			g.ObserveAs(h, andarielKill(), false, time.Now())
 		}
 		fresh := gateAt(t, dir, "Newbie", nil)
 		if a, c := on(tuningFor(t, profile, fresh)); !a || !c {

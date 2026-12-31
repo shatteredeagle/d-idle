@@ -1,0 +1,13 @@
+{
+ "recipenight2": {
+  "key": "recipenight2",
+  "decided": "2026-12-26 (owner popup: one-night exception to A3 for bot.castGuardMode=2, card guardnight; no promotion to default without a new owner decision)",
+  "registered_before_any_run": true,
+  "claim": "Fresh seed block of the Sorceress castGuardMode pair on level.fresh-andariel-sorc-b, one seed per arm, never reused. Control arm fire (shipped defaults, bot.deathPauseResumeMin 30): 6819 6820 6821. Treatment arm fire-guard (bot.castGuardMode=2, never block, one knob over the pin): 6823 6824 6825. Spare, unassigned, used only to replace a failed slot of the same row after a start failure: 6826. Earned, writes after start 0. One group is a read, not a verdict.",
+  "rows": {
+   "level.fresh-andariel-sorc-b": {"control": [6819, 6820, 6821], "treatment": [6823, 6824, 6825]}
+  },
+  "unspent_proof": "absent from every data/seeds register, from backlog and docs/probes, and from the andyrecert cache names (ls night-*/*/ | grep -w), git grep -w over data, backlog and docs finds only unrelated numbers in decomp tables and old soak text, not seeds (checked 2026-12-26; 6822 skipped, it appears in a panelslive minutes file)",
+  "seeds": {"control": [6819, 6820, 6821], "treatment": [6823, 6824, 6825], "spare": [6826]}
+ }
+}

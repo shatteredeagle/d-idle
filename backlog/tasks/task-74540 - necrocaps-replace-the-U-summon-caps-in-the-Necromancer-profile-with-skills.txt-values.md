@@ -3,11 +3,11 @@ id: TASK-74540
 title: >-
   necrocaps2: replace the U summon caps in the Necromancer profile with
   skills.txt values
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
-updated_date: '2026-12-15T22:40:00Z'
+updated_date: '2026-12-24T22:42:00Z'
 labels:
   - bot
   - chore

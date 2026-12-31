@@ -29,7 +29,10 @@ type SkillRow struct {
 	// NeedsWorn names an item the hero must wear for a buff cast: "shield".
 	NeedsWorn string `json:"needsWorn,omitempty"`
 	// MarginSec > 0 replaces combat.buffMarginSec for this buff: the seconds before its real end it is recast.
-	MarginSec int    `json:"marginSec,omitempty"`
+	MarginSec int `json:"marginSec,omitempty"`
+	// MarginPct 1..90 sets the margin as that percent of the buff's real duration instead (Kolbot: 25); wins over
+	// MarginSec when both are set. Needs a known real duration, else the knob's recast time applies as before.
+	MarginPct int    `json:"marginPct,omitempty"`
 	Source    string `json:"source"` // V, S or U first
 }
 
@@ -63,6 +66,8 @@ func validateSkillRows(ps []Profile, skills map[string]skillMeta) error {
 				return fmt.Errorf("profile %q: skillRows row %q: unknown only filter %q", p.ProfileID(), r.Name, r.Only)
 			case r.NeedsWorn != "" && !rowWorn[r.NeedsWorn]:
 				return fmt.Errorf("profile %q: skillRows row %q: unknown needsWorn %q", p.ProfileID(), r.Name, r.NeedsWorn)
+			case r.MarginPct < 0 || r.MarginPct > 90:
+				return fmt.Errorf("profile %q: skillRows row %q: marginPct %d outside 0..90", p.ProfileID(), r.Name, r.MarginPct)
 			case r.KeepFromExploders < 0 || r.MarginSec < 0:
 				return fmt.Errorf("profile %q: skillRows row %q: negative number", p.ProfileID(), r.Name)
 			}
@@ -145,8 +150,13 @@ func (f *Fighter) wornOK(snap *d2.Snapshot, pr *Profile, name string) bool {
 
 // buffLimitFor is buffLimit with the row's recast margin (no row: combat.buffMarginSec).
 func (f *Fighter) buffLimitFor(p *d2.Player, sp SkillSpec) (time.Duration, bool) {
-	if r := skillRow(f.profileFor(p), sp.Name); r != nil && r.MarginSec > 0 {
-		return f.buffLimitM(sp, r.MarginSec)
+	return f.buffLimitRow(skillRow(f.profileFor(p), sp.Name), sp)
+}
+
+// buffLimitRow applies a row's margin (nil or no margin: combat.buffMarginSec, today's behaviour).
+func (f *Fighter) buffLimitRow(r *SkillRow, sp SkillSpec) (time.Duration, bool) {
+	if r != nil && (r.MarginSec > 0 || r.MarginPct > 0) {
+		return f.buffLimitP(sp, r.MarginSec, r.MarginPct)
 	}
 	return f.buffLimit(sp)
 }

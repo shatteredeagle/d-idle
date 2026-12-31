@@ -1,0 +1,15 @@
+{
+ "version": "didle.recipe/1",
+ "night": "2026-12-26",
+ "pin": "0000000000000000000000000000000000000000",
+ "window_min": 480,
+ "pace": 10.0,
+ "slots": 12,
+ "groups": [
+  {"id": "C-paladin", "kind": "control", "class": "paladin", "row": "level.fresh-andariel-b-recert", "arm": "paladin-recert",
+   "seeds": 3, "cap_virtual_min": 4500, "stop_at_read": 600, "sentinels": 1},
+  {"id": "D1", "kind": "dark", "class": "paladin", "row": "level.fresh-andariel-b-recert", "arm": "paladin-recert",
+   "knob": "bot.deathPauseResumeMin", "control": "C-paladin",
+   "seeds": 2, "cap_virtual_min": 4500, "stop_at_read": 600, "sentinels": 1}
+ ]
+}

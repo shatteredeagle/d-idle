@@ -1,10 +1,13 @@
 ---
 id: TASK-75362
-title: 'evfix: correct the nine bulk-stamped ''verified live'' evidence lines and label the merged-not-verified play cards'
-status: Proposed
+title: >-
+  evfix: correct the nine bulk-stamped 'verified live' evidence lines and label
+  the merged-not-verified play cards
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:00:00Z'
+updated_date: '2026-12-24T22:42:00Z'
 labels:
   - docs
   - chore

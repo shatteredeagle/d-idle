@@ -91,11 +91,6 @@ type BotTuning struct {
 	// SavePointInPlace: 1 = on a d2d run a due save point calls the control verb save instead of Save and Exit plus re-entry
 	// (no restart, no lost per-game state). Needs a Saver; without one the relaunch path runs. [dark-launch] 0 = relaunch.
 	SavePointInPlace int
-	// SavePointCapMin / SavePointRiskPct: adaptive spacing (docs/research/adaptive-restart-design-2026-12-03.md section 6).
-	// From SavePointMin minutes of age a save point waits while the xp at risk is under RiskPct percent of the current
-	// level's xp span, until CapMin minutes. 0 = off (CapMin below SavePointMin counts as off too).
-	SavePointCapMin  int
-	SavePointRiskPct int
 
 	// HeapLimitMB: d2bot's heap guard (cmd/d2bot/heapguard.go) writes a heap profile and exits for a supervisor restart
 	// when the Go heap in use passes this many MB (G1 attempt 16: a runaway took 28 GB in 30 s and the OOM killer ended
@@ -179,7 +174,10 @@ type BotTuning struct {
 	// CastGuardMode [dark-launch] the portal cast guard: 0 today's (expected damage, else the count rule), 1 the count rule only,
 	// 2 never block, 3 the one estimator of card guardone (card guardone; docs/probes/safereplay-2026-12-18.md: the damage rule predicts about 600 times the loss).
 	CastGuardMode int
-	// DeathPauseResumeMin [dark-launch] minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
+	// PortalNoWait [dark-launch] 1 clicks the pack town portal at once in any player mode (game.exe opens it on the click
+	// tick, decomp row 25); 0 waits up to 2 s for a busy mode to end first.
+	PortalNoWait int
+	// DeathPauseResumeMin minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
 	DeathPauseResumeMin int
 
 	// Mercenary chore (docs/merc-farm.md). Hiring clicks a verified dialog; reviving clicks an UNVERIFIED one, so it is off.
@@ -205,12 +203,12 @@ func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
 		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, DeathPauseResumeMin: 30, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
-		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
+		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
-		ZoneDial: 1, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
+		ZoneDial: 1, PortalCastMs: 2000, PortalWalkMs: 2000, PortalHitMs: 700, PortalLifePct: 50,
 		MercRetryMin: 10, MercHireMinGold: 400,
 	}
 }
@@ -219,10 +217,10 @@ func botKnobs() []Knob {
 	return []Knob{
 		{Key: "bot.zoneDial", Label: "Zone risk dial", Unit: "mode", Default: 1, Min: 0, Max: 2, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Risk setting of the quest board's readiness margin: 0 cautious, 1 balanced, 2 bold. Moves the enter and stay lines of the margin. The zone choice itself is the plan tables (bot.zoneModel is retired)."},
-		{Key: "bot.portalCastMs", Label: "Portal cast time", Unit: "ms", Default: 3000, Min: 500, Max: 5000,
-			Desc: "Time of the town portal scroll or tome read used by the guard (generous upper bound, U, drill R3 measures it). Longer blocks more casts."},
-		{Key: "bot.portalWalkMs", Label: "Portal walk time", Unit: "ms", Default: 3000, Min: 0, Max: 5000,
-			Desc: "Walk from the cast spot into the portal used by the guard (generous upper bound, U, drill R3 measures it). Longer blocks more casts."},
+		{Key: "bot.portalCastMs", Label: "Portal cast time", Unit: "ms", Default: 2000, Min: 500, Max: 5000,
+			Desc: "Time of the town portal scroll or tome read used by the guard. 2000 since card portalms (owner decision 2026-12-25): the lab read of 101 logs put cast-to-town at a median of about 2 s (V, docs/research/threatobs-refusals-2026-12-25.md); the old 3000 was a generous upper bound (U). Longer blocks more casts."},
+		{Key: "bot.portalWalkMs", Label: "Portal walk time", Unit: "ms", Default: 2000, Min: 0, Max: 5000,
+			Desc: "Walk from the cast spot into the portal used by the guard. 2000 since card portalms (owner decision 2026-12-25; the cast plus walk guard exposure is 4 s, was 6 s; the town-portal p90 of 5.6 to 18 s is a different measure, see docs/research/threatobs-refusals-2026-12-25.md). Longer blocks more casts."},
 		{Key: "bot.portalHitMs", Label: "Portal guard hit interval", Unit: "ms", Default: 700, Min: 300, Max: 3000, HigherIsBetter: true,
 			Desc: "Assumed time between two hits of one adjacent monster in the guard (its strongest attack lands every time: an upper bound, U). Shorter blocks more casts."},
 		{Key: "bot.portalLifePct", Label: "Portal guard life share", Unit: "%", Default: 50, Min: 10, Max: 100, HigherIsBetter: true,
@@ -231,6 +229,8 @@ func botKnobs() []Knob {
 			Desc: "[dark-launch] 1 reads the monstats damage columns as percentages of the monlvl DM row of the monster level (what game.exe does) in the portal cast guard and in bot.shooterKillMin; 0 reads them as points, which overstates a hit about 12 times at monster level 12 and 4 times at 40. With 1 the guard blocks far fewer casts at the same bot.portalHitMs and bot.portalLifePct; to keep today's blocking divide bot.portalLifePct by the ratio, or lower bot.portalHitMs (docs/research/monster-damage-units-2026-12-08.md section 5). An unknown monster or monlvl row falls back to the count rule."},
 		{Key: "bot.castGuardMode", Label: "Portal cast guard mode", Unit: "mode", Default: 0, Min: 0, Max: 3, NoHandicap: true,
 			Desc: "[dark-launch] The portal cast guard of every path that asks it (early, crowd, far crowd, abort, potionless): 0 = today's rule (expected damage over bot.portalCastMs + bot.portalWalkMs against bot.portalLifePct of life, else the count rule); 1 = the count rule only (resource.CastAdjacentMax attackers within combat.crowdAdjacent block the cast); 2 = never block; 3 = one estimator for every portal path (the danger score's HitDamage over the measured 3.5 s cast-to-zone time, melee reach combat.dangerMeleeReach, the count rule on that reach when a damage term is missing) and one waiver (a softcore hero at or below its chicken line casts anyway). The replay of 641 deaths (docs/probes/safereplay-2026-12-18.md) found the damage rule predicting a median 5426 points over 6 s against 2.3 observed, so 0 refuses by construction."},
+		{Key: "bot.portalNoWait", Label: "Portal click without busy wait", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1 clicks the town portal scroll or tome at once whatever the player is doing (hit recovery, attack, cast, block); 0 = today: wait up to 2 s for the player to leave those modes, then give up as busy. game.exe has no cast for the pack click and opens the portal on the click tick in any mode (S, decomp row 25, V run 108,000 cases); whether the lab d2d binary does the same is U until a lab pair. A dead player still refuses at once."},
 		{Key: "bot.tickMs", Label: "Decision period", Unit: "ms", Default: 100, Min: 100, Max: 1000,
 			Desc: "How often the bot re-plans between actions. Slower means more idle gaps."},
 		{Key: "bot.watchMs", Label: "Watch period", Unit: "ms", Default: 50, Min: 50, Max: 300,
@@ -333,8 +333,8 @@ func botKnobs() []Knob {
 			Desc: "Window in which the deaths are counted. Shorter forgets sooner."},
 		{Key: "bot.pauseDeathsPerHour", Label: "Pause after deaths per hour", Unit: "deaths", Default: 8, Min: 8, Max: 20,
 			Desc: "Deaths in the last hour after which the bot pauses itself and asks the user."},
-		{Key: "bot.deathPauseResumeMin", Label: "Death pause: resume after", Unit: "min", Default: 0, Min: 0, Max: 720, NoHandicap: true,
-			Desc: "[dark-launch] Minutes after which the pause of bot.pauseDeathsPerHour ends by itself, on the bot's clock, as the failsafe pauses do; 0 = it waits for a Resume (an unattended run then stays frozen). The same deaths still count, so another death inside the hour pauses again."},
+		{Key: "bot.deathPauseResumeMin", Label: "Death pause: resume after", Unit: "min", Default: 30, Min: 0, Max: 720, NoHandicap: true,
+			Desc: "Minutes after which the pause of bot.pauseDeathsPerHour ends by itself, on the bot's clock, as the failsafe pauses do; 0 = it waits for a Resume (an unattended run then stays frozen; owner 2026-12-28: an unattended freeze is worse than an unreviewed pause, so the shipped default is 30). The same deaths still count, so another death inside the hour pauses again."},
 		{Key: "bot.pauseCapMin", Label: "Player Pause: resume after", Unit: "min", Default: 60, Min: 0, Max: 720,
 			Desc: "A Pause the player asked for (the frozen game) ends by itself after this many wall minutes and a Needs you row says how long it was. 0 = no cap."},
 		{Key: "bot.stalePackHostiles", Label: "Stale pack size", Unit: "count", Default: 4, Min: 0, Max: 12,
@@ -373,10 +373,6 @@ func botKnobs() []Knob {
 			Desc: "Minutes in one game before the bot, in town and idle, saves and re-enters it (a crash loses what came after the last save); 0 is off."},
 		{Key: "bot.savePointInPlace", Label: "Save point in place", Unit: "switch", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1 makes a due save point write the character file through d2d's save verb and stay in the game (no Save and Exit, no re-entry); 0 keeps the relaunch. Needs a d2d control channel, else the relaunch runs."},
-		{Key: "bot.savePointCapMin", Label: "Save point age cap", Unit: "min", Default: 0, Min: 0, Max: 240, NoHandicap: true,
-			Desc: "[dark-launch] Adaptive spacing: the age at which a save point is due whatever the xp at risk. Works only with bot.savePointRiskPct above 0 and a value above bot.savePointMin; 0 is off."},
-		{Key: "bot.savePointRiskPct", Label: "Save point risk share", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
-			Desc: "[dark-launch] Adaptive spacing: from bot.savePointMin the save point waits while the xp at risk is under this percent of the current level's xp span, until bot.savePointCapMin. 0 is off."},
 		{Key: "bot.heapLimitMB", Label: "Heap guard limit", Unit: "MB", Default: 4096, Min: 0, Max: 8192, NoHandicap: true,
 			Desc: "Go heap in use above which d2bot writes a heap profile and exits for a supervisor restart (a runaway allocation would otherwise end in the OOM killer); the GC gets a soft limit 25 percent above it. 0 is off. Normal runs use under 100 MB."},
 		{Key: "bot.gcPercent", Label: "GC target percent", Unit: "%", Default: 200, Min: 50, Max: 800, NoHandicap: true,

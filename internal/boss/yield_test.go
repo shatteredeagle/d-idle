@@ -23,6 +23,7 @@ func (d *yduel) YieldBelow(line func(lifePct int, crowd func(radius int) int) bo
 // The yield line is the row's own retreat line, raised by its crowd line, and only while a trip is left: Paladin and Sorceress
 // rows (card sorcstandoff).
 func TestYieldLineFollowsTheRow(t *testing.T) {
+	keepPercentRetreat(t)
 	for _, c := range []struct {
 		class         string
 		melee         bool
@@ -56,7 +57,7 @@ func TestYieldLineFollowsTheRow(t *testing.T) {
 		}
 		// the runner acts on the fighter's word even when its own view has the hero above the line (healed by a potion since)
 		d.life = d.max
-		acted, err := r.stageRetreat(context.Background(), View{Life: d.max, Max: d.max})
+		acted, err := r.stageRetreat(context.Background(), View{Life: d.max, Max: d.max, Potions: 9})
 		if err != nil || acted != c.wantForcedAct {
 			t.Errorf("%s life %d crowd %d: stageRetreat after the yield acted %v (%v), want %v", c.class, c.life, c.crowd, acted, err, c.wantForcedAct)
 		}
@@ -69,6 +70,7 @@ func TestYieldLineFollowsTheRow(t *testing.T) {
 // A lockstep lab runs ten game seconds in one wall slice: without the yield the hero dies inside a slice and the retreat line is
 // never read under it (V earned seed 2710: death; a bigger pool reaches the leave line first); with it the slice ends on the line and the runner takes its portal. Two builds.
 func TestYieldEndsALongSliceInTime(t *testing.T) {
+	keepPercentRetreat(t)
 	for _, c := range []struct {
 		class string
 		melee bool
@@ -108,9 +110,9 @@ func TestYieldEndsALongSliceInTime(t *testing.T) {
 // The restock visit at the door also goes for healing potions under the row's pullMinPotions (card sorcstandoff: the earned
 // Sorceress entered with 3 while the gate wants 6); a full belt and a full antidote kit go straight on. Two builds.
 func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
-	// The door line per class row: the Paladin keeps 6, the Sorceress equals her board gate (card sorcdoor).
-	for class, need := range map[string]int{"paladin": 6, "sorceress": 1} {
-		for _, pots := range []int{0, 1, 3, 6} {
+	// The door line per class row: the Paladin equals the board gate since card paldoor (1), the Sorceress equals her board gate (card sorcdoor).
+	for class, need := range map[string]int{"paladin": 1, "sorceress": 1} {
+		for _, pots := range []int{1, 3, 6} { // 0 potions is the door gate (andretreat_test.go)
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
 			s := andariel()
@@ -127,10 +129,10 @@ func TestRestockVisitTopsUpPotionsAtTheDoor(t *testing.T) {
 }
 
 // Card necrodoor/necrokit: the door line is 4 potions for the Necromancer, 1 for a class served by the unscoped row (Amazon),
-// and still sends the Paladin (6) back to town.
+// and, since card paldoor, the Paladin (1) too.
 func TestRestockVisitDoorLineNecroAmazon(t *testing.T) {
-	for class, need := range map[string]int{"necromancer": 4, "amazon": 1, "paladin": 6} {
-		for _, pots := range []int{0, 1, 3, 6} {
+	for class, need := range map[string]int{"necromancer": 4, "amazon": 1, "paladin": 1} {
+		for _, pots := range []int{1, 3, 6} { // 0 potions is the door gate (andretreat_test.go)
 			d := newDuel(250, 1, 12, class == "paladin")
 			d.class, d.pos, d.antidotes, d.potions = class, Pt{181, 342}, 8, pots
 			s := andariel()

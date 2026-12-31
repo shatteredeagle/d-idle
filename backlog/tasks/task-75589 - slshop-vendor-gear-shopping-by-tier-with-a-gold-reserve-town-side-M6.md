@@ -41,3 +41,7 @@ Done when: town buy path plus two-class test (Amazon bow, Paladin armour). Level
 <!-- AC:BEGIN -->
 - [x] #1 Town buys a tier-better wearable above the gold reserve, two-class test
 <!-- AC:END -->
+
+## Log read note (logreadA, 2026-12-25)
+
+NOT-EXERCISED: ShopUpgrades logs nothing of its own. The 'gearshop' chore ran in SXA26717, SXBC6715, SXBT6714 (pin contains f7742074e8) but no wearable was bought by it: the only wearable 'shop: bought' lines are the rebuy path (Belt at gold 10236 in SXBT6715, preceded by 'rebuy: stock seen') and launcher purchases below the reserve. Needed: a gearshop purchase (equip right after a bought armor or launcher with gold over the reserve) or a log line in ShopUpgrades.

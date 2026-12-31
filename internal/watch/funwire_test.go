@@ -79,7 +79,7 @@ func newFunRigWith(t *testing.T, class string, level int, mod func(*funRig, *Fun
 	}
 	r.strip.Now = func() time.Time { return now }
 	codex := decide.NewCodex("fun-" + strings.ToLower(class))
-	fc := FunConfig{Hub: r.hub, Visit: NewVisit("", func() time.Time { return r.wall }), Speed: 1, Strip: r.strip,
+	fc := FunConfig{Hub: r.hub, Visit: NewVisit("", func() time.Time { return r.wall }), Speed: 1, Strip: r.strip, Spend: r.strip.UnlockSpender(),
 		Codex: codex, Table: tbl, Clock: r.clock,
 		Tracker: func(c string) (*decide.Tracker, error) {
 			return decide.NewTracker(tbl, cat, st, codex, r.clock, decide.Who{Class: c, Diff: "normal"})

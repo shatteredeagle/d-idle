@@ -99,6 +99,7 @@ type Client struct {
 	pre         map[string]prefetched // replies fetched ahead by Prefetch, consumed by the matching Do
 	lineBuf     []byte                // readReply scratch, reused across replies
 	lineEnds    []int
+	capsSeen    []string            // the last `caps` list Caps read (the journal asks whether the engine has the hash)
 	jr          *Journal            // command journal for the determinism finder (OpenJournal), nil: off
 	delay       time.Duration       // D2DCTL_DELAY_MS: wall sleep after every exchange (determinism runs), 0: off
 	sleep       func(time.Duration) // time.Sleep; a test swaps in a fake clock
@@ -225,9 +226,7 @@ func (c *Client) Do(ctx context.Context, line string) (*Reply, error) {
 	if err != nil {
 		var ce *CmdError
 		if !errors.As(err, &ce) || errors.Is(err, ErrBusy) || errors.Is(err, ErrLineTooLong) {
-			if ctx.Err() != nil {
-				err = fmt.Errorf("%w (%v)", ctx.Err(), err)
-			}
+			err = withCtxErr(ctx, err)
 			c.drop(err)
 		}
 	}
@@ -235,6 +234,21 @@ func (c *Client) Do(ctx context.Context, line string) (*Reply, error) {
 		c.journal(line, rep, err)
 	}
 	return rep, err
+}
+
+// withCtxErr says a transport error was the context ending (the deadline forced into the past reads as an i/o timeout)
+// and, when the context has a cause other than its own error, who ended it ("bot: safety crowd-abandon"): the line
+// "context canceled (read ...: i/o timeout)" alone cannot tell a guard cancel from a dead socket. errors.Is(err,
+// ctx.Err()) holds as before.
+func withCtxErr(ctx context.Context, err error) error {
+	ce := ctx.Err()
+	if ce == nil {
+		return err
+	}
+	if cause := context.Cause(ctx); cause != nil && cause != ce {
+		return fmt.Errorf("%w [cause: %v] (%v)", ce, cause, err)
+	}
+	return fmt.Errorf("%w (%v)", ce, err)
 }
 
 // ready makes sure there is a connection (caller holds mu).
@@ -289,9 +303,7 @@ func (c *Client) Prefetch(ctx context.Context, lines ...string) error {
 		if err != nil {
 			var ce *CmdError
 			if !errors.As(err, &ce) || errors.Is(err, ErrBusy) || errors.Is(err, ErrLineTooLong) {
-				if ctx.Err() != nil {
-					err = fmt.Errorf("%w (%v)", ctx.Err(), err)
-				}
+				err = withCtxErr(ctx, err)
 				c.drop(err)
 				return err
 			}

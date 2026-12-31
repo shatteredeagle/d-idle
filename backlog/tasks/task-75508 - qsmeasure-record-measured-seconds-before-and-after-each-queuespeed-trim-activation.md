@@ -10,7 +10,7 @@ labels:
   - research
   - lane-ops
 dependencies: []
-priority: low
+priority: medium
 ordinal: 69282000
 card: "qsmeasure"
 no_milestone: "queuespeed follow-up, coordinator 2026-12-23"

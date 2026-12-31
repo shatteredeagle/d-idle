@@ -1,7 +1,7 @@
 ---
 id: TASK-17300
 title: 'uifighting: the Fighting tab (plan band, plain summary, Advanced folded, no Survival dial)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T05:50:00Z'
@@ -20,7 +20,7 @@ lane: next
 lane_note: "stale page check after the short-words change; needs a card for the api lane (owns tools/uishots) to fix tools/uishots/fightcheck.py (outside this cleanup)"
 live_check: "Finding: tools/uishots/fightcheck.py line 60 expects the first summary line to match 'Your <class> fights with ..' but the page now says 'Fights with Zeal.' (api short words, docs/probes/api-words-short-2026-12-16.md), so 4 of 6 runs FAIL on both classes with pagechecks.sh on origin/main bd986c0417 (the 2 locked runs ok). Fix the regex (or the wire text) in the api lane, then python3 -I tools/uishots/fightcheck.py http://127.0.0.1:<port> must print 6 ok for sorceress and paladin."
 wireframe: n/a
-verified: U
+verified: offline
 owns:
   - "internal/watch/web/loadout.js"
   - "internal/watch/web/loadout.css"
@@ -81,7 +81,7 @@ owns:
   - "internal/points/store.go"
   - "internal/watch/pointsapi_autospend_test.go"
 result: "Fighting page: plan band, summary from GET /api/loadout summary[] (loadoutSummary: casts, support, movement, not learned, where the list comes from; merc and gear are not in the view so they are not said), editor behind Advanced (opens with ?advanced=1 or ?words=1), Survival card removed from the page and its script. The Survival routes and stored choice stay and are readable; no mapping from the stored value to the Policy Boldness dial exists in the backend, so the stored value is inert. Advisor switch is a 44 px switch; locked Apply: new optional price and have on the advisor view show the price against the balance (cmd/d2bot wiring is not in this card, so a real bot shows how it is earned: Apply is earned by saving, it has no price today); tally is not on the page. Tests: fightcheck.py, TestLoadoutSummary, TestLoadoutPanelsJS. Not verified live."
-evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots; python3 -I tools/uishots/fightcheck.py BASE (viewer, 390 and 1280 px, Sorceress and Paladin); node stub-DOM test TestLoadoutPanelsJS"
+evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots; python3 -I tools/uishots/fightcheck.py BASE (viewer, 390 and 1280 px, Sorceress and Paladin); node stub-DOM test TestLoadoutPanelsJS | 2026-12-24 verifybatch1, tip 8c98abb7e5: python3 -I tools/uishots/fightcheck.py against the fixture viewer (sorceress and paladin classes, 390 and 1280 px): 6 ok each after the regex fix (commit on agent/verifybatch1); headless page check, no live hero"
 exclusive: []
 contracts: []
 ---
@@ -101,3 +101,5 @@ Why: build pages redesign review problems 9, 10 and 11 (docs/research/ui-build-p
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): python3 -I tools/uishots/fightcheck.py against the fixture viewer (sorceress and paladin classes, 390 and 1280 px): 6 ok each after the regex fix (commit on agent/verifybatch1); headless page check, no live hero

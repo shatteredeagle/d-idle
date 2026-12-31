@@ -1,0 +1,6 @@
+.more:bool
+.name:string
+.page:number
+.schema:string
+.text:string
+:object

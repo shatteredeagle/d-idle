@@ -81,8 +81,8 @@ func TestSorceressAtkTableOptIn(t *testing.T) {
 		t.Error("default table changed: it must keep Static Field and have no Fire Ball")
 	}
 
-	// Since 2026-12-04 (card sorcfireball) the atk table is the fresh Sorceress default; the cold table is opt-in.
-	if n := leveler.SelectBuild("sorceress", 1, nil); n != leveler.SorceressFireBall {
-		t.Errorf("fresh sorceress build %q, want %s", n, leveler.SorceressFireBall)
+	// Since 2026-12-24 (card slsorcdefault) the atk table is no longer the fresh default (SoloLeveling is); it stays selectable by name.
+	if n := leveler.SelectBuild("sorceress", 1, nil); n != leveler.SorceressSoloLeveling {
+		t.Errorf("fresh sorceress build %q, want %s", n, leveler.SorceressSoloLeveling)
 	}
 }

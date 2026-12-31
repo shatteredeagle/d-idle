@@ -1,7 +1,7 @@
 ---
 id: TASK-75618
 title: 'slgamble: gambling by gold threshold as SoloLeveling (O10, G10)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:39:00Z'
@@ -15,7 +15,8 @@ ordinal: 69339000
 card: "slgamble"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slgamble
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

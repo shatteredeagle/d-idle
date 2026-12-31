@@ -23,7 +23,7 @@ func TestPalreplRow(t *testing.T) {
 	if !reflect.DeepEqual(s.Trigger.Knobs, want) {
 		t.Errorf("knobs = %v, want exactly %v", s.Trigger.Knobs, want)
 	}
-	if !reflect.DeepEqual(s.Matrix.Seeds, []int64{6146, 6147, 6160, 6161, 6162}) {
+	if !reflect.DeepEqual(s.Matrix.Seeds, []int64{6393, 6394, 6395, 6396, 6397}) {
 		t.Errorf("seeds = %v", s.Matrix.Seeds)
 	}
 	if s.Budget.StopOn != "boss_killed" {

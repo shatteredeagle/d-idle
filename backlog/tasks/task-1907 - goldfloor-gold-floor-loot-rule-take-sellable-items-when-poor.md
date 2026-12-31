@@ -1,10 +1,13 @@
 ---
 id: TASK-1907
-title: 'goldfloor: gold floor loot rule: take sellable items when poor (SoloLeveling idea)'
-status: Deferred
+title: >-
+  goldfloor: gold floor loot rule: take sellable items when poor (SoloLeveling
+  idea)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-24T22:44:00Z'
 labels:
   - bot
   - feature

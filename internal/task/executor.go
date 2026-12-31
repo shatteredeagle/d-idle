@@ -471,6 +471,8 @@ func (e *Executor) run(ctx context.Context, w World, plan Plan, s Step, r Result
 			var he *heldErr
 			if f.Kind == KindDanger && errors.As(err, &he) {
 				f.Code, f.Hold = he.code, true
+			} else if code := gateRefusalCode(err.Error()); f.Kind == KindDanger && code != "" {
+				f.Code, f.Hold = code, true
 			}
 		}
 		r.Err = err
@@ -500,8 +502,11 @@ func (e *Executor) run(ctx context.Context, w World, plan Plan, s Step, r Result
 	why := fmt.Sprintf("%s ran but is still needed (evidence %d)", s.ID, ev)
 	if s.Optional {
 		// A clean Do that changed nothing the readers can see will not change it the second time either (LIVE G1 attempt
-		// 14: the Charsi greeting ran twice, 25 s, before it was skipped).
-		r.Err = errors.New(why)
+		// 14: the Charsi greeting ran twice, 25 s, before it was skipped). It is a skip, not a failure: the line says so and
+		// does not carry the failure wording, which the Proving Ground reads as a chores step that cannot close its line
+		// (town.plan.guard-blocked-restock, card guardrestock).
+		skip := fmt.Sprintf("%s: optional step ran clean, nothing changed that the readers see (evidence %d): skipped", s.ID, ev)
+		r.Err = errors.New(skip)
 		return e.end(s, e.escape(plan, s, r, why))
 	}
 	if e.via != "" {
@@ -708,6 +713,13 @@ func (e *Executor) handleFault(plan Plan, s Step, f *Fault, r Result) Result {
 			return r
 		}
 	}
+	// A coded kit shortage whose chores trip is already queued, given up or cannot buy it (no portal scroll with the
+	// potions full, an empty purse) is a hold too: the board trains and parks it with hold_timeout. Card giveupfix2 (V:
+	// Earned arm SXBT6715, "not ready: route guard (no town portal)" parked 43 times as "gave up after 3 tries").
+	if f.Kind == KindResource && f.Code != "" && len(f.Insert) > 0 {
+		f.Hold = true
+		r.Hold = true
+	}
 	if f.Hold { // a hold is no failure: nothing is counted and the group is never escaped or blocked by it
 		r.Outcome = OutRetry
 		r.Err = errors.New(f.Why)
@@ -723,4 +735,17 @@ func (e *Executor) handleFault(plan Plan, s Step, f *Fault, r Result) Result {
 		return r
 	}
 	return e.failure(plan, s, r, f.Why)
+}
+
+// gateRefusalCode names the board code of a danger fault that is a gate refusal, not a death or a too-weak abort: the
+// quest executor's "not ready (...)" and the route guard's "skipped (route, not a death)". Such a refusal is a hold
+// (no strike toward the 3-try park); "" says it is a real fault. Card giveupfix (V: Druid 6727 bot.log, 2026-12-24).
+func gateRefusalCode(why string) string {
+	switch {
+	case strings.Contains(why, ", not a death)"):
+		return "route_closed"
+	case strings.Contains(why, "not ready ("), strings.Contains(why, "not ready: "):
+		return "too_weak" // the paren form and guardFault's colon form ("not ready: route guard (no town portal)")
+	}
+	return ""
 }

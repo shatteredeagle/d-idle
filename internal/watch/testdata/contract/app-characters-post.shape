@@ -1,0 +1,9 @@
+.action:string
+.archive:string
+.name:string
+.schema:string
+.switch.from:string
+.switch.since:string
+.switch.to:string
+.switch:object
+:object

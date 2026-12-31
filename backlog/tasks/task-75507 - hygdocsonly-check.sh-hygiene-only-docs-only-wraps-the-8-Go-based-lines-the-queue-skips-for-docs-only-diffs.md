@@ -10,7 +10,7 @@ labels:
   - chore
   - lane-ops
 dependencies: []
-priority: low
+priority: medium
 ordinal: 69282000
 card: "hygdocsonly"
 no_milestone: "queuespeed n3 follow-up, coordinator 2026-12-23"

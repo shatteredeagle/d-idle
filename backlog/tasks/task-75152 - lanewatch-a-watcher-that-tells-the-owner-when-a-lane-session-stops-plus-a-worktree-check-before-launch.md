@@ -18,7 +18,8 @@ priority: high
 ordinal: 69076000
 card: "lanewatch"
 branch: agent/lanewatch
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verified: U
 owns:
   - "tools/lanes/lanewatch.sh"

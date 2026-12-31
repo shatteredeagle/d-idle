@@ -1,7 +1,7 @@
 ---
 id: TASK-1555
 title: 'uxwins1: first-experience quick wins from the UX review'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:52:00Z'
@@ -46,9 +46,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Seven review quick wins, one commit each: (a) failed double-click start holds the console (holdConsole, exit code unchanged); (b) wizard preamble, class names (ParseClass accepts names and numbers), plain game-folder headline; (c) README SmartScreen box; (d) Reset out of the header into the menu as Restart the bot with a confirm, Help visible in the band; (e) return screen and vault refusals in player wording (quest titles, no developer sections, switched-off sections hidden); (f) hero strip row (name, class, level, difficulty, area, gold, deaths this session); act number is NOT shown, it is not in /api/hero; (g) Andariel readiness line on the quest row from the board word and act gate reasons. NOT verified live: loopback pages from the simulated runner in headless Chrome only (no horizontal scroll at 390 px, strip and Help seen), no Windows run, no real bot. Not build-specific (class names come from classes.json and plandata). Tests: go vet and go test -short for ./... on the worker host; node harnesses in internal/watch (resetui, hero strip, quest ui); goldens regenerated for quests and the return screen."
-lane: "later"
+lane: parked
 live_check: "Windows hands-on per docs/probes/windows-hands-on-2026-12-05.md: double-click start with no game folder holds the console with the message; wizard shows class names; success: each of the seven quick wins (a to g) seen once."
-lane_note: "kept in Verify: live check still wanted: first-experience quick wins were checked in headless Chrome only (no Windows run, no real bot)."
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Windows hands-on on the owner's hardware; reopen at the next tagged didle release checklist"
 ---
 
 ## Description

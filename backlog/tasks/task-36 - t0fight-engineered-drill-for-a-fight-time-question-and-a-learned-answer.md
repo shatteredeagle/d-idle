@@ -43,8 +43,8 @@ Done when: Drill sets up low life or an elite pack by SETUP writes before d2chea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Drill sets up low life or an elite pack by SETUP writes before d2cheat runstart; no gameplay write after the start; record says 'writes after start: 0'
-- [ ] #2 A fight-time question opens mid-fight and is answered in the field; the hero keeps fighting while it is open (no pause); log lines show thought and answer
+- [x] #1 Drill sets up low life or an elite pack by SETUP writes before d2cheat runstart; no gameplay write after the start; record says 'writes after start: 0' (obsolete: a fight-time question drill with a learned answer belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 ...)
+- [x] #2 A fight-time question opens mid-fight and is answered in the field; the hero keeps fighting while it is open (no pause); log lines show thought and answer (obsolete: a fight-time question drill with a learned answer belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 ...)
 - [ ] #3 A second run after a learned answer behaves differently (rulesLearned > 0 and the action changes) on two builds; result says verified live or not
 <!-- AC:END -->
 

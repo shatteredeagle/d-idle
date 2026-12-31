@@ -15,7 +15,8 @@ ordinal: 69239000
 card: "act2row2"
 no_milestone: "worker card: follow-up of TASK-75380"
 branch: agent/act2row2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: U
 result: "merged offline, not verified live: new row level.fresh-andariel-b-recert-act2b (seeds 6210, 6211) reads word 7 as saved bit 0 plus the logged in-memory 0x2001 and counts only deaths in Act 2 areas; old row untouched. Dry-run, scenario tests and validate green."

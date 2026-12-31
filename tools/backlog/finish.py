@@ -17,6 +17,9 @@ Likewise (exit 2, same --note escape) when `result`/`evidence` text names a day 
 day of the first commit of its `branch:` (git log origin/main..branch; skipped when the branch is missing or has no commits), or
 when today is earlier than that first commit day. Days only; a missing date never fails.
 Then it runs cardstate's per-card check in strict mode (exit 1 on any problem) and prints ONE line to paste into the report.
+Before that it rewrites a `branch:` that is not a work branch (a lane base, a harness worktree branch, missing) to the branch
+the worktree is on when that is a work branch (agent/<name>), so auto_done finds the card at merge; two split cards of one branch end
+up with the same `branch:`. The rewrite is reported on stderr.
 Standard library only.
 """
 import argparse
@@ -29,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardstate  # noqa: E402
 import check as scheme  # noqa: E402
-from new_task import yaml_value  # noqa: E402
+from new_task import current_branch, work_branch, yaml_value  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 BOX = re.compile(r"^- \[([ xX])\] (?:#(\d+) )?(.*)$")
@@ -61,6 +64,19 @@ def set_key(fm, key, value):
             out.pop()
         out.append(f"{key}: {value}")
     return "\n".join(out)
+
+
+def rewrite_branch(text, current):
+    """-> (new text, old branch or None when unchanged). Sets `branch:` to current when the card's is not a work branch."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return text, None
+    b = re.search(r"^branch: *\"?([^\s\"]+)", m.group(1), re.M)
+    old = b.group(1) if b else ""
+    new = work_branch(old, current)
+    if new == old:
+        return text, None
+    return "---\n" + set_key(m.group(1), "branch", new) + "\n---\n" + text[m.end():], old or "(none)"
 
 
 def first_commit_day(repo, branch):
@@ -141,14 +157,17 @@ def main(argv=None):
         print(f"finish: no card task-{a.number} under {a.repo}/backlog/tasks", file=sys.stderr)
         return 1
     only = {int(x) for x in a.tick.split(",") if x.strip()} if a.tick else None
-    br = re.search(r"^branch: *\"?([^\s\"]+)", f.read_text(), re.M)
+    text, old_branch = rewrite_branch(f.read_text(), current_branch(a.repo))
+    br = re.search(r"^branch: *\"?([^\s\"]+)", text, re.M)
     fc = first_commit_day(a.repo, br.group(1)) if br else None
-    new, ticked, err = finish(f.read_text(), a.result.strip(), a.evidence.strip(), a.verified, a.all_met, only,
+    new, ticked, err = finish(text, a.result.strip(), a.evidence.strip(), a.verified, a.all_met, only,
                               (a.note or "").strip() or None, None, fc)
     if err:
         print(f"finish: refused (nothing written): {err}", file=sys.stderr)
         return 2
     f.write_text(new)
+    if old_branch:
+        print(f"finish: branch: {old_branch} was not a work branch, rewritten to {re.search(r'^branch: *(\S+)', new, re.M).group(1)}", file=sys.stderr)
     fm = scheme.parse(f)
     probs = cardstate.problems(f, fm) + [p for p in scheme.yaml_findings(scheme.front_matter(f) or "")]
     for p in probs:

@@ -144,3 +144,20 @@ func TestStrFloorForGolden(t *testing.T) {
 		t.Errorf("unknown class error %v", err)
 	}
 }
+
+// Card nocurse: NoCurse is Sorceress, Necromancer and Assassin only (V DynamicTiers.js:89), apart from Caster.
+func TestNoCurseTrait(t *testing.T) {
+	want := map[string]bool{"Sorceress": true, "Necromancer": true, "Assassin": true}
+	for c := Amazon; c <= Assassin; c++ {
+		got, err := NoCurseFor(c)
+		if err != nil || got != want[c.String()] {
+			t.Errorf("%s: noCurse %v, %v; want %v", c, got, err, want[c.String()])
+		}
+	}
+	if !Druid.Caster() || Assassin.Caster() {
+		t.Error("Caster must be unchanged: Druid true, Assassin false")
+	}
+	if _, err := NoCurseFor(Class(99)); err == nil || !strings.Contains(err.Error(), "99") {
+		t.Errorf("unknown class must be an error that names it: %v", err)
+	}
+}

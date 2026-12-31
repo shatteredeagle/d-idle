@@ -74,16 +74,35 @@ class AboutInfo {
     return AboutInfo(m);
   }
 
-  /// Reads the BUILD file next to the executable (`X.app/Contents/MacOS/x` gives `X.app/Contents/Resources/BUILD`).
-  static AboutInfo load({String? executable}) {
-    final exe = executable ?? Platform.resolvedExecutable;
-    final contents = File(exe).parent.parent.path;
+  /// Env vars that stamp a build with no BUILD file (a Linux launcher); an empty value counts as unset.
+  static const envVersion = 'DIDLE_BUNDLE_VERSION';
+  static const envCommit = 'DIDLE_BUNDLE_COMMIT';
+  static const envDate = 'DIDLE_BUNDLE_DATE';
+
+  /// The three env vars first, then the BUILD file next to the executable (`X.app/Contents/MacOS/x` gives
+  /// `X.app/Contents/Resources/BUILD`), else empty (development build). Env fields win over the file per key.
+  /// The pubspec version is not readable at runtime without a plugin, so it is not a fallback.
+  static AboutInfo load({String? executable, Map<String, String>? env}) {
+    final e = env ?? Platform.environment;
+    final m = <String, String>{};
+    for (final (key, name) in [
+      ('version', envVersion),
+      ('commit', envCommit),
+      ('date', envDate),
+    ]) {
+      final v = e[name]?.trim() ?? '';
+      if (v.isNotEmpty) m[key] = v;
+    }
+    if (m.length == 3) return AboutInfo(m);
     try {
-      return AboutInfo.parse(
+      final exe = executable ?? Platform.resolvedExecutable;
+      final contents = File(exe).parent.parent.path;
+      final file = AboutInfo.parse(
         File('$contents/Resources/BUILD').readAsStringSync(),
-      );
+      ).fields;
+      return AboutInfo({...file, ...m});
     } on FileSystemException {
-      return const AboutInfo({});
+      return AboutInfo(m);
     }
   }
 }

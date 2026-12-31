@@ -1,7 +1,7 @@
 ---
 id: TASK-75258
 title: 'herostatlive: Hero panel Stamina and Attack Rating against the game C screen, second damage row decision (d2-sme)'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-21T02:23:00Z'
@@ -15,7 +15,8 @@ ordinal: 69136000
 card: "herostatlive"
 no_milestone: "closes the live checks of TASK-74780 and TASK-74796"
 branch: agent/board-1220n
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card filed, work not started (board batch only adds the card)"
 result: "not started: card only"

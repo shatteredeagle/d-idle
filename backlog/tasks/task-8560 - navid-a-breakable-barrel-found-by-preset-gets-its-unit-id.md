@@ -23,7 +23,7 @@ verified: U
 owns:
   - "internal/nav/breakers.go"
   - "internal/nav/seed242_test.go"
-evidence: "go vet and go test ./internal/nav -p 1; logs f-b2604 and f-a2605 show 'break interact failed ... NPC range' on every barrel in Tower Cellar Level 3"
+evidence: "go vet and go test ./internal/nav -p 1; logs f-b2604 and f-a2605 show 'break interact failed ... NPC range' on every barrel in Tower Cellar Level 3 | 2026-12-24 verifybatch1, tip 8c98abb7e5: 0 'breakable objects seal the way' lines in P1, P2 and S2: path did not fire (no Tower Cellar 3 to 4 barrel gate crossing logged); stays Verify"
 result: "nav breakBlockers sent Interact with unit id 0 for barrels found through map presets; the d2d controller refuses that (NPC-range message), so the stairs to Tower Cellar Level 4 (gate sealed by barrels, class 7/11) never opened and the area was skipped nav-stuck. Fix: the blocker takes the id of the listed object at the same spot (NPCIDBase + preset index). Test on Paladin and Sorceress subtests. NOT verified live (no live runs): that an interact on the barrel clears its footprint in d2d."
 exclusive: []
 contracts: []
@@ -42,3 +42,5 @@ Why: Tower Cellar Level 3 stairs sealed by barrels; the break interact was sent 
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): 0 'breakable objects seal the way' lines in P1, P2 and S2: path did not fire (no Tower Cellar 3 to 4 barrel gate crossing logged); stays Verify

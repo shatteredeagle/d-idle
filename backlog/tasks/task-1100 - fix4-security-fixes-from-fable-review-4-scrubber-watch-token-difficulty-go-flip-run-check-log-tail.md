@@ -40,6 +40,7 @@ partial: true
 partial_reason: "merged on origin/main (f8daf5458 Merge agent/fix4: fix4: scrubber, watch token redi); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #7 live check: open /watch?t=<token> in a browser on a sandbox and see th"
 merge_hash: "f8daf5458"
 live_check: "on a sandbox: open /watch?t=<token> in a headless browser, success = the address is redirected clean and the token is not in the URL (ADR 0031 allows a headless screenshot); run tools/tester-report.sh in a tester container, success = report written, scrubber leaves no secrets"
+evidence: "2026-12-24 verifybatch1, tip 8c98abb7e5: go test -p 1 -run 'Scrub|Bundle|Leftover' ./deploy/d2d-container: 10 tests PASS (scrubber and bundle half, the worker host via labrun nice 19); the /watch?t= headless redirect needs a sandbox, not run; stays Verify"
 ---
 
 ## Description
@@ -62,3 +63,5 @@ Fixes for findings 1, 3, 4, 5, 7 of docs/design/fable-review-2026-11-28/04-secur
 <!-- AC:END -->
 
 remaining: live check: open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-re. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): go test -p 1 -run 'Scrub|Bundle|Leftover' ./deploy/d2d-container: 10 tests PASS (scrubber and bundle half, the worker host via labrun nice 19); the /watch?t= headless redirect needs a sandbox, not run; stays Verify

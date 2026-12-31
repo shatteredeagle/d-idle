@@ -61,7 +61,10 @@ func TestQuestAutoStartsAndHandsInWhenAway(t *testing.T) {
 		t.Fatal(err)
 	}
 	g.waitFor("auto hand-in", func() bool { return g.w.count("talk Akara/reward") > 0 })
-	time.Sleep(100 * time.Millisecond)
+	// The hand-in dialogue is still running (Exec.handing, DecBusy) after the talk line is logged: wait for the board to
+	// leave Busy instead of a wall-clock sleep, which a loaded 2-core runner outlasts.
+	var after questboard.Decision
+	g.waitFor("hand-in done", func() bool { after, _ = x.Next(); return after.Kind != questboard.DecBusy })
 	if n := g.w.count("talk Akara/reward"); n != 1 {
 		t.Fatalf("reward talked %d times: %s", n, g.w.log())
 	}
@@ -69,8 +72,8 @@ func TestQuestAutoStartsAndHandsInWhenAway(t *testing.T) {
 	if len(p.Accepted) != 1 || !p.Accepted[0].Auto || len(p.AutoLog) < 1 || p.AutoLog[0].Kind != questboard.EvAutoStart {
 		t.Fatalf("plan %+v", p)
 	}
-	if d, _ := x.Next(); d.Kind != questboard.DecIdle {
-		t.Fatalf("after: %v", d)
+	if after.Kind != questboard.DecIdle {
+		t.Fatalf("after: %v", after)
 	}
 }
 

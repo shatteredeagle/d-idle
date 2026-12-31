@@ -1,7 +1,7 @@
 ---
 id: TASK-75613
 title: 'slmercswap: Nightmare merc swap to the wanted aura, strip temp merc gear (M32)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:36:00Z'
@@ -15,7 +15,8 @@ ordinal: 69334000
 card: "slmercswap"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slmercswap
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

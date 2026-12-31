@@ -1,7 +1,7 @@
 ---
 id: TASK-1652
 title: 'castlen: per-class cast length from tables, hero FCR (Necromancer first)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:46:00Z'

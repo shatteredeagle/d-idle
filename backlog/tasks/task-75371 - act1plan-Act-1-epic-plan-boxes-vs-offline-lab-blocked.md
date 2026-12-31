@@ -1,7 +1,7 @@
 ---
 id: TASK-75371
 title: 'act1plan: Act 1 epic plan, boxes vs offline/lab/blocked'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:50:00Z'
@@ -27,7 +27,7 @@ owns:
   - "docs/probes/act1-plan-2026-12-22.md"
 exclusive: []
 contracts: []
-evidence: file reads of act1.json, verdicts, probes, cards on origin/main 6f5c65921e; no run
+evidence: "file reads of act1.json, verdicts, probes, cards on origin/main 6f5c65921e; no run; verified offline 2026-12-25 (verifysprint): docs-only; docs/probes/act1-plan-2026-12-22.md present, merge 9e8aba8e97"
 ---
 
 ## Description
@@ -39,5 +39,5 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 one-page plan written, every box and blocker classified
-- [ ] #2 Live check: docs only; no live run (live check)
+- [x] #2 Live check: docs only; no live run (live check)
 <!-- AC:END -->

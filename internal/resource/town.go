@@ -31,7 +31,10 @@ var chainHome = map[int]bool{4: true, 5: true, 6: true, 9: true, 10: true, 17: t
 	11: true, 13: true, 14: true, 15: true, 18: true, 19: true, 20: true,
 	// the Forgotten Tower cellars, the Monastery road and the Catacombs down to level 3: the hero stood in cellar 2 of the Forgotten Tower with no scroll for
 	// 20 minutes ("no town portal available", V live 2026-11-25 02:40Z); the nav route graph walks them (V live: Andariel route)
-	21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true, 31: true, 32: true}
+	21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true,
+	// 28 (Barracks): its way back (27) is a far-side door, so the walk home is the hop 28 -> 29 of town.hopToNeighbour, then the Jail Level 1 waypoint
+	// (nav.TakeWaypoint walks to the level's waypoint and opens it, which activates it; only the town end has to be active: V nav/waypoint.go, U live)
+	28: true, 29: true, 30: true, 31: true, 32: true}
 
 // Areas 33 to 36 are deliberately NOT in chainHome: their walk out ends at a door that opens only from the other
 // side. Cathedral (33): the way up to the Inner Cloister (32) is "door_far_side" (V: 4088 "from 33"

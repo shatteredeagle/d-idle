@@ -3,11 +3,11 @@ id: TASK-75736
 title: >-
   portalstale: a stale standing portal return (portal leads elsewhere) walks
   back instead of looping, and counts as a fixed trip
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T13:46:00Z'
-updated_date: '2026-12-24T14:45:00Z'
+updated_date: '2026-12-26T07:42:00Z'
 labels:
   - bot
   - bot-fix
@@ -20,9 +20,9 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/portalstale
 lane: next
 verify: live
-verified: U
-result: "merged, not verified live: Town.NotePortalFrom set at the bypass entry (townAdapter.ToTown) and Town.WalkToField on ErrPortalStale in the boss stage trip; tests on levels 37 and 2"
-evidence: "go test -short ./internal/town ./internal/bot ./cmd/d2bot on the worker host; TestStalePortalNotePortalFromAndWalk on levels 2 and 37"
+verified: live
+result: "merged, mechanism verified live by the assert evaluator: Town.NotePortalFrom set at the bypass entry (townAdapter.ToTown) and Town.WalkToField on ErrPortalStale in the boss stage trip; tests on levels 37 and 2"
+evidence: "go test -short ./internal/town ./internal/bot ./cmd/d2bot on the worker host; TestStalePortalNotePortalFromAndWalk on levels 2 and 37; tools/provingground/asserts/evaluate.py (TASK-75879 mechanism row) over night-2026-12-24-AF: PASS on 35 arms, none FAIL; e.g. arm SXA26718 seed 6718 pin cae250f5c8 (merge is an ancestor, Earned, writes after start 0), count 1, first at virtual minute 10"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip"
@@ -46,5 +46,5 @@ Owner decision 2026-12-24 (retreat research docs/research/sl-andariel-retreat-20
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 A stale portal (ErrPortalStale, trip.go:342) is handled by one bounded walk back with a log line instead of a skipped return; test on two acts
-- [ ] #2 Live check: lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip (live check)
+- [x] #2 Live check: lane-lab arm shows no 'standing portal leads elsewhere' loop notes across a boss-stage trip (live check)
 <!-- AC:END -->

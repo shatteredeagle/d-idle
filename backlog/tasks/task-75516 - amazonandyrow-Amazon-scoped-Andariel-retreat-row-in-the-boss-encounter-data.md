@@ -16,7 +16,8 @@ ordinal: 69283000
 card: "amazonandyrow"
 no_milestone: "from docs/probes/amazonboss-cause-2026-12-23.md ranked fix 2"
 branch: agent/amazonandyrow
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: U
 result: "merged, not verified live: Amazon-scoped Andariel row (retreatPct 60, noPotionRetreatPct 70, both U), data only; effcfg config_hash unchanged (f107771bd2a4), no gates.json bump"

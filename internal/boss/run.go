@@ -33,6 +33,14 @@ type Opts struct {
 	PreAntidotes int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
+	// PullMinPotions (knob boss.pullMinPotions, card paldoorknob [dark-launch]) replaces PullMinPotions of the picked row when that row
+	// is marked pullMinPotionsTunable; 0 = the row value.
+	PullMinPotions int
+	// RetreatPct (knob boss.retreatPct, card retreatline [dark-launch]) replaces RetreatPct of the picked row when that row is marked
+	// retreatPctTunable; 0 = the row value.
+	RetreatPct int
+	// BarbDoor (knob boss.barbDoor, card barbdoor [dark-launch]) gives a row with doorKnobPotions its restock visit and door potion line.
+	BarbDoor bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
 	RetreatForce bool
 	// Behaviour (knob boss.behaviour, default on) turns on the player-like order of card bossbehaviour for rows that ask for it:
@@ -227,6 +235,11 @@ func (r *runner) run(ctx context.Context) error {
 	}
 	if r.o.Behaviour {
 		if err := r.pickEncounter(ctx); err != nil {
+			return err
+		}
+	}
+	if r.o.Behaviour {
+		if err := r.doorGate(v); err != nil {
 			return err
 		}
 	}

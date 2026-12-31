@@ -1,7 +1,7 @@
 ---
 id: TASK-75168
 title: 'tsdocs: docs no longer list the removed timescale:N container mode'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T23:08:00Z'
@@ -15,7 +15,8 @@ priority: low
 ordinal: 69088000
 card: "tsdocs"
 branch: agent/tsdocs
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 owns:
   - "docs/d2d-container/README.md"

@@ -28,7 +28,7 @@ owns:
   - "data/seeds/heldout.d/potgrade.json"
   - "internal/combat/fighter.go"
   - "backlog/tasks/task-2469 - potgrade-in-fight-belt-refill-by-shift-click.md"
-evidence: ""
+evidence: " | 2026-12-24 verifybatch1, tip 8c98abb7e5: P2/S2 stored Earned logs: pack drink lines exist (8 / 304) but no log line or minute-line belt count shows the belt rising after the pack drink visit (card itself notes no distinct line); doubtful, stays Verify"
 result: "combat.fightRefillN (4): one panel visit shift-clicks up to N pack potions into an empty healing belt, replacing a town-portal or no-decision tick; tests on Amazon and Sorceress. Grade lever not available: Akara stocks Minor only. Barbarian clvl 22 Andariel, M4, seeds 2440-2447: knob 0 1 kill, final 1 kill (earlier variants 2 and 2); A/A 4 kills; the refill never fired in 24 runs because the belt is mostly not empty at the chicken (reflex drinks Minor at 20-28 percent, 12 percent each). Paladin 18: 8 of 8 both arms. writes after start 0 on all jobs. Mechanics only (CHEATED setup); in-fight shift-click not verified live. Cleanup 2026-12-20: stays Verify; no distinct log line identifies the shift-click refill in earned logs (U whether it fired)."
 exclusive: []
 contracts: []
@@ -47,3 +47,5 @@ Why: the Barbarian clvl 22 Andariel cell chickens with the belt empty and 8 to 1
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2/S2 stored Earned logs: pack drink lines exist (8 / 304) but no log line or minute-line belt count shows the belt rising after the pack drink visit (card itself notes no distinct line); doubtful, stays Verify

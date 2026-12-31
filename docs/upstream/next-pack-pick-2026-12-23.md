@@ -5,6 +5,7 @@
 ## Open slots (V read, `gh pr list --repo psi29a/d2decomped --author @me --state open`)
 
 Three open: #1239 (frame clock), #1238 (determinism tests), #855 (lockstep clock, old). The cap is 5; two slots are free.
+> update 2026-12-27: PR #855 (lockstep clock) was closed by the owner on 2026-12-27 (V, gh read); it no longer counts toward the cap of 5 open PRs.
 
 ## Upstream state of the old inventory's top rows (V read, `gh pr list --state all`)
 

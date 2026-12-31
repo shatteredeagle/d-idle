@@ -1,7 +1,7 @@
 ---
 id: TASK-75134
 title: 'fkcmdfeed: input and item verbs go through one command feeder'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:10:00Z'
@@ -17,7 +17,8 @@ priority: medium
 ordinal: 69061000
 card: "fkcmdfeed"
 branch: agent/fkcmdfeed
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 partial: true
 partial_reason: "AC2: item-verb differential has 3 differences at the parent too (not 0), golden input.txt 3 fails at the parent too"

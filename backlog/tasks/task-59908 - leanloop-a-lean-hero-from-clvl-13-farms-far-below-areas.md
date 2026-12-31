@@ -16,8 +16,9 @@ priority: medium
 ordinal: 59503000
 card: "leanloop"
 branch: agent/leanloop
-lane: next
-verified: U
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
+verified: offline
 evidence: "merged via queue #2928 (commit a0bce2c, 2026-12-11); not verified live"
 live_check: "run the 0.1.9 recert row for a Normal lean hero (no portal, under 4 potions) at clvl 13+ and read the farm-area pick log: first two fields and areas with monster level <= clvl-6 are used; success = those areas appear in the run log with zero writes after start (`d2cheat ledger --since-run`)"
 owns:
@@ -27,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Bot behaviour, owner-visible: a lean hero (no portal, under 4 potions, Normal) at clvl 13+ with at least 2 healing potions now explores further from town: the first two fields and areas with monster level <= clvl-6 (existing kitFloor tier row, no data change, config hash bfaf8094fdc6 unchanged); clvl 12 and below stay on the first field. Threshold 13 is a Go constant (no data field says 13; tier farFromLevel is 10). Offline tests only, not verified live."
+board_note: "agent/leanloop card merged to origin/main (a0bce2c6bc, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

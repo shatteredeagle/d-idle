@@ -415,3 +415,21 @@ func TestQuestBitsSetAny(t *testing.T) {
 		t.Errorf("TargetsDone: %v", done)
 	}
 }
+
+// A d2s name holds 15 characters; d2d's writer cuts longer ones and then refuses its own save ("the written save didn't
+// read back"). Every seed length and id must give 15 or fewer, and a short id or 4-digit seed keeps its old name.
+func TestHeroNameFitsAD2sName(t *testing.T) {
+	for _, id := range []string{"stallstop.live.throwaway", "level.fresh-andariel-b-recert", "a", "cain.scroll.sandbox"} {
+		for _, seed := range []int64{1, 6100, 130001, 1234567} {
+			if n := HeroName(id, "Paladin", seed); len(n) > 15 {
+				t.Errorf("HeroName(%q, %d) = %q, %d characters", id, seed, n, len(n))
+			}
+		}
+	}
+	if got := HeroName("level.fresh-andariel-b-recert", "Paladin", 6100); got != "Pglevelfrep6100" {
+		t.Errorf("a 4-digit seed changed the name: %q", got)
+	}
+	if got, want := HeroName("stallstop.live.throwaway", "Paladin", 130001), "Pgstallstp30001"; got != want {
+		t.Errorf("got %q want %q", got, want)
+	}
+}

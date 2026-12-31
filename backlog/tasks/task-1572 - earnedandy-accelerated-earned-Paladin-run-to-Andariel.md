@@ -41,7 +41,7 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Fresh earned Paladin run recorded per act
-- [ ] #2 Staged setup-equipped run recorded (BLOCKED, see doc section 5)
+- [x] #2 Staged setup-equipped run recorded (BLOCKED, see doc section 5) (obsolete: one-off probe, recorded (earned Paladin seed 13, writes after start 0, Andariel never started: torso gate); the earned Andariel question is now the release gate G1 (release/gates.json ...)
 - [x] #3 Probe doc written, writes after start stated
 <!-- AC:END -->
 
@@ -51,7 +51,7 @@ Why: TODO. Done when: TODO.
 - [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
 - [x] #3 Docs of the area updated (or: no doc change needed, say why)
 - [x] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
+- [x] #5 evidence: line names the log line, scenario or drill (obsolete: one-off probe, recorded (earned Paladin seed 13, writes after start 0, Andariel never started: torso gate); the earned Andariel question is now the release gate G1 (release/gates.json ...)
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
 

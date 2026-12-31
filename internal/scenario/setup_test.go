@@ -264,3 +264,25 @@ func TestResistsSetup(t *testing.T) {
 		}
 	}
 }
+
+// Card setupspawn: the spawn runs after the seeds (worn items, purse) and before the LifePct step, so the monsters cannot
+// kill the hero while it is prepared.
+func TestSpawnAfterSeedsBeforeLife(t *testing.T) {
+	s := Scenario{ID: "order.x", Pre: Pre{Level: 20, Start: StartField, Area: 2, LifePct: 40,
+		Worn:  []WornItem{{Code: "lsd", Slot: "rhand", Quality: 2}},
+		Spawn: []Spawn{{Monster: "fallen1", N: 8}}}}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		su, err := BuildSetup(s, class, 13)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(su.Seeds) == 0 || len(su.SpawnVerbs) != 1 || su.SpawnVerbs[0].Line != "debug spawn fallen1 8" || su.LifePct != 40 {
+			t.Fatalf("%s: seeds %d spawn %+v life %d", class, len(su.Seeds), su.SpawnVerbs, su.LifePct)
+		}
+		for _, v := range su.Verbs {
+			if strings.Contains(v.Line, "debug spawn") {
+				t.Fatalf("%s: spawn in the pre-seed verbs: %s", class, v.Line)
+			}
+		}
+	}
+}

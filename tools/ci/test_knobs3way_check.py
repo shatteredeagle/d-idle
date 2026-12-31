@@ -3,7 +3,7 @@ import os, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 CHECK = os.path.join(HERE, "knobs3way_check.py")
-A3 = "".join("dropped %s\n" % k for k in ("bot.castGuardMode", "route.brokeWaiveMin", "quests.autoRetryNoCap")) + "allow bot.deathPauseResumeMin\n"
+A3 = "".join("dropped %s\n" % k for k in ("bot.castGuardMode", "quests.autoRetryNoCap")) + "allow bot.deathPauseResumeMin\n"
 
 
 def run(repo):
@@ -49,7 +49,7 @@ class T(unittest.TestCase):
         self.assertIn("bot.castGuardMode", r.stdout)
 
     def test_new_arm_with_dropped_knob_fails(self):
-        r = run(tree(A3 + "arm a - route.brokeWaiveMin=30 declared=route.brokeWaiveMin\n"))
+        r = run(tree(A3 + "arm a - quests.autoRetryNoCap=1 declared=quests.autoRetryNoCap\n"))
         self.assertEqual(r.returncode, 1)
 
 

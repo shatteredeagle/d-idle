@@ -8,6 +8,7 @@ import 'data/connection.dart';
 import 'data/session.dart';
 import 'data/token.dart';
 import 'effects/budget.dart';
+import 'live/loadout_api.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
@@ -23,6 +24,7 @@ import 'panels/settings.dart';
 import 'panels/section_bits.dart' show PanelButton;
 import 'panels/away.dart';
 import 'panels/progress_panel.dart';
+import 'panels/unlock_tree.dart';
 import 'panels/unlocks.dart';
 import 'panels/whyline.dart';
 import 'panels/quests.dart';
@@ -33,10 +35,13 @@ import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'state/pause_model.dart';
+import 'state/onboarding_model.dart';
+import 'state/playcap_model.dart';
 import 'state/panel_models.dart';
 import 'state/away_model.dart';
 import 'state/progress_model.dart';
 import 'state/scoped_loader.dart';
+import 'state/unlock_tree_model.dart';
 import 'state/unlocks_model.dart';
 import 'state/why_model.dart';
 import 'state/video_model.dart';
@@ -55,6 +60,8 @@ class Services {
     required this.live,
     required this.liveVm,
     this.pause,
+    this.playcap,
+    this.onboarding,
     this.makeVideo,
     this.h264Backend,
     this.makeH264,
@@ -63,6 +70,7 @@ class Services {
     this.makeAlerts,
     this.makeJournal,
     this.makeLoadout,
+    this.loadoutApi,
     this.makeCodex,
     this.makeCharacters,
     this.makeCommands,
@@ -72,6 +80,7 @@ class Services {
     this.makeWhy,
     this.makeAway,
     this.makeUnlocks,
+    this.makeUnlockTree,
   });
 
   /// [h264Backend] is the H.264 player of this build (main.dart passes media_kit's); null keeps the Live video on MJPEG.
@@ -95,6 +104,11 @@ class Services {
       live: live,
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
+      playcap: PlayCapModel(() => api.getJson('/api/playcap'), liveApi),
+      onboarding: OnboardingModel(
+        () => api.getJson('/api/onboarding'),
+        liveApi,
+      ),
       makeVideo: () => HttpFrameSource(api),
       h264Backend: h264Backend,
       makeH264: h264Backend == null ? null : () => ApiH264Setup(api),
@@ -103,6 +117,7 @@ class Services {
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
       makeLoadout: () => loadoutModel(api, session),
+      loadoutApi: liveApi,
       makeCodex: () => codexModel(api, session),
       makeCharacters: () => charactersModel(api, session),
       makeCommands: () => commandsModel(api, session),
@@ -112,6 +127,7 @@ class Services {
       makeWhy: () => whyModel(api, session),
       makeAway: () => awayModel(api, session),
       makeUnlocks: () => unlocksModel(api, session),
+      makeUnlockTree: () => UnlockTreeModel(treeLoader(api, session), liveApi),
     );
   }
 
@@ -129,6 +145,10 @@ class Services {
   /// The Pause/Resume model of the Live header; null leaves the control out.
   final PauseModel? pause;
 
+  /// The play-time cap card of the Live page; null leaves it out.
+  final PlayCapModel? playcap;
+  final OnboardingModel? onboarding;
+
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
 
@@ -140,6 +160,9 @@ class Services {
   final AlertsModel Function()? makeAlerts;
   final JournalModel Function()? makeJournal;
   final LoadoutModel Function()? makeLoadout;
+
+  /// The loadout write calls of the Hero section; null keeps the loadout read-only.
+  final LoadoutApi? loadoutApi;
   final CodexModel Function()? makeCodex;
   final CharactersModel Function()? makeCharacters;
   final CommandsModel Function()? makeCommands;
@@ -154,9 +177,11 @@ class Services {
   final ScopedLoader<WhyView> Function()? makeWhy;
   final ScopedLoader<AwayView> Function()? makeAway;
   final ScopedLoader<UnlocksView> Function()? makeUnlocks;
+  final UnlockTreeModel Function()? makeUnlockTree;
   ScopedLoader<WhyView>? _why;
   ScopedLoader<AwayView>? _away;
   ScopedLoader<UnlocksView>? _unlocks;
+  UnlockTreeModel? _unlockTree;
   MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
@@ -250,11 +275,17 @@ class Services {
   ScopedLoader<UnlocksView>? get unlocks =>
       _unlocks ??= makeUnlocks?.call()?..run();
 
+  /// The unlock tree, read when the player first opens it.
+  UnlockTreeModel? get unlockTree =>
+      _unlockTree ??= makeUnlockTree?.call()?..run();
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
     live.run();
     pause?.run();
+    playcap?.run();
+    onboarding?.run();
   }
 
   bool _disposed = false;
@@ -268,6 +299,8 @@ class Services {
     _alerts?.dispose();
     _journal?.dispose();
     pause?.dispose();
+    playcap?.dispose();
+    onboarding?.dispose();
     _loadout?.dispose();
     _codex?.dispose();
     _characters?.dispose();
@@ -275,6 +308,7 @@ class Services {
     _progress?.dispose();
     _merc?.dispose();
     _why?.dispose();
+    _unlockTree?.dispose();
     _away?.dispose();
     _unlocks?.dispose();
     liveVm.dispose();
@@ -391,16 +425,38 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                   LivePanel(
                     vm: sv.liveVm,
                     pause: sv.pause,
+                    playcap: sv.playcap,
+                    onboarding: sv.onboarding,
                     video: _video,
                     progress: _progress,
                     whyline: sv.why == null
                         ? null
                         : (n, w) =>
                               WhyPanel(model: sv.why!, needs: n, worst: w),
-                    away: sv.away == null ? null : AwayPanel(model: sv.away!),
+                    away: sv.away == null
+                        ? null
+                        : AwayPanel(
+                            model: sv.away!,
+                            playcap: sv.playcap,
+                            hint: () =>
+                                [
+                                  for (final n in sv.liveVm.needs)
+                                    if (n.id == 'playcap:parked') n.sub,
+                                ].firstOrNull ??
+                                '',
+                          ),
                     unlocks: sv.unlocks == null
                         ? null
-                        : UnlocksPanel(model: sv.unlocks!),
+                        : UnlocksPanel(
+                            model: sv.unlocks!,
+                            onOpenTree: _treeOpener(c, sv),
+                          ),
+                    unlockChip: sv.unlocks == null
+                        ? null
+                        : UnlockChip(
+                            model: sv.unlocks!,
+                            onOpenTree: _treeOpener(c, sv),
+                          ),
                   ),
                 ),
                 'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
@@ -444,10 +500,15 @@ Widget _scrolls(Widget child) => LayoutBuilder(
 );
 
 /// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
+/// The Live chip and the Automation card open the unlock tree; null when the app was built without one.
+VoidCallback? _treeOpener(BuildContext c, Services sv) =>
+    sv.makeUnlockTree == null ? null : () => openUnlockTree(c, sv.unlockTree!);
+
 Widget _heroSection(Services sv) {
   final merc = sv.merc;
   return HeroSection(
     loadout: sv.loadout,
+    edit: sv.loadoutApi,
     codex: sv.codex,
     live: sv.live,
     art: sv.art,

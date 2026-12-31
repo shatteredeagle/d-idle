@@ -15,7 +15,8 @@ ordinal: 69203000
 card: "goalpatch"
 no_milestone: "SoloLeveling drink alignment (owner D1-D5 follow-up, synthesis theme 3)"
 branch: agent/goalpatch
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 evidence: "the worker host go vet and go test -count=1 -p 1 ./internal/bot ok 247s; tests TestRunnerDrinkLinesFollowTheResolver, TestGoalSitesReadSnapTuning, windows-check ok; merge 70ba99e30a of agent/goalpatch on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
 verify: live

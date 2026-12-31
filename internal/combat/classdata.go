@@ -115,19 +115,24 @@ func (p *Profile) keepsPrimary(clvl int) bool {
 
 // Profile is the combat profile of a class (and Sorceress build).
 type Profile struct {
-	Class string     `json:"class"`
-	Build string     `json:"build"`
-	Bands []Band     `json:"bands"`
-	Aura  []AuraPref `json:"aura"`
+	Class string `json:"class"`
+	Build string `json:"build"`
+	// Default marks the profile an empty or class-only id resolves to (at most one per class, validateDefaults);
+	// a class without a marked profile answers with its profile that has no build name.
+	Default bool       `json:"default,omitempty"`
+	Bands   []Band     `json:"bands"`
+	Aura    []AuraPref `json:"aura"`
 	// Avoid names attack skills the profile never ranks even when learned (a skill known broken on the d2d build in
 	// use, docs/capabilities.md); the bands stay as the game plays them, so removing the entry restores the order.
 	Avoid []string `json:"avoid"`
 	// LifePrice names attack skills that cost life (Sacrifice: 8 percent of the damage dealt). They are offered only
 	// while the life, potion and merc rules of Fighter.lifePriceOK allow it (combat.sacrificeMin*).
-	LifePrice []string          `json:"lifePrice"`
-	Buffs     [][]string        `json:"buffs"`
-	Layout    map[string]string `json:"layout"`
-	Melee     *MeleeParams      `json:"melee"`
+	LifePrice []string   `json:"lifePrice"`
+	Buffs     [][]string `json:"buffs"`
+	// BuffLevels gate buff group members by the skill's effective level (buffbylevel.go); empty = list order alone.
+	BuffLevels []BuffLevelRow    `json:"buffLevels,omitempty"`
+	Layout     map[string]string `json:"layout"`
+	Melee      *MeleeParams      `json:"melee"`
 	// Economy tunes how the mana economy (resource.AttackChoice: cheapest cast below economyManaPct) treats the band;
 	// nil is today's economy.
 	Economy *EconomyParams `json:"economy,omitempty"`
@@ -365,7 +370,13 @@ func loadClassData() *classData {
 		if err := validateSafety(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
+		if err := validateDefaults(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
 		if err := validateDrink(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateBuffLevels(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateMarks(pr.Profiles); err != nil {
@@ -515,22 +526,32 @@ func LookupProfile(c d2.Class, id Build) (*Profile, error) {
 	db := loadClassData()
 	key := classKey(c)
 	want := strings.TrimPrefix(string(id), key+"/")
-	if want == "" {
-		want = string(BuildBlizzard)
+	if want == key {
+		want = ""
 	}
 	known := false
+	var unnamed *Profile // the profile without a build name: the legacy answer for "blizzard" and "lightning"
 	for i := range db.profiles {
 		p := &db.profiles[i]
 		if p.Class != key {
 			continue
 		}
 		known = true
-		if p.Build == want || (p.Build == "" && (id == "" || want == string(BuildBlizzard) || want == string(BuildLightning) || id == Build(key))) {
+		if want == "" && p.Default {
+			return p, nil
+		}
+		if p.Build == "" && unnamed == nil {
+			unnamed = p
+		}
+		if want != "" && p.Build == want {
 			return p, nil
 		}
 	}
 	if !known {
 		return nil, fmt.Errorf("combat: no profile for class %q", key)
+	}
+	if unnamed != nil && (want == "" || want == string(BuildBlizzard) || want == string(BuildLightning) || id == Build(key)) {
+		return unnamed, nil
 	}
 	return nil, fmt.Errorf("combat: class %q has no profile %q", key, id)
 }
@@ -702,3 +723,18 @@ func profileUses(p *Profile, name string) bool {
 // NeedsNoHotkey reports whether a skill is a default hand skill (the plain weapon swing) that the game gives every
 // hero without a skill row to bind; the hotkey map leaves it out (data: classdata/basic.json).
 func NeedsNoHotkey(name string) bool { return loadClassData().unbound[name] }
+
+// validateDefaults rejects a class with two profiles marked default.
+func validateDefaults(ps []Profile) error {
+	seen := map[string]string{}
+	for _, p := range ps {
+		if !p.Default {
+			continue
+		}
+		if prev, dup := seen[p.Class]; dup {
+			return fmt.Errorf("class %q has two default profiles: %q and %q", p.Class, prev, p.Build)
+		}
+		seen[p.Class] = p.Build
+	}
+	return nil
+}

@@ -323,13 +323,10 @@ func skillAt(snaps map[int]snapshotAt, lv int, name string) int { return snaps[l
 // Sorceress cold table, opt-in by name since 2026-12-04 (sorcstd, Option A 2026-11-30, community-standard order): Charged Bolt first (no Warmth, no Energy), Frost
 // Nova at 6, Static Field and Telekinesis next, Frozen Armor after them, Charged Bolt 7 at clvl 12; 5 Vitality per level
 // after the Str floor. The planner cannot hold the clvl 5 point the guides save, so it goes to Charged Bolt.
-// The fresh Sorceress table since 2026-12-04 (card sorcfireball): Fire Bolt to clvl 11 then Fire Ball, all Vitality; one Static Field point at clvl 6 (card sorcstatic).
+// The Sorceress Fire Ball table (card sorcfireball; the fresh table 2026-12-04 to 2026-12-24, now kept by a hero on it, by name): Fire Bolt to clvl 11 then Fire Ball, all Vitality; one Static Field point at clvl 6 (card sorcstatic).
 func TestBuildV2SorceressFireBallSequence(t *testing.T) {
 	geartest.Need(t)
-	if SelectBuild("sorceress", 1, nil) != SorceressFireBall {
-		t.Fatal("fresh Sorceress is not the Fire Ball table")
-	}
-	snaps, problems := replay(t, "sorceress", 15, 5)
+	snaps, problems := replayBuild(t, "sorceress", SorceressFireBall, 15, 5)
 	for _, p := range problems {
 		t.Error(p)
 	}
@@ -535,11 +532,15 @@ func TestSorceressTableReachesStaticFieldAtClvl6(t *testing.T) {
 		}
 		return 0
 	}
-	if got := first(SelectBuild("sorceress", 1, nil), "Static Field"); got != 6 {
+	if got := first(SorceressFireBall, "Static Field"); got != 6 {
 		t.Errorf("sorceress Static Field at clvl %d, want 6", got)
 	}
-	if got := first(SelectBuild("sorceress", 1, nil), "Frost Nova"); got != 0 {
+	if got := first(SorceressFireBall, "Frost Nova"); got != 0 {
 		t.Errorf("sorceress buys Frost Nova at clvl %d", got)
+	}
+	// the fresh SoloLeveling table buys Static Field at clvl 7 and Frost Nova at 10 (its own data)
+	if got := first(SelectBuild("sorceress", 1, nil), "Static Field"); got != 7 {
+		t.Errorf("fresh sorceress Static Field at clvl %d, want 7", got)
 	}
 	if got := first(DefaultBuildName("paladin"), "Static Field"); got != 0 {
 		t.Errorf("paladin table buys Static Field at clvl %d", got)

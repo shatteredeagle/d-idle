@@ -304,7 +304,7 @@ func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
 		class d2.Class
 		build string
 	}{
-		{d2.Sorceress, "sololeveling_sorceress_leveling"},
+		{d2.Sorceress, "sorceress_normal30_atk"},          // the SoloLeveling table is the class default now (card slsorcdefault)
 		{d2.Necromancer, "sololeveling_necromancer_bone"}, // the class default is now the start table (slbuildsdata)
 		{d2.Paladin, "sololeveling_paladin_start"},
 	} {
@@ -323,12 +323,12 @@ func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
 			t.Errorf("%v unset: %q, %v, want class default %q", tc.class, def, err, want)
 		}
 	}
-	// the Sorceress SL table plans different steps than the class default at some early clvl
+	// the Sorceress atk table plans different steps than the class default (the SL leveling table) at some early clvl
 	slSteps, def := "", ""
 	cd, _ := classDefaultPlan("Sorceress", 1)
 	for clvl := 2; clvl <= 12 && slSteps == def; clvl++ {
 		p := &d2.Player{Class: d2.Sorceress, Level: clvl, StatPoints: 5 * (clvl - 1), SkillPoints: clvl - 1, Strength: 10}
-		a, err1 := w.next("sololeveling_sorceress_leveling", "", p)
+		a, err1 := w.next("sorceress_normal30_atk", "", p)
 		b, err2 := w.next(cd, "", p)
 		if err1 != nil || err2 != nil {
 			t.Fatal(err1, err2)
@@ -336,7 +336,7 @@ func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
 		slSteps, def = fmt.Sprint(a), fmt.Sprint(b)
 	}
 	if slSteps == def {
-		t.Errorf("SL leveling table plans the same steps as %s", cd)
+		t.Errorf("atk table plans the same steps as %s", cd)
 	}
 }
 

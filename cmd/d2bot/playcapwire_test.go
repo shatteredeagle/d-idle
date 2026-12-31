@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/playcap"
 	"d2lod-bot/internal/questboard"
 )
@@ -44,10 +45,41 @@ func TestPlayCapNeedStates(t *testing.T) {
 
 func TestPlayCapNilForMeasuredRun(t *testing.T) {
 	t.Setenv("D2BOT_RUN", "soak1")
-	if c := newPlayCap(nil, "", time.Now, nil); c != nil {
+	if c := newPlayCap(nil, "", time.Now, nil, nil); c != nil {
 		t.Fatal("a measured run must have no cap")
 	}
 	if capDesk(nil) != nil {
 		t.Fatal("no cap, no desk")
+	}
+}
+
+// The shipped steps against a real gate and ledger (ADR 0046 item 4): the base without a feat, Andariel on Normal 60, and the
+// account's step for another hero once three heroes have it.
+func TestPlaycapMinutesFollowsTheLedger(t *testing.T) {
+	steps, err := playcap.Steps()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	g := gateAt(t, dir, "Anna", nil)
+	if m := playcapMinutes(30, steps, g); m != 30 {
+		t.Fatalf("no feat: %d", m)
+	}
+	and := automation.Feat{Kind: "boss_killed", Boss: "andariel", Difficulty: 0}
+	g.Ledger.Record("Anna", and, false, time.Now())
+	if m := playcapMinutes(30, steps, g); m != 60 {
+		t.Fatalf("andariel: %d", m)
+	}
+	other := gateAt(t, dir, "Bea", nil)
+	if m := playcapMinutes(30, steps, other); m != 30 {
+		t.Fatalf("one hero's feat is not another's: %d", m)
+	}
+	g.Ledger.Record("H2", and, false, time.Now())
+	g.Ledger.Record("H3", and, false, time.Now())
+	if m := playcapMinutes(30, steps, other); m != 60 {
+		t.Fatalf("three heroes raise it for the account: %d", m)
+	}
+	if m := playcapMinutes(0, steps, g); m != 0 || playcapMinutes(30, steps, nil) != 30 {
+		t.Fatal("off stays off, no gate means the base")
 	}
 }

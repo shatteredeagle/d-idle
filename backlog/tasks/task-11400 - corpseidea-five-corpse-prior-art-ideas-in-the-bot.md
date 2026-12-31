@@ -25,7 +25,7 @@ owns:
   - "internal/bot/corpseprior_test.go"
   - "internal/bot/deathlog.go"
   - "internal/bot/observe.go"
-evidence: "go vet and go test -p 1 ./internal/bot on the worker host at nice 19; offline fakes only, nothing run live"
+evidence: "go vet and go test -p 1 ./internal/bot on the worker host at nice 19; offline fakes only, nothing run live | 2026-12-24 verifybatch1, tip 8c98abb7e5: P1 6140: 'corpse: retrieving' 3 lines (try 1 to 3 of 3, gearFirst true) but all 'corpse attempt' retrieved:false, so load grace, ring nudge and the post-pickup buff are not shown; P2 and S2 0 corpse lines; stays Verify"
 result: "Five ideas of docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md: (1) a not-found corpse click in the first 3 game seconds in town is not a try; (2) nudge to a free ring cell after a failed click; (3,5) after a town pickup baseline, needBuff and a fighter Buff (state and timers) before leaving town; (4) one 'death summary' line per death, both modes, mode only in the text. No threshold reads hardcore, no SoloPlay chicken lines. Class-neutral (Sorceress and Paladin tests). NOT verified live. | Cleanup 2026-12-20 (bclean-verify4): live evidence so far: the death summary line fires in Earned runs 6140 and 3007; the other four ideas are not individually confirmed."
 exclusive: []
 contracts: []
@@ -44,3 +44,5 @@ Why: owner rule, adopt proven prior-art ideas first, verify no regression after.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P1 6140: 'corpse: retrieving' 3 lines (try 1 to 3 of 3, gearFirst true) but all 'corpse attempt' retrieved:false, so load grace, ring nudge and the post-pickup buff are not shown; P2 and S2 0 corpse lines; stays Verify

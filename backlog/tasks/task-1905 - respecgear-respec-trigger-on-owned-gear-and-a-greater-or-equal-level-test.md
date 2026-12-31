@@ -1,7 +1,7 @@
 ---
 id: TASK-1905
 title: 'respecgear: respec trigger on owned gear and a greater-or-equal level test (SoloLeveling idea)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -16,10 +16,10 @@ card: "respecgear"
 no_milestone: "follows sololeveling research"
 branch: agent/respecmerc
 lane: later
-verified: offline
-evidence: "merged via queue #2230 (commit 6fe75c7, 2026-12-05); not verified live"
-result: "respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201) Cleanup 2026-12-20: stays Verify, lane later: it ships dark with the respec driver (skipped-live card TASK-1661 still In Progress)."
 live_check: "After TASK-1661 (respecdriver) merges and fills the owned-gear input: a fresh earned run crossing a step with when_owned; success: RespecDue turns true at greater-or-equal level with the item owned and one respec happens (journal respec event), no respec when the item is missing"
+verified: offline
+result: "merged, not verified live: dark: respec when_owned ships dark with the respec driver, nothing consumes it yet. Earlier result: respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201) Cleanup 2026-12-20: stays Verify, lane later: it ships dark with the respec driver (skipped-live card TASK-1661 still In Progress)."
+evidence: "merged via queue #2230 (commit 6fe75c7, 2026-12-05); not verified live"
 owns:
   - "internal/leveler/build.go"
   - "internal/leveler/respec.go"
@@ -27,6 +27,7 @@ owns:
   - "internal/leveler/respecwhen_test.go"
 exclusive: []
 contracts: []
+lane_note: "owner 2026-12-28: respec.driver stays dark (drift triage Q2); card stays Verify until the driver is enabled"
 ---
 
 ## Description

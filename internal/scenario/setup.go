@@ -19,6 +19,10 @@ type Verb struct {
 // (no clock, no random, no checked-in save blob).
 type Setup struct {
 	Verbs []Verb `json:"verbs"`
+	// SpawnVerbs are the pre.spawn lines. The runner sends them AFTER the seeds (worn items, purse) and the fills, right before
+	// the LifePct step: spawned at the front of Verbs the monsters killed the hero during setup (card setupspawn, row
+	// corpse.stonyfield.death-retrieve seeds 13).
+	SpawnVerbs []Verb `json:"spawn_verbs,omitempty"`
 	// Board is the chunk the player accepted; the runner writes it with the real questboard store (<hero>.quests.json).
 	Board *QuestRef `json:"board,omitempty"`
 	// BoardAlso are further accepted chunks, written after Board in order.
@@ -52,6 +56,10 @@ type Setup struct {
 	Gear *GearPlan `json:"gear,omitempty"`
 	// Ether is the wallet balance to credit before the start.
 	Ether int `json:"ether,omitempty"`
+	// Corpse is pre.corpse: the runner writes the death-log record before the bot starts (cmd/d2scenario).
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Senses is pre.senses: the runner seeds the unlock ladder and the Codex before the bot starts.
+	Senses *SensesSeed `json:"senses,omitempty"`
 	// VaultVerbs is true when the d2d of the run needs --vault-verbs (a vault seed, or the scenario's needs list an item verb).
 	VaultVerbs bool `json:"vault_verbs,omitempty"`
 	// Unsupported lists declared preconditions the builder cannot construct yet (no verb known). A run with any is BLOCKED.
@@ -80,6 +88,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	}
 	su := Setup{HeroProfile: s.HeroProfile()}
 	add := func(what, line string) { su.Verbs = append(su.Verbs, Verb{Line: line, Reason: reason(what)}) }
+	addSpawn := func(what, line string) { su.SpawnVerbs = append(su.SpawnVerbs, Verb{Line: line, Reason: reason(what)}) }
 	tags := map[string]bool{}
 
 	if p.Level > 1 {
@@ -143,6 +152,16 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	for _, q := range p.Quests {
 		add(fmt.Sprintf("quest record %d", q.Record), fmt.Sprintf("debug quest set %d 0x%04x", q.Record, q.Word))
 		tags["quest-word"] = true
+	}
+	if p.ClearKit {
+		add("empty the belt (door bench no-kit)", "debug belt clear")
+		add("empty the pack (door bench no-kit)", "debug clearinv")
+		tags["given-item"] = true
+	}
+	if p.ClearGold {
+		add("empty the purse (door bench no-kit-nogold)", "debug stat 14 0")
+		add("empty the stash gold (door bench no-kit-nogold)", "debug stat 15 0")
+		tags["stat-write"] = true
 	}
 	var lateKit []Seed    // pack items of a scenario with a gear tier: the tier's `debug clearinv` runs after the verbs, so they are given after it (card bossbehaviour, V clips 2026-12-04: the potions were wiped)
 	var floor [][2]string // ground items, dropped after the position verb: a drop before it lands where the hero stood (the town)
@@ -237,7 +256,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			if sp.Monster != "" || sp.N > 1 || sp.Mod != "" {
 				return Setup{}, fmt.Errorf("scenario %s: a super spawn takes only the name", s.ID)
 			}
-			add("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
+			addSpawn("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
 			tags["spawn"] = true
 			continue
 		}
@@ -254,7 +273,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if sp.Mod != "" {
 			line += " " + sp.Mod
 		}
-		add(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
+		addSpawn(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
 		tags["spawn"] = true
 	}
 	for _, o := range p.Objects {
@@ -331,6 +350,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Ether = p.Ether
 		tags["ether"] = true
 	}
+	if p.Corpse != nil {
+		su.Corpse = p.Corpse
+		tags["corpse-record"] = true
+	}
+	su.Senses = p.Senses
 	for _, n := range s.Needs {
 		if strings.HasPrefix(n, "item.") && n != "item.equip" && n != "item.identify" {
 			su.VaultVerbs = true
@@ -373,17 +397,17 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	if su.Summon = p.Summon; len(p.Summon) > 0 {
 		tags["summon"] = true
 	}
-	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
+	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["corpse-record"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.SpawnVerbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after
 	// the start. Anything else falls through to CHEATED as before.
 	gate := gearLabel != "" && p.GateProfile != "" && p.gateFieldsOnly() && !writeNeeds && len(su.Seeds) <= gearN && len(su.Unsupported) == 0 &&
-		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["position"] &&
+		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["corpse-record"] && !tags["position"] &&
 		!tags["given-item"] && !tags["stat-write"] && !tags["difficulty"] && !su.Field && su.Ether == 0 && su.LifePct == 0
 	switch {
 	case gate:
@@ -398,7 +422,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		// the row asks for a verb that writes the game after the start (item create, direct equip, a gold payment, the item verbs
 		// flag): the bot phase can write, so the hero is not the bot's own work
 		su.Tags = append(su.Tags, "SETUP-only")
-	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
+	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.SpawnVerbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
 		// a fresh hero with no setup write at all, or an earned save with none: the hero is the bot's own work
 		su.Tags = append(su.Tags, SetupEarned)
 	default:
@@ -440,23 +464,27 @@ type GearPlan struct {
 // HeroName is the throwaway character name of one run: stable per scenario, class and seed, valid for the board store
 // (2 to 24 letters, digits, '_' and '-', starting with a letter) and distinct from any played hero.
 func HeroName(scenarioID, class string, seed int64) string {
-	var b []byte
-	b = append(b, 'P', 'g')
-	for _, r := range scenarioID {
-		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' {
-			b = append(b, byte(r))
-		}
-		if len(b) >= 10 {
-			break
-		}
-	}
-	b = append(b, class[0]|0x20)
 	n := fmt.Sprint(seed)
 	if len(n) > 5 {
 		n = n[len(n)-5:]
 	}
+	// A d2s name holds 15 characters: d2d's writer cuts at 15, so a longer one fails its read-back check with "the written
+	// save didn't read back" (V: a 5-digit seed on a long id made 16, stallstop runs 2026-12-26). The id part gives way.
+	room := heroNameMax - 1 - len(n)
+	b := []byte("Pg")
+	for _, r := range scenarioID {
+		if len(b) >= room {
+			break
+		}
+		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' {
+			b = append(b, byte(r))
+		}
+	}
+	b = append(b, class[0]|0x20)
 	return string(b) + n
 }
+
+const heroNameMax = 15
 
 // Seed kinds.
 const (

@@ -1,0 +1,17 @@
+{
+ "name": "combat.runsByAI",
+ "built_by": "runsai (TASK-75889)",
+ "dark_since": "2026-12-26",
+ "why_off": "Off until a lab arm pair shows no worse life lost per kill: the AI table is a V static read of game.exe, but the conditional AIs (Zombie, Corrupt Rogue/Lancer/Archer, Panther Woman, Arach, Doom Knight, Baboon, Zealot, Blood Raven) stay counted as runners (U) until the decomp oracle cells run, and the effect on kite and approach choices is not run live.",
+ "enable_criteria": "Lane-lab arm pair (a melee class in Act 2 or an arena row), knob on vs off: life lost per kill and refusals not worse; no 'runsByAI: AI missing' log line for a monster the run met",
+ "owner": "coordinator",
+ "reviewed_on": "2026-12-28",
+ "review_by": "2027-01-04",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "runs-by-ai",
+  "window": "2h"
+ },
+ "note": "extended 2026-12-28 (owner): still dark, waits for the lane-lab arm pair (knob on vs off) showing life lost per kill and refusals not worse."
+}

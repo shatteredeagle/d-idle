@@ -1,0 +1,4 @@
+{
+  "ratePct": 10,
+  "note": "Owner 2026-12-27 (pricerule, ADR 0046): the hero's savings pot is filled with this share of the gold it earns, after upkeep. Only automation buys spend it. A value change is a data card, no ADR."
+}

@@ -37,6 +37,6 @@ Why: does game-time boss slicing (gameclock) change Andariel kill rates. Done wh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seeds registered and arms A (aea09fcd3) and B (dc731ef37) run on one Mac host
-- [ ] #2 Kills of 12 per class and arm with Wilson intervals in the probe doc
+- [x] #1 Seeds registered and arms A (aea09fcd3) and B (dc731ef37) run on one Mac host (obsolete: the A/B was run by the follow-ups TASK-9902 (sliceab2, Sorceress 12/12 vs 12/12, Paladin 11/12 vs 9/12) and TASK-10501 (sliceab3, pooled Paladin 32 of 36 vs 32 of 36, no difference), docs/probes/slice-ab-2026-12-07.md and ...)
+- [x] #2 Kills of 12 per class and arm with Wilson intervals in the probe doc (obsolete: the A/B was run by the follow-ups TASK-9902 (sliceab2, Sorceress 12/12 vs 12/12, Paladin 11/12 vs 9/12) and TASK-10501 (sliceab3, pooled Paladin 32 of 36 vs 32 of 36, no difference), docs/probes/slice-ab-2026-12-07.md and ...)
 <!-- AC:END -->

@@ -19,8 +19,8 @@ func TestDefaultTablesAndOptIns(t *testing.T) {
 		class, def string
 		optIn      []string
 	}{
-		{"necromancer", "necromancer_summoner_normal30", []string{"necromancer_leveling_normal30"}},
-		{"sorceress", leveler.SorceressFireBall, []string{leveler.SorceressNormal30}},
+		{"necromancer", leveler.NecromancerSoloLeveling, []string{"necromancer_leveling_normal30", "necromancer_summoner_normal30"}},
+		{"sorceress", leveler.SorceressSoloLeveling, []string{leveler.SorceressNormal30, leveler.SorceressFireBall}},
 	} {
 		if got := leveler.SelectBuild(c.class, 1, nil); got != c.def {
 			t.Errorf("%s: a fresh hero runs %q, want %q", c.class, got, c.def)

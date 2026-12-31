@@ -52,4 +52,4 @@ The evidence pack for the user is one page, `docs/research/pr-<topic>-evidence-p
 
 - No fixed spacing since 2026-10-31 (the maintainer prefers bundles; the old one-hour rule came from CodeRabbit's review limits). At most one open PR per topic bundle: new proven claims join it as commits or wait. Review fixes go out as one push; wait for `gh pr checks --watch` and answer threads before the next push, each with the user's go.
 - `Agent: Claude Code` in the PR body. Commits are the user's: author and committer `shatteredeagle <26069301+shatteredeagle@users.noreply.github.com>`, no `Co-Authored-By` or other trailer, subject short, body at most three lines.
-- Nothing is pushed, posted, commented or labelled by an agent. The coordinator presents the evidence pack; the user runs or approves each command.
+- Nothing is pushed or posted beyond the lane's standing go (docs/contracts/upstream-pr.md); the lane labels only its own open and new PRs with `trace`, `oracle`, `port` or `test` (never `security-reviewed`, no backposting to merged PRs or issues). The coordinator presents the evidence pack; the user runs or approves each command.

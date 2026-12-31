@@ -9,8 +9,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
-dependencies:
-  - TASK-75299
+dependencies: []
 priority: medium
 ordinal: 69173000
 card: "palsldefault"

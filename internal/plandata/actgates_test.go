@@ -281,3 +281,16 @@ func TestActGateWallRelief(t *testing.T) {
 		t.Error("a row without a wall changes")
 	}
 }
+
+func TestActGateHolds(t *testing.T) {
+	g := ActGate{Potions: 1, HoldPotions: 4, Wall: ActWall{Minutes: 10, Potions: 1}}
+	for p, want := range map[int]bool{-1: false, 0: true, 3: true, 4: false} {
+		if got := g.Holds(ActHero{Potions: p}); got != want {
+			t.Errorf("potions %d: holds %v, want %v", p, got, want)
+		}
+	}
+	r := g.Relieved()
+	if r.Holds(ActHero{Potions: 1}) || !r.Holds(ActHero{Potions: 0}) {
+		t.Errorf("relieved hold line %d", r.HoldPotions)
+	}
+}

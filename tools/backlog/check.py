@@ -14,6 +14,8 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - each task has an `owns` frontmatter key
   - optional planning keys (all cards, keys may be absent): `lane` one of now next later blocked waiting-owner parked; `due` a real YYYY-MM-DD date;
     `epic` a non-empty card id; a parked or waiting-owner card (not Done) carries a `lane_note` reason line
+  - `serves:` (player:<outcome> | evidence | infra | bot-pilot | upstream): required on cards created on or after SERVES_FROM,
+    validated whenever present; older cards are grandfathered and only counted in an INFO line (docs/backlog-howto.md)
   - optional `wireframe:` key (https URL of the Artifact mockup, or `n/a`; docs/backlog-howto.md, Wireframes)
   - optional ship key (docs/process/fast-lane.md): `ship: on` needs an `evidence:` line naming the log line, scenario or
     drill a canary window can judge it by; `ship: dark` needs a `knob:` key (one name or a list) and a ledger row
@@ -63,6 +65,8 @@ VERIFIED = {"live", "offline", "U"}  # the `verified:` key of a closing card
 DONE_FIELDS_FROM = "2026-12-05"  # cards in Verify/Done need result/evidence/verified only when created and updated on or after this day
 CONTROLS_FROM = "2026-12-05"  # cards of a measuring kind need `controls:` only when created and updated on or after this day
 CONTROL_KINDS = {"probe", "drill", "model-check", "d2d-measure"}  # plus any card with the `gate` track label (docs/process/variable-control.md)
+SERVES_FROM = "2026-12-28"  # cutover: cards created on or after this day need `serves:`; older cards are grandfathered (counted, never failed)
+SERVES_FIXED = {"evidence", "infra", "bot-pilot", "upstream"}  # plus player:<outcome> (free text after the colon, non-empty); docs/backlog-howto.md "serves:"
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
@@ -290,6 +294,32 @@ def dep_cycles(graph):
     return out
 
 
+def serves_error(v):
+    """None when `v` is a valid serves: value, else the reason."""
+    v = (v or "").strip()
+    if v in SERVES_FIXED or (v.startswith("player:") and v[7:].strip()):
+        return None
+    return f"{v!r} is not allowed: use player:<outcome> (non-empty text after the colon), " + ", ".join(sorted(SERVES_FIXED))
+
+
+def card_day(fm):
+    return str(fm.get("created_date") or fm.get("started") or "")[:10]
+
+
+def serves_findings(fname, card, fm):
+    if "serves" in fm:
+        err = serves_error(fm["serves"])
+        return [f"{fname}: {card} has serves {err}"] if err else []
+    if card_day(fm) >= SERVES_FROM:
+        return [f"{fname}: {card} has no serves: (new_task.py --serves player:<outcome>|{'|'.join(sorted(SERVES_FIXED))}); required for cards created from {SERVES_FROM}"]
+    return []
+
+
+def serves_missing(tasks_dir):
+    """Cards without `serves:` (the grandfathered ones, plus any a finding already names)."""
+    return sum(1 for f in Path(tasks_dir).glob("task-*.md") if (fm := parse(f)) and "serves" not in fm)
+
+
 def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
     rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
@@ -350,6 +380,7 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} has wireframe {wf!r}, allowed: an https URL or n/a")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
+        findings += serves_findings(f.name, card, fm)
         if "fixes" in fm and fm["fixes"] != "main-red":
             findings.append(f"{f.name}: {card} has fixes {fm['fixes']!r}, the only allowed value is main-red (merge queue --fix-red lane)")
         findings += branch_findings(f.name, card, fm)
@@ -451,6 +482,7 @@ def main(argv):
     findings, unchanged = split_findings(findings, touched)
     for x in warnings(d) + milestone_warnings(d):
         print("WARN", x)
+    print(f"INFO serves: {serves_missing(d)} card(s) without a serves: key (grandfathered before {SERVES_FROM}; not a failure)")
     for x in unchanged:
         print("WARN (card not changed by this branch; main's CI still fails on it)", x)
     for x in findings:

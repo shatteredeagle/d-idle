@@ -18,7 +18,8 @@ ordinal: 69213000
 card: "stopread"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
 branch: agent/stopread
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verify: live
 verified: U
 result: "merged, not verified live: tools/provingground/stopread.sh (read ARMDIR, group GROUPDIR with a SENTINEL arm and arm-hours saved, checklist SPEC.json) and stopread_test.sh (bash, fake results.json per case, 17 checks ok; shellcheck not installed). Read 1 at game minute 600 is the decision point (docs/decisions.md 2026-12-21 sorcexp, task-75253 criterion 3). results.json field names are unverified (U): the driver maps rowmetrics --panel --json numbers to them. Live box #4 open"

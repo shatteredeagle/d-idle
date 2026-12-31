@@ -17,7 +17,8 @@ size: M
 card: "slstat-arms"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slstat
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "offline part done: slstat.json (Paladin and Sorceress, control on our default table vs the SoloLeveling start table, seeds 7800-7811 and 7820-7831 in heldout.d/slstat.json), row-shape test, tiers rows, setup golden; merged, not verified live (no scenario run). Amazon, Assassin, Barbarian and Druid arms later (control rows not on main). U: the one switch is trigger.build, which carries the table skill order as well as its stat order."
 partial: true

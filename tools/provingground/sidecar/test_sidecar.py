@@ -124,6 +124,27 @@ class T(unittest.TestCase):
         self.assertFalse([x for x in n if x.startswith('stall')], n)
         self.assertFalse([h for h in H.hits if 'goroutine' in h[1]])
 
+    def test_level_layout_finds_log_and_results(self):
+        sd = self.mk()
+        self.assertEqual(sd.botlog(), self.log)
+        self.assertFalse(sd.done())
+        open(self.out + '/results.json', 'w').write('{}')
+        self.assertTrue(sd.done())
+
+    def test_wired_layout_base_out(self):
+        for name in ('level.fresh-andariel-sorc-b-6114', 'act2v.sorceress.r1.fresh-6738'):
+            base = os.path.join(self.tmp, 'W-' + name)
+            out = base + '/out'
+            os.makedirs(out)
+            open(out + '/a.bot.log', 'w').write('x\n')
+            os.makedirs(base + '/pprof-r1/out')
+            open(base + '/pprof-r1/out/results.json', 'w').write('{}')
+            sd = sc.Sidecar(os.path.basename(base), self.tmp, sleep=self.sleep, clock=lambda: CLOCK['t'])
+            self.assertEqual(sd.botlog(), out + '/a.bot.log')
+            self.assertFalse(sd.done())
+            open(out + '/results.json', 'w').write('{}')
+            self.assertTrue(sd.done())
+
     def test_run_dir_guard_renames_nonempty(self):
         os.makedirs(self.armdir + '/pprof')
         open(self.armdir + '/pprof/old.txt', 'w').write('evidence')

@@ -1,7 +1,7 @@
 ---
 id: TASK-75369
 title: 'decisions1222: record the owner decisions of 2026-12-22'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:31:00Z'
@@ -29,7 +29,7 @@ owns:
   - "docs/upstream/pr-body-corrections-2026-12-22.md"
 exclusive: []
 contracts: []
-evidence: "python3 -I tools/backlog/check.py; tools/preflight-local.sh; merge a34c206a9b of agent/decisions-1222 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open"
+evidence: "python3 -I tools/backlog/check.py; tools/preflight-local.sh; merge a34c206a9b of agent/decisions-1222 on origin/main; moved to Verify by groomapply1224 (TASK-75744, 2026-12-24), live check open; verified offline 2026-12-25 (verifysprint): docs-only; decisions.md, ADR 0020, release/gates.json, pr-body-corrections doc present on origin/main; merge a34c206a9b"
 ---
 
 ## Description
@@ -42,5 +42,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 decision lines a to f in docs/decisions.md
 - [x] #2 G1 title reworded, ADR 0020 status line, PR body drafts
-- [ ] #3 Live check: none needed, docs only (live check)
+- [x] #3 Live check: none needed, docs only (live check)
 <!-- AC:END -->

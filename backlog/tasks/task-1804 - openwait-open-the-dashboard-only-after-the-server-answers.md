@@ -15,10 +15,11 @@ ordinal: 757000
 card: "openwait"
 no_milestone: "bug fix on the macrelease line"
 branch: agent/openwait
-lane: later
+lane: parked
 verify: live
-verified: U
+verified: offline
 live_check: "Mac mini and a Windows machine, first start of the app; success: the browser opens only after the first HTTP answer of the dashboard (didle log: open after answer, no closed-port page), and the tray Open row is off while starting; Linux timing run already recorded in docs/probes/open-wait-2026-12-05.md"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "cmd/didlebundle/openwait.go"
   - "cmd/didlebundle/openwait_test.go"
@@ -31,10 +32,11 @@ owns:
   - "cmd/didlebundle/tray_model.go"
   - "docs/probes/open-wait-2026-12-05.md"
   - "docs/standalone-bundle.md"
-evidence: "go test -p 1 ./cmd/didlebundle ok; Linux timing run with the real binary: old opens 6 s before the first answer, new 3 ms after (docs/probes/open-wait-2026-12-05.md)"
-result: "Every dashboard open path waits (bounded 90 s) for the first HTTP answer: openwait.go used by announce and cmdOpen; tray row off while starting; unit tests with a late server. Verified on Linux with the real binary, NOT on the Mac or Windows. The launcher didle changes, so a new bundle and app build is needed; main.swift is unchanged. Cleanup 2026-12-20: stays Verify; Linux run is V, Mac and Windows are not."
+evidence: "merge 6b9dc27213 on origin/main changed files under the card owns (git diff --name-only 6b9dc27213^1 6b9dc27213); drift.py code D before; board-drift-1229d"
+result: "merged, not verified live: open box needs a live or lab run (timing checked live on the Mac); closed by board-drift-1229d after a git check of the merge. Earlier result: Every dashboard open path waits (bounded 90 s) for the first HTTP answer: openwait.go used by announce and cmdOpen; tray row off while starting; unit tests with a late server. Verified on Linux with the real binary, NOT on the Mac or Windows. The launcher didle changes, so a new bundle and app build is needed; main.swift is unchanged. Cleanup 2026-12-20: stays Verify; Linux run is V, Mac and Windows are not."
 exclusive: []
 contracts: []
+lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Mac mini hands-on; reopen at the next tagged release checklist"
 ---
 
 ## Description

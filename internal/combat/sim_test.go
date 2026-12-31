@@ -305,6 +305,7 @@ func newHarness(t testing.TB, mods ...func(*env.Tuning)) *harness {
 		Emit: func(ev goals.Event) { h.events = append(h.events, ev) },
 	}
 	f := New(e, s)
+	f.Build = BuildBlizzard // these simulations were written against the blizzard profile; the class default is fire (card firedefault)
 	f.SetCatalog(testCatalog())
 	f.snapFn = s.snapshot
 	f.SetHotkeys(map[int]string{36: "f8", 38: "f4", 42: "f1"})

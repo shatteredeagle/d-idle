@@ -1,7 +1,7 @@
 ---
 id: TASK-75245
 title: 'stallinv: three stall invariants in the journal check'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:38:00Z'
@@ -17,9 +17,9 @@ card: "stallinv"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
 branch: agent/stallinv
 lane: next
-verified: U
+verified: offline
 result: "merged, not verified live. Rows dead-no-respawn, verdict-no-action, no-state-read (constants, no knob) write a journal stall event with cause and step on the virtual clock. The RN6181 window replays (inline 4-row fixture) and fires no-state-read, count in Counters/panel; the other two are covered synthetically on Sorceress and Paladin facts."
-evidence: "go test -count=1 -p 1 ./internal/bot (ok, on the worker host); TestInvariantReplayRN6181, TestInvariantDeadNoRespawn, TestInvariantVerdictNoAction, TestInvariantNoStateRead, TestInvTickWritesStallEvent"
+evidence: "go test -count=1 -p 1 ./internal/bot (ok, on the worker host); TestInvariantReplayRN6181, TestInvariantDeadNoRespawn, TestInvariantVerdictNoAction, TestInvariantNoStateRead, TestInvTickWritesStallEvent; verified offline 2026-12-25 (verifysprint): go test -p 1 -run 'TestInvariantReplayRN6181|TestInvariantDeadNoRespawn|TestInvariantVerdictNoAction|TestInvariantNoStateRead|TestInvTickWritesStallEvent' ./internal/bot ok; merge 499088e2e1"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"

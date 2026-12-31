@@ -38,7 +38,7 @@ owns:
   - "internal/watch/returnscreen.go"
   - "docs/live1.md"
   - "docs/town.md"
-evidence: "go vet + go test -p 1 internal/town, internal/watch, internal/bot, internal/goals on the worker host at nice 19; offline only"
+evidence: "go vet + go test -p 1 internal/town, internal/watch, internal/bot, internal/goals on the worker host at nice 19; offline only | 2026-12-24 verifybatch1, tip 8c98abb7e5: P2 and S2: 0 'NPC paid' lines and 0 EvRewardPaid in the board.jsonl; not shown, stays Verify"
 result: "Town chores now go through Runner.townChores: when the held-reward set (claim: player quests cleared) shrinks across a chore run, one goals.EvRewardPaid per quest is emitted; the watch bridge posts one feed line from the whyline.json feed template ('<NPC> paid your reward for <quest> while healing.', NPC name from the questspec step target, quest title from the quest table) and the away log adds a reward_paid event shown as a Reward paid moment on the return card. No class or NPC literal in Go. Tests on Paladin and Sorceress (one event with a reward paid, none without; heal path unchanged). NOT verified live (whether the heal pays the reward is live1 L4, unverified). Cleanup 2026-12-20: stays Verify; no EvRewardPaid event found in the 46 board logs."
 exclusive: []
 contracts: []
@@ -59,3 +59,5 @@ Why: owner decision 2026-12-07 (popup): the hero heals at the reward NPC wheneve
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): P2 and S2: 0 'NPC paid' lines and 0 EvRewardPaid in the board.jsonl; not shown, stays Verify

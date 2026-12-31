@@ -69,13 +69,14 @@ var driftQuests = map[int]int{6: 1, 14: 1, 24: 2}
 
 // driftHero levels one hero through a table and returns every problem, the first per kind.
 type driftHero struct {
-	db    *data.DB
-	b     *Build
-	class string
-	p     *d2.Player
-	base  [4]int
-	bonus bool // +skills from gear: +1 to every owned skill, +3 to a skill the hero does not own
-	log   []string
+	db     *data.DB
+	b      *Build
+	class  string
+	p      *d2.Player
+	base   [4]int
+	quests map[int]int // quest skill points by clvl; nil: driftQuests
+	bonus  bool        // +skills from gear: +1 to every owned skill, +3 to a skill the hero does not own
+	log    []string
 }
 
 func newDriftHero(t *testing.T, db *data.DB, b *Build, bonus bool) *driftHero {
@@ -129,7 +130,11 @@ func (h *driftHero) have() Have {
 func (h *driftHero) levelUp(lv int) []Action {
 	h.p.Level = lv
 	h.p.StatPoints += 5
-	h.p.SkillPoints += 1 + driftQuests[lv]
+	q := driftQuests
+	if h.quests != nil {
+		q = h.quests
+	}
+	h.p.SkillPoints += 1 + q[lv]
 	code := ClassCode(h.db, h.p.Class.String())
 	var skills []Action
 	for _, a := range h.b.Plan(h.have(), DBRule(h.db, code), nil) {
@@ -440,6 +445,32 @@ func TestDriftLateQuestPointIsNotDrift(t *testing.T) {
 		bad := append(append([]string{}, plain[:qi]...), last)
 		if d := b.Drift(have(bad, 1)); !strings.Contains(d, last) {
 			t.Errorf("%s: drift to %s not flagged: %q", name, last, d)
+		}
+	}
+}
+
+// A quest skill point that comes late (task builddrift3, Earned arms 2026-12-23: Radament not done at clvl 16) leaves a
+// table skill whose prerequisite only a quest row lists: the planner buys the prerequisite out of the level point
+// (Howl for Taunt) and the table's own point for it is paid already. That is not drift: the invariant row build-drift
+// fired on it for the Barbarian every level from 16 to 19. (The Paladin line of the same card, Charge held by the
+// points desk while Zeal goes in, is the desk's: internal/points.)
+func TestPrerequisiteBoughtBeforeItsQuestPointIsNotDrift(t *testing.T) {
+	geartest.Need(t)
+	db := driftDB(t)
+	b, err := LoadBuild("sololeveling_barbarian_start", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	hero := newDriftHero(t, db, b, false)
+	hero.quests = map[int]int{5: 1} // Den of Evil on time, Radament never
+	for lv := 2; lv <= 20; lv++ {
+		hero.levelUp(lv)
+		hv := hero.have()
+		if d := b.Drift(hv); d != "" {
+			t.Errorf("clvl %d: drift: %s", lv, d)
+		}
+		if lv == 16 && hv.Skills["Howl"] != 1 {
+			t.Errorf("clvl 16: want the prerequisite Howl bought for Taunt, have %v", hv.Skills)
 		}
 	}
 }

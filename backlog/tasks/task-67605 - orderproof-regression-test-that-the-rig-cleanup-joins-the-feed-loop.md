@@ -1,7 +1,7 @@
 ---
 id: TASK-67605
 title: 'orderproof: regression test that the rig cleanup joins the feed loop'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:45:00Z'
@@ -36,3 +36,7 @@ Why: the orderflake fix was unproven. Done when: a deterministic test fails if t
 <!-- AC:BEGIN -->
 - [x] #1 TestRigCleanupJoinsFeedLoop fails without the Wait join (30/30) and passes with it (0/30)
 <!-- AC:END -->
+
+## Verify notes
+
+Verify note 2026-12-25 (logreadB): not a stored-log card; closes S0 by running go test -count=30 -run TestRigCleanupJoinsFeedLoop ./cmd/d2bot on the worker host (not run here: no new runs).

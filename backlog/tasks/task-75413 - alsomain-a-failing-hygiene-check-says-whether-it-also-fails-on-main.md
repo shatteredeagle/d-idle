@@ -15,7 +15,8 @@ ordinal: 69234000
 card: "alsomain"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
 branch: agent/alsomain
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: offline
 result: "check.sh runs cardstate, docs_hygiene, knobbudget, pointercount, literalcount through shared(): on failure only, rerun in a throwaway origin/main worktree and print 'also fails on main' or 'only on this branch'. Offline test only, not verified live."

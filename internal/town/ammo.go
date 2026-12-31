@@ -160,6 +160,9 @@ func (t *Town) ammoTodo(s *d2.Snapshot) bool {
 	if len(t.ammoPlan(class, e, codes)) > 0 {
 		return true
 	}
+	if t.meleeExitDue(s, e, pk) {
+		return true
+	}
 	return len(t.equipTodo(class, e, pk)) > 0
 }
 
@@ -183,11 +186,16 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 	launcher := e.Weapon
 	if (bot || starter) && t.ammoPath == "bow" && !e.Launcher() && !t.isPinned(d2.BodyRHand) {
 		for code, u := range pack {
-			if (gear.Equipped{Weapon: code}).Launcher() {
-				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
-				launcher = code
-				break
+			if !(gear.Equipped{Weapon: code}).Launcher() {
+				continue
 			}
+			// A bow worn without arrows cannot shoot and the Javelin is gone: wear it once its ammo is in the pack.
+			if _, ammo, ok := gear.AmmoFor(code); !ok || !hasCode(pack, ammo) {
+				continue
+			}
+			jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
+			launcher = code
+			break
 		}
 	}
 	if (bot || starter) && t.ammoPath == "javelin" && e.Weapon == "" && !t.isPinned(d2.BodyRHand) {
@@ -209,6 +217,25 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 	return jobs
 }
 
+func hasCode(pack map[string]d2.Unit, code string) bool {
+	_, ok := pack[code]
+	return ok
+}
+
+// launcherToWear is true for a pack launcher a bow-path Amazon still has to put on (none worn): selling it just to buy
+// the same Short Bow again for 93 gold wasted the gold of the next arrows (card quivercheck, seed 6719).
+func (t *Town) launcherToWear(s *d2.Snapshot, u d2.Unit) bool {
+	if t.ammoPath != "bow" || s.Player == nil || gear.ClassCode(s.Player.Class.String()) != "ama" {
+		return false
+	}
+	b := t.base(u)
+	if b == nil || !(gear.Equipped{Weapon: b.Code}).Launcher() {
+		return false
+	}
+	e, ok := t.gearOf(s)
+	return ok && !e.Launcher()
+}
+
 // buyAmmo visits the act's ammo vendor and buys the AmmoPlan lines, then wears bow and quiver.
 func (t *Town) buyAmmo(ctx context.Context, a *Act, rep *ChoreReport) error {
 	s, err := t.current()
@@ -222,6 +249,11 @@ func (t *Town) buyAmmo(ctx context.Context, a *Act, rep *ChoreReport) error {
 		codes[c] = true
 	}
 	class := s.Player.Class.String()
+	if t.meleeExitDue(s, e, pk) {
+		// Broke with an empty quiver: the bow cannot shoot, so take it off and fight bare-handed for the arrow gold
+		// (knob town.ammoMeleeExit). The bow stays in the pack; the visit that can pay the arrows wears it again below.
+		return t.stowLauncher(ctx)
+	}
 	buys := t.ammoPlan(class, e, codes)
 	var first error
 	if len(buys) > 0 {
@@ -254,6 +286,7 @@ func (t *Town) buyFrom(ctx context.Context, a *Act, buys []gear.Purchase, rep *C
 	if err != nil {
 		return err
 	}
+	buys = reserveForAmmo(buys, v.NPC, s.Player.Gold)
 	for _, p := range buys {
 		var it d2.Unit
 		found := false
@@ -279,6 +312,31 @@ func (t *Town) buyFrom(ctx context.Context, a *Act, buys []gear.Purchase, rep *C
 		rep.Bought[t.nameOf(it)]++
 	}
 	return nil
+}
+
+// purchaseCost is the vendor's asking price for a purchase line (game.exe formula, docs: internal/data/price.go).
+func purchaseCost(npc int, p gear.Purchase) int {
+	b, ok := gear.BaseByCode(p.Code)
+	if !ok {
+		return 0
+	}
+	quiver := gear.IsA(b.Type, "bowq") || gear.IsA(b.Type, "xboq")
+	return (&data.ItemBase{Cost: b.Cost}).BuyPrice(data.PriceFacts{Quiver: quiver, Qty: p.Qty}, data.VendorBuyMult(npc), false)
+}
+
+// reserveForAmmo drops a launcher line that gold cannot pay together with the ammo behind it. Card quivercheck (bot
+// logs seeds 6718 and 6719): the Amazon bought a Short Bow at 162 gold, kept 69, could not afford the 81 gold Arrows
+// and wore a bow that cannot shoot ("launcher without quiver"). A launcher is bought only with its ammo money in hand.
+func reserveForAmmo(buys []gear.Purchase, npc, gold int) []gear.Purchase {
+	need, launcher := 0, false
+	for _, p := range buys {
+		need += purchaseCost(npc, p)
+		launcher = launcher || (gear.Equipped{Weapon: p.Code}).Launcher()
+	}
+	if !launcher || gold >= need {
+		return buys
+	}
+	return nil // ammo alone would only strand the gold the launcher needs on the next visit
 }
 
 // wearRanged puts a bought launcher and quiver on, one verified click each (same proof as leveler.doSwap).
@@ -317,9 +375,21 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 	if off == nil {
 		return nil
 	}
-	r, ok := lay.Slots["lArm"]
+	id := off.ID
+	if err := t.liftWorn(ctx, lay, "lArm", id, "left hand item"); err != nil {
+		return err
+	}
+	if err := t.h.ClearCursor(ctx); err != nil {
+		return fmt.Errorf("town: left hand item %d could not go to the pack: %w", id, err)
+	}
+	return nil
+}
+
+// liftWorn clicks the worn item id in layout slot onto the cursor and waits until it is there.
+func (t *Town) liftWorn(ctx context.Context, lay *panel.Layout, slot string, id uint32, what string) error {
+	r, ok := lay.Slots[slot]
 	if !ok {
-		return fmt.Errorf("town: no screen position for slot lArm")
+		return fmt.Errorf("town: no screen position for slot %s", slot)
 	}
 	c := r.Center()
 	if err := t.e.In.MoveMouse(c.X, c.Y); err != nil {
@@ -329,7 +399,6 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 	if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
 		return err
 	}
-	id := off.ID
 	_, done, err := t.h.Wait(ctx, 2*time.Second, func(s *d2.Snapshot) bool {
 		return s.Inventory.Cursor != nil && s.Inventory.Cursor.ID == id
 	})
@@ -337,10 +406,7 @@ func (t *Town) shelveOffhand(ctx context.Context, s *d2.Snapshot, lay *panel.Lay
 		return err
 	}
 	if !done {
-		return fmt.Errorf("town: left hand item %d did not come to the cursor", id)
-	}
-	if err := t.h.ClearCursor(ctx); err != nil {
-		return fmt.Errorf("town: left hand item %d could not go to the pack: %w", id, err)
+		return fmt.Errorf("town: %s %d did not come to the cursor", what, id)
 	}
 	return nil
 }
@@ -407,6 +473,13 @@ func (t *Town) wantsBow(s *d2.Snapshot) bool {
 	if t.ammoPath != "bow" || s.Player.Class != d2.Amazon || s.Player.Gold < bowTripGold {
 		return false
 	}
+	kit := 0
+	for _, p := range gear.StartPurchases(s.Player.Class.String(), t.ammoPath) {
+		kit += purchaseCost(154, p) // the bow is bought only together with its arrows (reserveForAmmo)
+	}
+	if s.Player.Gold < kit {
+		return false
+	}
 	e, ok := t.gearOf(s)
 	if !ok || e.Launcher() || !(t.botGear() || t.starterWeapon(s.Player.Class.String(), e)) {
 		return false
@@ -417,4 +490,95 @@ func (t *Town) wantsBow(s *d2.Snapshot) bool {
 		}
 	}
 	return true
+}
+
+// meleeExitOn is true when the broke-start melee exit applies to this hero's class and gear policy (knob
+// town.ammoMeleeExit, supplypolicy.json meleeExit): a bow-path hero of a class whose row opts in, on bot-decided gear
+// with the weapon hand not pinned by the player.
+func (t *Town) meleeExitOn(class d2.Class) bool {
+	row, ok := supplyRows[class.String()]
+	return t.tune().AmmoMeleeExit != 0 && ok && row.MeleeExit &&
+		t.ammoPath == "bow" && t.botGear() && !t.isPinned(d2.BodyRHand)
+}
+
+// meleeExitDue says the launcher must come off now: a launcher worn with no round to shoot, no ammo in the pack and
+// gold, purse plus stash, under the vendor price of the restock. A Javelin in the pack does not hold the exit back:
+// meleeExitOn is bow path only and the start Javelin of the broke start (seeds 6240, 6241) sits there unused.
+// Everything is read, nothing is written (card amameleeexit).
+func (t *Town) meleeExitDue(s *d2.Snapshot, e gear.Equipped, pack map[string]d2.Unit) bool {
+	if s == nil || s.Player == nil || !t.meleeExitOn(s.Player.Class) || !e.Launcher() || ammoRounds(e) != 0 {
+		return false
+	}
+	_, ammo, ok := gear.AmmoFor(e.Weapon)
+	if !ok || hasCode(pack, ammo) {
+		return false
+	}
+	a := ActOfLevel(s.Player.Area)
+	if a == nil {
+		return false
+	}
+	v, vok := gear.VendorForAct(a.No)
+	if !vok {
+		return false
+	}
+	codes := map[string]bool{}
+	for c := range pack {
+		codes[c] = true
+	}
+	plan := t.ammoPlan(s.Player.Class.String(), e, codes)
+	price := 0
+	for _, p := range plan {
+		price += purchaseCost(v.NPC, p)
+	}
+	return price > 0 && s.Player.Gold+s.Player.StashGold < price
+}
+
+// meleeExitHeld is the state after the exit: the knob is on, the weapon hand is empty and the bow waits in the pack.
+// Every visit then runs the ammo chore so the bow goes back on as soon as the arrows are paid.
+func (t *Town) meleeExitHeld(s *d2.Snapshot) bool {
+	if s == nil || s.Player == nil || s.Inventory == nil || !t.meleeExitOn(s.Player.Class) {
+		return false
+	}
+	e, ok := t.gearOf(s)
+	if !ok || e.Weapon != "" {
+		return false
+	}
+	for code := range t.packCodes(s) {
+		if (gear.Equipped{Weapon: code}).Launcher() {
+			return true
+		}
+	}
+	return false
+}
+
+// stowLauncher clicks the worn launcher onto the cursor and puts it in the pack, leaving the weapon hand empty so the
+// basic attack can hit (a bow in hand without arrows swings at nothing; V bot logs of arms 129444 and 129447).
+func (t *Town) stowLauncher(ctx context.Context) error {
+	s, err := t.h.OpenInventory(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = t.h.CloseAll(ctx) }()
+	lay, err := t.layout(s)
+	if err != nil {
+		return err
+	}
+	w := s.Inventory.Equipped(d2.BodyRHand)
+	if w == nil {
+		return nil
+	}
+	if s.Inventory.Cursor != nil {
+		if err := t.h.ClearCursor(ctx); err != nil {
+			return fmt.Errorf("cursor not empty: %w", err)
+		}
+	}
+	id := w.ID
+	if err := t.liftWorn(ctx, lay, "rArm", id, "launcher"); err != nil {
+		return err
+	}
+	t.e.Log.Info("town: broke with an empty quiver, launcher taken off to fight bare-handed", "item", id)
+	if err := t.h.ClearCursor(ctx); err != nil {
+		return fmt.Errorf("town: launcher %d could not go to the pack: %w", id, err)
+	}
+	return nil
 }

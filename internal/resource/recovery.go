@@ -18,6 +18,7 @@ type RecoveryInput struct {
 	Force     bool      // a death streak with an empty purse: start even inside the cooldown
 	StartGold int       // gold when the running recovery started
 	Stalled   bool      // the last recovery ended as stalled (RecoveryCheck reason stallReason)
+	NoPortal  bool      // no town portal source: with LowKit the hero is bare (a new act's arrival), see bareKit
 	LowKit    bool      // KitLow: the healing potions are under the floor (Gate 1 rerun: 6 virtual minutes fighting with none)
 }
 
@@ -39,6 +40,12 @@ const (
 func KitLow(healing int, t Tuning) bool {
 	return t.RecoveryPotionFloor > 0 && healing < t.RecoveryPotionFloor
 }
+
+// bareKit is a hero with no portal and the potions under the floor. The stalled hold (income too low in the old area)
+// does not keep it from farming: a bare hero cannot take the road or flee, the road gate refuses it ("0 healing potions < 2
+// ...; needs 120 more gold", Druid R1 arrival in Act 2), so waiting for the hold to run out is the only alternative to
+// farming, and a stall flag from the previous act says nothing about the new one (SoloLeveling brokeAf never waits).
+func bareKit(in RecoveryInput) bool { return in.NoPortal && in.LowKit }
 
 // KitReason is the End reason of a recovery whose purpose is met: the missing kit is affordable, the same test that
 // keeps a recovery from starting (recoveryEndOnKit; TASK-183: the bar of 500 and the target of 900 are for gear, a
@@ -65,7 +72,7 @@ func RecoveryCheck(in RecoveryInput, t Tuning) RecoveryVerdict {
 			return RecoveryVerdict{Reason: "the missing kit is affordable"}
 		case !in.LastEnd.IsZero() && in.Now.Sub(in.LastEnd) < cool && !in.Force && !in.LowKit:
 			return RecoveryVerdict{Reason: "cooldown"}
-		case in.Stalled && !in.LastEnd.IsZero() && in.Now.Sub(in.LastEnd) < time.Duration(t.RecoveryStallHoldMin)*time.Minute && !in.Force:
+		case in.Stalled && !in.LastEnd.IsZero() && in.Now.Sub(in.LastEnd) < time.Duration(t.RecoveryStallHoldMin)*time.Minute && !in.Force && !bareKit(in):
 			return RecoveryVerdict{Reason: "stalled hold"}
 		}
 		return RecoveryVerdict{On: true, Start: true, Reason: fmt.Sprintf("gold %d < kit %d", in.Gold, t.RecoveryKitGold)}

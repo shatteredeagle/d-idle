@@ -60,7 +60,7 @@ func TestPortalGuardTwoBuilds(t *testing.T) {
 			{"3 weak, new rule allows", 200, guardTargets(3, weak, false), 1, TownPortal},
 			{"1 strong boss, old rule allows", 200, guardTargets(1, boss, true), 0, TownPortal},
 			{"1 strong boss, new rule blocks", 200, guardTargets(1, boss, true), 1, Chicken},
-			{"3 weak at low life, new blocks", 120, guardTargets(3, weak, false), 1, Chicken},
+			{"3 weak at low life, new blocks", 100, guardTargets(3, weak, false), 1, Chicken},
 			{"unknown damage, 3 adjacent: old rule", 200, append(guardTargets(2, weak, false), Target{Dist: 3}), 1, Chicken},
 			{"unknown damage, 1 adjacent: old rule allows", 200, []Target{{Dist: 3}}, 1, TownPortal},
 		}

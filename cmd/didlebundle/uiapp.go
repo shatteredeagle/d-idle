@@ -135,7 +135,8 @@ func (d deps) openUI(base, tokenFile string) bool {
 	}
 	addr := base
 	vars := []string{"DIDLE_UI_ADDR=" + addr, "DIDLE_UI_TOKEN_FILE=" + tokenFile}
-	name, args, env := app, []string(nil), append(append([]string(nil), d.Environ...), vars...)
+	stamp := stampVars()
+	name, args, env := app, []string(nil), withStamp(append(append([]string(nil), d.Environ...), vars...), stamp)
 	dir := filepath.Dir(app) // libs and data sit next to the binary
 	if goos == "linux" {
 		if lr := CheckLibs(app, filepath.Join(dir, "lib"), d.Getenv("LD_LIBRARY_PATH"), systemDirs()); !lr.OK() {
@@ -146,6 +147,9 @@ func (d deps) openUI(base, tokenFile string) bool {
 		dir = ""
 		// open(1) activates a running copy instead of starting a second window. --env needs macOS 10.15 or later (S: man page).
 		name, args, env = "open", []string{"-a", app, "--env", vars[0], "--env", vars[1]}, nil
+		for _, kv := range stamp {
+			args = append(args, "--env", kv)
+		}
 	}
 	run := d.RunUI
 	if run == nil {

@@ -224,6 +224,15 @@ def delta(res, base_res, enforce_clock=None):
     return blocking, info
 
 
+def worse_summary(blocking, res, base_res, vs):
+    """One line naming each worse metric and its first ten card ids that the fork point does not have (else the first ten of the metric)."""
+    parts = []
+    for k, n, b in blocking:
+        new = [i for i in res[k] if i not in set(base_res[k])] or res[k]
+        parts.append("%s %d > %d (%s%s)" % (k, n, b, " ".join(new[:10]), " ..." if len(new) > 10 else ""))
+    return "this branch makes a metric worse than its fork point with %s: %s" % (vs, "; ".join(parts))
+
+
 def check_delta(a, res, counts, base):
     vs = resolve(a.repo, a.vs)
     if not vs and resolve(a.repo, "main"):
@@ -246,13 +255,14 @@ def check_delta(a, res, counts, base):
         return 0
     now = time.time()
     res = report(a.repo, vs, now)
-    blocking, info = delta(res, base_report(a.repo, mb, now, hist=vs))
+    base_res = base_report(a.repo, mb, now, hist=vs)
+    blocking, info = delta(res, base_res)
     for k, n, b in info:
         print("INFO hygiene %s: %d > %d on %s (clock metric, report-only here)" % (k, n, b, vs))
     for k, n, b in blocking:
         print("WORSE hygiene %s: %d > %d on %s" % (k, n, b, vs))
     if blocking:
-        print("backlog hygiene FAILED: this branch makes a metric worse than its fork point with %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % vs)
+        print("backlog hygiene FAILED: %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % worse_summary(blocking, res, base_res, vs))
         return 1
     print("backlog hygiene ok (no metric worse than the fork point with %s)" % vs)
     return 0

@@ -1,11 +1,13 @@
 ---
 id: TASK-44400
-title: 'act3chain: Act 3 chain bot fixes from decomp77 (part pick-up order, Flail radius, Cube from stash, wrong-level object error, Gidbinn to Ormus)'
-status: Deferred
+title: >-
+  act3chain: Act 3 chain bot fixes from decomp77 (part pick-up order, Flail
+  radius, Cube from stash, wrong-level object error, Gidbinn to Ormus)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'
-updated_date: '2026-12-10T23:00:00Z'
+updated_date: '2026-12-24T22:43:00Z'
 labels:
   - bot
   - bot-fix

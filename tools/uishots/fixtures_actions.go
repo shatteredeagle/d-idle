@@ -303,13 +303,15 @@ func newFxAutomation(dir string) (watch.AutomationDesk, error) {
 	now := time.Now()
 	for _, a := range cat.Automations {
 		switch a.ID {
-		case "auto_quests", "auto_vault_tidy", "auto_merc":
+		case "auto_quests", "auto_vault_tidy", "auto_merc": // vault tidy: the Andariel feat opens it
 			led.Record("Sorc", a.Feat, false, now)
 		case "auto_equip":
 			led.Record("Zapp", a.Feat, false, now)
 		}
 	}
 	g := automation.NewGate(cat, led, func() string { return "Sorc" }, filepath.Join(dir, "switches.json"), func(string) string { return "" })
+	// Vault tidy is a buy row (ADR 0046): the fixture hero has bought it, so the On, Off and Locked rows of the panel stay.
+	g.Bought = func(id string) bool { return id == "auto_vault_tidy" }
 	if fxRefusing() {
 		return fxLockedDesk{g}, nil
 	}

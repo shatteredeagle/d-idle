@@ -96,3 +96,37 @@ func TestMercShareValidation(t *testing.T) {
 		t.Error("merc share 9 passed")
 	}
 }
+
+// Card barbdoor: knob boss.barbDoor gives the Barbarian Andariel row the restock visit and a door potion line of 6; at knob 0 both
+// rows play as before. Two builds (Barbarian, Sorceress): the Sorceress row has no doorKnobPotions and ignores the knob.
+func TestBarbDoorKnob(t *testing.T) {
+	for _, c := range []struct {
+		name      string
+		class     string
+		melee     bool
+		knob      bool
+		potions   int
+		wantVisit bool
+	}{
+		{"barbarian knob 0 short belt", "barbarian", true, false, 3, false},
+		{"barbarian knob 1 short belt", "barbarian", true, true, 5, true},
+		{"barbarian knob 1 belt at the line", "barbarian", true, true, 6, false},
+		{"sorceress knob 1 belt of 3", "sorceress", false, true, 3, false},
+		{"sorceress knob 0 belt of 3", "sorceress", false, false, 3, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			d := &feederDuel{duel: newDuel(250, 1, 12, c.melee)}
+			d.class, d.pos, d.antidotes, d.mercAlive = c.class, Pt{181, 342}, 8, false
+			d.potions = c.potions
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, BarbDoor: c.knob})
+			if err != nil {
+				t.Fatalf("%v %v", err, d.log)
+			}
+			if got := has(res, "restock-visit"); got != c.wantVisit {
+				t.Fatalf("restock-visit %v, want %v (%v)", got, c.wantVisit, res.Phases)
+			}
+		})
+	}
+}

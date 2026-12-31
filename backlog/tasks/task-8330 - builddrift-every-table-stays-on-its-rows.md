@@ -22,6 +22,7 @@ lane_note: "needs-triage: the invariant fires 6 times in the earned Paladin run 
 live_check: "Triage first: the runtime invariant fired in an Earned Paladin run. In the bot log of level.fresh-andariel-b-recert seed 6140 (night-2026-12-18/F, zstd -dc *.bot.log.zst | grep 'invariant build-drift') 6 lines: 'table sololeveling_paladin_start: skills off the first 13 table points: Charge 0 (table 1), Zeal 2 (table 1); next table point clvl 14 Zeal' (clvl 13 to 15). Decide: false positive of the invariant or a real planner drift. Close when an Earned Paladin run on a fixed pin shows 0 such lines (Sorceress seed 3007: 0 lines, already clean)."
 ship: on
 verified: U
+board_note: "2026-12-29 Earned run 129465: absence proof only (0 build-drift lines in 2,278,123 while other invariants fired; the clvl 13-15 zone that failed 2026-12-24 passed). Missing: a positive line per level-up."
 owns:
   - "internal/leveler/plan.go"
   - "internal/leveler/autoalloc.go"
@@ -49,7 +50,7 @@ owns:
   - "internal/bot/invariants_test.go"
   - "docs/leveler.md"
   - "docs/invariants.md"
-evidence: "go test -run TestEveryTableStaysOnItsRows ./internal/leveler (all 66 tables, clvl 2-30, production HaveFor/DBRule/Plan path with start skill and item +skills); go vet + go test -p 1 of internal/leveler, internal/plandata, internal/bot on the worker host at nice 19; Paladin earned logs arm A and B checked offline"
+evidence: "go test -run TestEveryTableStaysOnItsRows ./internal/leveler (all 66 tables, clvl 2-30, production HaveFor/DBRule/Plan path with start skill and item +skills); go vet + go test -p 1 of internal/leveler, internal/plandata, internal/bot on the worker host at nice 19; Paladin earned logs arm A and B checked offline | 2026-12-24 verifybatch1, tip 8c98abb7e5: 'invariant build-drift' still fires: P1 6140 6 lines, P2 6210 (pin 34dbb43e24) 2 lines, S2 Sorceress 6114 0; card closes on 0 hits on a fixed pin, so it looks like a failure for Paladin; not Done, stays Verify for triage"
 result: "Property test over every build table (all classes, SoloLeveling and defaults): before the fix every Sorceress and Necromancer table ran one point ahead (the charstats start skill counted as a table point and as a quest point) and the Fire Ball Sorceress switched to the legacy table at clvl 22-23 (SelectBuild looked at new-table rows to clvl 15 only); primary-blizzard bought Blizzard prerequisites off the table; seven tables put a 20th point into the start skill (refused by the game). Paladin, Amazon, Assassin, Barbarian, Druid tables passed. Fixed: Have.Free (start skill free, QuestPoints too), the planner HOLDS a point whenever the next row is refused (never a later row), SelectBuild checks the whole fresh table, data rows fixed (necromancer summoner guide/sme through their goal files, Raise Skeleton to 19 hard points, tables regenerated; tablerotations golden regenerated for primary-blizzard), runtime hard invariant build-drift (first divergence named, held points not drift). Class-agnostic: start skill from charstats data. Live Paladin earned logs: arm A (paladin-normal30-v2, 17 logs) no drift; arm B (sololeveling_paladin_start) no skill drift. NOT verified live (no run). | Cleanup 2026-12-20 (bclean-verify4): Sorceress half verified live (earned run 3007: 0 drift lines over 2140 minute lines); Paladin earned run 6140 shows the invariant firing, see lane_note."
 exclusive: []
 contracts: []
@@ -70,3 +71,5 @@ Why: owner direction 2026-12-07: in game only a skill's level requirement and pr
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Verify batch 2026-12-24 (verifybatch1, tip 8c98abb7e5): 'invariant build-drift' still fires: P1 6140 6 lines, P2 6210 (pin 34dbb43e24) 2 lines, S2 Sorceress 6114 0; card closes on 0 hits on a fixed pin, so it looks like a failure for Paladin; not Done, stays Verify for triage

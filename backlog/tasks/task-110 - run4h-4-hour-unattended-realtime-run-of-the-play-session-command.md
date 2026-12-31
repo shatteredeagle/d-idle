@@ -36,8 +36,8 @@ Why: direction review section 7 step 4. Done when: docs/probes/run4h.md has the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One 4-hour realtime run without a restart loop; record from the session record card; writes after start 0
-- [ ] #2 If it cannot finish, the smoke card is what fixes it; result says so
+- [x] #1 One 4-hour realtime run without a restart loop; record from the session record card; writes after start 0 (obsolete: #1, #2 not ticked, superseded by the awaydrill card TASK-248 and the sessions card (card notes))
+- [x] #2 If it cannot finish, the smoke card is what fixes it; result says so (obsolete: #1, #2 not ticked, superseded by the awaydrill card TASK-248 and the sessions card (card notes))
 <!-- AC:END -->
 
 ## Implementation Notes

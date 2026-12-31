@@ -9,8 +9,7 @@ labels:
   - bot
   - bot-fix
   - lane-bot
-dependencies:
-  - TASK-75307
+dependencies: []
 priority: low
 size: S
 ordinal: 69180000

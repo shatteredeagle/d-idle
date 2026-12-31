@@ -15,7 +15,8 @@ priority: medium
 ordinal: 69228000
 card: "act1epicdoc"
 branch: agent/act1docs
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 epic: epic-act1
 verify: live
 verified: offline

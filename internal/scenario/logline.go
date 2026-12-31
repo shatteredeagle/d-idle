@@ -110,8 +110,8 @@ func CollectLog(as []Assert, log []byte, virtualMin float64) (lines []LogLine, o
 
 func evalLogLine(a Assert, st State) AssertResult {
 	lo := a.Min
-	if lo == 0 && (a.Max == nil || *a.Max > 0) {
-		lo = 1 // min unset means one line; absence is written max 0
+	if lo == 0 && !a.MinSet && (a.Max == nil || *a.Max > 0) {
+		lo = 1 // min unset means one line (an explicit min 0 allows none); absence is written max 0
 	}
 	want := fmt.Sprintf("log lines /%s/ >= %d", a.Pattern, lo)
 	if a.Max != nil {

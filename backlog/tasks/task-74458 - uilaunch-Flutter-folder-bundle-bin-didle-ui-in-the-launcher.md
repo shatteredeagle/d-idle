@@ -16,11 +16,11 @@ priority: medium
 ordinal: 68763000
 card: "uilaunch"
 branch: agent/uilaunch
-lane: later
-verified: U
+lane: parked
+verified: offline
 evidence: "merged via queue #3264 (commit 5d8ff80, 2026-12-14); not verified live"
 live_check: "on a Linux desktop (DISPLAY set) extract the linux tar of a dry run and start ./didle; success: the didle-ui window opens; with DISPLAY unset the launcher prints the fallback line and serves the browser page"
-lane_note: "kept in Verify (cleanup 2026-12-20): real window launch from a packed bundle has not been run (docs/releases/0.1.10.md Known issues: Linux app NOT VERIFIED)"
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Launcher finds and starts bin/didle-ui/didle-ui[.exe] in its folder on linux/windows, library hint for GTK3/libmpv, browser fallback kept. Offline tests only, not verified live. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: real window launch from a packed bundle has not been run (docs/releases/0.1.10.md Known issues: Linux app NOT VERIFIED) | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: real window launch from a packed bundle has not been run (docs/releases/0.1.10.md Known issues: Linux app NOT VERIFIED)"
+board_note: "agent/uilaunch card merged to origin/main (5d8ff80a49, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

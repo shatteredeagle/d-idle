@@ -1,10 +1,32 @@
 #!/usr/bin/env bash
 # Repo gate: hygiene, Proving Ground smoke (when its paths changed), gofmt, vet. Run from anywhere; exits non-zero on any failure.
-# Usage: tools/ci/check.sh [--hygiene-only]
+# Usage: tools/ci/check.sh [--hygiene-only | --go-only]
+#   --hygiene-only  everything above gofmt and vet (the CI `checks` job).
+#   --go-only       only gofmt and go vet ./... (the CI `test` job; `checks` already ran the hygiene body, card cifast H2).
 set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
+go_gate() {
+  # --- gofmt ---
+  local out
+  out=$(gofmt -l $(git ls-files -co --exclude-standard '*.go') 2>&1)
+  [ -n "$out" ] && bad "gofmt differs:"$'\n'"$out"
+  # --- vet ---
+  # PKGS (go list style, space separated) narrows vet to the scope of tools/ci/ciscope.py; unset means the whole repo.
+  # Build-tag-only packages (tools/rigs/*, //go:build rigs) are dropped from a scoped list: go vet on one fails with 'build constraints exclude all Go files'.
+  local pk=${PKGS:-./...}
+  if [ "$pk" != "./..." ]; then
+    pk=$(python3 -I tools/ci/ciscope.py --filter $pk) || { echo "FAIL: ciscope --filter"; bad "go vet"; return; }
+    [ -n "$pk" ] || { echo "scoped vet: no package with Go files under the default tags"; return; }
+  fi
+  go vet $pk || bad "go vet"
+}
+if [ "${1:-}" = "--go-only" ]; then
+  go_gate
+  [ $fail = 0 ] && echo "go gate ok"
+  exit $fail
+fi
 skipped=0
 skip() { echo "SKIPPED: $* (go is not on PATH)"; skipped=$((skipped + 1)); }
 summary() { [ "$skipped" = 0 ] || echo "$skipped check(s) SKIPPED: go is not on PATH, the result is partial"; }
@@ -15,6 +37,7 @@ scope=$(python3 -I tools/ci/checkscope.py 2>/dev/null); [ "$scope" = light ] || 
 echo "check scope: $scope"
 selftest() { [ "$scope" = full ] || return 0; python3 -I "$1" >/dev/null 2>&1 || bad "$1"; }
 python3 -I tools/ci/test_checkscope.py >/dev/null 2>&1 || bad "tools/ci/test_checkscope.py"
+python3 -I tools/ci/test_ciscope.py >/dev/null 2>&1 || bad "tools/ci/test_ciscope.py"
 
 # Files to inspect: tracked plus untracked-not-ignored (so it works before commit).
 files() { git ls-files -co --exclude-standard -z; }
@@ -40,8 +63,9 @@ shared() {
 }
 
 # --- hygiene: never ship Blizzard bytes or secrets (gotcha 67) ---
-while IFS= read -r -d '' f; do
-  [ -e "$f" ] || continue
+# One batched `stat -L` over all files (a stat per file was 33 s of a 20k-file tree, card cifast H3); -L and the skip of unreadable
+# paths keep the old `[ -e ]` behaviour.
+while IFS=' ' read -r sz f; do
   case "$f" in
     *.mpq|*.MPQ|*.d2s|*.D2S|*.key|*.KEY) bad "forbidden file type: $f" ;;
     *.dc6|*.DC6|*.dcc|*.DCC|*.dt1|*.DT1) bad "game art file: $f (the watch art is read from the user's install at runtime, docs/paperdoll-art-build.md)" ;;
@@ -51,12 +75,11 @@ while IFS= read -r -d '' f; do
   case "$f" in
     */testdata/*|testdata/*) continue ;;
   esac
-  sz=$(stat -c %s "$f")
   [ "$sz" -gt 1048576 ] && bad "file over 1 MB outside testdata: $f ($sz bytes)"
   case "$f" in
     docs/probes/*) [ "$sz" -gt 524288 ] && bad "probe result over 512 KB (cap it: d2drill -cap $f): $f ($sz bytes)" ;;
   esac
-done < <(files)
+done < <(files | xargs -0 stat -L -c '%s %n' 2>/dev/null)
 
 # --- merge-lines.txt of the cards this branch touches must parse (tools/merge_lines_check.py) ---
 python3 tools/merge_lines_check.py --changed || fail=1
@@ -64,8 +87,9 @@ python3 tools/merge_lines_check.py --changed || fail=1
 # --- docs/cards.md is generated and not committed (TASK-116); only check the generator runs ---
 python3 -I tools/backlog/cards_md.py --check || fail=1
 
-# --- drift report as a warning only (tools/backlog/drift.py exits 0): tasks whose status disagrees with git ---
-python3 -I tools/backlog/drift.py --summary || true
+# --- drift report: moved out of the gate (card cifast H3: 85 s on a loaded box, warn only, never failed). Run it by hand or in the
+# nightly: DRIFT=1 tools/ci/check.sh, or python3 -I tools/backlog/drift.py --summary. ---
+[ "${DRIFT:-}" = 1 ] && { python3 -I tools/backlog/drift.py --summary || true; }
 
 # --- card state of this branch's cards (result filled, boxes ticked or partial; tools/backlog/cardstate.py): WARN, CARDSTATE_STRICT=1 fails ---
 shared cardstate python3 -I tools/backlog/cardstate.py
@@ -201,12 +225,7 @@ if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.
 
 [ "${1:-}" = "--hygiene-only" ] && { summary; [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
-# --- gofmt ---
-out=$(gofmt -l $(git ls-files -co --exclude-standard '*.go') 2>&1)
-[ -n "$out" ] && bad "gofmt differs:"$'\n'"$out"
-
-# --- vet ---
-go vet ./... || bad "go vet"
+go_gate
 
 # Opt-in (CROSSBUILD=1): windows+darwin vet/build of the shipped binaries; the full matrix is the ci.yml crossbuild job.
 if [ "${CROSSBUILD:-}" = 1 ]; then tools/ci/crossbuild.sh --quick || fail=1; fi

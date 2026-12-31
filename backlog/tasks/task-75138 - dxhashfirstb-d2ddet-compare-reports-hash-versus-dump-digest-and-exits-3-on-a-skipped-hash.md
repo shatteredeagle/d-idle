@@ -1,7 +1,7 @@
 ---
 id: TASK-75138
 title: 'dxhashfirstb: d2ddet compare reports hash versus dump digest and exits 3 on a skipped hash'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:11:00Z'
@@ -10,13 +10,13 @@ labels:
   - chore
   - lane-lab
 milestone: m-8
-dependencies:
-  - TASK-75137
+dependencies: []
 priority: medium
 ordinal: 69065000
 card: "dxhashfirstb"
 branch: agent/dxhashfirstb
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 owns:
   - "cmd/d2ddet/main.go"

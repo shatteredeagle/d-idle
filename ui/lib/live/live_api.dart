@@ -7,6 +7,7 @@ import 'dart:io';
 import '../data/client.dart';
 import '../data/token.dart';
 import 'action_api.dart';
+import 'loadout_api.dart';
 
 /// One action row of the server (glance needs and quest-board needs): label, route and the body, sent back unchanged.
 class Verb {
@@ -139,7 +140,7 @@ abstract class LiveApi {
   Future<void> post(Verb v);
 }
 
-class HttpLiveApi implements LiveApi, ActionApi {
+class HttpLiveApi implements LiveApi, ActionApi, LoadoutApi {
   HttpLiveApi(this.api, {this.questsReferer = '', String? answerAddr})
     : _answer = answerAddr ?? answerAddrFromEnv();
   final ApiClient api;
@@ -258,7 +259,15 @@ class HttpLiveApi implements LiveApi, ActionApi {
   }
 
   @override
-  Future<ActionReply> send(String path, [Map<String, dynamic>? body]) async {
+  Future<ActionReply> send(String path, [Map<String, dynamic>? body]) =>
+      _onAnswer('POST', path, body ?? const {});
+
+  /// [method] on the answer listener with a JSON [body]; a refusal is a reply, only a network failure throws.
+  Future<ActionReply> _onAnswer(
+    String method,
+    String path,
+    Map<String, dynamic> body,
+  ) async {
     final base = await _answerBase();
     if (base.isEmpty) {
       return const ActionReply(
@@ -266,9 +275,17 @@ class HttpLiveApi implements LiveApi, ActionApi {
         reason: 'the answer address of the bot is not known',
       );
     }
-    final rq = await _rq('POST', path, base: base);
-    rq.headers.contentType = ContentType.json;
-    rq.write(jsonEncode(body ?? const {}));
+    return _reply(await _rq(method, path, base: base), body);
+  }
+
+  Future<ActionReply> _reply(
+    HttpClientRequest rq,
+    Map<String, dynamic>? body,
+  ) async {
+    if (body != null) {
+      rq.headers.contentType = ContentType.json;
+      rq.write(jsonEncode(body));
+    }
     final rs = await rq.close();
     final text = await rs.transform(utf8.decoder).join();
     Object? j;
@@ -277,6 +294,30 @@ class HttpLiveApi implements LiveApi, ActionApi {
     } catch (_) {}
     return ActionReply.parse(rs.statusCode, j);
   }
+
+  @override
+  Future<ActionReply> put(String rev, Map<String, dynamic> file) =>
+      _onAnswer('PUT', '/api/loadout', {'rev': rev, 'loadout': file});
+
+  @override
+  Future<ActionReply> undo(String rev) =>
+      _onAnswer('POST', '/api/loadout/undo', {'rev': rev});
+
+  // The preview is read-only and served on the viewer address like a GET (V loadoutapi.go Handler).
+  @override
+  Future<ActionReply> situations() async =>
+      _reply(await _rq('GET', '/api/loadout/preview'), null);
+
+  @override
+  Future<ActionReply> preview(
+    Map<String, dynamic> file,
+    String preset,
+    Map<String, String> tweaks,
+  ) async => _reply(await _rq('POST', '/api/loadout/preview'), {
+    'loadout': file,
+    'preset': preset,
+    'tweaks': tweaks,
+  });
 
   void close() => _http.close(force: true);
 }

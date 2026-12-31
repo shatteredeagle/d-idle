@@ -1,7 +1,7 @@
 ---
 id: TASK-75460
 title: 'obsdps: log the observed damage rate of the portal guard once per boss fight'
-status: "Verify"
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:47:00Z'
@@ -17,8 +17,8 @@ no_milestone: "instrumentation of merged card threatobs 75267"
 branch: "agent/board-1223c"
 lane: next
 verify: live
-verified: "U"
-result: "merged, not verified live: noteObsDps in internal/combat/obslog.go writes one 'combat obs dps' line per fight (observed, static, known, boss, life) the first time the portal cast guard tests the damage rate; call added in fighter.go; test obslog_test.go; no behaviour change"
+verified: live
+result: "verified in a stored Earned arm (owner decision 2026-12-25, mechanism assert): mechanism line fires in Earned arms: 'combat obs dps' 6845 lines in SXN26709 (night-2026-12-24-AF, Necromancer, pin cae250f5c8, ledger run_label Earned, writes_after_start 0) of which 32 boss:true known:true; 2880 lines (71 boss:true) in SXA26717; fields observed, static, known, boss, life present. 24 boss run lines in SXN26709. Earlier result: merged, not verified live: noteObsDps in internal/combat/obslog.go writes one 'combat obs dps' line per fight (observed, static, known, boss, life) the first time the portal cast guard tests the damage rate; call added in fighter.go; test obslog_test.go; no behaviour change"
 live_check: "an earned run logs 'combat obs dps' lines, one per boss fight with observed, static and known fields"
 started: 2026-12-22
 owns:
@@ -27,7 +27,7 @@ owns:
   - "internal/combat/obslog_test.go"
 exclusive: []
 contracts: []
-evidence: "go test -p 1 ./internal/combat (obslog_test.go, caster and melee builds); merge agent/obsdps on main"
+evidence: "stored log read 2026-12-25: grep -c 'combat obs dps' = 6845/2880, grep boss:true = 32/71; git merge-base --is-ancestor 03c94dc4fc cae250f5c8 yes"
 ---
 
 ## Description
@@ -39,5 +39,5 @@ Fable tracker 75267 has no observable proof in arm logs (lane-lab lightning grou
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 One slog line 'obs dps' (observed dps, static estimate, known, boss) logged once per fight when the cast guard consults ObsDps; no behaviour change
-- [ ] #2 Live check: an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields (live check)
+- [x] #2 Live check: an arm log shows one 'obs dps:' line per boss fight with observed, static and known fields (live check)
 <!-- AC:END -->

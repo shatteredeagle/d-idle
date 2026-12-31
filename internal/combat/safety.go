@@ -132,7 +132,6 @@ type SafetyInput struct {
 	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
 	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
 	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
-	Danger          Danger  // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
 	Tune            env.CombatTuning
 }
 
@@ -213,6 +212,11 @@ func LeaveFallNote(in SafetyInput) (from, to SafetyAction, ok bool) {
 // leaveFallGap is the least time between two leave-fall lines with the same from and to.
 const leaveFallGap = 3 * time.Second
 
+// leaveFallNoneGap is the gap when the next rung is none: the fight goes on with the same verdict every tick for as long as
+// the crowd stays (portal held, no step, cast refused), so one line per 30 s states it; it changes nothing the hero does
+// (card leavefall2: 0.5 to 1.2 lines per virtual hour at the 3 s gap).
+const leaveFallNoneGap = 30 * time.Second
+
 // noteLeaveFall writes one 'leave-fall' line when leaveFall changed the crowd verdict (log only). Call it with the
 // input Decide saw.
 func (f *Fighter) noteLeaveFall(in SafetyInput) {
@@ -222,8 +226,12 @@ func (f *Fighter) noteLeaveFall(in SafetyInput) {
 	}
 	k := "leaveFall/" + from.String() + "/" + to.String()
 	now := f.now()
+	gap := leaveFallGap
+	if to == SafetyNone {
+		gap = leaveFallNoneGap
+	}
 	f.diagMu.Lock()
-	if at, seen := f.evidAt[k]; seen && now.Sub(at) < leaveFallGap {
+	if at, seen := f.evidAt[k]; seen && now.Sub(at) < gap {
 		f.diagMu.Unlock()
 		return
 	}
@@ -399,14 +407,16 @@ func decideBase(in SafetyInput) SafetyAction {
 			return TownPortal
 		}
 	}
-	if a, ok := dangerDecide(in, lp, heal, rejuv); ok {
-		return a
-	}
 	if a, ok := crowdDecide(in, lp, heal, rejuv); ok {
 		return a
 	}
 	if a, ok := farCrowdDecide(in, lp, heal, rejuv); ok {
 		return a
+	}
+	// baregold (dark): no potion at all, quiet, a scroll in the pack: a hurt hero goes home instead of walking on at low life
+	// (Barbarian R1 seeds 6713/6714: 8 of 16 deaths were flat low-life walks, 6 with no potion).
+	if t.NoPotionHomePct > 0 && !in.InFight && in.HasPortal && !heal && !rejuv && lp < t.NoPotionHomePct {
+		return TownPortal
 	}
 	if lp < t.DrinkRejuvPct && rejuv && in.RejuvReady {
 		return DrinkRejuv

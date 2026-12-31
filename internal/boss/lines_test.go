@@ -89,7 +89,7 @@ func TestEncounterRowsPaladinSorceress(t *testing.T) {
 		hero Hero
 		want row
 	}{
-		{Hero{Class: "paladin", Melee: true}, row{10, 45, 45, 80, 6}},
+		{Hero{Class: "paladin", Melee: true}, row{10, 45, 45, 80, 1}},
 		{Hero{Class: "sorceress"}, row{10, 40, 45, 0, 1}},
 	} {
 		e, ok, err := pickEncounter("Andariel", tc.hero)
@@ -104,9 +104,9 @@ func TestEncounterRowsPaladinSorceress(t *testing.T) {
 }
 
 // Card necrodoor/necrokit: the door potion line equals the board gate (potions 1, actgates.json) for the classes the
-// unscoped row serves (Amazon, Assassin, Druid); the Necromancer wants 4 (necrokit); the Paladin row keeps 6 on purpose (deaths control of the sorcdoor arms).
+// unscoped row serves (Amazon, Assassin, Druid); the Necromancer wants 4 (necrokit); the Paladin row is 1 too (card paldoor: SoloLeveling has no door potion check; palrepl Earned read 2026-12-25, Andariel killed 5 of 5 fresh Paladin seeds).
 func TestEncounterDoorPotionLine(t *testing.T) {
-	for class, want := range map[string]int{"necromancer": 4, "amazon": 1, "assassin": 1, "druid": 1, "paladin": 6} {
+	for class, want := range map[string]int{"necromancer": 4, "amazon": 1, "assassin": 1, "druid": 1, "paladin": 1} {
 		e, ok, err := pickEncounter("Andariel", Hero{Class: class, Melee: class == "paladin"})
 		if err != nil || !ok {
 			t.Fatalf("%s: ok=%v err=%v", class, ok, err)

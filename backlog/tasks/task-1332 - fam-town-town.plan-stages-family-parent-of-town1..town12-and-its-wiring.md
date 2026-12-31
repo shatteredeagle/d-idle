@@ -1,7 +1,7 @@
 ---
 id: TASK-1332
 title: 'fam-town: town.plan stages family (parent of town1..town12 and its wiring)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-30T00:19:00Z'
@@ -15,7 +15,8 @@ priority: medium
 ordinal: 628000
 card: "fam-town"
 branch: agent/backlogutil
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ship: on
 evidence: umbrella card, children carry the work
 wireframe: n/a

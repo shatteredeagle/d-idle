@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/danger"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/power"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/survival"
@@ -211,7 +212,7 @@ func (w *survivalShadow) judge(s *d2.Snapshot, area int, diff string, potions in
 		alive.Merc.Alive = true
 		with, err1 := build(alive)
 		if err1 == nil {
-			rd := w.led.Revive(survival.ReviveInput{Base: in, With: with, Without: cs, Quote: shadowReviveQuote, Reserve: shadowKitPotions * int(w.p.PotionPrice), Gold: p.Gold})
+			rd := w.led.Revive(survival.ReviveInput{Base: in, With: with, Without: cs, Quote: shadowReviveQuote, Reserve: shadowKitPotions*int(w.p.PotionPrice) + env.DefaultResourceTuning().KitTPGold, Gold: p.Gold})
 			merc = &rd
 			v.MercDead, v.MercRevive, v.MercWhy = true, rd.Revive, rd.Why.Text
 			v.MercGain, v.MercCost, v.MercZone = rd.Gain, rd.Cost, rd.Zone

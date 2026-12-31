@@ -1,0 +1,22 @@
+{
+ "paldoorproof_paladin": {
+  "key": "paldoorproof",
+  "decided": "2026-12-25 (coordinator brief, card paldoorproof TASK-75791)",
+  "registered_before_any_run": true,
+  "claim": "Paired Paladin Andariel proof of encounter pullMinPotions 6 (control tree fb741989af, main without paldoor) versus 1 (treatment tree 9c73a3a704 or later main): same row level.fresh-andariel-b-palrepl, same engine pin, Earned, writes after start 0. A seed spent on one tree is spent for the other, so each arm gets its own three seeds.",
+  "seeds": {
+   "paladin_control": [
+    6741,
+    6742,
+    6743
+   ],
+   "paladin_treatment": [
+    6744,
+    6745,
+    6746
+   ]
+  },
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED",
+  "note": "The row level.fresh-andariel-b-palrepl keeps its own matrix seeds (6393-6397); the proof passes these seeds per run (runner seed override) and does not edit the row. Checked never run: absent from every data/seeds register, from git grep of origin/main (as a whole word), from git log --all -G (only hit is a tick counter in a recorded d2d trace, not a seed), from every file or dir name under the andyrecert and tick caches, and from every worktree data/backlog/provingground tree."
+ }
+}
