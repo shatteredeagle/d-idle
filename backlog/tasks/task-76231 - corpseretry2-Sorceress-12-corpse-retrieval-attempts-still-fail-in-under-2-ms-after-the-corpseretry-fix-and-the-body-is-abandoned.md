@@ -15,7 +15,7 @@ ordinal: 69547000
 card: "corpseretry2"
 serves: "player:the hero fetches its body after dying in Stony Field"
 no_milestone: "bug card from lab lane run, no initiative fits"
-branch: agent/corpseretry2
+branch: agent/corpseretry3
 lane: next
 verified: U
 owns:
