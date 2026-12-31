@@ -25,7 +25,7 @@ func TestInterpretLiveWords(t *testing.T) {
 		w    uint16
 		want Status
 	}{
-		{0x0000, Needed}, {0x0001, Done}, {0x8001, Done}, {0x800e, Started}, {0x8002, Needed}, {0x0001 | 0x0002, Done}, {0x000c, Started}, {0x0010, Started}, {0x0004, Started}, {0x1000, Needed},
+		{0x0000, Needed}, {0x0001, Done}, {0x8001, Done}, {0x800e, Started}, {0x8002, Started}, {0xa022, Started}, {0x0001 | 0x0002, Done}, {0x000c, Started}, {0x0010, Started}, {0x0004, Started}, {0x1000, Needed},
 	}
 	for _, c := range cases {
 		if got, _ := Interpret(c.w); got != c.want {

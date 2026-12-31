@@ -22,7 +22,7 @@ var questStates = map[string]uint16{
 	"clear":   0,
 	"started": saves.QStarted | saves.QLeftTown, // like Testy's word 1 (0x000c)
 	"pending": saves.QStarted | saves.QRewardPending,
-	"done":    saves.QRewardGranted | saves.QCompletedEarly, // what saves.Difficulty.Done() tests (U)
+	"done":    saves.QRewardGranted | saves.QCompletedEarly, // what saves.Difficulty.Done() tests (U); no bit 1, so quest.Interpret reads it Done too
 }
 
 var diffNames = map[string]int{"0": 0, "1": 1, "2": 2, "n": 0, "normal": 0, "nm": 1, "nightmare": 1, "h": 2, "hell": 2}

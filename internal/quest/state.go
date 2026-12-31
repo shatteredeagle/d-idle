@@ -35,11 +35,17 @@ const (
 // Radament (word 9, V decomp63 B4): his kill sets bits 1, 5, 13 (0x2022), not bit 0; only Atma's thanks sets bit 0.
 func Interpret(w uint16) (st Status, pending bool) {
 	pending = w&saves.QRewardPending != 0
-	// Bit 15 ("completed before") is set by the game on Save and Exit while the reward is still waiting:
-	// 0x800e, 0x8002 (V live, docs/progression/results.md TOWNFIX-1: word 41 reads 0x8002/0xa002 with the
-	// reward unclaimed). Only bit 0 says the reward was taken, so bit 15 with bit 1 set is not Done.
+	// Bit 15 ("completed before") with the reward-pending bit and no bit 0: the reward is still waiting, so it
+	// reads Started+pending (the board maps that to Cleared, the Akara hold needs it). Only bit 0 says the reward
+	// was taken. VERIFIED LIVE only for word 41 (the Akara respec word, 0x8002/0xa002, TOWNFIX-1); that a QUEST
+	// word becomes 0x800e after Save and Exit is UNVERIFIED (seen in the board.akara-reward-held run, where the
+	// setup wrote 0x000e and the first bot read was 0x800e, bot.log line 18).
 	switch {
-	case w&saves.QRewardGranted != 0, w&saves.QCompletedEarly != 0 && !pending:
+	case w&saves.QRewardGranted != 0:
+		return Done, pending
+	case w&saves.QCompletedEarly != 0 && pending:
+		return Started, pending
+	case w&saves.QCompletedEarly != 0:
 		return Done, pending
 	case w&(saves.QStarted|saves.QLeftTown|saves.QEnteredArea) != 0:
 		return Started, pending

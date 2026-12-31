@@ -23,9 +23,12 @@ verified: U
 owns:
   - "internal/quest/state.go"
   - "internal/quest/quest_test.go"
+  - "internal/saves/progress.go"
+  - "internal/task/den_claim_test.go"
+  - "internal/cheat/save_progress.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: Interpret reads bit 15 with bit 1 set and bit 0 clear as not done (0x800e = started, pending); the game sets bit 15 on Save and Exit while a reward waits (V live TOWNFIX-1 0x8002/0xa002)"
+result: "merged, not verified live: Interpret reads bit 15 with bit 1 set and bit 0 clear as Started+pending (0x800e, 0x8002, 0xa022); only word 41 (Akara respec) is verified live to carry bit 15 with bit 1 (TOWNFIX-1); that a quest word does so after relaunch is unverified (board.akara-reward-held first read 0x800e)"
 ---
 
 ## Description
