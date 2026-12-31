@@ -1597,6 +1597,25 @@ func (r *Runner) gotoDeathArea(ctx context.Context, area int) error {
 			return r.refuse(fmt.Errorf("%w: %s (%d): route guard (%s)", errAreaGated, r.areaName(area), area, why))
 		}
 	}
+	// A retry after an attempt that ended in the field starts here with the hero outside town: BackToField only works from
+	// town and would fail the same way every try (lane-lab rerun 2026-12-31: "BackToField called outside town (area 4)").
+	// Continue from where the hero stands instead.
+	if s := r.poll(); s != nil && s.Player != nil && !s.Player.InTown() {
+		if s.Player.Area == area {
+			return nil
+		}
+		r.e.Log.Info("corpse: not in town, travelling from the field", "from", s.Player.Area, "area", area)
+		var terr error
+		for try := 0; try < 2; try++ {
+			if terr = r.travelTo(ctx, area); terr == nil || ctx.Err() != nil {
+				break
+			}
+		}
+		if terr != nil {
+			return fmt.Errorf("corpse run from the field: %w", terr)
+		}
+		return nil
+	}
 	r.cpRoute(r.latest(), area) // checkpoint first when its record is usable, else the waypoint (checkpoint.go)
 	if r.preferWaypointRun(area) {
 		r.e.Log.Info("corpse: waypoint and walk instead of the town portal", "area", area)
