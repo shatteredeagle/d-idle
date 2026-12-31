@@ -1,7 +1,7 @@
 ---
 id: TASK-76234
 title: 'manatrip2: mana trips buy nothing 65 to 72 percent of the time and run 2 to 4 times more often, gates ask under 25 percent and down 25 percent'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T16:48:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. Root cause U (no logs offline): the empty-mana-belt trip (beltTrigger) bought only MPFirst=2 once the free heal refilled the pool, so the belt emptied again within minutes (more trips, more back-offs); the mana trip line also counted scroll, repair and healing visits as bought 0. Fix: a caster with no mana potion skips the heal shrink; visits that never wanted mana no longer log. Lab read to prove: fable24-read.py on a sorc-b group, bought0 share under 25 percent, manatrip/vh 25 percent below the old pin."
 evidence: "go test on the worker host -p 1 ./internal/town ok (akaraheal_test, manatriplog_test)"
+updated_date: '2026-12-31 22:40'
 ---
 
 ## Description
