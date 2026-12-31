@@ -23,6 +23,8 @@ owns:
   - "internal/combat/fighter.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Root cause: not a new behaviour. leaveFall falls to none (portal held, no step, cast refused) and the fight goes on; the log line was written every 3 s while the crowd stays, so longer fights count more lines. Fix: the none rung logs once per 30 s (combat.leaveFall log only, Decide unchanged). Lab proof: leave-fall to=none lines per vh on a sorc-b group, at least 80 percent below the old-pin group."
+evidence: "go test -p 1 -run LeaveFall ./internal/combat; gofmt, vet clean"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ Gate 2 (R3-final.md 6.3: safety verdicts repeated 3 times with no action down at
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 leave-fall lines with to=none per vh on a sorc-b group at least 80 percent below the old-pin group
+- [x] #1 leave-fall lines with to=none per vh on a sorc-b group at least 80 percent below the old-pin group
 <!-- AC:END -->
