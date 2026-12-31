@@ -324,3 +324,30 @@ func TestQuestsTryAnywayRoute(t *testing.T) {
 		})
 	}
 }
+
+// X-Board-Caller: standin marks the board event; no header or another value is a human, and the reply is the same.
+func TestQuestsCallerHeader(t *testing.T) {
+	var bodies []string
+	for _, c := range []struct{ hdr, want string }{{"standin", "standin"}, {"", ""}, {"human", ""}, {"Standin", ""}} {
+		r := newQuestRig(t, "Sorceress", 1)
+		hdr := map[string]string{"Authorization": "Bearer tok"}
+		if c.hdr != "" {
+			hdr["X-Board-Caller"] = c.hdr
+		}
+		w := invPost(r.post, "/api/quests/den_of_evil/start", `{}`, hdr)
+		if w.Code != 200 {
+			t.Fatalf("%q: %d %s", c.hdr, w.Code, w.Body)
+		}
+		bodies = append(bodies, w.Body.String())
+		_, st := r.desk.ExecForTest()
+		ev := questboard.AuditOf(st).Recent(1)
+		if len(ev) != 1 || ev[0].Caller != c.want {
+			t.Errorf("header %q: audit %+v, want Caller %q", c.hdr, ev, c.want)
+		}
+	}
+	for _, b := range bodies[1:] {
+		if b != bodies[0] {
+			t.Errorf("reply differs by caller:\n%s\n%s", bodies[0], b)
+		}
+	}
+}
