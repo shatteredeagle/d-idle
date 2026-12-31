@@ -1,7 +1,7 @@
 ---
 id: TASK-76201
 title: 'mercrevprio: merc revive does not eat the potion and scroll kit gold; revive priced against the kit floor'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-30T22:59:00Z'
@@ -41,6 +41,7 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live: revive keeps the kit floor (merc.reviveKitPct 100) and a merc dying within merc.quickDeathSec of a revive, merc.quickDeathCap times, backs off merc.backoffMin minutes; not verified live."
+updated_date: '2026-12-31 00:53'
 ---
 
 ## Description
