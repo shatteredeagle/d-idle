@@ -1363,7 +1363,7 @@ func (t *Town) gearReserve(d d2.Difficulty) (int, error) {
 	if d < 0 || int(d) >= len(gearShopReserve) {
 		return 0, fmt.Errorf("%w: %v", ErrNoGearReserve, d)
 	}
-	return max(gearShopReserve[d], t.reserveGold), nil
+	return max(gearShopReserve[d], t.reserveGold, t.purseFloor), nil
 }
 
 // ShopUpgrade is what ShopUpgrades did: names bought and worn, gold spent, and why a slot was left alone.
@@ -1462,7 +1462,7 @@ func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
 // clvl 9 restock; the armor rows of gearShopReserve are ten to thirty times that).
 const weaponShopReserve = 1000
 
-func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold) }
+func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold, t.purseFloor) }
 
 // weaponTry names a gear shop visit made for a melee weapon: the clvl and the worn main-hand base class.
 type weaponTry struct{ level, worn int }
