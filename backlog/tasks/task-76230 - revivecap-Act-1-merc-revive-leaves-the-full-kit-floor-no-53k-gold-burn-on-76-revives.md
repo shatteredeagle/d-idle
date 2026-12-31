@@ -28,6 +28,7 @@ started: 2026-12-31
 owns:
   - "internal/merc/"
   - "docs/revivecap.md"
+  - "internal/survival/sleconrevive_test.go"
 exclusive: []
 contracts: []
 ---

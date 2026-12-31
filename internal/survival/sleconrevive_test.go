@@ -20,6 +20,7 @@ func previousMerc() merc.Knobs {
 }
 
 func reviveCtx(class string, k merc.Knobs, gold, revives, deaths int) merc.Ctx {
+	k.ReviveKitPct = 0 // these tests pin the cap and the stop bar; the kit floor (card revivecap) has its own tests in internal/merc
 	return merc.Ctx{Gold: gold, Level: 14, PlayerClass: class, Knobs: k, RevivesLastHour: revives, DeathsLastHour: deaths}
 }
 
