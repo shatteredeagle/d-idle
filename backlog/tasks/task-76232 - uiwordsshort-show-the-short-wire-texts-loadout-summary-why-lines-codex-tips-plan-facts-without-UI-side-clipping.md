@@ -25,6 +25,9 @@ owns:
   - "ui/test/"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "card only, not started; worker brief follows"
+result: 'not started: card only'
 ---
 
 ## Description
