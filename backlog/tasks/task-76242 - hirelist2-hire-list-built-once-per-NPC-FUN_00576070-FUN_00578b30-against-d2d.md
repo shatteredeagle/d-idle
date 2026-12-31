@@ -1,7 +1,7 @@
 ---
 id: TASK-76242
 title: 'hirelist2: hire list built once per NPC (FUN_00576070 / FUN_00578b30) against d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T19:16:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/hire-list-once-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 20:56'
 ---
 
 ## Description
