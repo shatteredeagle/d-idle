@@ -490,7 +490,10 @@ tools/provingground/exp/launch.sh  credit-runner  sidecarreap
 tools/provingground/exp/report.py  credit-runner  reportfix
 tools/provingground/exp/report_test.py  credit-runner  reportfix
 tools/provingground/golden  live-agent  act2quests
+tools/provingground/golden/  credit-runner  akararow
+tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/board.json  credit-runner  akararow
 tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
