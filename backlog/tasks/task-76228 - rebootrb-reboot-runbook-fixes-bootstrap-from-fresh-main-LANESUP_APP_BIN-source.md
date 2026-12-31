@@ -23,6 +23,8 @@ owns:
   - "tools/lanes/supervise_test.sh"
 exclusive: []
 contracts: []
+result: "No bootstrap.sh exists; runbook section added (fresh worktree, fetch first). supervise.sh now also reads LANESUP_APP_BIN from the coordinator checkout's local.env; local.env.example names it. Offline verified, not verified on a real reboot."
+evidence: "bash tools/lanes/supervise_test.sh ok; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -33,7 +35,7 @@ Findings from the 2026-12-31 worker-host reboot (coordinator OK 09:25). Done whe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Runbook bootstrap step runs from a fresh origin/main worktree (or fetches first), not the stale main checkout
-- [ ] #2 LANESUP_APP_BIN comes from local.env or the d2-lanewatch unit; local.env.example and runbook name it; post-reboot check no longer warns
-- [ ] #3 supervise_test.sh passes; tools/preflight-local.sh clean
+- [x] #1 Runbook bootstrap step runs from a fresh origin/main worktree (or fetches first), not the stale main checkout
+- [x] #2 LANESUP_APP_BIN comes from local.env or the d2-lanewatch unit; local.env.example and runbook name it; post-reboot check no longer warns
+- [x] #3 supervise_test.sh passes; tools/preflight-local.sh clean
 <!-- AC:END -->

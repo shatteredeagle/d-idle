@@ -182,6 +182,12 @@ grep -c 'do space.new' "$T/app.log" | grep -qx 1 || fail "second space created"
 run stop demo; [ "$RC" = 0 ] || fail "app stop rc $RC: $OUT"
 grep -q 'do space.close {"id":"sp123","confirmed":true}' "$T/app.log" || fail "no space.close"
 unset LANESUP_APP_BIN
+# LANESUP_APP_BIN from a local.env: the tree's own (env.sh), else the coordinator checkout's (fresh worktree case)
+mkdir -p "$T/root" "$T/coord"; rm -rf "$T/state"
+echo "LANESUP_APP_BIN=$T/bin/app" >"$T/root/local.env"
+D2_BOT_DIR=$T/root run start --dry-run demo; echo "$OUT" | grep -q 'space.new' || fail "tree local.env not read: $OUT"
+echo "LANESUP_APP_BIN=$T/bin/app" >"$T/coord/local.env"
+LANESUP_COORD_DIR=$T/coord D2_BOT_DIR=$T/none run start --dry-run demo; echo "$OUT" | grep -q 'space.new' || fail "coordinator local.env not read: $OUT"
 
 # --- tag: stub hc; lane.card / lane.waiting on the lane's claude terminal
 cat >"$T/bin/hc" <<F

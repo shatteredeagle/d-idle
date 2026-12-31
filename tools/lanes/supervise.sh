@@ -39,6 +39,11 @@ STATE=${LANESUP_STATE_DIR:-$TICK/lanesup}
 CLAUDE_BIN=${CLAUDE_BIN:-claude}
 MUX=${LANESUP_MUX_BIN:-}
 APP=${LANESUP_APP_BIN:-}
+# A fresh worktree has no local.env (gitignored); the long-lived checkout's does. Order: environment (the d2-lanewatch unit sets it),
+# this tree's local.env (via env.sh above), then the coordinator checkout's local.env.
+if [ -z "$APP" ] && [ -f "$COORD_DIR/local.env" ]; then
+	APP=$(sed -n 's/^LANESUP_APP_BIN=//p' "$COORD_DIR/local.env" | tail -n 1)
+fi
 AGENTRUN=${LANESUP_AGENTRUN:-$ROOT/tools/agentrun.sh}
 AGENTREAP=${LANESUP_AGENTREAP:-$ROOT/tools/agentreap.sh}
 MAX_SECS=${LANESUP_MAX_SECS:-82800}

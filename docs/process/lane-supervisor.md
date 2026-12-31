@@ -60,6 +60,13 @@ tools/lanes/supervise.sh start --dry-run ops   # print the plan, change nothing
 ```
 Attach to look at a session with the multiplexer (workspace `lane-<lane>`). Tuning variables are listed in the script header; all are optional.
 
+## After a worker-host reboot (runbook)
+There is no `tools/lanes/bootstrap.sh`; the steps are these, from a fresh worktree, never from the long-lived main checkout (it goes stale):
+1. `git fetch origin && git worktree add <wt-base>/<name> -b agent/<name> origin/main`, then work and run the scripts from there.
+2. `LANESUP_APP_BIN` must be set. Sources, first hit wins: the process environment (the d2-lanewatch unit sets it in its `Environment=`), the tree's `local.env`, the coordinator checkout's `local.env` (`supervise.sh` reads that one too, because a fresh worktree has no gitignored `local.env`). Put `LANESUP_APP_BIN=<app>` in `local.env` (template: `local.env.example`) so the post-reboot check stops warning.
+3. `LANESUP_APP_BIN=<app> tools/lanes/supervise.sh start --dry-run <lane>`, then `start <lane>` per lane.
+V offline (`supervise_test.sh`, local.env cases); U on a real reboot.
+
 ## labctl registration (checklist, run by the owner or the lead after starting; NOT run by the agent)
 ```
 labctl owners                      # confirm: dev-workflow
