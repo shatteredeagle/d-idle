@@ -1,0 +1,46 @@
+---
+id: TASK-76213
+title: 'rowdesign: three Proving Ground rows cannot pass as written (lifepct falls, death-retrieve 13 life setup, Sorceress 13 purse selfcheck)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-31T05:12:00Z'
+labels:
+  - bot
+  - bug
+  - lane-lab
+dependencies: []
+priority: medium
+ordinal: 69541000
+card: "rowdesign"
+serves: "evidence"
+no_milestone: "lab row data, no milestone"
+branch: agent/rowdesign
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "lab reruns: senses.target.lifepct.paladin/.sorceress 820-822 and corpse.stonyfield.death-retrieve Paladin 13, Sorceress 13 end GREEN (python3 -I tools/provingground/... run.sh -id ROW -class C -seed S -parallel 1)"
+started: 2026-12-31
+owns:
+  - "tools/provingground/scenarios/senses.json"
+  - "tools/provingground/scenarios/corpse.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+owner unclear: tools/provingground/scenarios/senses.json, corpse.json (commons per lanes.tsv; coordinator settles). Check: lab rerun on main 41b6e57b0e, results ~/.cache/andyrecert/exp-e3-rerun-2026-12-30/<row>-<class>-<seed>/out/results.json. Expected/got: senses.target.lifepct.*: api_falls wants units[target=true].lifePct to fall over replies 0..11, got [100 100 100] or 1 of 12 replies with a number (6 of 6 RED); lane-bot confirmed the API is fine and the target never loses life in the 12 s window, so the row needs a damaging fight or a setup hit. death-retrieve Paladin 13: BLOCKED setup, asked 15% life, read 2% (3 of 109) after 'debug hit 81 -> life=16 mode=4'. death-retrieve Sorceress 13: BLOCKED selfcheck: purse rows in setup-ledger. Frequency 1 of 1 each, 2026-12-30 on 41b6e57b0e, never passed. Suspected: the two scenario files only, no bot code; no fix proposed.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 senses.target.lifepct.paladin/.sorceress 820-822 can pass: the row damages the target (fight or setup hit) or api_falls is loosened
+- [ ] #2 corpse.stonyfield.death-retrieve Paladin 13: setup reaches 15% life (read 2% after debug hit 81 -> life=16)
+- [ ] #3 corpse.stonyfield.death-retrieve Sorceress 13: setup-ledger purse selfcheck passes
+- [ ] #4 Live check: lab reruns: senses.target.lifepct.paladin/.sorceress 820-822 and corpse.stonyfield.death-retrieve Paladin 13, Sorceress 13 end GREEN (python3 -I tools/provingground/... run.sh -id ROW -class C -seed S -parallel 1) (live check)
+<!-- AC:END -->
