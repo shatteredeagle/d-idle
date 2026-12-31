@@ -15,7 +15,7 @@ ordinal: 69541000
 card: "rowdesign"
 serves: "evidence"
 no_milestone: "lab row data, no milestone"
-branch: agent/rowdesign
+branch: agent/rowdesignfix
 lane: next
 verify: live
 verified: U
@@ -27,6 +27,7 @@ started: 2026-12-31
 owns:
   - "tools/provingground/scenarios/senses.json"
   - "tools/provingground/scenarios/corpse.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
