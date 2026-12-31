@@ -372,6 +372,7 @@
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
+| sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -416,6 +417,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
 - aa735ffaa5 12-31 04:34 `Merge agent/apiany-code: Merge branch 'main' into apiany-code` (apiany-code)
 - cf5eaa4ede 12-31 04:32 `Merge branch 'main' into apiany-code` (-)
 - 3d4bd75aca 12-31 04:14 `Merge agent/rowround5: rowround5: row fixes from rerun6 evidence (senses lifepct, corpse death-retrieve, akara reward hold)` (rowround5)
@@ -425,5 +427,4 @@
 - 201a724f93 12-31 01:02 `Merge agent/akararow: Merge branch 'main' into akararow` (akararow)
 - 2c4dc3a761 12-31 01:00 `Merge branch 'main' into akararow` (-)
 - 37a6dcd8cf 12-31 00:52 `Merge agent/rowdesignfix: Merge branch 'main' into rowdesignfix` (rowdesignfix)
-- 7bb3aa552c 12-31 00:49 `Merge branch 'main' into rowdesignfix` (-)
 <!-- statusgen:end -->
