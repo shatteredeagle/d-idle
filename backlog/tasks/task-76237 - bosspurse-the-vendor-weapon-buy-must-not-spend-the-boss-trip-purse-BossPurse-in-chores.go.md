@@ -1,7 +1,7 @@
 ---
 id: TASK-76237
 title: 'bosspurse: the vendor weapon buy must not spend the boss-trip purse (BossPurse in chores.go)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T16:59:00Z'
@@ -33,6 +33,7 @@ owns:
   - "docs/bosspurse.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 21:46'
 ---
 
 ## Description
