@@ -9,7 +9,7 @@ updated_date: '2026-12-31T16:45:00Z'
 labels:
   - bot
   - chore
-  - lane-api
+  - lane-core
 milestone: m-8
 dependencies: []
 priority: medium
@@ -23,6 +23,7 @@ owns:
   - "internal/d2dctl/journal_test.go"
   - "internal/d2dctl/item_verbs.go"
   - "internal/d2dctl/client.go"
+  - "backlog/tasks/task-75138 - dxhashfirstb-d2ddet-compare-reports-hash-versus-dump-digest-and-exits-3-on-a-skipped-hash.md"
 exclusive: []
 contracts: []
 result: "Journal writes 'C <tick> skipped:hash' (and takes no checkpoint) when the hash verb errs and an earlier Caps call listed read.hash; without it today's optional verb. Caps caches its list on the client (no extra wire command, lockstep replays unchanged). UNVERIFIED: the capability name read.hash (no fork build asked). d2ddet half (exit 3, two columns) is lab-lane, not done. Merged, not verified live."
