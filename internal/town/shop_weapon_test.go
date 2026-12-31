@@ -7,7 +7,7 @@ import (
 	"d2lod-bot/internal/d2"
 )
 
-// barbweapon: a clvl 9 Barbarian swinging the starting Hand Axe (3-6) with a few thousand gold, far under the armor
+// barbweapon: a clvl 9 Barbarian swinging the starting Hand Axe (3-6) with 2500 gold, far under the armor
 // reserve, still buys the vendor's better one-hand weapon; the gear chore fires for it ("(not needed)" in the G1 retry).
 func TestShopBuysBetterOneHandWeapon(t *testing.T) {
 	for _, tc := range []struct {

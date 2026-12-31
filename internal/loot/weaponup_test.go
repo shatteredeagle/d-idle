@@ -88,8 +88,11 @@ func TestWeaponUpgradeSecondClass(t *testing.T) {
 	if !weaponKept(t, d2.Paladin, "hax", nil, "scp", d2.QualityNormal) {
 		t.Error("the Paladin did not keep a Scepter over a Hand Axe")
 	}
-	if !weaponKept(t, d2.Sorceress, "hax", nil, "scp", d2.QualityNormal) {
-		t.Error("the rule is class-neutral: the Sorceress keeps a better one-hander too")
+	if weaponKept(t, d2.Sorceress, "hax", nil, "scp", d2.QualityNormal) {
+		t.Error("a class whose skills do not run on a weapon (resource.NeedsWeapon) keeps no melee upgrade")
+	}
+	if !weaponKept(t, d2.Assassin, "hax", nil, "scp", d2.QualityNormal) {
+		t.Error("the Assassin did not keep a better one-hander")
 	}
 }
 

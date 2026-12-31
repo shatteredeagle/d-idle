@@ -30,6 +30,7 @@ owns:
   - "internal/loot/"
   - "internal/town/shop.go"
   - "internal/town/shop_weapon_test.go"
+  - "internal/town/town.go"
   - "docs/barbweapon.md"
 exclusive: []
 contracts: []

@@ -1398,7 +1398,10 @@ func (t *Town) stockUpgrade(s *d2.Snapshot, g gearSlot, stock []d2.Unit, reserve
 				}
 				return 0
 			}
-			reserve = t.reserveGold // a vendor weapon costs a few hundred; the armor reserve would keep a clvl 12 hero from ever buying one
+			if !resource.NeedsWeapon(s.Player.Class) {
+				return best, false // only a class whose skills run on a weapon spends gold on a melee one
+			}
+			reserve = t.weaponReserve() // a vendor weapon costs a few hundred; the armor reserve would keep a clvl 12 hero from ever buying one
 			break
 		}
 		gain = func(u d2.Unit) int {
@@ -1455,14 +1458,34 @@ func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
 	return err == nil && (s.Player.Gold > r || t.weaponShopPossible(s))
 }
 
+// weaponShopReserve is the pack gold a melee weapon purchase leaves for potions and scrolls (U: a round number above a
+// clvl 9 restock; the armor rows of gearShopReserve are ten to thirty times that).
+const weaponShopReserve = 1000
+
+func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold) }
+
+// weaponTry names a gear shop visit made for a melee weapon: the clvl and the worn main-hand base class.
+type weaponTry struct{ level, worn int }
+
+func (t *Town) weaponKey(s *d2.Snapshot) weaponTry {
+	k := weaponTry{level: s.Player.Level, worn: -1}
+	if w := s.Inventory.Equipped(d2.BodyRHand); w != nil {
+		k.worn = w.Class
+	}
+	return k
+}
+
 // weaponShopPossible says whether a vendor could sell the worn one-hand melee weapon's replacement: some one-hand melee
 // base the hero can wear beats it by loot.MinMeleeGain and its worst-case price clears the merc reserve. A guess from the
 // item table (the stock is unknown until the vendor is open); the visit then buys only what the stock really holds.
 func (t *Town) weaponShopPossible(s *d2.Snapshot) bool {
 	db := t.e.Data
+	if tried := t.weaponTried.Load(); tried != nil && *tried == t.weaponKey(s) {
+		return false // this level and this weapon already went to the vendor; the stock rolls on level or area change, not per chore round
+	}
 	g := gearSlots[0]
 	worn := s.Inventory.Equipped(g.body)
-	if db == nil || worn == nil || t.isPinned(g.body) || !t.slotWanted(s.Player, g) {
+	if db == nil || worn == nil || t.isPinned(g.body) || !t.slotWanted(s.Player, g) || !resource.NeedsWeapon(s.Player.Class) {
 		return false
 	}
 	wb := t.base(*worn)
@@ -1470,7 +1493,7 @@ func (t *Town) weaponShopPossible(s *d2.Snapshot) bool {
 		return false
 	}
 	for _, b := range db.Items {
-		if b == nil || b.Cost*gearPricePct/100+t.reserveGold > s.Player.Gold || !loot.MeleeOneHand(db, b) ||
+		if b == nil || b.Cost*gearPricePct/100+t.weaponReserve() > s.Player.Gold || !loot.MeleeOneHand(db, b) ||
 			weaponDamage(b) < weaponDamage(wb)+loot.MinMeleeGain || t.reject(s, g, b) != "" ||
 			b.ReqStr > s.Player.Strength || b.ReqDex > s.Player.Dexterity || b.LevelReq > s.Player.Level {
 			continue
@@ -1503,8 +1526,13 @@ func (t *Town) ShopUpgrades(ctx context.Context) (ShopUpgrade, error) {
 	if a == nil {
 		return out, ErrNotInTown
 	}
-	if s.Player.Gold <= reserve && !t.weaponShopPossible(s) {
+	weaponVisit := t.weaponShopPossible(s)
+	if s.Player.Gold <= reserve && !weaponVisit {
 		return out, nil
+	}
+	if weaponVisit {
+		k := t.weaponKey(s)
+		t.weaponTried.Store(&k)
 	}
 	if err := t.h.CloseAll(ctx); err != nil {
 		return out, err

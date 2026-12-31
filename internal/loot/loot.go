@@ -240,10 +240,22 @@ func (l *Looter) EvaluateWith(u d2.Unit, c Ctx) Verdict {
 	if v.Action != Keep && l.fillsEmptySlot(b, u.Item, c) {
 		return Verdict{Action: Keep, Tier: "A", Prio: 75, Rule: nakedRule, Reason: "empty weapon or body armor slot"}
 	}
+	if v.Action != Keep && v.Action != Stash && u.Item != nil && l.upgradesMelee(b, u.Item, c) {
+		return Verdict{Action: Keep, Tier: "B", Prio: 50, Rule: weaponUpRule, Reason: "one-hand weapon with more base damage than the worn one"}
+	}
 	if v.Action == Drop && c.Gold < l.poorBelow() && l.poorSellable(b, u.Item) {
 		return Verdict{Action: Sell, Tier: "B", Prio: 3, Rule: poorRule, Reason: "poor: junk gear sells for gold", Take: true}
 	}
 	return v
+}
+
+// weaponUpRule names the verdict of a one-hand melee weapon kept because it beats the worn one (card barbweapon). The
+// pickit has no "needed" row for it: an unset Needs counts every need as satisfied, which would keep every weapon.
+const weaponUpRule = "weapon upgrade"
+
+// upgradesMelee is betterMelee for the qualities that are worn on their base damage (normal, superior, magic).
+func (l *Looter) upgradesMelee(b *data.ItemBase, it *d2.Item, c Ctx) bool {
+	return (it.Quality == d2.QualityNormal || it.Quality == d2.QualitySuperior || it.Quality == d2.QualityMagic) && l.betterMelee(b, it, c)
 }
 
 // nakedRule names the verdict of a weapon or body armor kept for an empty slot.
@@ -529,7 +541,10 @@ func (l *Looter) ctxFrom(s *d2.Snapshot) Ctx {
 			}
 		}
 		if l.e.Tune.Resource.BotDecidesGear() {
-			c.WornMelee = l.wornMelee(inv)
+			// Only a class whose skills run on a weapon (resource.NeedsWeapon, the early-gear table) carries the melee need.
+			if resource.NeedsWeapon(s.Player.Class) {
+				c.WornMelee = l.wornMelee(inv)
+			}
 		}
 		if cls := l.e.Data.ClassByName(s.Player.Class.String()); cls != nil {
 			c.Class = cls.Code
@@ -723,8 +738,6 @@ func (n needsOf) Want(kind string, b *data.ItemBase) bool {
 			}
 		}
 		return have < GemKeep
-	case "weaponupgrade":
-		return n.l.betterMelee(b, nil, n.l.ctxFrom(n.s))
 	case "charmroom":
 		return n.freeCells() >= 3
 	case "gold":
