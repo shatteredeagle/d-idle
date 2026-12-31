@@ -368,6 +368,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
+| reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
 | standintap | proposed | - | `internal/watch/questsapi.go`<br>`internal/watch/questsapi_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
@@ -413,6 +414,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e0086fc44a 12-30 20:39 `Merge agent/reflexdrink: Merge branch 'main' into reflexdrink` (reflexdrink)
+- f4d33c6427 12-30 20:37 `Merge branch 'main' into reflexdrink` (-)
 - 3fdfd95432 12-30 20:25 `Merge agent/standintaptap: Merge branch 'main' into standintaptap` (standintaptap)
 - 90ee848e47 12-30 20:23 `Merge branch 'main' into standintaptap` (-)
 - 1d8251c22f 12-30 20:10 `Merge agent/standintap: Merge branch 'main' into standintap` (standintap)
@@ -421,6 +424,4 @@
 - dc8b09ee3b 12-30 19:53 `Merge branch 'main' into mercrevprio` (-)
 - c0dd655ff8 12-30 19:40 `Merge agent/rowfixes: Merge branch 'main' into rowfixes` (rowfixes)
 - 0c440f66b3 12-30 19:38 `Merge branch 'main' into rowfixes` (-)
-- 25356c4e04 12-30 19:22 `Merge agent/setupspawn: Merge branch 'main' into setupspawn` (setupspawn)
-- 1a185f24f1 12-30 19:19 `Merge branch 'main' into setupspawn` (-)
 <!-- statusgen:end -->
