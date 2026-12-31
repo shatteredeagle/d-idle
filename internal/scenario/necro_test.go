@@ -12,12 +12,16 @@ func TestSpawnSetupLines(t *testing.T) {
 		t.Fatal(err)
 	}
 	var lines []string
-	for _, v := range su.Verbs {
+	for _, v := range su.SpawnVerbs {
 		lines = append(lines, v.Line)
 	}
-	all := strings.Join(lines, "|")
-	if !strings.Contains(all, "debug goto 2|debug spawn fallen1 6|debug spawn fallen1 1 unique") {
-		t.Fatalf("spawn comes after the warp, in order: %s", all)
+	if all := strings.Join(lines, "|"); all != "debug spawn fallen1 6|debug spawn fallen1 1 unique" {
+		t.Fatalf("spawn lines in order: %s", all)
+	}
+	for _, v := range su.Verbs {
+		if strings.Contains(v.Line, "debug spawn") {
+			t.Fatalf("spawn must not be in Verbs: %s", v.Line)
+		}
 	}
 	s.Pre.Start = ""
 	if _, err := BuildSetup(s, "Necromancer", 11); err == nil {
@@ -66,8 +70,8 @@ func TestWarpComesBeforeSpawnAndObjects(t *testing.T) {
 		lines = append(lines, v.Line)
 	}
 	all := strings.Join(lines, "|")
-	if !strings.Contains(all, "debug goto 28|debug warp 6 11|debug spawn fallen1 2|debug object add 108") {
-		t.Fatalf("warp after the goto, before spawns and objects: %s", all)
+	if !strings.Contains(all, "debug goto 28|debug warp 6 11|debug object add 108") || len(su.SpawnVerbs) != 1 {
+		t.Fatalf("warp after the goto, before objects; spawn kept apart: %s / %v", all, su.SpawnVerbs)
 	}
 	s.Pre.Start = ""
 	if _, err := BuildSetup(s, "Paladin", 11); err == nil {

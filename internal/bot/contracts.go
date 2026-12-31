@@ -135,6 +135,8 @@ type ChorePlan struct {
 	BufHealing, BufMana int
 	// BossPurse > 0: the gold the visit leaves with when the stash has it (the boss kit, supply profile gold_carry).
 	BossPurse int
+	// StageCasts > 0: the stage kit also buys this many scrolls for the staging casts on top of the door minimum (card bossportals2).
+	StageCasts int
 	// Revive, when set (the merc wiring sets it), runs the merc revive again right after the repair (card mercchores).
 	Revive MercReviver
 }

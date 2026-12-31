@@ -117,7 +117,7 @@ func (a stagedActs) PortalTrip(ctx context.Context) error {
 	if a.k.want != nil {
 		want = max(want, a.k.want()) // the row's carry count plus the merc share (cards stageonce, mercantidote)
 	}
-	rep, err := a.k.town.Chores(ctx, bot.ChorePlan{Reason: "boss stage retreat", Heal: true, Potions: true, Antidotes: want})
+	rep, err := a.k.town.Chores(ctx, bot.ChorePlan{Reason: "boss stage retreat", Heal: true, Potions: true, Antidotes: want, StageCasts: 1})
 	if err != nil {
 		a.g.e.Log.Warn("boss stage trip: chores", "err", err, "skipped", rep.Skipped)
 	}

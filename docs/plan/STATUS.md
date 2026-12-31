@@ -367,7 +367,8 @@
 | gatedoorctx | proposed | - | `internal/bot/gatedoorctx_proposal.md` | - |
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
-| bossportals2 | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/stagecasts_test.go` | - |
+| andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
+| standintap | proposed | - | `internal/watch/questsapi.go`<br>`internal/watch/questsapi_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -412,14 +413,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fdfc0f88b1 12-30 17:01 `Merge agent/tpstage: Merge branch 'main' into tpstage` (tpstage)
-- 096943d545 12-30 16:59 `Merge branch 'main' into tpstage` (-)
-- a2540dc05d 12-30 16:57 `Merge agent/barbswarm: Merge branch 'main' into barbswarm` (barbswarm)
-- d02bad7320 12-30 16:55 `Merge branch 'main' into barbswarm` (-)
-- fe61ed6b31 12-30 16:52 `Merge origin/main into tpstage` (-)
-- dd116d6106 12-30 16:43 `Merge agent/tpkit: Merge remote-tracking branch 'origin/main' into agent/tpkit` (tpkit)
-- fd565ab9e4 12-30 16:43 `Merge remote-tracking branch 'origin/main' into agent/barbswarm` (-)
-- e9b19a0bae 12-30 16:31 `Merge remote-tracking branch 'origin/main' into agent/tpkit` (-)
-- 691d438de8 12-30 15:51 `Merge agent/bossportals2: Merge branch 'main' into bossportals2` (bossportals2)
-- 2908dc6704 12-30 15:49 `Merge branch 'main' into bossportals2` (-)
+- 3fdfd95432 12-30 20:25 `Merge agent/standintaptap: Merge branch 'main' into standintaptap` (standintaptap)
+- 90ee848e47 12-30 20:23 `Merge branch 'main' into standintaptap` (-)
+- 1d8251c22f 12-30 20:10 `Merge agent/standintap: Merge branch 'main' into standintap` (standintap)
+- 286db7fcc4 12-30 20:08 `Merge branch 'main' into standintap` (-)
+- ed57b01f7b 12-30 19:55 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
+- dc8b09ee3b 12-30 19:53 `Merge branch 'main' into mercrevprio` (-)
+- c0dd655ff8 12-30 19:40 `Merge agent/rowfixes: Merge branch 'main' into rowfixes` (rowfixes)
+- 0c440f66b3 12-30 19:38 `Merge branch 'main' into rowfixes` (-)
+- 25356c4e04 12-30 19:22 `Merge agent/setupspawn: Merge branch 'main' into setupspawn` (setupspawn)
+- 1a185f24f1 12-30 19:19 `Merge branch 'main' into setupspawn` (-)
 <!-- statusgen:end -->

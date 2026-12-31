@@ -1139,7 +1139,16 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 	p.KitHealing, p.KitMana = r.routeKit()
 	r.fillPackBuffer(&p, r.latest())
 	p.BossPurse = r.bossPurse()
+	p.stageKit()
 	return p
+}
+
+// stageKit makes a plan that buys antidotes the boss stage kit visit: one scroll for the staging cast on top of the door
+// minimum, so the first staging visit does not skip its portal (card stagecastsplan).
+func (p *ChorePlan) stageKit() {
+	if p.Antidotes > 0 {
+		p.StageCasts = 1
+	}
 }
 
 // withRouteKit adds the route guard kit to a plan that buys potions and names none: the trips the resource policy starts
@@ -1159,6 +1168,7 @@ func (r *Runner) withRouteKit(p ChorePlan) ChorePlan {
 	if p.BossPurse == 0 { // heal and repair trips too: they banked the boss purse back to the carry line (V live 2026-11-25: spent 1439 on a heal trip)
 		p.BossPurse = r.bossPurse()
 	}
+	p.stageKit()
 	return p
 }
 
