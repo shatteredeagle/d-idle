@@ -18,8 +18,8 @@ combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	7db34a7e6d0a
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	cdd11e873aa7
 combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	7f4f868ca349
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	ff18d996097e
-corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	85dbd2acd46e
-corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	bc8144a314a2
+corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	04c22b54890f
+corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	e63988d7f69a
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	27	a8dd143a2516
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	367bbb671ada
@@ -112,5 +112,5 @@ savepoint.corpse-defer	Paladin	12	0	0	Zeal	left	15	13e1ec3f27e5
 savepoint.corpse-defer	Sorceress	12	0	0	Fire Bolt	left	15	4fdac59f07ed
 savepoint.corpse-inplace	Paladin	12	0	0	Zeal	left	15	b0c8971bc2b2
 savepoint.corpse-inplace	Sorceress	12	0	0	Fire Bolt	left	15	ca434972dc07
-senses.target.lifepct.paladin	Paladin	10	0	0	Attack	left	13	22a00ad66cda
-senses.target.lifepct.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	9e0a8beaeefc
+senses.target.lifepct.paladin	Paladin	10	0	0	Attack	left	13	36ce66f6c079
+senses.target.lifepct.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	f9c6f59cce8a
