@@ -20,13 +20,14 @@ branch: agent/barbstats
 lane: next
 verify: live
 verified: offline
-result: "merged, not verified live: default Barbarian table stats follow SL (Str to 61 by clvl 17, then Vit); data only. Audit A2 compared SL with this default table while the G1 sololeveling_barbarian_start table already matched. NOT done: tools/provingground/golden/setup-played.tsv needs 7 Barbarian hash rows regenerated (outside owns)"
+result: "merged, not verified live: default Barbarian table stats follow SL (Str to 61 by clvl 17, then Vit); data only. Audit A2 compared SL with this default table while the G1 sololeveling_barbarian_start table already matched.; setup-played.tsv hash rows regenerated"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "an earned Barbarian run on the default table logs auto-alloc +str at clvl 14-17 and +vit at 22-24"
 started: 2026-12-31
 owns:
   - "internal/plandata/build-barbarian_melee_normal30.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 evidence: "python3 -I stat-column compare of the two tables identical; go test -p 1 -count=1 plandata leveler agency power loot resource bot buildlint buildfile town gear gearscore all ok; prequeue: only setup golden differs (7 hash rows)"
