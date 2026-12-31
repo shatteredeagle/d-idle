@@ -375,6 +375,7 @@
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -419,14 +420,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
+- ff940ff038 12-31 11:56 `Merge branch 'main' into apiwordsshort` (-)
+- f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
+- 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
+- e763b35e06 12-31 11:27 `Merge agent/barbdual: Merge branch 'main' into barbdual` (barbdual)
+- c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
+- f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
 - ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
 - 9a8c43b67e 12-31 09:56 `Merge branch 'main' into akararow2` (-)
 - fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
-- 1071131166 12-31 09:38 `Merge branch 'main' into rowround6` (-)
-- e921b2c1aa 12-31 09:34 `Merge agent/board-1231b: board-1231b: branch key` (board-1231b)
-- c9b454081b 12-31 08:40 `Merge agent/board-1231: board-1231: lanedec-mercdeadhold owner decision (dead merc holds where SoloLeveling does)` (board-1231)
-- 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
-- aa735ffaa5 12-31 04:34 `Merge agent/apiany-code: Merge branch 'main' into apiany-code` (apiany-code)
-- cf5eaa4ede 12-31 04:32 `Merge branch 'main' into apiany-code` (-)
-- 3d4bd75aca 12-31 04:14 `Merge agent/rowround5: rowround5: row fixes from rerun6 evidence (senses lifepct, corpse death-retrieve, akara reward hold)` (rowround5)
 <!-- statusgen:end -->
