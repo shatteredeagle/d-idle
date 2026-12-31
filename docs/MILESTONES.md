@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1869 | 1409 | 0 | 0 | 274 | 0 | 129 | 75% | 2026-12-31 | 600 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
-| m-19 Watch screen and UI | 240 | 217 | 0 | 0 | 14 | 0 | 7 | 90% | 2026-12-31 | 22 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
+| m-19 Watch screen and UI | 240 | 218 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-31 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-15 Town and economy | 83 | 60 | 0 | 0 | 12 | 0 | 8 | 72% | 2026-12-30 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |

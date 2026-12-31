@@ -1,7 +1,7 @@
 ---
 id: TASK-76210
 title: 'standintap: POST /api/quests/<id>/start|try carries the caller, so the board stand-in is distinguishable from a human tap'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T00:52:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live: X-Board-Caller: standin sets Caller=standin on the questboard.AuditEvent of start and try (audit ring and Desk.Record); human unchanged; bot behaviour untouched (the hold is a follow-up card)."
+updated_date: '2026-12-31 01:45'
 ---
 
 ## Description
