@@ -104,6 +104,7 @@ func TestFullKitReserve(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			c := ctx()
 			c.Kit = tc.kit
+			c.Knobs.ReviveKitPct = 0 // these cases pin the rule without the kit floor (merc.reviveKitPct 0)
 			if got, want := GoldNeed(c, 750), 750+tc.kit; got != want {
 				t.Fatalf("empty kit need %d, want %d", got, want)
 			}

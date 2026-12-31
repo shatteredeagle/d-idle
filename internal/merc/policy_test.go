@@ -4,7 +4,9 @@ import "testing"
 
 // ctx is a clvl 12 hero (revive reserve 0, the low band) with a 300 gold kit; the reserve bands have their own test.
 func ctx() Ctx {
-	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HaveTP: true, HavePotions: true, Knobs: DefaultKnobs(), FirstLutVisit: true}
+	k := DefaultKnobs()
+	k.ReviveKitPct = 0 // the shared fixture pins the rule without the kit floor; kitfloor_test.go covers the floor
+	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HaveTP: true, HavePotions: true, Knobs: k, FirstLutVisit: true}
 }
 
 func TestFormulas(t *testing.T) {
