@@ -369,7 +369,6 @@
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | andgatehold | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_test.go` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| standintap | proposed | - | `internal/watch/questsapi.go`<br>`internal/watch/questsapi_test.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -414,6 +413,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fb2f747be 12-30 21:13 `Merge agent/corpseresetlab: Merge branch 'main' into corpseresetlab` (corpseresetlab)
+- f468f595cf 12-30 21:12 `Merge branch 'main' into corpseresetlab` (-)
+- 4023e05f66 12-30 20:54 `Merge agent/standintap: standintap: X-Board-Caller: standin sets Caller on the board start/try audit event (TASK-76210)` (standintap)
 - e0086fc44a 12-30 20:39 `Merge agent/reflexdrink: Merge branch 'main' into reflexdrink` (reflexdrink)
 - f4d33c6427 12-30 20:37 `Merge branch 'main' into reflexdrink` (-)
 - 3fdfd95432 12-30 20:25 `Merge agent/standintaptap: Merge branch 'main' into standintaptap` (standintaptap)
@@ -421,7 +423,4 @@
 - 1d8251c22f 12-30 20:10 `Merge agent/standintap: Merge branch 'main' into standintap` (standintap)
 - 286db7fcc4 12-30 20:08 `Merge branch 'main' into standintap` (-)
 - ed57b01f7b 12-30 19:55 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
-- dc8b09ee3b 12-30 19:53 `Merge branch 'main' into mercrevprio` (-)
-- c0dd655ff8 12-30 19:40 `Merge agent/rowfixes: Merge branch 'main' into rowfixes` (rowfixes)
-- 0c440f66b3 12-30 19:38 `Merge branch 'main' into rowfixes` (-)
 <!-- statusgen:end -->
