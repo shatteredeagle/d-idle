@@ -37,6 +37,7 @@ owns:
   - "cmd/d2bot/mercwire.go"
   - "cmd/d2bot/mercwire_test.go"
   - "cmd/d2bot/survivalwire.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 result: "merged, not verified live: revive keeps the kit floor (merc.reviveKitPct 100) and a merc dying within merc.quickDeathSec of a revive, merc.quickDeathCap times, backs off merc.backoffMin minutes; not verified live."
