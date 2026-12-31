@@ -29,6 +29,7 @@ started: 2026-12-31
 owns:
   - "internal/resource/potion.go"
   - "internal/resource/potion_test.go"
+  - "internal/resource/policy_test.go"
   - "docs/barbmana.md"
 exclusive: []
 contracts: []
