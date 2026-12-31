@@ -2196,6 +2196,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uiwordsrerec: re-record the loadout_real fixture from a live bot (short loadout wording) (TASK-76235, merged 2026-12-31, acceptance 0 of 1): not started: card only <!--sg:agent/uiwordsfollow-->
 - agent/lab-cards-2026-12-31b: leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read (merged 2026-12-31) <!--sg:agent/lab-cards-2026-12-31b-->
 - tunesheet: per-class tunable sheet (R3 4.2 row 7, trigger met by merge 2026-12-25) (TASK-76239, merged 2026-12-31, acceptance 0 of 1): card only: not started; not verified live <!--sg:agent/coord-1231b-->
+- corpseretry2: Sorceress 12 corpse retrieval attempts still fail in under 2 ms after the corpseretry fix and the body is abandoned (TASK-76231, merged 2026-12-31, acceptance 0 of 1): merged, not verified live: retrieveCorpse sets Runner.corpseWalk and areaRulesWhyFrom waives the destitute gear gate while it is set (bans and route guard stay); owns widened to geargate.go, loop.go, runner.go, corpsegate_test.go. ... <!--sg:agent/corpseretry3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
