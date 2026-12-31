@@ -289,7 +289,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	// HPFirst. The need comes from resource.ManaNeedFor (the build, else the class), the belt columns from the plan: a build without a mana column has
 	// want[MP] == 0 and shops exactly as before.
 	r := t.e.Tune.Resource
-	manaNeed := resource.ManaNeedFor(s.Player.Class, t.build)
+	manaNeed := resource.ManaNeedAtLevel(s.Player.Class, t.build, s.Player.Level)
 	caster := manaNeed >= 2
 	hpHave := bs.Count[belt.HP] + bs.Count[belt.RV] + belt.PackCount(t.e.Data, s.Inventory, belt.HP)
 	mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)

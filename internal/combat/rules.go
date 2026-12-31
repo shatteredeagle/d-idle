@@ -120,7 +120,7 @@ func PlanForBuildTarget(t Target, c d2.Class, build string, diff d2.Difficulty, 
 		p.Kite = false
 		notes = append(notes, "no kiting (fast/teleport)")
 	}
-	if a&AffixManaBurn != 0 && resource.ManaNeedFor(c, build) > 0 {
+	if a&AffixManaBurn != 0 && resource.ManaNeedAtLevel(c, build, clvl) > 0 {
 		p.KillFirst = true
 		p.ManaReserve = manaBurnReserve
 		p.KeepRange = max(p.KeepRange, manaBurnSpacing)
