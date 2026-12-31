@@ -413,6 +413,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3fdfd95432 12-30 20:25 `Merge agent/standintaptap: Merge branch 'main' into standintaptap` (standintaptap)
+- 90ee848e47 12-30 20:23 `Merge branch 'main' into standintaptap` (-)
 - 1d8251c22f 12-30 20:10 `Merge agent/standintap: Merge branch 'main' into standintap` (standintap)
 - 286db7fcc4 12-30 20:08 `Merge branch 'main' into standintap` (-)
 - ed57b01f7b 12-30 19:55 `Merge agent/mercrevprio: Merge branch 'main' into mercrevprio` (mercrevprio)
@@ -421,6 +423,4 @@
 - 0c440f66b3 12-30 19:38 `Merge branch 'main' into rowfixes` (-)
 - 25356c4e04 12-30 19:22 `Merge agent/setupspawn: Merge branch 'main' into setupspawn` (setupspawn)
 - 1a185f24f1 12-30 19:19 `Merge branch 'main' into setupspawn` (-)
-- cced7e404c 12-30 18:55 `Merge agent/stagecastsplan: Merge branch 'main' into stagecastsplan` (stagecastsplan)
-- 9833880733 12-30 18:52 `Merge branch 'main' into stagecastsplan` (-)
 <!-- statusgen:end -->

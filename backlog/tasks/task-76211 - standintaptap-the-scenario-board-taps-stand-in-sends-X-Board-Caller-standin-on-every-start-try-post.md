@@ -1,7 +1,7 @@
 ---
 id: TASK-76211
 title: 'standintaptap: the scenario board-taps stand-in sends X-Board-Caller: standin on every start/try post'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T00:59:00Z'
@@ -24,6 +24,7 @@ owns:
   - "cmd/d2scenario/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 01:23'
 ---
 
 ## Description
