@@ -419,6 +419,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
 - ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
 - 9a8c43b67e 12-31 09:56 `Merge branch 'main' into akararow2` (-)
 - fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
@@ -428,5 +429,4 @@
 - 660350c77c 12-31 04:50 `Merge agent/sensesany: sensesany: senses lifepct rows assert api_any over replies 0..11` (sensesany)
 - aa735ffaa5 12-31 04:34 `Merge agent/apiany-code: Merge branch 'main' into apiany-code` (apiany-code)
 - cf5eaa4ede 12-31 04:32 `Merge branch 'main' into apiany-code` (-)
-- 3d4bd75aca 12-31 04:14 `Merge agent/rowround5: rowround5: row fixes from rerun6 evidence (senses lifepct, corpse death-retrieve, akara reward hold)` (rowround5)
 <!-- statusgen:end -->

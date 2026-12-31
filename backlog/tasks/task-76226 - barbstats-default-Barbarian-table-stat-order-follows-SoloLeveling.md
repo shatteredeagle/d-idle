@@ -1,7 +1,7 @@
 ---
 id: TASK-76226
 title: 'barbstats: default Barbarian table stat order follows SoloLeveling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T15:05:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "python3 -I stat-column compare of the two tables identical; go test -p 1 -count=1 plandata leveler agency power loot resource bot buildlint buildfile town gear gearscore all ok; prequeue: only setup golden differs (7 hash rows)"
+updated_date: '2026-12-31 16:02'
 ---
 
 ## Description
