@@ -305,11 +305,19 @@ func (t *tapper) getJSON(ctx context.Context, path string, out any) error {
 	return json.NewDecoder(resp.Body).Decode(out)
 }
 
-// postRaw posts an empty JSON body to an answer-port route (a needs-row verb) and returns the status line.
-func (t *tapper) postRaw(ctx context.Context, path string) string {
-	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, strings.NewReader("{}"))
+// newPost builds every board post of the stand-in. X-Board-Caller: standin lets the bot tell the stand-in's tap from a
+// human's (card standintaptap); it is set here so no post can miss it.
+func (t *tapper) newPost(ctx context.Context, path string, body io.Reader) *http.Request {
+	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, body)
 	req.Header.Set("Authorization", "Bearer "+t.token)
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Board-Caller", "standin")
+	return req
+}
+
+// postRaw posts an empty JSON body to an answer-port route (a needs-row verb) and returns the status line.
+func (t *tapper) postRaw(ctx context.Context, path string) string {
+	req := t.newPost(ctx, path, strings.NewReader("{}"))
 	resp, err := t.client.Do(req)
 	if err != nil {
 		return "error " + err.Error()
@@ -325,9 +333,7 @@ func (t *tapper) post(ctx context.Context, path, chunk string) string {
 		b["confirm"] = true
 	}
 	body, _ := json.Marshal(b)
-	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, bytes.NewReader(body))
-	req.Header.Set("Authorization", "Bearer "+t.token)
-	req.Header.Set("Content-Type", "application/json")
+	req := t.newPost(ctx, path, bytes.NewReader(body))
 	resp, err := t.client.Do(req)
 	if err != nil {
 		return "error " + err.Error()
@@ -438,9 +444,7 @@ func (t *tapper) choose(ctx context.Context, v boardView, quest, chunk string) s
 			continue
 		}
 		body, _ := json.Marshal(map[string]any{"chunk": chunk, "item": ch.Candidates[0].Item, "nonce": ch.Nonce, "confirm": true})
-		req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+"/api/quests/"+quest+"/choose", bytes.NewReader(body))
-		req.Header.Set("Authorization", "Bearer "+t.token)
-		req.Header.Set("Content-Type", "application/json")
+		req := t.newPost(ctx, "/api/quests/"+quest+"/choose", bytes.NewReader(body))
 		res := "error"
 		if resp, err := t.client.Do(req); err != nil {
 			res += " " + err.Error()
