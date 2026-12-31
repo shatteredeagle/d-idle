@@ -1,7 +1,7 @@
 ---
 id: TASK-76224
 title: 'barbdual: Barbarian wears a second one-hand weapon in the off-hand like SoloLeveling, and the stand-in upgrades the main weapon'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T14:44:00Z'
@@ -32,6 +32,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: go vet ./internal/gear; go test -p 1 ./internal/gear; scratch leveler ChooseGearFor with real tables
+updated_date: '2026-12-31 16:25'
 ---
 
 ## Description
