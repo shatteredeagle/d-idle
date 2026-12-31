@@ -106,3 +106,34 @@ func TestDualWieldSecondWeapon(t *testing.T) {
 		t.Error("unknown build must not need a pair")
 	}
 }
+
+// TestDualWieldFallbackForTablesWithoutMainAttack: the SoloLeveling Barbarian table has no main_attack rows, so the pair
+// rule comes from dualwield.json (class row) and starts at the skill's reqlevel. A Paladin table and an unknown table
+// stay on the shield.
+func TestDualWieldFallbackForTablesWithoutMainAttack(t *testing.T) {
+	fakeTables(t)
+	tab.Skills["Double Swing"] = skillRow{Class: "bar", ReqLevel: 6, ItypeA: []string{"mele"}, ItypeB: []string{"mele"}}
+	const slBarb, slPal = "sololeveling_barbarian_start", "sololeveling_paladin_start"
+	e := Equipped{Weapon: "hax", Offhand: "buc"}
+	pack := []string{"buc", "ssd"}
+	if got := SecondWeapon(slBarb, 9, e, pack); got != "ssd" {
+		t.Errorf("SL barbarian clvl 9: got %q, want the second one-hand weapon over the shield", got)
+	}
+	if got := SecondWeapon(slBarb, 5, e, pack); got != "" {
+		t.Errorf("SL barbarian clvl 5 (Double Swing not learnable): got %q", got)
+	}
+	if got := SecondWeapon(slBarb, 9, e, []string{"buc", "2hs"}); got != "" {
+		t.Errorf("a two-hander must not take the off-hand: %q", got)
+	}
+	for _, b := range []string{slPal, "no_such_build"} {
+		if NeedsPair(b, 20) || SecondWeapon(b, 20, e, pack) != "" {
+			t.Errorf("%s must keep the shield", b)
+		}
+	}
+	if ok, why := SkillUsable("Double Swing", Equipped{Weapon: "hax", Offhand: SecondWeapon(slBarb, 9, e, pack)}); !ok {
+		t.Errorf("Double Swing unusable once the pair is worn: %s", why)
+	}
+	if ok, _ := SkillUsable("Double Swing", e); ok {
+		t.Error("Double Swing must stay unusable with a shield")
+	}
+}
