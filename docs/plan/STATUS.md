@@ -422,6 +422,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 62c7aad108 12-31 17:58 `Merge agent/barbmana: Merge branch 'main' into barbmana` (barbmana)
+- ba273ce1b4 12-31 17:56 `Merge branch 'main' into barbmana` (-)
 - b5f9a0945c 12-31 17:42 `Merge agent/manatrip2: Merge branch 'main' into manatrip2` (manatrip2)
 - fe1712f778 12-31 17:40 `Merge branch 'main' into manatrip2` (-)
 - c0d60ce939 12-31 17:28 `Merge agent/tppos: Merge branch 'main' into tppos` (tppos)
@@ -430,6 +432,4 @@
 - 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
 - 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
 - 196b910259 12-31 16:57 `Merge branch 'main' into rowdesign2` (-)
-- 78fa89e1ae 12-31 16:48 `Merge agent/bosspurse: Merge branch 'main' into bosspurse` (bosspurse)
-- 5c0f28ce47 12-31 16:46 `Merge branch 'main' into bosspurse` (-)
 <!-- statusgen:end -->

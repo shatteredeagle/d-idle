@@ -1,7 +1,7 @@
 ---
 id: TASK-76225
 title: 'barbmana: Barbarian belt hp hp hp mp from clvl 6 like SoloLeveling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T14:52:00Z'
@@ -32,6 +32,7 @@ owns:
   - "docs/barbmana.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 22:56'
 ---
 
 ## Description
