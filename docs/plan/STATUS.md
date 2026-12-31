@@ -375,7 +375,7 @@
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
 | corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
-| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | manatrip2 | proposed | - | `internal/town/chores.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
@@ -423,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- afcfc09629 12-31 16:01 `Merge agent/shrined4: Merge branch 'main' into shrined4` (shrined4)
-- adf6a116df 12-31 15:59 `Merge branch 'main' into shrined4` (-)
-- 634b3ee598 12-31 15:58 `Merge agent/hirelist2: Merge branch 'main' into hirelist2` (hirelist2)
-- bcc67eed9a 12-31 15:56 `Merge branch 'main' into hirelist2` (-)
-- d31b7c83c0 12-31 15:38 `Merge agent/corpseretry4: Merge branch 'main' into corpseretry4` (corpseretry4)
-- f6d3f49d11 12-31 15:37 `Merge branch 'main' into corpseretry4` (-)
-- 60b73eee7f 12-31 15:23 `Merge agent/corpsed2or: Merge branch 'main' into corpsed2or` (corpsed2or)
-- 58f6cfc13f 12-31 15:20 `Merge branch 'main' into corpsed2or` (-)
-- a211d906fe 12-31 15:19 `Merge agent/corpsed2: Merge branch 'main' into corpsed2` (corpsed2)
-- 3fa0204ee2 12-31 15:18 `Merge branch 'main' into corpsed2` (-)
+- 1e812df1a1 12-31 17:08 `Merge agent/leavefall2: Merge branch 'main' into leavefall2` (leavefall2)
+- 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
+- 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
+- 196b910259 12-31 16:57 `Merge branch 'main' into rowdesign2` (-)
+- 78fa89e1ae 12-31 16:48 `Merge agent/bosspurse: Merge branch 'main' into bosspurse` (bosspurse)
+- 5c0f28ce47 12-31 16:46 `Merge branch 'main' into bosspurse` (-)
+- 459e3e8ee7 12-31 16:37 `Merge agent/mipct: Merge branch 'main' into mipct` (mipct)
+- 09c3a247b0 12-31 16:35 `Merge branch 'main' into mipct` (-)
+- 06b50c7a8b 12-31 16:26 `Merge remote-tracking branch 'origin/main' into agent/bosspurse` (-)
+- d9e2f77874 12-31 16:12 `Merge agent/critd1: Merge branch 'main' into critd1` (critd1)
 <!-- statusgen:end -->
