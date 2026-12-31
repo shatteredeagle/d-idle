@@ -1,11 +1,11 @@
 ---
 id: TASK-74640
 title: 'apiwordsshort: one-line short forms of the long wire texts the UI shows'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:12:00Z'
-updated_date: '2026-12-31T16:23:00Z'
+updated_date: '2026-12-31 16:56'
 labels:
   - watch
   - feature
