@@ -1,7 +1,7 @@
 ---
 id: TASK-76227
 title: 'barbweapon: keep a ground one-hand weapon that beats the worn one, and let gearshop buy a better vendor weapon'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-31T15:29:00Z'
@@ -36,6 +36,7 @@ owns:
   - "docs/barbweapon.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-31 17:17'
 ---
 
 ## Description

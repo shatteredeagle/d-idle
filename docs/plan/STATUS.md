@@ -420,6 +420,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 871a446d50 12-31 12:19 `Merge agent/barbweapon: Merge branch 'main' into barbweapon` (barbweapon)
+- 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
 - 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
 - ff940ff038 12-31 11:56 `Merge branch 'main' into apiwordsshort` (-)
 - f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
@@ -428,6 +430,4 @@
 - c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
 - f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
 - ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
-- 9a8c43b67e 12-31 09:56 `Merge branch 'main' into akararow2` (-)
-- fb0b39ff27 12-31 09:40 `Merge agent/rowround6: Merge branch 'main' into rowround6` (rowround6)
 <!-- statusgen:end -->
