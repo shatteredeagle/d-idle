@@ -368,6 +368,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -412,6 +413,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b4356941ba 12-31 00:20 `Merge agent/rowdesign: rowdesign: card for three Proving Ground rows that cannot pass as written` (rowdesign)
 - 6e93a14bbe 12-30 22:57 `Merge agent/questwordbit15: Merge branch 'main' into questwordbit15` (questwordbit15)
 - 4f8f2500fa 12-30 22:55 `Merge branch 'main' into questwordbit15` (-)
 - 7ff4020c14 12-30 22:41 `Merge agent/diffnewgame: Merge branch 'main' into diffnewgame` (diffnewgame)
@@ -421,5 +423,4 @@
 - 96f78c4f21 12-30 21:40 `Merge agent/andgatehold: Merge branch 'main' into andgatehold` (andgatehold)
 - 30a5faaa14 12-30 21:38 `Merge branch 'main' into andgatehold` (-)
 - 5fb2f747be 12-30 21:13 `Merge agent/corpseresetlab: Merge branch 'main' into corpseresetlab` (corpseresetlab)
-- f468f595cf 12-30 21:12 `Merge branch 'main' into corpseresetlab` (-)
 <!-- statusgen:end -->
