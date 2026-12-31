@@ -493,6 +493,7 @@ tools/provingground/golden  live-agent  act2quests
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
+tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/doorbench.json  credit-runner  arenarow
 tools/provingground/scenarios/evidence.json  credit-runner  ckptrows
 tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
@@ -503,6 +504,7 @@ tools/provingground/scenarios/levelfresh.json  live-agent  druidrecert
 tools/provingground/scenarios/manage.json  credit-runner  pgequipfix
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
+tools/provingground/scenarios/senses.json  credit-runner  rowdesign
 tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl

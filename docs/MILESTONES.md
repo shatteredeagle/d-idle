@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1869 | 1409 | 0 | 0 | 274 | 0 | 129 | 75% | 2026-12-31 | 600 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
+| (none) no milestone | 1870 | 1409 | 0 | 0 | 274 | 0 | 130 | 75% | 2026-12-31 | 604 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-19 Watch screen and UI | 240 | 218 | 0 | 0 | 14 | 0 | 6 | 91% | 2026-12-31 | 20 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74640 apiwordsshort |
 | m-21 Bot core and arbiter | 228 | 197 | 0 | 0 | 25 | 0 | 5 | 86% | 2026-12-31 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
 | m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 135 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
