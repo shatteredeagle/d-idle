@@ -26,7 +26,7 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "box 1 needs a lab read (leave-fall to=none lines per vh on a sorc-b group); merged, not verified live"
-result: "merged, not verified live. Root cause: not a new behaviour. leaveFall falls to none (portal held, no step, cast refused) and the fight goes on; the log line was written every 3 s while the crowd stays, so longer fights count more lines. Fix: the none rung logs once per 30 s (combat.leaveFall log only, Decide unchanged). Lab proof: leave-fall to=none lines per vh on a sorc-b group, at least 80 percent below the old-pin group."
+result: "log throttle, no behaviour change, gate NOT passed (owner/coordinator 2026-12-31). leaveFall falls to none (portal held, no step, cast refused) and the fight goes on; the line was written every 3 s while the crowd lasts, now once per 30 s for the none rung (safety.go leaveFallNoneGap). Fabletrack gate 2 stays open until leavefall3 (distinct crowd episodes with no action, potion-not-drunk-for-crowd root cause) passes a real lab read. Not verified live."
 evidence: "go test -p 1 -run LeaveFall ./internal/combat; gofmt, vet clean"
 ---
 
@@ -39,4 +39,6 @@ Gate 2 (R3-final.md 6.3: safety verdicts repeated 3 times with no action down at
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 leave-fall lines with to=none per vh on a sorc-b group at least 80 percent below the old-pin group
+- [ ] #2 (leavefall3) the gate counts distinct crowd episodes with no action, not raw lines; sorc-b group passes it
+- [ ] #3 (leavefall3) potion-not-drunk-for-crowd lines (11-22 vs 2.4-4.6 per vh) get a root cause and a fix or a written reason
 <!-- AC:END -->
