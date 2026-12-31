@@ -123,7 +123,7 @@ func ParsePickit(r io.Reader) (*Pickit, error) {
 			}
 		}
 		switch r.Match.Needed {
-		case "", "potion", "scroll", "tome", "key", "gold", "gem", "runeword", "charmroom":
+		case "", "potion", "scroll", "tome", "key", "gold", "gem", "runeword", "charmroom", "weaponupgrade":
 		default:
 			return fmt.Errorf("pickit rule %q: bad needed %q", r.Name, r.Match.Needed)
 		}

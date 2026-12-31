@@ -1387,8 +1387,19 @@ func (t *Town) stockUpgrade(s *d2.Snapshot, g gearSlot, stock []d2.Unit, reserve
 	switch {
 	case g.slot == "rArm":
 		fam := loot.LauncherFamily(db, wb)
+		if fam == "" && !loot.MeleeOneHand(db, wb) {
+			return best, false // a two-hander or an unreadable weapon stays
+		}
 		if fam == "" {
-			return best, false // only a launcher is upgraded here; melee weapons are the leveler's (internal/leveler/shop.go)
+			// A one-hand melee weapon is replaced by a vendor one-hander with more base damage (card barbweapon).
+			gain = func(u d2.Unit) int {
+				if b := t.base(u); loot.MeleeOneHand(db, b) {
+					return weaponDamage(b) - weaponDamage(wb) - loot.MinMeleeGain + 1
+				}
+				return 0
+			}
+			reserve = t.reserveGold // a vendor weapon costs a few hundred; the armor reserve would keep a clvl 12 hero from ever buying one
+			break
 		}
 		gain = func(u d2.Unit) int {
 			if b := t.base(u); loot.LauncherFamily(db, b) == fam {
@@ -1441,7 +1452,32 @@ func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
 		return false
 	}
 	r, err := t.gearReserve(s.Player.Difficulty)
-	return err == nil && s.Player.Gold > r
+	return err == nil && (s.Player.Gold > r || t.weaponShopPossible(s))
+}
+
+// weaponShopPossible says whether a vendor could sell the worn one-hand melee weapon's replacement: some one-hand melee
+// base the hero can wear beats it by loot.MinMeleeGain and its worst-case price clears the merc reserve. A guess from the
+// item table (the stock is unknown until the vendor is open); the visit then buys only what the stock really holds.
+func (t *Town) weaponShopPossible(s *d2.Snapshot) bool {
+	db := t.e.Data
+	g := gearSlots[0]
+	worn := s.Inventory.Equipped(g.body)
+	if db == nil || worn == nil || t.isPinned(g.body) || !t.slotWanted(s.Player, g) {
+		return false
+	}
+	wb := t.base(*worn)
+	if !loot.MeleeOneHand(db, wb) {
+		return false
+	}
+	for _, b := range db.Items {
+		if b == nil || b.Cost*gearPricePct/100+t.reserveGold > s.Player.Gold || !loot.MeleeOneHand(db, b) ||
+			weaponDamage(b) < weaponDamage(wb)+loot.MinMeleeGain || t.reject(s, g, b) != "" ||
+			b.ReqStr > s.Player.Strength || b.ReqDex > s.Player.Dexterity || b.LevelReq > s.Player.Level {
+			continue
+		}
+		return true
+	}
+	return false
 }
 
 // ShopUpgrades buys, from the open act's gear vendor, a better wearable for each worn slot and puts it on, as long as
@@ -1467,7 +1503,7 @@ func (t *Town) ShopUpgrades(ctx context.Context) (ShopUpgrade, error) {
 	if a == nil {
 		return out, ErrNotInTown
 	}
-	if s.Player.Gold <= reserve {
+	if s.Player.Gold <= reserve && !t.weaponShopPossible(s) {
 		return out, nil
 	}
 	if err := t.h.CloseAll(ctx); err != nil {

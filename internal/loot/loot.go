@@ -75,8 +75,12 @@ type Ctx struct {
 	// player decides gear.
 	WornLauncher    string
 	WornLauncherDmg int
-	Str, Dex        int
-	Class           string
+	// WornMelee is the base damage of the weakest one-hand melee weapon in the hands (the pair weapon counts); 0 when
+	// no such weapon is worn, a two-hander or launcher is, or the player decides gear. A one-hand melee base that beats
+	// it by MinMeleeGain and fits the wearer is kept (need "weaponupgrade", betterMelee).
+	WornMelee int
+	Str, Dex  int
+	Class     string
 }
 
 // Looter is the loot behaviour. Create with New; safe for one goroutine.
@@ -278,6 +282,37 @@ func (l *Looter) fillsEmptySlot(b *data.ItemBase, it *d2.Item, c Ctx) bool {
 		return false
 	}
 	return b.ReqStr <= c.Str && b.ReqDex <= c.Dex && b.LevelReq <= c.CLvl
+}
+
+// wornMelee is the base damage of the weakest weapon held in the main or pair hand, 0 unless the main hand holds a
+// one-hand melee weapon. The weakest counts, so a second weapon is wanted while the pair hand holds a worse one.
+func (l *Looter) wornMelee(inv *d2.Inventory) int {
+	db := l.e.Data
+	w := inv.Equipped(d2.BodyRHand)
+	if w == nil || !MeleeOneHand(db, l.base(w.Class)) {
+		return 0
+	}
+	dmg := BaseDamage(l.base(w.Class))
+	if o := inv.Equipped(d2.BodyLHand); o != nil {
+		if ob := l.base(o.Class); MeleeOneHand(db, ob) {
+			dmg = min(dmg, BaseDamage(ob))
+		}
+	}
+	return dmg
+}
+
+// betterMelee reports whether b is a one-hand melee weapon the wearer can use now (class, strength, dexterity, level)
+// whose base damage beats the worn weapon by MinMeleeGain. Low quality never counts (its damage is cut).
+func (l *Looter) betterMelee(b *data.ItemBase, it *d2.Item, c Ctx) bool {
+	db := l.e.Data
+	if c.WornMelee <= 0 || db == nil || b == nil || b.Quest || !MeleeOneHand(db, b) || it != nil && it.Quality == d2.QualityLow {
+		return false
+	}
+	ty := db.ItemType(b.Type)
+	if ty == nil || ty.Class != "" && ty.Class != c.Class {
+		return false
+	}
+	return b.ReqStr <= c.Str && b.ReqDex <= c.Dex && b.LevelReq <= c.CLvl && BaseDamage(b) >= c.WornMelee+MinMeleeGain
 }
 
 // wearsBetter is the early-game rule for armor: the piece fits the wearer (class, strength, dexterity, level) and its
@@ -493,6 +528,9 @@ func (l *Looter) ctxFrom(s *d2.Snapshot) Ctx {
 				}
 			}
 		}
+		if l.e.Tune.Resource.BotDecidesGear() {
+			c.WornMelee = l.wornMelee(inv)
+		}
 		if cls := l.e.Data.ClassByName(s.Player.Class.String()); cls != nil {
 			c.Class = cls.Code
 		}
@@ -685,6 +723,8 @@ func (n needsOf) Want(kind string, b *data.ItemBase) bool {
 			}
 		}
 		return have < GemKeep
+	case "weaponupgrade":
+		return n.l.betterMelee(b, nil, n.l.ctxFrom(n.s))
 	case "charmroom":
 		return n.freeCells() >= 3
 	case "gold":
