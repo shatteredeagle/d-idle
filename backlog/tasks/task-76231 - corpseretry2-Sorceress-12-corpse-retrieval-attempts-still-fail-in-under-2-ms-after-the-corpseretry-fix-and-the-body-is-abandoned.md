@@ -25,12 +25,13 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/runner.go"
   - "internal/bot/corpsegate_test.go"
+  - "internal/bot/corpseretryheal_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live: retrieveCorpse sets Runner.corpseWalk and areaRulesWhyFrom waives the destitute gear gate while it is set (bans and route guard stay); owns widened to geargate.go, loop.go, runner.go, corpsegate_test.go. Lab command not run."
+result: "merged, not verified live: retrieveCorpse sets Runner.corpseWalk and areaRulesWhyFrom waives the destitute gear gate while it is set (bans and route guard stay); owns widened to geargate.go, loop.go, runner.go, corpsegate_test.go. corpseretry3: death.go healBeforeRetry heals a hurt hero in town before try 2+ and skips the remaining tries if life stays below the resume line (corpseretryheal_test.go, 2 classes). Lab command not run."
 partial: true
 partial_reason: "AC #1 needs the lab command (live game); offline only, not run"
-evidence: "go test -p 1 ./internal/bot ./internal/resource ok; TestCorpseWalkWaivesTheDestituteGate (2 classes)"
+evidence: "go test -p 1 ./internal/bot ./internal/resource ok; TestCorpseWalkWaivesTheDestituteGate (2 classes); TestHealBeforeRetry (Sorceress, Paladin)"
 ---
 
 ## Description
