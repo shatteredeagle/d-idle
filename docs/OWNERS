@@ -313,6 +313,7 @@ internal/combat/fight.go  credit-runner  amakite
 internal/combat/fight.go  credit-runner  missiledodgeretire
 internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
+internal/combat/leavefalllog_test.go  credit-runner  leavefall2
 internal/combat/portalverb.go  credit-runner  portalio
 internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
