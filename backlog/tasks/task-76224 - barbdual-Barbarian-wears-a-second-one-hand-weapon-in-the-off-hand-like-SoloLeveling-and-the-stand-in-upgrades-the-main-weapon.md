@@ -19,8 +19,8 @@ no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/barbdual
 lane: now
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: gear pair rule now covers the SoloLeveling Barbarian tables (dualwield.json); main-weapon upgrade cause found in loot rules (hero lane patch in docs/barbdual.md)"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned G1 Barbarian row where zone-entry lines show a weapon better than the starting one and Double Swing casts with two weapons held"
@@ -32,6 +32,7 @@ owns:
   - "docs/barbdual.md"
 exclusive: []
 contracts: []
+evidence: go vet ./internal/gear; go test -p 1 ./internal/gear; scratch leveler ChooseGearFor with real tables
 ---
 
 ## Description
@@ -42,9 +43,9 @@ Owner go 2026-12-31 (lanedec-barbalign TASK-76223, relayed by the coordinator): 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SL G1 closed in docs/barbdual.md with file:line V tags: SL equips Magic+ Mace/Scepter (str req <=118) into slot 4 then 5 when its tier beats the held item; shield and starting weapon score -1 (no tier line), so the second qualifying weapon replaces the shield
-- [ ] #2 Gear score (stand-in seat only, ADR 0036 item 7; player runs unchanged): for a profile with a dualWield field, a one-hand melee weapon in the off-hand outscores a shield; field lives in classdata profiles.json, no class check in Go
-- [ ] #3 Main-weapon upgrade path fixed or explained: why zone entries show dmg 3-6 at clvl 9 and 12 (no upgrade), with a test that a better dropped or bought one-hand weapon replaces the starting weapon
-- [ ] #4 Double Swing/Frenzy become usable (gear.SkillUsable) once two weapons are held; tests against two builds (Barbarian dual wield and one other class whose off-hand stays a shield)
+- [x] #1 SL G1 closed in docs/barbdual.md with file:line V tags: SL equips Magic+ Mace/Scepter (str req <=118) into slot 4 then 5 when its tier beats the held item; shield and starting weapon score -1 (no tier line), so the second qualifying weapon replaces the shield
+- [x] #2 Gear score (stand-in seat only, ADR 0036 item 7; player runs unchanged): for a profile with a dualWield field, a one-hand melee weapon in the off-hand outscores a shield; field lives in classdata profiles.json, no class check in Go
+- [x] #3 Main-weapon upgrade path fixed or explained: why zone entries show dmg 3-6 at clvl 9 and 12 (no upgrade), with a test that a better dropped or bought one-hand weapon replaces the starting weapon
+- [x] #4 Double Swing/Frenzy become usable (gear.SkillUsable) once two weapons are held; tests against two builds (Barbarian dual wield and one other class whose off-hand stays a shield)
 - [ ] #5 Live check: earned G1 Barbarian row where zone-entry lines show a weapon better than the starting one and Double Swing casts with two weapons held (live check)
 <!-- AC:END -->
