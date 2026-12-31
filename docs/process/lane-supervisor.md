@@ -8,7 +8,7 @@ A lane session (`claude -n lane-<lane>`) or the coordinator session runs interac
 | Item | Value |
 | --- | --- |
 | Lane session | `claude -n lane-<lane>` in `$LANESUP_WT_BASE/lane-<lane>` (default `$HOME/code/d2lod-wt`) |
-| Coordinator session | `claude -n didle-coordinator` in `$LANESUP_COORD_DIR` (default `$HOME/code/d2lod-bot`) |
+| Coordinator session | `claude -n didle-coordinator` in `$LANESUP_COORD_DIR` (default `<worktree base>/coordinator`, a linked worktree; never the main checkout, or the sidebar shows the coordinator outside the `d.idle` group, found in the 2026-12-31 reboot) |
 | Handoff | `$LANESUP_TICK_DIR/lane-<lane>-handoff.md` (default `~/.cache/tick`), coordinator: `coordinator-handoff.md` |
 | Boot prompt | read the handoff and the board, then start `/loop` with `lane-<lane>-loop-prompt.md` when it exists; the coordinator prompt also says to recreate the tick and weekly crons |
 | Restart request | `touch ~/.cache/tick/<lane>.restart` (the session or the owner) |

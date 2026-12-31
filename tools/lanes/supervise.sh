@@ -32,7 +32,7 @@ SELF=$HERE/supervise.sh
 . "$ROOT/tools/env.sh"
 
 WT_BASE=${LANESUP_WT_BASE:-$HOME/code/d2lod-wt}
-COORD_DIR=${LANESUP_COORD_DIR:-$HOME/code/d2lod-bot}
+COORD_DIR=${LANESUP_COORD_DIR:-$WT_BASE/coordinator} # a linked worktree: the sidebar nests a space by its first terminal's cwd, so the main checkout here would put the coordinator outside d.idle
 COORD_SESSION=${LANESUP_COORD_SESSION:-didle-coordinator}
 TICK=${LANESUP_TICK_DIR:-$HOME/.cache/tick}
 STATE=${LANESUP_STATE_DIR:-$TICK/lanesup}
