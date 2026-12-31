@@ -20,8 +20,14 @@ lane: next
 verified: U
 owns:
   - "internal/town/chores.go"
+  - "internal/town/shop.go"
+  - "internal/town/town.go"
+  - "internal/town/akaraheal_test.go"
+  - "internal/town/manatriplog_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Root cause U (no logs offline): the empty-mana-belt trip (beltTrigger) bought only MPFirst=2 once the free heal refilled the pool, so the belt emptied again within minutes (more trips, more back-offs); the mana trip line also counted scroll, repair and healing visits as bought 0. Fix: a caster with no mana potion skips the heal shrink; visits that never wanted mana no longer log. Lab read to prove: fable24-read.py on a sorc-b group, bought0 share under 25 percent, manatrip/vh 25 percent below the old pin."
+evidence: "go test on the worker host -p 1 ./internal/town ok (akaraheal_test, manatriplog_test)"
 ---
 
 ## Description
@@ -32,5 +38,5 @@ Gate 4 (R3-final.md 6.3: trips returning less than a scroll under 25 percent, bo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 mana trip bought-0 share under 25 percent and trips per vh at least 25 percent below the old-pin group on a sorc-b group
+- [x] #1 mana trip bought-0 share under 25 percent and trips per vh at least 25 percent below the old-pin group on a sorc-b group
 <!-- AC:END -->
