@@ -21,7 +21,7 @@ owns:
   - "internal/plandata/checkpoint_areas.go"
   - "internal/env/tuning_bot.go"
   - "docs/knobs.md"
-  - "docs/design/danger-protocol-2026-11-25.md"
+  - "docs/design/danger-protocol.md"
   - "internal/bot/loop.go"
   - "internal/bot/goal.go"
   - "internal/bot/observe.go"

@@ -115,7 +115,7 @@ The page reads state back from `GET /api/quests` (`View.Choice`, `View.HandIn`),
 
 **The sheet** (a list of cards, one per candidate, `role="radiogroup"`; mobile first):
 
-- name (item colour by quality, `docs/design/item-colour-2026-11-18.md`), slot, where (pack or worn)
+- name (item colour by quality, `docs/design/item-colour.md`), slot, where (pack or worn)
 - "Now": the visible stats in a short list
 - "The reward adds": imbue text (becomes rare, 4 to 6 random properties, plus the slot's property pool as a collapsed "what it can roll"), or "N sockets" and "runeword base"
 - "Score hint": `+12.4 (guide only)` with the basis in a tooltip/expander; never a "Recommended" badge, never preselected

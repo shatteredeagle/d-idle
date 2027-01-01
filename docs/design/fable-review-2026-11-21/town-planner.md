@@ -1,6 +1,6 @@
 # Town and chores planner: one supply need, one town plan
 
-> status: current (Fable design review 2026-11-21, docs only; nothing here is built or decided). Tree read: `origin/main` at `5b12ce5e7`.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (Fable design review 2026-11-21, docs only; nothing here is built or decided). Tree read: `origin/main` at `5b12ce5e7`.
 > Tags: V = read in this tree at the cited file:line (code reading, not a run) unless a run id is named; S = secondary; U = unverified judgment. Design statements ("the plan does X") are proposals, not facts.
 > Appendices: [A: the chores today and the rule conflicts](town-planner-a-current.md), [B: data model, scenarios, migration](town-planner-b-model.md). Earlier review: [05-architecture](../fable-review-2026-11-19/05-architecture-and-overhaul-options.md) section 3.1 (arbiter, batching), ADR 0020.
 

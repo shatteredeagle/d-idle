@@ -1,6 +1,6 @@
 # The "wrought" host, the decomp containers, and moving oracle work off the worker host (2026-12-11)
 
-> status: current research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.
 
 Tags: **V** seen today on the machine or in a file (how stated), **S** secondary (a memory note), **U** unverified.
 

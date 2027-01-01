@@ -21,7 +21,7 @@ import (
 	"d2lod-bot/internal/vaultplace"
 )
 
-// The vault tab shop (card tabshop, docs/design/vault-tabs-2026-11-28.md section 9; ADR 0029 amended 2026-11-28: a
+// The vault tab shop (card tabshop, docs/design/vault-tabs-design.md section 9; ADR 0029 amended 2026-11-28: a
 // player-paid management cost). The player buys, with the hero's STASH gold, a plain tab, the next affinity tier of a
 // plain tab, a currency tab, or the next cap tier of a currency tab. Every price comes from data/vault/tabs.json
 // (placeholders, U); none is in Go and none comes from the page.

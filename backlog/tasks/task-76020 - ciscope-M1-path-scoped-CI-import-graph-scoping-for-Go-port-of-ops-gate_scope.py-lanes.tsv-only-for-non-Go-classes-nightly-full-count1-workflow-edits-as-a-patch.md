@@ -20,7 +20,7 @@ verified: U
 result: "tools/ci/ciscope.py (import-graph scope, 11 tests), PKGS in check.sh/test.sh (stub-go test), workflow patches for ci.yml and ci-nightly.yml, doc; merged state not verified live: patches are owner-applied, scoping measured on 150 commits only"
 evidence: "python3 -I tools/ci/test_ciscope.py; bash tools/ci/test_testsh_scope.sh; git apply --check chain main+citestsplit+leakimpl+ciscope in a scratch repo; YAML parses"
 owns:
-  - "docs/process/ciscope-2026-12-27.md"
+  - "docs/process/ciscope.md"
   - "docs/process/ciscope-workflow.patch"
   - "docs/process/ciscope-nightly-workflow.patch"
   - "tools/ci/"

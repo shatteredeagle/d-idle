@@ -9,7 +9,7 @@ import (
 	"d2lod-bot/internal/questboard"
 )
 
-// The item choice on the bot side (docs/design/imbue-socket-ui-2026-12-07.md, card C2). The board's Desk asks a
+// The item choice on the bot side (docs/design/imbue-socket-ui.md, card C2). The board's Desk asks a
 // ChoiceSource for candidates and the spend; the source is the dialog adapter's (talk.Adapter.ChoiceSource) over the town
 // and the fork's item service verbs. The reads run on the caller's goroutine; the spend walks and clicks, so it goes
 // through the runner loop like a hand-in tap: a one-slot mailbox the loop serves, in town, inside its guard.

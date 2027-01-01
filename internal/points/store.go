@@ -135,7 +135,7 @@ type Settings struct {
 	Rev    int  `json:"rev,omitempty"`
 	// Auto is the one Auto-spend switch (nil in a file written before the merge: AutoOn then reads the old pair).
 	Auto *bool `json:"autoSpend,omitempty"`
-	// Free Akara respec (docs/design/respec-2026-11-30.md section 3; the game's quest flag is read, never written).
+	// Free Akara respec (docs/design/respec-free-akara.md section 3; the game's quest flag is read, never written).
 	// ActiveTable is the respec target table the hero follows after the reset ("" = the locked or configured source);
 	// FreeRespecs maps a difficulty to "done" or "missed" (absent = unused); RespecIntent is written before the first
 	// click and cleared when the spend phase starts, so a crash resumes. Respecs above stays the PAID gold counter and

@@ -233,7 +233,7 @@
 | amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
-| livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
+| livepolicy | proposed | - | `docs/process/live-checks-policy.md` | - |
 | forkcad | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
@@ -449,14 +449,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
+- a4b237f7b3 01-01 17:18 `namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (-)
 - 83e924dec9 01-01 17:09 `Merge agent/mercchurn: Merge branch 'main' into mercchurn` (mercchurn)
 - e88f855674 01-01 17:06 `Merge branch 'main' into mercchurn` (-)
+- d0f0ac3b59 01-01 17:05 `namefix: merge origin/main, rebump config_hash, regenerate INDEX` (-)
 - 343726f141 01-01 17:01 `Merge agent/revdecide: Merge branch 'main' into revdecide` (revdecide)
 - 8cd2418c66 01-01 16:58 `Merge branch 'main' into revdecide` (-)
 - b72436b261 01-01 16:58 `Merge origin/main into mercchurn` (-)
 - 2a841816ef 01-01 16:49 `Merge agent/spendcap6: Merge branch 'main' into spendcap6` (spendcap6)
 - 5b3f9090fd 01-01 16:45 `Merge branch 'main' into spendcap6` (-)
-- b2950695dc 01-01 16:41 `Merge agent/srdesign2: Merge branch 'main' into srdesign2` (srdesign2)
-- 8c67f2b4da 01-01 16:37 `Merge branch 'main' into srdesign2` (-)
-- 97216ca64d 01-01 16:34 `Merge agent/srbook: Merge branch 'main' into srbook` (srbook)
 <!-- statusgen:end -->

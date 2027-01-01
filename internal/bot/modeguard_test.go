@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// Guard for ADR 0035 (docs/design/mode-keyed-variables-2026-12-07.md section 4, item 4): the mode is a key into data, not a branch.
+// Guard for ADR 0035 (docs/design/mode-keyed-variables.md section 4, item 4): the mode is a key into data, not a branch.
 // The hardcore flag of the bot config may be read only where the consequence differs (no corpse run, no gold sweep), where the mode is
 // resolved once (mode.go) and where the death line names the mode (deathlog.go, display only). Any other read is a new branch on the mode.
 var hardcoreReadAllowed = map[string]bool{

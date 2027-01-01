@@ -21,7 +21,7 @@ owns:
   - "tools/ci-env.sh"
   - "tools/ci-env_test.sh"
   - "tools/preflight-local.sh"
-  - "docs/process/ci-env-wrapper-2026-12-27.md"
+  - "docs/process/ci-env-wrapper.md"
   - "docs/agents/rules-short.md"
 result: "tools/ci-env.sh (run and source mode) + ci-env_test.sh + preflight sentinel step wrapped + doc; shell test passes; not exercised on the worker host sentinel run, not verified live"
 evidence: "bash tools/ci-env_test.sh -> ci-env_test: ok; tools/preflight-local.sh"
