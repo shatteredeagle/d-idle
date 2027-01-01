@@ -10,21 +10,21 @@
 - Backends: d2d is the product and the development backend; game.exe 1.14d is the fidelity oracle; deviations are fixed upstream or listed as shims in [d2d-deviations.md](../d2d-deviations.md). Fidelity is judged by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)), not the old A:B verdict.
 
 ## Gates
-- Gate names: Gate 0 to 3 are the d2d ladder (drills, 2 h, 8 h, 24 h); Gate A is the fidelity acceptance. Rules and numbers: [soak-gates](../contracts/soak-gates.md); run records: [g1-log](../g1-log.md).
-- Gate 2 and Gate 3 are kept as the T4 acceptance and run once T4 is reached; Gate 2 re-runs and waves are paused ([ADR 0016](../adr/0016-automation-ladder.md), [ADR 0017](../adr/0017-direction-fun-first-2026-11-07.md)). No gate is a ranking of work.
+- Gate names: Gate 0 to 3 are the d2d ladder (drills, 2 h, 8 h, 24 h); Gate A is the 24 h unattended d2d run of the Done-means bullet (docs/decisions.md Current truth). Rules and numbers: [soak-gates](../contracts/soak-gates.md); run records: [g1-log](../g1-log.md).
+- Gate 2 and Gate 3 are kept as the T4 acceptance and run once T4 is reached; Gate 2 and Gate 3 (the d2d ladder) run once T4 is reached; the fun-first pause of [ADR 0017](../adr/0017-direction-fun-first-2026-11-07.md) D1 has ended ([ADR 0016](../adr/0016-automation-ladder.md)). The release gates G1 to G8 are a different set. No gate is a ranking of work.
 - Checks that still need a live game are not ticked on cards; they are rows in [live-checks.md](../live-checks.md).
 
 ## What is being built (the ranked list is `python3 tools/backlog/plan.py`)
 - The ladder and the watch screen: the tier slice, the player screen and its video feed ([watch screen design](../research/watch-screen-design.md), [video feed](../video-feed.md)); a LAN play session is one command (`docs/play-session.md`, card TASK-43).
 - Agency and the arbiter migration, the Proving Ground, town planning, the input layer and the first-hour work: each is a Backlog.md task; read its card, not this page, for its state.
-- The tester build is the d2d container with the fork's source, tester brings their own game data ([plan](../research/tester-build-plan.md), card TASK-28 and TASK-29 for licence and pack).
+- The tester build is the d2d container with the fork's source, tester brings their own game data (no tester channel since 2027-01-02, only the owner tests; the container is a packaging, [ADR 0032](../adr/0032-standalone-app.md); [plan](../research/tester-build-plan.md), card TASK-28 and TASK-29 for licence and pack).
 - Dark-launched features and their review dates: the DARK-LAUNCH table of `plan.py`, rows in `data/darklaunch.json`.
 
 ## Upstream and the fork
 - The d.idle fork of d2d is public as `d2d-didle` (GPL, lab verbs flag-gated, off by default); nothing goes upstream or to GitHub without the user, except the decomp lane's standing go for its own PRs (AGENTS.md; [ADR 0003](../adr/0003-d2d-fork-private-gpl.md)). PR state: [openpr-log](../research/openpr-log.md), [upstreamsync](../upstreamsync.md), contract [upstream-pr](../contracts/upstream-pr.md).
 
 ## What runs where
-- The worker host runs d2d gates, drills and the heavy lab work; the worker host runs d2d gates, drills and the heavy lab work all day, hidden, at nice 19, and stops only for a Steam game or the owner at the desktop (owner 2027-01-01, docs/decisions.md section 2027-01-01; the night-window texts of [ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md) and ADR 0037 are superseded). The coordinator manages resourcing until Orrery takes over ([worker capacity](../process/worker-capacity.md) is history for the window). Whether anything is in flight now is not known from this page (U): check the board before starting.
+- The worker host runs d2d gates, drills and the heavy lab work all day, hidden, at nice 19, and stops only for a Steam game or the owner at the desktop (owner 2027-01-01, docs/decisions.md section 2027-01-01; the night-window texts of [ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md) and ADR 0037 are superseded). The coordinator manages resourcing until Orrery takes over ([worker capacity](../process/worker-capacity.md) is history for the window). Whether anything is in flight now is not known from this page (U): check the board before starting.
 - This public repo holds the bot, docs, contracts and tasks; lab tooling and the fork patches live in the private ops repo and the fork (never here, [public split](../process/public-split.md)).
 
 ## Waiting on the owner
