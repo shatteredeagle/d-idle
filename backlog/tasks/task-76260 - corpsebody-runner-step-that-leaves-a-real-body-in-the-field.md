@@ -19,9 +19,7 @@ branch: agent/corpsebody2
 lane: next
 verify: live
 verified: U
-result: "merged-not-verified-live; round 2 (corpsebody2): pre.body respawn:false leaves the hero dead at the handover (runner writes debug die last, after the self-check; purse written before the death; deaths.json still seeded from debug corpses so the bot recovers it as the older gear record); corpse.stonyfield.death-retrieve uses respawn:false, retrieval asserts unchanged; round 1 respawn path kept; tests with Sorceress and Paladin; the live run (AC2, AC4) is lane-lab"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+result: "merged-not-verified-live; round 2 (corpsebody2): pre.body respawn:false leaves the hero dead at the handover (runner writes debug die last, after the self-check; purse written before the death; deaths.json still seeded from debug corpses so the bot recovers it as the older gear record); corpse.stonyfield.death-retrieve uses respawn:false, retrieval asserts unchanged; round 1 respawn path kept; tests with Sorceress and Paladin; the live run (AC2, AC4) is lane-lab Live evidence 2027-01-01 (lane-lab, main f2bac435d6, startdead + corpsebody2): corpse.stonyfield.death-retrieve Sorceress 12 GREEN and Paladin 11 GREEN (Pal12 still running when written). Sor12 log: character died (seeded, x0 y0), corpse: started dead, using the older record (area 4 value 1000), corpse attempt ok=true retrieved=true equipBefore=0 equipAfter=3 ownedBefore=2 ownedAfter=5 try=1. Dirs ~/.cache/andyrecert/exp-e3-startdead-2027-01-01/. Verified live = MECHANICS ONLY: CHEATED setup (setup body death, seeded record, given items), Unverified label, never evidence for play."
 live_check: "corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1)"
 started: 2026-12-31
 owns:
@@ -48,7 +46,7 @@ From TASK-76213 round 3. pre.corpse writes only deaths.json (internal/scenario/c
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 pre.body (name free): setup kills the hero in the declared area at a declared cell with worn gear, lets the game respawn it in town and writes the matching pre.corpse record from the real body position
-- [ ] #2 the fork's lethal debug hit is run live once (docs/forkcheats.md says: not run, a hit that kills); setup-ledger purse and potion selfchecks tolerate the death (gold is lost on death: gives come after the respawn)
+- [x] #2 the fork's lethal debug hit is run live once (docs/forkcheats.md says: not run, a hit that kills); setup-ledger purse and potion selfchecks tolerate the death (gold is lost on death: gives come after the respawn)
 - [x] #3 corpse.json death-retrieve row switches from play-death to this step, retrieval assert unchanged
-- [ ] #4 Live check: corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1) (live check)
+- [x] #4 Live check: corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1) (live check)
 <!-- AC:END -->
