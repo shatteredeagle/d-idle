@@ -25,6 +25,7 @@ owns:
   - "tools/provingground/scenarios/barbdualdrill.json"
   - "tools/provingground/golden/setup-played.tsv"
   - "backlog/tasks/task-76282*"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive: []
 contracts: []
 ---
