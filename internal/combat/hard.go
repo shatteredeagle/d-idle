@@ -19,7 +19,7 @@ var errHardActed = errors.New("combat: hard tick acted")
 // packDanger is the pack danger with the curse bump; from Nightmare on also raised one step when an elemental affix meets
 // a negative effective resist of ours (ResistDanger; U: whether Player.Resist already holds the difficulty penalty).
 func (f *Fighter) packDanger(p *d2.Player, hs []Target) int {
-	d := CurseDanger(p, packDanger(hs, p.Difficulty, p.Level, f.tune().PackDangerNormal != 0))
+	d := CurseDanger(p, PackDanger(hs, p.Difficulty, p.Level))
 	if p.Difficulty != d2.Normal {
 		d = ResistDanger(d, hs, ResistsOf(p), p.Difficulty)
 	}
@@ -56,7 +56,7 @@ const manaChickenCooldown = 10 * time.Minute
 // manaBurnClose reports whether the mana-burn watch applies: a mana user (ManaNeedFor > 0, the same gate as the potion
 // policy) with a Mana Burn monster in melee reach.
 func (f *Fighter) manaBurnClose(p *d2.Player, hs []Target) bool {
-	if p.MaxMana <= 0 || resource.ManaNeedFor(p.Class, f.GearBuild) <= 0 {
+	if p.MaxMana <= 0 || resource.ManaNeedAtLevel(p.Class, f.GearBuild, p.Level) <= 0 {
 		return false
 	}
 	for _, t := range hs {

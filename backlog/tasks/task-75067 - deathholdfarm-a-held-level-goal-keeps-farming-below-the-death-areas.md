@@ -1,7 +1,7 @@
 ---
 id: TASK-75067
 title: 'deathholdfarm: a held level goal keeps farming below the death areas'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:32:00Z'

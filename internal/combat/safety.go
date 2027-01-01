@@ -132,7 +132,6 @@ type SafetyInput struct {
 	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
 	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
 	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
-	Danger          Danger  // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
 	Tune            env.CombatTuning
 }
 
@@ -213,6 +212,17 @@ func LeaveFallNote(in SafetyInput) (from, to SafetyAction, ok bool) {
 // leaveFallGap is the least time between two leave-fall lines with the same from and to.
 const leaveFallGap = 3 * time.Second
 
+// leaveFallNoneGap is the gap when the next rung is none: the fight goes on with the same verdict every tick for as long as
+// the crowd stays (portal held, no step, cast refused), so one line per 30 s states it; it changes nothing the hero does
+// (card leavefall2: 0.5 to 1.2 lines per virtual hour at the 3 s gap).
+const leaveFallNoneGap = 30 * time.Second
+
+// leaveEpisodeQuiet is the quiet time after which a none verdict starts a new crowd episode (card leavefall3).
+const leaveEpisodeQuiet = 10 * time.Second
+
+// leaveEpisodeKey holds the time of the last none verdict in evidAt.
+const leaveEpisodeKey = "leaveFall/episode"
+
 // noteLeaveFall writes one 'leave-fall' line when leaveFall changed the crowd verdict (log only). Call it with the
 // input Decide saw.
 func (f *Fighter) noteLeaveFall(in SafetyInput) {
@@ -222,8 +232,15 @@ func (f *Fighter) noteLeaveFall(in SafetyInput) {
 	}
 	k := "leaveFall/" + from.String() + "/" + to.String()
 	now := f.now()
+	if to == SafetyNone {
+		f.noteLeaveEpisode(now, from, in)
+	}
+	gap := leaveFallGap
+	if to == SafetyNone {
+		gap = leaveFallNoneGap
+	}
 	f.diagMu.Lock()
-	if at, seen := f.evidAt[k]; seen && now.Sub(at) < leaveFallGap {
+	if at, seen := f.evidAt[k]; seen && now.Sub(at) < gap {
 		f.diagMu.Unlock()
 		return
 	}
@@ -233,6 +250,24 @@ func (f *Fighter) noteLeaveFall(in SafetyInput) {
 	f.evidAt[k] = now
 	f.diagMu.Unlock()
 	f.info("leave-fall", "from", from.String(), "to", to.String(), "canRetreat", in.CanRetreat, "hasPortal", in.HasPortal)
+}
+
+// noteLeaveEpisode writes one 'leave-episode' line per crowd episode in which the hero took no action: the first none
+// verdict after leaveEpisodeQuiet without one. The gate counter (fabletrack gate 2) is the number of those lines, not of
+// 'leave-fall' lines: the verdict repeats every tick for as long as the crowd stays, an episode is one crowd (card leavefall3).
+func (f *Fighter) noteLeaveEpisode(now time.Time, from SafetyAction, in SafetyInput) {
+	f.diagMu.Lock()
+	at, seen := f.evidAt[leaveEpisodeKey]
+	if f.evidAt == nil {
+		f.evidAt = map[string]time.Time{}
+	}
+	f.evidAt[leaveEpisodeKey] = now
+	f.diagMu.Unlock()
+	if seen && now.Sub(at) < leaveEpisodeQuiet {
+		return
+	}
+	f.info("leave-episode", "from", from.String(), "canRetreat", in.CanRetreat, "hasPortal", in.HasPortal,
+		"life", pct(in.Life, in.Max), "crowd", in.Crowd, "adjacent", in.Adjacent)
 }
 
 // meleeCastGuard replaces a town portal cast that is too exposed (cards fixportalmelee, portalguard). A hit does NOT
@@ -398,9 +433,6 @@ func decideBase(in SafetyInput) SafetyAction {
 		if blocked, _ := in.castBlocked(); !blocked {
 			return TownPortal
 		}
-	}
-	if a, ok := dangerDecide(in, lp, heal, rejuv); ok {
-		return a
 	}
 	if a, ok := crowdDecide(in, lp, heal, rejuv); ok {
 		return a

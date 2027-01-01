@@ -39,7 +39,7 @@ Done when: docs/ladder-t1.md: every T1 point with default, card text (what happe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/ladder-t1.md: every T1 point with default, card text (what happened, what each answer does, the default), call site and parity witness; tags V or U
-- [ ] #2 t1.identify and t1.keep.kind wired behind ladder.Active with the untrained default equal to today's behaviour, tests on two builds
+- [x] #1 docs/ladder-t1.md: every T1 point with default, card text (what happened, what each answer does, the default), call site and parity witness; tags V or U (obsolete: T1 Tidy decision-point wiring belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md))
+- [x] #2 t1.identify and t1.keep.kind wired behind ladder.Active with the untrained default equal to today's behaviour, tests on two builds (obsolete: T1 Tidy decision-point wiring belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md))
 - [ ] #3 go vet and go test -p 1 of changed packages; leakcheck 0; says verified live or not
 <!-- AC:END -->

@@ -6,8 +6,11 @@ enforced_by:
   - internal/env/env.go
   - internal/d2dtown/adapter.go
   - internal/d2denv/env.go
+  - internal/d2dctl/verbmap_test.go
 ---
 # Backend contract
+
+> status note 2027-01-01: the A:B verdict is replaced by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)); this contract stays as the record of the statistical gate. Source lines and Numbers are unchanged.
 
 ## Purpose
 The seams that keep decision code backend-agnostic, so the same bot runs on the original Game.exe (Wine, /proc/pid/mem reads, input injection) and on the d2d reimplementation (control socket), and what each backend must provide. Source: docs/decisions.md 2026-10-30 rule 1, docs/d2d-backend.md, docs/d2d-bot.md, docs/d2d-wire.md (when merged). Product and oracle (user, 2026-11-04): d2d is the product (native, no Wine); the original Game.exe is the fidelity oracle that the A:B comparison measures d2d against.
@@ -22,6 +25,13 @@ New decision code MUST reach the game only through `env.Env` (`Read d2.StateRead
 #### Scenario: New behaviour package
 - **WHEN** a behaviour package needs the player's life
 - **THEN** it calls `env.Snapshot()` or `Env.Read.Player()` and compiles without any d2d import
+
+### Requirement: Every d2d verb has a row in the verb map
+Every wire verb the d2d adapter (`internal/d2dctl`) can send MUST be listed in `data/d2dverbs/verbs.json` with its family, gate and home, and a new verb SHALL add its row in the same branch. Decision code never sees a verb: it reaches d2d only through the seams above and does not import `internal/d2dctl`. Source: plan docs/research/devctl-exit-plan-2026-12-19.md section 5.1 (item 8); test TestVerbMap in internal/d2dctl/verbmap_test.go (V read).
+
+#### Scenario: New verb without a row
+- **WHEN** a change makes `internal/d2dctl` send a verb that has no row in `data/d2dverbs/verbs.json`
+- **THEN** `TestVerbMap` fails until the row (family, gate, home) is added in the same branch
 
 ### Requirement: StateReader interface
 Every backend MUST implement `d2.StateReader` with exactly the methods `Snapshot`, `Player`, `UI`, `Units`, `UnitStats`, `ReadStatList`, `ReadBaseStatList` and `RawStatList`, and `*d2.Reader` and the d2d snapshot source SHALL both satisfy it (compile-time assertion). Source: internal/d2/statereader.go (V read); merge 0fbb310 (d2diface).
@@ -72,7 +82,7 @@ d2d (native, no Wine) SHALL be the end product and Game.exe the fidelity oracle:
 ### Requirement: Leaving d2d is the user's decision
 If the A:B verdict (G-D) is DIFFERENT and the gap needs a d2d engine rewrite, the user SHALL decide whether to leave d2d, never automatically; toolchain failures are tasks, not an exit trigger. Source: ADR 0009 exit trigger. Reconciled 2026-11-04 (source: decision 4).
 
-> OPEN QUESTION: confirm break-glass wording. The user only discussed this in chat. The old trigger (about 16 agent-hours, metric past 20 percent) is replaced by the G-D verdict.
+> Q18 resolved 2027-01-02 (owner): a per-rule differential that cannot be closed without rewriting the engine is the review point for leaving d2d; leaving stays the owner's call, never automatic (decisions.md section 2027-01-02). The old trigger (about 16 agent-hours, metric past 20 percent) and the A:B (G-D) verdict wording above are history (ADR 0023).
 
 #### Scenario: Different verdict and an engine rewrite
 - **WHEN** the A:B verdict is DIFFERENT and the gap needs an engine rewrite

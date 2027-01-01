@@ -46,8 +46,8 @@ Deferred 2026-11-07 (ADR 0018): superseded by codexfirsts (TASK-130); question d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A design variant is a directory or data file (fight-point thresholds, 'first time I meet X' points where a call site exists, fade seconds 45 to 90), loaded without a Go change; test against two builds
-- [ ] #2 The t0.area.toohard question is gated to within two areas of the Forgotten Tower; test
+- [x] #1 A design variant is a directory or data file (fight-point thresholds, 'first time I meet X' points where a call site exists, fade seconds 45 to 90), loaded without a Go change; test against two builds (obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions, so question density, the 45 to 90 s fade and t0.area.toohard gating have no target; already superseded by codexfirsts TASK-130 (ADR 0018))
+- [x] #2 The t0.area.toohard question is gated to within two areas of the Forgotten Tower; test (obsolete: ADR 0034 (no live questions, owner 2026-12-05) removes in-play questions, so question density, the 45 to 90 s fade and t0.area.toohard gating have no target; already superseded by codexfirsts TASK-130 (ADR 0018))
 - [ ] #3 docs/t0-variants.md says built vs verified live; go vet and go test -p 1 of internal/decide; leakcheck 0
 <!-- AC:END -->
 

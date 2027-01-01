@@ -1,0 +1,38 @@
+{
+  "schema": "watch.automation-tree/1",
+  "branches": [
+    {"id": "automation", "title": "Automation"},
+    {"id": "cap", "title": "Idle cap"},
+    {"id": "view", "title": "Views"}
+  ],
+  "nodes": [
+    {"id": "potions", "title": "Auto potions", "branch": "automation", "kind": "grant", "pos": {"col": 0, "row": 0}, "prereq": [],
+     "state": "owned", "text": "Drinks for you.", "canBuy": false, "scope": "hero",
+     "feat": {"text": "Kill Andariel on Normal", "have": 3, "need": 3}},
+    {"id": "vendor", "title": "Auto vendor", "branch": "automation", "kind": "buy", "pos": {"col": 1, "row": 0}, "prereq": ["potions"],
+     "state": "available", "text": "Sells junk.", "canBuy": true,
+     "price": {"currency": "gold", "amount": 500, "scope": "hero"},
+     "prices": [{"currency": "gold", "amount": 500, "scope": "hero"}],
+     "feat": {"text": "Kill Andariel on Normal", "have": 3, "need": 3}},
+    {"id": "alerts", "title": "Alerts", "branch": "automation", "kind": "grant", "pos": {"col": 1, "row": 1}, "prereq": ["potions"],
+     "state": "off", "text": "Pings you.", "canBuy": false, "scope": "hero",
+     "feat": {"text": "Kill Duriel on Normal", "have": 3, "need": 3}},
+    {"id": "stash", "title": "Auto stash", "branch": "automation", "kind": "buy", "prereq": ["vendor"],
+     "state": "locked", "text": "Stashes loot.", "canBuy": false, "why": "Not open yet: do the feat first.",
+     "price": {"currency": "gold", "amount": 900, "scope": "hero"},
+     "prices": [{"currency": "gold", "amount": 900, "scope": "hero"}, {"currency": "ether", "amount": 4, "scope": "account"}],
+     "pricesNote": "PLACEHOLDER",
+     "feat": {"text": "Kill Mephisto on Normal", "have": 1, "need": 3}},
+    {"id": "senses", "title": "Senses", "branch": "automation", "kind": "teaser", "prereq": [],
+     "state": "planned", "teaser": "Sees what you see.", "canBuy": false,
+     "price": {"currency": "ether", "amount": 10, "scope": "account"},
+     "feat": {"text": "", "have": 0, "need": 0}},
+    {"id": "cap-1", "title": "Cap 1 h", "branch": "cap", "kind": "grant", "pos": {"col": 0, "row": 0}, "prereq": [],
+     "state": "owned", "canBuy": false, "capMinutes": 60,
+     "feat": {"text": "Kill Andariel on Normal", "have": 3, "need": 3}},
+    {"id": "cap-2", "title": "Cap 2 h", "branch": "cap", "kind": "grant", "pos": {"col": 1, "row": 0}, "prereq": ["cap-1"],
+     "state": "locked", "canBuy": false, "capMinutes": 120,
+     "feat": {"text": "Kill Duriel on Normal", "have": 1, "need": 3}}
+  ],
+  "cap": {"baseMinutes": 30, "minutes": 60, "current": "cap-1", "nextStep": "cap-2"}
+}

@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/telemetry"
 )
 
 // Save points. The game writes the .d2s only on Save and Exit, never on area changes (V: SAVECHECK on i5, docs/
@@ -47,21 +46,6 @@ func (r *Runner) corpseOutstanding(now time.Time) string {
 	return ""
 }
 
-// riskDeferred reports whether the adaptive spacing keeps a save point waiting: the age is below the cap and the xp at
-// risk is under the share of the level's xp span. Unknown span (level 99, no table) never defers.
-func (r *Runner) riskDeferred(level int, age time.Duration, risk int64) bool {
-	t := r.e.Tune.Bot
-	if t.SavePointRiskPct <= 0 || t.SavePointCapMin <= t.SavePointMin || age >= time.Duration(t.SavePointCapMin)*time.Minute {
-		return false
-	}
-	lo, ok1 := telemetry.DefaultExpForLevel(level)
-	hi, ok2 := telemetry.DefaultExpForLevel(level + 1)
-	if !ok1 || !ok2 || hi <= lo {
-		return false
-	}
-	return risk*100 < int64(hi-lo)*int64(t.SavePointRiskPct)
-}
-
 func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPlace bool) (bool, string) {
 	every := time.Duration(r.e.Tune.Bot.SavePointMin) * time.Minute
 	if every <= 0 {
@@ -70,6 +54,9 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 	l := &r.loop
 	if r.d.Cycler == nil {
 		return false, "no cycler"
+	}
+	if !inPlace && !canNewGame(r.d.Cycler) {
+		return false, "backend cannot restart" // attached d2d: NewGame only errors; the in-place save is unaffected
 	}
 	if s == nil || s.Player == nil || !s.Player.InTown() || isDead(s.Player) {
 		return false, "not in town"
@@ -119,9 +106,6 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 	if risk <= 0 {
 		return false, "nothing to save"
 	}
-	if r.riskDeferred(s.Player.Level, now.Sub(entered), risk) {
-		return false, "low risk"
-	}
 	if r.d.DiskLow != nil && r.d.DiskLow() {
 		return false, "disk low"
 	}
@@ -134,10 +118,13 @@ func (r *Runner) savePointDueFor(s *d2.Snapshot, c control, now time.Time, inPla
 func (r *Runner) savePointStep(ctx context.Context, s *d2.Snapshot, c control) bool {
 	now := r.e.Clock.Now()
 	inPlace := r.savePointInPlace()
-	if ok, _ := r.savePointDueFor(s, c, now, inPlace); !ok {
+	ok, why := r.savePointDueFor(s, c, now, inPlace)
+	l := &r.loop
+	if !ok {
+		r.noteSaveDeferred(why)
 		return false
 	}
-	l := &r.loop
+	l.saveWhy = ""
 	l.saveNext = now.Add(savePointRetry)
 	r.logXPAtRisk("save point")
 	if inPlace {
@@ -182,4 +169,14 @@ func (r *Runner) savePointSaveInPlace(s *d2.Snapshot, now time.Time) {
 	r.ob.savesInPlace++
 	r.obMu.Unlock()
 	r.e.Log.Info("save point: saved in place", "level", s.Player.Level, "ageMin", int(age.Minutes()))
+}
+
+// noteSaveDeferred logs why a save point is held back, once per change of reason, so a guard that defers it for hours
+// (an unretrieved corpse, say) is visible without a line per tick.
+func (r *Runner) noteSaveDeferred(why string) {
+	if why == r.loop.saveWhy {
+		return
+	}
+	r.loop.saveWhy = why
+	r.e.Log.Info("save point: deferred", "reason", why)
 }

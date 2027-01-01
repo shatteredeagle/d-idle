@@ -1,0 +1,3 @@
+.configured:bool
+.schema:string
+:object

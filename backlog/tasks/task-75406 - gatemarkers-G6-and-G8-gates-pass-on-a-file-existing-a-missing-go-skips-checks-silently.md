@@ -3,7 +3,7 @@ id: TASK-75406
 title: >-
   gatemarkers: G6 and G8 gates pass on a file existing; a missing go skips
   checks silently
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:22:00Z'

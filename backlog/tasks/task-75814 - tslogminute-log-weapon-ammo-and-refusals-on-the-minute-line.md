@@ -1,7 +1,7 @@
 ---
 id: TASK-75814
 title: 'tslogminute: log weapon, ammo and refusals on the minute line'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:39:00Z'

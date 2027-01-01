@@ -163,3 +163,35 @@ func TestResetFirstForOlderDressedBody(t *testing.T) {
 		}
 	}
 }
+
+// noRestartCycler is a Cycler whose backend cannot start a fresh game (attached d2d).
+type noRestartCycler struct{ fakeCycler }
+
+func (noRestartCycler) CanNewGame() bool { return false }
+
+// Card corpseresetlab: an attached backend cannot restart, so the order is never reset-first (the field run goes on).
+func TestResetFirstSkippedWhenBackendCannotRestart(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, can := range []bool{true, false} {
+			t.Run(class.String(), func(t *testing.T) {
+				g := newRig(t)
+				var cy Cycler = fakeCycler{g.w}
+				if !can {
+					cy = noRestartCycler{fakeCycler{g.w}}
+				}
+				g.r.d.CorpseTake, g.r.d.Cycler = &fakeTaker{g: g}, cy
+				g.w.set(func(w *world) { w.class, w.level, w.area = class, 20, 2; w.items = nil })
+				snap := g.r.poll()
+				now := g.clock.Now()
+				g.r.dlog.add(DeathRecord{Time: now.Add(-30 * time.Minute), Area: 3, CorpseValue: 5000})
+				newest := DeathRecord{Time: now, Area: 2}
+				g.r.dlog.add(newest)
+				rec := &recovery{rec: newest, area: 2}
+				g.r.retrievalDecision(rec, snap)
+				if got := g.r.resetFirst(rec); got != can {
+					t.Fatalf("resetFirst = %v, want %v", got, can)
+				}
+			})
+		}
+	}
+}

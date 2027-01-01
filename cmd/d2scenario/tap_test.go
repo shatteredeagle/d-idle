@@ -997,3 +997,26 @@ func TestTapperHardCapIsCountedPerHeroLevel(t *testing.T) {
 		srv.Close()
 	}
 }
+
+// Every stand-in board post (start, try, choose, needs-row verb) carries X-Board-Caller: standin (card standintaptap).
+func TestStandinPostsCarryCallerHeader(t *testing.T) {
+	var mu sync.Mutex
+	hdr := map[string]string{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		hdr[r.URL.Path] = r.Header.Get("X-Board-Caller")
+		mu.Unlock()
+		w.WriteHeader(200)
+	}))
+	defer srv.Close()
+	tp := newTapper(srv.URL, srv.URL, "tok", "q", nil, io.Discard)
+	ctx := context.Background()
+	tp.post(ctx, "/api/quests/a/start", "c1")
+	tp.post(ctx, "/api/quests/a/try", "c1")
+	tp.postRaw(ctx, "/api/needs/x/ack")
+	for _, p := range []string{"/api/quests/a/start", "/api/quests/a/try", "/api/needs/x/ack"} {
+		if hdr[p] != "standin" {
+			t.Errorf("%s: X-Board-Caller = %q, want standin", p, hdr[p])
+		}
+	}
+}

@@ -72,20 +72,26 @@ func TestManaTripIsTheEmptyBeltRule(t *testing.T) {
 		name  string
 		class d2.Class
 		gold  int
+		lvl   int // 0 = 12
 		mp    int // mana potions in the belt
 		tome  bool
 		want  bool
 	}{
-		{"sorceress empty, rich, tome", d2.Sorceress, 600, 0, true, true},
-		{"sorceress one potion left", d2.Sorceress, 600, 1, true, false},
-		{"sorceress 500 is not above", d2.Sorceress, 500, 0, true, false},
-		{"sorceress 300 gold", d2.Sorceress, 300, 0, true, false},
-		{"sorceress no tome", d2.Sorceress, 600, 0, false, false},
-		{"paladin empty trips as before", d2.Paladin, 600, 0, true, true},
-		{"paladin one potion, no raise (need 0)", d2.Paladin, 600, 1, true, false},
-		{"barbarian unchanged", d2.Barbarian, 600, 0, true, false},
+		{"sorceress empty, rich, tome", d2.Sorceress, 600, 0, 0, true, true},
+		{"sorceress one potion left", d2.Sorceress, 600, 0, 1, true, false},
+		{"sorceress 500 is not above", d2.Sorceress, 500, 0, 0, true, false},
+		{"sorceress 300 gold", d2.Sorceress, 300, 0, 0, true, false},
+		{"sorceress no tome", d2.Sorceress, 600, 0, 0, false, false},
+		{"paladin empty trips as before", d2.Paladin, 600, 0, 0, true, true},
+		{"paladin one potion, no raise (need 0)", d2.Paladin, 600, 0, 1, true, false},
+		{"barbarian empty trips (manaNeed 1 at clvl 12, barbmana2)", d2.Barbarian, 600, 0, 0, true, true},
+		{"barbarian below manaFromClvl (need 0) never trips", d2.Barbarian, 600, 5, 0, true, false},
 	} {
-		r := audit(t, tc.gold, 12, false)
+		lvl := 12
+		if tc.lvl > 0 {
+			lvl = tc.lvl
+		}
+		r := audit(t, tc.gold, lvl, false)
 		r.Env.Tune.Town.BeltTrigger = 1
 		r.W.Player.Class = tc.class
 		r.W.Add("hp1", d2.ContBelt, 0, 0)

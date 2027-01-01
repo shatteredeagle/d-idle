@@ -17,6 +17,9 @@ ordinal: 286000
 card: "support"
 branch: agent/board-1220n
 wireframe: n/a
+evidence: "merge 4d49fe8714 on origin/main changed files under the card owns (git diff --name-only 4d49fe8714^1 4d49fe8714); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/support"
   - "internal/watch/supportapi.go"
@@ -42,7 +45,7 @@ owns:
   - "docs/support-bundle.md"
 exclusive: []
 contracts: []
-result: "DEPLOYED on the file server 2026-12-20 (container didle-support-recv, nginx routes, in-network upload verified); public path NOT live by owner decision (update server not needed now): reopen to start didle-updates-cloudflared and add the Cloudflare Transform Rule, then run the live checklist in docs/support-bundle.md."
+result: "Deferred by the owner 2026-12-20 (update server not needed now); the board-drift-1229d bulk commit moved it back to Verify in error. Not verified live."
 lane: parked
 lane_note: "owner 2026-12-20: update server not needed now; receiver deployed on the file server and tested in-network; public path (cloudflared + Transform Rule) off until the update server is wanted. Parked 2026-12-24 by owner."
 live_check: "after the owner deploys cmd/d2supportrecv on the updates site: send one support bundle from a sandbox hero, success = bundle stored with redaction applied and the quota counter incremented"

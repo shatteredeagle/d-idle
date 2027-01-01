@@ -1,7 +1,7 @@
 ---
 id: TASK-75775
 title: 'firedefault: Fire Ball profile is the Sorceress Act 1 default (hero half)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T01:02:00Z'
@@ -19,14 +19,15 @@ branch: agent/firedefault
 lane: parked
 lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
-evidence: "go test -p 1 ./internal/combat/... ok (TestSorceressDefaultIsFire, TestExplicitBuildsUnchanged); live arms level.fresh-andariel-sorc-b with the fire profile still to run (lab card)"
+evidence: "merge d6c4a87a6d on origin/main changed files under the card owns (git diff --name-only d6c4a87a6d^1 d6c4a87a6d); drift.py code D before; board-drift-1229d"
 verify: live
-verified: U
-result: "merged, not verified live: Sorceress default (empty or class-only build id) resolves to sorceress/fire via a data marker default:true in profiles.json; explicit builds (blizzard, lightning, nova, ...) and Paladin unchanged; unknown ids still error"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: earned lab arms: 3+ seeds level.fresh-andariel-sorc-b, Andariel killed, deaths per run under 50, w); closed by board-drift-1229d after a git check of the merge. Earlier result: merged, not verified live: Sorceress default (empty or class-only build id) resolves to sorceress/fire via a data marker default:true in profiles.json; explicit builds (blizzard, lightning, nova, ...) and Paladin unchanged; unknown ids still error"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned lab arms: 3+ seeds level.fresh-andariel-sorc-b, Andariel killed, deaths per run under 50, writes after start 0 (lab card, not this lane)"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/firedefault_test.go"

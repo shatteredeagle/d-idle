@@ -1,7 +1,7 @@
 ---
 id: TASK-75447
 title: 'doorwins: what wins at the Andariel door for the Sorceress (kit first, switches second)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:03:00Z'

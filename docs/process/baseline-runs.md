@@ -2,6 +2,8 @@
 
 > status: current, PREPARED ONLY (2026-11-01). Nothing here was run live; no game was started. The launcher is `tools/baseline-run.sh` in the private ops repo (stub tests only, 0 live runs). Tags: V = verified (a read-only look at the worker host, a committed file or a test, named), S = secondary (another doc's statement), U = unverified (needs the live preflight of section 9). Why the runs: `docs/research/baseline-audit.md` section 6 items 1 and 2 (the user decided to do them). Contracts: `docs/contracts/fidelity-gate.md` (same class, level range and kit as the d2d run; at least 5 runs, 2 h each, profile m1).
 
+> Amended 2027-01-01 (owner, CHEATED split): 'any ledger line disqualifies a character' and 'honest kit' use the old single CHEATED meaning; setup class and run integrity are separate; a late baseline of a hero written to clvl 11-14 may gate kills per hour but not XP per hour (decisions.md 2027-01-01, Q1 c). Superseded in part by ADR 0023: no Game.exe baseline runs are planned.
+
 Scope: 5 more ORIGINAL-GAME 2 h runs of a Sorceress at clvl 11 to 14 (profile m1) and 3 more fresh-start runs (clvl 1 start, early band up to clvl 7). Original game = Game.exe 1.14d under Wine on the worker host, offline, hidden instances i1..i5. No d2d, no fork binary, no lab binary is needed.
 
 ## 1. How the existing runs were produced (V unless noted)

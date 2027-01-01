@@ -527,6 +527,9 @@ func (c *Cycler) ExitGame(ctx context.Context) error {
 	return c.P.SaveExit(ctx)
 }
 
+// CanNewGame is false in attach mode (NewGame would fail with ErrUnsupported). It implements bot.NewGameChecker.
+func (c *Cycler) CanNewGame() bool { return c.P.Managed() }
+
 // NewGame leaves and enters a fresh game. Attach mode cannot restart somebody else's d2d: it only reports that.
 func (c *Cycler) NewGame(ctx context.Context, diff string) error {
 	if err := okDifficulty(diff); err != nil {

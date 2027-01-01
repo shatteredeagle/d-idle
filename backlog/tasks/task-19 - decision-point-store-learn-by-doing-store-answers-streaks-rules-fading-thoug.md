@@ -53,8 +53,8 @@ Done when: Failing tests first: streak table (N by risk, reset on a different an
 - [x] #1 Failing tests first: streak table (N by risk, reset on a different answer, skip, new context is a new streak), fade (a faded thought neither counts nor resets), 'not sure' (no count, no reset), confirm (risky: no resets the streak, a faded confirm leaves it unlearned), revoke one and all, no self-revoking rule
 - [x] #2 Replay test: the same answer log gives the same rules; atomic write and refused newer version like internal/goals/store_test.go
 - [x] #3 Two builds per the build-flexibility rule: the default Sorceress and one other class or build; no point id or band names a class; an unknown plan or class returns an error naming it
-- [ ] #4 Rule-file test: the T0 to T2 default rule file reproduces the untrained default of spec section 5.1 on the listed contexts, gaps listed; the ADR 0016 gate 'a rule file can express today's defaults' is ticked or its remaining gaps named
-- [ ] #5 docs/decision-points.md: catalogue, bands and defaults as shipped data; go vet and go test -p 1 of the package; leakcheck 0; contracts and backlog checks clean
+- [x] #4 Rule-file test: the T0 to T2 default rule file reproduces the untrained default of spec section 5.1 on the listed contexts, gaps listed; the ADR 0016 gate 'a rule file can express today's defaults' is ticked or its remaining gaps named (obsolete: ADR 0034 (2026-12-05) withdrew learned-from-answers as the hook (ladder.cards ships 0) and ADR 0036 replaced it with earned automation unlocks (docs/automation-unlocks.md); the offline store in internal/decide stays as merged code)
+- [x] #5 docs/decision-points.md: catalogue, bands and defaults as shipped data; go vet and go test -p 1 of the package; leakcheck 0; contracts and backlog checks clean (obsolete: ADR 0034 (2026-12-05) withdrew learned-from-answers as the hook (ladder.cards ships 0) and ADR 0036 replaced it with earned automation unlocks (docs/automation-unlocks.md); the offline store in internal/decide stays as merged code)
 <!-- AC:END -->
 
 ## Implementation Notes

@@ -1768,6 +1768,123 @@
     }
    ],
    "status": "active"
+  },
+  {
+   "id": "board.akara-reward-held",
+   "title": "Hero passes Akara with the Cain reward pending (claim player): the board waits for the tap, no reward talk",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "search_for_cain",
+    "chunk": "report"
+   },
+   "step": {
+    "action": "interact",
+    "target": "Tree of Inifuss",
+    "nodes": [
+     "wp-dark-wood",
+     "to-wood",
+     "tree"
+    ]
+   },
+   "covers": [],
+   "touches": [
+    "internal/bot/rewardhold.go",
+    "internal/bot/questboard.go",
+    "internal/bot/stepexec.go",
+    "data/questspec/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 17,
+    "gold": 5000,
+    "waypoints": [
+     1,
+     2,
+     3
+    ],
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 16
+     },
+     {
+      "code": "tsc",
+      "count": 4
+     }
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 14
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:13",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "api": [
+     {
+      "after_s": 30,
+      "path": "/api/quests/search_for_cain/start",
+      "body": {
+       "chunk": "report"
+      }
+     }
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "Hero created fresh, clvl 17 by stat verbs, purse 5000, waypoints Cold Plains to Dark Wood, record 4 (Search for Cain) set to 0x000e: pending bit plus started bits, which the quest reader maps to Cleared. CHEATED: waypoints, level and the quest word are SETUP writes (mechanics evidence only, never balance).",
+   "notes": "Owner decision 2026-11-28 (TASK-1144): the Search for Cain report to Akara is `claim: player` (data/questspec/act1.json); the bot never claims it, town service still runs. The tapper taps Start on the report chunk and never taps Hand in. Setup kit (2026-12-31, card akararow): 8 light healing and 8 light mana potions in the pack, so no pack-buffer town trip (resource/town.go packBufferLow) sends the hero to Akara at the start; the live rerun with the default kit paid the reward by shop contact within 3 s (state resupplying, word 0x800e to 0x800d; owner decision 2026-12-07, rewardhold.go: the reward never blocks a service chore). Expected log line (internal/bot/questboard.go boardAwait): 'quest board: search_for_cain/report waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)'. U: the brief called it 'reward held'; no log line has that text, this is the line the hold writes. U: whether the board reaches boardAwait from this word is not proven offline. Row round 4 (card rowround4), rerun3: both runs paid the reward (word 0x800e to 0x800d, log 'milestone cain') BEFORE the tap at 20 s, by a town trip that shopped at Akara (Paladin 11: 'crowd: walk abandoned ... Going to town' with 4 potions left; Sorceress 3: 'town trip [resource: mana-starved caster out of mana potions]', then 'shop: bought Tome of Town Portal'). The reward never blocks a chore (rewardhold.go), so the hold line (questboard.go boardAwait) fires only when the hero is in town with the quest still cleared and not yet seen; the tap now comes at 4 s (after the bot listens, runAPICalls) and the kit has 16 mana potions and 4 town portal scrolls so no early chore trip is likely. U: a data-only fix cannot stop a trip that a crowd or the planner starts; if the hero is out of town at the tap the board must walk him back, and whether boardAwait is reached then is not shown offline. Row round 5 (2026-12-31, card rowround5), from rerun6 (Paladin 11, Sorceress 3): reply 0 was 409 not_ready 'start \"scroll\" first: ... search_for_cain/scroll is available, not ready (readiness not known)'. The word was right: the board sample at 03:23:46 (12 s after the bot start) already reads scroll, read, stones, free_cain done and report awaiting_handin (handin_ready), and the first memory read was search_for_cain=0x800e. The 4 s tap came 1 s after that first read, before the first board derive (internal/bot/questboard.go chunkFact returns an empty fact until the world has a snapshot; questboard/exec.go refuses a start while a predecessor chunk is not done). Second cause: the goal reach:30 sent the hero out of town in the same second ('state in_town to traveling, Walking to Cathedral'), and at 03:23:59 a chore trip shopped at Akara ('npc visit: vendor window open', word 0x800e to 0x800d, milestone cain): by owner decision 2026-12-07 a chore pays the reward in passing, and boardAwait only writes its line when the hero is IN town. So the tap is now at 14 s (after the first derive), and the goal is reach:13, already met at clvl 17, so the hero has no field work and stays in town (U: whether a met goal keeps him in town is not shown by any log; if he still walks out, the row cannot test the hold from data and should be parked). Row round 6 (2026-12-31, card akararow2), from rerun7 (Paladin 11, Sorceress 3). Cause 1, Paladin: the tap at 14 s still came 409 not_ready; the first board sample of that run is 04:52:07 and the bot started 04:51:52 (V: *.board.jsonl, the board samples every 15 s from the start), the tap was 04:52:06, so a 14 s tap races the first derive; Sorceress (start 04:53:19, tap 04:53:33, first sample 04:53:34) won the race by 1 s and got 200 ok:true, state awaiting_handin. The tap is now at 30 s (after two samples). Cause 2, the hold line: both runs log 'Completed: Reach level 13' 1 s after start (goal reach:13 is met at once) and then only 'status idle' in town (area 1); boardStep (internal/bot/questboard.go), the only caller of boardAwait, runs per campaign goal tick, so with no goal left the board is never stepped and the line 'waits for your hand-in tap' cannot be logged (V: 0 board lines but the tap accept in either log; the code path is S, read not run). After the tap the Sorceress log shows 'quest board: accepted search_for_cain/report' and journal run to running, and no Akara talk. The row therefore no longer asserts the hold line. What it PROVES: the tap on the held report chunk is accepted (api ok, awaiting_handin), the bot logs no reward talk with Akara, the saved quest word is still 0x800e (reward unpaid, nothing in the run paid it), and no writes after start. What it does NOT prove: that the board holds the hero instead of walking him to Akara on a goal tick (the hold itself); that needs a goal that keeps boardStep running while the hero stays in town, U, not expressible from this data (reach:30 walked him out of town in rerun6). If that matters, a live drill with a goal that ticks the board is needed; this row is then only the API and no-claim half.",
+   "assert": [
+    {
+     "kind": "api_reply",
+     "index": 0,
+     "ok": true
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest board: accepted search_for_cain/report",
+     "min": 1,
+     "why": "the tap was accepted after the board derived the chunk (the hero is told it goes to hand in, state awaiting_handin)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^npc: talk .*npc=Akara.*pick=\"?reward",
+     "max": 0,
+     "why": "the bot never claims the Cain reward from Akara"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 4,
+     "set": 2,
+     "clear": 1,
+     "why": "the reward is still unpaid at the end: word 0x800e, the paid word is 0x800d (bit 0 set, bit 1 clear)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ],
+   "status": "active"
   }
  ]
 }

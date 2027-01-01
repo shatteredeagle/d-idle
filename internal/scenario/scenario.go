@@ -159,6 +159,9 @@ type Pre struct {
 	Merc      *int       `json:"merc,omitempty"` // hireling.txt Id, nil: none
 	// MercLevel is the level of the hired merc (`debug merc level`, devp23 labverbs; 0 keeps the verb's level 1 merc), then healed.
 	MercLevel int `json:"merc_level,omitempty"`
+	// MercDead kills the hired merc after its level and heal (`debug merc kill`, V docs/forkcheats.md: the merc dies and
+	// `dump merc` reads dead:true); needs Merc. The merc-down drill's start (card mercdowndrill). The run is CHEATED.
+	MercDead bool `json:"merc_dead,omitempty"`
 	// RoomsUp brings every room of the level into play after the goto (`debug rooms up`, devp28): a town's NPCs (Ormus, Meshif,
 	// Alkor) and a level's objects exist only once their room is up. Needs start field.
 	RoomsUp bool `json:"rooms_up,omitempty"`
@@ -204,6 +207,15 @@ type Pre struct {
 	// beside the hero), so a minion drill starts with its army. Played profile and field start only (the handed-over game
 	// keeps the summons; a saved one would not). The self-check wants at least Min summons standing. The run is CHEATED.
 	Summon []Summon `json:"summon,omitempty"`
+	// Senses opens the senses tiers up to Tier and seeds the Codex with the named monsters in the profile's unlock file
+	// before the bot starts (sensesseed.go; the watcher state, no game write). The run keeps its other labels.
+	Senses *SensesSeed `json:"senses,omitempty"`
+	// Corpse stages one unretrieved death in the bot's death log before the start (corpseseed.go): the bot believes a body
+	// with gear is outstanding, the game holds none. The run is CHEATED, mechanics evidence only.
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Body leaves a real body: the hero dies at pre.warp in pre.area with its worn gear (`debug die`), respawns in town and
+	// the death log is written from the body the game reports (bodydeath.go). Gold is set after the respawn. The run is CHEATED.
+	Body *BodyDeath `json:"body,omitempty"`
 }
 
 // HandBind is one Pre.Bind row: a skills.txt skill name and the hand ("right", the default, or "left").
@@ -652,6 +664,21 @@ func (s Scenario) Validate() error {
 	if s.Pre.Vault != nil {
 		if err := s.Pre.Vault.Validate(); err != nil {
 			return fmt.Errorf("%s: %w", at, err)
+		}
+	}
+	if s.Pre.Senses != nil {
+		if err := s.Pre.Senses.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.senses: %w", at, err)
+		}
+	}
+	if s.Pre.Corpse != nil {
+		if err := s.Pre.Corpse.Validate(); err != nil {
+			return fmt.Errorf("%s: pre.corpse: %w", at, err)
+		}
+	}
+	if s.Pre.Body != nil {
+		if err := s.Pre.validateBody(); err != nil {
+			return fmt.Errorf("%s: pre.body: %w", at, err)
 		}
 	}
 	if s.Pre.Ether < 0 {

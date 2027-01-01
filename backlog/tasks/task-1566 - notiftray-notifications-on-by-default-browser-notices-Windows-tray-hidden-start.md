@@ -3,7 +3,7 @@ id: TASK-1566
 title: >-
   notiftray: notifications on by default, browser notices, Windows tray, hidden
   start
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:29:00Z'
@@ -32,6 +32,9 @@ contracts: []
 lane: parked
 live_check: "Windows PC: start hidden, no browser; kill the hero (or crash the launcher); success: a Windows toast or balloon for hero-died / needs-attention is shown; docs/probes/windows-hands-on-2026-12-05.md item 7."
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Windows PC hands-on (owner hardware); reopen at the next tagged release checklist"
+evidence: "git: Merge agent/notiftray (911f98d41e) on origin/main changes cmd/didlebundle/background.go, cmd/didlebundle/background_test.go, cmd/didlebundle/main.go"
+verified: offline
+board_note: "agent/notiftray card merged to origin/main (911f98d41e, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

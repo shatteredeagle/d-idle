@@ -20,6 +20,7 @@ verified: U
 partial: true
 partial_reason: "no-regression arena rows not run: the worker hosts refused (busy); seeds registered, commands in the branch handoff"
 live_check: "Earned Paladin andyrecert row, registered seed, shipping engine; success: before the Andariel fight the bot log shows the Andariel antidote stock bought (4, or 8 with a merc) and one pre-drink; the no-regression arena arms of box 4 (8 seeds per arm, Paladin and Sorceress clvl 18) are the open box"
+board_note: "2026-12-29 E2 run 3610 (Earned): matches the SHIPPED data (preAntidotes 8, carryAntidotes 8 on six Andariel rows): 5 buys, 8 pre-boss drinks, Andariel killed. Card text 'carry 4, drink 1' is stale. Box #4 (no-regression arena rows, 8 seeds per arm) not run, so the card stays Verify."
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"

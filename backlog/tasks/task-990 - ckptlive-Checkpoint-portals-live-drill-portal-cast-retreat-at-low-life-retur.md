@@ -1,16 +1,20 @@
 ---
 id: TASK-990
-title: 'ckptlive: Checkpoint portals live drill: portal cast, retreat at low life, retur'
+title: >-
+  ckptlive: Checkpoint portals live drill: portal cast, retreat at low life,
+  retur
 status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:59:00Z'
+updated_date: '2026-12-29T15:48:00Z'
 labels:
   - bot
   - drill
   - lane-lab
 milestone: m-21
-dependencies: []
+dependencies:
+  - TASK-76151
 priority: medium
 ordinal: 477000
 card: "ckptlive"
@@ -19,7 +23,6 @@ owns:
 exclusive: []
 contracts: []
 lane: next
-updated_date: '2026-12-20 23:50'
 ---
 
 ## Description

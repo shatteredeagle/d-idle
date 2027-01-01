@@ -4,7 +4,7 @@
 
 ## Owner cheat sheet (type these, in this order, nothing else)
 
-Run from the main checkout: `cd ~/code/d2lod-bot` (the sidebar anchor shell stays there).
+Run from the coordinator worktree: `cd ~/code/d2lod-wt/coordinator` (finding, 2026-12-31 reboot: the long-lived main checkout `~/code/d2lod-bot` is stale and has no `tools/lanes/bootstrap.sh`; the d.idle anchor shell stays where it is, do not `cd` it). Two host values must be set, in the environment or the gitignored `local.env` of that worktree: `LANESUP_APP_BIN=<terminal app binary>` (the `d2-lanewatch` unit sets it for itself, an interactive shell does not; `check` warns when it is missing) and `LANESUP_COORD_DIR` (bootstrap defaults it to `~/code/d2lod-wt/coordinator`; if the coordinator's claude starts in the main checkout the sidebar shows the coordinator outside the `d.idle` group, because it nests a space by its first terminal's cwd; re-nest a live one by moving a terminal that is in the worktree to tab position 1, `tab.move`, U).
 
 ```
 # BEFORE the reboot

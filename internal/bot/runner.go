@@ -144,7 +144,6 @@ type Runner struct {
 
 	sellMemo sellMemo  // the last sell count and its snapshot (sellable.go)
 	planWarn sync.Once // a failing town planner is logged once (routeguard.go kitPlanOf)
-	kitRelax kitRelax  // the road kit self-heal clock (kitrelax.go)
 	cfg      Config
 	ch       chan goals.Event
 	bus      *event.Bus
@@ -249,7 +248,6 @@ type Runner struct {
 	why            goals.Why                    // reason of the current activity (whyline.go); guarded by mu
 	pendingWhy     goals.Why                    // announced by setWhy, taken by the next setLocked; guarded by mu
 	journeyWhy     string                       // why the quest journey is blocked now, guarded by mu (staletarget.go)
-	brokeStall     brokeStall                   // route.brokeWaiveMin: when the road guard first held the hero at this clvl for a scroll it cannot buy (guarded by obMu)
 	portalOnlyIdle atomic.Int32                 // LevelTo slices spent waiting in a portal-only level (reset on leaving it)
 	banWaive       atomic.Bool                  // a player-started board chunk runs with a readiness below "too hard": a death-spiral ban does not stop it (boardRun)
 	questTravel    atomic.Bool                  // a quest step is walking: a border-loop ban does not stop it (staletarget.go)
@@ -274,6 +272,7 @@ type Runner struct {
 	wall           func() time.Time             // wall clock of the pause cap and its display; nil: time.Now (tests set it)
 	freshBusy      atomic.Bool                  // startFreshGame is running (task.go)
 	mlvlFn         func(int, d2.Difficulty) int // test hook for areaMLvl
+	corpseWalk     atomic.Bool                  // retrieveCorpse is walking to the body: the destitution gear gate does not refuse hops (card corpseretry2)
 	corpseRun      atomic.Bool                  // a corpse decision or run is under way: the early road guard does not apply
 	corpseTown     corpseTownState              // a corpse waits in town after a fresh game (corpsereset.go)
 	freshEnd       atomic.Int64                 // clock nanos when the last startFreshGame ended
@@ -331,6 +330,7 @@ type loopState struct {
 	stopTries        int
 	lastRecycleCheck time.Time // idle (no goal) recycle polling
 	saveNext         time.Time // earliest next save point after a failed or planned one
+	saveWhy          string    // last logged save point deferral reason ("" when due or not yet deferred)
 	lastPoints       int
 	pointsTryAt      time.Time
 	pointsFails      int
@@ -376,17 +376,18 @@ type loopState struct {
 	beltFillStuck   atomic.Bool    // the last belt fill moved nothing although the pack held beltable potions (packIsStock)
 	diffBan         map[string]time.Time
 	forceTrip       bool
-	refusal         refusalState      // the last typed refusal (outcome.go)
-	holds           map[string]string // refusal holds that are not steps (kit gate, town chores) -> wakeFacts at the last line
-	rewardSince     time.Time         // when a restock trip first waited for a pending quest reward (holdTripForReward)
-	healFails       int               // failed heal attempts while below the resume line; reset when life is back above it
-	portalRetried   bool              // the cancelled-cast retry was used since the last arrival in town (portalretry.go)
-	noPortalSince   time.Time         // first heal-trip failure for lack of a town portal in this stretch (noPortalLeave)
-	recoveredAt     time.Time         // end of the last lost-game recovery (freshHold)
-	lowLifeUntil    time.Time         // end of the current low-life wait (lowLifeWait); zero when not waiting
-	reentries       []time.Time       // recent re-entries after a chicken (notInGame), pruned to reentryWindow
-	flail           flailGuard        // anti-flail guard (flail.go)
-	areaDoneAt      time.Time         // last "area done" trip home from the field (noTarget rate limit)
+	refusal         refusalState         // the last typed refusal (outcome.go)
+	holds           map[string]string    // refusal holds that are not steps (kit gate, town chores) -> wakeFacts at the last line
+	holdAt          map[string]time.Time // key of holds -> clock time of its last line
+	rewardSince     time.Time            // when a restock trip first waited for a pending quest reward (holdTripForReward)
+	healFails       int                  // failed heal attempts while below the resume line; reset when life is back above it
+	portalRetried   bool                 // the cancelled-cast retry was used since the last arrival in town (portalretry.go)
+	noPortalSince   time.Time            // first heal-trip failure for lack of a town portal in this stretch (noPortalLeave)
+	recoveredAt     time.Time            // end of the last lost-game recovery (freshHold)
+	lowLifeUntil    time.Time            // end of the current low-life wait (lowLifeWait); zero when not waiting
+	reentries       []time.Time          // recent re-entries after a chicken (notInGame), pruned to reentryWindow
+	flail           flailGuard           // anti-flail guard (flail.go)
+	areaDoneAt      time.Time            // last "area done" trip home from the field (noTarget rate limit)
 	futile          bool
 	futilePos       input.Point
 	futileUntil     time.Time

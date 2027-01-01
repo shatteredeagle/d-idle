@@ -27,7 +27,7 @@ The farm SHALL treat every machine that runs hidden d2d jobs as a node described
 - **THEN** no farm file contains a real value; real values live only in the environment or the gitignored `local.env`
 
 ### Requirement: Capacity probe and admission
-Before a job is assigned, the dispatcher SHALL probe each candidate node and treat the verdict as OK, WARN or NO. An unreachable node MUST be NO. A job MUST NOT be started on a NO node, MAY be started on a WARN node only when no OK node qualifies, and MUST NOT exceed the node's maximum concurrent jobs. The probe for an `lab-slots` node SHALL be the host capacity check; the probe for a `wsl` node SHALL consider CPU load, free memory and interactive sessions.
+Before a job is assigned, the dispatcher SHALL probe each candidate node and treat the verdict as OK, WARN or NO. An unreachable node MUST be NO. A job MUST NOT be started on a NO node, MAY be started on a WARN node only when no OK node qualifies, and MUST NOT exceed the node's maximum concurrent jobs. The probe for an `lab-slots` node SHALL be the host capacity check (a machine guard, not a load policy; owner Q16, see the lab-rules note: whether `capacity.sh` still gates is OPEN, treat its NO as advice); the probe for a `wsl` node SHALL consider CPU load, free memory and interactive sessions.
 
 #### Scenario: Node at its job limit
 - **WHEN** a node already runs as many jobs as its maximum

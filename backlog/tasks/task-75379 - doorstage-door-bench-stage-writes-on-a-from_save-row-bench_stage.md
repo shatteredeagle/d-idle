@@ -1,7 +1,7 @@
 ---
 id: TASK-75379
 title: 'doorstage: door bench stage writes on a from_save row (bench_stage)'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T15:03:00Z'

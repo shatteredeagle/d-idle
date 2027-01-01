@@ -1,6 +1,8 @@
 # Keeping the worker host quiet while the owner plays (options, 2026-12-11)
 
 > status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S = derived from a log or listing, U = estimate or not checked.
+
+> Window text near line 47 superseded 2027-01-01 (owner): the worker host is open all day (question 2). Implemented as options A and D: quiet-worker-gaming-mode.md.
 > Wording: "the worker host" is the owner's desktop that also runs the merge queue worker, the agents' checkouts and the timers; "the build host" is the remote machine the merge gate sends Go tests to.
 
 ## 1. Finding in one paragraph

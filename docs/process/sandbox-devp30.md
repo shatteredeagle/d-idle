@@ -1,6 +1,6 @@
 # Sandbox image devp30 (loaded, not switched)
 
-> status: current (2026-11-25, round didle/rebase-20261125 of docs/process/fork-rebase.md). The image is loaded on the sandbox host next to devp29; the running container is untouched and stays on `d2dbot:devp27`. Switching needs the user's go. Tags: V = verified (how said), S = read from a tool or log, U = unverified. Previous notes: docs/process/sandbox-devp16.md (older), the private ops notes for devp27 and devp29.
+> status: HISTORY (2026-11-25 image note; stale; round didle/rebase-20261125 of docs/process/fork-rebase.md). The image is loaded on the sandbox host next to devp29; the running container is untouched and stays on `d2dbot:devp27`. Switching is done by the coordinator at a paired-batch boundary (user rule 2026-12-08); this note is stale for an image that no longer runs. Tags: V = verified (how said), S = read from a tool or log, U = unverified. Previous notes: docs/process/sandbox-devp16.md (older), the private ops notes for devp27 and devp29.
 
 ## What devp30 is
 - Fork branch `didle/rebase-20261125` on the private remote, tip `418eb931`: a MERGE (no rewrite, no force-push) of upstream main `d96a39adf` into `didle/directequip-20261125` (devp29: `item equipdirect`, `unequipdirect`, `wearset`) plus `didle/stepverbs3-20261124` (devp28: `debug rooms up`). V: `git merge-base --is-ancestor` shows the devp29 branch holds labverbs, stepverbs, stepverbs2 and rebase-20261124, but NOT stepverbs3, so stepverbs3 was merged in first (clean, 4 files).
@@ -15,7 +15,7 @@
 | apps/d2d/main.cpp | includes moved to subdirectories | upstream's block; `devctl_dump.hpp`, `lockstep.hpp` kept |
 | components/game/gamedata/gamedata.hpp | contents split into other headers | upstream's file; `wait_for_level_builds` and `<atomic>` re-added; `teleport_pad_target` declared in `level.hpp` next to `near_rooms` (compile error found it) |
 | components/game/world.hpp (+ world/travel.cpp) | `warp_clicked` / `warp_close` moved to travel.cpp | declarations upstream's; our whole-pixel compare in `warp_clicked` and `warp_click_point` (lab read) moved into travel.cpp |
-| components/rules/rules.hpp | functions split to `items/item_gen.hpp` | upstream's file; `ladder_runewords()` (flag `--ladder-runewords`, default off) put beside `runeword_row` in item_gen.hpp; the rules.cpp use merged by itself |
+| components/rules/rules.hpp | functions split to `items/item_gen.hpp` | upstream's file; `ladder_runewords()` (flag `--ladder-runewords`, default off in the fork binary; the bundle and lab pass it, owner 2027-01-01: ON everywhere) put beside `runeword_row` in item_gen.hpp; the rules.cpp use merged by itself |
 After the merge two compile fixes in our own files: `debug_lab.cpp` includes `panels/panels.hpp`, and uses `game_data->layouts.layout_of`.
 
 ## Binary and image
@@ -29,7 +29,7 @@ After the merge two compile fixes in our own files: `debug_lab.cpp` includes `pa
 - U: upstream's own ctest suite was not built (d2d only); the 294 upstream commits were not played in a live game; no Proving Ground run of other scenarios.
 
 ## What changes for the bot (vs devp29)
-Nothing in the verbs. The behaviour of d2d follows upstream's 294 commits (animated tile tick 0x28 ms, item unit ids per game, merc and pet fixes, others; list: `git log ff6d47a66..d96a39adf --first-parent` in the fork). Default knobs are unchanged: `--ladder-runewords` off.
+Nothing in the verbs. The behaviour of d2d follows upstream's 294 commits (animated tile tick 0x28 ms, item unit ids per game, merc and pet fixes, others; list: `git log ff6d47a66..d96a39adf --first-parent` in the fork). Default knobs are unchanged: `--ladder-runewords` off in the fork binary (the bundle and lab pass it, owner 2027-01-01: ON everywhere).
 
 ## Switch, backup and rollback (user go needed; the coordinator runs it)
 - Backup first: the sandbox container's compose set is copied to a `bak-devp30` folder on the sandbox host before the recreate (same as devp27).

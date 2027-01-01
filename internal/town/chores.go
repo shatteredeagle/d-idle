@@ -399,8 +399,9 @@ var vendorStep = map[string]bool{"sell": true, "ammo": true, "shop": true, "idto
 // game" and context errors abort. Every panel is closed at the end.
 func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ error) {
 	rep = ChoreReport{Bought: map[string]int{}}
-	t.withdrew = false
+	t.withdrew, t.manaWanted = false, false
 	t.reserveGold, t.kitHealing, t.kitMana = 0, plan.KitHealing, plan.KitMana
+	t.purseFloor = max(plan.BossPurse, 0)
 	if t.tune().MercReserve != 0 {
 		t.reserveGold = plan.ReserveGold
 	}
@@ -426,11 +427,15 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	if !plan.Ammo && (plan.Potions || plan.Scrolls) && t.AmmoFirst(s, a.No).Gold > 0 {
 		plan.Ammo = true // town.ammoFirst: a potion-only visit pays the arrows before the shop spends the purse
 	}
+	if !plan.Ammo && t.tune().AmmoMeleeExit != 0 && t.meleeExitHeld(s) {
+		plan.Ammo = true // town.ammoMeleeExit: the bow waits in the pack, every visit tries to pay its arrows
+	}
 	rep.GoldBefore = s.Player.Gold
 	lifeAtStart := s.Player.LifePct()
 	t.logSupplyVisit(s)
 	t.logPlanShadow(s, plan)
 	wasEmpty := t.portalEmpty
+	shopFailed := false
 	lowAtStart := plan.Heal && t.needHeal(s)
 	// the healer's window refills mana too: remember that this visit started with a pool the heal will fill
 	t.manaHealDue = lowAtStart && s.Player.Mana < s.Player.MaxMana
@@ -485,6 +490,21 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		err = run()
 		if ce := ctx.Err(); ce != nil {
 			return ce
+		}
+		if err != nil && name == "shop" && !errors.Is(err, ErrNotInTown) {
+			// G1 attempt 3 (Barb, 129547-9): a stuck NPC-menu flag failed the shop ("panels still open") and the hero
+			// left with gold and no portal scroll. Close, and try the shop once more before the visit ends.
+			t.e.Log.Warn("town chore failed, retrying once", "chore", name, "err", err)
+			shopFailed = true
+			_ = t.h.CloseAll(ctx)
+			if again, aerr := t.current(); aerr == nil && again.Player.InTown() && need(again) {
+				if err = run(); err == nil {
+					shopFailed = false
+				}
+				if ce := ctx.Err(); ce != nil {
+					return ce
+				}
+			}
 		}
 		if after, aerr := t.current(); aerr == nil && after.Player.Gold != g0 {
 			delta[name] += after.Player.Gold - g0
@@ -627,7 +647,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return rep, err
 		}
 	}
-	if wasEmpty {
+	if wasEmpty && !shopFailed { // a shop that never ran is not a restock attempt: it must not quiet the scroll trip
 		t.afterEmptyVisit()
 	}
 	t.logBudget(rep.GoldBefore, delta, plan.ReserveGold)
@@ -768,7 +788,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	// gold for one of the two bought potions and no way home ended 19 Andariel trips on ErrNoPortal (card stageportalfix).
 	stageKit := plan.Scrolls && plan.Potions && plan.Antidotes > 0
 	if stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, true); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, true, plan.StageCasts); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -778,7 +798,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 		}
 	}
 	if plan.Scrolls && !stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, false); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, false, 0); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -823,6 +843,9 @@ func (t *Town) logManaTrip(rep *ChoreReport) {
 		if strings.Contains(name, "Mana Potion") {
 			bought += n
 		}
+	}
+	if bought == 0 && !t.manaWanted {
+		return // a visit for scrolls, repair or healing that never wanted mana is not a mana trip (it counted as "bought 0")
 	}
 	beltMP := belt.Read(t.e.Data, s.Inventory).Count[belt.MP]
 	t.e.Log.Info(fmt.Sprintf("mana trip: bought %d (belt %d)", bought, beltMP), "pack", belt.PackCount(t.e.Data, s.Inventory, belt.MP),

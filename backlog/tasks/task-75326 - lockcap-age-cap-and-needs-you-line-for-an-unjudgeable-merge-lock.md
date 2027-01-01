@@ -1,7 +1,7 @@
 ---
 id: TASK-75326
 title: 'lockcap: age cap and needs-you line for an unjudgeable merge lock'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:15:00Z'
@@ -19,12 +19,13 @@ branch: agent/lockcap
 lane: parked
 lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
-verified: U
-result: "design note and exact patch spec for mergeq.py (private ops repo, not applied) with 8 test cases; live check open"
-evidence: "docs/process/mergeq-lock-age-cap-2026-12-21.md; code read in the ops checkout (mergeq.py lock_owner_dead, clear_dead_lock, _needs_you)"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: a merge lock older than the cap with an unjudgeable owner produces one needs-you line naming owner); closed by board-drift-1229d after a git check of the merge. Earlier result: design note and exact patch spec for mergeq.py (private ops repo, not applied) with 8 test cases; live check open"
+evidence: "merge 0c6d1dca6e on origin/main changed files under the card owns (git diff --name-only 0c6d1dca6e^1 0c6d1dca6e); drift.py code D before; board-drift-1229d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "a merge lock older than the cap with an unjudgeable owner produces one needs-you line naming owner text, pid and pgid members, within one worker cycle"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/process/mergeq-lock-age-cap-2026-12-21.md"
 exclusive: []

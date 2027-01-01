@@ -65,7 +65,7 @@ Done when: Read docs/d2d-xp-gap.md (trip costs), internal/town/trip.go, internal
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 Read docs/d2d-xp-gap.md (trip costs), internal/town/trip.go, internal/bot/waypoints.go (the 10 minute failed-trip latch), docs/basics-audit.md E3; failing tests first
-- [ ] #2 1.2 Waypoint out of town and portal return; chicken by portal when a scroll is held
-- [ ] #3 1.3 Paired before/after; docs/tripwp.md; changecheck, leakcheck, validate; reap
+- [x] #1 1.1 Read docs/d2d-xp-gap.md (trip costs), internal/town/trip.go, internal/bot/waypoints.go (the 10 minute failed-trip latch), docs/basics-audit.md E3; failing tests first (obsolete: on main: travelTo takes the waypoint trip out of town (wpHub, act2fixes 08c923a9dd and 55d5786d16) and town.BackToField returns by portal (internal/town/trip.go, portalsupply2 d42e559f56); this card's branch never ran)
+- [x] #2 1.2 Waypoint out of town and portal return; chicken by portal when a scroll is held (obsolete: on main: travelTo takes the waypoint trip out of town (wpHub, act2fixes 08c923a9dd and 55d5786d16) and town.BackToField returns by portal (internal/town/trip.go, portalsupply2 d42e559f56); this card's branch never ran)
+- [x] #3 1.3 Paired before/after; docs/tripwp.md; changecheck, leakcheck, validate; reap (obsolete: on main: travelTo takes the waypoint trip out of town (wpHub, act2fixes 08c923a9dd and 55d5786d16) and town.BackToField returns by portal (internal/town/trip.go, portalsupply2 d42e559f56); this card's branch never ran)
 <!-- AC:END -->

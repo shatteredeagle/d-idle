@@ -678,6 +678,25 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.Senses != nil { // the profile of a scenario run is the bot's default one (cmd/d2bot ladderOptions.storeProfile)
+		if err := su.Senses.Seed(p.state, "human", nil, nil); err != nil {
+			return seedOut{}, fmt.Sprintf("senses seed: %v", err)
+		}
+	}
+	if su.Body != nil && !su.Body.Dead { // the hero dies with its worn gear, respawns in town, and the death log comes from the body the game reports
+		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("body death: %v", err)
+		}
+		if err := cs.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("body corpse seed: %v", err)
+		}
+	}
+	if su.Corpse != nil { // the bot reads <instance dir>/deaths.json (internal/paths Instance.Deaths); state is its child
+		if err := su.Corpse.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("corpse seed: %v", err)
+		}
+	}
 	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
 		if err := fillAgain(ctx, c, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
@@ -687,6 +706,9 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
+	}
+	if err := applyVerbs(ctx, c, su.SpawnVerbs, p.ledger); err != nil { // monsters last: before the seeds they killed the hero (card setupspawn)
+		return seedOut{}, fmt.Sprintf("spawn: %v", err)
 	}
 	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
@@ -711,6 +733,15 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	}
 	if failed := prepSelfCheck(ctx, c, s, r.Class, p.ledger, tabs); failed != "" { // design 6.2: refuse a hero that is not the declared one
 		return seedOut{}, fmt.Sprintf("selfcheck: %s (rows in %s)", failed, p.ledger)
+	}
+	if su.Body != nil && su.Body.Dead { // the last write: a dead hero fails every later read, so the self-check ran first
+		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("body death: %v", err)
+		}
+		if err := cs.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("body corpse seed: %v", err)
+		}
 	}
 	return seeded, ""
 }
@@ -783,7 +814,19 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 	}
 	defer lf.Close()
 	enc := json.NewEncoder(lf)
-	for _, v := range su.Verbs {
+	if err := doVerbs(ctx, c, su.Verbs, enc); err != nil {
+		return err
+	}
+	if su.FullLife {
+		if err := fillLife(ctx, c, enc); err != nil {
+			return err
+		}
+	}
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+}
+
+func doVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, enc *json.Encoder) error {
+	for _, v := range vs {
 		l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.Line, Reason: v.Reason}
 		rep, err := c.Do(ctx, v.Line)
 		if rep != nil {
@@ -794,12 +837,20 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return fmt.Errorf("%s: %w", v.Line, err)
 		}
 	}
-	if su.FullLife {
-		if err := fillLife(ctx, c, enc); err != nil {
-			return err
-		}
+	return nil
+}
+
+// applyVerbs ledgers and sends a verb list on its own (the spawn step, after the seeds).
+func applyVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, ledger string) error {
+	if len(vs) == 0 {
+		return nil
 	}
-	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	return doVerbs(ctx, c, vs, json.NewEncoder(lf))
 }
 
 // fillAgain is the second full-life write, after the points and the gear (ledgered like the first).

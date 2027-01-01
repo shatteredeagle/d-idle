@@ -11,7 +11,6 @@ labels:
   - lane-ship
 milestone: m-8
 dependencies:
-  - TASK-75166
   - TASK-75167
 priority: high
 ordinal: 69059000

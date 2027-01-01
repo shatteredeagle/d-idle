@@ -6,5 +6,5 @@
  "enable_criteria": "Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default.",
  "owner": "owner",
  "status": "by_design",
- "note": "by_design: a treatment arm of the paired earned rows; the owner decides after the runs, no sandbox flip window."
+ "note": "owner decision 2026-12-28: run the mode-3 pair after the guard night; monDmgPct is folded into it and retired if mode 3 supersedes it | by_design: a treatment arm of the paired earned rows; the owner decides after the runs, no sandbox flip window."
 }

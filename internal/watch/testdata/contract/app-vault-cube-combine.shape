@@ -1,0 +1,11 @@
+.ok:bool
+.order.at:number
+.order.id:string
+.order.inputs:array
+.order.inputs[]:string
+.order.key:string
+.order.raws:array
+.order.raws[]:string
+.order.state:string
+.order:object
+:object

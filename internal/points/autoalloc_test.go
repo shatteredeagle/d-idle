@@ -645,3 +645,42 @@ func TestDefaultPlanLeavesChosenAndUnknown(t *testing.T) {
 		t.Errorf("want one line naming the class, got %q", u.logs)
 	}
 }
+
+// TASK-76290: the leveler's gate closes on OwnsPoints, which is true before the allocator's first tick for a hero that
+// the next tick will give a default plan. Before the fix the gate read Locked only, the leveler spent the banked points
+// from its own plan and the allocator spent the same table rows again (Axe Mastery 6 for a table of 3, Frenzy 0).
+func TestOwnsPointsBeforeFirstTickTwoClasses(t *testing.T) {
+	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
+		f := newAllocFake(class)
+		f.defaults = map[string]string{"Barbarian": "bar_a", "Sorceress": "sor_a"}
+		d := f.desk(t, t.TempDir())
+		f.p.Level, f.p.SkillPoints = 30, 7
+		if d.Locked() {
+			t.Fatalf("%v: locked before any tick", class)
+		}
+		if !d.OwnsPoints() {
+			t.Errorf("%v: the leveler gate would be open before the default plan is adopted", class)
+		}
+		d.AutoAllocOnce(context.Background())
+		if !d.Locked() || !d.OwnsPoints() {
+			t.Errorf("%v: after the tick locked=%v owns=%v", class, d.Locked(), d.OwnsPoints())
+		}
+	}
+	// no claim when the allocator will not adopt: no default for the class, or the hero already had a say
+	u := newAllocFake(d2.Druid)
+	u.defaults = map[string]string{"Barbarian": "bar_a"}
+	if u.desk(t, t.TempDir()).OwnsPoints() {
+		t.Error("a class with no default is claimed")
+	}
+	g := newAllocFake(d2.Barbarian)
+	g.defaults = map[string]string{"Barbarian": "bar_a"}
+	dg := g.desk(t, t.TempDir())
+	_, _ = dg.store.SetAutopilot(true, time.Unix(2000, 0))
+	if dg.OwnsPoints() {
+		t.Error("a hero with its own Auto-spend switch is claimed")
+	}
+	h := newAllocFake(d2.Barbarian)
+	if h.desk(t, t.TempDir()).OwnsPoints() {
+		t.Error("default plan off: claimed")
+	}
+}

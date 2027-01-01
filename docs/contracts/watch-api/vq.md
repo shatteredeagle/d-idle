@@ -13,7 +13,7 @@ parameter in the code is missing from it. Reply shapes a client may pin are the 
 
 ## Update status channel (contract 1.5)
 
-`GET /api/update/status` gains `channel` ("stable" or "rc", bundle updater only). Additive. The data directory is NOT
+`GET /api/update/status` gains `channel` ("stable" or "rc", bundle updater only; the rc value retires with the one-stable-channel release plan, owner 2027-01-02; UNVERIFIED whether code still emits rc). Additive. The data directory is NOT
 exposed (a home path must not leave the machine); see `docs/watch.md` ("Update status channel").
 
 ## Contract 1.6 (additive)
@@ -73,3 +73,7 @@ Contract version `1.6` -> `1.7`. MJPEG `/stream` and `/shot.jpg` are unchanged a
   Absent when H.264 is not served; a client that does not find `video.h264 == true` uses `frameUrl` (MJPEG). `frameUrl`
   keeps pointing at `/stream`.
 - Tests: `internal/watch/h264` (fake ffmpeg), `internal/watch/h264wire_test.go`, `cmd/d2bot` `TestWatchVideoCodecChoice`.
+
+## Unlock tree (card unlocktreeapi, additive)
+
+`GET /api/automation/tree` and `POST /api/automation/buy` are documented in `docs/watch-api.md` ("Unlock tree"); their pinned shapes are the goldens `app-automation-tree` and `app-automation-buy` in `internal/watch/testdata/contract/`. The existing `/api/automation` and `/api/playcap` replies are unchanged.

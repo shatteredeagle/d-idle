@@ -43,7 +43,7 @@ Done when: Fixed seed set run on 6 game.exe and 6 d2d lanes at fresh clvl 1 to 6
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fixed seed set run on 6 game.exe and 6 d2d lanes at fresh clvl 1 to 6; tolerance: docs/contracts/fidelity-gate.md gap rule (20 %)
-- [ ] #2 XP/h, kills/h, deaths/h table with paired interval in docs/probes/fid/fid-gatea-ab.md
-- [ ] #3 Every lane record carries writes after start: 0
+- [x] #1 Fixed seed set run on 6 game.exe and 6 d2d lanes at fresh clvl 1 to 6; tolerance: docs/contracts/fidelity-gate.md gap rule (20 %) (obsolete: the statistical game.exe versus d2d A:B for Gate A is replaced by per-rule differentials (ADR 0023, Current truth Done means bullet))
+- [x] #2 XP/h, kills/h, deaths/h table with paired interval in docs/probes/fid/fid-gatea-ab.md (obsolete: the statistical game.exe versus d2d A:B for Gate A is replaced by per-rule differentials (ADR 0023, Current truth Done means bullet))
+- [x] #3 Every lane record carries writes after start: 0 (obsolete: the statistical game.exe versus d2d A:B for Gate A is replaced by per-rule differentials (ADR 0023, Current truth Done means bullet))
 <!-- AC:END -->

@@ -40,6 +40,6 @@ Done when: Per row, re-read the matrix note against the code once (hotkey bind, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per row, re-read the matrix note against the code once (hotkey bind, pickit policy, vendor tab compaction, no gamble code, hire/claim reader, env clock) and confirm it still holds
-- [ ] #2 Re-open only if an adapter changes (parked: no fidelity question)
+- [x] #1 Per row, re-read the matrix note against the code once (hotkey bind, pickit policy, vendor tab compaction, no gamble code, hire/claim reader, env clock) and confirm it still holds (obsolete: the card itself says it holds no fidelity question (re-open only if an adapter changes); under ADR 0023 a changed adapter is checked by its own card)
+- [x] #2 Re-open only if an adapter changes (parked: no fidelity question) (obsolete: the card itself says it holds no fidelity question (re-open only if an adapter changes); under ADR 0023 a changed adapter is checked by its own card)
 <!-- AC:END -->

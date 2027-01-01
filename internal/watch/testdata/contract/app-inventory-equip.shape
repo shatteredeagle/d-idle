@@ -1,0 +1,4 @@
+.ok:bool
+.request.slot:string
+.request:object
+:object

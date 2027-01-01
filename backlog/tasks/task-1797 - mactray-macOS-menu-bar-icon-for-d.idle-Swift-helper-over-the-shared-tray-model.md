@@ -36,12 +36,12 @@ owns:
   - "docs/research/mac-menubar-2026-12-05.md"
   - "docs/probes/mac-menubar-2026-12-05.md"
 evidence: "go test -p 1 ./cmd/didlebundle ./cmd/didleapp; tools/macapp_test.sh; on the Mac (Developer ID signed, not notarized app): status item window frame visible at the top of the screen, Stop and Start through the helper's click path, quit icon leaves d.idle running, single instance, tray off/on"
-result: "release/macos/menubar/main.swift (AppKit NSStatusItem, no packages) renders `didle tray model --json` (docs/tray-model.md, card linuxtray) every 3 s and runs the row actions; menu: status, Start, Stop, Open the dashboard, logs folder, Start at login (check), Quit tray icon (d.idle keeps running). Started by the app launcher on a double-click and by the working copy's didle (login start); flock single instance; opt-out via didle tray off and DIDLE_NO_TRAY. tools/macapp.sh compiles (swiftc) and signs it inside-out (hardened runtime); CI mac-sign step compiles it (job still off). Verified live on the M4 with a Developer ID signed app: item exists on screen (window frame), Start/Stop work against the real d2d, quit leaves d.idle running. NOT verified: a real mouse click and the pixel look (no screen capture or Accessibility permission), notarization (owner step), login start, the CI job."
 controls: "free: the icon starts and stops the launcher only through didle's own commands; no gameplay control"
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "closed Done with acceptance box(es) #5 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
+result: "Done as verified-live except notarization (owner decision 2026-12-28, drift triage Q8). Box #5 (owner runs notarize-app2.sh and eyeballs the icon) moves to the release checklist (no checklist file under backlog/; docs/live-checks.md row TASK-1797 #5 carries it). Earlier: release/macos/menubar/main.swift verified live on the M4, Developer ID signed, not notarized."
+partial_reason: "box #5 (notarization and icon check) moves to the release checklist; owner step (owner decision 2026-12-28, drift triage Q8)"
 ---
 
 ## Description

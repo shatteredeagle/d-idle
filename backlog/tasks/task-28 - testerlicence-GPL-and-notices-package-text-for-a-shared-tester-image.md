@@ -37,7 +37,7 @@ Done when: docs/tester-licence.md: NOTICE and SOURCE.txt text (without the NOT F
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/tester-licence.md: NOTICE and SOURCE.txt text (without the NOT FOR DISTRIBUTION line), the written offer, the list of what ships (fork source tarball at the pinned ref, vendor inputs with hashes, build recipe, our source tarball, licence files), Ubuntu package source pointer, Freepik icon question, game data never shipped
+- [x] #1 docs/tester-licence.md: NOTICE and SOURCE.txt text (without the NOT FOR DISTRIBUTION line), the written offer, the list of what ships (fork source tarball at the pinned ref, vendor inputs with hashes, build recipe, our source tarball, licence files), Ubuntu package source pointer, Freepik icon question, game data never shipped (obsolete: the tester-image licence pack is superseded by the stand-alone bundle licence work TASK-1408 (licchk), TASK-1479 (rc1prep) and TASK-1482 (licfix), all Done; docs/tester-licence.md stays as history)
 - [x] #2 the explicit USER DECISION list: ADR 0003 amendment first, GPL reviewer named or waived, when the d.idle fork repo is made public, whether lab and cheat verbs are stripped or flag-gated, the user's go on the day of the first copy; no legal advice claimed; nothing is published or posted
 <!-- AC:END -->
 

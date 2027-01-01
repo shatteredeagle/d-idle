@@ -119,6 +119,7 @@ func (d *duel) step(id uint32) error {
 // every phase) is the same at both paces; the old wall slice gave 10 game seconds per slice at 10x and was the product's at 1x.
 // Paladin and Sorceress rows.
 func TestSliceCadenceIsGameTime(t *testing.T) {
+	keepPercentRetreat(t)
 	type out struct {
 		log    []string
 		slices []time.Duration

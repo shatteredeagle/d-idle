@@ -11,5 +11,5 @@
   "window": "2h"
  },
  "status": "by_design",
- "note": "2026-12-05: status by_design (owner-gated, no review date): owner gates the respec driver (verb identical to Akara's; owner go only). 2026-12-08 dlapply: KEEP DARK, irreversible effect, owner go only; the lab run on a played clone is asked for when the owner wants it (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
+ "note": "owner decision 2026-12-28: row stays dark until one earned replication per class exists | 2026-12-05: status by_design (owner-gated, no review date): owner gates the respec driver (verb identical to Akara's; owner go only). 2026-12-08 dlapply: KEEP DARK, irreversible effect, owner go only; the lab run on a played clone is asked for when the owner wants it (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

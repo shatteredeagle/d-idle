@@ -40,8 +40,8 @@ Done when: Third reference: saves.Decode of the .d2s fills the Sheet; scenario 1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Third reference: saves.Decode of the .d2s fills the Sheet; scenario 1 replay shows file == game.exe == d2d for ST07 base stats (Str 10 Dex 25 Vit 10 Ene 35 for the Sorceress), tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
-- [ ] #2 Merc fields (class, level, life, resists, skills) readable on both sides; scenario 6 replay lists no UNREADABLE merc group (ME06)
-- [ ] #3 Item affix values (IT04) read on both sides for scenario 10 fixture; UNREADABLE share below 5 % (probe design section 6)
-- [ ] #4 d2d leveler 'unreadable' path (d2d-wire.md, ST07) reads base stats through the d2d source; unit test on a recorded dump
+- [x] #1 Third reference: saves.Decode of the .d2s fills the Sheet; scenario 1 replay shows file == game.exe == d2d for ST07 base stats (Str 10 Dex 25 Vit 10 Ene 35 for the Sorceress), tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #2 Merc fields (class, level, life, resists, skills) readable on both sides; scenario 6 replay lists no UNREADABLE merc group (ME06) (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #3 Item affix values (IT04) read on both sides for scenario 10 fixture; UNREADABLE share below 5 % (probe design section 6) (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
+- [x] #4 d2d leveler 'unreadable' path (d2d-wire.md, ST07) reads base stats through the d2d source; unit test on a recorded dump (obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue)
 <!-- AC:END -->

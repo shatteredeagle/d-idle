@@ -39,7 +39,7 @@ Done when: docs/ladder-t2.md: design of urgency stage 2 (inputs, bands, how it r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/ladder-t2.md: design of urgency stage 2 (inputs, bands, how it replaces the five life bands with equal default behaviour) with V or U tags
-- [ ] #2 t2.failstreak and t2.reset.game wired with the legacy default as untrained answer; parity tests on two builds
+- [x] #1 docs/ladder-t2.md: design of urgency stage 2 (inputs, bands, how it replaces the five life bands with equal default behaviour) with V or U tags (obsolete: T2 Runner urgency stage 2 and the unwired T2 points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 ...)
+- [x] #2 t2.failstreak and t2.reset.game wired with the legacy default as untrained answer; parity tests on two builds (obsolete: T2 Runner urgency stage 2 and the unwired T2 points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 ...)
 - [ ] #3 The altar is listed as parked with the reason; go vet and go test -p 1; leakcheck 0; says verified live or not
 <!-- AC:END -->

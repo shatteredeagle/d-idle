@@ -19,6 +19,10 @@ type Verb struct {
 // (no clock, no random, no checked-in save blob).
 type Setup struct {
 	Verbs []Verb `json:"verbs"`
+	// SpawnVerbs are the pre.spawn lines. The runner sends them AFTER the seeds (worn items, purse) and the fills, right before
+	// the LifePct step: spawned at the front of Verbs the monsters killed the hero during setup (card setupspawn, row
+	// corpse.stonyfield.death-retrieve seeds 13).
+	SpawnVerbs []Verb `json:"spawn_verbs,omitempty"`
 	// Board is the chunk the player accepted; the runner writes it with the real questboard store (<hero>.quests.json).
 	Board *QuestRef `json:"board,omitempty"`
 	// BoardAlso are further accepted chunks, written after Board in order.
@@ -52,6 +56,12 @@ type Setup struct {
 	Gear *GearPlan `json:"gear,omitempty"`
 	// Ether is the wallet balance to credit before the start.
 	Ether int `json:"ether,omitempty"`
+	// Corpse is pre.corpse: the runner writes the death-log record before the bot starts (cmd/d2scenario).
+	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Body is pre.body: the runner kills the hero with its worn gear, respawns it in town and seeds the death log from the real body.
+	Body *BodyPlan `json:"body,omitempty"`
+	// Senses is pre.senses: the runner seeds the unlock ladder and the Codex before the bot starts.
+	Senses *SensesSeed `json:"senses,omitempty"`
 	// VaultVerbs is true when the d2d of the run needs --vault-verbs (a vault seed, or the scenario's needs list an item verb).
 	VaultVerbs bool `json:"vault_verbs,omitempty"`
 	// Unsupported lists declared preconditions the builder cannot construct yet (no verb known). A run with any is BLOCKED.
@@ -80,7 +90,15 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	}
 	su := Setup{HeroProfile: s.HeroProfile()}
 	add := func(what, line string) { su.Verbs = append(su.Verbs, Verb{Line: line, Reason: reason(what)}) }
+	addSpawn := func(what, line string) { su.SpawnVerbs = append(su.SpawnVerbs, Verb{Line: line, Reason: reason(what)}) }
 	tags := map[string]bool{}
+	if p.Body != nil {
+		if err := p.validateBody(); err != nil {
+			return Setup{}, fmt.Errorf("scenario %s: pre.body: %w", s.ID, err)
+		}
+		su.Body = &BodyPlan{Area: p.Area, Cell: p.Warp, Value: max(p.Body.Value, 1000), Dead: p.Body.StaysDead()}
+		tags["body-death"], tags["corpse-record"] = true, true
+	}
 
 	if p.Level > 1 {
 		exp, ok := telemetry.DefaultExpForLevel(p.Level)
@@ -116,7 +134,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		tags["stat-write"] = true
 	}
 	if p.Gold > 0 {
-		add("purse", fmt.Sprintf("debug stat 14 %d", p.Gold))
+		if su.Body != nil && !su.Body.Dead { // gold is lost on death: the purse is written after the respawn
+			su.Body.After = append(su.Body.After, Verb{Line: fmt.Sprintf("debug stat 14 %d", p.Gold), Reason: reason("purse, after the respawn")})
+		} else {
+			add("purse", fmt.Sprintf("debug stat 14 %d", p.Gold))
+		}
 	}
 	if p.Stash > 0 {
 		add("stash gold", fmt.Sprintf("debug stat 15 %d", p.Stash))
@@ -208,7 +230,12 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			add("merc level", fmt.Sprintf("debug merc level %d", p.MercLevel))
 			add("merc life", "debug merc heal")
 		}
+		if p.MercDead {
+			add("merc killed", "debug merc kill")
+		}
 		tags["merc"] = true
+	} else if p.MercDead {
+		return Setup{}, fmt.Errorf("pre.merc_dead needs pre.merc")
 	}
 	su.FullLife = p.FullLife
 	if p.LifePct > 0 && p.LifePct < 100 {
@@ -247,7 +274,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			if sp.Monster != "" || sp.N > 1 || sp.Mod != "" {
 				return Setup{}, fmt.Errorf("scenario %s: a super spawn takes only the name", s.ID)
 			}
-			add("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
+			addSpawn("spawn superunique "+sp.Super, "debug spawn super "+sp.Super)
 			tags["spawn"] = true
 			continue
 		}
@@ -264,7 +291,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if sp.Mod != "" {
 			line += " " + sp.Mod
 		}
-		add(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
+		addSpawn(fmt.Sprintf("spawn %d %s %s", n, sp.Monster, sp.Mod), line)
 		tags["spawn"] = true
 	}
 	for _, o := range p.Objects {
@@ -341,6 +368,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Ether = p.Ether
 		tags["ether"] = true
 	}
+	if p.Corpse != nil {
+		su.Corpse = p.Corpse
+		tags["corpse-record"] = true
+	}
+	su.Senses = p.Senses
 	for _, n := range s.Needs {
 		if strings.HasPrefix(n, "item.") && n != "item.equip" && n != "item.identify" {
 			su.VaultVerbs = true
@@ -383,17 +415,17 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	if su.Summon = p.Summon; len(p.Summon) > 0 {
 		tags["summon"] = true
 	}
-	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
+	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["corpse-record"] || tags["body-death"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.SpawnVerbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil || su.Body != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after
 	// the start. Anything else falls through to CHEATED as before.
 	gate := gearLabel != "" && p.GateProfile != "" && p.gateFieldsOnly() && !writeNeeds && len(su.Seeds) <= gearN && len(su.Unsupported) == 0 &&
-		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["position"] &&
+		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["corpse-record"] && !tags["position"] &&
 		!tags["given-item"] && !tags["stat-write"] && !tags["difficulty"] && !su.Field && su.Ether == 0 && su.LifePct == 0
 	switch {
 	case gate:
@@ -408,7 +440,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		// the row asks for a verb that writes the game after the start (item create, direct equip, a gold payment, the item verbs
 		// flag): the bot phase can write, so the hero is not the bot's own work
 		su.Tags = append(su.Tags, "SETUP-only")
-	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
+	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.SpawnVerbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
 		// a fresh hero with no setup write at all, or an earned save with none: the hero is the bot's own work
 		su.Tags = append(su.Tags, SetupEarned)
 	default:

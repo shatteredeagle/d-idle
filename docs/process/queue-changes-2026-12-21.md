@@ -2,6 +2,8 @@
 
 > status: current. Source: the process review R1 of 2026-12-21 (items 1, 4a, 6, 8). The code is in the private ops repo on branch `procq-ops`; it is NOT deployed until the coordinator reviews it and restarts the worker. Claim tags: V = verified by the named offline test, U = not measured.
 
+> Note 2027-01-01 (owner, question 6): the hygiene delta gate is warn-only in the queue; rows 1a and 1b describe the blocking behaviour until the ops card lands (UNVERIFIED that the card exists).
+
 ## What changed
 
 | # | Change | Where (ops repo) | Rollback (one setting in the worker settings file, then restart the worker) | Proof test |

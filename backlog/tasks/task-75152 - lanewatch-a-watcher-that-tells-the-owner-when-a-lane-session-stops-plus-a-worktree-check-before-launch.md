@@ -3,7 +3,7 @@ id: TASK-75152
 title: >-
   lanewatch: a watcher that tells the owner when a lane session stops, plus a
   worktree check before launch
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:49:00Z'

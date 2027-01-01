@@ -38,5 +38,5 @@ Note 2026-12-23 (coordinator): `internal/nav/gatedoor.go` is NOT the cause (the 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 cause of the Catacombs Level 1 loop named from this log (U today)
-- [ ] #2 rerun of seed 6110 on a fixed pin reaches an Andariel boss attempt
+- [x] #2 rerun of seed 6110 on a fixed pin reaches an Andariel boss attempt (obsolete: superseded, closed Done (owner 2026-12-24): the cause named by docs/probes/sorcdoor1-cause-2026-12-23.md (caster life-100 floor on the underground_passage road) was removed by slroadfloors (TASK-75587, route.roadFloorsOff default ...)
 <!-- AC:END -->

@@ -172,8 +172,7 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 				gap = townShopGap
 			}
 		}
-		if now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now) {
-			r.noteRoutineTrip(plan, emergency, now)
+		if now.Sub(r.getLastTrip()) >= gap {
 			l.trip = &trip{plan: plan, returnTo: fieldArea(p), emergency: emergency}
 			r.noteRebuyTrip(plan, p.Gold)
 			prevTrip := r.getLastTrip()
@@ -367,7 +366,7 @@ func (r *Runner) needChores(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool)
 		return plan, false, true
 	}
 	plan, emergency, ok = r.choresDue(s)
-	if ok && emergency && r.townLatched(s) {
+	if ok && r.townLatched(s) && (emergency || !s.Player.InTown()) {
 		return plan, emergency, false
 	}
 	if ok && !emergency && r.holdForReward(s, plan) {
@@ -1336,6 +1335,11 @@ func (r *Runner) ensureDifficulty(ctx context.Context, s *d2.Snapshot, c control
 		l.diffNext = now.Add(10 * time.Minute)
 		return false, false
 	}
+	if !canNewGame(r.d.Cycler) {
+		r.e.Log.Info("difficulty wish not met", "want", want, "have", difficultyName(p.Difficulty), "reason", "backend cannot start a fresh game")
+		l.diffNext = now.Add(10 * time.Minute)
+		return false, false
+	}
 	l.diffTries++
 	l.diffNext = now.Add(min(time.Duration(1<<min(l.diffTries, 5))*time.Minute, 30*time.Minute))
 	ok := r.do(ctx, c, StateInTown, "Starting a "+want+" game", sec(r.cfg.TownTimeoutSec), "new game", r.newGameRun(func(ctx context.Context) error {
@@ -2172,7 +2176,7 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 		gap /= 4
 	}
 	now := r.e.Clock.Now()
-	return now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now), emergency
+	return now.Sub(r.getLastTrip()) >= gap, emergency
 }
 
 // bossTripHeldLogGap is the least time between two "boss trip held" lines in one boss run.

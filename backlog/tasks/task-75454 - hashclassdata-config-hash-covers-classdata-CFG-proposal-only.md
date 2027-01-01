@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "go run ./cmd/effcfg --app and --digest --short on f9879ed55b^ and f9879ed55b: 39f8bed6fe65 both, digest 8ee5d2aa465f vs 7b96af92a75a"
+lane_note: "owner approved 2026-12-28 (drift triage Q18): hash classdata into the effective config hash; ONE commit re-pins every pin; schedule between nights; merge ALONE; code card classhash (TASK-76114)"
 ---
 
 ## Description

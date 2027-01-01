@@ -41,11 +41,8 @@ func SecondWeaponFor(build string, clvl int, e Equipped, pack []string, oneHand2
 	if !oneHand2h || !NeedsPair(build, clvl) {
 		return SecondWeapon(build, clvl, e, pack), nil
 	}
-	m, err := MainAttackAt(build, clvl)
-	if err != nil {
-		return "", err
-	}
-	sk, _ := skillReq(m.Skill)
+	skill := pairSkill(build, clvl)
+	sk, _ := skillReq(skill)
 	allowed, err := oneHand2hClass(sk.Class)
 	if err != nil {
 		return "", err
@@ -57,14 +54,14 @@ func SecondWeaponFor(build string, clvl int, e Equipped, pack []string, oneHand2
 	if e.Weapon == "" || !oneHanded(e.Weapon) {
 		return "", nil
 	}
-	if ok, _ := SkillHandsOK(m.Skill, e); ok {
+	if ok, _ := SkillHandsOK(skill, e); ok {
 		return "", nil
 	}
 	for _, c := range pack {
 		if b, ok := load().Bases[c]; !ok || !oneHanded(c) || b.Stackable {
 			continue
 		}
-		if ok, _ := SkillHandsOK(m.Skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
+		if ok, _ := SkillHandsOK(skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
 			return c, nil
 		}
 	}

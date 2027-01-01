@@ -1,7 +1,7 @@
 ---
 id: TASK-75427
 title: 'startstamp2: finish.py compares a result''s date with the branch''s first commit and the evidence dates'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T19:09:00Z'

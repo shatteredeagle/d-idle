@@ -117,3 +117,8 @@ func KindOf(line string) string {
 	}
 	return ""
 }
+
+// LogBackoff: `merc: back off quick_deaths=3 within_sec=120 pause_min=10`, once per back-off start.
+func LogBackoff(n, withinSec, pauseMin int) string {
+	return fmt.Sprintf("%sback off quick_deaths=%d within_sec=%d pause_min=%d", Prefix, n, withinSec, pauseMin)
+}

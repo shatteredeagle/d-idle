@@ -9,7 +9,7 @@
                    "mercAura": {"normal": "Defiance", "nightmare": "Might", "hell": "Defiance"}},
  "Paladin":     {"baseStr": 25, "caster": false, "manaNeed": 1,
                    "packBuffer": [{"fromClvl": 6, "hp": 2}, {"fromClvl": 15, "hp": 4}]},
- "Barbarian":   {"baseStr": 30, "caster": false, "manaNeed": 0,
+ "Barbarian":   {"baseStr": 30, "caster": false, "manaNeed": 1, "manaFromClvl": 6,
                    "mercAura": {"normal": "Defiance", "nightmare": "Might", "hell": "Defiance"},
                    "packBuffer": [{"fromClvl": 6, "hp": 3}, {"fromClvl": 15, "hp": 5}]},
  "Druid":       {"baseStr": 15, "caster": true,  "manaNeed": 2, "mercEarlyRogue": true,

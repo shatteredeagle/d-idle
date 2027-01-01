@@ -3,7 +3,7 @@ id: TASK-75761
 title: >-
   adr1224r1: record that rung R1 (Act 1 done overall) means Entered Lut Gholein,
   earned
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:01:00Z'
@@ -22,13 +22,14 @@ branch: agent/adr1224r1
 lane: parked
 lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
-verified: U
-result: "merged line in docs/decisions.md: act proven = next act entered, earned; R1 = Entered Lut Gholein. Not verified live (docs only); owner reads the diff."
-evidence: "tools/preflight-local.sh on the worker host; diff of docs/decisions.md"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: owner reads the one-line diff); closed by board-drift-1229d after a git check of the merge. Earlier result: merged line in docs/decisions.md: act proven = next act entered, earned; R1 = Entered Lut Gholein. Not verified live (docs only); owner reads the diff."
+evidence: "merge 5dde1ba80f on origin/main changed files under the card owns (git diff --name-only 5dde1ba80f^1 5dde1ba80f); drift.py code D before; board-drift-1229d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner reads the one-line diff"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/decisions.md"
 exclusive: []

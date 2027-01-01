@@ -2,6 +2,8 @@
 
 > status: current (card labdriver, 2026-12-09). Source: recommendation 3 of `docs/research/setup-failures-fable-review-2026-12-09.md` (root cause 4: the drivers of the most expensive runs were untested scratch files with guessed limits). Replaces `phase2b.sh`, `summarize.sh` and `compare.py` under `~/.cache/earnedrun`. Tags: V = ran in this card (unit tests, a read-only migration of the real state dir), S = from the review or the scratch files, U = unverified (no live run was made).
 
+> 2027-01-01 (owner, Q16): the load1-below-14 start gate is a coordinator queue-stability default, not a rule for lab arms; lab arms have no load limit. Whether the code (`load_max`) changed is UNVERIFIED.
+
 Code: `tools/labdriver/` (Python 3, stdlib only; `core.py` logic, `hosts.py` real hosts, `compare.py`, `migrate.py`, `labdriver.py` CLI). Tests: `python3 -I tools/labdriver/test_labdriver.py` (33 tests, fake hosts and a fake clock, no wall-clock ceiling, V).
 
 ## 1. Verbs

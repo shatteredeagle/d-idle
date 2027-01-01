@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; the early vendor gear ban was lifted for bot-decided gear only (owner 2026-12-23), the player lock stays; Den first stands
 date: 2026-10-30
 decision-makers: user (decisions made in conversation), coordinator
 ---

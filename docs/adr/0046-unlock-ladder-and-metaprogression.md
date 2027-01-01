@@ -7,12 +7,14 @@ decision-makers: owner
 
 Source: owner, grill 0007 on 2026-12-27 ([prebrief](../grills/0007-unlock-ladder/prebrief.md), [outcome](../grills/0007-unlock-ladder/outcome.md)). Tags: V = read in a repo file, D = a decision of the owner (date given), U = unverified.
 
+> Merc line 2027-01-02 (owner, Q11): where this ADR and the merc line of docs/decisions.md section 2027-01-02 differ, the merc line wins. Whether the row "Merc swap" and `auto_merc_hire` (docs/automation-unlocks.md) are one row is UNVERIFIED.
+
 Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the two scopes become grant and buy rows) and item 6 (the cap is raised by feats only, never by currency). Builds on [ADR 0040](0040-quest-auto-start-at-andariel.md) (quest auto-start at the Andariel kill, accepted 2026-12-27) and the 2026-12-27 lines of [docs/decisions.md](../decisions.md) (cap starts at 30 minutes; earned-unlock rule, respec excepted). Retires the Tally currency of [ADR 0016](0016-automation-ladder.md) Amendment 2026-11-06 and the tally prices of [ADR 0019](0019-pacts-and-unlocks-2026-11-07.md) (the ladder rows of `data/unlocks/ladder.json`). Closes the "Unlock ladder" and "hardcore heroes counting" parks of ADR 0036.
 
 ## Context
 
 - Two systems stood side by side with nothing linking either to the cap (prebrief section 3, V): the automations table (`data/unlocks/automations.json`: four boss-kill feats, a hero tier and an account tier of 3 heroes, hardcore weight 2) and the ladder table (`data/unlocks/ladder.json`: about 20 view-only rows opened by firsts, levels, quest stages, kills or bought with tally: loot 40, danger 80, alerts 60, order queue slots 2 and 3 as an alternative).
-- The cap decision of 2026-12-27 (D) sets 30 minutes and says unlocks raise it; the shipped `data/playcap/playcap.json` still says 60 and no row raises it (V). Card playcapunlock waits on these rungs (V, card file on main).
+- (History at 2026-12-27; landed: `data/playcap/playcap.json` 30 with the step table.) The cap decision of 2026-12-27 (D) sets 30 minutes and says unlocks raise it; the shipped `data/playcap/playcap.json` said 60 and no row raises it (V). Card playcapunlock waits on these rungs (V, card file on main).
 - Three meta currencies exist (V, GLOSSARY.md): Marks (per hero, banked into Tally), Tally (account-wide, prices ladder rows, charters and the pact multiplier) and Ether (account-wide, spent in the Vault). Stash gold already pays player costs through the ledgered, bounded payment of [ADR 0029](0029-vault-gold-payment.md) (vault tabs, loadout words, gold respec).
 - Pace fact: the earned Paladin Andariel kill came at 415.7 game minutes (V, decisions.md 2026-12-17, one bot run). That the app runs at one game minute per real minute is U.
 
@@ -27,6 +29,7 @@ Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the t
 
 1. **Red lines.** No ladder row ever gates: anything always automatic under ADR 0036 item 1 (fights, potions, chicken, retreat, town portal, death handling, repair, town chores, points from the plan, the free Rogue); any skill (2026-11-30 rule); the player's view of their own gold and loot; the basics the first session needs. Nothing is bought with real money. An earned or bought unlock never relocks (the engine already never relocks, V `docs/unlock-ladder.md`).
 2. **Currencies.** Per-hero upgrades cost that hero's stash gold through the ADR 0029 payment path (bot reserve first, ledgered, never in a measured run); vault and stash upgrades cost gold, as in other ARPGs. Account-wide upgrades cost Ether. **Tally is retired** everywhere; its ladder prices move to gold.
+   Amended 2026-12-28 (owner, decisions.md pricerule line): per-hero gold buys draw on a savings pot filled at 10 percent of the hero's gold income; prices are set by hours to afford.
 3. **Feats.** A feat is an account achievement: recorded once by any hero in the account ledger (`account-feats.jsonl`, which already keeps deleted heroes, V) and never lost. Each automation row names its feat and its kind:
    - **Grant**: the feat turns it on for the hero who did it; the same feat counted on 3 heroes (hardcore hero counts 2, softcore 1, as shipped) turns it on for every hero, existing and new.
    - **Buy**: once any hero has the feat, the row is buyable on every hero: gold buys it for that hero, Ether buys it for the account.
@@ -53,7 +56,7 @@ Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the t
    | Auto-equip (`auto_equip`) | grant | Baal, Nightmare |
    | Vault tidy (`auto_vault_tidy`) | buy | Andariel, Normal opens it; gold per hero, Ether per account |
 
-6. **The deferred automations** (earned-unlock rule of 2026-12-27). Each row ships with its feature card, never ahead of it; the Act 3 to 5 freeze is untouched (data rows only).
+6. **The deferred automations** (earned-unlock rule of 2026-12-27). Each row ships with its feature card, never ahead of it (rows exist as `planned` data entries until their feature cards merge); the Act 3 to 5 freeze is untouched (data rows only).
 
    | automation | kind | feat |
    |---|---|---|
@@ -85,7 +88,7 @@ Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the t
 - Charters: a gold price or drop them (they were tally-priced).
 - Pacts: a new payout instead of the tally multiplier.
 - Marks and banking: retire them or convert to Ether.
-- Gold and Ether prices of every buy row.
+- Gold and Ether prices of every buy row (gold side decided 2026-12-28, card pricerule; Ether prices still open).
 - Hardcore as its own mode, a prestige reset, paid or tester-only unlocks, anything beyond Act 5 content (prebrief section 6).
 
 ## Sources

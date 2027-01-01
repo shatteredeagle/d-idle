@@ -1,7 +1,7 @@
 ---
 id: TASK-75987
 title: 'uistamp-env: About line reads DIDLE_BUNDLE_VERSION/COMMIT/DATE before Resources/BUILD (merge after the 0.1.11 cut)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-27T18:56:00Z'

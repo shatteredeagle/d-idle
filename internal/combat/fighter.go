@@ -112,6 +112,7 @@ type Fighter struct {
 	portalCast    PortalCast
 	casts         []castRec
 	walking       atomic.Bool  // the bot is on a travel or quest walk (SetWalking)
+	bandErrLogged atomic.Bool  // the bandhealth lookup error was logged once (bandTune)
 	portalActAt   atomic.Int64 // clock nanos when a TownPortal action began and has not ended (PortalInFlight), 0: none
 	arr           arrivalState // area change tracking for the arrival crowd rule (arrival.go)
 	questCrowd    atomic.Bool  // a player-started quest chunk runs (SetQuestCrowd)
@@ -158,6 +159,8 @@ type Fighter struct {
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
 	skipAt           time.Time
+	castRefAt        time.Time            // last refused portal cast, any text (noteCastRefused episodes)
+	castRefRepeats   int                  // refusals of the running episode that were not logged
 	drinkWhy         drinkWhy             // the rule that asked for the next drink (drinklog.go, diagMu)
 	hitTrail         resource.HitTrail    // damage actually taken, bounds the cast guard estimate (card threatobs)
 	lossRate         atomic.Uint64        // float64 bits: observed life loss per second at the last safety tick (healLosing)
@@ -348,7 +351,8 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	prof := f.profileFor(p)
 	in.Tune = f.safetyRule(prof).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
-	in.Tune.DrinkManaPct = 0                    // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.bandTune(in.Tune, p.Level, p.Difficulty)
+	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -368,12 +372,6 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
 	in.CastGuard.ObsDps, in.CastGuard.ObsKnown = obsDps, obsKnown
-	if t.DangerScore != 0 && in.InFight {
-		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
-		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
-			in.CanRetreat = f.canRetreat(snap, hs)
-		}
-	}
 	if in.InFight && in.Softcore && !in.CanRetreat && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 {
 		in.CanRetreat = f.canRetreat(snap, hs) // card leavefall: the potionless abandon (meleeCastGuard) needs a step to take
 	}
@@ -395,9 +393,6 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if a == DrinkLife || a == DrinkRejuv || a == DrinkMana {
 		rule, src := drinkRuleOf(in, a)
 		f.noteDrinkWhy(a, rule, src)
-	}
-	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
-		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
 	f.noteCastGuard(emitter, in, a)
 	f.noteObsDps(in)
@@ -553,6 +548,16 @@ func (f *Fighter) SetHardcore(on bool) { f.hardcore.Store(on) }
 
 // Hardcore reports the mode last given to SetHardcore (false until then).
 func (f *Fighter) Hardcore() bool { return f != nil && f.hardcore.Load() }
+
+// bandTune applies the level and difficulty row of the bandhealth table (card bandhealth). An unknown level or
+// difficulty keeps the tuning as it is and logs the named error once.
+func (f *Fighter) bandTune(t env.CombatTuning, clvl int, diff d2.Difficulty) env.CombatTuning {
+	out, err := BandedTuning(t, clvl, diff)
+	if err != nil && f.bandErrLogged.CompareAndSwap(false, true) {
+		f.log().Warn("bandhealth: keeping the combat knobs", "err", err)
+	}
+	return out
+}
 
 // safetyRule is the profile's safety rule for the hero's mode. A broken hardcore block cannot happen after load
 // (validateSafety runs ForMode at load); if it does the plain rule stays.
@@ -1319,16 +1324,19 @@ func drinkSkipReason(in SafetyInput, a SafetyAction) string {
 	if in.InTown || !in.InFight || in.Max <= 0 || in.Life <= 0 || pct(in.Life, in.Max) >= in.Tune.DrinkLifePct {
 		return ""
 	}
-	switch a {
-	case DrinkLife, DrinkRejuv:
+	if a == DrinkLife || a == DrinkRejuv {
 		return ""
-	case SafetyNone:
-		switch {
-		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
-			return "no healing potion in the belt"
-		case in.Belt.Count(PotionHealing) > 0 && !in.HealReady && (in.Belt.Count(PotionRejuv) == 0 || !in.RejuvReady):
-			return "potion cooldown" // cooldown or a working effect; a rejuvenation flag with none in the belt must not hide it
-		}
+	}
+	// A verdict that "came first" is a disagreement only when a potion could have been drunk. With an empty belt or a
+	// potion on cooldown the drink was never an option, so the line names that (card leavefall4: 115 of 165 'chose
+	// crowd-abandon first' lines in one sorc-b arm had an empty belt).
+	switch {
+	case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
+		return "no healing potion in the belt"
+	case in.Belt.Count(PotionHealing) > 0 && !in.HealReady && (in.Belt.Count(PotionRejuv) == 0 || !in.RejuvReady):
+		return "potion cooldown" // cooldown or a working effect; a rejuvenation flag with none in the belt must not hide it
+	}
+	if a == SafetyNone {
 		return "no rule asks for a drink"
 	}
 	return "chose " + a.String() + " first"
@@ -1351,21 +1359,30 @@ func (f *Fighter) noteDrinkSkip(emitter, why string, in SafetyInput) {
 	f.log().Info(fmt.Sprintf("potion: not drinking because %s life=%d%% belt=%s", why, pct(in.Life, in.Max), in.Belt), "emitter", emitter, "cause", why)
 }
 
-// noteCastRefused logs, at most every 2 s per reason, that the portal guard refused a town portal cast (the survival
-// action then is a potion or leaving the game).
+// castRefusedGap is the quiet time after which a refused portal cast starts a new episode.
+const castRefusedGap = 5 * time.Second
+
+// noteCastRefused logs one line per refusal episode (card portalguard): a hero under attack asks the guard every
+// decision tick, and the old key (the text with its changing damage and life numbers, shared with the drink skip line)
+// let a line through nearly every tick, so the lab count of "portal cast refused" lines per virtual hour counted ticks,
+// not decisions. An episode ends after castRefusedGap without a refusal; "repeats" is the number of refusals of the
+// previous episode that were not logged.
 func (f *Fighter) noteCastRefused(emitter, why string, in SafetyInput) {
 	why = "portal cast refused: " + why
 	now := f.now()
 	f.diagMu.Lock()
-	if why == f.skipWhy && now.Sub(f.skipAt) < 2*time.Second {
+	if !f.castRefAt.IsZero() && now.Sub(f.castRefAt) < castRefusedGap {
+		f.castRefAt = now
+		f.castRefRepeats++
 		f.diagMu.Unlock()
 		return
 	}
-	f.skipWhy, f.skipAt = why, now
+	repeats := f.castRefRepeats
+	f.castRefAt, f.castRefRepeats = now, 0
 	f.diagMu.Unlock()
 	g := in.CastGuard
 	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), g.Mode), "emitter", emitter, "cause", strings.TrimPrefix(why, "portal cast refused: "),
-		"obsKnown", g.ObsKnown, "obsDps", int(g.ObsDps), "static", int(g.Incoming), "exposureSec", g.ExposureSec, "lifeFrac", g.LifeFrac)
+		"obsKnown", g.ObsKnown, "obsDps", int(g.ObsDps), "static", int(g.Incoming), "exposureSec", g.ExposureSec, "lifeFrac", g.LifeFrac, "prevRepeats", repeats)
 }
 
 // lifeLossRate records the life of this snapshot and returns the recent loss per second (card leavetime). The trail is

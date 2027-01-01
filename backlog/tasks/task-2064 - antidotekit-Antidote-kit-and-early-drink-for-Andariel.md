@@ -36,6 +36,6 @@ Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Cons
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Antidote effect and duration read from item data (V)
-- [ ] #2 Arena comparison and a kit recommendation
+- [x] #1 Antidote effect and duration read from item data (V) (obsolete: the Andariel kit already carries what the guides ask: preAntidotes 1, carryAntidotes 4, mercAntidotes 4 in internal/boss/encounters.json (V), on the SL-aligned setup that killed Andariel in earned Paladin runs ...)
+- [x] #2 Arena comparison and a kit recommendation (obsolete: the Andariel kit already carries what the guides ask: preAntidotes 1, carryAntidotes 4, mercAntidotes 4 in internal/boss/encounters.json (V), on the SL-aligned setup that killed Andariel in earned Paladin runs ...)
 <!-- AC:END -->

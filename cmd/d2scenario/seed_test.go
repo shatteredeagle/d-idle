@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -15,6 +16,7 @@ import (
 	"testing"
 	"time"
 
+	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/ether"
 	"d2lod-bot/internal/scenario"
@@ -520,5 +522,32 @@ func TestApplySeedsBowTakesTheOtherHandOff(t *testing.T) {
 				t.Errorf("%s: %d unequips, lines %v", class, unequips, g.lines)
 			}
 		})
+	}
+}
+
+// TestCorpseSeedFileIsABotDeathRecord guards the mirror in internal/scenario/corpseseed.go against a rename in bot.DeathRecord.
+func TestCorpseSeedFileIsABotDeathRecord(t *testing.T) {
+	dir := t.TempDir()
+	if err := (scenario.CorpseSeed{Value: 2500, X: 3, Y: 4}).Seed(dir, nil); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "deaths.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Records []json.RawMessage `json:"records"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil || len(f.Records) != 1 {
+		t.Fatalf("%v %d", err, len(f.Records))
+	}
+	dec := json.NewDecoder(strings.NewReader(string(f.Records[0])))
+	dec.DisallowUnknownFields()
+	var rec bot.DeathRecord
+	if err := dec.Decode(&rec); err != nil {
+		t.Fatal(err)
+	}
+	if rec.CorpseValue != 2500 || rec.Pos.X != 3 || rec.Retrieved || time.Since(rec.Time) > time.Hour {
+		t.Fatalf("%+v", rec)
 	}
 }

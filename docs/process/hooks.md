@@ -4,7 +4,10 @@
 
 Tags: V = run in the hooks branch (hook fed sample stdin, fake `go` shim for the failing case, `jq empty`, timing), S = Claude Code docs knowledge, U = not tested.
 
-## Install, bypass, remove
+## pre-commit (card checks, current)
+`tools/install-hooks.sh` now installs a single pre-commit hook (shared by all worktrees, `.git/hooks/pre-commit`) that runs `tools/precommit-cards.sh --staged` (card checks, ownscheck, leakcheck on the index; about 5 s). Skip once with `SKIP_CARD_CHECKS=1 git commit ...`; remove with `tools/install-hooks.sh --remove`. The paragraphs below about `core.hooksPath` and the pre-push hook are the older, removed behaviour.
+
+## Historical (pre-push, removed 2026-12-03): install, bypass, remove
 - Install: `tools/install-hooks.sh` sets `core.hooksPath=tools/hooks` in the shared `.git/config`, so the main clone and every worktree use it (relative path: each worktree runs its own checkout of the hooks). It does not touch `~/.gitconfig`.
 - Bypass one push: `D2_SKIP_HOOKS=1` before the push command (prints a loud note). Agents never push; the merge queue worker pushes main (ops repo docs/merging.md). Do not use `--no-verify`.
 - Remove: `tools/install-hooks.sh --remove` (unsets `core.hooksPath`).

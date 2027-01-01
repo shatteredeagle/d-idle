@@ -1,7 +1,7 @@
 ---
 id: TASK-75336
 title: 'goalpatch: goal.go reads the drink lines through the hero resolver'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:10:00Z'

@@ -43,7 +43,7 @@ func TestNightlyValidateRefuses(t *testing.T) {
 		t.Fatal(err)
 	}
 	cases := map[string]func(*NightlyPlan){
-		"window":      func(p *NightlyPlan) { p.Window.End = "08:00" },
+		"bad clock":   func(p *NightlyPlan) { p.Window.End = "25:00" },
 		"zone":        func(p *NightlyPlan) { p.Window.Zone = "UTC" },
 		"too many":    func(p *NightlyPlan) { p.MaxJobs = 4 },
 		"jobs>max":    func(p *NightlyPlan) { p.MaxJobs = 2 },
@@ -52,7 +52,7 @@ func TestNightlyValidateRefuses(t *testing.T) {
 		"sandbox":     func(p *NightlyPlan) { p.SandboxUntouched = false },
 		"smoke block": func(p *NightlyPlan) { p.Smoke.ReportOnly = false },
 		"smoke days":  func(p *NightlyPlan) { p.Smoke.CleanDays = 3 },
-		"job past":    func(p *NightlyPlan) { p.Jobs = append([]NightlyJob(nil), p.Jobs...); p.Jobs[0].MaxWallMin = 481 },
+		"job past":    func(p *NightlyPlan) { p.Jobs = append([]NightlyJob(nil), p.Jobs...); p.Jobs[0].MaxWallMin = 1441 },
 		"parallel":    func(p *NightlyPlan) { p.Jobs = append([]NightlyJob(nil), p.Jobs...); p.Jobs[0].Parallel = 5 },
 		"no cap": func(p *NightlyPlan) {
 			p.Jobs = append([]NightlyJob(nil), p.Jobs...)
@@ -71,11 +71,21 @@ func TestNightlyValidateRefuses(t *testing.T) {
 
 func TestNightlyInWindow(t *testing.T) {
 	p, _ := LoadNightly(nightlyFile)
-	for at, want := range map[string]bool{
-		"2026-11-28T03:59:00Z": false, "2026-11-28T04:00:00Z": true, // 23:00 EST
-		"2026-11-28T11:59:00Z": true, "2026-11-28T12:00:00Z": false, // 07:00 EST
-		"2026-11-28T18:00:00Z": false,
-	} {
+	if p.WindowMinutes() != 1440 {
+		t.Fatalf("shipped window %d min, want 1440 (open all day, owner 2027-01-01)", p.WindowMinutes())
+	}
+	for _, at := range []string{"2026-11-28T03:59:00Z", "2026-11-28T04:00:00Z", "2026-11-28T17:00:00Z", "2026-11-28T18:00:00Z"} { // 12:00 EST included
+		ts, _ := time.Parse(time.RFC3339, at)
+		if !p.InWindow(ts) {
+			t.Errorf("%s: outside an all-day window", at)
+		}
+	}
+	// a night-only window is still a valid plan and is honoured
+	p.Window.Start, p.Window.End = "23:00", "07:00"
+	if err := p.Validate(); err != nil {
+		t.Fatalf("night window refused: %v", err)
+	}
+	for at, want := range map[string]bool{"2026-11-28T03:59:00Z": false, "2026-11-28T04:00:00Z": true, "2026-11-28T12:00:00Z": false} {
 		ts, _ := time.Parse(time.RFC3339, at)
 		if got := p.InWindow(ts); got != want {
 			t.Errorf("%s: %v want %v", at, got, want)

@@ -6,5 +6,5 @@
  "enable_criteria": "Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit.",
  "owner": "coordinator",
  "status": "by_design",
- "note": "2026-12-09 vaulttab: the manual Tidy order needs no unlock; this is only the automatic sweep."
+ "note": "owner decision 2026-12-28: the real unlock rung is decided at the next unlock-ladder grill; placeholder stays | 2026-12-09 vaulttab: the manual Tidy order needs no unlock; this is only the automatic sweep."
 }

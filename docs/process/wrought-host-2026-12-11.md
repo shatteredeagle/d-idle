@@ -58,6 +58,8 @@ Cannot move (needs the worker host):
 
 ## 6. Recommendation
 
+> Outcome: no owner answer is recorded for the three open questions at the end of this section (UNVERIFIED).
+
 1. Leave `wrought-lab` stopped; remove the `wrought` auto-route for `oracle.py` or point it at `d2-decomp`, because the pattern matches our own `oracle` files and would send D2 work to the wrong, down host.
 2. Add `d2-decomp` to `labrun`, run one proof job, then move oracle reruns off the worker host. Keep one job at a time because the box is shared with a resident agent.
 3. Open questions for the owner: OK to use `d2-decomp` as a worker? Timing numbers for current oracle runs (ask prnext owners). Whether the stale `d2decomped` checkout there may be fetched.

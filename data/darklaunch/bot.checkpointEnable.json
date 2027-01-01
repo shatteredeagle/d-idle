@@ -5,7 +5,8 @@
  "why_off": "Checkpoint portal at danger areas: UNVERIFIED live. Card ckptlive runs the live drill.",
  "enable_criteria": "Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach",
  "owner": "coordinator",
- "review_by": "2026-12-17",
+ "review_by": "2027-01-13",
  "status": "enabled",
- "graduate_by": "2026-12-17"
+ "graduate_by": "2026-12-17",
+ "note": "owner decision 2026-12-28: extended; retire if card ckptlive (TASK-990) has not run its live drill by then."
 }

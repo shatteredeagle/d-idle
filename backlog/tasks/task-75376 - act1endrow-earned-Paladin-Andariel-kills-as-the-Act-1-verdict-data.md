@@ -1,7 +1,7 @@
 ---
 id: TASK-75376
 title: 'act1endrow: earned Paladin Andariel kills as the Act 1 verdict data'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:58:00Z'

@@ -39,9 +39,9 @@ Run 1 and 2 of the same-save probe lack a true fresh Paladin (Pally is clvl 4) a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fresh Paladin (clvl 1) created normally through OOG on a hidden instance, zero setup writes, logged in docs/probes/test-characters.md
-- [ ] #2 Sorceress clvl 6 with gear: genuinely played to clvl 6, or a SETUP write used and the character tagged CHEATED
-- [ ] #3 Each log row: name, class, how created, writes used, date, CHEATED/IMPOSSIBLE tag
+- [x] #1 Fresh Paladin (clvl 1) created normally through OOG on a hidden instance, zero setup writes, logged in docs/probes/test-characters.md (obsolete: fresh Paladins created normally with zero writes exist and are logged (docs/probes/test-characters.md rows 2026-11-15 Doofer and 2026-11-28 Questy); the sorc-6 fixture only served the same-save game.exe probe, whose reader card ...)
+- [x] #2 Sorceress clvl 6 with gear: genuinely played to clvl 6, or a SETUP write used and the character tagged CHEATED (obsolete: fresh Paladins created normally with zero writes exist and are logged (docs/probes/test-characters.md rows 2026-11-15 Doofer and 2026-11-28 Questy); the sorc-6 fixture only served the same-save game.exe probe, whose reader card ...)
+- [x] #3 Each log row: name, class, how created, writes used, date, CHEATED/IMPOSSIBLE tag (obsolete: fresh Paladins created normally with zero writes exist and are logged (docs/probes/test-characters.md rows 2026-11-15 Doofer and 2026-11-28 Questy); the sorc-6 fixture only served the same-save game.exe probe, whose reader card ...)
 <!-- AC:END -->
 
 ## Implementation Notes

@@ -1,7 +1,7 @@
 ---
 id: TASK-1135
 title: 'zonek: the Sorceress margin arm earns 0.36 of the legacy XP with the supply cap on; the hero part of k sits at the 3.00 clamp'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T10:55:00Z'
@@ -14,12 +14,15 @@ dependencies: []
 priority: medium
 ordinal: 538000
 card: "zonek"
+evidence: "merge 6b1d500c38 on origin/main changed files under the card owns (git diff --name-only 6b1d500c38^1 6b1d500c38); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/survival/"
   - "docs/survival/zonemodel.md"
 exclusive: []
 contracts: []
-result: "k_hero compared fight seconds (approach, targeting, mana waits) with the paper kill time alone: 6 to 14 times on all eight seeds (V ledgers). It now adds the existing moveSecondsPerKill per kill to the expectation; generic, no build data, no new parameter. Tests fail without it for Sorceress and Paladin. Not verified live: the 8-seed rerun (criterion 3) is open. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8) on the same eight seeds abreport does ."
+result: "merged, not verified live: open box needs a live or lab run (Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8) on the same eight seeds: abreport does); closed by board-drift-1229d after a git check of the merge. Earlier result: k_hero compared fight seconds (approach, targeting, mana waits) with the paper kill time alone: 6 to 14 times on all eight seeds (V ledgers). It now adds the existing moveSecondsPerKill per kill to the expectation; generic, no build data, no new parameter. Tests fail without it for Sorceress and Paladin. Not verified live: the 8-seed rerun (criterion 3) is open. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8) on the same eight seeds abreport does ."
 partial: true
 partial_reason: "merged on origin/main (6b1d500c3 Merge agent/zonek: zonek: hero k counts move time ); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8"
 merge_hash: "6b1d500c3"

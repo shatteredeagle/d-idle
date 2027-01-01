@@ -74,6 +74,7 @@ type observer struct {
 	townIntent    townIntent // why the hero is about to enter town (townentry.go)
 	arrived       arrival    // how the character came into the current area (noteArrival, loop.go noteBounce)
 	portalFrom    int        // the field area the character last went to town from alive: where a town portal read there leads back (0: unknown)
+	seenAlive     bool       // a living snapshot was read in this game (false: the runner started on a dead hero)
 	lastGood      struct {
 		area int
 		pos  input.Point
@@ -117,6 +118,8 @@ type observer struct {
 	tripGoldSet   bool
 	townLatch     bool // codefix67 F7: this town visit ended with no healing potion and no more gold; no further in-town emergency
 	townLatchGold int
+	townLatchAt   time.Time              // when the latch was set: it outlives leaving town for Resource.TripWindowMin (povchurn)
+	churnLogged   bool                   // the field-hold line was written for this latch
 	tripTimes     []time.Time            // finished chore trips, for the trip budget
 	recKitTrips   int                    // recovery restock trips since the last healing potion (RecoveryKitTrip)
 	kitTrips      int                    // finished kit trips with the kit still incomplete (kitgate.go)
@@ -131,9 +134,6 @@ type observer struct {
 	recovering    bool              // recovery phase running (broke.go), counts as poor
 	poor          bool              // poverty mode (resource.PovertyCheck), read by the guard
 	routeLine     string            // last route guard verdict (task.RouteLine), for the death autopsy
-	tripStarts    []time.Time       // start times of routine potion trips in the last game hour (tripcap.go)
-	tripCapLogged time.Time         // last "town trip held" line
-	catacombsLine string            // last catacombs entry refusal (catacombsEntryWhy), logged on change
 	sellLeft      int               // sellable items still in the pack after the last poverty sell trip
 	packFullUntil time.Time         // a trip left the pack full: the full-pack reason is quiet until then
 	lastStat      time.Time
@@ -503,7 +503,7 @@ func (r *Runner) observe(s *d2.Snapshot, now time.Time) {
 			o.newGames++
 			o.inGameAt = now
 			o.mons, o.inv, o.belt, o.invInit = map[uint32]monTrack{}, map[uint32]itemTrack{}, map[uint32]itemTrack{}, false
-			o.area, o.dead = 0, false
+			o.area, o.dead, o.seenAlive = 0, false, false
 			o.savedNew = true
 			if lm, ok := r.d.Loot.(lootMemory); ok {
 				lm.ResetMemory() // unit ids are per game
@@ -603,7 +603,7 @@ func (r *Runner) observe(s *d2.Snapshot, now time.Time) {
 	}
 	if !dead {
 		r.cpNote(s)
-		o.dead = false
+		o.dead, o.seenAlive = false, true
 		r.noteBackInField(p, now)
 		o.lastGood.area, o.lastGood.pos = p.Area, input.Point{X: p.X, Y: p.Y}
 		r.trackAlive(s, now)
@@ -1119,6 +1119,7 @@ func (r *Runner) recordDeath(p *d2.Player, now time.Time) {
 	rec := DeathRecord{
 		Time: now, Area: o.lastGood.area, Pos: o.lastGood.pos, Level: p.Level, Difficulty: difficultyName(p.Difficulty),
 		Killer: a.killerName, KillerBoss: a.killerBoss, KillerChampion: a.killerChampion, CorpseValue: a.equipValue,
+		Unknown: !o.seenAlive, // no living snapshot: value, position and killer are not known
 	}
 	if rec.Area == 0 {
 		rec.Area = p.Area

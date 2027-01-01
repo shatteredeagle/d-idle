@@ -34,6 +34,6 @@ Gate rows and retreat rows carry no 'against d2d' qualifier and assume the world
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rule is implemented from data and a unit test covers it for two builds
+- [x] #1 The rule is implemented from data and a unit test covers it for two builds (obsolete: the 'against d2d only' qualifier adds nothing now: d2d is the product and the shipping engine (docs/decisions.md Current truth, Backends), and fiddyn (TASK-1721, Done, docs/probes/fidelity-dynamic-2026-12-04.md) found Andariel's ...)
 - [ ] #2 The card result says what is verified live and what is not
 <!-- AC:END -->

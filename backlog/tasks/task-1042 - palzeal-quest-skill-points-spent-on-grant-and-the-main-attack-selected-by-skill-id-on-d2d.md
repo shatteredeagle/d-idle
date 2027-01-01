@@ -18,6 +18,7 @@ priority: medium
 ordinal: 504000
 card: "palzeal"
 lane: next
+board_note: "2026-12-29 Earned runs 129465/129467: proven for the Den point only, by order (log never names the quest tag). Missing: Radament and Izual never ran."
 owns:
   - "internal/leveler/"
   - "internal/plandata/build-paladin-zealot-lite.json"

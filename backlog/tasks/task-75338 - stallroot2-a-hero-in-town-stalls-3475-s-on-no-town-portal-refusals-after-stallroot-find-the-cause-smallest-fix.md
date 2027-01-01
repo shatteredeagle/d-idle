@@ -1,7 +1,7 @@
 ---
 id: TASK-75338
 title: 'stallroot2: a hero in town stalls 3475 s on ''no town portal'' refusals after stallroot: find the cause, smallest fix'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T22:47:00Z'

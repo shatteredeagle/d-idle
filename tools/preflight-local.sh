@@ -26,7 +26,7 @@ bad() { echo "FAIL  $*"; fail=1; }
 step() { # step NAME CMD...: runs CMD, prints its output only on failure; one retry when go's build cache is corrupt (R1 #10)
 	local n=$1 out; shift
 	out=$("$@" 2>&1); local rc=$?
-	if [ $rc != 0 ] && printf '%s\n' "$out" | grep -qE 'could not import|invalid cache|go-build/.*no such file or directory'; then
+	if [ $rc != 0 ] && printf '%s\n' "$out" | tools/gate-slot.sh --match-cache-damage; then
 		echo "warn  $n: corrupt go build cache suspected (could not import / invalid cache), retrying once"
 		out=$("$@" 2>&1); rc=$?
 	fi
@@ -70,6 +70,9 @@ mb=$(git merge-base "$base" HEAD 2>/dev/null)
 if [ -n "$mb" ] && ! git diff --name-only "$mb" HEAD | grep -qE '^(tools/ci/gamecode_|tools/preflight-local\.sh$)'; then export GAMECODE_BASE=$mb; echo "info  gamecode_guard incremental (changed files vs ${mb:0:9})"; fi
 step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
+# The queue folds closed cards (ops auto_done.py fold) BEFORE its hygiene delta; a card the fold closes can leave a dead_dependency or
+# lane_mismatch that only the queue saw (#4578, card preflightparity). Simulated in a throwaway worktree; skipped with a warning without ops.
+if [ -f tools/preflight-fold.sh ]; then step "fold simulation + hygiene delta (tools/preflight-fold.sh)" tools/preflight-fold.sh --base "$base"; fi
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
 changed0=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)
 # Windows build gate (red main 2026-12-11): a NEW unix-only API or a test file that does not compile on Windows. The hygiene
@@ -89,7 +92,8 @@ elif printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/pre
 		done <tools/preflight-sentinels.txt
 		# CI-equivalent env (tools/ci-env.sh): no game tables, as in the merge gate, so a table-needing test fails here and not at the gate
 		. tools/ci-env.sh
-		step "sentinel packages (tools/preflight-sentinels.txt, worker host, CI env)" labrun "${D2_LABRUN_HOST:-auto}" -- "${CI_ENV[@]}" nice -n 19 sh -c "$sentinel_script; exit \$rc"
+		# One whole-repo gate at a time on the worker host, and only below load 45 (tools/gate-slot.sh, card gatecap: the 2027-01-02 load-130 incident).
+		step "sentinel packages (tools/preflight-sentinels.txt, worker host, CI env, gate slot)" labrun "${D2_LABRUN_HOST:-auto}" -- tools/gate-slot.sh --name preflight-sentinel --retry-cache -- "${CI_ENV[@]}" nice -n 19 sh -c "$sentinel_script; exit \$rc"
 	else
 		echo "warn  labrun not found: sentinel packages SKIPPED (the merge gate runs them)"
 	fi
@@ -105,6 +109,10 @@ fi
 if printf '%s\n' "$changed" | grep -qE '^(cmd/d2scenario/|internal/scenario/|internal/plandata/|internal/combat/classdata/|tools/provingground/)'; then
 	step "setup golden (go run ./cmd/d2scenario setup-golden; regenerate with -write)" go run ./cmd/d2scenario setup-golden
 fi
+# G1 impact notes (card g1impactgen): a changed docs/probes/g1-impact-*.md must hold a verdict line the gate check parses, name its
+# pin and have a Confirmation section (tools/g1impact.py check; draft one with tools/g1impact.py draft).
+impactnotes=$(printf '%s\n' "$changed" | grep -E '^docs/probes/g1-impact-.*\.md$' | while read -r f; do [ -f "$f" ] && echo "$f"; done)
+if [ -n "$impactnotes" ]; then step "g1 impact notes (tools/g1impact.py check)" python3 -I tools/g1impact.py check $impactnotes; fi
 # The release dry run (packaging/release.sh --dry-run ci, which runs packaging/release_test.sh) is a CI-only step in
 # tools/ci/scripts.sh; it turned main red on 2026-12-08 (docs/research/setup-failures-fable-review-2026-12-09.md, R23). Run it
 # here when the diff touches what it checks. A cheap path filter, about a minute.

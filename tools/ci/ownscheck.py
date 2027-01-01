@@ -6,7 +6,8 @@
 Looks at the files the branch changed against the merge base with --base and fails (exit 1) when
   1. a changed file is outside the card's `owns:` (after the allowances below), or
   2. docs/adr/*, docs/decisions.md or GLOSSARY.md changed and the card has no `allow-adr: true` (a brief that names those files
-     is the only reason to set it; AGENTS.md "guard rule").
+     is the only reason to set it; AGENTS.md "guard rule"). Exception: docs/decisions.md may gain new lines without it when the
+     diff has no removed or edited line and no inserted line inside the Current-truth block (owner, 2027-01-01).
 The cards are every card whose `branch:` key equals the branch (a branch group, docs/backlog-howto.md "One branch, many cards"):
 the union of their owns, contracts and own files is allowed, and allow-adr on any of them opens the guard. With no such card the
 card is found like the merge step does (tools/sharedgen resolve: card key). A branch with no card has no owns to check (a WARN)
@@ -113,6 +114,34 @@ def own_old_card(root, mb, f, cards):
     return bool(m) and m.group(1).strip() in cards
 
 
+DECISIONS = "docs/decisions.md"
+TRUTH_HEAD = re.compile(r"^## Current truth\b")
+
+
+def decisions_append_only(root, mb, head):
+    """True when docs/decisions.md changed only by inserted lines (no removed or edited line) and none of them lies inside the
+    Current-truth block (from its `## Current truth` heading to the next `## ` heading, found in the head version)."""
+    try:
+        diff = git(root, "diff", "-U0", mb, head, "--", DECISIONS)
+        text = git(root, "show", "%s:%s" % (head, DECISIONS))
+    except RuntimeError:
+        return False
+    lines = text.splitlines()
+    start = next((i + 1 for i, l in enumerate(lines) if TRUTH_HEAD.match(l)), None)
+    if start is None:
+        return False  # cannot tell where the block is: stay guarded
+    end = next((i + 1 for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines) + 1)
+    hunks = re.findall(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", diff, re.M)
+    for old_n, new_start, new_n in hunks:
+        if old_n != "0":
+            return False
+        a = int(new_start)
+        b = a + int(new_n if new_n != "" else "1") - 1
+        if a < end and b >= start:  # overlaps the block; `end` is the next heading, outside it
+            return False
+    return bool(hunks)
+
+
 def check(root, base, head, branch, warn_until=None, today=None):
     """Returns (failures, warnings)."""
     fails, warns = [], []
@@ -128,7 +157,10 @@ def check(root, base, head, branch, warn_until=None, today=None):
     allow_adr = any(re.search(r"^allow-adr:\s*true\s*$", fm, re.M) for fm in fms)
     for f in changed:
         if any(f == g or (g.endswith("/") and f.startswith(g)) for g in GUARDED) and not allow_adr:
-            fails.append("%s: guarded path (ADR, decisions, glossary); only a brief that names it sets `allow-adr: true` in the card" % f)
+            if f == DECISIONS and decisions_append_only(root, mb, head):
+                continue
+            fails.append("%s: guarded path (ADR, decisions, glossary); only a brief that names it sets `allow-adr: true` in the card "
+                         "(without it docs/decisions.md may only gain new lines outside the Current-truth block: no edit, no deletion)" % f)
     if not group:
         warns.append("no task card found for %s: owns not checked" % branch)
         return fails, warns

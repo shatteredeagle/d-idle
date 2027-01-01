@@ -38,6 +38,6 @@ Why: upstream-pr contract 'Nothing else moved' for monster-block r4 (private rem
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 four journals (main A/B, r4 A/B) with the same seed and at least 50,000 ticks, cmd/d2ddet verdict lines recorded; hashes equal within a binary
-- [ ] #2 between binaries: equal up to the first tick a claim-changed monster row is struck and the block roll applies; first differing tick, unit and roll named; no other field moved
+- [x] #1 four journals (main A/B, r4 A/B) with the same seed and at least 50,000 ticks, cmd/d2ddet verdict lines recorded; hashes equal within a binary (obsolete: the live-slot pair.sh comparison was parked (same-binary pairs diverged at tick 15, r4 never compared); the 'nothing else moved' evidence for monster-block r4 came instead from the world-tier scenario runner gate srgate ...)
+- [x] #2 between binaries: equal up to the first tick a claim-changed monster row is struck and the block roll applies; first differing tick, unit and roll named; no other field moved (obsolete: the live-slot pair.sh comparison was parked (same-binary pairs diverged at tick 15, r4 never compared); the 'nothing else moved' evidence for monster-block r4 came instead from the world-tier scenario runner gate srgate ...)
 <!-- AC:END -->

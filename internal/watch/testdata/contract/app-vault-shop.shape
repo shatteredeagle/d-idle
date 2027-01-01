@@ -1,0 +1,14 @@
+.locked:bool
+.offers:array
+.offers[].buy:string
+.offers[].code:string
+.offers[].currency:string
+.offers[].ok:bool
+.offers[].price:number
+.offers[].stashAfter:number
+.offers[].tab:string
+.offers[].tier:number
+.offers[].why:string
+.offers[]:object
+.stash:number
+:object

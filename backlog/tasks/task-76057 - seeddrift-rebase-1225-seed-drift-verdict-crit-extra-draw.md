@@ -1,7 +1,7 @@
 ---
 id: TASK-76057
 title: 'seeddrift: rebase 1225 seed drift verdict (crit extra draw)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-28T05:14:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/rebase-1225-seed-drift.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-28 05:30'
 ---
 
 ## Description
