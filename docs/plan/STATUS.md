@@ -425,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
+- 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
 - 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
 - 79a3868b01 12-31 21:26 `Merge branch 'main' into riskmapapply2` (-)
 - 3bd6ffd676 12-31 21:12 `Merge agent/sme98: Merge branch 'main' into sme98` (sme98)
@@ -433,6 +435,4 @@
 - c58f9bbef3 12-31 20:52 `Merge branch 'main' into corpsebody` (-)
 - a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
 - fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
-- 66b4cd488d 12-31 20:27 `Merge agent/portalcast: Merge branch 'main' into portalcast` (portalcast)
-- b6db4c67c4 12-31 20:26 `Merge branch 'agent/riskmapapply' into agent/riskmapapply2` (riskmapapply)
 <!-- statusgen:end -->
