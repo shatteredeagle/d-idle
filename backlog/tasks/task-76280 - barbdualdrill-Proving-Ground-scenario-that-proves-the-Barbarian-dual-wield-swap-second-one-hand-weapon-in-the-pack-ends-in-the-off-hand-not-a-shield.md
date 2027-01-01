@@ -15,14 +15,16 @@ ordinal: 69559000
 card: "barbdualdrill"
 serves: "evidence"
 no_milestone: "lab tooling, coordinator asked for a short proof before G1 attempt 4"
-branch: agent/lab-cards-2027-01-02
+branch: agent/barbdualdrill
 lane: next
 verified: U
-result: "not started: card only (no scenario proves the dual-wield swap; verified live: not run)"
+result: "merged, not verified live: scenario loadout.barbarian-dualswap written, validate and setup-golden clean, never run in the game"
 partial: true
 partial_reason: "scenario card filed by the lab lane; a worker writes it, the boxes stay open until it runs green on main"
 owns:
   - "tools/provingground/scenarios/barbdualdrill.json"
+  - "tools/provingground/golden/setup-played.tsv"
+  - "backlog/tasks/task-76282*"
 exclusive: []
 contracts: []
 ---
@@ -35,6 +37,6 @@ No scenario exists for barbdual (docs/barbdual.md 'Live check' says not run; skp
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Scenario id loadout.barbarian-dualswap: Barbarian clvl ~10, worn one-hand weapon in rhand and a shield in lhand, a second one-hand weapon in the pack, start in town then campaign; PASS when a 'worn at zone entry' line shows slot 5 holding a weapon class (not shield class 329)
+- [x] #1 Scenario id loadout.barbarian-dualswap: Barbarian clvl ~10, worn one-hand weapon in rhand and a shield in lhand, a second one-hand weapon in the pack, start in town then campaign; PASS when a 'worn at zone entry' line shows slot 5 holding a weapon class (not shield class 329)
 - [ ] #2 Runs under 15 virtual minutes through tools/provingground/run.sh and the Proving Ground setup golden files are regenerated
 <!-- AC:END -->
