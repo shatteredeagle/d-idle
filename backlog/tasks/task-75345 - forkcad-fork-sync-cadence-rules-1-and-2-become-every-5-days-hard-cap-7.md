@@ -18,7 +18,7 @@ no_milestone: "coordinator decision 2026-12-22 after the 20261221 round numbers"
 branch: agent/forkcards
 lane: next
 verified: U
-result: "card filed only; the work is for the owning lane, nothing verified live"
+result: "doc change applied in card provedocs (fork-sync-cadence.md rules 1, 2, 4, 6: every 5 days, hard cap 7); docs only, not verified live"
 partial: true
 partial_reason: "filed for the commons/ops lane to do; boxes tick when that lane lands the change"
 owns:

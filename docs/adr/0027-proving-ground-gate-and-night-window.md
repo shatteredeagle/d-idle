@@ -1,9 +1,11 @@
 ---
-status: accepted
+status: accepted; night window (item 4 and the 2026-11-24 amendment) amended by 0037 (2026-12-10) and superseded 2027-01-01 (owner, open all day, hidden nice 19, stop only for a game or the owner at the desktop)
 date: 2026-11-21
 decision-makers: user (popups, Fable review 2026-11-21, Proving Ground and gate)
 ---
 # 0027: Proving Ground gate: assertion digest, tiers, quotas, ledger, quarantine; standing night window
+
+> Superseded 2027-01-01 (owner, decision review question 2): the night window, the 3-run cap and "the ONLY time the second worker host may be used" below are history. The worker host is open all day, lab work runs hidden at nice 19 through any load and stops only for a game or the owner at the desktop (docs/decisions.md section 2027-01-01). Amended before by 0037 (2026-12-10).
 
 Source: user popups, 2026-11-21, on [proving-ground-gate.md](../design/fable-review-2026-11-21/proving-ground-gate.md) section 8 (Q1 to Q10) and [the catalogue](../design/fable-review-2026-11-21/proving-ground-gate-catalog.md). Builds on [ADR 0020](0020-proving-ground-and-stat-skill-agency.md) (Proving Ground first as merge gate) and [ADR 0023](0023-fidelity-by-rule-differentials.md).
 
@@ -16,22 +18,22 @@ Two runs of one seed differ for reasons that are ours (wall-clock tapper against
 1. The gating bar is the verdict plus an ASSERTION digest (only the facts a scenario asserts). The full state digest is a drift report only (Q1).
 2. Tiers T0 to T4. T0 and T1 (no game) block every merge. The T2 smoke set is REPORT-ONLY now and blocks after 7 clean days; the user decides then (Q2).
 3. Drop `-count=1` from the merge gate after a 20-merge measurement; an uncached whole-repo `-race` run runs nightly (Q3).
-4. STANDING NIGHT ALLOWANCE on the second worker host: 23:00 to 07:00 EST daily, at most 3 runs, niced, hidden instances only, the sandbox container untouched, for T3/T4 and the nightly race run. This window is the ONLY time the second worker host may be used; outside it it is not allowed (the earlier one-off ended 2026-11-20 09:00 EST) (Q4). Heavy work otherwise runs on the second worker host.
+4. (SUPERSEDED 2027-01-01, see the status line.) STANDING NIGHT ALLOWANCE on the second worker host: 23:00 to 07:00 EST daily, at most 3 runs, niced, hidden instances only, the sandbox container untouched, for T3/T4 and the nightly race run. This window is the ONLY time the second worker host may be used; outside it it is not allowed (the earlier one-off ended 2026-11-20 09:00 EST) (Q4). Heavy work otherwise runs on the second worker host.
 5. Agent quotas on the builder: 1 running plus 1 waiting job in the main lane, 2 in the long lane, no whole-repo run from a branch (Q5).
 6. The results ledger lives on the board host, with one generated status doc in the repo (Q6).
 7. Auto-quarantine: a verdict flip on unchanged binaries quarantines a scenario at once; a person releases it, never puts it in (Q7).
-8. Release needs at least one EARNED act run; CHEATED scenarios are excluded from release notes, from the release after card 16 (Q8).
+8. Release needs at least one EARNED act run; CHEATED scenarios (CHEATED here: see the 2027-01-01 split; release evidence for G1 is Earned only) are excluded from release notes, from the release after card 16 (Q8).
 9. The long lane has two slots behind the memory guard (Q9).
 10. Probe docs stop carrying verdict tables once the results page exists; a doc cites a run id (Q10).
 11. Cards: 16, determinism proof and results ledger first, pause after each group.
 
 ## Consequences
 
-- A scenario gates only when `stable`; setup tags EARNED, SETUP, CHEATED, IMPOSSIBLE are stored per run.
-- Night runs use no more than 3 runs and must leave the sandbox container alone.
-- Any other use of that host needs a fresh user go.
+- A scenario gates only when `stable`; setup tags EARNED, SETUP, CHEATED, IMPOSSIBLE are stored per run (the code still tags every pre write CHEATED until the lane-lab split card lands; see docs/process/run-labels.md and the 2027-01-01 CHEATED split).
+- (SUPERSEDED 2027-01-01, see the status line: the 3-run cap and the window.) Night runs use no more than 3 runs and must leave the sandbox container alone (the sandbox rule stands).
+- (SUPERSEDED 2027-01-01, see the status line.) Any other use of that host needs a fresh user go.
 
-## Amended 2026-11-24 (user decision): per-package Go work may run on the second worker host at any hour
+## Amended 2026-11-24 (user decision): per-package Go work may run on the second worker host at any hour (heavy-run bullets SUPERSEDED 2027-01-01, see the status line)
 
 Source: user decision 2026-11-24, on the pipeline audit row 7 ([pipeline-audit-2026-11-24.md](../process/pipeline-audit-2026-11-24.md)): item 4 said the night window is the ONLY time the second worker host may be used and also that heavy work runs there; the agent boilerplate sent whole-repo Go there at any hour. The scope is now explicit.
 

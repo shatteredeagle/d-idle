@@ -159,7 +159,7 @@ No element of the scene SHALL show hostnames, IPs, paths, tokens, emails, machin
 - **THEN** the tile shows a generic label and the field is not published
 
 ### Requirement: Stream off by default and user go
-The public stream SHALL be off by default; starting, stopping or restarting it MUST need the user's explicit go in that session, and an encode MUST NOT start while `tools/capacity.sh` answers NO unless the user says go. Source: docs/streamctl.md (dry mode default, keepAlive), docs/process/worker-capacity.md.
+The public stream SHALL be off by default; starting, stopping or restarting it MUST need the user's explicit go in that session, and an encode MUST NOT start while `tools/capacity.sh` answers NO unless the user says go (`capacity.sh` is a machine guard, not a load policy; owner Q16, see the lab-rules note: OPEN whether it still gates). Source: docs/streamctl.md (dry mode default, keepAlive), docs/process/worker-capacity.md.
 
 #### Scenario: Capacity refusal
 - **WHEN** capacity.sh answers NO for the encode

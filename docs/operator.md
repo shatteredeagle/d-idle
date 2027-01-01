@@ -28,7 +28,7 @@ docker exec <container> <d2bot> ops quest wait <quest> [--chunk ID] [--timeout 6
 Finding the binary in the container: `/data/didle/current/bin/d2bot` when the `current` link exists (a self-updated release), else `ls -d /data/didle/releases/*/bin/d2bot | sort | tail -1`, else `d2bot` on the PATH. `tools/questloop.sh` does this lookup itself (`--bin` or `D2BOT_BIN` overrides).
 
 ## Read the decision ring, hold, home, go, park (ADR 0030 amended 2026-11-25, card explain1)
-Same socket, same guard rails (off by default, never in a measured run for the order verbs, 0600 unix socket, audited with `remote:"operator"`, `--why` required, 30 per hour for the board). These verbs are class-agnostic; areas and quests are data.
+Agents: only the sandbox hero, with `--why`, one shot per start; the report names the quest and the reason (ADR 0030 amended 2026-11-24); `status --why` is a read verb. Same socket, same guard rails (off by default, never in a measured run for the order verbs, 0600 unix socket, audited with `remote:"operator"`, `--why` required, 30 per hour for the board). These verbs are class-agnostic; areas and quests are data.
 
 ```
 d2bot ops status --why                              # read only: the last 200 decisions and the standing refusals

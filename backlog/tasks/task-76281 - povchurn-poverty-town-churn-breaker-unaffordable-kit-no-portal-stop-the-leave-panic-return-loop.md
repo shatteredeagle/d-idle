@@ -22,7 +22,7 @@ verified: U
 result: "merged-not-verified-live: futile-visit latch (townLatched) now holds in the field for Resource.TripWindowMin, lifted by a potion, KitPotionGold of new gold or life under PotionEmergencyPct; tripDueNow honors it. Proof: TestPovertyChurnFieldHold (offline Sorceress + Barbarian, FAIL without the fix, PASS with). goal.go patch for the main-loop trigger in report."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-live_check: "G1 Barbarian arm: town entries/min below 3 with chores done, no RED from churn; short proof first (scenario or differential)"
+live_check: "G1 Barbarian arm: town entries per GAME minute and wasted guard entries read with internal/churnmetric (docs/g1-churn-metric.md), no RED from churn; the 3 per wall-minute rule is retired; short proof first (scenario or differential)"
 started: 2027-01-01
 evidence: "go test -p 1 -run PovertyChurn ./internal/bot PASS; same test FAIL with the field hold removed"
 owns:
@@ -43,5 +43,5 @@ Findings: ~/.cache/lane-bot/g1-town-bounce-2027-01-01.md (5 arms, 6-7 town entri
 <!-- AC:BEGIN -->
 - [x] #1 Proof before any long arm: a Proving Ground scenario or differential shows PASS/FAIL for the poverty churn (gold below kit cost, no portal scroll, no merc: no repeat leave-panic-return within N s)
 - [x] #2 Breaker in internal/bot (not goal.go, hot file; patch to the integrator if needed) with a two-build test
-- [ ] #3 Live check: G1 Barbarian arm: town entries/min below 3 with chores done, no RED from churn; short proof first (scenario or differential) (live check)
+- [ ] #3 Live check: G1 Barbarian arm: town entries per GAME minute and wasted guard entries read with internal/churnmetric (docs/g1-churn-metric.md), no RED from churn; the 3 per wall-minute rule is retired; short proof first (scenario or differential) (live check)
 <!-- AC:END -->

@@ -13,7 +13,7 @@ What an unattended Normal Act 1 run on the d2d backend must achieve for a fresh 
 
 > status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: m3-act1run, m3-andariel
 
-All requirements in this spec are DECIDED by the user (2026-11-04, option 1 plus the SME criteria) and NOT VERIFIED LIVE: no uncheated run has exercised them on d2d.
+All requirements in this spec are DECIDED by the user (2026-11-04, option 1 plus the SME criteria) and NOT VERIFIED LIVE: no earned run has exercised them on d2d.
 
 ## Requirements
 
@@ -125,7 +125,7 @@ The Act 1 cleared record SHALL NOT count proxy evidence alone (the proxyStage An
 - **THEN** Act 2 entered is not recorded
 
 ## Known gaps (not requirements)
-S, from the d2-sme review 2026-11-04. internal/d2dsoakstat has no milestone log line and no Act 1 invariant (only "Quest done" at invariants.go:292); the claim and hop live proofs D8.c and D8.w used cheat-set records, so no uncheated run exercised them. Minimal additions proposed (U, no card yet): a `milestone name= word= clvl= virtual=` line on each Act 1 word change; an act1check section in d2dsoakstat reading the final dump quests, merc and area; logging words 6 and 7 at the first real kill; a Save and Exit plus .d2s read at the end of G-A runs.
+S, from the d2-sme review 2026-11-04. internal/d2dsoakstat has no milestone log line and no Act 1 invariant (only "Quest done" at invariants.go:292); the claim and hop live proofs D8.c and D8.w used cheat-set records, so no earned run exercised them. Minimal additions proposed (U, no card yet): a `milestone name= word= clvl= virtual=` line on each Act 1 word change; an act1check section in d2dsoakstat reading the final dump quests, merc and area; logging words 6 and 7 at the first real kill; a Save and Exit plus .d2s read at the end of G-A runs.
 
 ## Pending deltas (not in force)
 - m3-act1run (open card, deferred): ADDED "Unattended Act 1 clear".

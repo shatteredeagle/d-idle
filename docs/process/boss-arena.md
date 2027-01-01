@@ -8,7 +8,7 @@ Tags: V = checked offline by a test or a command run in this card, S = another d
 
 A row starts the hero AT the boss: `pre.start: field`, `pre.area` = the boss's area (Andariel: 37, Catacombs Level 4, V `internal/boss/encounters.json`), then the declared state by the existing ledgered SETUP verbs only: `pre.level`, `pre.gear_tier` (`<class>/T<n>` from `data/gearTiers`), belt and potions, antidotes, an optional Rogue merc (`pre.merc`, `pre.merc_level` = hero level). The bot's goal is `boss:<name>`; the level floors and the hold of the campaign are knobbed off (`boss.andarielMinLevel`, `boss.andarielMinLevelMerc`, `boss.andarielHold`) so the row tests the fight, not the readiness gate.
 
-**Every arena run is CHEATED/IMPOSSIBLE-setup and MECHANICS ONLY** (provenance rule, docs/process/test-heroes.md section 3): the level, the position and the gear tier are setup writes, no played hero reaches that state. The results header and the JSON `header` say so. A kill rate here says "this tactic can win from this state", never what a played hero survives, never balance, pace or tuning evidence. `ledger` lines carry the CHEATED tag the setup gives; do not report them as solid.
+**Arena setups are generated (impossible when the realism check fails)** (owner 2027-01-01, CHEATED split; provenance rule, docs/process/test-heroes.md section 3): the level, the position and the gear tier are setup writes, no played hero reaches that state. The results header and the JSON `header` say so. A faithful hero with n >= 8 may set a readiness level per the owner rule of 2026-12-04 below; every other result is direction only. A kill rate here says "this tactic can win from this state", never what a played hero survives, never pace or survival evidence. (Superseded 2027-01-01: the old "CHEATED/IMPOSSIBLE and MECHANICS ONLY for every run" wording.) `ledger` lines carry the setup class the runner gives (generated, or impossible when the realism check fails); do not report them as solid.
 
 ## Parts
 
@@ -29,7 +29,7 @@ go run ./cmd/d2scenario bossarena plan -class Paladin -axis level -values 15,17,
 labrun BUILDER --lane long --detach --notify --pull provingground-out -- tools/provingground/bossarena.sh -class Paladin -axis level -values 15,17,19 -gear T10 -merc on -attempts 3
 go run ./cmd/d2scenario bossarena report OUT        # or -json
 ```
-Rules for running: one cell at a time, hidden instance, nice 19, `agentrun.sh --ttl`, heavy runs only 23:00 to 07:00 EST (docs/process/worker-capacity.md).
+Rules for running: one cell at a time, hidden instance, nice 19, `agentrun.sh --ttl`, any hour (owner 2027-01-01, docs/decisions.md section 2027-01-01; the earlier 23:00 to 07:00 window is superseded).
 
 ## Limits and decisions
 

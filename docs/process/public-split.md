@@ -1,6 +1,6 @@
 # Public split: rules going forward (change `pubsplit`)
 
-> status: cut done 2026-10-31: GitHub `main` is primary; the Forgejo steps below are the historical plan.
+> status: cut done 2026-10-31: GitHub `main` is primary; the Forgejo steps below are the historical plan. Kept in this tree as history; step 9 was not executed; OpenSpec lines are history.
 >
 > Decision (user, 2026-10-30): scrub once, keep the repo public-clean by construction. The working repo (Forgejo `jesse/d2lod-bot`)
 > goes public after ONE scrub and a one-time fresh-history cut, and is then worked in directly: no per-push sanitising, no recurring

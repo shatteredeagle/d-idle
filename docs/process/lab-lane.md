@@ -5,7 +5,7 @@
 ## What the lead runs, against `origin/main` only
 1. Each round (main has a new code head, at most one per hour): the short tests the way CI runs them, without game tables (`D2_TABLES_DIR=/nonexistent PAR=2 tools/ci/test.sh` on the worker host) and again with them. Passing in one mode and failing in the other is a finding.
 2. Once a day: `tools/ci/check.sh`, `go run ./cmd/d2scenario smoke`, `python3 -I ui/tools/wirecheck.py`, `python3 -I tools/lanes/check.py`.
-3. In the night window only: earned runs (Andariel drains through `tools/night.sh`, Proving Ground tiers, soaks, whole-repo race), game instances. Capacity check first; one heavy job at a time, load below 8, nice 19, paused while the owner plays.
+3. Any hour (owner 2027-01-01, docs/decisions.md section 2027-01-01): earned runs (Andariel drains through `tools/night.sh`, Proving Ground tiers, soaks, whole-repo race) and hidden game instances, at nice 19 through any load; stop only for a Steam game or the owner at the desktop. The coordinator manages resourcing (Q16); a capacity check is advice, not a gate. Superseded 2027-01-01 (owner): the old "night window only, load below 8" text.
 
 The lead is the only session that launches these. Requests arrive as lane-lab cards; the lead never decides what to test beyond the cards and the rounds above.
 

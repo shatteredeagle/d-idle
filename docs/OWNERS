@@ -149,6 +149,15 @@ backlog/tasks/task-76260*.md  credit-runner  rowdesign
 backlog/tasks/task-76263*  credit-runner  riskmapapply2
 backlog/tasks/task-76282*  credit-runner  barbdualdrill
 backlog/tasks/task-76290*  credit-runner  genlabel
+backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md  credit-runner  srconfirm
+backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md  credit-runner  srconfirm
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -198,7 +207,10 @@ data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/MILESTONES.md  credit-runner  ammoexitreview
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
+docs/ci.md  credit-runner  provedocs-b
 docs/ci.md  credit-runner  uici-required
+docs/contracts  credit-runner  provedocs-b
+docs/contracts  credit-runner  provedocs-c
 docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
@@ -210,9 +222,11 @@ docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/g1-churn-metric.md  credit-runner  churnmetric
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/manatrip4.md  credit-runner  manatrip4
+docs/operator.md  credit-runner  provedocs-b
 docs/pause.md  credit-runner  dxpausemenu
 docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
@@ -231,6 +245,7 @@ docs/probes/manatripgatebase-2026-12-25.md  credit-runner  manatripgatebase
 docs/probes/paldoorproof-2026-12-25.md  credit-runner  paldoorproof
 docs/probes/pierce-r5-live-2026-12-23.md  live-agent  r5pierce
 docs/probes/portalmsproof-2026-12-25.md  credit-runner  portalmsproof
+docs/probes/pr4-setup-ops-differential.md  credit-runner  pr4difflab
 docs/probes/process-remeasure-2026-12-29.md  credit-runner  procmeasure
 docs/probes/refuselogread-2026-12-25.md  credit-runner  refuselogread
 docs/probes/slbossflat-2026-12-23.md  credit-runner  slbossflat
@@ -241,6 +256,9 @@ docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
 docs/probes/tunesheet.md  credit-runner  tunesheet
+docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
+docs/process  credit-runner  provedocs-b
+docs/process  credit-runner  provedocs-c
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
@@ -256,13 +274,22 @@ docs/research/monster-record-seedstep-d1-trace.md  credit-runner  critd1lab
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/shrine-trace.md  credit-runner  riskmapapply2
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
+docs/research/sr-debug-setter-inventory.md  credit-runner  srdebuginv
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/roadmap-fable.md  credit-runner  provedocs-b
 docs/sme/d2decomped-findings-2.md  credit-runner  riskmapapply2
+docs/standalone-quickstart.md  credit-runner  provedocs-b
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  riskmapapply2
 docs/upstream/pack-inventory-2026-12-17.md  credit-runner  riskmapapply2
-docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
+docs/upstream/srevents1-pack.md  credit-runner  srevents1
+docs/upstream/srevents2-pack.md  credit-runner  srevents2
+docs/upstream/srevents3-pack.md  credit-runner  srevents3
+docs/upstream/srevents4-pack.md  credit-runner  srevents4
+docs/upstream/srhash1-pack.md  credit-runner  srhash1
+docs/upstream/srhash2-pack.md  credit-runner  srhash2
+docs/upstream/srhash3-pack.md  credit-runner  srhash3
 internal/admit/admit_test.go  live-agent  cave1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/attempt/attempt.go  credit-runner  attemptcause
@@ -277,6 +304,7 @@ internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
+internal/bot/  credit-runner  potionwalk
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
 internal/bot/areaskip.go  credit-runner  voidgate
@@ -308,6 +336,8 @@ internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/safetylat.go  credit-runner  reflexdrink
 internal/bot/safetylat_test.go  credit-runner  reflexdrink
+internal/bot/townentry.go  credit-runner  churnmetric
+internal/churnmetric/  credit-runner  churnmetric
 internal/combat/  credit-runner  combatcache
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
@@ -498,6 +528,7 @@ tools/agentrun.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  armlockblk
 tools/agentrun_test.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  armlockblk
+tools/areas/areas.tsv  credit-runner  churnmetric
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/pair.sh  credit-runner  pairrace

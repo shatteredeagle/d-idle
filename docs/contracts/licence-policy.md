@@ -63,6 +63,8 @@ The Go module SHALL have no third-party dependency: `go list -m all` prints only
 ### Requirement: Fork patches stay downstream
 Patches to the d2d fork SHALL stay in the private downstream fork and never enter this repo until the user decides otherwise; an upstream contribution is an opt-in PR authored as the user and posted only with the user's go. Source: docs/adr/0003 and ADR 0010 follow-up (user, 2026-10-30); docs/licensing.md.
 
+> Note 2027-01-02: the d.idle fork is published as the public GitHub fork `d2d-didle` (ADR 0003 amended 2026-11-07); the forge repo stays the private dev remote; patches still never enter this repo. The decomp lane posts contract-passing packs under a standing go (upstream-pr contract); ScenarioRunner program posts need the owner's go per post. Prose note only.
+
 #### Scenario: Patch in a diff
 - **WHEN** a diff adds a d2d fork patch file (a `.patch` or `.diff` for d2d sources)
 - **THEN** `git diff --name-only` shows it and the diff is rejected; the work goes to the fork branch
