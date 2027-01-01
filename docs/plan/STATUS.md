@@ -427,6 +427,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
+- 8028e2cdfc 01-01 00:02 `Merge branch 'main' into corpsebody2` (-)
 - 3d6d7651a9 12-31 23:29 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
 - 4f6e102055 12-31 23:26 `Merge branch 'main' into crowdtripdec` (-)
 - a5593e6eec 12-31 23:10 `Merge agent/rebootrb: Merge branch 'main' into rebootrb` (rebootrb)
@@ -435,6 +437,4 @@
 - 309458eb8b 12-31 22:56 `Merge branch 'main' into d2botcpu` (-)
 - b797ffcb78 12-31 22:56 `Merge branch 'agent/rebootrb2' into agent/rebootrb` (rebootrb2)
 - d5a1b8d446 12-31 22:43 `Merge branch 'main' into rebootrb` (-)
-- 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
-- 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
 <!-- statusgen:end -->
