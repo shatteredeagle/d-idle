@@ -486,14 +486,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b149ed08d1 01-01 18:42 `Merge agent/mercchurn-drill: Merge branch 'main' into mercchurn-drill` (mercchurn-drill)
+- abf1d88171 01-01 18:38 `Merge branch 'main' into mercchurn-drill` (-)
 - 287acf58f4 01-01 18:22 `Merge agent/stagedladder: Merge branch 'main' into stagedladder` (stagedladder)
 - a3b94e2af7 01-01 18:17 `Merge branch 'main' into stagedladder` (-)
 - 7986bf825a 01-01 18:09 `Merge agent/dtbudget-count: Merge branch 'main' into dtbudget-count` (dtbudget-count)
+- 691079b39f 01-01 18:09 `Merge origin/main into mercchurn-drill` (-)
 - 5060c924cb 01-01 18:06 `Merge branch 'main' into dtbudget-count` (-)
 - c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
 - c6c15652b1 01-01 18:03 `Merge branch 'main' into epicrule` (-)
 - 58f69126dc 01-01 18:02 `Merge branch 'main' into dtbudget-count` (-)
-- fa8b1c61b8 01-01 18:01 `Merge origin/main into stagedladder` (-)
-- f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
-- 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
 <!-- statusgen:end -->
