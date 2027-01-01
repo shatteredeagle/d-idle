@@ -19,7 +19,8 @@ branch: agent/portalcast2
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "Analysis only, no code change; verified offline on the 3 sorc-b arm logs (docs/portalcast2.md), not verified live; lab re-read of refusals per vh at the owner-chosen setting is open."
+evidence: "python replay of the arm bot logs; the worker host: go test -p 1 ./internal/resource ./internal/combat ok"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lab sorc-b read: refusals per vh"
@@ -40,8 +41,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Refusals in the 3 sorc-b arms classified: repeats vs real, with numbers
-- [ ] #2 Options inside the guard measured against the arm logs; the knob decision written as an owner proposal
-- [ ] #3 Tests of internal/resource and internal/combat pass
+- [x] #1 Refusals in the 3 sorc-b arms classified: repeats vs real, with numbers
+- [x] #2 Options inside the guard measured against the arm logs; the knob decision written as an owner proposal
+- [x] #3 Tests of internal/resource and internal/combat pass
 - [ ] #4 Live check: lab sorc-b read: refusals per vh (live check)
 <!-- AC:END -->
