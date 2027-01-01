@@ -136,6 +136,8 @@ func (r *Runner) noteTownFutile(t *trip, s *d2.Snapshot) {
 	defer r.obMu.Unlock()
 	r.ob.townLatch = s.Player.InTown() && in.Gold < t.startBasis+idleTripGold && healingOf(in) == 0
 	r.ob.townLatchGold = in.Gold
+	r.ob.townLatchAt = r.e.Clock.Now()
+	r.ob.churnLogged = false
 }
 
 // healingOf is the one healing count of the bot side: belt and pack, healing and rejuvenation.
@@ -143,15 +145,33 @@ func healingOf(in resource.Input) int {
 	return in.Belt.HP + in.Belt.RV + in.Belt.PackHP + in.Belt.PackRV
 }
 
-// townLatched reports whether the latch holds now; it clears itself outside town, with a healing potion, or after gold growth.
+// townLatched reports whether the latch holds now. In town it clears with a healing potion or after gold growth. In
+// the field it holds on (povchurn): the leave-panic-return loop of a poor, portal-less hero (Barbarian G1 2027-01-01,
+// 6 to 7 town entries a minute, gold 36 against a kit of 190) began when leaving town dropped the latch. The field hold
+// ends with a potion, gold for one potion (Resource.KitPotionGold), the trip window, or life under the potion
+// emergency line (a survival trip is never held). No class or build is named: poverty is gold and potions.
 func (r *Runner) townLatched(s *d2.Snapshot) bool {
 	in := r.resInput(s)
+	rt := r.e.Tune.Resource
 	r.obMu.Lock()
 	defer r.obMu.Unlock()
 	if !r.ob.townLatch {
 		return false
 	}
-	if !s.Player.InTown() || healingOf(in) > 0 || in.Gold >= r.ob.townLatchGold+idleTripGold {
+	if healingOf(in) > 0 {
+		r.ob.townLatch = false
+		return false
+	}
+	if s.Player.InTown() {
+		if in.Gold >= r.ob.townLatchGold+idleTripGold {
+			r.ob.townLatch = false
+			return false
+		}
+		return true
+	}
+	gap := time.Duration(rt.TripWindowMin) * time.Minute
+	if in.Gold >= r.ob.townLatchGold+max(rt.KitPotionGold, idleTripGold) || s.Player.LifePct() < r.e.Tune.Combat.PotionEmergencyPct ||
+		gap <= 0 || r.e.Clock.Now().Sub(r.ob.townLatchAt) >= gap {
 		r.ob.townLatch = false
 		return false
 	}
@@ -648,4 +668,16 @@ func (r *Runner) snapTuning(s *d2.Snapshot) resource.Tuning {
 		return r.resTuning(nil)
 	}
 	return r.resTuning(s.Player)
+}
+
+// noteChurnHeld logs the field hold once per latch (povchurn).
+func (r *Runner) noteChurnHeld(s *d2.Snapshot) {
+	r.obMu.Lock()
+	first := !r.ob.churnLogged
+	r.ob.churnLogged = true
+	at := r.ob.townLatchAt
+	r.obMu.Unlock()
+	if first {
+		r.e.Log.Info("town trip held: the last visit was futile", "gold", s.Player.Gold, "since", at.Format(time.TimeOnly))
+	}
 }

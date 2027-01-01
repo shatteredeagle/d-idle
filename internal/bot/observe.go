@@ -118,6 +118,8 @@ type observer struct {
 	tripGoldSet   bool
 	townLatch     bool // codefix67 F7: this town visit ended with no healing potion and no more gold; no further in-town emergency
 	townLatchGold int
+	townLatchAt   time.Time              // when the latch was set: it outlives leaving town for Resource.TripWindowMin (povchurn)
+	churnLogged   bool                   // the field-hold line was written for this latch
 	tripTimes     []time.Time            // finished chore trips, for the trip budget
 	recKitTrips   int                    // recovery restock trips since the last healing potion (RecoveryKitTrip)
 	kitTrips      int                    // finished kit trips with the kit still incomplete (kitgate.go)
