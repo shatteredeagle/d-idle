@@ -17,6 +17,7 @@ no_milestone: "owner decision cleanup"
 branch: agent/provedocs
 lane: next
 verified: U
+evidence: "tools/preflight-local.sh; python3 tools/backlog/check.py; docs only, not verified live"
 owns:
   - "docs/process"
   - "docs/contracts"
