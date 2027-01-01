@@ -123,6 +123,7 @@ tools/plandatasync/	bot/plan
 #
 # --- bot/loop: the run loop, its arbiter and decision record, the composition root ---
 internal/bot/	bot/loop
+internal/churnmetric/	bot/loop
 internal/arbiter/	bot/loop
 internal/decide/	bot/loop
 internal/ladder/	bot/loop
