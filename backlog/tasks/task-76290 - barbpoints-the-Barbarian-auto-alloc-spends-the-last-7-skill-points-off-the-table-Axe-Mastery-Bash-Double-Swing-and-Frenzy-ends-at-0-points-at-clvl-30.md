@@ -19,7 +19,6 @@ branch: agent/barbpoints
 lane: next
 verified: U
 result: "merged, not verified live: cause was a race, not the table: at clvl 30 the leveler planned all 29 banked points (log 'leveler: plan') and 0.6 s later the allocator adopted the class default plan and spent 7 of the same table rows (Bash, Axe Mastery x3, Double Swing x2, Iron Skin), so rows were bought twice and the leveler's tail (Frenzy, Battle Orders) was refused for lack of points. Fix: Desk.OwnsPoints closes the leveler gate for a hero the allocator is about to adopt. Offline test fails before, passes after (two classes); the scenario is not run."
-evidence: "go test -p 1 -count=1 -run TestOwnsPointsBeforeFirstTick ./internal/points (FAIL with OwnsPoints reduced to Locked, PASS after); lab command: tools/provingground/run.sh -id points.barbarian-frenzy-lands-at-30 -class Barbarian -seed 11 -parallel 1"
 partial: true
 partial_reason: "bug card filed by the lab lane; the bot lane fixes it, the box stays open until the same command passes on main"
 owns:
@@ -29,6 +28,7 @@ owns:
   - "cmd/d2bot/pointswire.go"
 exclusive: []
 contracts: []
+evidence: "go test -p 1 -count=1 -run TestOwnsPointsBeforeFirstTick ./internal/points (FAIL with OwnsPoints reduced to Locked, PASS after); lab command: tools/provingground/run.sh -id points.barbarian-frenzy-lands-at-30 -class Barbarian -seed 11 -parallel 1"
 ---
 
 ## Description

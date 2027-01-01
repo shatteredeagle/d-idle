@@ -100,7 +100,7 @@ func TestPGStatusDocDeterministic(t *testing.T) {
 	if d != PGStatusDoc(p2) {
 		t.Fatalf("not deterministic:\n%s\n---\n%s", d, PGStatusDoc(p2))
 	}
-	for _, want := range []string{"GENERATED", "Branch filter: `main`", "| town.resupply | Necromancer | T2 | quarantined | quarantined | RED | CHEATED | 2 | 0 | 1 | b | c1 | main | builder |", "BLOCKED now: 0 of 2 rows"} {
+	for _, want := range []string{"GENERATED", "Branch filter: `main`", "| town.resupply | Necromancer | T2 | quarantined | quarantined | RED | CHEATED | unclassified | unknown | 2 | 0 | 1 | b | c1 | main | builder |", "BLOCKED now: 0 of 2 rows"} {
 		if !strings.Contains(d, want) {
 			t.Errorf("missing %q in\n%s", want, d)
 		}
@@ -162,5 +162,55 @@ func TestPGPageBlockedAndBrokenStates(t *testing.T) {
 		if !strings.Contains(d, want) {
 			t.Errorf("missing %q in\n%s", want, d)
 		}
+	}
+}
+
+// Setup class and integrity are separate columns; only impossible or a failed integrity makes a run mechanics-only, a
+// generated or unclassified setup never does; the future setup_class= tag wins; the page carries the newest run date.
+func TestPGPageSetupClassIntegrityAndNewest(t *testing.T) {
+	zero, one := 0, 1
+	mk := func(sc, class string, n int, setup string, w *int, tags ...string) LedgerRecord {
+		r := pgRec(sc, class, 11, n, Green, "a", "c1", setup, "main")
+		r.WritesN, r.SetupTags = w, tags
+		return r
+	}
+	recs := []LedgerRecord{
+		mk("a.x", "Paladin", 1, SetupImpossible, &zero),
+		mk("a.x", "Paladin", 2, SetupCheated, &one),
+		pgRec("a.x", "Paladin", 11, 3, Blocked, "", "c1", SetupSetup, "main"),
+		mk("a.x", "Sorceress", 4, SetupCheated, &zero), // unclassified, clean: counts
+		mk("a.x", "Amazon", 5, SetupEquipped, &zero),
+		mk("a.y", "Paladin", 6, SetupCheated, nil, "setup_class=fresh"),
+		mk("a.y", "Sorceress", 7, SetupEarned, nil),
+	}
+	p, err := BuildPGPage(recs, nil, pgTiers, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	type want struct {
+		mech         bool
+		class, integ string
+	}
+	exp := map[string]want{
+		"a.x/Paladin":   {true, ClassGenerated, IntegrityClean}, // latest is the BLOCKED SETUP line
+		"a.x/Sorceress": {false, ClassUnclassified, IntegrityClean},
+		"a.x/Amazon":    {false, ClassGenerated, IntegrityClean},
+		"a.y/Paladin":   {false, ClassFresh, IntegrityUnknown},
+		"a.y/Sorceress": {false, ClassPlayed, IntegrityUnknown},
+	}
+	for _, c := range p.Cells {
+		w := exp[c.Scenario+"/"+c.Class]
+		if c.MechanicsOnly != w.mech || (c.Latest.Verdict != Blocked && (c.Latest.SetupClass != w.class || c.Latest.Integrity != w.integ)) {
+			t.Errorf("%s/%s: mech %v class %s integrity %s", c.Scenario, c.Class, c.MechanicsOnly, c.Latest.SetupClass, c.Latest.Integrity)
+		}
+	}
+	d := PGStatusDoc(p)
+	for _, want := range []string{"| setup class | integrity |", "Mechanics-only rows: 1 of 5", "unclassified 1", "Newest run in this view: 2026-11-21"} {
+		if !strings.Contains(d, want) {
+			t.Errorf("missing %q in\n%s", want, d)
+		}
+	}
+	if strings.Contains(d, "cheated-only") {
+		t.Errorf("old flag still on the page:\n%s", d)
 	}
 }
