@@ -104,6 +104,34 @@ func TestMercLevelFollowsTheHire(t *testing.T) {
 	}
 }
 
+// pre.merc_dead kills the merc after the hire, level and heal; without a merc it is an error (card mercdowndrill).
+func TestMercDeadFollowsTheHeal(t *testing.T) {
+	zero := 0
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		s := Scenario{ID: "x.mercdead", Kind: KindBehaviour, Pre: Pre{Merc: &zero, MercLevel: 17, MercDead: true}}
+		su, err := BuildSetup(s, class, 3)
+		if err != nil {
+			t.Fatal(err)
+		}
+		heal, kill := -1, -1
+		for i, v := range su.Verbs {
+			switch v.Line {
+			case "debug merc heal":
+				heal = i
+			case "debug merc kill":
+				kill = i
+			}
+		}
+		if heal < 0 || kill < heal {
+			t.Errorf("%s: heal %d kill %d", class, heal, kill)
+		}
+		s.Pre.Merc = nil
+		if _, err := BuildSetup(s, class, 3); err == nil {
+			t.Errorf("%s: merc_dead without merc accepted", class)
+		}
+	}
+}
+
 // pre.rooms_up sends `debug rooms up` after the goto, before any warp (devp28); without start field it is an error.
 func TestRoomsUpFollowsTheGoto(t *testing.T) {
 	for _, class := range []string{"Paladin", "Sorceress"} {

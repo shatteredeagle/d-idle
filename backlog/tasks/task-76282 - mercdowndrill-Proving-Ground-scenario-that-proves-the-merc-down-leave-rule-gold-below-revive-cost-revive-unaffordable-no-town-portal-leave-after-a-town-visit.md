@@ -15,7 +15,7 @@ ordinal: 69560000
 card: "mercdowndrill"
 serves: "evidence"
 no_milestone: "lab tooling, short proof before G1 attempt 4"
-branch: agent/lab-cards-2027-01-02
+branch: agent/mercdowndrill
 lane: next
 verified: U
 result: "not started: card only (no scenario; verified live: not run)"
@@ -23,6 +23,11 @@ partial: true
 partial_reason: "scenario card filed by the lab lane; a worker writes it, boxes stay open until it runs green on main"
 owns:
   - "tools/provingground/scenarios/mercdowndrill.json"
+  - "internal/scenario/scenario.go"
+  - "internal/scenario/setup.go"
+  - "internal/scenario/setup_test.go"
+  - "tools/provingground/golden/"
+  - "backlog/tasks/task-76280*"
 exclusive: []
 contracts: []
 ---
