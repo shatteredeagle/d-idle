@@ -383,6 +383,7 @@
 | auralab | proposed | - | `backlog/tasks/`<br>`tools/emu/umod_aura_pick.py`<br>`docs/research/aura-pick-result.md` | - |
 | portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
+| corpserestart | proposed | - | `internal/bot/death.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -427,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
+- 01cbc4fe90 01-01 00:41 `Merge remote-tracking branch 'origin/main' into agent/startdead` (-)
 - 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
 - 8028e2cdfc 01-01 00:02 `Merge branch 'main' into corpsebody2` (-)
 - 3d6d7651a9 12-31 23:29 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
@@ -435,6 +438,4 @@
 - 1f9d56415a 12-31 23:07 `Merge branch 'main' into rebootrb` (-)
 - 6342282d8b 12-31 22:59 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - 309458eb8b 12-31 22:56 `Merge branch 'main' into d2botcpu` (-)
-- b797ffcb78 12-31 22:56 `Merge branch 'agent/rebootrb2' into agent/rebootrb` (rebootrb2)
-- d5a1b8d446 12-31 22:43 `Merge branch 'main' into rebootrb` (-)
 <!-- statusgen:end -->

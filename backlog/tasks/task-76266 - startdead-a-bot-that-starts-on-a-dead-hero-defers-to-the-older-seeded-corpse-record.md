@@ -1,7 +1,7 @@
 ---
 id: TASK-76266
 title: 'startdead: a bot that starts on a dead hero defers to the older seeded corpse record'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T04:41:00Z'
@@ -28,6 +28,7 @@ result: "merged, not verified live: a start-dead bot writes an unknown-value rec
 evidence: "go test -p 1 -run TestStartDead ./internal/bot; before the fix the decision was ok=false why=corpse skipped (nothing on it) with value 0, pos 0,0"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 06:14'
 ---
 
 ## Description
