@@ -116,5 +116,5 @@ savepoint.corpse-inplace	Paladin	12	0	0	Zeal	left	15	b0c8971bc2b2
 savepoint.corpse-inplace	Sorceress	12	0	0	Fire Bolt	left	15	ca434972dc07
 senses.target.lifepct.paladin	Paladin	8	0	0	Attack	left	11	b0747bc398f7
 senses.target.lifepct.sorceress	Sorceress	8	0	0	Fire Bolt	left	10	9219fe862546
-stagedladder.andariel.low-life-escape	Barbarian	24	0	0	Double Swing	left	27	8ff95d799270
-stagedladder.andariel.low-life-escape	Sorceress	24	0	0	Fire Bolt	left	27	c4606cddfb87
+stagedladder.andariel.low-life-escape	Barbarian	24	0	0	Double Swing	left	27	91683e37deb3
+stagedladder.andariel.low-life-escape	Sorceress	24	0	0	Fire Bolt	left	27	927c6d40f22b

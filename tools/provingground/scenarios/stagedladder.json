@@ -17,7 +17,6 @@
    "pre": {
     "hero_profile": "played",
     "level": 24,
-    "gold": 3000,
     "start": "field",
     "area": 37,
     "items": [
@@ -69,7 +68,7 @@
     ]
    },
    "provenance": "CHEATED setup (level, kit and the spawn and life_pct verbs before the start; pre.life_pct is a declared SETUP write, none after the start). Mechanics only: does the ladder leave from the forced low-life crowd. Never evidence of balance or pace. Writes after the start must be 0.",
-   "notes": "Card stagedladder. FORCED: life 7 percent (pre.life_pct), 3 town portal scrolls, 13 Fallen spawned on the hero in Catacombs 4 (area 37), healing potions in the belt so the drink line and its cooldown interleave as in lab att4 (8 lines, final none between drink-life). NOT forced (U): that the boss staging portal is open at that moment; the runner opens it at the Andariel pull, so the staged=true legs hold only if the staged run starts while the crowd is still on the hero. The positive assert therefore needs min 1 staged=true decision with an escape action; if the run never stages, it goes RED, not vacuous. Parent RED is likely, not guaranteed by construction: the parent clears HasPortal while staged, so with the potion on cooldown it returns none; a lab fail-before leg on parent aa0d9a5882 confirms. measures: count of `combat decision` lines with staged=true and an escape action (want >= 1) and of `escape blocked ... final=none ... staged=true` (want 0). Offline proof: TestStagedRunStillEscapesAtLowLife, TestLoggedStagedEscapeLines in internal/combat/stagedladder_test.go.",
+   "notes": "Card stagedladder. FORCED: life 7 percent (pre.life_pct), 3 town portal scrolls, 13 Fallen spawned on the hero in Catacombs 4 (area 37), healing potions in the belt so the drink line and its cooldown interleave as in lab att4 (8 lines, final none between drink-life). NOT forced (U): that the boss staging portal is open at that moment; the runner opens it at the Andariel pull, so the staged=true legs hold only if the staged run starts while the crowd is still on the hero. The positive assert therefore needs min 1 staged=true decision with an escape action; if the run never stages, it goes RED, not vacuous. Parent RED is likely, not guaranteed by construction: the parent clears HasPortal while staged, so with the potion on cooldown it returns none; a lab fail-before leg on parent aa0d9a5882 confirms. measures: count of `combat decision` lines with staged=true and an escape action (want >= 1) and of `escape blocked ... final=none ... staged=true` (want 0). Offline proof: TestStagedRunStillEscapesAtLowLife, TestLoggedStagedEscapeLines in internal/combat/stagedladder_test.go. Round 3: pre.gold dropped. The lab run pg-c5c1f092d89d was BLOCKED by selfcheck purse (want at least 3000, got 0): `debug stat 14 3000` was written and read back as 0 in area 37 after the gives, warp and spawn (cause not pinned, U); the scenario needs scrolls and potions in hand, not gold, and the purse floor exists only when pre.gold is set. The self-check reads the live game, so no offline check covers it.",
    "assert": [
     {
      "kind": "no_writes"
