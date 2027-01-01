@@ -474,8 +474,8 @@ func TestMercDownLeaveLifeGate(t *testing.T) {
 				want SafetyAction
 			}{
 				{"life 100, potions: fights on", crowdIn(100, 8, 0, nil), SafetyNone},
-				{"life 66, potions: fights on", crowdIn(66, 8, 0, nil), SafetyNone},
-				{"life 65, potions: leaves", crowdIn(65, 8, 0, nil), TownPortal},
+				{"life 71, potions: fights on", crowdIn(71, 8, 0, nil), SafetyNone},
+				{"life 70, potions: leaves", crowdIn(70, 8, 0, nil), TownPortal},
 				{"life 100, no potion: leaves", crowdIn(100, 8, 0, func(i *SafetyInput) { i.Belt = Belt{} }), TownPortal},
 			} {
 				h.f.mercSt.actAt = time.Time{}

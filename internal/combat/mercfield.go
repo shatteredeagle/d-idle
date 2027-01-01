@@ -53,7 +53,7 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 		return SafetyNone
 	}
 	lp := pct(in.Life, in.Max)
-	if t.MercLeaveGate != 0 && lp > t.CrowdDrinkPct && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) > 0 {
+	if t.MercLeaveGate != 0 && lp > t.CrowdPortalPct && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) > 0 {
 		// card mercchurn: a healthy hero with potions fights on; the crowd rule below the drink line still decides the rest
 		return SafetyNone
 	}
