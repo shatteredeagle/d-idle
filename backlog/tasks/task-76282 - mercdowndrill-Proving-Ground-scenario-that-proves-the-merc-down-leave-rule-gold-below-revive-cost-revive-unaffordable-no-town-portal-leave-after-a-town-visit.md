@@ -28,6 +28,7 @@ owns:
   - "internal/scenario/setup.go"
   - "internal/scenario/setup_test.go"
   - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
   - "backlog/tasks/task-76280*"
 exclusive: []
 contracts: []
