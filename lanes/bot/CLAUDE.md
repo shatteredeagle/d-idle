@@ -42,5 +42,5 @@ Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 20
 - `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`; otherwise put the proposed text in the report. Never weaken a rule to make a check pass.
 
 ## When you stop
-- Tick the card's boxes, fill `result:` (say verified live or not) `evidence:` and `verified:` (`live`, `offline` or `U`), commit, report the last commit hash.
+- Tick the card's boxes, fill `result:` (say verified live or not), `evidence:` and `verified:` (`live`, `offline` or `U`), commit, report the last commit hash.
 - Write the lane handoff to `~/.cache/tick/lane-bot-handoff.md`, at most 40 lines, five headings: running, queued, blocked on, next three cards, open questions. A fresh session reads it, then the board.
