@@ -1,6 +1,6 @@
 # Map knowledge: would revealing the whole map fix the Countess class of stuck steps?
 
-> status: current (2026-11-21, Fable design review, small; docs only, no Go or behaviour change). Card `fablemap`. Proposals and questions only: the user decides (section 6); nothing here is an ADR.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (2026-11-21, Fable design review, small; docs only, no Go or behaviour change). Card `fablemap`. Proposals and questions only: the user decides (section 6); nothing here is an ADR.
 
 Tags: **V** = I read the cited file and line in this run (a V on a doc line means the doc says so; "V live" is the doc's own live claim), **S** = secondary or inferred from several sources, **U** = unverified. Nothing in this review was run against a game.
 

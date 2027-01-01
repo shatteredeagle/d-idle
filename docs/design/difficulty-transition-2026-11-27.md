@@ -1,5 +1,7 @@
 # Difficulty transition design (roadmap R9): when the bot leaves Normal for Nightmare and Hell
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; the built feature is described in docs/diffready.md.
+
 > status: DESIGN, docs only, 2026-11-27. Consumers: cards epic-normal (TASK-948), epic-nightmare (TASK-949), epic-hell (TASK-950) and the six proposed cards in section 6. Nothing here is built. Target: classic LoD 1.14d offline single player, not D2R.
 > Tags: V verified (source named: this tree, a test, an install table, or a page fetched this run), S secondary or an SME doc, U unverified or judgment. "D2R:" marks D2R-only facts.
 

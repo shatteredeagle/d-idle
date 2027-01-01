@@ -1,5 +1,7 @@
 # CI rollout: one script for the workflow patches, one ordered ops-repo deploy list (TASK-76028)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; the script tools/ci/ci-apply-patches.sh still points here.
+
 > status: tooling and runbook, 2026-12-27. Nothing is applied or deployed by this card. Tags: V = read or run just now, U = unverified. Placeholders: `$REPO` is read at run time (`gh repo view`), `$OPS` is the primary ops checkout (stays on master).
 
 ## Part 1: the workflow patch chain (`tools/ci/ci-apply-patches.sh`)
