@@ -15,7 +15,7 @@ ordinal: 69555000
 card: "pairrace"
 serves: "infra"
 no_milestone: "lab tooling, found in d4gate4 step 3"
-branch: agent/pairrace
+branch: agent/lab-cards-2027-01-01
 lane: next
 verified: U
 owns:
