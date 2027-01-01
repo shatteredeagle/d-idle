@@ -2,7 +2,7 @@
  "profiles": [
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -85,7 +85,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -169,7 +169,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "lightning",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,
@@ -234,7 +234,7 @@
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
    "build": "lightning_nova",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,
@@ -297,7 +297,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -364,7 +364,7 @@
   },
   {
    "class": "paladin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live); chicken: V SoloLeveling libs/config/Paladin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -499,7 +499,7 @@
   },
   {
    "class": "paladin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live); chicken: V SoloLeveling libs/config/Paladin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -625,7 +625,7 @@
   },
   {
    "class": "amazon",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Amazon.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "bands": [
     {
      "minLevel": 18,
@@ -670,7 +670,7 @@
   },
   {
    "class": "amazon",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Amazon.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "bands": [
     {
      "minLevel": 22,
@@ -729,7 +729,7 @@
   },
   {
    "class": "necromancer",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Necromancer.SoloLeveling.js:96 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -856,7 +856,7 @@
   },
   {
    "class": "necromancer",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Necromancer.SoloLeveling.js:96 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -977,7 +977,7 @@
   },
   {
    "class": "necromancer",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Necromancer.SoloLeveling.js:96 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -1114,7 +1114,7 @@
   },
   {
    "class": "barbarian",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Barbarian.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1230,7 +1230,7 @@
   },
   {
    "class": "druid",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Druid.SoloLeveling.js:97 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "aims": [
     {
      "name": "Eruption",
@@ -1323,7 +1323,7 @@
   },
   {
    "class": "assassin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Assassin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "minions": {
     "groups": [
      {
@@ -1370,7 +1370,7 @@
   },
   {
    "class": "barbarian",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Barbarian.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1485,7 +1485,7 @@
   },
   {
    "class": "druid",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Druid.SoloLeveling.js:97 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "minions": {
     "lifePct": 40,
     "groups": [
@@ -1579,7 +1579,7 @@
   },
   {
    "class": "druid",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Druid.SoloLeveling.js:97 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "minions": {
     "lifePct": 40,
     "groups": [
@@ -1674,7 +1674,7 @@
   },
   {
    "class": "necromancer",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Necromancer.SoloLeveling.js:96 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -1818,7 +1818,7 @@
   },
   {
    "class": "amazon",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Amazon.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "build": "javelin",
    "bands": [
     {
@@ -1858,7 +1858,7 @@
   },
   {
    "class": "barbarian",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Barbarian.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1964,7 +1964,7 @@
   },
   {
    "class": "druid",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Druid.SoloLeveling.js:97 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "build": "tornado",
    "minions": {
     "lifePct": 40,
@@ -2067,7 +2067,7 @@
   },
   {
    "class": "paladin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live); chicken: V SoloLeveling libs/config/Paladin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2192,7 +2192,7 @@
   },
   {
    "class": "paladin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live); chicken: V SoloLeveling libs/config/Paladin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2333,7 +2333,7 @@
   },
   {
    "class": "barbarian",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Barbarian.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -2478,7 +2478,7 @@
   },
   {
    "class": "amazon",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Amazon.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "build": "lightningfury",
    "bands": [
     {
@@ -2574,7 +2574,7 @@
   },
   {
    "class": "assassin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Assassin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "build": "martial",
    "minions": {
     "groups": [
@@ -2664,7 +2664,7 @@
   },
   {
    "class": "druid",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Druid.SoloLeveling.js:97 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "build": "elemental",
    "minions": {
     "lifePct": 40,
@@ -2785,7 +2785,7 @@
   },
   {
    "class": "necromancer",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Necromancer.SoloLeveling.js:96 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -2931,7 +2931,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -3025,7 +3025,7 @@
   },
   {
    "class": "sorceress",
-   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "rejuvPct": 50, "manaPct": 65, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65, UseRejuv 50 (softcore line 102-107, V read 2026-12-21; prior art, not verified live); chicken: V SoloLeveling libs/config/Sorceress.SoloLeveling.js:98 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -3102,7 +3102,7 @@
   },
   {
    "class": "paladin",
-   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live)"},
+   "drink": {"lifePct": 75, "manaPct": 55, "chickenPct": 10, "chickenHellPct": 10, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (audit sololeveling-alignment-audit-2026-12-23 2.4 S1, card slpaldrink; prior art, not verified live); chicken: V SoloLeveling libs/config/Paladin.SoloLeveling.js:95 LifeChicken softcore 10, no difficulty split, owner Q15 2027-01-02, card chickenpct)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,

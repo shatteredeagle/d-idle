@@ -20,10 +20,10 @@ func TestDrinkRule(t *testing.T) {
 		t.Fatalf("sorceress lightning drink rule %+v", sorc)
 	}
 	got := sorc.apply(def)
-	if got.DrinkLifePct != 75 || got.DrinkManaPct != 65 || got.ChickenPct != def.ChickenPct {
+	if got.DrinkLifePct != 75 || got.DrinkManaPct != 65 || got.ChickenPct != 10 {
 		t.Fatalf("sorceress tuning %d/%d chicken %d", got.DrinkLifePct, got.DrinkManaPct, got.ChickenPct)
 	}
-	// Card sldrink-rows: every profile carries the SoloLeveling softcore row (card slpaldrink: Paladin 75/55, Sorceress rejuvenation 50); chicken stays the knob.
+	// Card sldrink-rows: every profile carries the SoloLeveling softcore row (card slpaldrink: Paladin 75/55, Sorceress rejuvenation 50); chicken is the SoloLeveling 10 (card chickenpct).
 	for _, c := range []struct {
 		class             d2.Class
 		id                Build
@@ -34,7 +34,7 @@ func TestDrinkRule(t *testing.T) {
 			t.Fatalf("%v/%s has no drink row", c.class, c.id)
 		}
 		g := pr.Drink.apply(def)
-		if g.DrinkLifePct != c.life || g.DrinkManaPct != c.mana || g.DrinkRejuvPct != c.rejuv || g.ChickenPct != def.ChickenPct {
+		if g.DrinkLifePct != c.life || g.DrinkManaPct != c.mana || g.DrinkRejuvPct != c.rejuv || g.ChickenPct != 10 {
 			t.Errorf("%v/%s tuning %d/%d rejuv %d chicken %d", c.class, c.id, g.DrinkLifePct, g.DrinkManaPct, g.DrinkRejuvPct, g.ChickenPct)
 		}
 	}
