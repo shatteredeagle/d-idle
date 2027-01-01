@@ -95,6 +95,8 @@ Stop and roll back on the first breach (section 7); do not continue to the next 
 
 ## 9. Open questions and unknowns
 
+- Outcome: not executed as far as this repo shows (UNVERIFIED on the host); the plan is three weeks old and the line it names is three rebases old.
+
 - U: no live smoke of the line on a hidden instance; the verify audit left it open and the gates in section 4 do not close it fully.
 - U: `devp31` is a proposed tag; `up.sh` defaults (`devp30`) in the three compose directories are stale and are not edited by this plan (they are host files, not repo files).
 - U: `cain.scroll.sandbox` has never produced a verdict; expect a first run to need a scenario fix (the row's note says it was written for devp12).

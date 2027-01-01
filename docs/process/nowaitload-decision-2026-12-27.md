@@ -1,6 +1,6 @@
 # Decision: retire or merge ops branch agent/nowaitload (Fable item L1)
 
-> status: recommendation for the owner; nothing in the ops repo was changed (read-only git commands only).
+> status: recommendation for the owner (outcome not readable from this repo, UNVERIFIED); nothing in the ops repo was changed (read-only git commands only).
 
 Tags: V = verified by the command named, U = unverified.
 

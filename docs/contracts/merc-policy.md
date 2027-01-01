@@ -176,6 +176,8 @@ At the first Lut Gholein visit per difficulty the bot SHALL read the hire window
 ### Requirement: Gold farm while the merc is missing
 While the merc is dead or missing, gold is below the next merc payment (revive estimate or Normal hire quote of 400, plus the reserve (revive reserve, or the kit reserve for a hire)) and clvl is below `merc.goldFarmMaxLevel` (17, 0 = off), a Normal Act 1 character SHALL level only in Blood Moor, Cold Plains, Stony Field, the Den of Evil, Caves 1 and 2, the Burial Grounds and the Crypt, and log `merc: gold farm on|off` once per change. Source: user decision 2026-11-02; cap raised from 16 to 17 by commit 8f4b8e3f (mercrevive2), docs/knobs.md is the owner. Reconciled 2026-11-04 (source: 2026-11-02-mercpolicy).
 
+> Note 2027-01-01 (audit): batch item (f) of decisions.md limits holds to where SoloLeveling holds; whether this area restriction survives is not decided (Q11 OPEN). Prose note only.
+
 #### Scenario: Dead merc, thin purse
 - **WHEN** a clvl 11 character has a dead merc and 300 gold
 - **THEN** every other area is excluded from the level picker

@@ -34,6 +34,6 @@ Thresholds are one table at the top of `tools/macsoak.sh` (`TRIP_*`, environment
 - Tests: `bash tools/macsoak_test.sh` (synthetic samples, one pass and the fail cases per checkpoint, plus a live-loop abort against a fake bundle).
 - Windows 8 h soak: see `docs/contracts/soak-gates.md` (owner 2026-12-10).
 - The Windows and ops-repo soak scripts are not changed (not in this repo); copy the `TRIP_*` table and `tripeval` from `tools/macsoak.sh`.
-- Not run: the app-preset row (needs the lab host) and the tripwires against a real bundle (the field names `auto-alloc: clvl`, `"msg":"zone entry"` with `merc` and `def`, and the engine argv are V on the 12-09 soak's bot.log; the argv grep is U on macOS).
+- Tripwires ran live 2026-12-10 (linux-soak-0.1.6-rc-bound-2026-12-10.md); not run: the app-preset row (needs the lab host) and the tripwires against a real bundle (the field names `auto-alloc: clvl`, `"msg":"zone entry"` with `merc` and `def`, and the engine argv are V on the 12-09 soak's bot.log; the argv grep is U on macOS).
 
 - Baseline note (2026-12-16): see docs/process/run-labels.md section 6 (canonical). Owner 2027-01-01: ladder runewords are ON everywhere, second look at the 2026-12-17 pins open.
