@@ -209,6 +209,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
+docs/manatrip4.md  credit-runner  manatrip4
 docs/pause.md  credit-runner  dxpausemenu
 docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
@@ -328,6 +329,7 @@ internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/leavefalllog_test.go  credit-runner  leavefall2
 internal/combat/portalverb.go  credit-runner  portalio
+internal/combat/reach_test.go  credit-runner  manatrip4
 internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
@@ -444,6 +446,8 @@ internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/attack.go  credit-runner  manatrip4
+internal/resource/attack_test.go  credit-runner  manatrip4
 internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
