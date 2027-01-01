@@ -3,7 +3,7 @@
  "scenarios": [
   {
    "id": "loadout.barbarian-dualswap",
-   "title": "CHEATED clvl 10 Barbarian with a hand axe and a small shield worn and a second hand axe in the pack: the off-hand ends with a weapon, not a shield (barbdual2), mechanics only",
+   "title": "CHEATED clvl 10 Barbarian, bot equip on (resource.gearDecisions 1), hand axe and small shield worn and a second hand axe in the pack: the off-hand ends with a weapon, not a shield (barbdual2), mechanics only",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -43,29 +43,48 @@
    },
    "trigger": {
     "goals": "campaign",
-    "build": "barbarian_frenzy_guide"
+    "build": "sololeveling_barbarian_start",
+    "knobs": {
+     "resource.gearDecisions": 1,
+     "leveler.gearScore": 1,
+     "resource.pointsDecisions": 1
+    }
    },
    "budget": {
-    "virtual_min": 12,
-    "wall_min": 20
+    "virtual_min": 14,
+    "wall_min": 25
    },
-   "provenance": "CHEATED SETUP (card barbdualdrill): level 10 by the played profile, a Hand Axe worn in the right hand, a Small Shield (class 329) worn in the left hand and a second Hand Axe placed in the pack by the lab verbs before the run start. Mechanics only: does the bot's dual-wield swap (docs/barbdual.md, barbdual2 #4796) end with a weapon in slot 5 and keep it through the town visit; never evidence of balance or pace. Writes after the start must be 0.",
-   "notes": "Card barbdualdrill. Worn line format from internal/bot/lifelog.go wornWord: `<body slot>:<unit id>/<class>`, slot 5 is the left hand. Before barbdual2 the town foundGear pass put the shield back (class 329 in slot 5 at 97+ percent of zone entries). Assumptions U: class 329 is the Small Shield (sml); the swap happens in the first minutes, so the no-shield assert may need a later start (to_min window) after the first live run. Not run live.",
+   "provenance": "CHEATED SETUP (card barbdualdrill): level 10 by the played profile, a Hand Axe worn in the right hand, a Small Shield (class 329) worn in the left hand and a second Hand Axe placed in the pack by the lab verbs before the run start. Mechanics only: does the bot's dual-wield swap (docs/barbdual.md, barbdual2 #4796) end with a weapon in slot 5 and keep it through the town visit; never evidence of balance or pace. Writes after the start must be 0. Rework: the first live run (gear.decisions player) logged 'The bot never changes equipment', so the swap path never ran; now resource.gearDecisions 1 as the levelfresh rows set it ('default equip' is the bot's equip path), with the SoloLeveling Barbarian start table and leveler.gearScore 1 (the arm-B combination of card slgear).",
+   "notes": "Card barbdualdrill. Worn line: `<body slot>:<unit id>/<class>`, slot 5 is the left hand. Pre-barbdual2 the leveler swapped the axe in ('leveler: equipped ... lArm (was Small Shield)') and the town foundGear pass put the shield back ('equip: found gear worn slot=shield'). U: the knob set and build are copied from the levelfresh arm-B rows, not run for this scenario; log line texts are from docs/barbdual.md. Zone entries before the first swap may still show the shield, so the shield asserts start at minute 4 (U, tune after a live run).",
    "assert": [
     {
      "kind": "no_writes"
     },
     {
      "kind": "log_line",
-     "pattern": "^worn at zone entry .*\\b5:\\d+/\\d+",
+     "pattern": "equipped .*lArm",
      "min": 1,
-     "why": "slot 5 is occupied at a zone entry"
+     "why": "the bot's own equip put the pack weapon in the left hand (the path the first run never reached)"
     },
     {
      "kind": "log_line",
-     "pattern": "^worn at zone entry .*\\b5:\\d+/329\\b",
+     "pattern": "^equip: found gear worn slot=shield",
      "max": 0,
-     "why": "no zone entry shows the shield (class 329) in slot 5"
+     "why": "the town pass does not put the shield back"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^worn at zone entry .* 5:\\d+/329\\b",
+     "max": 0,
+     "from_min": 4,
+     "why": "after the first swap no zone entry shows the shield (class 329) in slot 5"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^worn at zone entry .* 5:\\d+/(?:\\d{1,2}|[0-2]\\d\\d|30\\d|31\\d|32[0-8]|3[3-9]\\d|[4-9]\\d\\d|\\d{4,})\\b",
+     "min": 1,
+     "from_min": 4,
+     "why": "a zone entry after the swap shows a non-shield item (a weapon) in slot 5"
     }
    ]
   }
