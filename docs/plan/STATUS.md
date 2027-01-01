@@ -168,7 +168,6 @@
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
-| dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
 | fkdevctlopt | deferred | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
 | dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh`<br>`docs/probes/dx-shipcheck.md` | - |
@@ -409,7 +408,7 @@
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
-- contract [backend-contract](../contracts/backend-contract.md): 43 requirements
+- contract [backend-contract](../contracts/backend-contract.md): 44 requirements
 - contract [bot-loop](../contracts/bot-loop.md): 6 requirements
 - contract [combat-loop](../contracts/combat-loop.md): 12 requirements
 - contract [d2d-farm](../contracts/d2d-farm.md): 8 requirements
@@ -429,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
+- 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
 - 09bea2d543 12-31 22:13 `Merge agent/uiattachver: Merge branch 'main' into uiattachver` (uiattachver)
 - 56e2b41ec5 12-31 22:11 `Merge branch 'main' into uiattachver` (-)
 - bb3a234218 12-31 21:58 `Merge agent/coord-1231c: merge main` (coord-1231c)
@@ -437,6 +438,4 @@
 - 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
 - 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
 - 79a3868b01 12-31 21:26 `Merge branch 'main' into riskmapapply2` (-)
-- 3bd6ffd676 12-31 21:12 `Merge agent/sme98: Merge branch 'main' into sme98` (sme98)
-- 3ed2466439 12-31 21:11 `Merge branch 'main' into sme98` (-)
 <!-- statusgen:end -->

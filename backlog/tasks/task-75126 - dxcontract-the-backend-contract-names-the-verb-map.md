@@ -1,11 +1,11 @@
 ---
 id: TASK-75126
 title: 'dxcontract: the backend contract names the verb map'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
-updated_date: '2026-12-31T16:28:00Z'
+updated_date: '2027-01-01 03:32'
 labels:
   - docs
   - chore
