@@ -51,12 +51,16 @@ out=$(run); rc=$?
 [ $rc = 0 ] && ok "clean branch passes" || { bad "clean branch should pass (rc=$rc)"; echo "$out"; }
 # 2. the branch ticks the box of card 1: the fold closes it, card 2 (open) now depends on a Done card
 G checkout -q -b agent/one origin/main; card 1 "To Do" "x" "dependencies: []" agent/one; G add -A; G commit -q -m c1
-out=$(run); rc=$?
-if [ $rc = 1 ] && printf '%s' "$out" | grep -q 'dead_dependency' && printf '%s' "$out" | grep -q 'TASK-2'; then ok "dead_dependency after the fold fails with metric and card id"; else bad "expected FAIL naming dead_dependency and TASK-2 (rc=$rc)"; echo "$out"; fi
+out=$(HYGIENE_STRICT=1 run); rc=$?
+# the ops fold now drops the dependency on the card it closes, so nothing dangles: exit 0 (was a dead_dependency FAIL before that ops change)
+if [ $rc = 0 ] && printf '%s' "$out" | grep -q 'dropped dependencies TASK-1'; then ok "fold drops the dependency on the closed card, no dead_dependency"; else bad "expected exit 0 and 'dropped dependencies TASK-1' (rc=$rc)"; echo "$out"; fi
 # 2b. lane_mismatch: a card labelled lane-ui that owns tools/ files
 G checkout -q -b agent/lm origin/main; card 4 "To Do" " " "dependencies: []" agent/lm
 sed -i 's/lane-ops/lane-ui/' "$r/backlog/tasks/task-4 - c4.md"; G add -A; G commit -q -m c4
 out=$(run); rc=$?
+# default (warn-only): exit 0, the WARN and WORSE lines are shown
+if [ $rc = 0 ] && printf '%s' "$out" | grep -q 'WORSE hygiene lane_mismatch' && printf '%s' "$out" | grep -q 'WARN backlog hygiene'; then ok "lane_mismatch warns (exit 0) by default"; else bad "expected exit 0 with WARN and WORSE lines (rc=$rc)"; echo "$out"; fi
+out=$(HYGIENE_STRICT=1 run); rc=$?
 if [ $rc = 1 ] && printf '%s' "$out" | grep -q 'lane_mismatch' && printf '%s' "$out" | grep -q 'TASK-4'; then ok "lane_mismatch fails with metric and card id"; else bad "expected FAIL naming lane_mismatch and TASK-4 (rc=$rc)"; echo "$out"; fi
 # 3. no ops auto_done.py: skipped with a warning, exit 0
 out=$(cd "$r" && AUTO_DONE_PY="" D2_OPS_DIR="$t/none" bash tools/preflight-fold.sh --base origin/main 2>&1); rc=$?

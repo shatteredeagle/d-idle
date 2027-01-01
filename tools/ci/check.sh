@@ -96,7 +96,7 @@ shared cardstate python3 -I tools/backlog/cardstate.py
 for t in test_cardstate test_new_task test_check test_drift test_board test_hygiene; do
   selftest tools/backlog/$t.py
 done
-
+# --- backlog hygiene delta (docs/process/backlog-hygiene.md): WARN-ONLY since 2027-01-01 (exit 0 with a WARN line; HYGIENE_STRICT=1 makes it fail) when a metric is worse than the same script computes for origin/main
 # --- backlog hygiene ratchet (docs/process/backlog-hygiene.md): FAILS only when a metric is worse than the same script computes for origin/main
 # (a delta in this environment, no committed baseline; the baseline comparison is the warn-only workflow hygiene-baseline.yml) ---
 python3 -I tools/backlog/hygiene.py --check --vs origin/main || fail=1
