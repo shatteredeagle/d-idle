@@ -125,6 +125,7 @@ type SafetyInput struct {
 	RejuvReady bool
 	CastGuard  resource.CastGuard // portal exposure test (resource/castguard.go); the zero value is the old count rule
 	Arrival    bool               // a crowd stood at the arrival in an area with an arrival row (arrival.go): leave at once
+	BossFinish bool               // a staged run sees the boss under the row's noRetreatBossPct with the hero above the row line: no portal-early trip
 	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
 	Softcore   bool               // softcore reflex (card earnedreflex): potion, then portal, then accept the fight; leaving the game only with neither. False keeps the hardcore rule (leave at the chicken line)
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
@@ -424,7 +425,7 @@ func decideBase(in SafetyInput) SafetyAction {
 	// 15 to 30 life per s, so with a scroll a fight opens the portal below this line, above the chicken line. An
 	// exposed cast (castBlocked) is not chosen here: the guard would turn it into
 	// leaving the game above the chicken line when no potion is ready, so the old lines below decide instead.
-	if t.PortalEarlyPct > 0 && in.InFight && in.HasPortal && lp < t.PortalEarlyPct {
+	if t.PortalEarlyPct > 0 && in.InFight && !in.BossFinish && in.HasPortal && lp < t.PortalEarlyPct {
 		if blocked, _ := in.castBlocked(); !blocked {
 			return TownPortal
 		}

@@ -29,3 +29,10 @@ open a portal inside a boss run.
 
 ## Scenario
 `tools/provingground/scenarios/stagedladder.json` forces (pre.*) life 7 percent, 3 scrolls, healing potions in the belt and 13 Fallen in area 37. Not forced (U): the boss staging portal being open at that moment. The assert needs an escape decision with `staged=true` (min 1), so a run that never stages is RED, not vacuous. The parent is expected RED; the lab runs that leg on parent aa0d9a5882.
+
+## Card stagedfix (review follow-up, 2027-01-03)
+- Portal-early is skipped while the boss is seen under the row's `noRetreatBossPct` and the hero is above the row line (`SafetyInput.BossFinish`, `Fighter.SetStagedFinish`): the hero drinks and finishes the boss instead of leaving it to regenerate.
+- The row line replaces ChickenPct and ChickenHellPct alike (owner intent, review question 6); docs/boss-staging.md no longer says Hell is untouched. Hardcore keeps `max(row, its mode line)` (45/50) in a staged run; the potion-first drink stays deleted.
+- Next to question 6: the potion burst rule (internal/bot/earlyexit.go) no longer has a staged exception either, so a burst in a boss run becomes a scroll portal (`TestStagedPotionBurstBecomesPortal`). Intended, same decision.
+- Tests: `TestStagedRowLineDecidesNotTheFieldLine` (row 20 vs field 10 and the reverse, Hell too), `TestStagedHardcoreKeepsItsModeLine`, `TestStagedPortalEarlySkippedForANearlyDeadBoss`.
+- Counts: decision branches +1 (`BossFinish` skip), knobs 0 added, 0 removed; one setter (`SetStagedFinish`) and one interface parameter (`FightTuner.BossSurvival`) added.
