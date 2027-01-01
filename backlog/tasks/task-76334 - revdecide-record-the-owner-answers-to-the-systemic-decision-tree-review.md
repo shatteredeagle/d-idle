@@ -1,7 +1,7 @@
 ---
 id: TASK-76334
 title: 'revdecide: record the owner answers to the systemic decision-tree review'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:32:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/decisions.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 21:58'
 ---
 
 ## Description
