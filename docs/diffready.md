@@ -2,7 +2,9 @@
 
 > status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are the only path, card TASK-1288), offline only. Design: [design/difficulty-transition-2026-11-27.md](design/difficulty-transition-2026-11-27.md) section 4. Cards TASK-1058 (diffready) and TASK-1059 (diffbaal).
 
-User decisions 2026-11-27: Hell has no resist gate (clvl, Baal dead and the survival model decide); the bot never goes back down; the hop is opt-in: the bot shows "ready for X" and waits for the owner's go, it never hops alone.
+> SUPERSEDED in part (owner, accepted audit recommendation Q7, docs/decisions.md section 2027-01-01): the 2026-12-10 resist-gate line is later and reverses "Hell has no resist gate"; `leveler/resistgate.go` (20 Nightmare, 25 Hell) is the single owner of the resist floor. The Hell rows below stay U placeholders.
+
+User decisions 2026-11-27: Hell has no resist gate (SUPERSEDED, see above; clvl, Baal dead and the survival model decide); the bot never goes back down; the hop is opt-in: the bot shows "ready for X" and waits for the owner's go, it never hops alone.
 
 - Data: `internal/diffready/difficulty_ready.json`, per target and class. Nightmare rows copy the SME "Enter Nightmare" values (S); Hell rows are U placeholders (Nightmare life x1.4, clvl 75) and have no resist field.
 - Predicate: `diffready.Table.Check(target, Hero)` returns a verdict with `Missing` (blocks) and `Unknown` (unread, shown, does not block). Unknown class or difficulty is an error naming it. Resists use `d2.ResistTable.Effective` (penalty, then cap), as `leveler.ResistGate`.

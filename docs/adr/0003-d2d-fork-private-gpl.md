@@ -1,5 +1,5 @@
 ---
-status: accepted (amended 2026-11-07: the fork is published as a public GitHub fork, see the Amendment below)
+status: accepted (amended 2026-11-07: the fork is published as a public GitHub fork, see the Amendment below); upstream posting now has a standing go for the decomp lane own PRs (owner 2026-12-17, 12-23, 12-27, see docs/decisions.md); patches still never enter this repo
 date: 2026-10-30
 decision-makers: user (decisions made in conversation), coordinator
 ---

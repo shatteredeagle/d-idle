@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; amended 2026-11-24 (twice) and 2026-11-25 (read verb why, order verbs hold, home, go, park)
 date: 2026-11-23
 decision-makers: user
 ---

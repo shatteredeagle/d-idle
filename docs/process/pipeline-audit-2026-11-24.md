@@ -1,6 +1,8 @@
 # Pipeline audit, 2026-11-24
 
-> status: current (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran 2026-11-21 to 2026-11-24: agents, merge queue, CI, the builder and the worker host, timers on the head box, deploys to the sandbox, the Proving Ground, the fork and upstream PRs. Nothing was changed; every fix below is a proposal.
+> status: point-in-time (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran 2026-11-21 to 2026-11-24: agents, merge queue, CI, the builder and the worker host, timers on the head box, deploys to the sandbox, the Proving Ground, the fork and upstream PRs. Nothing was changed; every fix below is a proposal.
+
+> Row 7 answered 2027-01-01 (question 2): open all day. Point-in-time audit; rows are proposals.
 
 Tags: **V** checked in this run (command, file and line, or log named), **S** inferred from code or a secondary source, **U** unverified (taken from the brief or a log line). Impact H/M/L, effort S (under an hour) / M (half a day) / L (more). Owner: C coordinator (ops repo and queue), A agent card, U user decision.
 

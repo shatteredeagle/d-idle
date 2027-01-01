@@ -1,6 +1,6 @@
 # Where we are (hand-written part rewritten 2026-11-27 by TASK-46; the generated block at the bottom is current)
 
-> status: current. Ranking is the tier ladder of [ADR 0016](../adr/0016-automation-ladder.md), not the goals G-A to G-F of ADR 0015. Source of every line: [Current truth in decisions.md](../decisions.md), the ADRs it links, and `python3 tools/backlog/plan.py` (the ranked board; per-task status is in `backlog/tasks/`). Numbers are not copied here: they live in the doc each line links, `git log` or the generated block. Tags: V verified, S secondary, U unverified; a line without a tag is a pointer.
+> status: hand-written part is a 2026-11-27 snapshot (the generated block at the bottom is current); where it disagrees with Current truth and the 2026-12 to 2027-01 lines of docs/decisions.md, those win: G1 is the release gate (Earned only), class order of 2026-12-15, the per-act freeze rule, the worker host open all day. Ranking is the tier ladder of [ADR 0016](../adr/0016-automation-ladder.md), not the goals G-A to G-F of ADR 0015. Source of every line: [Current truth in decisions.md](../decisions.md), the ADRs it links, and `python3 tools/backlog/plan.py` (the ranked board; per-task status is in `backlog/tasks/`). Numbers are not copied here: they live in the doc each line links, `git log` or the generated block. Tags: V verified, S secondary, U unverified; a line without a tag is a pointer.
 
 ## Direction
 - d.idle is an incremental Diablo II on d2d: the player gives orders and answers questions, never controls the hero; automation is the progression, tiers T0 Order-taker to T5 Farmer ([ADR 0016](../adr/0016-automation-ladder.md), [ladder](../research/automation-ladder.md)).
@@ -10,25 +10,25 @@
 - Backends: d2d is the product and the development backend; game.exe 1.14d is the fidelity oracle; deviations are fixed upstream or listed as shims in [d2d-deviations.md](../d2d-deviations.md). Fidelity is judged by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)), not the old A:B verdict.
 
 ## Gates
-- Gate names: Gate 0 to 3 are the d2d ladder (drills, 2 h, 8 h, 24 h); Gate A is the fidelity acceptance. Rules and numbers: [soak-gates](../contracts/soak-gates.md); run records: [g1-log](../g1-log.md).
-- Gate 2 and Gate 3 are kept as the T4 acceptance and run once T4 is reached; Gate 2 re-runs and waves are paused ([ADR 0016](../adr/0016-automation-ladder.md), [ADR 0017](../adr/0017-direction-fun-first-2026-11-07.md)). No gate is a ranking of work.
+- Gate names: Gate 0 to 3 are the d2d ladder (drills, 2 h, 8 h, 24 h); Gate A is the 24 h unattended d2d run of the Done-means bullet (docs/decisions.md Current truth). Rules and numbers: [soak-gates](../contracts/soak-gates.md); run records: [g1-log](../g1-log.md).
+- Gate 2 and Gate 3 are kept as the T4 acceptance and run once T4 is reached; Gate 2 and Gate 3 (the d2d ladder) run once T4 is reached; the fun-first pause of [ADR 0017](../adr/0017-direction-fun-first-2026-11-07.md) D1 has ended ([ADR 0016](../adr/0016-automation-ladder.md)). The release gates G1 to G8 are a different set. No gate is a ranking of work.
 - Checks that still need a live game are not ticked on cards; they are rows in [live-checks.md](../live-checks.md).
 
 ## What is being built (the ranked list is `python3 tools/backlog/plan.py`)
 - The ladder and the watch screen: the tier slice, the player screen and its video feed ([watch screen design](../research/watch-screen-design.md), [video feed](../video-feed.md)); a LAN play session is one command (`docs/play-session.md`, card TASK-43).
 - Agency and the arbiter migration, the Proving Ground, town planning, the input layer and the first-hour work: each is a Backlog.md task; read its card, not this page, for its state.
-- The tester build is the d2d container with the fork's source, tester brings their own game data ([plan](../research/tester-build-plan.md), card TASK-28 and TASK-29 for licence and pack).
+- The tester build is the d2d container with the fork's source, tester brings their own game data (no tester channel since 2027-01-02, only the owner tests; the container is a packaging, [ADR 0032](../adr/0032-standalone-app.md); [plan](../research/tester-build-plan.md), card TASK-28 and TASK-29 for licence and pack).
 - Dark-launched features and their review dates: the DARK-LAUNCH table of `plan.py`, rows in `data/darklaunch.json`.
 
 ## Upstream and the fork
-- The d.idle fork of d2d is public as `d2d-didle` (GPL, lab verbs flag-gated, off by default); nothing goes upstream or to GitHub without the user ([ADR 0003](../adr/0003-d2d-fork-private-gpl.md)). PR state: [openpr-log](../research/openpr-log.md), [upstreamsync](../upstreamsync.md), contract [upstream-pr](../contracts/upstream-pr.md).
+- The d.idle fork of d2d is public as `d2d-didle` (GPL, lab verbs flag-gated, off by default); nothing goes upstream or to GitHub without the user, except the decomp lane's standing go for its own PRs (AGENTS.md; [ADR 0003](../adr/0003-d2d-fork-private-gpl.md)). PR state: [openpr-log](../research/openpr-log.md), [upstreamsync](../upstreamsync.md), contract [upstream-pr](../contracts/upstream-pr.md).
 
 ## What runs where
-- The worker host runs d2d gates, drills and the heavy lab work; heavy runs stay in the night window and hidden instances only ([ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md), [worker capacity](../process/worker-capacity.md)). Whether anything is in flight now is not known from this page (U): check the board before starting.
+- The worker host runs d2d gates, drills and the heavy lab work all day, hidden, at nice 19, and stops only for a Steam game or the owner at the desktop (owner 2027-01-01, docs/decisions.md section 2027-01-01; the night-window texts of [ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md) and ADR 0037 are superseded). The coordinator manages resourcing until Orrery takes over ([worker capacity](../process/worker-capacity.md) is history for the window). Whether anything is in flight now is not known from this page (U): check the board before starting.
 - This public repo holds the bot, docs, contracts and tasks; lab tooling and the fork patches live in the private ops repo and the fork (never here, [public split](../process/public-split.md)).
 
 ## Waiting on the owner
-- The tasks assigned to the user are listed under "WAITING ON OWNER" in `plan.py`; today that includes the baseline and verdict cards and the class-order choice (S, plan.py 2026-11-27).
+- The tasks assigned to the user are listed under "WAITING ON OWNER" in `plan.py`; the list is generated, not copied here. The class order was set by the owner on 2026-12-15 (docs/decisions.md, U whether it still governs) and the per-act rule of 2027-01-01 replaced the third-class freeze.
 
 <!-- statusgen:begin (generated by `python3 -I tools/backlog/status.py status --write`; do not edit by hand) -->
 ### Active changes
@@ -120,6 +120,7 @@
 | kolbotranges | deferred | - | `docs/probes/kolbot-range-diff-2026-12.md` | - |
 | necroearned | deferred | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/necroearned.json` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
+| hcarena | deferred | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/newkinds_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/loadout-atk.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.d/hcarena.json` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
@@ -146,6 +147,7 @@
 | stashany | deferred | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | abmerc | deferred | - | `tools/ab/prep`<br>`tools/ab/mercrun.sh`<br>`tools/ab/mercab.sh`<br>`tools/ab/mercan.py`<br>`tools/ab/test_mercan.py`<br>`docs/ab-merc.md`<br>`docs/ab-design.md`<br>`docs/backlog-howto.md` | - |
+| support | deferred | - | `internal/support`<br>`internal/watch/supportapi.go`<br>`internal/watch/supportapi_test.go`<br>`internal/watch/web/supportui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/funwire.go`<br>`internal/watch/http_view.go`<br>`internal/watch/supportui_test.go`<br>`cmd/d2bot/supportwire_test.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots`<br>`tools/uishots.sh`<br>`tools/friendpack/compose.yml`<br>`tools/friendpack/install.sh`<br>`docs/friend-guide.md`<br>`docs/process/leakcheck-allow.txt`<br>`cmd/d2supportrecv`<br>`cmd/d2bot/supportwire.go`<br>`docs/support-bundle.md` | - |
 | fidprobe-vendor | deferred | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -306,7 +308,6 @@
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
-| pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
@@ -391,6 +392,19 @@
 | barbpoints | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go`<br>`internal/points/store.go`<br>`cmd/d2bot/pointswire.go` | - |
 | pendingscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/behaviours.json` | - |
 | churnmetric | proposed | - | `internal/bot/townentry.go`<br>`docs/g1-churn-metric.md`<br>`internal/churnmetric/`<br>`tools/areas/areas.tsv` | - |
+| potionwalk | proposed | - | `internal/bot/` | - |
+| srhash1 | proposed | - | `docs/upstream/srhash1-pack.md` | - |
+| srhash2 | proposed | - | `docs/upstream/srhash2-pack.md` | - |
+| provedocs-b | proposed | - | `docs/process`<br>`docs/contracts`<br>`docs/ci.md`<br>`docs/operator.md`<br>`docs/standalone-quickstart.md`<br>`docs/roadmap-fable.md` | - |
+| srhash3 | proposed | - | `docs/upstream/srhash3-pack.md` | - |
+| srevents1 | proposed | - | `docs/upstream/srevents1-pack.md` | - |
+| srevents2 | proposed | - | `docs/upstream/srevents2-pack.md` | - |
+| srevents3 | proposed | - | `docs/upstream/srevents3-pack.md` | - |
+| srevents4 | proposed | - | `docs/upstream/srevents4-pack.md` | - |
+| srdebuginv | proposed | - | `docs/research/sr-debug-setter-inventory.md` | - |
+| pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
+| srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
+| provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -435,14 +449,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 930d4cf8ea 01-01 15:09 `Merge agent/churnmetric: Merge branch 'main' into churnmetric` (churnmetric)
-- 54372b2123 01-01 15:04 `Merge branch 'main' into churnmetric` (-)
-- df0fe2d9f5 01-01 14:57 `Merge agent/winopen: Merge branch 'main' into winopen` (winopen)
-- 5220966f1b 01-01 14:30 `Merge branch 'main' into winopen` (-)
-- a4f5a8188d 01-01 14:21 `Merge remote-tracking branch 'origin/main' into agent/churnmetric` (-)
-- a8e94ac47a 01-01 14:17 `Merge agent/decappend: Merge branch 'main' into decappend` (decappend)
-- b61d6493be 01-01 14:10 `Merge branch 'main' into decappend` (-)
-- d1732f5a69 01-01 13:59 `Merge agent/barbpoints: Merge branch 'main' into barbpoints` (barbpoints)
-- da5801706a 01-01 13:55 `Merge branch 'main' into barbpoints` (-)
-- 8d1f0559be 01-01 13:42 `Merge agent/lab-cards-2027-01-03: Merge branch 'main' into lab-cards-2027-01-03` (lab-cards-2027-01-03)
+- 098f248dcb 01-01 15:58 `Merge agent/provedocs: Merge branch 'agent/provedocs-c' into agent/provedocs` (provedocs)
+- 1a25be533c 01-01 15:51 `Merge branch 'agent/provedocs-c' into agent/provedocs` (provedocs-c)
+- be6ff08cc7 01-01 15:47 `Merge remote-tracking branch 'origin/main' into agent/provedocs` (-)
+- b71e8c3acf 01-01 15:44 `Merge agent/srcards: Merge branch 'main' into srcards` (srcards)
+- 8d9b65303f 01-01 15:41 `Merge branch 'main' into srcards` (-)
+- f018d384c2 01-01 15:41 `Merge remote-tracking branch 'origin/main' into agent/provedocs` (-)
+- de38334b34 01-01 15:40 `Merge agent/pr4diff: Merge branch 'main' into pr4diff` (pr4diff)
+- 6c76352966 01-01 15:37 `Merge branch 'main' into pr4diff` (-)
+- 816295c24c 01-01 15:29 `Merge agent/gatecap: Merge branch 'main' into gatecap` (gatecap)
+- 4f407437e2 01-01 15:25 `Merge branch 'main' into gatecap` (-)
 <!-- statusgen:end -->

@@ -12,6 +12,8 @@ adr: [0009, 0015]
 ---
 # Fidelity gate contract
 
+> status note 2027-01-01: the A:B verdict is replaced by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)); this contract stays as the record of the statistical gate. Source lines and Numbers are unchanged.
+
 ## Purpose
 How far the d2d backend may differ from the original game before its statistics stop being trusted: the replicated soak compares the same character and bot on both backends. Source: plan-v2 section 11 and 11.5, docs/d2d-soak.md (harness and pass rule), docs/d2d-fidelity.md, docs/d2d-gaps.md.
 
@@ -64,7 +66,9 @@ The replicated soak SHALL NOT gate making d2d the primary backend; it MUST be us
 - **WHEN** a vendor price differs on d2d but the four metrics are in tolerance
 - **THEN** it is an explained known gap, fixed on the fork when cheap
 
-> OPEN QUESTION: "fire the exit trigger" is ADR 0009 wording; user decision 2026-11-04 ties leaving d2d to the A:B (G-D) verdict, which the user decides, never automatic. Wording to be confirmed with the user; text left as in the delta.
+> History: "fire the exit trigger" is ADR 0009 wording; user decision 2026-11-04 tied leaving d2d to the A:B (G-D) verdict, which the user decides, never automatic. Superseded by the Q18 note below.
+
+> Q18 resolved 2027-01-02 (owner): a per-rule differential that cannot be closed without rewriting the engine is the review point for leaving d2d; leaving stays the owner's call, never automatic (decisions.md section 2027-01-02). The A:B (G-D) wording above is history (ADR 0023).
 
 ### Requirement: Soak FAIL attribution
 A replicated-soak FAIL SHALL count against d2d only when the same bot build's original-game baseline is inside the gate and the gap is traced to an engine difference; otherwise it MUST be treated as a bot bug and fixed in the bot. Source: ADR 0009 attribution rule. Reconciled 2026-11-04 (source: 2026-11-04-d2d-replicated-soak).
@@ -74,7 +78,9 @@ A replicated-soak FAIL SHALL count against d2d only when the same bot build's or
 - **THEN** the FAIL is a bot bug, not an exit-trigger input
 
 ### Requirement: Late baseline
-The late baseline (`baselines-late.json`) SHALL hold at least 5 runs of a throwaway character cheat-levelled to clvl 12 and carrying the M1 kit on hidden d2d, with every cheat recorded in the cheat ledger, and SHALL gate only xp_per_hour and kills_per_hour; deaths and gold MUST NOT be judged against it. Source: user decision D5, 2026-10-31 (docs/roadmap.md); d2-sme 2026-10-31; docs/cheats.md. Reconciled 2026-11-04 (source: 2026-11-04-m2-latebase).
+The late baseline (`baselines-late.json`) SHALL hold at least 5 runs of a throwaway character cheat-levelled to clvl 12 and carrying the M1 kit on hidden d2d, with every cheat recorded in the cheat ledger, and SHALL gate only xp_per_hour and kills_per_hour; deaths and gold MUST NOT be judged against it (the late baseline is a generated setup, a written level, whereas the early baseline is earned; see the Q1c note below). Source: user decision D5, 2026-10-31 (docs/roadmap.md); d2-sme 2026-10-31; docs/cheats.md. Reconciled 2026-11-04 (source: 2026-11-04-m2-latebase).
+
+> Note 2027-01-01 (owner, audit answer Q1 c): a written level hands over the quantity, so the late baseline may gate kills_per_hour but not xp_per_hour. Prose note only; the requirement text and Source above are unchanged until the owner approves a contract edit.
 
 #### Scenario: Clvl 12 run judged against the late baseline
 - **WHEN** a clvl 12 d2d set is compared with the late baseline
@@ -92,7 +98,7 @@ A fidelity verdict MUST use at least 5 seeds and at least 2 virtual hours per se
 - **THEN** the death metrics are reported but the tool warns the sample is too small
 
 ### Requirement: Same character, same setup
-The d2d run MUST start the same character class, level range and kit as the baseline runs (Sorceress clvl 11 to 14 honest-play kit, profile m1) or use the early baseline (S quality); a fresh clvl 1 run is not comparable with the clvl 11 to 14 baseline. Source: docs/d2d-soak.md section 3.
+The d2d run MUST start the same character class, level range and kit as the baseline runs (Sorceress clvl 11 to 14 honest-play (= Earned, GLOSSARY CHEATED entry) kit, profile m1) or use the early baseline (S quality); a fresh clvl 1 run is not comparable with the clvl 11 to 14 baseline. Source: docs/d2d-soak.md section 3.
 
 #### Scenario: Fresh start
 - **WHEN** a d2d run starts at clvl 1
@@ -106,7 +112,7 @@ A gap that matches a listed d2d deviation (Tome of Town Portal 250 gold vs 450, 
 - **THEN** the report lists it as an explained known gap
 
 ### Requirement: What d2d cannot validate
-Wine, input injection, process memory reads, Game.exe crash and hang paths, the failsafe ladder, recycle paths, window focus, the 20 minute save point and OOM guards MUST stay game.exe topics, covered by Gate A (the game.exe acceptance run, ADR 0015; the old G1/G2 names are retired). Source: docs/d2d-soak.md section 4. Reconciled 2026-11-04 (source: Current truth gate names).
+Wine, input injection, process memory reads, Game.exe crash and hang paths, the failsafe ladder, recycle paths, window focus, the 20 minute save point and OOM guards MUST stay game.exe topics, covered by Gate A (the game.exe acceptance run, ADR 0015; the old G1/G2 names are retired; G2 to G8 are also the release gates of `release/gates.json`, the retired meaning is the Game.exe soak). Source: docs/d2d-soak.md section 4. Reconciled 2026-11-04 (source: Current truth gate names).
 
 #### Scenario: Recovery drill
 - **WHEN** a kill-recovery criterion needs verification
@@ -114,6 +120,8 @@ Wine, input injection, process memory reads, Game.exe crash and hang paths, the 
 
 ### Requirement: Fast d2d runs use the lab fork
 Replicated soaks SHALL use the lockstep private fork (about 100 to 380 times real time, deterministic for equal seed and inputs) with autoloot and autoparty off, `--no-save`, nice 10, and refuse above load 45 or under 15 GB free. Source: docs/d2d-soak.md section 1 and docs/d2d-fork.md (V on the fork).
+
+> Note 2027-01-01 (owner, Q16): the load-45 refusal is a machine guard, not a load policy, and lab work runs at nice 19 since 2027-01-01 (read "nice 10" as nice 19); Q16 in full: see lab-rules.md, Safety limits. Prose note only.
 
 #### Scenario: Overloaded host
 - **WHEN** load is 50 on the worker host

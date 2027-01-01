@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0041: Play-time cap, A/B in the tester evening
 
+> Superseded 2026-12-27 (owner popups, card adrfollow; docs/decisions.md) by the 30 minute cap default (card capdefault) and [ADR 0046](0046-unlock-ladder-and-metaprogression.md) item 4. The A/B was never run. The text below is history.
+
 Source: owner popup 2026-12-14, review decision 5 (V, memory d2-project-review-decisions-2026-12-14). Refines [ADR 0036](0036-idle-vs-play-balance.md) item 6.
 
 ## Context

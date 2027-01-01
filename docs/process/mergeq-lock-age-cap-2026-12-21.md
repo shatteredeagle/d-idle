@@ -1,6 +1,6 @@
 # Merge lock age cap and needs-you line (design note and patch spec)
 
-> status: PROPOSAL, 2026-12-21 (card lockcap, TASK-75326). Nothing here is applied: the code is in the private ops repo (`tools/mergeq.py`), the coordinator applies the patch. Tags: V = read in the ops checkout (file:function), S = secondary (REVIEW-procq-2 finding 4), U = unverified.
+> status: PROPOSAL (whether the ops patch was applied is unknown, UNVERIFIED), 2026-12-21 (card lockcap, TASK-75326). Nothing here is applied: the code is in the private ops repo (`tools/mergeq.py`), the coordinator applies the patch. Tags: V = read in the ops checkout (file:function), S = secondary (REVIEW-procq-2 finding 4), U = unverified.
 
 ## 1. Problem
 `lock_owner_dead()` returns `(False, pid)` whenever it cannot judge, so `clear_dead_lock()` never removes such a lock and nothing tells the owner (V: mergeq.py `lock_owner_dead`, `clear_dead_lock`). `cmd_list` / `cmd_status` only print "merge lock held (...)" (V: `lock_owner`). A stuck lock holds the queue for an unbounded time. Metric: hours a stuck lock stays unnoticed; target at most cap + one worker cycle.

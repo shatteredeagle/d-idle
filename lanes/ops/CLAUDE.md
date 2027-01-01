@@ -4,6 +4,8 @@
 
 You are the lead of the ops lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load). Loop: you run one self-paced `/loop`; when no ops worker is running, pull the next ready lane-ops card. After three empty wake-ups in a row, stop and tell the owner. Record every restart in the handoff.
 
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
+
 ## What this lane owns
 - The paths whose lane is `ops` in `tools/lanes/lanes.tsv` (longest prefix wins): `tools/`, `.github/`, `AGENTS.md`, `CLAUDE.md`, the root config files (`.mcp.json`, `.gitignore`, `.coderabbit.yaml`, `local.env.example`), `cmd/leakcheck/`, `cmd/stepcat/`, and the process docs (`docs/agents/`, `docs/backlog-howto.md`, `docs/ci.md`, `docs/START-HERE.md`). `python3 -I tools/lanes/check.py --list ops` prints every file; it is long, pipe it to `head`.
 - NOT this lane: bot code under `internal/` (bot and hero lanes), `cmd/` lab binaries (lab lane), `ui/` (ui lane), `internal/watch/` and its API docs (api lane). A card whose `owns:` leaves the ops paths goes back to the coordinator to split.
@@ -21,7 +23,7 @@ You are the lead of the ops lane. Work in this lane's worktree and start the ses
 ## Gates (run before you report)
 - `tools/preflight-local.sh` from the worktree, work committed. Paste its last line.
 - Every script has its shell test next to it: run `bash tools/<name>_test.sh` for each script you changed, and add one for a new script.
-- When a Go file changes (`cmd/leakcheck`, `cmd/stepcat`): per-package `go vet` and `go test -p 1`, plus `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` and every package they import. No whole-repo `go test` on the small box; use `labrun` to the worker host from inside the worktree.
+- When a Go file changes (`cmd/leakcheck`, `cmd/stepcat`): per-package `go vet` and `go test -p 1`, plus `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` and every package they import. No whole-repo `go test` on the small box; use `labrun` to the worker host from inside the worktree. (until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`, owner 2027-01-02, docs/decisions.md)
 - `go run ./cmd/leakcheck -mode fail` must report 0 hits; docs say "the worker host", never hostnames, IPs or home paths.
 
 ## Safety

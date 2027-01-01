@@ -1,0 +1,28 @@
+diff --git a/tools/gate-ci-env.sh b/tools/gate-ci-env.sh
+index 31c72dd..eaa7657 100755
+--- a/tools/gate-ci-env.sh
++++ b/tools/gate-ci-env.sh
+@@ -19,0 +20,6 @@ GATE_CI=(sh -c "$GATE_CI_SNIP" gate-ci)
++# card gatecap: one whole-repo gate at a time per gate host, and only below load 45 (tools/gate-slot.sh of the bot repo, docs/process/gate-load-cap.md).
++# Argv prefix run ON the gate host inside the synced tree: GATE_SLOT name CMD... -> tools/gate-slot.sh --name NAME --retry-cache -- CMD...;
++# a tree without the script (a branch gated before gatecap merged) runs CMD unwrapped. MERGEQ_GATE_SLOT=0 turns the wrapper off.
++GATE_SLOT_SNIP='n=$1; shift; if [ -x tools/gate-slot.sh ]; then exec tools/gate-slot.sh --name "$n" --retry-cache -- "$@"; fi; exec "$@"'
++# shellcheck disable=SC2034
++GATE_SLOT=(sh -c "$GATE_SLOT_SNIP" gate-slot)
+diff --git a/tools/gate_infra.py b/tools/gate_infra.py
+index c3d3e0f..9678490 100644
+--- a/tools/gate_infra.py
++++ b/tools/gate_infra.py
+@@ -21 +21 @@ SYNC = re.compile(r"^labrun: synced .* in (\d+)s; job", re.M)
+-BUSY = re.compile(r"^labrun: (another labrun job is using [^\n(]*|[\w.-]+ refuses: [^\n]*)", re.M)
++BUSY = re.compile(r"^(?:labrun: (another labrun job is using [^\n(]*|[\w.-]+ refuses: [^\n]*)|gate-slot\[[^\]]*\]: ((?:gave up|load \d+ still)[^\n]*))", re.M)
+@@ -26 +26 @@ def busy(text):
+-    return m.group(1).strip() if m else None
++    return (m.group(1) or m.group(2)).strip() if m else None
+diff --git a/tools/merge.sh b/tools/merge.sh
+index d70df05..95afc3a 100755
+--- a/tools/merge.sh
++++ b/tools/merge.sh
+@@ -654,0 +655,2 @@ gate_labrun() { # gate_labrun GATE CMD...
++	# card gatecap: the whole-repo jobs (go-whole, go-race) take the host-wide gate slot (one at a time, load < 45); flake-retry is one package and does not
++	case $g in go-whole|go-race) [ "${MERGEQ_GATE_SLOT:-1}" = 0 ] || set -- "${GATE_SLOT[@]}" "$g" "$@" ;; esac

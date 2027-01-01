@@ -67,7 +67,7 @@ A death with at least 1 healing potion in the belt and no potion use SHALL be ta
 - **THEN** deaths.jsonl marks the death as BUG
 
 ### Requirement: Gold carry and corpse
-The bot SHALL carry at most about 50 x clvl + 300 gold (850 at clvl 11) and bank the rest, sweep the death-spot gold pile on the in-field retrieval path, and retrieve the corpse in place only when it is a short walk away, the area is clear and it is the first attempt; otherwise it SHALL use the quit-and-restart path once M11 is verified. Source: plan-v2 sections 10.2, 10.3, 10.6 and 11.3 (death gold V on d2d only; the original game is U).
+The bot SHALL carry at most about 50 x clvl + 300 gold (850 at clvl 11; the keep line is defined once in town-basics.md, Bank before the shop, cited here) and bank the rest, sweep the death-spot gold pile on the in-field retrieval path, and retrieve the corpse in place only when it is a short walk away, the area is clear and it is the first attempt; otherwise it SHALL use the quit-and-restart path once M11 is verified. Source: plan-v2 sections 10.2, 10.3, 10.6 and 11.3 (death gold V on d2d only; the original game is U).
 
 #### Scenario: Big purse
 - **WHEN** the character dies with 1100 gold at clvl 12

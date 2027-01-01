@@ -1,5 +1,5 @@
 ---
-status: accepted, amended by 0015 ("Not changed" part; amended 2026-11-04: d2d is the end product, game.exe the oracle)
+status: accepted, amended by 0015 ("Not changed" part; amended 2026-11-04: d2d is the end product, game.exe the oracle); the name G1 is reinstated as the release gate (release/gates.json, 0037); G1 evidence is Earned only (owner 2027-01-01)
 date: 2026-10-31
 decision-makers: user ("retire g1")
 ---

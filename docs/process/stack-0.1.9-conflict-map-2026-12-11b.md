@@ -2,6 +2,8 @@
 
 > status: plan, docs only. Supersedes the numbers (not the resolutions) of `docs/process/stack-0.1.9-conflict-map-2026-12-11.md`; read that file for the per-file resolution recipes (its sections 3 to 6), which still hold. Tags: V = command run this session, S = held-patch README, U = judgement or not run. Classic 1.14d; nothing here is D2R. Nothing was committed to a held branch, pushed or queued for code; the only throwaway checkout (detached, used for `git apply --check`) was removed.
 
+> status: HISTORY. The 0.1.9 stack shipped 2026-12-14. The merc question of 3.3 is decided for the free Rogue by ADR 0039 (no claim-order wait: DROP the `rogueGate` case); paid hire, revive and merc consolidation remain OPEN (Q11).
+
 Base now: `origin/main` at `5a91c7853` (V `git rev-parse`), 147 commits after the first map's base `a16d7dab0` (V `git log --oneline a16d7dab0..origin/main`). `effcfg --app` hash on this main: `bfaf8094fdc6` (V, `env -u D2BOT_RUN go run ./cmd/effcfg --app`), unchanged: the new main commits (roamloop, stallwatch, soakfreeze, leanloop, flakes, portable, sockpath, brcount, notes, night tooling, gateglobs, shipdigest) are hash neutral.
 
 ## 1. Merge-tree result per tip (V `git merge-tree --write-tree --name-only origin/main <tip>`)

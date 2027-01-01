@@ -2,6 +2,9 @@
 
 > status: analysis for the owner, docs only (card chanchk, TASK-75981). Nothing was changed, tagged, pushed or published; `gh` was used read-only. Tags: V = read in the named file:line or run command this session, U = not shown. Context: 0.1.11 ships as rc ([cut-0.1.11-checklist](cut-0.1.11-checklist.md)); promotion mechanics in [didle-promote-rc-to-stable](didle-promote-rc-to-stable.md).
 
+> Q23 (owner 2027-01-02): DROP the rc channel; there is one stable channel. Release pages should say rc is being dropped; the plan card is with lane-ops, workflow changes are owner patch files. Until that lands, the rc text below describes today's release flow (decisions.md late-recorded 2026-12-27 line: option B, label "preview", wire value rc).
+> Decision note 2027-01-01 (owner popups 2026-12-27, recorded by the audit): 0.1.11 ships on channel rc as a GitHub pre-release; option B is chosen (user-facing label "preview", wire value stays rc, publish-time check that isPrerelease equals release.json prerelease). OPEN point (audit Q23): whether separate rc and stable channels are needed at all stays an owner doubt, not decided.
+
 ## Short answer
 
 The two channels guard three things: a stable install never sees an rc release, a stable release cannot be published past a MISSING gate, and the GitHub prerelease flag. The only real stable release so far is 0.1.7. Two of the three guards can be kept with one channel (option C); the cheap middle path is to keep the wire format and rename only what people read (option B). Recommendation at the end: B now, C only after stable has been used once more.
