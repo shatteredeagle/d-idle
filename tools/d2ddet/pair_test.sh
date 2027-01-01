@@ -19,6 +19,21 @@ journal "$d/a.jnl" aaa h1 "cmd use 7"
 journal "$d/same.jnl" aaa h1 "cmd use 7"
 journal "$d/reads.jnl" zzz h9 "cmd use 7"   # only replies and the checkpoint differ: commands-only says identical
 journal "$d/diff.jnl" aaa h1 "cmd use 8"    # a command differs at index 3
+# pairrace: run A polls `labels status` at tick 0, run B at tick 3 (after step 3); the bot's commands are the same.
+race() { # race FILE LABELS_FIRST(1|0)
+  {
+    printf '# d2dctl journal v1 every=250\n'
+    printf '>%s0%sstep 2%stick=2%ssite\n' "$T" "$T" "$T" "$T"
+    if [ "$2" = 1 ]; then printf '>%s0%slabels status%slabels=off%ssite\n' "$T" "$T" "$T" "$T"; fi
+    printf '>%s3%sstep 3%stick=3%ssite\n' "$T" "$T" "$T" "$T"
+    if [ "$2" = 0 ]; then printf '>%s3%slabels status%slabels=off%ssite\n' "$T" "$T" "$T" "$T"; fi
+    printf '>%s4%scmd move 10 12%sok%ssite\n' "$T" "$T" "$T" "$T"
+  } > "$1"
+}
+race "$d/race-a.jnl" 1
+race "$d/race-b.jnl" 0
+# a real divergence next to the same race: a labels write differs
+sed 's/labels status/labels on/' "$d/race-a.jnl" > "$d/labels-on.jnl"
 head -n 3 "$d/a.jnl" > "$d/prefix.jnl"
 : > "$d/empty.jnl"
 
@@ -38,6 +53,8 @@ check different-cmd 1 'B: tick 250  cmd use 8' "$d/a.jnl" "$d/diff.jnl"
 check prefix 3 'strict prefix' "$d/a.jnl" "$d/prefix.jnl"
 check empty 3 'REFUSED: no command' "$d/a.jnl" "$d/empty.jnl"
 check multi 1 'DIFFERENT' "$d/a.jnl" "$d/same.jnl" "$d/diff.jnl"
+check race-masked 0 'IDENTICAL: 3 commands' "$d/race-a.jnl" "$d/race-b.jnl"
+check labels-write-compared 1 'DIFFERENT' "$d/race-a.jnl" "$d/labels-on.jnl"
 check missing 2 'No such file' "$d/a.jnl" "$d/none.jnl"
 rc=0; "$pair" --compare "$d/a.jnl" >/dev/null 2>&1 || rc=$?
 [ "$rc" = 2 ] && echo "ok   usage" || { echo "FAIL usage rc $rc"; fail=1; }

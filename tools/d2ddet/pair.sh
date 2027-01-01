@@ -17,7 +17,8 @@
 #
 # The verdict is COMMANDS-ONLY: the comparison lists the commands each run sent (tick and text) and ignores reply digests,
 # state checkpoints and the read verbs (READ_VERBS, default below). A different read or reply that never changed what the
-# bot sent does not count; the full journal compare stays available as `d2ddet compare` (FULL=1 prints it after the verdict).
+# bot sent does not count (`labels status` is a read the watch/video feed issues when its poll happens to run, so its tick and
+# its place in the sequence race with the bot's own commands: pairrace, TASK-76268; `labels on|off|toggle` stay compared); the full journal compare stays available as `d2ddet compare` (FULL=1 prints it after the verdict).
 # Exit: 0 all identical, 1 some run differs (first differing command and its index are printed), 3 REFUSED (a journal with
 # no command, or one a strict prefix of the other: the shorter run stopped early), 2 usage.
 #
@@ -28,7 +29,7 @@
 # run-private data dir (no save survives between runs: the start state is the same for A and B).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
-READ_VERBS=${READ_VERBS:-"state dump monsters ground hash npcs items info ping clock screenshot debug:players debug:portals"}
+READ_VERBS=${READ_VERBS:-"state dump monsters ground hash npcs items info ping clock screenshot debug:players debug:portals labels:status"}
 
 # cmdcompare A B: commands-only compare of two journals; prints the verdict, returns 0/1/3 (2 on a read error).
 cmdcompare() {
