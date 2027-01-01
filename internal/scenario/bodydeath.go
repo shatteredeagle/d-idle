@@ -13,8 +13,7 @@ type BodyDeath struct {
 // BodyPlan is the builder's form of pre.body for one run.
 type BodyPlan struct {
 	Area  int    `json:"area"`
-	X     int    `json:"x"` // the declared death cell (tile cells)
-	Y     int    `json:"y"`
+	Cell  *Cell  `json:"cell,omitempty"` // the declared death cell (tile cells, pre.warp); nil: where the field arrival put the hero
 	Value int    `json:"value"`
 	After []Verb `json:"after,omitempty"` // setup writes that must come after the respawn (the purse)
 }
@@ -28,8 +27,6 @@ func (p Pre) validateBody() error {
 	switch {
 	case p.Start != StartField || p.Area == 0:
 		return fmt.Errorf("needs start field and pre.area (the death area)")
-	case p.Warp == nil:
-		return fmt.Errorf("needs pre.warp (the death cell)")
 	case len(p.Worn) == 0 && p.GearTier == "":
 		return fmt.Errorf("needs pre.worn or pre.gear_tier (the body must hold gear)")
 	case p.Corpse != nil || len(p.Spawn) > 0 || p.LifePct != 0 || p.ClearGold:

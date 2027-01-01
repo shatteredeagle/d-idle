@@ -96,7 +96,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if err := p.validateBody(); err != nil {
 			return Setup{}, fmt.Errorf("scenario %s: pre.body: %w", s.ID, err)
 		}
-		su.Body = &BodyPlan{Area: p.Area, X: p.Warp.X, Y: p.Warp.Y, Value: max(p.Body.Value, 1000)}
+		su.Body = &BodyPlan{Area: p.Area, Cell: p.Warp, Value: max(p.Body.Value, 1000)}
 		tags["body-death"], tags["corpse-record"] = true, true
 	}
 

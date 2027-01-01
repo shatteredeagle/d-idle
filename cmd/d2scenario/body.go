@@ -68,8 +68,8 @@ func killAtBody(ctx context.Context, c bodyGame, b scenario.BodyPlan, ledger str
 	if p.Level != b.Area {
 		return seed, fmt.Errorf("the hero is in area %d, the death area is %d", p.Level, b.Area)
 	}
-	if math.Abs(p.X-float64(b.X)) > bodyCellSlack || math.Abs(p.Y-float64(b.Y)) > bodyCellSlack {
-		return seed, fmt.Errorf("the hero stands at %.1f,%.1f, the death cell is %d,%d", p.X, p.Y, b.X, b.Y)
+	if b.Cell != nil && (math.Abs(p.X-float64(b.Cell.X)) > bodyCellSlack || math.Abs(p.Y-float64(b.Cell.Y)) > bodyCellSlack) {
+		return seed, fmt.Errorf("the hero stands at %.1f,%.1f, the death cell is %d,%d", p.X, p.Y, b.Cell.X, b.Cell.Y)
 	}
 	before, err := c.Corpses(ctx)
 	if err != nil {

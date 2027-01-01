@@ -19,7 +19,7 @@ branch: agent/corpsebody
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged-not-verified-live: pre.body (cmd/d2scenario/body.go killAtBody, internal/scenario/bodydeath.go) kills the hero in the field with worn gear via debug die, respawns with Escape, writes the purse after the respawn and seeds deaths.json from debug corpses; corpse.stonyfield.death-retrieve uses it (spawn, life_pct and the character-died assert dropped, retrieval asserts and supplies unchanged); owns widened to corpse.json and setup-played.tsv; fake-backend tests with Sorceress and Paladin; the live run (AC2 lethal die, AC4) is lane-lab"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1)"
@@ -47,8 +47,8 @@ From TASK-76213 round 3. pre.corpse writes only deaths.json (internal/scenario/c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pre.body (name free): setup kills the hero in the declared area at a declared cell with worn gear, lets the game respawn it in town and writes the matching pre.corpse record from the real body position
+- [x] #1 pre.body (name free): setup kills the hero in the declared area at a declared cell with worn gear, lets the game respawn it in town and writes the matching pre.corpse record from the real body position
 - [ ] #2 the fork's lethal debug hit is run live once (docs/forkcheats.md says: not run, a hit that kills); setup-ledger purse and potion selfchecks tolerate the death (gold is lost on death: gives come after the respawn)
-- [ ] #3 corpse.json death-retrieve row switches from play-death to this step, retrieval assert unchanged
+- [x] #3 corpse.json death-retrieve row switches from play-death to this step, retrieval assert unchanged
 - [ ] #4 Live check: corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1) (live check)
 <!-- AC:END -->
