@@ -187,8 +187,8 @@ class DeltaGate(unittest.TestCase):
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
         self.git("checkout", "-q", "-b", "agent/x")
 
-    def check(self, *flags, clock="0"):
-        env = {"PATH": os.environ["PATH"], "HYGIENE_CLOCK": clock, "D2_MERGEQ_QUEUE": str(self.r / "none.jsonl"), "HOME": str(self.r)}
+    def check(self, *flags, clock="0", strict="1"):
+        env = {"PATH": os.environ["PATH"], "HYGIENE_CLOCK": clock, "HYGIENE_STRICT": strict, "D2_MERGEQ_QUEUE": str(self.r / "none.jsonl"), "HOME": str(self.r)}
         return subprocess.run([sys.executable, "-I", ME, "--repo", str(self.r), "--baseline", str(self.r / "no-baseline.json"), "--check"] + list(flags),
                               capture_output=True, text=True, env=env)
 
@@ -213,6 +213,18 @@ class DeltaGate(unittest.TestCase):
                 self.assertEqual(len(failed), 1, r.stdout)
                 self.assertIn("%s " % metric, failed[0])  # the FAILED line itself names the metric and the card id
                 self.assertIn("TASK-50", failed[0])
+
+    def test_worse_metric_warns_and_exits_0_unless_strict(self):
+        self.mark_main()
+        self.card(50, VIOLATION["no_lane_label"](50))
+        self.commit()
+        r = self.check(strict="")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("WORSE hygiene no_lane_label:", r.stdout)
+        self.assertIn("WARN backlog hygiene", r.stdout)
+        self.assertNotIn("FAILED", r.stdout)
+        self.assertEqual(self.check(strict="1").returncode, 1)
+        self.assertEqual(self.check("--strict", strict="").returncode, 1)
 
     def test_clock_metrics_block_on_the_worker_host_only(self):
         self.mark_main()

@@ -230,7 +230,12 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			add("merc level", fmt.Sprintf("debug merc level %d", p.MercLevel))
 			add("merc life", "debug merc heal")
 		}
+		if p.MercDead {
+			add("merc killed", "debug merc kill")
+		}
 		tags["merc"] = true
+	} else if p.MercDead {
+		return Setup{}, fmt.Errorf("pre.merc_dead needs pre.merc")
 	}
 	su.FullLife = p.FullLife
 	if p.LifePct > 0 && p.LifePct < 100 {

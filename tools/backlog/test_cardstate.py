@@ -43,6 +43,14 @@ class T(unittest.TestCase):
         self.assertEqual(rc, 0)  # DoD never fails, also under strict
         self.assertIn("WARN cardstate: TASK-1 c1: DoD #2 unticked: docs updated", out.getvalue())
 
+    def test_verify_by_warns(self):
+        for extra, n in (("", 0), ("verify: live\n", 1), ("verify: live\nverify_by: drill:x\n", 0)):
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "backlog" / "tasks").mkdir(parents=True)
+                (Path(d) / "backlog" / "tasks" / "task-1 - x.md").write_text(card(1, extra=extra))
+                ws = [w for f, fm in cardstate.cards_of(d, "agent/x") for w in cardstate.verify_by_warnings(f, fm)]
+                self.assertEqual(len(ws), n, extra)
+
     def test_wireframe_warnings(self):
         ui = card(1, extra="owns:\n  - internal/watch/web/\n")
         lab = card(2, extra="labels:\n  - ui\n")

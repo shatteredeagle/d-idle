@@ -219,7 +219,7 @@ WORKER_NO_MS = "worker card: no initiative milestone fits the branch prefix"
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None, started=None, serves=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None, worker_live=None, started=None, serves=None, verify_by=None):
     out = [f"card: {dq(card)}"]
     if serves:
         out.append(f"serves: {dq(serves)}")
@@ -230,6 +230,8 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
     for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe), ("fixes", fixes)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
+    if verify_by:
+        out.append("verify_by:\n" + "\n".join(f"  - {dq(v)}" for v in verify_by))
     out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
     if worker_live:
         out += [f"result: {dq(WORKER_RESULT)}", "partial: true", f"partial_reason: {dq(WORKER_PARTIAL)}", f"live_check: {dq(worker_live)}"]
@@ -321,6 +323,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--dep", "--depends", "--after", action="append", default=[],
                     help="native dependencies: card keys or TASK-N that must be Done or Verify first (board.py lists the card as blocked until then)")
     ap.add_argument("--verify", choices=sorted(scheme.VERIFY), help="live: merged work goes to Verify (not Done) until someone checks it live")
+    ap.add_argument("--verify-by", action="append", default=[], metavar="METHOD",
+                    help="how the card is proven, one or two times (docs/process/verify-methods.md section C): none, unit-only, drill:<id>, live-arm, ...; required with --worker and --verify live")
     ap.add_argument("--wireframe", help="https URL of the published Artifact mockup (UI cards; docs/backlog-howto.md, Wireframes) or n/a")
     ap.add_argument("--lane", default="next", choices=sorted(scheme.LANES), help="planning lane (default next)")
     ap.add_argument("--due", help="YYYY-MM-DD")
@@ -345,6 +349,11 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         ap.error(f"-l {bare[0]}: the lane label is lane-{bare[0]}")
     if a.worker and not (a.live or "").strip():
         ap.error("--worker needs --live TEXT (what proves the change live, e.g. 'the next 5 queue adds ...')")
+    bad = [w for w in map(scheme.verify_by_bad, a.verify_by) if w]
+    if bad or len(a.verify_by) > 2:
+        ap.error(bad[0] if bad else "--verify-by takes at most two values")
+    if (a.worker or a.verify == "live") and not a.verify_by:
+        ap.error("--worker and --verify live need --verify-by METHOD (docs/process/verify-methods.md section C; e.g. drill:<scenario id>, unit-only, live-arm)")
     if a.live and not a.worker:
         ap.error("--live is only for --worker")
     if a.worker and a.verify not in (None, "live"):
@@ -434,7 +443,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
                                                                        no_ms, "live" if a.worker else a.verify, a.wireframe, fixes=a.fixes,
-                                                                       worker_live=(a.live.strip() if a.worker else None), started=today().isoformat(), serves=a.serves and a.serves.strip(),
+                                                                       worker_live=(a.live.strip() if a.worker else None), started=today().isoformat(), serves=a.serves and a.serves.strip(), verify_by=a.verify_by,
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
