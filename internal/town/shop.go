@@ -255,7 +255,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	band := t.plan(s.Player)
 	bs := belt.Read(t.e.Data, s.Inventory)
 	want := t.potionsWanted(s)
-	t.manaWanted = t.manaWanted || want[belt.MP] > 0 // before any shrink below: logManaTrip counts only visits that wanted mana
+	wantedMP := want[belt.MP] > 0 // before the free-heal shrink below: that visit still came for mana (card manatrip2)
 	if floor > 0 {
 		want[belt.HP] = max(min(want[belt.HP]+want[belt.RV], floor-bs.Count[belt.HP]-belt.PackCount(t.e.Data, s.Inventory, belt.HP)), 0)
 		// A caster keeps a small mana reserve even while recovering: without it a broke Sorceress had no way to fight
@@ -274,6 +274,9 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		}
 		want[belt.MP] = max(min(want[belt.MP], left), 0)
 	}
+	// A recovery visit whose mana floor is already met (or whose capped buy is spent) wants no mana: it is no mana trip.
+	// Arm logs 2027-01-01 (card manatrip3): 98 of 145 "bought 0" lines were such visits.
+	t.manaWanted = t.manaWanted || wantedMP && want[belt.MP] > 0
 	mpCarried := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP) - boughtMana(rep.Bought) // at the start of the visit: the kit pass may have bought some already
 	// A caster (mana need 2 or more, from the class or build table) with no mana potion at all came for mana, so the
 	// shrink does not apply: an empty-belt trip (beltTrigger) must stock the plan, not the two-potion field floor, or
