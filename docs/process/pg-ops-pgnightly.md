@@ -1,6 +1,6 @@
 # The nightly Proving Ground job (card pgnightly, TASK-754)
 
-> status: repo side done 2026-11-27, scheduler side open (private ops repo). Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 3.2, 4.4, 4.6; ADR 0027 items 2 and 4 (owner answers Q2 and Q4). Handoff list for the ops side: `docs/probes/pg-nightly-earned-handoff-2026-11-27.md`.
+> status: window text superseded 2027-01-01 (owner, winopen): the host is open all day, hidden, nice 19, through any load; stop only for a Steam game or the owner at the desktop (docs/decisions.md, 2027-01-01 section). `nightly.json` window is 00:00-00:00 (24 h), `nightly.sh --exec` has no clock gate, `internal/scenario/nightly.go` accepts any window; the 3-job cap and nice 19 stay. Below, "23:00 to 07:00" is historical. Repo side done 2026-11-27, scheduler side open (private ops repo). Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 3.2, 4.4, 4.6; ADR 0027 items 2 and 4 (owner answers Q2 and Q4). Handoff list for the ops side: `docs/probes/pg-nightly-earned-handoff-2026-11-27.md`.
 
 ## What the repo holds
 
