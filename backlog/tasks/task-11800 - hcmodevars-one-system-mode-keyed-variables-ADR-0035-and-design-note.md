@@ -24,7 +24,7 @@ owns:
   - "docs/adr/README.md"
   - "docs/decisions.md"
   - "docs/deathspiral.md"
-  - "docs/design/mode-keyed-variables-2026-12-07.md"
+  - "docs/design/mode-keyed-variables.md"
   - "docs/design/player-questions-review-2026-12-05.md"
   - "docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md"
 evidence: "owner correction 2026-12-07 (brief, verbatim in ADR 0035); code reads at origin/main cited in the design note"

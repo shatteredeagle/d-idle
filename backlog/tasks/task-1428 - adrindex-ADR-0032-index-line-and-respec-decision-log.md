@@ -18,7 +18,7 @@ branch: agent/adrindex
 lane: next
 owns:
   - "docs/adr/README.md"
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 allow-adr: true

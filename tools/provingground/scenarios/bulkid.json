@@ -61,7 +61,7 @@
           3
         ]
       },
-      "provenance": "SETUP (CHEATED, mechanics only): level, gold and the Search for Cain quest word (record 4, word 8209 as act2merc.json) by SETUP verbs, four unidentified magic rings and amulets given to the pack by `debug give ... unid`. The run must be UNMEASURED (D2BOT_RUN unset): a measured run forces identify.policy to manual (bulkid.Effective), so the chore would never start. Mechanics evidence only, never balance. U: whether Cain stands in town for that quest word, whether Cain's Identify line is reached (design docs/design/bulk-identify-2026-11-18.md sections 9 and 11).",
+      "provenance": "SETUP (CHEATED, mechanics only): level, gold and the Search for Cain quest word (record 4, word 8209 as act2merc.json) by SETUP verbs, four unidentified magic rings and amulets given to the pack by `debug give ... unid`. The run must be UNMEASURED (D2BOT_RUN unset): a measured run forces identify.policy to manual (bulkid.Effective), so the chore would never start. Mechanics evidence only, never balance. U: whether Cain stands in town for that quest word, whether Cain's Identify line is reached (design docs/design/bulk-identify.md sections 9 and 11).",
       "assert": [
         {
           "kind": "log_line",

@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into mercchurn-drill <!--sg:agent/mercchurn-drill-->
+- Merge branch 'main' into stagedladder <!--sg:agent/stagedladder-->
+- Merge branch 'main' into dtbudget-count <!--sg:agent/dtbudget-count-->
+- Merge branch 'main' into epicrule <!--sg:agent/epicrule-->
+- Merge remote-tracking branch 'origin/main' into agent/revcards <!--sg:agent/revcards-->
+- namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7 <!--sg:agent/namefix-->
 - Merge branch 'main' into mercchurn <!--sg:agent/mercchurn-->
 - Merge branch 'main' into revdecide <!--sg:agent/revdecide-->
 - Merge branch 'main' into spendcap6 <!--sg:agent/spendcap6-->

@@ -11,7 +11,7 @@ import (
 	"d2lod-bot/internal/town"
 )
 
-// The board's ChoiceSource (docs/design/imbue-socket-ui-2026-12-07.md, card C2): the candidates the town reads, the spend
+// The board's ChoiceSource (docs/design/imbue-socket-ui.md, card C2): the candidates the town reads, the spend
 // through the fork's item service verbs (input.ItemServiceVerbs, cap input.item-service) and the reward state they read.
 // Without the cap the spend rides the dialogue flow (town.Imbue / town.Socket, #2378); Anya's personalize has no dialogue
 // flow (U live) and needs the verbs.

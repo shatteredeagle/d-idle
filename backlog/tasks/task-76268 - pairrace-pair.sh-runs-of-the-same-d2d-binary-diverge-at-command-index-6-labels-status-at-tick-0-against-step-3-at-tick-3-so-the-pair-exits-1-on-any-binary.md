@@ -10,7 +10,7 @@ labels:
   - bug
   - lane-lab
 dependencies: []
-priority: low
+priority: high
 ordinal: 69555000
 card: "pairrace"
 serves: "infra"

@@ -1,5 +1,7 @@
 # Automatic Allocate Skills, the gold respec and the currency consolidation (design, 2026-11-21)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md.
+
 > status: DESIGN plus a built first slice (agent autoalloc). Tags: **V** verified (how said), **S** secondary, **U** unverified. Nothing here ran against a game. Source: user request 2026-11-21 (Automatic Allocate Skills button, build picker, lock-in, gold respec, "fuel all our meta currency needs with Gold and maybe Runes") and the popups: the respec price scales with level and with each respec of that hero, the respec refunds skills AND stats, the build is LOCKED until a gold respec is paid. Clarification the same day: respec NUMBERS are deliberately not decided; only the model and the knobs are. Proposed decision text for the coordinator is at the end (this file edits no ADR).
 
 ## 1. Automatic Allocate Skills (built, knob off)

@@ -292,7 +292,7 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
 			return DrinkLife
-		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && !in.Staged:
+		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
 			// Card nopotion (V, 636 logged cases, docs/probes/fable-review-fbsafety-2026-12-18.md finding 3): nothing to drink
 			// and the cast too exposed used to return nothing from the drink line to the chicken line. Step away first, then
 			// cast (crowdAct); it skips the walk when a runner is close, a pack potion exists or no step is possible. Card
@@ -318,9 +318,9 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 // it). When life over the recent loss rate falls below the trip time plus margin, a hostile is about and a portal exists,
 // the answer is TownPortal in place of nothing or a drink, in a fight or on a walking leg (the InFight-gated rules are
 // silent there). The cast goes through the one waiver of the guard (exposedCast: a refused cast leaves the answer as it was).
-// A staged boss fight keeps its own retreat. Off (the input's zeros) it returns a.
+// Off (the input's zeros) it returns a.
 func leaveTimeDecide(in SafetyInput, a SafetyAction) SafetyAction {
-	if in.LeaveNeedSec <= 0 || in.InTown || in.Staged || !in.HasPortal || !in.Hostile || in.Max <= 0 || in.Life <= 0 || in.LeaveLossPerSec <= 0 {
+	if in.LeaveNeedSec <= 0 || in.InTown || !in.HasPortal || !in.Hostile || in.Max <= 0 || in.Life <= 0 || in.LeaveLossPerSec <= 0 {
 		return a
 	}
 	switch a {
@@ -417,19 +417,14 @@ func decideBase(in SafetyInput) SafetyAction {
 			return DrinkRejuv
 		case !in.InFight && heal && in.HealReady:
 			return DrinkLife
-		case in.Staged && heal && in.HealReady:
-			// A boss fight with its staging portal open (card bossbehaviour, V clips 2026-12-04: "chose chicken first" with 4
-			// potions in the belt, then the hero died in the chicken loop): leaving the game is the last resort, so a ready
-			// potion goes first; the chicken line (the encounter row's) fires when none is left or none is ready.
-			return DrinkLife
 		}
 		return Chicken
 	}
 	// Portal first (card portalearly, docs/probes/deathsum-2026-12-16.md): the drink line is too late for a pack that takes
-	// 15 to 30 life per s, so with a scroll a fight opens the portal below this line, above the chicken line. A staged
-	// boss fight keeps its own retreat. An exposed cast (castBlocked) is not chosen here: the guard would turn it into
+	// 15 to 30 life per s, so with a scroll a fight opens the portal below this line, above the chicken line. An
+	// exposed cast (castBlocked) is not chosen here: the guard would turn it into
 	// leaving the game above the chicken line when no potion is ready, so the old lines below decide instead.
-	if t.PortalEarlyPct > 0 && in.InFight && !in.Staged && in.HasPortal && lp < t.PortalEarlyPct {
+	if t.PortalEarlyPct > 0 && in.InFight && in.HasPortal && lp < t.PortalEarlyPct {
 		if blocked, _ := in.castBlocked(); !blocked {
 			return TownPortal
 		}

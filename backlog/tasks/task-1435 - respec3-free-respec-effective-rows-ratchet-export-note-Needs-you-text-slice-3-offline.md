@@ -34,7 +34,7 @@ owns:
   - "docs/quest.md"
   - "internal/quest/dialog.go"
   - "internal/d2/respectoken.go"
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md

@@ -4,7 +4,7 @@ Card earnedsnap (TASK-19000). Read-only inventory plus plan; no scenario, code o
 
 ## 1. Question
 
-The 36 official Andariel cells use `pre.hero_profile: banked` and setup writes, so they read Unverified. The long-term fix is `pre.from_save: <milestone>` from a played clone (`docs/process/test-heroes.md` 3a, `docs/design/legit-hero-generator-2026-11-28.md`). What is already captured, how is a save exported, and what is the minimum to start the official rows from a `before-andariel` save per class?
+The 36 official Andariel cells use `pre.hero_profile: banked` and setup writes, so they read Unverified. The long-term fix is `pre.from_save: <milestone>` from a played clone (`docs/process/test-heroes.md` 3a, `docs/design/legit-hero-generator.md`). What is already captured, how is a save exported, and what is the minimum to start the official rows from a `before-andariel` save per class?
 
 ## 2. What exists
 

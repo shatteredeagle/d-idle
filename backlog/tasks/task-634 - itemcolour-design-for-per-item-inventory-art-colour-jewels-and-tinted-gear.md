@@ -16,7 +16,7 @@ ordinal: 319000
 result: "docs/design/item-colour-2026-11-18.md: colour = InvTrans colormap set x affix/unique transformcolor index; payload lacks it; fork adds inv_tint/inv_colour; 4 offline slices. Docs only, not verified live."
 card: "itemcolour"
 owns:
-  - "docs/design/item-colour-2026-11-18.md"
+  - "docs/design/item-colour.md"
 exclusive: []
 contracts: []
 ---

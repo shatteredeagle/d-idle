@@ -1,5 +1,5 @@
 #!/bin/bash
-# Proving Ground entry on the Windows PC lab (card venuslab, docs/process/lab-routing-2026-12-05.md). Runs INSIDE the Linux distro of that
+# Proving Ground entry on the Windows PC lab (card venuslab, docs/process/lab-routing.md). Runs INSIDE the Linux distro of that
 # PC (bash, GNU tools), started by tools/labwin.sh; can also be run by hand from an unpacked tree.
 #   tools/winlab/pg-winlab.sh [--ttl SECS] [--sc NAME] [--env K=V]... KIND [flags of the runner]
 #   KIND run | bossarena | staged   as tools/mac/pg-mac.sh        capacity   one line, exit 75 when busy        setup   dirs, Go, engine check

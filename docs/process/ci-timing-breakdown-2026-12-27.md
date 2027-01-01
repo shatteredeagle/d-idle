@@ -1,6 +1,6 @@
 # CI timing, failure and queue breakdown, 2026-12-27
 
-> status: current, 2026-12-27. Data base for one independent review of the CI (speed and resilience). No workflow or script was changed. Tags: V = read or computed just now (the command or run id is named), S = secondary (a doc or a card says so), U = unverified. Times are seconds or minutes as labelled. Repo and workflow: public repo, `.github/workflows/ci.yml`, branch `main`.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:, 2026-12-27. Data base for one independent review of the CI (speed and resilience). No workflow or script was changed. Tags: V = read or computed just now (the command or run id is named), S = secondary (a doc or a card says so), U = unverified. Times are seconds or minutes as labelled. Repo and workflow: public repo, `.github/workflows/ci.yml`, branch `main`.
 
 ## Method (V)
 - Runs: `gh run list --workflow ci.yml --branch main --limit 60 --json ...`, the newest 30 completed runs (ids 52121545829 to 52145492189, 2026-12-27 14:17Z to 17:31Z, about 3.2 h). Per job: `gh run view <id> --json jobs` (startedAt, completedAt), per step the same. The wider failure history: `--limit 500` (2026-12-23 06:04Z to 2026-12-27 18:17Z, about 4.5 days).

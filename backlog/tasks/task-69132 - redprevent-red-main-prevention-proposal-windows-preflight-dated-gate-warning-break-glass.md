@@ -22,7 +22,7 @@ lane: next
 verified: offline
 evidence: "merged via queue #3046 (commit ce3ad61, 2026-12-12); not verified live"
 owns:
-  - "docs/process/red-main-prevention-2026-12-11.md"
+  - "docs/process/red-main-prevention.md"
 result: "proposal doc only: two incidents, Windows preflight (cross-vet 20 s repo-wide, lint 1 TP 0 FP scoped), dated-gate warning (4 hits in 72 h), owner-only fix-forward design; not verified live (docs only)"
 exclusive: []
 contracts: []

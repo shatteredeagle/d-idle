@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// The item choice UI (card choiceui, docs/design/imbue-socket-ui-2026-12-07.md section 4): the Live tile, the Journey entry, the
+// The item choice UI (card choiceui, docs/design/imbue-socket-ui.md section 4): the Live tile, the Journey entry, the
 // sheet, the confirm dialog and Decide later in a stub DOM (testdata/choiceui/choice_ui.mjs). It checks that choose is posted only
 // from the confirm dialog, with the nonce and confirm:true, and that every typed refusal has its words.
 func TestChoiceUIJS(t *testing.T) {

@@ -22,7 +22,7 @@ owns:
   - "tools/labwin.sh"
   - "tools/labvenus.sh"
   - "tools/winlab/**"
-  - "docs/process/lab-routing-2026-12-05.md"
+  - "docs/process/lab-routing.md"
   - "data/seeds/heldout.d/venuslab.json"
   - "backlog/tasks/task-2261 *"
   - "backlog/tasks/task-2262 *"

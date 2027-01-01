@@ -514,7 +514,7 @@ Owner decision 2026-12-07: a pending reward NEVER blocks a service chore. The to
 
 ## Item choice: awaiting_choice (card choiceboard, 2026-12-07; offline only, U live)
 
-Design: `docs/design/imbue-socket-ui-2026-12-07.md`. Built here: the board state and the routes (card C1); the town candidates, the task steps and the bot source are card C2, the UI is C3. Nothing sets `choice` in the data yet, so this ships dark: with no chunk flagged, no state, route or view changes.
+Design: `docs/design/imbue-socket-ui.md`. Built here: the board state and the routes (card C1); the town candidates, the task steps and the bot source are card C2, the UI is C3. Nothing sets `choice` in the data yet, so this ships dark: with no chunk flagged, no state, route or view changes.
 
 - **Data.** `Chunk.Choice` is `imbue`, `sockets` or `personalize` and needs `ends: handin`. C2 sets it on Charsi's, Larzuk's and Anya's chunks in the same change that stops the task steps from picking (`imbue:best`, bare `sockets`).
 - **State.** A chunk with `choice` whose hand-in reads awaiting derives `awaiting_choice` (never `awaiting_handin`). Its live run becomes `choosing` (reason `choice_wanted`, the Needs-you kind): not a head run, so the next quest starts while it waits, no hold budget, no mode or auto-start advances it, `Next` answers await. `POST handin` and `start` on it are refused `choice_needed`.

@@ -1,6 +1,6 @@
 # UI unification review, appendix: page and panel inventory
 
-> status: current (review of 2026-11-22, card fableui). Belongs to [ui-unification.md](ui-unification.md). Docs only.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (review of 2026-11-22, card fableui). Belongs to [ui-unification.md](ui-unification.md). Docs only.
 
 Tags: **V** = verified by reading the named file at the commit this branch starts from (`28eb917f2`), or by looking at the named picture; **U** = not verified (inferred, or behaviour that needs a browser). Paths are relative to `internal/watch/` unless they start with another top directory. "Last change" is `git log -1` of the page's main file, not a judgement that it was a redesign. Nothing here was run in a browser.
 
