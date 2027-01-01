@@ -250,13 +250,18 @@ func (s *Store) LockBuild(name string, level int, now time.Time) (changed bool, 
 // overwritten; changed says whether it locked.
 func (s *Store) LockDefault(name string, level int, now time.Time) (changed bool, err error) {
 	return s.update(func(c *Settings) bool {
-		if c.Locked || c.Build != "" || c.Auto != nil || c.Autopilot || c.Paused || c.Respecs > 0 ||
-			c.RespecIntent != nil || len(c.FreeRespecs) > 0 || c.ActiveTable != "" {
+		if !c.defaultable() {
 			return false
 		}
 		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = name, true, level, now, now, "default"
 		return true
 	})
+}
+
+// defaultable is true for a hero with no plan at all: no lock, no Auto-spend switch ever set, no respec history.
+func (c *Settings) defaultable() bool {
+	return !(c.Locked || c.Build != "" || c.Auto != nil || c.Autopilot || c.Paused || c.Respecs > 0 ||
+		c.RespecIntent != nil || len(c.FreeRespecs) > 0 || c.ActiveTable != "")
 }
 
 // SetPlan records a horizon handoff to a later table of the locked build.
