@@ -486,14 +486,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 287acf58f4 01-01 18:22 `Merge agent/stagedladder: Merge branch 'main' into stagedladder` (stagedladder)
+- a3b94e2af7 01-01 18:17 `Merge branch 'main' into stagedladder` (-)
 - 7986bf825a 01-01 18:09 `Merge agent/dtbudget-count: Merge branch 'main' into dtbudget-count` (dtbudget-count)
 - 5060c924cb 01-01 18:06 `Merge branch 'main' into dtbudget-count` (-)
 - c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
 - c6c15652b1 01-01 18:03 `Merge branch 'main' into epicrule` (-)
 - 58f69126dc 01-01 18:02 `Merge branch 'main' into dtbudget-count` (-)
+- fa8b1c61b8 01-01 18:01 `Merge origin/main into stagedladder` (-)
 - f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
 - 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
-- bc0b106f16 01-01 17:20 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- a4b237f7b3 01-01 17:18 `namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (-)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-76348
 title: 'stagedladder: during staged boss fights the normal survival ladder stays ON and reads the encounter row; staged flag clears when no boss run is live; runtime chicken-line write deleted'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:42:00Z'
@@ -42,6 +42,7 @@ result: "Normal ladder stays on in staged boss runs: Fighter.SetStaged(chickenPc
 evidence: "go test -p 1 -short ./internal/combat ./internal/boss ./internal/bot ./cmd/d2bot; TestStagedRunStillEscapesAtLowLife fails on parent aa0d9a5882 (none), passes here; scenario tools/provingground/scenarios/stagedladder.json not run live"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 23:17'
 ---
 
 ## Description
