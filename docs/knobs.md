@@ -77,7 +77,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| combat.drinkLifePct | 55 | 35..80 | % | 35 | 18 | Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life. |
+| combat.drinkLifePct | 55 | 35..80 | % | 35 | 19 | Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life. |
 | combat.drinkRejuvPct | 40 | 20..60 | % | 20 | 16 | Life percent that triggers a rejuvenation potion. Default 40 = SoloLeveling softcore UseRejuvHP (priorart/SoloLeveling/libs/config/Paladin.SoloLeveling.js line 103, same for every class); the old default was 35 (set it back here). |
 | combat.fightRefillN | 4 | 0..16 | potions | 0 | 2 | With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md. |
 | combat.packDrinkPct | 55 | 0..80 | % | 0 | 2 | Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md. |
@@ -355,7 +355,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.potionBurstSec | 20 | 5..60 | s | 60 | 2 | Window in which the life drinks are counted. |
 | bot.potionBurstHostiles | 3 | 1..8 | count | 8 | 1 | Hostiles within the fight radius the potion burst rule needs before it retreats. |
 | bot.povertyTier | 0 | 0..2 | tier | 2 | 5 | Gear tier bought after an abandoned corpse: 0 is the cheapest viable weapon and armor, potions first. |
-| bot.goldFloor | 2000 | 0..2000 | gold | 0 | 7 | Gold town visits must not spend, kept to rebuy gear after a death. |
+| bot.goldFloor | 2000 | 0..2000 | gold | 0 | 8 | Gold town visits must not spend, kept to rebuy gear after a death. |
 | bot.pointsRetrySec | 30 | 30..300 | s | 300 | 2 | Wait before spending stat and skill points again after an attempt that did not finish. Longer leaves points unspent. |
 | bot.gearCheckSec | 60 | 60..600 | s | 600 | 1 | Minimum time between gear passes in town (equip better items, shop). Longer wears worse gear for longer. |
 | bot.gearMinGold | 150 | 150..1500 | gold | 1500 | 4 | Gold needed before the bot shops for weapons and armor. Higher shops rarely. |
@@ -442,7 +442,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | merc.swapGainPct | 10 | 0..100 | % | 10 | 4 | A merc item is swapped only when its score is this much better. Lower swaps more often. |
 | merc.reqStrDex | 1 | 0..1 | bool | 1 | 2 | 1 checks the merc's own Strength and Dexterity against gear (d2decomped finding, UNVERIFIED live); 0 checks only level. |
 | merc.potionLifePct | 75 | 10..80 | % | 75 | 3 | A healing potion goes to the merc only below this life percent in a non-trivial fight. |
-| merc.kitReservePct | 100 | 0..500 | % | 100 | 2 | A hire also needs this percent of the full kit refill cost (town portal, resource.kitMinHP healing, resource.kitMinMP mana) in gold on top of the price: potions first, then the merc. |
+| merc.kitReservePct | 100 | 0..500 | % | 100 | 3 | A hire also needs this percent of the full kit refill cost (town portal, resource.kitMinHP healing, resource.kitMinMP mana) in gold on top of the price: potions first, then the merc. |
 | merc.kitReservePctFullKit | 50 | 0..500 | % | 50 | 2 | The kit reserve used instead of merc.kitReservePct while the kit is already full (potions and portal just bought, so the next refill is not due soon). |
 | merc.reviveReserveLow | 0 | 0..2000 | gold | 0 | 2 | Gold a revive keeps back on top of the real quote while clvl is below merc.reviveReserveClvl. A dead merc is revived as soon as the purse (pack plus stash) covers the quote plus this, before potions and repair (SME rule, user 2026-11-06). merc.kitReservePct applies to hires only. |
 | merc.reviveReserveHigh | 50 | 0..2000 | gold | 50 | 2 | The same reserve from clvl merc.reviveReserveClvl on: enough for a few potions, never a full kit refill. |

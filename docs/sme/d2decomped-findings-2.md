@@ -95,7 +95,7 @@ Not in the notes at all (so no numbers here): per-monster HP/AR/resist/XP tables
 - Corpse Explosion (do 55, `FUN_005c4df0`): corpse max life x calc1..calc2 %, half fire half physical, radius aurarange/2. Poison Dagger/Teeth etc. are simple; Bone Armor absorbs physical from a pool (`FUN_005c6370`).
 
 **Other classes (early skills documented)**
-- Amazon: arrows/javelins share the missile path (`FUN_005da8b0` only checks ammo); Magic Arrow/Fire Arrow/Cold Arrow/Lightning Bolt; Multiple Shot (do 8) fans missiles; Guided Arrow/Strafe not built in d2d (traced do 10/12 unknown). Passives Critical Strike/Dodge/Avoid/Evade feed the fighter stats. Amazon base SC 20 frames is the slowest caster.
+- Amazon: arrows/javelins share the missile path (`FUN_005da8b0` only checks ammo); Magic Arrow/Fire Arrow/Cold Arrow/Lightning Bolt; Multiple Shot (do 8) fans missiles; Guided Arrow not built in d2d (traced do 10 unknown); Strafe IS built (do 12 `FUN_005dba40`, start `FUN_005dacd0`; V read of upstream main `components/game/fight/missiles.cpp`, 2026-12-31) but spends no ammo and does not refuse at 0 ammo, unlike game.exe (`docs/research/ammo-multishot-strafe-trace.md`). Passives Critical Strike/Dodge/Avoid/Evade feed the fighter stats. Amazon base SC 20 frames is the slowest caster.
 - Barbarian: Bash/Stun family and Leap Attack (`FUN_005d9d50/da370`: point pulled back to aurarange, free spot, state 0x12, knockback at landing); War cries are novas of 64 missiles with a state. Whirlwind, Charge in `re/skills.md` "Skills that move".
 - Paladin: Smite, Zeal, Sacrifice, Holy Shield have their own do-functions (`re/skills.md` 328-374 line range, "Zeal, Sacrifice, Smite"); auras are states on units in range.
 - Assassin: sentries (traps) are summons with MonStats AI `AssassinSentry` (aidel 15, aip4 13..25) shooting a named skill; Shadow Warrior/Master pets; Shadow Master's think has a bug (`re/bugs.md` #17: never stores its spot).
@@ -221,7 +221,7 @@ From `re/deviations.md`, `re/bugs.md`, `re/unverified.md`, `re/todo.md`, `re/act
 | Roofs transparent around the player (toggle `trans_roof`) | screen-based vision / template matching | deviations Improvements 4 |
 | Light grid bigger than game.exe's 48x48 (toggle `light_grid`) | brightness-based detection at screen edges | deviations Improvements 1, bugs #11 |
 | Palette blends in RGB, shadows darken once, Light Quality always high, lit tiles per pixel | pixel-exact colour matching | deviations Approximations 1-4 |
-| Town portal opens 0.6 cells south of the caster, not game.exe's nearest free spot (collision 0x3e01, size 3) | portal-click coordinates | deviations Approx 8, todo 15 |
+| Town portal position: caster spot uses the same search as game.exe (no constant offset; V read, args equal); town twin: nearest_free vs twin_spot (D1, I) [tppos, docs/research/town-portal-position-trace.md]; was "0.6 cells south of the caster" | portal-click coordinates | deviations Approx 8, todo 15 |
 | NPC windows close beyond 10 subtiles in d2d, game.exe talks within 6 | NPC interaction distances | deviations Additions |
 | Monsters update within 30 cells (more than game.exe's active rooms), host replicates 28, view at most 13 across | aggro range realism; do not infer game.exe spawn/aggro ranges from d2d | deviations Additions, monster-ai |
 | Seed stand-ins: d2d's rng where game.exe rolls a unit's/game's seed: same odds, different rolls (~32 notes) | reproducibility only | todo 14, act1-gaps |
@@ -232,7 +232,7 @@ From `re/deviations.md`, `re/bugs.md`, `re/unverified.md`, `re/todo.md`, `re/act
 | Charsi's Imbue click path; Throw level 1 only with a throwable; character-create name filter | edge UI flows | `re/unverified.md` |
 | Saved corpse position: d2d puts the corpse by the town's start; game.exe's rule is untraced | corpse retrieval after relaunch | `re/combat.md` ponytail |
 | One saved corpse written only (the latest) vs game.exe unknown | oldest-corpse rule | harvest 1, `re/combat.md` |
-| Monster MonEquip gear (Blood Raven's bow only), MonItemPercent not read: monster own gear drops | loot realism | `re/todo.md` 5, 6 |
+| Monster MonEquip gear (Blood Raven's bow only; done in PR #401): monster own gear drops. MonItemPercent half dropped: not a gap, game.exe never reads it (S, upstream proofs; open U: where worn items go on free) [mipct, docs/research/monitempercent-trace.md] | loot realism | `re/todo.md` 5, 6 |
 | Countess loses special AI after her room is freed and restored (real bug, d2d lacks it) | Countess difficulty on second visit | `re/bugs.md` #15 |
 | Cloak of Shadows ending strips special AIs from bosses/uniques (real bug) | Assassin vs Countess | `re/bugs.md` #19 |
 | Quest-item skill/tome quantity display is wrong in game.exe ("Quantity: 0", real) | OCR reading of the tome skill tooltip | `re/bugs.md` #24 |

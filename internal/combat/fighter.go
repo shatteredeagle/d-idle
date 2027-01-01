@@ -112,6 +112,7 @@ type Fighter struct {
 	portalCast    PortalCast
 	casts         []castRec
 	walking       atomic.Bool  // the bot is on a travel or quest walk (SetWalking)
+	bandErrLogged atomic.Bool  // the bandhealth lookup error was logged once (bandTune)
 	portalActAt   atomic.Int64 // clock nanos when a TownPortal action began and has not ended (PortalInFlight), 0: none
 	arr           arrivalState // area change tracking for the arrival crowd rule (arrival.go)
 	questCrowd    atomic.Bool  // a player-started quest chunk runs (SetQuestCrowd)
@@ -350,7 +351,8 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	prof := f.profileFor(p)
 	in.Tune = f.safetyRule(prof).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
-	in.Tune.DrinkManaPct = 0                    // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.bandTune(in.Tune, p.Level, p.Difficulty)
+	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -546,6 +548,16 @@ func (f *Fighter) SetHardcore(on bool) { f.hardcore.Store(on) }
 
 // Hardcore reports the mode last given to SetHardcore (false until then).
 func (f *Fighter) Hardcore() bool { return f != nil && f.hardcore.Load() }
+
+// bandTune applies the level and difficulty row of the bandhealth table (card bandhealth). An unknown level or
+// difficulty keeps the tuning as it is and logs the named error once.
+func (f *Fighter) bandTune(t env.CombatTuning, clvl int, diff d2.Difficulty) env.CombatTuning {
+	out, err := BandedTuning(t, clvl, diff)
+	if err != nil && f.bandErrLogged.CompareAndSwap(false, true) {
+		f.log().Warn("bandhealth: keeping the combat knobs", "err", err)
+	}
+	return out
+}
 
 // safetyRule is the profile's safety rule for the hero's mode. A broken hardcore block cannot happen after load
 // (validateSafety runs ForMode at load); if it does the plain rule stays.

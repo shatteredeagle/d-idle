@@ -75,7 +75,8 @@ func TestPlanBuysDefaultUnchanged(t *testing.T) {
 		tierHP, cost int
 	}{
 		{d2.Sorceress, 12, 1000, 4, 4, 0, 2, 480},
-		{d2.Barbarian, 12, 1000, 8, 0, 0, 2, 480},
+		{d2.Barbarian, 12, 1000, 6, 2, 0, 2, 480}, // one mana column from clvl 6 (manaFromClvl)
+		{d2.Barbarian, 5, 1000, 8, 0, 0, 1, 240},  // below it: four healing columns
 		{d2.Paladin, 12, 1000, 6, 2, 0, 2, 480},
 	} {
 		b := PlanBuys(specInput(c.class, c.lvl, c.gold), tn, pr)

@@ -683,6 +683,8 @@ class _Loadout extends StatelessWidget {
   final LoadoutEditor? ed;
 
   /// Lines the page shows elsewhere (the mercenary bar, the gear) or that repeat the refusal above.
+  static const _fullLines = 4;
+
   static bool _skip(String s) =>
       s.startsWith('Mercenary:') || s.startsWith('Gear:');
 
@@ -705,14 +707,15 @@ class _Loadout extends StatelessWidget {
           label: 'How the hero fights',
           children: [
             if (sum.isEmpty) const Line('No fighting summary yet.', dim: true),
-            for (final s in sum.take(2)) Line(s),
-            if (sum.length > 2)
+            // The wire lines are one short sentence each (TASK-74640): up to 4 show in full, a longer list folds.
+            for (final s in sum.take(_fullLines)) Line(s),
+            if (sum.length > _fullLines)
               Disclosure(
-                label: 'More (${sum.length - 2})',
+                label: 'More (${sum.length - _fullLines})',
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final s in sum.skip(2))
+                    for (final s in sum.skip(_fullLines))
                       Line(s, dim: true, small: true),
                   ],
                 ),

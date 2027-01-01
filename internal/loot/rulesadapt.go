@@ -234,6 +234,9 @@ func (a *RulesAdapter) Ctx(s *d2.Snapshot, build string, packPct, stashPct int) 
 		if kind == "emptyslot" {
 			return a.l.fillsEmptySlot(b, &d2.Item{}, lc)
 		}
+		if kind == "weaponupgrade" {
+			return a.l.betterMelee(b, nil, lc)
+		}
 		return n.Want(kind, b)
 	}
 	owned := map[string]int{}

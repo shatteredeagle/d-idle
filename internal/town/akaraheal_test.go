@@ -18,11 +18,12 @@ func TestHealFirstShrinksManaTopUp(t *testing.T) {
 		heals bool
 		want  int
 	}{
-		{"sorceress healed below kit level", d2.Sorceress, 5, true, 2},
+		{"sorceress healed below kit level, empty belt", d2.Sorceress, 5, true, 4}, // manatrip2: was 2, the trip came for mana
 		{"sorceress healed at kit level", d2.Sorceress, 12, true, 4},
 		{"barbarian healed", d2.Barbarian, 12, true, 2},
 		{"paladin healed", d2.Paladin, 12, true, 2},
 		{"sorceress not refilled", d2.Sorceress, 12, false, 4},
+		{"sorceress level 5 not refilled", d2.Sorceress, 5, false, 4},
 		{"barbarian not refilled", d2.Barbarian, 12, false, 4},
 	} {
 		r := audit(t, 1500, c.level, false)

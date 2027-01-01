@@ -15,9 +15,12 @@ func TestShrineWanted(t *testing.T) {
 		{"health", ShrineNeed{Class: d2.Sorceress, LifePct: 60, ManaPct: 100}, true},
 		{"health", ShrineNeed{Class: d2.Sorceress, LifePct: 90, ManaPct: 100}, false},
 		{"mana", ShrineNeed{Class: d2.Sorceress, LifePct: 100, ManaPct: 30}, true},
-		{"mana", ShrineNeed{Class: d2.Barbarian, LifePct: 100, ManaPct: 30}, false}, // no mana need: never worth a detour
-		{"refilling", ShrineNeed{Class: d2.Barbarian, LifePct: 100, ManaPct: 10}, false},
-		{"refilling", ShrineNeed{Class: d2.Barbarian, LifePct: 70, ManaPct: 10}, true},
+		{"mana", ShrineNeed{Class: d2.Barbarian, Level: 5, LifePct: 100, ManaPct: 30}, false}, // below manaFromClvl 6: no mana need
+		{"mana", ShrineNeed{Class: d2.Barbarian, Level: 6, LifePct: 100, ManaPct: 30}, true},  // SL takes mana shrines from clvl 6
+		{"mana", ShrineNeed{Class: d2.Sorceress, Level: 1, LifePct: 100, ManaPct: 30}, true},
+		{"refilling", ShrineNeed{Class: d2.Barbarian, Level: 5, LifePct: 100, ManaPct: 10}, false},
+		{"refilling", ShrineNeed{Class: d2.Barbarian, Level: 6, LifePct: 100, ManaPct: 10}, true},
+		{"refilling", ShrineNeed{Class: d2.Barbarian, Level: 5, LifePct: 70, ManaPct: 10}, true},
 		{"refilling", ShrineNeed{Class: d2.Sorceress, LifePct: 100, ManaPct: 10}, true},
 		{"experience", ShrineNeed{Class: d2.Paladin, LifePct: 100, ManaPct: 100}, true},
 		{"experience", ShrineNeed{Class: d2.Paladin, LifePct: 100, ManaPct: 100, XPBuffLeftS: 120}, false},

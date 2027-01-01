@@ -59,18 +59,20 @@ type Town struct {
 	judge          Judge
 	h              *hand.Hand
 
-	kitHealing    int                      // ChorePlan.KitHealing of the visit under way
-	kitMana       int                      // ChorePlan.KitMana of the visit under way
-	visitProfile  string                   // supply profile of the chores visit under way ("" = field); the stage 4 sell keep reads it
-	excursion     atomic.Pointer[string]   // supply profile the last chores visit filled to; the stage 4 pickup reads it (nil = field)
-	lastPlan      atomic.Pointer[lastPlan] // the last solved plan, for the viewer (PlanView)
-	lastStops     atomic.Pointer[[]string] // the route stops of that visit (stage 5)
-	pickupErr     atomic.Pointer[string]   // last plan error the pickup logged
-	purseSpend    int                      // town.plan >= 3: the gold the visit under way plans to spend (plan.Spent); the purse keeps it on top of the carry line
-	reserveGold   int                      // ChorePlan.ReserveGold of the visit under way: optional shop buys stay above it
-	sellMarksOnly bool                     // set while a visit sells the player's marks but not the pickit's junk
-	marks         ItemMarks                // the player's sell and keep marks (SetItemMarks)
-	pinned        func(int) bool           // the player's slot pins (SetPinned)
+	kitHealing    int                       // ChorePlan.KitHealing of the visit under way
+	kitMana       int                       // ChorePlan.KitMana of the visit under way
+	visitProfile  string                    // supply profile of the chores visit under way ("" = field); the stage 4 sell keep reads it
+	excursion     atomic.Pointer[string]    // supply profile the last chores visit filled to; the stage 4 pickup reads it (nil = field)
+	lastPlan      atomic.Pointer[lastPlan]  // the last solved plan, for the viewer (PlanView)
+	lastStops     atomic.Pointer[[]string]  // the route stops of that visit (stage 5)
+	pickupErr     atomic.Pointer[string]    // last plan error the pickup logged
+	purseSpend    int                       // town.plan >= 3: the gold the visit under way plans to spend (plan.Spent); the purse keeps it on top of the carry line
+	weaponTried   atomic.Pointer[weaponTry] // the (level, worn weapon) the gear shop last visited for a melee weapon (shop.go)
+	purseFloor    int                       // ChorePlan.BossPurse of the visit under way: vendor gear buys never dip below it
+	reserveGold   int                       // ChorePlan.ReserveGold of the visit under way: optional shop buys stay above it
+	sellMarksOnly bool                      // set while a visit sells the player's marks but not the pickit's junk
+	marks         ItemMarks                 // the player's sell and keep marks (SetItemMarks)
+	pinned        func(int) bool            // the player's slot pins (SetPinned)
 
 	bulk     *BulkID // bulk identify (SetBulkID); nil: the chore is off
 	bulkIdle int     // pack item count at the last trip that planned nothing (-1: none), see bulkid.go
@@ -113,6 +115,7 @@ type Town struct {
 	ammoPath       string                                   // "bow" or "javelin" for an Amazon (SetAmmoPath)
 	noManaGold     int                                      // gold+1 at the last "caster: no mana" log line, 0 = none (logged once per change)
 	emptyHPLogged  bool                                     // the "belt has no healing potion, gold buys none" line was logged (reset when a potion is back)
+	manaWanted     bool                                     // the visit under way saw a mana potion shortfall in the belt plan (logManaTrip)
 	manaHealDue    bool                                     // this visit started with a mana pool below max and the healer chore planned (L1: the shop then buys less mana once the pool is full)
 	build          string                                   // leveler build name, picks the mana-heavy belt columns (SetBuild)
 	stashFull      bool                                     // stash gold is at the cap (one log line per fill)

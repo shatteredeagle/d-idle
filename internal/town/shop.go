@@ -255,6 +255,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	band := t.plan(s.Player)
 	bs := belt.Read(t.e.Data, s.Inventory)
 	want := t.potionsWanted(s)
+	t.manaWanted = t.manaWanted || want[belt.MP] > 0 // before any shrink below: logManaTrip counts only visits that wanted mana
 	if floor > 0 {
 		want[belt.HP] = max(min(want[belt.HP]+want[belt.RV], floor-bs.Count[belt.HP]-belt.PackCount(t.e.Data, s.Inventory, belt.HP)), 0)
 		// A caster keeps a small mana reserve even while recovering: without it a broke Sorceress had no way to fight
@@ -273,7 +274,11 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		}
 		want[belt.MP] = max(min(want[belt.MP], left), 0)
 	}
-	if t.manaHealDue && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana && !t.kitAsksMana(s.Player) {
+	mpCarried := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP) - boughtMana(rep.Bought) // at the start of the visit: the kit pass may have bought some already
+	// A caster (mana need 2 or more, from the class or build table) with no mana potion at all came for mana, so the
+	// shrink does not apply: an empty-belt trip (beltTrigger) must stock the plan, not the two-potion field floor, or
+	// the next fight empties it again and the hero is back in town (card manatrip2: trips per vh 2 to 4 times the old pin).
+	if t.manaHealDue && (mpCarried > 0 || resource.ManaNeedFor(s.Player.Class, t.build) < 2) && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana && !t.kitAsksMana(s.Player) {
 		// The free heal just refilled the mana pool: the town top-up shrinks to the field floor (the belt keeps MPFirst
 		// mana potions for fights). Narrowest reading of L1; the belt plan's numbers are untouched. Not from the kit
 		// gate level for a caster: the boss kit gate reads belt mana, and the shrunk visit left it at 2 of 4 (manafull).
@@ -289,7 +294,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	// HPFirst. The need comes from resource.ManaNeedFor (the build, else the class), the belt columns from the plan: a build without a mana column has
 	// want[MP] == 0 and shops exactly as before.
 	r := t.e.Tune.Resource
-	manaNeed := resource.ManaNeedFor(s.Player.Class, t.build)
+	manaNeed := resource.ManaNeedAtLevel(s.Player.Class, t.build, s.Player.Level)
 	caster := manaNeed >= 2
 	hpHave := bs.Count[belt.HP] + bs.Count[belt.RV] + belt.PackCount(t.e.Data, s.Inventory, belt.HP)
 	mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)
@@ -1363,7 +1368,7 @@ func (t *Town) gearReserve(d d2.Difficulty) (int, error) {
 	if d < 0 || int(d) >= len(gearShopReserve) {
 		return 0, fmt.Errorf("%w: %v", ErrNoGearReserve, d)
 	}
-	return max(gearShopReserve[d], t.reserveGold), nil
+	return max(gearShopReserve[d], t.reserveGold, t.purseFloor), nil
 }
 
 // ShopUpgrade is what ShopUpgrades did: names bought and worn, gold spent, and why a slot was left alone.
@@ -1387,8 +1392,22 @@ func (t *Town) stockUpgrade(s *d2.Snapshot, g gearSlot, stock []d2.Unit, reserve
 	switch {
 	case g.slot == "rArm":
 		fam := loot.LauncherFamily(db, wb)
+		if fam == "" && !loot.MeleeOneHand(db, wb) {
+			return best, false // a two-hander or an unreadable weapon stays
+		}
 		if fam == "" {
-			return best, false // only a launcher is upgraded here; melee weapons are the leveler's (internal/leveler/shop.go)
+			// A one-hand melee weapon is replaced by a vendor one-hander with more base damage (card barbweapon).
+			gain = func(u d2.Unit) int {
+				if b := t.base(u); loot.MeleeOneHand(db, b) {
+					return weaponDamage(b) - weaponDamage(wb) - loot.MinMeleeGain + 1
+				}
+				return 0
+			}
+			if !resource.NeedsWeapon(s.Player.Class) {
+				return best, false // only a class whose skills run on a weapon spends gold on a melee one
+			}
+			reserve = t.weaponReserve() // a vendor weapon costs a few hundred; the armor reserve would keep a clvl 12 hero from ever buying one
+			break
 		}
 		gain = func(u d2.Unit) int {
 			if b := t.base(u); loot.LauncherFamily(db, b) == fam {
@@ -1441,7 +1460,52 @@ func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
 		return false
 	}
 	r, err := t.gearReserve(s.Player.Difficulty)
-	return err == nil && s.Player.Gold > r
+	return err == nil && (s.Player.Gold > r || t.weaponShopPossible(s))
+}
+
+// weaponShopReserve is the pack gold a melee weapon purchase leaves for potions and scrolls (U: a round number above a
+// clvl 9 restock; the armor rows of gearShopReserve are ten to thirty times that).
+const weaponShopReserve = 1000
+
+func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold, t.purseFloor) }
+
+// weaponTry names a gear shop visit made for a melee weapon: the clvl and the worn main-hand base class.
+type weaponTry struct{ level, worn int }
+
+func (t *Town) weaponKey(s *d2.Snapshot) weaponTry {
+	k := weaponTry{level: s.Player.Level, worn: -1}
+	if w := s.Inventory.Equipped(d2.BodyRHand); w != nil {
+		k.worn = w.Class
+	}
+	return k
+}
+
+// weaponShopPossible says whether a vendor could sell the worn one-hand melee weapon's replacement: some one-hand melee
+// base the hero can wear beats it by loot.MinMeleeGain and its worst-case price clears the merc reserve. A guess from the
+// item table (the stock is unknown until the vendor is open); the visit then buys only what the stock really holds.
+func (t *Town) weaponShopPossible(s *d2.Snapshot) bool {
+	db := t.e.Data
+	if tried := t.weaponTried.Load(); tried != nil && *tried == t.weaponKey(s) {
+		return false // this level and this weapon already went to the vendor; the stock rolls on level or area change, not per chore round
+	}
+	g := gearSlots[0]
+	worn := s.Inventory.Equipped(g.body)
+	if db == nil || worn == nil || t.isPinned(g.body) || !t.slotWanted(s.Player, g) || !resource.NeedsWeapon(s.Player.Class) {
+		return false
+	}
+	wb := t.base(*worn)
+	if !loot.MeleeOneHand(db, wb) {
+		return false
+	}
+	for _, b := range db.Items {
+		if b == nil || b.Cost*gearPricePct/100+t.weaponReserve() > s.Player.Gold || !loot.MeleeOneHand(db, b) ||
+			weaponDamage(b) < weaponDamage(wb)+loot.MinMeleeGain || t.reject(s, g, b) != "" ||
+			b.ReqStr > s.Player.Strength || b.ReqDex > s.Player.Dexterity || b.LevelReq > s.Player.Level {
+			continue
+		}
+		return true
+	}
+	return false
 }
 
 // ShopUpgrades buys, from the open act's gear vendor, a better wearable for each worn slot and puts it on, as long as
@@ -1467,8 +1531,13 @@ func (t *Town) ShopUpgrades(ctx context.Context) (ShopUpgrade, error) {
 	if a == nil {
 		return out, ErrNotInTown
 	}
-	if s.Player.Gold <= reserve {
+	weaponVisit := t.weaponShopPossible(s)
+	if s.Player.Gold <= reserve && !weaponVisit {
 		return out, nil
+	}
+	if weaponVisit {
+		k := t.weaponKey(s)
+		t.weaponTried.Store(&k)
 	}
 	if err := t.h.CloseAll(ctx); err != nil {
 		return out, err
