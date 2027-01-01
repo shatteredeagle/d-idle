@@ -1,7 +1,7 @@
 ---
 id: TASK-76293
 title: 'decappend: ownscheck allows append-only dated lines in docs/decisions.md without allow-adr'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T18:46:00Z'
@@ -27,6 +27,7 @@ owns:
   - "docs/process/ownscheck.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 19:10'
 ---
 
 ## Description

@@ -434,6 +434,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a8e94ac47a 01-01 14:17 `Merge agent/decappend: Merge branch 'main' into decappend` (decappend)
+- b61d6493be 01-01 14:10 `Merge branch 'main' into decappend` (-)
 - d1732f5a69 01-01 13:59 `Merge agent/barbpoints: Merge branch 'main' into barbpoints` (barbpoints)
 - da5801706a 01-01 13:55 `Merge branch 'main' into barbpoints` (-)
 - 8d1f0559be 01-01 13:42 `Merge agent/lab-cards-2027-01-03: Merge branch 'main' into lab-cards-2027-01-03` (lab-cards-2027-01-03)
@@ -442,6 +444,4 @@
 - 18b7ce3897 01-01 13:29 `Merge branch 'main' into pgstatusfresh` (-)
 - b614e555b2 01-01 13:27 `Merge agent/hygwarn: Merge branch 'main' into hygwarn` (hygwarn)
 - 46cf3306aa 01-01 13:25 `Merge branch 'main' into hygwarn` (-)
-- 115cb7caf4 01-01 13:23 `Merge remote-tracking branch 'origin/main' into agent/lab-cards-2027-01-03` (-)
-- b1aff2b8b4 01-01 13:20 `Merge agent/verifyby: Merge branch 'main' into verifyby` (verifyby)
 <!-- statusgen:end -->
