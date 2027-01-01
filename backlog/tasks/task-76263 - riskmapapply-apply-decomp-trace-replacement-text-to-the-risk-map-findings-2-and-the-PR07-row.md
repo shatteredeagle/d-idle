@@ -18,10 +18,8 @@ no_milestone: "docs follow-up of the decomp traces"
 branch: agent/riskmapapply
 lane: next
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "docs only, nothing verified live. Files: docs/research/d2d-fidelity-riskmap.md (todo 26, line 127, line 137), docs/sme/d2decomped-findings-2.md (town portal row, MonEquip row), docs/research/fidelity-matrix.md (PR07, MA06). Map: mipct->riskmap todo 26 + findings-2 MonEquip row; umoddeath->riskmap todo 26 + line 127; tppos->riskmap 26/137 + findings-2 + PR07; immcap->MA06. Not landed: bossaura, ammomulti, opanim, hirelist2 trace, critd1. hire-list-once, shrine-roll-d4 propose text only for other files (pack-inventory, decomp-queue, shrine-trace), not applied."
 live_check: "none: docs only"
 started: 2026-12-31
 owns:
@@ -30,6 +28,7 @@ owns:
   - "docs/research/fidelity-matrix.md"
 exclusive: []
 contracts: []
+evidence: git diff; tools/preflight-local.sh; tools/prequeue.sh
 ---
 
 ## Description
@@ -40,8 +39,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Risk map todo 26, line 127 and line 137 carry the replacement text of mipct, tppos and umoddeath, each tagged with trace and V/S/U
-- [ ] #2 findings-2 rows for town portal and MonItemPercent updated from tppos and mipct
-- [ ] #3 fidelity matrix PR07 (tppos) and MA06 (immcap) updated, tags copied not upgraded
+- [x] #1 Risk map todo 26, line 127 and line 137 carry the replacement text of mipct, tppos and umoddeath, each tagged with trace and V/S/U
+- [x] #2 findings-2 rows for town portal and MonItemPercent updated from tppos and mipct
+- [x] #3 fidelity matrix PR07 (tppos) and MA06 (immcap) updated, tags copied not upgraded
 - [ ] #4 Live check: none: docs only (live check)
 <!-- AC:END -->
