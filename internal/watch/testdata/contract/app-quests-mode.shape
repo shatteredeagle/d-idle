@@ -1,0 +1,4 @@
+.mode:string
+.ok:bool
+.reason:string
+:object

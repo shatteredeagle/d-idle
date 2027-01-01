@@ -1,0 +1,7 @@
+.enabled:bool
+.minutes:number
+.parked:bool
+.parkedSince:string
+.remainingSec:number
+.schema:string
+:object

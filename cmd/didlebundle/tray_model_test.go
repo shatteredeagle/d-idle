@@ -328,9 +328,13 @@ func TestQuitStaysWhenStopFails(t *testing.T) {
 	a := &trayApp{D: d, Data: data, Grace: 1, OnExit: func() { exited = true }, After: func(time.Duration) <-chan time.Time { return fire }}
 	a.tr.begin(pendStop, d.clock())
 	done := make(chan struct{})
-	go func() { a.stopAndExit(context.Background(), []string{"stop"}); close(done) }()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go func() { a.stopAndExit(ctx, []string{"stop"}); close(done) }()
 	fire <- time.Time{} // the bounded wait ran out while the launcher still runs
 	<-done
+	cancel()
+	a.stopRun.Wait() // the abandoned stop run still writes into the data dir; join it before TempDir cleanup
 	if exited {
 		t.Fatal("the tray left although d.idle was still running")
 	}

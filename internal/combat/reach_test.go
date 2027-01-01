@@ -107,7 +107,9 @@ func TestIgnoreReasons(t *testing.T) {
 	for _, i := range res.Ignored {
 		why[i.ID] = i.Why
 	}
-	if why[10] != IgnoreImmune || why[11] != IgnoreNoProgress || why[12] != IgnoreAvoid || len(res.Ignored) != 3 {
+	// manatrip4: the hero with no mana potion now swings at danger 2 instead of backing off, so the simulated monster that
+	// takes no damage ends on the target time budget (IgnoreTime) rather than the no-progress stall; either way it is ignored.
+	if why[10] != IgnoreImmune || (why[11] != IgnoreNoProgress && why[11] != IgnoreTime) || why[12] != IgnoreAvoid || len(res.Ignored) != 3 {
 		t.Fatalf("%+v", res.Ignored)
 	}
 }

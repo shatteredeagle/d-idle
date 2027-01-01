@@ -1,0 +1,1165 @@
+# CHANGELOG lines merged in 2026-11
+
+> status: moved here from CHANGELOG.md by tools/sharedgen/sharedgen.py (changelogprune); generated, do not edit.
+
+- bundledrill2: fill drill answers (TASK-1420) <!--sg:agent/bundledrill2-->
+- Merge branch 'main' into sorcproof4 <!--sg:agent/sorcproof4-->
+- Merge branch 'main' into respec5 <!--sg:agent/respec5-->
+- Merge branch 'main' into respec4 <!--sg:agent/respec4-->
+- Merge branch 'main' into winwatchdog <!--sg:agent/winwatchdog-->
+- Merge branch 'main' into respec3b <!--sg:agent/respec3b-->
+- respec2b: card branch key, design doc section 10 <!--sg:agent/respec2b-->
+- respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why) <!--sg:agent/respec1b-->
+- Merge branch 'main' into cardsweep3b <!--sg:agent/cardsweep3b-->
+- respecgate2: gold respec has no unlock gate (design section 8) <!--sg:agent/respecgate2-->
+- Merge branch 'main' into respecgold <!--sg:agent/respecgold-->
+- Merge branch 'main' into adrindex <!--sg:agent/adrindex-->
+- Merge branch 'main' into lanefilter <!--sg:agent/lanefilter-->
+- cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md <!--sg:agent/cardsweep2-->
+- standaloneadr: ADR 0032 stand-alone app and respec decisions <!--sg:agent/standaloneadr-->
+- forkciwin: card branch key <!--sg:agent/forkciwin-->
+- respecdesign: card result <!--sg:agent/respecdesign-->
+- Merge branch 'main' into ctrlauncher <!--sg:agent/ctrlauncher-->
+- Merge branch 'main' into bundledocs <!--sg:agent/bundledocs-->
+- forkci2: fork CI diagnosis round 2 <!--sg:agent/forkci2-->
+- Merge branch 'main' into bundlefix <!--sg:agent/bundlefix-->
+- Merge branch 'main' into winport <!--sg:agent/winport-->
+- bundlestack: card result <!--sg:agent/bundlestack2-->
+- Merge branch 'main' into bundle2b <!--sg:agent/bundle2b-->
+- forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
+- bundle1b: card branch key follows the branch <!--sg:agent/bundle1b-->
+- patchsrc: where the 1.14d patch comes from (TASK-1412) <!--sg:agent/patchsrc-->
+- licchk: licence checklist for the standalone bundle (TASK-1408) <!--sg:agent/licchk-->
+- standalone: research doc, one stand-alone d.idle app without a container <!--sg:agent/standalone-->
+- Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too <!--sg:agent/questpoints-->
+- Merge branch 'main' into pickitfix <!--sg:agent/pickitfix-->
+- Merge branch 'main' into sorcstd <!--sg:agent/sorcstd-->
+- Merge branch 'main' into oq-gear <!--sg:agent/oq-gear-->
+- Merge branch 'main' into oq-mechanics <!--sg:agent/oq-mechanics-->
+- Merge branch 'main' into oq-safety <!--sg:agent/oq-safety-->
+- Merge branch 'main' into guidefix-dru-nec <!--sg:agent/guidefix-dru-nec-->
+- Merge branch 'main' into catalog <!--sg:agent/catalog-->
+- Merge branch 'main' into guidefix-pal-bar <!--sg:agent/guidefix-pal-bar-->
+- Merge branch 'main' into guidefix-ama-ass <!--sg:agent/guidefix-ama-ass-->
+- Merge branch 'main' into builds-ama-ass-bar <!--sg:agent/builds-ama-ass-bar-->
+- Merge branch 'main' into builds-sor-pal <!--sg:agent/builds-sor-pal-->
+- Merge branch 'main' into builds-dru-nec <!--sg:agent/builds-dru-nec-->
+- Merge branch 'main' into guides-general <!--sg:agent/guides-general-->
+- Merge branch 'main' into guides-dru-nec <!--sg:agent/guides-dru-nec-->
+- Merge branch 'main' into guides-pal-bar <!--sg:agent/guides-pal-bar-->
+- Merge branch 'main' into guides-ama-ass <!--sg:agent/guides-ama-ass-->
+- Merge branch 'main' into nolocks <!--sg:agent/nolocks-->
+- Merge branch 'main' into hammerunlock <!--sg:agent/hammerunlock-->
+- sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30 <!--sg:agent/sorcguides-->
+- buildguides: community build answers for 1.14d Normal to clvl 30 <!--sg:agent/buildguides-->
+- l1vs864: L1 versus upstream PR 864 overlap note <!--sg:agent/l1vs864-->
+- hammerorder: tick card DoD <!--sg:agent/hammerorder-->
+- Merge branch 'main' into pointsbusy <!--sg:agent/pointsbusy-->
+- Merge branch 'main' into linkwait <!--sg:agent/linkwait-->
+- Merge branch 'main' into sorcfloor <!--sg:agent/sorcfloor-->
+- Merge branch 'main' into earlydeath13 <!--sg:agent/earlydeath13-->
+- Merge branch 'main' into linkfork <!--sg:agent/linkfork-->
+- Merge branch 'main' into pal12deaths <!--sg:agent/pal12deaths-->
+- Merge branch 'main' into manakit <!--sg:agent/manakit-->
+- Merge branch 'main' into hammernocast <!--sg:agent/hammernocast-->
+- Merge branch 'main' into paladintomefix <!--sg:agent/paladintomefix-->
+- Merge branch 'main' into dpneed <!--sg:agent/dpneed-->
+- Merge branch 'main' into routeban <!--sg:agent/routeban-->
+- Merge branch 'main' into groom <!--sg:agent/groom-->
+- Merge branch 'main' into vaultfilterreset <!--sg:agent/vaultfilterreset-->
+- Merge branch 'main' into fix14c <!--sg:agent/fix14c-->
+- Merge branch 'main' into sorcplateau <!--sg:agent/sorcplateau-->
+- Merge branch 'main' into boltline <!--sg:agent/boltline-->
+- Merge branch 'main' into paladinstall <!--sg:agent/paladinstall-->
+- Merge branch 'main' into sorcrerun <!--sg:agent/sorcrerun-->
+- onboardroute: serve the tour files and fix children.find <!--sg:agent/onboardroute-->
+- Merge branch 'main' into skb-sorc-lightning-plans <!--sg:agent/skb-sorc-lightning-plans-->
+- Merge branch 'main' into dlvmark <!--sg:agent/dlvmark-->
+- Merge branch 'main' into donesweep <!--sg:agent/donesweep-->
+- Merge branch 'main' into tomeid <!--sg:agent/tomeid-->
+- Merge branch 'main' into cardsweep <!--sg:agent/cardsweep-->
+- Merge branch 'main' into skb-sorc-lightning <!--sg:agent/skb-sorc-lightning-->
+- Merge branch 'main' into zealdiff <!--sg:agent/zealdiff-->
+- Merge branch 'main' into twinsafe-card <!--sg:agent/twinsafe-card-->
+- Merge branch 'main' into vaultdim <!--sg:agent/vaultdim-->
+- Merge branch 'main' into thornsrow <!--sg:agent/thornsrow-->
+- skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables <!--sg:agent/skb-paladin-dead-->
+- Merge branch 'main' into revealonce <!--sg:agent/revealonce-->
+- vaultart: gofmt <!--sg:agent/vaultart-->
+- Merge branch 'main' into paladinrerun <!--sg:agent/paladinrerun-->
+- vaultflip4: canary window clean <!--sg:agent/vaultflip4-->
+- loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures <!--sg:agent/loadoutlanes-->
+- Merge branch 'main' into plateau2 <!--sg:agent/plateau2-->
+- Merge branch 'main' into ladderlive <!--sg:agent/ladderlive-->
+- Merge branch 'main' into prfinal2 <!--sg:agent/prfinal2-->
+- Merge branch 'main' into loadoutui <!--sg:agent/loadoutui-->
+- revealanim: reduced-motion rule in the layer stylesheet <!--sg:agent/revealanim-->
+- vaultflip: Questy window closed clean <!--sg:agent/vaultflip3-->
+- prfinal: PR texts match the final tips, WARN answers, presubmit method <!--sg:agent/prfinal-->
+- flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout) <!--sg:agent/flipprobe-->
+- backlogutil: prio_sync after rebase <!--sg:agent/backlogutil-->
+- Merge branch 'main' into ladderdraft <!--sg:agent/ladderdraft-->
+- Merge branch 'main' into imgroll4d <!--sg:agent/imgroll4d-->
+- Merge branch 'main' into modapiissue <!--sg:agent/modapiissue-->
+- guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard <!--sg:agent/guardallow-->
+- vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result <!--sg:agent/vaultclear-->
+- Merge branch 'main' into vaultglue <!--sg:agent/vaultglue-->
+- Merge branch 'main' into sorccards <!--sg:agent/sorccards-->
+- sorcstall: task card TASK-1325 and levelplan3 section 10 <!--sg:agent/sorcstall-->
+- Merge branch 'main' into sorcproof2 <!--sg:agent/sorcproof2-->
+- Merge branch 'main' into vaultcubedrawer <!--sg:agent/vaultcubedrawer-->
+- Merge branch 'main' into vaultfilterbase <!--sg:agent/vaultfilterbase-->
+- TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test <!--sg:agent/levelplateau-->
+- Merge branch 'main' into upstreamprs <!--sg:agent/upstreamprs-->
+- Merge branch 'main' into paladinlate <!--sg:agent/paladinlate-->
+- vaultrecipes: build the lock icon without an HTML sink (uilint) <!--sg:agent/vaultrecipes-->
+- Merge branch 'main' into wireframekey <!--sg:agent/wireframekey-->
+- Merge branch 'main' into diffreadygrad <!--sg:agent/diffreadygrad-->
+- Merge branch 'main' into skp-paladin <!--sg:agent/skp-paladin-->
+- Merge branch 'main' into breakerdrop <!--sg:agent/breakerdrop-->
+- Merge branch 'main' into skillmatrix <!--sg:agent/skillmatrix-->
+- Merge branch 'main' into autoallocgrad <!--sg:agent/autoallocgrad-->
+- Merge branch 'main' into gradwave-quests <!--sg:agent/gradwave-quests-->
+- gradwave-combat: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-combat-->
+- gradwave-bot: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-bot-->
+- gradwave: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-->
+- darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286) <!--sg:agent/darkstatus-->
+- backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280) <!--sg:agent/backlogstates2-->
+- backlog: fill the milestone on task-1249 and task-1277 (check.py was failing) <!--sg:agent/milestonefix-->
+- Merge branch 'main' into fightrowdiag <!--sg:agent/fightrowdiag-->
+- Merge branch 'main' into milestones <!--sg:agent/milestones-->
+- Merge branch 'main' into backlogweb <!--sg:agent/backlogweb-->
+- Merge branch 'main' into boardfix2 <!--sg:agent/boardfix2-->
+- boardfix: card-first board, drift category E, reap_stale, In Progress triage <!--sg:agent/boardfix-->
+- backlogsync: set 31 merged cards Done, category B drift report <!--sg:agent/backlogsync-->
+- Merge branch 'main' into forkrebase3 <!--sg:agent/forkrebase3-->
+- Merge branch 'main' into forksyncdoc <!--sg:agent/forksyncdoc-->
+- upstreamindex: card result and criteria <!--sg:agent/upstreamindex-->
+- Merge branch 'main' into upstreamsync2 <!--sg:agent/upstreamsync2-->
+- wordsexec: gofmt test <!--sg:agent/wordsexec-->
+- darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean) <!--sg:agent/ledenable6-->
+- Merge branch 'main' into wordsui <!--sg:agent/wordsui-->
+- wordsreveal: the wire test clears the vault another test may have wired <!--sg:agent/wordsreveal-->
+- wordsdata: card result <!--sg:agent/wordsdata-->
+- Merge branch 'main' into tabsscen <!--sg:agent/tabsscen-->
+- fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235) <!--sg:agent/fromsave-->
+- Merge branch 'main' into imgroll3-cont2 <!--sg:agent/imgroll3-cont2-->
+- Merge remote-tracking branch 'origin/main' into agent/sorcproof <!--sg:agent/sorcproof-->
+- loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only) <!--sg:agent/loadoutapi-->
+- Merge branch 'main' into loadoutcore <!--sg:agent/loadoutcore-->
+- Merge branch 'main' into paladinpromote <!--sg:agent/paladinpromote-->
+- Merge branch 'main' into paladinproof <!--sg:agent/paladinproof-->
+- Merge branch 'main' into cubeui <!--sg:agent/cubeui-->
+- cubewire: card result and criteria <!--sg:agent/cubewire-->
+- cubeback: HasCube test, card result <!--sg:agent/cubeback-->
+- tabs-docs: fix card keys <!--sg:agent/tabsdocs-->
+- Merge branch 'main' into shopui <!--sg:agent/shopui-->
+- shopwire: docs/vault.md section, card result <!--sg:agent/shopwire-->
+- Merge branch 'main' into tabshop <!--sg:agent/tabshop-->
+- Merge branch 'main' into revealoverlay <!--sg:agent/revealoverlay-->
+- Merge branch 'main' into imgroll3-cont <!--sg:agent/imgroll3-cont-->
+- Merge branch 'main' into adr29 <!--sg:agent/adr29-->
+- tabui: asset budget for the tabs page, card result and ticks <!--sg:agent/tabui-->
+- Merge branch 'main' into forkintegrate <!--sg:agent/forkintegrate-->
+- Merge branch 'main' into tabwire <!--sg:agent/tabwire-->
+- Merge branch 'main' into tabapi <!--sg:agent/tabapi-->
+- Merge branch 'main' into forkcube <!--sg:agent/forkcube-->
+- Merge branch 'main' into tabstore <!--sg:agent/tabstore-->
+- Merge branch 'main' into filterscope <!--sg:agent/filterscope-->
+- appetite: pickup appetite band on wealth, town cost getters, GET /api/appetite <!--sg:agent/appetite-->
+- Merge branch 'main' into twinsafe <!--sg:agent/twinsafe-->
+- Merge branch 'main' into tabplace <!--sg:agent/tabplace-->
+- retiredfiles: owns dirs with slash <!--sg:agent/retiredfiles-->
+- Merge branch 'main' into lootstage1 <!--sg:agent/lootstage1-->
+- Merge branch 'main' into imgroll2 <!--sg:agent/imgroll2-->
+- layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main) <!--sg:agent/layoutgrad3-->
+- gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired) <!--sg:agent/gridgrad-->
+- hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap <!--sg:agent/hotkeyfix2-->
+- Merge branch 'main' into itemgen-g6 <!--sg:agent/itemgen-g6-->
+- mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) <!--sg:agent/mgmtgrad2-->
+- Merge branch 'main' into warpgrad <!--sg:agent/warpgrad-->
+- Merge branch 'main' into itemgen-fix3 <!--sg:agent/itemgen-fix3-->
+- Merge branch 'main' into navproof <!--sg:agent/navproof-->
+- inputminion-b: graduate input.planner, record the input.hotkeyMap finding <!--sg:agent/inputminion-->
+- Merge branch 'main' into itemgen-fix2 <!--sg:agent/itemgen-fix2-->
+- Merge branch 'main' into arbitergrad2 <!--sg:agent/arbitergrad2-->
+- Merge branch 'main' into loadoutspec2 <!--sg:agent/loadoutspec2-->
+- lootspec2: v1 spec revised to v2 (change map, superseded notes), card result <!--sg:agent/lootspec2-->
+- Merge branch 'main' into itemgen-fix1 <!--sg:agent/itemgen-fix1-->
+- Merge branch 'main' into itemgen-gaps <!--sg:agent/itemgen-gaps-->
+- Merge branch 'main' into admissiongrad2 <!--sg:agent/admissiongrad2-->
+- darklaunch: loot.rulesEngine, quests.layoutRead enabled <!--sg:agent/ledenable5-->
+- Merge branch 'main' into admissiondiff <!--sg:agent/admissiondiff-->
+- Merge branch 'main' into mgmtfix <!--sg:agent/mgmtfix-->
+- darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled <!--sg:agent/ledenable4-->
+- Merge branch 'main' into loadoutspec <!--sg:agent/loadoutspec-->
+- Merge branch 'main' into lootspec <!--sg:agent/lootspec-->
+- Merge branch 'main' into mgmtproof <!--sg:agent/mgmtproof-->
+- townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031) <!--sg:agent/townplanwaive-->
+- userlook: sweep, ADR 0031, rewrite open dark rows <!--sg:agent/userlook-->
+- plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed) <!--sg:agent/plannerclose-->
+- cuberetire: retire bot.cubeJobs and the bot's cube chore <!--sg:agent/cuberetire-->
+- zoneretire: card result and boxes <!--sg:agent/zoneretire-->
+- didleboot: check-now reads the two-column boot.pid (pid starttime) <!--sg:agent/adfix-->
+- Merge branch 'main' into imgroll <!--sg:agent/imgroll-->
+- darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled <!--sg:agent/ledenable3-->
+- Merge branch 'main' into herorebuild <!--sg:agent/herorebuild-->
+- legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162) <!--sg:agent/legit2-->
+- legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158) <!--sg:agent/legit1-->
+- decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved) <!--sg:agent/decisions-->
+- shimdeploy: how the boot-shim fix reaches containers (docs) <!--sg:agent/shimdeploy-->
+- specfix: owner answers folded into legit-hero and test-hero specs (docs) <!--sg:agent/specfix-->
+- d2tools: D2 tooling landscape (docs) <!--sg:agent/d2tools-->
+- herogen: legit hero generator plan and spec (docs) <!--sg:agent/herogen-->
+- ledger: town.plan enabled (clean window) <!--sg:agent/ledenable2-->
+- bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153) <!--sg:agent/bootpid-->
+- pal19: clone sandbox alias, provenance row, steps (docs, tools/flip) <!--sg:agent/pal19-->
+- herotpl: test-hero spec, templates, hero-kit tool (TASK-1150) <!--sg:agent/herotpl-->
+- qbackup: Questy-listing savesafe test, card TASK-1149 <!--sg:agent/qbackup-->
+- hero kit plan 2026-11-28 (docs) <!--sg:agent/herokit-->
+- autoalloc2: autoalloc scenarios fixed, five green (TASK-1147) <!--sg:agent/autoalloc2-->
+- ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144) <!--sg:agent/ownerdec-->
+- mergefix: preflight-local.sh for agents (TASK-1148) <!--sg:agent/mergefix-->
+- ledexec: retire 3 knobs, graduate paletteFeed and loot.vault, by_design for two rows (TASK-1146) <!--sg:agent/ledexec-->
+- fastlane: fast-lane policy, ship: on|dark card key (TASK-1145) <!--sg:agent/fastlane-->
+- sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip) <!--sg:agent/sandboxes-->
+- ledger review 2026-11-28 (docs) <!--sg:agent/ledgerrev-->
+- forka1: fork atomic-save notes (docs) <!--sg:agent/forka1-->
+- questyfresh: fresh Questy write-up and test-characters row (docs) <!--sg:agent/questyfresh-->
+- lab night results 2026-11-28c (docs, cards) <!--sg:agent/labops3-->
+- navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136) <!--sg:agent/navdodge-->
+- replan: poverty-mode level guard no longer cancels every tick (TASK-1143) <!--sg:agent/replan-->
+- clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137) <!--sg:agent/clsfix-->
+- zonek: hero k counts move time per kill (TASK-1135) <!--sg:agent/zonek-->
+- fix15: save repair not under a live game, hole hold bound, no-portal evidence, parked boss dungeon (TASK-1140) <!--sg:agent/fix15-->
+- morning briefing 2026-11-28 (docs) <!--sg:agent/morning-->
+- review 15: round-4 deploy readiness (docs) <!--sg:agent/rv6-->
+- road5: literal-count ratchet, gatemark, questspec pending coverage (TASK-1133) <!--sg:agent/road5-->
+- drv2: combat hold driver log, drill classification (TASK-1127) <!--sg:agent/drv2-->
+- dur2: Tyrael door finding (fork), npc_out_of_reach, board retry count (TASK-1126/1120) <!--sg:agent/dur2-->
+- forkreq: consolidated fork requests (docs) <!--sg:agent/forkreq-->
+- fix8b: missing combat profile, mana need (TASK-1117) <!--sg:agent/fix8b-->
+- savesafe: rolling character save backups, zero-byte restore, disk guard (TASK-1132) <!--sg:agent/savesafe-->
+- lab night results 2026-11-28b: reruns and ledger verdicts (docs) <!--sg:agent/labops2-->
+- fix14: round-3 HIGH fixes: boss-level kit, fighter reselect, hole hold, merc journal (TASK-1131) <!--sg:agent/fix14-->
+- sec2: scrub leaks (TASK-1125) <!--sg:agent/sec2-->
+- evid1: evidence logs (TASK-1118) <!--sg:agent/evid1-->
+- ledger: refusalPark and resumeAfterDeaths enabled (clean 2 h windows) <!--sg:agent/ledenable-->
+- flipfix2: sandbox aliases, flip status EST, graduate-list checks (TASK-1130) <!--sg:agent/flipfix2-->
+- review 14: round-3 review of merged work (docs) <!--sg:agent/rv5-->
+- zone5: zone prior capped by monster supply (supplyMinutes), caster archetype rows (TASK-1129) <!--sg:agent/zone5-->
+- sweep2: parked boss area, equip journal refuse, hand-in evidence, admission road floors (TASK-1128) <!--sg:agent/sweep2-->
+- ops2: watch cookie, smoke wiring (TASK-1116) <!--sg:agent/ops2-->
+- cls1: Druid and Barbarian (TASK-1111) <!--sg:agent/cls1-->
+- grad1: graduate bot.tickLogSec (TASK-1112) <!--sg:agent/grad1-->
+- cls2: Amazon and Assassin (TASK-1109) <!--sg:agent/cls2-->
+- ops4: backlog check fails invalid YAML cards, quote values, repair cards (TASK-1124) <!--sg:agent/ops4-->
+- sweep1: review sweep, consent fix (TASK-1122) <!--sg:agent/sweep1-->
+- live1: live log findings L1-L6 (TASK-1119) <!--sg:agent/live1-->
+- fix1b: vault equip by bytes etc (TASK-1114) <!--sg:agent/fix1b-->
+- nf3b: nav seam, mapKillErr, Approach field NPC (TASK-1104/1107) <!--sg:agent/nf3b-->
+- fix7b: arbiter fixes N1-N6 (TASK-1115) <!--sg:agent/fix7b-->
+- roadfresh: roadmap refresh (TASK-1123) <!--sg:agent/roadfresh-->
+- road4: d2shadow (TASK-1121) <!--sg:agent/road4-->
+- vault2: atomic Reserve, merc journal (TASK-1113) <!--sg:agent/vault2-->
+- nf1b: pre.bind and pre.summon (TASK-1105) <!--sg:agent/nf1b-->
+- nf2: flail hold and sweep in a cleared area let time pass (TASK-1103) <!--sg:agent/nf2-->
+- nf4: board restart scenario timing, town route reinsertion (TASK-1106/1108) <!--sg:agent/nf4-->
+- nf3: early road kit entry rule, unreachable goal searched once (TASK-1104/1107) <!--sg:agent/nf3-->
+- led1: dark ledger split: per-knob design files + runtime state outside git (TASK-1110) <!--sg:agent/led1-->
+- nf1: nav strip behind a sealed frontier pocket (TASK-1102) <!--sg:agent/nf1-->
+- fix8: build-table consistency check, capability facts, SelectProfile error, combat keys, traps list, mana_heavy in Normal (TASK-1097) <!--sg:agent/fix8-->
+- review 13: sandbox live log review (docs) <!--sg:agent/rv4-->
+- round-2 review C: security, PG, data, pipeline (docs) <!--sg:agent/rv3-->
+- round-2 review A: fix1 and fix2 (docs) <!--sg:agent/rv1-->
+- round-2 review B: fix3 and fix7 (docs) <!--sg:agent/rv2-->
+- fix4: scrubber, watch token redirect, difficulty go hero scope and expiry, flip container env, tail NUL, docker volumes doc (TASK-1100) <!--sg:agent/fix4-->
+- nightlog: overnight coordinator log (docs) <!--sg:agent/nightlog-->
+- labtriage: overnight lab triage, scenario marker fixes, 8 cards (TASK-1101..1108) <!--sg:agent/labtriage-->
+- fix6: ledger accounting, mandatory hero_profile, d2scenario smoke, stability view, pack room (TASK-1098) <!--sg:agent/fix6-->
+- fix2: board counters persist, rung-4 skip counts coded refusals only, resume tick for all goals, difficulty go consumed after the hop (TASK-1099) <!--sg:agent/fix2-->
+- fix7: arbiter low-life gate, Report, survive reads Safety, heartbeat, admission rows (TASK-1096) <!--sg:agent/fix7-->
+- fix1: item-flow journal, per-record in-flight 409, carry/stow intent, duplicate not filed (TASK-1095) <!--sg:agent/fix1-->
+- fix3: stance leave at low life, no-portal recovery exclusion, bandDrop keeps safe zones, driveAura, corpse reservation lapse (TASK-1094) <!--sg:agent/fix3-->
+- fable review 9 (docs) <!--sg:agent/fable-fr9-->
+- fable review 8 (docs) <!--sg:agent/fable-fr8-->
+- fable review 6 (docs) <!--sg:agent/fable-fr6-->
+- fable review 4 (docs) <!--sg:agent/fable-fr4-->
+- fable review 2 (docs) <!--sg:agent/fable-fr2-->
+- ledger: diffReadyV2 + advisor bundles on both sandboxes (re-flip) <!--sg:agent/ledger-bot-diffReadyV2-items-advisor-20261128-034138-->
+- fable review 5: dark ledger process (docs) <!--sg:agent/fable-fr5-->
+- fable review 1: item flows (docs) <!--sg:agent/fable-fr1-->
+- fable review 3: combat, nav, survival (docs) <!--sg:agent/fable-fr3-->
+- autoflip: plan/run/graduate-list tool (TASK-1092) <!--sg:agent/autoflip-->
+- darkthrottle: ledger cap, by_design status, flip_plan, sandbox-first doc (TASK-1091) <!--sg:agent/darkthrottle-->
+- pgfix: banked default hero profile, setup tags on blocked runs, hand skills in the point dump (TASK-1093) <!--sg:agent/pgfix-->
+- farmresetretire: bot.farmReset graduated to always-on, knob removed (TASK-1090) <!--sg:agent/farmresetretire-->
+- flipjson: flip.py parses the first JSON document of ops status --why <!--sg:agent/flipjson-->
+- xplostfalse: believe an xp fall only when repeated, relaunch-aware Save and Exit level, auto-start held-back reasons (TASK-1089) <!--sg:agent/xplostfalse-->
+- holereach: drop unreachable hole zones, hole fallback needs the kit (TASK-1088) <!--sg:agent/holereach-->
+- postdeploy2: second post-deploy audit (docs) <!--sg:agent/postdeploy2-->
+- townapply: SME town profile rows, beltSlots and tierFloor loader fields (TASK-1087) <!--sg:agent/townapply-->
+- smetown: SME advice on town supply profiles (TASK-765) <!--sg:agent/smetown-->
+- cardclose4: card status sync after the afternoon merges <!--sg:agent/cardclose4-->
+- devupdatefix: dev-update.sh local mode, per-run stage dir, host line (TASK-1086) <!--sg:agent/devupdatefix-->
+- questautovis: auto/waitingFor visible in ops, api and Return screen (TASK-1085) <!--sg:agent/questautovis-->
+- cellar3gate: leave the pocket through a click the mouth gate allows, coded no_path park (TASK-1084) <!--sg:agent/cellar3gate-->
+- chunkstart: why Questy chunks do not start (docs) <!--sg:agent/chunkstart-->
+- mercgold: dead merc with gold is a trip reason, no-merc and revive-off visibility (TASK-1083) <!--sg:agent/mercgold-->
+- auraflap: hold a crowd aura through the fight, shadow agree includes aura (TASK-1082) <!--sg:agent/auraflap-->
+- postdeploy: sandbox post-deploy audit (docs) <!--sg:agent/postdeploy-->
+- refusalpark: quests.refusalPark dark knob, refused_repeatedly park (TASK-1081) <!--sg:agent/refusalpark-->
+- recoverydeath: no-potion recovery farm picks the safest area below clvl 8 (TASK-1080) <!--sg:agent/recoverydeath-->
+- zonepace: lock lapses by time, zones far below the hero dropped (under bot.zoneModel) (TASK-1078) <!--sg:agent/zonepace-->
+- relaunches: relaunch reason log line + minute-line counters, refusal-storm top list (TASK-1079) <!--sg:agent/relaunches-->
+- tuningwrite: refuse tiny tuning writes, restore warn, flip verify hard-fails on zero bytes (TASK-1077) <!--sg:agent/tuningwrite-->
+- racefix: hand-in rebuilds the cached world before signalling done (TASK-1076) <!--sg:agent/racefix-->
+- denreward: hold every non-emergency trip while a quest reward is pending, nav.barracks-return scenario (TASK-880) <!--sg:agent/denreward-->
+- bsmprep: boardLegacy seam, boardSM removal plan, drill scenarios (TASK-983 prep) <!--sg:agent/bsmprep-->
+- docsweep: stale citations, roadmap refresh, 2 h wording <!--sg:agent/docsweep-->
+- combattelem: fight-end aim/stance/minion summaries, skill-id test (TASK-1073) <!--sg:agent/combattelem-->
+- nightcheck: night plan preflight script and corrected launch commands (TASK-1075) <!--sg:agent/nightcheck-->
+- mercaura: per-class per-difficulty merc aura data, HirePolicy takes the class (TASK-1074) <!--sg:agent/mercaura-->
+- combatscen2: eight combat drill scenarios (TASK-1072) <!--sg:agent/combatscen2-->
+- classapply: SME changes for Druid/Barbarian/Amazon/Assassin (War Cry kind, Exploding Arrow, Death Sentry key, Hurricane) <!--sg:agent/classapply-->
+- miscfix: card updates 604/856/880/330 (no Go change) <!--sg:agent/miscfix-->
+- smegaps: sourced resist floors, merc auras, FCR/FHR/FBR tables (docs/sme) <!--sg:agent/smegaps-->
+- deployplan: sandbox deploy runbook (docs) <!--sg:agent/deployplan-->
+- cardfix2: card hygiene redo, live-queue doc <!--sg:agent/cardfix2-->
+- questresume: park resume policy (dark), paused visibility, campaign counter, starved cause (TASK-1071) <!--sg:agent/questresume-->
+- gearcopy: gear scoring reads plandata tables, drifted copies deleted (TASK-1067) <!--sg:agent/gearcopy-->
+- flakearb: fix TestArbiterControlGoldFarmAndRecovery race (test starts in wrong area) (TASK-1068) <!--sg:agent/flakearb-->
+- fieldstate: return-to-field leg hands over to the fighter when hostiles are near (TASK-1070) <!--sg:agent/fieldstate-->
+- logsink: bot own rotating log file, ops log verb, docker log NUL root cause (TASK-1069) <!--sg:agent/logsink-->
+- sandboxlogs: sandbox log analysis (docs) <!--sg:agent/sandboxlogs-->
+- palapply: SME Paladin/Sorceress data changes (zeal table, Aim/Concentration, bands, mana_heavy) <!--sg:agent/palapply-->
+- townwire: /api/townplan wired, arbiter upkeep behind chores bit (TASK-1064) <!--sg:agent/townwire-->
+- smeothers: SME review of Druid, Barbarian, Amazon, Assassin (docs) <!--sg:agent/smeothers-->
+- cainflaky: cain.chain Paladin 11 flake diagnosis (docs) <!--sg:agent/cainflaky-->
+- rel012: unnumbered next-release draft notes (TASK-1066) <!--sg:agent/rel012-->
+- necroapply: SME Necromancer data changes (bonespear Teeth/Bone Spear points, mana_heavy, merc doc) <!--sg:agent/necroapply-->
+- town11: townLegacy seam for old town counters, deletion plan (TASK-764 partial) <!--sg:agent/town11-->
+- pgcards2: nightly run set, earned-hero tier, release-check (TASK-754/756 repo side) <!--sg:agent/pgcards2-->
+- smepal: SME Paladin and Sorceress review (docs) <!--sg:agent/smepal-->
+- onboardtour2: tour tips, Help sheet, Now line (TASK-48 partial) <!--sg:agent/onboardtour2-->
+- whirlscen: combat drill scenarios, pre.skills setup field (TASK-1065) <!--sg:agent/whirlscen-->
+- diffgo: go-difficulty ops verb, persisted go, Return screen button (TASK-1061) <!--sg:agent/diffgo-->
+- smenecro: SME Necromancer review (docs) <!--sg:agent/smenecro-->
+- diet: archive 5 finished research reports, docs diet rule (TASK-117/118) <!--sg:agent/diet-->
+- dlvwhirl: Whirlwind move row driver (TASK-734) <!--sg:agent/dlvwhirl-->
+- townrest: town plan view + /api/townplan (town9), arbiter upkeep source (town10 part), SME brief (town12) <!--sg:agent/townrest-->
+- necrocorpse2: opt-in CE1 Necromancer table + scenario pair, ticks (TASK-1016/803/802) <!--sg:agent/necrocorpse2-->
+- fliptool2: flip.py loads local.env itself, ledger commits on close/revert, unique branch names <!--sg:agent/fliptool2-->
+- ledger: stepExec enabled <!--sg:agent/ledgerenabled-->
+- diffready+diffbaal: readiness predicate, opt-in hop, Baal-dead reader (TASK-1058/1059) <!--sg:agent/diffready-->
+- ledger: stepExec trial row <!--sg:agent/ledgertrial-->
+- classkeys: main-attack hotkeys for all classes, profile skill check, merc aura note (TASK-1063) <!--sg:agent/classkeys-->
+- testerreport: scrubbed tester report bundle, first-session doc (TASK-27) <!--sg:agent/testerreport-->
+- closecards3: third card cleanup pass <!--sg:agent/closecards3-->
+- admit2: admission function shadow wiring, bot.admission knob (TASK-970 step 2) <!--sg:agent/admit2-->
+- fliptool: flip.py transport probe, --reflip, watcher heartbeat/unit, --commit-ledger (TASK-1062) <!--sg:agent/fliptool-->
+- statusrefresh: STATUS.md hand-written part rewritten (TASK-46) <!--sg:agent/statusrefresh-->
+- playsession: tools/play-session.sh one-command LAN session (TASK-43) <!--sg:agent/playsession-->
+- advisorwire: advisor lines on the Return screen (TASK-1060) <!--sg:agent/advisorwire-->
+- necroepic: Necromancer profiles/tables/policy rows, 24 scenarios, gap doc (TASK-942 AC1) <!--sg:agent/necroepic-->
+- agencydrive: fighter reads agency.DriveOf at planner mode 2 (TASK-984 AC2) <!--sg:agent/agencydrive-->
+- advisor1: runeword and cube advisor lines, items.advisor dark knob (TASK-991) <!--sg:agent/advisor1-->
+- countessnav: Tower Cellar 5 walk regression on two synthetic maps (TASK-766 AC3) <!--sg:agent/countessnav-->
+- dlvwave3: aim-corpse (TASK-728) + stance-pack, press, move-tele, move-melee (TASK-729..732) <!--sg:agent/dlvwave3-->
+- agencyp3: shared build file reader, kolbot importer, DriveOf (TASK-985, TASK-984 partial) <!--sg:agent/agencyp3-->
+- difftrans: difficulty transition design (docs) <!--sg:agent/difftrans-->
+- wpstep2: close TASK-716 card (fixed by TASK-770) <!--sg:agent/wpstep2-->
+- nightplan: lab night plan 2026-11-27 (docs) <!--sg:agent/nightplan-->
+- townguard: hand-over in the guard refusal, route path cost (TASK-1057) <!--sg:agent/townguard-->
+- inputl4: repair and menu-choose client verbs, pointer-call count CI check (TASK-988/989) <!--sg:agent/inputl4-->
+- act2chunks: Radament/cube/shaft/amulet/summoner chunks as step-executor data (TASK-1056) <!--sg:agent/act2chunks-->
+- town7: short-gold priority table as data + town8 stage 5 route stops (TASK-759/761) <!--sg:agent/town7-->
+- vaultpoll: cached vault poll, windowed query (TASK-1054) <!--sg:agent/vaultpoll-->
+- skillcapretire: retire resource.skillCapPerLevel (TASK-1055) <!--sg:agent/skillcapretire-->
+- bsmchk: questspec rules 12-14 (TASK-982) <!--sg:agent/bsmchk-->
+- closecards2: close/annotate stale cards (16 Done, 35 annotated) <!--sg:agent/closecards2-->
+- charmvault: charms recorded in the Vault, player Carry/Stow (TASK-1052) <!--sg:agent/charmvault-->
+- tyrael: Duriel Tyrael hand-in via field-NPC table (TASK-1053) <!--sg:agent/tyrael-->
+- darkflip: final dark queue flip list (docs) <!--sg:agent/darkflip-->
+- closecards: close verified merged cards, stale dependency fix <!--sg:agent/closecards-->
+- akarafix: hand-in queued/served logs, stale request drop, why-waiting reason (TASK-1051) <!--sg:agent/akarafix-->
+- mercvault: Equip on merc from the Vault (TASK-1049) <!--sg:agent/mercvault-->
+- charms: charm management design (docs) <!--sg:agent/charms-->
+- akarahand: hand-in click diagnosis (docs) <!--sg:agent/akarahand-->
+- fastflip: 2 h default flip window <!--sg:agent/fastflip-->
+- pgclock2: scripted taps, tick-based soak stop (TASK-738/739) <!--sg:agent/pgclock2-->
+- darkqueue: dark queue plan <!--sg:agent/darkqueue-->
+- act2drill6: docs <!--sg:agent/act2drill6-->
+- roadmap3: docs <!--sg:agent/roadmap3-->
+- dlvupkeep: TestBuffsStayUp offline uptime test (TASK-722 AC1) <!--sg:agent/dlvupkeep-->
+- town6b: stage 4 scenario live checklist (docs only) <!--sg:agent/town6b-->
+- Merge branch 'main' into hostilespin <!--sg:agent/hostilespin-->
+- Merge remote-tracking branch 'origin/main' into agent/featuresoak2 <!--sg:agent/featuresoak2-->
+- Merge branch 'main' into prereq <!--sg:agent/prereq-->
+- Merge branch 'main' into deploy94-ledger <!--sg:agent/deploy94-->
+- Merge remote-tracking branch 'origin/main' into agent/act2handin <!--sg:agent/act2handin-->
+- Merge branch 'main' into bossdone <!--sg:agent/bossdone-->
+- act2drill5: fifth Duriel run, lair entered and Duriel killed 3/3, blocked on the kill step <!--sg:agent/act2drill5-->
+- Merge branch 'main' into placefix <!--sg:agent/lairentry-->
+- Merge branch 'main' into pgselfcheck <!--sg:agent/pgselfcheck-->
+- Merge branch 'main' into stepexec1 <!--sg:agent/act2drill4-->
+- questpts: card owns as directories <!--sg:agent/questpts-->
+- Merge branch 'main' into placefix <!--sg:agent/placefix3-->
+- Merge branch 'main' into stepexec1 <!--sg:agent/act2drill3-->
+- palzeal: owns the leveler directory <!--sg:agent/palzeal-->
+- Merge branch 'main' into placefix <!--sg:agent/placefix2-->
+- act2drill2: card result for the Duriel rerun <!--sg:agent/act2drill2-->
+- Merge branch 'main' into dlv-aim-point <!--sg:agent/aimpoint-->
+- placefix: Duriel drills keep the Staff placeable; seven_tombs opens on the Staff made <!--sg:agent/placefix-->
+- Merge branch 'main' into skillhand <!--sg:agent/skillhand-->
+- Merge branch 'main' into stepexec1 <!--sg:agent/act2drill-->
+- Merge branch 'main' into upkeepcmp <!--sg:agent/upkeepcmp-->
+- casthold: card result and criteria <!--sg:agent/casthold-->
+- Merge branch 'main' into inputl3 <!--sg:agent/forkcaps-->
+- Merge branch 'main' into dlv-stance-army <!--sg:agent/stancearmy-->
+- Merge branch 'main' into pgpage <!--sg:agent/pgpage-->
+- Merge branch 'main' into auraupkeep <!--sg:agent/auraupkeep-->
+- Merge branch 'main' into dlv-cast-verbs <!--sg:agent/castverbs-->
+- Merge branch 'main' into pghero <!--sg:agent/pghero-->
+- Merge branch 'main' into dlv-mark <!--sg:agent/mark-->
+- Merge branch 'main' into faultstall <!--sg:agent/faultstall-->
+- Merge branch 'main' into pgprov <!--sg:agent/pgprov2-->
+- Merge branch 'main' into featuresoak <!--sg:agent/featuresoak-->
+- Merge branch 'main' into deploy88-ledger <!--sg:agent/deploy88-->
+- Merge branch 'main' into arbloop <!--sg:agent/arbloop-->
+- Merge branch 'main' into necroteeth <!--sg:agent/necroteeth-->
+- Merge branch 'main' into dlv-upkeep-minions <!--sg:agent/minions-->
+- Merge branch 'main' into inputl3 <!--sg:agent/inputl3-->
+- Merge branch 'main' into pgstability <!--sg:agent/pgstability-->
+- Merge branch 'main' into town6 <!--sg:agent/town6-->
+- Merge branch 'main' into dlv-upkeep-state <!--sg:agent/upkeep-->
+- Merge branch 'main' into proptest1 <!--sg:agent/proptest1-->
+- Merge branch 'main' into sellsnap <!--sg:agent/sellsnap-->
+- Merge branch 'main' into townflip <!--sg:agent/townflip-->
+- ticklog: tests, ledger row, knob doc, design doc, card <!--sg:agent/ticklog-->
+- Merge branch 'main' into savefix <!--sg:agent/savefix-->
+- loophang: the d2bot watchdog counts kills, xp and levels as a heartbeat (a long Den clear was restarted after 613 s) <!--sg:agent/loophang-->
+- cardsync: task card and stale In Progress cards back to Proposed <!--sg:agent/cardsync-->
+- Merge branch 'main' into actpanel <!--sg:agent/actpanel-->
+- Merge branch 'main' into ledgerflips <!--sg:agent/ledgerflips-->
+- dedupdata: rule page, card, knobdump write fix <!--sg:agent/dedupdata-->
+- arbiter doc: Questy 2026-11-26 cases <!--sg:agent/toolstrade92-->
+- autorevert4: flip writes via base64 argument, checks size and sha, reads back before any restart <!--sg:agent/autorevert4-->
+- Merge branch 'main' into toolstrade90 <!--sg:agent/toolstrade90-->
+- Merge branch 'main' into autorevert1 <!--sg:agent/autorevert3-->
+- Merge branch 'main' into speedreview <!--sg:agent/speedreview-->
+- Merge origin/main <!--sg:agent/toolstrade89-->
+- autorevert2: card result <!--sg:agent/autorevert2-->
+- no-earn soft invariant (5 min without xp, kills or gold, area changes do not count); the quest-walk kit rule never closes the first field <!--sg:agent/toolstrade88-->
+- Merge origin/main into act2temple (admission rows reconciled) <!--sg:agent/act2temple-->
+- Merge branch 'main' into necrocaps <!--sg:agent/necro2e-->
+- Merge branch 'main' into necromercrogue <!--sg:agent/necro2d-->
+- Merge branch 'main' into necrofloors <!--sg:agent/necro2c-->
+- Merge branch 'main' into hotkeydrift <!--sg:agent/necro2b-->
+- Merge branch 'main' into necrosummoninv <!--sg:agent/necro2a-->
+- Merge branch 'main' into aura2b <!--sg:agent/aura2b-->
+- Merge branch 'main' into toolstrade87 <!--sg:agent/toolstrade87-->
+- d2scenario invariants soft in drills; act2strong kit; matrix note 80 <!--sg:agent/qd28-->
+- Merge branch 'main' into toolstrade86 <!--sg:agent/toolstrade86-->
+- Merge branch 'main' into aura2c <!--sg:agent/aura2c-->
+- Merge branch 'main' into aura2d <!--sg:agent/aura2d-->
+- Merge branch 'main' into stepexec2 <!--sg:agent/stepexec2-->
+- Merge branch 'main' into incident2 <!--sg:agent/incident2-->
+- Merge branch 'main' into arbfam <!--sg:agent/arbfam4-->
+- Merge branch 'main' into aura2a <!--sg:agent/aura2a-->
+- Merge branch 'main' into auralive <!--sg:agent/auralive-->
+- Merge branch 'main' into act345map <!--sg:agent/act345map-->
+- Merge branch 'main' into act2plan <!--sg:agent/act2plan-->
+- Merge branch 'main' into classorder <!--sg:agent/classorder-->
+- Merge branch 'main' into auraaudit <!--sg:agent/auraaudit-->
+- Merge branch 'main' into roadmap2 <!--sg:agent/roadmap2-->
+- Merge branch 'main' into smeaura <!--sg:agent/smeaura-->
+- Merge branch 'main' into whynot1 <!--sg:agent/whynot1-->
+- arbfam entry 1: chores and claim outcome cases, docs, card <!--sg:agent/arbfam1-->
+- Merge origin/main <!--sg:agent/toolstrade85-->
+- Merge branch 'main' into toolstrade84 <!--sg:agent/toolstrade84-->
+- Merge branch 'main' into faultsoak <!--sg:agent/faultsoak-->
+- Merge branch 'main' into outcome-explain-ring <!--sg:agent/outcomes2g-->
+- Merge branch 'main' into outcome-hub-wording <!--sg:agent/outcomes2f-->
+- Merge branch 'main' into outcome-kit-gate <!--sg:agent/outcomes2e-->
+- Merge branch 'main' into thrgov <!--sg:agent/thrgov-->
+- Merge branch 'main' into outcome-park-step <!--sg:agent/outcomes2d-->
+- Merge branch 'main' into arbmig <!--sg:agent/arbmig3-->
+- Merge branch 'main' into outcome-task-step <!--sg:agent/outcomes2c-->
+- Merge branch 'main' into outcome-route-guard <!--sg:agent/outcomes2b-->
+- Merge branch 'main' into arbmig <!--sg:agent/arbmig2-->
+- stepexec1: gofmt <!--sg:agent/stepexec1-->
+- outcome-travel-gate: gate refusals typed, no-scroll walk home not cancelled by portal verdicts <!--sg:agent/outcomes2a-->
+- admit1: old judges read floors from admission.json, design doc, card <!--sg:agent/admit1-->
+- arbmig: task card owns for the P6 stages <!--sg:agent/arbmig1-->
+- mode-no-exit fires on no progress (xp, kills, gold, area), not on elapsed time; parked heroes do not count for xp-frozen and refusal-storm <!--sg:agent/toolstrade82-->
+- Merge branch 'main' into toolstrade81 <!--sg:agent/toolstrade81-->
+- d2scenario: hard invariant hits turn a run red (data list); faultsoak design notes; matrix 78-79 <!--sg:agent/qd27-->
+- Merge branch 'main' into toolstrade80 <!--sg:agent/toolstrade80-->
+- Merge branch 'main' into autorevert1 <!--sg:agent/autorevert1-->
+- Merge branch 'main' into incident1 <!--sg:agent/incident1-->
+- Merge origin/main into toolstrade79 <!--sg:agent/toolstrade79-->
+- Merge branch 'main' into toolstrade78 <!--sg:agent/toolstrade78-->
+- reflex1d: hard-cancel wait uses a timer, not Clock.Sleep (flaky reaction test) <!--sg:agent/reflex1d-->
+- Merge branch 'main' into explain1 <!--sg:agent/explain1-->
+- cardclose2: close 7 merged cards (954, 966 by catch-up; 953, 955, 959, 962, 934 by hand) <!--sg:agent/cardclose2-->
+- reflex1c: reflex drink without cancelling the action, hard-cancel deadline <!--sg:agent/reflex1c-->
+- reflex1b: town chores verify in town before each step; guard aborts chores outside town <!--sg:agent/reflex1b-->
+- Merge branch 'main' into decisions1 <!--sg:agent/decisions1-->
+- Merge branch 'main' into fableroadmap <!--sg:agent/fableroadmap-->
+- Merge branch 'main' into backlogplan <!--sg:agent/backlogplan-->
+- reflex1a: safety latency measure (minute line, autopsy) and T6 cancel test <!--sg:agent/reflex1-->
+- Merge branch 'main' into toolstrade77 <!--sg:agent/toolstrade77-->
+- Merge branch 'main' into outcome1 <!--sg:agent/outcome1-->
+- Merge branch 'main' into invmon <!--sg:agent/invariants-->
+- herorecord: record the live Paladin hero in the epic pages <!--sg:agent/herorecord-->
+- Merge branch 'main' into darklaunch <!--sg:agent/darklaunch-->
+- combat: a living hero at life 0 drinks (live Questy death 2026-11-26), Smith row kit, matrix 76-77 <!--sg:agent/qd26-->
+- Merge branch 'main' into epiccards <!--sg:agent/epiccards-->
+- Merge origin/main <!--sg:agent/qd25-->
+- toolstrade76: the poverty advice asks the town for what its sell chore sells (advice counted 4, the chore sold 0) <!--sg:agent/toolstrade76-->
+- cardcatchup: mark 224 merged cards Done <!--sg:agent/cardcatchup-->
+- toolstrade75: a portal that drops into a stale pack is not taken, the corpse run is exempt from the early road, the Dark Wood wants 180 life (melee) / 100 (caster) <!--sg:agent/toolstrade75-->
+- toolstrade74: the early road is a Ready hold of the step into the Dark Wood (a chores trip for the kit), not a strike at the hop (Cain scroll parked as too weak) <!--sg:agent/toolstrade74-->
+- Merge branch 'main' into toolstrade73 <!--sg:agent/toolstrade73-->
+- Merge branch 'main' into toolstrade72 <!--sg:agent/toolstrade72-->
+- Merge branch 'main' into toolstrade71 <!--sg:agent/toolstrade71-->
+- Merge branch 'main' into toolstrade70 <!--sg:agent/toolstrade70-->
+- Merge origin/main into toolstrade69 (knobs.md regenerated) <!--sg:agent/toolstrade69-->
+- Merge origin/main into toolstrade67 (knobs.md regenerated) <!--sg:agent/toolstrade67-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/qd24-->
+- Merge branch 'main' into toolstrade66 <!--sg:agent/toolstrade66-->
+- Merge branch 'main' into toolstrade-ci <!--sg:agent/toolstrade-ci-->
+- Merge branch 'main' into checkpoint1 <!--sg:agent/checkpoint1-->
+- toolstrade68: ADR 0011 amended (user decision 2026-11-25): floor-only chunks wall at quests.legacyWall <!--sg:agent/toolstrade68-->
+- dangerproto: task result <!--sg:agent/dangerproto-->
+- Merge branch 'main' into toolstrade64 <!--sg:agent/toolstrade64-->
+- Merge branch 'main' into equipv2b <!--sg:agent/equipv2b-->
+- toolstrade63: two repairs that leave an item as it was before it stops counting; the sum is read before the click <!--sg:agent/toolstrade63-->
+- devp30 sandbox note: fork rebase round 20261125 (docs only) <!--sg:agent/devp30doc-->
+- Merge branch 'main' into toolstrade62 <!--sg:agent/toolstrade62-->
+- equipv2: task card (allow-adr), result line <!--sg:agent/equipv2-->
+- toolstrade61: the corpse test reads its click counter atomically (a data race under -race) <!--sg:agent/toolstrade61-->
+- Merge branch 'main' into vaultequip5 <!--sg:agent/vaultequip5-->
+- Merge branch 'main' into vaultequip4 <!--sg:agent/vaultequip4-->
+- Merge branch 'main' into toolstrade60 <!--sg:agent/toolstrade60-->
+- Merge branch 'main' into toolstrade59 <!--sg:agent/toolstrade59-->
+- vaultequip3: identify the unit before the wear (the real check refuses unidentified items); backpack creates run before a full stash halts the queue <!--sg:agent/vaultequip3-->
+- toolstrade56: the route guard reads the boss kit: a test that 7 healing holds the Andariel road and 8 opens it <!--sg:agent/toolstrade58-->
+- Merge branch 'main' into toolstrade56 <!--sg:agent/toolstrade56-->
+- toolstrade55: a stale-pack hold does not send a board chunk's trip home to the first field <!--sg:agent/toolstrade55-->
+- toolstrade54: a click the mouth gate keeps holding blocks that spot for planning (Catacombs 4: 215 rounds toward the stairs); lair grid fixture <!--sg:agent/toolstrade54-->
+- Merge branch 'main' into toolstrade53 <!--sg:agent/toolstrade53-->
+- toolstrade52: a trip the field gate redirected walks back instead of taking the portal into the lair; a wrong-level portal landing ends the wait at once <!--sg:agent/toolstrade52-->
+- toolstrade51: tries of unreachable doors are forgiven once a door opens (Catacombs 2: two doors in a row), live-grid fixture <!--sg:agent/toolstrade51-->
+- toolstrade50: card, probes <!--sg:agent/toolstrade50-->
+- Merge branch 'main' into toolstrade49 <!--sg:agent/toolstrade49-->
+- Merge branch 'main' into toolstrade48 <!--sg:agent/toolstrade48-->
+- toolstrade47: lab hop scenarios for the Andariel route (Cathedral to Catacombs 4) <!--sg:agent/toolstrade47-->
+- toolstrade46: the unproven strip toward a neighbour looks inward past a wall edge (Inner Cloister to Cathedral), lab scenario <!--sg:agent/toolstrade46-->
+- Merge origin/main <!--sg:agent/qd23-->
+- Merge branch 'main' into toolstrade45 <!--sg:agent/toolstrade45-->
+- Merge branch 'main' into pipefix2 <!--sg:agent/pipefix2-->
+- Merge branch 'main' into pipefix1 <!--sg:agent/pipefix1-->
+- fidbatch: PR body edits from the second verifier, test_two_hands_blow issue draft <!--sg:agent/fidbatch4-->
+- Merge branch 'main' into fidbatch <!--sg:agent/fidbatch3-->
+- vaultcompare: no !important (uilint) <!--sg:agent/vaultcompare-->
+- pipeline audit 2026-11-24 (docs only) <!--sg:agent/pipelineaudit-->
+- stepcat verdicts split into per-group files; merge-conflict guidance <!--sg:agent/noconflict-->
+- toolstrade44: the vault poll timing ceiling is skipped under -race (the gate failure was this, not a data race) <!--sg:agent/toolstrade44-->
+- Merge branch 'main' into fidbatch <!--sg:agent/fidbatch2-->
+- qdmatrix: notes 59 to 62 (Golden Bird GREEN, Harrogath gate, Duriel staff verbs and tomb scan), verdicts, deploy list <!--sg:agent/qd21-->
+- Merge branch 'main' into toolstrade43 <!--sg:agent/toolstrade43-->
+- toolstrade42: Andariel gate carries the Barracks floor, card <!--sg:agent/toolstrade42-->
+- qdmatrix: notes 55 to 58 (Blade, Acts 4 and 5, devp27 smoke), verdicts, deploy list <!--sg:agent/qd20-->
+- Merge branch 'main' into toolstrade41 <!--sg:agent/toolstrade41-->
+- Merge branch 'main' into fidbatch <!--sg:agent/fidbatch-->
+- Merge origin/main <!--sg:agent/qd19-->
+- flip: verdicts after toolstrade40 <!--sg:agent/flip-->
+- Merge branch 'main' into redsteps <!--sg:agent/redsteps-->
+- toolstrade40: a chunk queued behind a fight holds the level goal in its area <!--sg:agent/toolstrade40-->
+- necrosteps: verdicts and catalogue <!--sg:agent/necrosteps-->
+- stage2c: stage 2b and 3 reruns, drill doc section 17 <!--sg:agent/stage2c-->
+- toolstrade39: bold dial pools k of visited zones for unvisited ones (Tower Cellars were rejected by the hero k clamp) <!--sg:agent/toolstrade39-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/qd18-->
+- Merge branch 'main' into vaultperf <!--sg:agent/vaultperf-->
+- Merge branch 'main' into toolstrade38 <!--sg:agent/toolstrade38-->
+- Merge branch 'main' into toolstrade37 <!--sg:agent/toolstrade37-->
+- Merge branch 'main' into toolstrade35 <!--sg:agent/toolstrade35-->
+- Merge branch 'main' into toolstrade34 <!--sg:agent/toolstrade34-->
+- Merge branch 'main' into stepgrounds <!--sg:agent/stepgrounds-->
+- Merge branch 'main' into toolstrade33 <!--sg:agent/toolstrade33-->
+- Merge branch 'main' into malus2 <!--sg:agent/malus2-->
+- toolstrade32: round 30, alloc lines, life arithmetic, xp options <!--sg:agent/toolstrade32-->
+- Merge branch 'main' into toolstrade30 <!--sg:agent/toolstrade30-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/qd16-->
+- Merge branch 'main' into toolstrade29 <!--sg:agent/toolstrade29-->
+- malus: card and drill doc section 15 <!--sg:agent/malus-->
+- questdrill: the Smith drill with layoutRead and the sandbox knobs <!--sg:agent/qd14-->
+- d2bot: live waypoint bits are read without a save; objectlist probe <!--sg:agent/qd15-->
+- Merge branch 'main' into handin <!--sg:agent/handin-->
+- toolstrade28: board floor of the Barracks in the same data as the Summoner's, one test <!--sg:agent/toolstrade28-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/qd13-->
+- toolstrade27: town portal crossings are no map edges, Barracks numbers <!--sg:agent/toolstrade27-->
+- routes3: delete unused GET /api/bestiary, /api/atlas, /api/unlocks (user approved 2026-11-23); engine kept, guard test added <!--sg:agent/routes3-->
+- E11a2: needs-you list grows, alerts badge opens Settings Alerts, real page-scroll must-fail fixture, guards for stream layout and senses_units.js <!--sg:agent/e11a2-->
+- Merge branch 'main' into e11a <!--sg:agent/e11a-->
+- ADR 0030 operator quest control; ADR 0029 amended for vault sell credit <!--sg:agent/adrs-->
+- Merge branch 'main' into toolstrade26 <!--sg:agent/toolstrade26-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill12-->
+- Merge branch 'main' into toolstrade25 <!--sg:agent/toolstrade25-->
+- toolstrade24: merge main <!--sg:agent/toolstrade24-->
+- toolstrade23: lab notes round 22 <!--sg:agent/toolstrade23-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill10-->
+- toolstrade22: basic scenario with Light potions, merc verb request <!--sg:agent/toolstrade22-->
+- Merge branch 'main' into toolstrade21 <!--sg:agent/toolstrade21-->
+- Merge branch 'main' into uikeys <!--sg:agent/uikeys-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill9-->
+- Merge branch 'main' into toolstrade20 <!--sg:agent/toolstrade20-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill8-->
+- Merge branch 'main' into uibudget <!--sg:agent/uibudget-->
+- Merge branch 'main' into stage23 <!--sg:agent/stage23-->
+- Merge branch 'main' into toolstrade19 <!--sg:agent/toolstrade19-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill7-->
+- Merge branch 'main' into uia11y <!--sg:agent/uia11y-->
+- toolstrade18: lab notes round 17 <!--sg:agent/toolstrade18-->
+- Merge branch 'main' into toolstrade17 <!--sg:agent/toolstrade17-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill6-->
+- Merge branch 'main' into toolstrade16 <!--sg:agent/toolstrade16-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill5-->
+- Merge branch 'main' into uifit4 <!--sg:agent/uifit4-->
+- Merge branch 'main' into stage1doc <!--sg:agent/stage1doc-->
+- Merge branch 'main' into toolstrade15 <!--sg:agent/toolstrade15-->
+- Merge branch 'main' into stage1fix <!--sg:agent/barrret-->
+- Merge branch 'main' into uifit3 <!--sg:agent/uifit3-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill4-->
+- Merge branch 'main' into uiloot <!--sg:agent/uiloot-->
+- Merge branch 'main' into toolstrade14 <!--sg:agent/toolstrade14-->
+- Merge branch 'main' into uichars <!--sg:agent/uichars-->
+- Merge branch 'main' into toolstrade13 <!--sg:agent/toolstrade13-->
+- Merge branch 'main' into uifit2 <!--sg:agent/uifit2-->
+- Merge branch 'main' into stage1b <!--sg:agent/stage1b-->
+- Merge branch 'main' into opsquest4 <!--sg:agent/opsquest4-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill2-->
+- Merge branch 'main' into toolstrade11 <!--sg:agent/toolstrade11-->
+- Merge branch 'main' into opsquest3 <!--sg:agent/opsquest3-->
+- Merge branch 'main' into uifit1 <!--sg:agent/uigate-->
+- Merge branch 'main' into toolstrade10 <!--sg:agent/toolstrade10-->
+- Merge branch 'main' into failspend <!--sg:agent/stage1-->
+- Merge branch 'main' into opsquest2 <!--sg:agent/opsquest2-->
+- Merge branch 'main' into toolstrade9 <!--sg:agent/toolstrade9-->
+- Merge branch 'main' into drill2 <!--sg:agent/drill2-->
+- Merge branch 'main' into uivault <!--sg:agent/uivault-->
+- Merge branch 'main' into toolstrade8 <!--sg:agent/toolstrade8-->
+- Merge branch 'main' into uiframe <!--sg:agent/uiframe-->
+- Merge branch 'main' into uialerts <!--sg:agent/uialerts-->
+- Merge branch 'main' into qdmatrix <!--sg:agent/questdrill-->
+- Merge branch 'main' into toolstrade7 <!--sg:agent/toolstrade7-->
+- Merge branch 'main' into uisettings2 <!--sg:agent/uisettings2-->
+- Merge branch 'main' into opsquest <!--sg:agent/opsquest-->
+- Merge branch 'main' into uisettings <!--sg:agent/uisettings-->
+- novacap: task card <!--sg:agent/novacap-->
+- Merge branch 'main' into toolstrade6 <!--sg:agent/toolstrade6-->
+- Merge branch 'main' into allochandoff <!--sg:agent/allochandoff-->
+- Merge branch 'main' into plan3 <!--sg:agent/plan3-->
+- Merge branch 'main' into charselectdoc <!--sg:agent/charselectdoc-->
+- Merge branch 'main' into toolstrade5 <!--sg:agent/toolstrade5-->
+- Merge branch 'main' into TASK-845 <!--sg:agent/buildchoose-->
+- allocprobe: card <!--sg:agent/allocprobe-->
+- Merge branch 'main' into allocfix <!--sg:agent/allocfix-->
+- Merge branch 'main' into fitfix3 <!--sg:agent/fitfix3-->
+- Merge branch 'main' into fitfix2 <!--sg:agent/fitfix2-->
+- Merge branch 'main' into toolstrade4 <!--sg:agent/toolstrade4-->
+- Merge branch 'main' into bankdoc <!--sg:agent/bankdoc-->
+- Merge branch 'main' into fitfix <!--sg:agent/fitfix-->
+- Merge branch 'main' into toolstrade3 <!--sg:agent/toolstrade3-->
+- navexit2: scenario, drill doc stage results <!--sg:agent/navexit2-->
+- Merge branch 'main' into denfix <!--sg:agent/denfix-->
+- toolstrade2: card and probe notes <!--sg:agent/toolstrade2-->
+- Merge branch 'main' into toolstrade <!--sg:agent/toolstrade-->
+- Merge branch 'main' into forksync <!--sg:agent/forksync-->
+- Merge branch 'main' into skelspeed <!--sg:agent/skelspeed-->
+- Merge branch 'main' into uireason <!--sg:agent/uireason-->
+- Merge branch 'main' into manapack <!--sg:agent/manapack-->
+- Merge branch 'main' into navdoc <!--sg:agent/navdoc-->
+- Merge origin/main into agent/uitoast <!--sg:agent/uitoast-->
+- Merge branch 'main' into uisheet <!--sg:agent/uisheet-->
+- Merge branch 'main' into tapall <!--sg:agent/navexit-->
+- Merge branch 'main' into buildcards <!--sg:agent/buildcards-->
+- necrodrill: Necromancer earned Act 1 drill verdict (BLOCKED) <!--sg:agent/necrodrill-->
+- uinav2: uilint (token, element selectors) <!--sg:agent/uinav2-->
+- necroready: picker notes from the catalogue, readiness doc update <!--sg:agent/necroready-->
+- necroscen: card result <!--sg:agent/necroscen-->
+- Merge branch 'main' into classtraits <!--sg:agent/classtraits-->
+- necro5: fix merge of necro_data_test <!--sg:agent/necro5-->
+- buildcatalog: points table test skips the catalogue file <!--sg:agent/buildcatalog-->
+- Merge branch 'main' into buildratings <!--sg:agent/buildratings-->
+- Merge branch 'main' into uinav <!--sg:agent/uinav-->
+- Merge branch 'main' into sellall <!--sg:agent/sellall-->
+- Merge branch 'main' into fableui <!--sg:agent/fableui-->
+- Merge branch 'main' into necro3 <!--sg:agent/necro3-->
+- Merge branch 'main' into town5 <!--sg:agent/townstage3-->
+- Merge branch 'main' into recallsorc <!--sg:agent/recallsorc-->
+- Merge branch 'main' into necro4 <!--sg:agent/necro4-->
+- Merge branch 'main' into necrosme <!--sg:agent/necrosme-->
+- Merge branch 'main' into necro2 <!--sg:agent/necro-audit-->
+- Merge branch 'main' into mapverify <!--sg:agent/mapverify-->
+- Merge branch 'main' into vaultsell <!--sg:agent/vaultsell-->
+- Merge origin/main into equipswap <!--sg:agent/equipswap-->
+- Merge branch 'main' into identifyall <!--sg:agent/identifyall-->
+- Merge branch 'main' into staleaccept <!--sg:agent/staleaccept-->
+- mapphone: phone rules in utilities.css, uilint clean, leakcheck clean <!--sg:agent/mapphone-->
+- Merge origin/main into fogtrail <!--sg:agent/map5-->
+- Merge origin/main into exitsread <!--sg:agent/map4-->
+- Merge branch 'main' into warptrigger <!--sg:agent/map3-->
+- Merge branch 'main' into handinbtn <!--sg:agent/handinbtn-->
+- Merge origin/main into knownedge <!--sg:agent/map2-->
+- Merge branch 'main' into gridwhole <!--sg:agent/map1-->
+- vaultclean: unid badge placement, desktopscroll chrome check, pictures, docs, task card <!--sg:agent/vaultclean-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultid <!--sg:agent/vaultid-->
+- Merge branch 'main' into mercbr <!--sg:agent/mercbr-->
+- Fable design review: whole-map knowledge against the known grid (docs only) <!--sg:agent/fablemap-->
+- vaultdesktop: card result, merge main <!--sg:agent/vaultdesktop-->
+- parkrelease: leakcheck wording <!--sg:agent/parkrelease-->
+- vaultwire: task card TASK-791 with result <!--sg:agent/vaultwire-->
+- Merge origin/main into pgvault <!--sg:agent/pgvault-->
+- Merge branch 'main' into bsm9 <!--sg:agent/bsm9-->
+- Merge branch 'main' into cainscroll <!--sg:agent/cainscroll-->
+- Full Vault never trims or sells; missed drops; knob loot.vaultAutoTrim <!--sg:agent/vaultfull-->
+- Merge branch 'main' into verbs2 <!--sg:agent/verbs2-->
+- Merge branch 'main' into TASK-787 <!--sg:agent/autoalloc-->
+- Merge branch 'main' into vaultpay <!--sg:agent/vaultpay-->
+- immediate management: ui.managementFast knob, Recall now, audit doc <!--sg:agent/mgmtfast-->
+- Merge branch 'main' into bsm8 <!--sg:agent/bsm8-->
+- Merge branch 'main' into TASK-784 <!--sg:agent/skillsbadge-->
+- bsm7: progress lines <!--sg:agent/bsm7-->
+- Merge branch 'main' into bsm6 <!--sg:agent/bsm6-->
+- Merge branch 'main' into boardsmrun <!--sg:agent/boardsmrun-->
+- Merge branch 'main' into vaultreveal <!--sg:agent/vaultreveal-->
+- Merge branch 'main' into TASK-721 <!--sg:agent/combatreads-->
+- pg gate group 2 record (cost-cut cards, measurements, what is enforced) <!--sg:agent/pgc6-->
+- Merge branch 'main' into survhold8 <!--sg:agent/survhold8-->
+- Merge branch 'main' into heavyguard <!--sg:agent/heavyguard-->
+- pgclock: goals manager, farm timers and the guard snapshot reuse window on the env clock (TASK-739) <!--sg:agent/pgc5-->
+- pgledgeron: ledger environment for builder runs, pull path, doc and card (TASK-777) <!--sg:agent/pgc4-->
+- mgcache: gate stats, replay measurement, nightly uncached race doc and card (TASK-747) <!--sg:agent/pgc3-->
+- Merge branch 'main' into vaultequip <!--sg:agent/vaultequip-->
+- Merge branch 'main' into mobilequests <!--sg:agent/mobilequests-->
+- mgwatchdog: merge queue watchdog doc and card (TASK-752); ops watchdog, phase budgets, status exit code <!--sg:agent/pgc2-->
+- mglanes: lane policy doc and card (TASK-749); ops lockrun quotas, merge priority, two long slots, warn-only <!--sg:agent/pgc1-->
+- combat foundation record doc <!--sg:agent/cmbdoc-->
+- Merge branch 'main' into devp16 <!--sg:agent/devp16-->
+- pggroup1 (rebased): Proving Ground gate group 1 <!--sg:agent/pggroup1-->
+- dlv-expect: cast expectation ledger, knob combat.deliveryExpect, tests <!--sg:agent/cmb3-->
+- dlv-rotation: Rotation type, Profile.Rotation adapter, Fighter reads slots, golden parity <!--sg:agent/cmb2-->
+- dlv-data: cap/2 delivery object, generated skills/skillKinds/tiers, golden parity <!--sg:agent/cmb1-->
+- Merge branch 'main' into levelobjects <!--sg:agent/levelobjects-->
+- Merge branch 'main' into mouthgate <!--sg:agent/mouthgate-->
+- Merge branch 'main' into andariel1 <!--sg:agent/andariel1-->
+- Merge branch 'main' into TASK-716 <!--sg:agent/wpstep-->
+- Merge branch 'main' into TASK-768 <!--sg:agent/bsm5-->
+- Merge branch 'main' into countess3b <!--sg:agent/countess3b-->
+- agent/bsm4 quest board state machine card <!--sg:agent/bsm4-->
+- agent/bsm3 quest board state machine card <!--sg:agent/bsm3-->
+- agent/bsm2 quest board state machine card <!--sg:agent/bsm2-->
+- town planner stage 1 and 2 record (docs only) <!--sg:agent/townprobe-->
+- bsm1: quest board SM scenarios and assert kinds <!--sg:agent/bsm1-->
+- town4: stage 2 guards, chunk preconditions and shop read the supply plan behind town.plan>=2 (default 0) <!--sg:agent/town4-->
+- town3: supply NeedFor/Solve, profiles, knob town.plan default 0, stage 1 shadow trace (no behaviour change) <!--sg:agent/town3-->
+- town2: internal/supply one potion counter, bot and town counters call it (no behaviour change at stage 0) <!--sg:agent/town2-->
+- town1: planner scenarios (12 B4 sketches) and belt_at_least assertion, not run <!--sg:agent/town1-->
+- pgcards: 16 Proving Ground and merge gate cards <!--sg:agent/pgcards-->
+- Merge branch 'main' into fabledecisions2 <!--sg:agent/fabledecisions2-->
+- combatcards: 17 dlv-* combat-engine cards (docs/backlog only) <!--sg:agent/combatcards-->
+- town planner: 12 migration cards TASK-746..765 (docs/backlog only) <!--sg:agent/towncards-->
+- Merge branch 'main' into chores2 <!--sg:agent/chores2-->
+- Merge branch 'main' into druid1 <!--sg:agent/druid1-->
+- board scenario assertions fixed, probe note <!--sg:agent/boardorder4-->
+- Merge branch 'main' into fablecombat <!--sg:agent/fablecombat-->
+- Merge branch 'main' into fableboard <!--sg:agent/fableboard-->
+- town and chores planner design review: supply need, town plan, 16 rule conflicts, scenarios, migration cards (docs only) <!--sg:agent/fabletown-->
+- fablepg: Proving Ground determinism, tiers, merge gate and builder scheduling design review (docs only) <!--sg:agent/fablepg-->
+- Merge branch 'main' into countess3 <!--sg:agent/countess3-->
+- boardprereq: task result <!--sg:agent/boardprereq-->
+- Merge branch 'main' into countess2 <!--sg:agent/countess2-->
+- Merge branch 'main' into act1more <!--sg:agent/act1more-->
+- proving-ground.md: trigger.api exists <!--sg:agent/boardorder2-->
+- Merge branch 'main' into TASK-706 <!--sg:agent/barb1-->
+- Merge branch 'main' into tphoard <!--sg:agent/tphoard-->
+- Merge branch 'main' into boardorder <!--sg:agent/boardorder-->
+- hammer1: scenario bound from the first run, card result, run record <!--sg:agent/hammer1-->
+- Merge branch 'main' into devp15 <!--sg:agent/devp15-->
+- pgfix4: knob entry, knobs.md, refresh the d2drill portal copy (whole-repo gate findings) <!--sg:agent/pgfix4-->
+- Merge branch 'main' into act1next <!--sg:agent/act1next-->
+- Merge branch 'main' into decomp44 <!--sg:agent/decomp44-->
+- Merge branch 'main' into w2worker <!--sg:agent/secondworker-->
+- Merge branch 'main' into necro1 <!--sg:agent/necro1-->
+- Merge branch 'main' into pgformat <!--sg:agent/pgformat-->
+- Merge branch 'main' into q4runes <!--sg:agent/q4runes-->
+- Merge branch 'main' into sorc2 <!--sg:agent/sorc2-->
+- Merge branch 'main' into q13input <!--sg:agent/q13input-->
+- verify43: game-side rerun and room control results <!--sg:agent/verify43-->
+- Merge branch 'main' into survhold7 <!--sg:agent/survhold7-->
+- k1layout: task result <!--sg:agent/k1layout-->
+- survhold6: doc wording (leakcheck) <!--sg:agent/survhold6-->
+- Merge branch 'main' into survhold4 <!--sg:agent/survhold4-->
+- cainchain: leakcheck wording <!--sg:agent/cainchain-->
+- Merge branch 'main' into decomp43 <!--sg:agent/decomp43-->
+- fabledecisions: task result <!--sg:agent/fabledecisions-->
+- cainfix3: record the flaky chain verdict <!--sg:agent/cainfix3-->
+- Merge branch 'main' into pgrun2 <!--sg:agent/pgrun2-->
+- Merge branch 'main' into viewerconns <!--sg:agent/viewerconns-->
+- agencyp1a: task card result and checks <!--sg:agent/agencyp1a-->
+- Merge branch 'main' into cainstart <!--sg:agent/cainstart-->
+- Merge branch 'main' into viewerwait <!--sg:agent/viewerwait-->
+- Merge branch 'main' into inputlayer <!--sg:agent/inputlayer-->
+- crush D6 verifier: r1 FAIL, fid/crush-d6-r3 PASS WITH CHANGES <!--sg:agent/verifyd6-->
+- pgexpand: coverage numbers after merging main <!--sg:agent/pgexpand-->
+- agencyp0: stat and skill points by verb, points sheet and API, autopilot switch (default off), legality fixes, scenarios <!--sg:agent/agencyp0-->
+- pgcain: Proving Ground rerun of the Cain scroll scenarios; item_in_pack accepts bks or bkd; probe doc <!--sg:agent/pgcain-->
+- arbitershadow: intent arbiter in shadow mode (R4 slice 1) <!--sg:agent/arbitershadow-->
+- Proving Ground (TASK-668) <!--sg:agent/provingground-->
+- questspec: quest chains as checkable data, checker + Act 1 chains (R5) <!--sg:agent/questspec-->
+- verifycrushd5: crush D5 verifier, r1 FAIL, r2 PASS WITH CHANGES <!--sg:agent/verifyd5-->
+- cainl3: Search for Cain L3 drill, real bot chain on a lab slot <!--sg:agent/cainl3-->
+- ADR 0020 Proving Ground and stat/skill agency <!--sg:agent/adrfable-->
+- design review 2026-11-19: docs only (bots comparison, fidelity and gaps, seven classes, stat and skill agency, architecture, roadmap) <!--sg:agent/fablereview-->
+- public D2 bots inventory (docs only) <!--sg:agent/botsurvey-->
+- Merge branch 'main' into etherreveal <!--sg:agent/etherreveal-->
+- Remove the unidentified item card feature (tab, sheet, routes, ladder rows) <!--sg:agent/nocards-->
+- verifymerc: verifier of merc gear absorb r1 (r1 FAIL, r2 PASS WITH CHANGES) <!--sg:agent/verifymerc-->
+- Merge branch 'main' into treefix3 <!--sg:agent/treefix3-->
+- bulkid2: town adapters, scroll path, Ether tap payer <!--sg:agent/bulkid2-->
+- Merge origin/main into agent/survhold3 <!--sg:agent/survhold3-->
+- Merge branch 'main' into goldwithdraw <!--sg:agent/goldwithdraw-->
+- survhold2: kit gate hold, return walk past burned portal, holdout 2 record <!--sg:agent/survhold2-->
+- Merge branch 'main' into antiflail <!--sg:agent/antiflail-->
+- bulk identify B1-B5 offline <!--sg:agent/bulkid-->
+- Merge branch 'main' into tpfix <!--sg:agent/tpfix-->
+- vaulttip2: Vault fit pages run, shared StatLines for the common descfuncs, windowed 2400-item grid <!--sg:agent/vaulttip2-->
+- d2dsrc: expire cached debug presets by age so a standing hero sees the Tree of Inifuss <!--sg:agent/treefix-->
+- bulk identify design doc <!--sg:agent/bulkid-design-->
+- longlane: wavelane.sh launches survival waves in the builder long lane <!--sg:agent/longlane-->
+- cairnportal: PR candidate D1 Cairn portal offset (fid/cairn-portal-r1), docs and card <!--sg:agent/cairnportal-->
+- Merge origin/main into agent/unidpopup <!--sg:agent/unidpopup-->
+- decomp40: Cairn portal offset in tiles (D1), scroll pattern never shown (D2/D7), trace <!--sg:agent/decomp40-->
+- CAIN-5b: free Cain (guards fought, cage, quest word check) and report to Akara; board chunks supported <!--sg:agent/cain5b-->
+- questboard goal test: hold explore until the accept lands (deterministic, no load race) <!--sg:agent/vaulttip-->
+- Merge branch 'main' into devp12doc <!--sg:agent/devp12doc-->
+- questaudit: quest API audit log/ring, stopped note <!--sg:agent/questaudit-->
+- itempics: jewel/ring/amulet/charm art by item picture index (inv_pic, ItemTypes InvGfx) <!--sg:agent/itempics-->
+- CAIN-4/5a: cairn stone solver by class cycling, bkd prereq, quest portal class 60, stones chunk supported <!--sg:agent/cain45-->
+- cainl2: Search for Cain L2 drill (cage, free Cain, return, Akara report) <!--sg:agent/cainl2-->
+- devp11 item colour payload doc <!--sg:agent/devp11doc-->
+- Merge branch 'main' into cainl1 <!--sg:agent/cainl1-->
+- CAIN-7: walk to the Inifuss tree room from the presets room rows <!--sg:agent/cain7-->
+- item tint: parse inv_tint/inv_colour, art colormap remap, UI key (includes the itemcolour design) <!--sg:agent/itemcolour2-->
+- itemcolour: item colour design doc <!--sg:agent/itemcolour-->
+- Merge branch 'main' into groundquality <!--sg:agent/groundquality-->
+- Merge branch 'main' into cainl0 <!--sg:agent/cainl0-->
+- jewelcolor: card result <!--sg:agent/jewelcolor-->
+- flakyfix: board world race, deterministic waits <!--sg:agent/flakyfix-->
+- Merge branch 'main' into TASK-628 <!--sg:agent/verifycrush3-->
+- cainfix: Search for Cain offline fixes (CAIN-1,2,3,6) <!--sg:agent/cainfix2-->
+- cainfix: Search for Cain diagnosis doc <!--sg:agent/cainfix-->
+- watch: serve a panel's helper modules (video/brightness.js 404 made the video panel fail to load); test every panel import is served <!--sg:agent/videoload-->
+- verifier of gear absorb r3: r3 FAIL, r4 PASS WITH CHANGES (fid/gear-absorb-r4 ac5c3dd1+c05fa8e3) <!--sg:agent/verifygearabsorb3-->
+- watch: inventory DOM stub gets querySelector and the nopin goldens show the type-fallback glyph (the go-whole failure) <!--sg:agent/jewelicons-->
+- Merge branch 'main' into TASK-622 <!--sg:agent/brightness-->
+- Merge branch 'main' into TASK-625 <!--sg:agent/verifydecomp39-->
+- videoctl: video controls out of the picture, caption never covered, fit rule <!--sg:agent/videoctl-->
+- Merge branch 'main' into TASK-621 <!--sg:agent/gearabsorb3-->
+- Merge branch 'main' into TASK-619 <!--sg:agent/questrun-->
+- Merge branch 'main' into TASK-615 <!--sg:agent/labels-->
+- Merge branch 'main' into gowhole <!--sg:agent/gowhole-->
+- decomp39: player melee through walls (FUN_00622c40 reach and line) and the DoT sub-point rule; docs only <!--sg:agent/decomp39-->
+- Merge branch 'main' into sandbox3 <!--sg:agent/sandbox3-->
+- Merge branch 'main' into morefit <!--sg:agent/morefit-->
+- Merge branch 'main' into TASK-618 <!--sg:agent/owbody-->
+- Merge branch 'main' into TASK-613 <!--sg:agent/verifydecomp37-->
+- Merge branch 'main' into TASK-614 <!--sg:agent/manaburnbody-->
+- Merge branch 'main' into vaultphone <!--sg:agent/vaultphone-->
+- Merge branch 'main' into TASK-608 <!--sg:agent/verifydecomp38-->
+- Merge branch 'main' into menufit2 <!--sg:agent/menufit2-->
+- Merge branch 'main' into survrecover <!--sg:agent/survrecover-->
+- Merge branch 'main' into TASK-611 <!--sg:agent/resistorder-->
+- Merge branch 'main' into quests10 <!--sg:agent/quests10-->
+- Merge branch 'main' into decomp37 <!--sg:agent/decomp37-->
+- Merge branch 'main' into boardmoderace <!--sg:agent/boardmoderace-->
+- survreask: doc counts <!--sg:agent/survreask2-->
+- Merge branch 'main' into TASK-606 <!--sg:agent/decomp38-->
+- Merge branch 'main' into vaultv6verify <!--sg:agent/vaultv6verify-->
+- Merge branch 'main' into TASK-601 <!--sg:agent/quests8-->
+- Merge branch 'main' into quests7b <!--sg:agent/quests7b-->
+- Merge branch 'main' into vaultv5verify <!--sg:agent/vaultv5verify-->
+- Merge origin/main into agent/vaultv6 <!--sg:agent/vaultv6-->
+- Merge branch 'main' into quests7 <!--sg:agent/quests7-->
+- Merge branch 'main' into quests5 <!--sg:agent/quests5-->
+- Merge origin/main into vaultv7b (Keep UI and fixtures kept beside the wallet) <!--sg:agent/vaultv7b-->
+- Merge origin/main into agent/vaultv5 <!--sg:agent/vaultv5-->
+- Merge branch 'main' into quests6 <!--sg:agent/quests6-->
+- Merge branch 'main' into survreask <!--sg:agent/survreask-->
+- Merge branch 'main' into TASK-591 <!--sg:agent/vaultv7-->
+- survtune4: badFloor 0.55, holdout and fresh-seed addendum <!--sg:agent/survtune4-->
+- Merge branch 'main' into quests4 <!--sg:agent/quests4-->
+- Ethereal Vault V4: read API and /watch/vault page (filters, grid and list, multi-select, pin/unpin/discard, capacity meter, entry points) <!--sg:agent/vaultv4-->
+- videofeed5: presentation stall fix (one clock, fallback timer, inflate watchdog) and build id stamp <!--sg:agent/videofeed5-->
+- survtune3: 8-seed rerun, holdout and Sorceress screen, recommendation (not yet) <!--sg:agent/survtune3-->
+- Merge branch 'main' into quests3 <!--sg:agent/quests3-->
+- Merge branch 'main' into TASK-589 <!--sg:agent/vaultv3-->
+- Merge branch 'main' into botcpu2 <!--sg:agent/botcpu2-->
+- Merge branch 'main' into quests2 <!--sg:agent/quests2-->
+- Merge branch 'main' into vaultv2 <!--sg:agent/vaultv2-->
+- Merge branch 'main' into vaultv1 <!--sg:agent/vaultv1-->
+- Merge branch 'main' into pausemenufit <!--sg:agent/pausemenufit-->
+- Merge branch 'main' into botcpu <!--sg:agent/botcpu-->
+- Merge branch 'main' into task-582 <!--sg:agent/botcpulive-->
+- Merge branch 'main' into vaultv0 <!--sg:agent/vaultv0-->
+- palfeedflaky: deterministic palfeed guard tests (main CI red) <!--sg:agent/palfeedflaky-->
+- Merge branch 'main' into quests1 <!--sg:agent/quests1-->
+- survtune2: pay-for-risk floor 0.4, freshNeedsMerc false (fresh game with a dead merc) <!--sg:agent/survtune2-->
+- Merge branch 'main' into vault <!--sg:agent/vaultdesign-->
+- Merge branch 'main' into questdesign <!--sg:agent/questdesign-->
+- videofeed4: stream monitor overlay, stable presentation clock, throttle-aware feed, measured hitch cause <!--sg:agent/videofeed4-->
+- decomp36bodies: gamble price and MonUMod PR bodies per verifier <!--sg:agent/decomp36bodies-->
+- Merge branch 'main' into TASK-569 <!--sg:agent/verifydecomp36-->
+- survtune: weapon readback in prep, pay-for-risk dial route, abq driver <!--sg:agent/survtune-->
+- videofeed3: lossless feed at 30 fps (ring divisor), presentation clock, fill-the-card fit <!--sg:agent/videofeed3-->
+- Merge branch 'main' into survab8 <!--sg:agent/survab8-->
+- leech PR body per verifier L1-L6 <!--sg:agent/leechbody-->
+- Merge branch 'main' into TASK-564 <!--sg:agent/verifydecomp35-->
+- Merge branch 'main' into flakefix <!--sg:agent/flakefix-->
+- Merge branch 'main' into TASK-566 <!--sg:agent/survledger-->
+- Merge branch 'main' into survrescreen <!--sg:agent/survrescreen-->
+- Merge branch 'main' into TASK-562 <!--sg:agent/survfix2-->
+- seqbody: seq-ias follow-up PR body per verifier <!--sg:agent/seqbody-->
+- Merge branch 'main' into TASK-559 <!--sg:agent/verifyseqfollow-->
+- Merge branch 'main' into decomp36 <!--sg:agent/decomp36-->
+- Merge branch 'main' into survfix <!--sg:agent/survfix-->
+- Merge branch 'main' into pausefix <!--sg:agent/pausefix-->
+- Merge branch 'main' into survabscreen <!--sg:agent/survabscreen-->
+- Merge branch 'main' into telebody <!--sg:agent/telebody-->
+- Merge branch 'main' into seqfollow <!--sg:agent/seqfollowup-->
+- Merge branch 'main' into TASK-551 <!--sg:agent/verifyp13-->
+- Merge branch 'main' into TASK-530 <!--sg:agent/charui-->
+- Merge branch 'main' into lootwire3 <!--sg:agent/lootwire3-->
+- Merge branch 'main' into TASK-549 <!--sg:agent/lootwire2-->
+- Merge branch 'main' into farmlive <!--sg:agent/farmlive-->
+- Merge branch 'main' into survsd <!--sg:agent/survsd-->
+- Merge branch 'main' into survab <!--sg:agent/survab-->
+- Merge branch 'main' into 547 <!--sg:agent/decomp34-->
+- Merge branch 'main' into charsup <!--sg:agent/charsup-->
+- Pause freezes the game via the lockstep switch, loop/clock wiring, menu button, banner, Space <!--sg:agent/pause-->
+- Merge branch 'main' into idwaitfit <!--sg:agent/idwaitfit-->
+- Merge branch 'main' into resetfit <!--sg:agent/resetfit-->
+- Merge branch 'main' into supportreview <!--sg:agent/supportreview-->
+- videofeed2: lossless feed mounted behind watch.paletteFeed (off), canvas player, guard, walking measurement <!--sg:agent/videofeed2-->
+- Merge branch 'main' into idtome <!--sg:agent/idtome-->
+- Merge origin/main into agent/support (keep both sides) <!--sg:agent/support-->
+- Merge branch 'main' into farmloop2 <!--sg:agent/farmloop2-->
+- Merge branch 'main' into TASK-528 <!--sg:agent/verifyp18-->
+- Merge branch 'main' into videofeed <!--sg:agent/videofeed-->
+- Merge branch 'main' into TASK-526 <!--sg:agent/overlayfix-->
+- Merge branch 'main' into viewerfps <!--sg:agent/viewerfps-->
+- Merge branch 'main' into TASK-537 <!--sg:agent/friendfb-->
+- Merge branch 'main' into 529 <!--sg:agent/resetinstant-->
+- Merge branch 'main' into sandbox2 <!--sg:agent/sandbox2-->
+- Merge branch 'main' into idfast <!--sg:agent/idfast-->
+- observed life lost per minute (lifeLost) in minute line, glance, ledger, levelsim <!--sg:agent/intake-->
+- Merge branch 'main' into p17posted <!--sg:agent/p17posted-->
+- Merge branch 'main' into farmloopon <!--sg:agent/farmloopon2-->
+- Merge branch 'main' into lootwireL4 <!--sg:agent/lootwire1-->
+- Merge branch 'main' into farmloopon <!--sg:agent/farmloopon-->
+- Merge branch 'main' into TASK-519 <!--sg:agent/verifyp17-->
+- Merge branch 'main' into TASK-521 <!--sg:agent/charselect-->
+- Merge branch 'main' into sandboxfresh <!--sg:agent/sandboxfresh-->
+- gamedata: private friends game-data bundle record (no URL) <!--sg:agent/gamedata-->
+- friends 0.1.3: cockpit default, Reset, installer and key-free mounts; built, drilled, staged (not published) <!--sg:agent/cut013-->
+- Merge branch 'main' into deploycockpit <!--sg:agent/deploycockpit4-->
+- Merge branch 'main' into devp8 <!--sg:agent/devp8-->
+- Merge branch 'main' into p03cposted <!--sg:agent/p03cposted-->
+- Merge branch 'main' into botreset <!--sg:agent/botreset-->
+- Merge branch 'main' into p04posted <!--sg:agent/p04posted-->
+- Merge branch 'main' into deploycockpit <!--sg:agent/deploycockpit-->
+- Merge branch 'main' into TASK-508 <!--sg:agent/powerwire-->
+- Merge branch 'main' into TASK-512 <!--sg:agent/verifyp04b-->
+- Merge branch 'main' into farmloop <!--sg:agent/farmloop-->
+- Merge branch 'main' into prfix7 <!--sg:agent/prfix7-->
+- Merge branch 'main' into dangerfit2 <!--sg:agent/dangerfit2-->
+- Merge branch 'main' into TASK-501 <!--sg:agent/uiphone-->
+- Merge branch 'main' into decomp31 <!--sg:agent/decomp31-->
+- Merge branch 'main' into TASK-506 <!--sg:agent/decomp30-->
+- Merge branch 'main' into decomp29 <!--sg:agent/decomp29-->
+- Merge branch 'main' into TASK-500 <!--sg:agent/verifyp04-->
+- Merge branch 'main' into TASK-502 <!--sg:agent/p06posted-->
+- Merge branch 'main' into TASK-497 <!--sg:agent/botstuck2-->
+- portalguard: default mode 0, generous bounds, R3 recipe and flip rule <!--sg:agent/portalguard-->
+- Merge branch 'main' into decomp28 <!--sg:agent/decomp28-->
+- Merge branch 'main' into TASK-496 <!--sg:agent/verifyp06b-->
+- d2bot: object finder explores until the object or its preset shows up (Inifuss tree); task card <!--sg:agent/botstuck-->
+- Merge branch 'main' into prfix6 <!--sg:agent/prfix6-->
+- Merge branch 'main' into TASK-494 <!--sg:agent/verifyp06-->
+- Merge branch 'main' into decomp26 <!--sg:agent/decomp26-->
+- herostats: card result, verification notes <!--sg:agent/herostats-->
+- survwire: card result <!--sg:agent/survwire-->
+- Merge origin/main into uic4 <!--sg:agent/uic4-->
+- Merge branch 'main' into p03bposted <!--sg:agent/p03bposted-->
+- Merge branch 'main' into TASK-485 <!--sg:agent/uis7-->
+- Merge branch 'main' into TASK-488 <!--sg:agent/verifyp03d-->
+- Merge branch 'main' into p02posted <!--sg:agent/p02posted-->
+- uis7review: design review of S7 (cockpit default) before merge: approve with changes <!--sg:agent/uis7review-->
+- Merge branch 'main' into verifyp02c <!--sg:agent/verifyp02c-->
+- Merge branch 'main' into prfix5 <!--sg:agent/prfix5-->
+- Merge branch 'main' into uifix1 <!--sg:agent/uifix1-->
+- Merge branch 'main' into verifyp02b <!--sg:agent/verifyp02b-->
+- Merge branch 'main' into prfix4 <!--sg:agent/prfix4-->
+- cockpitreview: design review of the merged watch cockpit before S7 (verdict, 13 required changes, S7 checklist, 6 renders) <!--sg:agent/cockpitreview-->
+- Merge branch 'main' into TASK-462 <!--sg:agent/uis3-->
+- Merge origin/main into agent/uis5 <!--sg:agent/uis5-->
+- Merge branch 'main' into TASK-477 <!--sg:agent/uic23review-->
+- Merge branch 'main' into TASK-473 <!--sg:agent/decomp23-->
+- Merge branch 'main' into TASK-476 <!--sg:agent/verifyp02-->
+- Merge branch 'main' into TASK-475 <!--sg:agent/b9fork-->
+- Merge branch 'main' into TASK-471 <!--sg:agent/uib6-->
+- Merge branch 'main' into TASK-470 <!--sg:agent/uib5-->
+- Merge branch 'main' into TASK-463 <!--sg:agent/uic3-->
+- Merge branch 'main' into prfix3 <!--sg:agent/prfix3-->
+- Merge branch 'main' into TASK-472 <!--sg:agent/uib9-->
+- Merge branch 'main' into TASK-468 <!--sg:agent/verifyp03c-->
+- Merge branch 'main' into drills012 <!--sg:agent/drills012-->
+- Merge branch 'main' into uib4 <!--sg:agent/uib4-->
+- Merge branch 'main' into TASK-464 <!--sg:agent/uib1-->
+- Merge branch 'main' into decomp22 <!--sg:agent/decomp22-->
+- uis6: minBlock 250 <!--sg:agent/uis6-->
+- Merge branch 'main' into TASK-453 <!--sg:agent/uis4-->
+- Merge branch 'main' into TASK-459 <!--sg:agent/p05cr-->
+- toastfix: stack toast text readable in dark theme, contrast test <!--sg:agent/toastfix-->
+- Merge origin/main into agent/uis2 <!--sg:agent/uis2-->
+- Merge branch 'main' into survcal <!--sg:agent/survcal-->
+- Merge branch 'main' into TASK-456 <!--sg:agent/uic2-->
+- Merge branch 'main' into TASK-458 <!--sg:agent/survreplay-->
+- Merge branch 'main' into p03posted <!--sg:agent/p03posted-->
+- Merge branch 'main' into TASK-450 <!--sg:agent/verifyp03b-->
+- Merge branch 'main' into TASK-452 <!--sg:agent/survC-->
+- Merge branch 'main' into TASK-438 <!--sg:agent/uis1b-->
+- Merge branch 'main' into survB <!--sg:agent/survB-->
+- Merge branch 'main' into TASK-448 <!--sg:agent/prfix2-->
+- Merge branch 'main' into towerenv <!--sg:agent/towerenv-->
+- Merge branch 'main' into TASK-442 <!--sg:agent/uib3-->
+- Merge branch 'main' into TASK-443 <!--sg:agent/survA-->
+- Merge branch 'main' into emurun <!--sg:agent/emurun-->
+- Merge branch 'main' into TASK-447 <!--sg:agent/uis1breview-->
+- Merge branch 'main' into TASK-444 <!--sg:agent/verifyp03p05-->
+- Merge branch 'main' into TASK-439 <!--sg:agent/uib2-->
+- friends 0.1.2: installer fix, pack and set staged, drills pending <!--sg:agent/cut012-->
+- Merge branch 'main' into decomp21 <!--sg:agent/decomp21-->
+- Merge branch 'main' into buildhosts3 <!--sg:agent/buildhosts3-->
+- uiredesign4: zone menu off the map, area map letterboxed, browser-window sizes in renders and fit rule, briefs and J updated <!--sg:agent/uidesign4-->
+- uiredesign3: second attempt: cockpit and character canvas mockups, six renders with critique, review page, revised briefs and plan, card <!--sg:agent/uidesign3-->
+- Merge branch 'main' into TASK-427 <!--sg:agent/uib8-->
+- Merge branch 'main' into TASK-424 <!--sg:agent/uis1-->
+- Merge branch 'main' into TASK-425 <!--sg:agent/uib7-->
+- Merge branch 'main' into TASK-428 <!--sg:agent/uic1-->
+- Merge origin/main into prpost4: take main's pr-queue, re-add the swing-start PR 530 row <!--sg:agent/prpost4-->
+- buildhosts: scrub machine names for leakcheck <!--sg:agent/buildhosts-->
+- Merge branch 'main' into TASK-430 <!--sg:agent/survivaldesign-->
+- Merge branch 'main' into TASK-429 <!--sg:agent/prswing3-->
+- Merge branch 'main' into TASK-418 <!--sg:agent/prverify6-->
+- Merge branch 'main' into TASK-422 <!--sg:agent/prpipeline-->
+- Merge branch 'main' into TASK-423 <!--sg:agent/drillzip-->
+- Merge branch 'main' into TASK-421 <!--sg:agent/lootrules-->
+- Merge branch 'main' into TASK-419 <!--sg:agent/uidesign2-->
+- boss1: queue result line at end <!--sg:agent/decomp19-->
+- stashany: backlog card and note for an unlockable stash-from-anywhere feature (user decision 2026-11-14) <!--sg:agent/stashanywhere-->
+- Merge branch 'main' into TASK-417 <!--sg:agent/prswing2-->
+- Merge branch 'main' into TASK-416 <!--sg:agent/uidesign-->
+- Merge branch 'main' into TASK-415 <!--sg:agent/prverify5-->
+- Merge branch 'main' into TASK-411 <!--sg:agent/prswing-->
+- Merge branch 'main' into TASK-408 <!--sg:agent/decomp18-->
+- Merge branch 'main' into TASK-404 <!--sg:agent/swingmodel-->
+- Merge branch 'main' into TASK-412 <!--sg:agent/warpclick-->
+- Merge branch 'main' into TASK-413 <!--sg:agent/levelsim-->
+- levelplan3: watch campaign goldens for the new Smith and Andariel rows <!--sg:agent/levelplan3-->
+- Merge branch 'main' into TASK-407 <!--sg:agent/hour4-->
+- Merge branch 'main' into TASK-406 <!--sg:agent/emurebuild-->
+- mercrevive2: revive on gold alone, empty belt shops first, failure backoff <!--sg:agent/mercrevive-->
+- Merge branch 'main' into TASK-400 <!--sg:agent/decomp16-->
+- Merge origin/main into agent/towntests <!--sg:agent/towntests-->
+- Merge branch 'main' into TASK-398 <!--sg:agent/staletarget-->
+- Merge origin/main into agent/sellskip <!--sg:agent/sellskip-->
+- hero14: leakcheck wording <!--sg:agent/hero14-->
+- Merge branch 'main' into TASK-396 <!--sg:agent/botadapt-->
+- Merge branch 'main' into TASK-395 <!--sg:agent/forkrebase-->
+- target: recalibrate first-hour headline target (floor 5 / target 7 / stretch 8-9); SME 13-15 retired <!--sg:agent/target-->
+- friends release 0.1.1 built, verified, staged (not published) <!--sg:agent/cut011-->
+- decomp13: merge main, keep both decomp-queue lines <!--sg:agent/decomp13-->
+- Merge branch 'main' into TASK-392 <!--sg:agent/przeal-->
+- Merge branch 'main' into TASK-388 <!--sg:agent/wiring2-->
+- Merge branch 'main' into TASK-386 <!--sg:agent/levelplan-->
+- Merge branch 'main' into TASK-387 <!--sg:agent/decomp14-->
+- Merge branch 'main' into TASK-391 <!--sg:agent/beltfix-->
+- Merge branch 'main' into TASK-390 <!--sg:agent/palprofile-->
+- unblock the merge queue: allow the generated BACKLOG.md over 256 KB in the gamecode guard <!--sg:agent/bglimit-->
+- dropfix: probe doc note, owns <!--sg:agent/dropfix-->
+- Merge branch 'main' into TASK-383 <!--sg:agent/itemverbs3-->
+- Merge branch 'main' into TASK-384 <!--sg:agent/prpost3-->
+- Merge branch 'main' into TASK-381 <!--sg:agent/tidy-->
+- gearsets: drag gear onto the paper doll and player-defined gear sets <!--sg:agent/gearsets-->
+- Merge branch 'main' into TASK-382 <!--sg:agent/mapfog-->
+- warp-arrival r2 second verification: PASS <!--sg:agent/prverify4-->
+- hourfix2: Den-mouth shuttle (cached Den pick, far priming click) <!--sg:agent/hourfix2-->
+- Merge branch 'main' into TASK-379 <!--sg:agent/wiring-->
+- bounce3 TASK-378: priming click outside d2d warp radius; breaker skips deeper side; bouncesPer100 <!--sg:agent/bounce3-->
+- goldprio: doc, knobs table, task card <!--sg:agent/goldprio-->
+- Merge branch 'main' into warpsandbox <!--sg:agent/warpsandbox-->
+- Merge branch 'main' into TASK-372 <!--sg:agent/prwarp-->
+- TASK-373 archify: tools/arch import-graph diagrams (overview, packages, drift) + docs/arch.md <!--sg:agent/archify-->
+- TASK-366 prverify3: warp-arrival candidate verification, NEEDS-WORK (docs only) <!--sg:agent/prverify3-->
+- Merge branch 'main' into TASK-371 <!--sg:agent/itemverbs2-->
+- Merge branch 'main' into TASK-370 <!--sg:agent/mine1-->
+- Merge branch 'main' into TASK-369 <!--sg:agent/mine2-->
+- hourfix: first-hour time sinks (bounce ban scope, idle clear knob, claimed Den, melee Cold Plains at clvl 4, poorMinSell 20) <!--sg:agent/hourfix-->
+- lock audit: obMu freed from Health.Step and OnSnapshot, docs/locks.md, guard test (TASK-365) <!--sg:agent/lockscan-->
+- Merge branch 'main' into TASK-367 <!--sg:agent/itemverbs-->
+- hour1: first-hour analysis of the fresh Paladin (TASK-364) <!--sg:agent/hour1-->
+- TASK-363 prpost2: CodeRabbit round on PR 445 <!--sg:agent/prpost2-->
+- 0.1.0 re-cut on the art-clean fork commit (not uploaded) <!--sg:agent/cut010d-->
+- 0.1.0: feed SOURCE.txt hosts source tarballs, app-assets --source-text (TASK-361) <!--sg:agent/cut010c-->
+- friends release 0.1.0 re-cut after the lock fix: new pack, checklist record, UPDATE_FEED set (TASK-359) <!--sg:agent/cut010b-->
+- first friends release 0.1.0 built and verified (not published): pack, signed set, checklist record, release doc, image version stamp and nav-trace fixes (TASK-356) <!--sg:agent/cut010-->
+- lockfix: deadlock covMu/obMu (TASK-358) <!--sg:agent/lockfix-->
+- Skills page: layout and lines from grid constants, no measuring (TASK-357) <!--sg:agent/skilltrees2-->
+- Skills page: read-only class skill trees, tooltips, points, 501 allocate stub (TASK-355) <!--sg:agent/skilltrees-->
+- bot.exploredPct knob + explored share in watch UI (TASK-354) <!--sg:agent/exploredpct-->
+- mapnodes: Underground Pass, Monastery Gate, Outer Cloister orderable on the watch map <!--sg:agent/mapnodes-->
+- TASK-352 prpost: posted PRs 444 and 445, bodies, queue <!--sg:agent/prpost-->
+- TASK-351 arrivalsettle: priming click no longer lands on the return warp (kick toward move target), arrival/bounce counters; stacked on passagebounce <!--sg:agent/arrivalsettle-->
+- TASK-247 TASK-249 onboarding: welcome card, first-30-minutes checklist, reconnect banner <!--sg:agent/onboarding-->
+- driftfix: backlog true-up of drift rows A/B/D <!--sg:agent/driftfix-->
+- TASK-349 passagebounce: per-area arrival-bounce counter trips the escalating skip (Passage, Crypt, caves), arrival/bounce log lines <!--sg:agent/passagebounce-->
+- TASK-347 branding: original pixel-art brand assets made with Aseprite, replacing third-party icons <!--sg:agent/branding-->
+- TASK-348 legal follow-ups: licence checks, pack checklist tool, disclaimers <!--sg:agent/legalfollow-->
+- TASK-346 herounify: one Hero tile (stats merged into the Hero card) <!--sg:agent/herounify-->
+- TASK-344 frienddrills2: live drills D3/D4/D7 with real game files pass (docs/friend-drills.md), shim refuses a second boot.pid owner (gate on worker host exit 0; stacked on agent/frienddrills #603) <!--sg:agent/frienddrills2-->
+- TASK-332 round 2: Lightning r3 and Cold r4 drafts, queue, scripts <!--sg:agent/prprep2-->
+- TASK-343 frienddrills: friend pack drills D1-D6 results (docs/friend-drills.md), ./didle update message fix <!--sg:agent/frienddrills-->
+- TASK-328 TASK-329 potionfix: no same-tier re-drink while an effect is active; exact run state <!--sg:agent/potionfix-->
+- TASK-345 upstream PR verification second pass <!--sg:agent/prverify2-->
+- TASK-342 grill queue: paste-ready decisions and glossary text <!--sg:agent/grillqueue-->
+- TASK-340 upstream PR verification: candidates 1 and 2 <!--sg:agent/prverify-->
+- TASK-341 campaign3: Rogue re-claim fix + Claim the Rogue chapter, t1.journey.floor question, journey-chip, chapter done events, Cain unlock, journey knobs; stacked on agent/campaign2 (gate on worker host exit 0, race 0) <!--sg:agent/campaign3-->
+- TASK-338 campaign2: GET /api/campaign + POST /api/campaign/intent, journey panel v1, XP level meter; stacked on agent/campaign1 (gate on worker host exit 0, race 0) <!--sg:agent/campaign2-->
+- decomp batch 7 (API runner): Chain Lightning hop, poison/stun, path stuck cases, monster block <!--sg:agent/decomp11-->
+- TASK-339 stashactions: move items between pack and stash, identify in place, deposit/withdraw gold <!--sg:agent/stashactions-->
+- TASK-337 campaign1: guided planner (WithGuide), journey controller with state/campaign.json, d2bot wiring off in named runs; stacked on agent/campaign0 (gate on worker host exit 0, race 0) <!--sg:agent/campaign1-->
+- TASK-335 campaign0: campaign spine data (data/campaign/normal.json), internal/campaign loader, readiness bands, next-chapter decision, docs/campaign.md (gate on worker host exit 0) <!--sg:agent/campaign0-->
+- TASK-327 decomp batch 6: potions, stamina, identify, gold, Zeal (docs and tools/emu d10_*, cards TASK-328..330 Proposed) <!--sg:agent/decomp10-->
+- TASK-325 nopins: remove the obsolete Pin display from the paper doll and inventory <!--sg:agent/nopins-->
+- TASK-322 xpreadout: /api/hero shows total XP and progress (bot sent in-level XP), hero-detail XP line and xp/h <!--sg:agent/xpreadout-->
+- TASK-320 lootmemory: remember drops beyond the pickup radius and walk back for worthwhile ones <!--sg:agent/lootmemory-->
+- decomp batch 5: fid-revive-mode (TASK-316), fid-repair-wear (TASK-317), fid-pal-attack (TASK-318), batch summary + d9 tools (TASK-319); docs and tools/emu only, offline <!--sg:agent/decomp9-->
+- TASK-312 queuespeed: self-healing red hold, judge main by ci workflow, auto-Done head in flight <!--sg:agent/queuespeed-->
+- queue profile: where merge time goes and safe speedups (TASK-313) <!--sg:agent/qprofile-->
+- TASK-310 processrules: rules-short, brief rules, deploy windows, research WARN, digests, coordinator checklist <!--sg:agent/processrules-->
+- TASK-253 autodone: drift report as a CI warning, live-checks closing rule automatic (auto-Done on, catch-up applied) <!--sg:agent/autodone-->
+- TASK-255 sharedgen: shared files generated at merge (BACKLOG, CHANGELOG, OWNERS block, STATUS block, INDEX), dry run, agents write no shared-file lines <!--sg:agent/sharedgen-->

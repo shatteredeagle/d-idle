@@ -3,7 +3,7 @@ id: TASK-75296
 title: >-
   sldrink-one-hero: one exported drink-line resolver (profile row, else the
   knob)
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T18:08:00Z'

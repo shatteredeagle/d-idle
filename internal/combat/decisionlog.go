@@ -36,9 +36,6 @@ func decisionRule(in SafetyInput, a SafetyAction) string {
 	case a == Chicken:
 		return "no-escape"
 	}
-	if x, ok := dangerDecide(in, lp, heal, rejuv); ok && x == a {
-		return "danger"
-	}
 	if x, ok := crowdDecide(in, lp, heal, rejuv); ok && x == a {
 		return "crowd"
 	}

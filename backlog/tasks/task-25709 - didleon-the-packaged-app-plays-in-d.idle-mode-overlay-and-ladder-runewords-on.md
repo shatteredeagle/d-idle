@@ -1,7 +1,7 @@
 ---
 id: TASK-25709
 title: "didleon: the packaged app plays in d.idle mode (overlay and ladder runewords on)"
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T02:02:00Z'
@@ -21,7 +21,7 @@ lane: parked
 lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
 ship: on
 evidence: "d2d log line 'ladder runewords: on (d.idle mode)' and info overlay=<hash8> in the soak bundle"
-verified: U
+verified: offline
 result: "Packaged app (all OS) now plays in d.idle mode: overlay fragments ship in d2d/overlay (didlepack --overlay, 3 workflows), plan passes --overlay-dir, ladder runewords on via knob items.ladderRunewords (one route) when the overlay is on; vanilla heroes load unchanged. Offline tests only; not verified live (checklist in docs/standalone-bundle.md). Release note: the app now runs in d.idle mode: Marks bank, currency rows and ladder runewords."
 live_check: "next bundle soak (Mac or Linux stand-in): grep the d2d log for 'ladder runewords: on (d.idle mode)' and the info line overlay=<hash8>; success = both present on a packaged app start (docs/standalone-bundle.md checklist)"
 owns:
@@ -36,6 +36,7 @@ owns:
   - ".github/workflows/didle-mac-bundle.yml"
 exclusive: []
 contracts: []
+board_note: "agent/didle-app-on card merged to origin/main (9c9b746f65, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

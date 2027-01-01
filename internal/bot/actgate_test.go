@@ -293,3 +293,49 @@ func TestActGateWallRelief(t *testing.T) {
 		})
 	}
 }
+
+// Card andgatehold (bot-only design, owner 2026-12-30): below the row's holdPotions the Andariel chunk carries the reason gate_hold
+// for the desk to refuse the board stand-in; the word stays risky (a human tap starts it), and at the line the margin word
+// stands with no hold. Three classes.
+func TestActGateHoldReason(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress, d2.Barbarian} {
+		for _, tc := range []struct {
+			name   string
+			potion int
+			hold   bool
+			want   questboard.Word
+		}{{"zero", 0, true, questboard.ReadyRisky}, {"three", 3, true, questboard.ReadyRisky}, {"four", 4, false, questboard.ReadySafe}} {
+			t.Run(class.String()+"/"+tc.name, func(t *testing.T) {
+				g, _, _ := smBoardRig(t, class, nil)
+				g.w.set(func(w *world) { w.level, w.maxL, w.life = 30, 1400, 1400 })
+				ids := make([]uint32, tc.potion)
+				for i := range ids {
+					ids[i] = uint32(101 + i)
+				}
+				g.w.belt(ids...)
+				g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+					h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
+					if boss == "" {
+						return h, nil, true
+					}
+					return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 3, Low: 2, Known: true}, true
+				})
+				g.run()
+				defer g.finish()
+				g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+				q, c := sistersAndariel(t, g.r)
+				rd, ok := g.r.QuestReadiness(q, c)
+				if !ok || rd.Word != tc.want {
+					t.Fatalf("word %v ok=%v, want %v: %s %+v", rd.Word, ok, tc.want, rd.Sentence, rd.Reasons)
+				}
+				has := false
+				for _, r := range rd.Reasons {
+					has = has || r.Code == questboard.ReasonGateHold
+				}
+				if has != tc.hold {
+					t.Fatalf("gate_hold %v, want %v: %+v", has, tc.hold, rd.Reasons)
+				}
+			})
+		}
+	}
+}

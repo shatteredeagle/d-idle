@@ -60,9 +60,8 @@ touch "$T/gflag"; out=$(run F_ACTIVE=); echo "$out" | grep -q "^WARN.*gaming mod
 rm -f "$T/gflag"
 exp "timer active" "timer d2-pg-nightly" F_ACTIVE=d2-pg-nightly.timer
 exp "gate-measure timer active" "timer d2-gate-measure.*systemctl --user stop" F_ACTIVE=d2-gate-measure.timer
-exp "high load" "load1 9.5" F_LOAD=9.5
-exp "load 7 passes at 23:05 but not at 23:55" "" F_LOAD=7
-out=$(run F_LOAD=7 F_HM=2355); echo "$out" | grep -q '^NO-GO.*load1 7 >= 6' && ok "load limit 6 at 23:55" || bad "load 23:55: $out"
+exp "high load is not a gate" "" F_LOAD=9.5
+out=$(run F_LOAD=40 F_HM=1200); echo "$out" | grep -q '^GO.*load1 40' && echo "$out" | grep -q "VERDICT: GO" && ok "load 40 at midday: info, GO" || bad "load 40: $out"
 exp "owner game" "found:" F_OWNER=1
 exp "play container" "running: d2play" F_PLAY=1
 exp "leftover agent" "alive: andyrecert" F_AGENT=1

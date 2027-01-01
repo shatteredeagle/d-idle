@@ -3,7 +3,7 @@ id: TASK-75504
 title: >-
   safetybands: STUDY ONLY, SoloLeveling safety thresholds per class versus ours,
   ranked change list
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-23T05:50:00Z'
@@ -19,19 +19,20 @@ card: "safetybands"
 no_milestone: "study first, fbsafety S-6; no code or data edits"
 branch: agent/safetybands
 lane: parked
-lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; owner-read: reopen when the owner reads the doc or diff and gives a go"
 verify: live
-verified: U
-result: "doc only; not verified live"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: n/a: doc only; the owner decides adopt-or-not after reading it); closed by board-drift-1229d after a git check of the merge. Earlier result: doc only; not verified live"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "n/a: doc only; the owner decides adopt-or-not after reading it"
 started: 2026-12-23
-evidence: "docs/probes/safetybands-sl-vs-ours-2026-12-23.md; files read: prior-art Kolbot-SoloPlay and SoloLeveling config and ToolsThread, internal/combat safety.go drinkrule.go potioneffect.go, internal/env tuning_combat.go; tools/preflight-local.sh"
+evidence: "merge 93fb4470fe on origin/main changed files under the card owns (git diff --name-only 93fb4470fe^1 93fb4470fe); drift.py code D before; board-drift-1229d"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/probes/safetybands-sl-vs-ours-2026-12-23.md"
 exclusive: []
 contracts: []
+lane_note: "owner 2026-12-28 (drift triage Q17): adopt the top-ranked SoloLeveling safety-band items as cards; work card slsafety (TASK-76112)"
 ---
 
 ## Description

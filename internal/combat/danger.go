@@ -28,10 +28,8 @@ type DangerTables struct {
 
 // DangerParams are the knobs of the score (env.CombatTuning Danger* fields).
 type DangerParams struct {
-	HorizonSec float64 // damage window
-	HitSec     float64 // one monster's time between two attacks (U: monstats has no attack frames; Andariel V about 1.5 to 2 s)
-	// HitSecOf, when set, gives one monster's own interval (0 = use HitSec); nil keeps the flat HitSec for all.
-	HitSecOf    func(*data.Monster) float64
+	HorizonSec  float64 // damage window
+	HitSec      float64 // one monster's time between two attacks (U: monstats has no attack frames; Andariel V about 1.5 to 2 s)
 	HitChance   float64 // chance an attack lands (U: the hero's defence is not read)
 	EliteMult   float64 // damage of a unique, champion or minion over the base row (U)
 	MeleeReach  float64 // subtiles a melee monster hits from
@@ -163,13 +161,7 @@ func DangerScore(p *d2.Player, hs []Target, chickenLife int, tb DangerTables, pr
 		if h.Elite || h.Boss || h.Champion {
 			hit *= pr.EliteMult
 		}
-		hitSec := pr.HitSec
-		if pr.HitSecOf != nil {
-			if v := pr.HitSecOf(h.Mon); v > 0 {
-				hitSec = v
-			}
-		}
-		out.Damage += window / hitSec * pr.HitChance * hit
+		out.Damage += window / pr.HitSec * pr.HitChance * hit
 		out.Hostiles++
 	}
 	out.Known = true

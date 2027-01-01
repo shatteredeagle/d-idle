@@ -1,7 +1,7 @@
 ---
 id: TASK-1734
 title: 'monkite: kite and step-back rules assume monsters that can be out-walked'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
@@ -16,13 +16,14 @@ ordinal: 738000
 card: "monkite"
 no_milestone: "from monfid1 bot findings"
 branch: agent/monkite
+verified: offline
+result: "merged, not verified live: offline: data-driven kite guard, result already says not verified live. Earlier result: merged, not verified live. Kite, step back and curse retreat were already data-driven (RunnerGuard knob, monstats Run column, botthreat); this adds the same guard to the melee back-off (meleeGuard), which still walked away from runners. Ships ON under the existing RunnerGuard (default 1). Fleeing Fallen pace 50 is a runtime state, not table data: not covered. Earned signal: kite and back-off steps vs deaths to Zombie/Brute/Rogue packs."
+evidence: "go test -p 1 ./internal/combat ./internal/env; TestMeleeGuardHoldsAgainstRunners (Paladin default and Blizzard) | 2026-12-24 verifybatch1, tip 8c98abb7e5: not evaluated from the stored Earned logs in this batch (needs a join of backoff/fight.tick/cast lines with monster kind or a death with 0 durability armor, medium effort); stays Verify"
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/fight.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Kite, step back and curse retreat were already data-driven (RunnerGuard knob, monstats Run column, botthreat); this adds the same guard to the melee back-off (meleeGuard), which still walked away from runners. Ships ON under the existing RunnerGuard (default 1). Fleeing Fallen pace 50 is a runtime state, not table data: not covered. Earned signal: kite and back-off steps vs deaths to Zombie/Brute/Rogue packs."
-evidence: "go test -p 1 ./internal/combat ./internal/env; TestMeleeGuardHoldsAgainstRunners (Paladin default and Blizzard) | 2026-12-24 verifybatch1, tip 8c98abb7e5: not evaluated from the stored Earned logs in this batch (needs a join of backoff/fight.tick/cast lines with monster kind or a death with 0 durability armor, medium effort); stays Verify"
 lane: "later"
 live_check: "earned Paladin run: grep combat 'backoff' lines against runner monsters (Run column in monstats); success: backoffs against runners stay 0 or are held (meleeGuard). Log source: andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140."
 lane_note: "kept in Verify: live check still wanted: melee back-off guard tested offline only."

@@ -4,7 +4,9 @@ import "testing"
 
 // ctx is a clvl 12 hero (revive reserve 0, the low band) with a 300 gold kit; the reserve bands have their own test.
 func ctx() Ctx {
-	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HaveTP: true, HavePotions: true, Knobs: DefaultKnobs(), FirstLutVisit: true}
+	k := DefaultKnobs()
+	k.ReviveKitPct = 0 // the shared fixture pins the rule without the kit floor; kitfloor_test.go covers the floor
+	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HaveTP: true, HavePotions: true, Knobs: k, FirstLutVisit: true}
 }
 
 func TestFormulas(t *testing.T) {
@@ -345,7 +347,7 @@ func TestReviveStopsAtTheSpendCap(t *testing.T) {
 func TestShouldRevivePurseShare(t *testing.T) {
 	st := MercState{Known: true, Owned: true, Level: 10} // price 750
 	for _, cls := range []string{"Sorceress", "Paladin"} {
-		c := Ctx{Gold: 1000, PlayerClass: cls, Knobs: DefaultKnobs()}
+		c := Ctx{Gold: 1100, PlayerClass: cls, Knobs: DefaultKnobs()}
 		if d, _ := ShouldRevive(st, c, 0); !d.Do {
 			t.Fatalf("%s: no limit by default: %+v", cls, d)
 		}

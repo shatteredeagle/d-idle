@@ -45,7 +45,7 @@ Recommendation of the quest-board review (section 5 card 10) and ADR 0025 item 1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 boardSM 1 on the quest sandbox with the restart drill recorded
+- [x] #1 boardSM 1 on the quest sandbox with the restart drill recorded (obsolete: superseded by gradwave-quests (b91c59b86e, 2026-11-29): quests.boardSM graduated default-on and the knob was deleted (internal/env/retired_quests_boardSM.go, data/darklaunch/quests.boardSM.json status default-on))
 - [x] #2 Default flipped; ledger row updated; cleanup scheduled
 <!-- AC:END -->
 

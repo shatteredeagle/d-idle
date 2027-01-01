@@ -102,6 +102,10 @@ Where the settings live (V: the `_load_env_file` docstring in `tools/mergeq.py`)
 
 Proposed, not applied (U: branch only, not on the ops master when this was written): the ops branch `agent/nowaitload` makes docs-only pushed heads count 0 against the cap and makes `merge_batch.sh` run preflights one at a time when load1 is above `MERGE_BATCH_LOAD_MAX` (40). Check the ops checkout's git log before you cite either as live.
 
+## Launch evening
+
+No deploys on launch evening: freeze the launch inputs by 21:00 (owner decision 2026-12-28).
+
 ## Owner apply scripts
 
 Anything that changes the worker env file, restarts the daemon or needs the ops master is the owner's step. You write a small script in the coordinator's cache directory (`~/.cache/tick/apply-<what>.sh`) and hand the owner ONE line: `! bash ~/.cache/tick/apply-<what>.sh`. Pattern (V: read `apply-gatefallback.sh` and `apply-nowaitload.sh` in that directory):

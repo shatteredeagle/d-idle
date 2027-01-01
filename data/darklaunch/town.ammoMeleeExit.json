@@ -1,0 +1,16 @@
+{
+ "name": "town.ammoMeleeExit",
+ "built_by": "amameleeexit (TASK-76128)",
+ "dark_since": "2026-12-29",
+ "why_off": "Off until a lab arm pair shows the bare-handed exit earns the arrow gold: the stow click and the basic-attack kill rate with empty hands at clvl 8 to 9 are not run live, and the bot-lane saving_for portal loop is unchanged.",
+ "enable_criteria": "Relaxed by owner decision 2026-12-30 (lane-lab tables). TREATMENT (Earned, writes after start 0, pin 0d82ed4b00): kills on 8 of 9 valid arms (G1 Amazon official PASS) vs control d07a200e9c 0 of 3 (all RED at the 4000 vmin cap, stall stretch 2159 to 2861 vmin); kills/h above 300 on 8 of 9; no arm flat at clvl 8 to 9 at 1000 vmin (all clvl 14+); deaths measured at vmin 1000, not at kill time (treatment 4 to 17, median 8; control 3 to 9); stall stretch well below control (worst treatment 98 vmin). FORCED-BROKE seeds 6244/6245: mechanism PASS (log line 'town: broke with an empty quiver, launcher taken off to fight bare-handed', then gold 81 and ammo above 0), mechanism evidence only, never an earned claim.",
+ "owner": "coordinator",
+ "review_by": "2027-01-01",
+ "status": "default-on",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "ammo-melee-exit",
+  "window": "2h"
+ },
+ "note": "Default flipped to 1 by card ammoexitreview (TASK-76183) under owner decision 2026-12-30; merged, not verified live beyond G1 Amazon treatment arms. Rollback: set town.ammoMeleeExit to 0 (tuning_town.go)."
+}

@@ -625,6 +625,18 @@
       "skill": 59,
       "points": 1
      }
+    ],
+    "items": [
+     {
+      "code": "mp2",
+      "count": 12
+     }
+    ],
+    "belt": [
+     "mp2",
+     "mp2",
+     "mp2",
+     "mp2"
     ]
    },
    "trigger": {
@@ -649,7 +661,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP: level 30, purse 3000, class skill points by `debug points` (Blizzard id 59, V internal/combat tests), field start in the Blood Moor by debug goto 2 and monsters by debug spawn (CHEATED position and encounter, skill: mechanics only, never evidence about balance or play).",
-   "notes": "Fourteen Fallen at a clvl 30 Sorceress on the Blizzard table (profile sorceress/blizzard has aim row Blizzard rule cluster radius 4, U). Blizzard 59 x1 is a SETUP point (reqlevel 24). The Druid Eruption row (profile druid/fire, cluster radius 3) is combat.point-spell-hits.druid. GAP: the aim driver counts aimed, refused and fallback casts (AimCounts in aim.go) but nothing logs them, and `aim shadow` / `aim refused` are Debug lines, so hits on the pack cannot be asserted. Needed: an Info summary from AimCounts at fight end. Only the attack count is asserted.",
+   "notes": "Fourteen Fallen at a clvl 30 Sorceress on the Blizzard table (profile sorceress/blizzard has aim row Blizzard rule cluster radius 4, U). Blizzard 59 x1 is a SETUP point (reqlevel 24). The Druid Eruption row (profile druid/fire, cluster radius 3) is combat.point-spell-hits.druid. Mana: the belt and pack carry mp2 (SETUP, declared) so the row no longer depends on the opening spell being Blizzard at 35 max mana (TASK-74865: 12-17 run red, aim code pinned by TestPointSpellRowAimsOnlyWithMana); the aim summary Info line is asserted over at least two fights. NOT run since the change.",
    "assert": [
     {
      "kind": "log_line",
@@ -660,8 +672,8 @@
     {
      "kind": "log_line",
      "pattern": "^combat aim summary .*hits=[1-9]",
-     "why": "the aim rule aimed at least one cast (V telem.go fight-end line; hits = aimed casts of the fight)",
-     "min": 1
+     "why": "the aim rule aimed at least one cast in each of several fights, so the row is not a one-cast mana coin on the opening spell (V telem.go fight-end line; hits = aimed casts of the fight; TASK-74865)",
+     "min": 2
     },
     {
      "kind": "log_line",

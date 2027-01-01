@@ -70,7 +70,6 @@ type fightState struct {
 	haveExp      bool
 	pendingXP    int64
 	dodges       int
-	mdodges      int // missile sidesteps (knob combat.missileDodge)
 	kites        int // retreat steps in the current burst; resets after 10 quiet seconds
 	lastKite     time.Time
 	casts        int // attack casts of this fight (telemetry)
@@ -229,12 +228,15 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if ft.Area != 0 && st != nil {
 			f.noteEnd(&ft, st, sp, endSnap, err)
 			f.egEnd(st, res, ft.End)
-			ft.Dodges = st.dodges + st.mdodges
+			ft.Dodges = st.dodges
 			ft.Casts, ft.Kites, ft.Approaches = st.casts, st.kitesAll, st.approach
 			ft.Novas, ft.Forced = st.novas, st.forced
 			ft.Starved = st.starved
 			f.fightTick(&ft, st, start, res)
 			f.info(ft.Finish(res))
+			if ctx.Err() != nil {
+				f.info("fight cut by its context", "cause", context.Cause(ctx), "err", err)
+			}
 			f.telemSummaries(st, endSnap)
 			f.addFight(&ft, st, res)
 			f.noteFightEnd(&ft, res, err)
@@ -673,15 +675,6 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			return f.evade(ctx, me, pt)
 		}
 		f.noteThreat(inc, false)
-	}
-
-	if f.evadeOK(st) {
-		if moved, err := f.sidestepMissiles(ctx, snap, &st.mdodges); moved || err != nil {
-			f.decision(st, "sidestep", "dangerous missile")
-			return err
-		}
-	} else {
-		f.noteMissilesUnmet(snap, me, "seen-no-cast")
 	}
 
 	hard := p.Difficulty != d2.Normal
@@ -1181,6 +1174,10 @@ func (f *Fighter) move(ctx context.Context, p input.Point) error {
 		// a failed walk must still cost a tick: under a lockstep clock time only moves on sleeps and steps, and
 		// "no path: empty path" returns at once (live: soakfull seed 11 and runab seed 42 spun here with time frozen)
 		return f.sleep(ctx, ms(f.tune().PollMs))
+	}
+	if err != nil {
+		// the walk was cut by its context (a caller's slice or deadline): say who cut it, telemetry only
+		f.info("move cut", "to", p, "err", err, "cause", context.Cause(ctx))
 	}
 	return err
 }

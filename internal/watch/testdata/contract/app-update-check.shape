@@ -1,0 +1,8 @@
+.ok:bool
+.status.check_enabled:bool
+.status.last_check:string
+.status.progress:number
+.status.running:string
+.status.state:string
+.status:object
+:object

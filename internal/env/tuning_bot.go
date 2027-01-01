@@ -22,13 +22,12 @@ type BotTuning struct {
 	FarmResetPct         int // coverage percent from which a reset is considered
 	FarmResetCooldownMin int // least minutes between two farm resets
 	// Run presets (card runswitch): which play paths a process takes. 0 follows D2BOT_RUN (a measured run keeps the legacy path, the app takes the product path), 1 forces the app path, 2 the measured-run path. See PresetApp.
-	PresetGear        int // bot decides gear and points (measured) or the player does (app)
-	PresetRepair      int // legacy durability rule (measured) or the player's repair controller (app)
-	PresetGivers      int // quest-giver town visits off (measured) or on (app)
-	PresetFarmReset   int // no farm reset (measured) or farm reset allowed (app)
-	ReflexDrink       int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
-	CrowdTripBreakMin int // virtual minutes a crowd-abandon town trip may make no kill or xp before the guard carries the escape out itself (0 = off; task crowdtrip)
-	ReflexDeadlineMs  int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
+	PresetGear       int // bot decides gear and points (measured) or the player does (app)
+	PresetRepair     int // legacy durability rule (measured) or the player's repair controller (app)
+	PresetGivers     int // quest-giver town visits off (measured) or on (app)
+	PresetFarmReset  int // no farm reset (measured) or farm reset allowed (app)
+	ReflexDrink      int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
+	ReflexDeadlineMs int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
 	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
 	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
 	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
@@ -91,11 +90,6 @@ type BotTuning struct {
 	// SavePointInPlace: 1 = on a d2d run a due save point calls the control verb save instead of Save and Exit plus re-entry
 	// (no restart, no lost per-game state). Needs a Saver; without one the relaunch path runs. [dark-launch] 0 = relaunch.
 	SavePointInPlace int
-	// SavePointCapMin / SavePointRiskPct: adaptive spacing (docs/research/adaptive-restart-design-2026-12-03.md section 6).
-	// From SavePointMin minutes of age a save point waits while the xp at risk is under RiskPct percent of the current
-	// level's xp span, until CapMin minutes. 0 = off (CapMin below SavePointMin counts as off too).
-	SavePointCapMin  int
-	SavePointRiskPct int
 
 	// HeapLimitMB: d2bot's heap guard (cmd/d2bot/heapguard.go) writes a heap profile and exits for a supervisor restart
 	// when the Go heap in use passes this many MB (G1 attempt 16: a runaway took 28 GB in 30 s and the OOM killer ended
@@ -182,7 +176,7 @@ type BotTuning struct {
 	// PortalNoWait [dark-launch] 1 clicks the pack town portal at once in any player mode (game.exe opens it on the click
 	// tick, decomp row 25); 0 waits up to 2 s for a busy mode to end first.
 	PortalNoWait int
-	// DeathPauseResumeMin [dark-launch] minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
+	// DeathPauseResumeMin minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
 	DeathPauseResumeMin int
 
 	// Mercenary chore (docs/merc-farm.md). Hiring clicks a verified dialog; reviving clicks an UNVERIFIED one, so it is off.
@@ -207,10 +201,10 @@ func PresetApp(mode int, measured bool) bool {
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
-		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, CrowdTripBreakMin: 10,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, DeathPauseResumeMin: 30, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
-		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
+		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SavePointInPlace: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
 		ZoneDial: 1, PortalCastMs: 2000, PortalWalkMs: 2000, PortalHitMs: 700, PortalLifePct: 50,
@@ -272,8 +266,6 @@ func botKnobs() []Knob {
 			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: the farm loop may reset an explored leveling zone; measured path: never. internal/bot/farmreset.go. Card runswitch."},
 		{Key: "bot.reflexDrink", Label: "Reflex drink", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
-		{Key: "bot.crowdTripBreakMin", Label: "Crowd trip breaker", Unit: "min", Default: 10, Min: 0, Max: 60, NoHandicap: true,
-			Desc: "Virtual minutes a town trip started by a crowd-abandon verdict may pass with no kill and no xp before the guard carries the escape out itself, whatever the acting goroutine is doing: a town portal cast that skips the portal cast guard when a scroll or tome is carried, else the chicken exit (the least bad action: two live arms stood 6500 and 7800 virtual seconds among 11 to 14 hostiles until a pack unit killed the hero). 0 = off."},
 		{Key: "bot.reflexDeadlineMs", Label: "Reflex deadline", Unit: "ms", Default: 1000, Min: 0, Max: 5000, NoHandicap: true,
 			Desc: "A portal, chicken or crowd cancel gives the running action this long to return; after that the guard carries the safety action out itself, so a stuck action cannot hold a flee back. 0 turns the deadline off."},
 		{Key: "bot.yieldRoundSec", Label: "Pack fight round", Unit: "s", Default: 4, Min: 2, Max: 20, NoHandicap: true,
@@ -338,8 +330,8 @@ func botKnobs() []Knob {
 			Desc: "Window in which the deaths are counted. Shorter forgets sooner."},
 		{Key: "bot.pauseDeathsPerHour", Label: "Pause after deaths per hour", Unit: "deaths", Default: 8, Min: 8, Max: 20,
 			Desc: "Deaths in the last hour after which the bot pauses itself and asks the user."},
-		{Key: "bot.deathPauseResumeMin", Label: "Death pause: resume after", Unit: "min", Default: 0, Min: 0, Max: 720, NoHandicap: true,
-			Desc: "[dark-launch] Minutes after which the pause of bot.pauseDeathsPerHour ends by itself, on the bot's clock, as the failsafe pauses do; 0 = it waits for a Resume (an unattended run then stays frozen). The same deaths still count, so another death inside the hour pauses again."},
+		{Key: "bot.deathPauseResumeMin", Label: "Death pause: resume after", Unit: "min", Default: 30, Min: 0, Max: 720, NoHandicap: true,
+			Desc: "Minutes after which the pause of bot.pauseDeathsPerHour ends by itself, on the bot's clock, as the failsafe pauses do; 0 = it waits for a Resume (an unattended run then stays frozen; owner 2026-12-28: an unattended freeze is worse than an unreviewed pause, so the shipped default is 30). The same deaths still count, so another death inside the hour pauses again."},
 		{Key: "bot.pauseCapMin", Label: "Player Pause: resume after", Unit: "min", Default: 60, Min: 0, Max: 720,
 			Desc: "A Pause the player asked for (the frozen game) ends by itself after this many wall minutes and a Needs you row says how long it was. 0 = no cap."},
 		{Key: "bot.stalePackHostiles", Label: "Stale pack size", Unit: "count", Default: 4, Min: 0, Max: 12,
@@ -378,10 +370,6 @@ func botKnobs() []Knob {
 			Desc: "Minutes in one game before the bot, in town and idle, saves and re-enters it (a crash loses what came after the last save); 0 is off."},
 		{Key: "bot.savePointInPlace", Label: "Save point in place", Unit: "switch", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1 makes a due save point write the character file through d2d's save verb and stay in the game (no Save and Exit, no re-entry); 0 keeps the relaunch. Needs a d2d control channel, else the relaunch runs."},
-		{Key: "bot.savePointCapMin", Label: "Save point age cap", Unit: "min", Default: 0, Min: 0, Max: 240, NoHandicap: true,
-			Desc: "[dark-launch] Adaptive spacing: the age at which a save point is due whatever the xp at risk. Works only with bot.savePointRiskPct above 0 and a value above bot.savePointMin; 0 is off."},
-		{Key: "bot.savePointRiskPct", Label: "Save point risk share", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
-			Desc: "[dark-launch] Adaptive spacing: from bot.savePointMin the save point waits while the xp at risk is under this percent of the current level's xp span, until bot.savePointCapMin. 0 is off."},
 		{Key: "bot.heapLimitMB", Label: "Heap guard limit", Unit: "MB", Default: 4096, Min: 0, Max: 8192, NoHandicap: true,
 			Desc: "Go heap in use above which d2bot writes a heap profile and exits for a supervisor restart (a runaway allocation would otherwise end in the OOM killer); the GC gets a soft limit 25 percent above it. 0 is off. Normal runs use under 100 MB."},
 		{Key: "bot.gcPercent", Label: "GC target percent", Unit: "%", Default: 200, Min: 50, Max: 800, NoHandicap: true,

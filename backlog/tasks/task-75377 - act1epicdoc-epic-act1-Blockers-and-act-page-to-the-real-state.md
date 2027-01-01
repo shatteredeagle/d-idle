@@ -1,7 +1,7 @@
 ---
 id: TASK-75377
 title: 'act1epicdoc: epic-act1 Blockers and act page to the real state'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T14:58:00Z'

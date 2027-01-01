@@ -96,6 +96,16 @@ func AttackChoice(in Input, t Tuning) AttackDecision {
 			}
 		}
 	}
+	// Card manatrip4 (fabletrack sorc-b read, docs/manatrip4.md): a caster with no mana potion left, belt or pack, cannot
+	// get mana back by backing off, and at danger 2 every pack made it retreat (1821 back-offs in 28 virtual hours, 86
+	// percent at danger 2). It swings the weapon instead at danger 2 for a pack within the melee pack (the other danger bands keep their rules).
+	if in.Belt.MP == 0 && in.HaveMP == 0 && in.hasMelee() && in.LifePct() >= t.MeleeMinLifePct && in.PackDanger == 2 && in.Hostiles <= in.meleePack(t) {
+		for _, s := range in.Skills {
+			if s.Melee {
+				return AttackDecision{Kind: Melee, Skill: s, Reason: "out of mana, no mana potion, melee"}
+			}
+		}
+	}
 	// A back-off loop that has run its course: the pack follows, mana does not come back on the move, and standing
 	// still is "unsafe" for ever. Swing the weapon (any pack size) rather than run in circles; danger 3 still flees.
 	if t.BackoffMaxSteps > 0 && in.BackoffSteps >= t.BackoffMaxSteps && in.hasMelee() && in.LifePct() >= t.MeleeMinLifePct && in.PackDanger < 3 {

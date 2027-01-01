@@ -3,7 +3,7 @@ id: TASK-74428
 title: >-
   h264prod-go: H.264 live video server side (contract 1.7, relay wired, ffmpeg
   packaging hook)
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:17:00Z'
@@ -19,7 +19,7 @@ card: "h264prod-go"
 no_milestone: "owner decision 2026-12-13, pre-RC"
 branch: agent/h264prod-go
 lane: parked
-verified: U
+verified: offline
 evidence: "merged via queue #3235 (commit cea3c6e, 2026-12-14); not verified live"
 result: "Contract 1.7 (GET /stream.h264 fMP4, video block in /api/config), relay wired into watch.Serve and d2bot --watch-video-codec mjpeg|h264|auto, ffmpeg/encoder discovery, didlepack --ffmpeg hook, docs/ffmpeg-packaging.md. Tested with a fake ffmpeg; NOT verified live (tap to ffmpeg to mpv, VAAPI, VideoToolbox). | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: tested with a fake ffmpeg only; the release notes list H.264 playback as NOT VERIFIED; no new video work (Freeze) | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: tested with a fake ffmpeg only; the release notes list H.264 playback as NOT VERIFIED; no new video work (Freeze)"
 live_check: "d2bot --watch-video-codec h264 with the real ffmpeg on the worker host, open GET /stream.h264 in mpv for 60 s; success: fMP4 plays, /api/config has the video block (docs/ffmpeg-packaging.md)"
@@ -48,6 +48,7 @@ owns:
   - "docs/research/h264-prototype-2026-12-13.md"
 exclusive: []
 contracts: []
+board_note: "agent/h264prod-go card merged to origin/main (cea3c6eac9, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

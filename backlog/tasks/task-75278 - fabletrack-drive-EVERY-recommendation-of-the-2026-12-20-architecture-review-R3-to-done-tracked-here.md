@@ -48,6 +48,15 @@ Findings (counts V from the bot logs; no gate claims):
 - #1 stall chain: mode-no-exit 1 hit in six arms (Nova 6113); the sidecar caught one trigger (13:14:46), the Runner moved, no hang caught; zero-stall over a 1216 s window not shown (U).
 Paths: ~/.cache/andyrecert/night-2026-12-24-AD/ (SXA6113 SXA6114 SXA6116 SXB6113 SXB6114 SXB6116); extractor ~/.cache/tick/fabletrack-read.py.
 
+## Retired by owner 2026-12-28 (card ownerdec1228; dropped from this review's open items)
+- r1119-R13: Acts 3 to 5 as scenarios; reason: under the freeze (docs/decisions.md, freeze list); superseded by the freeze.
+- r1128-07-step4: reason: replaced by the readyarb replay.
+- r1220-X3: lightning doubling probe; reason: moot unless lightning is kept (fire is the Sorceress reference, 2026-12-24).
+- rother-bf-N5: antidote waiver under 150 gold; reason: minor.
+- rother-pr18-Q37: head-box load during earned runs; reason: unverified.
+- r1121-sme-03: Andariel 2-antidote line; reason: antidotes are delivered another way (task-1909).
+- r1220-H5: lever-count hold; reason: knob count 561 is below 575; knobbudget stays information-only.
+
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 R3 4.1 #1 stall chain: crowdtrip merged; stalldump (goroutine dumps read, top frames on the card); stallroot (rig test, fix the loop the dump names); stallinv merged (MISSING 2026-12-25: merged V: crowdtrip 75242, stallinv 75245, stallroot 75279, stallroot2 75338, stallroot3 75349, stalldumpclose 75244 (Merge agent/stalldumpclose in pin f72e6fe6d2 V), stalldump2 (Merge agent/stalldump2 c3cb3c94f9, NOT in pin f72e6fe6d2, merged after it V). Read of the 2026-12-24 arms (V zstd -dc bot.log.zst | grep -c mode-no-exit): 0 on SXA6113 SXA6114 SXA6116 SXB6114 SXB6116, 2 lines on SXB6113 (A6 read above says 1 hit); SXB6113/pprof holds only cpu-stall-181549.pprof and cpu-t60-135936.pprof, no stall-goroutine or stall-status dumps, so card 75244 AC1 (two dumps 30 s apart, status, counters) is still unmet and 'zero mode-no-exit over 1216 s' is not shown (arm rc 3, no 1216 s window read). Cheapest close: the next lab arm group on a tip containing stalldump2 (c3cb3c94f9 or later), read mode-no-exit per arm; if one episode occurs, read its goroutine dumps for AC1; if none over a 1216 s window, the zero-stall half is closed by the arm log line count with arm id and pin; owner lane-lab, card 75244 AC1)

@@ -135,6 +135,8 @@ type ChorePlan struct {
 	BufHealing, BufMana int
 	// BossPurse > 0: the gold the visit leaves with when the stash has it (the boss kit, supply profile gold_carry).
 	BossPurse int
+	// StageCasts > 0: the stage kit also buys this many scrolls for the staging casts on top of the door minimum (card bossportals2).
+	StageCasts int
 	// Revive, when set (the merc wiring sets it), runs the merc revive again right after the repair (card mercchores).
 	Revive MercReviver
 }
@@ -202,6 +204,23 @@ type Cycler interface {
 	EnterGame(ctx context.Context, difficulty string) error
 	// NewGame saves, leaves the current game and enters a new one.
 	NewGame(ctx context.Context, difficulty string) error
+}
+
+// NewGameChecker is the optional second face of a Cycler: false says NewGame cannot work on this backend (an attached
+// d2d cannot be restarted), so callers that plan around a fresh game choose another order instead of failing into it.
+type NewGameChecker interface {
+	CanNewGame() bool
+}
+
+// canNewGame is true unless the Cycler says its backend cannot start a fresh game.
+func canNewGame(c Cycler) bool {
+	if c == nil {
+		return false
+	}
+	if k, ok := c.(NewGameChecker); ok {
+		return k.CanNewGame()
+	}
+	return true
 }
 
 // Corpse recovers the corpse after a softcore death. Optional: the bot has a click-the-spot default (UNVERIFIED).

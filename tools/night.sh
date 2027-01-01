@@ -19,7 +19,7 @@ set -euo pipefail
 : "${NIGHT_DATE:=pt_date}" "${NIGHT_LOADAVG:=/proc/loadavg}" "${NIGHT_NPROC:=pt_nproc}" "${NIGHT_LABRUN:=labrun}"
 : "${NIGHT_WT:=$HOME/code/d2lod-wt/nightrun}" "${NIGHT_CACHE:=$HOME/.cache/tick}" "${NIGHT_SOAK_DIR:=$HOME/.cache/linuxsoak5}"
 : "${NIGHT_LABFORK:=$HOME/d2d-lab/fork}" "${NIGHT_ENGINE:=d2d.line20261209-e882f88b-linuxbuild}"
-: "${NIGHT_CFG:=4e9695111314}" "${NIGHT_BASE:=1767faa24}" "${NIGHT_MAX_LOAD:=2}"
+: "${NIGHT_CFG:=4e9695111314}" "${NIGHT_BASE:=1767faa24}"
 : "${NIGHT_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}"
 : "${NIGHT_ANDY_BASE:=$HOME/.cache/andyrecert}" "${NIGHT_STATE:=$NIGHT_CACHE/night-state.env}"
 # The soak bundle of tonight (the 0.1.6 rc); override all five for another release. SOAK_* reach tools/linuxsoak-launch.sh.
@@ -47,14 +47,10 @@ now_min() { local hm; hm=$(est +%H%M); echo $((10#${hm:0:2} * 60 + 10#${hm:2:2})
 night_id() { local m; m=$(now_min); if [ "$m" -lt 510 ]; then est +%F; else est -d tomorrow +%F; fi; }
 record() { mkdir -p "$(dirname "$NIGHT_STATE")"; { grep -v "^$1=" "$NIGHT_STATE" 2>/dev/null || true; echo "$1=$2"; } > "$NIGHT_STATE.tmp"; mv "$NIGHT_STATE.tmp" "$NIGHT_STATE"; }
 
-load_check() {
+load_check() { # information only since 2027-01-01: the lab runs hidden at nice 19 through any load (owner); --force is accepted and ignored
 	local l n
 	l=$(pt_loadavg "$NIGHT_LOADAVG" | cut -d' ' -f1); n=$($NIGHT_NPROC)
-	say "load1 $l on $n cores (limit $NIGHT_MAX_LOAD per core)"
-	if awk -v l="$l" -v n="$n" -v m="$NIGHT_MAX_LOAD" 'BEGIN{exit !(l/n > m)}'; then
-		[ "$force" = 1 ] || die "load1/core above $NIGHT_MAX_LOAD (use --force to override)"
-		say "load is high, continuing because of --force"
-	fi
+	say "load1 $l on $n cores (no load gate; nice 19)"
 }
 
 macsoak_fix_on() { # $1 = git ref or a worktree path marker; prints the matching line

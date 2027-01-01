@@ -339,3 +339,47 @@ func TestSaleQuoteExplainsEverySkippedRecord(t *testing.T) {
 	}
 	_ = fmt.Sprint
 }
+
+// r1128-14-M3 (owner 2026-12-28): a queued order that cannot credit because the sale is off for a lasting reason fails and
+// frees its records instead of holding them for ever.
+func TestResumeSaleReleasesHeldRecordsWhenTheSaleIsOff(t *testing.T) {
+	for _, class := range classes {
+		for _, off := range []string{"knob", "measured"} {
+			t.Run(class+"/"+off, func(t *testing.T) {
+				r := newSaleRig(t, class, 1000)
+				a, b := r.item(1, 3, 1, 50), r.item(2, 3, 1, 70)
+				r.pay.Fail = errors.New("socket closed") // unanswered: the order stays queued with its records held
+				if _, v := r.sellNow(false, a, b); v == nil || v.State != SaleQueued {
+					t.Fatalf("setup: %+v", v)
+				}
+				if r.state(a).Hold == "" || r.state(b).Hold == "" {
+					t.Fatalf("setup: the queued order holds its records: %+v %+v", r.state(a), r.state(b))
+				}
+				r.pay.Fail = nil
+				if off == "knob" {
+					r.instant = false
+				} else {
+					r.measured = true
+				}
+				r.open()
+				r.wireSale()
+				lines := r.run()
+				o := r.k.saleOrder()
+				if o == nil || o.Active() || o.State != SaleFailed {
+					t.Fatalf("the order ends failed: %+v", o)
+				}
+				if len(lines) == 0 || !strings.Contains(strings.Join(lines, " "), "vault sale") {
+					t.Fatalf("the player is told: %v", lines)
+				}
+				for _, id := range []string{a, b} {
+					if rec := r.state(id); rec.State != vault.Recorded || rec.Hold != "" {
+						t.Fatalf("record %s freed: %+v", id, rec)
+					}
+				}
+				if len(r.pay.Calls) != 1 || r.pay.Stash != 1000 {
+					t.Fatalf("no credit was made: calls %v stash %d", r.pay.Calls, r.pay.Stash)
+				}
+			})
+		}
+	}
+}

@@ -32,13 +32,18 @@ SELF=$HERE/supervise.sh
 . "$ROOT/tools/env.sh"
 
 WT_BASE=${LANESUP_WT_BASE:-$HOME/code/d2lod-wt}
-COORD_DIR=${LANESUP_COORD_DIR:-$HOME/code/d2lod-bot}
+COORD_DIR=${LANESUP_COORD_DIR:-$WT_BASE/coordinator} # a linked worktree: the sidebar nests a space by its first terminal's cwd, so the main checkout here would put the coordinator outside d.idle
 COORD_SESSION=${LANESUP_COORD_SESSION:-didle-coordinator}
 TICK=${LANESUP_TICK_DIR:-$HOME/.cache/tick}
 STATE=${LANESUP_STATE_DIR:-$TICK/lanesup}
 CLAUDE_BIN=${CLAUDE_BIN:-claude}
 MUX=${LANESUP_MUX_BIN:-}
 APP=${LANESUP_APP_BIN:-}
+# A fresh worktree has no local.env (gitignored); the long-lived checkout's does. Order: environment (the d2-lanewatch unit sets it),
+# this tree's local.env (via env.sh above), then the coordinator checkout's local.env.
+if [ -z "$APP" ] && [ -f "$COORD_DIR/local.env" ]; then
+	APP=$(sed -n 's/^LANESUP_APP_BIN=//p' "$COORD_DIR/local.env" | tail -n 1)
+fi
 AGENTRUN=${LANESUP_AGENTRUN:-$ROOT/tools/agentrun.sh}
 AGENTREAP=${LANESUP_AGENTREAP:-$ROOT/tools/agentreap.sh}
 MAX_SECS=${LANESUP_MAX_SECS:-82800}

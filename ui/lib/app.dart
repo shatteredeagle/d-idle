@@ -24,6 +24,7 @@ import 'panels/settings.dart';
 import 'panels/section_bits.dart' show PanelButton;
 import 'panels/away.dart';
 import 'panels/progress_panel.dart';
+import 'panels/unlock_tree.dart';
 import 'panels/unlocks.dart';
 import 'panels/whyline.dart';
 import 'panels/quests.dart';
@@ -40,6 +41,7 @@ import 'state/panel_models.dart';
 import 'state/away_model.dart';
 import 'state/progress_model.dart';
 import 'state/scoped_loader.dart';
+import 'state/unlock_tree_model.dart';
 import 'state/unlocks_model.dart';
 import 'state/why_model.dart';
 import 'state/video_model.dart';
@@ -78,6 +80,7 @@ class Services {
     this.makeWhy,
     this.makeAway,
     this.makeUnlocks,
+    this.makeUnlockTree,
   });
 
   /// [h264Backend] is the H.264 player of this build (main.dart passes media_kit's); null keeps the Live video on MJPEG.
@@ -124,6 +127,7 @@ class Services {
       makeWhy: () => whyModel(api, session),
       makeAway: () => awayModel(api, session),
       makeUnlocks: () => unlocksModel(api, session),
+      makeUnlockTree: () => UnlockTreeModel(treeLoader(api, session), liveApi),
     );
   }
 
@@ -173,9 +177,11 @@ class Services {
   final ScopedLoader<WhyView> Function()? makeWhy;
   final ScopedLoader<AwayView> Function()? makeAway;
   final ScopedLoader<UnlocksView> Function()? makeUnlocks;
+  final UnlockTreeModel Function()? makeUnlockTree;
   ScopedLoader<WhyView>? _why;
   ScopedLoader<AwayView>? _away;
   ScopedLoader<UnlocksView>? _unlocks;
+  UnlockTreeModel? _unlockTree;
   MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
@@ -269,6 +275,10 @@ class Services {
   ScopedLoader<UnlocksView>? get unlocks =>
       _unlocks ??= makeUnlocks?.call()?..run();
 
+  /// The unlock tree, read when the player first opens it.
+  UnlockTreeModel? get unlockTree =>
+      _unlockTree ??= makeUnlockTree?.call()?..run();
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -298,6 +308,7 @@ class Services {
     _progress?.dispose();
     _merc?.dispose();
     _why?.dispose();
+    _unlockTree?.dispose();
     _away?.dispose();
     _unlocks?.dispose();
     liveVm.dispose();
@@ -436,10 +447,16 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                           ),
                     unlocks: sv.unlocks == null
                         ? null
-                        : UnlocksPanel(model: sv.unlocks!),
+                        : UnlocksPanel(
+                            model: sv.unlocks!,
+                            onOpenTree: _treeOpener(c, sv),
+                          ),
                     unlockChip: sv.unlocks == null
                         ? null
-                        : UnlockChip(model: sv.unlocks!),
+                        : UnlockChip(
+                            model: sv.unlocks!,
+                            onOpenTree: _treeOpener(c, sv),
+                          ),
                   ),
                 ),
                 'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
@@ -483,6 +500,10 @@ Widget _scrolls(Widget child) => LayoutBuilder(
 );
 
 /// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
+/// The Live chip and the Automation card open the unlock tree; null when the app was built without one.
+VoidCallback? _treeOpener(BuildContext c, Services sv) =>
+    sv.makeUnlockTree == null ? null : () => openUnlockTree(c, sv.unlockTree!);
+
 Widget _heroSection(Services sv) {
   final merc = sv.merc;
   return HeroSection(

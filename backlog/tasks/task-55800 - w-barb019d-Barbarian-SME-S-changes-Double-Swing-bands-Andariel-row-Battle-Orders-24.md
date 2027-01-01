@@ -1,7 +1,7 @@
 ---
 id: TASK-55800
 title: 'w-barb019d: Barbarian SME review S changes (Double Swing bands, Andariel row, Battle Orders 24)'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T05:00:00Z'
@@ -16,9 +16,10 @@ card: "w-barb019d"
 no_milestone: "fix on the held 0.1.9 Barbarian stack"
 branch: agent/land019-p7
 lane: parked
-verified: U
-evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class). Unfreeze: the owner lifts the class freeze and Paladin and Sorceress are green; then run the Barbarian Andariel row (Battle Orders 24, life 260)."
+verified: offline
+result: "merged, not verified live: held: Barbarian 0.1.9 is held, offline only, stacked on unverified Barbarian cards. Earlier result: Offline, not verified live; HELD 0.1.9, hash changes (effcfg 3b452674f857 -> 06d044269a8a). Stacked on w-barb019, w-barb019b, w-barb019c (c merged in). S changes 1, 2, 4 of docs/research/barb-data-sme-review-2026-12-10.md: Double Swing is the pair-rule skill already (gear.SkillHandsOK, V) so the data now keeps Bash until tier T18 (main_attack 1-17 Bash, profile band 18); Andariel Barbarian row 16/15, life 260, 6 potions, 3 antidotes, two weapons, still provisional; Battle Orders at clvl 24, Frenzy from 25 (owner decision Battle Orders first; the kit rows T24/T30 already hold two one-handers, Frenzy is cast from 25; the gearTiers note text still says Frenzy from 24, outside owns). NOT applied: change 3 (Double Swing points into Axe Mastery), U items 5-9: open for the owner/SME. Golden rows changed: agency agreement row 31, tablerotations (Barbarian default and sololeveling_barbarian_start share the profile band)."
+evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 owns:
   - "data/gearTiers/barbarian.json"
   - "data/seeds/heldout.d/andyrecert.json"
@@ -57,7 +58,7 @@ owns:
   - "tools/provingground/scenarios/tiers.json"
 exclusive: []
 contracts: []
-result: "Offline, not verified live; HELD 0.1.9, hash changes (effcfg 3b452674f857 -> 06d044269a8a). Stacked on w-barb019, w-barb019b, w-barb019c (c merged in). S changes 1, 2, 4 of docs/research/barb-data-sme-review-2026-12-10.md: Double Swing is the pair-rule skill already (gear.SkillHandsOK, V) so the data now keeps Bash until tier T18 (main_attack 1-17 Bash, profile band 18); Andariel Barbarian row 16/15, life 260, 6 potions, 3 antidotes, two weapons, still provisional; Battle Orders at clvl 24, Frenzy from 25 (owner decision Battle Orders first; the kit rows T24/T30 already hold two one-handers, Frenzy is cast from 25; the gearTiers note text still says Frenzy from 24, outside owns). NOT applied: change 3 (Double Swing points into Axe Mastery), U items 5-9: open for the owner/SME. Golden rows changed: agency agreement row 31, tablerotations (Barbarian default and sololeveling_barbarian_start share the profile band)."
+board_note: "agent/land019-p7 card merged to origin/main (0f6047909a, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

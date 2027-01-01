@@ -1,0 +1,1426 @@
+# CHANGELOG lines merged in 2026-12
+
+> status: moved here from CHANGELOG.md by tools/sharedgen/sharedgen.py (changelogprune); generated, do not edit.
+
+- Merge branch 'main' into dlnodates <!--sg:agent/dlnodates-->
+- Merge branch 'main' into monkite <!--sg:agent/monkite-->
+- Merge branch 'main' into herostatapi <!--sg:agent/herostatapi-->
+- Merge branch 'main' into potpack <!--sg:agent/potpack-->
+- Merge branch 'main' into herostatbot <!--sg:agent/herostatbot-->
+- Merge branch 'main' into ladderrw <!--sg:agent/ladderrw-->
+- Merge branch 'main' into bandhealth <!--sg:agent/bandhealth-->
+- Merge branch 'main' into dlcards <!--sg:agent/dlcards-->
+- Merge branch 'main' into herostatcards <!--sg:agent/herostatcards-->
+- Merge branch 'main' into api-verify-20261217e <!--sg:agent/api-verify-20261217e-->
+- Merge branch 'main' into api-verify-20261217d <!--sg:agent/api-verify-20261217d-->
+- Merge branch 'main' into dlextend <!--sg:agent/dlextend-->
+- Merge branch 'main' into api-verify-20261217c <!--sg:agent/api-verify-20261217c-->
+- Merge branch 'main' into board-ownerdec <!--sg:agent/board-ownerdec-->
+- Merge branch 'main' into calledgraph <!--sg:agent/calledgraph-->
+- Merge branch 'main' into monstand <!--sg:agent/monstand-->
+- Merge branch 'main' into uigatesbuilds <!--sg:agent/uigatesbuilds-->
+- Merge branch 'main' into api-verify-20261217b <!--sg:agent/api-verify-20261217b-->
+- Merge branch 'main' into board-opsdelivered <!--sg:agent/board-opsdelivered-->
+- Merge branch 'main' into board-uidelivered <!--sg:agent/board-uidelivered-->
+- Merge branch 'main' into board-botdelivered <!--sg:agent/board-botdelivered-->
+- Merge branch 'main' into board-botstale <!--sg:agent/board-botstale-->
+- Merge branch 'main' into board-botdeps <!--sg:agent/board-botdeps-->
+- Merge branch 'main' into uireplaychunk <!--sg:agent/uireplaychunk-->
+- Merge branch 'main' into board-statusmoves <!--sg:agent/board-statusmoves-->
+- Merge branch 'main' into board-opsdeps <!--sg:agent/board-opsdeps-->
+- Merge branch 'main' into api-verify-20261217 <!--sg:agent/api-verify-20261217-->
+- Merge branch 'main' into board-uistale <!--sg:agent/board-uistale-->
+- Merge branch 'main' into uiherofit2 <!--sg:agent/uiherofit2-->
+- Merge branch 'main' into portalearly <!--sg:agent/portalearly-->
+- Merge branch 'main' into earnedfixes <!--sg:agent/earnedfixes-->
+- Merge branch 'main' into uicharsui2 <!--sg:agent/uicharsui2-->
+- board: lane labels sweep, core/board/commons ignored; bookkeeping card <!--sg:agent/board-lanelabels-->
+- skilltabpalapi: watch-api says trees[].name is served for the Paladin page; override-name test <!--sg:agent/skilltabpalapi-->
+- skilltabpal: Paladin skills golden carries the override name <!--sg:agent/skilltabpal-->
+- Merge branch 'main' into uiarthero4 <!--sg:agent/uiarthero4-->
+- lane-ui: cards skilltabpal (bot), skilltabpalapi (api) <!--sg:agent/skilltabpalcards-->
+- lane-ui: card uiarthero4 <!--sg:agent/uiarthero4cards-->
+- lanesupstatus: supervise.sh status exit code reflects loop_alive only <!--sg:agent/lanesupstatus-->
+- uiarthero3: result records the fourth real-art look <!--sg:agent/uiarthero3-->
+- Merge branch 'main' into uiarthero3a <!--sg:agent/uiarthero3a-->
+- Merge branch 'main' into charboxes <!--sg:agent/charboxes-->
+- Merge branch 'main' into board-20261217e <!--sg:agent/board-20261217e-->
+- Merge branch 'main' into board-20261217d <!--sg:agent/board-20261217d-->
+- Merge branch 'main' into uiarthero2 <!--sg:agent/uiarthero2-->
+- Merge branch 'main' into board-20261217c <!--sg:agent/board-20261217c-->
+- Merge branch 'main' into uirespsections <!--sg:agent/uirespsections-->
+- Merge branch 'main' into board-20261217b <!--sg:agent/board-20261217b-->
+- Merge branch 'main' into uiarthero <!--sg:agent/uiarthero-->
+- Merge branch 'main' into board-20261217a <!--sg:agent/board-20261217a-->
+- Merge branch 'main' into artkeyshero <!--sg:agent/artkeyshero-->
+- Merge branch 'main' into uirespbuilds <!--sg:agent/uirespbuilds-->
+- Merge branch 'main' into uiartguard <!--sg:agent/uiartguard-->
+- Merge branch 'main' into uishotwait <!--sg:agent/uishotwait-->
+- Merge branch 'main' into board-20261216z <!--sg:agent/board-20261216z-->
+- Merge branch 'main' into escapelog <!--sg:agent/escapelog-->
+- Merge branch 'main' into board-20261216y <!--sg:agent/board-20261216y-->
+- Merge branch 'main' into uiscrollcompact <!--sg:agent/uiscrollcompact-->
+- Merge branch 'main' into uiartsrc <!--sg:agent/uiartsrc-->
+- Merge branch 'main' into board-20261216x <!--sg:agent/board-20261216x-->
+- Merge branch 'main' into uibuildsload <!--sg:agent/uibuildsload-->
+- Merge branch 'main' into deathsum <!--sg:agent/deathsum-->
+- Merge branch 'main' into uiresp9 <!--sg:agent/uiresp9-->
+- Merge branch 'main' into uiskilltabs <!--sg:agent/uiskilltabs-->
+- Merge branch 'main' into board-20261216w <!--sg:agent/board-20261216w-->
+- Merge branch 'main' into panelcapture <!--sg:agent/panelcapture-->
+- Merge branch 'main' into skillswirenames <!--sg:agent/skillswirenames-->
+- Merge branch 'main' into uiresp8 <!--sg:agent/uiresp8-->
+- Merge branch 'main' into uiresp6 <!--sg:agent/uiresp6-->
+- Merge branch 'main' into uiresp7 <!--sg:agent/uiresp7-->
+- Merge branch 'main' into uiresp5 <!--sg:agent/uiresp5-->
+- Merge branch 'main' into board-20261216v <!--sg:agent/board-20261216v-->
+- Merge branch 'main' into board-20261216u <!--sg:agent/board-20261216u-->
+- Merge branch 'main' into board-20261216t <!--sg:agent/board-20261216t-->
+- Merge branch 'main' into skilltabapi <!--sg:agent/skilltabapi-->
+- Merge branch 'main' into skilltabsrc <!--sg:agent/skilltabsrc-->
+- Merge branch 'main' into uiresp4 <!--sg:agent/uiresp4-->
+- Merge branch 'main' into mercfieldsui <!--sg:agent/mercfieldsui-->
+- Merge branch 'main' into uiresp3 <!--sg:agent/uiresp3-->
+- Merge branch 'main' into skilltabnames <!--sg:agent/skilltabnames-->
+- Merge branch 'main' into board-20261216s <!--sg:agent/board-20261216s-->
+- Merge branch 'main' into uireplayskills <!--sg:agent/uireplayskills-->
+- Merge branch 'main' into uishotsskills <!--sg:agent/uishotsskills-->
+- Merge branch 'main' into uiresp2 <!--sg:agent/uiresp2-->
+- Merge branch 'main' into board-20261216r <!--sg:agent/board-20261216r-->
+- Merge branch 'main' into board-20261216q <!--sg:agent/board-20261216q-->
+- Merge branch 'main' into uireplaybuild <!--sg:agent/uireplaybuild-->
+- Merge branch 'main' into mercfieldsapi <!--sg:agent/mercfieldsapi-->
+- Merge branch 'main' into board-20261216p <!--sg:agent/board-20261216p-->
+- Merge branch 'main' into uirow20 <!--sg:agent/uirow20-->
+- Merge branch 'main' into uirespread <!--sg:agent/uirespread-->
+- Merge branch 'main' into uigamelook <!--sg:agent/uigamelook-->
+- Merge branch 'main' into mercfieldsbot <!--sg:agent/mercfieldsbot-->
+- Merge branch 'main' into apiwordsbot <!--sg:agent/apiwordsbot-->
+- Merge branch 'main' into uishotsbuild <!--sg:agent/uishotsbuild-->
+- Merge branch 'main' into board-20261216o <!--sg:agent/board-20261216o-->
+- Merge branch 'main' into uiherofit <!--sg:agent/uiherofit-->
+- Merge branch 'main' into apibuildcur <!--sg:agent/apibuildcur-->
+- Merge branch 'main' into uiskills <!--sg:agent/uiskills-->
+- lanesupreset: supervise.sh reset for a stuck rate limit <!--sg:agent/lanesupreset-->
+- Merge branch 'main' into lanesuptty <!--sg:agent/lanesuptty-->
+- Merge branch 'main' into uireplaychar <!--sg:agent/uireplaychar-->
+- Merge branch 'main' into uibuilds <!--sg:agent/uibuilds-->
+- Merge branch 'main' into board-20261216n <!--sg:agent/board-20261216n-->
+- Merge branch 'main' into board-20261216m <!--sg:agent/board-20261216m-->
+- Merge branch 'main' into apiwordsshort <!--sg:agent/apiwordsshort-->
+- Merge branch 'main' into uiicon <!--sg:agent/uiicon-->
+- Merge branch 'main' into board-20261216k <!--sg:agent/board-20261216k-->
+- Merge branch 'main' into uishotschar <!--sg:agent/uishotschar-->
+- Merge branch 'main' into uimercwords <!--sg:agent/uimercwords-->
+- Merge branch 'main' into uicharsui <!--sg:agent/uicharsui-->
+- Merge branch 'main' into attach404 <!--sg:agent/attach404-->
+- Merge branch 'main' into board-20261216j <!--sg:agent/board-20261216j-->
+- Merge branch 'main' into board-20261216i <!--sg:agent/board-20261216i-->
+- Merge branch 'main' into uicharsfix <!--sg:agent/uicharsfix-->
+- Merge branch 'main' into uiresp <!--sg:agent/uiresp-->
+- Merge branch 'main' into uifreezeagents <!--sg:agent/uifreezeagents-->
+- Merge branch 'main' into uiwords <!--sg:agent/uiwords-->
+- Merge branch 'main' into board-20261216h <!--sg:agent/board-20261216h-->
+- Merge branch 'main' into board-20261216g <!--sg:agent/board-20261216g-->
+- Merge branch 'main' into board-20261216f <!--sg:agent/board-20261216f-->
+- Merge branch 'main' into lanesup <!--sg:agent/lanesup-->
+- merchandin: own Blood Raven errand when the free Rogue is owed and the board dropped her <!--sg:agent/merchandin-->
+- Merge branch 'main' into board-20261216e <!--sg:agent/board-20261216e-->
+- levelwall: tick card, fix picker counts <!--sg:agent/levelwall-->
+- Merge branch 'main' into deathlog <!--sg:agent/deathlog-->
+- Merge branch 'main' into board-20261216d <!--sg:agent/board-20261216d-->
+- Merge branch 'main' into board-20261216c <!--sg:agent/board-20261216c-->
+- Merge branch 'main' into gatekitwait <!--sg:agent/gatekitwait-->
+- Merge branch 'main' into stageretreat <!--sg:agent/stageretreat-->
+- Merge branch 'main' into board-20261216b <!--sg:agent/board-20261216b-->
+- Merge branch 'main' into board-20261216 <!--sg:agent/board-20261216-->
+- Merge branch 'main' into laneapidoc <!--sg:agent/laneapidoc-->
+- Merge branch 'main' into lanelab <!--sg:agent/lanelab-->
+- lanebotdoc: lanes/bot/CLAUDE.md, the lane file for the bot lane lead <!--sg:agent/lanebotdoc-->
+- officiallabel: official.label blank by design for non-official rows <!--sg:agent/officiallabel-->
+- portalsupply2: evidence wording <!--sg:agent/portalsupply2-->
+- portalprobe: fill controls line <!--sg:agent/portalprobe-->
+- Merge branch 'main' into runlabelblank <!--sg:agent/runlabelblank-->
+- mercantidote2: free a mana belt column for the merc antidote <!--sg:agent/mercantidote2-->
+- Merge branch 'main' into runnerlaunchd <!--sg:agent/runnerlaunchd-->
+- Merge branch 'main' into backlogexempt <!--sg:agent/backlogexempt-->
+- Merge branch 'main' into ffmpegcomment <!--sg:agent/ffmpegcomment-->
+- Merge branch 'main' into earnedtreat <!--sg:agent/earnedtreat-->
+- Merge branch 'main' into runnertoday <!--sg:agent/runnertoday-->
+- rel0110b: 0.1.10 earned-gate waiver (owner 2026-12-15) <!--sg:agent/rel0110b-->
+- Merge branch 'main' into rel0110 <!--sg:agent/rel0110-->
+- machorpath2: machocheck also resolves @rpath through the app main executable's rpaths <!--sg:agent/machorpath2-->
+- Merge branch 'main' into machofat <!--sg:agent/machofat-->
+- Merge branch 'main' into machorpath <!--sg:agent/machorpath-->
+- Merge branch 'main' into uiarm64 <!--sg:agent/uiarm64-->
+- Merge branch 'main' into shellcheckpf <!--sg:agent/shellcheckpf-->
+- runnerredfix: card verified: offline <!--sg:agent/runnerredfix-->
+- Merge branch 'main' into runnerharden <!--sg:agent/runnerharden-->
+- Merge branch 'main' into uipackneeds <!--sg:agent/uipackneeds-->
+- Merge branch 'main' into runnerscripts <!--sg:agent/runnerscripts-->
+- Merge branch 'main' into uipackwire <!--sg:agent/uipackwire-->
+- Merge branch 'main' into closepass2 <!--sg:agent/closepass2-->
+- Merge branch 'main' into runneryaml <!--sg:agent/runneryaml-->
+- Merge branch 'main' into runnerdoc <!--sg:agent/runnerdoc-->
+- Merge branch 'main' into uidocbuild <!--sg:agent/uidocbuild-->
+- Merge branch 'main' into runnerlabels <!--sg:agent/runnerlabels-->
+- Merge branch 'main' into ffpin <!--sg:agent/ffpin-->
+- Merge branch 'main' into changelogprune <!--sg:agent/changelogprune-->
+- Merge branch 'main' into archivefix <!--sg:agent/archivefix-->
+- Merge branch 'main' into cardstateev <!--sg:agent/cardstateev-->
+- Merge branch 'main' into closepass <!--sg:agent/closepass-->
+- Merge branch 'main' into dryrunfix <!--sg:agent/dryrunfix-->
+- Merge branch 'main' into backlogprune <!--sg:agent/backlogprune-->
+- Merge branch 'main' into agentsmd-lanes <!--sg:agent/agentsmd-lanes-->
+- Merge branch 'main' into dryrunref <!--sg:agent/dryrunref-->
+- ci: run test_checksize.sh from scripts.sh (TASK-74565) <!--sg:agent/wirechecksize-->
+- Merge branch 'main' into packlinux <!--sg:agent/packlinux-->
+- backlogsize: exempt generated docs/BACKLOG.md from the 1 MB rule <!--sg:agent/backlogsize-->
+- laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead <!--sg:agent/laneopsdoc-->
+- Merge branch 'main' into msgrule <!--sg:agent/msgrule-->
+- hashpinops: mark the card partial until the drain cases can run <!--sg:agent/hashpin-->
+- Merge branch 'main' into stagefix2 <!--sg:agent/stagefix2-->
+- Merge branch 'main' into uinotice <!--sg:agent/uinotice-->
+- Merge branch 'main' into hangulcheck <!--sg:agent/hangulcheck-->
+- Merge branch 'main' into necrocaps2 <!--sg:agent/necrocaps2-->
+- Merge branch 'main' into necrotag <!--sg:agent/necrotag-->
+- sessioncap2: leave the status to the merge step <!--sg:agent/sessioncap2-->
+- mercfeed: merc feed diagnosis doc; tick both cards <!--sg:agent/stagediag-->
+- Merge branch 'main' into deadrows <!--sg:agent/deadrows-->
+- andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged) <!--sg:agent/andyrecert-doc-->
+- tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0) <!--sg:agent/tablesplan-->
+- Merge branch 'main' into sessioncap <!--sg:agent/sessioncap-->
+- wirepin3: card result <!--sg:agent/wirepin3-->
+- board: owner has no objection to amazondead and assfade <!--sg:agent/board-20261215d-->
+- Merge branch 'main' into wirelines <!--sg:agent/wirelines-->
+- Merge branch 'main' into board-20261215c <!--sg:agent/board-20261215c-->
+- Merge branch 'main' into wirepin2work <!--sg:agent/wirepin2work-->
+- Merge branch 'main' into nightprep <!--sg:agent/nightprep-->
+- Merge branch 'main' into actionlint <!--sg:agent/actionlint-->
+- Merge branch 'main' into board-20261215b <!--sg:agent/board-20261215b-->
+- Merge branch 'main' into areavault-ci <!--sg:agent/areavault-ci-->
+- Merge branch 'main' into areavault-pilot <!--sg:agent/areavault-pilot-->
+- Merge branch 'main' into tables5 <!--sg:agent/tables5-->
+- Merge branch 'main' into board-20261214e <!--sg:agent/board-20261214e-->
+- Merge branch 'main' into capbot-close <!--sg:agent/capbot-close-->
+- uiworkflow2: card <!--sg:agent/uiworkflow2-->
+- board: boardd card carries the batch <!--sg:agent/board-20261214d-->
+- Merge branch 'main' into uiworkflow <!--sg:agent/uiworkflow-->
+- cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh <!--sg:agent/cicheck-->
+- Merge branch 'main' into closec <!--sg:agent/closec-->
+- Merge branch 'main' into board-20261214c <!--sg:agent/board-20261214c-->
+- board: card branch key for the close batch <!--sg:agent/board-20261214b-->
+- Merge branch 'main' into goldenslinux <!--sg:agent/goldenslinux-->
+- Merge branch 'main' into lanecoord <!--sg:agent/lanecoord-->
+- Merge branch 'main' into uivaultclose <!--sg:agent/uivaultclose-->
+- Merge branch 'main' into uitest23 <!--sg:agent/uitest23-->
+- Merge branch 'main' into uiwirecheck <!--sg:agent/uiwirecheck-->
+- Merge branch 'main' into uiwirecheck-empty <!--sg:agent/uiwirecheck-empty-->
+- Merge branch 'main' into wirepin2 <!--sg:agent/wirepin2-->
+- uibuilddoc: ui-build.md describes the ffmpeg manifest as a source pin <!--sg:agent/uibuilddoc-->
+- Merge branch 'main' into lanemsg <!--sg:agent/lanemsg-->
+- Merge branch 'main' into ui110e <!--sg:agent/ui110e-->
+- Merge branch 'main' into ui110a <!--sg:agent/ui110a-->
+- Merge branch 'main' into ui110b <!--sg:agent/ui110b-->
+- Merge branch 'main' into ui110d <!--sg:agent/ui110d-->
+- Merge branch 'main' into ui110c <!--sg:agent/ui110c-->
+- areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true <!--sg:agent/areavault-file-->
+- Merge branch 'main' into ui110plan <!--sg:agent/ui110plan-->
+- Merge branch 'main' into neologin <!--sg:agent/neologin-->
+- Merge branch 'main' into uialsa <!--sg:agent/uialsa-->
+- laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import <!--sg:agent/laneui-->
+- Merge branch 'main' into uilinux2 <!--sg:agent/uilinux2-->
+- lanesfix: fill card result <!--sg:agent/lanesfix-->
+- Merge branch 'main' into vaultglow <!--sg:agent/vaultglow-->
+- areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical) <!--sg:agent/areavault-knobs-->
+- areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today) <!--sg:agent/areavault-rules-->
+- areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07 <!--sg:agent/areamap-->
+- wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list <!--sg:agent/wirepin-->
+- uici: card partial (boxes 1-2 need a GitHub run) <!--sg:agent/uici-->
+- lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md <!--sg:agent/lanelink-->
+- Merge remote-tracking branch 'origin/main' into agent/lanesfile <!--sg:agent/lanesfile-->
+- lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh <!--sg:agent/lanemanifest-->
+- lanedec2: the card owns the three new card files <!--sg:agent/lanedec2-->
+- lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified <!--sg:agent/lanes-->
+- uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app <!--sg:agent/uidepsfix-->
+- Merge branch 'main' into andfix <!--sg:agent/andfix-->
+- Merge branch 'main' into wimpv <!--sg:agent/wimpv-->
+- Merge branch 'main' into uilinux <!--sg:agent/uilinux-->
+- uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows <!--sg:agent/uilaunch-->
+- Merge branch 'main' into andlog <!--sg:agent/andlog-->
+- Merge branch 'main' into uiscope <!--sg:agent/uiscope-->
+- wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link <!--sg:agent/wizfix-->
+- Merge branch 'main' into rel019 <!--sg:agent/rel019-->
+- Merge branch 'main' into earned-baseline <!--sg:agent/earned-baseline-->
+- decisions-apply: decisions index, ADRs 0039-0043 proposed, AGENTS.md blocks, stale statement fixes <!--sg:agent/decisions-apply-->
+- agent/earned-rogue2 <!--sg:agent/earned-rogue2-->
+- agent/nightly-uistamp <!--sg:agent/nightly-uistamp-->
+- verify-sweep: dry-run tool for the Verify column, budget advisory, class counts <!--sg:agent/verify-sweep-->
+- uisec2: token file instead of argv for shots, testkit bind race, howto no xattr <!--sg:agent/uisec2-->
+- decisions-draft: proposed index lines, ADR texts, AGENTS.md blocks, stale statements <!--sg:agent/decisions-draft-->
+- act2-maggot: open the sealed arrival-room door (Maggot Lair 63), Sorceress shaft GREEN, kit mana for merc.standin <!--sg:agent/act2-maggot-->
+- earned-trips: fewer scroll-burning field heal trips (tripTownSec, tripHealPct, FieldHealHold) <!--sg:agent/earned-trips-->
+- mqreread: second Fable read of the queue lane (findings fixed in redfix2-ops) <!--sg:agent/mqreread-->
+- earned-rogue: untended hero claims the free Blood Raven Rogue automatically <!--sg:agent/earned-rogue-->
+- earned-picker: admission kitFloor tier so a potion-poor hero farms Black Marsh/Tamoe, not Blood Moor <!--sg:agent/earned-picker-->
+- earned-reflex: softcore potion, portal, then accept the fight; exit only with neither <!--sg:agent/earned-reflex-->
+- earned-potions: mana buy by skills open, per-visit potion spend cap, simulator numbers <!--sg:agent/earned-potions-->
+- act2-rerun: Act 2 reruns on merged main, farm gate log line, sanctuary gate proven live <!--sg:agent/act2-rerun-->
+- projreview: Fable whole-project review, owner decisions recorded <!--sg:agent/projreview-->
+- rcpair: focused and unfocused H.264 vs MJPEG pair with the real picture <!--sg:agent/rcpair-->
+- rcfinal: final RC video check with the real game picture, H.264 vs MJPEG <!--sg:agent/rcfinal-->
+- uipubclean: clean locked pub cache for release builds, hash verifier, manifest <!--sg:agent/uipubclean-->
+- h264prod-app: media_kit H.264 player with MJPEG fallback, licence rows, CocoaPods in mac.sh <!--sg:agent/h264prod-app-->
+- uifixture3: fixtures serve /api/automation and /api/unlocks/next by default <!--sg:agent/uifixture3-->
+- h264prod-go: contract 1.7, /stream.h264 wired, --watch-video-codec auto, ffmpeg discovery and packaging hook <!--sg:agent/h264prod-go-->
+- uiunlocks: Unlocks panel summary line under Why, above the fold <!--sg:agent/uiunlocks-->
+- h264prod-sign: macsign nested frameworks inside-out, hardened audit, ffmpeg hook, notarize dry run <!--sg:agent/h264prod-sign-->
+- tokenfix: handshake before sending the token, remove token files on exit, login page not argv, HMAC cookie, Host gate <!--sg:agent/tokenfix-->
+- h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired) <!--sg:agent/h264proto-->
+- uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc <!--sg:agent/uivideocpu-->
+- labstat: pre.resists SETUP verb, probe rows, fork lab verb doc <!--sg:agent/labstat-->
+- fixeskey: card key fixes: main-red for the queue's fix-red lane <!--sg:agent/fixeskey-->
+- act2fixes: wpHub inactive skip, quest gate fixes, LevelTo reachability, gotoAnchor, pre-snapshot farming <!--sg:agent/act2fixes-->
+- act2-integ: Act 2 integration run on merged main (Paladin chain) <!--sg:agent/act2-integ-->
+- mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops) <!--sg:agent/mqreview-->
+- uilivevideo: real game picture in the release window, CPU measured <!--sg:agent/uilivevideo-->
+- agent/uifixture2 <!--sg:agent/uifixture2-->
+- uicontract16: client contract 1.6, server verdict, return peek, death post-mortem <!--sg:agent/uicontract16-->
+- act2review: Fable combined Act 2 logic review <!--sg:agent/act2review-->
+- uilicense: Plex OFL text in bundle, licence registry, Licences page <!--sg:agent/uilicense-->
+- watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords <!--sg:agent/watchapi2-->
+- uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows <!--sg:agent/uirc2-->
+- uitestkit4: final test dmg path and hash, window-rc3 screenshots <!--sg:agent/uitestkit4-->
+- uipolish3: format fix, vault cell fit, hero two columns, name shrink, order dismiss <!--sg:agent/uipolish3-->
+- uitestkit3: test kit refresh, new dmg path and hash, window-rc2 screenshots <!--sg:agent/uitestkit3-->
+- uiqafix: vault mouse selection, client contract 1.5, plain-word errors, focus, wrong-token text <!--sg:agent/uiqafix-->
+- uiqa: Marionette QA findings doc <!--sg:agent/uiqa-->
+- uipolish: hero scroll, vault width tokens, nav glow, ring slots, wear set, pin/discard, quest item pick <!--sg:agent/uipolish-->
+- uipanels2: why-line, away digest and unlocks panels on Live <!--sg:agent/uipanels2-->
+- dartmcp: Dart MCP spike over restricted ssh, sandboxed wrapper, results doc <!--sg:agent/dartmcp-->
+- uimarionette: Marionette dev-only entrypoint, trial doc, licence row <!--sg:agent/uimarionette-->
+- flutterplugin: Dart and Flutter agent tooling research <!--sg:agent/flutterplugin-->
+- uitestkit: owner test kit, testkit.sh, proxy fix, how-to, dmg <!--sg:agent/uitestkit-->
+- uivideopolicy: video keeps playing when the window is unfocused, stops when hidden <!--sg:agent/uivideopolicy-->
+- uiwindow: first real-window run, gates, screenshots, scroll fix, mac.sh ad hoc dmg <!--sg:agent/uiwindow-->
+- act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main) <!--sg:agent/act2-duriel-->
+- act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk <!--sg:agent/act2-summoner-->
+- uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests <!--sg:agent/uifixes-->
+- act2-sancgate: gate the Arcane Sanctuary farm row and summoner chain (config hash changes) <!--sg:agent/act2-sancgate-->
+- act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN <!--sg:agent/act2-sorccube-->
+- act2-town: waypoint oasis and merc stand-in drills, town rerun, findings <!--sg:agent/act2-town-->
+- vault404: mount vault and characters routes for the Game.exe backend <!--sg:agent/vault404-->
+- uireal2: first live real-bot check, 25 fps stream measured <!--sg:agent/uireal2-->
+- uigo3: Windows CI red fix <!--sg:agent/uigo3-->
+- vspike: transport spike doc and data <!--sg:agent/vspike-->
+- uigo2: launcher writes ui-addr file <!--sg:agent/uigo2-->
+- uislice-1: connection banner advice+retry, errorKind, about line <!--sg:agent/uislice-1-->
+- agent/uigo <!--sg:agent/uigo-->
+- agent/uiact <!--sg:agent/uiact-->
+- agent/tyrael-linux <!--sg:agent/tyrael-linux-->
+- agent/uiart <!--sg:agent/uiart-->
+- uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish <!--sg:agent/uihero-->
+- uirc: RC checklist, token file fallback, connection advice, mac.sh app/dmg <!--sg:agent/uirc-->
+- uifeed: feed rarity colour, null gold shows ?, test import fix <!--sg:agent/ui-quests-settings-->
+- casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075) <!--sg:agent/casterband-->
+- act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine) <!--sg:agent/act2-cube-amulet-triage-->
+- land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura) <!--sg:agent/land019-p10-->
+- land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column <!--sg:agent/land019-p9-->
+- Merge branch 'main' into TASK-74362 <!--sg:agent/act2fix3-->
+- Merge branch 'main' into TASK-74356 <!--sg:agent/land019-p8-->
+- Merge branch 'main' into uireal <!--sg:agent/uifinal-->
+- Merge branch 'main' into task-74364 <!--sg:agent/updharden-->
+- Merge branch 'main' into task-74361 <!--sg:agent/updreview-->
+- Merge branch 'main' into task-74360 <!--sg:agent/uideps-->
+- p7 fix: twoWeapons answers false when gear tables are missing (main CI red) <!--sg:agent/land019-p7fix-->
+- Merge branch 'main' into task-74359 <!--sg:agent/tyrbot-->
+- land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands <!--sg:agent/land019-p7-->
+- land019 piece 6: displayed resist penalty applied once and potion policy A <!--sg:agent/land019-p6-->
+- Merge branch 'main' into task-74338 <!--sg:agent/tyraeldoor2-->
+- land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens <!--sg:agent/land019-p5-->
+- land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows <!--sg:agent/land019-p4-->
+- Merge branch 'main' into act2sailgate <!--sg:agent/act2sailgate-->
+- Merge branch 'main' into TASK-56901 <!--sg:agent/land019-p3-->
+- Merge remote-tracking branch 'origin/main' into agent/act2tests <!--sg:agent/act2tests-->
+- act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills <!--sg:agent/act2fix2-->
+- Merge branch 'main' into TASK-54002 <!--sg:agent/land019-p2-->
+- flactions: interactive quests, pause, needs actions, check_on_start toggle <!--sg:agent/uiactions-->
+- flgates2: all-section idle gates, DIDLE_INITIAL_SECTION, blessed pixel refs <!--sg:agent/uigates2-->
+- Merge branch 'main' into TASK-49900 <!--sg:agent/land019-p1-->
+- Merge branch 'main' into flpanels <!--sg:agent/uipanels-->
+- Merge branch 'main' into 74343 <!--sg:agent/docdrift2-->
+- flprogress: per-hour fallback, card result <!--sg:agent/uiprogress-->
+- Merge branch 'main' into 74341 <!--sg:agent/uivideo-->
+- Merge branch 'main' into 74333 <!--sg:agent/act2nav-->
+- navracefast: card result <!--sg:agent/navracefast-->
+- tyraeldoor: decomp of Tyrael's door (object 153), game.exe vs d2d <!--sg:agent/tyraeldoor-->
+- fljournal: read-only Journal section, goldens regenerated on the Mac <!--sg:agent/uijournal-->
+- act2promote: act2_entry corpus sets promoted, rows recorded <!--sg:agent/act2promote-->
+- Merge branch 'main' into splitpromote <!--sg:agent/splitpromote-->
+- act2entry: both classes reached Lut Gholein; probe doc, test-characters rows, card result <!--sg:agent/act2entry-->
+- wpsteps: remove the Jail and Inner Cloister steps misplaced in the Den chunk <!--sg:agent/wpsteps-->
+- Merge branch 'main' into 74327 <!--sg:agent/uihealth-->
+- Merge branch 'main' into 52400 <!--sg:agent/w-mercplayer2-->
+- docdrift: close 12 superseded cards, banner two stale Act 1 docs <!--sg:agent/docdrift-->
+- smithbudget: card result with old-code failures <!--sg:agent/smithbudget-->
+- Merge branch 'main' into 74326 <!--sg:agent/rel018main-->
+- Merge branch 'main' into 74328 <!--sg:agent/brgate-->
+- Merge branch 'main' into 2050 <!--sg:agent/enginehaz-->
+- Merge branch 'main' into 2049 <!--sg:agent/earlyrules-->
+- Merge branch 'main' into 2046 <!--sg:agent/progresswatch-->
+- Merge branch 'main' into 2001 <!--sg:agent/priorartprocess-->
+- Merge branch 'main' into 74322 <!--sg:agent/agentsadr38-->
+- Merge branch 'main' into planswitchdrill <!--sg:agent/planswitchdrill-->
+- Merge branch 'main' into 74320 <!--sg:agent/timingwave2-->
+- Merge branch 'main' into 1731 <!--sg:agent/monfid2-->
+- Merge branch 'main' into 2009 <!--sg:agent/codexchecks-->
+- Merge branch 'main' into 2008 <!--sg:agent/phrozenkb-->
+- Merge branch 'main' into 2007 <!--sg:agent/kooloroutes-->
+- Merge branch 'main' into 2006 <!--sg:agent/spissues-->
+- Merge branch 'main' into 2005 <!--sg:agent/kolbotclass-->
+- Merge branch 'main' into 2004 <!--sg:agent/bossscripts-->
+- Merge branch 'main' into 2003 <!--sg:agent/spgear-->
+- Merge branch 'main' into 1871 <!--sg:agent/durielhp-->
+- Merge branch 'main' into 2002 <!--sg:agent/spbuilds-->
+- Merge branch 'main' into 2241 <!--sg:agent/pinfight-->
+- Merge branch 'main' into 2240 <!--sg:agent/nestdepth-->
+- Merge branch 'main' into 1894 <!--sg:agent/arrivalcrowd-->
+- Merge branch 'main' into 74318 <!--sg:agent/tapflake-->
+- Merge branch 'main' into 74313 <!--sg:agent/nightharden-->
+- Merge branch 'main' into 74308 <!--sg:agent/flakeclear-->
+- Merge branch 'main' into lanedoc <!--sg:agent/lanedoc-->
+- Merge branch 'main' into 74314 <!--sg:agent/apifields-->
+- Merge branch 'main' into 74315 <!--sg:agent/uiports-->
+- Merge branch 'main' into 75300 <!--sg:agent/relbanner-->
+- Merge branch 'main' into TASK-74309 <!--sg:agent/adr38b-->
+- Merge branch 'main' into 71918 <!--sg:agent/uiquests-->
+- relmetafix: release-meta dry-run test follows release.json <!--sg:agent/relmetafix-->
+- Merge branch 'main' into 74300 <!--sg:agent/tablesrace-->
+- Merge branch 'main' into TASK-74306 <!--sg:agent/rel017main-->
+- Merge branch 'main' into 74307 <!--sg:agent/soakmerc-->
+- Merge branch 'main' into 74305 <!--sg:agent/relreviewer-->
+- Merge branch 'main' into 74304 <!--sg:agent/chickenarm-->
+- Merge branch 'main' into 69136 <!--sg:agent/tripprobe-->
+- Merge branch 'main' into reportutc <!--sg:agent/reportutc-->
+- Merge branch 'main' into 71912 <!--sg:agent/evidmask-->
+- Merge branch 'main' into 74301 <!--sg:agent/deskpanic-->
+- Merge branch 'main' into 74303 <!--sg:agent/adr38-->
+- Merge branch 'main' into stackdoc2 <!--sg:agent/stackdoc2-->
+- Merge branch 'main' into softarm <!--sg:agent/softarm-->
+- Merge branch 'main' into uiwinlin <!--sg:agent/uiwinlin-->
+- Merge branch 'main' into handoff3 <!--sg:agent/handoff3-->
+- Merge branch 'main' into recert19 <!--sg:agent/recert19-->
+- didle-release: sign and draft run when mac is skipped <!--sg:agent/relfix-->
+- uisignfix: clear CI env in TestMacappUIIsOptional <!--sg:agent/uisignfix-->
+- Merge branch 'main' into 69116 <!--sg:agent/fwvault-->
+- Merge branch 'main' into stack19c <!--sg:agent/stack19c-->
+- compute today in UTC in the date gates <!--sg:agent/utcdate-->
+- Merge branch 'main' into redfix <!--sg:agent/redfix-->
+- Merge branch 'main' into uisign <!--sg:agent/uisign-->
+- Merge branch 'main' into archash <!--sg:agent/archash-->
+- Merge branch 'main' into deathprice <!--sg:agent/deathprice-->
+- Merge branch 'main' into uilive <!--sg:agent/uilive-->
+- Merge branch 'main' into uishell <!--sg:agent/uishell-->
+- Merge branch 'main' into apiresume <!--sg:agent/apiresume-->
+- Merge branch 'main' into decompnext3 <!--sg:agent/decompnext3-->
+- Merge branch 'main' into uiclient <!--sg:agent/uiclient-->
+- Merge branch 'main' into 69113 <!--sg:agent/uigates-->
+- Merge branch 'main' into decompnext2 <!--sg:agent/decompnext2-->
+- Merge branch 'main' into palnight <!--sg:agent/palnight-->
+- Merge branch 'main' into slact1 <!--sg:agent/slact1-->
+- Merge branch 'main' into elverify <!--sg:agent/elverify-->
+- red-main prevention proposal (docs only) <!--sg:agent/redprevent-->
+- winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI) <!--sg:agent/winfix5-->
+- winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI) <!--sg:agent/winfix4-->
+- Merge branch 'main' into 69108 <!--sg:agent/flutterslice1-->
+- Merge branch 'main' into extractmac <!--sg:agent/extractmac-->
+- Merge branch 'main' into extractsec <!--sg:agent/extractsec-->
+- Merge branch 'main' into extractreview <!--sg:agent/extractreview-->
+- Merge branch 'main' into 69119 <!--sg:agent/flutterweek1-->
+- Merge branch 'main' into 69122 <!--sg:agent/healerverify-->
+- Merge branch 'main' into cut017docs <!--sg:agent/cut017docs-->
+- Merge branch 'main' into apisse <!--sg:agent/apisse-->
+- Merge branch 'main' into uiextract <!--sg:agent/uiextract-->
+- Merge branch 'main' into apicontract <!--sg:agent/apicontract-->
+- Merge branch 'main' into decompnext <!--sg:agent/decompnext-->
+- Merge branch 'main' into 58260 <!--sg:agent/readsafe-->
+- Merge branch 'main' into tidyreplay <!--sg:agent/tidyreplay-->
+- Merge branch 'main' into apislice1 <!--sg:agent/apislice1-->
+- Merge branch 'main' into councilfollow <!--sg:agent/councilfollow-->
+- Merge branch 'main' into 59903 <!--sg:agent/stall2-->
+- Merge branch 'main' into 69500 <!--sg:agent/handoff1212-->
+- darkext: reviewed_on extension (fix-forward for red hygiene) <!--sg:agent/darkext-->
+- Merge branch 'main' into imbuefollow2 <!--sg:agent/imbuefollow2-->
+- Merge branch 'main' into cleanupmed <!--sg:agent/cleanupmed-->
+- Merge branch 'main' into nightproof <!--sg:agent/nightproof-->
+- Merge branch 'main' into imbuefollow <!--sg:agent/imbuefollow-->
+- Merge branch 'main' into nightfix <!--sg:agent/nightfix-->
+- Merge branch 'main' into nightreview <!--sg:agent/nightreview-->
+- Merge branch 'main' into 59906 <!--sg:agent/timebudget-->
+- Merge branch 'main' into cleanupfix <!--sg:agent/cleanupfix-->
+- Merge branch 'main' into 59910 <!--sg:agent/imbueverify-->
+- Merge branch 'main' into imbueoracle <!--sg:agent/imbueoracle-->
+- Merge branch 'main' into cleanupaudit <!--sg:agent/cleanupaudit-->
+- Merge branch 'main' into wroughtdoc <!--sg:agent/wroughtdoc-->
+- Merge branch 'main' into sheetone <!--sg:agent/sheetone-->
+- Merge branch 'main' into 61800 <!--sg:agent/fluttertrip-->
+- Merge branch 'main' into tapseeds <!--sg:agent/tapseeds-->
+- Merge branch 'main' into orderflake <!--sg:agent/orderflake-->
+- Merge branch 'main' into decisionbrief <!--sg:agent/decisionbrief-->
+- Merge branch 'main' into 67302 <!--sg:agent/longrows-->
+- Merge branch 'main' into drynote <!--sg:agent/drynote-->
+- docs-only: final night sheet 2026-12-12 <!--sg:agent/nightfinal-->
+- Merge branch 'main' into 61806 <!--sg:agent/potionpol-->
+- Merge branch 'main' into videonq <!--sg:agent/videonq-->
+- Merge branch 'main' into tapswitch <!--sg:agent/tapswitch-->
+- Merge branch 'main' into dayreport <!--sg:agent/dayreport-->
+- quietpub: gaming-mode flag for the non-essential timers <!--sg:agent/quiet-pub-->
+- Merge branch 'main' into probes <!--sg:agent/probes-->
+- Merge branch 'main' into 62602 <!--sg:agent/potionq-->
+- barracksdata: Monastery road monsters Normal (docs-only) <!--sg:agent/barracksdata-->
+- tapsign: tapskip XP sign (docs only) <!--sg:agent/tapsign-->
+- Merge branch 'main' into videofpsfix <!--sg:agent/videofpsfix-->
+- rowmetrics: per-hero recert row metrics script <!--sg:agent/rowmetrics-->
+- Merge branch 'main' into paladintools <!--sg:agent/paladintools-->
+- barracksdesign: L4/L5 design doc (docs-only) <!--sg:agent/barracksdesign-->
+- Merge branch 'main' into 62603 <!--sg:agent/stall6111-->
+- ready018b: 0.1.8 rc cut docs <!--sg:agent/ready018b-->
+- Merge branch 'main' into akaraheal <!--sg:agent/akaraheal-->
+- Merge branch 'main' into 62609 <!--sg:agent/prnext7-->
+- Merge branch 'main' into levers <!--sg:agent/levers-->
+- Merge branch 'main' into paladinplan <!--sg:agent/paladinplan-->
+- Merge branch 'main' into quietworker <!--sg:agent/quietworker-->
+- Merge branch 'main' into waypoints <!--sg:agent/waypoints-->
+- Merge branch 'main' into g1options <!--sg:agent/g1options-->
+- Merge branch 'main' into timingaudit <!--sg:agent/timingaudit-->
+- roadguard: road guard vs Catacombs analysis (docs only) <!--sg:agent/roadguard-->
+- 66000 docs: correct merc wiring facts in farm gates design note <!--sg:agent/gatesdesign2-->
+- Merge branch 'main' into campaignflake <!--sg:agent/campaignflake-->
+- Merge branch 'main' into mercalive <!--sg:agent/mercalive-->
+- Merge branch 'main' into morningafter <!--sg:agent/morningafter-->
+- docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict <!--sg:agent/xpreconcile-->
+- docs: oracle rerun plan open-PR limit and imbue claim wording <!--sg:agent/oraclenight2-->
+- Merge branch 'main' into pitdata <!--sg:agent/pitdata-->
+- gatesdesign: farm gates extension design note (docs only) <!--sg:agent/gatesdesign-->
+- Merge branch 'main' into imbuetext2 <!--sg:agent/imbuetext2-->
+- Merge branch 'main' into precheck <!--sg:agent/precheck-->
+- lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only) <!--sg:agent/lifegate-->
+- Merge branch 'main' into oraclenight <!--sg:agent/oraclenight-->
+- Merge branch 'main' into flakes2 <!--sg:agent/flakes2-->
+- ownercheck2: owner checklist quotes the current drill paste block (docs only) <!--sg:agent/ownercheck2-->
+- Merge branch 'main' into stack19map2 <!--sg:agent/stack19map2-->
+- Merge branch 'main' into 62613 <!--sg:agent/drillfix-->
+- Merge branch 'main' into portable2 <!--sg:agent/portable2-->
+- 0.1.7 owner checklist: prep3 <!--sg:agent/ownercheck-->
+- cut 0.1.7 owner docs: prep3 <!--sg:agent/prep3docs-->
+- portable: shell tools run on macOS <!--sg:agent/portable-->
+- 0.1.8 draft notes: plain-wording copy edit, docs only <!--sg:agent/notes018h-->
+- Merge branch 'main' into 62606 <!--sg:agent/soakfreeze-->
+- Merge branch 'main' into rehearse <!--sg:agent/rehearse-->
+- Merge branch 'main' into prnext6b <!--sg:agent/prnext6b-->
+- Merge branch 'main' into 62605 <!--sg:agent/roamloop-->
+- stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows <!--sg:agent/stallwatch-->
+- notes018g: 0.1.8 draft notes refresh (docs only) <!--sg:agent/notes018g-->
+- Merge branch 'main' into councilfix6 <!--sg:agent/councilfix6-->
+- Merge branch 'main' into ready018 <!--sg:agent/ready018-->
+- Merge branch 'main' into flakes <!--sg:agent/flakes-->
+- Merge branch 'main' into racemini <!--sg:agent/racemini-->
+- docs-only: imbue staff-mod PR verification, PASS WITH CHANGES <!--sg:agent/imbueverify2-->
+- macdrain: drain-on-Mac feasibility note (docs only) <!--sg:agent/macdrain-->
+- workerplan: restart plan for worker host work (docs only) <!--sg:agent/workerplan-->
+- Merge branch 'main' into 59908 <!--sg:agent/leanloop-->
+- Merge branch 'main' into xphour <!--sg:agent/xphour-->
+- Merge branch 'main' into aftg1b <!--sg:agent/aftg1b-->
+- councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES <!--sg:agent/councilverify3-->
+- radfix3: Radament search draft r3 and rebuild addendum (docs only) <!--sg:agent/radfix3-->
+- Merge branch 'main' into nighttools <!--sg:agent/nighttools-->
+- Merge branch 'main' into stack19map <!--sg:agent/stack19map-->
+- Merge branch 'main' into prnext5 <!--sg:agent/prnext5-->
+- Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only) <!--sg:agent/radverify2-->
+- Merge branch 'main' into sockpath <!--sg:agent/sockpath-->
+- Merge branch 'main' into nightcmds <!--sg:agent/nightcmds-->
+- Merge branch 'main' into notes018f <!--sg:agent/notes018f-->
+- Merge branch 'main' into w-brcount <!--sg:agent/w-brcount-->
+- Merge branch 'main' into waivers2 <!--sg:agent/waivers2-->
+- Merge branch 'main' into waivers <!--sg:agent/waivers-->
+- aftg1: whole-main verification after 0.1.8 group 1 (docs only) <!--sg:agent/aftg1-->
+- Merge branch 'main' into nightplan3 <!--sg:agent/nightplan3-->
+- docs-only: owner final-steps checklist for the 0.1.7 cut <!--sg:agent/finalsteps-->
+- docs-only: Radament search PR verification, PASS WITH CHANGES (text only) <!--sg:agent/radverify-->
+- Merge origin/main <!--sg:agent/w-apiadd2-->
+- Merge origin/main <!--sg:agent/w-hirereader-->
+- prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate) <!--sg:agent/prnext4-->
+- h6stall: stand-in soaks h6 stall addendum (docs only) <!--sg:agent/h6stall-->
+- docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only) <!--sg:agent/councilverify2-->
+- docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G) <!--sg:agent/h6diag-->
+- lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts) <!--sg:agent/lp4fix2-->
+- g1val: Group 1 main validation record <!--sg:agent/g1val-->
+- Merge branch 'main' into apiadd <!--sg:agent/w-apiadd-->
+- Merge branch 'main' into councilfix <!--sg:agent/councilfix-->
+- Merge branch 'main' into w-lastchar <!--sg:agent/w-lastchar-->
+- Merge branch 'main' into handoff2 <!--sg:agent/handoff2-->
+- Merge origin/main <!--sg:agent/w-rogue-->
+- Merge origin/main <!--sg:agent/w-nofallback-->
+- Merge origin/main <!--sg:agent/drillrows-->
+- Merge branch 'main' into baalrestart <!--sg:agent/w-baalrestart-->
+- councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only) <!--sg:agent/councilverify-->
+- Merge origin/main <!--sg:agent/w-routetable-->
+- Merge branch 'main' into w-dualwield <!--sg:agent/w-dualwield-->
+- Merge branch 'main' into prnext3 <!--sg:agent/prnext3-->
+- 57900: lp4 cap-count correction (docs only) <!--sg:agent/lp4fix-->
+- Merge branch 'main' into TASK-57600 <!--sg:agent/lp4sme-->
+- Merge branch 'main' into resistq <!--sg:agent/resistq-->
+- Merge branch 'main' into whywait <!--sg:agent/w-whywait-->
+- Merge branch 'main' into lp4 <!--sg:agent/lp4-->
+- Merge branch 'main' into nophone <!--sg:agent/w-nophone-->
+- notes018e: reconcile 0.1.8 release draft (docs only) <!--sg:agent/notes018e-->
+- Merge origin/main <!--sg:agent/w-tidy1-->
+- Merge branch 'main' into wpark <!--sg:agent/w-park-->
+- mercprice: 360 hire price impossible, real ranges (docs only) <!--sg:agent/mercprice-->
+- Merge branch 'main' into wstairs <!--sg:agent/w-stairs-->
+- hirereader: merc hire window reader trace and spec (docs only) <!--sg:agent/hirereader-->
+- Merge branch 'main' into gidgfix <!--sg:agent/gidgfix-->
+- Merge branch 'main' into gatepre <!--sg:agent/gatepre-->
+- Merge origin/main <!--sg:agent/w-seals-->
+- Merge origin/main <!--sg:agent/w-act5-->
+- Merge branch 'main' into ideas4 <!--sg:agent/ideas4-->
+- Merge branch 'main' into gidskip <!--sg:agent/w-gidskip-->
+- docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES <!--sg:agent/gidgverify-->
+- Merge origin/main <!--sg:agent/w-act2chain-->
+- Merge origin/main <!--sg:agent/w-act3chain-->
+- Merge branch 'main' into prnext2 <!--sg:agent/prnext2-->
+- flashy: Flutter flashy slice spike (docs + experiments) <!--sg:agent/flashy-->
+- raylibmac: Raylib Mac window spike (docs + experiments) <!--sg:agent/raylibmac-->
+- Merge branch 'main' into idlemode <!--sg:agent/idlemode-->
+- docs only: Flutter client API gaps <!--sg:agent/apigaps-->
+- Merge branch 'main' into barbsme2 <!--sg:agent/barbsme2-->
+- Merge branch 'main' into cut018plan <!--sg:agent/cut018plan-->
+- docs-only: owner steps to install 0.1.5 on the Neo for the update drill <!--sg:agent/drillsteps-->
+- README download section: 0.1.6 rc (docs only) <!--sg:agent/readme016-->
+- Merge branch 'main' into w-act3b <!--sg:agent/w-act3b-->
+- Merge branch 'main' into fcodesign <!--sg:agent/fcodesign-->
+- Merge branch 'main' into w-act3 <!--sg:agent/w-act3-->
+- Merge branch 'main' into flutterpack <!--sg:agent/flutterpack-->
+- past30gap: farm band gap doc and farmgates card <!--sg:agent/past30gap-->
+- Merge branch 'main' into sme3145 <!--sg:agent/sme3145-->
+- gearplan: gear cache schema 2 plan (docs only) <!--sg:agent/gearplan-->
+- Merge branch 'main' into w-act4 <!--sg:agent/w-act4-->
+- Merge branch 'main' into slintpack <!--sg:agent/slintpack-->
+- Merge branch 'main' into meshfix <!--sg:agent/meshfix-->
+- macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only) <!--sg:agent/macrerun-->
+- Merge branch 'main' into rung <!--sg:agent/rung-->
+- Merge origin/main <!--sg:agent/w-hop-->
+- Merge origin/main <!--sg:agent/w-buildstamp-->
+- meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES <!--sg:agent/meshverify-->
+- Merge branch 'main' into cut019plan <!--sg:agent/cut019plan-->
+- Merge branch 'main' into runfabort <!--sg:agent/runfabort-->
+- Merge branch 'main' into tapskip <!--sg:agent/w-tapskip-->
+- Merge branch 'main' into briefv2 <!--sg:agent/briefv2-->
+- prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only) <!--sg:agent/prnext-->
+- decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run) <!--sg:agent/councilre-->
+- Merge branch 'main' into TASK-51201 <!--sg:agent/slintmac-->
+- Merge branch 'main' into fluttermac <!--sg:agent/fluttermac-->
+- Merge branch 'main' into uifair <!--sg:agent/uifair-->
+- Merge branch 'main' into gidfix <!--sg:agent/gidfix-->
+- docs: CodeRabbit round 1 note for upstream PR 1041 <!--sg:agent/prwatch-->
+- Merge branch 'main' into gidverify <!--sg:agent/gidverify-->
+- Merge branch 'main' into 51600 <!--sg:agent/baalfix-->
+- Merge branch 'main' into mercspec <!--sg:agent/mercspec-->
+- Merge branch 'main' into uinext <!--sg:agent/uinext-->
+- Merge branch 'main' into gidpr <!--sg:agent/gidpr-->
+- Merge branch 'main' into baalverify <!--sg:agent/baalverify-->
+- mergereh: leakcheck wording <!--sg:agent/mergereh-->
+- Merge branch 'main' into brokehero <!--sg:agent/brokehero-->
+- Merge branch 'main' into mercsell <!--sg:agent/mercsell-->
+- Merge branch 'main' into g1meaning <!--sg:agent/g1meaning-->
+- Merge branch 'main' into standin <!--sg:agent/standin-->
+- Merge branch 'main' into m4evid <!--sg:agent/m4evid-->
+- Merge branch 'main' into andystall <!--sg:agent/andystall-->
+- Merge branch 'main' into slintrisk <!--sg:agent/slintrisk-->
+- Merge branch 'main' into flutmac <!--sg:agent/flutmac-->
+- Merge branch 'main' into notes018d <!--sg:agent/notes018d-->
+- Merge branch 'main' into macbundle <!--sg:agent/macbundle-->
+- Merge branch 'main' into bakecmp <!--sg:agent/bakecmp-->
+- Merge branch 'main' into guirun <!--sg:agent/guirun-->
+- Merge branch 'main' into gearschema <!--sg:agent/gearschema-->
+- Merge branch 'main' into apiinv <!--sg:agent/apiinv-->
+- Merge branch 'main' into bake-slint <!--sg:agent/bake-slint-->
+- Merge branch 'main' into bakegio <!--sg:agent/bake-gio-->
+- Merge branch 'main' into bake-flutter <!--sg:agent/bake-flutter-->
+- Merge branch 'main' into decomp80 <!--sg:agent/decomp80-->
+- Merge branch 'main' into barbspec <!--sg:agent/barbspec-->
+- Merge branch 'main' into qtriage <!--sg:agent/qtriage-->
+- Merge branch 'main' into lpprogram <!--sg:agent/lpprogram-->
+- Merge branch 'main' into ownerbrief <!--sg:agent/ownerbrief-->
+- Merge branch 'main' into lpsources <!--sg:agent/lpsources-->
+- Merge branch 'main' into barbsl <!--sg:agent/barbsl-->
+- Merge branch 'main' into uitk <!--sg:agent/uitk-->
+- Merge branch 'main' into barbplan <!--sg:agent/barbplan-->
+- Merge branch 'main' into uipics <!--sg:agent/uipics-->
+- Merge branch 'main' into barbstall <!--sg:agent/barbstall-->
+- Merge branch 'main' into baalpr <!--sg:agent/baalpr-->
+- Merge branch 'main' into nextprs <!--sg:agent/nextprs-->
+- Merge branch 'main' into nativeuiplan <!--sg:agent/native-ui-plan-->
+- Merge branch 'main' into handoff <!--sg:agent/handoff-->
+- Merge branch 'main' into decomp79 <!--sg:agent/decomp79-->
+- Merge branch 'main' into phonehome <!--sg:agent/phonehome-->
+- Merge branch 'main' into TASK-46301 <!--sg:agent/navstuck-->
+- Merge branch 'main' into notes018c <!--sg:agent/notes018c-->
+- Merge branch 'main' into standaloneplan <!--sg:agent/standalone-plan-->
+- Merge branch 'main' into nightsh <!--sg:agent/nightsh-->
+- Merge branch 'main' into g5tool <!--sg:agent/g5tool-->
+- Merge branch 'main' into decomp78 <!--sg:agent/decomp78-->
+- Merge branch 'main' into m4relaunch <!--sg:agent/m4relaunch-->
+- Merge branch 'main' into evidencecol <!--sg:agent/evidencecol-->
+- Merge branch 'main' into parkfind <!--sg:agent/parkfind-->
+- Merge branch 'main' into parksynth <!--sg:agent/parksynth-->
+- Merge branch 'main' into m4status <!--sg:agent/m4status-->
+- Merge branch 'main' into 44600 <!--sg:agent/cutcmds-->
+- Merge branch 'main' into saveedit <!--sg:agent/saveedit-->
+- Merge branch 'main' into baaldrill <!--sg:agent/baaldrill-->
+- Merge branch 'main' into g1status <!--sg:agent/g1status-->
+- Merge branch 'main' into runegap <!--sg:agent/runegap-->
+- Merge branch 'main' into g7faithful <!--sg:agent/g7faithful-->
+- Merge branch 'main' into decomp77 <!--sg:agent/decomp77-->
+- Merge branch 'main' into decomp76 <!--sg:agent/decomp76-->
+- Merge branch 'main' into clvl30 <!--sg:agent/clvl30-->
+- heldint: held Group 1 integration check <!--sg:agent/heldint-->
+- Merge branch 'main' into campready <!--sg:agent/campready-->
+- Merge branch 'main' into sealcheck <!--sg:agent/sealcheck-->
+- Merge branch 'main' into whopcheck <!--sg:agent/whopcheck-->
+- Merge branch 'main' into night018 <!--sg:agent/night018-->
+- Merge branch 'main' into decomp75 <!--sg:agent/decomp75-->
+- Merge branch 'main' into decbatch3 <!--sg:agent/decbatch3-->
+- Merge branch 'main' into decomp74 <!--sg:agent/decomp74-->
+- Merge branch 'main' into g1cards <!--sg:agent/g1cards-->
+- Merge branch 'main' into cfgrisk <!--sg:agent/cfgrisk-->
+- Merge branch 'main' into hopgate <!--sg:agent/hopgate-->
+- Merge branch 'main' into rcdiff <!--sg:agent/rcdiff-->
+- Merge branch 'main' into board018 <!--sg:agent/board018-->
+- Merge branch 'main' into nightready <!--sg:agent/nightready-->
+- Merge branch 'main' into decomp73 <!--sg:agent/decomp73-->
+- Merge branch 'main' into capcheck <!--sg:agent/capcheck-->
+- decbatch2: record owner decisions of 2026-12-10 (batch 2) <!--sg:agent/decbatch2-->
+- Merge branch 'main' into decomp72 <!--sg:agent/decomp72-->
+- Merge branch 'main' into g1ready <!--sg:agent/g1ready-->
+- Merge branch 'main' into act4plan <!--sg:agent/act4plan-->
+- Merge branch 'main' into andypoison <!--sg:agent/andypoison-->
+- Merge branch 'main' into buildlint8 <!--sg:agent/buildlint8-->
+- Merge branch 'main' into necroaudit2 <!--sg:agent/audit-necro-->
+- riskreg: earned-run risk register Acts 1 to 5 <!--sg:agent/riskreg-->
+- Merge branch 'main' into decomp69 <!--sg:agent/decomp69-->
+- Merge branch 'main' into TASK-40710 <!--sg:agent/decomp71-->
+- Merge branch 'main' into decomp68 <!--sg:agent/decomp68-->
+- Merge branch 'main' into decomp61c <!--sg:agent/decomp61c-->
+- Merge branch 'main' into hopwords <!--sg:agent/hopwords-->
+- Merge branch 'main' into decomp67 <!--sg:agent/decomp67-->
+- Merge branch 'main' into buildlint <!--sg:agent/buildlint-->
+- Merge branch 'main' into padfix <!--sg:agent/padfix-->
+- Merge branch 'main' into druidaudit <!--sg:agent/audit-druid-->
+- Merge branch 'main' into act3portal <!--sg:agent/act3portal-->
+- Merge branch 'main' into decomp66 <!--sg:agent/decomp66-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder2-->
+- Merge branch 'main' into macE <!--sg:agent/macE-->
+- Merge branch 'main' into barbaudit <!--sg:agent/audit-barb-->
+- Merge branch 'main' into classaudit-assassin <!--sg:agent/audit-assassin-->
+- Merge branch 'main' into amazonaudit <!--sg:agent/audit-amazon-->
+- Merge branch 'main' into decomp70 <!--sg:agent/decomp70-->
+- Merge branch 'main' into decomp61d <!--sg:agent/decomp61d-->
+- Merge branch 'main' into decomp65 <!--sg:agent/decomp65-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder-->
+- Merge branch 'main' into durfix <!--sg:agent/durfix-->
+- Merge branch 'main' into shipdigest <!--sg:agent/shipdigest-->
+- Merge branch 'main' into radfix <!--sg:agent/radfix-->
+- Merge branch 'main' into decomp64 <!--sg:agent/decomp64-->
+- Merge branch 'main' into necroscope <!--sg:agent/necroscope-->
+- Merge branch 'main' into notes018b <!--sg:agent/notes018b-->
+- Merge branch 'main' into decomp61e <!--sg:agent/decomp61e-->
+- Merge branch 'main' into cutrehearse <!--sg:agent/cutrehearse-->
+- Merge branch 'main' into decomp63 <!--sg:agent/decomp63-->
+- Merge branch 'main' into act3town <!--sg:agent/act3town-->
+- Merge branch 'main' into hopreview <!--sg:agent/hopreview-->
+- Merge branch 'main' into trayfix <!--sg:agent/trayfix-->
+- Merge branch 'main' into glossprop <!--sg:agent/glossprop-->
+- Merge branch 'main' into act34auto <!--sg:agent/act34auto-->
+- Merge branch 'main' into nightpre <!--sg:agent/nightpre-->
+- Merge branch 'main' into decomp62 <!--sg:agent/decomp62-->
+- Merge branch 'main' into decomp61 <!--sg:agent/decomp61-->
+- Merge branch 'main' into towerguard <!--sg:agent/towerguard-->
+- Merge branch 'main' into summfix <!--sg:agent/summfix-->
+- Merge branch 'main' into cfgscope <!--sg:agent/cfgscope-->
+- Merge branch 'main' into hcwire <!--sg:agent/hcwire-->
+- Merge branch 'main' into integcheck <!--sg:agent/integcheck-->
+- Merge branch 'main' into decomp61b <!--sg:agent/decomp61b-->
+- Merge branch 'main' into decomp60 <!--sg:agent/decomp60-->
+- Merge branch 'main' into 31010 <!--sg:agent/notes018-->
+- Merge branch 'main' into gateglobs <!--sg:agent/gateglobs-->
+- Merge branch 'main' into storagesurvey4 <!--sg:agent/storagesurvey4-->
+- decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm <!--sg:agent/decisions1210b-->
+- Merge branch 'main' into storagesurvey3 <!--sg:agent/storagesurvey3-->
+- act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback <!--sg:agent/act2m4-->
+- Merge branch 'main' into g2rejudge <!--sg:agent/g2rejudge-->
+- Merge branch 'main' into refuted58 <!--sg:agent/refuted58-->
+- Merge branch 'main' into decomp59 <!--sg:agent/decomp59-->
+- Merge branch 'main' into nightv2 <!--sg:agent/nightv2-->
+- Merge branch 'main' into g2prep <!--sg:agent/g2prep-->
+- Merge branch 'main' into 28277 <!--sg:agent/decomp58b-->
+- Merge branch 'main' into g3prep <!--sg:agent/g3prep-->
+- Merge branch 'main' into notes017c <!--sg:agent/notes017c-->
+- Merge branch 'main' into decomp58c <!--sg:agent/decomp58c-->
+- Merge branch 'main' into storagesurvey2 <!--sg:agent/storagesurvey2-->
+- Merge branch 'main' into g7synth <!--sg:agent/g7synth-->
+- Merge branch 'main' into decomp58 <!--sg:agent/decomp58-->
+- Merge branch 'main' into winsoft <!--sg:agent/winsoft-->
+- Merge branch 'main' into labdriver2 <!--sg:agent/labdriver2-->
+- Merge branch 'main' into decomp57 <!--sg:agent/decomp57-->
+- Merge branch 'main' into parkhint <!--sg:agent/parkhint-->
+- Merge branch 'main' into andyrecert <!--sg:agent/andyrecert-->
+- Merge branch 'main' into storagesurvey <!--sg:agent/storagesurvey-->
+- Merge branch 'main' into reviewstatus <!--sg:agent/reviewstatus-->
+- Merge branch 'main' into gateplan <!--sg:agent/gateplan-->
+- Merge branch 'main' into notes017 <!--sg:agent/notes017-->
+- Merge branch 'main' into gatelines <!--sg:agent/gatelines-->
+- Merge branch 'main' into cut017 <!--sg:agent/cut017-->
+- Merge branch 'main' into decisions1210 <!--sg:agent/decisions1210-->
+- Merge branch 'main' into TASK-1519 <!--sg:agent/pr921-->
+- hcscope: hardcore variables scope doc <!--sg:agent/hcscope-->
+- Merge branch 'main' into sandboxroll <!--sg:agent/sandboxroll-->
+- Merge branch 'main' into cloudrecheck <!--sg:agent/cloudrecheck-->
+- Merge branch 'main' into neocheck <!--sg:agent/neocheck-->
+- Merge branch 'main' into soakh4 <!--sg:agent/soakh4-->
+- Merge branch 'main' into gatelaunch <!--sg:agent/gatelaunch-->
+- Merge branch 'main' into decomp56 <!--sg:agent/decomp56-->
+- Merge branch 'main' into placerlive <!--sg:agent/placerlive-->
+- Merge branch 'main' into soakwrite <!--sg:agent/soakwrite-->
+- Merge branch 'main' into failq <!--sg:agent/failq-->
+- Merge branch 'main' into soakgates <!--sg:agent/soakgates-->
+- Merge origin/main into placerscope <!--sg:agent/placerscope-->
+- cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded) <!--sg:agent/cardretire-->
+- Merge branch 'main' into cardclose <!--sg:agent/cardclose-->
+- Merge branch 'main' into placerwire <!--sg:agent/placerwire-->
+- Merge branch 'main' into promote <!--sg:agent/promote-->
+- Merge branch 'main' into upd3 <!--sg:agent/upd3-->
+- Merge branch 'main' into cardtriage <!--sg:agent/cardtriage-->
+- updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc <!--sg:agent/updrun-->
+- Merge branch 'main' into resistown <!--sg:agent/resistown-->
+- Merge branch 'main' into stat35 <!--sg:agent/stat35-->
+- Merge branch 'main' into act2off <!--sg:agent/act2off-->
+- Merge branch 'main' into drills <!--sg:agent/drills-->
+- Merge branch 'main' into denarm <!--sg:agent/denarm-->
+- Merge branch 'main' into gateown <!--sg:agent/gateown-->
+- Merge branch 'main' into dangerdoc <!--sg:agent/dangerdoc-->
+- Merge branch 'main' into pgnight <!--sg:agent/pgnight-->
+- Merge branch 'main' into soakbind <!--sg:agent/soakbind-->
+- parkstuck: shipped soak passes a cleanly parked hero <!--sg:agent/parkstuck-->
+- rc016: publish 0.1.6 as a release candidate <!--sg:agent/rc016-->
+- weeklyreview2: weekly project review 2 (2026-12-09) <!--sg:agent/weeklyreview-2026-12-09-->
+- Merge branch 'main' into rel016notes <!--sg:agent/rel016-notes-->
+- Merge branch 'main' into statdesc2 <!--sg:agent/statdesc2-->
+- macswitch: text for the switch_unready refusal <!--sg:agent/macswitch-->
+- relvault: 0.1.6 release notes for the Vault work <!--sg:agent/relnotes-vault-->
+- Merge origin/main into vaulttab; Tidy as a row of the orders strip <!--sg:agent/vaulttab-->
+- Merge origin/main into vaultorders <!--sg:agent/vaultorders-->
+- vaultwords: fit the vault asset budget after merge <!--sg:agent/vaultwords-->
+- vaultaudit: fill card result <!--sg:agent/vaultaudit-->
+- Merge branch 'main' into qwait <!--sg:agent/qwait-->
+- Merge branch 'main' into zeromod <!--sg:agent/zeromod-->
+- Merge branch 'main' into tunefix <!--sg:agent/tunefix-->
+- Merge branch 'main' into linuxsoak3 <!--sg:agent/linuxsoak3-->
+- agencydocs: tick criterion <!--sg:agent/agencydocs-->
+- Merge branch 'main' into forkflip <!--sg:agent/forkflip-->
+- Merge branch 'main' into hcdouble <!--sg:agent/hcdouble-->
+- Merge branch 'main' into decomp55 <!--sg:agent/decomp55-->
+- Merge branch 'main' into unlock <!--sg:agent/unlock-->
+- Merge branch 'main' into decomp54 <!--sg:agent/decomp54-->
+- Merge branch 'main' into playcap <!--sg:agent/playcap-->
+- Merge branch 'main' into adr0036acc <!--sg:agent/adr0036acc-->
+- classfloor: fix card owns and result <!--sg:agent/classfloor-->
+- Merge branch 'main' into adr0036 <!--sg:agent/adr0036-->
+- Merge branch 'main' into strfloor <!--sg:agent/strfloor-->
+- Merge branch 'main' into soakarmor <!--sg:agent/soak-armor-->
+- soakboss: result line <!--sg:agent/soakboss-->
+- rel016fix: fill the card result line <!--sg:agent/rel016-fix-->
+- rel016docs: card result <!--sg:agent/rel016-docs-->
+- ghclean: record of the 2026-12-09 GitHub cleanup <!--sg:agent/ghclean-->
+- Merge branch 'main' into winsmoke <!--sg:agent/winsmoke-->
+- Merge branch 'main' into engline1209 <!--sg:agent/engine-line-1209-->
+- Merge branch 'main' into grill0006 <!--sg:agent/grill0006-->
+- Merge branch 'main' into andy11arm <!--sg:agent/andy11-arm-->
+- glossaryticks: define mode end tick and strike tick <!--sg:agent/glossary-ticks-->
+- soaktrip2: merc tripwire counts from the Blood Raven kill, hour-6 Blood Raven checkpoint <!--sg:agent/soaktrip2-->
+- Merge branch 'main' into effcfg <!--sg:agent/effcfg-->
+- Merge branch 'main' into labdriver <!--sg:agent/labdriver-->
+- Merge branch 'main' into decomp53 <!--sg:agent/decomp53-->
+- soaktrip: card result <!--sg:agent/soaktrip-->
+- Merge branch 'main' into decomp52 <!--sg:agent/decomp52-->
+- setupfail: register of setup-caused run failures, root causes, recommendations <!--sg:agent/setupfail-review-->
+- Merge branch 'main' into dp51rev <!--sg:agent/dp51rev-->
+- Merge branch 'main' into decomp51 <!--sg:agent/dp51-->
+- Merge branch 'main' into decomparms <!--sg:agent/decomparms-->
+- questnext: wireframe n/a (copy only) <!--sg:agent/questnext-->
+- Merge branch 'main' into phase2int <!--sg:agent/phase2-interim-->
+- Merge branch 'main' into fidelity-apply <!--sg:agent/fidelity-edits-->
+- appprog: d.idle app preset turns on gear, points, gear score and quest auto-start <!--sg:agent/appprog-->
+- soak016: Linux 0.1.6 soak verdict and clvl 13 plateau analysis <!--sg:agent/soak016-->
+- Merge branch 'main' into timingfix <!--sg:agent/timingfix-->
+- Merge branch 'main' into bfdata <!--sg:agent/bfdata-->
+- Merge branch 'main' into planswitchon <!--sg:agent/planswitchon-->
+- Merge branch 'main' into decomp50 <!--sg:agent/decomp50-->
+- Merge branch 'main' into decomp-syn <!--sg:agent/decomp-syn-->
+- Merge branch 'main' into summjournal <!--sg:agent/summjournal-->
+- Merge branch 'main' into act2floors <!--sg:agent/act2floors-->
+- Merge branch 'main' into decomp49 <!--sg:agent/decomp49-->
+- Merge branch 'main' into nightflake <!--sg:agent/nightlytriage-->
+- Merge branch 'main' into decomp48 <!--sg:agent/decomp48-->
+- Merge branch 'main' into decomp45 <!--sg:agent/decomp45-->
+- Merge branch 'main' into decomp47 <!--sg:agent/decomp47-->
+- Merge branch 'main' into vaultgold <!--sg:agent/vaultgold-on-->
+- Merge branch 'main' into act2offline <!--sg:agent/act2offline-->
+- act2val: card result <!--sg:agent/act2val-->
+- decomp46: leakcheck wording <!--sg:agent/decomp46-->
+- Merge branch 'main' into rel016 <!--sg:agent/rel016-->
+- Merge branch 'main' into decisions1208 <!--sg:agent/decisions1208-->
+- Merge branch 'main' into ladderrows <!--sg:agent/ladderrows-->
+- Merge branch 'main' into didleon <!--sg:agent/didle-app-on-->
+- Merge branch 'main' into readcombat <!--sg:agent/readcombat-->
+- bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN <!--sg:agent/bundlepay-->
+- engflags: card result and boxes <!--sg:agent/engflags-->
+- palearned: fix leak, result <!--sg:agent/palearned-->
+- soaktoken: leakcheck-clean test <!--sg:agent/soaktoken-->
+- Merge branch 'main' into knobh2 <!--sg:agent/knobh2-->
+- Merge branch 'main' into soakplan <!--sg:agent/soakplan-->
+- Merge branch 'main' into knobwf <!--sg:agent/knobwf-->
+- Merge branch 'main' into defaultplan <!--sg:agent/defaultplan-->
+- Merge branch 'main' into soakamend <!--sg:agent/soakamend-->
+- Merge branch 'main' into phase2arms9 <!--sg:agent/phase2arms9-->
+- Merge branch 'main' into soakstall <!--sg:agent/soakstall-->
+- Merge branch 'main' into gatekn2 <!--sg:agent/gatekn2-->
+- Merge branch 'main' into macsoakfinal <!--sg:agent/macsoakfinal-->
+- Merge branch 'main' into earnedpal2 <!--sg:agent/earnedpal2-->
+- Merge branch 'main' into phase2arms <!--sg:agent/phase2arms-->
+- Merge branch 'main' into taskids <!--sg:agent/taskids-->
+- Merge branch 'main' into dlapply <!--sg:agent/dlapply-->
+- Merge branch 'main' into relstable <!--sg:agent/relstable-->
+- Merge branch 'main' into planrespecgold <!--sg:agent/planrespecgold-->
+- cloudlab2: leakcheck fix <!--sg:agent/cloudlab2-->
+- soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum <!--sg:agent/soloplaygates2-->
+- slgatesadd: card assignee <!--sg:agent/slgatesadd-->
+- Merge branch 'main' into dlreview <!--sg:agent/dlreview-->
+- Merge branch 'main' into attnlive <!--sg:agent/attnlive-->
+- Merge branch 'main' into planrespecgo <!--sg:agent/planrespecgo-->
+- Merge branch 'main' into attnfix <!--sg:agent/attnfix-->
+- Merge branch 'main' into dangerelem <!--sg:agent/dangerelem-->
+- Merge branch 'main' into cloudlab <!--sg:agent/cloudlab-->
+- Merge branch 'main' into linuxsmoke <!--sg:agent/linuxsmoke-->
+- Merge branch 'main' into planrespec <!--sg:agent/planrespec-->
+- Merge branch 'main' into setupupd <!--sg:agent/setupupd-->
+- Merge branch 'main' into clockmask <!--sg:agent/clockmask-->
+- Merge branch 'main' into dmgunits <!--sg:agent/dmgunits-->
+- Merge branch 'main' into d2dbin <!--sg:agent/d2dbin-->
+- Merge branch 'main' into hardknobs <!--sg:agent/hardknobs-->
+- Merge branch 'main' into earnedsave <!--sg:agent/earnedsave-->
+- Merge branch 'main' into denpair <!--sg:agent/denpair-->
+- Merge branch 'main' into hardgates <!--sg:agent/hardgates-->
+- Merge branch 'main' into forkrule <!--sg:agent/forkrule-->
+- Merge branch 'main' into dangerscore <!--sg:agent/dangerscore-->
+- Merge branch 'main' into policyfix <!--sg:agent/policyfix-->
+- Merge branch 'main' into hcarena <!--sg:agent/hcarena-->
+- Merge branch 'main' into updbase <!--sg:agent/updcards-->
+- Merge branch 'main' into gateconf2 <!--sg:agent/gateconf2-->
+- Merge branch 'main' into necroearned <!--sg:agent/earnednecro-->
+- gatefix: pin attended B03/B12 floors, correct the inert claims in the gate registers <!--sg:agent/gatefix-->
+- potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets <!--sg:agent/potiontrig-->
+- gatefloors: card owns tiers.json <!--sg:agent/gatefloors-->
+- Merge branch 'main' into chickenprior <!--sg:agent/chickenprior-->
+- gateconf: leakcheck wording <!--sg:agent/gateconf-->
+- Merge branch 'main' into gatesyn <!--sg:agent/gatesyn-->
+- Merge branch 'main' into sorcseeds <!--sg:agent/sorcseeds-->
+- Merge branch 'main' into slgates <!--sg:agent/slgates-->
+- Merge branch 'main' into gatesA <!--sg:agent/gatesA-->
+- Merge branch 'main' into gatesd <!--sg:agent/gatesD-->
+- Merge branch 'main' into gatesb <!--sg:agent/gatesB-->
+- Merge branch 'main' into soloplaygates <!--sg:agent/soloplaygates-->
+- Merge branch 'main' into gatesC <!--sg:agent/gatesC-->
+- sorcfaith: faithful SoloLeveling Sorceress table restored, vitality-first kept as variant, sorc-c row <!--sg:agent/sorcfaith-->
+- meleefloor: research doc on the melee life floor of the underground_passage road, card <!--sg:agent/meleefloor-->
+- Merge branch 'main' into reachtriage <!--sg:agent/reachtriage-->
+- Merge branch 'main' into reachtest <!--sg:agent/reachtest-->
+- labelpredict: predict best run label per scenario row, expect_label fails validate <!--sg:agent/labelpredict-->
+- Merge branch 'main' into modeclass <!--sg:agent/modeclass-->
+- macsoakfix: macsoak finds the bot log under the bundle data dir <!--sg:agent/macsoakfix-->
+- Merge branch 'main' into modewire <!--sg:agent/modewire-->
+- sorcgear: earned-rows test no longer needs the seed register (gate checkout has no .git) <!--sg:agent/sorcgear-->
+- Merge branch 'main' into macsoakprog <!--sg:agent/macsoakprog-->
+- snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus <!--sg:agent/snappromote-->
+- Merge branch 'main' into splitbandy <!--sg:agent/splitbandy-->
+- Merge branch 'main' into gateprof <!--sg:agent/gateprof-->
+- Merge branch 'main' into fightdesk <!--sg:agent/fightdesk-->
+- Merge branch 'main' into bossmoderows <!--sg:agent/bossmoderows-->
+- Merge branch 'main' into marks <!--sg:agent/marks-->
+- Merge branch 'main' into vfromgate <!--sg:agent/vfromgate-->
+- Merge branch 'main' into ignorelist <!--sg:agent/ignorelist-->
+- Merge branch 'main' into macsoakread <!--sg:agent/macsoakread-->
+- Merge branch 'main' into earnedsnap <!--sg:agent/earnedsnap-->
+- Merge branch 'main' into modevars <!--sg:agent/modevars-->
+- Merge branch 'main' into fightmerc <!--sg:agent/fightmerc-->
+- Merge branch 'main' into sorcvit <!--sg:agent/sorcvit-->
+- Merge branch 'main' into labelrows2 <!--sg:agent/labelfix-->
+- Merge branch 'main' into upd014compat <!--sg:agent/upd014compat-->
+- Merge branch 'main' into sorcbslow <!--sg:agent/sorcbslow-->
+- modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301) <!--sg:agent/modeguard-->
+- Merge branch 'main' into macsmoke <!--sg:agent/macsmoke-->
+- earned13: register seeds 2720-2727 and 2620-2627 for earned Andariel runs <!--sg:agent/earned13-->
+- Merge branch 'main' into uicheckwait <!--sg:agent/uicheckwait-->
+- Merge branch 'main' into labelrows <!--sg:agent/labelrows-->
+- Merge branch 'main' into TASK-17600 <!--sg:agent/policycompact-->
+- Merge branch 'main' into uitreeplan <!--sg:agent/uitreeplan-->
+- Merge branch 'main' into uifighting <!--sg:agent/uifighting-->
+- Merge branch 'main' into uipolicyplan <!--sg:agent/uipolicyplan-->
+- Merge branch 'main' into ordercreate <!--sg:agent/ordercreate17500-->
+- Merge branch 'main' into uisetupplan <!--sg:agent/uisetupplan-->
+- Merge branch 'main' into uiplanpage <!--sg:agent/uiplanpage-->
+- Merge branch 'main' into roadfull <!--sg:agent/roadfull-->
+- Merge branch 'main' into soakmac1208 <!--sg:agent/soakmac1208-->
+- Merge branch 'main' into updnotes <!--sg:agent/updnotes17100-->
+- Merge branch 'main' into planfacts <!--sg:agent/planfacts-->
+- Merge branch 'main' into updatepath <!--sg:agent/updatepath16742-->
+- planroad: card labels <!--sg:agent/planroad-->
+- Merge branch 'main' into uibuildreview <!--sg:agent/buildpagesreview-->
+- Merge branch 'main' into qsave <!--sg:agent/qsave16100-->
+- savedirs: card <!--sg:agent/savedirs15800-->
+- Merge branch 'main' into plandataflake <!--sg:agent/plandataflake-->
+- Merge branch 'main' into macdmg <!--sg:agent/macdmg2112-->
+- macnotes: card assignee <!--sg:agent/macnotes0715-->
+- rel015: macOS arm64 wording in notes, README, CHANGELOG <!--sg:agent/rel015-->
+- necroofficial: Necromancer official row declares read.minions and the arena potion kit <!--sg:agent/necroofficial-->
+- Merge branch 'main' into policycheck <!--sg:agent/policycheck-->
+- verify15100: card labels <!--sg:agent/verify15100-->
+- Merge branch 'main' into uivault2 <!--sg:agent/uivault2-->
+- Merge branch 'main' into setupwire <!--sg:agent/setupwire-->
+- Merge branch 'main' into setupapi <!--sg:agent/setupapi-->
+- Merge branch 'main' into retwait14800 <!--sg:agent/retwait14800-->
+- Merge branch 'main' into hallfit <!--sg:agent/hallfit14900-->
+- Merge branch 'main' into uijourney <!--sg:agent/uijourney-->
+- Merge branch 'main' into TASK-14400 <!--sg:agent/uiret2wait-->
+- Merge branch 'main' into uisetup <!--sg:agent/uisetup-->
+- Merge branch 'main' into uiret2 <!--sg:agent/uiret2-->
+- Merge branch 'main' into needsquiet <!--sg:agent/needsquiet-->
+- Merge branch 'main' into heroplan <!--sg:agent/heroplan14001-->
+- Merge branch 'main' into uilive2 <!--sg:agent/uilive2-->
+- Merge branch 'main' into builddrift2 <!--sg:agent/builddrift2-->
+- Merge branch 'main' into uipolicy2 <!--sg:agent/uipolicy2-->
+- Merge branch 'main' into dlretire1207 <!--sg:agent/dlretire1207-->
+- Merge branch 'main' into navexec2 <!--sg:agent/navexec2-->
+- Merge branch 'main' into uihdr <!--sg:agent/uihdr-->
+- Merge branch 'main' into dlapply1207 <!--sg:agent/dlapply1207-->
+- Merge branch 'main' into dochyg <!--sg:agent/dochyg-->
+- Merge branch 'main' into backlogdrift2 <!--sg:agent/backlogdrift2-->
+- Merge branch 'main' into feedretire <!--sg:agent/feedretire-->
+- Merge branch 'main' into modeflag <!--sg:agent/modeflag-->
+- Merge branch 'main' into judgeminion <!--sg:agent/judgeminion-->
+- Merge branch 'main' into bossliterals <!--sg:agent/bossliterals-->
+- Merge branch 'main' into TASK-12420 <!--sg:agent/necrorerun-->
+- Merge branch 'main' into navtemplate2 <!--sg:agent/navtemplate2-->
+- Merge branch 'main' into dlreview1207 <!--sg:agent/dlreview1207-->
+- Merge branch 'main' into backlogdrift1207 <!--sg:agent/backlogdrift1207-->
+- Merge branch 'main' into decisions1207 <!--sg:agent/decisions1207-->
+- Merge branch 'main' into uiaudit <!--sg:agent/uiaudit-->
+- Merge branch 'main' into cruftA <!--sg:agent/cruftA-->
+- Merge branch 'main' into navcorpus <!--sg:agent/navcorpus-->
+- Merge branch 'main' into deathprior <!--sg:agent/deathprior-->
+- Merge branch 'main' into hcmodevars <!--sg:agent/hcmodevars-->
+- Merge branch 'main' into navtemplate <!--sg:agent/navtemplate-->
+- Merge branch 'main' into corpseidea <!--sg:agent/corpseidea-->
+- Merge branch 'main' into navbridge <!--sg:agent/navbridge2-->
+- Merge branch 'main' into corpseprior <!--sg:agent/corpseprior-->
+- Merge branch 'main' into levelgen <!--sg:agent/levelgen-->
+- Merge branch 'main' into navprior <!--sg:agent/navprior-->
+- Merge branch 'main' into navvoid9905 <!--sg:agent/navvoid9905-->
+- Merge branch 'main' into sliceab3 <!--sg:agent/sliceab3-->
+- Merge branch 'main' into imbuepick <!--sg:agent/imbuepick2-->
+- Merge branch 'main' into navact25 <!--sg:agent/navact25-->
+- Merge branch 'main' into choiceui <!--sg:agent/choiceui-->
+- Merge branch 'main' into sliceab2 <!--sg:agent/sliceab2-->
+- Merge branch 'main' into navexec <!--sg:agent/navexec-->
+- Merge branch 'main' into choiceservice <!--sg:agent/choiceservice-->
+- Merge branch 'main' into macprune <!--sg:agent/macprune-->
+- Merge branch 'main' into sliceab <!--sg:agent/sliceab-->
+- Merge branch 'main' into choiceboard <!--sg:agent/choiceboard-->
+- Merge branch 'main' into navledger <!--sg:agent/navledger-->
+- Merge branch 'main' into itemsvc <!--sg:agent/itemsvc-->
+- Merge branch 'main' into gameclock <!--sg:agent/gameclock-->
+- Merge branch 'main' into imbuesock <!--sg:agent/imbuesock-->
+- Merge branch 'main' into imbuechoice <!--sg:agent/imbuechoice-->
+- Merge branch 'main' into navroot <!--sg:agent/navroot-->
+- navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens <!--sg:agent/navid-->
+- Merge branch 'main' into builddrift <!--sg:agent/builddrift-->
+- sorcstandoff: card and diagnosis doc <!--sg:agent/sorcstandoff-->
+- sorcaheadhold: card keys <!--sg:agent/sorcandy-->
+- chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh <!--sg:agent/chartsync-->
+- Merge branch 'main' into act345refresh <!--sg:agent/act345refresh-->
+- Merge branch 'main' into act1refresh <!--sg:agent/act1refresh-->
+- Merge branch 'main' into fetishfix <!--sg:agent/fetishfix-->
+- Merge branch 'main' into fetishaura <!--sg:agent/fetishaura-->
+- Merge branch 'main' into questbot <!--sg:agent/questbot-->
+- Merge branch 'main' into q31check <!--sg:agent/q31check-->
+- Merge branch 'main' into rewardpaid <!--sg:agent/rewardpaid-->
+- Merge branch 'main' into questverbs <!--sg:agent/questverbs-->
+- Merge branch 'main' into act2earned <!--sg:agent/act2earned-->
+- rewardheal: a pending quest reward never blocks town healing or any service chore <!--sg:agent/rewardheal-->
+- slgear: seed 2602 arm B was a kill (coordinator-cancelled later) <!--sg:agent/slgearfix-->
+- slgear: earned A/B table for seeds 2600 to 2603 <!--sg:agent/slgear2-->
+- Merge branch 'main' into invdrinkfix <!--sg:agent/invdrinkfix-->
+- Merge branch 'main' into farsidetp <!--sg:agent/farsidetp-->
+- Merge branch 'main' into tapperrearm <!--sg:agent/tapperrearm-->
+- Merge branch 'main' into gatedoorlog <!--sg:agent/gatedoorlog-->
+- stopstartunpark: a player Start lifts the task executor's block of the chunk <!--sg:agent/stopstartunpark-->
+- questdrink: card <!--sg:agent/questdrink-->
+- casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan <!--sg:agent/casterrestock-->
+- monkgatenav: card TASK-6040 <!--sg:agent/monkgatenav-->
+- sorcearned: final probe doc and card result (0 of 4 kills, blockers) <!--sg:agent/sorcearned-->
+- andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level <!--sg:agent/andykit-->
+- healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold <!--sg:agent/healholdtap-->
+- Merge branch 'main' into beltslotlift <!--sg:agent/beltslotlift-->
+- sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23) <!--sg:agent/sevenfix-->
+- questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs) <!--sg:agent/questgatefix-->
+- Merge branch 'main' into questgates <!--sg:agent/questgates-->
+- slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains <!--sg:agent/slpaths-->
+- handintap: scenario tapper hands in again after a finished hand-in <!--sg:agent/handintap-->
+- Merge branch 'main' into parkletgo <!--sg:agent/parkletgo-->
+- parkedhead: card, TapRetryMin doc <!--sg:agent/parkedhead-->
+- forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit) <!--sg:agent/forkrebasefix-->
+- Merge branch 'main' into issuefinal <!--sg:agent/issuefinal-->
+- Merge branch 'main' into uidecisions <!--sg:agent/uidecisions-->
+- repairauto: leakcheck wording <!--sg:agent/repairauto-->
+- Merge branch 'main' into potionpause <!--sg:agent/potionpause-->
+- Merge branch 'main' into brokengear <!--sg:agent/armorrebuy-->
+- monkgate: card result and criteria <!--sg:agent/monkgate-->
+- corpseretrieve: knobs.md for the three corpse knobs <!--sg:agent/corpseretrieve-->
+- weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash <!--sg:agent/weaponrebuy-->
+- Merge branch 'main' into necrosolid <!--sg:agent/necrosolid-->
+- Merge branch 'main' into mercchores <!--sg:agent/mercchores-->
+- Merge origin/main into mirrorfacts <!--sg:agent/mirrorfacts-->
+- crutchlabel: card assignee <!--sg:agent/crutchlabel-->
+- necroctl: card controls <!--sg:agent/necroctl-->
+- Merge branch 'main' into runlabeldocs <!--sg:agent/runlabeldocs-->
+- potionloop2: gofmt <!--sg:agent/potionloop2-->
+- Merge branch 'main' into officialtool <!--sg:agent/officialtool-->
+- Merge branch 'main' into fidissues <!--sg:agent/fidissues-->
+- Merge branch 'main' into fidupstream <!--sg:agent/fidupstream-->
+- Merge branch 'main' into act5fid <!--sg:agent/act5fid-->
+- Merge branch 'main' into fmlight <!--sg:agent/fmlight-->
+- Merge branch 'main' into officialcert <!--sg:agent/officialcert-->
+- Merge branch 'main' into act3fid <!--sg:agent/act3fid-->
+- Merge branch 'main' into barbsmefin <!--sg:agent/barbsmefin-->
+- Merge branch 'main' into officialtown <!--sg:agent/officialtown-->
+- Merge branch 'main' into slbuilds <!--sg:agent/slbuilds-->
+- slgear: tiers for the two new rows <!--sg:agent/slgear-->
+- solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641 <!--sg:agent/solidstatus-->
+- Merge branch 'main' into amazonfull <!--sg:agent/amazon-->
+- Merge branch 'main' into launchstopfix <!--sg:agent/launchstopfix-->
+- Merge branch 'main' into 2476 <!--sg:agent/beltgrade-->
+- labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470 <!--sg:agent/labwinleak-->
+- Merge branch 'main' into levelfresh <!--sg:agent/levelfresh3-->
+- potgrade: probe note card id <!--sg:agent/potgrade-->
+- barbsme: card boxes and result <!--sg:agent/barbsme-->
+- Merge branch 'main' into ownsrename <!--sg:agent/ownsrename-->
+- farmmana: measurement, probe note, card renumbered TASK-2466 <!--sg:agent/farmmana-->
+- potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup) <!--sg:agent/potsupply-->
+- Merge remote-tracking branch 'origin/main' into agent/regress1 <!--sg:agent/regress1-->
+- levelfresh2: pass a 8 h ttl to the Mac runs <!--sg:agent/levelfresh2-->
+- Merge branch 'main' into cardfixdup <!--sg:agent/cardfixdup-->
+- Merge branch 'main' into palholy <!--sg:agent/palholy-->
+- UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design <!--sg:agent/uiwire-->
+- Merge branch 'main' into levelfresh <!--sg:agent/levelfresh-->
+- Merge origin/main into agent/barbarian <!--sg:agent/barbarian-->
+- Merge origin/main into agent/stage2 <!--sg:agent/stage2-->
+- Merge branch 'main' into questionswave1 <!--sg:agent/questionswave1-->
+- tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early) <!--sg:agent/tmpfix-->
+- beltrefill: card partial (arm C not run) <!--sg:agent/beltrefill-->
+- Merge remote-tracking branch 'origin/main' into agent/palskills <!--sg:agent/palskills-->
+- Merge origin/main into agent/packbuffer <!--sg:agent/packbuffer-->
+- Merge branch 'main' into questionsui <!--sg:agent/questionsui-->
+- Merge origin/main into sorcopener <!--sg:agent/sorcopener-->
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink2-->
+- Merge branch 'main' into vaultmenu <!--sg:agent/vaultmenu-->
+- Merge branch 'main' into questionsreview <!--sg:agent/questionsreview-->
+- andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule <!--sg:agent/andystage-->
+- Merge branch 'main' into slotest <!--sg:agent/slotest-->
+- Merge remote-tracking branch 'origin/main' into agent/viewerfps2 <!--sg:agent/viewerfps2-->
+- Merge branch 'main' into kolbotlane2 <!--sg:agent/kolbotlane2-->
+- Merge branch 'main' into leakfast <!--sg:agent/leakfast-->
+- Merge branch 'main' into venuslab <!--sg:agent/venuslab-->
+- Merge branch 'main' into stalls <!--sg:agent/stalls-->
+- Merge branch 'main' into macbuild5 <!--sg:agent/macbuild5-->
+- Merge branch 'main' into farmsched <!--sg:agent/farmsched-->
+- Merge branch 'main' into dlgrad3 <!--sg:agent/dlgrad3-->
+- Merge branch 'main' into decompwork <!--sg:agent/decompwork-->
+- Merge branch 'main' into backlogcfg <!--sg:agent/backlogcfg-->
+- Merge branch 'main' into tracedetect <!--sg:agent/tracedetect-->
+- Merge branch 'main' into wintestsci <!--sg:agent/wintests2-->
+- Merge branch 'main' into necroready3 <!--sg:agent/necroready3-->
+- Merge branch 'main' into trayquit <!--sg:agent/trayquit-->
+- Merge branch 'main' into priorartround2 <!--sg:agent/priorartround2-->
+- Merge branch 'main' into respecmerc <!--sg:agent/respecmerc-->
+- Merge branch 'main' into townbuy <!--sg:agent/townbuy-->
+- Merge branch 'main' into gearscore <!--sg:agent/gearscore-->
+- hookfix: tools scripts find the repo root from their own path <!--sg:agent/hookfix-->
+- cardfix189x: fill evidence and verified of tasks 1891 to 1893 <!--sg:agent/cardfix189x-->
+- Merge branch 'main' into nestfight <!--sg:agent/nestfight-->
+- Merge main into ciflow <!--sg:agent/ciflow-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/cardfix2020-->
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink-->
+- Merge branch 'main' into priorartcommunity <!--sg:agent/priorartcommunity-->
+- Merge branch 'main' into kolbotskills <!--sg:agent/skillscaffold-->
+- Merge branch 'main' into priorartengine <!--sg:agent/priorartengine-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/priorartkolbot-->
+- Merge branch 'main' into priorartother <!--sg:agent/priorartother-->
+- Merge branch 'main' into priorartaudit <!--sg:agent/priorartaudit-->
+- Merge branch 'main' into sololeveling <!--sg:agent/sololeveling-->
+- Merge remote-tracking branch 'origin/main' into agent/macnotify <!--sg:agent/macnotify-->
+- Merge remote-tracking branch 'origin/main' into agent/neoincident <!--sg:agent/neoincident-->
+- Merge branch 'main' into act2matrix <!--sg:agent/act2matrix-->
+- Merge remote-tracking branch 'origin/main' into agent/livefeed2 <!--sg:agent/livefeed2-->
+- Merge remote-tracking branch 'origin/main' into agent/d2denvfix <!--sg:agent/d2denvfix-->
+- cardfix1806: fill the controls line of the vaultnowhere card <!--sg:agent/cardfix1806-->
+- cardfix1805: fill the controls line of the vaultscfix card <!--sg:agent/cardfix1805-->
+- Merge branch 'main' into monfid2a <!--sg:agent/monfid2a-->
+- Merge branch 'main' into monfid2b <!--sg:agent/monfid2b-->
+- Merge branch 'main' into monfid2c <!--sg:agent/monfid2c-->
+- Merge branch 'main' into vaultgrad <!--sg:agent/vaultgrad-->
+- Merge branch 'main' into monfid2d <!--sg:agent/monfid2d-->
+- Merge branch 'main' into palgatefix <!--sg:agent/palgatefix-->
+- Merge branch 'main' into act1matrix <!--sg:agent/act1matrix-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultverbs <!--sg:agent/vaultverbs-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultnowhere <!--sg:agent/vaultnowhere-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultscfix <!--sg:agent/vaultscfix-->
+- Merge origin/main into palgate (keep both seed blocks) <!--sg:agent/palgate-->
+- Merge origin/main into navstall <!--sg:agent/navstall-->
+- macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app <!--sg:agent/macbuild3-->
+- Merge branch 'main' into openwait <!--sg:agent/openwait-->
+- Merge branch 'main' into livefeed <!--sg:agent/livefeed-->
+- Merge branch 'main' into vaultstatus <!--sg:agent/vaultstatus-->
+- appfresh: card assignee <!--sg:agent/appfresh-->
+- Merge branch 'main' into wintests <!--sg:agent/wintests-->
+- Merge branch 'main' into winswapfix <!--sg:agent/winswapfix-->
+- Merge branch 'main' into palexp <!--sg:agent/palexp2-->
+- Merge branch 'main' into mactray <!--sg:agent/mactray-->
+- Merge branch 'main' into palexp <!--sg:agent/palexp-->
+- Merge branch 'main' into necroready2 <!--sg:agent/necroready2-->
+- Merge branch 'main' into wincheck <!--sg:agent/wincheck-->
+- linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card <!--sg:agent/linuxtray-->
+- fiddyn: retract the setup-difference verdicts, corrected table, card result <!--sg:agent/fiddyn-->
+- Merge branch 'main' into monfid1 <!--sg:agent/monfid1-->
+- Merge branch 'main' into dlmana2 <!--sg:agent/cardfix1743-->
+- Merge branch 'main' into dlgrad2 <!--sg:agent/dlgrad2-->
+- Merge branch 'main' into langedit <!--sg:agent/langedit-->
+- Merge branch 'main' into langaudit <!--sg:agent/langaudit-->
+- Merge branch 'main' into navreview <!--sg:agent/navreview-->
+- Merge branch 'main' into dlmana2 <!--sg:agent/dlmana-->
+- Merge remote-tracking branch 'origin/main' into agent/releasepath <!--sg:agent/releasepath-->
+- Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
+- Merge branch 'main' into macapp <!--sg:agent/macapp-->
+- arenagates: drop the second lab path <!--sg:agent/arenagates-->
+- Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
+- Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
+- Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->
+- Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
+- Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->
+- Merge remote-tracking branch 'origin/main' into agent/fidstatic <!--sg:agent/fidstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/engagetune <!--sg:agent/engagetune-->
+- Merge branch 'main' into engagefix <!--sg:agent/engagefix-->
+- Merge remote-tracking branch 'origin/main' into agent/respecword <!--sg:agent/respecword-->
+- Merge origin/main into bosslog (journal conflicts: keep both sides) <!--sg:agent/bosslog-->
+- Merge branch 'main' into doorsverb <!--sg:agent/doorsverb-->
+- Merge remote-tracking branch 'origin/main' into agent/navbot <!--sg:agent/navbot-->
+- Merge remote-tracking branch 'origin/main' into agent/bossbehaviour <!--sg:agent/bossbehaviour-->
+- Merge remote-tracking branch 'origin/main' into agent/seedtwin <!--sg:agent/seedtwin-->
+- Merge remote-tracking branch 'origin/main' into agent/fighttrace <!--sg:agent/fighttrace-->
+- Merge branch 'main' into maclab <!--sg:agent/maclab-->
+- Merge branch 'main' into engagemeasure <!--sg:agent/engagemeasure-->
+- Merge branch 'main' into townnpcpreset <!--sg:agent/townnpc2-->
+- Merge branch 'main' into paladinrow <!--sg:agent/paladinrow-->
+- Merge branch 'main' into dlgrad1 <!--sg:agent/dlgrad1-->
+- merge origin/main <!--sg:agent/townnpc-->
+- skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2) <!--sg:agent/skillcards-->
+- Merge branch 'main' into combatreview <!--sg:agent/combatreview-->
+- Merge branch 'main' into skillreview <!--sg:agent/skillreview-->
+- Merge branch 'main' into killbar <!--sg:agent/killbar-->
+- Merge branch 'main' into pacing <!--sg:agent/pacing-->
+- Merge branch 'main' into bossfidelity <!--sg:agent/bossfidelity-->
+- Merge branch 'main' into clips <!--sg:agent/clips-->
+- Merge remote-tracking branch 'origin/main' into agent/officialrows <!--sg:agent/officialrows-->
+- Merge branch 'main' into testrules <!--sg:agent/testrules-->
+- Merge branch 'main' into earnedsorc <!--sg:agent/earnedsorc-->
+- Merge branch 'main' into testreview <!--sg:agent/testreview-->
+- earnedpal: informational probe doc, card result, test characters <!--sg:agent/earnedpal-->
+- macfleet: leakcheck fix (host names in the plan doc) <!--sg:agent/macfleet-->
+- macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps <!--sg:agent/macsign-->
+- Merge branch 'main' into sorcfields <!--sg:agent/sorcfields-->
+- Merge branch 'main' into whymvp1 <!--sg:agent/whymvp1-->
+- Merge branch 'main' into whyreview <!--sg:agent/whyreview-->
+- Merge branch 'main' into sorcfireball <!--sg:agent/sorcfireball-->
+- Merge branch 'main' into macdeploy <!--sg:agent/macdeploy-->
+- act1curve: Act 1 Normal leveling curve and Andariel gate levels (research) <!--sg:agent/act1curve-->
+- Merge remote-tracking branch 'origin/main' into agent/sorcheld <!--sg:agent/sorcheld-->
+- Merge branch 'main' into readytown <!--sg:agent/readytown-->
+- Merge branch 'main' into navsweep2 <!--sg:agent/navsweep2-->
+- Merge branch 'main' into ckptfix <!--sg:agent/ckptfix-->
+- Merge branch 'main' into smithfix <!--sg:agent/smithfix-->
+- readycombat: tiers rows, Barbarian skill ids in the class check, merge main <!--sg:agent/readycombat-->
+- Merge origin/main into readyarb <!--sg:agent/readyarb-->
+- Merge branch 'main' into navsweep <!--sg:agent/navsweep-->
+- Merge branch 'main' into macrelease <!--sg:agent/macrelease-->
+- Merge branch 'main' into runresults <!--sg:agent/runresults-->
+- Merge branch 'main' into sorcstats <!--sg:agent/sorcstats-->
+- Merge branch 'main' into potionstock <!--sg:agent/potionstock-->
+- imbueslot: weigh the Smith imbue slot choice by class <!--sg:agent/imbueslot-->
+- Merge origin/main into macengine <!--sg:agent/macengine-->
+- Merge branch 'main' into govleft <!--sg:agent/govleft-->
+- Merge branch 'main' into adaptsave <!--sg:agent/adaptsave-->
+- Merge branch 'main' into macgo <!--sg:agent/macgo-->
+- Merge origin/main into govtools <!--sg:agent/govtools-->
+- Merge branch 'main' into recert <!--sg:agent/recert-->
+- Merge branch 'main' into splitrestore <!--sg:agent/splitrestore-->
+- Merge branch 'main' into govdocs <!--sg:agent/govdocs-->
+- govlabels: card owns and result <!--sg:agent/govlabels-->
+- Merge branch 'main' into knobrule <!--sg:agent/knobrule-->
+- Merge branch 'main' into governrev <!--sg:agent/governrev-->
+- Merge branch 'main' into macresearch <!--sg:agent/macresearch-->
+- Merge branch 'main' into navfix <!--sg:agent/navfix-->
+- relsync: fill result <!--sg:agent/relsync-->
+- cardparse: status.py frontmatter skips dash lines of scalar keys <!--sg:agent/cardparse-->
+- Merge branch 'main' into thrashfix <!--sg:agent/thrashfix-->
+- Merge branch 'main' into linsoak4 <!--sg:agent/linsoak4-->
+- Merge branch 'main' into pallheld <!--sg:agent/pallheld-->
+- Merge branch 'main' into andyfix2 <!--sg:agent/andyfix2-->
+- Merge branch 'main' into andyfix <!--sg:agent/andyfix-->
+- imbuefix: imbue and socket proof accept the item on the cursor (d2d keeps it in hand) <!--sg:agent/imbuefix-->
+- Merge branch 'main' into stagefix <!--sg:agent/stagefix-->
+- splitsave2: allow-list the split save RPC deadline in the gclock test (TASK-1576) <!--sg:agent/splitsave2-->
+- Merge branch 'main' into earnedandy <!--sg:agent/earnedandy-->
+- Merge branch 'main' into winsoak4 <!--sg:agent/winsoak4-->
+- splitsave: owns cmd/d2splits files, card result and evidence <!--sg:agent/splitsave-->
+- splits: card result <!--sg:agent/splits-->
+- rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged) <!--sg:agent/rel014-->
+- Merge branch 'main' into logfix <!--sg:agent/logfix-->
+- sorcstr: tiers.json entry for the str row, merge main <!--sg:agent/sorcstr-->
+- Merge branch 'main' into linsoak <!--sg:agent/linsoak-->
+- Merge branch 'main' into winsoak <!--sg:agent/winsoak-->
+- Merge branch 'main' into uxcopy <!--sg:agent/uxcopy-->
+- Merge branch 'main' into notiftray <!--sg:agent/notiftray-->
+- Merge branch 'main' into retreatenable <!--sg:agent/retreatenable-->
+- Merge branch 'main' into webwizard <!--sg:agent/webwizard-->
+- Merge branch 'main' into bossretry <!--sg:agent/bossretry-->
+- Merge branch 'main' into restartdesign <!--sg:agent/restartdesign-->
+- Merge branch 'main' into andy2 <!--sg:agent/andy2-->
+- arenarun: renumber the dark ledger card (TASK-1552 taken on main) <!--sg:agent/arenarun-->
+- verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031) <!--sg:agent/verifyclose-->
+- verifysweep: remove private host name from probe doc <!--sg:agent/verifysweep-->
+- Merge branch 'main' into loadouts3 <!--sg:agent/loadouts3-->
+- Merge branch 'main' into encclass <!--sg:agent/encclass-->
+- Merge branch 'main' into bossarena <!--sg:agent/bossarena-->
+- Merge branch 'main' into gearresearch <!--sg:agent/gearresearch-->
+- Merge branch 'main' into bossadapter <!--sg:agent/bossadapter-->
+- Merge branch 'main' into supfix <!--sg:agent/supfix-->
+- Merge branch 'main' into uxwins1 <!--sg:agent/uxwins1-->
+- Merge branch 'main' into sorcatk <!--sg:agent/sorcatk-->
+- Merge branch 'main' into sorcdmg <!--sg:agent/sorcdmg-->
+- Merge branch 'main' into uxreview <!--sg:agent/uxreview-->
+- Merge branch 'main' into palandy <!--sg:agent/palandy-->
+- Merge branch 'main' into bossquest <!--sg:agent/bossquest-->
+- Merge branch 'main' into bossstage2 <!--sg:agent/bossstage2-->
+- Merge branch 'main' into trueup <!--sg:agent/trueup-->
+- Merge branch 'main' into act2fix <!--sg:agent/act2fix-->
+- Merge branch 'main' into bossstage <!--sg:agent/bossstage-->
+- Merge branch 'main' into gearsetup2 <!--sg:agent/gearsetup2-->
+- Merge branch 'main' into updfix <!--sg:agent/updfix-->
+- Merge branch 'main' into weeklyreview <!--sg:agent/weeklyreview-->
+- Merge branch 'main' into fablerev3 <!--sg:agent/fablerev3-->
+- Merge branch 'main' into fableboss <!--sg:agent/fableboss-->
+- Merge branch 'main' into fablerev1 <!--sg:agent/fablerev1-->
+- Merge branch 'main' into palact2data <!--sg:agent/palact2data-->
+- Merge branch 'main' into fabledesign <!--sg:agent/fabledesign-->
+- Merge branch 'main' into loadouts2 <!--sg:agent/loadouts2-->
+- Merge branch 'main' into actmetrics <!--sg:agent/actmetrics-->
+- Merge branch 'main' into gearsetup <!--sg:agent/gearsetup-->
+- Merge branch 'main' into palact2 <!--sg:agent/palact2rows-->
+- Merge branch 'main' into loadouts <!--sg:agent/loadouts-->
+- Merge branch 'main' into palproof2 <!--sg:agent/palproof2-->
+- Merge branch 'main' into palproof3 <!--sg:agent/palproof3-->
+- Merge branch 'main' into orphanfix <!--sg:agent/orphanfix-->
+- Merge branch 'main' into mondrill <!--sg:agent/mondrill-->
+- belt4: own the loot test <!--sg:agent/belt4-->
+- Merge branch 'main' into didlebg <!--sg:agent/didlebg-->
+- Merge branch 'main' into electronretire <!--sg:agent/electronretire-->
+- Merge branch 'main' into ghpage2 <!--sg:agent/ghpage2-->
+- Merge branch 'main' into didlestatus <!--sg:agent/didlestatus-->
+- Merge branch 'main' into ghpage <!--sg:agent/ghpage-->
+- Merge branch 'main' into trayplan <!--sg:agent/trayplan-->
+- msdllnote: licence note for the Microsoft runtime DLLs <!--sg:agent/msdllnote-->
+- sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue) <!--sg:agent/sorcboard-->
+- Merge branch 'main' into palboard <!--sg:agent/palboard-->
+- Merge branch 'main' into palact <!--sg:agent/palact-->
+- drill013: drill of the draft didle-v0.1.3 bundles <!--sg:agent/drill013-->
+- Merge origin/main into agent/rc1d <!--sg:agent/rc1d-->
+- palroute: own the carried paldiffs files <!--sg:agent/palroute-->
+- Merge branch 'main' into palpace2 <!--sg:agent/palpace-->
+- Merge branch 'main' into hireactor <!--sg:agent/hireactor-->
+- Merge branch 'main' into palproof1 <!--sg:agent/palproof1-->
+- Merge branch 'main' into sorcseed13 <!--sg:agent/sorcseed13-->
+- rehire: own the dark ledger mirror card <!--sg:agent/rehire-->
+- mercecon: merc revive economics research, ranked candidates <!--sg:agent/mercecon-->
+- Merge branch 'main' into vfix <!--sg:agent/vfix-->
+- Merge branch 'main' into palreview <!--sg:agent/palreview-->
+- Merge branch 'main' into drill012 <!--sg:agent/drill012-->
+- amazonbow: card partial (criterion 3 is a lab rerun) <!--sg:agent/amazonbow-->
+- bannerkind: card result <!--sg:agent/bannerkind-->
+- rc1c: remove duplicate result key <!--sg:agent/rc1c-->
+- rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202) <!--sg:agent/rc1b-->
+- Merge branch 'main' into linuxlibs <!--sg:agent/linuxlibs-->
+- licfix: leakcheck allow entries for verbatim licence text; owns trailing slash <!--sg:agent/licfix-->
+- Merge branch 'main' into relfix1 <!--sg:agent/relfix1-->
+- Merge branch 'main' into castnoeffect <!--sg:agent/castnoeffect-->
+- Merge branch 'main' into rc1prep <!--sg:agent/rc1prep-->
+- Merge branch 'main' into skpdruid <!--sg:agent/skpdruid-->
+- Merge branch 'main' into setupequip <!--sg:agent/setupequip-->
+- skpassa: resolve test-characters merge <!--sg:agent/skpassa-->
+- skpbarb: Barbarian frenzy run, probe doc, card result <!--sg:agent/skpbarb-->
+- Merge branch 'main' into updwire <!--sg:agent/updwire-->
+- Merge branch 'main' into skpround3 <!--sg:agent/skpround3-->
+- Merge branch 'main' into upd6dashboard <!--sg:agent/upd6dashboard-->
+- Merge branch 'main' into relkey2 <!--sg:agent/relkey2-->
+- Merge branch 'main' into necrosummons <!--sg:agent/necrosummons-->
+- Merge branch 'main' into upd5launcher <!--sg:agent/upd5launcher-->
+- Merge branch 'main' into relkey <!--sg:agent/relkey-->
+- Merge branch 'main' into skpround2 <!--sg:agent/skpround2-->
+- Merge branch 'main' into upd4swap <!--sg:agent/upd4swap-->
+- Merge branch 'main' into upd7ci <!--sg:agent/upd7ci-->
+- Merge branch 'main' into upd3extract <!--sg:agent/upd3extract-->
+- upd2-fetch: didle update fetch client (slice 2) <!--sg:agent/upd2fetch-->
+- upd1-manifest: rename Source.D2D to Engine (shimcheck), merge main <!--sg:agent/upd1manifest-->
+- Merge branch 'main' into paladinhammer4 <!--sg:agent/paladinhammer4-->
+- Merge branch 'main' into sorcenergy <!--sg:agent/sorcenergy-->
+- Merge branch 'main' into teleportnav <!--sg:agent/teleportnav-->
+- Merge branch 'main' into sorcnew3 <!--sg:agent/sorcnew3-->
+- TASK-1459: second run result (mana lifted, cast does not move the hero) <!--sg:agent/teleportproof-->
+- Merge branch 'main' into paladinhammer3 <!--sg:agent/paladinhammer3-->
+- Merge branch 'main' into skp1292 <!--sg:agent/skp1292-->
+- Merge branch 'main' into windrill3 <!--sg:agent/windrill3-->
+- selfupdate-design: backlog card TASK-1457 <!--sg:agent/selfupdate-design-->
+- TASK-1454: card state (DoD ticked, partial for the Windows drill) <!--sg:agent/bundleuserdir-->
+- Merge branch 'main' into didleversion <!--sg:agent/didleversion-->
+- Merge branch 'main' into standaloneupd <!--sg:agent/standaloneupd-->
+- Merge branch 'main' into sorcmerc <!--sg:agent/sorcmerc-->
+- Merge branch 'main' into sorcmana <!--sg:agent/sorcmana-->
+- Merge branch 'main' into sorcnew2 <!--sg:agent/sorcnew2-->
+- Merge branch 'main' into winfix2 <!--sg:agent/winfix2-->
+- Merge branch 'main' into windrill2 <!--sg:agent/windrill2-->
+- Merge branch 'main' into paladinhammer2 <!--sg:agent/paladinhammer2-->
+- Merge branch 'main' into winfix <!--sg:agent/winfix-->
+- Merge branch 'main' into windrill <!--sg:agent/windrill-->
+- Merge branch 'main' into snapfix <!--sg:agent/snapfix-->
+- bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck) <!--sg:agent/bundleargs-->
+- Merge branch 'main' into bundledrill3 <!--sg:agent/bundledrill3-->

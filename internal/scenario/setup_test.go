@@ -104,6 +104,34 @@ func TestMercLevelFollowsTheHire(t *testing.T) {
 	}
 }
 
+// pre.merc_dead kills the merc after the hire, level and heal; without a merc it is an error (card mercdowndrill).
+func TestMercDeadFollowsTheHeal(t *testing.T) {
+	zero := 0
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		s := Scenario{ID: "x.mercdead", Kind: KindBehaviour, Pre: Pre{Merc: &zero, MercLevel: 17, MercDead: true}}
+		su, err := BuildSetup(s, class, 3)
+		if err != nil {
+			t.Fatal(err)
+		}
+		heal, kill := -1, -1
+		for i, v := range su.Verbs {
+			switch v.Line {
+			case "debug merc heal":
+				heal = i
+			case "debug merc kill":
+				kill = i
+			}
+		}
+		if heal < 0 || kill < heal {
+			t.Errorf("%s: heal %d kill %d", class, heal, kill)
+		}
+		s.Pre.Merc = nil
+		if _, err := BuildSetup(s, class, 3); err == nil {
+			t.Errorf("%s: merc_dead without merc accepted", class)
+		}
+	}
+}
+
 // pre.rooms_up sends `debug rooms up` after the goto, before any warp (devp28); without start field it is an error.
 func TestRoomsUpFollowsTheGoto(t *testing.T) {
 	for _, class := range []string{"Paladin", "Sorceress"} {
@@ -261,6 +289,28 @@ func TestResistsSetup(t *testing.T) {
 		pre.Resists = &ResistSet{}
 		if su, _ := BuildSetup(Scenario{ID: "x.res", Pre: pre}, class, 3); slices.Contains(su.Tags, "stat-write") {
 			t.Errorf("%s: empty resists tagged as a write", class)
+		}
+	}
+}
+
+// Card setupspawn: the spawn runs after the seeds (worn items, purse) and before the LifePct step, so the monsters cannot
+// kill the hero while it is prepared.
+func TestSpawnAfterSeedsBeforeLife(t *testing.T) {
+	s := Scenario{ID: "order.x", Pre: Pre{Level: 20, Start: StartField, Area: 2, LifePct: 40,
+		Worn:  []WornItem{{Code: "lsd", Slot: "rhand", Quality: 2}},
+		Spawn: []Spawn{{Monster: "fallen1", N: 8}}}}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		su, err := BuildSetup(s, class, 13)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(su.Seeds) == 0 || len(su.SpawnVerbs) != 1 || su.SpawnVerbs[0].Line != "debug spawn fallen1 8" || su.LifePct != 40 {
+			t.Fatalf("%s: seeds %d spawn %+v life %d", class, len(su.Seeds), su.SpawnVerbs, su.LifePct)
+		}
+		for _, v := range su.Verbs {
+			if strings.Contains(v.Line, "debug spawn") {
+				t.Fatalf("%s: spawn in the pre-seed verbs: %s", class, v.Line)
+			}
 		}
 	}
 }

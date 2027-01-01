@@ -1,0 +1,16 @@
+{
+ "name": "combat.moveEscapeOr",
+ "built_by": "escapeor (agent/escapeor)",
+ "dark_since": "2026-12-28",
+ "why_off": "Owner decision 2026-12-28 (finding r1128-03-5): the move-row escape hop fires on contact OR low life instead of both together. DeliveryUpkeep defaults to mode 2, so escape rows are live and the change moves live play (Teleport rows: 3 in contact or under 75 percent life; Leap Attack rows: 4 or under 55 percent); equal or better play is not proven, so it ships at 0 (today's AND).",
+ "enable_criteria": "Paired earned arms (a Sorceress and a Barbarian, same pin and seeds, expect_label Earned, writes after start 0) at combat.moveEscapeOr 0 and 1: deaths per 100 game minutes at 1 not higher than at 0, escape hops per fight not above 3 times the arm at 0, no rise in cast-refusal storms; then set the default to 1 and delete the knob.",
+ "owner": "hero lane",
+ "review_by": "2026-12-31",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "move-escape-or",
+  "window": "2h"
+ },
+ "note": "Could replace (retire, then graduate) none of the open dark rows: they are about other behaviour. Cap: owner is not the coordinator, so the cap of 10 (9 dark coordinator rows today) is not grown; the rule is net <= 0 for coordinator rows."
+}

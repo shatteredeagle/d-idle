@@ -2,8 +2,8 @@
 """Backlog hygiene report with a ratchet baseline (docs/process/backlog-hygiene.md). Read-only; never edits a card.
 
   python3 -I tools/backlog/hygiene.py [--repo DIR] [--ref origin/main] [--json]   report, exit 0
-  python3 -I tools/backlog/hygiene.py --check [--vs origin/main]                  BLOCKING gate: exit 1 when a metric of this tree is worse than
-                                                                                   the same script computes for the --vs ref (a delta, same environment)
+  python3 -I tools/backlog/hygiene.py --check [--vs origin/main]                  WARN-ONLY delta (owner 2027-01-01): prints WARN, exit 0, when a metric is worse than
+                                                                                   the --vs ref; --strict or HYGIENE_STRICT=1 restores exit 1
   python3 -I tools/backlog/hygiene.py --check-baseline                            WARN-ONLY reference: exit 1 when a count is above the committed baseline
   python3 -I tools/backlog/hygiene.py --write-baseline                            write tools/backlog/hygiene-baseline.json
 
@@ -224,6 +224,19 @@ def delta(res, base_res, enforce_clock=None):
     return blocking, info
 
 
+def worse_summary(blocking, res, base_res, vs):
+    """One line naming each worse metric and its first ten card ids that the fork point does not have (else the first ten of the metric)."""
+    parts = []
+    for k, n, b in blocking:
+        new = [i for i in res[k] if i not in set(base_res[k])] or res[k]
+        parts.append("%s %d > %d (%s%s)" % (k, n, b, " ".join(new[:10]), " ..." if len(new) > 10 else ""))
+    return "this branch makes a metric worse than its fork point with %s: %s" % (vs, "; ".join(parts))
+
+
+def strict():
+    return os.environ.get("HYGIENE_STRICT") == "1"
+
+
 def check_delta(a, res, counts, base):
     vs = resolve(a.repo, a.vs)
     if not vs and resolve(a.repo, "main"):
@@ -246,13 +259,16 @@ def check_delta(a, res, counts, base):
         return 0
     now = time.time()
     res = report(a.repo, vs, now)
-    blocking, info = delta(res, base_report(a.repo, mb, now, hist=vs))
+    base_res = base_report(a.repo, mb, now, hist=vs)
+    blocking, info = delta(res, base_res)
     for k, n, b in info:
         print("INFO hygiene %s: %d > %d on %s (clock metric, report-only here)" % (k, n, b, vs))
     for k, n, b in blocking:
         print("WORSE hygiene %s: %d > %d on %s" % (k, n, b, vs))
     if blocking:
-        print("backlog hygiene FAILED: this branch makes a metric worse than its fork point with %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % vs)
+        print("%s: %s; fix the cards it touches (docs/process/backlog-hygiene.md)" % (
+            "backlog hygiene FAILED" if strict() else "WARN backlog hygiene (warn-only, HYGIENE_STRICT=1 blocks)",
+            worse_summary(blocking, res, base_res, vs)))
         return 1
     print("backlog hygiene ok (no metric worse than the fork point with %s)" % vs)
     return 0
@@ -266,6 +282,7 @@ def main(argv):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check", action="store_true", help="blocking delta gate against --vs")
     ap.add_argument("--check-baseline", action="store_true", help="warn-only reference: compare with the committed baseline")
+    ap.add_argument("--strict", action="store_true", help="--check exits 1 on a worse metric (same as HYGIENE_STRICT=1); default is warn, exit 0")
     ap.add_argument("--vs", default="origin/main", help="base ref of the delta gate (default origin/main)")
     ap.add_argument("--write-baseline", action="store_true")
     a = ap.parse_args(argv)
@@ -288,7 +305,13 @@ def main(argv):
             if res[k]:
                 print("    " + " ".join(res[k][:10]) + (" ..." if len(res[k]) > 10 else ""))
     if a.check:
-        return check_delta(a, res, counts, base)
+        if a.strict:
+            os.environ["HYGIENE_STRICT"] = "1"
+        rc = check_delta(a, res, counts, base)
+        if rc and not strict():
+            print("WARN backlog hygiene: a metric is worse (see WORSE lines above); warn-only in the merge queue, exit 0")
+            return 0
+        return rc
     skip = () if clock_enforced() else CLOCK_METRICS
     bad = worse(res, base, skip=skip)
     for k, n, b in bad:

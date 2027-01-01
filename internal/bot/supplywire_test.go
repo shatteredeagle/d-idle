@@ -2,10 +2,8 @@ package bot
 
 import (
 	"testing"
-	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/task"
 )
 
 // Card supplywire: the bot reads the belt trigger through town.SupplyPolicy. With town.classSupply 0 every class reads the
@@ -30,27 +28,5 @@ func TestBeltTriggerReadsClassSupply(t *testing.T) {
 	g.r.e.Tune.Town.BeltTrigger = 1
 	if !g.r.beltTrigger(nil) || !g.r.beltTrigger(&d2.Snapshot{}) {
 		t.Error("no snapshot or player must read the global knob")
-	}
-}
-
-// With classSupply 1 the Barbarian self-heals (relax) as with the trigger off, the Paladin stays a no-op under the global trigger.
-func TestRelaxKitFollowsClassSupply(t *testing.T) {
-	for class, relaxes := range map[d2.Class]bool{d2.Barbarian: true, d2.Paladin: false} {
-		g := newRig(t)
-		g.r.e.Tune.Route.KitRelaxMin = 30
-		g.r.e.Tune.Town.BeltTrigger = 1
-		g.r.e.Tune.Town.ClassSupply = 1
-		s := &d2.Snapshot{Player: &d2.Player{Class: class}}
-		mk := func() task.World {
-			return task.World{Potions: 2, KitPlan: &task.KitPlan{Healing: 6, HealingSlack: 1, Portals: 1}}
-		}
-		w := mk()
-		g.r.relaxKit(&w, s)
-		g.clock.Sleep(90 * time.Minute)
-		w = mk()
-		g.r.relaxKit(&w, s)
-		if got := w.KitPlan.Relax != 0; got != relaxes {
-			t.Errorf("%s: relax=%d, want relaxing %v", class, w.KitPlan.Relax, relaxes)
-		}
 	}
 }

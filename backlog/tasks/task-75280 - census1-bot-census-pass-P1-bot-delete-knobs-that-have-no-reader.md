@@ -1,7 +1,7 @@
 ---
 id: TASK-75280
 title: 'census1-bot: census pass P1 (bot): delete knobs that have no reader'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T16:20:00Z'

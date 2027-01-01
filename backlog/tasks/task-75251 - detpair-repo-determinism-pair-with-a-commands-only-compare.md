@@ -1,7 +1,7 @@
 ---
 id: TASK-75251
 title: 'detpair: repo determinism pair with a commands-only compare'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:40:00Z'

@@ -1,0 +1,13 @@
+.fadeSec:number
+.feed:array
+.feed[].id:string
+.feed[].kind:string
+.feed[].t:number
+.feed[].text:string
+.feed[]:object
+.now:number
+.schema:string
+.seq:number
+.speed:number
+.thoughts:array
+:object

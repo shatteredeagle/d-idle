@@ -1,7 +1,7 @@
 ---
 id: TASK-75463
 title: 'cgdeploy: codegraph usage recording, init helper and counter for the 2027-01-19 review'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T22:56:00Z'

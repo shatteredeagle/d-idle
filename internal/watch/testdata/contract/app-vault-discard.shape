@@ -1,0 +1,4 @@
+.done:array
+.done[]:string
+.ok:bool
+:object

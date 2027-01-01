@@ -1,7 +1,7 @@
 ---
 id: TASK-75327
 title: 'agentsptr: AGENTS pointer to worker cards and runbook baseline line'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T20:16:00Z'

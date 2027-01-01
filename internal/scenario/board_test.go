@@ -108,3 +108,54 @@ func TestBoardReasons(t *testing.T) {
 		t.Fatalf("no board must be unobserved: %+v", r)
 	}
 }
+
+func TestAPIAny(t *testing.T) {
+	body := func(s string) []byte { return []byte(s) }
+	st := State{APIReplies: []APIReply{
+		{Index: 0, Body: body(`{"units":[{"target":false,"lifePct":100}]}`)},
+		{Index: 1, Body: body(`{"units":[{"target":true,"lifePct":80}]}`)},
+		{Index: 2, Body: body(`{"units":[]}`)},
+		{Index: 3, Body: body(`{"units":[{"target":true,"lifePct":40}]}`)},
+	}}
+	zero, three, two, five := 0, 3, 2, 5
+	mx := 50
+	path := "units[target=true].lifePct"
+	cases := []struct {
+		name string
+		a    Assert
+		ok   bool
+		unob bool
+	}{
+		{"hit in a later reply (max)", Assert{Index: &zero, ToIndex: &three, Path: path, Max: &mx}, true, false},
+		{"hit by equals", Assert{Index: &zero, ToIndex: &three, Path: path, Equals: 80.0}, true, false},
+		{"no hit", Assert{Index: &zero, ToIndex: &two, Path: path, Max: &mx}, false, false},
+		{"hit by min", Assert{Index: &zero, ToIndex: &two, Path: path, Min: 70}, true, false},
+		{"path never resolves", Assert{Index: &zero, ToIndex: &three, Path: "units[target=true].nope", Min: 1}, false, true},
+		{"no replies in range", Assert{Index: &five, ToIndex: &five, Path: path, Min: 1}, false, true},
+	}
+	for _, c := range cases {
+		c.a.Kind = AAPIAny
+		if c.name == "no replies in range" {
+			six := 6
+			c.a.ToIndex = &six
+		}
+		if err := c.a.Validate(); err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		r := evalOne(c.a, st)
+		if r.OK != c.ok || r.Unobserved != c.unob {
+			t.Fatalf("%s: %+v", c.name, r)
+		}
+	}
+	bad := []Assert{
+		{Kind: AAPIAny, ToIndex: &three, Path: path, Min: 1},
+		{Kind: AAPIAny, Index: &three, ToIndex: &three, Path: path, Min: 1},
+		{Kind: AAPIAny, Index: &zero, ToIndex: &three, Min: 1},
+		{Kind: AAPIAny, Index: &zero, ToIndex: &three, Path: path},
+	}
+	for i, a := range bad {
+		if a.Validate() == nil {
+			t.Fatalf("bad %d validated", i)
+		}
+	}
+}

@@ -83,7 +83,7 @@ Done when: `cmd/d2drill` and `internal/drill`: scenario type, cheat-step wrapper
 - [x] #12 2.10 DRILLS4 (2026-10-31, docs/probes/drills/README.md DRILLS4; results 2026-10-31-d10, -dw3, -repair, -repair-poor). result: D10 fault recovery live on d2d, two runs identical: kill -9 of the slot's d2d, bot restarted it in 1.5 s and was back in game within 7 s, loop resumed, saved XP not lower (3429 before, 18194 to 19989 after the graceful stop), no leftovers in the registry or process table...
 - [x] #13 2.11 DRILLS5 (2026-10-31, docs/probes/drills/README.md DRILLS5; results 2026-10-31-drills5-*.txt): live proofs of the merged fixes and the drills the fork cheats unblocked. PASS: D3.s, D3.s2, D3.r0, D3.r1, D3.tp (fix-bank), H.obj, H.obj.chest, H.obj.shrine, D8.c, D8.a, D3.n, D3.b (fix-obj), D3.r estimate 19 = paid 19, D3.b2, D3.u (fix-price), D1.P1b, D1.P7b (fix-belt2, fix-pickup), DW.m1, DW.m2...
 - [ ] #14 3.1 Fill the verdict per P-id in docs/primitives.md and update docs/basics-audit.md (rows to C with test and live proof line); open a fix card per FAIL
-- [ ] #15 3.2 changecheck, leakcheck, reap
+- [x] #15 3.2 changecheck, leakcheck, reap (obsolete: the M1 exit is history: tier order (ADR 0016) replaced the M milestones and basics are proven by Proving Ground scenarios (ADR 0020); the D0+D1 live results stay in docs/probes/drills)
 <!-- AC:END -->
 
 ## Implementation Notes

@@ -16,7 +16,8 @@ import (
 // too little mana is a refusal with a reason, not a failed cast. A row names its uses:
 //   - travel: navigation may hop along its route (HopInfo).
 //   - escape: out of a surround, in the fight loop (moveTick): EscapeSurround hostiles within stancePackContact and life
-//     under EscapeLifePct percent hop to the reachable cell inside the row's range that is farthest from the pack.
+//     under EscapeLifePct percent (both; either with combat.moveEscapeOr) hop to the reachable cell inside the row's
+//     range that is farthest from the pack.
 //   - gap: close on a target beyond MinGap and inside the range (gapClose); Through aims past the target (Leap Attack).
 //   - whirl: a held spin across the pack (whirl.go, card dlv-whirl): legs between pack positions, each leg one press slice.
 //
@@ -195,6 +196,18 @@ func escapeCell(me input.Point, hostiles []input.Point, r *MoveRule, valid func(
 // moveGain is how many subtiles farther from the pack an escape must land (U).
 const moveGain = 3
 
+// escapeTriggered: or false = today's rule, contact and low life together; or true (combat.moveEscapeOr) = either one.
+// In OR mode an arm set to 0 (surround), or to 0 or 100 and above (life pct), is disabled, so a data row cannot turn
+// the OR into "always escape"; with both arms disabled nothing triggers.
+func escapeTriggered(contact, lifePct int, r *MoveRule, or bool) bool {
+	surround := contact >= r.EscapeSurround
+	low := lifePct < r.EscapeLifePct
+	if !or {
+		return surround && low
+	}
+	return (r.EscapeSurround > 0 && surround) || (r.EscapeLifePct > 0 && r.EscapeLifePct < 100 && low)
+}
+
 // escapePlan is the escape hop for this tick: the row, its spec, the landing cell and why; ok false holds.
 func (f *Fighter) escapePlan(snap *d2.Snapshot) (r *MoveRule, sp SkillSpec, to input.Point, why string, ok bool) {
 	p := snap.Player
@@ -220,7 +233,7 @@ func (f *Fighter) escapePlan(snap *d2.Snapshot) (r *MoveRule, sp SkillSpec, to i
 			contact++
 		}
 	}
-	if contact < r.EscapeSurround || pct(p.Life, p.MaxLife) >= r.EscapeLifePct {
+	if !escapeTriggered(contact, pct(p.Life, p.MaxLife), r, f.tune().MoveEscapeOr != 0) {
 		f.hold(holdEscape, holdNoTrigger)
 		return nil, sp, to, "", false
 	}
@@ -273,6 +286,7 @@ func (f *Fighter) moveTick(snap *d2.Snapshot, st *fightState) (bool, error) {
 		return true, err
 	}
 	f.moves.hops++
+	// No st.noteCast: an escape hop is not an attack (gapClose is, and counts), so the cast watchdog is not fed by it.
 	return true, nil
 }
 

@@ -89,7 +89,7 @@ func solveShadow(class d2.Class, build string, band belt.Band, slots int, c supp
 func solveShadowAt(class d2.Class, classCode string, level int, build string, band belt.Band, slots int, c supply.Count, plan ChorePlan, lt *env.LootTuning, r *env.ResourceTuning) (supply.Plan, error) {
 	packHP, packMP := lt.PackStock(classCode, level)
 	capHP, capMP := band.Capacity(belt.HP, slots), band.Capacity(belt.MP, slots)
-	need := resource.ManaNeedFor(class, build)
+	need := resource.ManaNeedAtLevel(class, build, level)
 	if capMP == 0 {
 		need = 0 // the belt plan has no mana column: the kit asks for none
 	}

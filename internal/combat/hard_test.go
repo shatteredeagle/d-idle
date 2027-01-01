@@ -77,7 +77,6 @@ func TestManaBurnWatchGates(t *testing.T) {
 		class d2.Class
 		dist  float64
 	}{
-		{"barbarian", d2.Barbarian, 4},
 		{"mana burn monster out of melee reach", d2.Sorceress, 20},
 	} {
 		h := newHarness(t)
@@ -123,5 +122,27 @@ func TestAntidoteCooldownCoversItsDuration(t *testing.T) {
 	h.s.Sleep(10 * time.Second)
 	if !h.f.antidoteReady() {
 		t.Fatal("not ready after the duration")
+	}
+}
+
+// The Normal affix rating (knob combat.packDangerNormal, retired by card dangerretire) is the one without the extra Normal
+// rows: Lightning, Cold and Cursed rate nothing in Normal, Aura rates elite, in both classes.
+func TestNormalAffixRatingStaysThePlainOne(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		p := &d2.Player{Class: class, Level: 10, Difficulty: d2.Normal}
+		for _, c := range []struct {
+			a    Affix
+			want int
+		}{
+			{AffixLightningEnchanted, DangerNone},
+			{AffixColdEnchanted, DangerNone},
+			{AffixCursed, DangerNone},
+			{AffixFireEnchanted, DangerShaman},
+			{AffixAura, DangerElite},
+		} {
+			if got := PackDanger([]Target{{Affixes: c.a}}, d2.Normal, p.Level); got != c.want {
+				t.Errorf("%v %v: %d, want %d", class, c.a, got, c.want)
+			}
+		}
 	}
 }

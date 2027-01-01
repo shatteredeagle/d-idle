@@ -195,7 +195,7 @@ func (r *Runner) deathPolicy(now time.Time, rec *recovery) {
 		r.mu.Lock()
 		if r.goal != nil && !r.selfStop {
 			r.paused, r.selfStop, r.message = true, true, msg
-			if m := t.DeathPauseResumeMin; m > 0 { // [dark-launch] 0 = wait for a Resume, as before
+			if m := t.DeathPauseResumeMin; m > 0 { // 0 = wait for a Resume
 				r.autoResumeAt = r.e.Clock.Now().Add(time.Duration(m) * time.Minute)
 			}
 			r.mu.Unlock()
@@ -273,8 +273,9 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 	now := r.e.Clock.Now()
 	src := rec.rec
 	worth := corpseWorth(src) // worn items plus the expected gold pile at the death spot
-	if worth <= 0 && r.gearVerdict(snap).Naked {
-		// This body holds nothing (the character was already naked): the gear lies on an older one. Retrieve that first.
+	if src.Unknown || (worth <= 0 && r.gearVerdict(snap).Naked) {
+		// This body holds nothing (the character was already naked) or is an unknown-value record (the bot started on a
+		// dead hero): the gear lies on an older one. Retrieve that first.
 		r.obMu.Lock()
 		g := r.dlog.gearCorpse(t.CorpseValueMin, now.Add(-gearCorpseAge), rec.rec.Time)
 		if g != nil {
@@ -284,8 +285,14 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		if g != nil {
 			rec.target, rec.area, rec.pos = g.Time, g.Area, g.Pos
 			worth = g.CorpseValue // the older body's gold was dropped long ago
+			if rec.rec.Unknown {
+				r.e.Log.Info("corpse: started dead, using the older record", "at", g.Time.Format(time.RFC3339), "area", g.Area, "value", g.CorpseValue)
+			}
 			r.e.Log.Info("corpse: the gear is on an older body", "area", g.Area, "x", g.Pos.X, "y", g.Pos.Y, "value", g.CorpseValue, "ageMin", int(now.Sub(g.Time).Minutes()))
 		}
+	}
+	if src.Unknown && rec.target.IsZero() {
+		r.e.Log.Info("corpse: started dead and no older usable record", "area", rec.area)
 	}
 	if !r.cfg.Hardcore && rec.why == "" && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && worth <= 0 {
 		r.e.Log.Info("corpse: skipped (nothing on it)", "area", rec.area)
@@ -436,6 +443,11 @@ func (r *Runner) resetFirst(rec *recovery) bool {
 	if r.d.Cycler == nil || r.d.CorpseTake == nil {
 		return false
 	}
+	if !canNewGame(r.d.Cycler) {
+		// Live 2026-12-30 (corpse.stonyfield.death-retrieve): the attached d2d cannot restart, the reset abandoned the body.
+		r.e.Log.Info("corpse: reset first skipped, the backend cannot start a fresh game; fetching the body in the field")
+		return false
+	}
 	if rec.target.IsZero() {
 		return r.corpseWorthChasing(rec)
 	}
@@ -519,6 +531,9 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			runAt = rec.target
 		}
 		for try := 1; try <= tries && !retrieved; try++ {
+			if !r.healBeforeRetry(ctx, c, try, tries) {
+				break
+			}
 			rec.tries++
 			rec.attempting = true
 			// Counted from just before the run: the after-death chores may already have equipped rebought or stashed gear
@@ -662,4 +677,55 @@ func (r *Runner) corpseGuardWhy(s *d2.Snapshot, a int) string {
 		}
 	}
 	return why
+}
+
+// healBeforeRetry readies a corpse try (cards corpseretry3 and corpseretry4), the first one included: a chickened or failed try
+// used to leave the next one starting at 4/40 life and chickening within milliseconds (lab rerun 2026-12-31, three tries in one
+// second). On the attached backend a chicken "relaunch" does not reach town, so the hero can also stand hurt in the field. A
+// hurt hero in the field walks to its act town first (a walk to town is always allowed, routeAllowed), then gets a heal-only
+// visit. False means the hero is still below the resume line, or town was not reachable, so the remaining tries would only
+// repeat the chicken. A healthy hero costs no extra step.
+func (r *Runner) healBeforeRetry(ctx context.Context, c control, try, tries int) bool {
+	s := r.poll()
+	if s == nil || s.Player == nil || !r.belowResume(s.Player) {
+		return true
+	}
+	if !s.Player.InTown() {
+		area := s.Player.Area
+		town := r.actTownOf(area)
+		r.e.Log.Info("corpse: hurt in the field, going to town before the next try", "try", try, "of", tries,
+			"life", s.Player.Life, "maxLife", s.Player.MaxLife, "area", area, "town", town)
+		if town != 0 {
+			r.do(ctx, c, StateRecovering, "Walking to town to heal before the corpse retry", sec(r.cfg.TravelTimeoutSec), "corpse retry town", func(ctx context.Context) error {
+				return r.travelTo(ctx, town)
+			})
+		}
+		s = r.poll()
+		if s == nil || s.Player == nil {
+			return false
+		}
+		if !s.Player.InTown() {
+			if ctx.Err() == nil {
+				r.e.Log.Info("corpse: later tries skipped, hurt in the field and town not reachable", "try", try, "of", tries,
+					"life", s.Player.Life, "maxLife", s.Player.MaxLife, "area", s.Player.Area)
+			}
+			return false
+		}
+		if !r.belowResume(s.Player) {
+			return ctx.Err() == nil
+		}
+	}
+	r.e.Log.Info("corpse: healing before the next try", "try", try, "of", tries, "life", s.Player.Life, "maxLife", s.Player.MaxLife)
+	plan := ChorePlan{Heal: true, Reason: "heal before the next corpse try", GoldFloor: r.e.Tune.Bot.GoldFloor}
+	r.do(ctx, c, StateRecovering, "Healing before the corpse retry", sec(r.cfg.TownTimeoutSec), "corpse retry heal", func(ctx context.Context) error {
+		_, err := r.townChores(ctx, plan)
+		return err
+	})
+	s = r.poll()
+	if s == nil || s.Player == nil || !r.belowResume(s.Player) {
+		return ctx.Err() == nil
+	}
+	r.e.Log.Info("corpse: later tries skipped, life still below the resume line after the heal", "try", try, "of", tries,
+		"life", s.Player.Life, "maxLife", s.Player.MaxLife, "resumeLine", r.resumeLifePct())
+	return false
 }

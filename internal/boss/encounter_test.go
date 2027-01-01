@@ -182,6 +182,7 @@ func andarielRun(t *testing.T, d *duel) (Result, error) {
 // Two builds: a Paladin-shaped hero (250 life, hits hard) and a Sorceress-shaped one (170 life, slower kill). The boss
 // hit is 45 points: 18 and 26 percent of the life bar (review G1).
 func TestStagingPortalBeforePullAndRetreat(t *testing.T) {
+	keepPercentRetreat(t)
 	for _, h := range []struct {
 		name          string
 		life, dps     int

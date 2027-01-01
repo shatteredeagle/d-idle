@@ -58,9 +58,9 @@ Done when: template and first run by a non-agent per docs/container.md (step 9, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 template and first run by a non-agent per docs/container.md (step 9, user go)
-- [ ] #2 1.2 24 h one-slot soak with restart and kill injection, memory curve (step 10)
-- [ ] #3 1.3 apply the spec delta when this merges
+- [x] #1 1.1 template and first run by a non-agent per docs/container.md (step 9, user go) (obsolete: the soak was the gate to end game.exe in the product path (ADR 0009); ADR 0023 ended that, and ADR 0032 made the stand-alone app the product with the container a second packaging (Current truth: d2d container deferred))
+- [x] #2 1.2 24 h one-slot soak with restart and kill injection, memory curve (step 10) (obsolete: the soak was the gate to end game.exe in the product path (ADR 0009); ADR 0023 ended that, and ADR 0032 made the stand-alone app the product with the container a second packaging (Current truth: d2d container deferred))
+- [x] #3 1.3 apply the spec delta when this merges (obsolete: the soak was the gate to end game.exe in the product path (ADR 0009); ADR 0023 ended that, and ADR 0032 made the stand-alone app the product with the container a second packaging (Current truth: d2d container deferred))
 <!-- AC:END -->
 
 ## Implementation Notes

@@ -2,8 +2,10 @@ package merc
 
 import (
 	"strings"
+	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 // Reasons are the stable words in Decision.Reason and in the log lines (logs.go); harness code may grep them.
@@ -27,6 +29,7 @@ const (
 	ReasonSpendCap      = "gold cap on a failing quest"
 	ReasonPurse         = "price over the purse share"
 	ReasonStopped       = "stopped by deaths"
+	ReasonBackoff       = "died again soon after a revive"
 	ReasonNotFirstVisit = "not first visit"
 	ReasonNotAct2       = "not act 2"
 	ReasonKnobOff       = "knob off"
@@ -60,6 +63,9 @@ type Ctx struct {
 	// SpendCapped: a live optional quest hit the gold cap (quests.spendCapFails): ShouldRevive says no (ReasonSpendCap). The
 	// player's own revive (playerrevive.go) ignores it.
 	SpendCapped bool
+	// BackoffLeft > 0: the merc died again within merc.quickDeathSec of a revive merc.quickDeathCap times lately; no
+	// automatic revive until it runs out (the wire computes it; the player's own revive ignores it).
+	BackoffLeft time.Duration
 }
 
 // need is the gold a merc payment takes: price x mult, plus KitReservePct of the full kit refill (Kit). Potions come
@@ -265,6 +271,8 @@ func ShouldRevive(s MercState, c Ctx, price int) (Decision, int) {
 		return no(ReasonCap), price
 	case c.SpendCapped:
 		return no(ReasonSpendCap), price
+	case c.BackoffLeft > 0:
+		return no(ReasonBackoff), price
 	case c.Knobs.RevivePursePct > 0 && price*100 > c.Gold*c.Knobs.RevivePursePct:
 		return no(ReasonPurse), price
 	}
@@ -292,10 +300,24 @@ func ReviveNeed(c Ctx, price int) int {
 // clvl, the High gold from it. It replaces the kit reserve for revives (g2f seed 17: price 1920 plus a 155 to 310 kit
 // reserve kept the merc dead 7 hours); the hire keeps KitReservePct.
 func (c Ctx) ReviveReserve() int {
+	band := c.Knobs.ReviveReserveHigh
 	if c.Level > 0 && c.Level < c.Knobs.ReviveReserveClvl {
-		return c.Knobs.ReviveReserveLow
+		band = c.Knobs.ReviveReserveLow
 	}
-	return c.Knobs.ReviveReserveHigh
+	return max(band, c.KitFloor())
+}
+
+// KitFloor is the gold a revive leaves in the purse for the next trip: merc.reviveKitPct of the kit reserve (the
+// portal scroll and the potions of the full kit refill, Ctx.Kit). It is always the FULL kit at KitReservePct: a full
+// belt right now (KitFull) does not lower it, the next fight empties it again (card revivecap, run 129527: 76 revives
+// burned 53,520 gold). An unknown Kit (0) falls back to the default kit price. 0 only when the knob is 0.
+func (c Ctx) KitFloor() int {
+	kit := c.Kit
+	if kit <= 0 {
+		rt := env.DefaultResourceTuning()
+		kit = KitRefill(rt.KitTPGold, rt.KitPotionGold, rt.KitMinHP, rt.KitMinMP)
+	}
+	return kit * c.Knobs.KitReservePct / 100 * c.Knobs.ReviveKitPct / 100
 }
 
 // MercDied is the field signal: the merc was alive and is now dead while the player is outside town. Leave the area

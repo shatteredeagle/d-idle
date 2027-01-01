@@ -119,13 +119,6 @@ func andarielFloor(w World) int {
 	if routeMercOK(w) && w.AndarielMinLevelMerc > 0 {
 		f = min(f, w.AndarielMinLevelMerc)
 	}
-	if p := w.AndarielPlan; p.On && p.Err == "" {
-		if routeMercOK(w) {
-			f = max(f, p.LevelMerc)
-		} else {
-			f = max(f, p.Level)
-		}
-	}
 	return f
 }
 
@@ -233,9 +226,6 @@ func (g BossGate) NotReady(w World) string {
 	if g.Andy && andarielHeld(w) {
 		return "andariel " + andarielHeldWhy
 	}
-	if g.Andy && w.AndarielPlan.On && w.AndarielPlan.Err != "" {
-		return "andariel plan gate: " + w.AndarielPlan.Err
-	}
 	if g.Route && w.Level < routeFloor(w) {
 		return "route guard: blocked monastery (" + RouteLevelWhy(w) + ")"
 	}
@@ -262,9 +252,6 @@ func (g BossGate) NotReady(w World) string {
 // kitShort is the supply part of the gate: "" when the kit is complete.
 func (g BossGate) kitShort(w World) string {
 	potions, antidotes := g.Potions, g.Antidotes
-	if p := w.AndarielPlan; g.Andy && p.On && p.Err == "" {
-		potions, antidotes = max(potions, p.Potions), max(antidotes, p.Antidotes)
-	}
 	switch {
 	case w.Potions < potions:
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, potions)

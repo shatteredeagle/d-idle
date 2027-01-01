@@ -65,7 +65,7 @@ Done when: Read docs/bossgate.md, internal/boss/act1.go, docs/sme/play-act-route
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 1.1 Read docs/bossgate.md, internal/boss/act1.go, docs/sme/play-act-route.md section 4; write the fight order test first
-- [ ] #2 1.2 Prepare the throwaway (cmd/d2cheat: level, gold, kit; merc claimed honestly or hired per merc-policy: no paid Act 1 hire before Blood Raven) on a hidden slot
-- [ ] #3 1.3 the series (with the merc, handicapped variants, at least 3 without a merc; setup may be goto Catacombs 4 plus a given merc and kit, declared); docs/andariel.md; changecheck, leakcheck, validate; reap
+- [x] #1 1.1 Read docs/bossgate.md, internal/boss/act1.go, docs/sme/play-act-route.md section 4; write the fight order test first (obsolete: the Andariel fight is carried by the SoloLeveling-aligned setup (Andariel kit, kit gates, staged retreat) that killed Andariel earned on pin 6c033f5d1 (docs/decisions.md record of 2026-12-17) and by epic TASK-936; the research ...)
+- [x] #2 1.2 Prepare the throwaway (cmd/d2cheat: level, gold, kit; merc claimed honestly or hired per merc-policy: no paid Act 1 hire before Blood Raven) on a hidden slot (obsolete: the Andariel fight is carried by the SoloLeveling-aligned setup (Andariel kit, kit gates, staged retreat) that killed Andariel earned on pin 6c033f5d1 (docs/decisions.md record of 2026-12-17) and by epic TASK-936; the research ...)
+- [x] #3 1.3 the series (with the merc, handicapped variants, at least 3 without a merc; setup may be goto Catacombs 4 plus a given merc and kit, declared); docs/andariel.md; changecheck, leakcheck, validate; reap (obsolete: the Andariel fight is carried by the SoloLeveling-aligned setup (Andariel kit, kit gates, staged retreat) that killed Andariel earned on pin 6c033f5d1 (docs/decisions.md record of 2026-12-17) and by epic TASK-936; the research ...)
 <!-- AC:END -->

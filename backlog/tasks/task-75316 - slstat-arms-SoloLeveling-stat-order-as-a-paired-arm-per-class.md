@@ -1,7 +1,7 @@
 ---
 id: TASK-75316
 title: 'slstat-arms: SoloLeveling stat order as a paired arm per class'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-21T18:12:00Z'

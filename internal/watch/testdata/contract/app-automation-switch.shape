@@ -1,0 +1,17 @@
+.automations:array
+.automations[].active:bool
+.automations[].branch:string
+.automations[].have:number
+.automations[].id:string
+.automations[].kind:string
+.automations[].need:number
+.automations[].on:bool
+.automations[].open:bool
+.automations[].scope:string
+.automations[].text:string
+.automations[].title:string
+.automations[].unlockText:string
+.automations[].unlocked:bool
+.automations[]:object
+.ok:bool
+:object

@@ -216,7 +216,9 @@ func ProgressOf(f *d2s.File) Progress {
 				ID: s.ID, Name: s.Name, Act: s.Act, Word: w,
 				Started:       w&QStarted != 0,
 				RewardGranted: w&QRewardGranted != 0,
-				Done:          w&(QRewardGranted|QCompletedEarly) != 0,
+				// Raw save view: bit 15 alone counts as done here. quest.Interpret is stricter (bit 15 with the
+				// reward-pending bit is not done); callers that gate a reward use that one.
+				Done: w&(QRewardGranted|QCompletedEarly) != 0,
 			})
 		}
 		for i, w := range waypointTable {

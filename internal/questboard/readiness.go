@@ -24,6 +24,7 @@ const (
 	ReasonLegacyOnly    = "legacy_only"    // no margin data for this boss or zone: the old floor stands, warn never wall
 	ReasonNoData        = "no_data"        // neither a margin nor a floor: unknown
 	ReasonGateMet       = "gate_met"       // the act gate row is met (merc-less level without a living merc): a margin wall reads risky
+	ReasonGateHold      = "gate_hold"      // the act gate row holds the boss against the board's stand-in (too few potions); the word is not lowered, a human tap starts it
 )
 
 // Thresholds is data/questboard/readiness.json.

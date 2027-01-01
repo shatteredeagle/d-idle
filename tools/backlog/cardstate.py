@@ -28,7 +28,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import parse, closing_findings, controls_findings  # noqa: E402
+from check import parse, closing_findings, controls_findings, plays as check_plays  # noqa: E402
 
 # Copy of LIVE_BOX in the ops repo's tools/auto_done.py; keep the two in step.
 LIVE_BOX = re.compile(r"\b(verified live|verified on the live|live check|live drill|live run|live sandbox|live read|live lockstep|live proof|"
@@ -104,6 +104,16 @@ def wireframe_warnings(path, fm):
     return ["%s: UI card without wireframe: (add the mockup URL, or wireframe: n/a for copy-only or backend-only; docs/backlog-howto.md, Wireframes)" % tag]
 
 
+def verify_by_warnings(path, fm):
+    """WARN when a card that owns a play path, or carries verify: live, has no verify_by (docs/process/verify-methods.md, stage 1)."""
+    if fm.get("verify_by") or fm.get("_lists", {}).get("verify_by"):
+        return []
+    if fm.get("verify") != "live" and not check_plays(fm):
+        return []
+    tag = "%s %s" % (fm.get("id", path.name).upper(), fm.get("card") or fm.get("title", "").split(":", 1)[0])
+    return ["%s: no verify_by: (one or two methods, docs/process/verify-methods.md; state the planned proof in live_check:)" % tag]
+
+
 def dod_warnings(path, fm):
     """One line per unticked Definition of Done item of the card (warn-only)."""
     tag = "%s %s" % (fm.get("id", path.name).upper(), fm.get("card") or fm.get("title", "").split(":", 1)[0])
@@ -138,7 +148,7 @@ def main(argv=None):
     lines, n = run(a.repo, branch)
     for ln in lines:
         print(("FAIL" if strict else "WARN") + " cardstate: " + ln)
-    wfw = [w for f, fm in cards_of(a.repo, branch) for w in wireframe_warnings(f, fm)]
+    wfw = [w for f, fm in cards_of(a.repo, branch) for w in wireframe_warnings(f, fm) + verify_by_warnings(f, fm)]
     for ln in milestone_warnings(a.repo, branch) + dod(a.repo, branch) + wfw:
         print("WARN cardstate: " + ln)
     if not lines:

@@ -87,10 +87,10 @@ func TestCrowdTripBreakerWithCtxBlindWay(t *testing.T) {
 	}
 }
 
-func TestCrowdTripBreakerWindowAndKnob(t *testing.T) {
+func TestCrowdTripBreakerWindow(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		for _, minutes := range []int{10, 0} {
-			g, _ := crowdRig(t, class, false, func(c *Config, d *Deps, tu *env.Tuning) { tu.Bot.CrowdTripBreakMin = minutes })
+		{
+			g, _ := crowdRig(t, class, false)
 			g.w.belt()
 			g.r.Start(farm("Blood Moor"))
 			g.r.setState(StateResupplying, "Going to town (crowd abandon)")
@@ -112,14 +112,10 @@ func TestCrowdTripBreakerWindowAndKnob(t *testing.T) {
 				t.Fatalf("class %v: fired 2 minutes after a kill", class)
 			}
 			g.e.Clock.Sleep(9 * time.Minute)
-			got := fired()
-			if got != (minutes > 0) {
-				t.Fatalf("class %v knob %d: fired=%v", class, minutes, got)
+			if !fired() {
+				t.Fatalf("class %v: did not fire", class)
 			}
-			if minutes == 0 && g.w.count("act") != 0 {
-				t.Fatal("knob 0 acted")
-			}
-			if minutes > 0 && g.w.count("act chicken") != 1 {
+			if g.w.count("act chicken") != 1 {
 				t.Fatalf("want one chicken exit (no scroll carried): %s", g.w.log())
 			}
 		}

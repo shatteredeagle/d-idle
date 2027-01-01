@@ -1,7 +1,7 @@
 ---
 id: TASK-75817
 title: 'tspilot1: Barbarian go-home row, must-fail arm, smoke golden'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:41:00Z'

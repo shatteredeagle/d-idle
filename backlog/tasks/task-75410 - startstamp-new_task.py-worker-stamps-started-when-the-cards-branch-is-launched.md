@@ -3,7 +3,7 @@ id: TASK-75410
 title: >-
   startstamp: new_task.py --worker stamps started: when the card's branch is
   launched
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-22T18:23:00Z'

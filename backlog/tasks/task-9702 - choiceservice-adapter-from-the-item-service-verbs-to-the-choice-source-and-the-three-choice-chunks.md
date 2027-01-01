@@ -1,7 +1,7 @@
 ---
 id: TASK-9702
 title: 'choiceservice: item service verbs as the board choice source, three choice chunks, push on first appearance'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T19:00:00Z'
@@ -20,7 +20,9 @@ branch: agent/choiceservice
 lane: parked
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): blocked on TASK-9301 (itemsvc engine capability); reopen after it passes"
 live_check: "After TASK-9301 passes: an earned Paladin at the Charsi imbue chunk resolves the choice through talk.Choices (item service verbs), logs one feed line and one alert, and the spend is verified by reward state; dialogue-flow fallback when the cap is absent."
-verified: U
+verified: offline
+result: "merged, not verified live: offline: ChoiceCandidates, PrepareChoice and WalkToService tested offline only. Earlier result: town.ChoiceCandidates (rule per service as data, imbue hint sorted first), PrepareChoice (re-check, take a worn pick off), WalkToService; talk.Choices is the questboard.ChoiceSource: spend through input.ItemServiceVerbs (walk to the NPC on not_in_range and ask again, typed refusals no_such_item, not_eligible, not_in_range, cursor_busy, reward_unavailable), reward state from the verbs, dialogue flow fallback for imbue and sockets when cap input.item-service is absent or the verb fails outside the game's rules; bot runs the spend on the loop (boardJob mailbox). choice flag set on the Charsi, Larzuk and Anya chunks; the three reward steps carry task.Pick*Choice and talk refuses them (ErrChoiceNeeded), imbue:best is gone from the tasks. OnChoiceWaiting: one feed line (Hub.Note) and one alert choice_waiting (gated by the alerts ladder row; the outbound sender stays off unless configured). Offline only, NOT verified live. NOT done: personalize has no dialogue flow (needs the verbs, U live); imbue property pool and stat words on the cards are empty or short (C3 shows what is there); the quest data tags handin.pick stays imbue (unused now)."
+evidence: "go vet and go test -p 1 for internal/town, talk, task, bot, questboard, watch, cmd/d2bot at nice 19 on the worker host; town sim and FakeItemService, Sorceress and Paladin; offline only"
 owns:
   - "internal/town/choice.go"
   - "internal/town/choice_test.go"
@@ -41,10 +43,9 @@ owns:
   - "internal/watch/unlockalerts.go"
   - "internal/watch/unlockalerts_test.go"
   - "docs/town.md"
-evidence: "go vet and go test -p 1 for internal/town, talk, task, bot, questboard, watch, cmd/d2bot at nice 19 on the worker host; town sim and FakeItemService, Sorceress and Paladin; offline only"
-result: "town.ChoiceCandidates (rule per service as data, imbue hint sorted first), PrepareChoice (re-check, take a worn pick off), WalkToService; talk.Choices is the questboard.ChoiceSource: spend through input.ItemServiceVerbs (walk to the NPC on not_in_range and ask again, typed refusals no_such_item, not_eligible, not_in_range, cursor_busy, reward_unavailable), reward state from the verbs, dialogue flow fallback for imbue and sockets when cap input.item-service is absent or the verb fails outside the game's rules; bot runs the spend on the loop (boardJob mailbox). choice flag set on the Charsi, Larzuk and Anya chunks; the three reward steps carry task.Pick*Choice and talk refuses them (ErrChoiceNeeded), imbue:best is gone from the tasks. OnChoiceWaiting: one feed line (Hub.Note) and one alert choice_waiting (gated by the alerts ladder row; the outbound sender stays off unless configured). Offline only, NOT verified live. NOT done: personalize has no dialogue flow (needs the verbs, U live); imbue property pool and stat words on the cards are empty or short (C3 shows what is there); the quest data tags handin.pick stays imbue (unused now)."
 exclusive: []
 contracts: []
+board_note: "agent/choiceservice card merged to origin/main (80240bd718, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

@@ -83,10 +83,15 @@ type Options struct {
 
 const maxLinkTries = 20
 
+// maxNPCTries bounds the refetches of a town whose levelmonsters read lacked the healer or shop NPC presets (card
+// resupplynpc; U: why the read lacks them is not proven, docs/research/sl-resupply-stall-2026-12-24.md).
+const maxNPCTries = 10
+
 // World is a nav.worldSource over one d2d socket. Not safe for concurrent use, like d2map.Tracker.
 type World struct {
 	layoutLogged        string // signature of the last levelmap diagnostic line
 	objPresetsLogged    string // signature of the last levelmonsters objpresets diagnostic line
+	npcPresetsLogged    string // signature of the last town NPC preset diagnostic line
 	objPresetsErrLogged string // signature of the last levelmonsters failure line
 	doorsLogged         string // signature of the last debug doors diagnostic line
 	doorsMissing        bool   // the engine answered "err" to debug doors: an older fork, not asked again
@@ -109,19 +114,21 @@ type World struct {
 }
 
 type lvl struct {
-	m         *d2map.LevelMap
-	fetchedAt time.Time
-	fetchedP  d2map.Point
-	fetched   bool
-	ox, oy    int      // origin in subtiles added to cell positions
-	names     []string // preset names, parallel to m.Presets
-	own       Placement
-	unlinked  int           // abutting levels missing from the neighbour list (subset of pending)
-	pending   int           // abutting levels d2d had not linked at the last fetch
-	tries     int           // refetches spent waiting for them
-	stamped   []d2map.Point // cells of unbuilt doors closed in the grid (stampUnbuiltDoors)
-	raw       *d2map.Grid   // the engine's grid as it came, without the stamps; borders are read from it
-	gridNew   bool          // raw changed at this fetch
+	m          *d2map.LevelMap
+	fetchedAt  time.Time
+	fetchedP   d2map.Point
+	fetched    bool
+	ox, oy     int      // origin in subtiles added to cell positions
+	names      []string // preset names, parallel to m.Presets
+	own        Placement
+	unlinked   int           // abutting levels missing from the neighbour list (subset of pending)
+	pending    int           // abutting levels d2d had not linked at the last fetch
+	tries      int           // refetches spent waiting for them
+	stamped    []d2map.Point // cells of unbuilt doors closed in the grid (stampUnbuiltDoors)
+	raw        *d2map.Grid   // the engine's grid as it came, without the stamps; borders are read from it
+	gridNew    bool          // raw changed at this fetch
+	npcMissing bool          // a town read lacks the healer or shop classes: look again (due)
+	npcTries   int           // refetches spent on that
 }
 
 // New wraps a verb source (usually *d2dctl.Client).
@@ -325,6 +332,10 @@ func (w *World) due(l *lvl, pos d2map.Point) bool {
 		l.tries++ // a neighbour level was still being built: look again soon, not only after moving
 		return true
 	}
+	if l.npcMissing && l.npcTries < maxNPCTries && w.o.Now().Sub(l.fetchedAt) >= w.o.MinRefetch {
+		l.npcTries++
+		return true
+	}
 	if w.o.RefetchDist < 0 || w.o.Now().Sub(l.fetchedAt) < w.o.MinRefetch {
 		return false
 	}
@@ -365,6 +376,13 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 		}
 	}
 	w.mergeTriggers(ctx, l)
+	var keptNPC []d2map.Preset // the NPC presets of the last good levelmonsters read (kept when this read fails)
+	var keptNames []string
+	for i, p := range l.m.Presets {
+		if p.Kind == d2map.PresetNPC && i < len(l.names) {
+			keptNPC, keptNames = append(keptNPC, p), append(keptNames, l.names[i])
+		}
+	}
 	if ps, err := w.v.Presets(ctx); err == nil {
 		l.m.Presets, l.names = nil, nil
 		var capLines []string
@@ -380,7 +398,16 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 		}
 	}
 	w.mergeLayout(ctx, l, sub)
-	w.mergeMonsterPresets(ctx, l, sub)
+	if !w.mergeMonsterPresets(ctx, l, sub) && len(keptNPC) > 0 {
+		// The read failed or named another level: a refetch must not drop the NPCs the hero walks to (card resupplynpc;
+		// U whether this is the Lut Gholein stall, the log line of mergeMonsterPresets says which read lacked them).
+		for i, p := range keptNPC {
+			if !w.hasNPCPreset(l, p) {
+				l.m.Presets = append(l.m.Presets, p)
+				l.names = append(l.names, keptNames[i])
+			}
+		}
+	}
 	w.mergeDoors(ctx, l, sub)
 	w.stampUnbuiltDoors(l)
 	return max(0, l.m.Grid.KnownCount()-before)
@@ -729,13 +756,13 @@ type LevelMonsterer interface {
 // mergeMonsterPresets adds the level's superunique spawn points ("debug levelmonsters" presets, known from the level's
 // build although her room is not up and she is not made yet) as NPC presets with their name, the way `debug presets`
 // does not list them. Only with Options.LayoutRead on; any error or a missing verb leaves the level as fetched.
-func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y float64) d2map.Point) {
+func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y float64) d2map.Point) bool {
 	if w.o.LayoutRead == nil || !w.o.LayoutRead() {
-		return
+		return true
 	}
 	lm, ok := w.v.(LevelMonsterer)
 	if !ok {
-		return
+		return true
 	}
 	doc, err := lm.LevelMonsters(ctx)
 	if err != nil {
@@ -745,10 +772,16 @@ func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y f
 			w.objPresetsErrLogged = sig
 			w.logf("d2dworld: levelmonsters level %d unusable: %v", l.own.Level, err)
 		}
-		return
+		return false
 	}
 	if doc == nil || doc.Level != l.own.Level {
-		return
+		if doc != nil {
+			if sig := fmt.Sprint("lvl", doc.Level, l.own.Level); sig != w.objPresetsErrLogged {
+				w.objPresetsErrLogged = sig
+				w.logf("d2dworld: levelmonsters named level %d for level %d, its presets are not used", doc.Level, l.own.Level)
+			}
+		}
+		return false
 	}
 	if sig := fmt.Sprint(doc.Level, len(doc.ObjPresets)); sig != w.objPresetsLogged {
 		w.objPresetsLogged = sig // diagnostics only on change: the verb is read at every fetch
@@ -763,12 +796,14 @@ func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y f
 	w.mergeObjectPresets(l, doc.ObjPresets, sub)
 	// A town's NPCs are monster presets too; their rooms are not up on arrival (Kurast Docktown: 9 of 48), so the unit
 	// table lacks them while the preset position is known (docs/probes/town-npc-presets-2026-12-04.md).
-	for _, np := range town.NPCPresets(doc.Level, doc.Presets, sub) {
+	npcs := town.NPCPresets(doc.Level, doc.Presets, sub)
+	for _, np := range npcs {
 		if !w.hasNPCPreset(l, np) {
 			l.m.Presets = append(l.m.Presets, np)
 			l.names = append(l.names, np.Name)
 		}
 	}
+	w.checkTownNPCs(l, doc, len(npcs))
 	for _, p := range doc.Presets {
 		if p.Kind != "superunique" {
 			continue
@@ -786,6 +821,50 @@ func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y f
 			l.names = append(l.names, p.Name)
 		}
 	}
+	return true
+}
+
+// checkTownNPCs logs, on change, how many monster presets a town read carried and which healer, shop and repair
+// classes of the act have none, and asks for another read (due, bounded) while the healer or shop class is missing.
+// Lut Gholein arms of 2026-12-23 failed every NPC walk with "no preset position" and the log could not say why.
+func (w *World) checkTownNPCs(l *lvl, doc *d2dctl.LevelMonsters, merged int) {
+	a := town.ActOfLevel(doc.Level)
+	if a == nil {
+		return
+	}
+	have := map[int]bool{}
+	for _, q := range l.m.Presets {
+		if q.Kind == d2map.PresetNPC {
+			have[q.ID] = true
+		}
+	}
+	var missing []int
+	for _, list := range [][]int{a.Heal, a.Shop, a.Repair} {
+		for _, c := range list {
+			if !have[c] {
+				missing = append(missing, c)
+			}
+		}
+	}
+	// the healer needs one of its classes, the shop needs its own
+	need := !anyHave(a.Heal, have) || !anyHave(a.Shop, have)
+	l.npcMissing = need
+	if !need {
+		l.npcTries = 0
+	}
+	if sig := fmt.Sprint("npc", doc.Level, len(doc.Presets), merged, missing, l.npcTries); sig != w.npcPresetsLogged {
+		w.npcPresetsLogged = sig
+		w.logf("d2dworld: town level %d: %d monster presets in the read, %d NPC presets of the act table, missing heal/shop/repair classes %v, retry %d of %d", doc.Level, len(doc.Presets), merged, missing, l.npcTries, maxNPCTries)
+	}
+}
+
+func anyHave(classes []int, have map[int]bool) bool {
+	for _, c := range classes {
+		if have[c] {
+			return true
+		}
+	}
+	return false
 }
 
 // maxObjectClass is the last objects.txt Id the fork's objpresets names; above it a preset is a random shrine or chest.

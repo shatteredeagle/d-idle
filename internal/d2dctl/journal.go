@@ -158,6 +158,10 @@ func (j *Journal) mark(format string, a ...any) {
 // (it is the hash input).
 var CheckpointVerbs = []string{"dump player,stats,items,quests,ui,merc", "monsters", "ground", "hash"}
 
+// CapReadHash is the capability a lab d2d lists in `caps` when it has the engine state hash verb. UNVERIFIED: the name
+// follows the read.* family of combat_reads.go; no fork build was asked for its caps line (card dxhashfirsta).
+const CapReadHash = "read.hash"
+
 // optionalVerb are checkpoint verbs only the lab d2d has; an error reply leaves them out instead of failing the checkpoint.
 var optionalVerb = map[string]bool{"hash": true}
 
@@ -466,6 +470,12 @@ func (c *Client) journal(line string, rep *Reply, err error) {
 			var ce *CmdError
 			if !errors.As(cerr, &ce) {
 				c.drop(cerr)
+			} else if optionalVerb[v] && v == "hash" && HasCap(c.capsSeen, CapReadHash) {
+				// an earlier Caps call showed the engine has the hash: a missing reply is a hole the other run
+				// does not have, not the optional-verb token (no extra wire command: lockstep replays stay exact).
+				// Off-switch: the optionalVerb entry, or a build that does not list CapReadHash.
+				j.skipped(v)
+				return
 			} else if optionalVerb[v] {
 				// a stock d2d answers err to the lab verb: the checkpoint is the other replies, plus a
 				// fixed token so a run without the engine hash never hashes like one with it

@@ -40,8 +40,8 @@ Done when: Read the tp field in the next gate or soak minute lines; table of tp 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Read the tp field in the next gate or soak minute lines; table of tp over time and the trips triggered by the reserve (tsc)
-- [ ] #2 Verdict: the no-portal at low clvl does or does not recur; F2b confirmed or refuted with the log lines; tagged V or U
+- [x] #1 Read the tp field in the next gate or soak minute lines; table of tp over time and the trips triggered by the reserve (tsc) (obsolete: the F2b hypothesis (no portal scroll at low clvl) was fixed and drilled by g2gfixscroll TASK-68 (live drill E1.tp-first-a/b PASS, writes after start 0) and the reserve is knob town.tpReserve (default 2, docs/knobs.md); the G2 ...)
+- [x] #2 Verdict: the no-portal at low clvl does or does not recur; F2b confirmed or refuted with the log lines; tagged V or U (obsolete: the F2b hypothesis (no portal scroll at low clvl) was fixed and drilled by g2gfixscroll TASK-68 (live drill E1.tp-first-a/b PASS, writes after start 0) and the reserve is knob town.tpReserve (default 2, docs/knobs.md); the G2 ...)
 <!-- AC:END -->
 
 ## Implementation Notes

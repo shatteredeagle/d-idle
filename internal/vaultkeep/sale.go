@@ -600,6 +600,15 @@ func salePayCode(note string) string {
 	return "pay"
 }
 
+// endSale closes an order and frees whatever it still holds (a refused credit, a record that could not leave). The caller holds smu.
+func (k *Keeper) endSale(st *vault.Store, o SaleOrder, state, note string) {
+	o.State, o.Note, o.Ended = state, note, k.now().Unix()
+	k.saveSale(o)
+	if _, err := st.Release(o.ID); err != nil {
+		k.note("sale-release", "A finished sale could not release its items ("+err.Error()+"); it is tried again at the next step.")
+	}
+}
+
 // settleSale runs a sale from where it stands. The caller holds smu. A refusal ends it failed with every record in the vault; an
 // unanswered credit leaves it queued so the next settle repeats it with the same order id.
 func (k *Keeper) settleSale(ctx context.Context, o SaleOrder) {
@@ -607,14 +616,7 @@ func (k *Keeper) settleSale(ctx context.Context, o SaleOrder) {
 	if st == nil || !o.Active() {
 		return
 	}
-	end := func(state, note string) {
-		o.State, o.Note, o.Ended = state, note, k.now().Unix()
-		k.saveSale(o)
-		// The order is over: whatever it still holds (a refused credit, a record that could not leave) is free again.
-		if _, err := st.Release(o.ID); err != nil {
-			k.note("sale-release", "A finished sale could not release its items ("+err.Error()+"); it is tried again at the next step.")
-		}
-	}
+	end := func(state, note string) { k.endSale(st, o, state, note) }
 	if o.State == SaleQueued {
 		if k.measured() {
 			end(SaleFailed, ReasonSaleMeasured)
@@ -687,7 +689,18 @@ func (k *Keeper) resumeSale(ctx context.Context) []string {
 	}
 	// A credited order needs no game call any more: its paid-for records leave the vault whatever the knob, the fork flag
 	// or a measured run say now. Only an order that still has to credit waits for the sale to be on.
-	if ok, _ := k.SaleOn(ctx); !ok && o.State != SaleCredited {
+	// An order that cannot credit because the sale is off for a lasting reason (knob, no credit path, measured run, vault off, a
+	// game build without the flag) fails and frees its records (owner 2026-12-28, r1128-14-M3). A busy game is passing: wait.
+	if ok, why := k.SaleOn(ctx); !ok && o.State != SaleCredited {
+		if why == ReasonBusy {
+			return nil
+		}
+		if st := k.store(); st != nil {
+			k.endSale(st, *o, SaleFailed, why)
+			if f := k.saleOrder(); f != nil && !f.Active() {
+				return []string{"vault sale " + f.State + ": " + k.saleView(f).Line}
+			}
+		}
 		return nil
 	}
 	k.settleSale(ctx, *o)

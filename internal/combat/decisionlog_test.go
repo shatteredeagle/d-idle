@@ -21,7 +21,7 @@ func decisionLines(log string) []string {
 // the gap writes none, and a quiet look writes none. Two builds; logging only (the verdict is the one TestEarlyPortalGateLines pins).
 func TestDecisionLine(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		h := dangerHarness(t, class, false)
+		h := dangerHarness(t, class)
 		h.f.SetHardcore(false)
 		h.s.stock(itHP1, 0, 3)
 		for i := 0; i < 3; i++ {
