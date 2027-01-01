@@ -366,7 +366,7 @@ func (r *Runner) needChores(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool)
 		return plan, false, true
 	}
 	plan, emergency, ok = r.choresDue(s)
-	if ok && emergency && r.townLatched(s) {
+	if ok && r.townLatched(s) && (emergency || !s.Player.InTown()) {
 		return plan, emergency, false
 	}
 	if ok && !emergency && r.holdForReward(s, plan) {
