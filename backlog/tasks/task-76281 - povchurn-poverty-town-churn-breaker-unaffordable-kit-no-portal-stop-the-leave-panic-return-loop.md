@@ -1,7 +1,7 @@
 ---
 id: TASK-76281
 title: 'povchurn: poverty town-churn breaker (unaffordable kit, no portal: stop the leave-panic-return loop)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T16:45:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/bot/goal.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 17:51'
 ---
 
 ## Description

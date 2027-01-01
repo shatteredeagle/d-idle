@@ -432,6 +432,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- db4fe04075 01-01 12:53 `Merge agent/povchurn: Merge branch 'main' into povchurn` (povchurn)
+- c4765e433a 01-01 12:51 `Merge branch 'main' into povchurn` (-)
 - f9d370856a 01-01 12:46 `Merge agent/corpsepal12: Merge branch 'main' into corpsepal12` (corpsepal12)
 - 2a817c0c77 01-01 12:45 `Merge branch 'main' into corpsepal12` (-)
 - 2259615a20 01-01 12:36 `Merge agent/barbdualdrill: Merge branch 'main' into barbdualdrill` (barbdualdrill)
@@ -440,6 +442,4 @@
 - a6405c900a 01-01 12:13 `Merge branch 'main' into holdstorm` (-)
 - bde27782a1 01-01 12:07 `Merge branch 'main' into barbdualdrill` (-)
 - bfddf4a610 01-01 12:03 `Merge agent/portalcast2: Merge branch 'main' into portalcast2` (portalcast2)
-- f9432950de 01-01 12:01 `Merge commit 'e7ca2ffa0e' into agent/barbdualdrill` (-)
-- ddfa32be98 01-01 12:01 `Merge branch 'main' into portalcast2` (-)
 <!-- statusgen:end -->
