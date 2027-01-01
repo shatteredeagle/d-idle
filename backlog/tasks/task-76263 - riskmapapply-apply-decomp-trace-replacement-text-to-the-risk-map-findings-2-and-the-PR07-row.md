@@ -1,7 +1,7 @@
 ---
 id: TASK-76263
 title: 'riskmapapply: apply decomp-trace replacement text to the risk map, findings-2 and the PR07 row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T00:43:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: git diff; tools/preflight-local.sh; tools/prequeue.sh
+updated_date: '2027-01-01 01:41'
 ---
 
 ## Description

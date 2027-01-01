@@ -424,6 +424,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
+- fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
 - 66b4cd488d 12-31 20:27 `Merge agent/portalcast: Merge branch 'main' into portalcast` (portalcast)
 - 3388397831 12-31 20:26 `Merge branch 'main' into portalcast` (-)
 - 755c4168c1 12-31 20:13 `Merge agent/opanim: Merge branch 'main' into opanim` (opanim)
@@ -432,6 +434,4 @@
 - c2caadd3a6 12-31 20:01 `Merge branch 'main' into ammomulti` (-)
 - eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
 - 9622edf374 12-31 19:42 `Merge branch 'main' into bossaura` (-)
-- 965e4ec511 12-31 19:28 `Merge agent/immcap: Merge branch 'main' into immcap` (immcap)
-- 95284b246c 12-31 19:26 `Merge branch 'main' into immcap` (-)
 <!-- statusgen:end -->
