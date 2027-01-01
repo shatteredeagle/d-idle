@@ -258,7 +258,6 @@
 | earnedkitarm | proposed | - | `docs/probes/earnedkitarm-2026-12-22.md` | - |
 | econlinequiet | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | hashclassdata | proposed | - | `docs/probes/hash-classdata-2026-12-22.md` | - |
-| crowdtripdec | proposed | - | `docs/probes/postponed-triggers-2026-12-22.md` | - |
 | bossready-ui | deferred | - | `ui/lib/panels/quest_strip.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/test/quest_strip_act_test.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/live_boss_ready_test.dart` | - |
 | vaulttips | proposed | - | `ui/lib/panels/vault.dart` | - |
 | notifyui | deferred | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
@@ -428,14 +427,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
+- 8028e2cdfc 01-01 00:02 `Merge branch 'main' into corpsebody2` (-)
+- 3d6d7651a9 12-31 23:29 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
+- 4f6e102055 12-31 23:26 `Merge branch 'main' into crowdtripdec` (-)
 - a5593e6eec 12-31 23:10 `Merge agent/rebootrb: Merge branch 'main' into rebootrb` (rebootrb)
 - 1f9d56415a 12-31 23:07 `Merge branch 'main' into rebootrb` (-)
 - 6342282d8b 12-31 22:59 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - 309458eb8b 12-31 22:56 `Merge branch 'main' into d2botcpu` (-)
 - b797ffcb78 12-31 22:56 `Merge branch 'agent/rebootrb2' into agent/rebootrb` (rebootrb2)
 - d5a1b8d446 12-31 22:43 `Merge branch 'main' into rebootrb` (-)
-- 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
-- 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
-- 09bea2d543 12-31 22:13 `Merge agent/uiattachver: Merge branch 'main' into uiattachver` (uiattachver)
-- 56e2b41ec5 12-31 22:11 `Merge branch 'main' into uiattachver` (-)
 <!-- statusgen:end -->
