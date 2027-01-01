@@ -42,3 +42,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 - [ ] #2 Boss runner's own copy of the softcore reflex and its life lines (chicken 12, escape 25 or 30, drink 40 to 60) removed in favour of the encounter row; counts of deleted sites before and after
 - [ ] #3 Judged on deaths by gate with revert as the fallback: Catacombs 4 deaths at gate=staged (21 of 22 today) and deaths per 100 game minutes not above baseline on at least 5 arms per class; a stated pre-written stop rule
 <!-- AC:END -->
+
+
+## Superseded (coordinator, 2027-01-03)
+This card duplicates TASK-76348 (stagedladder, agent/stagedladder, lane-hero, already built and in preflight: SetStaged takes the chicken line, 9 staged paths to 0). Keep this card only as the Phase 3 pointer: close it as done when TASK-76348 merges and the re-run (att5) shows deaths by gate. Do not build it separately.
