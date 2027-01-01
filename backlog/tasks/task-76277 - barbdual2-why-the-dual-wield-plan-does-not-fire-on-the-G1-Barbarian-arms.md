@@ -1,7 +1,7 @@
 ---
 id: TASK-76277
 title: 'barbdual2: why the dual-wield plan does not fire on the G1 Barbarian arms'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T10:13:00Z'
@@ -32,6 +32,7 @@ owns:
   - "docs/barbdual.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 16:27'
 ---
 
 ## Description

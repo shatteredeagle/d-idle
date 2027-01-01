@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52bfbc5db1 01-01 11:28 `Merge agent/barbdual2: Merge branch 'main' into barbdual2` (barbdual2)
+- 5d7e7c7bc7 01-01 11:27 `Merge branch 'main' into barbdual2` (-)
 - 068fe94810 01-01 11:12 `Merge agent/manatrip4: Merge branch 'main' into manatrip4` (manatrip4)
 - ef9327de14 01-01 11:10 `Merge branch 'main' into manatrip4` (-)
 - 301578780c 01-01 11:01 `Merge agent/beltrestock: Merge branch 'main' into beltrestock` (beltrestock)
@@ -437,6 +439,4 @@
 - 6b7c7f846f 01-01 05:02 `Merge remote-tracking branch 'origin/main' into agent/beltrestock` (-)
 - 60df9255f5 01-01 04:43 `Merge agent/d4gate4fix: Merge branch 'main' into d4gate4fix` (d4gate4fix)
 - d6b667e689 01-01 04:41 `Merge branch 'main' into d4gate4fix` (-)
-- fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
-- 6d28f43c49 01-01 04:26 `Merge branch 'main' into d2botcpu2` (-)
 <!-- statusgen:end -->
