@@ -23,8 +23,7 @@ est() { TZ=America/New_York $PC_DATE "$@"; }
 hm=$(est +%H%M); now=$((10#${hm:0:2} * 60 + 10#${hm:2:2}))
 # the date the window ends (08:30 EST), same rule as night.sh
 if [ "$now" -lt 510 ]; then id=$(est +%F); else id=$(est -d tomorrow +%F); fi
-# load limit: 8 at the 23:05 run, 6 from 23:45 on (right before the start)
-if [ "$now" -ge 1425 ] || [ "$now" -lt 510 ]; then load_max=${PC_LOAD_MAX:-6}; else load_max=${PC_LOAD_MAX:-8}; fi
+# no load gate since 2027-01-01 (owner: through any load, nice 19); the load row is information. The owner-game and play-container rows below stay NO-GO.
 pin_due=0; [ "$now" -ge 510 ] && [ "$now" -lt 1410 ] && pin_due=1   # before 23:30 a stale pin is expected
 
 rows=(); nogo=0
@@ -65,9 +64,8 @@ done
 
 # 4 worker host state
 up=$(remote uptime); l1=$(printf '%s' "$up" | sed -n 's/.*load averages*: *\([0-9.]*\)[, ].*/\1/p' | head -1)
-if [ -z "$l1" ]; then row NO-GO "worker host load" "no load in: $up"
-elif awk -v l="$l1" -v m="$load_max" 'BEGIN{exit !(l < m)}'; then row GO "worker host load" "load1 $l1 < $load_max"
-else row NO-GO "worker host load" "load1 $l1 >= $load_max"; fi
+if [ -z "$l1" ]; then row WARN "worker host load" "no load in: $up (information only, no load gate)"
+else row GO "worker host load" "load1 $l1 (information only, no load gate)"; fi
 own=$(remote sh -c "pgrep -af '$PC_OWNER_RE'" | grep -v -e pgrep -e labrun -e 'sh -c' | cut -c1-120 | head -5)
 [ -z "$own" ] && row GO "no owner game on worker host" "pgrep '$PC_OWNER_RE': none" || row NO-GO "no owner game on worker host" "found: $own"
 play=$(remote docker ps --format '{{.Names}}' | grep -E "$PC_PLAY_RE" | tr '\n' ' ')
@@ -119,7 +117,7 @@ if [ "$json" = 1 ]; then
 	je() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
 	n=0; printf '['; for r in "${rows[@]}"; do IFS='|' read -r s nm ev <<<"$r"; n=$((n + 1)); [ "$n" = 1 ] || printf ','; printf '{"id":%d,"status":"%s","name":"%s","evidence":"%s"}' "$n" "$s" "$(je "$nm")" "$(je "$ev")"; done; printf ']\n'
 else
-	[ "$quiet" = 1 ] || echo "night precheck $(est '+%F %H:%M') EST, night id $id, load limit $load_max"
+	[ "$quiet" = 1 ] || echo "night precheck $(est '+%F %H:%M') EST, night id $id"
 	for r in "${rows[@]}"; do IFS='|' read -r s nm ev <<<"$r"; { [ "$quiet" = 1 ] && [ "$s" = GO ]; } || printf '%-5s %-34s %s\n' "$s" "$nm" "$ev"; done
 	[ "$nogo" = 0 ] && echo "VERDICT: GO (${#rows[@]} checks)" || echo "VERDICT: NO-GO ($nogo of ${#rows[@]} checks)"
 fi
