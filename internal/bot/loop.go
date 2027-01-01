@@ -1433,6 +1433,10 @@ func (r *Runner) tripDueNow(snap *d2.Snapshot, st State) bool {
 	if !due {
 		return false
 	}
+	if r.townLatched(snap) { // povchurn: the last visit bought nothing and nothing has changed, do not cancel the field for it
+		r.noteChurnHeld(snap)
+		return false
+	}
 	if emergency && r.stagePortalHeld(snap) {
 		r.logBossTripHeld(snap, ChorePlan{Potions: true}, "stage-portal")
 		return false
