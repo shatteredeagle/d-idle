@@ -103,7 +103,7 @@ class SyntheticBranch(unittest.TestCase):
         self.git(r, "checkout", "-q", "-b", "agent/x")
         with open(os.path.join(r, "docs", "knobs.md"), "w") as f:
             f.write(knobs(*head_keys))
-        self.git(r, "commit", "-q", "-am", "head")
+        self.git(r, "commit", "-q", "--allow-empty", "-am", "head")
         return r
 
     def test_one_added_knob_fails(self):
