@@ -550,7 +550,7 @@ func (k *Keeper) finishReveal(ctx context.Context, st *vault.Store, r vault.Rec,
 	return "reveal: " + r.Name + " revealed (" + where + ")", false
 }
 
-// EnqueueRevealEther is the explicit tap "Reveal with Ether". The payment order of a reveal (docs/design/bulk-identify-2026-11-18.md
+// EnqueueRevealEther is the explicit tap "Reveal with Ether". The payment order of a reveal (docs/design/bulk-identify.md
 // section 12): (1) Cain stands here: the normal free reveal, no Ether; (2) Ether, picked by the player: the record is
 // unlocked from the affixes the vault already holds (no scroll, no tome charge, no game step) and the Ether is charged ONCE
 // after the unlock succeeded, ledger key reveal:<id>; a failed unlock or a failed charge leaves the record sealed and the

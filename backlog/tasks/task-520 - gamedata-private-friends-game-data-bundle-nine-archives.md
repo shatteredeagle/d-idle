@@ -15,7 +15,7 @@ priority: medium
 ordinal: 282000
 card: "gamedata"
 owns:
-  - "docs/process/friends-gamedata-2026-11-15.md"
+  - "docs/process/friends-gamedata.md"
 exclusive: []
 contracts: []
 result: "Bundle (nine .mpq, keys-free) built on the NAS builder, validated with the installer check, uploaded behind a private token path, verified by curl and one full sha256 download; verified live. Doc: docs/process/friends-gamedata-2026-11-15.md (no URL)."

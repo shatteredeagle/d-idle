@@ -137,7 +137,7 @@ type BotTuning struct {
 	// PortalRetryWaitSec: a town portal cast cancelled before the click by a drink or a retreat (nothing spent) is retried
 	// ONCE after this many virtual seconds, as a town trip; 0 = off (the next planning tick decides, the old behaviour).
 	PortalRetryWaitSec int
-	// Checkpoint portals (docs/design/danger-protocol-2026-11-25.md): a portal cast on purpose at a danger area while
+	// Checkpoint portals (docs/design/danger-protocol.md): a portal cast on purpose at a danger area while
 	// healthy, used as the retreat and the way back after a death. CheckpointEnable 0 = the whole feature is off.
 	CheckpointEnable, CheckpointMinLifePct, CheckpointRetreatPct, CheckpointGapSec, CheckpointMinScrolls int
 	CheckpointSafeRadius, CheckpointEntryDist, CheckpointReach, CheckpointArrivalHostiles                int
@@ -401,7 +401,7 @@ func botKnobs() []Knob {
 		{Key: "bot.portalRetryWaitSec", Label: "Cancelled portal: retry after", Unit: "s", Default: 3, Min: 0, Max: 30, NoHandicap: true,
 			Desc: "A town portal cast cancelled before the click (a drink or a retreat cut it, nothing spent) is retried once as a town trip after this many seconds. 0 is off: the next planning tick decides."},
 		{Key: "bot.checkpointEnable", Label: "Checkpoint portals", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 casts a town portal on purpose at a danger area while the hero is healthy and nothing is near, retreats to it at low life and returns through it after a death. 0 is off (docs/design/danger-protocol-2026-11-25.md)."},
+			Desc: "1 casts a town portal on purpose at a danger area while the hero is healthy and nothing is near, retreats to it at low life and returns through it after a death. 0 is off (docs/design/danger-protocol.md)."},
 		{Key: "bot.checkpointMinLifePct", Label: "Checkpoint cast: life at least", Unit: "%", Default: 80, Min: 50, Max: 100, NoHandicap: true,
 			Desc: "A checkpoint portal is cast only at or above this life percent."},
 		{Key: "bot.checkpointRetreatPct", Label: "Checkpoint retreat: life at most", Unit: "%", Default: 40, Min: 10, Max: 70, NoHandicap: true,

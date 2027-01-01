@@ -22,7 +22,7 @@ verified: offline
 live_check: "after the coordinator deploys procq-ops, the next 20 queue merges show zero 'status sync (auto) after merge' commits, events.jsonl has queued/merged lines, and a killed worker's lock clears itself"
 board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
-  - "docs/process/queue-changes-2026-12-21.md"
+  - "docs/process/merge-queue-process-changes.md"
 exclusive: []
 contracts: []
 partial: true

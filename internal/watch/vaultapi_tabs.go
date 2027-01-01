@@ -12,7 +12,7 @@ import (
 	"d2lod-bot/internal/vaulttabs"
 )
 
-// Vault tabs on the page's API (card tabapi, docs/design/vault-tabs-2026-11-28.md sections 4, 5.4 and 12), all behind
+// Vault tabs on the page's API (card tabapi, docs/design/vault-tabs-design.md sections 4, 5.4 and 12), all behind
 // loot.vaultTabs as the store reads it: with the knob at 0 GET /api/vault is byte for byte the reply it was before
 // (golden test) and both POST routes answer 409 tabs_off. The player is free to rearrange; the bot auto-places (card
 // tabwire). Nothing here reads the loot filter or says what a filter would do with the vault's contents.

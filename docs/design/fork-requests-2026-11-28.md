@@ -1,6 +1,6 @@
 # Fork requests of 2026-11-28: one prioritized list
 
-> status: current (card forkreq, TASK-1134, 2026-11-28). A reading list for the owner's next fork session. Nothing here is built. No fork checkout was opened, no fork source was read and nothing was pushed or posted by this card. Every request below is a pointer to the doc that carries the detail; where the two disagree, the source doc wins.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (card forkreq, TASK-1134, 2026-11-28). A reading list for the owner's next fork session. Nothing here is built. No fork checkout was opened, no fork source was read and nothing was pushed or posted by this card. Every request below is a pointer to the doc that carries the detail; where the two disagree, the source doc wins.
 
 Tags: V = stated as verified in the source doc named in the row (this card re-ran nothing), S = read in a doc or log, U = unverified. Every size and risk is this card's guess from the source text (U): S = under half a day, M = about a day, L = more.
 

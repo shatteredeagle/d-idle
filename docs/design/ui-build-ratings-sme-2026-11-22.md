@@ -1,6 +1,6 @@
 # Build catalogue: ballpark star thresholds and first-draft ratings (SME, 2026-11-22)
 
-> status: current. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision 2026-11-22: measured thresholds need not be exact, "ask the SME, ballpark numbers"). Advice only, no code. Author: d2-sme agent.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision 2026-11-22: measured thresholds need not be exact, "ask the SME, ballpark numbers"). Advice only, no code. Author: d2-sme agent.
 
 Tags: EXP = veteran experience, not looked up this turn; SRC = read in a repo doc (path given); unverified = I am not sure. No web source was fetched. Target is classic 1.14d. Every number below is a BALLPARK for the first release: the real cut points should be re-set once the Proving Ground has measured two or three builds (D4 `scales`). Stars from a CHEATED or impossible test character never count (test-character provenance rule).
 

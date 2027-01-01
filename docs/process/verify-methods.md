@@ -2,7 +2,7 @@
 
 > status: current. Protocol decided by the owner 2027-01-01 (answers below); stage 1 (WARN) implemented by card verifyby. Drafted 2027-01-01 from origin/main; V = read in the cited file, U = judgment or not found in the repo.
 
-Sources: [1] docs/process/proving-ground.md, [2] run-labels.md, [3] variable-control.md, [4] live-checks-policy-2026-12-21.md, [5] docs/backlog-howto.md, [6] tools/backlog/check.py, [7] tools/provingground/asserts/evaluate.py, [8] AGENTS.md, [9] docs/decisions.md Current truth, [10] tools/prequeue.sh, [11] docs/barbdual.md.
+Sources: [1] docs/process/proving-ground.md, [2] run-labels.md, [3] variable-control.md, [4] live-checks-policy.md, [5] docs/backlog-howto.md, [6] tools/backlog/check.py, [7] tools/provingground/asserts/evaluate.py, [8] AGENTS.md, [9] docs/decisions.md Current truth, [10] tools/prequeue.sh, [11] docs/barbdual.md.
 
 Board when drafted (V, script over backlog/tasks): 435 Verify cards; 232 own a play path [4], 396 say "not verified", 120 all-ticked, 25 docs-only. These counts go stale; the live WARN count is `python3 -I tools/backlog/check.py | grep -c verify_by`.
 

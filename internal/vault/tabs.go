@@ -11,7 +11,7 @@ import (
 	"d2lod-bot/internal/data"
 )
 
-// Vault tabs (card tabstore, docs/design/vault-tabs-2026-11-28.md sections 4 to 7). A record may carry a position: a
+// Vault tabs (card tabstore, docs/design/vault-tabs-design.md sections 4 to 7). A record may carry a position: a
 // rectangle of a grid tab or a named slot of a currency tab. A live record WITHOUT a position is legal and sits on the
 // remove-only shelf ("Old vault"); that one rule is the migration (old records have none), the crash net and the
 // rollback (an older binary ignores the field). Positions are vault-side only: never part of the bytes, the hash, the

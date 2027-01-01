@@ -1,5 +1,7 @@
 # d.idle update path after the feed retirement (design, 2026-12-08)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md.
+
 > status: design, decision-ready (card updatepath, TASK-16742). Docs only; nothing here is built. Builds on [standalone-selfupdate-2026-12-01.md](standalone-selfupdate-2026-12-01.md) (the original design: manifest, signing, swap), [../standalone-update.md](../standalone-update.md), [../self-update-didle.md](../self-update-didle.md), [../research/macos-release-2026-12-03.md](../research/macos-release-2026-12-03.md) section 3 and [../archive/friend-feed.md](../archive/friend-feed.md) (the retired feed).
 > Tags: V = read in code or a doc (cited) or run read-only on 2026-12-08 (command named); S = inferred, or GitHub/Apple/Microsoft behaviour from memory not re-checked here.
 
