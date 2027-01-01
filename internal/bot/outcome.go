@@ -240,6 +240,10 @@ func (r *Runner) brokeRefusalEarn(ctx context.Context, ref *Refused, first bool)
 	}
 }
 
+// holdLogEvery is the least time between two lines of the same hold whose wake facts changed (gold and kit move on every
+// town visit, and one visit skips about 14 chores: a line per chore per visit was 7 to 12 thousand lines per arm).
+const holdLogEvery = 60 * time.Second
+
 // holdRefused records a refusal that is a decision and not a step error (the kit gate holding a trip back, a town chore
 // that bought nothing): one INFO line per change of need, words or wake facts, the standing refusal for explain, no pause
 // and no failure count. Knob bot.typedOutcome 0: nothing (the legacy lines stay as they are).
@@ -254,13 +258,18 @@ func (r *Runner) holdRefused(ref *Refused) {
 		l.holds = map[string]string{}
 	}
 	r.noteRefused("hold:"+ref.Need, ref)
-	if f, ok := l.holds[key]; ok && f == facts {
+	now := r.e.Clock.Now()
+	if f, ok := l.holds[key]; ok && (f == facts || now.Sub(l.holdAt[key]) < holdLogEvery) {
 		return
 	}
 	if len(l.holds) > 32 {
 		clear(l.holds)
+		clear(l.holdAt)
 	}
-	l.holds[key] = facts
+	if l.holdAt == nil {
+		l.holdAt = map[string]time.Time{}
+	}
+	l.holds[key], l.holdAt[key] = facts, now
 	r.e.Log.Info("step refused", "need", ref.Need, "wake", ref.Wake, "why", ref.Why, "hold", true)
 }
 
