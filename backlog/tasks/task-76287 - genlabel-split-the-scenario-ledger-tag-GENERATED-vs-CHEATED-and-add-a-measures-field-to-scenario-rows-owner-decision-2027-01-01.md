@@ -18,7 +18,7 @@ no_milestone: "lab tooling, owner decision 2027-01-01 on setup realism vs run in
 branch: agent/lab-cards-2027-01-03
 lane: next
 verified: U
-result: "not started: card only (verified live: not applicable)"
+result: "owns widened to the barbpoints card file task-76290 (same lab-cards branch, pre-approved by the coordinator); not started: card only (verified live: not applicable)"
 partial: true
 partial_reason: "code card filed by the lab lane on the owner decision; a worker implements it"
 owns:
@@ -26,6 +26,7 @@ owns:
   - "internal/scenario/scenario.go"
   - "internal/scenario/setup_test.go"
   - "tools/provingground/golden/setup-*.tsv"
+  - "backlog/tasks/task-76290*"
 exclusive: []
 contracts: []
 ---
