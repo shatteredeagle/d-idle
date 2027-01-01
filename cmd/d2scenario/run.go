@@ -683,6 +683,15 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("senses seed: %v", err)
 		}
 	}
+	if su.Body != nil { // the hero dies with its worn gear, respawns in town, and the death log comes from the body the game reports
+		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("body death: %v", err)
+		}
+		if err := cs.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("body corpse seed: %v", err)
+		}
+	}
 	if su.Corpse != nil { // the bot reads <instance dir>/deaths.json (internal/paths Instance.Deaths); state is its child
 		if err := su.Corpse.Seed(filepath.Dir(p.state), nil); err != nil {
 			return seedOut{}, fmt.Sprintf("corpse seed: %v", err)

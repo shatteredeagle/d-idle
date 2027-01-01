@@ -141,6 +141,8 @@ backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs
 backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md  credit-runner  classchain
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
+backlog/tasks/task-76260*.md  credit-runner  rowdesign
+backlog/tasks/task-76263*  credit-runner  riskmapapply2
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -154,8 +156,11 @@ cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2scenario/  credit-runner  jnllean-lab
+cmd/d2scenario/body.go  credit-runner  corpsebody
+cmd/d2scenario/body_test.go  credit-runner  corpsebody
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
+cmd/d2scenario/run.go  credit-runner  corpsebody
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
@@ -193,6 +198,7 @@ docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decomp-queue.md  credit-runner  riskmapapply2
 docs/design/playcap-unlock-rows-2026-12-27.md  credit-runner  playcapunlock
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -201,6 +207,7 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
+docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
@@ -235,11 +242,18 @@ docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
+docs/research/d2d-fidelity-riskmap.md  credit-runner  riskmapapply2
+docs/research/decomp-row27-trace.md  credit-runner  riskmapapply2
+docs/research/fidelity-matrix.md  credit-runner  riskmapapply2
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
+docs/research/shrine-trace.md  credit-runner  riskmapapply2
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/sme/d2decomped-findings-2.md  credit-runner  riskmapapply2
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
+docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  riskmapapply2
+docs/upstream/pack-inventory-2026-12-17.md  credit-runner  riskmapapply2
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
 internal/admit/admit_test.go  live-agent  cave1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
@@ -297,6 +311,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguard.go  credit-runner  portalcast
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
@@ -313,6 +328,7 @@ internal/combat/fight.go  credit-runner  amakite
 internal/combat/fight.go  credit-runner  missiledodgeretire
 internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
+internal/combat/leavefalllog_test.go  credit-runner  leavefall2
 internal/combat/portalverb.go  credit-runner  portalio
 internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
@@ -430,12 +446,18 @@ internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/bodydeath.go  credit-runner  corpsebody
+internal/scenario/bodydeath_test.go  credit-runner  corpsebody
+internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
+internal/scenario/scenario.go  credit-runner  corpsebody
+internal/scenario/setup.go  credit-runner  corpsebody
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
@@ -447,7 +469,6 @@ internal/town/ammo_test.go  credit-runner  ammoexitreview
 internal/town/beltlift_test.go  credit-runner  beltlift
 internal/town/beltrepair.go  credit-runner  beltgridclick
 internal/town/beltslot_test.go  credit-runner  beltgridclick
-internal/town/chores.go  credit-runner  manatrip2
 internal/town/chores.go  credit-runner  slresupkeep
 internal/town/chores.go  credit-runner  slstamina
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -505,6 +526,7 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  akararow
@@ -513,6 +535,7 @@ tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
 tools/provingground/scenarios/board.json  credit-runner  rowround5
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
+tools/provingground/scenarios/corpse.json  credit-runner  corpsebody
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
 tools/provingground/scenarios/corpse.json  credit-runner  rowround5

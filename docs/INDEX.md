@@ -312,6 +312,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoalloc.md](autoalloc.md): Automatic Allocate Skills (mechanics) (status: built 2026-11-21 (agent autoalloc); graduated 2026-11-29 (card autoallocgrad, user decision): the knob...)
 - [automation-unlocks.md](automation-unlocks.md): Earned automation (ADR 0036, 0.1.6) (status: current. Decision record: ADR 0036 item 5.)
 - [barbdual.md](barbdual.md): Barbarian dual wield (card barbdual, TASK-76224)
+- [barbmana.md](barbmana.md): barbmana: Barbarian belt hp hp hp mp (TASK-76225)
 - [barbswarm.md](barbswarm.md): Barbarian vs the Catacombs swarm: why Andariel is never killed (card barbswarm, TASK-076198) (status: PHASE 1 (study, no code). Logs: the worker host, `exp-g1-bar-andretreat-74d6d90213` seeds 129494/96/97,...)
 - [barbweapon.md](barbweapon.md): Barbarian keeps and buys a better one-hand weapon (card barbweapon, TASK-76227)
 - [basics-audit.md](basics-audit.md): Basics audit: town and inventory scenarios against the code (agent BASICSAUDIT, 2026-10-31) (status: current. Offline audit for the milestone in BACKLOG.md section 0. Read-only on production code; no game,...)
@@ -320,6 +321,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [beltfix.md](beltfix.md): beltfix: healing columns, belt repair, pack drink (SURVIVAL bug) (status: built and tested offline; nothing ran live. Tags: V = verified (how is said), S = secondary, U =...)
 - [boss-staging.md](boss-staging.md): Boss staging portal and encounter rows (card bossstage) (status: current for the offline part; nothing here ran live. Source: user input 2026-12-02 (veteran practice) and...)
 - [boss.md](boss.md): Boss scripts: internal/boss (agent BOSSRUNS) (status: partly stale (2026-10-30). Andariel's level floor is the knob `boss.andarielMinLevel` (docs/knobs.md,...)
+- [bosspurse.md](bosspurse.md): bosspurse: vendor gear buys leave the boss-trip purse alone
 - [bot-small.md](bot-small.md): Bot small fixes (change botsmall) (status: notes of one small change card; offline only, nothing here is verified live.)
 - [bot.md](bot.md): bot: the core that ties the layers together (agent BOT)
 - [botsupply.md](botsupply.md): Bot supply: per-kill rates and where the code reads them (status: current (card botsupply, 2026-11-02). Offline; not verified live. Source: docs/research/treasure-trace.md...)
@@ -636,6 +638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [knobs.md](knobs.md): Knobs and settings reference
 - [lab-verbs.md](lab-verbs.md): Lab verbs: the `--lab-verbs` gate of the private d2d fork (status: current (TASK-42, 2026-11-06). Tags: V = read in the fork commit or run on the worker host, U = unverified.)
 - [leakhunt.md](leakhunt.md): fd growth hunt (agent LEAKHUNT, VERIFIED LIVE on the worker host i3, 2026-10-28)
+- [leavefall3.md](leavefall3.md): leavefall3: crowd episodes with no action, and the potion lines (status: card leavefall3 (TASK-76258), merged not verified live; the lab read is the live check.)
 - [legit.md](legit.md): Legit hero audit (internal/legit) (status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).)
 - [leveler.md](leveler.md): leveler: points, gear and the leveling loop (agent LEVELER)
 - [levelplan.md](levelplan.md): levelplan: SME-backed leveling changes (2026-11-12) (status: band table superseded by levelplan3.md (level plan v3, TASK-414) for the Paladin; items 1 to 5 stand.)
@@ -709,6 +712,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [points.md](points.md): Points: stat and skill points are the player's (roadmap R3, agency P0) (status: current (card agencyp0, 2026-11-19). Decision: ADR 0020 (path D, user decision): the player spends every...)
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
+- [portalcast.md](portalcast.md): Portal cast guard: is there a cast term in the exposure? (card portalcast) (status: research note, hero lane, 2026-12-31. Tags: V = read from code or a doc in this tree, S = secondary (a...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
 - [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 

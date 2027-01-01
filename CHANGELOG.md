@@ -46,6 +46,26 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into riskmapapply2 <!--sg:agent/riskmapapply2-->
+- Merge branch 'main' into sme98 <!--sg:agent/sme98-->
+- Merge branch 'main' into corpsebody <!--sg:agent/corpsebody-->
+- Merge branch 'main' into riskmapapply <!--sg:agent/riskmapapply-->
+- Merge branch 'main' into portalcast <!--sg:agent/portalcast-->
+- Merge branch 'main' into opanim <!--sg:agent/opanim-->
+- Merge branch 'main' into ammomulti <!--sg:agent/ammomulti-->
+- Merge branch 'main' into bossaura <!--sg:agent/bossaura-->
+- Merge branch 'main' into immcap <!--sg:agent/immcap-->
+- Merge branch 'main' into rowdesign3 <!--sg:agent/rowdesign3-->
+- Merge branch 'main' into barbmana2 <!--sg:agent/barbmana2-->
+- Merge branch 'main' into leavefall3 <!--sg:agent/leavefall3-->
+- Merge branch 'main' into umoddeath <!--sg:agent/umoddeath-->
+- Merge branch 'main' into barbmana <!--sg:agent/barbmana-->
+- Merge branch 'main' into manatrip2 <!--sg:agent/manatrip2-->
+- Merge branch 'main' into tppos <!--sg:agent/tppos-->
+- Merge branch 'main' into leavefall2 <!--sg:agent/leavefall2-->
+- Merge branch 'main' into rowdesign2 <!--sg:agent/rowdesign2-->
+- Merge branch 'main' into bosspurse <!--sg:agent/bosspurse-->
+- Merge branch 'main' into mipct <!--sg:agent/mipct-->
 - Merge branch 'main' into critd1 <!--sg:agent/critd1-->
 - Merge branch 'main' into shrined4 <!--sg:agent/shrined4-->
 - Merge branch 'main' into hirelist2 <!--sg:agent/hirelist2-->
