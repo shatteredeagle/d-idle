@@ -614,6 +614,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [friend-feed.md](friend-feed.md): Friend feed (retired) (status: RETIRED 2026-12-07; the container update feed (not used by the standalone app) is removed and the update...)
 - [friend-guide.md](friend-guide.md): d.idle friends pack: install guide (Linux) (status: BUILT offline (TASK-274, 2026-11-10); the install script was run once on the worker host in a scratch...)
 - [friendly.md](friendly.md): Friendly units (FRIENDLY)
+- [g1-churn-metric.md](g1-churn-metric.md): G1 town churn metric (TASK-76298)
 - [gear-policy.md](gear-policy.md): Gear policy: the player decides equipment (TASK gearplayer) (status: current, reaffirmed by ADR 0036 (2026-12-09). In the packaged app gear is the player's from minute one;...)
 - [gear-score-equip.md](gear-score-equip.md): Gear score equip (card slgear, opt-in experiment) (status: experiment, default off. Knob `leveler.gearScore` (0 default). Not a dark-launch row: it is an owner-run...)
 - [gear.md](gear.md): Gear and ammo model (agent GEAR, package `internal/gear`)
@@ -2135,6 +2136,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `process/`
 
 - [gate-evidence-plan-2026-12-10.md](process/gate-evidence-plan-2026-12-10.md): Gate evidence plan for 0.1.6 rc to 0.1.7 stable (2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session (or the gate table...)
+- [gate-load-cap.md](process/gate-load-cap.md): Gate load cap: one whole-repo gate at a time, and the Go build cache heal (status: current (card gatecap, TASK-76317). Tags: V verified (how), S secondary, U unverified. Nothing here was...)
 - [soak-gates.md](process/soak-gates.md): Soak gates: what must be green before an 8 h soak starts (status: current (card soaktrip, 2026-12-09). Source: `docs/research/setup-failures-fable-review-2026-12-09.md`...)
 - [soak-mac-2026-12-08.md](process/soak-mac-2026-12-08.md): Mac 8 hour soak, didle 0.1.5 bundle on the M4 (card soakmac1208, TASK-16600) (status: running. Started 2026-12-08 00:14 EST, ends about 08:15 EST. Tags: V = seen this run, U = unverified.)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
