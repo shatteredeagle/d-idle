@@ -1,0 +1,44 @@
+---
+id: TASK-76281
+title: 'povchurn: poverty town-churn breaker (unaffordable kit, no portal: stop the leave-panic-return loop)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2027-01-01T16:45:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+dependencies: []
+priority: high
+ordinal: 69559000
+card: "povchurn"
+serves: "player:barbarian-g1"
+no_milestone: "follow-up of the Barbarian G1 churn verdict"
+branch: agent/povchurn
+lane: next
+verify: live
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+live_check: "G1 Barbarian arm: town entries/min below 3 with chores done, no RED from churn; short proof first (scenario or differential)"
+started: 2027-01-01
+owns:
+  - "internal/bot/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Findings: ~/.cache/lane-bot/g1-town-bounce-2027-01-01.md (5 arms, 6-7 town entries/min, median gap 4 s; gold 36 vs kit 190, no portal, no merc). Coordinator GO 2027-01-01. Merc-down leave TP (internal/combat/mercfield.go:76) is a separate hero card. Owner rule 2027-01-01: name the proof in result.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Proof before any long arm: a Proving Ground scenario or differential shows PASS/FAIL for the poverty churn (gold below kit cost, no portal scroll, no merc: no repeat leave-panic-return within N s)
+- [ ] #2 Breaker in internal/bot (not goal.go, hot file; patch to the integrator if needed) with a two-build test
+- [ ] #3 Live check: G1 Barbarian arm: town entries/min below 3 with chores done, no RED from churn; short proof first (scenario or differential) (live check)
+<!-- AC:END -->
