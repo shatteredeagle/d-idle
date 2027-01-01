@@ -2,6 +2,8 @@
 
 > status: current. Owner decision 2026-12-04: the testing lab (Proving Ground, boss arena, staged-tier chains, nightly lab runs; not the builders) runs on the Mac minis so the worker host is free for the owner. Plan and measurements: docs/research/mac-lab-fleet-2026-12-04.md. Tags V (measured this run), S, U.
 
+> Note 2027-01-02 (owner, Orrery pilot, docs/decisions.md): until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`. The `labrun` and `tools/labmac.sh` commands below are the labrun-era form.
+
 > Amended 2027-01-01 (owner, questions 2 and 16): the worker host is open all day; the Mac minis are extra capacity, not a way to keep the worker free. The slots switch below is a coordinator tool, not a lab-arm rule.
 
 ## One page for agents
@@ -26,7 +28,7 @@ The M4 once ran out of disk (170 finished run dirs of about 2 GB) and five jobs 
 `tools/labmac.sh` reads `~/.config/d2lab/labmac.env` (or the environment): `MACLAB_M4_LABRUN`, `MACLAB_M1_LABRUN` (the names `labrun hosts` shows), `MACLAB_M4_SSH`, `MACLAB_M1_SSH` (ssh aliases), `MACLAB_CORPUS` (hero corpus dir to copy). Without them it stops with "set ...".
 
 ## Slots, admission, limits
-- M4: at most 4 slots; M1 (8 GB, Wi-Fi): 1. `tools/mac/capacity-mac.sh` is the check (read-only): NO (exit 75) when memory free (`memory_pressure`) is below 25 percent or would fall under 15 percent after the new slot (1 GB each), swap used grew by more than 512 MB in 10 minutes, load1 per core is above 2.0, or the slot cap is reached. Resident old swap that does not grow is ignored (coordinator measurement 2026-12-04). `tools/d2dslot.sh` calls it for every slot on macOS; `-parallel` above the cap is clamped.
+- M4: at most 4 slots; M1 (8 GB, Wi-Fi): 1. `tools/mac/capacity-mac.sh` is the check (read-only; a machine guard, not a load policy, owner Q16): NO (exit 75) when memory free (`memory_pressure`) is below 25 percent or would fall under 15 percent after the new slot (1 GB each), swap used grew by more than 512 MB in 10 minutes, load1 per core is above 2.0, or the slot cap is reached. Resident old swap that does not grow is ignored (coordinator measurement 2026-12-04). `tools/d2dslot.sh` calls it for every slot on macOS; `-parallel` above the cap is clamped.
 - Never stop or touch the soaks (`~/didle-0.1.4`) on either mini. Hidden/lab only, `nice -n 19`, no sudo, no Homebrew.
 - The M1 is for one slot or a small run, not a lab host: check `labmac.sh status --host m1` first.
 

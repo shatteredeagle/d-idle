@@ -26,7 +26,7 @@ The backlog is clean when every metric of `python3 -I tools/backlog/hygiene.py` 
 
 > Amended 2027-01-01 (owner, docs/decisions.md section 2027-01-01): the delta gate becomes WARN-ONLY in the merge queue; it no longer blocks a merge. The delta gate is WARN-ONLY (code: TASK-76288; `HYGIENE_STRICT=1` or `--strict` restores the block). The description below is what strict mode blocks on. The `hygiene-baseline` workflow stays warn-only.
 
-> status: changed 2026-12-21 (process review R1 #2, card prochyg). The gate is a delta, not the committed baseline; WARN-ONLY since 2027-01-01.
+> status: changed 2026-12-21 (process review R1 #2, card prochyg). The gate is a delta, not the committed baseline; WARN-ONLY since 2027-01-01 (see the Amended note above; `HYGIENE_STRICT=1` restores the block).
 
 `python3 -I tools/backlog/hygiene.py` reports and exits 0. The two checks:
 
@@ -38,7 +38,7 @@ Clock metrics (`verify_old_unchecked`, `stale_proposed`, `in_progress_idle`) rea
 
 Known drift path: the auto-Done status sync commits to main without `check.sh` and is not covered by the delta; follow-up in the ops repo is to run `HYGIENE_CLOCK=0 python3 -I tools/backlog/hygiene.py --check --vs origin/main` before that push.
 
-Safety argument: the ratchet protects board tidiness, not the build, tests or leaks, so a breach never makes the next merge unsafe. The failure class "a branch adds a violation" is still caught by the delta, on the merged tree the worker judges, and blamed on the right branch (tests: `tools/backlog/test_hygiene.py` class `DeltaGate`, one case per blocking metric, plus the clock metrics on and off the worker host). The class "main drifts" is caught by the warn-only workflow. Red hygiene means: fix the card your branch made worse.
+(The delta gate is a warning, not a hold, since 2027-01-01.) Safety argument: the ratchet protects board tidiness, not the build, tests or leaks, so a breach never makes the next merge unsafe. The failure class "a branch adds a violation" is still caught by the delta, on the merged tree the worker judges, and blamed on the right branch (tests: `tools/backlog/test_hygiene.py` class `DeltaGate`, one case per blocking metric, plus the clock metrics on and off the worker host). The class "main drifts" is caught by the warn-only workflow. Red hygiene means: fix the card your branch made worse.
 
 ## Check scope (card prochyg, R1 #4b)
 

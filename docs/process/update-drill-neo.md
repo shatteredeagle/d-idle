@@ -1,5 +1,7 @@
 # Update drill on the Neo: paste block and evidence tool
 
+> Note 2027-01-02: the rc channel is dropped; a repeat of this drill names the channel that exists then; the G5 parser criterion needs a card (U).
+
 > status: drill DONE 2026-12-11, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md); the page stays as the repeatable procedure; release-state facts below are as of 2026-12-10. Original status: PROCESS. Gate G5 (`release/gates.json`) needs `docs/probes/update-drill-real-*.md` with a line `GATE G5: MET`. There is no generator for a real client, so the owner runs the block below on the Neo and an agent turns the output into that file with `tools/updatedrill-evidence.sh`. Checklist item 14 of `docs/releases/0.1.6-neo-checklist.md` is the same drill; its `DATA` was a placeholder, not a variable: the real folder is below.
 > Tags: V = verified in the repo or by the self-test, U = not verified on a Neo.
 

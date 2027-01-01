@@ -12,7 +12,7 @@ adr: [0009, 0013, 0015]
 # Soak gates contract
 
 ## Purpose
-Numeric pass criteria for the d2d gate ladder (Gate 1 2 h, Gate 2 8 h, Gate 3 24 h; the old G1/G2 names are retired, see docs/decisions.md Current truth) and the health guard that decides when a soak may start, so a run is judged by numbers and not by opinion. Evidence: docs/review-strategy.md (G1 criteria), docs/soak24.md section 3 (profile m24), docs/g1-log.md (attempt log), docs/plan/plan-v2.md section 5.
+Numeric pass criteria for the d2d gate ladder (Gate 1 2 h, Gate 2 8 h, Gate 3 24 h; the old G1/G2 names are retired, see docs/decisions.md Current truth; G2 to G8 are also the release gates of `release/gates.json`, the retired meaning is the Game.exe soak) and the health guard that decides when a soak may start, so a run is judged by numbers and not by opinion. Evidence: docs/review-strategy.md (G1 criteria), docs/soak24.md section 3 (profile m24), docs/g1-log.md (attempt log), docs/plan/plan-v2.md section 5.
 
 > status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: d2d-container-soak (superseded by ADR 0015, container deferred; stays on its card, not folded)
 
@@ -96,7 +96,7 @@ The soak harness SHALL raise a critical alert when the bot RSS exceeds 8192 MB o
 ### Requirement: Start guard
 A soak start MUST be refused when free disk is under 10 GB, when the 1-minute load exceeds the backstop 28, or when `tools/capacity.sh --add <soak cost>` prints `NO`; there is no fixed slot cap. A multi-hour soak is also a big run (lab-rules spec). Source: docs/soak24.md section 2; docs/process/worker-capacity.md (code change to soak24.sh is a follow-up, S).
 
-> Note 2027-01-01 (owner, Q16): the load backstop and the `capacity.sh` check are machine guards, not a load policy; lab arms have no load gate and the big-run announcement rule is superseded (decisions.md section 2027-01-01). Prose note only.
+> Note 2027-01-01 (owner, Q16): the load backstop and the `capacity.sh` check are machine guards, not a load policy (whether `capacity.sh` still gates is OPEN, see the lab-rules note; until the owner says, treat its NO as advice); lab arms have no load gate and the big-run announcement rule is superseded (decisions.md section 2027-01-01). Prose note only.
 
 #### Scenario: Busy host
 - **WHEN** the predicted idle+nice after adding the soak is under 25 %
@@ -152,7 +152,7 @@ Seeds 16 to 23 SHALL be holdout seeds, never used for tuning, fitting or diagnos
 - **THEN** the report says `group holdout: none ran` and the COVERAGE line shows holdout none
 
 ### Requirement: Gate ladder on d2d
-Release gates SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). Cheated gold or levels never count. The 8 h and 24 h rungs run on Linux and Mac; on Windows the stable release needs only a smoke run (30 min), not an 8 h soak. Source: ADR 0013; user decision 2026-12-10 (Windows soak, not a hard gate); docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
+The d2d soak gates (not the release gates G1 to G8 of ADR 0037) SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). A run whose gold or levels were written never counts (the quantity under test). The 8 h and 24 h rungs run on Linux and Mac; on Windows the stable release needs only a smoke run (30 min), not an 8 h soak. Source: ADR 0013; user decision 2026-12-10 (Windows soak, not a hard gate); docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
 
 #### Scenario: Skipping a rung
 - **WHEN** Gate 1 has not passed on a build

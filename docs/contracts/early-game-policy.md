@@ -10,6 +10,8 @@ enforced_by:
 # Early game policy contract
 
 ## Purpose
+
+> Note 2027-01-02 (audit): `town-basics.md` wins where the two files differ on the repeated rules (ID scroll scope, `town.tpFirstLevel`, the bank-before-shop keep line); the repeats here reduce to pointers in a later card. Prose note only.
 What a fresh character does from clvl 1 to about 12: take drops, Den of Evil first, no armor rebuy loops, a cap on rejuvenation potions. Source: docs/earlygame.md (audit, offline V), docs/inventory.md, docs/beltfill.md, docs/recovery.md, plan-v2 sections 10.1 and 11; merges earlygame 4553bae, earlyfix2 a7de502, invrejuv 40cb988, rejuvuse aec4ca1.
 
 > status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: m2-roam (Leave an empty area), m2-tripwp (Leave town by waypoint)
@@ -31,14 +33,14 @@ The bot SHALL pick up useful drops (potions, gold, equippable upgrades) while le
 - **THEN** the bot picks it up
 
 ### Requirement: No vendor gear below the early gear cap
-The bot MUST NOT buy vendor armor or weapons below `earlyGearMax` (the early-game cap) and MUST NOT rebuy armor it just sold or could not wear (unwearable-armor loop of G1 attempts 7 to 14). Source: merge 4553bae (V offline tests), docs/g1-log.md attempts 7 to 14.
+The bot MUST NOT buy vendor armor or weapons below `earlyGearMax` (the early-game cap) and MUST NOT rebuy armor it just sold or could not wear (unwearable-armor loop of G1 attempts 7 to 14; G1 here is the retired Game.exe soak name, not the release gate G1 of `release/gates.json`). Source: merge 4553bae (V offline tests), docs/g1-log.md attempts 7 to 14.
 
 #### Scenario: Unwearable armor
 - **WHEN** a vendor armor needs more Strength than the character has
 - **THEN** it is not bought and not bought again after a restart
 
 ### Requirement: Rejuvenation potion cap
-The bot SHALL hold at most 3 rejuvenation potions across belt and pack, sell the surplus, move rejuvenation to the belt when a slot is free, and drink at the boss threshold only. Source: merge aec4ca1 and 40cb988 (rejuvuse, invrejuv; docs/inventory.md, V offline).
+The bot SHALL hold at most 3 rejuvenation potions across belt and pack, sell the surplus, move rejuvenation to the belt when a slot is free, and drink per the Rejuvenation-at-a-higher-line requirement of combat-loop. Source: merge aec4ca1 and 40cb988 (rejuvuse, invrejuv; docs/inventory.md, V offline).
 
 #### Scenario: Fifth rejuvenation potion
 - **WHEN** 4 rejuvenation potions are held
@@ -81,7 +83,7 @@ After a repair that did not raise the lowest durability the repair chore SHALL s
 - **THEN** repair is attempted on visits 1 and 3 only (TestAuditS10FailedRepairIsLatched)
 
 ### Requirement: Bank the surplus before the shop
-With town.bankFirst 1 (default) a town visit SHALL deposit the gold above the keep line before the shop step. The keep line is town.stashGoldBase plus town.stashGoldPerLvl per level (300 + 50 x clvl) and never below the minimal kit (resource kitTPGold plus hpFirst times kitPotionGold, 190 by default). Source: docs/basics-audit.md row 11.
+With town.bankFirst 1 (default) a town visit SHALL deposit the gold above the keep line before the shop step. The keep line is town.stashGoldBase plus town.stashGoldPerLvl per level (300 + 50 x clvl; defined once in town-basics.md, Bank before the shop, cited here) and never below the minimal kit (resource kitTPGold plus hpFirst times kitPotionGold, 190 by default). Source: docs/basics-audit.md row 11.
 
 #### Scenario: Rich at clvl 5
 - **WHEN** a clvl 5 character with 1500 gold visits town

@@ -70,6 +70,8 @@ d2d code and text MUST NOT be copied into this repository (summaries with file-p
 ### Requirement: No GitHub writes without the user's go
 Nothing SHALL be posted, pushed or opened on GitHub (issues, PRs, comments upstream) without the user's explicit go in that conversation; drafts stay in the repo for review. Source: docs/d2d-fork.md (draft upstream issue "for the user to review, nothing was posted").
 
+> Note 2027-01-02: exceptions by owner decision: the decomp lane's standing go for contract-passing packs and resolving CodeRabbit on our upstream PRs (upstream-pr contract); ScenarioRunner program posts still need the owner's go per post. Prose note only.
+
 #### Scenario: Upstream PR ready
 - **WHEN** an upstream PR branch is finished
 - **THEN** the agent reports it and waits for the user's go
@@ -82,7 +84,7 @@ No CD key, password, token or credential SHALL be written to the repo, a log, a 
 - **THEN** credentials are redacted or not printed at all
 
 ### Requirement: Safety limits for lab runs
-> Note 2027-01-01 (owner, Q16; the canonical note of this file): the load-45 refusal below is a machine guard, not a load policy; lab arms have no load gate; the worker host is open all day, hidden, at nice 19 (so read "niced (10)" below as nice 19), through any load, stopping only for a game or the owner at the desktop (decisions.md section 2027-01-01). Prose note only.
+> Note 2027-01-01 (owner, Q16; the canonical note of this file): the load-45 refusal below is a machine guard, not a load policy; lab arms have no load gate; the worker host is open all day, hidden, at nice 19 (so read "niced (10)" below as nice 19), through any load, stopping only for a game or the owner at the desktop (decisions.md section 2027-01-01); exception (owner 2026-12-26 to 12-29): measured arms finish through a game once they run under Orrery, and arms through Orrery need the owner's go (decisions.md 2027-01-02, late-recorded section). Prose note only.
 
 Lab runs SHALL be niced (10), refuse above load 45 or under 15 GB free disk, and leave no d2d process behind. New live work MUST also pass the floating capacity rule: `tools/capacity.sh --add <cores>` must not print `NO` (predicted idle+nice >= 25 %, iowait < 40 %, 5 minute average); there is no fixed Game.exe or d2d count, and offline and bug-fix work is not capped. Source: docs/d2d-soak.md section 1 (V); docs/process/worker-capacity.md.
 

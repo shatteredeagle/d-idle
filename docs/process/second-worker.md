@@ -68,6 +68,6 @@ ssh $W2 'cd ~/d2lod-w2-work/repo && export PG_DIR=~/d2lod-w2-work/pg PG_D2D_BIN=
 ## 6. Cleanup and the window
 
 - Every process goes through `tools/agentrun.sh <agent> --ttl ...`; before you report: `ssh $W2 'cd ~/d2lod-w2-work/repo && tools/agentreap.sh <agent> && tools/agentreap.sh --list'` (the list must hold none of yours). Never `pkill` or `killall`, never kill a pid you did not start.
-- Capacity: `tools/capacity.sh` hangs; use `labrun $W2NAME -- top -bn2 -d1` (idle plus nice at least 25 percent), keep to 3 concurrent runs in total across agents, `nice -n 19`.
+- Capacity (a machine guard, not a load policy; owner Q16): `tools/capacity.sh` hangs; use `labrun $W2NAME -- top -bn2 -d1` (idle plus nice at least 25 percent), keep to 3 concurrent runs in total across agents, `nice -n 19`.
 - After 9 am EST on 2026-11-20 start nothing new. Optional removal of this setup: `rm -rf ~/d2lod-w2-work ~/d2d-lab/w2wave` (both are ours only; the bulky per-run `data-*` dirs of finished waves can go first).
 - Do not use the second worker's `~/d2d-lab/survab*`, `survtune*` or `fork/` for new runs: they are old work dirs of earlier waves.

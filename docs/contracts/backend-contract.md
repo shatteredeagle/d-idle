@@ -82,7 +82,7 @@ d2d (native, no Wine) SHALL be the end product and Game.exe the fidelity oracle:
 ### Requirement: Leaving d2d is the user's decision
 If the A:B verdict (G-D) is DIFFERENT and the gap needs a d2d engine rewrite, the user SHALL decide whether to leave d2d, never automatically; toolchain failures are tasks, not an exit trigger. Source: ADR 0009 exit trigger. Reconciled 2026-11-04 (source: decision 4).
 
-> OPEN QUESTION: confirm break-glass wording. The user only discussed this in chat. The old trigger (about 16 agent-hours, metric past 20 percent) is replaced by the G-D verdict.
+> Q18 resolved 2027-01-02 (owner): a per-rule differential that cannot be closed without rewriting the engine is the review point for leaving d2d; leaving stays the owner's call, never automatic (decisions.md section 2027-01-02). The old trigger (about 16 agent-hours, metric past 20 percent) and the A:B (G-D) verdict wording above are history (ADR 0023).
 
 #### Scenario: Different verdict and an engine rewrite
 - **WHEN** the A:B verdict is DIFFERENT and the gap needs an engine rewrite

@@ -1,8 +1,10 @@
 # Dark-launch rule: sandbox first, graduate fast, the ledger never grows
 
-> status: the user directive 2026-11-26/27 stays the source; the owner decision 2026-12-16 supersedes only the review mechanics (no `review_by` on `by_design`, `retired` and `default-on` rows; trigger review, monthly owner-row review and graduation of `enabled` rows come in later cards).
+> Knob freeze (owner 2027-01-02, docs/decisions.md; widens rule 1 of the 2026-12-20 lever freeze): no new knob, override or threshold unless the same change deletes one; a dark-launch knob is a new knob.
 
-> status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default ([fast-lane.md](fast-lane.md), card fastlane); a dark knob and a row here are only for the risky changes that page lists. Earlier: card darkthrottle, 2026-11-27, user directive. Supersedes the 14-day dark window of card darklaunch. Why: the arbiter, `town.plan` and `quests.boardSM` were built, shipped at 0 and never enabled (docs/research/fable-logic-review-2026-11-25.md section 2.5); the ledger then kept growing.
+> status: the user directive 2026-11-26/27 stays the source; the owner decision 2026-12-16 supersedes only the review mechanics (no `review_by` on `by_design`, `retired` and `default-on` rows; trigger review, monthly owner-row review and graduation of `enabled` rows come in later cards).
+>
+> status (second line, merged): current, but the EXCEPTION path since 2026-11-28: new work ships on by default ([fast-lane.md](fast-lane.md), card fastlane); a dark knob and a row here are only for the risky changes that page lists. Earlier: card darkthrottle, 2026-11-27, user directive. Supersedes the 14-day dark window of card darklaunch. Why: the arbiter, `town.plan` and `quests.boardSM` were built, shipped at 0 and never enabled (docs/research/fable-logic-review-2026-11-25.md section 2.5); the ledger then kept growing.
 
 ## Where the ledger lives (card led1, 2026-11-28)
 The ledger has two halves; nothing else is a source.
@@ -59,7 +61,7 @@ An owner-owned dark row (`owner` "owner", status `dark`) may carry the optional 
 The coordinator runs `python3 -I tools/darklaunch/report.py` weekly (merged view: name, age dark, status with the runtime state, criteria met, owner, due; `by_design` rows listed separately; `--state ""` shows git only) and ratchets the cap. Every open item past due or with `criteria_met: yes` gets one decision: flip, extend (new `review_by` plus a changed `why_off`), or retire.
 
 ## Standard enable rule (user decision 2026-11-26/27)
-Flip on the sandboxes once the scenario, drill or replay passes, watch a 2 h window with the invariant monitor, revert automatically on a hard breach (a death, a stall, a potion not drunk, a refusal-as-failure storm); otherwise the knob stays on and the row closes, then graduate it. The owner of each flip is the coordinator.
+Flip on the sandboxes once the scenario, drill or replay passes, watch a 2 h window with the invariant monitor, revert automatically on a hard breach (a Hard row of `internal/bot/invariants.go`, list in fast-lane.md; a death alone and a stall alone are not one); otherwise the knob stays on and the row closes, then graduate it. The owner of each flip is the coordinator.
 
 ## How to flip (tool `tools/flip/flip.py`, card autorevert1)
 1. Precondition: the knob has a `dark` row (`data/darklaunch/<knob>.json`) and its scenario, drill or replay passed. Never in a measured run (`D2BOT_RUN` set refuses); sandbox containers only; one open window per sandbox.
