@@ -1,7 +1,7 @@
 ---
 id: TASK-76270
 title: 'beltrestock: restock the belt before field and gate entry; why potion-not-drunk fired at 48 percent life'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T09:52:00Z'
@@ -32,6 +32,7 @@ owns:
   - "internal/town/sim/input.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 15:59'
 ---
 
 ## Description
