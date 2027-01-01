@@ -9,12 +9,12 @@ Board when drafted (V, script over backlog/tasks): 435 Verify cards; 232 own a p
 ## Decisions (owner, 2027-01-01)
 
 1. A drill with generated setup (setup writes declared) alone may close a play-mechanism card, worded as mechanics proof ("mechanics proof, regression test"). Outcome claims still need `live-arm`.
-
-Note: CHEATED definition under owner revision, see decisions review; this doc quotes the current rule ([8]) and defines nothing beyond it.
 2. `none` cards are bulk-closed after a second read (section E).
 3. No new status for outcome cards waiting on an arm: they stay Verify with two tags.
 4. Enforcement: WARN first. FAIL for new play cards 7 days after the warning pass merges. FAIL for all Verify cards once the `unsure` count is 0.
 5. Act 2 drills stay allowed as regression tests, never quoted as progress (the freeze of [9]).
+
+Note: CHEATED definition under owner revision, see decisions review; this doc quotes the current rule ([8]) and defines nothing beyond it.
 
 ## A. Methods
 
