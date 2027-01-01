@@ -3,7 +3,7 @@
  "scenarios": [
   {
    "id": "merc.down-unaffordable-stays",
-   "title": "CHEATED clvl 30 Paladin with a dead level 20 merc and 36 gold in a crowd: no town-portal leave, the log says the revive is unaffordable (mercbroke), mechanics only",
+   "title": "CHEATED clvl 18 Paladin with a dead level 20 merc and 36 gold in a crowd: no town-portal leave, the log says the revive is unaffordable (mercbroke), mechanics only",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -15,7 +15,7 @@
    ],
    "pre": {
     "hero_profile": "played",
-    "level": 30,
+    "level": 18,
     "gold": 36,
     "merc": 0,
     "merc_level": 20,
@@ -24,8 +24,12 @@
     "area": 2,
     "spawn": [
      {
+      "monster": "zombie1",
+      "n": 20
+     },
+     {
       "monster": "fallen1",
-      "n": 12
+      "n": 20
      }
     ]
    },
@@ -46,8 +50,8 @@
    "needs": [
     "lab-verbs-attach"
    ],
-   "provenance": "CHEATED SETUP (card mercdowndrill): level 30, purse 36 gold, a level 20 Rogue merc hired, levelled, healed and killed by the lab verbs (debug merc hire, level, heal, kill) and twelve Fallen spawned beside the hero in the Blood Moor before the run start. Revive of a level 20 merc costs merc.ReviveCost(20) = 3000 gold times the knob multiplier, far above the purse. Mechanics only: does the merc-down rule of mercbroke (#4797, internal/combat/mercfield.go mercDownLeave) stay in the field with the unaffordable revive instead of burning a town portal; never evidence of pace. Writes after the start must be 0.",
-   "notes": "Card mercdowndrill. The assert on the leave line is over the whole run: with the purse at 36 no merc-down leave by town portal is allowed at all (the rule cannot buy a revive in town), the tightest regex the log supports (the leave line carries no 'after a town visit' marker; a repeat after a town visit is the G1 arm 129550 symptom and is covered by max 0). U: that `debug merc kill` before `debug goto` leaves the merc dead in the field (fork docs/forkcheats.md V the verb alone); that the Fallen crowd reaches CrowdN while the hero fights; that merc.Prefix renders as 'merc: '; that hero purse 36 is still below the need after any loot. Fail-before/pass-after: the old code (pin 1c5dd3bb0f^, before mercbroke 1c5dd3bb0f) has the same leave line format (mercfield.go line 76) and no unaffordable line, so both asserts go RED there and GREEN on main. Not run live.",
+   "provenance": "CHEATED SETUP (card mercdowndrill): level 18, purse 36 gold, a level 20 Rogue merc hired, levelled, healed and killed by the lab verbs (debug merc hire, level, heal, kill) and twenty Zombies and twenty Fallen (the verb's n limit is 20 per call, on a ring 3 cells out, V docs/forkcheats.md) spawned beside the hero in the Blood Moor before the run start. Revive of a level 20 merc costs merc.ReviveCost(20) = 3000 gold times the knob multiplier, far above the purse. Mechanics only: does the merc-down rule of mercbroke (#4797, internal/combat/mercfield.go mercDownLeave) stay in the field with the unaffordable revive instead of burning a town portal; never evidence of pace. Writes after the start must be 0.",
+   "notes": "Card mercdowndrill. The assert on the leave line is over the whole run: with the purse at 36 no merc-down leave by town portal is allowed at all (the rule cannot buy a revive in town), the tightest regex the log supports (the leave line carries no 'after a town visit' marker; a repeat after a town visit is the G1 arm 129550 symptom and is covered by max 0). U: that `debug merc kill` before `debug goto` leaves the merc dead in the field (fork docs/forkcheats.md V the verb alone); that the Fallen crowd reaches CrowdN while the hero fights; that merc.Prefix renders as 'merc: '; that hero purse 36 is still below the need after any loot. Fail-before/pass-after: the old code (pin 1c5dd3bb0f^, before mercbroke 1c5dd3bb0f) has the same leave line format (mercfield.go line 76) and no unaffordable line, so both asserts go RED there and GREEN on main. Live run 2027-01-01 (clvl 30, 12 Fallen) was invalid: the hero cleared the pack before the crowd rule (CrowdN 8 hostiles within crowdRadius 8 subtiles, combat/crowd.go, InFight and not Staged) ever held, 0 'merc: down in a crowd' lines on old and new code. Rework: clvl 18 and 40 monsters, the slow Zombies keep the ring closing in while the Fallen arrive first, so the count stays above CrowdN for several ticks (U, from source; not re-run).",
    "assert": [
     {
      "kind": "no_writes"
