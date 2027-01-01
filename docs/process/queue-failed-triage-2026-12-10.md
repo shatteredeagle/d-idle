@@ -18,7 +18,7 @@ All 8 failed entries are stale or superseded. None holds work that is missing fr
 |---|---|---|---|---|---|
 | #1767 | agent/backlogstates | 11-29 | non-additive conflict, 8 files (backlog/config.yml, board.py, check.py, ...) | Yes: agent/backlogstates2 merged ("Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code", 02a5c5c1d) | drop (stale) |
 | #1895 | agent/cardsweep3 | 11-30 | conflict docs/live-checks.md; cardstate WARN no card carries the branch | Yes: agent/cardsweep3b merged (merge dd7a78894, carries 89ad741b9 "cardsweep3: close sorcguides...") | drop (stale) |
-| #1898 | agent/respec1 | 11-30 | conflict docs/design/respec-2026-11-30.md | Yes: agent/respec1b merged (821d7c941, "review fixes"); main also has later respecgate2 | drop (stale) |
+| #1898 | agent/respec1 | 11-30 | conflict docs/design/respec-free-akara.md | Yes: agent/respec1b merged (821d7c941, "review fixes"); main also has later respecgate2 | drop (stale) |
 | #1971 | agent/paldiffs | 12-02 | gate go-whole failed: TestPotionWantNormalManaHeavyColumns | Yes: palroute merged "own the carried paldiffs files" and "Merge agent/paldiffs into palroute"; the loot test was fixed by belt4 (10c5b7c17). Branch tip 2ba4846e8 (test encodes the v2 belt) is not an ancestor, but main's test is the newer one | drop (superseded) |
 | #1973 | agent/paldiffs | 12-02 | same gate failure, retry | same as #1971 | drop (duplicate) |
 | #2352 | agent/questgatefix | 12-07 | conflict docs/act4.md | Yes: agent/questgatefix merged (0a7d501dd, bbcf4dd79 "board gates match the game"). Old tip 2a928e0c1 is an "invdrink: card fixes" commit; invdrinkfix merged separately (ef114b675) | drop (stale) |

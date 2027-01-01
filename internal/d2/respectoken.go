@@ -2,7 +2,7 @@ package d2
 
 import "errors"
 
-// The free Akara respec token is quest word 41 of the ACTIVE difficulty's quest log (docs/design/respec-2026-11-30.md
+// The free Akara respec token is quest word 41 of the ACTIVE difficulty's quest log (docs/design/respec-free-akara.md
 // section 1). The bot reads it and never writes it (D8): the game sets and clears the bits.
 //
 // Bits (from the d2d reimplementation source, traced from game.exe, not run against it: S): claiming the Den of Evil

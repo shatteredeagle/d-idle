@@ -1,6 +1,6 @@
 // Package legit audits the end state of a hero against the game's rules: experience, stat and skill budgets,
 // per-skill rules, gold caps and quest consistency (docs/legit.md, Phase 1 of
-// docs/design/legit-hero-generator-2026-11-28.md). Class data comes from the extracted tables (internal/data); the
+// docs/design/legit-hero-generator.md). Class data comes from the extracted tables (internal/data); the
 // constants no table holds are in facts.go (mirrored from data/legit/facts.json). It never writes a save and the save
 // path (internal/savesafe) never calls it: legitimacy is about evidence, validity about corruption.
 package legit

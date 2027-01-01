@@ -16,7 +16,7 @@ const (
 	InProgress State = "in_progress"
 	Awaiting   State = "awaiting_handin"
 	// AwaitingChoice is a hand-in that is an item service (imbue, sockets, personalize): the player picks the item in the
-	// UI. Only chunks with Chunk.Choice reach it; the plain hand-in tap is refused (docs/design/imbue-socket-ui-2026-12-07.md).
+	// UI. Only chunks with Chunk.Choice reach it; the plain hand-in tap is refused (docs/design/imbue-socket-ui.md).
 	AwaitingChoice State = "awaiting_choice"
 	Done           State = "done"
 	Skipped        State = "skipped"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Windows build gate (docs/process/red-main-prevention-2026-12-11.md, item b1): GOOS=windows go vet and a test compile for the
+# Windows build gate (docs/process/red-main-prevention.md, item b1): GOOS=windows go vet and a test compile for the
 # packages the Windows CI job covers (read from .github/workflows/ci.yml, so the list never drifts) plus the packages this
 # branch changes. Catches a new unix-only API (syscall.Setsid, unix.*) or a test file that no longer compiles on Windows.
 # It cannot catch a Windows RUNTIME failure (symlink privilege, path separators): that is the Windows job itself.

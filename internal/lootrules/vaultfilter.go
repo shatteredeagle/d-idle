@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// The player's loot filter (docs/lootrules.md "Scope vault", docs/design/vault-tabs-2026-11-28.md section 8). It is the
+// The player's loot filter (docs/lootrules.md "Scope vault", docs/design/vault-tabs-design.md section 8). It is the
 // door of the main vault tab: a rule set of scope `vault` compiled from a small editor object, run by the same engine.
 
 // PlaceVault is the scope the main-tab door asks (ground units only; the adapter fills an Item with Place vault).

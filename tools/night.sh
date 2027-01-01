@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tonight's worker-host sequence as one script (runbook: docs/process/night-runbook-2026-12-10.md).
+# Tonight's worker-host sequence as one script (runbook: docs/process/night-runbook.md).
 #   tools/night.sh pin    [--dry] [--force]   22:00: advance the night worktree to origin/main, check, record the engine commit
 #   tools/night.sh soak   [--dry] [--go]      arm the Linux stand-in soak (tools/linuxsoak-launch.sh; START_AT=HH:MM, default 00:00)
 #   tools/night.sh flip   [--dry] [--go] [--force]  23:30: point d2d.current at the shipped build (rollback printed)

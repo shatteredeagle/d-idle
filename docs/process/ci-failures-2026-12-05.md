@@ -1,6 +1,6 @@
 # Why the merge queue and CI keep failing (2026-12-05)
 
-> status: current. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items with status failed and a finish time in the last 7 days; 475 merged, 50 failed, 11 dropped in that window). Tags: V = counted from the queue file, S = from the owner's list of facts of the day, U = not measured.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items with status failed and a finish time in the last 7 days; 475 merged, 50 failed, 11 dropped in that window). Tags: V = counted from the queue file, S = from the owner's list of facts of the day, U = not measured.
 
 ## Failures by reason (last 7 days, 50 failed items) V
 

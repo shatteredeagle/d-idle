@@ -1,6 +1,6 @@
 # Town planner, appendix A: the chores today and where their rules disagree
 
-> status: current (design review 2026-11-21, docs only). Main doc: [town-planner.md](town-planner.md). Tree read: `origin/main` at `5b12ce5e7`.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (design review 2026-11-21, docs only). Main doc: [town-planner.md](town-planner.md). Tree read: `origin/main` at `5b12ce5e7`.
 > Tags: V = read in this tree at the cited file:line (code reading, not a run) unless a run id is named; S = secondary (a probe doc's own claim); U = unverified, a judgment or an inference.
 
 ## A1. The fixed chore order

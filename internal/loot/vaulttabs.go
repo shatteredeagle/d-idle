@@ -20,7 +20,7 @@ import (
 	"d2lod-bot/internal/vaultplace"
 )
 
-// Vault tabs at the ground stage (card tabwire; docs/design/vault-tabs-2026-11-28.md sections 5, 10, 11). With the knob
+// Vault tabs at the ground stage (card tabwire; docs/design/vault-tabs-design.md sections 5, 10, 11). With the knob
 // loot.vaultTabs on, the recorder runs the placement chain of internal/vaultplace for every recordable drop: it PEEKS the
 // floor item (`ground full` needs no walk), plans where it goes on the store's tabs and occupancy, and only then walks.
 // A drop the main-tab filter refuses is ignored and a drop no tab can take is missed with reason nowhere; neither costs
