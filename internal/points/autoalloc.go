@@ -168,6 +168,27 @@ func (d *Desk) Locked() bool {
 	return s.Locked && s.Build != ""
 }
 
+// OwnsPoints is Locked plus the moment before the allocator's first tick: a hero with no plan whose class has a default
+// plan is adopted by the next AutoAllocOnce, so the leveler's own spending must already be closed. Without this the
+// leveler's one-shot plan (all banked points at once) and the allocator's default-plan spending ran side by side on the
+// same table rows: Axe Mastery and Bash were bought twice and the last 7 points, Frenzy and Battle Orders, found none
+// left (TASK-76290; V from the lab run log, the leveler plan line precedes the default-plan line by 0.6 s).
+func (d *Desk) OwnsPoints() bool {
+	if d.Locked() {
+		return true
+	}
+	s := d.store.Get()
+	if !s.defaultable() || d.c.DefaultPlan == nil || d.c.Next == nil || d.c.Player == nil {
+		return false
+	}
+	p := d.c.Player()
+	if p == nil {
+		return false
+	}
+	_, err := d.c.DefaultPlan(p.Class.String(), p.Level)
+	return err == nil
+}
+
 // SetAutoSpend is the player's ONE Auto-spend switch (the Points page's Autopilot route writes the same value). rev is the revision the page read (BuildState.Rev);
 // a stale one is a 409 "conflict" carrying the current revision. Without a locked build there is nothing to switch.
 func (d *Desk) SetAutoSpend(on bool, rev int) Reply {
