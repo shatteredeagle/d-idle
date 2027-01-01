@@ -168,14 +168,12 @@
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
-| dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
 | fkdevctlopt | deferred | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
 | dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh`<br>`docs/probes/dx-shipcheck.md` | - |
 | fkjournal | deferred | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | deferred | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | deferred | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
-| dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxhashfirstb | deferred | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
 | dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
 | dxsetupflip | deferred | - | `internal/scenario/d2dargs.go`<br>`tools/provingground/scenarios/`<br>`docs/probes/dx-setupflip.md` | - |
@@ -368,14 +366,24 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76260*.md` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
-| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
+| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
+| tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
+| admissionscript | proposed | - | `tools/rowmetrics` | - |
+| critd1lab | proposed | - | `backlog/tasks/`<br>`tools/emu/critd1_seedstep.py`<br>`docs/research/monster-record-seedstep-d1-trace.md` | - |
+| umblastlab | proposed | - | `backlog/tasks/`<br>`tools/emu/um50_blast.py` | - |
+| strafeammolab | proposed | - | `backlog/tasks/`<br>`tools/emu/sk_ammo.py` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go`<br>`internal/scenario/bodydeath.go`<br>`internal/scenario/bodydeath_test.go`<br>`cmd/d2scenario/body.go`<br>`cmd/d2scenario/body_test.go`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| auralab | proposed | - | `backlog/tasks/`<br>`tools/emu/umod_aura_pick.py`<br>`docs/research/aura-pick-result.md` | - |
+| portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
+| riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -400,7 +408,7 @@
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
-- contract [backend-contract](../contracts/backend-contract.md): 43 requirements
+- contract [backend-contract](../contracts/backend-contract.md): 44 requirements
 - contract [bot-loop](../contracts/bot-loop.md): 6 requirements
 - contract [combat-loop](../contracts/combat-loop.md): 12 requirements
 - contract [d2d-farm](../contracts/d2d-farm.md): 8 requirements
@@ -420,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 871a446d50 12-31 12:19 `Merge agent/barbweapon: Merge branch 'main' into barbweapon` (barbweapon)
-- 39e45a8043 12-31 12:17 `Merge branch 'main' into barbweapon` (-)
-- 40d2d46bd1 12-31 11:58 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
-- ff940ff038 12-31 11:56 `Merge branch 'main' into apiwordsshort` (-)
-- f9a4590276 12-31 11:41 `Merge agent/lab-cards-2026-12-31: Merge branch 'main' into lab-cards-2026-12-31` (lab-cards-2026-12-31)
-- 9c8d30bb40 12-31 11:39 `Merge branch 'main' into lab-cards-2026-12-31` (-)
-- e763b35e06 12-31 11:27 `Merge agent/barbdual: Merge branch 'main' into barbdual` (barbdual)
-- c9f357ce9c 12-31 11:25 `Merge branch 'main' into barbdual` (-)
-- f6ef61bf9d 12-31 11:13 `Merge agent/barbstats: barbstats: re-pin config_hash, drop dead dependency, own gates.json` (barbstats)
-- ec6a20c3d1 12-31 09:59 `Merge agent/akararow2: Merge branch 'main' into akararow2` (akararow2)
+- 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
+- 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
+- 09bea2d543 12-31 22:13 `Merge agent/uiattachver: Merge branch 'main' into uiattachver` (uiattachver)
+- 56e2b41ec5 12-31 22:11 `Merge branch 'main' into uiattachver` (-)
+- bb3a234218 12-31 21:58 `Merge agent/coord-1231c: merge main` (coord-1231c)
+- 6d88b1116d 12-31 21:56 `merge main` (-)
+- c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
+- 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
+- 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
+- 79a3868b01 12-31 21:26 `Merge branch 'main' into riskmapapply2` (-)
 <!-- statusgen:end -->

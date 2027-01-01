@@ -108,7 +108,16 @@ func ManaSkillsOpen(build string, level int) bool {
 	return level >= manaBeltFrom[build]
 }
 
-func (in Input) manaNeed() int { return ManaNeedFor(in.Class, in.Build) }
+// ManaNeedAtLevel is ManaNeedFor at a character level: a class with a manaFromClvl gate (classtraits.json) needs no
+// mana below it. A mana-heavy build always needs 2. Callers that know the level use this one.
+func ManaNeedAtLevel(c d2.Class, build string, level int) int {
+	if ManaHeavyBuild(build) {
+		return 2
+	}
+	return c.ManaNeedAt(level)
+}
+
+func (in Input) manaNeed() int { return ManaNeedAtLevel(in.Class, in.Build, in.Level) }
 
 // PlanForBuild is PlanForDiff with the columns of the build's mana need. A mana-heavy build gets the mana-heavy
 // columns in Nightmare and Hell (the Hell rejuvenation columns of PlanForDiff do not apply to it: its own rows already
@@ -133,7 +142,7 @@ func PlanForBuild(c d2.Class, level int, d d2.Difficulty, build string) BeltPlan
 		if d != d2.Normal {
 			p.Cols = manaHeavyCols(level)
 		} else {
-			p.Cols = colsForNeed(ManaNeedFor(c, build), level)
+			p.Cols = colsForNeed(ManaNeedAtLevel(c, build, level), level)
 		}
 	}
 	return p

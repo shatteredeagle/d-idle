@@ -46,6 +46,45 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into dxcontract <!--sg:agent/dxcontract-->
+- Merge branch 'main' into uiattachver <!--sg:agent/uiattachver-->
+- merge main <!--sg:agent/coord-1231c-->
+- Merge branch 'main' into corpseretry5 <!--sg:agent/corpseretry5-->
+- Merge branch 'main' into riskmapapply2 <!--sg:agent/riskmapapply2-->
+- Merge branch 'main' into sme98 <!--sg:agent/sme98-->
+- Merge branch 'main' into corpsebody <!--sg:agent/corpsebody-->
+- Merge branch 'main' into riskmapapply <!--sg:agent/riskmapapply-->
+- Merge branch 'main' into portalcast <!--sg:agent/portalcast-->
+- Merge branch 'main' into opanim <!--sg:agent/opanim-->
+- Merge branch 'main' into ammomulti <!--sg:agent/ammomulti-->
+- Merge branch 'main' into bossaura <!--sg:agent/bossaura-->
+- Merge branch 'main' into immcap <!--sg:agent/immcap-->
+- Merge branch 'main' into rowdesign3 <!--sg:agent/rowdesign3-->
+- Merge branch 'main' into barbmana2 <!--sg:agent/barbmana2-->
+- Merge branch 'main' into leavefall3 <!--sg:agent/leavefall3-->
+- Merge branch 'main' into umoddeath <!--sg:agent/umoddeath-->
+- Merge branch 'main' into barbmana <!--sg:agent/barbmana-->
+- Merge branch 'main' into manatrip2 <!--sg:agent/manatrip2-->
+- Merge branch 'main' into tppos <!--sg:agent/tppos-->
+- Merge branch 'main' into leavefall2 <!--sg:agent/leavefall2-->
+- Merge branch 'main' into rowdesign2 <!--sg:agent/rowdesign2-->
+- Merge branch 'main' into bosspurse <!--sg:agent/bosspurse-->
+- Merge branch 'main' into mipct <!--sg:agent/mipct-->
+- Merge branch 'main' into critd1 <!--sg:agent/critd1-->
+- Merge branch 'main' into shrined4 <!--sg:agent/shrined4-->
+- Merge branch 'main' into hirelist2 <!--sg:agent/hirelist2-->
+- Merge branch 'main' into corpseretry4 <!--sg:agent/corpseretry4-->
+- Merge branch 'main' into corpsed2or <!--sg:agent/corpsed2or-->
+- Merge branch 'main' into corpsed2 <!--sg:agent/corpsed2-->
+- Merge branch 'main' into uiwordsmac <!--sg:agent/uiwordsmac-->
+- Merge branch 'main' into corpseretry3 <!--sg:agent/corpseretry3-->
+- coord-1231b: cards partial with result (cardstate) <!--sg:agent/coord-1231b-->
+- leavefall2, manatrip2: gate 2 and 4 fail cards from the fabletrack lab read <!--sg:agent/lab-cards-2026-12-31b-->
+- Merge branch 'main' into uiwordsfollow <!--sg:agent/uiwordsfollow-->
+- Merge branch 'main' into uiwordsshort <!--sg:agent/uiwordsshort-->
+- Merge branch 'main' into revivecap <!--sg:agent/revivecap-->
+- Merge branch 'main' into corpseretry2 <!--sg:agent/corpseretry2-->
+- Merge branch 'main' into dxhashfirsta <!--sg:agent/dxhashfirsta-->
 - Merge branch 'main' into barbweapon <!--sg:agent/barbweapon-->
 - Merge branch 'main' into lab-cards-2026-12-31 <!--sg:agent/lab-cards-2026-12-31-->
 - Merge branch 'main' into barbdual <!--sg:agent/barbdual-->

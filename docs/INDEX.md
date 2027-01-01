@@ -312,6 +312,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoalloc.md](autoalloc.md): Automatic Allocate Skills (mechanics) (status: built 2026-11-21 (agent autoalloc); graduated 2026-11-29 (card autoallocgrad, user decision): the knob...)
 - [automation-unlocks.md](automation-unlocks.md): Earned automation (ADR 0036, 0.1.6) (status: current. Decision record: ADR 0036 item 5.)
 - [barbdual.md](barbdual.md): Barbarian dual wield (card barbdual, TASK-76224)
+- [barbmana.md](barbmana.md): barbmana: Barbarian belt hp hp hp mp (TASK-76225)
 - [barbswarm.md](barbswarm.md): Barbarian vs the Catacombs swarm: why Andariel is never killed (card barbswarm, TASK-076198) (status: PHASE 1 (study, no code). Logs: the worker host, `exp-g1-bar-andretreat-74d6d90213` seeds 129494/96/97,...)
 - [barbweapon.md](barbweapon.md): Barbarian keeps and buys a better one-hand weapon (card barbweapon, TASK-76227)
 - [basics-audit.md](basics-audit.md): Basics audit: town and inventory scenarios against the code (agent BASICSAUDIT, 2026-10-31) (status: current. Offline audit for the milestone in BACKLOG.md section 0. Read-only on production code; no game,...)
@@ -320,6 +321,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [beltfix.md](beltfix.md): beltfix: healing columns, belt repair, pack drink (SURVIVAL bug) (status: built and tested offline; nothing ran live. Tags: V = verified (how is said), S = secondary, U =...)
 - [boss-staging.md](boss-staging.md): Boss staging portal and encounter rows (card bossstage) (status: current for the offline part; nothing here ran live. Source: user input 2026-12-02 (veteran practice) and...)
 - [boss.md](boss.md): Boss scripts: internal/boss (agent BOSSRUNS) (status: partly stale (2026-10-30). Andariel's level floor is the knob `boss.andarielMinLevel` (docs/knobs.md,...)
+- [bosspurse.md](bosspurse.md): bosspurse: vendor gear buys leave the boss-trip purse alone
 - [bot-small.md](bot-small.md): Bot small fixes (change botsmall) (status: notes of one small change card; offline only, nothing here is verified live.)
 - [bot.md](bot.md): bot: the core that ties the layers together (agent BOT)
 - [botsupply.md](botsupply.md): Bot supply: per-kill rates and where the code reads them (status: current (card botsupply, 2026-11-02). Offline; not verified live. Source: docs/research/treasure-trace.md...)
@@ -636,6 +638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [knobs.md](knobs.md): Knobs and settings reference
 - [lab-verbs.md](lab-verbs.md): Lab verbs: the `--lab-verbs` gate of the private d2d fork (status: current (TASK-42, 2026-11-06). Tags: V = read in the fork commit or run on the worker host, U = unverified.)
 - [leakhunt.md](leakhunt.md): fd growth hunt (agent LEAKHUNT, VERIFIED LIVE on the worker host i3, 2026-10-28)
+- [leavefall3.md](leavefall3.md): leavefall3: crowd episodes with no action, and the potion lines (status: card leavefall3 (TASK-76258), merged not verified live; the lab read is the live check.)
 - [legit.md](legit.md): Legit hero audit (internal/legit) (status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).)
 - [leveler.md](leveler.md): leveler: points, gear and the leveling loop (agent LEVELER)
 - [levelplan.md](levelplan.md): levelplan: SME-backed leveling changes (2026-11-12) (status: band table superseded by levelplan3.md (level plan v3, TASK-414) for the Paladin; items 1 to 5 stand.)
@@ -709,6 +712,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [points.md](points.md): Points: stat and skill points are the player's (roadmap R3, agency P0) (status: current (card agencyp0, 2026-11-19). Decision: ADR 0020 (path D, user decision): the player spends every...)
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
+- [portalcast.md](portalcast.md): Portal cast guard: is there a cast term in the exposure? (card portalcast) (status: research note, hero lane, 2026-12-31. Tags: V = read from code or a doc in this tree, S = secondary (a...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
 - [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 
@@ -784,6 +788,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [2026-12-03.md](reviews/weekly/2026-12-03.md): Weekly project review 1: 2026-12-03 (status: current (card weeklyreview, TASK-1531). First of a weekly series. Read-only review: no product code...)
 - [2026-12-09-actions-status.md](reviews/weekly/2026-12-09-actions-status.md): Weekly review 2026-12-09: actions A-1..A-5 and decisions U-2, U-3, status on 2026-12-10 (status: record, docs only. Source of the actions: 2026-12-09.md sections "Actions" and "Owner decisions"....)
 - [2026-12-09.md](reviews/weekly/2026-12-09.md): Weekly project review 2: 2026-12-09 (status: current (card weeklyreview2, TASK-25779). Second of the weekly series. Read-only review: no product code...)
+- [revivecap.md](revivecap.md): revivecap: the revive keeps the FULL kit floor
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)
 - [roamleg.md](roamleg.md): ROAMLEG: a mouth-gate hold is not a failed roam target (status: offline fix, tests pass, verified live in DRILLS23 (docs/probes/drills/README.md): 0 failed legs (was 50),...)
 - [roamspacing.md](roamspacing.md): Roam coverage spacing (TASK-301) (status: CURRENT. Tags: V = measured (log read-only, or the simulator run in this worktree on the worker host), S =...)
@@ -2077,6 +2082,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [trace-detectors-2026-12-05.md](probes/trace-detectors-2026-12-05.md): Trace detectors: what they find in the lab logs (2026-12-05) (status: current. Tool: `d2why -detect [-json] [-n N] FILE...` (cmd/d2why/detect.go, internal/tracedetect). Card...)
 - [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [ui-attach-vault-2026-12-16.md](probes/ui-attach-vault-2026-12-16.md): Vault and Characters routes against a live d2bot (TASK-74628, run 2026-12-31)
 - [ui-live-video-2026-12-13.md](probes/ui-live-video-2026-12-13.md): Live game video in the d.idle window (2026-12-13, card uilivevideo) (status: record of one run (card task-74422). Follows `docs/probes/ui-real-bot-2026-12-13.md` (which left the...)
 - [ui-qa-marionette-2026-12-13.md](probes/ui-qa-marionette-2026-12-13.md): UI QA with Marionette, 2026-12-13 (card uiqa) (status: probe result. Tags: V = seen in this run, S = from reading the code (suspect), U = not tested.)
 - [ui-rc-final-2026-12-14.md](probes/ui-rc-final-2026-12-14.md): Final RC video check: real game picture, H.264 and MJPEG (2026-12-13/14, card rcfinal) (status: record of one run (card TASK-74435). Tags: V verified (how), U unverified. No app or Go code changed....)
