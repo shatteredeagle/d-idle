@@ -1391,6 +1391,9 @@ func (t *Town) stockUpgrade(s *d2.Snapshot, g gearSlot, stock []d2.Unit, reserve
 		return best, false // an empty slot is the rebuy's job, a pinned one the player's
 	}
 	wb := t.base(*worn)
+	if g.slot == "lArm" && wb != nil && wb.Kind == data.KindWeapon {
+		return best, false // a weapon in the off hand is the leveler's pair rule (card barbdual2), not a missing shield
+	}
 	gain := func(u d2.Unit) int { return 0 }
 	switch {
 	case g.slot == "rArm":
