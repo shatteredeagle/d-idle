@@ -1,7 +1,7 @@
 ---
 id: TASK-76329
 title: 'spendcap6: quests.spendCapFails default 12 to 6 (owner popup 2026-12-10), value only'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T20:21:00Z'
@@ -27,6 +27,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 21:45'
 ---
 
 ## Description
