@@ -1,7 +1,7 @@
 ---
 id: TASK-76350
 title: 'dtcharter: architecture owner charter and the decision-file tag list'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:44:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "docs only: the charter (docs/process/architecture-owner.md) and the decision-file tag list (docs/process/decision-files.md); no code, not verified live (verified: U)"
 evidence: "tools/preflight-local.sh on the committed tree; lanes per python3 -I tools/lanes/check.py --lane-of"
+updated_date: '2027-01-01 23:55'
 ---
 
 ## Description
