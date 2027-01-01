@@ -20,12 +20,13 @@ lane: next
 ship: on
 evidence: "python3 -I tools/backlog/test_hygiene.py (25 ok, new test_worse_metric_warns_and_exits_0_unless_strict); tools/preflight-local.sh"
 verified: U
-result: "hygiene.py --check is warn-only by default (WARN line, exit 0); HYGIENE_STRICT=1 or --strict restores exit 1. Not verified in a live queue run."
+result: "hygiene.py --check is warn-only by default (WARN line, exit 0); HYGIENE_STRICT=1 or --strict restores exit 1. tools/preflight-fold.sh (owns widened, coordinator OK) now prints the WORSE/WARN lines on exit 0. Mergeq and auto_done.py in the ops repo do not set HYGIENE_STRICT (grep); auto_done.hygiene_rises keys on a non-zero exit, so it now reports no rises. Not verified in a live queue run."
 owns:
   - "tools/ci/check.sh"
   - "tools/backlog/hygiene.py"
   - "tools/backlog/test_hygiene.py"
   - "docs/process/backlog-hygiene.md"
+  - "tools/preflight-fold.sh"
 exclusive: []
 contracts: []
 ---

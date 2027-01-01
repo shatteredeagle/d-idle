@@ -41,7 +41,11 @@ fold=$(python3 -I "$ad" fold "$tmp/wt" "$branch" --summary "preflight" ${st:+--s
 printf '%s\n' "$fold" | sed 's/^/      /'
 "${G[@]}" commit -q -m "preflight fold" >/dev/null 2>&1 || echo "info  the fold changed no card"
 out=$(python3 -I "$tmp/wt/tools/backlog/hygiene.py" --repo "$tmp/wt" --check --vs "$base" 2>&1); rc=$?
-if [ $rc = 0 ]; then echo "ok    hygiene delta on the folded tree"; exit 0; fi
+if [ $rc = 0 ]; then
+	echo "ok    hygiene delta on the folded tree"
+	printf '%s\n' "$out" | grep -E '^(WORSE|WARN)' | sed 's/^/      /'
+	exit 0
+fi
 echo "FAIL  hygiene delta on the folded tree (the queue runs it after fold_done)"
 printf '%s\n' "$out" | grep -E '^(WORSE|backlog hygiene FAILED)' | sed 's/^/      /'
 exit 1
