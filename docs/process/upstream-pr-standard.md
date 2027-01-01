@@ -44,7 +44,7 @@ The PR body says plainly what the proof does not cover (the domain of the genera
 | 5 | Verifier | independent report attached, findings fixed or listed as limits |
 | 6 | Limits | written in the body |
 | 7 | Their rules | template filled, `Agent: Claude Code`, author the user, no Claude trailer, commit body <= 3 lines, no game data |
-| 8 | Spacing | at most one open bundle at a time (unless the maintainer says otherwise), review fixes in one push, user's go for each push and the PR |
+| 8 | Spacing | at most one open PR per topic bundle, review fixes in one push; the lane's standing go and the cap of 5 in docs/contracts/upstream-pr.md apply (Superseded 2027-01-01 cleanup: the per-push user's go and the one-bundle cap) |
 
 The evidence pack for the user is one page, `docs/research/pr-<topic>-evidence-pack.md`: the claim in one sentence; the proof summary (what ran against what); the numbers (cases, mismatches before/after per scenario); the commands; residual risks; the verifier's verdict; `PROOF: complete` or `PROOF: incomplete` with the reason; a recommendation (go / no-go / narrow the claim); the push and PR commands, not run.
 

@@ -13,7 +13,7 @@ You manage the board. You never edit code, tests, tools, workflows or lane docs:
 
 ## What you may write
 - `backlog/tasks/*.md` (new cards with `tools/backlog/new_task.py`; status, labels, dependencies, `result:` of decision cards) and `backlog/milestones/`.
-- Decision records (`docs/decisions.md`, `docs/adr/`, `GLOSSARY.md`) only when the owner decided and the card carries `allow-adr: true`.
+- Decision records (`docs/decisions.md`, `docs/adr/`, `GLOSSARY.md`) only when the owner decided and the card carries `allow-adr: true`. Exception (owner 2027-01-01): dated lines appended to `docs/decisions.md` on the board branch need no flag.
 - Nothing else. BACKLOG, CHANGELOG, INDEX, OWNERS and the STATUS block are generated at merge from the cards; make the cards true, never hand-edit those.
 - One owner per card: while a card is In Progress or Queued you do not touch its file.
 

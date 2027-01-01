@@ -1,6 +1,7 @@
 # The Proving Ground: scenarios that play the real bot and read the game
 
 > status: current (card provingground, 2026-11-19). Source: the design review `docs/design/fable-review-2026-11-19/` (05 section 5, 06 R1 and R2) and the owner's decision of 2026-11-19 to build it first. Tags: V verified (command or test named), S secondary, U unverified. Nothing here changes bot behaviour or the merge gate.
+> Reading note 2027-01-01 (owner): until the lane-lab card splits the ledger tag, "CHEATED SETUP" below means GENERATED-or-CHEATED (an impossible setup, or one that handed over the quantity under test, is CHEATED; a realistic one on a clean run is generated and counts for what its scenario measures). Definition: GLOSSARY CHEATED, docs/decisions.md section 2027-01-01, question 1.
 
 ## 1. What it is
 

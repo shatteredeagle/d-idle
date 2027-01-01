@@ -1,6 +1,7 @@
 # Contracts after OpenSpec: design
 
 > status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5 of `docs/process/openspec-removal-plan.md`; where it disagrees with that plan it says so. Tags: V = read or run in this worktree (file:line), S = secondary (read in another doc), U = unverified.
+> Note 2027-01-01: this is a dated design proposal (2026-11-04). The guard-rule lines below follow AGENTS.md, which carries the coordinator exception for dated decisions.md lines.
 
 ## 0. Decisions in one screen
 
@@ -90,7 +91,7 @@ I recommend AGAINST the brief's `last_reconciled` date with an age limit: for a 
 - How: edit `docs/contracts/<id>.md` in the same branch and PR as the code or judge change. No delta file, no apply step: what merges is in force. The commit message names the task (`Change: <card>` trailer as today).
 - User go: a line whose `Source:` is a user decision, and every row of a `## Numbers` table (3.4), changes only when the brief says the user approved it; the new `Source:` cites that date. This is the old "gate numbers need the user" rule, now on the line instead of in a delta.
 - Review: the merger shows contract diffs in the merge summary (ops `merge.sh`, one `git diff --stat -- docs/contracts/` line); no extra gate.
-- Guard rule unchanged: agents never edit `docs/adr/*`, `GLOSSARY.md`, `docs/decisions.md` unless the brief names the file. Contracts are NOT under the guard rule (too many routine edits); the user-go rule above covers the numbers that matter.
+- Guard rule as in AGENTS.md (coordinator exception of 2027-01-01 for dated decisions.md lines): agents never edit `docs/adr/*`, `GLOSSARY.md`, `docs/decisions.md` unless the brief names the file. Contracts are NOT under the guard rule (too many routine edits); the user-go rule above covers the numbers that matter.
 - Not yet in force (a design for deferred work): `docs/contracts/proposed/<card>.md`, `status: proposed`, written as the full requirement text it would become; folded into the main file by the PR that implements it.
 
 ### 3.4 Numbers: contracts, knobs, judges and records

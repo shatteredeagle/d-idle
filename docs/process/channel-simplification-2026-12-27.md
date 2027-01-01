@@ -1,6 +1,7 @@
 # Do we need separate rc and stable release channels? (2026-12-27)
 
 > status: analysis for the owner, docs only (card chanchk, TASK-75981). Nothing was changed, tagged, pushed or published; `gh` was used read-only. Tags: V = read in the named file:line or run command this session, U = not shown. Context: 0.1.11 ships as rc ([cut-0.1.11-checklist](cut-0.1.11-checklist.md)); promotion mechanics in [didle-promote-rc-to-stable](didle-promote-rc-to-stable.md).
+> Decision note 2027-01-01 (owner popups 2026-12-27, recorded by the audit): 0.1.11 ships on channel rc as a GitHub pre-release; option B is chosen (user-facing label "preview", wire value stays rc, publish-time check that isPrerelease equals release.json prerelease). OPEN point (audit Q23): whether separate rc and stable channels are needed at all stays an owner doubt, not decided.
 
 ## Short answer
 

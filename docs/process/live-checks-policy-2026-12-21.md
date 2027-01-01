@@ -6,6 +6,7 @@
 
 - A merged card that changes how the bot plays stays in Verify with a row in `docs/live-checks.md`, even when every box is ticked.
 - "Plays" means the card's `owns:` has a path under `internal/bot`, `internal/combat`, `internal/nav`, `internal/town`, `internal/pickit`, `internal/plan` or `internal/game`.
+- A drill on a generated setup may close a play-mechanism card as mechanics proof ("mechanics proof, regression test"); outcome claims still need a live arm (owner 2027-01-01, docs/decisions.md section 2027-01-01, Verify protocol).
 - Every other all-ticked card closes Done.
 - A card with an open box keeps the old behaviour: the open live box becomes a row, and the card stays Verify or closes as before.
 

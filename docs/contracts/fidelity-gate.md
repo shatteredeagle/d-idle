@@ -12,6 +12,8 @@ adr: [0009, 0015]
 ---
 # Fidelity gate contract
 
+> status note 2027-01-01: the A:B verdict is replaced by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)); this contract stays as the record of the statistical gate. Source lines and Numbers are unchanged.
+
 ## Purpose
 How far the d2d backend may differ from the original game before its statistics stop being trusted: the replicated soak compares the same character and bot on both backends. Source: plan-v2 section 11 and 11.5, docs/d2d-soak.md (harness and pass rule), docs/d2d-fidelity.md, docs/d2d-gaps.md.
 
@@ -75,6 +77,8 @@ A replicated-soak FAIL SHALL count against d2d only when the same bot build's or
 
 ### Requirement: Late baseline
 The late baseline (`baselines-late.json`) SHALL hold at least 5 runs of a throwaway character cheat-levelled to clvl 12 and carrying the M1 kit on hidden d2d, with every cheat recorded in the cheat ledger, and SHALL gate only xp_per_hour and kills_per_hour; deaths and gold MUST NOT be judged against it. Source: user decision D5, 2026-10-31 (docs/roadmap.md); d2-sme 2026-10-31; docs/cheats.md. Reconciled 2026-11-04 (source: 2026-11-04-m2-latebase).
+
+> Note 2027-01-01 (owner, audit answer Q1 c): a written level hands over the quantity, so the late baseline may gate kills_per_hour but not xp_per_hour. Prose note only; the requirement text and Source above are unchanged until the owner approves a contract edit.
 
 #### Scenario: Clvl 12 run judged against the late baseline
 - **WHEN** a clvl 12 d2d set is compared with the late baseline

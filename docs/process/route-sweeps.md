@@ -1,6 +1,7 @@
 # Standing route sweeps: prove every Act 1 and Act 2 quest and area
 
 > status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S = derived or offline, U = not shown. The coverage matrix is generated: [route-coverage-2026-12-04](../research/route-coverage-2026-12-04.md). The first run is [route-sweep-first-2026-12-04](../probes/route-sweep-first-2026-12-04.md). Rules that bind a measuring card: [variable-control](variable-control.md) and [labels-and-claims](labels-and-claims.md).
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01).
 
 ## 1. What it is for, and what it is not
 The long 24 to 72 hour soaks start only after Act 2 is proven. The sweeps prove it a stretch at a time, every night, on many fresh seeds, and keep a trend: navigation errors, quest bugs (a step stalled, a hold refused, a hand-in failed, the board never started the chunk), parks and stalls. A kill of the boss is the goal of a boss segment; deaths and potions do not matter, behaviour failures do (memory d2-solid-build-definition).

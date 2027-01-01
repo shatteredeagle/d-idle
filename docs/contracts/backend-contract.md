@@ -10,6 +10,8 @@ enforced_by:
 ---
 # Backend contract
 
+> status note 2027-01-01: the A:B verdict is replaced by per-rule differentials ([ADR 0023](../adr/0023-fidelity-by-rule-differentials.md)); this contract stays as the record of the statistical gate. Source lines and Numbers are unchanged.
+
 ## Purpose
 The seams that keep decision code backend-agnostic, so the same bot runs on the original Game.exe (Wine, /proc/pid/mem reads, input injection) and on the d2d reimplementation (control socket), and what each backend must provide. Source: docs/decisions.md 2026-10-30 rule 1, docs/d2d-backend.md, docs/d2d-bot.md, docs/d2d-wire.md (when merged). Product and oracle (user, 2026-11-04): d2d is the product (native, no Wine); the original Game.exe is the fidelity oracle that the A:B comparison measures d2d against.
 

@@ -95,6 +95,8 @@ Lab runs SHALL be niced (10), refuse above load 45 or under 15 GB free disk, and
 ### Requirement: Big run warning
 A BIG RUN (more than one new game or d2d instance at once, over 2 cores for over 30 minutes, or any multi-hour soak) SHALL be announced by the coordinator in chat and MUST start after 5 minutes unless the user replied hold or no; silence means go. The dispatch agent re-checks `tools/capacity.sh` before starting and aborts only on NO. Other work SHALL NOT wait for the user. Source: user decision 2026-10-30.
 
+> Superseded 2027-01-01 (owner, audit answer Q16): the big-run announcement rule goes; lab arms have no load gate. The coordinator's worker-pull caps and the CPU reserve stay as resource management. Prose note only; the requirement and its Source line are unchanged until the owner approves a contract edit.
+
 #### Scenario: Silence
 - **WHEN** the warning was sent and 5 minutes pass without a reply
 - **THEN** the run starts, after a final capacity check that is not NO

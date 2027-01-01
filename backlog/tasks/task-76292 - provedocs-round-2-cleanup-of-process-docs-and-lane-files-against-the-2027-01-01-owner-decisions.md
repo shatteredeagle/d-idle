@@ -1,0 +1,41 @@
+---
+id: TASK-76292
+title: 'provedocs: round 2 cleanup of process docs and lane files against the 2027-01-01 owner decisions'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2027-01-01T18:37:00Z'
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 69562000
+card: "provedocs"
+serves: "infra"
+no_milestone: "owner decision cleanup"
+branch: agent/provedocs
+lane: next
+verified: U
+owns:
+  - "docs/process"
+  - "docs/contracts"
+  - "lanes"
+  - "backlog/tasks"
+result: "Applied the 2027-01-01 audit findings for process docs, contracts prose, lane files and two cards (docs only, not verified live). Owns widened to: docs/process, docs/contracts, lanes, backlog/tasks. Open points: Q9 shim list, Q15, Q21, Q23, Q12/Q18/Q20 (records worker), #1245 question."
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 S1 findings in process docs, lane files and task cards applied
+- [x] #2 S2 and S3 findings for process docs and contracts applied
+- [x] #3 Owner questions left open and listed in the result
+<!-- AC:END -->

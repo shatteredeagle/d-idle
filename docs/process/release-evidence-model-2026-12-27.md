@@ -1,6 +1,8 @@
 # Release evidence model: carry forward, mark STALE, re-run cheaply (2026-12-27)
 
 > status: design proposal, card relevmodel (TASK-75996). Docs only: no gate, script or `release/` change. Tags: V = read or computed from a file named here, S = secondary (a doc or the lane lead says so), U = unverified. Owner framing (2026-12-27): evidence that cleared once is assumed to clear again; suspicion marks it STALE and queues a low-priority re-run.
+> Adoption note 2027-01-01: the G1 states MET, STALE and MISSING are adopted (STALE: a release candidate warns, a stable blocks; owner popup 2026-12-27, `release/gates.json`); the caps (2 releases or 14 days) and the tiers remain a proposal.
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01).
 
 ## 1. Why: whole-game testing per class per release does not scale
 

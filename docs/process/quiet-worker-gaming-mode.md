@@ -7,7 +7,7 @@
 `tools/gaming-mode on|off|status` creates or removes one flag file (`$D2_GAMING_FLAG`, default `${XDG_RUNTIME_DIR:-$HOME/.cache}/d2-gaming-mode`; the runtime dir is cleared at reboot). The non-essential user units skip while it exists, through a drop-in `ExecCondition=/bin/sh -c '! test -e %t/d2-gaming-mode'` (exit 1 is a clean skip, not a failure):
 d2-backlog-drift, d2-pg-ledger-pull, d2-vaultsync, d2-vaultsync-drift, d2-tmpjanitor, d2-gocache-trim, d2-autodeploy.
 
-Never quieted: the merge queue and coordinator watchdogs (they keep the loop alive) and the nightly runs. `tools/night-precheck.sh` shows a WARN row `gaming mode off` when the flag exists, so it is not forgotten at night.
+Never quieted: the merge queue and coordinator watchdogs (they keep the loop alive) and the nightly runs. This flag is the mechanism of the owner rule "stop for a game or the owner at the desktop" (docs/decisions.md section 2027-01-01). `tools/night-precheck.sh` shows a WARN row `gaming mode off` when the flag exists, so it is not forgotten at night.
 
 `tools/gaming-mode dropins [DIR]` prints the drop-ins, or writes `DIR/<unit>.service.d/10-gaming-mode.conf`. The units live outside the repos (`~/.config/systemd/user`), so applying is a deliberate step: write the drop-ins there and `systemctl --user daemon-reload`. Not guarded (U, not worth it): the stream control service's `pgrep` polling.
 

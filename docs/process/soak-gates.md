@@ -12,7 +12,7 @@ An 8 h soak is an endurance test. It must never be the first test of the configu
    tools/labmac.sh run --host m4 --ttl 5400 run -id app.preset-fresh-andariel -class Paladin -seed 5300 -parallel 1
    tools/labmac.sh run --host m4 --ttl 5400 run -id app.preset-fresh-andariel -class Sorceress -seed 5301 -parallel 1
    ```
-   (the same `labmac.sh run ... run -id ROW -class C -seed S` shape as `tools/provingground/levelfresh.sh`; add seeds 5302, 5303 for a 4-seed read.) GREEN = `boss_killed Andariel`, `writes after start: 0`. What the row does NOT prove: the vault knobs and `items.ladderRunewords` are inert in the lab (measured runs force the vault knobs off, `--vault-pay` is refused under lockstep, the lab runner passes no `--ladder-runewords`), and U: whether the quest board starts chunks by itself in a scenario run without `--ladder`; if no quest has started by game minute 30 of the first run the row needs the board harness first.
+   (the same `labmac.sh run ... run -id ROW -class C -seed S` shape as `tools/provingground/levelfresh.sh`; add seeds 5302, 5303 for a 4-seed read.) GREEN = `boss_killed Andariel`, `writes after start: 0`. What the row does NOT prove: the vault knobs and `items.ladderRunewords` are inert in the lab (measured runs force the vault knobs off, `--vault-pay` is refused under lockstep, the lab runner passes no `--ladder-runewords` in `tools/provingground`, checked by grep 2027-01-01; UNVERIFIED for the d2d start path; owner 2027-01-01: ladder runewords are ON everywhere, so this is a gap to close, not a policy), and U: whether the quest board starts chunks by itself in a scenario run without `--ladder`; if no quest has started by game minute 30 of the first run the row needs the board harness first.
 3. **The soak, with tripwires.** `tools/macsoak.sh` (the Mac and the Linux soak; the Windows script in the ops repo should copy the table) evaluates progression checkpoints in the sampler and aborts the soak at the first miss: `didle stop`, logs copied, `verdict.txt` written with an `ABORTED by tripwire` line, exit 3. A missing input is a FAIL, never UNKNOWN. `--verdict-only DIR` re-judges a folder with the same checkpoints (criterion `8-tripwires`).
 
 | Checkpoint | Elapsed | Must hold (all read from `samples.log`) |
@@ -28,13 +28,12 @@ Thresholds are one table at the top of `tools/macsoak.sh` (`TRIP_*`, environment
 
 ## Two verdict rules (2026-12-10)
 
-- **Shipped-config soak (`TRIP_SHIPPED=1`) passes on a clean park.** The hero parks at the first player-owned wall (`Parked: waiting for you`, the `playcap ... parked=true` sample lines) with no crash, memory, disk or death problem. Progression (clvl, Blood Raven, the h4 and h8 floors) is judged only on the stand-in soak (`DIDLE_DEV=1` with taps, `TRIP_SHIPPED=0`). Source: owner decision 2026-12-10 ("Parks cleanly"). V: `tools/macsoak.sh` header and `tripeval` already implement it.
-- **Stand-in h4 clvl floor (10 at 4 h) is record-only.** A miss prints a warning and a `NOTE record-only: h4: ...` on the verdict line; crash, stall, memory, deaths, disk, the h4 area check and the final h8 floor (clvl 14 at 8 h) still FAIL. Source: coordinator choice 2026-12-10 (not an owner decision), reason: two rc builds both reached clvl 9 at 4 h (#2624, #2625). V: `tools/macsoak.sh` on branch `agent/soakh4`, commit 642acb2c7 (read, not run here); until it merges the table above still shows the hard h4 floor.
+- Shipped-config clean park and the record-only stand-in h4 floor: see `docs/contracts/soak-gates.md` (canonical; the process copy was removed 2027-01-01 to stop drift; the h4 floor is record-only there).
 
 ## Not done here
 - Tests: `bash tools/macsoak_test.sh` (synthetic samples, one pass and the fail cases per checkpoint, plus a live-loop abort against a fake bundle).
-- The Windows 8 h soak is not a hard gate for the stable release; only the Windows smoke (`tools/winsoak.sh smoke`, release gate G4) is required (owner 2026-12-10).
+- Windows 8 h soak: see `docs/contracts/soak-gates.md` (owner 2026-12-10).
 - The Windows and ops-repo soak scripts are not changed (not in this repo); copy the `TRIP_*` table and `tripeval` from `tools/macsoak.sh`.
 - Not run: the app-preset row (needs the lab host) and the tripwires against a real bundle (the field names `auto-alloc: clvl`, `"msg":"zone entry"` with `merc` and `def`, and the engine argv are V on the 12-09 soak's bot.log; the argv grep is U on macOS).
 
-- Baseline note (2026-12-16, coordinator): baselines taken up to 2026-12-16, including the 12-16 earned Andariel drain (deaths 41/37, boss-run 44/36), ran with `items.ladderRunewords` 0. From the merge of ladderrw on, d2d starts get `--ladder-runewords` unless a scenario sets the knob to 0; a comparison across that line must say so.
+- Baseline note (2026-12-16): see docs/process/run-labels.md section 6 (canonical). Owner 2027-01-01: ladder runewords are ON everywhere, second look at the 2026-12-17 pins open.

@@ -32,8 +32,10 @@ You are the lead of the decomp lane. Start the session at this lane's worktree r
 - Never open issues, never post comments outside CodeRabbit threads on our open PRs, never label; pull d2d findings from `docs/upstream/pack-inventory-*.md` and new decomp traces.
 
 ## Free cycles and CodeRabbit (owner 2026-12-23)
+- Focus (owner 2026-12-25, audit answer Q10): Act 2 to 5 fidelity research is outside the 2026-12-14 freeze (the freeze bars bot-lane Act 3 to 5 chains); the fork rebase is the lane's priority; the lane never idles (a pipeline of 2 to 4 packs).
+- Counting: every open PR of the owner account counts toward the cap of 5 (audit answer Q2, 2027-01-01), as `gh pr list --author @me` shows.
 - Free cycles: while fewer than 5 of our PRs are open the lane never idles; it keeps pulling and producing decomp work.
-- CodeRabbit: it resolves and responds to ALL CodeRabbit reviews on its PRs automatically: fix what is right, reply to each comment, resolve a thread only when CodeRabbit agrees.
+- CodeRabbit: it resolves and responds to ALL CodeRabbit reviews on its PRs automatically: fix what is right, reply to each comment, resolve and respond to all of them (the owner's words 2026-12-23; the narrower "resolve only when CodeRabbit agrees" was a recording choice, audit answer Q3 accepted 2027-01-01).
 - Humans and issues: it never replies to a human's comment (alert the coordinator); new issues and other GitHub comments still need the owner's go.
 
 ## Independence (owner 2026-12-17 18:05, relayed by the coordinator)

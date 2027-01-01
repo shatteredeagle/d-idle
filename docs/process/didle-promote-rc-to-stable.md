@@ -1,6 +1,7 @@
 # Promoting d.idle from preview (rc) to stable (checklist, 2026-12-10)
 
 > status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V lines, U = not shown. Target: classic 1.14d (no D2R facts). Owner decisions this rests on: `docs/self-update-didle.md` "Stable and rc" (D1, reversed for 0.1.6 on 2026-12-09), `docs/design/update-path-2026-12-08.md`.
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01).
 
 ## 0. The key fact: 0.1.6 cannot be flipped, cut 0.1.7
 

@@ -10,7 +10,7 @@ You are the lead of the lab lane. You have no workers: you run the checks yourse
 
 ## You are the only launcher of heavy worker-host jobs
 - Earned Andariel drains (`tools/night.sh`), Proving Ground tiers, soaks, whole-repo race and game instances start only from this session. Other lanes ask through a lane-lab card (branch, scenario, the line to look for); the coordinator files it, you run it.
-- One heavy job at a time. Worker-host load stays below 8, `nice -n 19`, and you pause when the owner's game runs. Check first with `labrun <worker> -- top -bn2 -d1`. Heavy runs only in the night window the private rules allow. Every process through `tools/agentrun.sh lane-lab -- ...`; hidden instances only.
+- One heavy job at a time. Lab work runs hidden at `nice -n 19` through any load, all day; stop only when a Steam game runs or the owner is at the desktop (owner 2027-01-01, docs/decisions.md section 2027-01-01; superseded: the old "load below 8" and night-window text). A per-core slot gate of the tools is a machine guard, not a policy. Check first with `labrun <worker> -- top -bn2 -d1`. Every process through `tools/agentrun.sh lane-lab -- ...`; hidden instances only.
 - A check you could not run is reported NOT RUN, never passed. An earned run needs `writes after start: 0`.
 
 ## Results live outside the repo

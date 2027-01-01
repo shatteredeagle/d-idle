@@ -45,7 +45,7 @@ Safety argument: the ratchet protects board tidiness, not the build, tests or le
 ## How lanes keep their cards clean
 
 - A card is closed by the lane that owned it, in the same branch or the next one: tick the boxes, fill `result:`, `evidence:`, `verified:`. Leaving it Verify with all boxes ticked is a finding.
-- A Verify card carries `live_check:` (the command, drill or scenario that closes it) or `controls:` (docs/process/variable-control.md). No Verify card without one.
+- A Verify card carries `live_check:` (the command, drill or scenario that closes it) or `controls:` (docs/process/variable-control.md). No Verify card without one. A `verify_by` tag with `proof:` satisfies this rule (docs/decisions.md section 2027-01-01, Verify protocol); `live_check:` or `controls:` is still required for cards without `verify_by` until enforcement stage 3.
 - No card without a `lane-*` label; the label matches the lane of `owns:`.
 - A dependency on a Done, Deferred or missing card is removed in the same edit that closes or defers its root.
 - Park with `lane: parked` plus `lane_note`; ask the owner with `lane: waiting-owner` plus a `lane_note` that is the question.

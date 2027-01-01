@@ -22,7 +22,7 @@ Every contract starts with a YAML header: `id` (the file name), `goal` (G-A..G-F
 
 ## Changing a contract
 
-Edit the file in the same branch as the code that changes the behaviour; no delta file, no apply step. A line whose `Source:` is a user decision changes only with the user's go, cited on the line with its date. The guard rule for `docs/adr/*`, `GLOSSARY.md` and `docs/decisions.md` is unchanged.
+Edit the file in the same branch as the code that changes the behaviour; no delta file, no apply step. A line whose `Source:` is a user decision changes only with the user's go, cited on the line with its date. The guard rule for `docs/adr/*`, `GLOSSARY.md` and `docs/decisions.md` is as in AGENTS.md (coordinator exception of 2027-01-01 for dated decisions.md lines).
 
 ## History
 

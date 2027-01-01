@@ -1,6 +1,7 @@
 # The nightly Proving Ground job (card pgnightly, TASK-754)
 
 > status: repo side done 2026-11-27, scheduler side open (private ops repo). Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 3.2, 4.4, 4.6; ADR 0027 items 2 and 4 (owner answers Q2 and Q4). Handoff list for the ops side: `docs/probes/pg-nightly-earned-handoff-2026-11-27.md`.
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01). Code guards still refuse daytime runs until an ops or lane-lab card changes them (`nightly.sh --exec` exit 75 outside the window, the window and 3-job cap in `tools/provingground/nightly.json`; UNVERIFIED that such a card exists).
 
 ## What the repo holds
 
