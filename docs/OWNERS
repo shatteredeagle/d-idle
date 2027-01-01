@@ -203,6 +203,7 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
+docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
@@ -299,6 +300,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguard.go  credit-runner  portalcast
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
@@ -433,6 +435,7 @@ internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
 internal/scenario/corpseseed.go  credit-runner  corpsebody

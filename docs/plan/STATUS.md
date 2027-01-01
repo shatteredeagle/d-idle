@@ -379,6 +379,7 @@
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
 | corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go` | - |
+| portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -423,14 +424,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 66b4cd488d 12-31 20:27 `Merge agent/portalcast: Merge branch 'main' into portalcast` (portalcast)
+- 3388397831 12-31 20:26 `Merge branch 'main' into portalcast` (-)
+- 755c4168c1 12-31 20:13 `Merge agent/opanim: Merge branch 'main' into opanim` (opanim)
+- 1e3d3019ed 12-31 20:11 `Merge branch 'main' into opanim` (-)
+- 4cb075e604 12-31 20:02 `Merge agent/ammomulti: Merge branch 'main' into ammomulti` (ammomulti)
+- c2caadd3a6 12-31 20:01 `Merge branch 'main' into ammomulti` (-)
+- eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
+- 9622edf374 12-31 19:42 `Merge branch 'main' into bossaura` (-)
 - 965e4ec511 12-31 19:28 `Merge agent/immcap: Merge branch 'main' into immcap` (immcap)
 - 95284b246c 12-31 19:26 `Merge branch 'main' into immcap` (-)
-- ffd17889f4 12-31 19:15 `Merge agent/rowdesign3: Merge branch 'main' into rowdesign3` (rowdesign3)
-- 0a3c743c15 12-31 19:13 `Merge branch 'main' into rowdesign3` (-)
-- 432e5e6b98 12-31 18:51 `Merge agent/barbmana2: Merge branch 'main' into barbmana2` (barbmana2)
-- c8290e7675 12-31 18:49 `Merge branch 'main' into barbmana2` (-)
-- 84d91422cc 12-31 18:31 `barbmana2: merge origin/main` (-)
-- 1b4d054269 12-31 18:31 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
-- 375270d76e 12-31 18:30 `Merge branch 'main' into bandhealth` (-)
-- 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
 <!-- statusgen:end -->
