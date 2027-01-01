@@ -1,7 +1,7 @@
 ---
 id: TASK-76265
 title: 'sme98: findings-2 line 98, Strafe is built in d2d (fix stale clause)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T01:52:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/sme/d2decomped-findings-2.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 02:11'
 ---
 
 ## Description
