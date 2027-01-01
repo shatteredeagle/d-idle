@@ -21,7 +21,7 @@ verified: offline
 partial: true
 partial_reason: "box 3 needs a Proving Ground scenario: no merc_dead setup verb and no pack spawn exist (docs/mercchurn.md); the earned Barbarian arm is the live check"
 result: "Verified offline, not live; merged, not verified live. combat.mercLeaveGate (1, ON): the merc-down leave portals only at life <= crowdDrinkPct or with no healing/rejuvenation potion in the belt (also changes Sorceress/Paladin at 66+ percent with a potion; knob 0 restores). combat.mercLeaveHoldSec (0) and combat.crowdDrinkFirstN (0) default off; Barbarian rows in classdata profiles.json set 60 and 4. Tests Barbarian + Sorceress in internal/combat. No Proving Ground scenario built (see partial_reason). measures: none yet (att4 baseline: 84 guard entries on seed 129561, median life 89 percent, 12 potions, spent 0)."
-evidence: "go vet + go test -p 1 ./internal/combat ./internal/env green; TestMercDownLeaveLifeGate, TestMercDownLeaveHold, TestCrowdDrinkFirst, TestSafetyRulePortalFirst; prequeue --prove line in the report; docs/mercchurn.md"
+evidence: "go vet + go test -p 1 ./internal/combat ./internal/env green; TestMercDownLeaveLifeGate, TestMercDownLeaveHold, TestCrowdDrinkFirst, TestSafetyRulePortalFirst; prequeue --prove: proof: fail-before/pass-after; docs/mercchurn.md"
 owns:
   - "internal/combat/mercfield.go"
   - "internal/combat/mercfield_test.go"
