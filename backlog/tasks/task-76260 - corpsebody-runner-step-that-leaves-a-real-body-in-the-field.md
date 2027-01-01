@@ -29,6 +29,12 @@ owns:
   - "internal/scenario/setup.go"
   - "internal/scenario/scenario.go"
   - "internal/scenario/corpseseed.go"
+  - "internal/scenario/bodydeath.go"
+  - "internal/scenario/bodydeath_test.go"
+  - "cmd/d2scenario/body.go"
+  - "cmd/d2scenario/body_test.go"
+  - "tools/provingground/scenarios/corpse.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
