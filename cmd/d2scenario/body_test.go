@@ -89,3 +89,18 @@ func TestKillAtBodyFails(t *testing.T) {
 		}
 	}
 }
+
+func TestKillAtBodyStaysDead(t *testing.T) {
+	plan := scenario.BodyPlan{Area: 4, Value: 1000, Dead: true}
+	f := &fakeBody{area: 4, items: 3}
+	seed, err := killAtBody(context.Background(), f, plan, filepath.Join(t.TempDir(), "l.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f.escs != 0 || strings.Join(f.lines, ",") != "debug die" {
+		t.Errorf("a dead hand-over sends only the death: escapes %d verbs %v", f.escs, f.lines)
+	}
+	if seed.Area != 4 || seed.X != 157 || seed.Y != 103 || seed.Value != 1000 {
+		t.Errorf("seed %+v", seed)
+	}
+}

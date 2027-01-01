@@ -19,7 +19,7 @@ branch: agent/corpsebody
 lane: next
 verify: live
 verified: U
-result: "merged-not-verified-live: pre.body (cmd/d2scenario/body.go killAtBody, internal/scenario/bodydeath.go) kills the hero in the field with worn gear via debug die, respawns with Escape, writes the purse after the respawn and seeds deaths.json from debug corpses; corpse.stonyfield.death-retrieve uses it (spawn, life_pct and the character-died assert dropped, retrieval asserts and supplies unchanged); owns widened to corpse.json and setup-played.tsv; fake-backend tests with Sorceress and Paladin; the live run (AC2 lethal die, AC4) is lane-lab"
+result: "merged-not-verified-live; round 2 (corpsebody2): pre.body respawn:false leaves the hero dead at the handover (runner writes debug die last, after the self-check; purse written before the death; deaths.json still seeded from debug corpses so the bot recovers it as the older gear record); corpse.stonyfield.death-retrieve uses respawn:false, retrieval asserts unchanged; round 1 respawn path kept; tests with Sorceress and Paladin; the live run (AC2, AC4) is lane-lab"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "corpse.stonyfield.death-retrieve ends GREEN with a true equip delta on Sorceress 12 and Paladin 11 (run.sh -id ROW -class C -seed S -parallel 1)"
