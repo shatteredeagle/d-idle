@@ -84,7 +84,7 @@ type Fighter struct {
 	imu           sync.RWMutex                  // guards ignores: IsIgnored runs on the ether goroutine, the fight loop writes (reach.go)
 	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
 	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
-	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	stagedLine    atomic.Int32                  // the live boss run's chicken line from its encounter row, 0 when no boss run is live (SetStaged)
 	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
 	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
 	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
@@ -362,7 +362,11 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	in.Softcore = !f.hardcore.Load()
 	in.Walking = f.walking.Load()
-	in.Staged = f.staged.Load() && f.e.Tune.Boss.Behaviour != 0
+	if line := int(f.stagedLine.Load()); line > 0 && f.e.Tune.Boss.Behaviour != 0 {
+		// a live boss run: the same ladder, with the encounter row's leave line in place of the field line (no write to the shared knob)
+		in.Staged = true
+		in.Tune.ChickenPct, in.Tune.ChickenHellPct = line, line
+	}
 	in.Quest = f.questCrowd.Load()
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(t.CrowdAdjacent))
 	in.Arrival = f.arrivalCrowd(p, hs)
@@ -380,7 +384,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
+	if snap.Inventory != nil && !f.portalBackedOff() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	if t.LeaveTime != 0 {
@@ -538,9 +542,10 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	return nil
 }
 
-// SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
-// boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
-func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+// SetStaged says a boss run with its staging portal is live and gives the encounter row's chicken line (percent); 0 says no boss
+// run is live. The survival ladder stays on either way and reads the line (card stagedladder); it is also the switch of the
+// retreat line (SetStagedYield).
+func (f *Fighter) SetStaged(chickenPct int) { f.stagedLine.Store(int32(chickenPct)) }
 
 // SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the profile's
 // safety rule is then read through SafetyRule.ForMode. Rows without a modes.hardcore block are unchanged.
@@ -588,7 +593,7 @@ func (f *Fighter) killPath() string {
 func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
 
 // Staged reports SetStaged.
-func (f *Fighter) Staged() bool { return f.staged.Load() }
+func (f *Fighter) Staged() bool { return f.stagedLine.Load() > 0 }
 
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
