@@ -164,3 +164,34 @@ func TestPGPageBlockedAndBrokenStates(t *testing.T) {
 		}
 	}
 }
+
+// A cell whose judged runs are all CHEATED or IMPOSSIBLE is flagged; one SETUP run lifts the flag; BLOCKED runs do not
+// decide it; the page carries the newest run date from the ledger.
+func TestPGPageCheatedOnlyFlagAndNewest(t *testing.T) {
+	recs := []LedgerRecord{pgRec("a.x", "Paladin", 11, 1, Green, "a", "c1", SetupCheated, "main"),
+		pgRec("a.x", "Paladin", 11, 2, Red, "b", "c1", SetupImpossible, "main"),
+		pgRec("a.x", "Paladin", 11, 3, Blocked, "", "c1", SetupSetup, "main"),
+		pgRec("a.x", "Sorceress", 11, 4, Green, "a", "c1", SetupCheated, "main"),
+		pgRec("a.x", "Sorceress", 11, 5, Green, "a", "c1", SetupSetup, "main"),
+		pgRec("a.y", "Paladin", 11, 6, Blocked, "", "c1", SetupCheated, "main")}
+	p, err := BuildPGPage(recs, nil, pgTiers, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, c := range p.Cells {
+		got[c.Scenario+"/"+c.Class] = c.CheatedOnly
+	}
+	if !got["a.x/Paladin"] || got["a.x/Sorceress"] || got["a.y/Paladin"] {
+		t.Fatalf("cheated-only: %v", got)
+	}
+	d := PGStatusDoc(p)
+	for _, want := range []string{"| a.x | Paladin |", CheatedOnlyFlag + " |", "Cheated-only rows: 1 of 3", "Newest run in this view: 2026-11-21"} {
+		if !strings.Contains(d, want) {
+			t.Errorf("missing %q in\n%s", want, d)
+		}
+	}
+	if strings.Count(d, CheatedOnlyFlag+" |") != 1 {
+		t.Errorf("exactly one flagged row:\n%s", d)
+	}
+}

@@ -39,13 +39,19 @@ type PGCell struct {
 	Stability string `json:"stability"`
 	// State is what the page shows: the stability, or PGBlocked when the latest run is BLOCKED (nothing was judged), or
 	// PGBroken when that BLOCKED run follows a GREEN one of the same seed (it worked and now cannot even start: an alarm).
-	State   string  `json:"state"`
-	Latest  PGRun   `json:"latest"`
-	Runs    int     `json:"runs"`
-	Blocked int     `json:"blocked"` // BLOCKED runs among Runs: reported, never stability evidence
-	Flips   int     `json:"flips"`
-	History []PGRun `json:"history"`
+	State   string `json:"state"`
+	Latest  PGRun  `json:"latest"`
+	Runs    int    `json:"runs"`
+	Blocked int    `json:"blocked"` // BLOCKED runs among Runs: reported, never stability evidence
+	Flips   int    `json:"flips"`
+	// CheatedOnly: the cell has judged runs and every one is CHEATED or IMPOSSIBLE, so it cannot count toward stable
+	// (mechanics evidence only). BLOCKED runs are not judged and do not decide it.
+	CheatedOnly bool    `json:"cheated_only,omitempty"`
+	History     []PGRun `json:"history"`
 }
+
+// CheatedOnlyFlag is the marker text the status page shows on a cheated-only row.
+const CheatedOnlyFlag = "cheated-only: cannot count toward stable"
 
 // Page states beside the stability words.
 const (
@@ -62,9 +68,12 @@ func BranchShown(filter, branch string) bool {
 
 // PGPage is the whole page data for one branch filter ("" all branches).
 type PGPage struct {
-	Version string   `json:"version"`
-	Branch  string   `json:"branch"`
-	Cells   []PGCell `json:"cells"`
+	Version string `json:"version"`
+	Branch  string `json:"branch"`
+	// Newest is the start time of the newest run shown (from the ledger, never a clock), so a page that stopped being
+	// regenerated shows it.
+	Newest string   `json:"newest,omitempty"`
+	Cells  []PGCell `json:"cells"`
 }
 
 type pgKey struct{ s, c string }
@@ -92,7 +101,13 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 	cells := map[pgKey]*PGCell{}
 	prev := map[StabilityKey]LedgerRecord{}
 	broken := map[pgKey]bool{}
+	judged := map[pgKey]int{}
+	cheated := map[pgKey]int{}
+	newest := ""
 	for _, r := range ord {
+		if r.Started > newest {
+			newest = r.Started
+		}
 		pk := pgKey{r.Scenario, r.Class}
 		c := cells[pk]
 		if c == nil {
@@ -110,6 +125,12 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 		if counted(r) {
 			prev[sk] = r
 		}
+		if r.Verdict != Blocked {
+			judged[pk]++
+			if r.Setup == SetupCheated || r.Setup == SetupImpossible {
+				cheated[pk]++
+			}
+		}
 		if r.Verdict == Blocked {
 			c.Blocked++
 			broken[pk] = prev[sk].Verdict == Green
@@ -118,9 +139,10 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 		c.Latest = run
 		c.History = append(c.History, run)
 	}
-	page := PGPage{Version: PGPageVersion, Branch: branch, Cells: make([]PGCell, 0, len(cells))}
+	page := PGPage{Version: PGPageVersion, Branch: branch, Newest: newest, Cells: make([]PGCell, 0, len(cells))}
 	for pk, c := range cells {
 		c.Stability = stab[pk]
+		c.CheatedOnly = judged[pk] > 0 && judged[pk] == cheated[pk]
 		if c.Stability == "" {
 			c.Stability = StabilityCandidate
 		}
@@ -208,8 +230,11 @@ func PGStatusDoc(p PGPage) string {
 	default:
 		fmt.Fprintf(&b, "Branch filter: `%s`.\n\n", p.Branch)
 	}
-	nBlocked, nBroken := 0, 0
+	nBlocked, nBroken, nCheated := 0, 0, 0
 	for _, c := range p.Cells {
+		if c.CheatedOnly {
+			nCheated++
+		}
 		switch c.State {
 		case PGBroken:
 			nBroken++
@@ -219,8 +244,12 @@ func PGStatusDoc(p PGPage) string {
 		}
 	}
 	fmt.Fprintf(&b, "BLOCKED now: %d of %d rows (%d `broken`: GREEN before, now not even started).\n\n", nBlocked, len(p.Cells), nBroken)
+	if p.Newest != "" {
+		fmt.Fprintf(&b, "Newest run in this view: %s (from the ledger; if this date is old, the ledger or the regeneration stopped, see docs/process/pg-ledger-ops.md).\n\n", strings.SplitN(p.Newest, "T", 2)[0])
+	}
+	fmt.Fprintf(&b, "Cheated-only rows: %d of %d (every judged run is CHEATED or IMPOSSIBLE; `flag` says \"%s\").\n\n", nCheated, len(p.Cells), CheatedOnlyFlag)
 	b.WriteString("Only a `stable` scenario with a tier other than `none` may gate. `state` is the stability, or `blocked` when the latest run is BLOCKED (not judged), or `broken` when that run follows a GREEN one of the same seed. BLOCKED runs are counted in `blocked` and are never stability evidence. The streak of the stability rule keys on the bot binary hash and the d2d hash, not on the commit. CHEATED and IMPOSSIBLE rows are mechanics evidence only. SETUP-EQUIPPED rows (the fixed gear tier of ADR 0033, `gear_tier=` in the setup tags) are reported as \"kills X wearing the fixed <class>/T<n> kit (setup-equipped)\", never as uncheated, and never speak for a release. `flips` counts same-binary verdict or assertion-digest changes of one seed (flake events).\n\n")
-	b.WriteString("| scenario | class | tier | state | stability | verdict | setup | runs | blocked | flips | D1 | bot | branch | host | latest run |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+	b.WriteString("| scenario | class | tier | state | stability | verdict | setup | runs | blocked | flips | D1 | bot | branch | host | latest run | flag |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 	for _, c := range p.Cells {
 		r := c.Latest
 		bot := r.BotCommit
@@ -231,11 +260,15 @@ func PGStatusDoc(p PGPage) string {
 		if tier == "" {
 			tier = "?"
 		}
-		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s | %s | %d | %d | %d | %s | %s | %s | %s | %s |\n", c.Scenario, c.Class, tier, c.State, c.Stability,
-			r.Verdict, r.Setup, c.Runs, c.Blocked, c.Flips, r.D1, bot, r.Branch, r.Host, r.Run)
+		flag := ""
+		if c.CheatedOnly {
+			flag = CheatedOnlyFlag
+		}
+		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s | %s | %d | %d | %d | %s | %s | %s | %s | %s | %s |\n", c.Scenario, c.Class, tier, c.State, c.Stability,
+			r.Verdict, r.Setup, c.Runs, c.Blocked, c.Flips, r.D1, bot, r.Branch, r.Host, r.Run, flag)
 	}
 	if len(p.Cells) == 0 {
-		b.WriteString("| (no runs recorded) | | | | | | | | | | | | | | |\n")
+		b.WriteString("| (no runs recorded) | | | | | | | | | | | | | | | |\n")
 	}
 	return b.String()
 }

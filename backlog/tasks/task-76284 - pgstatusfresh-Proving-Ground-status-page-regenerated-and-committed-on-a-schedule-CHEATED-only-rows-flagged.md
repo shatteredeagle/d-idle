@@ -19,7 +19,8 @@ branch: agent/pgstatusfresh
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live. Cause: the ledger pull regenerates the page only in a disposable checkout, nothing ever committed it after 2026-12-10. Added status_commit.sh (regenerate+commit on change), cheated-only flag column, newest-run date; page regenerated from the live ledger (461 rows, 392 cheated-only). Ops-repo wiring prepared as text in docs/process/pg-ledger-ops.md, not applied. No streak column added (stability and runs suffice)."
+evidence: "bash tools/provingground/status_doc_test.sh; go test -p 1 ./internal/scenario ./cmd/d2scenario"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "regenerated page on main shows a date after 2027-01-01 and a CHEATED-only flag column"
@@ -32,6 +33,9 @@ owns:
   - "internal/scenario/ledger.go"
   - "internal/scenario/ledger_test.go"
   - "cmd/d2scenario/ledger.go"
+  - "internal/scenario/pgpage.go"
+  - "internal/scenario/pgpage_test.go"
+  - "tools/provingground/status_commit.sh"
 exclusive: []
 contracts: []
 ---
@@ -44,9 +48,9 @@ Coordinator ask 2027-01-01 (owner go): the page holds 375 rows but was last gene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause found and written on the card: why docs/process/proving-ground-status.md was not regenerated and committed after 2026-12-10 (nightly job, board host ledger, status_doc.sh commit step)
-- [ ] #2 The page is regenerated and committed on a schedule (or by the nightly after each batch), with a test; owner-applied steps (timer, workflow, private ops repo) prepared as exact text, not applied
-- [ ] #3 The page marks every scenario/class row whose runs are all CHEATED or IMPOSSIBLE as 'cheated-only: cannot count toward stable'; a per-scenario streak/run count column is added only if the existing stability column is not enough (say which on the card)
-- [ ] #4 Regenerated page committed from the current ledger if reachable, else procedure documented
+- [x] #1 Cause found and written on the card: why docs/process/proving-ground-status.md was not regenerated and committed after 2026-12-10 (nightly job, board host ledger, status_doc.sh commit step)
+- [x] #2 The page is regenerated and committed on a schedule (or by the nightly after each batch), with a test; owner-applied steps (timer, workflow, private ops repo) prepared as exact text, not applied
+- [x] #3 The page marks every scenario/class row whose runs are all CHEATED or IMPOSSIBLE as 'cheated-only: cannot count toward stable'; a per-scenario streak/run count column is added only if the existing stability column is not enough (say which on the card)
+- [x] #4 Regenerated page committed from the current ledger if reachable, else procedure documented
 - [ ] #5 Live check: regenerated page on main shows a date after 2027-01-01 and a CHEATED-only flag column (live check)
 <!-- AC:END -->
