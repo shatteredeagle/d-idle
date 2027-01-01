@@ -545,6 +545,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [epic-class-necromancer.md](epics/epic-class-necromancer.md): epic-class-necromancer: Necromancer playable through Normal (status: OPEN epic, written 2026-11-25. Tags V/S/U as in AGENTS.md. Lab setups are CHEATED (stand-in level, gear):...)
 - [epic-class-paladin.md](epics/epic-class-paladin.md): epic-class-paladin: Paladin playable through Normal (status: OPEN epic, written 2026-11-25. Tags V/S/U as in AGENTS.md. Lab setups are CHEATED (stand-in level, gear):...)
 - [epic-class-sorceress.md](epics/epic-class-sorceress.md): epic-class-sorceress: Sorceress playable through Normal (status: OPEN epic, written 2026-11-25. Tags V/S/U as in AGENTS.md. Lab setups are CHEATED (stand-in level, gear):...)
+- [epic-decisiontree.md](epics/epic-decisiontree.md): epic-decisiontree: one owner per bot decision, deletion first, governance that prevents drift (status: OPEN epic, written 2027-01-03 (owner order 2027-01-02/03: "as deep as possible ... find the systemic root...)
 - [epic-hell.md](epics/epic-hell.md): epic-hell (status: OPEN epic, 2026-11-25, blocked on epic-nightmare. All U.)
 - [epic-merc.md](epics/epic-merc.md): epic-merc (status: OPEN epic, 2026-11-25.)
 - [epic-nightmare.md](epics/epic-nightmare.md): epic-nightmare (status: OPEN epic, 2026-11-25, blocked on epic-normal. docs/nightmare-campaign.md is U (offline only, 400+ commits...)

@@ -1,7 +1,7 @@
 ---
 id: TASK-76376
 title: 'revcards: cards for the phased decision-tree review plan'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T22:03:00Z'
@@ -62,6 +62,7 @@ owns:
   - "backlog/tasks/task-76375 - dtlabprod-measured-runs-use-the-product-configuration-re-baseline.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 22:52'
 ---
 
 ## Description
