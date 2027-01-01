@@ -90,6 +90,7 @@ owns:
   - "docs/upstream"
   - "docs/epics"
   - "docs/MILESTONES.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
