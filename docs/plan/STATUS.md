@@ -428,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60df9255f5 01-01 04:43 `Merge agent/d4gate4fix: Merge branch 'main' into d4gate4fix` (d4gate4fix)
+- d6b667e689 01-01 04:41 `Merge branch 'main' into d4gate4fix` (-)
 - fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
 - 6d28f43c49 01-01 04:26 `Merge branch 'main' into d2botcpu2` (-)
 - a602346cad 01-01 04:18 `Merge agent/corpsecards: Merge branch 'main' into corpsecards` (corpsecards)
@@ -436,6 +438,4 @@
 - 074b74c8cc 01-01 01:46 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
 - db6216e59c 01-01 01:43 `Merge branch 'main' into d4gate4` (-)
 - 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
-- 01cbc4fe90 01-01 00:41 `Merge remote-tracking branch 'origin/main' into agent/startdead` (-)
-- 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
 <!-- statusgen:end -->
