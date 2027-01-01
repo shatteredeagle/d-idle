@@ -122,6 +122,19 @@ func TestDrinkSkipReason(t *testing.T) {
 	if got := drinkSkipReason(in, SafetyNone); got != "potion cooldown" {
 		t.Errorf("cooldown: %q", got)
 	}
+	// card leavefall4: a crowd verdict over an empty belt or a potion on cooldown is not a drink-against-leave disagreement.
+	empty := crowdIn(40, 3, 1, func(i *SafetyInput) { i.Belt = Belt{} })
+	for _, a := range []SafetyAction{CrowdAbandon, CrowdRetreat} {
+		if got := drinkSkipReason(empty, a); got != "no healing potion in the belt" {
+			t.Errorf("%v over an empty belt: %q", a, got)
+		}
+		if got := drinkSkipReason(in, a); got != "potion cooldown" {
+			t.Errorf("%v on cooldown: %q", a, got)
+		}
+		if got := drinkSkipReason(low, a); got != "chose "+a.String()+" first" {
+			t.Errorf("%v with a ready potion: %q", a, got)
+		}
+	}
 }
 
 // cainfix3 F2: a started quest chunk fights a crowd that the plain walk abandons; the quest line is a floor above the

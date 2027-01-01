@@ -639,6 +639,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-verbs.md](lab-verbs.md): Lab verbs: the `--lab-verbs` gate of the private d2d fork (status: current (TASK-42, 2026-11-06). Tags: V = read in the fork commit or run on the worker host, U = unverified.)
 - [leakhunt.md](leakhunt.md): fd growth hunt (agent LEAKHUNT, VERIFIED LIVE on the worker host i3, 2026-10-28)
 - [leavefall3.md](leavefall3.md): leavefall3: crowd episodes with no action, and the potion lines (status: card leavefall3 (TASK-76258), merged not verified live; the lab read is the live check.)
+- [leavefall4.md](leavefall4.md): leavefall4: why crowd episodes stay 0.4 to 0.7 per vh (status: card leavefall4, log read offline (V), one label fix merged not verified live; the lab re-read is the live...)
 - [legit.md](legit.md): Legit hero audit (internal/legit) (status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).)
 - [leveler.md](leveler.md): leveler: points, gear and the leveling loop (agent LEVELER)
 - [levelplan.md](levelplan.md): levelplan: SME-backed leveling changes (2026-11-12) (status: band table superseded by levelplan3.md (level plan v3, TASK-414) for the Paladin; items 1 to 5 stand.)
@@ -715,6 +716,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
 - [portalcast.md](portalcast.md): Portal cast guard: is there a cast term in the exposure? (card portalcast) (status: research note, hero lane, 2026-12-31. Tags: V = read from code or a doc in this tree, S = secondary (a...)
+- [portalcast2.md](portalcast2.md): Portal cast refusals 2.2-3.3 per vh: what is inside the guard (card portalcast2) (status: research note, hero lane, 2027-01-01. Tags: V = read from the arm logs or code, S = secondary, U =...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
 - [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 

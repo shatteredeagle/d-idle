@@ -147,6 +147,7 @@ backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
 backlog/tasks/task-76260*.md  credit-runner  rowdesign
 backlog/tasks/task-76263*  credit-runner  riskmapapply2
+backlog/tasks/task-76282*  credit-runner  barbdualdrill
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -305,6 +306,7 @@ internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/safetylat.go  credit-runner  reflexdrink
 internal/bot/safetylat_test.go  credit-runner  reflexdrink
+internal/combat/  credit-runner  combatcache
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
@@ -533,9 +535,11 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-played.tsv  credit-runner  barbdualdrill
 tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
+tools/provingground/scenarios/barbdualdrill.json  credit-runner  barbdualdrill
 tools/provingground/scenarios/board.json  credit-runner  akararow
 tools/provingground/scenarios/board.json  credit-runner  akararow2
 tools/provingground/scenarios/board.json  credit-runner  pgscen
@@ -555,6 +559,7 @@ tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  barbrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  druidrecert
 tools/provingground/scenarios/manage.json  credit-runner  pgequipfix
+tools/provingground/scenarios/mercdowndrill.json  credit-runner  mercdowndrill
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
 tools/provingground/scenarios/senses.json  credit-runner  rowdesign
@@ -565,6 +570,7 @@ tools/provingground/scenarios/slbossflat.json  credit-runner  slbossflat
 tools/provingground/scenarios/slmanabuf.json  live-agent  slmana-arm
 tools/provingground/scenarios/slrespecrepl.json  credit-runner  slrespecrepl
 tools/provingground/scenarios/stepexec-act2chunks.json  live-agent  padseeddrill
+tools/provingground/scenarios/tiers.json  credit-runner  barbdualdrill
 tools/provingground/scenarios/tiers.json  credit-runner  pgscen
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
