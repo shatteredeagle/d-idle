@@ -18,6 +18,7 @@ branch: agent/namefix
 lane: next
 verified: U
 allow-adr: true
+evidence: "git grep of the 19 old basenames leaves only cards, archive and generated files; go vet and go test -short whole repo exit 0 on the worker host; docs_hygiene no link FAIL except generated INDEX"
 result: "Docs only, not verified live. Renamed 19 dated docs (18 live-rule plus night-runbook) and rewrote references; archived 16 with stubs; banners on stale history docs. Generated files regenerate at merge."
 owns:
   - "backlog/doc-map.json"
