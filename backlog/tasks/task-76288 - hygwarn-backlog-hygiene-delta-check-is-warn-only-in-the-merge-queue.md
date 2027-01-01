@@ -1,7 +1,7 @@
 ---
 id: TASK-76288
 title: 'hygwarn: backlog hygiene delta check is warn-only in the merge queue'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T17:56:00Z'
@@ -30,6 +30,7 @@ owns:
   - "tools/preflight-fold_test.sh"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 18:25'
 ---
 
 ## Description
