@@ -1,7 +1,7 @@
 ---
 id: TASK-76294
 title: 'winopen: code guards honour the open-all-day lab rule (keep the game/desktop stop)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T18:46:00Z'
@@ -34,6 +34,7 @@ owns:
   - "docs/process/pg-ops-pgnightly.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 19:30'
 ---
 
 ## Description
