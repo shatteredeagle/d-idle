@@ -1,7 +1,7 @@
 ---
 id: TASK-76279
 title: 'mercbroke: merc-down leave does not fire a town portal when revive/rehire is unaffordable'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T16:07:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "merged, not verified live: merc-down crowd leave returns SafetyNone when carried+stash gold is under merc.ReviveNeed(ReviveCost(merc level)); skip logged once a minute. Tests: Sorceress and Barbarian."
 evidence: "go test -p 1 ./internal/combat ./internal/merc (TestMercDownLeaveNeedsReviveGold)"
+updated_date: '2027-01-01 16:38'
 ---
 
 ## Description
