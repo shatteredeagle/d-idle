@@ -638,6 +638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [knobs.md](knobs.md): Knobs and settings reference
 - [lab-verbs.md](lab-verbs.md): Lab verbs: the `--lab-verbs` gate of the private d2d fork (status: current (TASK-42, 2026-11-06). Tags: V = read in the fork commit or run on the worker host, U = unverified.)
 - [leakhunt.md](leakhunt.md): fd growth hunt (agent LEAKHUNT, VERIFIED LIVE on the worker host i3, 2026-10-28)
+- [leavefall3.md](leavefall3.md): leavefall3: crowd episodes with no action, and the potion lines (status: card leavefall3 (TASK-76258), merged not verified live; the lab read is the live check.)
 - [legit.md](legit.md): Legit hero audit (internal/legit) (status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).)
 - [leveler.md](leveler.md): leveler: points, gear and the leveling loop (agent LEVELER)
 - [levelplan.md](levelplan.md): levelplan: SME-backed leveling changes (2026-11-12) (status: band table superseded by levelplan3.md (level plan v3, TASK-414) for the Paladin; items 1 to 5 stand.)
@@ -711,6 +712,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [points.md](points.md): Points: stat and skill points are the player's (roadmap R3, agency P0) (status: current (card agencyp0, 2026-11-19). Decision: ADR 0020 (path D, user decision): the player spends every...)
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
+- [portalcast.md](portalcast.md): Portal cast guard: is there a cast term in the exposure? (card portalcast) (status: research note, hero lane, 2026-12-31. Tags: V = read from code or a doc in this tree, S = secondary (a...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
 - [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 

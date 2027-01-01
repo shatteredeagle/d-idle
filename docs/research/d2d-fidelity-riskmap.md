@@ -26,7 +26,10 @@ Status words (S, upstream's own definitions as the page shows them): verified = 
 - unverified (13): all are file formats and drawing (DC6, DCC, DS1 layer order, DT1, `.d2s` layouts, packet names), none is combat. DS1 layer order touches level generation (area `level_layout`).
 - original-bug (40): bugs of the original that d2d matches on purpose (shows the maintainer reproduces quirks); none relevant to a metric on its own.
 - stub (22): uber Mephisto/Baal/Diablo thinks, cube portals, the unreachable ancients: nothing in the Act 1 to 5 Normal farming path.
-- todo (26): relevant to us are "MonItemPercent not read" (drops), "unique monster mods untraced: the thief, the act bosses' deaths" (specials), "seed stand-ins" (same odds, different rolls), "town portal opens 0.6 cells south".
+- todo (26): relevant to us are "MonItemPercent" (drops), "unique monster mods" (specials), "seed stand-ins" (same odds, different rolls), "town portal position".
+  - UPDATE mipct: "MonItemPercent: not a gap; game.exe never reads the table either. Open U: where a monster's worn items go on free." [source docs/research/monitempercent-trace.md; game.exe claims S (upstream proofs, not re-read), d2d side V read (tree grep)]
+  - UPDATE umoddeath: "thief traced and merged (PR 370, mod 24 disabled in MonUMod, never applied); act boss deaths traced and ported (PRs 258, 1236, 1330, 1343 merged, 1434 open); remaining: FE blast size (D1), `uniques.hpp` `005a1370` immunity cap (U)". [source docs/research/unique-mods-thief-bossdeath-trace.md; S, PR claims quoted not verified; the immunity cap U is closed by unique-immunity-cap-trace.md, V run 100k 0 differ]
+  - UPDATE tppos: "town portal position: caster side clean (V read); twin D1 open". [source docs/research/town-portal-position-trace.md; V read caster, I twin]
 
 ## 2. What the gate measures and why that sets the priorities
 
@@ -125,6 +128,7 @@ Gap references are `file:line` in the upstream repo at `2a04c18e` (V in `gaps.js
 
 ### 7. mon_specials (1.10, 6 h)
 - `rules/uniques.hpp` 8 verified / 29 ported. Listed: `uniques.hpp:62` (fast/teleport picks untraced), `uniques.hpp:238` (at most two immunities skipped, `005a1370`), `uniques.hpp:282`, `uniques.hpp:141`, `fight.hpp:975` (published immunity rule), `fight.cpp:98` (one curse, one other state). Todo: thief and act-boss death mods untraced.
+  - UPDATE umoddeath: `uniques.hpp:62` clean (S); `:141` display only; `:238` pointer stale (drifted), `:282` boss auras U. The todo "thief and act-boss death mods untraced" is closed, see the todo 26 update above. [source docs/research/unique-mods-thief-bossdeath-trace.md; S/U as tagged]
 - Ours: no spawn-rate measurement for uniques or champions on either side.
 
 ### 8. hit_recovery (1.00, 3 h)
@@ -134,7 +138,7 @@ Gap references are `file:line` in the upstream repo at `2a04c18e` (V in `gaps.js
 - Listed: `ai.cpp:412` (monster to-hit is the swing's plus ToHit), `ai.cpp:1735` (hit rolled as a swing), `fight.hpp:787` (`0062a710` attack frames taken as attack ticks), `fight.hpp:515` (attackrate taken as IAS), `combat.hpp:476`, `combat.hpp:245`. `d2d-fidelity.md` section 10 item 1: monster damage and attack rate never measured.
 
 ### 10. movement (0.90, 2 h)
-- PATH 11/6/11/63. Listed: `town.cpp:3224` (path stops at 77 subtiles), `monsters.hpp:907` (path test always finds a path), `ai.cpp:309`; todo: town portal opens 0.6 cells south of the caster. Cheap measured check: one 100-cell route timed on both.
+- PATH 11/6/11/63. Listed: `town.cpp:3224` (path stops at 77 subtiles), `monsters.hpp:907` (path test always finds a path), `ai.cpp:309`; todo: town portal position (caster side clean, V read; twin D1 open, I; was "0.6 cells south", see tppos update at todo 26; source docs/research/town-portal-position-trace.md). Cheap measured check: one 100-cell route timed on both.
 
 ### 11 to 20 (short)
 - level_layout: no layout comparison; the Den warp trigger area was found on d2d only (d2dloop r13 to r17).

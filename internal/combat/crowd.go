@@ -60,7 +60,10 @@ func crowdDecide(in SafetyInput, lp int, heal, rejuv bool) (SafetyAction, bool) 
 		return SafetyNone, false
 	}
 	if t.CrowdAbandonN > 0 && in.Crowd >= t.AbandonN(in.Quest) && (in.Walking || lp <= t.CrowdPortalPct) {
-		if surrounded && lp < t.CrowdDrinkPct {
+		// Card leavefall3: a ready potion also goes first below the normal drink line when not surrounded; the abandon is a
+		// walk of several steps and a cast, the potion does not cost one more than a tick (its cooldown then lets the
+		// abandon go on). Root cause of the 'chose crowd-abandon first' lines: the verdict ran with a potion ready.
+		if lp < t.CrowdDrinkPct && (surrounded || lp < t.DrinkLifePct) {
 			if a, ok := drink(); ok {
 				return a, true // cannot walk away from three attackers at this life: drink first
 			}

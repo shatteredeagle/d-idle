@@ -56,7 +56,7 @@ func TestManaDrainRowFiresTheWatch(t *testing.T) {
 	}{
 		{"sorceress mana row", d2.Sorceress, spec, true},
 		{"sorceress poison row", d2.Sorceress, elRow("g", data.MonElem{Type: "pois", Pct: 100, Min: 5, Max: 9}), false},
-		{"barbarian mana row (no mana user)", d2.Barbarian, spec, false},
+		{"barbarian mana row (mana user from clvl 6)", d2.Barbarian, spec, true},
 		{"necromancer mana row", d2.Necromancer, spec, true},
 	} {
 		h := newHarness(t)

@@ -367,7 +367,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76260*.md` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
@@ -378,6 +378,8 @@
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go` | - |
+| portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -422,14 +424,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 62c7aad108 12-31 17:58 `Merge agent/barbmana: Merge branch 'main' into barbmana` (barbmana)
-- ba273ce1b4 12-31 17:56 `Merge branch 'main' into barbmana` (-)
-- b5f9a0945c 12-31 17:42 `Merge agent/manatrip2: Merge branch 'main' into manatrip2` (manatrip2)
-- fe1712f778 12-31 17:40 `Merge branch 'main' into manatrip2` (-)
-- c0d60ce939 12-31 17:28 `Merge agent/tppos: Merge branch 'main' into tppos` (tppos)
-- 0268b2e5b3 12-31 17:26 `Merge branch 'main' into tppos` (-)
-- 1e812df1a1 12-31 17:08 `Merge agent/leavefall2: Merge branch 'main' into leavefall2` (leavefall2)
-- 17f4719ef3 12-31 17:07 `Merge branch 'main' into leavefall2` (-)
-- 2dd882a916 12-31 17:00 `Merge agent/rowdesign2: Merge branch 'main' into rowdesign2` (rowdesign2)
-- 196b910259 12-31 16:57 `Merge branch 'main' into rowdesign2` (-)
+- a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
+- fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
+- 66b4cd488d 12-31 20:27 `Merge agent/portalcast: Merge branch 'main' into portalcast` (portalcast)
+- 3388397831 12-31 20:26 `Merge branch 'main' into portalcast` (-)
+- 755c4168c1 12-31 20:13 `Merge agent/opanim: Merge branch 'main' into opanim` (opanim)
+- 1e3d3019ed 12-31 20:11 `Merge branch 'main' into opanim` (-)
+- 4cb075e604 12-31 20:02 `Merge agent/ammomulti: Merge branch 'main' into ammomulti` (ammomulti)
+- c2caadd3a6 12-31 20:01 `Merge branch 'main' into ammomulti` (-)
+- eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
+- 9622edf374 12-31 19:42 `Merge branch 'main' into bossaura` (-)
 <!-- statusgen:end -->
