@@ -1,7 +1,7 @@
 ---
 id: TASK-76284
 title: 'pgstatusfresh: Proving Ground status page regenerated and committed on a schedule, setup class and integrity columns'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T17:28:00Z'
@@ -38,6 +38,7 @@ owns:
   - "tools/provingground/status_commit.sh"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 18:29'
 ---
 
 ## Description

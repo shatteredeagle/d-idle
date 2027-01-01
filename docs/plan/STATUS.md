@@ -431,14 +431,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e6ccd3050 01-01 13:32 `Merge agent/pgstatusfresh: Merge branch 'main' into pgstatusfresh` (pgstatusfresh)
+- 18b7ce3897 01-01 13:29 `Merge branch 'main' into pgstatusfresh` (-)
 - b614e555b2 01-01 13:27 `Merge agent/hygwarn: Merge branch 'main' into hygwarn` (hygwarn)
 - 46cf3306aa 01-01 13:25 `Merge branch 'main' into hygwarn` (-)
 - b1aff2b8b4 01-01 13:20 `Merge agent/verifyby: Merge branch 'main' into verifyby` (verifyby)
 - 77b7ea1419 01-01 13:18 `Merge branch 'main' into verifyby` (-)
+- 78bfaa9829 01-01 13:15 `Merge branch 'main' into pgstatusfresh` (-)
 - 70171aaa7b 01-01 13:15 `Merge branch 'main' into hygwarn` (-)
 - eaacaf95e0 01-01 13:12 `Merge agent/mercdowndrill: Merge branch 'main' into mercdowndrill` (mercdowndrill)
 - 0fce2ca455 01-01 13:10 `Merge branch 'main' into mercdowndrill` (-)
-- db4fe04075 01-01 12:53 `Merge agent/povchurn: Merge branch 'main' into povchurn` (povchurn)
-- c4765e433a 01-01 12:51 `Merge branch 'main' into povchurn` (-)
-- f9d370856a 01-01 12:46 `Merge agent/corpsepal12: Merge branch 'main' into corpsepal12` (corpsepal12)
 <!-- statusgen:end -->
