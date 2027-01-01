@@ -1,7 +1,7 @@
 ---
 id: TASK-76320
 title: 'srbook: ScenarioRunner bookkeeping text: epic rewrite, P6 closure, fkrunnerrebase decision, stale epic doc and issue draft (SR program)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:53:00Z'
@@ -26,6 +26,7 @@ result: "Epic doc rewritten for the four merged PRs and the whole-runner-section
 evidence: "git diff of the two docs; python3 tools/backlog/check.py clean"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 21:31'
 ---
 
 ## Description
