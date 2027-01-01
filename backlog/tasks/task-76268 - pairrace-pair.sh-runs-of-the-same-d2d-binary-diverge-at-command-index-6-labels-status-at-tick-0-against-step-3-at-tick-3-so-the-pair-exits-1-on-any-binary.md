@@ -18,6 +18,9 @@ no_milestone: "lab tooling, found in d4gate4 step 3"
 branch: agent/lab-cards-2027-01-01
 lane: next
 verified: U
+result: "not started: card only (bug found in the d4gate4 lab run, evidence in the description; verified live: the divergence was seen on two pairs, the fix is not started)"
+partial: true
+partial_reason: "bug card filed by the lab lane; a worker fixes it, the box stays open until the same command passes on main"
 owns:
   - "tools/d2ddet/pair.sh"
 exclusive: []
