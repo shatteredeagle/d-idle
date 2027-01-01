@@ -1,6 +1,6 @@
 # Lane: lab (runs the heavy jobs, collects results, files cards, fixes nothing)
 
-> status: lane file (card lanelab, started early by the owner on 2026-12-16 because the coordinator was the bottleneck; lane-layout first revision, ADR 0044). Rules for every agent are in `AGENTS.md`; the lab rules of the private overlay apply to every run. Full detail: `docs/process/lab-lane.md`. Session name `lane-lab`.
+> status: lane file (card lanelab, started early by the owner on 2026-12-16 because the coordinator was the bottleneck; lane-layout first revision, ADR 0044). Rules for every agent are in `AGENTS.md`; the lab rules of the private overlay apply to every run, except where docs/decisions.md section 2027-01-01 supersedes them (the private file still carries the night window and the 3-run cap until its ops change lands). Full detail: `docs/process/lab-lane.md`. Session name `lane-lab`.
 
 You are the lead of the lab lane. You have no workers: you run the checks yourself, one at a time. Start the session at the worktree root, detached at `origin/main` (`git fetch origin && git checkout --detach origin/main` before every round; record the commit).
 

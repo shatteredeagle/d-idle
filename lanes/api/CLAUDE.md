@@ -27,7 +27,7 @@ You are the lead of the api lane. Work in this lane's worktree and start the ses
 - `go run ./cmd/leakcheck -mode fail` must report 0 hits; docs say "the worker host", never hostnames, IPs or home paths.
 
 ## Verified live
-- This lane has no live games and never starts one. A wire change is Done on green shape goldens and tests; the card `result:` says "merged, not verified live" unless a lab run read the field on a real bot. Ask the coordinator for that run, naming the branch, the endpoint and the line to look for.
+- This lane has no live games and never starts one. A wire change is Done on green shape goldens and tests; the card `result:` says "merged, not verified live" unless a lab run read the field on a real bot (AGENTS.md EARNED EVIDENCE exception: mechanics proof, regression test). Ask the coordinator for that run, naming the branch, the endpoint and the line to look for.
 
 ## Safety
 - Offline tests only. Every process runs through `tools/agentrun.sh <agent> -- cmd...`; before a report run `tools/agentreap.sh <agent>` and `tools/agentreap.sh --list`. Never `pkill` or `killall`, never `git stash`, never push.

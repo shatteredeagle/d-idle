@@ -30,9 +30,9 @@ You are the lead of the bot lane. Work in this lane's worktree and start the ses
 - `go run ./cmd/leakcheck -mode fail` must report 0 hits; docs say "the worker host", never hostnames, IPs or home paths.
 
 ## Verified live
-- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (zero writes after the start, `writes after start: 0`; AGENTS.md, EARNED EVIDENCE).
+- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (zero writes after the start, `writes after start: 0`; AGENTS.md, EARNED EVIDENCE; exception there: mechanics proof, regression test).
 - Until that run exists the card's `result:` says "merged, not verified live". File a card for the lab lane (or ask the coordinator) for the earned run, naming the branch, the scenario and the line to look for.
-- A cheated or setup-written run is mechanics evidence only; never cite it as evidence for a play change.
+- A tampered run, an impossible setup or a setup that handed over the quantity under test (CHEATED) counts for nothing. A clean run on a generated setup is evidence only for what its scenario measures and may close a play-MECHANISM card worded "mechanics proof, regression test" (AGENTS.md EARNED EVIDENCE). Outcome claims and G1 need an earned run.
 
 ## Safety
 - Offline tests only: `mem.Fake`, recorded snapshots, fixtures. A step that needs the game becomes a ready-to-run checklist in the report.

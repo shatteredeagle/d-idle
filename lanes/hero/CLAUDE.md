@@ -33,7 +33,7 @@ You are the lead of the hero lane. Work in this lane's worktree and start the se
 - `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` plus the packages they import; `go run ./cmd/leakcheck -mode fail`.
 
 ## Verified live
-- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (`writes after start: 0`, AGENTS.md EARNED EVIDENCE); until then `result:` says "merged, not verified live" and you ask the coordinator for a lab card naming the branch, scenario and log line.
+- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (`writes after start: 0`, AGENTS.md EARNED EVIDENCE; exception AGENTS.md:58: mechanics proof, regression test); until then `result:` says "merged, not verified live" and you ask the coordinator for a lab card naming the branch, scenario and log line.
 
 ## Safety
 - Offline tests only: `mem.Fake`, recorded snapshots, fixtures. Every process through `tools/agentrun.sh`; `tools/agentreap.sh` before a report. Never `pkill`, `killall`, `git stash` or push.
