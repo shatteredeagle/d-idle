@@ -77,12 +77,6 @@ func crowdDecide(in SafetyInput, lp int, heal, rejuv bool) (SafetyAction, bool) 
 			return CrowdRetreat, true
 		}
 	}
-	if t.CrowdDrinkFirstN > 0 && lp <= t.CrowdPortalPct && lp > t.CrowdDrinkFirstFloor && in.Belt.Count(PotionHealing) >= t.CrowdDrinkFirstN {
-		// card mercchurn: a full belt drinks before the portal; the floor keeps the portal for a real emergency
-		if a, ok := drink(); ok {
-			return a, true
-		}
-	}
 	if blocked, _ := in.castBlocked(); lp <= t.CrowdPortalPct && in.HasPortal && !blocked {
 		return TownPortal, true
 	}

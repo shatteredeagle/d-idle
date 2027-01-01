@@ -3,7 +3,7 @@
  "scenarios": [
   {
    "id": "merc.down-leave-gate-full-life",
-   "title": "CHEATED clvl 18 Paladin or Sorceress with a dead level 20 merc, 20000 gold (the revive is affordable), a 12-potion belt and full life in a crowd: no town-portal leave (combat.mercLeaveGate), mechanics only",
+   "title": "CHEATED clvl 18 Paladin or Sorceress with a dead level 20 merc, 20000 gold, a 12-potion belt and full life in a crowd: no town-portal leave (the merc-down leave rule is gone, crowdDecide alone decides), mechanics only",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -66,8 +66,8 @@
    "needs": [
     "lab-verbs-attach"
    ],
-   "provenance": "CHEATED SETUP (card mercchurn, clone of mercdowndrill): level 18, 20000 gold so merc.ReviveNeed is affordable (mercbroke does not block), a level 20 Rogue merc killed by the lab verbs, four healing potion columns in the belt (12 potions in the pack and belt) and forty Zombies and Fallen spawned beside the hero before the run start. Mechanics only: does mercDownLeave (internal/combat/mercfield.go) stay in the fight at life above combat.crowdDrinkPct with potions in the belt; never evidence of pace. Writes after the start must be 0.",
-   "notes": "Card mercchurn. Measures line: 'merc-down leave gate at full life with potions'. Fail-before/pass-after: without the gate (combat.mercLeaveGate 0, or code before mercchurn) the dead merc and the crowd give 'merc: down in a crowd, leaving action=town-portal' while life is above 65 percent; with the gate the line is absent until life falls to crowdDrinkPct or the belt empties, so the assert (max 0) is time-boxed. U: the hero may fall below 65 percent in 10 virtual minutes against 40 monsters and then leave legitimately; the assert therefore reads only the first 2 virtual minutes (to_min), and the lab tunes it after a run. Sorceress and Paladin both run: mercLeaveGate ships ON for them. Not run live.",
+   "provenance": "CHEATED SETUP (card mercchurn, clone of mercdowndrill): level 18, 20000 gold so merc.ReviveNeed is affordable (mercbroke does not block), a level 20 Rogue merc killed by the lab verbs, four healing potion columns in the belt (12 potions in the pack and belt) and forty Zombies and Fallen spawned beside the hero before the run start. Mechanics only: does a dead merc plus a crowd at full life with potions in the belt leave by portal (it must not: the merc-down leave rule is deleted); never evidence of pace. Writes after the start must be 0.",
+   "notes": "Card mercchurn. Measures line: 'merc-down leave gate at full life with potions'. Fail-before/pass-after: before the card mercDownLeave logged 'merc: down in a crowd, leaving action=town-portal' at any life with the merc dead and a crowd; after it the rule is deleted and only crowdDecide (portal at life <= combat.crowdPortalPct) decides, so the line never appears (the assert reads the whole run to 2 virtual minutes). U: the hero may fall to the portal line in the fight and portal legitimately, which logs no 'merc:' line. Sorceress and Paladin both run. Not run live.",
    "assert": [
     {
      "kind": "no_writes"

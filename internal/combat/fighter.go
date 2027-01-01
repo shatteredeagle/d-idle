@@ -86,7 +86,6 @@ type Fighter struct {
 	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
 	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
 	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
-	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
 	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	drinks        []Drink    // the last few drinks with their tier (escapelog.go, dmu)
@@ -416,9 +415,6 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if a != SafetyNone {
 		return a
 	}
-	if b := f.mercDownLeave(snap, in); b != SafetyNone {
-		return b
-	}
 	// Amplify Damage / Iron Maiden on us: drink early, or leave when nothing is left to drink
 	if in.InFight && CurseRetreat(p, t.CurseRetreatPct) {
 		switch {
@@ -583,9 +579,9 @@ func (f *Fighter) killPath() string {
 	return "leveler"
 }
 
-// SetMercWatch switches the merc-down leave rule (mercDownLeave) on or off; a boss script with MercWatchOff turns it off for
-// its run (card mercchores).
-func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
+// SetMercWatch is a no-op since card mercchurn removed the merc-down leave rule (a dead merc no longer changes the crowd
+// rule); the caller in cmd/d2bot/boss.go goes with it (request to the bot lane).
+func (f *Fighter) SetMercWatch(on bool) {}
 
 // Staged reports SetStaged.
 func (f *Fighter) Staged() bool { return f.staged.Load() }

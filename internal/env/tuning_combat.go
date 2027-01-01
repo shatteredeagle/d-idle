@@ -26,12 +26,7 @@ type CombatTuning struct {
 	CrowdDrinkPct  int // in a crowd: drink a healing potion below this life % (when the portal cannot be cast)
 	CrowdAdjacent  int // subtiles: a hostile this close is in melee reach and counts as adjacent (crowd rule, melee cast guard)
 	CrowdAbandonN  int // hostiles within 8 subtiles on a walk: abandon the walk, retreat 20+ subtiles, then portal
-	// Card mercchurn (docs/mercchurn.md). MercLeaveGate 1: the merc-down leave portals only at life <= CrowdDrinkPct or with no healing or
-	// rejuvenation potion in the belt. MercLeaveHoldSec: after such a portal from an area, no second one from it for this many seconds
-	// unless life is below PortalEarlyPct (0 = off). CrowdDrinkFirstN: a crowd at the portal line drinks first while the belt holds this
-	// many healing potions and life is above CrowdDrinkFirstFloor (0 = off).
-	MercLeaveGate, MercLeaveHoldSec, CrowdDrinkFirstN, CrowdDrinkFirstFloor int
-	CrowdStepSec                                                            int // a crowd-retreat step walk ends after this many seconds and counts as failed when the hero did not move (card nestfight)
+	CrowdStepSec   int // a crowd-retreat step walk ends after this many seconds and counts as failed when the hero did not move (card nestfight)
 	// Danger estimator (card dangerscore, internal/combat/danger.go; the guardone cast guard reads it, the safety decision no longer does).
 	DangerHorizonMs   int // damage window
 	DangerHitMs       int // one monster's time between two attacks (U)
@@ -131,7 +126,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
 		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, NoPotionHomePct: 0, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
-		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, MercLeaveGate: 1, CrowdDrinkFirstFloor: 30, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
+		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastMarginMs: 90, CastFCR: 0, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
@@ -164,10 +159,6 @@ func combatKnobs() []Knob {
 		k("crowdN", "Crowd size", "count", "Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off.", float64(d.CrowdN), 0, 20, false),
 		k("crowdPortalPct", "Crowd portal at life", "%", "In a crowd, open a town portal at or below this life percent when a scroll exists and fewer than 3 monsters are adjacent (a 2 s cast fails when surrounded).", float64(d.CrowdPortalPct), 40, 90, true),
 		k("crowdDrinkPct", "Crowd drink below life", "%", "In a crowd, drink a healing potion below this life percent (the portal cannot be cast when surrounded); the normal rule drinks at 55.", float64(d.CrowdDrinkPct), 40, 85, true),
-		k("mercLeaveGate", "Merc-down leave life gate", "bool", "1: the merc-down leave (merc dead, a crowd) opens a town portal only at or below crowdPortalPct life (the crowd rule's own portal line; the Barbarian profile sets 45) or with no healing or rejuvenation potion in the belt; a healthy hero with potions fights on (Barbarian G1 att4: the median leave came at 89 percent life with 12 potions and bought nothing). 0 = the old rule. Card mercchurn.", float64(d.MercLeaveGate), 0, 1, false),
-		k("mercLeaveHoldSec", "Merc-down leave hold", "s", "After a merc-down leave portal from an area, no second one from the same area for this many seconds unless life is below portalEarlyPct. 0 = off (default; the Barbarian profile sets it, safety.mercLeaveHoldSec). Card mercchurn.", float64(d.MercLeaveHoldSec), 0, 600, false),
-		k("crowdDrinkFirstN", "Crowd drink before portal", "count", "In a crowd at the portal line, drink a ready healing potion instead of portaling while the belt holds at least this many and life is above crowdDrinkFirstFloor. 0 = off (default; the Barbarian profile sets it, safety.crowdDrinkFirstN). Card mercchurn.", float64(d.CrowdDrinkFirstN), 0, 12, false),
-		k("crowdDrinkFirstFloor", "Crowd drink-first floor", "%", "Below this life percent the crowd portal goes ahead of the drink-first rule (crowdDrinkFirstN). Card mercchurn.", float64(d.CrowdDrinkFirstFloor), 10, 60, false),
 		k("crowdAdjacent", "Melee reach for adjacent", "subtiles", "A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters.", float64(d.CrowdAdjacent), 3, 12, false),
 		k("crowdAbandonN", "Crowd abandon size", "count", "Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off.", float64(d.CrowdAbandonN), 0, 30, false),
 		k("crowdStepSec", "Crowd retreat step limit", "s", "A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended).", float64(d.CrowdStepSec), 1, 8, false),

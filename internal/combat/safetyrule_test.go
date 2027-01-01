@@ -31,8 +31,7 @@ func TestSafetyRulePortalFirst(t *testing.T) {
 		adj   int
 		want  SafetyAction
 	}{
-		{"barbarian 5 near 44% with a full belt: drinks first (card mercchurn)", barb, 44, 5, 1, DrinkLife},
-		{"barbarian 5 near 28%: below the drink-first floor, portal", barb, 28, 5, 1, TownPortal},
+		{"barbarian 5 near 44%: portal", barb, 44, 5, 1, TownPortal},
 		{"barbarian 5 near 50%: drinks first (crowd drink line 65)", barb, 50, 5, 1, DrinkLife},
 		{"barbarian 5 near 70%: fights on", barb, 70, 5, 1, SafetyNone},
 		{"barbarian 3 near 44%: not a crowd", barb, 44, 3, 1, DrinkLife},

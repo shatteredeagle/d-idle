@@ -1118,9 +1118,7 @@
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
-    "mercLeaveHoldSec": 60,
-    "crowdDrinkFirstN": 4,
-    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort; mercLeaveHoldSec and crowdDrinkFirstN U card mercchurn (G1 att4 churn: median merc-down leave at 89 percent life with 12 potions, nothing bought)"
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
    },
    "marks": [
     {
@@ -1376,9 +1374,7 @@
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
-    "mercLeaveHoldSec": 60,
-    "crowdDrinkFirstN": 4,
-    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort; mercLeaveHoldSec and crowdDrinkFirstN U card mercchurn (G1 att4 churn: median merc-down leave at 89 percent life with 12 potions, nothing bought)"
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
    },
    "marks": [
     {
@@ -1866,9 +1862,7 @@
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
-    "mercLeaveHoldSec": 60,
-    "crowdDrinkFirstN": 4,
-    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort; mercLeaveHoldSec and crowdDrinkFirstN U card mercchurn (G1 att4 churn: median merc-down leave at 89 percent life with 12 potions, nothing bought)"
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
    },
    "marks": [
     {
@@ -2343,9 +2337,7 @@
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
-    "mercLeaveHoldSec": 60,
-    "crowdDrinkFirstN": 4,
-    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort; mercLeaveHoldSec and crowdDrinkFirstN U card mercchurn (G1 att4 churn: median merc-down leave at 89 percent life with 12 potions, nothing bought)"
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
    },
    "marks": [
     {
