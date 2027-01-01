@@ -8,7 +8,7 @@ created_date: '2027-01-01T10:04:00Z'
 labels:
   - bot
   - chore
-  - lane-bot
+  - lane-hero
 dependencies: []
 priority: low
 ordinal: 69559000
