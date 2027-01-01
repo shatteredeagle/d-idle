@@ -209,6 +209,8 @@ None blocks the move. The move is a rename; every resolution is a content decisi
 
 ### 5.2 New findings that do not block the move but need the user
 
+> Note (2027-01-02, round 4): no answer to these three questions is recorded in `docs/decisions.md` (UNVERIFIED that none was given elsewhere); treat them as open unless a contract line now says otherwise.
+
 1. **Gate 1 judge still fails on XP/h** (failure 2, ops `tools/gate-judge.py:20-32,344,592`) while the contract and ADR 0015 item 8 say never. A Gate 1 run with good stability and a slow seed would be recorded NOT PASSED. Fix: the XP row becomes advisory (status INFO) for Gate 1. Size S, ops repo. Needs nothing new from the user (ADR 0015 already decided); it should land before the next gate run.
 2. **soak-gates "Soak progress floors" (m24 1000 XP/h MUST fail) contradicts ADR 0015 item 8 and G-C** (failure 3). The judge applies it to Gates 2 and 3. Needs the user: drop the XP floor for Gates 2/3 (my recommendation: keep "XP does not change for more than 10 minutes" and the no-gain window, which are stall checks, and drop the 1000 XP/h average), or confirm the floor as a stall guard and amend the wording.
 3. **merc-policy `merc.kitReservePct` 150 vs code 100** (failure 1). Needs the user only to say which is intended; the commit message of 33c94c6b reads like a deliberate change, so the contract line should say 100 (U).

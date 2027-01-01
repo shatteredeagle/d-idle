@@ -1326,7 +1326,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pg-ops-mglanes.md](process/pg-ops-mglanes.md): Lane policy on the builder: quotas, merge priority, two long slots (card mglanes, TASK-749) (status: current, rolled out 2026-11-21 (warn-only for one day, then enforced). Design:...)
 - [pg-ops-mgonejob.md](process/pg-ops-mgonejob.md): Merge gate as one locked builder job (card mgonejob, TASK-745) (status: repo half built 2026-11-28 (card road5), ops half NOT done. Design:...)
 - [pg-ops-mgwatchdog.md](process/pg-ops-mgwatchdog.md): Merge queue watchdog (card mgwatchdog, TASK-752) (status: current, rolled out 2026-11-21. Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md`...)
-- [pg-ops-pgnightly.md](process/pg-ops-pgnightly.md): The nightly Proving Ground job (card pgnightly, TASK-754) (status: repo side done 2026-11-27, scheduler side open (private ops repo). Design:...)
+- [pg-ops-pgnightly.md](process/pg-ops-pgnightly.md): The nightly Proving Ground job (card pgnightly, TASK-754) (status: window text superseded 2027-01-01 (owner, winopen): the host is open all day, hidden, nice 19, through any...)
 - [pipeline-audit-2026-11-24.md](process/pipeline-audit-2026-11-24.md): Pipeline audit, 2026-11-24 (status: current (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran...)
 - [plugin-pin.md](process/plugin-pin.md): Matt Pocock skills plugin: pin
 - [points-verbs-devp14.md](process/points-verbs-devp14.md): Fork additions wanted for stat and skill points (devp14), and what the bot does without them (status: proposal for the fork-rebase routine (card agencyp0, 2026-11-19). Tags: V verified in the source of the...)

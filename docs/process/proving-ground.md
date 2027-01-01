@@ -135,13 +135,15 @@ Not run live yet: `cain.read`, `cain.report`, `town.stash-gold-withdraw`, `cain.
 
 ## 12. State after the expansion card (2026-11-19)
 
+The counts in sections 12 and 13 are historical hand counts; the current ones come from `d2scenario coverage`.
+
 19 scenarios: 14 runnable, `cain.stones.shipped` BLOCKED by design, 3 PENDING (repair, merc, nightmare). Fast tier first run: GREEN 4, RED 3 (details and findings: `docs/probes/provingground-run-2026-11-19.md`). Coverage: 25 of 94 behaviours covered after merging main (22 of 91 on this branch alone; was 10), 6 pending-only, 63 uncovered; all five Search for Cain chunks have a scenario. Determinism pair for `town.resupply` Paladin seed 11 submitted, result in the run record.
 
 ## 13. State after the second live run (card pgrun2, 2026-11-19)
 
 Record and stall lines: `docs/probes/provingground-run-2026-11-19.md` (second run section). 24 scenarios (18 runnable, 6 PENDING). Coverage (`d2scenario coverage`): 95 behaviours, COVERED 25, PENDING-ONLY 7, UNCOVERED 63. Run live so far: GREEN belt.refill-after-fight, cain.read, cain.report, heal.town (assert point moved: `virtual_min` 1, both classes), loot.rare-ring-classified (with the points knob), town.resupply, town.stash-gold-withdraw, cain.scroll.field; RED (findings, bot or scenario owners named in the record): cain.scroll, flail.areachanges, cain.stones, cain.cage, cain.chain, chicken.recovery, cain.scroll.sandbox. Determinism: `cain.stones` Paladin 11 twice, same verdict and the same digest; `d2scenario determinism` takes the two `results.json` files. Lesson for scenario authors: a hero raised by stat verbs keeps its points banked (55 life at clvl 32, no attack skill); the Cain, chicken and loot scenarios set `resource.pointsDecisions` 1 so the bot spends them, and a purse is spent within minutes, so a scenario that needs the board must not depend on the purse being intact.
 
-## 10. Vault, equip and manage scenarios: first live runs (card pgvault, 2026-11-21)
+## 10b. Vault, equip and manage scenarios: first live runs (card pgvault, 2026-11-21)
 
 V live on the builder long lane, lab d2d build devp16 (`--vault-verbs`), bot of the card branch, setups CHEATED (mechanics only). Seeding works end to end: a record (give, `item full`, `item vault`, vault store) in about a second, 400 filler records in about 2 minutes of the run; `{{vault.N.id}}` and `{{pack.item[name=cap].id}}` resolve; `GET /api/vault` is sampled.
 
@@ -157,7 +159,7 @@ V live on the builder long lane, lab d2d build devp16 (`--vault-verbs`), bot of 
 
 Reproduce: `labrun BUILDER --lane long --detach --pull provingground-out -- env PG_D2D_BIN=<devp16 d2d> tools/provingground/run.sh -id <ids, comma list> -class Paladin -seed 11 -parallel 2`.
 
-## 11. The nightly set and earned saves (cards pgnightly and pgearned, 2026-11-27)
+## 11b. The nightly set and earned saves (cards pgnightly and pgearned, 2026-11-27)
 
 - Nightly: `tools/provingground/nightly.json`, `d2scenario nightly check|plan`, `tools/provingground/nightly.sh`; page `docs/process/pg-ops-pgnightly.md`.
 - Earned saves: a scenario may declare `pre.from_save: <milestone>` (`tools/provingground/earned/milestones.json`) instead of setup verbs. `d2scenario validate` refuses it with any setup write, with a field start (the warp is CHEATED) or with CHEATED/IMPOSSIBLE in its provenance, and checks the milestone name. Its setup tag is EARNED, as is a fresh town-start hero with no setup verb at all (before: SETUP-only). `validate` also refuses a scenario whose setup is CHEATED but whose provenance text does not say CHEATED (the provenance rule of the private agent rules).
