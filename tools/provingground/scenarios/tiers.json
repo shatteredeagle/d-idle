@@ -1671,6 +1671,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.barbarian-dualswap": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.druid-tornado-cheated": {
    "tier": "T4",
    "source": "map",

@@ -37,6 +37,7 @@ evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
 evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	33	9e3ff0bbf3ef
 loadout.amazon-bow-cheated	Amazon	30	0	0	Exploding Arrow	right	33	1696875a6600
 loadout.assassin-fireblast-cheated	Assassin	30	0	0	Wake of Fire Sentry	right	33	78050c3d85a2
+loadout.barbarian-dualswap	Barbarian	10	0	0	Bash	left	12	777db24d969c
 loadout.barbarian-frenzy-cheated	Barbarian	30	0	0	Frenzy	left	33	35c434b25e70
 loadout.druid-fire-cheated	Druid	30	0	0	Eruption	right	32	7de8e04bce22
 loadout.druid-tornado-cheated	Druid	30	0	0	Tornado	right	32	979b57708b09
