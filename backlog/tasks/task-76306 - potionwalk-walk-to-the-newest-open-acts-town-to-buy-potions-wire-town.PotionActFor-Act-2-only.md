@@ -18,6 +18,9 @@ no_milestone: "proposed, after the Andariel gate"
 branch: agent/churndocs
 lane: next
 verified: U
+result: "not started: proposed card only, waits for the owner's Act 2 order"
+partial: true
+partial_reason: "proposed design card, no code; starts after the Andariel gate and the owner's Act 2 go"
 owns:
   - "internal/bot/"
 exclusive: []
