@@ -1,0 +1,35 @@
+---
+id: TASK-76334
+title: 'revdecide: record the owner answers to the systemic decision-tree review'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2027-01-01T21:32:00Z'
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 69567000
+card: "revdecide"
+serves: "infra"
+no_milestone: "owner decisions 2027-01-03"
+branch: agent/revdecide
+lane: next
+verified: U
+owns:
+  - "docs/decisions.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 docs/decisions.md records the eight owner answers to the decision-tree review
+<!-- AC:END -->
