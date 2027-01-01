@@ -1,7 +1,7 @@
 ---
 id: TASK-76269
 title: 'd4gate4b: gate 4 field-level result and sk_resist wording (timedstate D4)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T08:56:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/research/pr-timedstate-d4-evidence-pack.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 09:41'
 ---
 
 ## Description
