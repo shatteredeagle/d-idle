@@ -1,7 +1,7 @@
 ---
 id: TASK-76319
 title: 'srdesign2: design note for the whole-session tier GameSession, key/click/pad input, screenshots, mid-run level change, JSON file question (SR program)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:52:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "Design draft written (docs only, not verified live): fork AppSession, --scenario, socket adapter mapped onto WorldSession/Driver; slices srsession1-3, input, screenshots, level change, T5 hash cause (U), JSON question; issue text ready for owner approval, not posted."
 evidence: "read-only: gh api on upstream tests/runner and apps/d2d; git show 5051ddd36, 63100bb9e in the fork checkout"
+updated_date: '2027-01-01 21:37'
 ---
 
 ## Description

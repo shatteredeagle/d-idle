@@ -449,6 +449,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b2950695dc 01-01 16:41 `Merge agent/srdesign2: Merge branch 'main' into srdesign2` (srdesign2)
+- 8c67f2b4da 01-01 16:37 `Merge branch 'main' into srdesign2` (-)
 - 97216ca64d 01-01 16:34 `Merge agent/srbook: Merge branch 'main' into srbook` (srbook)
 - fd4769dc9b 01-01 16:31 `Merge branch 'main' into srbook` (-)
 - 098f248dcb 01-01 15:58 `Merge agent/provedocs: Merge branch 'agent/provedocs-c' into agent/provedocs` (provedocs)
@@ -457,6 +459,4 @@
 - b71e8c3acf 01-01 15:44 `Merge agent/srcards: Merge branch 'main' into srcards` (srcards)
 - 8d9b65303f 01-01 15:41 `Merge branch 'main' into srcards` (-)
 - f018d384c2 01-01 15:41 `Merge remote-tracking branch 'origin/main' into agent/provedocs` (-)
-- de38334b34 01-01 15:40 `Merge agent/pr4diff: Merge branch 'main' into pr4diff` (pr4diff)
-- 6c76352966 01-01 15:37 `Merge branch 'main' into pr4diff` (-)
 <!-- statusgen:end -->
