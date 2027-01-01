@@ -2,6 +2,8 @@
 
 > status: PLAN, nothing rolled (card sandboxroll, 2026-12-10). Docs only: no container, image, compose file or pointer was touched while writing this; every read of the worker host below was read-only (`docker ps`, `docker inspect`, `docker images`, `ls`, `cat`, `sha256sum`). Cadence rule: [fork-sync-cadence.md](fork-sync-cadence.md) rule 6 (sandboxes rolled one at a time in the night window, previous image kept for rollback). Procedure template: [../probes/image-rollout4-2026-11-29.md](../probes/image-rollout4-2026-11-29.md) and [../probes/image-rollout3-2026-11-29.md](../probes/image-rollout3-2026-11-29.md). Tags: V = verified by a command on 2026-12-10 (said which), S = read in a doc, U = unverified. Steps marked OWNER need the owner's own go or hands.
 
+> Superseded in part 2027-01-01 (owner): open all day (fork-sync-cadence.md rule 6); the window, 'one container per night' and the O1 go are history. This plan was never executed (the line `didle-line-20261209` is three rebases old; UNVERIFIED that no roll happened on the host). Still the owner's: O3, O4, O6.
+
 ## 1. Goal and why it matters
 
 Roll the d2d of the sandbox containers from the line `didle/rebase-20261130` (image `d2dbot:devp30w`, d2d sha256 prefix `6a0e3d85`) to the shipped line `didle-line-20261209`, commit `e882f88bd` (S: `release/fork-pins.json` names tag `didle-line-20261209` and commit `e882f88bd1ee578dd1b92091306db8591ea0c9a7`). Two payoffs:
@@ -39,14 +41,14 @@ Roll the d2d of the sandbox containers from the line `didle/rebase-20261130` (im
 All offline or hidden-slot, nice 19. A failed gate stops the roll and goes in the round doc.
 
 1. Runbook section 4 items 4 to 6 of the ops fork rebase runbook, on THIS binary (the verify audit did not run them): upstream ctest against a pure-upstream baseline (known baseline failures: `test_mpq`, `test_outdoor`, `item_create_identified_d2d`, `coop_d2d`, `touch_controls_d2d`, `paygold_d2d` flake; S rollout 3), the bot's real-d2d suite in a headless slot (`D2D_AGENT=<agent> tools/d2dslot.sh run -- realtest.sh`), one fight row and one vendor row of the Proving Ground with `PG_D2D_BIN=<binary>`. Mechanics only; the fight row was a fragile gate in rollout 4 (waived by the coordinator then).
-2. Build the image under `tools/agentrun.sh`: `tools/dev-update-host.sh --url http://127.0.0.1:18899 --image d2dbot:devp31 --d2d ~/d2d-lab/fork/bin/d2d.line20261209-e882f88b-linuxbuild --src <tree of main> --stamp <short>`. The tag `devp31` is U (check `docker images d2dbot` shows it free; the last tag today is `devp30w`). Never reuse a tag.
+2. Build the image under `tools/agentrun.sh`: `tools/dev-update-host.sh --url http://127.0.0.1:18899 --image d2dbot:devp31 --d2d ~/d2d-lab/fork/bin/d2d.line20261209-e882f88b-linuxbuild --src <tree of main> --stamp <short>`. The tag `devp31` is taken: use the next free `d2dbot:devpN` (check the repo docs and `docker images d2dbot`; image-rollout-2026-11-28.md:8, fork-rebase-20261128.md:26, fork-flip-2026-12-09.md:72). Never reuse a tag.
 3. Step-0 checks inside the image (rollout 3 and 4): `docker run --rm --entrypoint sha256sum d2dbot:devp31 /opt/d2d/d2d` prints `a176430d...`; `--entrypoint /opt/d2d/d2d ... --version` rc 0; `ldd /opt/d2d/d2d` shows 0 `not found` (the image has glibc 2.43; a host-built binary needs `GLIBC_2.44` and fails, so only the `-linuxbuild` file is allowed); a throwaway 60 s headless run (`--network none --cpus 1 --memory 2g`, lab data read-only, tmp HOME, `--headless --no-video --no-save --start-screen ingame --item-verbs --vault-verbs --vault-pay`, `timeout 60`) with no glibc, `not found`, fatal or segfault line (a single `MAIN STUCK ... render` line under load is a known startup stall, S rollout 4).
 4. `docker images d2dbot` still holds `devp30w` (the rollback) and `devp30v` (the one before). Do not prune either.
 5. A live smoke on a hidden instance (the one step the verify audit left open) is optional by user decision 2026-12-05 ("scripted or headless proof is enough"); if a hidden slot is free, run `tests/smoke_d2d.py` headlessly against the binary again instead.
 
 ## 5. The roll (one container at a time, night window)
 
-Window: 23:00 to 07:00 EST (S fork-sync-cadence rule 6; the heavy-run window of `AGENTS.private.md`). One container per night is the conservative reading of "one at a time"; two in one night is allowed only with a clean 30-minute watch between them. Each step runs under `flock ~/.cache/d2-mergeq/autodeploy.lock` (S rollout 3), so autodeploy cannot recreate a container at the same moment.
+Window: any hour (owner 2027-01-01; the 23:00 to 07:00 window is superseded). One container at a time, with a clean 30-minute watch between them. Each step runs under `flock ~/.cache/d2-mergeq/autodeploy.lock` (S rollout 3), so autodeploy cannot recreate a container at the same moment.
 
 OWNER: approves the roll as a whole before 5.1 (the sandboxes are the owner's; cadence rule 6 says the rebase and switch are standing, but the ops runbook section 5 still asks for "the owner's go" at the rollout, so ask once, as a popup, and record the answer in the round doc). The owner also decides 5.2 (the canary) and 5.8 (the friend pack).
 
@@ -69,7 +71,7 @@ Stop and roll back on the first breach (section 7); do not continue to the next 
 
 1. Per container, after 5d: `docker inspect <name> --format '{{.Config.Image}}'` is `d2dbot:devp31`; the in-container sha equals `a176430d...`; `labctl status` row healthy.
 2. After the first container is clean, stage the build the scenario needs. This needs no container: the scenario reads a binary PATH. Copy the same file to a stable name on the worker host (for example `~/d2d-lab/sandbox/d2d.sandbox`, U path choice) and compare its sha to `a176430d...`. Do not point `D2D_BIN_SANDBOX` into a container.
-3. Run the row (a heavy lab run: night window, hidden slot, nice 19, under the capacity rule): `D2D_BIN_SANDBOX=<that path> tools/provingground/run.sh -id cain.scroll.sandbox -class Paladin -seed 11 -parallel 1` (command shape from the other rows in `docs/process/proving-ground.md`; U that it runs as written: the row has been BLOCKED every night since 2026-12-04 and never produced a verdict). The result is GREEN, RED or BLOCKED, with `writes after start: 0`; the setup is CHEATED (the row's own `provenance`), so it is mechanics evidence only. A RED here is a finding about the shipped engine on the Search for Cain tree stall (the row's note), not a rollback reason by itself.
+3. Run the row (a heavy lab run: any hour, hidden slot, nice 19): `D2D_BIN_SANDBOX=<that path> tools/provingground/run.sh -id cain.scroll.sandbox -class Paladin -seed 11 -parallel 1` (command shape from the other rows in `docs/process/proving-ground.md`; U that it runs as written: the row has been BLOCKED every night since 2026-12-04 and never produced a verdict). The result is GREEN, RED or BLOCKED, with `writes after start: 0`; the row's setup class is `cheated` in the ledger until the lane-lab tag card lands (read it as generated or impossible per the realism check; CHEATED split, decisions.md 2027-01-01). A RED here is a finding about the shipped engine on the Search for Cain tree stall (the row's note), not a rollback reason by itself.
 4. Only then let the nightly run it: export `PG_NIGHTLY_QUARANTINED=""` and the staged `D2D_BIN_SANDBOX` for the nightly unit (the ops repo `tools/pg-nightly.sh`, a one-line change owned by the ops repo; OWNER or the coordinator decides).
 5. After ALL containers run clean for a day: in ONE ops commit set `tools/fork/current-line` to the line branch (`didle/line-20261209`), regenerate `carried.txt` (`queue.py gen`) and add the rollout note (S runbook section 5). Until then the drift check keeps measuring the old line, as the file's own comment says.
 
@@ -84,7 +86,7 @@ Stop and roll back on the first breach (section 7); do not continue to the next 
 
 | # | Step | Why the owner |
 |---|---|---|
-| O1 | Go to roll the sandboxes to `didle-line-20261209` (one popup, one answer, recorded) | the friend sandbox set is the owner's; the runbook still asks for the go at rollout |
+| O1 | (waived 2027-01-01: rebase and switch are a standing rule, no per-roll go) | history |
 | O2 | Confirm which containers count as "the friend sandbox" (all three, or one) | no doc names it (section 2, U) |
 | O3 | Timing for Questy (mid quest step) and the canary (3-week history) | their loss cost is the highest |
 | O4 | Where the canary's compose lives now | `play-build-20261108` is gone from the host (V) |
