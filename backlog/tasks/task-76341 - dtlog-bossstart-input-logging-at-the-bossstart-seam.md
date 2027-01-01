@@ -29,6 +29,8 @@ owns:
   - "internal/bot/bossstartnote_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC3 needs the dtpairrows pair harness (TASK-76335); the logging build is ready to test at this commit"
 result: "merged-not-verified-live: one `boss start` record (kind run|auto start|blocked, quest, chunk, why, margin word, merc, boss, level, healing, portals, act gate row numbers) replaces the boardNote lines of boss chunks at the three board seams (bossStartNote in questboard.go); non-boss chunks keep the old line. Knobs 0 new, decision paths 0 new, behaviour unchanged. Log sites of the seam: 3 boardNote calls before, 3 bossStartNote calls after (each writes one line, never two). AC3 (pair neutrality) NOT ticked: needs the dtpairrows harness (TASK-76335)."
 evidence: "go vet ./internal/bot; go test -short -p 1 ./internal/bot; TestBossStartRecord (Paladin, Sorceress)"
 ---
