@@ -2,6 +2,8 @@
 
 > status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main regularly, every few days and after each batch of our PRs merging upstream). Tags: V = verified in the first round (2026-11-19, say how), S = read from a tool or log, U = unverified. Private details (hosts, paths, builder wrapper names) are in the private ops repo, `docs/private/fork-rebase.md`.
 
+> Method superseded 2026-11-29 (patch-queue replay, fork-sync-cadence.md banner): steps 1-3 below are the older rebase --onto method kept for history.
+
 > Amended 2026-12-08 (user rule: rebase and switch as a rule, fork-sync-cadence.md rules 1 and 6): rebase AND switch are done by the coordinator without asking; rule 6 here and the lines that wait for the user's go (rules 6 and 7, the proposal line in the cadence section) are superseded. Switch at a paired-batch boundary; no per-round go. Cadence: 5 days, hard cap 7.
 
 ## Why

@@ -37,7 +37,7 @@ The subagent commits on its branch and replies with one line (file, round number
 
 ## 4. From answers to a record
 
-Agents never write ADRs, `GLOSSARY.md` or `docs/decisions.md` on their own (AGENTS.md guard rule). Path:
+Agents never write ADRs, `GLOSSARY.md` or `docs/decisions.md` on their own (AGENTS.md guard rule; since 2027-01-01 the coordinator may append dated lines to decisions.md itself, ADR, GLOSSARY and Current-truth edits still need a brief that names them). Path:
 1. The user says "record it".
 2. The coordinator's brief to a worker names the exact files (`docs/decisions.md` one line, and an ADR only if the decision matters beyond its card), pointing at `mini-rounds.md` as the source.
 3. If an answer changes a numeric gate or a contract in `docs/contracts/`, it goes through a change card with a spec delta, never an edit of the spec.

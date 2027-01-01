@@ -103,7 +103,7 @@ Conclusions: repeatability is NOT supported at the 4 of 5 level. A seed is not a
 ## 7. Cost and capacity
 
 - Slow-hero door cell: per-cell median run length 28 to 87 game minutes; the KB run (10 seeds per arm, 3 batches) took 2.4 h from first start to last end, at a load of about 18 at run start (4 to 29), for 194 run-minutes. Fast heroes: about 1 wall minute per run; the recheck ran 129 runs in 31 minutes, about 14 minutes per 60.
-- The host load gate (below 30) starves the merge queue gate: a lab night and a merge cannot both run comfortably on the worker host (J, not measured).
+- The coordinator's worker-pull cap (load below 30 when this was written; lab arms have no load gate since 2027-01-01, Q16) starved the merge queue gate: a lab night and a merge cannot both run comfortably on the worker host (J, not measured).
 
 ## 8. What would make the lab trusted
 

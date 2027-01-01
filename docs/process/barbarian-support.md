@@ -2,6 +2,8 @@
 
 > status: current (card barb1, 2026-11-20; Fable roadmap Q8, class 4 after the Sorceress fire build, the Necromancer summoner and the Hammerdin). Design note, no combat code. Evidence tags: V verified (how said), S read in code or docs, U unverified. Sources: `internal/combat/fight.go`, `rules.go`, `gearcheck.go`, `classdata/profiles.json` and `skills.json`, `docs/classes/barbarian.md` (Maxroll guides, Kolbot notes, live results of agent BARBLIVE, V there), `docs/design/fable-review-2026-11-19/03-classes-plan.md` sections 2 and 3.4, the patched skills.txt of the worker host (requirements, mana columns, srvdofunc: V).
 
+> Superseded in part 2027-01-01 (Q4): the Barbarian follows the SoloLeveling table; sections 3 and 4 describe the opt-in experimental build only. The old CHEATED wording below is the pre-split meaning (CHEATED split, decisions.md 2027-01-01).
+
 ## 1. Finding: which build, and what exists
 
 The review names B1 Frenzy as the first Barbarian (roadmap row 4: "Frenzy, then Concentrate"; reuses the Paladin melee driver) and says of B2 Whirlwind "needs the movement-attack driver ... do not start here". The brief of this card said `barbarian_whirlwind_guide` unless the review names another; it does, so the build is `barbarian_frenzy_guide`. Whirlwind stays an unsupported row.

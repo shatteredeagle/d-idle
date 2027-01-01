@@ -2,6 +2,8 @@
 
 > status: input for the user's next grill session (TASK-342). Docs only. Nothing here is written to `docs/decisions.md`, `docs/adr/*` or `GLOSSARY.md`; the grill session pastes what the user confirms. Tags: V read in this tree, S the source doc's claim, U not recorded anywhere in the repo (ask). Next free ADR number is 0020 (V `ls docs/adr`).
 
+> HISTORICAL input (2026-11-11), not a record. The ADR numbers 0020 to 0025 below are NOT the repo's ADRs 0020 to 0025. Items 1.1 (manual repair), 1.4 and 2.2 (Electron viewer), 1.2 and 2.3 (player-only gear) are superseded (repair automatic 2026-12-06; Electron retired 2026-12-02; agency contract 2026-12-09). Owner decision lines 1.1 to 1.14 of 2026-11-09/11 that may still be live (1.5 and 1.6 architecture and friend build, 1.9 per-class BossLevels, 1.11 priority ladder, 1.13 only the ci workflow holds the queue, 1.14 API runner) are recorded only here, UNVERIFIED whether another owner-dated doc records them.
+
 How to use: section 1 is the list of index lines for the "dated entries" part of `docs/decisions.md` (format of the existing `- 2026-11-0x (user, no ADR): ...` lines). Section 2 holds the ADR drafts for the big items (front matter and layout follow ADR 0019). Section 3 has the Current-truth bullet edits. Section 4 has the GLOSSARY entries (format: `**Term**:` then a line, as in GLOSSARY.md). Section 5 lists conflicts and amendments. Section 6 lists what to ask.
 
 ## 1. Index lines for docs/decisions.md (one per decision)

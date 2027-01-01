@@ -2,6 +2,8 @@
 
 > status: current. Owner decision 2026-12-04: the testing lab (Proving Ground, boss arena, staged-tier chains, nightly lab runs; not the builders) runs on the Mac minis so the worker host is free for the owner. Plan and measurements: docs/research/mac-lab-fleet-2026-12-04.md. Tags V (measured this run), S, U.
 
+> Amended 2027-01-01 (owner, questions 2 and 16): the worker host is open all day; the Mac minis are extra capacity, not a way to keep the worker free. The slots switch below is a coordinator tool, not a lab-arm rule.
+
 ## One page for agents
 
 ```
