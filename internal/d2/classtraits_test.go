@@ -5,6 +5,26 @@ import (
 	"testing"
 )
 
+// manaFromClvl is data: Barbarian 6, every other class no gate (two classes: Sorceress unchanged at every level).
+func TestManaNeedAt(t *testing.T) {
+	for _, c := range []struct {
+		class Class
+		clvl  int
+		want  int
+	}{
+		{Sorceress, 1, 2}, {Sorceress, 5, 2}, {Sorceress, 30, 2},
+		{Barbarian, 1, 0}, {Barbarian, 5, 0}, {Barbarian, 6, 1}, {Barbarian, 40, 1},
+		{Paladin, 1, 1},
+	} {
+		if got, err := ManaNeedAt(c.class, c.clvl); err != nil || got != c.want {
+			t.Errorf("%s clvl %d: %d %v, want %d", c.class, c.clvl, got, err, c.want)
+		}
+	}
+	if _, err := ManaNeedAt(Class(42), 10); err == nil {
+		t.Error("an unknown class must be an error")
+	}
+}
+
 func TestClassTraitsTable(t *testing.T) {
 	casters := map[Class]bool{Sorceress: true, Necromancer: true, Druid: true}
 	for c := Amazon; c <= Assassin; c++ {
@@ -16,7 +36,7 @@ func TestClassTraitsTable(t *testing.T) {
 		case casters[c]:
 			want = 2
 		case c == Barbarian:
-			want = 0
+			want = 1
 		}
 		if c.ManaNeed() != want {
 			t.Errorf("%s manaNeed %d want %d", c, c.ManaNeed(), want)

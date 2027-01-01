@@ -638,6 +638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [knobs.md](knobs.md): Knobs and settings reference
 - [lab-verbs.md](lab-verbs.md): Lab verbs: the `--lab-verbs` gate of the private d2d fork (status: current (TASK-42, 2026-11-06). Tags: V = read in the fork commit or run on the worker host, U = unverified.)
 - [leakhunt.md](leakhunt.md): fd growth hunt (agent LEAKHUNT, VERIFIED LIVE on the worker host i3, 2026-10-28)
+- [leavefall3.md](leavefall3.md): leavefall3: crowd episodes with no action, and the potion lines (status: card leavefall3 (TASK-76258), merged not verified live; the lab read is the live check.)
 - [legit.md](legit.md): Legit hero audit (internal/legit) (status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).)
 - [leveler.md](leveler.md): leveler: points, gear and the leveling loop (agent LEVELER)
 - [levelplan.md](levelplan.md): levelplan: SME-backed leveling changes (2026-11-12) (status: band table superseded by levelplan3.md (level plan v3, TASK-414) for the Paladin; items 1 to 5 stand.)
