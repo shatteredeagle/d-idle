@@ -273,8 +273,9 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 	now := r.e.Clock.Now()
 	src := rec.rec
 	worth := corpseWorth(src) // worn items plus the expected gold pile at the death spot
-	if worth <= 0 && r.gearVerdict(snap).Naked {
-		// This body holds nothing (the character was already naked): the gear lies on an older one. Retrieve that first.
+	if src.Unknown || (worth <= 0 && r.gearVerdict(snap).Naked) {
+		// This body holds nothing (the character was already naked) or is an unknown-value record (the bot started on a
+		// dead hero): the gear lies on an older one. Retrieve that first.
 		r.obMu.Lock()
 		g := r.dlog.gearCorpse(t.CorpseValueMin, now.Add(-gearCorpseAge), rec.rec.Time)
 		if g != nil {
@@ -284,8 +285,14 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		if g != nil {
 			rec.target, rec.area, rec.pos = g.Time, g.Area, g.Pos
 			worth = g.CorpseValue // the older body's gold was dropped long ago
+			if rec.rec.Unknown {
+				r.e.Log.Info("corpse: started dead, using the older record", "at", g.Time.Format(time.RFC3339), "area", g.Area, "value", g.CorpseValue)
+			}
 			r.e.Log.Info("corpse: the gear is on an older body", "area", g.Area, "x", g.Pos.X, "y", g.Pos.Y, "value", g.CorpseValue, "ageMin", int(now.Sub(g.Time).Minutes()))
 		}
+	}
+	if src.Unknown && rec.target.IsZero() {
+		r.e.Log.Info("corpse: started dead and no older usable record", "area", rec.area)
 	}
 	if !r.cfg.Hardcore && rec.why == "" && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && worth <= 0 {
 		r.e.Log.Info("corpse: skipped (nothing on it)", "area", rec.area)

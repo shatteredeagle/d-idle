@@ -286,6 +286,7 @@ internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/corpsegate_test.go  credit-runner  corpseretry2
 internal/bot/corpseretryheal_test.go  credit-runner  corpseretry2
 internal/bot/counters.go  credit-runner  tslogescape
+internal/bot/death.go  credit-runner  corpserestart
 internal/bot/death.go  credit-runner  corpseretry2
 internal/bot/death_test.go  credit-runner  corpseretry2
 internal/bot/earlyroute.go  credit-runner  archetypesrc
