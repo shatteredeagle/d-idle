@@ -1,7 +1,7 @@
 ---
 id: TASK-76271
 title: 'manatrip3: why out-of-mana back-offs are up to 6x the old pin; cause and fix'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T09:54:00Z'
@@ -35,6 +35,7 @@ owns:
   - "internal/town/manatriplog_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 10:28'
 ---
 
 ## Description
