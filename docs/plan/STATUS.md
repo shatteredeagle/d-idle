@@ -428,6 +428,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b3d45d91c 01-01 10:44 `Merge agent/manatrip3: manatrip3: recovery visits with the mana floor met are no mana trip; barbmana2 test fixes; doc` (manatrip3)
 - 60df9255f5 01-01 04:43 `Merge agent/d4gate4fix: Merge branch 'main' into d4gate4fix` (d4gate4fix)
 - d6b667e689 01-01 04:41 `Merge branch 'main' into d4gate4fix` (-)
 - fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
@@ -437,5 +438,4 @@
 - cc99e33aee 01-01 01:59 `Merge agent/lab-cards-2027-01-01: pairrace: result and partial reason (card only)` (lab-cards-2027-01-01)
 - 074b74c8cc 01-01 01:46 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
 - db6216e59c 01-01 01:43 `Merge branch 'main' into d4gate4` (-)
-- 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
 <!-- statusgen:end -->
