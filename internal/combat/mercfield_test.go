@@ -435,3 +435,27 @@ func TestGiveMercAntidotesFreesColumn(t *testing.T) {
 		})
 	}
 }
+
+// Card mercbroke: with a dead merc of known level the crowd leave needs the gold for the revive (merc.ReviveNeed, carried
+// plus stash); a broke hero fights on instead of burning the only scroll. Melee and caster alike: the rule reads no class.
+func TestMercDownLeaveNeedsReviveGold(t *testing.T) {
+	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			h, buf, _ := mercHarness(t, merc.MercState{Known: true, Owned: true, Level: 20})
+			in := crowdIn(100, 8, 0, nil)
+			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class, Level: 20, Gold: 36}}
+			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
+				t.Fatalf("broke: %v", got)
+			}
+			h.f.mercDownLeave(snap, in)
+			if n := strings.Count(buf.String(), "not leaving: revive unaffordable gold=36"); n != 1 {
+				t.Errorf("%d skip log lines for two ticks, want 1\n%s", n, buf)
+			}
+			need, _, _ := h.f.mercUnaffordable(snap, merc.MercState{Level: 20})
+			snap.Player.Gold, snap.Player.StashGold = need-5, 10 // stash counts
+			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
+				t.Fatalf("affordable: %v", got)
+			}
+		})
+	}
+}

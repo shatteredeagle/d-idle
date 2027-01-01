@@ -23,3 +23,10 @@ Paths below are under `~/d2d-lab/priorart/SoloLeveling/libs`.
 
 ## Live check
 Earned G1 Barbarian row: zone-entry lines show a weapon better than the starting one and Double Swing casts with two weapons held. Not run (no live work in this lane).
+
+## Why it did not fire on the G1 attempt 3 arms (card barbdual2)
+- V (arm logs, exp-g1-bar-2027-01-01, bot.log.zst): the plan DID fire. `leveler: equipped ... Short Sword -> lArm (was Small Shield)` appears 17, 10 and 13 times in arms 129547, 129548, 129549.
+- V: each swap was undone by town. `equip: found gear worn slot=shield item=Small Shield` appears 18, 12 and 13 times (plus 2 Bucklers in 129549), right after the leveler swap, at the next town visit. `town.foundGear` (internal/town/rebuy.go) scored the worn off-hand sword at 0 armor, so the pack shield beat it. The hero left town with the shield again, hence class 329 in slot 5 at 97+ percent of zone entries.
+- Fix: `foundGear` and `stockUpgrade` (shop.go) leave the off-hand slot alone while it holds a weapon (data `Kind == weapon`, no class check). Test `internal/town/offhand_weapon_test.go` (Barbarian and Assassin); it needs the game tables and skips here (U: not run).
+- Not the cause (V, log): candidates (a) a second weapon was carried, (b) the leveler equip step swaps, (c) and (d) the plan fired, so the flag and NeedsPair answer yes.
+- Live read: earned Barb arm, zone-entry `worn at zone entry` shows slot 5 with a weapon class (not 329) in most entries.
