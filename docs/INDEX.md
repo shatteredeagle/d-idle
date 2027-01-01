@@ -716,6 +716,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [policy-preview.md](policy-preview.md): Policy preview (card policydryrun, TASK-205) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Source:...)
 - [policy-sheet.md](policy-sheet.md): The chores policy sheet (TASK-128) (status: built and tested offline on fixtures; NOT run against a live bot or in a browser. Design:...)
 - [portalcast.md](portalcast.md): Portal cast guard: is there a cast term in the exposure? (card portalcast) (status: research note, hero lane, 2026-12-31. Tags: V = read from code or a doc in this tree, S = secondary (a...)
+- [portalcast2.md](portalcast2.md): Portal cast refusals 2.2-3.3 per vh: what is inside the guard (card portalcast2) (status: research note, hero lane, 2027-01-01. Tags: V = read from the arm logs or code, S = secondary, U =...)
 - [potions.md](potions.md): Potions: how the bot drinks (card potiondrink, TASK-328)
 - [prequeue.md](prequeue.md): tools/prequeue.sh: what the queue and CI catch, before you report done
 

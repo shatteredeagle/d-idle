@@ -1,7 +1,7 @@
 ---
 id: TASK-76273
 title: 'portalcast2: portal cast refusals 2.2-3.3 per vh against under 2, options inside the guard'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T09:59:00Z'
@@ -31,6 +31,7 @@ owns:
   - "docs/portalcast2.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 17:01'
 ---
 
 ## Description

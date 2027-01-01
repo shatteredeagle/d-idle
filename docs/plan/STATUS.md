@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bfddf4a610 01-01 12:03 `Merge agent/portalcast2: Merge branch 'main' into portalcast2` (portalcast2)
+- ddfa32be98 01-01 12:01 `Merge branch 'main' into portalcast2` (-)
 - b28069d9cc 01-01 11:49 `Merge agent/leavefall4: Merge branch 'main' into leavefall4` (leavefall4)
 - 02339f953c 01-01 11:47 `Merge branch 'main' into leavefall4` (-)
 - db9292aac6 01-01 11:40 `Merge agent/mercbroke: Merge branch 'main' into mercbroke` (mercbroke)
@@ -437,6 +439,4 @@
 - 5d7e7c7bc7 01-01 11:27 `Merge branch 'main' into barbdual2` (-)
 - 068fe94810 01-01 11:12 `Merge agent/manatrip4: Merge branch 'main' into manatrip4` (manatrip4)
 - ef9327de14 01-01 11:10 `Merge branch 'main' into manatrip4` (-)
-- 301578780c 01-01 11:01 `Merge agent/beltrestock: Merge branch 'main' into beltrestock` (beltrestock)
-- e2ae8ed940 01-01 10:59 `Merge branch 'main' into beltrestock` (-)
 <!-- statusgen:end -->
