@@ -1,7 +1,7 @@
 ---
 id: TASK-76228
 title: 'rebootrb: reboot runbook fixes (bootstrap from fresh main, LANESUP_APP_BIN source)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T16:03:00Z'
@@ -31,6 +31,7 @@ exclusive: []
 contracts: []
 result: "No bootstrap.sh exists; runbook section added (fresh worktree, fetch first). supervise.sh now also reads LANESUP_APP_BIN from the coordinator checkout's local.env; local.env.example names it. Offline verified, not verified on a real reboot."
 evidence: "bash tools/lanes/supervise_test.sh ok; tools/preflight-local.sh"
+updated_date: '2027-01-01 04:07'
 ---
 
 ## Description

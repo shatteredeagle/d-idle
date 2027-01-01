@@ -3,11 +3,11 @@ id: TASK-76252
 title: >-
   rebootrb2: reboot-runbook cheat sheet runs from the coordinator worktree,
   names LANESUP_COORD_DIR and LANESUP_APP_BIN
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T21:25:00Z'
-updated_date: '2026-12-31T21:29:00Z'
+updated_date: '2027-01-01 04:07'
 labels:
   - ops
   - chore

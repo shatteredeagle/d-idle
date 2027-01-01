@@ -428,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a5593e6eec 12-31 23:10 `Merge agent/rebootrb: Merge branch 'main' into rebootrb` (rebootrb)
+- 1f9d56415a 12-31 23:07 `Merge branch 'main' into rebootrb` (-)
 - 6342282d8b 12-31 22:59 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - 309458eb8b 12-31 22:56 `Merge branch 'main' into d2botcpu` (-)
+- b797ffcb78 12-31 22:56 `Merge branch 'agent/rebootrb2' into agent/rebootrb` (rebootrb2)
+- d5a1b8d446 12-31 22:43 `Merge branch 'main' into rebootrb` (-)
 - 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
 - 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
 - 09bea2d543 12-31 22:13 `Merge agent/uiattachver: Merge branch 'main' into uiattachver` (uiattachver)
 - 56e2b41ec5 12-31 22:11 `Merge branch 'main' into uiattachver` (-)
-- bb3a234218 12-31 21:58 `Merge agent/coord-1231c: merge main` (coord-1231c)
-- 6d88b1116d 12-31 21:56 `merge main` (-)
-- c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
-- 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
 <!-- statusgen:end -->
