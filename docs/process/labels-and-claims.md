@@ -2,6 +2,8 @@
 
 > status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: [docs/cheats.md](../cheats.md), [ADR 0033](../adr/0033-setup-equipped.md), [ADR 0014](../adr/0014-memory-writes-allowed-no-crutch.md), GLOSSARY "SOLID".
 
+> Amended 2027-01-01 (owner, the CHEATED split; docs/decisions.md section 2027-01-01): CHEATED below means a tampered run (a gameplay write after the start, a missing `runstart`, or a bot path that needs a write), an impossible setup, or a setup that handed over the quantity under test. A pre write outside the tier kit no longer makes a run CHEATED by itself: it makes the setup generated, which is evidence for what the scenario measures (not for a quantity the setup handed over) when the run is clean and the realism check (legit audit, `herokit.py validate`, ADR 0033 gear tier) passes. G1 and the release check stay Earned only.
+
 ## 1. The three run labels
 > Display words since 2026-12-06: Unverified, Verified (kit), Earned (play), derived from the tags below. Definitions, mapping and rules: [run-labels.md](run-labels.md). The internal tags in this section are unchanged.
 
@@ -11,7 +13,7 @@ Every measured run carries exactly one label, set by the ledger (`d2cheat ledger
 |---|---|
 | **EARNED** | Zero gameplay writes before the start that give power (no gear, level, gold, item, skill) and zero after. Hero is fresh or a played / lab-played save. |
 | **SETUP-EQUIPPED** | The fixed gear tier of `data/gearTiers/<class>.json` written BEFORE `runstart` through the ledger (tag `gear_tier=<class>/T<n>`), zero writes after the start. Levels, skills, quests and the boss kill are earned (the hero starts from a played clone). Any other pre write breaks the label. |
-| **CHEATED** | Any gameplay-affecting write after the start, a pre write outside the tier kit, a missing `runstart` marker, or a bot path that needs a write. |
+| **CHEATED** | Any gameplay-affecting write after the start (or an unknown count), an impossible setup, a setup that handed over the quantity under test, a missing `runstart` marker, or a bot path that needs a write. A pre write outside the tier kit on a realistic setup is GENERATED (2027-01-01), not CHEATED. |
 
 A CHEATED run counts toward nothing (gate, baseline, verdict). It may still test that a mechanic loads.
 

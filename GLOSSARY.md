@@ -564,6 +564,15 @@ scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates 
 **SETUP-EQUIPPED**:
 the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
 
+**CHEATED** (redefined 2027-01-01, owner):
+a run that counts for nothing because it was tampered (a gameplay write after the start, or the write count unknown), or its setup is impossible, or its setup handed over the quantity under test. A generated, realistic setup on a clean run is not CHEATED. The original run-integrity meaning is ADR 0014; the setup split is in docs/decisions.md, section 2027-01-01.
+
+**Generated** (setup class, 2027-01-01, owner):
+a hero whose setup was written by setup verbs and passes the mechanical realism check (legit audit, `herokit.py validate`, the ADR 0033 gear tier). On a clean run it is evidence for what its scenario measures, except a quantity the setup itself handed over (generated gold cannot speak about economy). Setup classes: fresh, played, generated, impossible. `docs/process/test-heroes.md`.
+
+**Tampered** (run integrity, 2027-01-01, owner):
+a run with any gameplay write after the start, or with an unknown write count. Its opposite is a clean run. A tampered run is CHEATED and counts for nothing.
+
 **Unverified**:
 the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
 

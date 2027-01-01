@@ -24,6 +24,8 @@ The backlog is clean when every metric of `python3 -I tools/backlog/hygiene.py` 
 
 ## The ratchet
 
+> Amended 2027-01-01 (owner, docs/decisions.md section 2027-01-01): the delta gate becomes WARN-ONLY in the merge queue; it no longer blocks a merge. Until the ops card changes the queue and `tools/ci/check.sh`, the blocking wording below describes the code as it is, and the decision is the target. The `hygiene-baseline` workflow stays warn-only.
+
 > status: changed 2026-12-21 (process review R1 #2, card prochyg). The blocking gate is a delta, not the committed baseline.
 
 `python3 -I tools/backlog/hygiene.py` reports and exits 0. The two checks:
