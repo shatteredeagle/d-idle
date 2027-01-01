@@ -169,6 +169,8 @@ type Fighter struct {
 	packDrinkBackoff time.Time            // no pack drink before this (packdrink.go, diagMu)
 	obsLogged        bool                 // the obs dps line was written for this fight (obslog.go, diagMu)
 	evidAt           map[string]time.Time // last evidence line per rule and outcome (evidence.go, diagMu)
+	lastVerdict      SafetyAction         // the verdict of the last logged decision, so a change to none is logged once (decisionlog.go, diagMu)
+	lastIn           SafetyInput          // the input of the last decision, for the line a later stage writes (decisionlog.go, diagMu)
 }
 
 type resEntry struct {
@@ -298,7 +300,12 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 // safetyAs is Safety for a named emitter: the guard polls it, the fight loop asks it through safetyFor. The name only
 // reaches the log lines; the decision does not read it.
 func (f *Fighter) safetyAs(emitter string, snap *d2.Snapshot) SafetyAction {
-	return f.softNoLeave(snap, f.safety(emitter, snap))
+	a := f.safety(emitter, snap)
+	b := f.softNoLeave(snap, a)
+	if b != a {
+		f.noteDecisionAfter(emitter, snap, b, "soft-no-leave")
+	}
+	return b
 }
 
 // softNoLeave is the softcore rule of card softleave (owner decision 2026-12-18, restating the 2026-12-14 boss-room reflex):
@@ -411,8 +418,8 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(emitter, why, in)
 	}
-	f.noteDecision(emitter, in, a)
 	if a != SafetyNone {
+		f.noteDecision(emitter, in, a, snap, "")
 		return a
 	}
 	// Amplify Damage / Iron Maiden on us: drink early, or leave when nothing is left to drink
@@ -420,9 +427,11 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		switch {
 		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
 			f.noteDrinkWhy(DrinkLife, "curse-retreat", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkLife, snap, "curse-retreat")
 			return DrinkLife
 		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
 			f.noteDrinkWhy(DrinkRejuv, "curse-retreat", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkRejuv, snap, "curse-retreat")
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && in.HasPortal:
 			// card leavetime: the cast goes through the guard and its one waiver; exposed, the fight goes on (a pack potion
@@ -430,6 +439,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			if t.LeaveTime != 0 && in.exposedCast() {
 				break
 			}
+			f.noteDecision(emitter, in, TownPortal, snap, "curse-retreat")
 			return TownPortal
 		}
 	}
@@ -442,9 +452,11 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		}
 		if d.Drink == resource.PotionMana {
 			f.noteDrinkWhy(DrinkMana, "potion-policy", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkMana, snap, "potion-policy")
 			return DrinkMana
 		}
 	}
+	f.noteDecision(emitter, in, SafetyNone, snap, "")
 	return SafetyNone
 }
 

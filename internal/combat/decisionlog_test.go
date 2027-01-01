@@ -82,8 +82,11 @@ func TestDecisionLineInputRoundTrip(t *testing.T) {
 			t.Fatalf("%v: %d decision lines", class, len(ls))
 		}
 		m := re.FindStringSubmatch(ls[0])
-		if m == nil || !strings.Contains(ls[0], " tune=") {
-			t.Fatalf("%v: no input or tune hash in %s", class, ls[0])
+		h.f.diagMu.Lock()
+		lastTune := h.f.lastIn.Tune
+		h.f.diagMu.Unlock()
+		if m == nil || !strings.Contains(ls[0], " tune="+TuneHash(lastTune)+" ") {
+			t.Fatalf("%v: no input, or tune hash is not that of the input's tune, in %s", class, ls[0])
 		}
 		raw, err := strconv.Unquote(m[1])
 		if err != nil {
@@ -118,5 +121,27 @@ func TestSafetyInputEncodeAllFields(t *testing.T) {
 	}
 	if n := reflect.TypeOf(in).NumField(); n != 26 {
 		t.Fatalf("SafetyInput has %d fields, the log covers 26: extend EncodeSafetyInput", n)
+	}
+}
+
+// Card dtlog-safety: a change to none writes one decision line (rule=none), quiet looks after it write none, and the line
+// size against the old line (the attributes the card added cut) is measured on the lines of both builds.
+func TestDecisionLineNoneAndSize(t *testing.T) {
+	add := regexp.MustCompile(` input="(?:[^"\\]|\\.)*"| tune=\w+| portal_backoff=\w+| pack_backoff=\w+| curse=\w+| pack_hp=-?\d+| pack_rv=-?\d+`)
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		h := dangerHarness(t, class)
+		h.f.SetHardcore(false)
+		h.s.stock(itHP1, 0, 3)
+		buf := logTo(h)
+		h.f.Safety(dangerSnap(h, 39, 132))
+		h.s.advance(decisionGap + 1)
+		h.f.Safety(dangerSnap(h, 100, 132)) // acting -> none: one line
+		h.f.Safety(dangerSnap(h, 100, 132)) // none -> none: no line
+		ls := decisionLines(buf.String())
+		if len(ls) != 2 || !strings.Contains(ls[1], "action=none") || !strings.Contains(ls[1], "rule=none") {
+			t.Fatalf("%v: want an acting line and one none line, got %v", class, ls)
+		}
+		old := add.ReplaceAllString(ls[0], "")
+		t.Logf("%v: decision line %d bytes, %d before dtlog-safety", class, len(ls[0]), len(old))
 	}
 }
