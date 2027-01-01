@@ -26,6 +26,8 @@ owns:
   - "docs/mercbroke.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live: merc-down crowd leave returns SafetyNone when carried+stash gold is under merc.ReviveNeed(ReviveCost(merc level)); skip logged once a minute. Tests: Sorceress and Barbarian."
+evidence: "go test -p 1 ./internal/combat ./internal/merc (TestMercDownLeaveNeedsReviveGold)"
 ---
 
 ## Description
@@ -36,6 +38,6 @@ Evidence ~/.cache/lane-bot/g1-town-bounce-2027-01-01.md: 129550 log 'merc: down 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 merc-down leave (mercfield.go:76) returns SafetyNone when revive/rehire gold is unaffordable, test with Sorceress and Barbarian
-- [ ] #2 affordable case and Alive merc unchanged; log line names the skip
+- [x] #1 merc-down leave (mercfield.go:76) returns SafetyNone when revive/rehire gold is unaffordable, test with Sorceress and Barbarian
+- [x] #2 affordable case and Alive merc unchanged; log line names the skip
 <!-- AC:END -->
