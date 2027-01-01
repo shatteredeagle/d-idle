@@ -33,6 +33,7 @@ type ShrineNeed struct {
 	Class       d2.Class
 	LifePct     int
 	ManaPct     int
+	Level       int // character level, for a class whose mana use starts at manaFromClvl
 	XPBuffLeftS int // seconds an experience bonus still runs (0: none)
 	BossNear    bool
 }
@@ -101,7 +102,7 @@ func ShrineWanted(kind string, n ShrineNeed) (bool, error) {
 		switch {
 		case r.Life > 0 && n.LifePct < r.Life:
 			return true, nil
-		case r.Mana > 0 && n.ManaPct < r.Mana && (!r.NeedMana || traits.ManaNeed > 0):
+		case r.Mana > 0 && n.ManaPct < r.Mana && (!r.NeedMana || traits.ManaNeed > 0 && n.Level >= traits.ManaFromClvl):
 			return true, nil
 		case r.XP && n.XPBuffLeftS <= xpBuffMinLeftS:
 			return true, nil
