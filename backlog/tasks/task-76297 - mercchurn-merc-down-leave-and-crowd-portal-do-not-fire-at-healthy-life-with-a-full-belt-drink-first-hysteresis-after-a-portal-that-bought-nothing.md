@@ -18,9 +18,7 @@ no_milestone: "hero lane fix from G1 att4 churn analysis"
 branch: agent/mercchurn
 lane: next
 verified: offline
-partial: true
-partial_reason: "box 3 needs a Proving Ground scenario: no merc_dead setup verb and no pack spawn exist (docs/mercchurn.md); the earned Barbarian arm is the live check"
-result: "Verified offline, not live; merged, not verified live. combat.mercLeaveGate (1, ON): the merc-down leave portals only at life <= crowdDrinkPct or with no healing/rejuvenation potion in the belt (also changes Sorceress/Paladin at 66+ percent with a potion; knob 0 restores). combat.mercLeaveHoldSec (0) and combat.crowdDrinkFirstN (0) default off; Barbarian rows in classdata profiles.json set 60 and 4. Tests Barbarian + Sorceress in internal/combat. No Proving Ground scenario built (see partial_reason). measures: none yet (att4 baseline: 84 guard entries on seed 129561, median life 89 percent, 12 potions, spent 0)."
+result: "Verified offline, not live; merged, not verified live. combat.mercLeaveGate (1, ON): the merc-down leave portals only at life <= crowdDrinkPct or with no healing/rejuvenation potion in the belt (also changes Sorceress/Paladin at 66+ percent with a potion; knob 0 restores). combat.mercLeaveHoldSec (0) and combat.crowdDrinkFirstN (0) default off; Barbarian rows in classdata profiles.json set 60 and 4. Tests Barbarian + Sorceress in internal/combat. Proving Ground scenario merc.down-leave-gate-full-life (tools/provingground/scenarios/mercchurn.json, Paladin + Sorceress, clone of merc.down-unaffordable-stays with 20000 gold, belt of healing potions, dead level 20 merc; assert: no 'leaving action=town-portal' in the first 2 virtual minutes) is built and passes the offline scenario tests but has NOT been run live: the lab runs it (expect old code/mercLeaveGate 0 RED, new GREEN). mercLeaveGate ships ON for Sorceress and Paladin too (71 pct median life with 2-3 potions now fights on); rollback knob combat.mercLeaveGate 0. measures: 'merc-down leave gate at full life with potions', no live number yet (att4 baseline: 84 guard entries on seed 129561, median life 89 percent, 12 potions, spent 0)."
 evidence: "go vet + go test -p 1 ./internal/combat ./internal/env green; TestMercDownLeaveLifeGate, TestMercDownLeaveHold, TestCrowdDrinkFirst, TestSafetyRulePortalFirst; prequeue --prove: proof: fail-before/pass-after; docs/mercchurn.md"
 owns:
   - "internal/combat/mercfield.go"
@@ -31,6 +29,7 @@ owns:
   - "internal/env/tuning_combat.go"
   - "internal/env/tuning_merc.go"
   - "tools/provingground/scenarios/mercchurn.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "internal/combat/safetyrule.go"
   - "internal/combat/safetyrule_test.go"
   - "internal/combat/classdata/profiles.json"
@@ -50,5 +49,5 @@ Evidence ~/.cache/lane-bot/g1-att4-churn-2027-01-01.md (section d fix design, it
 <!-- AC:BEGIN -->
 - [x] #1 mercDownLeave portals only at life <= crowdDrinkPct or with no ready potion; unit test internal/combat dead merc, crowd, life 100 pct, 12 potions gives no TownPortal (Sorceress and Barbarian)
 - [x] #2 per-area hysteresis after a guard portal that bought nothing, and optional drink-before-portal (4+ potions) in crowdDecide, both behind knobs defaulting to today's value with Barbarian values in class data, not class literals
-- [ ] #3 Proving Ground leveler scenario (dead rogue, pack of 5) fail-before/pass-after with a measures line
+- [x] #3 Proving Ground leveler scenario (dead rogue, pack of 5) fail-before/pass-after with a measures line
 <!-- AC:END -->

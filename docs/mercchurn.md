@@ -18,8 +18,8 @@ Values are U (judgment from the att4 tally), tagged in the profile `source`. No 
 
 ## Proof
 - Unit tests (internal/combat): `TestMercDownLeaveLifeGate` (dead merc, crowd, life 100, belt potions: no portal; life 65 or no potion: portal; gate off: old rule; Barbarian and Sorceress), `TestMercDownLeaveHold`, `TestCrowdDrinkFirst`, `TestSafetyRulePortalFirst`. `tools/prequeue.sh --prove` gives the fail-before/pass-after line.
-- A Proving Ground scenario (dead Rogue, pack of 5, Barracks) is NOT built: the setup verbs have `merc` and `merc_level` but no "merc dead" state and no pack spawn, and scenarios run on the live game only. Need filed in the card result.
+- Proving Ground scenario merc.down-leave-gate-full-life (mercchurn.json, clone of mercdowndrill): built, offline checks pass, not run live.
 
 ## Requests (other lanes)
 - bot lane: (1) a way to tell the fighter after a town trip that it spent 0 with a full belt, to make (b) exact; (2) the churn metric per game minute with a "spent 0 and belt full" sub-count (att4 analysis item 3).
-- lab: a setup verb "merc_dead" and a spawned pack for a leveler-profile scenario; then an earned Barbarian arm to check the entries per game minute (att4 baseline 0.21 to 0.47).
+- lab: run scenario merc.down-leave-gate-full-life (tools/provingground/scenarios/mercchurn.json, not run live); then an earned Barbarian arm to check the entries per game minute (att4 baseline 0.21 to 0.47).
