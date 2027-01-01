@@ -226,6 +226,7 @@ docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decisions.md  credit-runner  epicrule
 docs/decomp-queue.md  credit-runner  riskmapapply2
 docs/design/playcap-unlock-rows-2026-12-27.md  credit-runner  playcapunlock
 docs/epics/epic-act1.md  live-agent  epic-act1
