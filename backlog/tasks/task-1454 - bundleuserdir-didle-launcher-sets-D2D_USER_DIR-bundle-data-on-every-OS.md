@@ -1,7 +1,7 @@
 ---
 id: TASK-1454
 title: 'bundleuserdir: didle launcher sets D2D_USER_DIR=<bundle>/data on every OS'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:18:00Z'
@@ -15,7 +15,8 @@ ordinal: 679000
 card: "bundleuserdir"
 no_milestone: "standalone bundle follow-up"
 branch: agent/bundleuserdir
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the platform work that needs this live check is scheduled"
 result: "Plan sets D2D_USER_DIR=<abs bundle>/data on all OSes; HasSave looks in data/save only; a hero in the old Documents/macOS/XDG places exits 64 with a move message. Offline tests only (go test -p 1 ./cmd/didlebundle, GOOS=windows go vet); NOT verified live: needs a Windows drill on the test PC."
 evidence: "go test -p 1 ./cmd/didlebundle: TestHasSave, TestRunRefusesHeroInLegacyFolder, TestRunLoadsHeroInDataSave, TestPlanSetsUserDir; NOT verified live, needs Windows drill on the test PC"
 partial: true

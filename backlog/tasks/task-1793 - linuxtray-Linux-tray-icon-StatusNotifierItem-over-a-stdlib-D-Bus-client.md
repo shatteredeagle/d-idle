@@ -1,7 +1,7 @@
 ---
 id: TASK-1793
 title: 'linuxtray: Linux tray icon (StatusNotifierItem over a stdlib D-Bus client)'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T12:00:00Z'
@@ -18,6 +18,8 @@ card: "linuxtray"
 no_milestone: "follows the standalone tray line"
 branch: agent/linuxtray
 verified: offline
+result: "merged, not verified live: offline/tooling: Linux tray tested on a private bus and fakes, no desktop session run. Earlier result: internal/dbusmini: stdlib D-Bus client (wire, auth, calls, exports, properties), fakebus test double, sni: StatusNotifierItem + dbusmenu. didle tray model --json (docs/tray-model.md) is the one menu policy; the Linux tray (tray_linux.go) and the Windows tray (tray_windows.go, now persistent: stays after Stop, ends on Hide, tray off, logoff) draw it: status line, Start, Stop, Open the dashboard, logs, Start at login, Hide/Quit. Verified offline: wire golden vectors, fake bus, whole tray against a fake bus, real dbus-daemon on a private socket with busctl. NOT verified: any real KDE or GNOME desktop, the Windows tray changes (cross-compile and vet only), the icon look."
+evidence: "go test -p 1 ./internal/dbusmini/... ./cmd/didlebundle (race on dbusmini); private dbus-daemon test + busctl; didle tray run on a private bus read with busctl; GOOS=windows and darwin vet"
 owns:
   - "internal/dbusmini"
   - "cmd/didlebundle/tray_windows.go"
@@ -32,14 +34,13 @@ owns:
   - "cmd/didlebundle/main.go"
   - "docs/research/linux-tray-2026-12-05.md"
   - "docs/tray-model.md"
-evidence: "go test -p 1 ./internal/dbusmini/... ./cmd/didlebundle (race on dbusmini); private dbus-daemon test + busctl; didle tray run on a private bus read with busctl; GOOS=windows and darwin vet"
-result: "internal/dbusmini: stdlib D-Bus client (wire, auth, calls, exports, properties), fakebus test double, sni: StatusNotifierItem + dbusmenu. didle tray model --json (docs/tray-model.md) is the one menu policy; the Linux tray (tray_linux.go) and the Windows tray (tray_windows.go, now persistent: stays after Stop, ends on Hide, tray off, logoff) draw it: status line, Start, Stop, Open the dashboard, logs, Start at login, Hide/Quit. Verified offline: wire golden vectors, fake bus, whole tray against a fake bus, real dbus-daemon on a private socket with busctl. NOT verified: any real KDE or GNOME desktop, the Windows tray changes (cross-compile and vet only), the icon look."
 controls: "free: a tray icon only shows and starts or stops the launcher through didle's own commands; it adds no gameplay control"
 exclusive: []
 contracts: []
 lane: parked
 live_check: "Linux desktop session via tools/guirun.sh private display or a lab Linux box with a StatusNotifier host: `didle tray` ; success: icon with tooltip appears in the host, menu items run didle commands."
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Linux tray needs a desktop session with a StatusNotifier host; reopen at the next tagged release checklist"
+board_note: "agent/linuxtray card merged to origin/main (6909946281, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

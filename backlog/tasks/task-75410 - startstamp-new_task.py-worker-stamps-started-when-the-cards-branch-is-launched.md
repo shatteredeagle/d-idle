@@ -18,7 +18,8 @@ ordinal: 69233000
 card: "startstamp"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
 branch: agent/startstamp
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verify: live
 verified: offline
 result: "worker cards get started: (creation day) from new_task.py; finish.py refuses a result older than it without --note; offline, not verified live"

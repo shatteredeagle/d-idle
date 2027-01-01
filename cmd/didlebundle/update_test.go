@@ -322,14 +322,14 @@ func TestUpToDateAndChannel(t *testing.T) {
 	if rc := e.run("--update"); rc != exitOK || !strings.Contains(e.out.String(), "up to date") {
 		t.Errorf("rc %d out %q err %q", rc, e.out, e.errb)
 	}
-	// a release candidate is refused unless the setting asks for it
+	// a preview (wire channel rc) is refused unless the setting asks for it
 	e = newUpdEnv(t, okScript)
 	e.m.Channel, e.tag = didleupdate.ChannelRC, "didle-v0.2.0-rc1"
 	if rc := e.run("--update", "--check"); rc != exitOK || strings.Contains(e.out.String(), "available") {
 		t.Errorf("hidden rc: rc %d out %q err %q", rc, e.out, e.errb)
 	}
 	writeFile(t, filepath.Join(e.root, "data", "didle.json"), `{"schema":1,"update_channel":"rc"}`, 0o600)
-	if rc := e.run("--update", "--check"); rc != exitOK || !strings.Contains(e.out.String(), "[release candidate]") {
+	if rc := e.run("--update", "--check"); rc != exitOK || !strings.Contains(e.out.String(), "[preview]") {
 		t.Errorf("rc channel: rc %d out %q err %q", rc, e.out, e.errb)
 	}
 }

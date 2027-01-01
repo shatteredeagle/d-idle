@@ -10,14 +10,14 @@ labels:
   - bot
   - bot-fix
   - lane-bot
-dependencies:
-  - TASK-75296
+dependencies: []
 priority: high
 ordinal: 69170000
 card: "sldrink-one-bot"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/sldrinkonebot
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: offline
 result: "merged, not verified live: owned Runner drink sites (resource.go safety/resource-need via resTuning, invariants, autopsy) read combat.ResolveDrink; goal.go sites handed over as a patch; no row = knob value, config hash unchanged"
 partial: true

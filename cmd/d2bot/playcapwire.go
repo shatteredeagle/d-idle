@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/playcap"
 	"d2lod-bot/internal/questboard"
@@ -20,7 +21,7 @@ import (
 
 // newPlayCap builds the cap and hands its gate to the runner. nil: none (a measured run, no runner, minutes 0 or unreadable
 // data, which is logged).
-func newPlayCap(r *bot.Runner, stateDir string, now func() time.Time, log *slog.Logger) *playcap.Cap {
+func newPlayCap(r *bot.Runner, stateDir string, now func() time.Time, log *slog.Logger, gate *automation.Gate) *playcap.Cap {
 	if r == nil || os.Getenv("D2BOT_RUN") != "" {
 		return nil
 	}
@@ -38,7 +39,18 @@ func newPlayCap(r *bot.Runner, stateDir string, now func() time.Time, log *slog.
 	if stateDir != "" {
 		path = filepath.Join(stateDir, "playcap.json")
 	}
-	c := playcap.New(min, now, path)
+	steps, err := playcap.Steps()
+	if err != nil {
+		if log != nil {
+			log.Warn("play-time cap steps off: " + err.Error())
+		}
+		steps = nil
+	}
+	c := playcap.New(playcapMinutes(min, steps, gate), now, path)
+	if gate != nil && len(steps) > 0 {
+		gate.ExtraFeats = stepFeats(steps)
+		c.SetMinutesFn(func() int { return playcapMinutes(min, steps, gate) })
+	}
 	if log != nil {
 		c.SetOnPark(func() {
 			log.Info(fmt.Sprintf("play-time cap: %d min without a player action, the hero parks in town and waits for you", min))
@@ -46,6 +58,25 @@ func newPlayCap(r *bot.Runner, stateDir string, now func() time.Time, log *slog.
 	}
 	r.SetPlayCap(c)
 	return c
+}
+
+// playcapMinutes is the cap of the hero in play: the base raised by the steps whose feat the hero or the account holds.
+func playcapMinutes(base int, steps []playcap.Step, gate *automation.Gate) int {
+	if gate == nil {
+		return base
+	}
+	return playcap.MinutesFor(base, steps, func(f playcap.Feat) bool {
+		return gate.HasFeat(automation.Feat{Kind: f.Kind, Boss: f.Boss, Difficulty: f.Difficulty})
+	})
+}
+
+// stepFeats are the step feats the account ledger keeps beside the automation catalog's.
+func stepFeats(steps []playcap.Step) []automation.Feat {
+	out := make([]automation.Feat, 0, len(steps))
+	for _, s := range steps {
+		out = append(out, automation.Feat{Kind: s.Feat.Kind, Boss: s.Feat.Boss, Difficulty: s.Feat.Difficulty})
+	}
+	return out
 }
 
 type playCapDesk struct{ c *playcap.Cap }

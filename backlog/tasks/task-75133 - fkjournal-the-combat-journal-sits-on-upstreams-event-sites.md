@@ -1,7 +1,7 @@
 ---
 id: TASK-75133
 title: 'fkjournal: the combat journal sits on upstream''s event sites'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:10:00Z'
@@ -16,7 +16,8 @@ priority: medium
 ordinal: 69060000
 card: "fkjournal"
 branch: agent/fkjournal
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verified: U
 controls: TODO
 owns:

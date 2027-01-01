@@ -15,7 +15,8 @@ ordinal: 69248000
 card: "cloneleak"
 no_milestone: "coordinator 2026-12-22: /tmp full incident, 31 leaked 860 MB clones"
 branch: agent/cloneleak
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: offline
 result: "test_matrix_identical clones with --shared (alternates) instead of --no-hardlinks, so a killed run leaves a small clone; python3 -I tools/ci/test_generators_env.py: 3 tests OK (51 s); not verified live."

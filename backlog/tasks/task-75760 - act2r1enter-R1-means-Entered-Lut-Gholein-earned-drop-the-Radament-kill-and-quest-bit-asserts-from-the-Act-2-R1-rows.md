@@ -15,7 +15,8 @@ ordinal: 69369000
 card: "act2r1enter"
 no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2r1enter
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: offline
 result: "R1 rows changed: 6 fresh rows keep Andariel boss_killed (now the stop key, grace 1800) plus the Entered Lut Gholein assert; 2 save rows keep only no_writes (no stop rule possible). Radament and quest_bits asserts removed. Not verified live."
@@ -29,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: d2scenario validate ok, setup-golden ok, go test ./cmd/d2scenario ./internal/scenario ok
+board_note: "agent/act2r1enter card merged to origin/main (f2a4046593, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

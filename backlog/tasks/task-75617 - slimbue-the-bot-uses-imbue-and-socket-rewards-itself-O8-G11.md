@@ -1,7 +1,7 @@
 ---
 id: TASK-75617
 title: 'slimbue: the bot uses imbue and socket rewards itself (O8, G11)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:38:00Z'
@@ -15,7 +15,8 @@ ordinal: 69338000
 card: "slimbue"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slimbue
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

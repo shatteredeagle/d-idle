@@ -1,10 +1,11 @@
 ---
 id: TASK-75126
 title: 'dxcontract: the backend contract names the verb map'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
+updated_date: '2027-01-01 03:32'
 labels:
   - docs
   - chore
@@ -22,6 +23,8 @@ owns:
 exclusive: []
 contracts:
   - "docs/contracts/backend-contract.md"
+result: "Added requirement 'Every d2d verb has a row in the verb map' with one scenario; enforced_by gains internal/d2dctl/verbmap_test.go. Docs only, merged, not verified live."
+evidence: "go test -p 1 ./internal/d2dctl -run TestVerbMap ok; tools/contracts/check.py: contracts ok; tools/preflight-local.sh clean"
 ---
 
 ## Description
@@ -32,7 +35,7 @@ Plan item 8, NOW, 2 h, Sonnet. The api lane owns the wire contract. Full text: d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one new requirement: every verb the d2d adapter sends is listed in data/d2dverbs/verbs.json with family, gate and home; a new verb needs its row in the same branch; decision code never sees a verb
-- [ ] #2 one scenario under it: a new verb without a row fails the verb map test
-- [ ] #3 enforced_by gains internal/d2dctl/verbmap_test.go; tools/contracts/check.py passes; no Source: user decision line and no Numbers table is touched
+- [x] #1 one new requirement: every verb the d2d adapter sends is listed in data/d2dverbs/verbs.json with family, gate and home; a new verb needs its row in the same branch; decision code never sees a verb
+- [x] #2 one scenario under it: a new verb without a row fails the verb map test
+- [x] #3 enforced_by gains internal/d2dctl/verbmap_test.go; tools/contracts/check.py passes; no Source: user decision line and no Numbers table is touched
 <!-- AC:END -->

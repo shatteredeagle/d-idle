@@ -1,7 +1,7 @@
 ---
 id: TASK-75767
 title: 'supplyarm: earned arms of Barbarian, Amazon, Necromancer with town.classSupply on vs off'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-24T21:38:00Z'
@@ -16,7 +16,8 @@ ordinal: 69371000
 card: "supplyarm"
 no_milestone: "follows card supplyknob (class-survival study item 4)"
 branch: agent/supplyarm
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verify: live
 verified: U
 result: "not started: card only"

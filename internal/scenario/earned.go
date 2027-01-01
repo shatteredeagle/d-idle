@@ -244,8 +244,8 @@ func (s Scenario) validateFromSave() error {
 	for name, set := range map[string]bool{
 		"level": p.Level > 0, "gold": p.Gold > 0, "stash": p.Stash > 0, "difficulty": p.Difficulty != "" && p.Difficulty != "normal", "waypoints": len(p.Waypoints) > 0,
 		"quests": len(p.Quests) > 0, "save_edit": p.SaveEdit != nil, "items": len(p.Items) > 0, "belt": len(p.Belt) > 0 && !p.BenchStage, "merc": p.Merc != nil && !p.BenchStage, "merc_level": p.MercLevel > 0 && !p.BenchStage,
-		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0, "pack": len(p.Pack) > 0 && !p.BenchStage, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
-		"spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0,
+		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0 && !p.BenchStage, "clear_kit": p.ClearKit && !p.BenchStage, "clear_gold": p.ClearGold && !p.BenchStage, "pack": len(p.Pack) > 0 && !p.BenchStage, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
+		"spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0, "corpse": p.Corpse != nil,
 	} {
 		if set {
 			writes = append(writes, name)

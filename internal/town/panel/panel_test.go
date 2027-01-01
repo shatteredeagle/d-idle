@@ -60,3 +60,39 @@ func TestOccupancy(t *testing.T) {
 		t.Fatal("full grid")
 	}
 }
+
+func TestBeltBox(t *testing.T) {
+	db := sim.RealDB(t)
+	for _, scr := range []Pt{{X: 640, Y: 480}, {X: 800, Y: 600}} {
+		for _, code := range []string{"lbl", "tbl"} {
+			bl := db.BeltByIndex(db.ItemByCode(code).BeltIndex)
+			if bl == nil {
+				t.Fatalf("%s: no belts.txt row", code)
+			}
+			strip := panel.BeltStrip(scr)
+			for box := 0; box < len(bl.Boxes); box++ {
+				p, err := panel.BeltBox(bl, scr, box)
+				if box >= 4 {
+					if err == nil {
+						t.Errorf("%s %v box %d: upper row must be refused", code, scr, box)
+					}
+					continue
+				}
+				if err != nil || !strip.Contains(p) {
+					t.Errorf("%s %v box %d: %v %v, strip %+v", code, scr, box, p, err, strip)
+				}
+			}
+		}
+	}
+	// V read: strip x centre+0x17..centre+0x91, y height-0x27..height-0xa; box 0 centre of the 640x480 layout (D: 343..372, 442..471)
+	bl := db.BeltByIndex(db.ItemByCode("lbl").BeltIndex)
+	if p, _ := panel.BeltBox(bl, Pt{X: 640, Y: 480}, 0); p != (Pt{X: 357, Y: 456}) {
+		t.Errorf("box 0 at 640x480: %v, want 357,456", p)
+	}
+	if _, err := panel.BeltBox(nil, Pt{X: 640, Y: 480}, 0); err == nil {
+		t.Error("no belt row must be an error")
+	}
+	if _, err := panel.BeltBox(bl, Pt{X: 640, Y: 480}, 9); err == nil {
+		t.Error("box beyond the belt must be an error")
+	}
+}

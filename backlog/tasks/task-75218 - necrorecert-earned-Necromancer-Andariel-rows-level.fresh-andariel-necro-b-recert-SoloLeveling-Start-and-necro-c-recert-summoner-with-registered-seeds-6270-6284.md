@@ -19,11 +19,12 @@ priority: medium
 ordinal: 69131000
 card: "necrorecert"
 branch: agent/necrorecert2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 ship: on
 evidence: "python3 -I data/seeds/check.py rc 0; go test -count=1 -p 1 ./internal/scenario ./internal/plandata ok (TestNecrorecertRows, TestTiersCoverEveryScenario); setup-golden clean; not verified live"
 verify: live
-verified: U
+verified: offline
 controls: TODO
 result: "Rows level.fresh-andariel-necro-b-recert (sololeveling_necromancer_start, seeds 6400-6402) and level.fresh-andariel-necro-c-recert (necromancer_summoner_normal30, seeds 6403-6405) added and registered in data/seeds/heldout.d/necrorecert.json; the first block 6270-6273 was spent (gsseeds.json) so it is not used. Offline only, not verified live: no earned run exists."
 owns:
@@ -34,6 +35,7 @@ owns:
   - "internal/scenario/necrorecert_test.go"
 exclusive: []
 contracts: []
+board_note: "agent/necrorecert2 card merged to origin/main (8db7bc1073, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

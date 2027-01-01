@@ -14,6 +14,8 @@ const (
 	ABoardHeadsLE = "board_heads_le"  // max: in every sample at most max chunks are in_progress or awaiting_handin
 	ABoardReasons = "board_reasons"   // no args: in every sample each accepted, awaiting_handin or blocked chunk has a reason code (I5)
 	AAPIReply     = "api_reply"       // index, status, ok, already, code, changed_has: the recorded reply of trigger.api[index]
+	AAPIFalls     = "api_falls"       // index, to_index, path, min: the number at path falls over the replies index..to_index
+	AAPIAny       = "api_any"         // index, to_index, path, equals|min|max: ANY reply index..to_index has a field at path that satisfies it
 	BoardWhenEnd  = "end"             // the last sample (default)
 	BoardAlways   = "always"          // every sample
 	BoardNever    = "never"           // no sample
@@ -75,6 +77,20 @@ func (a Assert) validateBoard() error {
 	case ABoardHeadsLE:
 		if a.Max == nil {
 			return fmt.Errorf("board_heads_le needs max")
+		}
+	case AAPIFalls:
+		if a.Index == nil || *a.Index < 0 || a.ToIndex == nil || *a.ToIndex <= *a.Index || a.Path == "" {
+			return fmt.Errorf("api_falls needs index, to_index above it and path")
+		}
+		if a.Min < 0 {
+			return fmt.Errorf("api_falls min %d", a.Min)
+		}
+	case AAPIAny:
+		if a.Index == nil || *a.Index < 0 || a.ToIndex == nil || *a.ToIndex <= *a.Index || a.Path == "" {
+			return fmt.Errorf("api_any needs index, to_index above it and path")
+		}
+		if a.Equals == nil && a.Max == nil && a.Min == 0 {
+			return fmt.Errorf("api_any needs equals, min or max")
 		}
 	case AAPIReply:
 		if a.Index == nil || *a.Index < 0 {
@@ -219,6 +235,73 @@ func evalAPIReply(a Assert, st State) AssertResult {
 		return AssertResult{OK: ok, Want: want + fmt.Sprintf(" (%s)", strings.TrimSpace(strings.TrimPrefix(fr.Want, " "))), Got: fmt.Sprintf("status %d, %s = %v", r.Status, a.Path, val)}
 	}
 	return AssertResult{OK: ok, Want: want, Got: fmt.Sprintf("status %d ok %v already %v code %q changed %v", r.Status, r.OK, r.Already, r.Code, r.Changed)}
+}
+
+// evalAPIFalls is the cross-poll form of api_reply: the numeric field at Path is read from every recorded reply with an
+// index in [Index, ToIndex] that has it (a poll where the unit is gone or the field is missing is skipped) and must fall:
+// the last value read is below the first by more than Min (default: any fall). Needs two readings.
+func evalAPIFalls(a Assert, st State) AssertResult {
+	want := fmt.Sprintf("%s falls over replies %d..%d", a.Path, *a.Index, *a.ToIndex)
+	if a.Min > 0 {
+		want += fmt.Sprintf(" by at least %d", a.Min)
+	}
+	var vals []float64
+	seen := 0
+	for _, r := range st.APIReplies {
+		if r.Index < *a.Index || r.Index > *a.ToIndex {
+			continue
+		}
+		seen++
+		if v, ok := JSONPath(r.Body, a.Path); ok {
+			if f, isNum := v.(float64); isNum {
+				vals = append(vals, f)
+			}
+		}
+	}
+	if seen == 0 {
+		return unobs(want, "the api replies")
+	}
+	if len(vals) < 2 {
+		return AssertResult{Want: want, Got: fmt.Sprintf("%d of %d replies have a number at %s", len(vals), seen, a.Path)}
+	}
+	drop := vals[0] - vals[len(vals)-1]
+	need := float64(a.Min)
+	if need == 0 {
+		need = 1e-9
+	}
+	return AssertResult{OK: drop >= need, Want: want, Got: fmt.Sprintf("%v (first %v, last %v)", vals, vals[0], vals[len(vals)-1])}
+}
+
+// evalAPIAny is the any-poll form of api_reply: a reply in [Index, ToIndex] satisfies the assertion when the value at Path
+// meets equals, min or max (compareField, as api_reply). Replies without the path (the unit was not in that poll) are
+// skipped; no reply in the range, or the path in none of them, is unobserved.
+func evalAPIAny(a Assert, st State) AssertResult {
+	want := fmt.Sprintf("any reply %d..%d has %s", *a.Index, *a.ToIndex, a.Path)
+	var vals []string
+	hit, seen := false, 0
+	for _, r := range st.APIReplies {
+		if r.Index < *a.Index || r.Index > *a.ToIndex {
+			continue
+		}
+		seen++
+		v, ok := JSONPath(r.Body, a.Path)
+		if !ok {
+			continue
+		}
+		fr := compareField(v, a, "")
+		if len(vals) == 0 {
+			want += " (" + strings.TrimSpace(fr.Want) + ")"
+		}
+		vals = append(vals, fmt.Sprintf("%d:%v", r.Index, v))
+		hit = hit || fr.OK
+	}
+	if seen == 0 {
+		return unobs(want, "the api replies")
+	}
+	if len(vals) == 0 {
+		return unobs(want, fmt.Sprintf("%s in any of %d replies", a.Path, seen))
+	}
+	return AssertResult{OK: hit, Want: want, Got: fmt.Sprintf("%d of %d replies have it: %s", len(vals), seen, strings.Join(vals, " "))}
 }
 
 // LogSpan returns the time of the first and last bot log line (the span the log's linear time map uses).

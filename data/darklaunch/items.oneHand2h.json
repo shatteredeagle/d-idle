@@ -1,0 +1,17 @@
+{
+ "name": "items.oneHand2h",
+ "built_by": "onehand2h (decomp verify q4 finding B2)",
+ "dark_since": "2026-12-26",
+ "why_off": "Off until the bot lane passes the knob to gear.SecondWeaponFor from leveler.pairOffhand and scores a 1or2handed pair candidate with gear.OneHandAvgDamage; per-hand damage of a 1or2handed base worn in one hand is U (not traced in game.exe).",
+ "enable_criteria": "Bot card wiring merged first; lab card: Barbarian Double Swing arm pair, knob on vs off, fresh seeds, earned (writes after start 0), gear decisions = bot arm: share of ticks with Double Swing usable not down and clvl at 6 vmin-hours not down",
+ "owner": "coordinator",
+ "reviewed_on": "2026-12-28",
+ "review_by": "2027-01-04",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "onehand2h",
+  "window": "2h"
+ },
+ "note": "owner decision 2026-12-28: parked under the Freeze (Barbarian), TASK-75884 stays unstarted"
+}

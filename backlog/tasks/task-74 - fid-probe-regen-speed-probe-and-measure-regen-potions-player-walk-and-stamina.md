@@ -41,8 +41,8 @@ Done when: Natural mana regen: two reads N s apart in town on both sides; expect
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Natural mana regen: two reads N s apart in town on both sides; expected floor formula equal, tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json
-- [ ] #2 Potion: Minor Healing 30 life over 7.68 s, 24 drinks, and the double fill by Vit on game.exe; expected d2d equals (d2d currently misses double fill 0/24)
-- [ ] #3 Chain drinking run on both sides; difference listed
-- [ ] #4 Walk speed (cells/s) and stamina drain/regen per tick on game.exe vs d2d 1.87 cells/s and max/256 per tick; tolerance 0.5 %
+- [x] #1 Natural mana regen: two reads N s apart in town on both sides; expected floor formula equal, tolerance from internal/fidprobe/rules.json (exact; life/mana/stamina relative 0.5 %), explained differences only via known.json (obsolete: covered by per-rule differentials: docs/probes/fid/fid-potions.md (ST05, 40,000 cases, 0 mismatch) and docs/probes/fid/fid-stamina.md (ST08, walk, run and stamina drain and regen, 0 mismatch); life and mana regen were not run and ...)
+- [x] #2 Potion: Minor Healing 30 life over 7.68 s, 24 drinks, and the double fill by Vit on game.exe; expected d2d equals (d2d currently misses double fill 0/24) (obsolete: covered by per-rule differentials: docs/probes/fid/fid-potions.md (ST05, 40,000 cases, 0 mismatch) and docs/probes/fid/fid-stamina.md (ST08, walk, run and stamina drain and regen, 0 mismatch); life and mana regen were not run and ...)
+- [x] #3 Chain drinking run on both sides; difference listed (obsolete: covered by per-rule differentials: docs/probes/fid/fid-potions.md (ST05, 40,000 cases, 0 mismatch) and docs/probes/fid/fid-stamina.md (ST08, walk, run and stamina drain and regen, 0 mismatch); life and mana regen were not run and ...)
+- [x] #4 Walk speed (cells/s) and stamina drain/regen per tick on game.exe vs d2d 1.87 cells/s and max/256 per tick; tolerance 0.5 % (obsolete: covered by per-rule differentials: docs/probes/fid/fid-potions.md (ST05, 40,000 cases, 0 mismatch) and docs/probes/fid/fid-stamina.md (ST08, walk, run and stamina drain and regen, 0 mismatch); life and mana regen were not run and ...)
 <!-- AC:END -->

@@ -4,20 +4,22 @@ amazon.soak-3h-kit	Amazon	14	0	0	Exploding Arrow	right	17	54d6fe6de2e7
 arena.andariel.sorceress-atk.l18-t10-merc	Sorceress	18	0	0	Fire Bolt	left	19	9baf5a6f4333
 arena.andariel.sorceress-atk.l18-t10-merc-hc	Sorceress	18	0	0	Fire Bolt	left	19	adf6db08cfdf
 assassin.soak-3h-kit	Assassin	14	0	0	Wake of Fire Sentry	right	17	3a2963ad14d0
-barbarian.soak-3h-kit	Barbarian	14	0	0	Bash	left	17	a8cedf6afd8f
-combat.army-holds	Necromancer	24	0	0	Corpse Explosion	right	27	786985e8dcfd
-combat.army-holds.control	Necromancer	24	0	0	Corpse Explosion	right	27	ced11fadcf98
-combat.corpse-explodes	Necromancer	24	0	0	Corpse Explosion	right	28	f39bacd3bfae
-combat.hammer-in-pack	Paladin	24	0	0	Blessed Hammer	left	28	2a5b25697395
-combat.hammer-in-pack.control	Paladin	24	0	0	Blessed Hammer	left	28	4399c5026eca
-combat.hold-interruptible	Paladin	24	0	0	Blessed Hammer	left	28	4e77de0a2c61
-combat.pets-hold	Druid	24	0	0	Eruption	right	26	9f940140764e
-combat.point-spell-hits	Sorceress	30	0	0	Blizzard	right	32	e4533985383e
-combat.point-spell-hits.druid	Druid	24	0	0	Eruption	right	26	3c04da738198
-combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848
-combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
-combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	b8ee024ee144
-combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	32e5983dae2a
+barbarian.soak-3h-kit	Barbarian	14	0	0	Bash	left	17	a83010d5a424
+combat.army-holds	Necromancer	24	0	0	Corpse Explosion	right	27	d5bb73e00b87
+combat.army-holds.control	Necromancer	24	0	0	Corpse Explosion	right	27	00eed1f1d302
+combat.corpse-explodes	Necromancer	24	0	0	Corpse Explosion	right	28	20c81cf6ac69
+combat.hammer-in-pack	Paladin	24	0	0	Blessed Hammer	left	28	ea77e35f82aa
+combat.hammer-in-pack.control	Paladin	24	0	0	Blessed Hammer	left	28	3e529ca53f76
+combat.hold-interruptible	Paladin	24	0	0	Blessed Hammer	left	28	be44fb9b40c0
+combat.pets-hold	Druid	24	0	0	Eruption	right	26	a6f6b83cf150
+combat.point-spell-hits	Sorceress	30	0	0	Blizzard	right	32	98257ce48b35
+combat.point-spell-hits.druid	Druid	24	0	0	Eruption	right	26	46c56fc8a029
+combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	7db34a7e6d0a
+combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	cdd11e873aa7
+combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	b30bde0c08ed
+combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	dd9a5c66cb44
+corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	0ef886b2a44e
+corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	6958a5555e4f
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	27	a8dd143a2516
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	367bbb671ada
@@ -29,12 +31,10 @@ drill.act2.radament.stepexec	Sorceress	24	0	0	Fire Bolt	left	27	0b797241661a
 drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	cd8ba5efff3e
 drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	33	90fd60a1aa48
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
-engage.pack.paladin	Paladin	10	0	0	Attack	left	13	32ed5bf46d85
-engage.pack.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	71c738162546
+engage.pack.paladin	Paladin	10	0	0	Attack	left	13	f3b734546ecc
+engage.pack.sorceress	Sorceress	10	0	0	Fire Bolt	left	12	6a4f2d17d86e
 evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
 evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	33	9e3ff0bbf3ef
-evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	291299e6e99f
-evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	33	0d8f4ab7b2a8
 loadout.amazon-bow-cheated	Amazon	30	0	0	Exploding Arrow	right	33	1696875a6600
 loadout.assassin-fireblast-cheated	Assassin	30	0	0	Wake of Fire Sentry	right	33	78050c3d85a2
 loadout.barbarian-frenzy-cheated	Barbarian	30	0	0	Frenzy	left	33	35c434b25e70
@@ -49,9 +49,9 @@ necro.act1-andariel	Necromancer	26	0	0	Attack	left	29	9516ed641a53
 necro.act1-stage1	Necromancer	16	0	0	Attack	left	19	473234c3bf4c
 necro.act1-stage1-nomp	Necromancer	16	0	0	Attack	left	19	aefc1591849e
 necro.act1-tools	Necromancer	40	0	0	Attack	left	43	b2c8917e0f27
-necro.corpse-ce1	Necromancer	30	0	0	Teeth	right	34	469cf28221bb
-necro.corpse-ce5	Necromancer	30	0	0	Corpse Explosion	right	34	73198317c171
-necro.curse-unique	Necromancer	30	0	0	Attack	left	33	0086b893df3f
+necro.corpse-ce1	Necromancer	30	0	0	Teeth	right	34	fb1497b802b9
+necro.corpse-ce5	Necromancer	30	0	0	Corpse Explosion	right	34	9f589d473e1c
+necro.curse-unique	Necromancer	30	0	0	Attack	left	33	027ff6a8000e
 necro.den-l14	Necromancer	14	0	0	Attack	left	17	ea65c9e5a746
 necro.den-l16	Necromancer	16	0	0	Attack	left	19	1b5f0e3e6e3a
 necro.drill.act2.amulet	Necromancer	24	0	0	Bone Spear	left	27	052b1dfafcff
@@ -73,21 +73,21 @@ necro.drill.act5.baal	Necromancer	60	150	33	Bone Spear	left	30	0f771300a47b
 necro.drill.act5.betrayal	Necromancer	60	150	33	Bone Spear	left	30	6c618e6d7ff7
 necro.drill.act5.prison	Necromancer	60	150	33	Bone Spear	left	30	a851ef596eb0
 necro.drill.act5.siege	Necromancer	60	150	33	Bone Spear	left	30	1e3b03a35176
-necro.mana-budget-10min	Necromancer	30	0	0	Attack	left	33	091aaaa22bca
-necro.nova-immune	Necromancer	40	0	0	Bone Spear	left	43	ad73f37e56d8
-necro.nova-pack	Necromancer	40	0	0	Bone Spear	left	43	675bd6755db9
-necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	d7e6ff2c00f7
-necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	e87114893d08
+necro.mana-budget-10min	Necromancer	30	0	0	Attack	left	33	2954a51460a2
+necro.nova-immune	Necromancer	40	0	0	Bone Spear	left	43	b851955510ed
+necro.nova-pack	Necromancer	40	0	0	Bone Spear	left	43	02747bdcf510
+necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	561981f27f41
+necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	2197c34241f1
 necro.soak-3h-kit	Necromancer	14	0	0	Teeth	left	16	bfa8a42bb7d8
 necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	6c8ad8649a87
-necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	871d85a1c57c
+necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	cb8a1fdafdb9
 official.necromancer-andariel-t18-town	Necromancer	18	0	0	Teeth	left	21	f11448895117
 official.paladin-andariel-t18-town	Paladin	18	0	0	Zeal	left	21	93e60565cdef
 official.sorceress-andariel-t18-town	Sorceress	18	0	0	Fire Bolt	left	21	1cac84b23b46
-pilot.barb-gohome.control	Barbarian	18	0	0	Double Swing	left	21	4bedae289bf5
-pilot.barb-gohome.noscroll	Barbarian	18	0	0	Double Swing	left	21	750a6074de9e
-pilot.barb-gohome.scroll	Barbarian	18	0	0	Double Swing	left	21	24fd36fe4f25
-pilot.sorc-gohome	Sorceress	18	0	0	Charged Bolt	left	20	52367cbbc774
+pilot.barb-gohome.control	Barbarian	18	0	0	Double Swing	left	21	71fe32f0c0a0
+pilot.barb-gohome.noscroll	Barbarian	18	0	0	Double Swing	left	21	60a730496573
+pilot.barb-gohome.scroll	Barbarian	18	0	0	Double Swing	left	21	a7132a5c6d51
+pilot.sorc-gohome	Sorceress	18	0	0	Charged Bolt	left	20	db96ce9989e6
 points.amazon-bow-normal30-lands-at-30	Amazon	30	0	0	Exploding Arrow	right	33	a494880fcd9d
 points.amazon-javelin-normal30-lands-at-30	Amazon	30	0	0	Lightning Bolt	right	33	70b9a5277bff
 points.assassin-fireblast-normal30-lands-at-30	Assassin	30	0	0	Wake of Fire Sentry	right	33	4a4558ee0c03
@@ -97,24 +97,20 @@ points.necro-poison-nova-sme-lands-at-30	Necromancer	30	0	0	Bone Spear	left	33	0
 points.necro-summoner-endgame90-lands-at-30	Necromancer	30	0	0	Corpse Explosion	right	32	10c156d6c051
 points.necro-summoner-normal30-lands-at-30	Necromancer	30	0	0	Corpse Explosion	right	33	969494821323
 points.necro-summoner-sme-lands-at-30	Necromancer	30	0	0	Attack	left	33	83b69b7db8f9
-rc.buffs-stay-up.barbarian	Barbarian	30	0	0	Frenzy	left	33	4a547c6ba099
-rc.buffs-stay-up.paladin	Paladin	30	0	0	Blessed Hammer	left	34	22c041876960
-rc.buffs-stay-up.sorceress	Sorceress	30	0	0	Blizzard	left	33	1db7fad51d34
-rc.checkpoint.cast	Paladin	30	0	0	Blessed Hammer	left	33	f346e899ff50
-rc.checkpoint.cast	Sorceress	30	0	0	Blizzard	left	33	db8b32660600
-rc.checkpoint.lowlife	Paladin	30	0	0	Blessed Hammer	left	33	1ff283cd3a6e
-rc.checkpoint.lowlife	Sorceress	30	0	0	Blizzard	left	33	3df43bf8d343
-rc.missile.council	Paladin	30	0	0	Blessed Hammer	left	33	64032c697042
-rc.missile.council	Sorceress	30	0	0	Blizzard	left	33	7eed7b801483
-rc.missile.firewall	Paladin	30	0	0	Blessed Hammer	left	33	10c9e0b80ff7
-rc.missile.firewall	Sorceress	30	0	0	Blizzard	left	33	a2c23c4e59c7
-rc.missile.hydra	Paladin	30	0	0	Blessed Hammer	left	33	919c03b89756
-rc.missile.hydra	Sorceress	30	0	0	Blizzard	left	33	9c5a9a5a502c
-rc.missile.lightning	Paladin	30	0	0	Blessed Hammer	left	33	c1e41fa5a052
-rc.missile.lightning	Sorceress	30	0	0	Blizzard	left	33	5dfa95b36faf
-rc.missile.vampire	Paladin	30	0	0	Blessed Hammer	left	33	147df6f89194
-rc.missile.vampire	Sorceress	30	0	0	Blizzard	left	33	c0e4cc80b99f
-rc.stand-ok.fallen	Barbarian	30	0	0	Frenzy	left	33	e3ca0757a961
-rc.stand-ok.fallen	Sorceress	30	0	0	Blizzard	left	33	b9b671c39941
+rc.buffs-stay-up.barbarian	Barbarian	30	0	0	Frenzy	left	33	57fe679dbeef
+rc.buffs-stay-up.paladin	Paladin	30	0	0	Blessed Hammer	left	34	51647fbf72ab
+rc.buffs-stay-up.sorceress	Sorceress	30	0	0	Blizzard	left	33	4298f9bdd73e
+rc.checkpoint.cast	Paladin	30	0	0	Blessed Hammer	left	33	65d8fb8969fd
+rc.checkpoint.cast	Sorceress	30	0	0	Blizzard	left	33	654b69b2b941
+rc.checkpoint.lowlife	Paladin	30	0	0	Blessed Hammer	left	33	376e26db7072
+rc.checkpoint.lowlife	Sorceress	30	0	0	Blizzard	left	33	ea1aa1a538f7
+rc.stand-ok.fallen	Barbarian	30	0	0	Frenzy	left	33	d21b736ec6ca
+rc.stand-ok.fallen	Sorceress	30	0	0	Blizzard	left	33	916554cd4543
 rerun.act2.cube.hubs	Paladin	24	0	0	Blessed Hammer	left	27	96b4635b1bc5
 rerun.act2.cube.hubs	Sorceress	24	0	0	Fire Bolt	left	27	fea3603f3119
+savepoint.corpse-defer	Paladin	12	0	0	Zeal	left	15	13e1ec3f27e5
+savepoint.corpse-defer	Sorceress	12	0	0	Fire Bolt	left	15	4fdac59f07ed
+savepoint.corpse-inplace	Paladin	12	0	0	Zeal	left	15	b0c8971bc2b2
+savepoint.corpse-inplace	Sorceress	12	0	0	Fire Bolt	left	15	ca434972dc07
+senses.target.lifepct.paladin	Paladin	8	0	0	Attack	left	11	b0747bc398f7
+senses.target.lifepct.sorceress	Sorceress	8	0	0	Fire Bolt	left	10	9219fe862546

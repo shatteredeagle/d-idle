@@ -1,0 +1,4 @@
+{
+ "comment": "Classes whose pair skills (skills.txt itypeb: Frenzy, Double Swing, Double Throw) let a weapons.txt 1or2handed base (2handed = 1 and 1or2handed = 1, 18 rows) stand in as a one-hander. Barbarian V run decomp80 (game.exe FUN_0063dbc0 equip path: a two-hand sword is one-handed for the pairing, 5,103 pairing cases, 0 differences); the other classes hold one weapon, so false. Read only when the knob items.oneHand2h is 1.",
+ "classes": {"ama": false, "sor": false, "nec": false, "pal": false, "bar": true, "dru": false, "ass": false}
+}

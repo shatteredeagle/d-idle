@@ -5,11 +5,11 @@
  "why_off": "Battle Cry and War Cry rows (barbarian/whirlwind, barbarian/warcry) change the uptime of builds plan tables play; the radius 5 and the trash rule are Kolbot ideas (S), no live effect measured.",
  "enable_criteria": "Earned run of a warcry or whirlwind Barbarian with the knob at 1, writes after start: 0, mana and kill-time not worse",
  "owner": "coordinator",
- "review_by": "2026-12-27",
- "status": "dark",
+ "status": "by_design",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "dark-marks",
   "window": "2h"
- }
+ },
+ "note": "owner decision 2026-12-28: by_design, Barbarian-only and parked under the Freeze; no sandbox flip window."
 }

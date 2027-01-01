@@ -18,7 +18,8 @@ ordinal: 69169000
 card: "sldrink-one-hero"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/sldrinkhero
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: offline
 result: "merged-ready, not verified live: combat.ResolveDrink(class, build, knobs) returns life/rejuv/mana/chicken after the profile drink row; DrinkReads and the golden go through it, values unchanged for every profile; bot-lane Runner sites (resource.go:68, goal.go:550,583,2233,2270,2367, invariants.go:626, autopsy.go:246) and drill/retreat.go:18 still to call it (cards 75297)"
 live_check: "lane-lab: metric of the card read on the next arm group"

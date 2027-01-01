@@ -3,7 +3,7 @@ id: TASK-75793
 title: >-
   buffbylevel: armor and aura buff groups pick by skill level, not list order
   (TASK-2121 AC2)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T16:51:00Z'
@@ -18,7 +18,8 @@ ordinal: 69381000
 card: "buffbylevel"
 no_milestone: "TASK-2121 AC2 split out, coordinator asked lane-hero to take offline-ready cards 2026-12-25"
 branch: agent/buffbylevel
-lane: now
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 ship: dark
 evidence: "go test -p 1 ./internal/combat ./internal/env, tools/knobdump, tools/darklaunch/check.py clean; no live evidence, arena pair before enabling"
 verify: live

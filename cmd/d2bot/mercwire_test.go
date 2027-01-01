@@ -69,6 +69,7 @@ func testWire(t *testing.T, rd merc.Reader, rev Reviver) (*mercWire, *bytes.Buff
 	tune := &dt
 	tune.Merc.Enabled = 1
 	tune.Merc.AutoHire = 1          // the older tests hire by themselves; merc.autoHire 0 has its own tests
+	tune.Merc.ReviveKitPct = 0      // the older tests pin the revive bar without the kit floor (card mercrevprio; own tests below)
 	tune.Resource.GearDecisions = 1 // legacy: the older tests strip a geared merc; the player-only gate has its own test
 	e := &env.Env{Tune: tune, Log: slog.New(slog.NewTextHandler(&buf, nil))}
 	w := newMercWire(e, rd, rev, fakeCat{})
@@ -115,7 +116,8 @@ func TestKnobOffLeavesSeamsAndHookAlone(t *testing.T) {
 	}
 	// knob on but not a d2d env: still nothing
 	tune.Merc.Enabled = 1
-	tune.Merc.AutoHire = 1 // the older tests hire by themselves; merc.autoHire 0 has its own tests
+	tune.Merc.AutoHire = 1     // the older tests hire by themselves; merc.autoHire 0 has its own tests
+	tune.Merc.ReviveKitPct = 0 // the older tests pin the revive bar without the kit floor (card mercrevprio; own tests below)
 	if _, wrapped := s2.Town(e, nil).(*mercTown); wrapped {
 		t.Error("wrapped a non-d2d env")
 	}
@@ -722,7 +724,8 @@ func TestFighterSeamGetsTheMercStateOnlyWithTheKnob(t *testing.T) {
 		t.Error("field rules installed with the knob off")
 	}
 	tune.Merc.Enabled = 1
-	tune.Merc.AutoHire = 1 // the older tests hire by themselves; merc.autoHire 0 has its own tests
+	tune.Merc.AutoHire = 1     // the older tests hire by themselves; merc.autoHire 0 has its own tests
+	tune.Merc.ReviveKitPct = 0 // the older tests pin the revive bar without the kit floor (card mercrevprio; own tests below)
 	latestMerc.Store(nil)
 	s.Fighter(e, nil)
 	if cb.MercState == nil {
@@ -1387,6 +1390,49 @@ func TestReviveAfterKitIsTheDefaultOrder(t *testing.T) {
 			if got := strings.Join(order, ","); got != tc.want || (rev.calls == 1) != tc.revive {
 				t.Errorf("%v gold %d: order %s calls %d, want %s", cls, tc.gold, got, rev.calls, tc.want)
 			}
+		}
+	}
+}
+
+// Card mercrevprio: with merc.reviveKitPct on, the revive keeps the kit floor, and quick deaths back it off.
+func TestReviveKitFloorAndBackoff(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		rev := &fakeReviver{paid: 750}
+		w, buf, clk := testWire(t, &fakeReader{st: merc.MercState{Known: true, Owned: true, Level: 10}}, rev)
+		w.e.Tune.Merc.ReviveKitPct = 100
+		s := townSnap(900, true)
+		s.Player.Class, s.Player.Level = class, 14
+		floor := merc.Ctx{Kit: kitRefill(w.e), Knobs: merc.KnobsFrom(w.e.Tune.Merc)}.KitFloor()
+		if floor <= 50 {
+			t.Fatalf("floor %d", floor)
+		}
+		if got := w.ReviveStep(context.Background(), s); got == "merc revived" {
+			t.Errorf("%v: revived into the floor %d with 900 gold", class, floor)
+		}
+		s = townSnap(750+floor, true)
+		s.Player.Class, s.Player.Level = class, 14
+		if got := w.ReviveStep(context.Background(), s); got != "merc revived" {
+			t.Fatalf("%v: %q with the floor covered", class, got)
+		}
+		// three deaths right after a revive: back off, with a log line
+		for i := 0; i < 3; i++ {
+			w.mu.Lock()
+			w.wasAlive = true
+			w.observe(merc.MercState{Owned: true})
+			w.mu.Unlock()
+			clk.t = clk.t.Add(time.Second)
+		}
+		if !strings.Contains(buf.String(), "merc: back off") {
+			t.Errorf("%v: no back-off line:\n%s", class, buf)
+		}
+		s = townSnap(9000, true)
+		s.Player.Class, s.Player.Level = class, 14
+		if got := w.ReviveStep(context.Background(), s); got == "merc revived" || !strings.Contains(got, merc.ReasonBackoff) {
+			t.Errorf("%v: %q during the back-off", class, got)
+		}
+		clk.t = clk.t.Add(11 * time.Minute)
+		if got := w.ReviveStep(context.Background(), s); got != "merc revived" {
+			t.Errorf("%v: %q after the back-off", class, got)
 		}
 	}
 }

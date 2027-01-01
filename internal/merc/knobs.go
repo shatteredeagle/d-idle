@@ -29,13 +29,17 @@ type Knobs struct {
 	// share of the gold held, 0 = no limit (merc.revivePursePct).
 	Auto           bool
 	RevivePursePct int
+
+	// ReviveKitPct: share of the kit reserve a revive keeps back; QuickDeathSec, QuickDeathCap, BackoffMin: see Ctx.BackoffLeft.
+	ReviveKitPct, QuickDeathSec, QuickDeathCap, BackoffMin int
 }
 
 // KnobsFrom converts the env tuning group.
 func KnobsFrom(t env.MercTuning) Knobs {
 	return Knobs{t.ReviveMaxPerHour, t.ReviveGoldMult, t.StopDeathsPerHour, t.StopGoldMult, t.HireGoldMult,
 		t.FreeRogueOnly != 0, t.ReplaceAtAct2 != 0, t.SwapGainPct, t.ReqStrDex != 0, t.PotionLifePct, t.KitReservePct, t.GoldFarmMaxLevel,
-		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl, t.RehireRatio, t.Auto != 0, t.RevivePursePct}
+		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl, t.RehireRatio, t.Auto != 0, t.RevivePursePct,
+		t.ReviveKitPct, t.QuickDeathSec, t.QuickDeathCap, t.BackoffMin}
 }
 
 // DefaultKnobs are the defaults of env.DefaultMercTuning.

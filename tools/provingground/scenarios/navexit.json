@@ -129,9 +129,15 @@
    "assert": [
     {
      "kind": "log_line",
-     "pattern": "^Entered Outer Cloister",
+     "pattern": "travel: the way out is a shut door of the neighbour, leaving by town portal",
      "min": 1,
-     "why": "the hero walked back up out of the Barracks"
+     "why": "the Barracks door toward the Outer Cloister cannot be opened from this side (card pgnav): the intended exit is town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "town entry area 1 from 28",
+     "min": 1,
+     "why": "the hero reached Rogue Encampment from the Barracks (card 75939 barracksexit)"
     },
     {
      "kind": "area_changes_le",
@@ -207,9 +213,15 @@
    "assert": [
     {
      "kind": "log_line",
-     "pattern": "^Entered Outer Cloister",
+     "pattern": "travel: the way out is a shut door of the neighbour, leaving by town portal",
      "min": 1,
-     "why": "the hero walked back up out of the Barracks"
+     "why": "the Barracks door toward the Outer Cloister cannot be opened from this side (card pgnav): the intended exit is town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "town entry area 1 from 28",
+     "min": 1,
+     "why": "the hero reached Rogue Encampment from the Barracks (card 75939 barracksexit)"
     },
     {
      "kind": "area_changes_le",

@@ -43,14 +43,20 @@ type Base struct {
 	Name      string `json:"name"`
 	Type      string `json:"type"`
 	TwoHanded bool   `json:"two_handed"`
-	ReqStr    int    `json:"req_str"`
-	ReqDex    int    `json:"req_dex"`
-	LevelReq  int    `json:"level_req"`
-	Stackable bool   `json:"stackable"`
-	MinStack  int    `json:"min_stack"`
-	MaxStack  int    `json:"max_stack"`
-	Cost      int    `json:"cost"`
-	PermStore bool   `json:"perm_store"` // misc.txt PermStoreItem: a vendor that sells the misc page always stocks it
+	// OneOrTwo is weapons.txt 1or2handed (all 18 rows also have 2handed = 1). Absent from a cache extracted before the
+	// column was read (re-run d2tables --force); the oneHand2h knob then changes nothing.
+	OneOrTwo bool `json:"one_or_two,omitempty"`
+	// MinDam and MaxDam are the one-hand damage columns (mindam/maxdam), not 2handmindam/2handmaxdam.
+	MinDam    int  `json:"min_dam,omitempty"`
+	MaxDam    int  `json:"max_dam,omitempty"`
+	ReqStr    int  `json:"req_str"`
+	ReqDex    int  `json:"req_dex"`
+	LevelReq  int  `json:"level_req"`
+	Stackable bool `json:"stackable"`
+	MinStack  int  `json:"min_stack"`
+	MaxStack  int  `json:"max_stack"`
+	Cost      int  `json:"cost"`
+	PermStore bool `json:"perm_store"` // misc.txt PermStoreItem: a vendor that sells the misc page always stocks it
 }
 
 type skillRow struct {
@@ -456,12 +462,7 @@ func MainAttackAt(build string, clvl int) (MainAttack, error) {
 // decomp80: Double Swing, Frenzy, Double Throw). The rule comes from the build's main_attack row and the skill table,
 // so no class or skill name sits in Go.
 func NeedsPair(build string, clvl int) bool {
-	m, err := MainAttackAt(build, clvl)
-	if err != nil {
-		return false
-	}
-	r, ok := skillReq(m.Skill)
-	return ok && len(r.ItypeB) > 0
+	return pairSkill(build, clvl) != ""
 }
 
 // SecondWeapon picks the item to wear in the off-hand so the build's main attack is castable: the first of pack (base
@@ -472,15 +473,15 @@ func SecondWeapon(build string, clvl int, e Equipped, pack []string) string {
 	if !NeedsPair(build, clvl) || e.Weapon == "" || load().Bases[e.Weapon].TwoHanded {
 		return ""
 	}
-	m, _ := MainAttackAt(build, clvl)
-	if ok, _ := SkillHandsOK(m.Skill, e); ok {
+	skill := pairSkill(build, clvl)
+	if ok, _ := SkillHandsOK(skill, e); ok {
 		return ""
 	}
 	for _, c := range pack {
 		if b, ok := load().Bases[c]; !ok || b.TwoHanded || b.Stackable {
 			continue
 		}
-		if ok, _ := SkillHandsOK(m.Skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
+		if ok, _ := SkillHandsOK(skill, Equipped{Weapon: e.Weapon, Offhand: c}); ok {
 			return c
 		}
 	}

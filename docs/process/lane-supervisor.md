@@ -45,6 +45,9 @@ tools/lanes/supervise.sh worker-done <lane> <card>          # settle the tab: ou
 ```
 `worker` needs the lane space (`start` first) and the card's worktree, reuses an already open tab of that name, and refuses past `LANESUP_MAX_WORKERS` (3) open worker tabs per lane; open means a not-settled tab whose name is not all digits (the lane's own tabs are numbered). It opens a plain shell in the worktree (no agent argv); the lead starts the worker agent there. `worker-done` calls `tab.settle` on the open tab of that name (never closes it); settled tabs do not count toward the cap, and the app brings one back when an agent in it needs the owner. The calls: `$APP do tab.new {name,space,folder,focus:false}` and `tab.settle {id}` (V: both commands and their arguments are in `$APP commands`, read 2026-12-19; the `ls` fields `tabs[].id/name/settled` match a read-only `$APP ls`). V offline (stub app in `supervise_test.sh`); U live: no tab was opened or settled in the real app (card box 4).
 
+## Reboot
+After a host reboot the lanes and the coordinator are started again with `tools/lanes/bootstrap.sh` (plan, pre, post, check); the owner cheat sheet and the failure modes are in `docs/process/reboot-runbook.md`.
+
 ## Owner commands (run once, on the worker host, from a checkout of main)
 Start lanes by path or in a subshell, never `cd` in the d.idle anchor shell (it must stay in the main checkout `~/code/d2lod-bot`, else every lane row in the sidebar flattens): `~/code/d2lod-bot/tools/lanes/supervise.sh start <lane>` or `(cd ~/code/d2lod-wt/<x> && tools/lanes/supervise.sh start <lane>)`; `supervise.sh start` prints a note when run from a linked worktree.
 

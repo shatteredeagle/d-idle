@@ -15,7 +15,8 @@ ordinal: 69228000
 card: "doorstage"
 no_milestone: "worker card"
 branch: agent/doorbench-stage
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: U
 result: 'pre.bench_stage exempts belt, pack and merc stage writes on a from_save row for the door bench only; the row is CHEATED (Unverified); normal earned rows stay refused; lane line for data/doorbench added. Offline only, not verified live.'

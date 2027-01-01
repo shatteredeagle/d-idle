@@ -37,7 +37,7 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 seeds registered before any run
-- [ ] #2  Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0
+- [x] #2  Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0 (obsolete: the Kolbot idea rules shipped on (kolbotlane2 merge 5d0543fb84) and are inside pin 6c033f5d1, where the Paladin killed Andariel in EARNED runs 6140 and 6141 (docs/probes/earned-andariel-f6140-2026-12-18.md); a CHEATED ...)
 <!-- AC:END -->
 
 remaining: Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 11 days (limit 3), not in the merge queue; set In Progress when work restarts.)

@@ -195,14 +195,15 @@ launches_recent() { # prune to the last hour, print how many remain
 	if [ ${#keep[@]} -gt 0 ]; then printf '%s\n' "${keep[@]}" >"$LAUNCHES"; else : >"$LAUNCHES"; fi
 	echo "${#keep[@]}"
 }
+nap() { { sleep "$1"; } 2>/dev/null; } # a TERM-killed foreground sleep makes bash print "Terminated  sleep ..." into the pane; the group redirect swallows that notice
 end_claude() { # PID: ask for /exit, wait GRACE, then TERM, then KILL (our own child only; never a foreign pid)
 	local i=0
 	if mux_send /exit; then # no pane to type into in app mode: claude gets TERM right away
-		while kill -0 "$1" 2>/dev/null && [ "$i" -lt "$GRACE" ]; do sleep 1; i=$((i + 1)); done
+		while kill -0 "$1" 2>/dev/null && [ "$i" -lt "$GRACE" ]; do nap 1; i=$((i + 1)); done
 	fi
 	if kill -0 "$1" 2>/dev/null; then
 		kill -TERM "$1" 2>/dev/null; i=0
-		while kill -0 "$1" 2>/dev/null && [ "$i" -lt 10 ]; do sleep 0.5; i=$((i + 1)); done
+		while kill -0 "$1" 2>/dev/null && [ "$i" -lt 10 ]; do nap 0.5; i=$((i + 1)); done
 		kill -0 "$1" 2>/dev/null && kill -KILL "$1" 2>/dev/null
 	fi
 	return 0
@@ -234,14 +235,14 @@ run_loop() {
 		cpid=$!
 		reason="exited"
 		while kill -0 "$cpid" 2>/dev/null; do
-			sleep "$POLL"
+			nap "$POLL"
 			now=$(date +%s)
 			if [ -e "$STOPF" ]; then reason="stop"; end_claude "$cpid"; break; fi
 			if [ -e "$RESTARTF" ]; then reason="restart file"; end_claude "$cpid"; break; fi
 			if [ $((now - started)) -ge "$MAX_SECS" ]; then reason="time cap ${MAX_SECS}s"; end_claude "$cpid"; break; fi
 		done
 		wait "$cpid" 2>/dev/null
-		sleep "$POLL"
+		nap "$POLL"
 	done
 }
 
@@ -324,7 +325,7 @@ cmd_stop() {
 	local i=0 limit=$((GRACE * 2 + 15))
 	if ! loop_alive && [ ! -e "$WSF" ]; then say "$NAME is not running"; return 0; fi
 	mkdir -p "$STATE"; : >"$STOPF"
-	while loop_alive && [ "$i" -lt "$limit" ]; do sleep 1; i=$((i + 1)); done
+	while loop_alive && [ "$i" -lt "$limit" ]; do nap 1; i=$((i + 1)); done
 	"$AGENTREAP" "$AGENT-claude" >/dev/null 2>&1
 	"$AGENTREAP" "$AGENT" >/dev/null 2>&1
 	if [ -s "$WSF" ] && [ -n "$APP" ]; then "$APP" "do" space.close "{\"id\":\"$(cat "$WSF")\",\"confirmed\":true}" >/dev/null 2>&1 || true

@@ -16,7 +16,8 @@ priority: high
 ordinal: 69031000
 card: "leavetime"
 branch: agent/leavetime
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 owns:
   - "internal/combat/safety.go"

@@ -11,7 +11,6 @@ labels:
   - lane-hero
 dependencies:
   - TASK-75300
-  - TASK-75307
 priority: low
 size: S
 ordinal: 69178000

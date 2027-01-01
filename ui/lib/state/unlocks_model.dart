@@ -37,7 +37,10 @@ class NextUnlock {
 class UnlocksView {
   UnlocksView(Map<String, dynamic>? auto, Map<String, dynamic>? next)
     : rows = [
-        for (final a in (auto?['automations'] as List?) ?? const [])
+        for (final a in switch (auto?['automations']) {
+          final List l => l,
+          _ => const [],
+        })
           if (a is Map<String, dynamic>) AutoRow(a),
       ],
       next = next?['next'] is Map<String, dynamic>

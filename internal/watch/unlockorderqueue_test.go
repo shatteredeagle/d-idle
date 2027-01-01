@@ -326,30 +326,30 @@ func TestOrderQueueCharterFlowAndKey(t *testing.T) {
 	}
 }
 
-func TestOrderQueueBuySlotThroughTheLedgerOnce(t *testing.T) {
+func TestOrderQueueBuySlotWithGoldOnce(t *testing.T) {
 	q := newQueueRig(t, "Paladin", 5)
 	q.denCleared()
-	q.feed(funStream()...) // tally 53
+	q.feed(funStream()...)
+	pot := newFakeGold(300) // slot 2 costs 220 and slot 3 costs 540
+	q.fun.Unlocks.Spend = pot.spender()
 	buy := func(id string) (int, string) {
 		resp, b := q.do("POST", q.answer, UnlocksBuyRoute, funToken, `{"id":"`+id+`"}`)
 		return resp.StatusCode, string(b)
 	}
-	if v := q.qview(); v.Capacity != 1 || len(v.Slots) != 3 || v.Slots[1].Price != 30 || v.Slots[2].Price != 75 {
+	if v := q.qview(); v.Capacity != 1 || len(v.Slots) != 3 || v.Slots[1].Price != 220 || v.Slots[2].Price != 540 {
 		t.Fatalf("slots: %+v", v)
 	}
 	if code, b := buy("orderqueue3"); code != http.StatusPaymentRequired {
 		t.Fatalf("short for slot 3: %d %s", code, b)
 	}
-	before, _ := q.strip.Wallet.Ledger.Balance("tally")
 	if code, b := buy("orderqueue2"); code != 200 {
 		t.Fatalf("buy slot 2: %d %s", code, b)
 	}
 	if code, _ := buy("orderqueue2"); code != http.StatusConflict {
 		t.Fatalf("second buy: %d", code)
 	}
-	after, _ := q.strip.Wallet.Ledger.Balance("tally")
-	if before.Spendable-after.Spendable != 30 {
-		t.Fatalf("spent %d, want 30 once", before.Spendable-after.Spendable)
+	if pot.took != 220 {
+		t.Fatalf("spent %d, want 220 once", pot.took)
 	}
 	if q.fun.Queue.Capacity() != 2 {
 		t.Fatalf("capacity %d", q.fun.Queue.Capacity())

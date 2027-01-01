@@ -370,6 +370,17 @@ func TestLevelerKillIsVoid(t *testing.T) {
 		if got.Status != Void || !strings.Contains(got.Reason, "path=leveler") {
 			t.Errorf("%s: %s %q", cls, got.Status, got.Reason)
 		}
+		blank := resultWith(Green, "", 30)
+		blank.Reason = ""
+		got = ClassifyMeasured(blank, row, lev)
+		if strings.HasSuffix(got.Reason, "()") || !strings.HasSuffix(got.Reason, "it does not count") {
+			t.Errorf("%s: empty original reason leaves no empty parentheses: %q", cls, got.Reason)
+		}
+		withReason := resultWith(Green, "", 30)
+		withReason.Reason = "x"
+		if got := ClassifyMeasured(withReason, row, lev); !strings.HasSuffix(got.Reason, "it does not count (x)") {
+			t.Errorf("%s: original reason kept: %q", cls, got.Reason)
+		}
 		board := append(lev, []byte(`{"msg":"boss run","boss":"Andariel","killed":true}`+"\n")...)
 		if got := ClassifyMeasured(resultWith(Green, "", 30), row, board); got.Status != Green {
 			t.Errorf("%s: a board kill stays green: %s", cls, got.Status)

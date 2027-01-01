@@ -8,11 +8,11 @@
  "default_if_silent": "keep",
  "reviewed_on": "2026-12-16",
  "review_by": "2026-12-23",
- "status": "dark",
+ "status": "retired",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "route",
   "window": "2h"
  },
- "note": "Card andfix, proposal P4 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only. The area level gate is the existing Barracks floor (route.barracks*). extended 2026-12-16: waits for the 12-17 night earned runs"
+ "note": "owner 2026-12-28 dark ledger audit: retired. Knob removed (code reads, tuning field and spec; key kept in internal/env RetiredKnobs); the behaviour stays what the default (0, off) did. Card retireknobs."
 }

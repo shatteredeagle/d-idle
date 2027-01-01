@@ -17,7 +17,8 @@ size: S
 card: "slmerc-arm"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/slmerc
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: U
 result: "offline done, merged not verified live: 4 rows (Paladin and Sorceress, control and merc.enabled 0 arm), 12 seeds per class registered, smoke and validate green; the paired live arm is not run"
 evidence: "go run ./cmd/d2scenario validate and smoke (static 425, prep 4, ledger 4, blocked 0); go test -p 1 ./internal/scenario TestSlmercRows"

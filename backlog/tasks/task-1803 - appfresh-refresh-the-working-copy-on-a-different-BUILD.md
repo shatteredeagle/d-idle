@@ -1,7 +1,7 @@
 ---
 id: TASK-1803
 title: 'appfresh: the app refreshes its working copy when the BUILD stamp differs'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -34,6 +34,7 @@ exclusive: []
 contracts: []
 controls: "free: no new tunable, a packaging stamp"
 lane_note: "deferred 2026-12-25 (owner approved test-scope plan section 7.4, coordinator relay): Mac mini signed-app check; reopen at the next tagged release checklist"
+board_note: "agent/appfresh card merged to origin/main (d3367f219a, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

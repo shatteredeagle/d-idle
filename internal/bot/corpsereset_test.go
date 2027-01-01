@@ -127,7 +127,8 @@ func TestCorpseNoResetWithoutTaker(t *testing.T) {
 	g.waitFor("death", func() bool { return len(g.events(goals.EvDeath)) == 1 })
 	respawn(g)
 	g.w.set(func(w *world) { w.x, w.y = 300, 310 })
-	g.waitFor("three tries", func() bool { return g.w.count("back 2") >= 3 })
+	// Tries after the first start in the field, where only the walk repeats (no BackToField outside town).
+	g.waitFor("three tries", func() bool { return g.w.count("goto 300,310") >= 3 })
 	g.waitFor("work resumes", func() bool { return g.r.State() == StateClearing })
 	if g.w.count("newgame") != 0 {
 		t.Fatalf("reset without a corpse taker: %s", g.w.log())

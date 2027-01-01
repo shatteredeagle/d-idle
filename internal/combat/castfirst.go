@@ -276,9 +276,9 @@ func (f *Fighter) fightTick(ft *FightTelemetry, st *fightState, start time.Time,
 	if st.casts > 0 {
 		first = st.firstCast.Seconds()
 	}
-	moves := st.approach + st.kitesAll + st.dodges + st.mdodges + st.backoffsAll
+	moves := st.approach + st.kitesAll + st.dodges + st.backoffsAll
 	args := []any{"ticks", st.ticks, "attacks", st.casts, "moves", moves, "backoffs", st.backoffsAll,
-		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges + st.mdodges, "maxHostiles", st.maxHostiles,
+		"approaches", st.approach, "kites", st.kitesAll, "dodges", st.dodges, "maxHostiles", st.maxHostiles,
 		"firstAttackSec", first, "sec", int(el.Seconds()), "kills", res.Kills, "killsPerMin", perMin(res.Kills, el)}
 	// Only a decided retreat is logged: an empty key on every line made a plain grep count thousands of retreats.
 	if st.retreatWhy != "" {
@@ -296,7 +296,8 @@ func perMin(n int, d time.Duration) float64 {
 
 // noteEnd records how a fight ended and what was left: end is cleared (nothing alive in scope), the loop exit that
 // stopped it with hostiles left (timeout, noTargets = all ignored or avoided, rankEmpty, targetGone), or the
-// survival result (dead, townPortal, chicken, error). remaining counts hostiles in scope on the last look, ignored
+// survival result (dead, townPortal, chicken), "aborted" (the run's context was cancelled or hit its deadline: not a
+// fight failure) or error (any other err). remaining counts hostiles in scope on the last look, ignored
 // ones included: remaining above 0 with end=noTargets is the "left the rest alive" case.
 func (f *Fighter) noteEnd(ft *FightTelemetry, st *fightState, sp fightSpec, s *d2.Snapshot, err error) {
 	if s != nil && s.Player != nil {
@@ -314,6 +315,8 @@ func (f *Fighter) noteEnd(ft *FightTelemetry, st *fightState, sp fightSpec, s *d
 		ft.End = "townPortal"
 	case errors.Is(err, ErrChicken):
 		ft.End = "chicken"
+	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
+		ft.End = "aborted"
 	case err != nil:
 		ft.End = "error"
 	case st.endWhy == "noTargets" && ft.Remaining == 0, st.endWhy == "" && ft.Remaining == 0:

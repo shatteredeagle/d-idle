@@ -15,7 +15,8 @@ ordinal: 69251000
 card: "remotectl"
 no_milestone: "coordinator 2026-12-22: lane-lab inherited CLAUDE_ARGS=--remote-control didle-coordinator"
 branch: agent/remotectl
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: offline
 result: supervise.sh effective_args removes --remote-control <s> and --remote-control=<s> for every lane except the coordinator; supervise_test.sh has two new cases (fails on the old script, V); not verified live.

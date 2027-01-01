@@ -2,6 +2,8 @@
 // item under the grid cursor and post through the answer-listener seam ([ActionApi]); the token only ever goes into the
 // request header there. Every line shown is the bot's own words (V internal/watch/vaultapi.go, ADR 0029). The player
 // decides: nothing here runs on its own, and a verb that spends gold or removes a record asks once more.
+// [VaultBulkBar] below holds the per-tab orders (Tidy, Identify all, Sell all): gated by `act` of GET /api/vault, same rules as
+// the web page (V internal/watch/web/vault-logic.js identifyAllPlan, sellAllPlan, tidyPlan).
 import 'package:flutter/widgets.dart';
 
 import '../live/action_api.dart';
@@ -389,4 +391,374 @@ class _VaultActionBarState extends State<VaultActionBar> {
     _armed = _Armed.identify;
     _words = '';
   });
+}
+
+/// `act` of GET /api/vault: what the bulk orders may do now, as the bot says it (all fields optional; a missing block turns the
+/// button off, never on).
+class VaultAct {
+  const VaultAct({
+    this.sellEnabled = false,
+    this.sellWhy = '',
+    this.sellInstant = false,
+    this.sellN = 0,
+    this.sellTabs = const {},
+    this.goldOn = false,
+    this.goldWhy = '',
+    this.viaGold = false,
+    this.revealOrderRunning = false,
+    this.scrollGold = 0,
+    this.stash = 0,
+    this.unrevealed = 0,
+    this.unrevealedTabs = const {},
+  });
+
+  factory VaultAct.fromJson(Object? j) {
+    final m = j is Map ? j : const {};
+    final sell = m['sell'] is Map ? m['sell'] as Map : const {};
+    final all = sell['all'] is Map ? sell['all'] as Map : const {};
+    final rev = m['reveal'] is Map ? m['reveal'] as Map : const {};
+    final g = rev['gold'] is Map ? rev['gold'] as Map : const {};
+    final o = g['order'] is Map ? g['order'] as Map : const {};
+    // No `methods` means all three (older bots); gold must be in it and free must not (Cain pays for nothing).
+    final methods = rev['methods'] is List
+        ? {for (final e in rev['methods'] as List) '$e'}
+        : {'free', 'ether', 'gold'};
+    Map<String, int> counts(Object? x) => {
+      if (x is Map)
+        for (final e in x.entries) '${e.key}': (e.value as num?)?.toInt() ?? 0,
+    };
+    return VaultAct(
+      sellEnabled: sell['enabled'] as bool? ?? false,
+      sellWhy: '${sell['why'] ?? ''}',
+      sellInstant: sell['instant'] as bool? ?? false,
+      sellN: (all['n'] as num?)?.toInt() ?? 0,
+      sellTabs: counts(all['tabs']),
+      goldOn: g['on'] as bool? ?? false,
+      goldWhy: '${g['why'] ?? ''}',
+      viaGold: methods.contains('gold') && !methods.contains('free'),
+      revealOrderRunning: o['state'] == 'queued' || o['state'] == 'paid',
+      scrollGold: (g['scrollGold'] as num?)?.toInt() ?? 0,
+      stash: (g['stash'] as num?)?.toInt() ?? 0,
+      unrevealed: (g['unrevealed'] as num?)?.toInt() ?? 0,
+      unrevealedTabs: counts(g['unrevealedTabs']),
+    );
+  }
+
+  static const none = VaultAct();
+  final bool sellEnabled, sellInstant, goldOn, viaGold, revealOrderRunning;
+  final String sellWhy, goldWhy;
+  final int sellN, scrollGold, stash, unrevealed;
+  final Map<String, int> sellTabs, unrevealedTabs;
+}
+
+enum _Bulk { none, tidy, sell, identify }
+
+/// Tidy, Identify all and Sell all for the open tab (the whole vault when the bot sends no tabs). Each asks once more before it
+/// acts; the counts, prices and refusals are the bot's.
+class VaultBulkBar extends StatefulWidget {
+  const VaultBulkBar({
+    super.key,
+    required this.api,
+    required this.act,
+    this.tab,
+    this.onChanged,
+  });
+  final ActionApi api;
+  final VaultAct act;
+
+  /// The open tab; null with tabs off (whole-vault scope, no Tidy).
+  final VaultTab? tab;
+  final VoidCallback? onChanged;
+
+  @override
+  State<VaultBulkBar> createState() => _VaultBulkBarState();
+}
+
+class _VaultBulkBarState extends State<VaultBulkBar> {
+  _Bulk _armed = _Bulk.none;
+  bool _busy = false;
+  String _words = '', _ask = '';
+  Object? _ver;
+  int _maxGold = 0;
+  static int _seq = 0;
+
+  Map<String, dynamic> get _scope => widget.tab == null
+      ? {'scope': 'all'}
+      : {'scope': 'tab', 'tab': widget.tab!.id};
+
+  // The scope words differ per order: the whole-vault word is all_sellable or all_unrevealed.
+  Map<String, dynamic> _scopeFor(String all) =>
+      widget.tab == null ? {'scope': all} : _scope;
+
+  int get _sellN => widget.tab == null
+      ? widget.act.sellN
+      : widget.act.sellTabs[widget.tab!.id] ?? 0;
+  int get _idN => widget.tab == null
+      ? widget.act.unrevealed
+      : widget.act.unrevealedTabs[widget.tab!.id] ?? 0;
+  int get _idK => widget.act.scrollGold > 0
+      ? (_idN < widget.act.stash ~/ widget.act.scrollGold
+            ? _idN
+            : widget.act.stash ~/ widget.act.scrollGold)
+      : 0;
+
+  /// Why Identify all cannot go, '' when it can (same order of causes as the web).
+  String get _idOff {
+    final a = widget.act;
+    if (!a.goldOn) {
+      return a.goldWhy.isNotEmpty
+          ? a.goldWhy
+          : 'Identify all is not available right now.';
+    }
+    if (!a.viaGold) {
+      return 'Identify from the Reveal bar: this vault reveals with scrolls, not gold.';
+    }
+    if (a.revealOrderRunning) return 'A gold identify is still running';
+    if (a.goldWhy.isNotEmpty) return a.goldWhy;
+    if (_idN <= 0) return 'Nothing here is waiting to be identified.';
+    if (_idK < 1) {
+      return 'Not enough stash gold: one identify costs ${a.scrollGold}, the stash holds ${a.stash}.';
+    }
+    return '';
+  }
+
+  String get _sellOff => widget.act.sellEnabled
+      ? ''
+      : (widget.act.sellWhy.isNotEmpty
+            ? widget.act.sellWhy
+            : 'Sell all is not available right now.');
+
+  Future<void> _run(Future<void> Function() f, String label) async {
+    setState(() => _busy = true);
+    try {
+      await f();
+    } catch (e) {
+      if (mounted) setState(() => _words = '$label: the bot did not answer');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _arm(_Bulk b, String ask) => setState(() {
+    _armed = b;
+    _ask = ask;
+    _words = '';
+  });
+
+  void _cancel() => setState(() {
+    _armed = _Bulk.none;
+    _words = '';
+  });
+
+  Future<void> _tidy() => _run(() async {
+    final r = await widget.api.send('/api/vault/tidy', {});
+    if (!mounted) return;
+    final n = (r.body['n'] as num?)?.toInt() ?? 0;
+    if (!r.ok) {
+      setState(() => _words = r.line('Tidy'));
+    } else if (n == 0) {
+      setState(() => _words = 'Everything is already in place.');
+    } else {
+      _ver = r.body['ver'];
+      _arm(
+        _Bulk.tidy,
+        'Move $n items to the tab they belong in and sort each tab? Nothing is sold or discarded.',
+      );
+    }
+  }, 'Tidy');
+
+  Future<void> _tidyGo() => _run(() async {
+    final r = await widget.api.send('/api/vault/tidy', {
+      'ver': _ver,
+      'confirm': true,
+    });
+    if (!mounted) return;
+    final n = (r.body['n'] as num?)?.toInt() ?? 0;
+    final left = (r.body['left'] as List?)?.length ?? 0;
+    setState(() {
+      _armed = _Bulk.none;
+      _words = r.code == 'stale'
+          ? 'The vault changed while you looked: press Tidy again.'
+          : !r.ok
+          ? r.line('Tidy')
+          : left > 0
+          ? 'Tidied $n items; $left stay where they are.'
+          : 'Tidied $n items.';
+    });
+    if (r.ok || r.code == 'stale') widget.onChanged?.call();
+  }, 'Tidy');
+
+  Future<void> _sellArm() => _run(() async {
+    if (!widget.act.sellInstant) {
+      _arm(
+        _Bulk.sell,
+        'Queue $_sellN items to be sold at your next town visit?',
+      );
+      return;
+    }
+    final r = await widget.api.send(
+      '/api/vault/sellquote',
+      _scopeFor('all_sellable'),
+    );
+    if (!mounted) return;
+    final b = r.body;
+    final count = (b['count'] as num?)?.toInt() ?? 0;
+    final why = '${b['why'] ?? ''}';
+    if (!r.ok || why.isNotEmpty || count == 0) {
+      setState(
+        () => _words = why.isNotEmpty
+            ? 'Sell all: $why'
+            : (r.ok ? 'Sell all: nothing can be sold now' : r.line('Sell all')),
+      );
+      return;
+    }
+    _arm(
+      _Bulk.sell,
+      'Sell $count items for ${b['total']} gold? Stash ${b['stash']} to ${b['stashAfter']}.',
+    );
+  }, 'Sell all');
+
+  Future<void> _sellGo() => _run(() async {
+    final r = await widget.api.send('/api/vault/sell', {
+      ..._scopeFor('all_sellable'),
+      'confirm': true,
+      'orderId': 'ui-${DateTime.now().millisecondsSinceEpoch}-${_seq++}',
+    });
+    if (!mounted) return;
+    setState(() {
+      _armed = _Bulk.none;
+      _words = vaultWords('Sell all', r);
+    });
+    if (r.ok) widget.onChanged?.call();
+  }, 'Sell all');
+
+  void _idArm() {
+    final a = widget.act;
+    final k = _idK, cost = k * a.scrollGold;
+    _maxGold = cost;
+    _arm(
+      _Bulk.identify,
+      k < _idN
+          ? 'Identify $k of $_idN for $cost gold (stash ${a.stash}): the rest later.'
+          : 'Identify $_idN items for $cost gold? Stash ${a.stash}, left after: ${a.stash - cost}.',
+    );
+  }
+
+  Future<void> _idGo() => _run(() async {
+    final r = await widget.api.send('/api/vault/revealgold', {
+      ..._scopeFor('all_unrevealed'),
+      'maxGold': _maxGold,
+      'confirm': true,
+    });
+    if (!mounted) return;
+    setState(() {
+      _armed = _Bulk.none;
+      _words = vaultWords('Identify all', r);
+    });
+    if (r.ok) widget.onChanged?.call();
+  }, 'Identify all');
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final live = widget.api.hasToken && !_busy;
+    final name = widget.tab?.title(0) ?? '';
+    final inTab = widget.tab == null || name.isEmpty ? '' : ' in $name';
+    final idOff = _idOff, sellOff = _sellOff;
+    final showSell = _sellN > 0;
+    final whys = [
+      if (idOff.isNotEmpty) idOff,
+      if (showSell && sellOff.isNotEmpty) sellOff,
+    ];
+    return Padding(
+      padding: EdgeInsets.only(top: t.space('x1')),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: t.space('x2'),
+            runSpacing: t.space('x1'),
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (_armed == _Bulk.none) ...[
+                if (widget.tab != null)
+                  PanelButton(
+                    'Tidy',
+                    live ? _tidy : null,
+                    key: const ValueKey('vault-tidy'),
+                    semanticLabel: 'Tidy: move every item to the tab it belongs in and sort each tab',
+                  ),
+                PanelButton(
+                  'Identify all$inTab ($_idN)',
+                  live && idOff.isEmpty ? _idArm : null,
+                  key: const ValueKey('vault-identify-all'),
+                  semanticLabel: 'Identify every unidentified item here',
+                ),
+                if (showSell)
+                  PanelButton(
+                    'Sell all$inTab ($_sellN)',
+                    live && sellOff.isEmpty ? _sellArm : null,
+                    key: const ValueKey('vault-sell-all'),
+                    semanticLabel:
+                        'Sell everything here that is not pinned or kept',
+                  ),
+              ] else ...[
+                Text(
+                  _ask,
+                  key: const ValueKey('vault-bulk-ask'),
+                  style: TextStyle(
+                    color: t.color('warn'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+                PanelButton(
+                  switch (_armed) {
+                    _Bulk.tidy => 'Confirm tidy',
+                    _Bulk.sell => 'Confirm sell all',
+                    _ => 'Confirm identify all',
+                  },
+                  _busy
+                      ? null
+                      : switch (_armed) {
+                          _Bulk.tidy => _tidyGo,
+                          _Bulk.sell => _sellGo,
+                          _ => _idGo,
+                        },
+                  key: const ValueKey('vault-bulk-confirm'),
+                  danger: _armed != _Bulk.tidy,
+                ),
+                PanelButton(
+                  'Cancel',
+                  _busy ? null : _cancel,
+                  key: const ValueKey('vault-bulk-cancel'),
+                ),
+              ],
+            ],
+          ),
+          if (_armed == _Bulk.none && whys.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: t.space('x1')),
+              child: Text(
+                whys.join(' '),
+                key: const ValueKey('vault-bulk-why'),
+                style: dim,
+              ),
+            ),
+          if (_words.isNotEmpty)
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: EdgeInsets.only(top: t.space('x1')),
+                child: Text(
+                  _words,
+                  key: const ValueKey('vault-bulk-words'),
+                  style: dim,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

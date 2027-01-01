@@ -21,7 +21,7 @@ const (
 	CodexFirst  = "codex_first"   // args: sub (Codex kind: monster, area, ...), ids (Codex ids, empty: any)
 	Quest       = "quest"         // args: quest (name)
 	Level       = "level"         // args: min (character level)
-	TallySpend  = "tally_spend"   // opened by Buy; the entry's price is paid from the tally
+	GoldSpend   = "gold_spend"    // opened by Buy; the entry's price is paid in gold (savings pot and stash, ADR 0046)
 	RetireCount = "retire_count"  // args: min (heroes retired so far; the source reports the running count)
 	KillsOfKind = "kills_of_kind" // args: kind (monster name, or * for any), min (running count reported by the source)
 	QuestStage  = "quest_stage"   // args: quest (id), min (stage: 1 started, 2 cleared, 3 done)
@@ -65,7 +65,7 @@ type Overlay struct {
 }
 
 // Entry is one row of the ladder. Group says who consumes it ("senses": Tier is the senses tier; "ui": a view or
-// control; "pacts": a Pact the catalogue names as "pact_<unlock_trigger>"). Alt triggers open it too (first one to fire wins). A tally_spend trigger needs Price > 0.
+// control; "pacts": a Pact the catalogue names as "pact_<unlock_trigger>"). Alt triggers open it too (first one to fire wins). A gold_spend trigger needs Price > 0.
 type Entry struct {
 	ID      string    `json:"id"`
 	Group   string    `json:"group"`
@@ -151,13 +151,13 @@ func Parse(b []byte) (*Ladder, error) {
 			if err := t.validate(); err != nil {
 				return nil, fmt.Errorf("unlock: entry %q: %w", e.ID, err)
 			}
-			spend = spend || t.Kind == TallySpend
+			spend = spend || t.Kind == GoldSpend
 		}
 		if spend && e.Price <= 0 {
-			return nil, fmt.Errorf("unlock: entry %q: a tally_spend trigger needs a price above 0", e.ID)
+			return nil, fmt.Errorf("unlock: entry %q: a gold_spend trigger needs a price above 0", e.ID)
 		}
 		if !spend && e.Price != 0 {
-			return nil, fmt.Errorf("unlock: entry %q: a price without a tally_spend trigger", e.ID)
+			return nil, fmt.Errorf("unlock: entry %q: a price without a gold_spend trigger", e.ID)
 		}
 	}
 	fileGroup := l.GroupReveals
@@ -330,7 +330,7 @@ func (t Trigger) validate() error {
 			}
 		}
 		return nil
-	case TallySpend:
+	case GoldSpend:
 		return nil
 	default:
 		return fmt.Errorf("%w %q", ErrUnknownTrigger, t.Kind)

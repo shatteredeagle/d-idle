@@ -16,8 +16,9 @@ ordinal: 68740000
 card: "uigo"
 no_milestone: "UI RC blockers B1 and B2 (docs/ui-rc.md)"
 branch: agent/uigo
-lane: later
-verified: U
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
+verified: offline
 evidence: "merged via queue #3183 (commit e428863, 2026-12-13); not verified live"
 live_check: "start the d.idle launcher with a real bundle: success = ui-token file written 0600, bin/didle-ui starts with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE and shows data"
 owns:
@@ -46,6 +47,7 @@ owns:
 exclusive: []
 result: "Launcher publishes the watch token to the per-user ui-token path (0600) and starts bin/didle-ui with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE; browser fallback; unit-tested, NOT verified live or with the real app. Also: live video default 25 fps and no silent 2 fps fallback without ffmpeg; glance bucketSeconds; update settings channel and data_dir"
 contracts: []
+board_note: "agent/uigo card merged to origin/main (e428863b04, files in owns changed) despite status Deferred; closed by board-drift 2026-12-29 from git, not a live check"
 ---
 
 ## Description

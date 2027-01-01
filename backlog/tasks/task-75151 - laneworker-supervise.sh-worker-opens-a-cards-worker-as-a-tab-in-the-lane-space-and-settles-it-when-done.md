@@ -18,7 +18,8 @@ priority: high
 ordinal: 69075000
 card: "laneworker"
 branch: agent/laneworker
-lane: later
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verified: U
 result: "(APP = the app binary, a host value) worker and worker-done implemented and tested offline with a stub app (boxes 1 to 3); NOT verified live (box 4 open). Live check for the coordinator: (1) $APP do space.new '{\"name\":\"lane-zz\",\"folder\":\"$HOME/code/d2lod-wt/coordinator\",\"focus\":false}' on a throwaway space, mkdir a worktree dir ~/code/d2lod-wt/zzcard; (2) LANESUP_APP_BIN=$APP tools/lanes/supervise.sh worker --dry-run zz zzcard, then without --dry-run: $APP ls shows tab zzcard in lane-zz and the owner sees it nested under the lane row; (3) worker-done zz zzcard: ls shows settled true, tab still present and its terminal running; (4) close the throwaway space with space.close."
 partial: true

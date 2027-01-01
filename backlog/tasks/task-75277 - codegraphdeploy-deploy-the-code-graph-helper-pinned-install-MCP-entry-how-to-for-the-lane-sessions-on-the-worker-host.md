@@ -15,7 +15,8 @@ ordinal: 69161000
 card: "codegraphdeploy"
 no_milestone: "owner-approved tool rollout 2026-12-21"
 branch: agent/codegraphdeploy
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 ship: on
 verify: live
 verified: U

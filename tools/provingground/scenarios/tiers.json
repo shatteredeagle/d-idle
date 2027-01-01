@@ -174,6 +174,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "bulkid.cain-trip": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "cain.cage": {
    "tier": "T3",
    "source": "catalogue"
@@ -1511,11 +1516,6 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
-  "evid.missile-dodge": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
   "evid.portal-guard": {
    "tier": "T3",
    "source": "map",
@@ -1707,31 +1707,6 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "rc.checkpoint.lowlife": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "rc.missile.council": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "rc.missile.firewall": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "rc.missile.hydra": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "rc.missile.lightning": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "rc.missile.vampire": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
@@ -2031,36 +2006,6 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
-  "level.fresh-andariel-b-packdanger": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "level.fresh-andariel-sorc-b-packdanger": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "level.fresh-andariel-b-dangerflat": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "level.fresh-andariel-sorc-b-dangerflat": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "level.fresh-andariel-b-hitclass": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
-  "level.fresh-andariel-sorc-b-hitclass": {
-   "tier": "T4",
-   "source": "map",
-   "note": "not in the catalogue; tier nightly mapped"
-  },
   "level.fresh-andariel-b-denarm-ours": {
    "tier": "T4",
    "source": "map",
@@ -2146,6 +2091,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "doorbench.andariel.barbarian.baseline": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "doorbench.andariel.paladin.baseline": {
    "tier": "T4",
    "source": "map",
@@ -2162,6 +2112,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-amazon-b-gs2": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-amazon-broke": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
@@ -2216,6 +2171,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "corpse.stonyfield.death-retrieve": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "pilot.barb-gohome.scroll": {
    "tier": "T3",
    "source": "map",
@@ -2232,6 +2192,51 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "pilot.sorc-gohome": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.act2.paladin.from-earned-save": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.act2.sorceress.from-earned-save": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.andariel.barbarian.from-earned-save-6807": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "seg.andariel.barbarian.from-earned-save-6814": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "board.akara-reward-held": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "senses.target.lifepct.paladin": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "senses.target.lifepct.sorceress": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "savepoint.corpse-defer": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "savepoint.corpse-inplace": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"

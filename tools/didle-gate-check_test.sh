@@ -30,6 +30,28 @@ rm docs/releases/0.1.7.md; run; want 1 "notes missing, stable"; line '^G8 +MISSI
 bash "$s" didle-v0.1.8 >out 2>err; [ $? = 2 ] || { echo "FAIL: tag/version mismatch not refused"; fail=1; }
 bash "$s" nonsense >out 2>err; [ $? = 2 ] || { echo "FAIL: bad tag accepted"; fail=1; }
 
+# per-class G1 (owner 2026-12-27): MET, STALE (carry-forward note says must be re-run), MISSING; STALE warns on rc and blocks stable
+mkdir -p docs/probes
+cat > release/gates.json <<'J'
+{"schema":1,"soaked_version":"0.1.6","gates":[
+ {"id":"G1","title":"per class","marker":"^GATE G1: MET","classes":[
+  {"class":"Alpha","files":["docs/probes/g1-alpha-*.md"]},
+  {"class":"Beta","files":["docs/probes/g1-beta-*.md"],"impact_note":"docs/probes/g1-impact-beta.md"},
+  {"class":"Gamma","files":["docs/probes/g1-gamma-*.md"]}]}]}
+J
+echo "GATE G1: MET" > docs/probes/g1-alpha-1.md; echo "GATE G1: MET" > docs/probes/g1-beta-1.md
+echo "> status: verdict: must be re-run; confirmation pending." > docs/probes/g1-impact-beta.md
+mkrel rc; run; want 0 "stale and missing, rc only warns"; line '^G1 +MISSING'; line '^    G1  Alpha +MET'; line '^    G1  Beta +STALE'; line '^    G1  Gamma +MISSING'
+grep -q 'STALE' err || { echo "FAIL: no STALE warning on rc"; fail=1; }
+echo "GATE G1: MET" > docs/probes/g1-gamma-1.md
+run; want 0 "stale only, rc"; line '^G1 +STALE'; line 'missing=0 partial=0 stale=1'; grep -q 'non-blocking' err || { echo "FAIL: rc stale not announced"; fail=1; }
+mkrel stable; run; want 1 "stale blocks stable"; grep -q 'STALE' err || { echo "FAIL: stable stale reason missing"; fail=1; }
+echo "verdict: stays valid" > docs/probes/g1-impact-beta.md
+run; want 0 "note says it stands"; line '^G1 +MET'; line '^    G1  Beta +MET'
+echo "no verdict here" > docs/probes/g1-impact-beta.md
+run; line '^    G1  Beta +PARTIAL'
+rm docs/probes/g1-impact-beta.md; run; line '^    G1  Beta +PARTIAL'
+
 # ship digest: report-only unless gates.json says blocking
 export SHIP_DIGEST=aaaaaaaaaaaa
 mkrel stable; echo "GATE G2: MET" > docs/probes/b-0.1.6-standin-y.md; echo "GATE G2: MET" > docs/probes/b-0.1.6-rc-bound-x.md; : > docs/releases/0.1.7.md

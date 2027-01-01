@@ -1,0 +1,13 @@
+.ok:bool
+.status.available.needs_image:bool
+.status.available.notes:string
+.status.available.size:number
+.status.available.version:string
+.status.available:object
+.status.check_enabled:bool
+.status.last_check:string
+.status.progress:number
+.status.running:string
+.status.state:string
+.status:object
+:object

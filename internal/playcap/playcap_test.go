@@ -20,8 +20,8 @@ func (c *clock) run(cp *Cap, d time.Duration) {
 
 func TestShippedValue(t *testing.T) {
 	m, err := Minutes()
-	if err != nil || m != 60 {
-		t.Fatalf("Minutes() = %d, %v; want 60 (ADR 0036 item 6)", m, err)
+	if err != nil || m != 30 {
+		t.Fatalf("Minutes() = %d, %v; want 30 (owner 2026-12-27, supersedes ADR 0036 item 6)", m, err)
 	}
 }
 
@@ -133,5 +133,76 @@ func TestPersistsAcrossRestart(t *testing.T) {
 	re2.Tick(true)
 	if !re2.Parked() || n != 0 {
 		t.Fatalf("a restart must keep the park without announcing it again: parked=%v n=%d", re2.Parked(), n)
+	}
+}
+
+// ADR 0046 item 4: the shipped step table climbs from the base to the 8 h ceiling, with the owner's numbers.
+func TestShippedSteps(t *testing.T) {
+	steps, err := Steps()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]int{"andariel_normal": 60, "duriel_normal": 90, "mephisto_normal": 120, "diablo_normal": 150, "baal_normal": 180, "baal_nightmare": 360, "baal_hell": 480}
+	if len(steps) != len(want) {
+		t.Fatalf("%d steps, want %d", len(steps), len(want))
+	}
+	for _, s := range steps {
+		if want[s.ID] != s.Minutes {
+			t.Errorf("step %s = %d, want %d", s.ID, s.Minutes, want[s.ID])
+		}
+	}
+}
+
+func TestMinutesForTakesTheHighestHeldStep(t *testing.T) {
+	steps := []Step{
+		{ID: "a", Feat: Feat{"boss_killed", "andariel", 0}, Minutes: 60},
+		{ID: "b", Feat: Feat{"boss_killed", "baal", 0}, Minutes: 180},
+		{ID: "c", Feat: Feat{"boss_killed", "baal", 2}, Minutes: 480},
+	}
+	held := map[string]bool{}
+	has := func(f Feat) bool { return held[f.Key()] }
+	if m := MinutesFor(30, steps, has); m != 30 {
+		t.Errorf("no feat: %d", m)
+	}
+	held["boss_killed:andariel:0"] = true
+	if m := MinutesFor(30, steps, has); m != 60 {
+		t.Errorf("andariel: %d", m)
+	}
+	held["boss_killed:baal:2"] = true // a higher step wins even when the middle one is missing
+	if m := MinutesFor(30, steps, has); m != 480 {
+		t.Errorf("hell: %d", m)
+	}
+	if m := MinutesFor(0, steps, has); m != 0 {
+		t.Errorf("the cap off stays off: %d", m)
+	}
+}
+
+// A feat earned in play raises the limit within the clock's own 30 s read; a parked hero stays parked until the player acts.
+func TestMinutesFnRaisesTheLimit(t *testing.T) {
+	ck := &clock{t: time.Unix(1e6, 0)}
+	cp := New(30, ck.now, "")
+	m := 30
+	cp.SetMinutesFn(func() int { return m })
+	ck.run(cp, 20*time.Minute)
+	m = 60
+	ck.run(cp, 30*time.Minute) // 50 min of play: past 30, under 60
+	if cp.Parked() {
+		t.Fatal("the raised cap must hold the hero at 50 min")
+	}
+	if v := cp.View(); v.Minutes != 60 {
+		t.Errorf("view %+v", v)
+	}
+	ck.run(cp, 15*time.Minute)
+	if !cp.Parked() {
+		t.Fatal("parks at the raised cap")
+	}
+	m = 90
+	ck.run(cp, time.Minute)
+	if !cp.Parked() {
+		t.Fatal("a raise does not release a parked hero")
+	}
+	cp.Act("tap")
+	if cp.Parked() {
+		t.Fatal("the player's action releases")
 	}
 }

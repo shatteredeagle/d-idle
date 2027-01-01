@@ -16,7 +16,8 @@ ordinal: 69196000
 card: "agentsptr"
 no_milestone: "board follow-up cards of the process wave 2026-12-21; no initiative of its own"
 branch: agent/agentsptr
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (the next worker cards or queue adds named in live_check) shows the line in the queue log"
 verify: live
 verified: U
 result: "AGENTS.md carries the worker-card pointer; runbook line now says the hygiene check is a delta against the base ref and the baseline file is warn-only; not verified live"

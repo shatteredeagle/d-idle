@@ -13,8 +13,7 @@
  "why": "bot.cubeJobs needs a hero that owns the cube with three equal gems and runes; no played hero reaches Act 2 inside 14 days (hero-kit plan section 2). Mechanics only: it may close bot.cubeJobs and unblock the Act 2 half of quests.stepExec; never any combat, yield, death or threshold claim. Prefer k2l-act2-sorc-labplayed once it is unblocked.",
  "serves": [
   {"row": "bot.cubeJobs", "effect": "close", "criteria": "mechanics", "combat": false},
-  {"row": "quests.stepExec", "effect": "unblock", "criteria": "mechanics", "combat": false},
-  {"row": "combat.missileDodge", "effect": "unblock", "criteria": "mechanics", "combat": true}
+  {"row": "quests.stepExec", "effect": "unblock", "criteria": "mechanics", "combat": false}
  ],
  "hero": {"name": "Sorkit", "class": "sorceress", "difficulty": "normal", "act": 2, "clvl": 24, "location": "Lut Gholein", "gold": 20000, "stash_gold": 50000},
  "build_spec": {

@@ -230,8 +230,8 @@
     },
     {
      "kind": "stash_between",
-     "min": 5000,
-     "why": "the purse was settled to the carry line plus the plan (stage 3): the surplus is in the stash"
+     "min": 1500,
+     "why": "the purse was settled to the carry line plus the plan (stage 3): a first settle leaves at most about 5800 in the stash (purse_ceiling_test.go); the low-life hero re-withdraws on later visits, so the end-of-run floor is 1500, not 5000"
     },
     {
      "kind": "gold_between",

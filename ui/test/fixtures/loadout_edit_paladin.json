@@ -1,0 +1,75 @@
+{
+ "schema": "watch.loadout/1",
+ "rev": "r7",
+ "saved": true,
+ "canUndo": true,
+ "hero": "Pally",
+ "class": "Paladin",
+ "level": 17,
+ "follow": "",
+ "origin": "own",
+ "editable": true,
+ "slots": [
+  {
+   "skill": "Zeal",
+   "lane": "cast",
+   "label": "Attack",
+   "state": "usable",
+   "when": "w"
+  },
+  {
+   "skill": "Vigor",
+   "lane": "aura",
+   "label": "Aura",
+   "state": "usable",
+   "when": "w",
+   "words": [
+    "moving"
+   ]
+  },
+  {
+   "skill": "Smite",
+   "lane": "cast",
+   "label": "Attack",
+   "state": "not-learned",
+   "when": "w"
+  }
+ ],
+ "tray": [
+  {
+   "skill": "Zeal",
+   "points": 5,
+   "state": "usable"
+  },
+  {
+   "skill": "Vigor",
+   "points": 1,
+   "state": "usable"
+  },
+  {
+   "skill": "Sacrifice",
+   "points": 1,
+   "state": "usable"
+  },
+  {
+   "skill": "Smite",
+   "points": 0,
+   "state": "not-learned"
+  }
+ ],
+ "presets": [
+  {
+   "follow": "example",
+   "label": "The example"
+  },
+  {
+   "follow": "auto",
+   "label": "Pick for me"
+  }
+ ],
+ "survival": "x",
+ "summary": [
+  "Your Paladin fights with Zeal."
+ ],
+ "lanes": []
+}

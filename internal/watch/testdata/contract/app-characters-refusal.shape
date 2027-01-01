@@ -1,0 +1,4 @@
+.code:string
+.error:string
+.ok:bool
+:object

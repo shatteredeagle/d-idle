@@ -18,19 +18,21 @@ ordinal: 69356000
 card: "slretreat"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slretreat
-lane: next
+lane: parked
 verify: live
-verified: U
-result: "doc written, read-only research: retreat rule is ours (encounters.json rows, encounter.go retreatLine), SoloLeveling has none; 20k lines is a log-grep artifact; cause is no potions/TP at the door, stale portal return and no damage; not verified live"
-evidence: "zstdcat of the Barbarian 6712, Necromancer 6708, Assassin 6720 bot logs (night-2026-12-23-AB), encounters.json and encounter.go read, SoloLeveling andariel.js and configs read"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: owner reads the doc and decides the retreat rule change); closed by board-drift-1229d after a git check of the merge. Earlier result: doc written, read-only research: retreat rule is ours (encounters.json rows, encounter.go retreatLine), SoloLeveling has none; 20k lines is a log-grep artifact; cause is no potions/TP at the door, stale portal return and no damage; not verified live"
+evidence: "merge 14052d3d5d on origin/main changed files under the card owns (git diff --name-only 14052d3d5d^1 14052d3d5d); drift.py code D before; board-drift-1229d"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "owner reads the doc and decides the retreat rule change"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/research/sl-andariel-retreat-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner decision 2026-12-28 (drift triage Q15): align Andariel retreat with SoloLeveling (no percent retreat, fix the potion/TP cause); work card andretreat (TASK-76110)"
 ---
 
 ## Description

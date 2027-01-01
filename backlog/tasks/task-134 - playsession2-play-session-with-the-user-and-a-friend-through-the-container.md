@@ -28,9 +28,11 @@ owns:
   - "docs/probes/playsession2.md"
 exclusive: []
 contracts: []
-result: "Status sync 2026-11-08 (stays open): AC1 open: the 4-hour realtime session has not run; merge was the guide only (firstsession). closecards3 Remaining (live): #1, #2 need the live game, a browser or a worker-host run; not verified here."
+result: "superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app."
+evidence: "owner decision 2026-12-28, drift triage Q7; ADR 0032; docs/decisions.md 2026-11-03"
+verified: U
 partial: true
-partial_reason: "closed Done with acceptance box(es) #1,#2 not ticked; the card's own evidence does not prove them, so they stay open (hygiene1224, 2026-12-24)"
+partial_reason: "superseded, not run: boxes #1,#2 belong to card playsession4h (TASK-76109)"
 ---
 
 ## Description
@@ -43,8 +45,8 @@ Why: ADR 0018, fun-ideas.md section 13 card 6; replaces the H1 to H4 sessions of
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One 4-hour unattended realtime run through the tester container with the four cards merged (proposezone if merged); writes after start 0 stated; session record written
-- [ ] #2 The user reads the return screen and sets policies; then the same with the first friend; three sentences each and the H1 to H4 numbers of the direction review logged; verdict: would I leave it running tonight
+- [x] #1 One 4-hour unattended realtime run through the tester container with the four cards merged (proposezone if merged); writes after start 0 stated; session record written (obsolete: superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app)
+- [x] #2 The user reads the return screen and sets policies; then the same with the first friend; three sentences each and the H1 to H4 numbers of the direction review logged; verdict: would I leave it running tonight (obsolete: superseded by ADR 0032 (owner decision 2026-12-28, drift triage Q7): the container play session is not the product path; replaced by card playsession4h (TASK-76109), a 4 h session with a friend on the standalone app)
 <!-- AC:END -->
 
 ## Implementation Notes

@@ -1,0 +1,8 @@
+--- a/.github/workflows/ci-nightly.yml
++++ b/.github/workflows/ci-nightly.yml
+@@ -28,3 +28,5 @@
+           FULL_CHECKS: "1"
+           DRIFT: "1"
+         run: tools/ci/check.sh --hygiene-only
++      - name: leakcheck (FULL scan, the safety net of the changed-files scan in ci.yml)
++        run: go run ./cmd/leakcheck -mode fail

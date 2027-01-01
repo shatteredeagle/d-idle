@@ -247,4 +247,21 @@ run worker-done demo ghost; [ "$RC" = 1 ] || fail "done missing rc $RC"
 printf 'tbB:cardB:true\n' >"$T/tabs"; run worker demo cardD; [ "$RC" = 0 ] || fail "settled tabs still counted: $OUT"
 unset LANESUP_APP_BIN
 
+# --- no job notices: two lanes started, restarted and stopped from one interactive bash; a TERM-killed loop sleep must not print
+# "Terminated  sleep ..." (or any [n] job line) into that shell (owner complaint 2026-12-27; non-interactive bash prints it too)
+mkdir -p "$T/wt/lane-two"; rm -rf "$T/state"; : >"$T/claude-sleeps"; rm -f "$T/claude.log"; unset LANESUP_APP_BIN
+cat >"$T/quiet.sh" <<Q
+"$S" start demo; "$S" start two
+"$S" run demo & "$S" run two &
+for _ in \$(seq 50); do [ -s "$T/state/demo.pid" ] && [ -s "$T/state/two.pid" ] && [ "\$(wc -l <"$T/claude.log" 2>/dev/null)" -ge 2 ] && break; sleep 0.2; done
+for n in demo two; do kill -TERM \$(pgrep -P \$(cat "$T/state/\$n.pid") -x sleep) 2>/dev/null; done
+: >"$T/tick/demo.restart"; : >"$T/tick/two.restart"
+sleep 2
+"$S" stop demo; "$S" stop two
+wait
+Q
+QOUT=$(bash -i "$T/quiet.sh" 2>&1 </dev/null)
+echo "$QOUT" | grep -Eq 'Terminated|^\[[0-9]+\]' && fail "job notices leaked: $QOUT"
+rm -f "$T/claude-sleeps"; "$HERE/../agentreap.sh" lanesup-demo-claude >/dev/null 2>&1; "$HERE/../agentreap.sh" lanesup-two-claude >/dev/null 2>&1
+
 echo "supervise_test: ok"

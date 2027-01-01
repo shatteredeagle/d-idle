@@ -1,7 +1,7 @@
 ---
 id: TASK-1127
 title: 'drilldrivers: with the drill skill bound, the whirl, corpse-explosion and skeleton drivers never fire in the combat drills'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T07:26:00Z'
@@ -15,6 +15,10 @@ dependencies: []
 priority: medium
 ordinal: 535000
 card: "drilldrivers"
+evidence: "merge 9bdb996883 on origin/main changed files under the card owns (git diff --name-only 9bdb996883^1 9bdb996883); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "combat.whirlwind-clears shows at least one 'combat move ... use=whirl' leg, or the card names the gate that holds it with the log line"
 owns:
   - "internal/combat/"
   - "tools/provingground/scenarios/combatdrills.json"
@@ -22,7 +26,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
-result: "drv2, offline only, NOT verified live or in the lab (no rerun). Built: one `combat hold driver=<whirl|escape|minion|corpse-explosion> ticks=N why=<reason:ticks>` line per fight at knob 2 (internal/combat/holds.go; tests Barbarian and Necromancer, not build-specific, no data added). Classified from the 2026-11-28 run dirs: whirlwind-clears = setup (S: about 39 mana, buffs and Bash paid first, a leg costs 25; scenario now writes mana 200, U); corpse-explodes, necro.corpse-ce1/ce5 and army-holds = bot defect, open (V logs: Teeth 28 to 33 casts, mana 0 to 6 percent at every fight end, so no raise and no explosion is ever affordable; the summoner tables with a Teeth point starve the army, the sme table without Teeth is GREEN; fix proposed: the attack leaves the mana of the next wanted summon, a profile field); hold-interruptible and teleport-reposition = scenario fault (teleport-reposition gets pre.life_pct 35, U; hold-interruptible stays open: its offline prep test has no debug hit verb); pets-hold = same assertion as army-holds, not triaged; hammer-in-pack = setup BLOCKED outside this card (no quest point for Holy Bolt) and the act= assertion needs the profile row enabled, shadow line accepted. Arbiter soak 14 against 9: expected, see notes. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: combat.whirlwind-clears shows at least one  combat move ... use=whirl  leg, or the card names the gate that ho."
+result: "merged, not verified live: open box needs a live or lab run (combat.whirlwind-clears shows at least one 'combat move ... use=whirl' leg, or the card names the gate that ho); closed by board-drift-1229d after a git check of the merge. Earlier result: drv2, offline only, NOT verified live or in the lab (no rerun). Built: one `combat hold driver=<whirl|escape|minion|corpse-explosion> ticks=N why=<reason:ticks>` line per fight at knob 2 (internal/combat/holds.go; tests Barbarian and Necromancer, not build-specific, no data added). Classified from the 2026-11-28 run dirs: whirlwind-clears = setup (S: about 39 mana, buffs and Bash paid first, a leg costs 25; scenario now writes mana 200, U); corpse-explodes, necro.corpse-ce1/ce5 and army-holds = bot defect, open (V logs: Teeth 28 to 33 casts, mana 0 to 6 percent at every fight end, so no raise and no explosion is ever affordable; the summoner tables with a Teeth point starve the army, the sme table without Teeth is GREEN; fix proposed: the attack leaves the mana of the next wanted summon, a profile field); hold-interruptible and teleport-reposition = scenario fault (teleport-reposition gets pre.life_pct 35, U; hold-interruptible stays open: its offline prep test has no debug hit verb); pets-hold = same assertion as army-holds, not triaged; hammer-in-pack = setup BLOCKED outside this card (no quest point for Holy Bolt) and the act= assertion needs the profile row enabled, shadow line accepted. Arbiter soak 14 against 9: expected, see notes. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: combat.whirlwind-clears shows at least one  combat move ... use=whirl  leg, or the card names the gate that ho."
 partial: true
 partial_reason: "merged on origin/main (9bdb99688 Merge agent/drv2: drv2: combat hold driver log, dr); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 combat.whirlwind-clears shows at least one 'combat move ... use=whirl'; #3 combat.corpse-explodes shows a 'combat corpse-explosion' line and necr; #4 combat.hold-interruptible and combat.teleport-reposition get an encoun"
 merge_hash: "9bdb99688"

@@ -39,7 +39,7 @@ Done when: docs/dp-wiring.md lists every unwired point with its legacy default, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/dp-wiring.md lists every unwired point with its legacy default, the call site to hook, the parity witness test, and V or U tags
-- [ ] #2 Each point is wired behind ladder.Active with the legacy verdict as the untrained answer; a golden parity test per point on two builds; refused points keep a witness
+- [x] #1 docs/dp-wiring.md lists every unwired point with its legacy default, the call site to hook, the parity witness test, and V or U tags (obsolete: wiring the remaining decision points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md))
+- [x] #2 Each point is wired behind ladder.Active with the legacy verdict as the untrained answer; a golden parity test per point on two builds; refused points keep a witness (obsolete: wiring the remaining decision points belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md))
 - [ ] #3 go vet and go test -p 1 of the changed packages; leakcheck 0; says verified live or not
 <!-- AC:END -->

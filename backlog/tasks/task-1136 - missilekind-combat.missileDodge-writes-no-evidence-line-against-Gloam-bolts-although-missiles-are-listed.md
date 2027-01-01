@@ -1,7 +1,7 @@
 ---
 id: TASK-1136
 title: 'missilekind: combat.missileDodge writes no evidence line against Gloam bolts although missiles are listed'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-28T10:56:00Z'
@@ -14,7 +14,8 @@ dependencies: []
 priority: low
 ordinal: 539000
 card: "missilekind"
-lane: later
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 owns:
   - "internal/combat/"
   - "internal/d2/"

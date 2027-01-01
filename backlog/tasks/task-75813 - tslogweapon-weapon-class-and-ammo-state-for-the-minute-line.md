@@ -1,7 +1,7 @@
 ---
 id: TASK-75813
 title: 'tslogweapon: weapon class and ammo state for the minute line'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-25T20:38:00Z'

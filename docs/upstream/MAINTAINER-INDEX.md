@@ -45,8 +45,10 @@ Sizes: S under about 100 changed lines of code, M a few hundred, L more (from th
 ## Send order and open PRs
 
 - Open upstream now (V, 2026-11-29): F14 (atomic save) is PR #854 and F1 (lockstep clock) is PR #855, both OPEN: https://github.com/psi29a/d2decomped/pull/854 and https://github.com/psi29a/d2decomped/pull/855.
+> update 2026-12-27: PR #855 (lockstep clock) was closed by the owner on 2026-12-27 (V, gh read); it no longer counts toward the cap of 5 open PRs.
 - Send order for the rest (upstream rule: one open PR per file): 1. the item generator bundle ([prs/BUNDLE-itemgen.md](prs/BUNDLE-itemgen.md), fidelity) first. 2. L1 only after it merges (both change `rules.cpp`). 3. L2 after F1 merges (both change `apps/d2d/main.cpp`) and after L1 (both change `rules.cpp`).
 - Live evidence for L1 and L2: the real game.exe 1.14d in single player took a ladder Cube row (3 Dol + Chipped Emerald -> Hel Rune) and refused the ladder runeword Spirit (record `docs/probes/ladder-live-2026-11-29.md`); the ladder unique half is not tested live.
+- Labels (owner go 2026-12-27): our open and new PRs carry the maintainer's labels `trace`, `oracle`, `port`, `test` as they fit (`docs/contracts/upstream-pr.md`); never `security-reviewed`; merged PRs and issues are not backlabelled.
 
 ## Part 1: fidelity PR candidates (open only on the user's go)
 

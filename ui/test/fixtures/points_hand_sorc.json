@@ -1,0 +1,57 @@
+{
+ "_card": "ptsnative",
+ "_note": "hand-written from pointsView/Sheet (internal/points/sheet.go) and the road of pointsapi.go, not recorded",
+ "schema": "didle.points/1",
+ "enabled": true,
+ "hero": "Handsorc",
+ "class": "Sorceress",
+ "level": 9,
+ "statPoints": 2,
+ "skillPoints": 1,
+ "banked": 3,
+ "autopilot": false,
+ "road": {
+  "plan": "Hand plan",
+  "status": {
+   "code": "on_plan",
+   "label": "On plan",
+   "reason": ""
+  },
+  "autoSpend": {
+   "on": false,
+   "rev": 3,
+   "label": "Let the bot spend my points",
+   "text": "Off: you place the points."
+  }
+ },
+ "stats": [
+  {
+   "key": "str",
+   "name": "Strength",
+   "now": 10,
+   "base": 10,
+   "canAdd": true
+  },
+  {
+   "key": "dex",
+   "name": "Dexterity",
+   "now": 25,
+   "base": 25,
+   "canAdd": true
+  },
+  {
+   "key": "vit",
+   "name": "Vitality",
+   "now": 10,
+   "base": 10,
+   "canAdd": true
+  },
+  {
+   "key": "ene",
+   "name": "Energy",
+   "now": 35,
+   "base": 35,
+   "canAdd": true
+  }
+ ]
+}

@@ -30,6 +30,24 @@ class T(unittest.TestCase):
     def test_clean(self):
         self.assertEqual(self.run_dir([task(1, "a"), task(2, "b", "Deferred", ("ops", "chore", "parked"), asg="", size=False)]), [])
 
+    def test_serves(self):
+        new = "created_date: '2026-12-28T00:00:00Z'\n"
+        self.assertEqual(self.run_dir([task(1, "a", extra=new + "serves: infra\n")]), [])
+        self.assertEqual(self.run_dir([task(1, "a", extra=new + 'serves: "player:hero drinks"\n')]), [])
+        for bad in ("player:", "bot", "Infra"):
+            self.assertTrue(any("has serves" in x for x in self.run_dir([task(1, "a", extra=new + f'serves: "{bad}"\n')])), bad)
+        self.assertTrue(any("no serves:" in x for x in self.run_dir([task(1, "a", extra=new)])))  # missing on a new card
+        old = "created_date: '2026-12-27T23:59:00Z'\n"
+        self.assertEqual(self.run_dir([task(1, "a", extra=old)]), [])  # grandfathered
+        self.assertEqual(self.run_dir([task(1, "a")]), [])  # no date: grandfathered
+        self.assertTrue(any("has serves" in x for x in self.run_dir([task(1, "a", extra=old + "serves: x\n")])))  # invalid still fails when present
+
+    def test_serves_missing_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "task-1 - x.md").write_text(task(1, "a"))
+            (Path(d) / "task-2 - x.md").write_text(task(2, "b", extra="serves: infra\n"))
+            self.assertEqual(check.serves_missing(d), 1)
+
     def test_research_consumer_warning(self):
         old = task(1, "a", labels=("docs", "research"), extra="created_date: '2026-11-01T00:00:00Z'\n")
         new = task(2, "b", labels=("docs", "research"), extra="created_date: '2026-11-12T00:00:00Z'\n")

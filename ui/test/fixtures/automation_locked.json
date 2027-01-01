@@ -1,0 +1,4 @@
+{"automations":[
+{"id":"a","title":"Auto potions","text":"Drinks for you","unlocked":true,"on":true,"active":true,"have":0,"need":0},
+{"id":"b","title":"Auto vendor","text":"Sells junk","unlockText":"Finish Act 1 once","unlocked":false,"have":1,"need":3}
+]}

@@ -1,7 +1,7 @@
 ---
 id: TASK-2472
 title: 'barbsmelevers: portal-first crowd rule and Howl crowd row for the Barbarian (levers 1 to 3 of the SME review)'
-status: Deferred
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T13:00:00Z'
@@ -17,12 +17,13 @@ card: "barbsmelevers"
 no_milestone: "follows barbsme review"
 branch: agent/barbsme
 lane: parked
-verified: U
+verified: offline
 partial: true
 partial_reason: "lab measurement partial: 6 to 8 of 16 seeds, no kills in any arm; rerun on an idle PC and add portal-scroll supply; see the probe note"
-result: "Profile `safety` block (crowdN 4, crowdPortalPct 45 for the four Barbarian profiles; class-agnostic mechanism in internal/combat/safetyrule.go, reuses the crowd rule and town portal decision) and mark-row gates minNear/maxLifePct with a Howl self row (4 within 6, life 85 or less). Ships ON, no knob, no dark-launch row. Lever 3: Akara stocks Minor only in every difficulty (V, Misc.txt AkaraMin/Max read this run). Measured on the Windows lab, PARTIAL (6 to 8 of 16 seeds, jobs stopped by the owner-activity watchdog): levers 0 kills 0 deaths, A/A 0 kills 0 deaths twice; levers not worse than the A/A spread (lowest life 39 vs 30/32, hits and potions higher but within A/A noise), not better (chickens 14 vs 15/19, town-portal 1; the Barbarian often has no portal scroll). Howl fires. Details in the probe note; writes after start 0. Cleanup 2026-12-20: Deferred, not closed: no Barbarian run is wanted under the class freeze; offline tests stay green."
-evidence: "merged to main, merge commit 22ee5f715 (board-close sweep 2026-12-17: status from the card and git, no new run)"
-lane_note: "Barbarian is frozen (AGENTS.md Freeze: no third class, Barbarian 0.1.9 card included); unfreeze when the owner lifts the freeze or the first class is green in Act 1 (owner rule b), then run the Barbarian Andariel arena rows"
+result: "merged, not verified live: open box needs a live or lab run (Paired 16-seed measurement with A/A first, or the reason it was not run, in the probe note); closed by board-drift-1229d after a git check of the merge. Earlier result: Profile `safety` block (crowdN 4, crowdPortalPct 45 for the four Barbarian profiles; class-agnostic mechanism in internal/combat/safetyrule.go, reuses the crowd rule and town portal decision) and mark-row gates minNear/maxLifePct with a Howl self row (4 within 6, life 85 or less). Ships ON, no knob, no dark-launch row. Lever 3: Akara stocks Minor only in every difficulty (V, Misc.txt AkaraMin/Max read this run). Measured on the Windows lab, PARTIAL (6 to 8 of 16 seeds, jobs stopped by the owner-activity watchdog): levers 0 kills 0 deaths, A/A 0 kills 0 deaths twice; levers not worse than the A/A spread (lowest life 39 vs 30/32, hits and potions higher but within A/A noise), not better (chickens 14 vs 15/19, town-portal 1; the Barbarian often has no portal scroll). Howl fires. Details in the probe note; writes after start 0. Cleanup 2026-12-20: Deferred, not closed: no Barbarian run is wanted under the class freeze; offline tests stay green."
+evidence: "merge ce730a0464 on origin/main changed files under the card owns (git diff --name-only ce730a0464^1 ce730a0464); drift.py code D before; board-drift-1229d"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "Paired 16-seed measurement with A/A first, or the reason it was not run, in the probe note"
 owns:
   - "internal/combat/safetyrule.go"
   - "internal/combat/safetyrule_test.go"
@@ -40,6 +41,7 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-07 21:47'
+lane_note: "Barbarian is frozen (AGENTS.md Freeze). Owner 2026-12-28 (drift triage Q5): stays Deferred until the freeze lifts or Act 1 is green; no 16-seed run now. Then run the Barbarian Andariel arena rows."
 ---
 
 ## Description

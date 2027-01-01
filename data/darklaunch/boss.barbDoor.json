@@ -1,0 +1,18 @@
+{
+ "name": "boss.barbDoor",
+ "built_by": "barbdoor",
+ "dark_since": "2026-12-26",
+ "why_off": "Default 0 keeps today's Barbarian Andariel row (no restock visit, no door potion line). lane-lab's pooled table has the Barbarian at 0.49% per Andariel run, 52% ending on trip due or an empty belt; the knob lets the lab test the restock visit with a door line of 6 on one main pin. Moves the CFG hash only when set.",
+ "enable_criteria": "Fixed-seed lab pair on the Barbarian Andariel row, knob 0 vs 1, nothing else changed: boss run lines show fewer drink-life and trip-due cancels (and no more deaths) in the treatment arm; then write restockVisit and pullMinPotions 6 into the row and retire the knob.",
+ "owner": "owner",
+ "default_if_silent": "keep",
+ "reviewed_on": "2026-12-26",
+ "review_by": "2027-01-15",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "boss",
+  "window": "2h"
+ },
+ "note": "Card barbdoor. Applies only to the encounter row with doorKnobPotions (the Barbarian Andariel row). With the visit on, carryAntidotes 8 also counts: a Barbarian holding fewer than 8 antidotes goes to town too."
+}

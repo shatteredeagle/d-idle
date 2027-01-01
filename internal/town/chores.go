@@ -399,8 +399,9 @@ var vendorStep = map[string]bool{"sell": true, "ammo": true, "shop": true, "idto
 // game" and context errors abort. Every panel is closed at the end.
 func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ error) {
 	rep = ChoreReport{Bought: map[string]int{}}
-	t.withdrew = false
+	t.withdrew, t.manaWanted = false, false
 	t.reserveGold, t.kitHealing, t.kitMana = 0, plan.KitHealing, plan.KitMana
+	t.purseFloor = max(plan.BossPurse, 0)
 	if t.tune().MercReserve != 0 {
 		t.reserveGold = plan.ReserveGold
 	}
@@ -425,6 +426,9 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	}
 	if !plan.Ammo && (plan.Potions || plan.Scrolls) && t.AmmoFirst(s, a.No).Gold > 0 {
 		plan.Ammo = true // town.ammoFirst: a potion-only visit pays the arrows before the shop spends the purse
+	}
+	if !plan.Ammo && t.tune().AmmoMeleeExit != 0 && t.meleeExitHeld(s) {
+		plan.Ammo = true // town.ammoMeleeExit: the bow waits in the pack, every visit tries to pay its arrows
 	}
 	rep.GoldBefore = s.Player.Gold
 	lifeAtStart := s.Player.LifePct()
@@ -768,7 +772,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	// gold for one of the two bought potions and no way home ended 19 Andariel trips on ErrNoPortal (card stageportalfix).
 	stageKit := plan.Scrolls && plan.Potions && plan.Antidotes > 0
 	if stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, true); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, true, plan.StageCasts); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -778,7 +782,7 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 		}
 	}
 	if plan.Scrolls && !stageKit {
-		if err := t.buyScrolls(ctx, npc, rep, false); err != nil && first == nil {
+		if err := t.buyScrolls(ctx, npc, rep, false, 0); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -823,6 +827,9 @@ func (t *Town) logManaTrip(rep *ChoreReport) {
 		if strings.Contains(name, "Mana Potion") {
 			bought += n
 		}
+	}
+	if bought == 0 && !t.manaWanted {
+		return // a visit for scrolls, repair or healing that never wanted mana is not a mana trip (it counted as "bought 0")
 	}
 	beltMP := belt.Read(t.e.Data, s.Inventory).Count[belt.MP]
 	t.e.Log.Info(fmt.Sprintf("mana trip: bought %d (belt %d)", bought, beltMP), "pack", belt.PackCount(t.e.Data, s.Inventory, belt.MP),

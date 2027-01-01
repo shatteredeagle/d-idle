@@ -15,7 +15,7 @@ import (
 func TestAutomationDashboardEditWins(t *testing.T) {
 	for _, profile := range []string{"optimal", "relaxed"} {
 		g := gateAt(t, t.TempDir(), "Anna", nil)
-		if _, err := g.Observe(baal(true, true), false, time.Now()); err != nil {
+		if _, err := g.Observe(andarielKill(), false, time.Now()); err != nil {
 			t.Fatal(err)
 		}
 		cfg := withPlayerTuning(bot.Config{Profile: profile}, ladderOptions{on: true, overlayDir: "/ov"})

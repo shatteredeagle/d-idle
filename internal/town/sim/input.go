@@ -337,6 +337,24 @@ func (c *Input) left(p panel.Pt) error {
 		}
 		return nil
 	}
+	if w.Cursor == nil && w.BeltStrip {
+		if bl := w.wornBeltRow(); bl != nil {
+			for box := 0; box < len(bl.Boxes) && box < 4; box++ {
+				c, err := panel.BeltBox(bl, w.Lay.Screen, box)
+				if err != nil || p.X < c.X-14 || p.X > c.X+14 || p.Y < c.Y-14 || p.Y > c.Y+14 {
+					continue
+				}
+				for i, u := range w.Items {
+					if u.Item.Where == d2.ContBelt && u.Item.GY*4+u.Item.GX == box {
+						cu := u
+						w.Cursor = &cu
+						w.Items = append(w.Items[:i], w.Items[i+1:]...)
+						return nil
+					}
+				}
+			}
+		}
+	}
 	if w.Cursor == nil && w.packVisible() && !w.BeltSlotLifts {
 		// a left click on a belt box lifts its potion (game.exe; U for d2d): the box is read from the belt slot rectangle
 		if r, ok := w.Lay.Slots["belt"]; ok && r.Contains(p) {
@@ -729,4 +747,14 @@ func (w *World) wornAt(body int) bool {
 		}
 	}
 	return false
+}
+
+// wornBeltRow is the belts.txt row of the worn belt (nil without one).
+func (w *World) wornBeltRow() *data.Belt {
+	for _, u := range w.Items {
+		if u.Item.Where == d2.ContEquipment && u.Item.Body == d2.BodyBelt {
+			return w.DB.BeltByIndex(w.base(u).BeltIndex)
+		}
+	}
+	return nil
 }

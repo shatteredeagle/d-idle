@@ -1,7 +1,7 @@
 ---
 id: TASK-1261
 title: 'dark-combat.missileDodge: dark-launch knob combat.missileDodge (ledger mirror)'
-status: Dark
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
@@ -21,8 +21,8 @@ owns:
   - "data/darklaunch/combat.missileDodge.json"
 exclusive: []
 contracts: []
-lane: next
-lane_note: "backlog cleanup 2026-12-20: ledger row combat.missileDodge is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-17 is past; enabled rows do not fail the ledger check (only dark and trial do), but the date is stale. Recommendation (coordinator, owner of the row): enabled since 2026-10-30 with no live drill on record (U); run the dodge drill (fire wall, lightning, hydra) or retire."
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description

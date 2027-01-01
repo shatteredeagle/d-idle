@@ -11,6 +11,7 @@ import cardstate  # noqa: E402
 import check  # noqa: E402
 import finish  # noqa: E402
 import new_task  # noqa: E402
+new_task.scheme.SERVES_FROM = "9999-12-31"  # these tests do not pass --serves
 
 BRANCH = "agent/wk"
 

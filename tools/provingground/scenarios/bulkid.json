@@ -1,0 +1,85 @@
+{
+  "version": "didle.scenario/1",
+  "scenarios": [
+    {
+      "id": "bulkid.cain-trip",
+      "title": "Bulk identify: the town chore takes unidentified jewelry to Cain and spends no gold",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "active",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/bulkid/",
+        "internal/town/bulkid.go",
+        "cmd/d2bot/bulkidwire.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 2000,
+        "stash": 0,
+        "quests": [
+          {
+            "record": 4,
+            "word": 8209
+          }
+        ],
+        "pack": [
+          {
+            "code": "rin",
+            "quality": 4,
+            "unid": true,
+            "count": 2
+          },
+          {
+            "code": "amu",
+            "quality": 4,
+            "unid": true,
+            "count": 2
+          }
+        ]
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "identify.policy": 1
+        }
+      },
+      "budget": {
+        "virtual_min": 20,
+        "wall_min": 4
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level, gold and the Search for Cain quest word (record 4, word 8209 as act2merc.json) by SETUP verbs, four unidentified magic rings and amulets given to the pack by `debug give ... unid`. The run must be UNMEASURED (D2BOT_RUN unset): a measured run forces identify.policy to manual (bulkid.Effective), so the chore would never start. Mechanics evidence only, never balance. U: whether Cain stands in town for that quest word, whether Cain's Identify line is reached (design docs/design/bulk-identify-2026-11-18.md sections 9 and 11).",
+      "assert": [
+        {
+          "kind": "log_line",
+          "pattern": "^bulkid trip .*identified=[1-9]",
+          "min": 1,
+          "why": "the trip identified at least one of the four jewelry items (the filter table selects magic rings and amulets)"
+        },
+        {
+          "kind": "log_line",
+          "pattern": "^bulkid scrolls .*bought=[1-9]",
+          "max": 0,
+          "why": "policy 1 is Cain-free: no scroll is bought (town.identifyTome stays 0)"
+        }
+      ],
+      "notes": "Hero in town with Cain rescued by the quest word, 4 unidentified magic jewelry items in the pack, identify.policy 1 (cain-free). Expected: the planned town visit runs the bulkid chore, one `bulkid trip` line with identified>=1, no `bulkid scrolls` purchase, gold untouched. RED: the chore never runs (policy forced manual, Cain not open); GREEN: the trip line shows the identifies. Scroll path (policy 2 with town.identifyTome 1, Cain closed) and the Ether payer are separate rows once this one has run. Run 2026-12-30: the purse assertion was dropped: the trip sells the identified jewelry and the bank chore moves the gold to the stash (Paladin 11 ended with purse 0 and 10683+ in the stash), so the purse says nothing about Cain.",
+      "needs": [
+        "item.create"
+      ]
+    }
+  ]
+}

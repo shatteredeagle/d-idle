@@ -3,6 +3,7 @@ package combat
 import (
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"sort"
 	"strings"
 	"sync"
@@ -215,6 +216,53 @@ func ShooterPeakRecords(missile func(string) *data.Missile, skill func(string) *
 // retreat does not break contact.
 func Runs(m *data.Monster) bool { return m != nil && (m.Run > 0 || m.Flying) }
 
+// RunsBy is Runs with the knob combat.runsByAI: false = Runs exactly. True asks the decomp AI table (V read of game.exe,
+// classdata/runai.json, regenerate with tools/runai/gen.py): an AI that never runs or paces is no runner even with a
+// Run column; "always" and "conditional" keep today's true (the conditional branch is U until the oracle cells run). An
+// AI the table lacks is logged once per name and answered as Runs does; a flyer keeps Runs' answer.
+func RunsBy(m *data.Monster, byAI bool) bool {
+	if !byAI || m == nil || m.Flying || m.Run <= 0 {
+		return Runs(m)
+	}
+	switch runAIDecision(m.AI) {
+	case "never":
+		return false
+	case "always", "conditional":
+		return true
+	}
+	if _, seen := loggedRunAI.LoadOrStore(strings.ToLower(m.AI), true); !seen {
+		slog.Warn("combat: runsByAI: AI missing from classdata/runai.json, counted as a runner as before", "monster", m.Key, "id", m.ID, "ai", m.AI)
+	}
+	return true
+}
+
+var loggedRunAI sync.Map
+
+// runAIDecision is "never", "always", "conditional" or "" (AI not in the table).
+func runAIDecision(ai string) string { return runAITable()[strings.ToLower(ai)] }
+
+var runAITable = sync.OnceValue(func() map[string]string {
+	var f map[string]json.RawMessage
+	b, err := classFS.ReadFile("classdata/runai.json")
+	if err == nil {
+		err = json.Unmarshal(b, &f)
+	}
+	if err != nil {
+		panic("combat: classdata/runai.json: " + err.Error())
+	}
+	m := map[string]string{}
+	for _, k := range []string{"never", "always", "conditional"} {
+		var names []string
+		if err := json.Unmarshal(f[k], &names); err != nil {
+			panic("combat: classdata/runai.json " + k + ": " + err.Error())
+		}
+		for _, n := range names {
+			m[n] = k
+		}
+	}
+	return m
+})
+
 // Stands reports whether a monster that does not come to the player is behaving normally: its monstats AI is listed
 // in classdata/standers.json (S: docs/research/mon-wake-trace.md).
 func Stands(m *data.Monster) bool { return m != nil && standerAIs()[strings.ToLower(m.AI)] }
@@ -236,9 +284,9 @@ var standerAIs = sync.OnceValue(func() map[string]bool {
 })
 
 // anyRunner reports whether a living hostile within d subtiles runs.
-func anyRunner(hs []Target, d float64) bool {
+func anyRunner(hs []Target, d float64, byAI bool) bool {
 	for _, h := range hs {
-		if h.Dist <= d && Runs(h.Mon) {
+		if h.Dist <= d && RunsBy(h.Mon, byAI) {
 			return true
 		}
 	}

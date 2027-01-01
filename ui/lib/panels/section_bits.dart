@@ -275,3 +275,55 @@ class _PanelButtonState extends State<PanelButton> {
     );
   }
 }
+
+/// A keyboard-reachable tap area that is not a text button (a tab, a tree node): Tab focuses it, Enter or Space taps it,
+/// and it reads out as a button named [label]. [builder] gets whether it holds focus so the child draws its own ring.
+class TapTarget extends StatefulWidget {
+  const TapTarget({
+    super.key,
+    required this.label,
+    required this.onTap,
+    required this.builder,
+    this.selected = false,
+  });
+  final String label;
+  final VoidCallback onTap;
+  final bool selected;
+  final Widget Function(BuildContext context, bool focused) builder;
+  @override
+  State<TapTarget> createState() => _TapTargetState();
+}
+
+class _TapTargetState extends State<TapTarget> {
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: widget.selected,
+    label: widget.label,
+    onTap: widget.onTap,
+    excludeSemantics: true,
+    child: FocusableActionDetector(
+      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap();
+            return null;
+          },
+        ),
+      },
+      mouseCursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: widget.builder(context, _focus),
+      ),
+    ),
+  );
+}

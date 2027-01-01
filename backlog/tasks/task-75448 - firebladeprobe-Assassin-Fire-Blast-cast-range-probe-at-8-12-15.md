@@ -1,7 +1,7 @@
 ---
 id: TASK-75448
 title: 'firebladeprobe: Assassin Fire Blast cast-range probe at 8, 12, 15'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-22T21:30:00Z'
@@ -16,7 +16,8 @@ ordinal: 69245000
 card: "firebladeprobe"
 no_milestone: "follow-up of assassintrap (TASK-75318), lane-lab run text"
 branch: agent/labtexts
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 verify: live
 verified: U
 result: "not started: card only"

@@ -100,3 +100,15 @@ Re-run checklist (worker host, nice 19): `cmake -S . -B build-l4 -G Ninja -DCMAK
 - **Mutation proof (V):** each fix removed in place fails its test (item_info check: "a refused give leaves the spawn rng where it was"; label rebuild: two `test_runner_setup` checks; hero_class check: `test_runner_rules`), then restored.
 - **Re-run on `2792478ac` (V):** the four runner tests plus `test_runner_rules`, `test_world_determinism`, `test_state_hash`, `test_state_hash_procs` exit 0; `pr_guard` 0 FAIL, 0 WARN; `presubmit --quick` 1 FAIL (the known GCC 16 `test_d2s.cpp` one).
 - Replies posted on the five threads; not resolved.
+
+## CodeRabbit round 3 (2026-12-26)
+
+- One new tests-and-fixes commit, head `505dd2b0c`, on top of `2792478ac` (which sits on the owner's merge `bedbc6e14`); plain push, no force. Three threads, all fixed, none declined.
+- **JDhWp:** the MPQ-free `test_runner_rules` now also covers `give` quality 0, 9 and -1, `set_points` below -1 for both stat and skill, quest flags -1 and 0x10000, and quest word -1 and 1000. Each is refused with `ScenarioError`, the state hash is unchanged and the session stays open.
+- **JHZyx:** `setup.cpp` returns early for a `give` of "gld", so the gold pile keeps its "<amount> Gold" label. Test: the gold pile keeps its label.
+- **JHZy1:** the test-only constructor in `tests/runner/world_session.cpp` sets the header class, name and hardcore flag from the scenario. Test: a hardcore class 2 'Pally' scenario gives a matching live header, and a softcore one is not hardcore.
+- **Mutation proof (V):** each fix reverted makes its new check fail. A first quality mutation passed only because the test data has no 'hax' code; the fixture was fixed, then the mutation was re-applied and failed.
+- **Re-run on `505dd2b0c` (V):** with game data (`D2_MPQ_DIR`) `test_runner_setup`, `test_runner_twice`, `test_runner_procs`, `test_runner_includes`, `test_runner_rules`, `test_world_determinism`, `test_state_hash` and `test_state_hash_procs` pass; `test_runner_rules` also passes with a nonexistent data directory. `python3 tools/pr_guard.py upstream/main HEAD` 0 FAIL, 0 WARN. `python3 tools/presubmit.py --quick` 0 FAIL, 27 WARN; that mode skips build and ctest, so it does not exercise the known GCC 16 `test_d2s.cpp:468` FAIL.
+- Replies posted on all three threads; none resolved (CodeRabbit resolves).
+
+merged: 2026-12-27 11:11Z, upstream PR https://github.com/psi29a/d2decomped/pull/1309 merged by the maintainer, merge commit bdf07cea9; merged as posted plus follow-up commits for CodeRabbit rounds 1-4 (our last head 298299220, CI green, last commit a tests-only #include fix), no human comments; CodeRabbit thread JDhWs stayed open, moot.

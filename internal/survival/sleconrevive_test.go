@@ -2,6 +2,7 @@ package survival
 
 import (
 	"testing"
+	"time"
 
 	envpkg "d2lod-bot/internal/env"
 	"d2lod-bot/internal/merc"
@@ -19,6 +20,7 @@ func previousMerc() merc.Knobs {
 }
 
 func reviveCtx(class string, k merc.Knobs, gold, revives, deaths int) merc.Ctx {
+	k.ReviveKitPct = 0 // these tests pin the cap and the stop bar; the kit floor (card revivecap) has its own tests in internal/merc
 	return merc.Ctx{Gold: gold, Level: 14, PlayerClass: class, Knobs: k, RevivesLastHour: revives, DeathsLastHour: deaths}
 }
 
@@ -59,6 +61,33 @@ func TestPreviousReviveKnobsRestoreTheOldRule(t *testing.T) {
 		}
 		if d, _ := merc.ShouldRevive(dead, reviveCtx(class, k, price*5+k.ReviveReserveHigh, 0, 4), 0); !d.Do {
 			t.Errorf("%s: stop bar 5x met but refused", class)
+		}
+	}
+}
+
+// Card mercrevprio: the revive keeps the kit floor, and a merc that keeps dying right after a revive backs off.
+func TestReviveKeepsKitFloorAndBacksOff(t *testing.T) {
+	dead := merc.MercState{Known: true, Owned: true, Level: 10}
+	price := merc.ReviveCost(10)
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		k := merc.DefaultKnobs()
+		c := reviveCtx(class, k, price+k.ReviveReserveHigh, 0, 0)
+		c.Kit = 500 // portal scroll plus potions
+		c.Knobs.ReviveKitPct = k.ReviveKitPct
+		floor := c.KitFloor()
+		if floor != 500*k.KitReservePct/100*k.ReviveKitPct/100 || floor <= k.ReviveReserveHigh {
+			t.Fatalf("%s: floor %d", class, floor)
+		}
+		if d, _ := merc.ShouldRevive(dead, c, 0); d.Do {
+			t.Errorf("%s: revived into the kit floor", class)
+		}
+		c.Gold = price + floor
+		if d, _ := merc.ShouldRevive(dead, c, 0); !d.Do {
+			t.Errorf("%s: refused with the floor covered", class)
+		}
+		c.BackoffLeft = time.Minute
+		if d, _ := merc.ShouldRevive(dead, c, 0); d.Do || d.Reason != merc.ReasonBackoff {
+			t.Errorf("%s: back-off not honoured: %+v", class, d)
 		}
 	}
 }

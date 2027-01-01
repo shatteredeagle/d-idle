@@ -524,6 +524,8 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		kw = newKillWatch(trace, cs, stopBot)
 		kw.Start()
 	}
+	var stall *stallStop
+	kw, stall = attachStall(kw, s.Budget, trace, stopBot)
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
@@ -555,6 +557,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	if ctx.Err() != nil && stoppedAt == "" { // an external stop (SIGTERM, SIGINT or the wall cap): a result is still written (stop.go)
 		return stopResult(ctx, stopCtx, trace, refused, res)
+	}
+	if r, ok := stallResult(stall, trace, res); ok { // the stall stop ended the run: RED with the state signature
+		return r
 	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
@@ -673,6 +678,25 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.Senses != nil { // the profile of a scenario run is the bot's default one (cmd/d2bot ladderOptions.storeProfile)
+		if err := su.Senses.Seed(p.state, "human", nil, nil); err != nil {
+			return seedOut{}, fmt.Sprintf("senses seed: %v", err)
+		}
+	}
+	if su.Body != nil { // the hero dies with its worn gear, respawns in town, and the death log comes from the body the game reports
+		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("body death: %v", err)
+		}
+		if err := cs.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("body corpse seed: %v", err)
+		}
+	}
+	if su.Corpse != nil { // the bot reads <instance dir>/deaths.json (internal/paths Instance.Deaths); state is its child
+		if err := su.Corpse.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("corpse seed: %v", err)
+		}
+	}
 	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
 		if err := fillAgain(ctx, c, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
@@ -682,6 +706,9 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
+	}
+	if err := applyVerbs(ctx, c, su.SpawnVerbs, p.ledger); err != nil { // monsters last: before the seeds they killed the hero (card setupspawn)
+		return seedOut{}, fmt.Sprintf("spawn: %v", err)
 	}
 	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
@@ -778,7 +805,19 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 	}
 	defer lf.Close()
 	enc := json.NewEncoder(lf)
-	for _, v := range su.Verbs {
+	if err := doVerbs(ctx, c, su.Verbs, enc); err != nil {
+		return err
+	}
+	if su.FullLife {
+		if err := fillLife(ctx, c, enc); err != nil {
+			return err
+		}
+	}
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+}
+
+func doVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, enc *json.Encoder) error {
+	for _, v := range vs {
 		l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.Line, Reason: v.Reason}
 		rep, err := c.Do(ctx, v.Line)
 		if rep != nil {
@@ -789,12 +828,20 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return fmt.Errorf("%s: %w", v.Line, err)
 		}
 	}
-	if su.FullLife {
-		if err := fillLife(ctx, c, enc); err != nil {
-			return err
-		}
+	return nil
+}
+
+// applyVerbs ledgers and sends a verb list on its own (the spawn step, after the seeds).
+func applyVerbs(ctx context.Context, c *d2dctl.Client, vs []scenario.Verb, ledger string) error {
+	if len(vs) == 0 {
+		return nil
 	}
-	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	return doVerbs(ctx, c, vs, json.NewEncoder(lf))
 }
 
 // fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
@@ -1524,16 +1571,30 @@ func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasi
 	}
 }
 
-// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
-// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
-func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+// repoRootFor finds the repository root that holds release/fork-pins.json: the scenario dir or its parents (six levels),
+// else the working directory (run.sh runs from the repo root), so a scenario dir outside the repo still resolves.
+func repoRootFor(dir string) string {
+	has := func(d string) bool {
+		_, err := os.Stat(filepath.Join(d, "release", "fork-pins.json"))
+		return err == nil
+	}
 	repo := dir
 	for i := 0; i < 6; i++ {
-		if _, err := os.Stat(filepath.Join(repo, "release", "fork-pins.json")); err == nil {
-			break
+		if has(repo) {
+			return repo
 		}
 		repo = filepath.Join(repo, "..")
 	}
+	if has(".") {
+		return "."
+	}
+	return dir
+}
+
+// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
+// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
+func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+	repo := repoRootFor(dir)
 	scs, err := scenario.LoadDir(dir)
 	if err == nil {
 		var c effcfg.Config

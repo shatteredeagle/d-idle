@@ -1,7 +1,7 @@
 ---
 id: TASK-75605
 title: 'slrunewords: bot makes SoloLeveling Normal runewords (M22)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:32:00Z'
@@ -15,7 +15,8 @@ ordinal: 69326000
 card: "slrunewords"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slrunewords
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"

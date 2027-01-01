@@ -15,14 +15,15 @@ priority: medium
 ordinal: 68780000
 card: "uici"
 branch: agent/uici
-lane: later
-verified: U
+lane: parked
+verified: offline
 partial: true
 partial_reason: "boxes 1 and 2 need a real GitHub run (link the run); no push is possible from the agent. First-run expectations are in docs/ci.md."
-result: "ui job (needs changes, continue-on-error, Flutter cloned at ui/.flutter-version, goldens excluded) and a ui-only skip of the Go test steps are in ci.yml; wiring test tools/ci/ui-gates.sh --check-workflow fails on the old tree and passes now. NOT verified on GitHub: no run exists yet; first-run expectations are in docs/ci.md. Promotion is card uici-required, not done. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: no ui-only diff has hit ci since the job landed: in the last 60 ci runs `ui` was always skipped | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: no ui-only diff has hit ci since the job landed: in the last 60 ci runs `ui` was always skipped"
-evidence: "merged to main, merge commit c9aef6fd0 (board-close sweep 2026-12-17: status from the card and git, no new run)"
+result: "merged, not verified live: open box needs a live or lab run (A push that changes only ui/ shows the ui job run and the Go test steps skipped (link the run)); closed by board-drift-1229d after a git check of the merge. Earlier result: ui job (needs changes, continue-on-error, Flutter cloned at ui/.flutter-version, goldens excluded) and a ui-only skip of the Go test steps are in ci.yml; wiring test tools/ci/ui-gates.sh --check-workflow fails on the old tree and passes now. NOT verified on GitHub: no run exists yet; first-run expectations are in docs/ci.md. Promotion is card uici-required, not done. | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: no ui-only diff has hit ci since the job landed: in the last 60 ci runs `ui` was always skipped | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: no ui-only diff has hit ci since the job landed: in the last 60 ci runs `ui` was always skipped"
+evidence: "merge ef7368c3cf on origin/main changed files under the card owns (git diff --name-only ef7368c3cf^1 ef7368c3cf); drift.py code D before; board-drift-1229d"
 live_check: "gh run view on the next push that changes only ui/ shows job `ui` run and the Go test steps skipped; on an internal/-only push `ui` is skipped; success: both runs linked in the card (boxes 1 and 2)"
-lane_note: "kept in Verify (cleanup 2026-12-20): no ui-only diff has hit ci since the job landed: in the last 60 ci runs `ui` was always skipped"
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; platform: reopen when the packaged-app and UI release checklist (docs/live-checks.md) schedules the live run on the lab Mac or Windows PC"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - ".github/workflows/ci.yml"
   - "docs/ci.md"

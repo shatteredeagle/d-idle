@@ -139,6 +139,7 @@ internal/tracedetect/	bot/loop
 internal/automation/	bot/loop
 internal/pact/	bot/loop
 internal/playcap/	bot/loop
+internal/savingspot/	bot/loop
 internal/goals/sim/	bot/loop
 # knob files: bot and hero data inside the core package internal/env (prefixes ending in a file name claim the knob file and its test)
 internal/env/tuning.go	bot/loop
@@ -162,6 +163,7 @@ internal/env/tuning_senses.go	bot/loop
 data/modevars/	bot/loop
 data/pacts/	bot/loop
 data/playcap/	bot/loop
+data/savingspot/	bot/loop
 cmd/d2bot/	bot/loop
 cmd/d2arbiter/	bot/loop
 cmd/d2why/	bot/loop

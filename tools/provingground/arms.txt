@@ -6,13 +6,12 @@
 #                                      text, knobs declared on top of the row, legacy=1 only for an arm that already ran
 # An arm may carry a knob only if the row, its declared= list or an allow line names it; `knobs3way.sh check` fails otherwise.
 dropped bot.castGuardMode
-dropped route.brokeWaiveMin
-# Amended A3 (owner 2026-12-22): bot.deathPauseResumeMin=30 returns to every new lab arm; the other three stay dropped.
+# Amended A3 (owner 2026-12-22): bot.deathPauseResumeMin=30 returns to every new lab arm; the other two stay dropped.
 allow bot.deathPauseResumeMin
 dropped quests.autoRetryNoCap
-# The arm baseline of the Nova and RT groups (night launcher, E3-levers.md section 3): the four dropped knobs. Legacy: it ran
+# The arm baseline of the Nova and RT groups (night launcher, E3-levers.md section 3): the dropped knobs (route.brokeWaiveMin retired 2026-12-28, no longer set). Legacy: it ran
 # before A3; a new arm copies none of it.
-arm legacy-rkk - bot.castGuardMode=0,route.brokeWaiveMin=30,bot.deathPauseResumeMin=30,quests.autoRetryNoCap=1 declared=bot.castGuardMode,route.brokeWaiveMin,bot.deathPauseResumeMin,quests.autoRetryNoCap legacy=1
+arm legacy-rkk - bot.castGuardMode=0,bot.deathPauseResumeMin=30,quests.autoRetryNoCap=1 declared=bot.castGuardMode,bot.deathPauseResumeMin,quests.autoRetryNoCap legacy=1
 # Lab arms carrying the amended-A3 knob (row id in the second column). level.fresh-andariel-b-recert-act2b has no scenario row yet: add its line with the row.
 arm lightning level.fresh-andariel-sorc-b-recert bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm fire level.fresh-andariel-sorc-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
@@ -27,6 +26,8 @@ arm paladin-palrepl level.fresh-andariel-b-palrepl bot.deathPauseResumeMin=30 de
 arm paladin-recert-act2 level.fresh-andariel-b-recert-act2 bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm amazon-b level.fresh-andariel-amazon-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm assassin-b level.fresh-andariel-assassin-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+arm bar-b level.fresh-andariel-bar-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
+arm dru-b level.fresh-andariel-dru-b bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 # Recipe-night arms (card recipearms): Barbarian and Amazon act2v r1 fresh rows; barbarian-r1-supply adds the dark knob town.classSupply, control barbarian-r1.
 arm barbarian-r1 act2v.barbarian.r1.fresh bot.deathPauseResumeMin=30 declared=bot.deathPauseResumeMin
 arm barbarian-r1-supply act2v.barbarian.r1.fresh town.classSupply=1,bot.deathPauseResumeMin=30 declared=town.classSupply,bot.deathPauseResumeMin

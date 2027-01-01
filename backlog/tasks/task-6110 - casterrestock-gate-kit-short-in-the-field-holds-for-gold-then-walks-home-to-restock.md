@@ -21,6 +21,7 @@ lane: next
 verified: U
 ship: on
 live_check: "Earned Sorceress andyrecert row (only run 6118 exists); success: a gate kit short in the field holds for gold, then the walk home runs and the restock step buys (log `town: restocked mana potions` appears in 6118, but the splice-home path has no own line)"
+board_note: "2026-12-29 Earned run 129467 (Sorc): kit short in the field then walk home and restock (log 148237/148480/148603), 3 cases. Missing: the hold-for-gold half (purse was not poor)."
 owns:
   - "internal/task/gate.go"
   - "internal/task/executor.go"

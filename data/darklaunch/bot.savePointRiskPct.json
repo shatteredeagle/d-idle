@@ -5,11 +5,11 @@
  "why_off": "Same as bot.savePointCapMin (the pair works together; either 0 keeps today's behaviour).",
  "enable_criteria": "Same arm as bot.savePointCapMin.",
  "owner": "owner",
- "status": "by_design",
+ "status": "retired",
  "flip_plan": {
   "instance": "questy",
   "bundle": "savepoint-adaptive",
   "window": "2h"
  },
- "note": "Brief asked review_by 2026-12-17; the dark-launch check allows at most 3 days after dark_since, so extend with a new date at the first review. Soak plan: docs/adaptive-save.md. Owner row (changes crash-loss exposure, a product choice), so it does not count against the coordinator cap. 2026-12-05: status by_design (owner-gated, no review date): owner decision pending (adaptive save design arm B)."
+ "note": "owner 2026-12-28 dark ledger audit: retired. Knob removed (code reads, tuning field and spec; key kept in internal/env RetiredKnobs); the behaviour stays what the default (0, off) did. Card retireknobs."
 }

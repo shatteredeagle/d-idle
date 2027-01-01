@@ -9,14 +9,14 @@ labels:
   - ops
   - chore
   - lane-ops
-dependencies:
-  - TASK-75410
+dependencies: []
 priority: low
 ordinal: 69239000
 card: "startstamp2"
 no_milestone: "follow-up of startstamp (TASK-75410), coordinator 2026-12-22"
 branch: agent/startstamp2
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verified: offline
 live_check: "next worker card finishes with the new finish.py refusal active"
 owns:

@@ -1,7 +1,7 @@
 ---
 id: TASK-75868
 title: 'recipearms: arms.txt lines for the Barbarian and Amazon recipe-night arms (barbarian-r1, barbarian-r1-supply, amazon-r1)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T04:10:00Z'

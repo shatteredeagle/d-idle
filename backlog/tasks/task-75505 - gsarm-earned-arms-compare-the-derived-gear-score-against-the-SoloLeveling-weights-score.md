@@ -22,7 +22,8 @@ partial: true
 partial_reason: "rows only; the earned arm runs and the agreement/swap report (AC2) are lane-lab work; stays open"
 result: 'merged, not verified live; rows level.fresh-andariel-sorc-b-gs2 (seeds 6112-6116) and level.fresh-andariel-amazon-b-gs2 (seeds 6214-6217) added; arms run by lane-lab'
 evidence: 'go run ./cmd/d2scenario validate (438 scenarios ok); go test -p 1 ./internal/scenario/ ./cmd/d2scenario/; setup-golden -write'
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: U
 owns:

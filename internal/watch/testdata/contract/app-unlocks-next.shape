@@ -1,0 +1,8 @@
+.next.group:string
+.next.id:string
+.next.open:bool
+.next.teaser:string
+.next.title:string
+.next:object
+.schema:string
+:object

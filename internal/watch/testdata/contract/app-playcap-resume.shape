@@ -1,0 +1,9 @@
+.ok:bool
+.playcap.enabled:bool
+.playcap.minutes:number
+.playcap.parked:bool
+.playcap.parkedSince:string
+.playcap.remainingSec:number
+.playcap.schema:string
+.playcap:object
+:object

@@ -15,7 +15,8 @@ priority: medium
 ordinal: 69227000
 card: "act1endrow"
 branch: agent/act1docs
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 epic: epic-act1
 verify: live
 verified: offline

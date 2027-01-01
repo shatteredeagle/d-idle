@@ -18,7 +18,8 @@ ordinal: 69232000
 card: "gatemarkers"
 no_milestone: "Fable gap closure 2026-12-22 (owner order: every review recommendation implemented); tracker TASK-75278"
 branch: agent/gatemarkers
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): never closable by oracle or arm, left Verify; process: reopen when the observed practice (next lab arm group or worker card) shows the line in its log"
 verify: live
 verified: offline
 result: "didle-gate-check.sh: a null-marker gate is PARTIAL unless its row says mode exists-ok; check.sh prints a SKIPPED line per go-only check (areas, windows) and a count in the summary. Not verified live (live box open)."

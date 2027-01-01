@@ -178,6 +178,9 @@ class VaultModel extends ChangeNotifier {
   /// The vault's tabs (empty with loot.vaultTabs off: the list view) and the open one.
   List<VaultTab> tabs = const [];
   String tab = '';
+
+  /// What the bulk orders (Tidy, Identify all, Sell all) may do now: `act` of the first page.
+  VaultAct act = VaultAct.none;
   VaultTab? get openTab {
     for (final t in tabs) {
       if (t.id == tab) return t;
@@ -273,6 +276,7 @@ class VaultModel extends ChangeNotifier {
     var total = 0;
     var tabs = this.tabs;
     var want = tab;
+    var act = this.act;
     // 2000 cells is the planned ceiling of the grid (card 69116): stop paging there.
     while (out.length < 2000) {
       final q = want.isEmpty ? '' : '&tab=${Uri.encodeQueryComponent(want)}';
@@ -280,6 +284,9 @@ class VaultModel extends ChangeNotifier {
         '/api/vault?limit=200&offset=${out.length}$q',
       );
       total = (j['total'] as num?)?.toInt() ?? 0;
+      if (out.isEmpty && j.containsKey('act')) {
+        act = VaultAct.fromJson(j['act']);
+      }
       if (out.isEmpty && j['tabs'] is Map) {
         tabs = [
           for (final t in ((j['tabs'] as Map)['tabs'] as List?) ?? const [])
@@ -299,6 +306,7 @@ class VaultModel extends ChangeNotifier {
       out.addAll(page);
       if (page.isEmpty || out.length >= total) break;
     }
+    this.act = act;
     seed(out, total: total, tabs: tabs, tab: want);
   }
 
@@ -580,6 +588,14 @@ class _VaultPanelState extends State<VaultPanel> {
                     item: i != null && i < m.items.length ? m.items[i] : null,
                     onChanged: () => m.load().catchError((_) {}),
                   ),
+                ),
+              if (m.actions != null && m.state == VaultState.ok)
+                VaultBulkBar(
+                  key: ValueKey('vault-bulk-${m.tab}'),
+                  api: m.actions!,
+                  act: m.act,
+                  tab: m.openTab,
+                  onChanged: () => m.load().catchError((_) {}),
                 ),
               if (m.tabs.isNotEmpty) _tabStrip(t),
               SizedBox(height: t.space('x3')),

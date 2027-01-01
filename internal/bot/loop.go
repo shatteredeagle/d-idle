@@ -18,6 +18,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/launch"
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/task"
 	"d2lod-bot/internal/town"
@@ -1073,12 +1074,63 @@ func (r *Runner) handleSafety(ctx context.Context, a SafetyAction) {
 	case SafetyTownPortal:
 		r.loop.trip = &trip{plan: r.fullChores("emergency town portal"), returnTo: area, stage: 0, emergency: true}
 	case SafetyCrowdAbandon:
-		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd
-		r.skipArea(area, r.navSkip()*4, whyRoute)
+		// the walk is abandoned: keep the planner out of that area for a while instead of walking back into the crowd.
+		// A board boss arena is the exception: it is the goal, and the skip made the planner never go back (E2 Sorceress
+		// 3600), so the trip returns there after the chores. The target decides, not the live bossRun flag: in E2
+		// Sorceress 3603 the run had already ended when the abandon fired (card crowdskipboss2).
+		returnTo := 0
+		if r.isBossArena(area) {
+			returnTo = area
+		} else {
+			r.skipArea(area, r.navSkip()*4, whyRoute)
+		}
 		r.loop.stepArea = 0
-		r.e.Log.Warn("crowd: walk abandoned, retreated and opened a portal", "area", area, "name", r.areaName(area))
-		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: 0, stage: 0, emergency: true}
+		var pc *combat.PortalCast
+		if d, ok := r.d.Fighter.(fighterDiag); ok {
+			c := d.LastPortalCast()
+			pc = &c
+		}
+		r.e.Log.Warn(crowdAbandonLine(pc), "area", area, "name", r.areaName(area))
+		r.loop.trip = &trip{plan: r.fullChores("crowd abandon"), returnTo: returnTo, stage: 0, emergency: true}
 	}
+}
+
+// isBossArena reports whether area is where the bot is working a boss: a boss script is running, or the area is the
+// boss area (rt.bossArea, from the margin query) of a board chunk whose run is unfinished (running, held or parked, so
+// a retry comes back here). A finished, awaiting or stopped chunk and a chunk with no run do not count.
+func (r *Runner) isBossArena(area int) bool {
+	if area == 0 {
+		return false
+	}
+	if r.bossRun.Load() {
+		return true
+	}
+	rt := r.qbRT()
+	if rt == nil || !r.questBoardOn() {
+		return false
+	}
+	runs := rt.exec.SMRuns() // reads the plan file and takes rt.mu itself: never under rt.mu
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	for k, run := range runs {
+		switch run.Status {
+		case questboard.RunRunning, questboard.RunHeld, questboard.RunParked:
+			if rt.bossArea[k] == area {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// crowdAbandonLine words the crowd-abandon log line. carryOut returned nil, so the cast went out; whether the portal
+// led to town is only known to the trip that follows (it logs "open portal did not lead to town" when it did not), so the
+// line must not claim an arrival. A fighter that recorded its last cast as started but not ok says the portal failed.
+func crowdAbandonLine(pc *combat.PortalCast) string {
+	if pc != nil && pc.Started && !pc.OK {
+		return "crowd: walk abandoned and retreated, the portal cast failed (the trip walks home)"
+	}
+	return "crowd: walk abandoned, retreated and cast a portal (the trip logs whether it led to town)"
 }
 
 func (r *Runner) fullChores(reason string) ChorePlan {
@@ -1087,7 +1139,16 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 	p.KitHealing, p.KitMana = r.routeKit()
 	r.fillPackBuffer(&p, r.latest())
 	p.BossPurse = r.bossPurse()
+	p.stageKit()
 	return p
+}
+
+// stageKit makes a plan that buys antidotes the boss stage kit visit: one scroll for the staging cast on top of the door
+// minimum, so the first staging visit does not skip its portal (card stagecastsplan).
+func (p *ChorePlan) stageKit() {
+	if p.Antidotes > 0 {
+		p.StageCasts = 1
+	}
 }
 
 // withRouteKit adds the route guard kit to a plan that buys potions and names none: the trips the resource policy starts
@@ -1107,6 +1168,7 @@ func (r *Runner) withRouteKit(p ChorePlan) ChorePlan {
 	if p.BossPurse == 0 { // heal and repair trips too: they banked the boss purse back to the carry line (V live 2026-11-25: spent 1439 on a heal trip)
 		p.BossPurse = r.bossPurse()
 	}
+	p.stageKit()
 	return p
 }
 
@@ -1489,6 +1551,8 @@ func equipCount(s *d2.Snapshot) int {
 func (r *Runner) retrieveCorpse(ctx context.Context, area int, at input.Point) error {
 	r.corpseRun.Store(true)
 	defer r.corpseRun.Store(false)
+	r.corpseWalk.Store(true)
+	defer r.corpseWalk.Store(false)
 	if r.d.Corpse != nil {
 		return r.d.Corpse.Retrieve(ctx, area, at)
 	}
@@ -1534,6 +1598,25 @@ func (r *Runner) gotoDeathArea(ctx context.Context, area int) error {
 		if why := r.areaGuardWhy(s, area); why != "" {
 			return r.refuse(fmt.Errorf("%w: %s (%d): route guard (%s)", errAreaGated, r.areaName(area), area, why))
 		}
+	}
+	// A retry after an attempt that ended in the field starts here with the hero outside town: BackToField only works from
+	// town and would fail the same way every try (lane-lab rerun 2026-12-31: "BackToField called outside town (area 4)").
+	// Continue from where the hero stands instead.
+	if s := r.poll(); s != nil && s.Player != nil && !s.Player.InTown() {
+		if s.Player.Area == area {
+			return nil
+		}
+		r.e.Log.Info("corpse: not in town, travelling from the field", "from", s.Player.Area, "area", area)
+		var terr error
+		for try := 0; try < 2; try++ {
+			if terr = r.travelTo(ctx, area); terr == nil || ctx.Err() != nil {
+				break
+			}
+		}
+		if terr != nil {
+			return fmt.Errorf("corpse run from the field: %w", terr)
+		}
+		return nil
 	}
 	r.cpRoute(r.latest(), area) // checkpoint first when its record is usable, else the waypoint (checkpoint.go)
 	if r.preferWaypointRun(area) {

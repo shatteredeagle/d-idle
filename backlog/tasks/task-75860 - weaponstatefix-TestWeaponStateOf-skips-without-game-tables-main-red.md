@@ -1,7 +1,7 @@
 ---
 id: TASK-75860
 title: 'weaponstatefix: TestWeaponStateOf skips without game tables (main red)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-26T01:54:00Z'

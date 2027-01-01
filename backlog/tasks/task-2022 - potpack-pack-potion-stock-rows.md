@@ -15,9 +15,11 @@ priority: medium
 ordinal: 2022000
 card: "potpack"
 branch: agent/potpack
-lane: later
-evidence: "reference docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md; go test -p 1 ./internal/env ./internal/loot (TestPackStock: Sorceress and Paladin at three levels, unknown class, knob 0)"
-verified: U
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
+evidence: "merge f53de6f9d7 on origin/main changed files under the card owns (git diff --name-only f53de6f9d7^1 f53de6f9d7); drift.py code D before; board-drift-1229d"
+verified: offline
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "internal/env/tuning_loot.go"
   - "docs/probes/potpack-2026-12.md"
@@ -30,7 +32,7 @@ contracts: []
 updated_date: '2026-12-20 23:50'
 partial: true
 partial_reason: "AC2 is a lab run (staged tier run, mana trips counted); plan stage 4 kit sizing (internal/town/planshadow.go) still uses the scalar knobs"
-result: "merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go). Owns widened again for internal/loot/lootskip_test.go (gate fix: two old pack-buffer tests pinned 4/2 and fail with the real class tables), approved by the coordinator 2026-12-16."
+result: "merged, not verified live: open box needs a live or lab run (staged tier run before and after, mana trips counted; pack cell budget checked against loot.freeCellsKeep); closed by board-drift-1229d after a git check of the merge. Earlier result: merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go). Owns widened again for internal/loot/lootskip_test.go (gate fix: two old pack-buffer tests pinned 4/2 and fail with the real class tables), approved by the coordinator 2026-12-16."
 live_check: "staged tier run, Paladin and Sorceress, before (rows off) and after (rows on), zero writes after start: count mana trips per hour and the Paladin heal potions used; check the pack cells left against loot.freeCellsKeep"
 ---
 

@@ -1,0 +1,60 @@
+{
+ "_card": "ptsnative",
+ "_note": "hand-written from skilltree.View, Sorceress",
+ "schema": "didle.skills/1",
+ "available": true,
+ "class": "Sorceress",
+ "level": 9,
+ "unspent": 1,
+ "spent": 8,
+ "allocate": true,
+ "trees": [
+  {
+   "tab": 1,
+   "name": "Fire Spells",
+   "spent": 8,
+   "nodes": [
+    {
+     "id": 36,
+     "name": "Fire Bolt",
+     "row": 1,
+     "col": 1,
+     "reqLevel": 1,
+     "maxLevel": 20,
+     "kind": "active",
+     "base": 6,
+     "level": 6,
+     "state": "learned",
+     "canAdd": true
+    },
+    {
+     "id": 41,
+     "name": "Inferno",
+     "row": 1,
+     "col": 3,
+     "reqLevel": 1,
+     "maxLevel": 20,
+     "kind": "active",
+     "base": 0,
+     "level": 0,
+     "state": "learnable",
+     "canAdd": false,
+     "why": "needs character level 6"
+    },
+    {
+     "id": 46,
+     "name": "Blaze",
+     "row": 2,
+     "col": 2,
+     "reqLevel": 1,
+     "maxLevel": 20,
+     "kind": "active",
+     "base": 2,
+     "level": 2,
+     "state": "learned",
+     "canAdd": true
+    }
+   ]
+  }
+ ]
+}

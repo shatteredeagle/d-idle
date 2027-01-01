@@ -15,7 +15,8 @@ ordinal: 69228000
 card: "act2entryrow"
 no_milestone: "worker card: no initiative milestone fits the branch prefix"
 branch: agent/act2entryrow
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: U
 result: "merged offline, not verified live: new row level.fresh-andariel-b-recert-act2 (seeds 6168, 6169) taps act1_done after the kill, stops kill + 600 s, asserts quest word 7 set 0x2001, Entered Lut Gholein, no death, no_writes; the old row is untouched. Dry-run and setup golden green."

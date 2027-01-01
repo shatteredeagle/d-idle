@@ -21,8 +21,12 @@ func verbLines(t *testing.T, s Scenario) []string {
 func TestSuperSpawnAndObjectAddVerbs(t *testing.T) {
 	s := Scenario{ID: "step.x", Pre: Pre{Start: StartField, Area: 28, Quests: []QWord{{Record: 3, Word: 12}},
 		Spawn: []Spawn{{Super: "countess"}}, Objects: []ObjectAdd{{Class: 108}, {Class: 392, X: 10, Y: 20}}}}
+	su, _ := BuildSetup(s, "Paladin", 11)
+	if len(su.SpawnVerbs) != 1 || su.SpawnVerbs[0].Line != "debug spawn super countess" {
+		t.Errorf("spawn verbs: %+v", su.SpawnVerbs)
+	}
 	got := strings.Join(verbLines(t, s), "\n")
-	for _, want := range []string{"debug spawn super countess", "debug object add 108", "debug object add 392 10 20", "debug goto 28"} {
+	for _, want := range []string{"debug object add 108", "debug object add 392 10 20", "debug goto 28"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing verb %q in:\n%s", want, got)
 		}

@@ -15,7 +15,8 @@ ordinal: 69307000
 card: "act2rows1"
 no_milestone: "board work, plan act2-verification-plan-2026-12-23"
 branch: agent/act2rows1
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verify: live
 verified: offline
 result: rows and seeds only; earned runs by lane-lab. Rows act2v.paladin.r1.from-earned-save (from_save pal-earned-act2-entry, 6700-6703), act2v.sorceress.r1.fresh (sololeveling_sorceress_start, 6704-6707), act2v.sorceress.r1.from-vitfirst-save (control, not R1 evidence). Not verified live; farm gate wording cleared:radament=done is U

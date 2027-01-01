@@ -126,6 +126,92 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-amazon-broke",
+   "expect_label": "Unverified",
+   "title": "Forced-broke Amazon (short bow worn, no quiver, 5 gold) with town.ammoMeleeExit 1: takes the launcher off, earns gold, buys arrows",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Amazon"
+    ],
+    "seeds": [
+     6244,
+     6245
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "level": 8,
+    "gold": 5,
+    "worn": [
+     {
+      "code": "sbw",
+      "slot": "rhand"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.andarielGateLevel": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "town.ammoMeleeExit": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_amazon_start"
+   },
+   "budget": {
+    "virtual_min": 60,
+    "wall_min": 15
+   },
+   "provenance": "CHEATED: level 8, 5 gold and a worn short bow with no quiver by SETUP verbs before the start. Town start, nothing written after the start. Mechanics only.",
+   "notes": "Card brokerow (TASK-76185): mechanics evidence for the dark knob town.ammoMeleeExit, twin of level.fresh-andariel-amazon-b (same build, driver and base knobs, plus town.ammoMeleeExit 1). Label Unverified: setup writes happen before the start and writes after start must be 0; never an earned claim, not an official row. Proof lines in order: 'town: broke with an empty quiver, launcher taken off to fight bare-handed', then 'shop: bought' Arrows (price 81), then gold >= 81 and arrows > 0 by virtual minute 60. Seeds 6240 and 6241 are spent (ran RED before brokefix #4690, never reused for a comparison); fresh seeds 6244 and 6245 (card brokeseeds, registered as amazon-broke). Not run (U).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town: broke with an empty quiver, launcher taken off to fight bare-handed",
+     "min": 1,
+     "why": "the dark knob fired: broke with an empty quiver, the launcher came off"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^shop: bought .*Arrows",
+     "min": 1,
+     "to_min": 60,
+     "why": "arrows were bought (price 81) once the gold was earned, by virtual minute 60"
+    },
+    {
+     "kind": "item_in_pack",
+     "code": "aqv",
+     "min": 1,
+     "why": "arrows in hand at the end (aqv is Arrows, V internal/data/data_test.go)"
+    },
+    {
+     "kind": "wealth_between",
+     "min": 81,
+     "why": "gold plus stash covers the 81 arrow price (purse plus stash, the format has no purse-only check)"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-assassin-b",
    "expect_label": "Earned",
    "title": "Fresh Assassin on the SoloLeveling start table plays the campaign to Andariel (gear score equip), zero setup writes",

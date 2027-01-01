@@ -18,19 +18,21 @@ ordinal: 69353000
 card: "slkitfloor"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/slkitfloor
-lane: next
+lane: parked
 verify: live
-verified: U
-result: "doc docs/research/sl-kit-floor-2026-12-24.md: SL trips to town on an empty belt only and never holds an area; our self-heal floor is bypassed when town.beltTrigger 1 (default) so only its log runs; recommendation NEEDS OWNER (align). Not verified live; arm config not read."
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (Live check: owner reads the doc and decides keep, align or remove the kit self-heal road floor); closed by board-drift-1229d after a git check of the merge. Earlier result: doc docs/research/sl-kit-floor-2026-12-24.md: SL trips to town on an empty belt only and never holds an area; our self-heal floor is bypassed when town.beltTrigger 1 (default) so only its log runs; recommendation NEEDS OWNER (align). Not verified live; arm config not read."
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
-evidence: "read of kitrelax.go, route.go, admit.go, SoloLeveling MiscOverrides.js/TownChicken.js; tools/preflight-local.sh"
+evidence: "merge 432af082db on origin/main changed files under the card owns (git diff --name-only 432af082db^1 432af082db); drift.py code D before; board-drift-1229d"
 live_check: "owner reads the doc and decides keep, align or remove the kit self-heal road floor"
 started: 2026-12-24
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
 owns:
   - "docs/research/sl-kit-floor-2026-12-24.md"
 exclusive: []
 contracts: []
+lane_note: "owner decision 2026-12-28 (drift triage Q16): remove the kit self-heal road floor; work card kitfloor (TASK-76111)"
 ---
 
 ## Description

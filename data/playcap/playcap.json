@@ -1,4 +1,13 @@
 {
-  "minutes": 60,
-  "note": "ADR 0036 item 6: minutes of play time after the player's last action before the hero parks in town and waits for the player; 0 turns the cap off. The packaged app only; lab runs (D2BOT_RUN) never park."
+  "minutes": 30,
+  "note": "Owner 2026-12-27 (supersedes ADR 0036 item 6 value 60 and the ADR 0041 tester default): starts at 30, raised by boss feats (ADR 0046 item 4: +30 per Normal act boss to 180, 6 h at Baal Nightmare, 8 h at Baal Hell, the ceiling). ADR 0036 item 6: minutes of play time after the player's last action before the hero parks in town and waits for the player; 0 turns the cap off. The packaged app only; lab runs (D2BOT_RUN) never park. A step applies to a hero that has its feat or to every hero once 3 heroes of the account have it (the grant rule of ADR 0046 item 3). Steps for Duriel, Mephisto and Diablo cannot be earned until their kill words are read (U).",
+  "steps": [
+    {"id": "andariel_normal", "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0}, "minutes": 60},
+    {"id": "duriel_normal", "feat": {"kind": "boss_killed", "boss": "duriel", "difficulty": 0}, "minutes": 90},
+    {"id": "mephisto_normal", "feat": {"kind": "boss_killed", "boss": "mephisto", "difficulty": 0}, "minutes": 120},
+    {"id": "diablo_normal", "feat": {"kind": "boss_killed", "boss": "diablo", "difficulty": 0}, "minutes": 150},
+    {"id": "baal_normal", "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0}, "minutes": 180},
+    {"id": "baal_nightmare", "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 1}, "minutes": 360},
+    {"id": "baal_hell", "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 2}, "minutes": 480}
+  ]
 }

@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"fmt"
 	"strings"
 	"sync"
 	"time"
@@ -16,7 +17,9 @@ import (
 
 // applyActGates caps the readiness word of every act boss quest the board starts by itself (autoStart ready) at risky while the
 // hero is short of its act gate row (plandata actgates.json: level, potions, body armour, resist). It only lowers a word: a
-// player's Start tap is never held by it (docs/questboard.md), the board's own auto-start takes safe words only. A missing row
+// player's Start tap is never held by it (docs/questboard.md), the board's own auto-start takes safe words only. Card andgatehold:
+// below the row's holdPotions the chunk also carries the reason gate_hold; the word stays as it was (risky, startable by a human)
+// and the desk refuses only the board stand-in (questboard.Desk.StartFrom). A missing row
 // (an unknown archetype, another difficulty) fails closed with a reason that names it. Callers hold rt.mu.
 func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 	if rt.ready == nil || s == nil || s.Player == nil {
@@ -52,6 +55,9 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 			}
 			for _, g := range gs {
 				short = append(short, questboard.Reason{Code: g.Code, Text: g.Text})
+			}
+			if row.Holds(h) {
+				short = append(short, questboard.Reason{Code: questboard.ReasonGateHold, Text: fmt.Sprintf("carry %d healing potions, under the %d the board stand-in waits for", h.Potions, row.HoldPotions)})
 			}
 		}
 		rt.logGate(q.ID, short)

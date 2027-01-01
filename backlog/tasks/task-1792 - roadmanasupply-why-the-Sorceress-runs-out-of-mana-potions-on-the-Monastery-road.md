@@ -1,7 +1,7 @@
 ---
 id: TASK-1792
 title: 'roadmanasupply: why the Sorceress runs out of mana potions on the Monastery road'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T04:04:00Z'
@@ -15,14 +15,14 @@ ordinal: 753000
 card: "roadmanasupply"
 no_milestone: "follows dlgrad2"
 branch: agent/roadmanasupply
-lane: later
+lane: parked
 verified: U
 result: "Diagnosis in the card text stands; the supply fix is card 1901 (pack buffer). Row route.manakitfit-sorc seeds 930-937 with the buffer: 30 block lines versus 37 without, 3 deaths versus 1, so AC 2 is NOT met (blocks remain from the broke start, more deaths at the Gate, 8 seeds). Lab only. docs/probes/pack-buffer-2026-12-05.md"
 owns:
   - "docs/research/roadmanasupply.md"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do. AC 1 done; AC 2 (row route.manakitfit-sorc clean) not met with packbuffer (TASK-1901 Done) and route.manaKitFit is now default-on (V ledger). The current Sorceress Act 1 death analysis is sordeath (TASK-75026, docs/probes/sorceress-deaths-2026-12-18.md); rerun the row on main after that work lands."
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description

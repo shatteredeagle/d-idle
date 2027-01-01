@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Night recipe launcher checks (card tsrecipe): offline dry-run, no game, no slot.
 
-  recipecheck.py check  RECIPE [--ledger FILE ...] [--tree DIR] [--arms FILE] [--scenarios DIR]
+  recipecheck.py check  RECIPE [--ledger FILE ...] [--seed-ledger FILE] [--tree DIR] [--arms FILE] [--scenarios DIR]
   recipecheck.py report RECIPE [--ledger FILE ...] [--tree DIR]
 
 --tree is the pin's checkout (default: the repo of this script); the seed register is read from it. Format: recipes/README.md.
+A recipe naming seeds of a weekly pool (data/seeds/heldout.d/labpool-*.json) must carry `manifest` (the hash of its seedpool.py
+draw); a pool seed that was not drawn, or was drawn under another manifest, is refused.
 """
 import argparse
 import glob
@@ -13,6 +15,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seedpool  # noqa: E402  (weekly pool and its spent ledger, card labpool)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -96,15 +101,45 @@ def group_seed_need(g):
     return s if isinstance(s, int) and not isinstance(s, bool) else 0
 
 
-def seed_report(rec, registered, spent):
-    """-> (report lines, refusal list). Explicit seeds are checked, counts are drawn from what is left."""
+def pool_state(a):
+    """-> (pool seeds, pool ledger {seed: record}, error or None) for the weekly pools of the pin's checkout (card labpool)."""
+    files = seedpool.pool_files(a.tree)
+    if not files:
+        return set(), {}, None
+    try:
+        pool = {s for _, s in seedpool.load_pools(files)}
+        return pool, seedpool.load_ledger(getattr(a, "seed_ledger", None) or seedpool.default_ledger()), None
+    except seedpool.Refused as e:
+        return set(), {}, "seed pool: %s" % e
+
+
+def pool_check(rec, pool, drawn):
+    """Refusals for explicit seeds of the pool: each must be drawn, with the manifest hash this recipe carries."""
+    bad, manifest = [], rec.get("manifest")
+    for g in rec.get("groups", []):
+        s = g.get("seeds")
+        for x in (s if isinstance(s, list) else []):
+            if x not in pool:
+                continue
+            r = drawn.get(x)
+            if r is None:
+                bad.append("%s: pool seed %s was not drawn (seedpool.py draw EXPERIMENT MANIFEST --n N first)" % (g.get("id"), x))
+            elif manifest != r["manifest"]:
+                bad.append("%s: pool seed %s was drawn by experiment %s with manifest %s; this recipe carries manifest %s"
+                           % (g.get("id"), x, r["experiment"], r["manifest"], manifest))
+    return bad
+
+
+def seed_report(rec, registered, spent, pool=frozenset()):
+    """-> (report lines, refusal list). Explicit seeds are checked, counts are drawn from what is left; pool seeds are
+    handed out only by seedpool.py, never by a count."""
     lines, bad = [], []
     by_row = {}
     for g in rec.get("groups", []):
         by_row.setdefault(g.get("row"), []).append(g)
     for row, gs in sorted(by_row.items(), key=lambda x: str(x[0])):
         used = spent.get(row, {})
-        unspent = registered - set(used)
+        unspent = registered - set(used) - set(pool)
         explicit, seen = [], set()
         for g in gs:
             s = g.get("seeds")
@@ -197,9 +232,13 @@ def check(rec, a):
     registered, err = load_register(a.tree)
     if err:
         bad.append("UNVERIFIED: " + err)
-    lines, sb = seed_report(rec, registered, load_spent(a.ledger))
+    pool, drawn, perr = pool_state(a)
+    if perr:
+        bad.append("UNVERIFIED: " + perr)
+    lines, sb = seed_report(rec, registered, load_spent(a.ledger), pool)
     info += lines
     bad += sb
+    bad += pool_check(rec, pool, drawn)
     info.append("arms %d over %d group(s), slots %s" % (sum(group_seed_need(g) for g in groups), len(groups), rec.get("slots", 12)))
     return bad, info
 
@@ -209,6 +248,7 @@ def main():
     p.add_argument("mode", choices=["check", "report"])
     p.add_argument("recipe")
     p.add_argument("--ledger", action="append", default=[])
+    p.add_argument("--seed-ledger", default=None, help="pool spent ledger (default env SEEDPOOL_LEDGER or ~/.cache/andyrecert/seed-ledger.jsonl)")
     p.add_argument("--tree", default=REPO)
     p.add_argument("--arms", default=os.path.join(HERE, "arms.txt"))
     p.add_argument("--scenarios", default=None)

@@ -344,3 +344,38 @@ func TestDeskHandInWaitReason(t *testing.T) {
 		t.Fatal("a reason for a tap that is being served")
 	}
 }
+
+// Card andgatehold: a chunk whose readiness carries gate_hold refuses the board stand-in only; a human tap (empty caller) starts
+// it and the word is not touched. Without the reason the stand-in starts too.
+func TestDeskStartFromGateHold(t *testing.T) {
+	const quest = "den_of_evil"
+	hold := Reason{Code: ReasonGateHold, Text: "carry 0 healing potions, under the 4 the board stand-in waits for"}
+	for _, bd := range builds {
+		for _, tc := range []struct {
+			name, caller string
+			held, ok     bool
+		}{{"standin held", CallerStandin, true, false}, {"human", "", true, true}, {"other value", "human", true, true}, {"standin released", CallerStandin, false, true}} {
+			t.Run(bd.class+"/"+tc.name, func(t *testing.T) {
+				r := newRig(t, bd.class, 6)
+				d := r.desk(nil)
+				d.cfg.Explain = func(q Quest, c Chunk) (Readiness, bool) {
+					rd := Readiness{Word: ReadyRisky}
+					if tc.held {
+						rd.Reasons = []Reason{{Code: "gate_potions", Text: "carry 0 healing potions of the 1 the boss wants"}, hold}
+					}
+					return rd, true
+				}
+				rep := d.StartFrom(quest, "", tc.caller)
+				if rep.OK != tc.ok {
+					t.Fatalf("ok %v, want %v: %+v", rep.OK, tc.ok, rep)
+				}
+				if !tc.ok && (rep.Code != CodeNotReady || rep.Status != 409 || !strings.Contains(rep.Reason, "healing potions")) {
+					t.Fatalf("refusal: %+v", rep)
+				}
+				if st, _ := r.x.State(); (st.Active != nil) != tc.ok {
+					t.Fatalf("active %+v, want started %v", st.Active, tc.ok)
+				}
+			})
+		}
+	}
+}

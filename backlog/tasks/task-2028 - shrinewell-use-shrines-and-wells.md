@@ -1,7 +1,7 @@
 ---
 id: TASK-2028
 title: 'shrinewell: use shrines and wells met on the walk, by rule'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,12 +15,14 @@ priority: low
 ordinal: 2028000
 card: "shrinewell"
 branch: agent/kolbotlane2
-lane: later
-evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
-verified: U
-result: "Rule table and pure decision with two-class test landed (shrine.go, shrinerules.json); the lab count of shrines per game (AC 1) and the id map are NOT done and the walk does not call it yet. Offline only (U live)."
+lane: parked
+evidence: "merge 5d0543fb84 on origin/main changed files under the card owns (git diff --name-only 5d0543fb84^1 5d0543fb84); drift.py code D before; board-drift-1229d"
+verified: offline
+result: "merged, not verified live: open box needs a live or lab run (lab read first: count shrines and wells per Act 1 game from the existing area metrics before any code); closed by board-drift-1229d after a git check of the merge. Earlier result: Rule table and pure decision with two-class test landed (shrine.go, shrinerules.json); the lab count of shrines per game (AC 1) and the id map are NOT done and the walk does not call it yet. Offline only (U live)."
 partial: true
 partial_reason: "lab count of shrines per game needs a live read, not done"
+board_note: "merged despite Deferred; status corrected by board-drift-1229d (git check of the merge)"
+live_check: "lab read first: count shrines and wells per Act 1 game from the existing area metrics before any code"
 owns:
   - "internal/bot/shrine.go"
   - "internal/bot/shrine_test.go"
@@ -28,7 +30,7 @@ owns:
   - "internal/bot/shrinerules.json"
 exclusive: []
 contracts: []
-lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). Rule table and decision on main; AC 1 lab count and the walk wiring open. Kolbot idea, not on the earned Act 1 path."
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 ---
 
 ## Description

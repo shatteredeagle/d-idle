@@ -10,14 +10,14 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-75297
+dependencies: []
 priority: medium
 ordinal: 69171000
 card: "sldrink-rows"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/sldrinkrows
-lane: next
+lane: parked
+lane_note: "owner 2026-12-26 (popup): outcome not measured: reopen when a recipe night or door bench measures its metric (live_check) within the ten-card outcome cap"
 verified: offline
 result: "Paladin rows pending the replication arm (D4): all 5 Paladin profiles keep 55/25, pinned by TestPaladinDrinkLinesPinned. 24 profiles got the SoloLeveling softcore drink row (life 75, mana 55; Sorceress fire/cold/blizzard/meteor/nova mana 65; lightning rows untouched; rejuv stays 40, chicken stays 25 and 30 Hell: DrinkRule has no chicken field and the 25 vs 10 pair is not shown consistent, see description of the safety order: portalEarly 40, chicken 25, drink 75). Golden regenerated (every fighter/guard/fighter-resource life 55 to 75, mana 25 to 55 or 65; knob-path rows unchanged until sldrink-one-bot 75297 reads ResolveDrink). 8 combat tests that assumed the 55 line adjusted. Config hash edf2daca12 unchanged. Merged, not verified live."
 live_check: "lane-lab: one arm group (profile rows on vs off, same pin and seeds); deaths per arm first."

@@ -1,7 +1,7 @@
 ---
 id: TASK-75616
 title: 'sldiffauto: difficulty step without an owner go, SoloLeveling predicate (O7, D1)'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-23T16:38:00Z'
@@ -15,7 +15,8 @@ ordinal: 69337000
 card: "sldiffauto"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-23)"
 branch: agent/sldiffauto
-lane: next
+lane: parked
+lane_note: "owner-approved defer 2026-12-27 (ready-queue re-rank: player-facing work first)"
 partial: true
 partial_reason: "card only, nothing built yet"
 result: "not started: card only"
@@ -40,3 +41,6 @@ Done when: predicate as KS, test on two classes.
 <!-- AC:BEGIN -->
 - [ ] #1 Predicate as KS Globals.js:815-840, no consent step, two-class test
 <!-- AC:END -->
+
+## Note (lane-bot, 2026-12-27)
+Its feat and data nodes now exist as planned nodes in `data/unlocks/automations.json`: `difficulty_step_nm` (Baal Normal feat) and `difficulty_step_hell` (Baal Nightmare feat), card diffstepnodes. The engine is still this card (deferred); the gate never lays knobs for a planned node.

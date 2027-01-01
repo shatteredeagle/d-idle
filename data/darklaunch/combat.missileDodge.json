@@ -5,7 +5,6 @@
  "why_off": "Unverified live.",
  "enable_criteria": "Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail",
  "owner": "coordinator",
- "review_by": "2026-12-17",
- "status": "enabled",
- "graduate_by": "2026-12-17"
+ "status": "retired",
+ "note": "owner decision 2026-12-28: retired. No live drill in two months, zero sidestep lines in 6.5 h of sandbox play; the behaviour stays what the default (0, off) does today. Knob removal (code, key kept in internal/env RetiredKnobs) is card missiledodgeretire (TASK-76076) (hero lane plus core and commons files, not done in this branch)."
 }

@@ -1,0 +1,60 @@
+{
+ "schema": "watch.loadout/1",
+ "rev": "r1",
+ "saved": false,
+ "canUndo": false,
+ "hero": "Zapp",
+ "class": "Sorceress",
+ "level": 24,
+ "follow": "example",
+ "origin": "example",
+ "editable": true,
+ "slots": [
+  {
+   "skill": "Frozen Armor",
+   "lane": "buff",
+   "label": "Keep up",
+   "state": "usable",
+   "when": "x"
+  },
+  {
+   "skill": "Static Field",
+   "lane": "cast",
+   "label": "Attack",
+   "state": "usable",
+   "when": "y"
+  }
+ ],
+ "tray": [
+  {
+   "skill": "Frozen Armor",
+   "points": 1,
+   "state": "usable"
+  },
+  {
+   "skill": "Static Field",
+   "points": 1,
+   "state": "usable"
+  },
+  {
+   "skill": "Blaze",
+   "points": 1,
+   "state": "usable"
+  }
+ ],
+ "presets": [
+  {
+   "follow": "example",
+   "label": "The example"
+  },
+  {
+   "follow": "auto",
+   "label": "Pick for me"
+  }
+ ],
+ "survival": "x",
+ "summary": [
+  "Fights from range with Static Field first."
+ ],
+ "lanes": []
+}

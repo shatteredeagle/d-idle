@@ -62,6 +62,128 @@
    },
    "seed_block": "baseline"
   },
+  "no-kit": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. no potions at all at the door: belt and pack emptied (stage clear_kit), nothing given",
+   "stage": {
+    "clear_kit": true
+   },
+   "seed_block": "baseline"
+  },
+  "chicken-high": {
+   "note": "known-bad by knob, survives town chores (owner 2026-12-26 discrimination test): the hero leaves the game at 45 percent life (combat.chickenPct 45, the knob's maximum; range 10-45, default 25, internal/env/tuning_combat.go; 90 is out of range), so a fight that dips under that line ends the run instead of killing her",
+   "knobs": {
+    "combat.chickenPct": 45
+   },
+   "seed_block": "baseline"
+  },
+  "slow-cast": {
+   "note": "[arena known-bad candidate K1, not yet measured] bench-only, never a default: slower casting (combat.castGapMs 1200, the knob's maximum; range 250-1200, default 650), so a fight lasts longer per kill",
+   "knobs": {
+    "combat.castGapMs": 1200
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "no-pack-drink": {
+   "note": "[arena known-bad candidate K2, not yet measured] bench-only, never a default: no refill and no pack drink (combat.fightRefillN 0 and combat.packDrinkPct 0; ranges 0-16 default 4, 0-80 default 55), so the pack potions are never drunk mid-fight",
+   "knobs": {
+    "combat.fightRefillN": 0,
+    "combat.packDrinkPct": 0
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-slow-cast": {
+   "note": "[arena known-bad candidate K1, not yet measured] bench-only, never a default: slower casting (combat.castGapMs 1200, the knob's maximum; range 250-1200, default 650), so a fight lasts longer per kill; carries the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing) so it composes with the arena baseline in one entry",
+   "knobs": {
+    "combat.castGapMs": 1200
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-cg3": {
+   "note": "bench-only, no default promotion, leaveTime question for the owner; castGuardMode 3 is the enable-criterion setup of combat.leaveTime (data/darklaunch/combat.leaveTime.json); the owner earlier allowed castGuardMode=2 for one night, so mode 3 may need his ok: bench-only (control: castGuardMode 3 only, on the kit-hp4mp4-pk4 stage)",
+   "knobs": {
+    "bot.castGuardMode": 3
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-cg3-leave-time": {
+   "note": "bench-only, no default promotion, leaveTime question for the owner; castGuardMode 3 is the enable-criterion setup of combat.leaveTime (data/darklaunch/combat.leaveTime.json); the owner earlier allowed castGuardMode=2 for one night, so mode 3 may need his ok: bench-only (castGuardMode 3 plus combat.leaveTime 1, on the kit-hp4mp4-pk4 stage)",
+   "knobs": {
+    "bot.castGuardMode": 3,
+    "combat.leaveTime": 1
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-slow-potion": {
+   "note": "bench-only, arena known-bad candidate K3, not yet measured: slower potion use (combat.potionGapMs 3000, the knob's maximum; range 900-3000, default 1000), on the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing)",
+   "knobs": {
+    "combat.potionGapMs": 3000
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "pk4-no-pack-drink": {
+   "note": "[arena known-bad candidate K2, not yet measured] bench-only, never a default: no refill and no pack drink (combat.fightRefillN 0 and combat.packDrinkPct 0; ranges 0-16 default 4, 0-80 default 55), so the pack potions are never drunk mid-fight; carries the kit-hp4mp4-pk4 stage (belt 4+4, pack 4 healing) so it composes with the arena baseline in one entry",
+   "knobs": {
+    "combat.fightRefillN": 0,
+    "combat.packDrinkPct": 0
+   },
+   "stage": {
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 4}]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Sorceress"
+   ]
+  },
+  "no-kit-nogold": {
+   "note": "known-bad that survives town chores (owner 2026-12-26 discrimination test): no potions (clear_kit) and no gold in purse or stash (clear_gold: debug stat 14 0 and 15 0), so the bot cannot buy a belt or portal tome in town before the door",
+   "stage": {
+    "clear_kit": true,
+    "clear_gold": true
+   },
+   "seed_block": "baseline"
+  },
+  "half-life": {
+   "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. the hero starts the door fight at about 50 percent life (stage life_pct, `debug hit` after the setup verbs); snapshot kit kept",
+   "stage": {
+    "life_pct": 50
+   },
+   "seed_block": "baseline"
+  },
   "merc-on": {
    "note": "a level-18 Act 1 Rogue (hireling id 0) hired at the door",
    "stage": {
@@ -222,6 +344,46 @@
     ]
    },
    "seed_block": "baseline"
+  },
+  "leave-guard": {
+   "note": "ONE-OFF: owner exception (2026-12-26) for bot.castGuardMode=2 on the Barbarian door bench only; no default promotion without a new owner decision; remove this variant after the experiment. Existing dark knobs combat.leaveTime=1 and bot.castGuardMode=2.",
+   "knobs": {
+    "combat.leaveTime": 1,
+    "bot.castGuardMode": 2
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "baregold-door": {
+   "note": "baregoldproof design at the door: no-potion home trigger 70 percent and class supply rows on, existing dark knobs combat.noPotionHomePct=70 and town.classSupply=1",
+   "knobs": {
+    "combat.noPotionHomePct": 70,
+    "town.classSupply": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "barb-door": {
+   "note": "E3 of the Barbarian levers, dark knob boss.barbDoor (hash 9f37abfb88d4, merged #4409): the Barbarian restock door line; the restock visit also counts carryAntidotes 8 and pullMinPct 80, so a Barbarian with fewer than 8 antidotes or under 80 percent life also goes to town",
+   "knobs": {
+    "boss.barbDoor": 1
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "noop-a": {
+   "note": "no-op control: identical to baseline; A/A and repeat trust tests (owner 2026-12-26); must read like baseline within the Wilson interval. Same seeds as baseline (A/A).",
+   "seed_block": "baseline"
+  },
+  "noop-b": {
+   "note": "no-op control: identical to baseline; A/A and repeat trust tests (owner 2026-12-26); must read like baseline within the Wilson interval. New seeds (slot2, repeat test).",
+   "seed_block": "slot2"
   }
  }
 }
