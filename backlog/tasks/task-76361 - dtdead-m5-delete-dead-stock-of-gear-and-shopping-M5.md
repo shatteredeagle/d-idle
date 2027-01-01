@@ -16,6 +16,7 @@ dependencies:
 priority: medium
 ordinal: 69588000
 card: "dtdead-m5"
+epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
 branch: agent/dtdead-m5

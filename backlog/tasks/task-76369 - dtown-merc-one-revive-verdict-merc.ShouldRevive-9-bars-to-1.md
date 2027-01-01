@@ -17,6 +17,7 @@ dependencies:
 priority: medium
 ordinal: 69596000
 card: "dtown-merc"
+epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
 branch: agent/dtown-merc

@@ -13,6 +13,7 @@ dependencies: []
 priority: high
 ordinal: 69568000
 card: "dtgolden"
+epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
 branch: agent/dtgolden

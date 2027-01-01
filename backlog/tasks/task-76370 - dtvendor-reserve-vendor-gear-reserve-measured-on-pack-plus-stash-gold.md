@@ -14,6 +14,7 @@ dependencies:
 priority: medium
 ordinal: 69597000
 card: "dtvendor-reserve"
+epic: epic-decisiontree
 serves: "player:hero buys vendor gear once it can afford it"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
 branch: agent/dtvendor-reserve

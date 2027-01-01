@@ -14,6 +14,7 @@ dependencies:
 priority: medium
 ordinal: 69578000
 card: "dtdecpages"
+epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
 branch: agent/dtdecpages
