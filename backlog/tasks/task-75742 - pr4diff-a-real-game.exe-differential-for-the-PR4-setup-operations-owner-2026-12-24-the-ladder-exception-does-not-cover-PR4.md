@@ -1,7 +1,7 @@
 ---
 id: TASK-75742
 title: 'pr4diff: a real game.exe differential for the PR4 setup operations (owner 2026-12-24: the ladder exception does not cover PR4)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T16:00:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/upstream/pr4-differential-plan.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 20:37'
 ---
 
 ## Description
