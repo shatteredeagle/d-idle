@@ -207,7 +207,10 @@ data/stepgrounds/verdicts/step.act1.json  credit-runner  act1rowrefresh
 deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/MILESTONES.md  credit-runner  ammoexitreview
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
+docs/ci.md  credit-runner  provedocs-b
 docs/ci.md  credit-runner  uici-required
+docs/contracts  credit-runner  provedocs-b
+docs/contracts  credit-runner  provedocs-c
 docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
@@ -223,6 +226,7 @@ docs/g1-churn-metric.md  credit-runner  churnmetric
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/manatrip4.md  credit-runner  manatrip4
+docs/operator.md  credit-runner  provedocs-b
 docs/pause.md  credit-runner  dxpausemenu
 docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
@@ -253,6 +257,8 @@ docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
 docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
+docs/process  credit-runner  provedocs-b
+docs/process  credit-runner  provedocs-c
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
@@ -270,7 +276,9 @@ docs/research/shrine-trace.md  credit-runner  riskmapapply2
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/sr-debug-setter-inventory.md  credit-runner  srdebuginv
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/roadmap-fable.md  credit-runner  provedocs-b
 docs/sme/d2decomped-findings-2.md  credit-runner  riskmapapply2
+docs/standalone-quickstart.md  credit-runner  provedocs-b
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  riskmapapply2

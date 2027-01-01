@@ -1,7 +1,7 @@
 ---
 id: TASK-76283
 title: 'provedec: record the 2027-01-01 owner decisions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T17:28:00Z'
@@ -40,6 +40,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 20:51'
 ---
 
 ## Description

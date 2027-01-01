@@ -120,6 +120,7 @@
 | kolbotranges | deferred | - | `docs/probes/kolbot-range-diff-2026-12.md` | - |
 | necroearned | deferred | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/necroearned.json` | - |
 | ready-audit | deferred | - | `docs/probes/ready-audit.md` | - |
+| hcarena | deferred | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/newkinds_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/loadout-atk.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.d/hcarena.json` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
@@ -146,6 +147,7 @@
 | stashany | deferred | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | abmerc | deferred | - | `tools/ab/prep`<br>`tools/ab/mercrun.sh`<br>`tools/ab/mercab.sh`<br>`tools/ab/mercan.py`<br>`tools/ab/test_mercan.py`<br>`docs/ab-merc.md`<br>`docs/ab-design.md`<br>`docs/backlog-howto.md` | - |
+| support | deferred | - | `internal/support`<br>`internal/watch/supportapi.go`<br>`internal/watch/supportapi_test.go`<br>`internal/watch/web/supportui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/funwire.go`<br>`internal/watch/http_view.go`<br>`internal/watch/supportui_test.go`<br>`cmd/d2bot/supportwire_test.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots`<br>`tools/uishots.sh`<br>`tools/friendpack/compose.yml`<br>`tools/friendpack/install.sh`<br>`docs/friend-guide.md`<br>`docs/process/leakcheck-allow.txt`<br>`cmd/d2supportrecv`<br>`cmd/d2bot/supportwire.go`<br>`docs/support-bundle.md` | - |
 | fidprobe-vendor | deferred | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -393,6 +395,7 @@
 | potionwalk | proposed | - | `internal/bot/` | - |
 | srhash1 | proposed | - | `docs/upstream/srhash1-pack.md` | - |
 | srhash2 | proposed | - | `docs/upstream/srhash2-pack.md` | - |
+| provedocs-b | proposed | - | `docs/process`<br>`docs/contracts`<br>`docs/ci.md`<br>`docs/operator.md`<br>`docs/standalone-quickstart.md`<br>`docs/roadmap-fable.md` | - |
 | srhash3 | proposed | - | `docs/upstream/srhash3-pack.md` | - |
 | srevents1 | proposed | - | `docs/upstream/srevents1-pack.md` | - |
 | srevents2 | proposed | - | `docs/upstream/srevents2-pack.md` | - |
@@ -401,6 +404,7 @@
 | srdebuginv | proposed | - | `docs/research/sr-debug-setter-inventory.md` | - |
 | pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
+| provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -445,14 +449,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 098f248dcb 01-01 15:58 `Merge agent/provedocs: Merge branch 'agent/provedocs-c' into agent/provedocs` (provedocs)
+- 1a25be533c 01-01 15:51 `Merge branch 'agent/provedocs-c' into agent/provedocs` (provedocs-c)
+- be6ff08cc7 01-01 15:47 `Merge remote-tracking branch 'origin/main' into agent/provedocs` (-)
 - b71e8c3acf 01-01 15:44 `Merge agent/srcards: Merge branch 'main' into srcards` (srcards)
 - 8d9b65303f 01-01 15:41 `Merge branch 'main' into srcards` (-)
+- f018d384c2 01-01 15:41 `Merge remote-tracking branch 'origin/main' into agent/provedocs` (-)
 - de38334b34 01-01 15:40 `Merge agent/pr4diff: Merge branch 'main' into pr4diff` (pr4diff)
 - 6c76352966 01-01 15:37 `Merge branch 'main' into pr4diff` (-)
 - 816295c24c 01-01 15:29 `Merge agent/gatecap: Merge branch 'main' into gatecap` (gatecap)
 - 4f407437e2 01-01 15:25 `Merge branch 'main' into gatecap` (-)
-- 18833f5831 01-01 15:23 `Merge agent/churndocs: Merge branch 'main' into churndocs` (churndocs)
-- 3f7e571bc1 01-01 15:19 `Merge branch 'main' into churndocs` (-)
-- a05270d2d7 01-01 15:13 `Merge branch 'main' into gatecap` (-)
-- 930d4cf8ea 01-01 15:09 `Merge agent/churnmetric: Merge branch 'main' into churnmetric` (churnmetric)
 <!-- statusgen:end -->
