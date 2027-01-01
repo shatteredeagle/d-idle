@@ -1,7 +1,7 @@
 ---
 id: TASK-76255
 title: 'ammomulti: ammo cost of Multiple Shot and Strafe (per arrow or per use) against d2d, row 26 open U'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T21:46:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Finding: Multiple Shot and Strafe cost 1 ammo per use in game.exe (V read); d2d matches for Multiple Shot but spends none for Strafe and does not refuse at 0 ammo (D1). No PR candidate (no differential run). Docs only, not verified live."
 evidence: "disasm of FUN_0056f7f0, 5db410, 5dacd0, 5dba40 on the worker host; d2d main read via tarball; docs/research/ammo-multishot-strafe-trace.md"
+updated_date: '2027-01-01 01:01'
 ---
 
 ## Description
