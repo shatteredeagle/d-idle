@@ -619,6 +619,13 @@ func (t *Town) foundGear(s *d2.Snapshot) (slots []gearSlot, units []d2.Unit) {
 		if g.slot == "lArm" && twoHander {
 			continue
 		}
+		// A weapon worn in the off hand was put there by the leveler's pair rule (Double Swing); a shield scores more
+		// armor than a sword and would undo it at every town visit (card barbdual2: 17 swaps, 18 re-worn shields).
+		if g.slot == "lArm" && filled {
+			if u := s.Inventory.Equipped(g.body); u != nil && t.base(*u) != nil && t.base(*u).Kind == data.KindWeapon {
+				continue
+			}
+		}
 		var best *d2.Unit
 		bestScore, bestStart := 0, false
 		for _, u := range s.Inventory.Container(d2.ContInventory) {
