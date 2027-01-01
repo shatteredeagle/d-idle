@@ -113,6 +113,10 @@ func (c *Input) CloseAll() error {
 		c.W.UI[i] = 0
 	}
 	c.W.idMode, c.W.pick = false, ""
+	c.W.closeCalls++
+	if n := c.W.closeCalls - c.W.StuckFrom; c.W.StuckN > 0 && n >= 0 && n < c.W.StuckN {
+		c.W.UI[d2.UINPCMenu] = 1
+	}
 	return nil
 }
 

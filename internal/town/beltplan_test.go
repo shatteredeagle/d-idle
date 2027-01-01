@@ -13,7 +13,12 @@ import (
 // planVisit runs a potion visit with the belt plan knob set; the belt starts empty.
 func planVisit(t *testing.T, class d2.Class, tpl, gold int) (town.ChoreReport, *rig) {
 	t.Helper()
-	r := audit(t, gold, 12, false)
+	return planVisitAt(t, class, tpl, gold, 12)
+}
+
+func planVisitAt(t *testing.T, class d2.Class, tpl, gold, clvl int) (town.ChoreReport, *rig) {
+	t.Helper()
+	r := audit(t, gold, clvl, false)
 	r.W.Player.Class = class
 	r.Env.Tune.Resource.KitPotionGold, r.Env.Tune.Resource.KitTPGold = 30, 100
 	r.Env.Tune.Resource.BeltPlan = tpl
@@ -37,7 +42,7 @@ func TestBeltPlanShoppingList(t *testing.T) {
 		{"barbarian all mana", d2.Barbarian, 3, false, true, true},
 		{"sorceress all health", d2.Sorceress, 2, true, false, true},
 		{"paladin 1:1", d2.Paladin, 5, true, true, true},
-		{"barbarian default", d2.Barbarian, 0, true, false, true},
+		{"barbarian default (manaNeed 1 since barbmana2)", d2.Barbarian, 0, true, true, true},
 	}
 	for _, c := range cases {
 		rep, _ := planVisit(t, c.class, c.tpl, 1500)
@@ -48,6 +53,14 @@ func TestBeltPlanShoppingList(t *testing.T) {
 		if c.tpl == 3 && boughtLike(rep, "Rejuvenation") != 0 {
 			t.Errorf("%s: bought rejuvenation %v", c.name, rep.Bought)
 		}
+	}
+}
+
+// A class whose manaNeed is 0 at this level (the Barbarian below its manaFromClvl gate) buys no mana, whatever the plan.
+func TestBeltPlanNeedZeroBuysNoMana(t *testing.T) {
+	rep, _ := planVisitAt(t, d2.Barbarian, 0, 1500, 5)
+	if boughtLike(rep, "Mana") != 0 || boughtLike(rep, "Healing") == 0 {
+		t.Errorf("barbarian clvl 5 bought %v, want healing and no mana", rep.Bought)
 	}
 }
 
