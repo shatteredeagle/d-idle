@@ -8,7 +8,9 @@ Board when drafted (V, script over backlog/tasks): 435 Verify cards; 232 own a p
 
 ## Decisions (owner, 2027-01-01)
 
-1. A CHEATED drill alone may close a play-mechanism card, worded as mechanics proof ("mechanics proof, regression test"). Outcome claims still need `live-arm`.
+1. A drill with generated setup (setup writes declared) alone may close a play-mechanism card, worded as mechanics proof ("mechanics proof, regression test"). Outcome claims still need `live-arm`.
+
+Note: CHEATED definition under owner revision, see decisions review; this doc quotes the current rule ([8]) and defines nothing beyond it.
 2. `none` cards are bulk-closed after a second read (section E).
 3. No new status for outcome cards waiting on an arm: they stay Verify with two tags.
 4. Enforcement: WARN first. FAIL for new play cards 7 days after the warning pass merges. FAIL for all Verify cards once the `unsure` count is 0.
@@ -25,7 +27,7 @@ Cost: S no lab; M one lab slot; L hours of slots; X owner or hardware.
 | Fail-before/pass-after | line `proof: fail-before/pass-after` [10 V] | more than the unit test | `NOT PROVEN` is nothing | S |
 | Offline scenario tools (validate, smoke) | the row is well-formed | that the row passes | goldens reviewed [1 V] | S |
 | Oracle or differential (d2why, d2ddet, navledger) | engine fact or equality; 0 differences, inputs named | bot behaviour | pin stated; a must-fail case exists | S to M |
-| Proving Ground scenario | GREEN, `writes after start: 0`, run id, bot pin contains the merge; verdict from game state [1 V] | tuning, balance, verdicts when setup is CHEATED (mechanics only [1][2][8 V]); BLOCKED or PENDING is never a pass [1 V] | `hero_profile` exercises the path; positive assert | M |
+| Proving Ground scenario | GREEN, `writes after start: 0`, run id, bot pin contains the merge; verdict from game state [1 V] | tuning, balance, verdicts when the setup is generated, writes declared (mechanics only [1][2][8 V]); BLOCKED or PENDING is never a pass [1 V] | `hero_profile` exercises the path; positive assert | M |
 | Drill (scenario on two pins) | same row, seed and class: RED on the merge's parent, GREEN on the merge; both run ids | outcome rates | RED on the asserted signal, not BLOCKED; a positive signal, plus a trigger count for an absence; long enough for the state to form (mercdowndrill lesson, U) [3 V] | M |
 | Fault drill | a drill whose row injects the fault (failed chore, stuck flag, timeout) | how often the fault occurs | injection declared in the row; only socket fault sets exist (cmd/d2scenario/faults.json V) | M |
 | Arm assert (stored Earned arms) | asserts.jsonl row reads PASS on at least `min_arms`, none FAIL [7 V] | anything when NOT-EXERCISED; outcome on a bundle arm [7 V] | merge is an ancestor of the arm pin; Earned; pattern grepped in merged code first (TASK-75707: asserted text never logged, V) | S |
@@ -76,7 +78,7 @@ Dark-knob cards: same tags, proof runs with the knob on.
 | `proven` | the existing evidence, copied |
 | `reopen`, `unsure` | cannot close; one-line reason |
 
-A CHEATED-setup proof closes a mechanism claim only; the result says "mechanics proof, regression test" [8 V].
+A proof with generated setup (setup writes declared) closes a mechanism claim only; the result says "mechanics proof, regression test" [8 V].
 
 ## D. New cards
 
@@ -116,7 +118,7 @@ Stages:
 ## Contradictions found (drafting time)
 
 - [5] says Verify to Done adds `verified: <date> <where> <how>`, but [5] "Closing fields" and [6] allow only `live|offline|U`. The code wins; free text goes in `proof:`.
-- [8] "a behaviour change to play is Done only with an earned or zero-write run" against closing on a CHEATED drill: resolved by decision 1 (mechanics proof only; outcome claims need `live-arm`).
+- [8] "a behaviour change to play is Done only with an earned or zero-write run" against closing on a drill with generated setup: resolved by decision 1 (mechanics proof only; outcome claims need `live-arm`).
 - ADR 0020 "merge only with a green scenario" against [9]: Current truth wins, the gate proves no behaviour.
 - The drafting brief said 389 scenario ids. tiers.json has 453 rows (V); the status page shows 375, generated 2026-12-10 (V, stale).
 - Private rules: night window 23:00 to 07:00, 3 runs. [9]: 00:00 to 08:30, unlimited. Current truth wins.
