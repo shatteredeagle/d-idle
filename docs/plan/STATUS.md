@@ -429,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b28069d9cc 01-01 11:49 `Merge agent/leavefall4: Merge branch 'main' into leavefall4` (leavefall4)
+- 02339f953c 01-01 11:47 `Merge branch 'main' into leavefall4` (-)
 - db9292aac6 01-01 11:40 `Merge agent/mercbroke: Merge branch 'main' into mercbroke` (mercbroke)
 - 0bf9dc6156 01-01 11:38 `Merge branch 'main' into mercbroke` (-)
 - 52bfbc5db1 01-01 11:28 `Merge agent/barbdual2: Merge branch 'main' into barbdual2` (barbdual2)
@@ -437,6 +439,4 @@
 - ef9327de14 01-01 11:10 `Merge branch 'main' into manatrip4` (-)
 - 301578780c 01-01 11:01 `Merge agent/beltrestock: Merge branch 'main' into beltrestock` (beltrestock)
 - e2ae8ed940 01-01 10:59 `Merge branch 'main' into beltrestock` (-)
-- 7b3d45d91c 01-01 10:44 `Merge agent/manatrip3: manatrip3: recovery visits with the mana floor met are no mana trip; barbmana2 test fixes; doc` (manatrip3)
-- 6b7c7f846f 01-01 05:02 `Merge remote-tracking branch 'origin/main' into agent/beltrestock` (-)
 <!-- statusgen:end -->

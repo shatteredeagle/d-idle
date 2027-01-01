@@ -1,7 +1,7 @@
 ---
 id: TASK-76275
 title: 'leavefall4: why crowd episodes stay 0.4-0.7 per vh (unit or behaviour), fix or written reason'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T10:07:00Z'
@@ -34,6 +34,7 @@ owns:
   - "docs/leavefall4.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 16:47'
 ---
 
 ## Description
