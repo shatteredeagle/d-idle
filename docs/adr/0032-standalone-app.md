@@ -5,7 +5,7 @@ decision-makers: user
 ---
 # 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 
-> D7 (code signing) amended 2026-12-27 (owner): Windows builds are not Authenticode-signed until 1.0 (docs/decisions.md 2026-12-27 line). D3 publishes to the public fork d2d-didle; AGENTS.md calls the lab checkout and the forge remote the private fork.
+> D7 (code signing) amended 2026-12-27 (owner): Windows builds are not Authenticode-signed until 1.0 (docs/decisions.md 2026-12-27 line). D3 publishes to the public fork d2d-didle; AGENTS.md calls the lab checkout and the forge remote the private fork. Respec items 12 and 13 amended 2026-12-08 (owner): a player-ordered plan switch spends the open free respec first, then gold.
 
 Source: user, 2026-11-30 (popup answers on [standalone-app](../research/standalone-app-2026-11-30.md), [licence checklist](../research/standalone-licence-checklist-2026-11-30.md), [patch source](../research/patch-source-2026-11-30.md), [bundle](../standalone-bundle.md), [respec design](../design/respec-2026-11-30.md)).
 
@@ -28,7 +28,7 @@ Amends [ADR 0001](0001-container-end-goal-native-dev.md) (the end goal is a cont
 ## Decision: respec
 
 12. One free Akara respec per difficulty at each build's transition clvl, driven by plan data ([design](../design/respec-2026-11-30.md)).
-13. **Respec design D4:** the bot respecs automatically ONLY with a locked build and Auto-spend on; otherwise it only proposes (a Needs-you question). This amends ADR 0020 item 2 only in the automatic case; for players who spend by hand the "player decides" line stands.
+13. **Respec design decision 4 (docs/design/respec-2026-11-30.md):** the bot respecs automatically ONLY with a locked build and Auto-spend on; otherwise it only proposes (a Needs-you question). This amends ADR 0020 item 2 only in the automatic case; for players who spend by hand the "player decides" line stands.
 
 ## Consequences
 

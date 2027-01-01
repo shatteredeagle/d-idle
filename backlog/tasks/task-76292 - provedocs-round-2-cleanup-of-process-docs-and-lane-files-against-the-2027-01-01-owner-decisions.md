@@ -34,6 +34,8 @@ owns:
   - "docs/diffready.md"
   - "docs/invariants.md"
   - "docs/research/devctl-exit-plan-2026-12-19.md"
+  - "docs/cheats.md"
+  - "docs/plan/STATUS.md"
 result: "Round 3: merged agent/provedec into this branch (labels-and-claims conflict resolved, GENERATED row plus provedec CHEATED wording); leftovers applied (diffready banner Q7, shim row R10 in d2d-deviations Q9, lab-rules notes Q16, invariants Hard line Q19, verify-methods CHEATED wording, adaptive-save window, devctl plan marked decided, decisions.md index trims D1-10). Docs only, not verified live. Owns widened to the decisions, ADR and guarded files named above (pre-approved). Round 2: Applied the 2027-01-01 audit findings for process docs, contracts prose, lane files and two cards (docs only, not verified live). Owns widened to: docs/process, docs/contracts, lanes, backlog/tasks. Open points: Q9 shim list, Q15, Q21, Q23, Q12/Q18/Q20 (records worker), #1245 question."
 exclusive: []
 contracts: []

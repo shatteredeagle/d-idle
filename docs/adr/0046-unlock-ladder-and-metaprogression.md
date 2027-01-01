@@ -86,7 +86,7 @@ Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the t
 - Charters: a gold price or drop them (they were tally-priced).
 - Pacts: a new payout instead of the tally multiplier.
 - Marks and banking: retire them or convert to Ether.
-- Gold and Ether prices of every buy row.
+- Gold and Ether prices of every buy row (gold side decided 2026-12-28, card pricerule; Ether prices still open).
 - Hardcore as its own mode, a prestige reset, paid or tester-only unlocks, anything beyond Act 5 content (prebrief section 6).
 
 ## Sources

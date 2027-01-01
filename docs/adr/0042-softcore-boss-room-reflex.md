@@ -19,4 +19,4 @@ In a boss room the bot saves and exits when in danger. In softcore that loses th
 ## Consequences
 - More deaths per hour, fewer lost attempts (V review row 6).
 - Test on two modes (AGENTS.md "Build flexibility"): softcore with and without potion or portal, and hardcore unchanged.
-- Docs: `docs/bot.md` reflex lane (U which section). No code in this ADR.
+- Docs: `docs/bot.md` reflex lane (U which section). No code in this ADR; implemented as softleave option 1 (owner card-only answer 2026-12-18, docs/decisions.md late-recorded section), docs/bot.md section still unnamed (U).

@@ -7,7 +7,7 @@ decision-makers: user
 
 > Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner popup 2026-12-14, review decision 15). Was `proposed`.
 
-Source: owner popup 2026-12-14 on the whole-project review, decision 15 (V, memory d2-project-review-decisions-2026-12-14). Amends [ADR 0036](0036-idle-vs-play-balance.md) item 1 (clarified) and the 2026-12-10 mercplayer card as implemented.
+Source: owner popup 2026-12-14 on the whole-project review, decision 15 (V, memory d2-project-review-decisions-2026-12-14). Clarifies [ADR 0036](0036-idle-vs-play-balance.md) item 1 and the 2026-12-10 mercplayer card as implemented.
 
 ## Context
 - ADR 0036 item 1 lists "the free Rogue from Blood Raven (the game hands her over)" as always automatic (V docs/adr/0036).

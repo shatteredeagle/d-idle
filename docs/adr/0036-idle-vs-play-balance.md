@@ -9,7 +9,7 @@ decision-makers: user
 
 Source: owner, grill 0006 on 2026-12-09 ([prebrief](../grills/0006-idle-vs-play-balance/prebrief.md), [outcome](../grills/0006-idle-vs-play-balance/outcome.md)). Tags: V = read in a repo file, D = a decision of the user (date given), U = unverified.
 
-Amended (proposed, 2026-12-14) by [ADR 0039](0039-free-rogue-auto-claim.md) (item 1: the free Rogue is claimed by the untended hero; paid hire and revive stay the player's), [ADR 0040](0040-quest-auto-start-at-andariel.md) (item 5: quest auto-start unlocks at the Andariel kill on Normal) and [ADR 0041](0041-play-time-cap-ab.md) (item 6: play-time cap A/B in the tester evening).
+Amendments proposed 2026-12-14 (history; accepted or superseded as the banner says) by [ADR 0039](0039-free-rogue-auto-claim.md) (item 1: the free Rogue is claimed by the untended hero; paid hire and revive stay the player's), [ADR 0040](0040-quest-auto-start-at-andariel.md) (item 5: quest auto-start unlocks at the Andariel kill on Normal) and [ADR 0041](0041-play-time-cap-ab.md) (item 6: play-time cap A/B in the tester evening).
 
 Amends [ADR 0018](0018-fun-loop-expedition-ledger-2026-11-07.md) item 3 (zones). Refines, without amending, ADR 0018 item 5 and [ADR 0034](0034-no-live-questions.md) item 2 (the play-time cap bounds the safe farming). Withdraws the 2026-12-08 rule "no advertised feature ships off in the app" for automation (`cmd/d2bot/ladder.go:644`, V) and reverses the 2026-12-08 app preset decision (card appprog) that turned gear decisions and quest auto-start on in the packaged app. Reaffirms the 2026-12-03 gear rule (memory:d2-solid-build-definition, D) and [docs/gear-policy.md](../gear-policy.md) ("Fully player-only", Gear Sets later as an unlock). Reverses the "the item exists in exactly one place" rule of [the vault design](../design/loot-vault-2026-11-16.md) section 1.2.
 
@@ -51,14 +51,14 @@ The 1.0 contract sentence: **"The hero fights and survives on its own; the choic
 ### Gates and triggers
 - **Gate (U):** with auto-equip on, the hero leaves an item the player equipped by hand alone (docs/standalone-quickstart.md line 15 says so; not checked against the 0.1.6 code). A card checks it before auto-equip ships as an unlock.
 - **Known gap, non-blocking:** the shipped config (gear manual, no taps) is never soaked for long; wider human playtests close it. Owner expects it never to be a real issue.
-- **Tuning trigger:** the cap value (1 h), the unlock rungs and the stand-in pace are tuned from human playtests.
+- **Tuning trigger:** the cap value (1 h at the time; now 30 minutes, see the banner), the unlock rungs and the stand-in pace are tuned from human playtests.
 
 ### Parked
-- Unlock ladder: the exact feats, account counts, prices (achievement, Marks or both) and whether locked automations are shown in advance (tech-tree style, the next-unlock chip) or stay hidden until revealed.
+- Unlock ladder: the exact feats, account counts, prices (achievement, Marks or both) and whether locked automations are shown in advance (tech-tree style, the next-unlock chip) or stay hidden until revealed. (DECIDED: ADR 0046, 2026-12-27.)
 - 0.1.6 release timing against this record.
 - Farm route content and data.
 - Notification cadence beyond the park notification; a pace promise.
-- Whether hardcore heroes count toward an account unlock (ADR 0035 one-system rule applies).
+- Whether hardcore heroes count toward an account unlock (ADR 0035 one-system rule applies). (DECIDED: weight 2, 2026-12-10 line, ADR 0046.)
 - The questions system, the Marks sink and altar (unchanged parks).
 
 ## Sources

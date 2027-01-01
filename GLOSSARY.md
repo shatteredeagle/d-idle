@@ -11,11 +11,11 @@ The product name: the idle-game layer on top of the bot (upgrades and prestige a
 _Avoid_: using it for the repo name; the module is `d2lod-bot`.
 
 **Game.exe backend**:
-The original game under Wine on the worker host, read through `/proc/pid/mem` and driven by input injection (the `d2input` helper). It is the acceptance target. Lives in `internal/mem`, `internal/input`, `docs/d2-1.14d-memory.md`.
+The original game under Wine on the worker host, read through `/proc/pid/mem` and driven by input injection (the `d2input` helper). It is the fidelity oracle (ADR 0009, ADR 0015 amended 2026-11-04; older wording: the acceptance target). Lives in `internal/mem`, `internal/input`, `docs/d2-1.14d-memory.md`.
 _Not to be confused with_: the d2d backend.
 
 **d2d backend**:
-A native reimplementation of D2 (psi29a/d2decomped, GPL) driven over its control socket by `internal/d2dsrc` and `internal/d2dinput`. ADR 0002: likely primary, gated on proof. Results from it are tagged V-d2d and are not acceptance results. See `docs/d2d-backend.md`, `docs/adr/0002-d2d-primary-backend-gated.md`.
+A native reimplementation of D2 (psi29a/d2decomped, GPL) driven over its control socket by `internal/d2dsrc` and `internal/d2dinput`. ADR 0002 (superseded by ADR 0009): the d2d backend is the product and the development backend; fidelity is judged by per-rule differentials (ADR 0023). Results from it are tagged V-d2d and are not acceptance results. See `docs/d2d-backend.md`, `docs/adr/0002-d2d-primary-backend-gated.md`.
 _Not to be confused with_: Game.exe backend.
 
 **d2d**:
@@ -67,7 +67,7 @@ The 4 GB headless box agents work on; whole-repo tests go to the worker host. `A
 A long unattended bot run judged by numbers, driven by `tools/soak/soak24.sh` and `cmd/d2soak`. `docs/soak24.md`, spec `soak-gates`.
 
 **G1**:
-The 2 h original-game soak gate (stability, progression, belt, kill recovery). Passed on the harness at attempt 18 except kill injection. `docs/review-strategy.md`, `docs/g1-log.md`, spec `soak-gates`.
+(Retired name for the 2 h Game.exe soak, ADR 0013. The name G1 is now the release gate: earned Andariel kills on the shipping engine, runner-judged, Earned only, docs/decisions.md Current truth.) The 2 h original-game soak gate (stability, progression, belt, kill recovery). Passed on the harness at attempt 18 except kill injection. `docs/review-strategy.md`, `docs/g1-log.md`, spec `soak-gates`.
 _Not to be confused with_: G2, the 24 h soak, or the d2d fidelity gate.
 
 **G2**:
@@ -84,7 +84,7 @@ Soak judging profiles: m1 for the 2 h gate (XP floor off), m24 for long runs. `c
 One numbered G1 or G2 run in `docs/g1-log.md` (append-only); numbers there are the history.
 
 **d2d fidelity gate**:
-The replicated soak on lockstep d2d versus the original-game baseline, pass when each gated metric is within 20 percent. `docs/d2d-soak.md`, `docs/d2d-fidelity.md`, spec `fidelity-gate`.
+The replicated soak on lockstep d2d versus the original-game baseline, pass when each gated metric is within 20 percent (the A:B verdict is replaced by per-rule differentials, ADR 0023; the contract stays as record). `docs/d2d-soak.md`, `docs/d2d-fidelity.md`, spec `fidelity-gate`.
 _Not to be confused with_: G1 and G2 (those run on the original game).
 
 **fidelity**:
@@ -156,7 +156,7 @@ A property that must hold on every run whatever the axes: no hang past the stall
 How well a sound run plays: XP/h, kills/h, time to a boss. Judged only on runs that kept the **invariants**. Not the same as **power / danger / readiness** (the in-game risk model).
 
 **Gate A**:
-The game.exe acceptance rung after the d2d gate ladder: 2 h, then 8 h, then 24 h on a hidden game.exe lane, fresh uncheated character, `writes after start: 0`. Passing it is the project's done (G-A). ADR 0015.
+The game.exe acceptance rung after the d2d gate ladder: 2 h, then 8 h, then 24 h on a hidden game.exe lane, fresh earned (uncheated) character, `writes after start: 0`. Passing it is the project's done (G-A). ADR 0015.
 _Not to be confused with_: Gate 0 to 3, which run on d2d and judge stability.
 
 **acceptance run**:
@@ -227,7 +227,7 @@ The supply set required before a field trip or boss (healing potions, mana for c
 Policy that a fresh character does the Den of Evil before anything else and takes the skill point. ADR 0004, spec `early-game-policy`.
 
 **honest play**:
-Running a character without cheats and with only earned gear; the baselines are an honest-play Sorceress clvl 11 to 14. `docs/d2d-soak.md`.
+Running a character without cheats and with only earned gear (= Earned, see CHEATED); the baselines are an honest-play Sorceress clvl 11 to 14. `docs/d2d-soak.md`.
 
 **knob**:
 A tunable bot parameter with a dotted key and range (`group.name`). Defaults live in `docs/knobs.md` (generated from `internal/env/tuning_*.go`).
@@ -318,7 +318,7 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
 **SOLID**:
-A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`. Since 2027-01-01 (owner, audit answer Q8) kit-solid does NOT speak for G1 or the release check, which count Earned only; kit-solid speaks for the smoke bar and arena readiness only.
+A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and (superseded 2027-01-01, see the end of this entry) it spoke for the first release through a runner-judged `official.*` row; it now speaks only for the smoke bar and arena readiness, through the certification rule, never for G1 or the release check. Labels and claim wording: `docs/process/labels-and-claims.md`. Since 2027-01-01 (owner, audit answer Q8) kit-solid does NOT speak for G1 or the release check, which count Earned only; kit-solid speaks for the smoke bar and arena readiness only.
 
 ### Agents and process
 
@@ -388,7 +388,7 @@ One game: Wine prefix, Game.exe, `d2input` helper (port 47012+N) and character. 
 _Not to be confused with_: a d2d instance (own socket per instance).
 
 **throwaway characters**:
-Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Necki, Amazi, Druki, Assi, Barby: the only ones that may be cheated, offline, via the ledger. `AGENTS.md`.
+Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Necki, Amazi, Druki, Assi, Barby: the only ones that may receive setup writes (generated or impossible setups), offline, via the ledger. `AGENTS.md`.
 
 **Soaky**:
 The Sorceress used for most G1 attempts (clvl 11 to 14, not cheated, damaged history); the d2d baseline character. `docs/d2d-soak.md`, `docs/BACKLOG.md`.
@@ -577,7 +577,7 @@ a run with any gameplay write after the start, or with an unknown write count. I
 provenance classes of docs/process/test-heroes.md map to setup classes once: played-clone and lab-played are "played"; created splits into "fresh" (normal creation, no writes), "generated" (setup writes that pass the realism check) or "impossible". Ledger tags: EARNED for fresh and played, SETUP-EQUIPPED for a fixed gear tier, CHEATED for impossible or tampered, the code tags every pre write CHEATED until the lane-lab split card lands.
 
 **Unverified**:
-the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
+the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED runs (tampered, impossible or handed-over setup), an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
 
 **Verified**:
 the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`. Since 2027-01-01 it also covers a clean run on a generated setup, shown as "Verified" with the setup named (audit answer Q1f).

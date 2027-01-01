@@ -9,7 +9,7 @@ decision-makers: user
 
 Source: owner, 2026-12-10 ~23:00 ("I want a flashy ui", popup "Commit to Flutter"), re-confirmed 2026-12-11 ~10:50 ("Ok, Flutter is the decision") after asking what a later switch to Raylib would cost, and 2026-12-12 ("File the adr") (V, owner statements). Gates set by the owner 2026-12-10 ~23:10 (RSS 250 MB) and 2026-12-11 ~10:35 and ~10:55 (CPU 10 % for idle and background only) (V). Relates to [ADR 0032](0032-standalone-app.md) (stand-alone app, Go module stays stdlib-only and cgo-free). Amends the AGENTS.md rule "Go standard library ONLY" by one scoped exception (the AGENTS.md text itself is edited by the coordinator, not by this ADR's card). Tags: V = read in this repo or owner statement; S = measured in a doc or card result I did not re-run; U = unverified or an estimate. Scope is the bot's own app window; classic 1.14d and D2R are not involved.
 
-Amended (proposed, 2026-12-13) by [ADR 0043](0043-ui-cpu-gate-with-video.md) (item 6: the idle CPU gate is 10 % of one core without live video and 25 % while the live video plays).
+Amendments proposed 2026-12-13 (history; accepted or superseded as the banner says) by [ADR 0043](0043-ui-cpu-gate-with-video.md) (item 6: the idle CPU gate is 10 % of one core without live video and 25 % while the live video plays).
 
 ## Context
 
@@ -33,9 +33,9 @@ Amended (proposed, 2026-12-13) by [ADR 0043](0043-ui-cpu-gate-with-video.md) (it
 
 ## Open items (not decided by the owner)
 
-- Package allow-list with licence per package (`ui/DEPENDENCIES.md`, proposed in the tripwires doc, not in the tree).
+- Package allow-list with licence per package (now `ui/DEPENDENCIES.md`, draft, owner review open).
 - Whether the Mac CI job is added as a separate non-required job (`continue-on-error`, promoted after two weeks of green runs, per the ui/tools/README.md proposal) or stays manual. Main CI stays judged by the existing workflow either way.
-- The licence legal reading (item 8).
+- The licence legal reading (item 8); partly answered 2026-12-14 (licence line in the late-recorded section of docs/decisions.md); the legal reading is still open (THIRD_PARTY.md).
 - The pixel-diff tolerance (unset; pixel rows are INFO in `ui/tools/gates.conf`).
 
 ## Consequences

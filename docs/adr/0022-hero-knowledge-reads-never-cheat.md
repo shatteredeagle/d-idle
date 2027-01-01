@@ -17,5 +17,7 @@ K1: the fork may expose the level room layout and the quest-object rooms on entr
 
 ## Consequences
 
+- Note 2027-01-01: CHEATED is split (docs/decisions.md section 2027-01-01); reads stay outside both halves. What the hero may act on from reads is scoped by the 2026-12-28 line (Q2 scope: quest objects, waypoints, exits and named bosses on arrival yes; ordinary monster packs of rooms not yet up no).
+
 - The crutch rule in AGENTS.md is unchanged for writes; reads of engine state are allowed in measured runs.
 - The read verb is part of the fork and flag-gated like other verbs; it is recorded in the run record.

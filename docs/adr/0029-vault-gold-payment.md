@@ -1,5 +1,5 @@
 ---
-status: accepted (amended 2026-11-23, 2026-11-25, 2026-11-28: see "Amended 2026-11-28", widened to player-paid management costs)
+status: accepted (amended 2026-11-23, 2026-11-25, 2026-11-28, 2026-12-08 (packaged app passes --vault-pay): see "Amended 2026-11-28", widened to player-paid management costs)
 date: 2026-11-21
 decision-makers: user (popup)
 ---

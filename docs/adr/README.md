@@ -1,6 +1,6 @@
 # Architecture decision records
 
-MADR-style, one file per decision the user made or the project depends on; this file is the complete status list; `docs/decisions.md` carries the dated decisions and a partial index. New record: copy the newest file, next number, never reuse a number, mark superseded ones instead of deleting.
+MADR-style, one file per decision the user made or the project depends on; this file is the complete status list; `docs/decisions.md` carries the dated decisions and a partial index. The `status:` line in each ADR is free text and this README wins where they differ. New record: copy the newest file, next number, never reuse a number, mark superseded ones instead of deleting.
 
 - [0001](0001-container-end-goal-native-dev.md): accepted 2026-10-29, partly superseded by 0015 (container deferral lifted for the tester build by 0017 D3), end goal amended by 0032 (the container is a second packaging; native on the worker host stays the dev path)
 - [0002](0002-d2d-primary-backend-gated.md): superseded by 0009 (2026-10-30)
@@ -10,13 +10,13 @@ MADR-style, one file per decision the user made or the project depends on; this 
 - [0006](0006-free-rogue-merc.md): accepted 2026-10-30 (take the free Rogue; never pay Kashya first); clarified by 0039 (2027-01-01, auto-claim; paid hire and revive stay the player's)
 - [0007](0007-freeze-lift-and-verification-phases.md): accepted 2026-10-30, G1/G2 gate parts superseded by 0013
 - [0008](0008-no-kill-injection-without-permission.md): accepted 2026-10-30 (agents do not kill the soak game process without a permission rule)
-- [0009](0009-d2d-primary-backend.md): accepted 2026-10-30 (grill 0001), amended by 0015 (d2d is the end product, game.exe the oracle)
+- [0009](0009-d2d-primary-backend.md): accepted 2026-10-30 (grill 0001), amended by 0015 (d2d is the end product, game.exe the oracle); fidelity gate items 2 and 4 superseded by 0023; product shape superseded by 0032
 - [0010](0010-licence-same-as-d2d.md): accepted 2026-10-30 (GPL-3.0-or-later)
-- [0011](0011-readiness-power-vs-danger.md): accepted 2026-10-31 (grill 0003); amended 2026-11-25 (legacyWall); its fixed level floors and merc numbers are off by later decisions (docs/decisions.md 2026-12-21, 2026-12-23)
+- [0011](0011-readiness-power-vs-danger.md): accepted 2026-10-31 (grill 0003); amended 2026-11-25 (legacyWall); its fixed level floors and merc numbers are off by later decisions (docs/decisions.md 2026-12-21, 2026-12-23); the 2026-12-17 merc revive relaxation is approved (owner 2027-01-02, one merc line in docs/decisions.md)
 - [0012](0012-milestones-and-wip-limit.md): accepted 2026-10-31, partly superseded by 0015; WIP limit dropped 2026-12-03
 - [0013](0013-retire-game-exe-gates.md): accepted 2026-10-31, amended by 0015 (Gate 0 to 3 are the d2d ladder); the name G1 is reinstated as the release gate, G1 evidence is Earned only (owner 2027-01-01)
 - [0014](0014-memory-writes-allowed-no-crutch.md): accepted 2026-11-02 (memory writes allowed for named purposes, the bot never depends on one: the CRUTCH RULE), amended by 0029; "CHEATED" here means run integrity, the wider 2027-01-01 meaning is in GLOSSARY
-- [0015](0015-goals-acceptance-on-game-exe.md): accepted, amended 2026-11-04 (d2d is the end product, game.exe is the fidelity oracle; see its Amendment section), amended by 0016 (items 1, 7, 10), by 0017 (ranking of work, Gate 2 waves) and by 0023 (per-rule differentials replace the A:B verdict)
+- [0015](0015-goals-acceptance-on-game-exe.md): accepted, amended 2026-11-04 (d2d is the end product, game.exe is the fidelity oracle; see its Amendment section), amended by 0016 (items 1, 7, 10), by 0017 (ranking of work, Gate 2 waves) and by 0023 (per-rule differentials replace the A:B verdict; the exit rule for leaving d2d is the per-rule differential trigger, owner 2027-01-02)
 - [0016](0016-automation-ladder.md): accepted 2026-11-05 (grill 0005; automation ladder T0 to T5 is the progression and ranks work; amends 0015 items 1, 7 and 10), amended 2026-11-05 (items 13, 14, card cap), amended 2026-11-06 (item 15: one worth unit, several scopes), amended by 0018, 0017, 0034 (2026-12-05) and 0046 (2026-12-27, tally retired)
 - [0017](0017-direction-fun-first-2026-11-07.md): accepted 2026-11-07 (user popups D1 to D5 on the direction review: find the fun first for two weeks, idle game, tester container continues, metacurrency paused, board and docs diet; amends 0015 and 0016 on ranking and gate waves; the two-week window ended, D2 superseded by 0034)
 - [0018](0018-fun-loop-expedition-ledger-2026-11-07.md): accepted 2026-11-07 (user popups on docs/research/fun-ideas.md: the loop is the Expedition Ledger, Act 1 Codex, optional retire into a Hall of Fame; amends 0016 items 10, 15, 16, 17), amended by 0020 (item 6) and 2026-11-30 (skills never locked); item 3 amended by 0036; tally retired by 0046
@@ -47,4 +47,4 @@ MADR-style, one file per decision the user made or the project depends on; this 
 - [0043](0043-ui-cpu-gate-with-video.md): accepted 2027-01-01 (was proposed 2026-12-13; owner popup: UI CPU gate 10 % without live video, 25 % while it plays; amends 0038 item 6)
 - [0044](0044-lanes-first-revision.md): accepted 2027-01-01 (was proposed 2026-12-14; owner decision: work is split by path into session lanes, first revision; the coordinator only manages the board; amended by 0045)
 - [0045](0045-bot-lane-split.md): accepted 2026-12-20 (owner decision: the bot lane splits into bot, campaign and orchestration, and hero, combat and economy; amends 0044)
-- [0046](0046-unlock-ladder-and-metaprogression.md): accepted 2026-12-27 (grill 0007: feats grant or open automation, gold and Ether buy it, the play-time cap grows by boss feats)
+- [0046](0046-unlock-ladder-and-metaprogression.md): accepted 2026-12-27 (grill 0007: feats grant or open automation, gold and Ether buy it, the play-time cap grows by boss feats; retires tally (0016 item 15, 0018 first sink); amended 2026-12-28 item 2 (savings pot, hours-to-afford pricing); amends 0036 items 5 and 6; builds on 0040)
