@@ -110,7 +110,7 @@ Keys, both optional in stage 1:
 Stages:
 
 - Stage 1 (now): `check.py` prints `WARN` for a card in status Verify, or a card that owns a play path, without `verify_by`; `cardstate.py` warns the same for the branch's cards. `new_task.py --verify-by V` (repeatable, validated) is required with `--worker` and with `--verify live`. Nothing else is strict.
-- Stage 2, 7 days after the warning pass merges: FAIL for cards created on or after that date that own a play path or carry `verify: live` without `verify_by`; FAIL a Done card with `verify_by` and no `proof`; check that a `scenario:`/`drill:` id exists in tools/provingground/scenarios/tiers.json (U: not done in stage 1, ids are only shape-checked).
+- Stage 2, 7 days after the warning pass merges: FAIL for cards created on or after that date that own a play path or carry `verify: live` without `verify_by`; FAIL a Done card with `verify_by` and no `proof`; check that a `scenario:`/`drill:` id exists in tools/provingground/scenarios/tiers.json (U: not done in stage 1, ids are only shape-checked). The stage 2 extras here are coordinator detail, not an owner answer.
 - Stage 3, when the `unsure` count is 0: FAIL any Verify card without `verify_by`.
 
 "Play path" is the policy of [4]: `owns:` has a path under `internal/bot`, `internal/combat`, `internal/nav`, `internal/town`, `internal/pickit`, `internal/plan` or `internal/game` (V, same list as `PLAY_PREFIXES` in the ops tool). The list lives in check.py as `PLAY_PREFIXES`.

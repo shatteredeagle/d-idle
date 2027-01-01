@@ -1,6 +1,6 @@
 # Windows bundle smoke and soak (card winsmoke)
 
-> status: current. Smoke ran live 2026-12-10 (G4 MET, docs/probes/windows-smoke-0.1.6-2026-12-10.md); the 8 h soak mode is available but not a release gate (owner 2026-12-10). One command from the head box runs a release's Windows zip on the owner's Windows PC. Tags: V = seen, S = from code, U = not run live. As of 2026-12-09 the script is U live: the PC did not answer ssh (see the probe).
+> status: current. Smoke ran live 2026-12-10 (G4 MET, docs/probes/windows-smoke-0.1.6-2026-12-10.md); the 8 h soak mode is available but not a release gate (owner 2026-12-10). One command from the head box runs a release's Windows zip on the owner's Windows PC. Tags: V = seen, S = from code, U = not run live. Before the 2026-12-10 run: the script was U live, the PC did not answer ssh (see the probe).
 
 ## Command
 

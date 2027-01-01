@@ -24,7 +24,7 @@ Old driver: `phase2b.sh` (the worker host 4 slots plus one M4 slot) and the per-
 | Labels and `summarize.sh` into `sum/<id>` for `compare.py` | results bound in `results.json` (`label` from `official`), `compare` reads it | covered. `sum/` is no longer written; the old `compare.py` keeps working on old rows only |
 | Adopt live jobs of an older driver (pid files) | `migrate` leaves live rows queued and lists them | by design: switch only when none is live (3.1) |
 | `ttlkills` and `ttlgiveup` state files | not imported | GAP CLOSED in `migrate` (`ttl_kills`, giveup; a row at 3 tries is giveup, as the old `next()` skipped it) |
-| Load gate < 14 | `load_max` | covered |
+| Load gate < 14 (superseded for lab arms, Q16) | `load_max` | covered |
 
 Not covered, on purpose: the old driver's TTL adoption (4 h, 14400 s) of runs started by `phase2.sh`; that case is gone once no pid file exists.
 

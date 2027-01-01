@@ -4,7 +4,7 @@
 
 > Method superseded 2026-11-29 (patch-queue replay, fork-sync-cadence.md banner): steps 1-3 below are the older rebase --onto method kept for history.
 
-> Amended 2026-12-08 (user rule: rebase and switch as a rule, fork-sync-cadence.md rules 1 and 6): rebase AND switch are done by the coordinator without asking; rule 6 here and the lines that wait for the user's go (rules 6 and 7, the proposal line in the cadence section) are superseded. Switch at a paired-batch boundary; no per-round go. Cadence: 5 days, hard cap 7.
+> Amended 2026-12-08 (user rule: rebase and switch as a rule, fork-sync-cadence.md rules 1 and 6): rebase AND switch are done by the coordinator without asking; the lines that wait for the user's go (rules 6 and 7, the proposal line in the cadence section) are superseded. Switch at a paired-batch boundary; no per-round go. Cadence: 5 days, hard cap 7.
 
 ## Why
 
@@ -59,4 +59,4 @@ A check that fails is a fork or bot fix before the image, not after. A reply cha
 
 ## Cadence
 
-Every few days, and after each batch of our PRs merges upstream (those commits then drop out of the fork by patch-id; the fork stack shrinks). The coordinator starts a round; one agent does measure to image; the switch follows at the next paired-batch boundary; no per-round go.
+On the cadence of fork-sync-cadence.md rule 1 (5 days, hard cap 7), and after each batch of our PRs merges upstream (those commits then drop out of the fork by patch-id; the fork stack shrinks). The coordinator starts a round; one agent does measure to image; the switch follows at the next paired-batch boundary; no per-round go.

@@ -1,6 +1,6 @@
 # Dispatcher brief
 
-> status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree. The text below is a history copy: its agent cap of 6 and capacity gate are superseded (no agent cap, decisions.md 2026-12-03; no load gate, 2027-01-01 Q16).
+> status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree. The text below is a history copy: its agent cap of 6 and capacity gate are superseded; the body below is history, read coordinator-efficiency.md and coordinator-runbook.md for the current rules (no agent cap, decisions.md 2026-12-03; no load gate, 2027-01-01 Q16).
 
 ## Proposed dispatcher update (needs the user's go to replace the live prompt)
 

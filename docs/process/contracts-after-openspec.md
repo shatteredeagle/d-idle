@@ -1,6 +1,6 @@
 # Contracts after OpenSpec: design
 
-> status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5 of `docs/process/openspec-removal-plan.md`; where it disagrees with that plan it says so. Tags: V = read or run in this worktree (file:line), S = secondary (read in another doc), U = unverified.
+> status: APPLIED 2026-11; kept as design history (retired OpenSpec paths are read with `git show openspec-final:<path>`). Original: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). It refines stages 3 to 5 of `docs/process/openspec-removal-plan.md`; where it disagrees with that plan it says so. Tags: V = read or run in this worktree (file:line), S = secondary (read in another doc), U = unverified.
 > Note 2027-01-01: this is a dated design proposal (2026-11-04). The guard-rule lines below follow AGENTS.md, which carries the coordinator exception for dated decisions.md lines.
 
 ## 0. Decisions in one screen

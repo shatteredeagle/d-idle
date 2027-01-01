@@ -9,6 +9,8 @@ enforced_by:
 # Merc policy contract
 
 ## Purpose
+
+> Note 2027-01-02 (audit, ADR 0039, ADR 0046): the SHALLs below (paid Rogue, revive, Act 2 swap) hold for lab and measured runs (`merc.auto` 1) and for the packaged app once the earned automation auto_merc is on. In the packaged app paid hire and every revive stay player-managed until then (the free Rogue claim is automatic), `merc.autoHire` defaults 0 and the automated merc swap is a buy at the Duriel kill. An automatic revive is refused while its price is over `merc.revivePursePct` of the gold held (50 when auto_merc applies; docs/knobs.md owns the value) and Act 1 revive spending is capped so the kit is left (decisions.md 2027-01-02, Q11 line). Prose note only.
 How the bot gets, keeps and gears a mercenary. The user decided on 2026-10-30 to take the free Rogue (Blood Raven reward) and never pay Kashya before the quest. Source: plan-v2 sections 3, 10, 10.1, 10.6, 11.2, 11.3; docs/merc.md and docs/merc-wire.md (code, wired behind `merc.enabled`, default 1 since the mercpolicy card).
 
 > status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: m3-merc
@@ -43,7 +45,7 @@ A Blood Raven attempt MUST start only with clvl 9 or higher for Sorceress, Druid
 ### Requirement: Revive and stop rule
 The bot SHALL revive a dead merc only with a town portal and potions and gold of at least `merc.reviveGoldMult` (1) x the price plus the revive reserve (see Spending order), at most `merc.reviveMaxPerHour` (12) times an hour, and SHALL use `merc.stopGoldMult` (1) as the multiple when merc deaths exceed `merc.stopDeathsPerHour` (12) (SL default since card sleconrevive; the old values 2, 5 and 3 are restorable by knob). Price estimate: level squared / 2 x 15, cap 50,000 (S). Source: user decision 2026-11-02; docs/merc.md policy 5. Reconciled 2026-11-04 (source: mercpolicy). Limits 12/1/12: owner approval 2026-12-17 (card sleconrevive).
 
-> Note 2027-01-01 (audit): the owner approval named above (2026-12-17, card sleconrevive) is UNVERIFIED: decisions.md Q17 keeps the 2026-12-17 revive relaxation OPEN, and Q11 keeps merc revive and hire OPEN next to ADR 0039, which leaves paid hire and revive player-managed. Read this contract with ADR 0039, ADR 0046 and decisions.md Q11 (OPEN); it is not consolidated. Prose note only.
+> Note 2027-01-02 (owner, Q11 and Q17): the 2026-12-17 revive relaxation (card sleconrevive) is APPROVED and the approval named above stands. The merc line is the 2027-01-02 Q11 line of docs/decisions.md: both stand (the 50 percent purse share `merc.revivePursePct` through the earned automation auto_merc, and the merc swap bought at the Duriel kill), beside the rule that a dead merc holds the hero only where SoloLeveling holds (the 12-31 hold); Act 1 revive spending is capped so the kit is left after the revive. Where ADR 0011 numbers, ADR 0039 and ADR 0046 differ, that line wins. Prose note only.
 
 #### Scenario: Short of gold
 - **WHEN** revive costs 750, clvl is 14 (reserve 50) and gold is 799
@@ -176,7 +178,7 @@ At the first Lut Gholein visit per difficulty the bot SHALL read the hire window
 ### Requirement: Gold farm while the merc is missing
 While the merc is dead or missing, gold is below the next merc payment (revive estimate or Normal hire quote of 400, plus the reserve (revive reserve, or the kit reserve for a hire)) and clvl is below `merc.goldFarmMaxLevel` (17, 0 = off), a Normal Act 1 character SHALL level only in Blood Moor, Cold Plains, Stony Field, the Den of Evil, Caves 1 and 2, the Burial Grounds and the Crypt, and log `merc: gold farm on|off` once per change. Source: user decision 2026-11-02; cap raised from 16 to 17 by commit 8f4b8e3f (mercrevive2), docs/knobs.md is the owner. Reconciled 2026-11-04 (source: 2026-11-02-mercpolicy).
 
-> Note 2027-01-01 (audit): batch item (f) of decisions.md limits holds to where SoloLeveling holds; whether this area restriction survives is not decided (Q11 OPEN). Prose note only.
+> Note 2027-01-02 (owner, Q11 resolved): a dead merc holds the hero only where SoloLeveling holds (no Andariel hold in Act 1); whether the six-area restriction below is that hold is UNVERIFIED (`merc.goldFarmMaxLevel`). Prose note only.
 
 #### Scenario: Dead merc, thin purse
 - **WHEN** a clvl 11 character has a dead merc and 300 gold
