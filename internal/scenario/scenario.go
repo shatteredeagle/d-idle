@@ -210,6 +210,9 @@ type Pre struct {
 	// Corpse stages one unretrieved death in the bot's death log before the start (corpseseed.go): the bot believes a body
 	// with gear is outstanding, the game holds none. The run is CHEATED, mechanics evidence only.
 	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Body leaves a real body: the hero dies at pre.warp in pre.area with its worn gear (`debug die`), respawns in town and
+	// the death log is written from the body the game reports (bodydeath.go). Gold is set after the respawn. The run is CHEATED.
+	Body *BodyDeath `json:"body,omitempty"`
 }
 
 // HandBind is one Pre.Bind row: a skills.txt skill name and the hand ("right", the default, or "left").
@@ -668,6 +671,11 @@ func (s Scenario) Validate() error {
 	if s.Pre.Corpse != nil {
 		if err := s.Pre.Corpse.Validate(); err != nil {
 			return fmt.Errorf("%s: pre.corpse: %w", at, err)
+		}
+	}
+	if s.Pre.Body != nil {
+		if err := s.Pre.validateBody(); err != nil {
+			return fmt.Errorf("%s: pre.body: %w", at, err)
 		}
 	}
 	if s.Pre.Ether < 0 {

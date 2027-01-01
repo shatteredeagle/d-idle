@@ -155,6 +155,8 @@ cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2scenario/  credit-runner  jnllean-lab
+cmd/d2scenario/body.go  credit-runner  corpsebody
+cmd/d2scenario/body_test.go  credit-runner  corpsebody
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  credit-runner  corpsebody
@@ -438,6 +440,8 @@ internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/bodydeath.go  credit-runner  corpsebody
+internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -513,6 +517,7 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  akararow
@@ -521,6 +526,7 @@ tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
 tools/provingground/scenarios/board.json  credit-runner  rowround5
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
+tools/provingground/scenarios/corpse.json  credit-runner  corpsebody
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
 tools/provingground/scenarios/corpse.json  credit-runner  rowround5
