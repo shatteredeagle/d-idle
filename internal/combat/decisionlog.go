@@ -1,9 +1,13 @@
 package combat
 
 import (
+	"encoding/json"
+	"fmt"
+	"hash/fnv"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 // Card decisionlog: one `combat decision` line per survival verdict that acts (a drink, a town portal, the chicken line,
@@ -68,10 +72,39 @@ func (f *Fighter) noteDecision(emitter string, in SafetyInput, a SafetyAction) {
 	f.evidAt[k] = now
 	f.diagMu.Unlock()
 	blocked, _ := in.castBlocked()
-	f.info("decision", "action", a.String(), "rule", decisionRule(in, a), "emitter", emitter,
+	f.info("decision", "input", EncodeSafetyInput(in), "tune", TuneHash(in.Tune),
+		"action", a.String(), "rule", decisionRule(in, a), "emitter", emitter,
 		"life_pct", pct(in.Life, in.Max), "mana_pct", pct(in.Mana, in.MMax),
 		"hp", in.Belt.Count(PotionHealing), "rv", in.Belt.Count(PotionRejuv), "mp", in.Belt.Count(PotionMana),
 		"hostiles", in.Crowd, "adjacent", in.Adjacent, "fight", in.InFight, "walking", in.Walking, "portal", in.HasPortal,
 		"retreat_step", in.CanRetreat, "guard_mode", in.CastGuard.Mode, "guard_blocked", blocked,
 		"staged", in.Staged, "softcore", in.Softcore)
+}
+
+// EncodeSafetyInput is the decision line's `input` attribute: every SafetyInput field except Tune as compact JSON, so a
+// verdict can be replayed exactly (card dtlog-safety). Tune is constant per run and is logged as its TuneHash.
+func EncodeSafetyInput(in SafetyInput) string {
+	b, err := json.Marshal(in)
+	if err != nil {
+		return "!" + err.Error()
+	}
+	return string(b)
+}
+
+// DecodeSafetyInput parses an `input` attribute back; tune is the run's CombatTuning (its TuneHash is on the line).
+func DecodeSafetyInput(s string, tune env.CombatTuning) (SafetyInput, error) {
+	var in SafetyInput
+	if err := json.Unmarshal([]byte(s), &in); err != nil {
+		return SafetyInput{}, err
+	}
+	in.Tune = tune
+	return in, nil
+}
+
+// TuneHash is a short stable hash of the tuning, to tell which knob set a decision line was made under.
+func TuneHash(t env.CombatTuning) string {
+	b, _ := json.Marshal(t)
+	h := fnv.New64a()
+	h.Write(b)
+	return fmt.Sprintf("%012x", h.Sum64()&0xffffffffffff)
 }

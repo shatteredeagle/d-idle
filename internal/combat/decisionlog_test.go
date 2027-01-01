@@ -1,6 +1,11 @@
 package combat
 
 import (
+	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/resource"
+	"reflect"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -56,5 +61,62 @@ func TestDecisionLine(t *testing.T) {
 		if n := len(decisionLines(buf.String())); n != 2 {
 			t.Errorf("%v: %d lines after the gap, want 2", class, n)
 		}
+	}
+}
+
+// Card dtlog-safety: the decision line carries all 26 SafetyInput fields (Tune by hash), so a line parses back into the
+// input the verdict was made from and Decide on it returns the same verdict. Two builds.
+func TestDecisionLineInputRoundTrip(t *testing.T) {
+	re := regexp.MustCompile(`input=("(?:[^"\\]|\\.)*")`)
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		h := dangerHarness(t, class)
+		h.f.SetHardcore(false)
+		h.s.stock(itHP1, 0, 3)
+		for i := 0; i < 3; i++ {
+			h.s.addMon(uint32(10+i), clsFallen, 108+float64(i), 99, 30, 5, 5)
+		}
+		buf := logTo(h)
+		h.f.Safety(dangerSnap(h, 39, 132))
+		ls := decisionLines(buf.String())
+		if len(ls) != 1 {
+			t.Fatalf("%v: %d decision lines", class, len(ls))
+		}
+		m := re.FindStringSubmatch(ls[0])
+		if m == nil || !strings.Contains(ls[0], " tune=") {
+			t.Fatalf("%v: no input or tune hash in %s", class, ls[0])
+		}
+		raw, err := strconv.Unquote(m[1])
+		if err != nil {
+			t.Fatal(err)
+		}
+		in, err := DecodeSafetyInput(raw, h.f.tune())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if EncodeSafetyInput(in) != raw {
+			t.Errorf("%v: re-encode differs", class)
+		}
+	}
+}
+
+func TestSafetyInputEncodeAllFields(t *testing.T) {
+	tune := env.DefaultCombatTuning()
+	in := SafetyInput{InTown: true, Life: 31, Max: 90, Mana: 7, MMax: 40, Diff: d2.Hell, InFight: true, HasPortal: true,
+		Crowd: 5, CrowdFar: 9, Adjacent: 3, Walking: true, CanRetreat: true, HealReady: true, ManaReady: true, RejuvReady: true,
+		CastGuard: resource.CastGuard{Mode: 1, ExposureSec: 1.5, LifeFrac: 0.4, Incoming: 12.5, DmgKnown: true, One: true, ReachSet: true, Reached: 2, ObsKnown: true, ObsDps: 3.25},
+		Arrival:   true, Staged: true, Softcore: true, Quest: true, LeaveNeedSec: 4.5, LeaveLossPerSec: 2.25, Hostile: true, Tune: tune}
+	in.Belt.Cols[0] = BeltColumn{Kind: PotionHealing, Tier: 3, Count: 4, Mixed: true}
+	out, err := DecodeSafetyInput(EncodeSafetyInput(in), tune)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(in, out) {
+		t.Fatalf("round trip differs:\n%+v\n%+v", in, out)
+	}
+	if Decide(in) != Decide(out) {
+		t.Fatal("verdict differs")
+	}
+	if n := reflect.TypeOf(in).NumField(); n != 26 {
+		t.Fatalf("SafetyInput has %d fields, the log covers 26: extend EncodeSafetyInput", n)
 	}
 }
