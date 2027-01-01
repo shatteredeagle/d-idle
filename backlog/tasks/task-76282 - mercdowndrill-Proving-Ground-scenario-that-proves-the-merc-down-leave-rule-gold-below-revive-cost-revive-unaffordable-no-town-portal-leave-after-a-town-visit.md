@@ -1,7 +1,7 @@
 ---
 id: TASK-76282
 title: 'mercdowndrill: Proving Ground scenario that proves the merc-down leave rule (gold below revive cost: ''revive unaffordable'', no town-portal leave after a town visit)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T16:59:00Z'
@@ -32,6 +32,7 @@ owns:
   - "backlog/tasks/task-76280*"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 18:10'
 ---
 
 ## Description

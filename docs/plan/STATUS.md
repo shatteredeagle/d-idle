@@ -387,7 +387,6 @@
 | combatcache | proposed | - | `internal/combat/` | - |
 | manatrip4 | proposed | - | `internal/resource/attack.go`<br>`internal/resource/attack_test.go`<br>`internal/combat/reach_test.go`<br>`docs/manatrip4.md` | - |
 | barbdualdrill | proposed | - | `tools/provingground/scenarios/barbdualdrill.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76282*`<br>`tools/provingground/scenarios/tiers.json` | - |
-| mercdowndrill | proposed | - | `tools/provingground/scenarios/mercdowndrill.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -432,6 +431,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eaacaf95e0 01-01 13:12 `Merge agent/mercdowndrill: Merge branch 'main' into mercdowndrill` (mercdowndrill)
+- 0fce2ca455 01-01 13:10 `Merge branch 'main' into mercdowndrill` (-)
 - db4fe04075 01-01 12:53 `Merge agent/povchurn: Merge branch 'main' into povchurn` (povchurn)
 - c4765e433a 01-01 12:51 `Merge branch 'main' into povchurn` (-)
 - f9d370856a 01-01 12:46 `Merge agent/corpsepal12: Merge branch 'main' into corpsepal12` (corpsepal12)
@@ -440,6 +441,4 @@
 - c2ffa86fd0 01-01 12:34 `Merge branch 'main' into barbdualdrill` (-)
 - c85401e8d1 01-01 12:15 `Merge agent/holdstorm: Merge branch 'main' into holdstorm` (holdstorm)
 - a6405c900a 01-01 12:13 `Merge branch 'main' into holdstorm` (-)
-- bde27782a1 01-01 12:07 `Merge branch 'main' into barbdualdrill` (-)
-- bfddf4a610 01-01 12:03 `Merge agent/portalcast2: Merge branch 'main' into portalcast2` (portalcast2)
 <!-- statusgen:end -->
