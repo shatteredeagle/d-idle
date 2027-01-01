@@ -19,6 +19,9 @@
 # state checkpoints and the read verbs (READ_VERBS, default below). A different read or reply that never changed what the
 # bot sent does not count (`labels status` is a read the watch/video feed issues when its poll happens to run, so its tick and
 # its place in the sequence race with the bot's own commands: pairrace, TASK-76268; `labels on|off|toggle` stay compared); the full journal compare stays available as `d2ddet compare` (FULL=1 prints it after the verdict).
+# The commands issued at the FINAL tick (the highest tick reached by either journal, e.g. 5001 for 5000 ticks) are ignored: the
+# run cutoff races with the bot's last exchange (live: 'debug states' vs 'cmd use 13' at tick 5001, pairfinaltick). Everything
+# before the final tick is compared strictly; a journal left with no command before it is REFUSED (exit 3), never IDENTICAL.
 # Exit: 0 all identical, 1 some run differs (first differing command and its index are printed), 3 REFUSED (a journal with
 # no command, or one a strict prefix of the other: the shorter run stopped early), 2 usage.
 #
@@ -38,6 +41,7 @@ import sys
 
 def load(path, reads):
     out = []
+    last = 0
     with open(path) as f:
         for line in f:
             line = line.rstrip("\n")
@@ -48,19 +52,26 @@ def load(path, reads):
                 continue  # checkpoint
             if len(p) < 3:
                 print("%s: bad record %r" % (path, line)); sys.exit(2)
+            last = max(last, int(p[1]))
             w = p[2].split()
             v = w[0] if w else ""
             if (v + ":" + w[1] if len(w) > 1 else v) in reads or v in reads:
                 continue
             out.append((int(p[1]), p[2]))
-    return out
+    return out, last
 
 try:
     reads = set(sys.argv[3].split())
-    a, b = load(sys.argv[1], reads), load(sys.argv[2], reads)
+    (a, la), (b, lb) = load(sys.argv[1], reads), load(sys.argv[2], reads)
 except OSError as e:
     print(e); sys.exit(2)
+# the run cutoff races with the bot's last exchange: commands at the final tick (the highest tick either journal reached) are not compared
+final = max(la, lb)
+na, nb = len(a), len(b)
+a = [c for c in a if c[0] < final]
+b = [c for c in b if c[0] < final]
 print("compare: COMMANDS ONLY (tick and command text; reply digests, checkpoints and read verbs ignored: %s)" % " ".join(sorted(reads)))
+print("compare: final tick %d ignored (%d commands in A, %d in B); compared up to the last full tick" % (final, na - len(a), nb - len(b)))
 if not a or not b:
     print("REFUSED: no command in %s (%d) or %s (%d): a run that never journaled proves nothing" % (sys.argv[1], len(a), sys.argv[2], len(b)))
     sys.exit(3)
@@ -73,7 +84,7 @@ for i in range(min(len(a), len(b))):
 if len(a) != len(b):
     print("REFUSED: one journal is a strict prefix of the other: equal for %d commands, the longer has %d more (the shorter run stopped early)" % (min(len(a), len(b)), abs(len(a) - len(b))))
     sys.exit(3)
-print("IDENTICAL: %d commands, last tick %d" % (len(a), a[-1][0]))
+print("IDENTICAL: %d commands, last compared tick %d (final tick %d ignored)" % (len(a), a[-1][0], final))
 PY
 }
 
