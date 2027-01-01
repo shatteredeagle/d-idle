@@ -15,7 +15,7 @@ ordinal: 69555000
 card: "pairrace"
 serves: "infra"
 no_milestone: "lab tooling, found in d4gate4 step 3"
-branch: agent/lab-cards-2027-01-01
+branch: agent/pairrace-fix
 lane: next
 verified: U
 result: "merged, not verified live: pair.sh READ_VERBS now masks `labels status` (a watch-feed poll whose tick races the bot commands); labels on/off/toggle stay compared; offline test pair_test.sh race-masked and labels-write-compared. Live same-binary pair x3 still to run by the lab lane."
