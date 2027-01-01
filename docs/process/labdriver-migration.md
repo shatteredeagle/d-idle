@@ -2,6 +2,8 @@
 
 > status: current (card labdriver2, 2026-12-10). Follows `docs/process/lab-driver.md` (the design; section 7 there is the short version of this page). Tags: V = ran in this card (unit tests with fakes, a read-only migrate against the real phase-2 dir), S = read from the old scripts, U = not run live.
 
+> 2027-01-01 (owner, Q16): the load1-below-14 start gate is a coordinator queue-stability default, not a rule for lab arms; lab arms have no load limit. Whether the code (`load_max`) changed is UNVERIFIED.
+
 Old driver: `phase2b.sh` (the worker host 4 slots plus one M4 slot) and the per-class M4 chains `wave13*.sh`, all scratch files under `~/.cache/earnedrun`. New: `tools/labdriver` (`labdriver.py run`).
 
 ## 1. Gap table (phase2b.sh and wave scripts against labdriver)
@@ -22,7 +24,7 @@ Old driver: `phase2b.sh` (the worker host 4 slots plus one M4 slot) and the per-
 | Labels and `summarize.sh` into `sum/<id>` for `compare.py` | results bound in `results.json` (`label` from `official`), `compare` reads it | covered. `sum/` is no longer written; the old `compare.py` keeps working on old rows only |
 | Adopt live jobs of an older driver (pid files) | `migrate` leaves live rows queued and lists them | by design: switch only when none is live (3.1) |
 | `ttlkills` and `ttlgiveup` state files | not imported | GAP CLOSED in `migrate` (`ttl_kills`, giveup; a row at 3 tries is giveup, as the old `next()` skipped it) |
-| Load gate < 14 | `load_max` | covered |
+| Load gate < 14 (superseded for lab arms, Q16) | `load_max` | covered |
 
 Not covered, on purpose: the old driver's TTL adoption (4 h, 14400 s) of runs started by `phase2.sh`; that case is gone once no pid file exists.
 

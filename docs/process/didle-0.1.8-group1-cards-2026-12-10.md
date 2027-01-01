@@ -2,6 +2,8 @@
 
 > status: current, docs only (card g1cards). Nothing was built, run or merged; every effort figure is the board's estimate (U). Classic 1.14d only. Consumer: the coordinator, who hands each card below to a worker. Owner decisions this rests on (memory `d2-018-release-split-decisions`, popup 2026-12-10): 0.1.8 = the board's Group 1 only, Go-only, config hash `bfaf8094fdc6` unchanged; Group 2 (cap table reorders, opener1) = 0.1.9; Council: REVISED by the owner after decomp74 (#2756, `docs/research/decomp74-act3-orb-2026-12-10.md`): do NOT leave after the first death; fix only the dead class-347 script and keep killing all three; andyarms and durielrow stay held.
 
+> History (2026-12-10). Window text (ADR 0027 as first written; ADR 0037 item 3 moved it to 00:00 to 08:30 unlimited) is superseded 2027-01-01 (owner): the worker host is open all day.
+
 Tags: **V run** / **V read** = game.exe code run or read, by the cited doc; **V tree** = I read the line on origin/main f70245953 today; **S** = another doc or card; **I** = my inference; **U** = not checked. Short names: BOARD `docs/process/didle-0.1.8-board-2026-12-10.md`; PLAN `docs/process/didle-0.1.8-plan.md`; RISK `docs/research/earned-run-risk-register-2026-12-10.md`; A4P `docs/research/act4-fix-plan-2026-12-10.md`; D67 `decomp67-act-hop`, D68 `decomp68-act3`, D72 `decomp72-act5-verify`, D73 `decomp73-act4-verify` (all `docs/research/*-2026-12-10.md`); CUT `docs/process/didle-cut-0.1.7-from-rc.md`; DIG `docs/process/ship-digest.md`.
 
 ## 0. Scope, rules every card carries

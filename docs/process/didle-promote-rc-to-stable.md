@@ -1,6 +1,9 @@
 # Promoting d.idle from preview (rc) to stable (checklist, 2026-12-10)
 
-> status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V lines, U = not shown. Target: classic 1.14d (no D2R facts). Owner decisions this rests on: `docs/self-update-didle.md` "Stable and rc" (D1, reversed for 0.1.6 on 2026-12-09), `docs/design/update-path-2026-12-08.md`.
+> status: mechanics reference. Note 2027-01-02: there is no tester channel, only the owner tests; the night window is superseded 2027-01-01; the rc channel is dropped (one stable channel). 0.1.7 stable was cut; the current cut list is cut-0.1.11-checklist.md. Historical plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V lines, U = not shown. Target: classic 1.14d (no D2R facts). Owner decisions this rests on: `docs/self-update-didle.md` "Stable and rc" (D1, reversed for 0.1.6 on 2026-12-09), `docs/design/update-path-2026-12-08.md`.
+
+> Q23 (owner 2027-01-02): DROP the rc channel; there is one stable channel. Release pages should say rc is being dropped; the plan card is with lane-ops, workflow changes are owner patch files. Until that lands, the rc text below describes today's release flow (decisions.md late-recorded 2026-12-27 line: option B, label "preview", wire value rc).
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01).
 
 ## 0. The key fact: 0.1.6 cannot be flipped, cut 0.1.7
 

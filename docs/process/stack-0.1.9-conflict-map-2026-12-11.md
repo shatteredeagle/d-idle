@@ -1,6 +1,8 @@
 # 0.1.9 stack: conflict map and resolution plan (2026-12-11)
 
-> status: plan, docs only. Companion to `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` (a doc that lives on a branch, not yet on main; its rehearsal predates the held Group 2 branches below). Tags: V = run or read this session (command named), S = from a held-patch README or a doc, U = judgement or not run. Classic 1.14d; nothing here is D2R. Nothing was committed to a held branch, nothing was pushed or queued; all merge rehearsal happened in throwaway detached worktrees (deleted).
+> status: plan, docs only. Companion to `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` (its rehearsal predates the held Group 2 branches below). Tags: V = run or read this session (command named), S = from a held-patch README or a doc, U = judgement or not run. Classic 1.14d; nothing here is D2R. Nothing was committed to a held branch, nothing was pushed or queued; all merge rehearsal happened in throwaway detached worktrees (deleted).
+
+> status: HISTORY. The 0.1.9 stack shipped 2026-12-14. The merc question of 3.3 is decided for the free Rogue by ADR 0039 (no claim-order wait: DROP the `rogueGate` case); paid hire, revive and merc consolidation remain OPEN (Q11).
 
 Base: `origin/main` at `a16d7dab0` (V `git rev-parse`), `effcfg --app` hash `bfaf8094fdc6` (V, run on that commit). That is also the 0.1.8 hash, so Group 1 (hash-neutral) is assumed to be on main or landing first; `w-dualwield` is already an ancestor of main (V `merge-base --is-ancestor`).
 

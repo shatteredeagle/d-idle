@@ -27,7 +27,7 @@ Chosen: A.
 ## Consequences
 
 * d2dmesh and stream-grid are parked until M3 (deferred, OWNERS lines removed); the livestream keeps running as is.
-* "Needs a G1/G2 check" notes are dropped: Game.exe is frozen, verify on d2d or tag U.
+* "Needs a G1/G2 check" notes are dropped: Game.exe is frozen, verify on d2d or tag U. (G1 and G2 here are the retired Game.exe soak names, ADR 0013.)
 * d2d-container-soak is deferred until the licence decision (ADR 0010) so it holds no slot.
 * D3 buy order (potions first up to 3, then a Town Portal scroll only with gold >= scroll plus 2 potions) and the D4 gems rule (sell chipped and flawed before the Cube, keep better gems and every rune) are carried by cards m1-audittests and m1-loot.
 * D5: a late baseline from a ledgered cheat-levelled clvl 12 throwaway, for XP/h and kills/h only (card m2-latebase).

@@ -1,6 +1,8 @@
 # Lab routing: which job goes where (card venuslab, 2026-12-05)
 
-> status: current. Owner request 2026-12-05: the desktop worker ran at load 49 on 16 cores with 15 agents, so lab work moves to the Windows PC, the Mac minis and the builder container. Tags V (run in this card), S (read in code or docs), U (not run). Hosts are roles; names are in `labrun hosts` and in the env files (`~/.config/d2lab/labmac.env`, `~/.config/d2lab/labwin.env`), never in the repo.
+> status: point-in-time (2026-12-05), see the banner below. Owner request 2026-12-05: the desktop worker ran at load 49 on 16 cores with 15 agents, so lab work moves to the Windows PC, the Mac minis and the builder container. Tags V (run in this card), S (read in code or docs), U (not run). Hosts are roles; names are in `labrun hosts` and in the env files (`~/.config/d2lab/labmac.env`, `~/.config/d2lab/labwin.env`), never in the repo.
+
+> Overtaken 2027-01-01 (owner, decisions.md section 2027-01-01, questions 2 and 16): the worker host is open all day with full resources; the 'never' and 'last' choices for the desktop worker and the load-49 premise are history. Placement is the coordinator's; new lab compute goes through the Orrery `lab` command. The Mac, builder and Windows-PC owner-guard rules below still apply.
 
 ## One page for agents
 

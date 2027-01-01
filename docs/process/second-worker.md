@@ -1,6 +1,7 @@
 # The second worker host for survival waves and Proving Ground
 
-> status: partly superseded 2026-11-24 ([ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md) amended: per-package Go tests and builds at nice 19 are allowed on the second worker at any hour; this page's heavy-run rules stay the night window 23:00 to 07:00 EST). (2026-11-20). The user allows the second worker for heavy d.idle work until 9 am EST on 2026-11-20 only; after that stop and clean up (section 6). It is also the user's desktop and runs the sandbox container `d2play-20261108` (hero, ports 8891 and 8892): never stop, restart or modify that container, its image, overlays, ports or data, never take screenshots of the desktop, never search from `/` or `/mnt`.
+> status: HISTORY (2026-11-20 setup). Partly superseded 2026-11-24 by ADR 0027 and entirely for hours and load by the 2027-01-01 owner decision (the sandbox-container protection rule stays). Older wording follows: partly superseded 2026-11-24 ([ADR 0027](../adr/0027-proving-ground-gate-and-night-window.md) amended: per-package Go tests and builds at nice 19 are allowed on the second worker at any hour; this page's heavy-run rules stay the night window 23:00 to 07:00 EST). (2026-11-20). The user allows the second worker for heavy d.idle work until 9 am EST on 2026-11-20 only; after that stop and clean up (section 6). It is also the user's desktop and runs the sandbox container `d2play-20261108` (hero, ports 8891 and 8892): never stop, restart or modify that container, its image, overlays, ports or data, never take screenshots of the desktop, never search from `/` or `/mnt`.
+> Superseded 2027-01-01 (owner): the worker host is open all day; lab work runs hidden at nice 19 through any load and stops only for a Steam game or the owner at the desktop (docs/decisions.md section 2027-01-01). The 23:00 to 07:00 window, the 3-run cap, the 2026-11-20 end date and load text below is history.
 
 `W2` below is the ssh name of the second worker host (the user's desktop machine, the one `labrun hosts` lists with 16 cores and a GPU); `W2NAME` is its labrun name. Set both in your shell first.
 
@@ -67,6 +68,6 @@ ssh $W2 'cd ~/d2lod-w2-work/repo && export PG_DIR=~/d2lod-w2-work/pg PG_D2D_BIN=
 ## 6. Cleanup and the window
 
 - Every process goes through `tools/agentrun.sh <agent> --ttl ...`; before you report: `ssh $W2 'cd ~/d2lod-w2-work/repo && tools/agentreap.sh <agent> && tools/agentreap.sh --list'` (the list must hold none of yours). Never `pkill` or `killall`, never kill a pid you did not start.
-- Capacity: `tools/capacity.sh` hangs; use `labrun $W2NAME -- top -bn2 -d1` (idle plus nice at least 25 percent), keep to 3 concurrent runs in total across agents, `nice -n 19`.
+- Capacity (a machine guard, not a load policy; owner Q16): `tools/capacity.sh` hangs; use `labrun $W2NAME -- top -bn2 -d1` (idle plus nice at least 25 percent), keep to 3 concurrent runs in total across agents, `nice -n 19`.
 - After 9 am EST on 2026-11-20 start nothing new. Optional removal of this setup: `rm -rf ~/d2lod-w2-work ~/d2d-lab/w2wave` (both are ours only; the bulky per-run `data-*` dirs of finished waves can go first).
 - Do not use the second worker's `~/d2d-lab/survab*`, `survtune*` or `fork/` for new runs: they are old work dirs of earlier waves.

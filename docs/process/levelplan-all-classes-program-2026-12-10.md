@@ -2,6 +2,8 @@
 
 > status: plan, docs only, nothing run, no data changed. Tags: V = read in a file this run (named), S = from a doc of ours (named), U = estimate or judgement, not verified. Target classic 1.14d. Inputs: docs/research/levelplan-sources-2026-12-10.md (branch agent/lpsources, #2798, not on main when this was written), barb-level-plan-proposal and barb-sololeveling-read, class-audit-{amazon,assassin,barbarian,druid,necromancer}, past-clvl30-continuation, skillcap-paladin-sorc, decomp71-skill-cap (all docs/research, 2026-12-10). The Barbarian spec of the barbspec agent has not landed (V: only docs/process/barbarian-support.md exists in that worktree); this doc uses the proposal instead.
 
+> status: plan, superseded in part: class order by the owner order of 2026-12-15 and the per-act rule of 2027-01-01; the Barbarian rows by the 2026-12-20 SoloLeveling decision and audit Q4. Use as the data-work inventory only.
+
 ## 0. Starting point (V unless noted; all from the lpsources doc, sections 1 to 3)
 
 - Only the Paladin row of `internal/plandata/levelplan-normal.json` is `active:true`. Every other class has an inactive review row of 15 or 16 slices.

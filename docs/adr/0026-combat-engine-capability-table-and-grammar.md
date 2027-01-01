@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; item 6 (expectation breaker) superseded 2026-11-29 by the owner: no automatic skill skipping; items 8 and 12 user looks dismissed by ADR 0031; item 9 (Whirlwind and forms parked until A6 to A8 verdicts) status UNVERIFIED (docs/live-checks.md TASK-1105, TASK-1127 drive Whirlwind)
 date: 2026-11-21
 decision-makers: user (popups, Fable review 2026-11-21, combat engine)
 ---

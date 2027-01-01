@@ -1,6 +1,8 @@
 # ghmac: build the Mac window (job ui-mac) on a hosted macos-15 runner (2026-12-27)
 
-> status: prepared for the owner. Nothing under `.github/` is edited on this branch (workflow files are applied by the owner). The exact change is `docs/process/ghmac-ui-mac.patch`. Nothing was dispatched, no tag was created. Tags: V = verified (file:line of the branch tip, or a read-only `gh` call), S = secondary, U = unverified (needs the first hosted run).
+> Original status (before it was applied): prepared for the owner. Nothing under `.github/` is edited on this branch (workflow files are applied by the owner). The exact change is `docs/process/ghmac-ui-mac.patch`. Nothing was dispatched, no tag was created. Tags: V = verified (file:line of the branch tip, or a read-only `gh` call), S = secondary, U = unverified (needs the first hosted run).
+
+> status: APPLIED (owner, #30, 6a6cc669f3). Kept as the record; the patch files are history.
 
 ## 1. What the patch changes (V: `git apply --check docs/process/ghmac-ui-mac.patch` is clean, YAML of the patched copy parses)
 1. `runs-on: [self-hosted, macOS, ARM64, labmac]` becomes `runs-on: macos-15` (workflow line 984). Same label as `mac`, `mac-sign` and `ffmpeg-mac` (lines 99, 312, 1057).

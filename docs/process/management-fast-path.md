@@ -69,7 +69,7 @@ Latency target: equip, unequip, drop, identify in the field under 2 s from the t
 - A pack move request (pack-to-pack) in the desk; the buy and sell verbs (agent/verbs2); a viewer status for the Inventory sheet's recall (only the Vault sheet has the button).
 - `ui.managementFast` stays 0 everywhere; the user turns it on in the sandbox.
 
-## 6. Live checklist (lab slot, hidden instance or the builder, nice 19, CHEATED setup = mechanics only)
+## 6. Live checklist (lab slot, hidden instance or the builder, nice 19; impossible or handed-over setup = mechanics only, a clean run on a realistic generated setup is evidence for what the scenario measures)
 
 1. Fork build advertising `input.item-equip`, `input.item-identify`, `input.item-drop` (or the lab names). Start the bot with `ui.managementFast=1`.
 2. RED first: knob 0, field fight, tap Equip on a pack upgrade: expect the queue answer (`how: queue`) and a delay above 2 s in a fight.

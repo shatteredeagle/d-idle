@@ -2,6 +2,8 @@
 
 > status: plan, docs only (card stack19c). Extends `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` (resolution recipes live in the first map, `stack-0.1.9-conflict-map-2026-12-11.md`, sections 3 to 6). Tags: V = command run this session, S = held-patch README or queue note, U = judgement or not run. Classic 1.14d; nothing is D2R. No build, test or live run was done; nothing here was committed to a held branch.
 
+> status: HISTORY. The 0.1.9 stack shipped 2026-12-14. The merc question of 3.3 is decided for the free Rogue by ADR 0039 (no claim-order wait: DROP the `rogueGate` case); paid hire, revive and merc consolidation remain OPEN (Q11).
+
 Base: `origin/main` at `f69e8faa7` (V). `effcfg --app` hash on main was `bfaf8094fdc6` in the 11b map (S; not re-measured here, the quiet rule forbids a build).
 
 ## 1. Members
@@ -65,7 +67,7 @@ Which links of `bfaf8094fdc6 -> 3b452674f857 -> dd9bc140ec0c -> a147ba897d0b -> 
 
 Rules (S `docs/process/run-labels.md`): Earned needs a fresh-created hero or an EARNED-chain save, no premade item set, `resource.gearDecisions` 1 and `leveler.gearScore` 1, zero writes after the start, a registered seed, a clean tree on main. A hash change retires earlier evidence (ADR 0037 freeze, S 11b map), so recert rows are per final hash.
 
-How the stack is proven: `docs/process/recert-plan-0.1.9-2026-12-12.md` (queued as `agent/recert19`, #3066; not on main yet, S).
+How the stack is proven: `docs/process/recert-plan-0.1.9-2026-12-12.md` (queued as `agent/recert19`, #3066; S).
 
 Night order (S queue 23:05): night 1 is the Paladin probe for 0.1.8 (seeds 6100-6105, 6 slots). The 0.1.9 recerts follow only after the stack lands and the hash is measured.
 
