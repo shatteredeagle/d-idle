@@ -30,6 +30,7 @@ owns:
   - "tools/night.sh"
   - "tools/night_test.sh"
   - "tools/night-precheck.sh"
+  - "tools/night-precheck_test.sh"
   - "docs/process/pg-ops-pgnightly.md"
 exclusive: []
 contracts: []
