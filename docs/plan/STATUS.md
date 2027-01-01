@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
+- 9622edf374 12-31 19:42 `Merge branch 'main' into bossaura` (-)
 - 965e4ec511 12-31 19:28 `Merge agent/immcap: Merge branch 'main' into immcap` (immcap)
 - 95284b246c 12-31 19:26 `Merge branch 'main' into immcap` (-)
 - ffd17889f4 12-31 19:15 `Merge agent/rowdesign3: Merge branch 'main' into rowdesign3` (rowdesign3)
@@ -431,6 +433,4 @@
 - c8290e7675 12-31 18:49 `Merge branch 'main' into barbmana2` (-)
 - 84d91422cc 12-31 18:31 `barbmana2: merge origin/main` (-)
 - 1b4d054269 12-31 18:31 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
-- 375270d76e 12-31 18:30 `Merge branch 'main' into bandhealth` (-)
-- 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
 <!-- statusgen:end -->

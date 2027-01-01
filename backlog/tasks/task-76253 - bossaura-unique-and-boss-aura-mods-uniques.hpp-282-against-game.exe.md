@@ -1,7 +1,7 @@
 ---
 id: TASK-76253
 title: 'bossaura: unique and boss aura mods (uniques.hpp:282) against game.exe'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T21:26:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/boss-aura-mods-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 00:42'
 ---
 
 ## Description
