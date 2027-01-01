@@ -68,6 +68,8 @@ From the go-live step, leakcheck SHALL run with `-mode fail` in CI and `tools/pr
 ### Requirement: Blizzard-derived data is never committed
 No game data, extracted tables or Blizzard-derived content (including gear tables) SHALL be committed to any repo or image; such data is extracted at setup from the user's own game files into a gitignored location. Source: docs/adr/0010-licence-same-as-d2d.md; docs/licensing.md; docs/process/public-split.md.
 
+> Note 2027-01-02 (owner, Q21): no art extracted from the game files is in release downloads either; art is read at runtime from the user's own local game data only (decisions.md 2026-12-16 art rule). What shows as a placeholder when game data is missing stays open. Prose note only.
+
 #### Scenario: Setup on a fresh clone
 - **WHEN** a user follows the setup steps with their own game files
 - **THEN** the tables are created locally and `git status` shows no new tracked file
