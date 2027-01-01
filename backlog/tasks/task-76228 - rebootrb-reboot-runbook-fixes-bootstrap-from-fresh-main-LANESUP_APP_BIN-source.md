@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 69409000
 card: "rebootrb"
+serves: "infra"
 branch: agent/rebootrb
 no_milestone: "ops process fix"
 lane: next
@@ -22,6 +23,10 @@ owns:
   - "local.env.example"
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
+  - "docs/process/reboot-runbook.md"
+  - "tools/lanes/bootstrap.sh"
+  - "tools/lanes/bootstrap_test.sh"
+  - "backlog/tasks/task-76252 - rebootrb2-reboot-runbook-cheat-sheet-runs-from-the-coordinator-worktree-names-LANESUP_COORD_DIR-and-LANESUP_APP_BIN.md"
 exclusive: []
 contracts: []
 result: "No bootstrap.sh exists; runbook section added (fresh worktree, fetch first). supervise.sh now also reads LANESUP_APP_BIN from the coordinator checkout's local.env; local.env.example names it. Offline verified, not verified on a real reboot."
