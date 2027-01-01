@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/merc"
 )
@@ -152,91 +151,26 @@ func TestMercPotionVerbFailureBacksOff(t *testing.T) {
 	}
 }
 
-// The crowd of TestSafetyCrowdFromSnapshot at full life: the ordinary rule says nothing, with the merc down the
-// character leaves by portal.
-func TestSafetyCrowdWithMercDownLeaves(t *testing.T) {
-	h, buf, st := mercHarness(t, merc.MercState{Known: true, Owned: true, Alive: true, LifePct: 100})
-	h.f.e.Tune.Combat.CrowdAdjacent = 3
-	h.s.stock(itHP1, 0, 3)
-	for i := 0; i < 9; i++ {
-		h.s.addMon(uint32(10+i), clsFallen, 105+float64(i%3), 98+float64(i%5), 30, 5, 5)
-	}
-	snap, _ := h.s.snapshot()
-	if a := h.f.Safety(snap); a != SafetyNone {
-		t.Fatalf("merc alive, full life: %v", a)
-	}
-	st.Alive, st.LifePct = false, 0
-	if a := h.f.Safety(snap); a != TownPortal {
-		t.Fatalf("merc down: %v", a)
-	}
-	h.f.Safety(snap)
-	if n := strings.Count(buf.String(), "merc: down in a crowd, leaving"); n != 1 {
-		t.Errorf("%d log lines for two ticks, want 1\n%s", n, buf)
-	}
-	h.f.MercState = nil
-	if a := h.f.Safety(snap); a != SafetyNone {
-		t.Errorf("rule off: %v", a)
-	}
-	*st = merc.MercState{Known: true} // no merc owned: nothing to leave behind
-	h.f.MercState = func() (merc.MercState, error) { return *st, nil }
-	if a := h.f.Safety(snap); a != SafetyNone {
-		t.Errorf("no merc owned: %v", a)
-	}
-}
-
-// RunnerGuard interplay: a retreat is a walk away, which a close runner makes pointless, so the fight goes on.
-func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
-	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Run: 3, Killable: true}}}
-	snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5},
-		Monsters: []d2.Unit{{ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}}}
-	down := merc.MercState{Known: true, Owned: true}
-	{
-		h, _, _ := mercHarness(t, down)
-		h.f.SetCatalog(cat)
-		in := crowdIn(100, 8, 0, func(i *SafetyInput) { i.HasPortal = false })
-		if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
-			t.Errorf("runner guard: %v want SafetyNone", got)
-		}
-	}
-	// a portal is not a walk: it is taken even with a runner close
-	h, _, _ := mercHarness(t, down)
-	h.f.SetCatalog(cat)
-	if got := h.f.mercDownLeave(snap, crowdIn(100, 8, 0, nil)); got != TownPortal {
-		t.Errorf("portal with a runner close: %v", got)
-	}
-	// surrounded: the cast would fail, so no portal (retreat or fight)
-	if got := h.f.mercDownLeave(snap, crowdIn(100, 8, 3, func(i *SafetyInput) { i.CanRetreat = false })); got != SafetyNone {
-		t.Errorf("surrounded: %v", got)
-	}
-}
-
-// Card mercchores: the merc-down leave is offered at most once per merc.leaveGapSec (5 s, Kolbot's mid-fight merc trip
-// rate), and never while a boss script switched the merc watch off (Andariel). The rule reads no class: a melee and a
-// caster hero get the same answers.
-func TestMercDownLeaveGapAndWatchOff(t *testing.T) {
-	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		t.Run(class.String(), func(t *testing.T) {
+// Card mercchurn: a dead merc does not change the crowd rule (the merc-down leave rule is gone). A dead merc, a crowd
+// and full life with a full belt gives no town portal, with the global crowd size (8) and with the Barbarian profile's
+// (4); the crowd rule itself (crowd_test.go) still portals at its own line.
+func TestDeadMercNoPortalAtFullLife(t *testing.T) {
+	for _, c := range []struct {
+		name   string
+		crowdN int
+		mons   int
+	}{{"global crowdN 8", 8, 9}, {"profile crowdN 4", 4, 5}} {
+		t.Run(c.name, func(t *testing.T) {
 			h, _, _ := mercHarness(t, merc.MercState{Known: true, Owned: true})
-			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class}}
-			in := crowdIn(100, 8, 0, nil)
-			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
-				t.Fatalf("first: %v", got)
+			h.f.e.Tune.Combat.CrowdAdjacent = 3
+			h.f.e.Tune.Combat.CrowdN = c.crowdN
+			h.s.stock(itHP1, 0, 3)
+			for i := 0; i < c.mons; i++ {
+				h.s.addMon(uint32(10+i), clsFallen, 105+float64(i%3), 98+float64(i%5), 30, 5, 5)
 			}
-			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
-				t.Fatalf("inside the gap: %v", got)
-			}
-			h.f.e.Clock.Sleep(time.Duration(h.f.e.Tune.Merc.LeaveGapSec)*time.Second + time.Millisecond)
-			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
-				t.Fatalf("after the gap: %v", got)
-			}
-			h.f.SetMercWatch(false)
-			h.f.e.Clock.Sleep(time.Minute)
-			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
-				t.Fatalf("watch off: %v", got)
-			}
-			h.f.SetMercWatch(true)
-			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
-				t.Fatalf("watch back on: %v", got)
+			snap, _ := h.s.snapshot()
+			if a := h.f.Safety(snap); a != SafetyNone {
+				t.Fatalf("merc dead, full life, full belt: %v", a)
 			}
 		})
 	}
@@ -431,30 +365,6 @@ func TestGiveMercAntidotesFreesColumn(t *testing.T) {
 			h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
 			if got := h.f.GiveMercAntidotes(1); got != 0 || len(ds.belts) != 0 || len(ds.puts) != 0 || !strings.Contains(buf.String(), "no belt column to free") {
 				t.Errorf("gave %d belts %v puts %v\n%s", got, ds.belts, ds.puts, buf)
-			}
-		})
-	}
-}
-
-// Card mercbroke: with a dead merc of known level the crowd leave needs the gold for the revive (merc.ReviveNeed, carried
-// plus stash); a broke hero fights on instead of burning the only scroll. Melee and caster alike: the rule reads no class.
-func TestMercDownLeaveNeedsReviveGold(t *testing.T) {
-	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
-		t.Run(class.String(), func(t *testing.T) {
-			h, buf, _ := mercHarness(t, merc.MercState{Known: true, Owned: true, Level: 20})
-			in := crowdIn(100, 8, 0, nil)
-			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class, Level: 20, Gold: 36}}
-			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
-				t.Fatalf("broke: %v", got)
-			}
-			h.f.mercDownLeave(snap, in)
-			if n := strings.Count(buf.String(), "not leaving: revive unaffordable gold=36"); n != 1 {
-				t.Errorf("%d skip log lines for two ticks, want 1\n%s", n, buf)
-			}
-			need, _, _ := h.f.mercUnaffordable(snap, merc.MercState{Level: 20})
-			snap.Player.Gold, snap.Player.StashGold = need-5, 10 // stash counts
-			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
-				t.Fatalf("affordable: %v", got)
 			}
 		})
 	}
