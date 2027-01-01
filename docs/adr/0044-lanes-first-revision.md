@@ -5,13 +5,13 @@ decision-makers: user
 ---
 # 0044: Lanes, first revision: work is split by path into session lanes
 
-> Acceptance and later changes: docs/decisions.md section 2027-01-01 (review question 4); the session lane list below (four lanes) was extended 2026-12-17 to ops and decomp and split by ADR 0045; decision lines may be appended to docs/decisions.md by the coordinator without an allow-adr card since 2027-01-01 (AGENTS.md guard rule).
+> Acceptance and later changes: docs/decisions.md section 2027-01-01 (review question 4); the session lane list below (four lanes) was extended 2026-12-17 to ops and decomp and split by ADR 0045; decision lines may be appended to docs/decisions.md by the coordinator without an allow-adr card since 2027-01-01 (AGENTS.md guard rule). Items 1 and 8 are overtaken (the 2026-12-17 pilot GO, AGENTS.md Lanes); the Rollback section is history.
 
 > Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner decision 2026-12-14 and the ui pilot GO of 2026-12-17). Was `proposed`.
 
 > Amended 2026-12-20 by [ADR 0045](0045-bot-lane-split.md): the bot lane splits into bot (campaign and orchestration) and hero (combat and economy).
 
-Source: owner, 2026-12-14 (V, relayed by the coordinator): popup answers to the twelve questions of [the lanes proposal](../research/lanes-proposal-2026-12-14.md), a one-by-one review the same day (eleven kept, one changed), and approval of the drafted index lines as written ([draft](../research/lanes-decisions-lines-draft-2026-12-14.md)). The owner's words for the whole: a FIRST REVISION, NOT PERMANENT. This ADR carries decisions 1, 3, 5, 7, 8, 11 and 12; decisions 2, 4, 6, 9 and 10 are index lines in [decisions.md](../decisions.md) only. Status stays `proposed` until the ui pilot record (card uipilot, `docs/probes/lane-pilot-ui.md`) exists; the record's go or no-go decides whether it becomes `accepted` or is amended.
+(History: accepted 2027-01-01, see the banner; the earlier "Status stays proposed" wording below is superseded.) Source: owner, 2026-12-14 (V, relayed by the coordinator): popup answers to the twelve questions of [the lanes proposal](../research/lanes-proposal-2026-12-14.md), a one-by-one review the same day (eleven kept, one changed), and approval of the drafted index lines as written ([draft](../research/lanes-decisions-lines-draft-2026-12-14.md)). The owner's words for the whole: a FIRST REVISION, NOT PERMANENT. This ADR carries decisions 1, 3, 5, 7, 8, 11 and 12; decisions 2, 4, 6, 9 and 10 are index lines in [decisions.md](../decisions.md) only. Status stays `proposed` until the ui pilot record (card uipilot, `docs/probes/lane-pilot-ui.md`) exists; the record's go or no-go decides whether it becomes `accepted` or is amended.
 
 ## Context
 

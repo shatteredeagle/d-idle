@@ -1,6 +1,6 @@
 # Architecture decision records
 
-MADR-style, one file per decision the user made or the project depends on; this file is the complete status list; `docs/decisions.md` carries the dated decisions and a partial index. The `status:` line in each ADR is free text and this README wins where they differ. New record: copy the newest file, next number, never reuse a number, mark superseded ones instead of deleting.
+MADR-style, one file per decision the user made or the project depends on; this file is the complete status list; `docs/decisions.md` carries the dated decisions and a partial index. `decision-makers: user` in ADRs 0029 to 0034 and `owner` elsewhere name the same person. The `status:` line in each ADR is free text and this README wins where they differ. New record: copy the newest file, next number, never reuse a number, mark superseded ones instead of deleting.
 
 - [0001](0001-container-end-goal-native-dev.md): accepted 2026-10-29, partly superseded by 0015 (container deferral lifted for the tester build by 0017 D3), end goal amended by 0032 (the container is a second packaging; native on the worker host stays the dev path)
 - [0002](0002-d2d-primary-backend-gated.md): superseded by 0009 (2026-10-30)
@@ -40,7 +40,7 @@ MADR-style, one file per decision the user made or the project depends on; this 
 - [0036](0036-idle-vs-play-balance.md): accepted 2026-12-09 (grill 0006: the agency contract, the hero survives on its own, the choices are the player's until earned; amended by 0039, 0040 and 0046, item 6 cap now 30 minutes)
 - [0037](0037-release-gates-and-night-window.md): accepted 2026-12-10 (release soak gates; its item 3, the night window, is superseded 2027-01-01 by the open-all-day worker host rule)
 - [0038](0038-flutter-second-toolchain.md): accepted 2026-12-12 (Dart and Flutter under ui/ only; amended by 0043)
-- [0039](0039-free-rogue-auto-claim.md): accepted 2027-01-01 (was proposed 2026-12-14; owner popup: the untended hero claims the free Rogue; paid hire and revive stay the player's; amends 0036 item 1)
+- [0039](0039-free-rogue-auto-claim.md): accepted 2027-01-01 (was proposed 2026-12-14; owner popup: the untended hero claims the free Rogue; paid hire and revive stay the player's; clarifies 0036 item 1)
 - [0040](0040-quest-auto-start-at-andariel.md): accepted 2026-12-27 (was proposed 2026-12-14; owner popup: quest auto-start unlocks at the Andariel kill on Normal; amends 0036 item 5)
 - [0041](0041-play-time-cap-ab.md): superseded by the 2026-12-27 play-time cap decision and 0046 (was proposed 2026-12-14; owner popup: play-time cap A/B in the tester evening, 60 minutes against 8 to 12 hours; refines 0036 item 6)
 - [0042](0042-softcore-boss-room-reflex.md): accepted 2027-01-01 (was proposed 2026-12-14; owner popup: softcore boss-room reflex potion, portal, then accept the death; mode-keyed, applies 0035)
