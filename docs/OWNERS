@@ -128,18 +128,25 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
 backlog/tasks  user  playsession4h
+backlog/tasks/  credit-runner  auralab
 backlog/tasks/  credit-runner  cfgautopin
+backlog/tasks/  credit-runner  critd1lab
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  queuespeedflags
+backlog/tasks/  credit-runner  strafeammolab
+backlog/tasks/  credit-runner  tunesheet
+backlog/tasks/  credit-runner  umblastlab
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
 backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md  credit-runner  classchain
 backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md  credit-runner  classchain
 backlog/tasks/task-75316 - slstat-arms-SoloLeveling-stat-order-as-a-paired-arm-per-class.md  credit-runner  classchain
 backlog/tasks/task-75317 - slmerc-arm-Act-1-merc-with-and-without-the-free-Rogue-no-default-change.md  credit-runner  classchain
 backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst.md  credit-runner  classchain
+backlog/tasks/task-76260*.md  credit-runner  rowdesign
+backlog/tasks/task-76263*  credit-runner  riskmapapply2
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -153,8 +160,11 @@ cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2scenario/  credit-runner  jnllean-lab
+cmd/d2scenario/body.go  credit-runner  corpsebody
+cmd/d2scenario/body_test.go  credit-runner  corpsebody
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
+cmd/d2scenario/run.go  credit-runner  corpsebody
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
@@ -186,12 +196,12 @@ deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/MILESTONES.md  credit-runner  ammoexitreview
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
 docs/ci.md  credit-runner  uici-required
-docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decomp-queue.md  credit-runner  riskmapapply2
 docs/design/playcap-unlock-rows-2026-12-27.md  credit-runner  playcapunlock
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
@@ -200,6 +210,7 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
+docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
@@ -226,6 +237,7 @@ docs/probes/snapkeep-promote-gap-2026-12-28.md  credit-runner  snapkeep3
 docs/probes/sorcexp-2026-12-20.md  credit-runner  sorcexp
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/timedstate-r4-live-2026-12-23.md  live-agent  r4taunt
+docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc
@@ -233,11 +245,20 @@ docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
+docs/research/aura-pick-result.md  credit-runner  auralab
+docs/research/d2d-fidelity-riskmap.md  credit-runner  riskmapapply2
+docs/research/decomp-row27-trace.md  credit-runner  riskmapapply2
+docs/research/fidelity-matrix.md  credit-runner  riskmapapply2
+docs/research/monster-record-seedstep-d1-trace.md  credit-runner  critd1lab
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
+docs/research/shrine-trace.md  credit-runner  riskmapapply2
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
 docs/research/threatobs-refusals-2026-12-25.md  credit-runner  threatobsdoc
+docs/sme/d2decomped-findings-2.md  credit-runner  riskmapapply2
 docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
+docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  riskmapapply2
+docs/upstream/pack-inventory-2026-12-17.md  credit-runner  riskmapapply2
 docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
 internal/admit/admit_test.go  live-agent  cave1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
@@ -264,6 +285,7 @@ internal/bot/bossretreat_proposal.md  credit-runner  bossretreatgame
 internal/bot/broke.go  credit-runner  brokenoportal
 internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/corpsegate_test.go  credit-runner  corpseretry2
+internal/bot/corpseretryheal_test.go  credit-runner  corpseretry2
 internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/death.go  credit-runner  corpseretry2
 internal/bot/death_test.go  credit-runner  corpseretry2
@@ -294,6 +316,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguard.go  credit-runner  portalcast
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
@@ -308,8 +331,11 @@ internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
 internal/combat/fight.go  credit-runner  missiledodgeretire
+internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
+internal/combat/leavefalllog_test.go  credit-runner  leavefall2
 internal/combat/portalverb.go  credit-runner  portalio
+internal/combat/safety.go  credit-runner  leavefall2
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/classtraits.go  credit-runner  archetypesrc
@@ -425,12 +451,18 @@ internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/bodydeath.go  credit-runner  corpsebody
+internal/scenario/bodydeath_test.go  credit-runner  corpsebody
+internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
+internal/scenario/scenario.go  credit-runner  corpsebody
+internal/scenario/setup.go  credit-runner  corpsebody
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
@@ -466,11 +498,15 @@ tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
 tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells
 tools/emu/act5ai_cells.py  credit-runner  act5ai-cells
 tools/emu/act5ai_cells.sh  credit-runner  act5ai-cells
+tools/emu/critd1_seedstep.py  credit-runner  critd1lab
 tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
+tools/emu/sk_ammo.py  credit-runner  strafeammolab
 tools/emu/taunt_r4.py  credit-runner  taunt-r4
 tools/emu/taunt_r4.sh  credit-runner  taunt-r4
+tools/emu/um50_blast.py  credit-runner  umblastlab
+tools/emu/umod_aura_pick.py  credit-runner  auralab
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive
@@ -499,6 +535,7 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  akararow
@@ -507,6 +544,7 @@ tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
 tools/provingground/scenarios/board.json  credit-runner  rowround5
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
+tools/provingground/scenarios/corpse.json  credit-runner  corpsebody
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
 tools/provingground/scenarios/corpse.json  credit-runner  rowround5
@@ -533,6 +571,7 @@ tools/provingground/scenarios/tiers.json  credit-runner  pgscen
 tools/provingground/sidecar/start.sh  credit-runner  sidecarreap
 tools/provingground/sidecar/test_sidecar.py  credit-runner  sidecarreap
 tools/provingground/sidecar/wire.sh  credit-runner  sidecarreap
+tools/rowmetrics  credit-runner  admissionscript
 ui/lib/data/  credit-runner  uiclient
 ui/lib/panels/vault.dart  credit-runner  vaulttips
 ui/test/api_client_test.dart  credit-runner  uiclient

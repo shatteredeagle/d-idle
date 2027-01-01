@@ -146,7 +146,7 @@ func PlanFor(c d2.Class, level int) BeltPlan {
 	if p.PrefTier > p.MaxTier {
 		p.PrefTier = p.MaxTier
 	}
-	p.Cols = colsForNeed(ManaNeed(c), level)
+	p.Cols = colsForNeed(c.ManaNeedAt(level), level)
 	return p
 }
 

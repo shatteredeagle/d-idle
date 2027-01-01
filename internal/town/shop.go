@@ -255,6 +255,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	band := t.plan(s.Player)
 	bs := belt.Read(t.e.Data, s.Inventory)
 	want := t.potionsWanted(s)
+	t.manaWanted = t.manaWanted || want[belt.MP] > 0 // before any shrink below: logManaTrip counts only visits that wanted mana
 	if floor > 0 {
 		want[belt.HP] = max(min(want[belt.HP]+want[belt.RV], floor-bs.Count[belt.HP]-belt.PackCount(t.e.Data, s.Inventory, belt.HP)), 0)
 		// A caster keeps a small mana reserve even while recovering: without it a broke Sorceress had no way to fight
@@ -273,7 +274,11 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		}
 		want[belt.MP] = max(min(want[belt.MP], left), 0)
 	}
-	if t.manaHealDue && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana && !t.kitAsksMana(s.Player) {
+	mpCarried := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP) - boughtMana(rep.Bought) // at the start of the visit: the kit pass may have bought some already
+	// A caster (mana need 2 or more, from the class or build table) with no mana potion at all came for mana, so the
+	// shrink does not apply: an empty-belt trip (beltTrigger) must stock the plan, not the two-potion field floor, or
+	// the next fight empties it again and the hero is back in town (card manatrip2: trips per vh 2 to 4 times the old pin).
+	if t.manaHealDue && (mpCarried > 0 || resource.ManaNeedFor(s.Player.Class, t.build) < 2) && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana && !t.kitAsksMana(s.Player) {
 		// The free heal just refilled the mana pool: the town top-up shrinks to the field floor (the belt keeps MPFirst
 		// mana potions for fights). Narrowest reading of L1; the belt plan's numbers are untouched. Not from the kit
 		// gate level for a caster: the boss kit gate reads belt mana, and the shrunk visit left it at 2 of 4 (manafull).
@@ -289,7 +294,7 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	// HPFirst. The need comes from resource.ManaNeedFor (the build, else the class), the belt columns from the plan: a build without a mana column has
 	// want[MP] == 0 and shops exactly as before.
 	r := t.e.Tune.Resource
-	manaNeed := resource.ManaNeedFor(s.Player.Class, t.build)
+	manaNeed := resource.ManaNeedAtLevel(s.Player.Class, t.build, s.Player.Level)
 	caster := manaNeed >= 2
 	hpHave := bs.Count[belt.HP] + bs.Count[belt.RV] + belt.PackCount(t.e.Data, s.Inventory, belt.HP)
 	mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)
@@ -1363,7 +1368,7 @@ func (t *Town) gearReserve(d d2.Difficulty) (int, error) {
 	if d < 0 || int(d) >= len(gearShopReserve) {
 		return 0, fmt.Errorf("%w: %v", ErrNoGearReserve, d)
 	}
-	return max(gearShopReserve[d], t.reserveGold), nil
+	return max(gearShopReserve[d], t.reserveGold, t.purseFloor), nil
 }
 
 // ShopUpgrade is what ShopUpgrades did: names bought and worn, gold spent, and why a slot was left alone.
@@ -1462,7 +1467,7 @@ func (t *Town) NeedShopUpgrade(s *d2.Snapshot) bool {
 // clvl 9 restock; the armor rows of gearShopReserve are ten to thirty times that).
 const weaponShopReserve = 1000
 
-func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold) }
+func (t *Town) weaponReserve() int { return max(weaponShopReserve, t.reserveGold, t.purseFloor) }
 
 // weaponTry names a gear shop visit made for a melee weapon: the clvl and the worn main-hand base class.
 type weaponTry struct{ level, worn int }

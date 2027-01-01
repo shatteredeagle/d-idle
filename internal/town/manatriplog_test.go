@@ -8,7 +8,7 @@ import (
 	"d2lod-bot/internal/d2"
 )
 
-// manatriplog: every potion visit logs one "mana trip: bought N (belt M)" line with pack, gold and clvl.
+// manatriplog: every potion visit that wanted or bought mana logs one "mana trip: bought N (belt M)" line with pack, gold and clvl.
 func TestManaTripLogLine(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
 		rep, log := restockVisit(t, class, 500, 6)
@@ -17,6 +17,12 @@ func TestManaTripLogLine(t *testing.T) {
 			if strings.Contains(l, "mana trip: bought") {
 				line = l
 			}
+		}
+		if class == d2.Barbarian { // no mana column: the visit wanted none, so it is no mana trip (manatrip2)
+			if line != "" {
+				t.Errorf("barbarian logged a mana trip: %q", line)
+			}
+			continue
 		}
 		if line == "" {
 			t.Fatalf("%v: no mana trip line in %q", class, log)

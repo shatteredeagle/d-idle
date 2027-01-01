@@ -75,7 +75,7 @@ func (r *Runner) shrineStep(ctx context.Context, radius int) bool {
 		return false // nothing is taken with monsters about, a boss least of all
 	}
 	p := s.Player
-	need := ShrineNeed{Class: p.Class, LifePct: p.LifePct(), ManaPct: pctOf(p.Mana, p.MaxMana)}
+	need := ShrineNeed{Class: p.Class, Level: p.Level, LifePct: p.LifePct(), ManaPct: pctOf(p.Mana, p.MaxMana)}
 	u, kind, ok, err := shrinePick(s.Objects, name, l.shrineTries, input.Point{X: p.X, Y: p.Y}, need)
 	if err != nil {
 		r.e.Log.Warn("shrine: rule error", "err", err)

@@ -6,6 +6,7 @@ enforced_by:
   - internal/env/env.go
   - internal/d2dtown/adapter.go
   - internal/d2denv/env.go
+  - internal/d2dctl/verbmap_test.go
 ---
 # Backend contract
 
@@ -22,6 +23,13 @@ New decision code MUST reach the game only through `env.Env` (`Read d2.StateRead
 #### Scenario: New behaviour package
 - **WHEN** a behaviour package needs the player's life
 - **THEN** it calls `env.Snapshot()` or `Env.Read.Player()` and compiles without any d2d import
+
+### Requirement: Every d2d verb has a row in the verb map
+Every wire verb the d2d adapter (`internal/d2dctl`) can send MUST be listed in `data/d2dverbs/verbs.json` with its family, gate and home, and a new verb SHALL add its row in the same branch. Decision code never sees a verb: it reaches d2d only through the seams above and does not import `internal/d2dctl`. Source: plan docs/research/devctl-exit-plan-2026-12-19.md section 5.1 (item 8); test TestVerbMap in internal/d2dctl/verbmap_test.go (V read).
+
+#### Scenario: New verb without a row
+- **WHEN** a change makes `internal/d2dctl` send a verb that has no row in `data/d2dverbs/verbs.json`
+- **THEN** `TestVerbMap` fails until the row (family, gate, home) is added in the same branch
 
 ### Requirement: StateReader interface
 Every backend MUST implement `d2.StateReader` with exactly the methods `Snapshot`, `Player`, `UI`, `Units`, `UnitStats`, `ReadStatList`, `ReadBaseStatList` and `RawStatList`, and `*d2.Reader` and the d2d snapshot source SHALL both satisfy it (compile-time assertion). Source: internal/d2/statereader.go (V read); merge 0fbb310 (d2diface).
