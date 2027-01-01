@@ -100,6 +100,39 @@ class T(unittest.TestCase):
         f, _ = self.branch("a", ["docs/adr/**", "docs/decisions.md"], ["docs/adr/0030-x.md", "docs/decisions.md"], extra="allow-adr: true\n")
         self.assertEqual(f, [])
 
+    DEC = "# Decisions\n\n## Current truth (x)\n\n- one\n- two\n\n## 2026-11-07 old\n\nline\n"
+
+    def dec_branch(self, new_text, extra=""):
+        self.g("checkout", "-q", "main")
+        self.put("docs/decisions.md", self.DEC)
+        self.g("add", "-A")
+        self.g("commit", "-qm", "dec")
+        self.g("checkout", "-q", "-b", "agent/d", "main")
+        self.put("backlog/tasks/task-1 - d.md", card(1, "d", ["docs/decisions.md"], extra))
+        self.put("docs/decisions.md", new_text)
+        self.g("add", "-A")
+        self.g("commit", "-qm", "work")
+        f, _ = ownscheck.check(self.d, "main", "HEAD", "agent/d")
+        return [x for x in f if "guarded path" in x]
+
+    def test_decisions_append_passes(self):
+        self.assertEqual(self.dec_branch(self.DEC + "\n## 2027-01-01 new\n\nmore\n"), [])
+
+    def test_decisions_insert_before_truth_block_passes(self):
+        self.assertEqual(self.dec_branch(self.DEC.replace("\n## 2026-11-07", "\n## 2027-01-01 new\n\nmore\n\n## 2026-11-07")), [])
+
+    def test_decisions_edit_fails(self):
+        self.assertEqual(len(self.dec_branch(self.DEC.replace("line", "changed"))), 1)
+
+    def test_decisions_delete_fails(self):
+        self.assertEqual(len(self.dec_branch(self.DEC.replace("\nline\n", ""))), 1)
+
+    def test_decisions_truth_insert_fails(self):
+        self.assertEqual(len(self.dec_branch(self.DEC.replace("- two\n", "- two\n- three\n"))), 1)
+
+    def test_decisions_allow_adr_passes_edit(self):
+        self.assertEqual(self.dec_branch(self.DEC.replace("line", "changed"), extra="allow-adr: true\n"), [])
+
     def test_no_card_warns_but_guards(self):
         f, w = self.branch("a", [], ["docs/decisions.md", "internal/z.go"], with_card=False)
         self.assertEqual(len(f), 1)
