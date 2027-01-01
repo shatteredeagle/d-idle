@@ -118,18 +118,18 @@ func TestStagedTripFailures(t *testing.T) {
 	}
 }
 
-// BossSurvival replaces combat.chickenPct for the fight and restores it, whatever the build.
-func TestBossSurvivalRestoresChickenLine(t *testing.T) {
+// BossSurvival hands the row's chicken line to the fighter for the run and clears it after; the shared knob is never written.
+func TestBossSurvivalLeavesTheChickenKnobAlone(t *testing.T) {
 	e := newE()
 	base := e.Tune.Combat.ChickenPct
 	a := bossActs{&bossGame{e: e}}
 	restore := a.BossSurvival(10)
-	if e.Tune.Combat.ChickenPct != 10 {
-		t.Fatalf("line %d", e.Tune.Combat.ChickenPct)
+	if e.Tune.Combat.ChickenPct != base {
+		t.Fatalf("knob written: %d want %d", e.Tune.Combat.ChickenPct, base)
 	}
 	restore()
 	if e.Tune.Combat.ChickenPct != base {
-		t.Fatalf("restored %d want %d", e.Tune.Combat.ChickenPct, base)
+		t.Fatalf("after %d want %d", e.Tune.Combat.ChickenPct, base)
 	}
 }
 

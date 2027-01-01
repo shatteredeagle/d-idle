@@ -62,7 +62,7 @@ func EscapeBlocked(in SafetyInput, final SafetyAction) (EscapeBlock, bool) {
 }
 
 // noteEscapeBlocked writes one line when EscapeBlocked says an escape was wanted and not taken. hasScroll is whether a
-// town portal scroll or tome is in the snapshot's kit (not in.HasPortal, which a staged boss run or a portal back-off clears).
+// town portal scroll or tome is in the snapshot's kit (not in.HasPortal, which a portal back-off clears).
 func (f *Fighter) noteEscapeBlocked(in SafetyInput, final SafetyAction, snap *d2.Snapshot) {
 	b, ok := EscapeBlocked(in, final)
 	if !ok {

@@ -25,7 +25,6 @@ func TestPortalEarly(t *testing.T) {
 				return in
 			}
 			off := func(in *SafetyInput) { in.Tune.PortalEarlyPct = 0 }
-			staged := func(in *SafetyInput) { in.Staged = true }
 			blocked := func(in *SafetyInput) { in.Adjacent = 8 }
 			for _, c := range []struct {
 				name string
@@ -36,7 +35,6 @@ func TestPortalEarly(t *testing.T) {
 				{"41 with scroll: drink", mk(41, true, nil), DrinkLife},
 				{"39 no scroll: drink", mk(39, false, nil), DrinkLife},
 				{"39 exposed cast: guard downgrades to drink", mk(39, true, blocked), DrinkLife},
-				{"39 staged: unchanged drink", mk(39, true, staged), DrinkLife},
 				{"39 knob 0: old drink", mk(39, true, off), DrinkLife},
 			} {
 				if got := Decide(c.in); got != c.want {
@@ -70,7 +68,6 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 		}
 		potion := func(in *SafetyInput) { in.Belt, in.HealReady = hp, true }
 		cooldown := func(in *SafetyInput) { in.Belt = hp }
-		staged := func(in *SafetyInput) { in.Staged = true }
 		open := func(in *SafetyInput) { in.Adjacent = 0 }
 		for _, c := range []struct {
 			name string
@@ -84,7 +81,6 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 			{"39 softcore, no potion, exposed, no step: fight on (card leavefall)", mk(39, true, func(in *SafetyInput) { in.CanRetreat = false }), SafetyNone},
 			{"39 softcore, potion ready: drink", mk(39, true, potion), DrinkLife},
 			{"39 softcore, potion on cooldown: unchanged none", mk(39, true, cooldown), SafetyNone},
-			{"39 softcore, staged: unchanged none", mk(39, true, staged), SafetyNone},
 			{"39 softcore, cast not exposed: portal", mk(39, true, open), TownPortal},
 			{"39 hardcore, exposed: leave as before", mk(39, false, nil), Chicken},
 		} {
