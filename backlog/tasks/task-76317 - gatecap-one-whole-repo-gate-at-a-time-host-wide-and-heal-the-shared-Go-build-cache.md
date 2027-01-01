@@ -1,7 +1,7 @@
 ---
 id: TASK-76317
 title: 'gatecap: one whole-repo gate at a time host-wide, and heal the shared Go build cache'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:50:00Z'
@@ -30,6 +30,7 @@ owns:
   - "tools/preflight-local.sh"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 20:25'
 ---
 
 ## Description
