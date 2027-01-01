@@ -372,7 +372,6 @@
 | sensesany | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/golden/` | - |
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
-| corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
@@ -429,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
+- 6d28f43c49 01-01 04:26 `Merge branch 'main' into d2botcpu2` (-)
+- a602346cad 01-01 04:18 `Merge agent/corpsecards: Merge branch 'main' into corpsecards` (corpsecards)
+- 549fd6570e 01-01 04:15 `Merge branch 'main' into corpsecards` (-)
 - cc99e33aee 01-01 01:59 `Merge agent/lab-cards-2027-01-01: pairrace: result and partial reason (card only)` (lab-cards-2027-01-01)
 - 074b74c8cc 01-01 01:46 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
 - db6216e59c 01-01 01:43 `Merge branch 'main' into d4gate4` (-)
 - 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
 - 01cbc4fe90 01-01 00:41 `Merge remote-tracking branch 'origin/main' into agent/startdead` (-)
 - 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
-- 8028e2cdfc 01-01 00:02 `Merge branch 'main' into corpsebody2` (-)
-- 3d6d7651a9 12-31 23:29 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
-- 4f6e102055 12-31 23:26 `Merge branch 'main' into crowdtripdec` (-)
-- a5593e6eec 12-31 23:10 `Merge agent/rebootrb: Merge branch 'main' into rebootrb` (rebootrb)
 <!-- statusgen:end -->

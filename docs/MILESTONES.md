@@ -50,12 +50,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1919 | 1426 | 0 | 0 | 286 | 0 | 150 | 74% | 2027-01-01 | 625 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
+| (none) no milestone | 1919 | 1426 | 0 | 0 | 287 | 0 | 149 | 74% | 2027-01-01 | 622 | TASK-2001 priorartprocess, TASK-2044 bandhealth, TASK-2345 returndecisions |
 | m-15 Town and economy | 86 | 61 | 0 | 0 | 14 | 0 | 8 | 71% | 2026-12-31 | 26 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 151 | 121 | 0 | 0 | 29 | 0 | 1 | 80% | 2026-12-31 | 32 | TASK-74618 zonepick |
 | m-19 Watch screen and UI | 240 | 219 | 0 | 0 | 14 | 0 | 5 | 91% | 2026-12-31 | 19 | TASK-74699 artserve, TASK-74321 planswitchdrill, TASK-74628 uiattachver |
 | m-21 Bot core and arbiter | 228 | 197 | 0 | 0 | 25 | 0 | 5 | 86% | 2026-12-31 | 21 | TASK-973 arbmig, TASK-990 ckptlive, TASK-75060 readlean |
-| m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 134 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
+| m-14 Proving Ground and lab | 273 | 212 | 0 | 0 | 22 | 0 | 36 | 78% | 2026-12-30 | 133 | TASK-75023 d2botcpu, TASK-74613 andyledger, TASK-75116 srr3levels |
 | m-17 Combat (legacy) | 93 | 75 | 0 | 0 | 9 | 0 | 5 | 81% | 2026-12-30 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-22 Agency, ladder and epics | 76 | 50 | 0 | 0 | 6 | 0 | 6 | 66% | 2026-12-28 | 110 | TASK-936 epic-act1, TASK-945 epic-class-paladin, TASK-75102 tapgate |
 | m-23 Lab ops and tooling | 89 | 83 | 0 | 0 | 2 | 0 | 3 | 93% | 2026-12-28 | 9 | TASK-75045 d2botreprof, TASK-75055 slotgc, TASK-76099 snapkeep3 |
