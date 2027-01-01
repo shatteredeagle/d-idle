@@ -19,8 +19,11 @@ func TestPlanManaBurn(t *testing.T) {
 	if n := PlanForTarget(tgtKey("fallen1", AffixManaBurn), d2.Sorceress, d2.Normal, 20); n.NoMelee {
 		t.Fatalf("normal: %+v", n)
 	}
-	if b := PlanForTarget(tgtKey("fallen1", AffixManaBurn), d2.Barbarian, d2.Hell, 80); b.ManaReserve != 0 || b.NoMelee {
-		t.Fatalf("barbarian has no mana need: %+v", b)
+	if b := PlanForTarget(tgtKey("fallen1", AffixManaBurn), d2.Barbarian, d2.Hell, 5); b.ManaReserve != 0 || b.NoMelee {
+		t.Fatalf("barbarian below clvl 6 has no mana need: %+v", b)
+	}
+	if b := PlanForTarget(tgtKey("fallen1", AffixManaBurn), d2.Barbarian, d2.Hell, 80); b.ManaReserve != 40 || !b.NoMelee {
+		t.Fatalf("barbarian from clvl 6 is a mana user: %+v", b)
 	}
 }
 
