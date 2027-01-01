@@ -19,6 +19,7 @@ branch: agent/revcards
 lane: now
 verify_by:
   - "none"
+evidence: "2027-01-03 python3 -I tools/backlog/check.py: 0 findings; tools/preflight-local.sh ownscheck ok, hygiene ok"
 result: "36 Proposed cards created on branch agent/revcards (Phase 0 17, Phase 1 7, Phase 2 7, Phase 3 5); python3 -I tools/backlog/check.py 0 findings; cards only, no code; not verified live (nothing to verify)"
 verified: offline
 owns:
