@@ -15,7 +15,7 @@ ordinal: 69552000
 card: "corpsebody"
 serves: "evidence"
 no_milestone: "lab runner step, no milestone"
-branch: agent/corpsebody
+branch: agent/corpsebody2
 lane: next
 verify: live
 verified: U
