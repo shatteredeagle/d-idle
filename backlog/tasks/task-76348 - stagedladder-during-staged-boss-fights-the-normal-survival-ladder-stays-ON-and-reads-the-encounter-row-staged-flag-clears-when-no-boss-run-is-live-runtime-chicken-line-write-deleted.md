@@ -36,7 +36,7 @@ owns:
   - "internal/combat/stagedladder_test.go"
   - "tools/provingground/scenarios/stagedladder.json"
   - "docs/stagedladder.md"
-result: "Normal ladder stays on in staged boss runs: Fighter.SetStaged(chickenPct) carries the encounter row's chicken line (0 = no boss run), the ladder reads it in place of combat.chickenPct; the runtime write of combat.chickenPct in cmd/d2bot BossSurvival is gone. Deleted 9 staged decision branches (no_home-portal clear, nopotion exception, leavetime exception, staged potion-first drink, portalearly exception, crowd staged block, mercDownLeave exception, earlyPortalGate staged case, bot potion-burst exception) and the bossStaged/Staged adapter; 0 new knobs, 0 knobs deleted. Offline only, merged not verified live."
+result: "Normal ladder stays on in staged boss runs: Fighter.SetStaged(chickenPct) carries the encounter row's chicken line (0 = no boss run), the ladder reads it in place of combat.chickenPct; the runtime write of combat.chickenPct in cmd/d2bot BossSurvival is gone. Deleted 9 staged decision branches (HasPortal clear, nopotion exception, leavetime exception, staged potion-first drink, portalearly exception, crowd staged block, mercDownLeave exception, earlyPortalGate staged case, bot potion-burst exception) and the bossStaged/Staged adapter; 0 new knobs, 0 knobs deleted. Offline only, merged not verified live."
 evidence: "go test -p 1 -short ./internal/combat ./internal/boss ./internal/bot ./cmd/d2bot; TestStagedRunStillEscapesAtLowLife fails on parent aa0d9a5882 (none), passes here; scenario tools/provingground/scenarios/stagedladder.json not run live"
 exclusive: []
 contracts: []
