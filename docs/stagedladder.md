@@ -22,3 +22,10 @@ missing potion state inferred from the logged final (U).
 
 Not verified live; risks: hardcore no longer drinks before the chicken line in a staged fight; the arrival and crowd-abandon rules can
 open a portal inside a boss run.
+
+## Recorded risk and intended behaviour (coordinator, 2027-01-03)
+- Hardcore stays unbuilt (docs/decisions.md line 39, "Deferred or parked": hardcore stays unbuilt until the T4 acceptance passes; the same line marks that wording historical, hardcore being a mode flag, ADR 0035). The missing potion-first drink in a staged hardcore fight is a RECORDED RISK, not a blocker.
+- The arrival, crowd-abandon and nopotion step-away-then-portal rules opening a portal inside a boss run is the INTENDED behaviour (owner decision, review question 6, owner-approved 2027-01-03).
+
+## Scenario
+`tools/provingground/scenarios/stagedladder.json` forces (pre.*) life 7 percent, 3 scrolls, healing potions in the belt and 13 Fallen in area 37. Not forced (U): the boss staging portal being open at that moment. The assert needs an escape decision with `staged=true` (min 1), so a run that never stages is RED, not vacuous. The parent is expected RED; the lab runs that leg on parent aa0d9a5882.
