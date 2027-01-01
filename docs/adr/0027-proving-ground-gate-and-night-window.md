@@ -1,9 +1,11 @@
 ---
-status: accepted
+status: accepted; night window (item 4 and the 2026-11-24 amendment) amended by 0037 (2026-12-10) and superseded 2027-01-01 (owner, open all day, hidden nice 19, stop only for a game or the owner at the desktop)
 date: 2026-11-21
 decision-makers: user (popups, Fable review 2026-11-21, Proving Ground and gate)
 ---
 # 0027: Proving Ground gate: assertion digest, tiers, quotas, ledger, quarantine; standing night window
+
+> Superseded 2027-01-01 (owner, decision review question 2): the night window, the 3-run cap and "the ONLY time the second worker host may be used" below are history. The worker host is open all day, lab work runs hidden at nice 19 through any load and stops only for a game or the owner at the desktop (docs/decisions.md section 2027-01-01). Amended before by 0037 (2026-12-10).
 
 Source: user popups, 2026-11-21, on [proving-ground-gate.md](../design/fable-review-2026-11-21/proving-ground-gate.md) section 8 (Q1 to Q10) and [the catalogue](../design/fable-review-2026-11-21/proving-ground-gate-catalog.md). Builds on [ADR 0020](0020-proving-ground-and-stat-skill-agency.md) (Proving Ground first as merge gate) and [ADR 0023](0023-fidelity-by-rule-differentials.md).
 
@@ -27,7 +29,7 @@ Two runs of one seed differ for reasons that are ours (wall-clock tapper against
 
 ## Consequences
 
-- A scenario gates only when `stable`; setup tags EARNED, SETUP, CHEATED, IMPOSSIBLE are stored per run.
+- A scenario gates only when `stable`; setup tags EARNED, SETUP, CHEATED, IMPOSSIBLE are stored per run (the code still tags every pre write CHEATED until the lane-lab split card lands; see docs/process/run-labels.md and the 2027-01-01 CHEATED split).
 - Night runs use no more than 3 runs and must leave the sandbox container alone.
 - Any other use of that host needs a fresh user go.
 

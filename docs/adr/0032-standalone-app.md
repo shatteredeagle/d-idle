@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 
+> D7 (code signing) amended 2026-12-27 (owner): Windows builds are not Authenticode-signed until 1.0 (docs/decisions.md 2026-12-27 line). D3 publishes to the public fork d2d-didle; AGENTS.md calls the lab checkout and the forge remote the private fork.
+
 Source: user, 2026-11-30 (popup answers on [standalone-app](../research/standalone-app-2026-11-30.md), [licence checklist](../research/standalone-licence-checklist-2026-11-30.md), [patch source](../research/patch-source-2026-11-30.md), [bundle](../standalone-bundle.md), [respec design](../design/respec-2026-11-30.md)).
 
 Amends [ADR 0001](0001-container-end-goal-native-dev.md) (the end goal is a container: now one stand-alone app per OS, the container is a second packaging of the same launcher) and [ADR 0020](0020-proving-ground-and-stat-skill-agency.md) item 2, the line "Respec is a player event: the hero proposes it, the player decides" (see the respec section). Builds on [ADR 0003](0003-d2d-fork-private-gpl.md) (public fork) and [ADR 0010](0010-licence-same-as-d2d.md) without changing their text.

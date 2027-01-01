@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; item 6 tally prices retired by 0046
 date: 2026-11-07
 decision-makers: user (popup answers, 2026-11-07)
 ---

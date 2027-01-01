@@ -1,5 +1,5 @@
 ---
-status: accepted, G1/G2 gate parts superseded by 0013
+status: accepted, G1/G2 gate parts superseded by 0013; the word CHEATED here means run integrity; the wider 2027-01-01 meaning is in GLOSSARY and docs/decisions.md section 2027-01-01
 date: 2026-10-30
 decision-makers: user (decisions made in conversation), coordinator
 ---

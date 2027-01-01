@@ -3,7 +3,7 @@ status: accepted (amended 2026-11-23, 2026-11-25, 2026-11-28: see "Amended 2026-
 date: 2026-11-21
 decision-makers: user (popup)
 ---
-# 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
+# 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014: player-ordered vault and management writes)
 
 Source: user popup, 2026-11-21 ("Instant via a game-memory write"), on the vault gold reveal built in task 778 (the bot bought Scrolls of Identify at the next town visit). Amends [ADR 0014](0014-memory-writes-allowed-no-crutch.md) for ONE purpose; builds on [ADR 0020](0020-proving-ground-and-stat-skill-agency.md) (answer listener orders).
 
@@ -20,6 +20,8 @@ ADR 0014 gains a fifth allowed write purpose: a PLAYER-PAID VAULT COST on an exp
 3. Bounded: never more than the stash gold; never the purse or the inventory gold; amount at most the stash, at least 1.
 4. Idempotent by order id: a repeated order id changes nothing (the fork answers `paid:0, already:true`).
 5. Logged: every payment goes through `d2dctl.Pay`, which writes the cheat ledger line BEFORE the verb is sent with the reason `vault gold reveal order <id>`; it shows in `d2cheat ledger`. The fork logs its own line too.
+> Amended 2026-12-08: the packaged app launcher passes --vault-pay by default; the fork default stays off; a player order is still required (docs/decisions.md 2026-12-08 line).
+
 6. Off by default: a stock d2d or a lab fork without `--vault-pay` refuses the verb (`--lab-verbs` alone does not pay); `caps` lists `vault.paygold` only with the flag; the sandbox launch passes the flag only when the knob `loot.vaultRevealGold` is on.
 7. The bot's own play never depends on it. The reveal itself is the data unlock of the Ether path (affixes the vault already holds): no town visit, no scroll, no game step.
 

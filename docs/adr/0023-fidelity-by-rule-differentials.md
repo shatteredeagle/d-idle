@@ -18,5 +18,6 @@ Fidelity is accepted per rule: a zero-difference differential for each rule, or 
 ## Consequences
 
 - ADR 0015 header is marked amended by this ADR; its Gate A text about the A:B verdict no longer applies.
+- Since 2027-01-01 (owner) ladder runewords are ON in fidelity differentials, so the d2d versus oracle difference for them is by design: it is listed as a shim in docs/d2d-deviations.md (follow-up card, UNVERIFIED that the row exists).
 - Fidelity work becomes a list of rules with a differential or a shim each, instead of one aggregate verdict.
 - Gate A keeps the 24 h unattended Act 1 run on d2d; only its A:B part is dropped.

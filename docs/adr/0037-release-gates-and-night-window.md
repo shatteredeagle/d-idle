@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0037: Release gates for the soaks and the night window
 
+> Item 3 (night window) is superseded 2027-01-01 by the owner (docs/decisions.md section 2027-01-01, question 2): open all day, hidden nice 19, stop only for a game or the owner at the desktop. Items 1, 2, 4 and 5 stand. The Consequences sentence on the new window is historical. The capacity rules proper live in the private ops repo (worker-capacity.md here is a stub).
+
 Source: owner decisions of 2026-12-10 (D). Item 4 is a coordinator choice, not an owner decision (C). Amends [ADR 0027](0027-proving-ground-gate-and-night-window.md) (night window and run cap for heavy lab runs). Builds on [ADR 0036](0036-idle-vs-play-balance.md) item 7 (lab runs use a player stand-in).
 
 ## Context

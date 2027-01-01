@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
 
+> Amended 2027-01-01 (owner, CHEATED split, docs/decisions.md section 2027-01-01): item 3 now reads: a pre write outside the fixed gear tier makes the setup "generated" (judged against what the scenario measures), not CHEATED by itself; CHEATED = a tampered run, an impossible setup, or a setup that handed over the quantity under test. Items 7 and 8 use CHEATED in the new sense. A generated save is not a staged-from source and does not join the EARNED chain, as SETUP-EQUIPPED (audit answer Q1a). The gear tier, its level tie and SETUP-EQUIPPED stay.
+
 Source: user, 2026-12-02 (brief of card gearsetup; research [fixed-loadouts-2026-12-02](../research/fixed-loadouts-2026-12-02.md)). Builds on [ADR 0014](0014-memory-writes-allowed-no-crutch.md) (setup writes before the start only; the CRUTCH RULE) without changing it.
 
 ## Decision

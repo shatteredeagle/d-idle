@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; amended 2026-11-28 (ADR 0031, synthetic proof replaces the user look at stages 3 to 5)
 date: 2026-11-21
 decision-makers: user (popups, Fable review 2026-11-21, town planner)
 ---

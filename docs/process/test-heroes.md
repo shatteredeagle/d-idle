@@ -16,6 +16,8 @@ Past Act 1 a hero's gear, skill and stat spend and play history decide most comb
 
 A zero-write clone of a genuinely played hero is not cheated (owner, 2026-11-28).
 
+> Amended 2027-01-01 (owner, the CHEATED split; docs/decisions.md section 2027-01-01): the class **created** below is renamed **generated** when it passes the realism check (legit audit, `herokit.py validate` plausibility, the ADR 0033 gear tier) and stays **impossible** (CHEATED, counts for nothing) when it fails. A generated hero is evidence for whatever its scenario measures on a clean run, except a quantity the setup itself handed over (generated gold says nothing about economy; a generated level or kit says nothing about levelling pace). `CHEATED constrained` becomes `generated`; rule E6 keeps its effect. Where this file still says "created" or "CHEATED" for a realistic setup, read "generated". G1 and the release check stay Earned only.
+
 | class | how made | setup writes | tag | may prove |
 |---|---|---|---|---|
 | **played-clone** | byte copy of a savesafe-valid backup set of a genuinely played sandbox hero plus its bot state, seeded into a fresh volume | 0 | not CHEATED | any evidence (rules E2 to E4) |

@@ -1,5 +1,5 @@
 ---
-status: accepted, amended 2026-11-04, amended by 0016 (items 1, 7 and 10; item 11 cap of 12 open cards removed), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0023 (2026-11-19: per-rule differentials replace the A:B verdict; no play on Game.exe)
+status: accepted, amended 2026-11-04, amended by 0016 (items 1, 7 and 10; item 11 cap of 12 open cards removed), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0023 (2026-11-19: per-rule differentials replace the A:B verdict; no play on Game.exe); item 5 (container) resumed for the tester build by 0017 D3; item 7 WIP limit dropped 2026-12-03 (0012); the only exit rule waited for an A:B verdict that 0023 removed (OPEN owner point, decisions.md audit Q18)
 date: 2026-11-03
 decision-makers: user
 ---

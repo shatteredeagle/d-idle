@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 
+> Applied by [ADR 0042](0042-softcore-boss-room-reflex.md), accepted 2027-01-01 (the text "Applied (proposed, 2026-12-14)" below is history).
+
 Source: owner, 2026-12-07, correcting how the 2026-12-05 hardcore rule was written down: "when I said softcore and hardcore should be identical I meant we shouldn't be making design changes around differences, but rule changes are fine: the chicken rules should be different; hardcore is much more difficult and literally unforgiving, one death in the run is over, so the chicken rules would necessarily have to be different to even succeed. What I meant was we shouldn't have a different routing system for hardcore; we might be able to tweak the variables in the existing routing system, that's fine, but the actual system itself should be difficulty agnostic."
 
 Applied (proposed, 2026-12-14) by [ADR 0042](0042-softcore-boss-room-reflex.md): the softcore boss-room reflex is a mode-keyed row; hardcore keeps today's rule.

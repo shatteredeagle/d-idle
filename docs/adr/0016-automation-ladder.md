@@ -1,5 +1,5 @@
 ---
-status: accepted, amended 2026-11-05 (items 13, 14, Parked: card cap), amended 2026-11-06 (item 15: one worth unit, several scopes), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0018 (2026-11-07: items 10, 15, 16, 17, the loop and the altar economy)
+status: accepted, amended 2026-11-05 (items 13, 14, Parked: card cap), amended 2026-11-06 (item 15: one worth unit, several scopes), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0018 (2026-11-07: items 10, 15, 16, 17, the loop and the altar economy); amended by ADR 0034 (2026-12-05, learned-from-answers items withdrawn as the product hook), by ADR 0046 (2026-12-27, tally retired, item 15); item 24 WIP limit dropped 2026-12-03 (0012)
 date: 2026-11-05
 decision-makers: user (grill 0005)
 ---
