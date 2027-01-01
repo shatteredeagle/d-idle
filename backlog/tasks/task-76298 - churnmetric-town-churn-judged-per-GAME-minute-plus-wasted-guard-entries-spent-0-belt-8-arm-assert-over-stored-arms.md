@@ -21,7 +21,7 @@ verify: live
 verify_by:
   - "live-arm"
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: internal/churnmetric prints entries per game minute and wasted guard entries (two readings, A no shop line counts as 0, B needs a shop line) over stored arm dirs; test on Barbarian and Sorceress synthetic logs; docs/g1-churn-metric.md replaces the 3 per wall minute rule; no gate target set"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "arm-assert over the stored att4 arms prints the game-minute rate and the wasted-guard count; lab uses it in place of the 3/wall-min stop"
@@ -29,6 +29,7 @@ started: 2027-01-01
 owns:
   - "internal/bot/townentry.go"
   - "docs/g1-churn-metric.md"
+  - "internal/churnmetric/"
 exclusive: []
 contracts: []
 ---
@@ -41,7 +42,7 @@ Coordinator decision 2027-01-01 from the att4 churn analysis: per wall minute So
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 arm-assert over stored arm logs (fixture: ~/.cache/andyrecert/exp-g1-bar-att4-2027-01-01, Sorceress and Paladin arms as controls) reports town entries per GAME minute and the count of guard/town-portal entries that spent 0 gold with belt >= 8 potions; today 20-40 of 84 per 20-min Barbarian seed, target <= 5 after the hero fix
-- [ ] #2 the G1 watcher docs replace the 3 entries per wall minute rule with the game-minute rate and the wasted-guard count
+- [x] #1 arm-assert over stored arm logs (fixture: ~/.cache/andyrecert/exp-g1-bar-att4-2027-01-01, Sorceress and Paladin arms as controls) reports town entries per GAME minute and the count of guard/town-portal entries that spent 0 gold with belt >= 8 potions; today 20-40 of 84 per 20-min Barbarian seed, target <= 5 after the hero fix
+- [x] #2 the G1 watcher docs replace the 3 entries per wall minute rule with the game-minute rate and the wasted-guard count
 - [ ] #3 Live check: arm-assert over the stored att4 arms prints the game-minute rate and the wasted-guard count; lab uses it in place of the 3/wall-min stop (live check)
 <!-- AC:END -->
