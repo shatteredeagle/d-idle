@@ -305,6 +305,7 @@ internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/safetylat.go  credit-runner  reflexdrink
 internal/bot/safetylat_test.go  credit-runner  reflexdrink
+internal/combat/  credit-runner  combatcache
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow

@@ -384,6 +384,7 @@
 | riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
 | corpserestart | proposed | - | `internal/bot/death.go` | - |
 | pairrace | proposed | - | `tools/d2ddet/pair.sh` | - |
+| combatcache | proposed | - | `internal/combat/` | - |
 | manatrip4 | proposed | - | `internal/resource/attack.go`<br>`internal/resource/attack_test.go`<br>`internal/combat/reach_test.go`<br>`docs/manatrip4.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
@@ -429,6 +430,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c85401e8d1 01-01 12:15 `Merge agent/holdstorm: Merge branch 'main' into holdstorm` (holdstorm)
+- a6405c900a 01-01 12:13 `Merge branch 'main' into holdstorm` (-)
 - bfddf4a610 01-01 12:03 `Merge agent/portalcast2: Merge branch 'main' into portalcast2` (portalcast2)
 - ddfa32be98 01-01 12:01 `Merge branch 'main' into portalcast2` (-)
 - b28069d9cc 01-01 11:49 `Merge agent/leavefall4: Merge branch 'main' into leavefall4` (leavefall4)
@@ -437,6 +440,4 @@
 - 0bf9dc6156 01-01 11:38 `Merge branch 'main' into mercbroke` (-)
 - 52bfbc5db1 01-01 11:28 `Merge agent/barbdual2: Merge branch 'main' into barbdual2` (barbdual2)
 - 5d7e7c7bc7 01-01 11:27 `Merge branch 'main' into barbdual2` (-)
-- 068fe94810 01-01 11:12 `Merge agent/manatrip4: Merge branch 'main' into manatrip4` (manatrip4)
-- ef9327de14 01-01 11:10 `Merge branch 'main' into manatrip4` (-)
 <!-- statusgen:end -->
