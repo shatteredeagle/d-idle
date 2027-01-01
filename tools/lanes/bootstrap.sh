@@ -31,6 +31,8 @@ APP=${BOOT_APP_BIN:-${LANESUP_APP_BIN:-}}
 TICK=${LANESUP_TICK_DIR:-$HOME/.cache/tick}
 export LANESUP_TICK_DIR=$TICK
 [ -z "$APP" ] || export LANESUP_APP_BIN=$APP
+# the coordinator space nests under d.idle only when its claude runs in a linked worktree (sidebar nests by first-terminal cwd)
+export LANESUP_COORD_DIR=${LANESUP_COORD_DIR:-${LANESUP_WT_BASE:-$HOME/code/d2lod-wt}/coordinator}
 LOCAL_ENV=${BOOT_LOCAL_ENV:-$ROOT/local.env}
 MAX_AGE=${BOOT_HANDOFF_MAX_AGE:-1800}
 TRIES=${BOOT_WAIT_TRIES:-15}
