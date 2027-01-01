@@ -423,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 755c4168c1 12-31 20:13 `Merge agent/opanim: Merge branch 'main' into opanim` (opanim)
+- 1e3d3019ed 12-31 20:11 `Merge branch 'main' into opanim` (-)
 - 4cb075e604 12-31 20:02 `Merge agent/ammomulti: Merge branch 'main' into ammomulti` (ammomulti)
 - c2caadd3a6 12-31 20:01 `Merge branch 'main' into ammomulti` (-)
 - eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
@@ -431,6 +433,4 @@
 - 95284b246c 12-31 19:26 `Merge branch 'main' into immcap` (-)
 - ffd17889f4 12-31 19:15 `Merge agent/rowdesign3: Merge branch 'main' into rowdesign3` (rowdesign3)
 - 0a3c743c15 12-31 19:13 `Merge branch 'main' into rowdesign3` (-)
-- 432e5e6b98 12-31 18:51 `Merge agent/barbmana2: Merge branch 'main' into barbmana2` (barbmana2)
-- c8290e7675 12-31 18:49 `Merge branch 'main' into barbmana2` (-)
 <!-- statusgen:end -->

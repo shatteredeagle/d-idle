@@ -1,7 +1,7 @@
 ---
 id: TASK-76259
 title: 'opanim: the Town Portal cast OP animation cell (768 ms) against d2d, row 25 open U'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T23:07:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/portal-op-animation-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 01:11'
 ---
 
 ## Description
