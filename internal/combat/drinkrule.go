@@ -12,13 +12,10 @@ import (
 // healing, rejuvenation or mana potion is drunk. A zero field keeps the knob (combat.drinkLifePct, combat.drinkManaPct), so a
 // profile without the block plays exactly as before. Source is required when a field is set.
 type DrinkRule struct {
-	LifePct  int `json:"lifePct,omitempty"`
-	RejuvPct int `json:"rejuvPct,omitempty"`
-	ManaPct  int `json:"manaPct,omitempty"`
-	// ChickenPct and ChickenHellPct are the leave-the-game lines (combat.chickenPct, combat.chickenHellPct); zero keeps the knob.
-	ChickenPct     int    `json:"chickenPct,omitempty"`
-	ChickenHellPct int    `json:"chickenHellPct,omitempty"`
-	Source         string `json:"source,omitempty"`
+	LifePct  int    `json:"lifePct,omitempty"`
+	RejuvPct int    `json:"rejuvPct,omitempty"`
+	ManaPct  int    `json:"manaPct,omitempty"`
+	Source   string `json:"source,omitempty"`
 }
 
 // apply returns t with the rule's non-zero fields in place of the knobs.
@@ -34,12 +31,6 @@ func (r *DrinkRule) apply(t env.CombatTuning) env.CombatTuning {
 	}
 	if r.ManaPct > 0 {
 		t.DrinkManaPct = r.ManaPct
-	}
-	if r.ChickenPct > 0 {
-		t.ChickenPct = r.ChickenPct
-	}
-	if r.ChickenHellPct > 0 {
-		t.ChickenHellPct = r.ChickenHellPct
 	}
 	return t
 }
@@ -66,9 +57,7 @@ func (r *DrinkRule) check() error {
 	switch {
 	case r.LifePct < 0 || r.LifePct > 90 || r.RejuvPct < 0 || r.RejuvPct > 90 || r.ManaPct < 0 || r.ManaPct > 90:
 		return fmt.Errorf("drink lifePct, rejuvPct or manaPct out of range 0..90")
-	case r.ChickenPct < 0 || r.ChickenPct > 60 || r.ChickenHellPct < 0 || r.ChickenHellPct > 60:
-		return fmt.Errorf("drink chickenPct or chickenHellPct out of range 0..60")
-	case (r.LifePct > 0 || r.RejuvPct > 0 || r.ManaPct > 0 || r.ChickenPct > 0 || r.ChickenHellPct > 0) && !validSource(r.Source):
+	case (r.LifePct > 0 || r.RejuvPct > 0 || r.ManaPct > 0) && !validSource(r.Source):
 		return fmt.Errorf("drink needs a source tag (V, S or U)")
 	}
 	return nil

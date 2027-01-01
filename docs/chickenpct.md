@@ -7,17 +7,22 @@
 - Consumer: `libs/SoloLeveling/Tools/ToolsThread.js:698` leaves the game when `hp <= floor(hpmax * LifeChicken / 100)`.
 - One script override: `libs/SoloLeveling/Scripts/ancients.js:82` sets 30 hardcore / 5 softcore while fighting the Ancients (not adopted: one boss script, our staged boss retreat is separate).
 
-## What changed
-- `DrinkRule` (`internal/combat/drinkrule.go`) gained `chickenPct` and `chickenHellPct`; zero keeps the knob, range 0..60, a source tag is required (same as the other fields).
-- All 32 profile drink rows in `internal/combat/classdata/profiles.json` carry `chickenPct 10, chickenHellPct 10` with the class file and line in `source`. No Go class literal. `ResolveDrink` (the Runner, invariants) and `Fighter.tune` both read the row through `apply`, so one data source.
-- Knob defaults unchanged (`combat.chickenPct` 25, `combat.chickenHellPct` 30): they stay the fallback for a hand-built profile without the field; an unknown class or build still errors (`LookupProfile`). Neither the knob defaults nor plandata moved, so config_hash should not move (U: cfgpin is run by the checks below; a bump would ride along).
+## What changed (rework, owner knob freeze: no new knob or override, net deletion)
+- Global defaults in `internal/env/tuning_combat.go`: `combat.chickenPct` 25 -> 10, `combat.chickenHellPct` 30 -> 10 (the Hell knob range floor 20 -> 10 so the default is in range; SoloLeveling has no Hell split). `docs/knobs.md` rows updated by hand (knobdump test checks them).
+- No per-class data: the first attempt (DrinkRule chickenPct/chickenHellPct plus 32 profile rows) was deleted. Every class and build resolves 10 through `ResolveDrink` and `Fighter.tune` from the knob.
+- config_hash: a knob default is hashed, so `release/gates.json` config_hash will move; I did not bump it (cfgpin runs in the coordinator's prequeue).
 
-## Value change per class (softcore, every class and build)
-Normal/Nightmare 25 -> 10, Hell 30 -> 10 (SoloLeveling has no Hell split; the Hell value follows it). Sorceress, Paladin, Amazon, Necromancer, Barbarian, Druid, Assassin alike. Owner's old note said 10: the same number.
+## Layers that still carry their own chicken value and override the default (reported, not changed)
+- `data/modevars/hardcore.json`: 45 / 50 (hardcore mode only).
+- `internal/decide/policy_chores.json`: `combat.chickenPct` 35 (7 rows) and 20 to 22 (7 rows) per situation.
+- `internal/boss/encounters.json` (chickenPct 10 at lines 20, 57) through `internal/boss/encmodes.go` (`ChickenPct` override per encounter mode).
+- `internal/combat/bandhealth.json` (default row 0 = keeps the knob; `bandhealth.go` not wired).
+- `data/doorbench/variants.json` (`chicken-high` 45 knob variant), `data/seeds/heldout.d/chickenprior.json`, `data/loadout/survival.json` (`leave` knob description), `internal/power/profiles.json` (`chickenPct` 0.3 is a fraction for the power model, a different field).
+- Scenario knob maps: `tools/provingground/scenarios/{corpse,levelfresh}.json` (10), `act1more.json` (12).
+- No class profile in `classdata/profiles.json` carries a chicken value.
 
-## Not changed
-- Hardcore: `data/modevars/hardcore.json` keeps chickenPct 45 / hell 50 (S, inferred). SoloLeveling says 60; the knob range tops out at 45/50, so adopting 60 needs a range change. Left for a later card.
-- Hard-coded mode deltas in `safety.go` (softcore reflex: ready potion, else portal, else fight on, leave only with neither) are untouched, so at 10 the reflex simply fires 15 points of life later. Portal-early 40 and the crowd lines still act above the chicken line.
+## Value change per class
+Normal/Nightmare 25 -> 10, Hell 30 -> 10, every class and build alike (owner's old note: 10).
 
 ## Proof
-Offline: `go test -p 1 ./internal/combat` (`chickenpct_test.go`: Barbarian frenzy, Sorceress lightning, Paladin hammerdin each resolve 10/10 from data, every profile carries it, unknown class errors, a row without the field keeps the knob; existing sim tests moved to 9 percent life). measures: chicken line 10/10 in 32 of 32 profiles. Live proof (earned run, fewer or more chicken exits and deaths at the lower line) needs the game and is not possible here: result is "merged, not verified live".
+Offline: `go test -p 1 ./internal/combat` (`chickenpct_test.go`: Barbarian frenzy and Sorceress lightning both resolve 10/10 through the global default, unknown class errors; fixtures of the decision-order tests pin 25/30 through `tuneChicken25`; the sim and softleave tests moved to 9 percent life). measures: chicken line 10/10 for 2 of 2 builds tested. Live proof (earned run, fewer or more chicken exits and deaths at the lower line) needs the game and is not possible here: result is "merged, not verified live".

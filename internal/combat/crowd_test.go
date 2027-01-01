@@ -6,14 +6,13 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
-	"d2lod-bot/internal/env"
 )
 
 func crowdIn(life, crowd, adj int, mut func(*SafetyInput)) SafetyInput {
 	full := Belt{}
 	full.Cols[0] = BeltColumn{PotionHealing, 3, 4, false}
 	in := SafetyInput{Life: life, Max: 100, Mana: 100, MMax: 100, Belt: full, InFight: true, HasPortal: true, HealReady: true, ManaReady: true,
-		RejuvReady: true, Crowd: crowd, Adjacent: adj, CanRetreat: true, Tune: env.DefaultCombatTuning()}
+		RejuvReady: true, Crowd: crowd, Adjacent: adj, CanRetreat: true, Tune: tuneChicken25()}
 	if mut != nil {
 		mut(&in)
 	}

@@ -19,19 +19,25 @@ branch: agent/chickenpct
 lane: next
 verified: U
 owns:
+  - "internal/combat/classdata/profiles.json"
   - "internal/combat/drinkrule.go"
   - "internal/combat/drinkrule_test.go"
+  - "docs/knobs.md"
+  - "internal/env/tuning_combat.go"
+  - "docs/chickenpct.md"
+  - "internal/combat/chickenpct_test.go"
   - "internal/combat/packdrink_test.go"
   - "internal/combat/sim_test.go"
-  - "data/modevars"
-  - "internal/env/tuning_combat.go"
-  - "internal/combat/classdata/profiles.json"
-  - "internal/combat/chickenpct_test.go"
-  - "docs/chickenpct.md"
+  - "internal/combat/castguard_test.go"
+  - "internal/combat/crowd_test.go"
+  - "internal/combat/pure_test.go"
+  - "internal/combat/safety_test.go"
+  - "internal/combat/softleave_test.go"
+  - "internal/combat/bandhealth_test.go"
 exclusive: []
 contracts: []
-result: "SoloLeveling LifeChicken softcore 10 (hardcore 60), all classes; 32 profile drink rows now carry chickenPct 10 / chickenHellPct 10 (was knob 25 / 30). Merged, not verified live."
-evidence: "go test -p 1 ./internal/combat (chickenpct_test.go); whole repo go vet + go test -short on the worker host; docs/chickenpct.md"
+result: "SoloLeveling LifeChicken softcore 10 (hardcore 60), all classes; global defaults combat.chickenPct 25 -> 10 and chickenHellPct 30 -> 10 (no per-class data, owner knob freeze). config_hash moves (not bumped here). Merged, not verified live."
+evidence: "go test -p 1 ./internal/combat ./internal/env ./tools/knobdump (chickenpct_test.go); docs/chickenpct.md"
 verify_by: [live-arm]
 live_check: "earned run: chicken exits and deaths at line 10 versus 25"
 ---
