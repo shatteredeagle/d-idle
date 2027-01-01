@@ -1,6 +1,6 @@
 # Morning checklist, 0.1.7 stable cut (2026-12-11)
 
-> status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only one-screen status, run it first and between steps). Background: [evidence collection](cut-0.1.7-evidence-collection-2026-12-10.md), [commands](cut-0.1.7-commands-2026-12-10.md), [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md), [night runbook](night-runbook-2026-12-10.md). Times EST. Tags: V = read in the named file or script this session, S = derived, U = unverified (not run or not shown by any file). Classic 1.14d.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only one-screen status, run it first and between steps). Background: [evidence collection](cut-0.1.7-evidence-collection-2026-12-10.md), [commands](cut-0.1.7-commands-2026-12-10.md), [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md), [night runbook](night-runbook.md). Times EST. Tags: V = read in the named file or script this session, S = derived, U = unverified (not run or not shown by any file). Classic 1.14d.
 
 ## Where the tools live
 

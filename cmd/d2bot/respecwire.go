@@ -14,7 +14,7 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// The free Akara respec on the real bot (docs/design/respec-2026-11-30.md section 13). The town chore lives in
+// The free Akara respec on the real bot (docs/design/respec-free-akara.md section 13). The town chore lives in
 // internal/bot; this file builds its RespecDeps. The live Akara adapter (click recipe, confirm menu, memory read-back)
 // is NOT built (UNVERIFIED, needs a live drill), so notLiveAkara fails at the first stage and the chore gives up with a
 // Needs-you row instead of acting.

@@ -13,7 +13,7 @@ import (
 	"d2lod-bot/internal/town"
 )
 
-// wireBulkID installs the bulk identify chore on the town (docs/design/bulk-identify-2026-11-18.md). The journal sits in
+// wireBulkID installs the bulk identify chore on the town (docs/design/bulk-identify.md). The journal sits in
 // the data directory so a restart in the middle of a Cain trip finds its items again. A damaged journal leaves the chore
 // off and says so: guessing would lose items.
 func wireBulkID(ref *runnerRef, tw *town.Town, e *env.Env, dataDir string, hero func() string, log *slog.Logger) {

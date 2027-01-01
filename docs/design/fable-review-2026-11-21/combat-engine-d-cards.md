@@ -1,5 +1,7 @@
 # Appendix D. Rollout: sixteen cards and one parked
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; the dlv* cards now exist (backlog/tasks).
+
 > status: REVIEW (card fablecombat, docs only). Part of [combat-engine.md](combat-engine.md). These are PROPOSED cards; none exists in `backlog/tasks/`. The coordinator creates them with `tools/backlog/new_task.py` if the owner agrees. Card ids below are free at `5b12ce5e7` (`grep '^card: dlv' backlog/tasks` finds nothing) [V].
 >
 > Effort is in agent-days of the kind this repo runs (one agent, one PR family), a judgment from comparable merged cards, not a measurement [U]. "Scenario first" means the Proving Ground scenario named is written and RED (or pending with its reason) before the Go change, per ADR 0020 item 1. Scenario ids are those of [appendix C](combat-engine-c-tests.md) section 3.

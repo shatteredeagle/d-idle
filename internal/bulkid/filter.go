@@ -1,4 +1,4 @@
-// Package bulkid plans and runs bulk identify (docs/design/bulk-identify-2026-11-18.md): which unidentified items are
+// Package bulkid plans and runs bulk identify (docs/design/bulk-identify.md): which unidentified items are
 // worth identifying, Cain trips, and the chunked moves between stash and pack. Everything here is class-free: the
 // item types and qualities come from a data table.
 package bulkid

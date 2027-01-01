@@ -10,7 +10,7 @@ import (
 )
 
 // GET and PUT /api/lootfilter: the player's loot filter, the door of the main vault tab (docs/lootrules.md "Scope vault",
-// docs/design/vault-tabs-2026-11-28.md section 8). It edits the filter object of the hero's own rule set through the same
+// docs/design/vault-tabs-design.md section 8). It edits the filter object of the hero's own rule set through the same
 // store and the same gates as /api/lootrules; nothing here reads vault contents, so the answer carries no count, no
 // preview and no hint about which items a tick would have kept out. The filter is hidden until the reveal: while locked
 // GET answers only {locked: true} and PUT is refused (403), so a page that has not been revealed learns nothing.

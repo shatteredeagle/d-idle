@@ -1,6 +1,6 @@
 # Review 14: round 3, code merged since 00:30 EST (2026-11-28)
 
-> status: current. Reviewer run rv5, read-only. Base `27fe88d59` (first-parent tip before 00:30 EST) to `origin/main` `20d1fc70f`;
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Reviewer run rv5, read-only. Base `27fe88d59` (first-parent tip before 00:30 EST) to `origin/main` `20d1fc70f`;
 > ops repo `master` at `153b3e4`. Merges covered: `git log --since='2026-11-28 00:30' --merges --oneline origin/main`.
 
 Tags: **V** = read in the code at the line cited (nothing was run: no test, no game). **S** = inferred from the code,

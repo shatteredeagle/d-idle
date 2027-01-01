@@ -10,7 +10,7 @@ import (
 	"d2lod-bot/internal/plandata"
 )
 
-// Data legs of the free respec (docs/design/respec-2026-11-30.md 2.3, slice 1): every enabled step must point at a
+// Data legs of the free respec (docs/design/respec-free-akara.md 2.3, slice 1): every enabled step must point at a
 // real same-class table, hold a legal pool of exactly the level points, and re-plan to that pool after a reset.
 
 type respecCaps struct {

@@ -1,5 +1,7 @@
 # citestsplit: H6 split the `test` job into parallel jobs (2026-12-27)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md.
+
 > status: proposal plus a patch for the owner to apply. Card TASK-76017. Source: the Fable CI review H6 and `docs/process/ci-timing-breakdown-2026-12-27.md`. Tags: V = measured or read just now, S = GitHub behaviour from memory, U = estimate. Builds on the applied cifast patch (`cifast-2026-12-27.md`); `git diff origin/main -- .github` was empty against the branch base, so the patch is made on the current main.
 
 ## Measured serial time (V from the breakdown doc, 5 code runs)
