@@ -6,7 +6,7 @@ Tags: V read = I read it in a stored file today; S = lane-lab's report, not re-r
 
 ## Verdict
 
-**Gate 4: PARTIAL.** The scripted hashes show what the fix should do: no difference anywhere except the Taunt scenario, and there the run differs from the frame after the cast. They do NOT show that the difference is confined to the taunted monster's curse field, because the hash is of the whole state. Part A (the six exit-77 tests) is shown for one of the six only. The pack keeps `PROOF: incomplete` for gate 4 until the owner accepts the limit below or a field-level comparison is run.
+**Gate 4: PARTIAL.** The scripted hashes show what the fix should do: no difference anywhere except the Taunt scenario, and there the run differs from the frame after the cast. They do NOT show that the difference is confined to the taunted monster's curse field, because the hash is of the whole state. Part A (the six exit-77 tests) holds on lane-lab's report (S). The pack keeps `PROOF: incomplete` for gate 4 until the owner accepts the limit below or a field-level comparison is run.
 
 ## Builds (S, lane-lab)
 
@@ -37,12 +37,16 @@ Reading: the control with the same scenario and no cast is identical, so the dif
 
 ## Part A: the six exit-77 tests
 
-- `test_sk_resist`: it is an oracle mode (it exits 77 without `--resist CASES`); run with the 48,028-case file, base and tip data are **identical** (V read: `sk.base.data` equals `sk.tip.data`, `sk.cases` has 48,028 lines).
-- `test_curse_resistance`, `test_target_cursed`, `test_iron_maiden`, `test_taunt_think`, `test_cursed_search_think`: **no result reached me** (U). Lane-lab reports steps 2 to 4; the exit codes of these five on base and tip are not in the facts I was given. Until lane-lab states them, the card's live-check box stays open.
+Data directory for the runs: the lab's data copy (`D2_MPQ_DIR`, S).
+
+- `test_curse_resistance`, `test_target_cursed`, `test_iron_maiden`, `test_taunt_think`, `test_cursed_search_think`: **exit 0 on base AND tip** (S: lane-lab's earlier report, relayed by the coordinator 2027-01-01; I did not re-run them and the exit codes are not in the stored trace files I read).
+- `test_sk_resist`: an oracle mode, it exits 77 on both builds by design (S, same report). The oracle comparison that matters was run with the 48,028-case file: base and tip data are **identical** (V read: `sk.base.data` equals `sk.tip.data`, `sk.cases` has 48,028 lines).
+
+Part A is therefore closed for the six tests as far as lane-lab's report goes (five exit 0, one oracle mode identical); the exit codes themselves are S.
 
 ## What this changes in the pack
 
-- Gate 4: from "not run" to PARTIAL (hashes equal everywhere the fix does not act; the Taunt scenario differs from frame 25, deterministic; field-level confinement not shown; five of six tests not reported).
+- Gate 4: from "not run" to PARTIAL (hashes equal everywhere the fix does not act; the Taunt scenario differs from frame 25, deterministic; field-level confinement NOT shown; the six tests hold on lane-lab's report, S). The coordinator has asked lane-lab for the field-level diff (the taunted monster's state list at frames 25, 26 and 50 on both binaries); until it is in, gate 4 is not held.
 - Unchanged: gate 2 (C5, passes for the narrowed claim), gate 5 (verifier report: no finding against the claim).
 - **Decision for the owner, nothing posted:** whether the timedstate D4 pull request may go with gate 4 as PARTIAL (the hash difference is explained by the cast and the fix), or waits for the field-level diff and the five test results. `docs/contracts/upstream-pr.md` asks for gate 4 to hold; I do not judge "explained" as "held" on my own.
 
