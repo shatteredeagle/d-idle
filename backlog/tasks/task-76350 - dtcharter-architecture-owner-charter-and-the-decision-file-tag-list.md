@@ -26,6 +26,8 @@ owns:
   - "docs/process/decision-files.md"
 exclusive: []
 contracts: []
+result: "docs only: the charter (docs/process/architecture-owner.md) and the decision-file tag list (docs/process/decision-files.md); no code, not verified live (verified: U)"
+evidence: "tools/preflight-local.sh on the committed tree; lanes per python3 -I tools/lanes/check.py --lane-of"
 ---
 
 ## Description
@@ -36,8 +38,8 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/process/architecture-owner.md: one named role, run singly, separate from the coordinator and both lane leads; veto through the card key arch-ok (set only by this role, required for a card that changes a decision-tagged file, like allow-adr); right to re-scope a fix card into a merge of two deciders; right to file deletion cards in any lane; queue duty (a card waiting on arch-ok is the role's queue; a stale queue is reported to the owner); limits (no feature code, no change to an owner-sourced contract line)
-- [ ] #2 docs/process/decision-files.md lists, per decision (survival, supply trip, merc, gear, what-to-do-next, character building, facts), the files that carry its tag and its one lane; card keys decision: <name> and arch-ok: true defined; the rules for a card in a decision file (one rule in the owner function or one deleted path; no new emit site, latch, cooldown, threshold site, mode switch or dark knob; a behaviour card names its metric and stays Proposed until a group is assigned)
-- [ ] #3 Falsifier 7 of the review recorded as the charter's own stop condition (cards waiting on arch-ok longer than on the merge queue)
-- [ ] #4 The role's name is left to the owner; docs only, no code
+- [x] #1 docs/process/architecture-owner.md: one named role, run singly, separate from the coordinator and both lane leads; veto through the card key arch-ok (set only by this role, required for a card that changes a decision-tagged file, like allow-adr); right to re-scope a fix card into a merge of two deciders; right to file deletion cards in any lane; queue duty (a card waiting on arch-ok is the role's queue; a stale queue is reported to the owner); limits (no feature code, no change to an owner-sourced contract line)
+- [x] #2 docs/process/decision-files.md lists, per decision (survival, supply trip, merc, gear, what-to-do-next, character building, facts), the files that carry its tag and its one lane; card keys decision: <name> and arch-ok: true defined; the rules for a card in a decision file (one rule in the owner function or one deleted path; no new emit site, latch, cooldown, threshold site, mode switch or dark knob; a behaviour card names its metric and stays Proposed until a group is assigned)
+- [x] #3 Falsifier 7 of the review recorded as the charter's own stop condition (cards waiting on arch-ok longer than on the merge queue)
+- [x] #4 The role's name is left to the owner; docs only, no code
 <!-- AC:END -->
