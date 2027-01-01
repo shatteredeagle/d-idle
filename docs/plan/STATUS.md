@@ -428,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 301578780c 01-01 11:01 `Merge agent/beltrestock: Merge branch 'main' into beltrestock` (beltrestock)
+- e2ae8ed940 01-01 10:59 `Merge branch 'main' into beltrestock` (-)
+- 7b3d45d91c 01-01 10:44 `Merge agent/manatrip3: manatrip3: recovery visits with the mana floor met are no mana trip; barbmana2 test fixes; doc` (manatrip3)
+- 6b7c7f846f 01-01 05:02 `Merge remote-tracking branch 'origin/main' into agent/beltrestock` (-)
 - 60df9255f5 01-01 04:43 `Merge agent/d4gate4fix: Merge branch 'main' into d4gate4fix` (d4gate4fix)
 - d6b667e689 01-01 04:41 `Merge branch 'main' into d4gate4fix` (-)
 - fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
 - 6d28f43c49 01-01 04:26 `Merge branch 'main' into d2botcpu2` (-)
 - a602346cad 01-01 04:18 `Merge agent/corpsecards: Merge branch 'main' into corpsecards` (corpsecards)
 - 549fd6570e 01-01 04:15 `Merge branch 'main' into corpsecards` (-)
-- cc99e33aee 01-01 01:59 `Merge agent/lab-cards-2027-01-01: pairrace: result and partial reason (card only)` (lab-cards-2027-01-01)
-- 074b74c8cc 01-01 01:46 `Merge agent/d4gate4: Merge branch 'main' into d4gate4` (d4gate4)
-- db6216e59c 01-01 01:43 `Merge branch 'main' into d4gate4` (-)
-- 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
 <!-- statusgen:end -->

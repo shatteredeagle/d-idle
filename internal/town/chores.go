@@ -435,6 +435,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	t.logSupplyVisit(s)
 	t.logPlanShadow(s, plan)
 	wasEmpty := t.portalEmpty
+	shopFailed := false
 	lowAtStart := plan.Heal && t.needHeal(s)
 	// the healer's window refills mana too: remember that this visit started with a pool the heal will fill
 	t.manaHealDue = lowAtStart && s.Player.Mana < s.Player.MaxMana
@@ -489,6 +490,21 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		err = run()
 		if ce := ctx.Err(); ce != nil {
 			return ce
+		}
+		if err != nil && name == "shop" && !errors.Is(err, ErrNotInTown) {
+			// G1 attempt 3 (Barb, 129547-9): a stuck NPC-menu flag failed the shop ("panels still open") and the hero
+			// left with gold and no portal scroll. Close, and try the shop once more before the visit ends.
+			t.e.Log.Warn("town chore failed, retrying once", "chore", name, "err", err)
+			shopFailed = true
+			_ = t.h.CloseAll(ctx)
+			if again, aerr := t.current(); aerr == nil && again.Player.InTown() && need(again) {
+				if err = run(); err == nil {
+					shopFailed = false
+				}
+				if ce := ctx.Err(); ce != nil {
+					return ce
+				}
+			}
 		}
 		if after, aerr := t.current(); aerr == nil && after.Player.Gold != g0 {
 			delta[name] += after.Player.Gold - g0
@@ -631,7 +647,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return rep, err
 		}
 	}
-	if wasEmpty {
+	if wasEmpty && !shopFailed { // a shop that never ran is not a restock attempt: it must not quiet the scroll trip
 		t.afterEmptyVisit()
 	}
 	t.logBudget(rep.GoldBefore, delta, plan.ReserveGold)

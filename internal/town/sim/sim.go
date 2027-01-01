@@ -71,6 +71,9 @@ type World struct {
 	AutoWearWeapon bool
 	// ShiftFails and DragFails make that many shift-clicks on a pack potion / drops of a potion on the belt slot do nothing.
 	ShiftFails, DragFails int
+	// StuckFrom and StuckN: the CloseAll calls numbered StuckFrom .. StuckFrom+StuckN-1 (counted from 1) leave the NPC-menu
+	// flag set, as the Barb G1 logs show after a repair visit ("panels still open", flag 8).
+	StuckFrom, StuckN, closeCalls int
 	// NoHover makes Interact fail with ErrNotHovered this many times first.
 	NoHover int
 	// Speech makes the next NPC clicks play a first-contact greeting: the menu stays closed (no error) that many clicks.
