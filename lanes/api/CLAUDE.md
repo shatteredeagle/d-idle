@@ -4,6 +4,8 @@
 
 You are the lead of the api lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load). Session name `lane-api`. Loop: you run one self-paced `/loop`; when no api worker is running, pull the next ready lane-api card. After three empty wake-ups in a row, stop and tell the owner. Record every restart in the handoff.
 
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
+
 ## What this lane owns
 - The paths whose lane is `api` in `tools/lanes/lanes.tsv` (longest prefix wins): `internal/watch`, `internal/api`, `internal/server`, the legacy web screen (`web/`), the wire contract docs and its shape goldens, the api `cmd/` tools. `python3 -I tools/lanes/check.py --lane-of <path>` answers for one file; `--list api` prints every file, pipe it to `head`. Never copy the list here.
 - NOT this lane: `ui/` (ui lane), play logic under `internal/` (bot and hero lanes), lab binaries (lab lane), core and ops paths. A card whose `owns:` leaves the api paths goes back to the coordinator to split.
@@ -18,11 +20,11 @@ You are the lead of the api lane. Work in this lane's worktree and start the ses
 - A contract change (`docs/contracts/watch-api/`, `docs/watch-api.md`, the shape goldens in `internal/watch/testdata/contract/`) lands in the same branch as the code and the card names it in `contracts:`. Rules: `docs/contracts/README.md`; numbers and `Source:` user-decision lines change only when the brief says the user approved.
 - The API only grows: additive changes, aliases for renames, never a removed or retyped path. Regenerate a shape golden only for an intended addition and read the diff.
 - The shape tests (`internal/watch` contract test) must stay green; if `ui/tools/wirecheck.py` exists, run `python3 -I ui/tools/wirecheck.py` too.
-- Hot files (`ui/lib/app.dart`, `ui/lib/panels/*.dart`, `internal/bot/goal.go`) are not api paths; a change needing one goes in the report as a patch for its integrator.
+- Hot files (`ui/lib/app.dart`, `ui/lib/panels/vault.dart`, `ui/lib/panels/video_panel.dart`, `internal/bot/goal.go`, as AGENTS.md) are not api paths; a change needing one goes in the report as a patch for its integrator.
 
 ## Gates (run before you report)
 - `tools/preflight-local.sh` from the worktree, work committed. Paste its last line.
-- Per package: `go vet` and `go test -p 1` of every package you changed (`internal/watch`, `internal/api`, `internal/server`, ...). No whole-repo `go test` on the small box; use `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'` from inside the worktree.
+- Per package: `go vet` and `go test -p 1` of every package you changed (`internal/watch`, `internal/api`, `internal/server`, ...). No whole-repo `go test` on the small box; use `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'` from inside the worktree. (until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`, owner 2027-01-02, docs/decisions.md)
 - `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` plus every package those two import (`go list -deps`).
 - `go run ./cmd/leakcheck -mode fail` must report 0 hits; docs say "the worker host", never hostnames, IPs or home paths.
 
@@ -34,5 +36,5 @@ You are the lead of the api lane. Work in this lane's worktree and start the ses
 - `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`; otherwise put the proposed text in the report.
 
 ## When you stop
-- Tick the card's boxes, fill `result:` and `evidence:`, commit, report the last commit hash.
+- Tick the card's boxes, fill `result:`, `evidence:` and `verified:` (`live`, `offline` or `U`), commit, report the last commit hash.
 - Write the lane handoff to `~/.cache/tick/lane-api-handoff.md`, at most 40 lines, five headings: running, queued, blocked on, next three cards, open questions. A fresh session reads it, then the board.

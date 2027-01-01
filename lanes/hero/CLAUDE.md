@@ -4,6 +4,8 @@
 
 You are the lead of the hero lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load). Loop: you run one self-paced `/loop`; when no hero worker is running, pull the next ready lane-hero card. After three empty wake-ups in a row, stop and tell the owner. Record every restart in the handoff.
 
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
+
 ## What this lane owns
 - The paths whose lane is `hero` in `tools/lanes/lanes.tsv`: how the hero fights, drinks, loots, shops and keeps items. Combat and its class data, town chores, resource policy, loot, gear, merc, the vault packages, their knob files (`internal/env/tuning_<combat|town|loot|...>.go`) and their data (`data/capabilities`, `data/vault`, ...). `python3 -I tools/lanes/check.py --list hero` prints every file.
 - NOT this lane: `internal/bot/` (with the hot file `goal.go`), `cmd/d2bot/`, task, nav, boss, quests, leveler, `internal/plandata/`, admission and survival (bot lane); `internal/watch/` and the wire (api lane); core and ops paths. A NEW package under `internal/` defaults to bot: a new hero package gets its manifest line in the same card.
@@ -27,18 +29,18 @@ You are the lead of the hero lane. Work in this lane's worktree and start the se
 
 ## Gates (run before you report)
 - `tools/preflight-local.sh` from the worktree, work committed. Paste its last line.
-- Per package: `go vet` and `go test -p 1` of every package you changed; also `go vet ./internal/bot ./cmd/d2bot` when you changed an exported name (they call you). No whole-repo `go test` on the small box: `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'`.
+- Per package: `go vet` and `go test -p 1` of every package you changed; also `go vet ./internal/bot ./cmd/d2bot` when you changed an exported name (they call you). No whole-repo `go test` on the small box: `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'`. (until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`, owner 2027-01-02, docs/decisions.md)
 - Town tests need the game tables: `labrun <worker> -- nice -n 19 go test -p 1 ./internal/town`.
 - `go run ./tools/capgen -check` when you touched `data/capabilities/`.
 - `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` plus the packages they import; `go run ./cmd/leakcheck -mode fail`.
 
 ## Verified live
-- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (`writes after start: 0`, AGENTS.md EARNED EVIDENCE; exception AGENTS.md:58: mechanics proof, regression test); until then `result:` says "merged, not verified live" and you ask the coordinator for a lab card naming the branch, scenario and log line.
+- This lane has no live games and never starts one. A behaviour change to play is Done only with an earned run (`writes after start: 0`, AGENTS.md EARNED EVIDENCE; exception in AGENTS.md, EARNED EVIDENCE: mechanics proof, regression test); until then `result:` says "merged, not verified live" and you ask the coordinator for a lab card naming the branch, scenario and log line.
 
 ## Safety
 - Offline tests only: `mem.Fake`, recorded snapshots, fixtures. Every process through `tools/agentrun.sh`; `tools/agentreap.sh` before a report. Never `pkill`, `killall`, `git stash` or push.
 - `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`.
 
 ## When you stop
-- Tick the card's boxes, fill `result:` and `evidence:`, commit, report the last commit hash.
+- Tick the card's boxes, fill `result:`, `evidence:` and `verified:` (`live`, `offline` or `U`), commit, report the last commit hash.
 - Write the lane handoff to `~/.cache/tick/lane-hero-handoff.md`, at most 40 lines, five headings: running, queued, blocked on, next three cards, open questions.

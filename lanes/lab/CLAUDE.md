@@ -1,8 +1,11 @@
 # Lane: lab (runs the heavy jobs, collects results, files cards, fixes nothing)
 
 > status: lane file (card lanelab, started early by the owner on 2026-12-16 because the coordinator was the bottleneck; lane-layout first revision, ADR 0044). Rules for every agent are in `AGENTS.md`; the lab rules of the private overlay apply to every run, except where docs/decisions.md section 2027-01-01 supersedes them (the private file still carries the night window and the 3-run cap until its ops change lands). Full detail: `docs/process/lab-lane.md`. Session name `lane-lab`.
+- Orrery pilot (owner 2027-01-02, docs/decisions.md): scope is everything except the running G1 attempt 4; cut over after its verdict with `lab submit`; `labrun` is the fallback until then; arms through Orrery, the G2 seed draw and any ops-repo edit need the owner's go each time; measured arms finish through a game only once they run under Orrery.
 
 You are the lead of the lab lane. You have no workers: you run the checks yourself, one at a time. Start the session at the worktree root, detached at `origin/main` (`git fetch origin && git checkout --detach origin/main` before every round; record the commit).
+
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
 
 ## The one rule
 - **Never edit code, a test, a tool, a scenario, a golden or a doc. When a check fails, file a card to the lane that owns the code** (`python3 -I tools/lanes/check.py --lane-of <path>`). No retry until green, no skip, no quarantine.

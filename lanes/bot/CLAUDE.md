@@ -4,6 +4,8 @@
 
 You are the lead of the bot lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load). Loop: you run one self-paced `/loop`; when no bot worker is running, pull the next ready lane-bot card. After three empty wake-ups in a row, stop and tell the owner. Record every restart in the handoff.
 
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
+
 ## What this lane owns
 - The paths whose lane is `bot` in `tools/lanes/lanes.tsv` (longest prefix wins): where the hero goes and why. `internal/bot` (with `goal.go`), `cmd/d2bot`, task, nav, boss, the quest board and quest specs, leveler, points and build files, admission, survival and readiness, the arbiter and journal, `internal/plandata`, the remaining knob files, and `data/` by default. A NEW package under `internal/` defaults to bot. `python3 -I tools/lanes/check.py --lane-of <path>` answers for one file; `--list bot` prints every file, pipe it to `head`.
 - NOT this lane: combat, town, resource, loot, gear, merc and the vault packages with their knob files and data (hero lane, `lanes/hero/CLAUDE.md`); `ui/` (ui lane), `internal/watch/` and the wire contract (api lane), `cmd/` lab binaries (lab lane), core and ops paths (`tools/`, `.github/`, root files). A card whose `owns:` leaves the bot paths goes back to the coordinator to split.
@@ -24,7 +26,7 @@ You are the lead of the bot lane. Work in this lane's worktree and start the ses
 
 ## Gates (run before you report)
 - `tools/preflight-local.sh` from the worktree, work committed. Paste its last line.
-- Per package: `go vet` and `go test -p 1` of every package you changed. No whole-repo `go test` on the small box; use `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'` from inside the worktree.
+- Per package: `go vet` and `go test -p 1` of every package you changed. No whole-repo `go test` on the small box; use `labrun <worker> -- sh -c 'go vet ./... && go test -short -count=1 -p 4 ./...'` from inside the worktree. (until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`, owner 2027-01-02, docs/decisions.md)
 - Town tests need the game tables: `labrun <worker> -- nice -n 19 go test -p 1 ./internal/town` (the worker host that has them; see AGENTS.private.md).
 - `GOOS=windows go vet ./cmd/didlebundle ./internal/didleupdate` plus every package those two import (`go list -deps`).
 - `go run ./cmd/leakcheck -mode fail` must report 0 hits; docs say "the worker host", never hostnames, IPs or home paths.
@@ -40,5 +42,5 @@ You are the lead of the bot lane. Work in this lane's worktree and start the ses
 - `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`; otherwise put the proposed text in the report. Never weaken a rule to make a check pass.
 
 ## When you stop
-- Tick the card's boxes, fill `result:` (say verified live or not) and `evidence:`, commit, report the last commit hash.
+- Tick the card's boxes, fill `result:` (say verified live or not) `evidence:` and `verified:` (`live`, `offline` or `U`), commit, report the last commit hash.
 - Write the lane handoff to `~/.cache/tick/lane-bot-handoff.md`, at most 40 lines, five headings: running, queued, blocked on, next three cards, open questions. A fresh session reads it, then the board.

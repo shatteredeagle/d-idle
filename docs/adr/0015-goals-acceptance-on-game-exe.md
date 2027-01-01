@@ -1,5 +1,5 @@
 ---
-status: accepted, amended 2026-11-04, amended by 0016 (items 1, 7 and 10; item 11 cap of 12 open cards removed), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0023 (2026-11-19: per-rule differentials replace the A:B verdict; no play on Game.exe); item 5 (container) resumed for the tester build by 0017 D3; item 7 WIP limit dropped 2026-12-03 (0012); the only exit rule waited for an A:B verdict that 0023 removed (OPEN owner point, decisions.md audit Q18)
+status: accepted, amended 2026-11-04, amended by 0016 (items 1, 7 and 10; item 11 cap of 12 open cards removed), amended by ADR 0017 (2026-11-07: ranking of work and Gate 2 waves), amended by ADR 0023 (2026-11-19: per-rule differentials replace the A:B verdict; no play on Game.exe); item 5 (container) resumed for the tester build by 0017 D3; item 7 WIP limit dropped 2026-12-03 (0012); the old exit rule waited for an A:B verdict that 0023 removed; the exit rule is now the per-rule differential trigger (owner 2027-01-02, decisions.md Q18), leaving is never automatic
 date: 2026-11-03
 decision-makers: user
 ---
@@ -64,5 +64,7 @@ c. One bot, one backend contract, the same drills and gates on both backends. La
 The fidelity loop that drives d2d improvements: decomp trace, emulator differential, independent verifier, upstream PR.
 
 ### Leaving d2d
+
+> status: replaced 2027-01-02 (owner, decisions.md Q18); the G-D verdict no longer exists (ADR 0023).
 
 The "leaving d2d is break glass" rule (ADR 0009 exit trigger) is replaced: if the G-D verdict is DIFFERENT and the gap needs a rewrite of the engine, the user decides whether to keep developing on d2d or move the work to game.exe. This is never automatic. The attribution rule stays: a replicated-soak FAIL counts against d2d only when the same bot build's game.exe baseline is inside the gate and the gap is traced to an engine difference.
