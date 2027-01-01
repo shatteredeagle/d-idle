@@ -27,6 +27,7 @@ owns:
   - "tools/backlog/test_hygiene.py"
   - "docs/process/backlog-hygiene.md"
   - "tools/preflight-fold.sh"
+  - "tools/preflight-fold_test.sh"
 exclusive: []
 contracts: []
 ---
