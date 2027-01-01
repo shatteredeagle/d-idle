@@ -18,6 +18,9 @@ no_milestone: "lab tooling, coordinator asked for a short proof before G1 attemp
 branch: agent/lab-cards-2027-01-02
 lane: next
 verified: U
+result: "not started: card only (no scenario proves the dual-wield swap; verified live: not run)"
+partial: true
+partial_reason: "scenario card filed by the lab lane; a worker writes it, the boxes stay open until it runs green on main"
 owns:
   - "tools/provingground/scenarios/barbdualdrill.json"
 exclusive: []
