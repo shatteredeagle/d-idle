@@ -1,6 +1,8 @@
 # Proposal: incremental leakcheck in CI (Fable M2), owner decision
 
-> status: proposal, no implementation. Tags: V = read in the tree or run (file:line / command), U = unverified.
+> Original status (before it was applied): proposal, no implementation. Tags: V = read in the tree or run (file:line / command), U = unverified.
+
+> status: APPLIED (owner; origin/main, see leakimpl-2026-12-27.md). Kept as the record; the patch files are history.
 > Source: Fable CI review item M2; timings in `docs/process/ci-timing-breakdown-2026-12-27.md`.
 
 ## What leakcheck scans (V)

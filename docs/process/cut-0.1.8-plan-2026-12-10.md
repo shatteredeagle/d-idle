@@ -1,6 +1,8 @@
 # 0.1.8 cut plan: Group 1 branches, gates, nights, commands (2026-12-10)
 
 > status: plan, docs only, nothing in it was run by the author beyond the read-only checks marked V (card cut018plan). Template: the 0.1.7 cut docs ([commands](cut-0.1.7-commands-2026-12-10.md), [evidence](cut-0.1.7-evidence-collection-2026-12-10.md), [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md)). Scope source: [board](didle-0.1.8-board-2026-12-10.md), [group1 status](didle-0.1.8-group1-status-2026-12-10.md) (G1S), [notes draft](../releases/0.1.8-draft.md), [ADR 0037](../adr/0037-release-gates-and-night-window.md). Classic 1.14d. Times EST.
+
+> History (2026-12-10). Window text (ADR 0027 as first written; ADR 0037 item 3 moved it to 00:00 to 08:30 unlimited) is superseded 2027-01-01 (owner): the worker host is open all day.
 > Tags: V = read or run by me on 2026-12-10 (merge queue list, `git rev-list` against origin/main `1e8b2161f`, `effcfg`); S = from another doc or card result, not rechecked; U = unverified or my judgment.
 
 > UPDATE 2026-12-11 (owner popup, ready018b): 0.1.8 is cut as a release candidate (rc), not stable. G1 (Andariel, 8 of 10 Earned per class) is handled by real rows on the cut bytes, Paladin first, over several nights, after the tag; no waiver, no rule change, no save-resume. Section 5 items 1 and 3 are decided accordingly (below). The order, the rc versus stable gate table, the exact rc command list and the pre-cut merge list are in [cut-0.1.8-readiness](cut-0.1.8-readiness-2026-12-11.md) sections 3 to 8; where this plan says otherwise (sections 1, 2b G1 row, 3, 7), the readiness doc wins. Section 4 commands stay valid with `channel` rc.

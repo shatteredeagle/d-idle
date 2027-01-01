@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0040: Quest auto-start unlocks at the Andariel kill on Normal
 
+> Accepted 2026-12-27 (owner popups, card adrfollow); was proposed 2026-12-14. Landed: card andyquest; `data/unlocks/automations.json` says Andariel (V, checked by the audit 2027-01-01). The sentence "docs say decided Andariel, shipped data Baal" is history. Source line: docs/decisions.md section 2027-01-01 and the 2026-12-27 line.
+
 Source: owner popup 2026-12-14, review decision 4 (V, memory d2-project-review-decisions-2026-12-14). Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 for this one automation.
 
 ## Context

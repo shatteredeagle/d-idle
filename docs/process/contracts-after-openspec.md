@@ -1,6 +1,7 @@
 # Contracts after OpenSpec: design
 
-> status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5 of `docs/process/openspec-removal-plan.md`; where it disagrees with that plan it says so. Tags: V = read or run in this worktree (file:line), S = secondary (read in another doc), U = unverified.
+> status: APPLIED 2026-11; kept as design history (retired OpenSpec paths are read with `git show openspec-final:<path>`). Original: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). It refines stages 3 to 5 of `docs/process/openspec-removal-plan.md`; where it disagrees with that plan it says so. Tags: V = read or run in this worktree (file:line), S = secondary (read in another doc), U = unverified.
+> Note 2027-01-01: this is a dated design proposal (2026-11-04). The guard-rule lines below follow AGENTS.md, which carries the coordinator exception for dated decisions.md lines.
 
 ## 0. Decisions in one screen
 
@@ -90,7 +91,7 @@ I recommend AGAINST the brief's `last_reconciled` date with an age limit: for a 
 - How: edit `docs/contracts/<id>.md` in the same branch and PR as the code or judge change. No delta file, no apply step: what merges is in force. The commit message names the task (`Change: <card>` trailer as today).
 - User go: a line whose `Source:` is a user decision, and every row of a `## Numbers` table (3.4), changes only when the brief says the user approved it; the new `Source:` cites that date. This is the old "gate numbers need the user" rule, now on the line instead of in a delta.
 - Review: the merger shows contract diffs in the merge summary (ops `merge.sh`, one `git diff --stat -- docs/contracts/` line); no extra gate.
-- Guard rule unchanged: agents never edit `docs/adr/*`, `GLOSSARY.md`, `docs/decisions.md` unless the brief names the file. Contracts are NOT under the guard rule (too many routine edits); the user-go rule above covers the numbers that matter.
+- Guard rule as in AGENTS.md (coordinator exception of 2027-01-01 for dated decisions.md lines): agents never edit `docs/adr/*`, `GLOSSARY.md`, `docs/decisions.md` unless the brief names the file. Contracts are NOT under the guard rule (too many routine edits); the user-go rule above covers the numbers that matter.
 - Not yet in force (a design for deferred work): `docs/contracts/proposed/<card>.md`, `status: proposed`, written as the full requirement text it would become; folded into the main file by the PR that implements it.
 
 ### 3.4 Numbers: contracts, knobs, judges and records
@@ -207,6 +208,8 @@ Rollback for every step: `git revert` of that step's merge; the tag `openspec-fi
 None blocks the move. The move is a rename; every resolution is a content decision that applies to the file wherever it lives, and the base text already reflects the proposed resolution in each case (resolutions doc, "Finding"). Row by row: 1, 2, 4-6 (gatedelta death and proxy rules) are confirmations that the base text is right, no edit; 3 (Gate 1 bands advisory) same; 7 (backend-contract "Leaving d2d") has one OPEN QUESTION line in the base (`backend-contract/spec.md:66`) that moves with the file; 8 (m3-merc stale MODIFIED block) is handled by 3.7 (dropped when the delta is converted) and needs the go the resolutions doc already asks for. The ADR 0011 note is a guard-rule edit for the coordinator, independent of the move.
 
 ### 5.2 New findings that do not block the move but need the user
+
+> Note (2027-01-02, round 4): no answer to these three questions is recorded in `docs/decisions.md` (UNVERIFIED that none was given elsewhere); treat them as open unless a contract line now says otherwise.
 
 1. **Gate 1 judge still fails on XP/h** (failure 2, ops `tools/gate-judge.py:20-32,344,592`) while the contract and ADR 0015 item 8 say never. A Gate 1 run with good stability and a slow seed would be recorded NOT PASSED. Fix: the XP row becomes advisory (status INFO) for Gate 1. Size S, ops repo. Needs nothing new from the user (ADR 0015 already decided); it should land before the next gate run.
 2. **soak-gates "Soak progress floors" (m24 1000 XP/h MUST fail) contradicts ADR 0015 item 8 and G-C** (failure 3). The judge applies it to Gates 2 and 3. Needs the user: drop the XP floor for Gates 2/3 (my recommendation: keep "XP does not change for more than 10 minutes" and the no-gain window, which are stall checks, and drop the 1000 XP/h average), or confirm the floor as a stall guard and amend the wording.

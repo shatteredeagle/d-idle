@@ -1,6 +1,7 @@
 # Cached whole-repo gate: measurement, and the nightly uncached race run (card mgcache, TASK-747)
 
 > status: current, 2026-11-21. Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 4.2 and 4.3; owner answers Q3 and Q4 (ADR 0027). Code in the private ops repo (merge script, queue tool, two user timers); described by role.
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01). `tools/nightly_race.py` still refuses outside 23:00 to 07:00 until an ops card changes it (UNVERIFIED that such a card exists).
 
 ## The gate today and what changed
 

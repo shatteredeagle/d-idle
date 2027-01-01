@@ -1,6 +1,6 @@
 # Item, gold and identify verbs promoted to input (Q13, ADR 0021; 2026-11-20)
 
-> status: candidate. Fork branch `didle/input-items-20261120` (private remote only, never upstream without the owner's go), tip `81195ff04`, binary built from `54b422a9f` (the later commits change tests only). No sandbox image yet; nothing switched. Tags: V = verified in this run (how said), S = read from source, U = unverified.
+> status: candidate; carried in the fork line (fork-sync-cadence.md:35); the caps file is superseded by d2d-fork-forkcaps.json. Fork branch `didle/input-items-20261120` (private remote only, never upstream without the owner's go), tip `81195ff04`, binary built from `54b422a9f` (the later commits change tests only). No sandbox image yet; nothing switched. Tags: V = verified in this run (how said), S = read from source, U = unverified.
 
 ## What changed in the fork
 

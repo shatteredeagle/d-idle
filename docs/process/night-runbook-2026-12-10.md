@@ -1,5 +1,7 @@
 # Night runbook 2026-12-10 (tools/night.sh)
 
+> status: current for the tool, superseded in policy 2027-01-01 (owner, q2): the window and the 00:20 start-by refusal are history; the guards in tools/night.sh remain until the guard card removes them.
+
 Owner of the sequence: the coordinator. All times EST. The script only prints, checks and, behind an explicit flag, arms. It never kills
 anything and never touches the main checkout. Tested with fakes in `tools/night_test.sh` (not run against the real lab: U).
 

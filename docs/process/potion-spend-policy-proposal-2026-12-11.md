@@ -2,6 +2,8 @@
 
 > status: proposal, no policy picked. D3 (potions before the first scroll) is a contract decision; every option below that touches it needs the owner. Docs only, nothing was run live.
 
+> Window text near line 88 superseded 2027-01-01 (owner): the worker host is open all day (question 2).
+
 Tags: V (read in code or logs this run, how stated), S (secondary: another doc or a veteran's statement), U (unverified or inferred). Classic 1.14d.
 
 ## 0. Summary

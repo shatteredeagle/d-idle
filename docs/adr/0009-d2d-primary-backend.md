@@ -1,5 +1,5 @@
 ---
-status: accepted, amended by 0015 (items 1 and 5: v1 product, retirement at container soak; amended 2026-11-04: d2d is the end product, game.exe the oracle, exit trigger replaced)
+status: accepted, amended by 0015 (items 1 and 5: v1 product, retirement at container soak; amended 2026-11-04: d2d is the end product, game.exe the oracle, exit trigger replaced; current exit rule: the 2027-01-02 per-rule differential trigger, decisions.md Q18); fidelity gate items 2 and 4 superseded by 0023; product shape superseded by 0032
 date: 2026-10-30
 decision-makers: user (grill 0001), grill session
 supersedes: 0002

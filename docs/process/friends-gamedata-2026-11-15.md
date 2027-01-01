@@ -1,5 +1,7 @@
 # Friends game-data bundle (2026-11-15)
 
+> status: OPEN OWNER QUESTION (2027-01-01 audit). decisions.md 2026-11-06 says nothing Blizzard owns is bundled or downloaded; no recorded line authorises this private bundle built nine days later. Whether the owner approved it in chat is UNVERIFIED. The owner decides: record the go in decisions.md, or withdraw it and remove the hosted file.
+
 What: one private zip with the nine data archives the d.idle server reads, so a friend does not have to copy them out of an install by hand. It is hosted on the updates site behind an unguessable path, not linked, not listed, `X-Robots-Tag: noindex, nofollow`. The friends pack, feed, update list and release notes contain no game files and no link to it; the URL is kept only in the private ops notes (ask the maintainer). Friends still bring their own legal copy and keys for the real game.
 
 ## Packaging decision

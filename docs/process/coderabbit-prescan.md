@@ -2,11 +2,13 @@
 
 > status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs the app (step 1). Limits and quota facts: [../research/coderabbit-limits-20261102.md](../research/coderabbit-limits-20261102.md). Tags: V = fetched or run this session (source named), S = secondary, U = unverified.
 
+> Amended 2027-01-01 (Q3, standing 2026-12-23): on our upstream PRs always resolve and respond to CodeRabbit without asking. The 'owner's go' steps below apply to the fork STAGING PR only. UNVERIFIED whether the staging flow was ever run.
+
 Goal: let CodeRabbit review our own work first, so the one upstream PR per bundle arrives already cleaned and spends the maintainer's hourly allowance only once.
 
 ## 0. What was configured and how it was checked
 - `.coderabbit.yaml` at the repo root (d-idle): en-US, profile chill, auto review for non-draft PRs on `main`, `path_filters` for generated files, lockfiles and binary fixtures, `path_instructions` for `docs/research/**`, `tools/**`, `internal/**/*.go`, `cmd/**/*.go`, `.github/**`. V.
-- Fork config: `openspec/changes/crsetup/fork-coderabbit.yaml` (NOT at the repo root of this repo). It must live on the fork's `main` only and never in a commit that goes upstream; upstream has no `.coderabbit.yaml` (V, [limits doc](../research/coderabbit-limits-20261102.md) section 1), so the file only changes reviews on the fork.
+- Fork config: `git show openspec-final:openspec/changes/crsetup/fork-coderabbit.yaml` (the OpenSpec tree is retired; NOT at the repo root of this repo). It must live on the fork's `main` only and never in a commit that goes upstream; upstream has no `.coderabbit.yaml` (V, [limits doc](../research/coderabbit-limits-20261102.md) section 1), so the file only changes reviews on the fork.
 - Schema check (V, run 2026-11-02): schema fetched from https://coderabbit.ai/integrations/schema.v2.json; both files validated with python `jsonschema` (Draft 2020-12), 0 errors. The schema has `additionalProperties: false` at the top level only, so a typo under `reviews:` would pass; the keys under `reviews`, `auto_review` and `chat` were also checked by name against the schema's property lists (all present).
 - `reviews.*` has no commit-message check (V: no such key in the schema; the only text checks are `pre_merge_checks` for title, description and custom checks). The commit rules (short subject, at most three body lines, no co-authored-by or AI lines, `Reported-by:`/`Traced-by:`, PR body ends `Agent: <name>`) are therefore in a `path: "**"` instruction on the fork and are only checked as far as the PR title and body show them. The real gate stays `tools/pr_guard.py`, `tools/presubmit.py` and the maintainer.
 - d-idle `auto_review.ignore_usernames` keeps the owner's own pushes unreviewed (existing line); remove it if the owner wants his own PRs scanned.
@@ -17,7 +19,7 @@ Goal: let CodeRabbit review our own work first, so the one upstream PR per bundl
 3. Approve the permissions prompt (organisation admin approval where it asks). Tell the coordinator when done.
 
 ## 2. Step 2: put the fork config on the fork's main (coordinator, after step 1)
-One commit on the fork's `main` containing only `.coderabbit.yaml` (copy of `openspec/changes/crsetup/fork-coderabbit.yaml`), by a clone or the contents API, for example (author identity per the fork's rules, run by the coordinator, not by agents):
+One commit on the fork's `main` containing only `.coderabbit.yaml` (copy of `git show openspec-final:openspec/changes/crsetup/fork-coderabbit.yaml`), by a clone or the contents API, for example (author identity per the fork's rules, run by the coordinator, not by agents):
 
     gh api -X PUT repos/<owner>/d2decomped/contents/.coderabbit.yaml \
       -f message='Add CodeRabbit config for staging PRs' -f branch=main \
