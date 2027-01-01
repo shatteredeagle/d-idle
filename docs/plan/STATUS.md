@@ -428,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6342282d8b 12-31 22:59 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
+- 309458eb8b 12-31 22:56 `Merge branch 'main' into d2botcpu` (-)
 - 749cfe8419 12-31 22:33 `Merge agent/dxcontract: Merge branch 'main' into dxcontract` (dxcontract)
 - 0cd364fbd7 12-31 22:32 `Merge branch 'main' into dxcontract` (-)
 - 09bea2d543 12-31 22:13 `Merge agent/uiattachver: Merge branch 'main' into uiattachver` (uiattachver)
@@ -436,6 +438,4 @@
 - 6d88b1116d 12-31 21:56 `merge main` (-)
 - c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
 - 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
-- 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
-- 79a3868b01 12-31 21:26 `Merge branch 'main' into riskmapapply2` (-)
 <!-- statusgen:end -->

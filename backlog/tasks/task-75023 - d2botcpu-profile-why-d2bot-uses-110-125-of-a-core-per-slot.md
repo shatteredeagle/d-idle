@@ -19,8 +19,8 @@ lane: now
 verified: U
 controls: TODO
 partial: true
-partial_reason: "AC 1 and the per-slot part of AC 2 need a running lab slot with D2BOT_PPROF_HTTP=1; offline numbers and the checklist are in the probe doc"
-result: "merged, not verified live. Offline benchmarks only: display.frame 131 us -> 25 us and unitSource.Units 505 us -> 18 us per call on a fight-sized snapshot; cmd/d2bot has no hot loop, so the 110 percent per slot is not explained here (likely internal/). AC 1 (live idle and fighting profile) is open: needs a lab slot, checklist in the probe doc."
+partial_reason: "AC 2 needs a profile of an Andariel-scale arm where the 110 percent was seen; the clvl 1 lockstep profile is near idle"
+result: "merged, not verified live at Andariel scale. Live profile (docs/probes/d2bot-cpu-profile-2026-12-18.md 5a, lab lane, lockstep slot, clvl 1 Necromancer): idle 0.28 percent and fighting 0.6 percent of one core, d2bot threads 0.0 to 0.1 percent; the 110 percent does NOT reproduce there and nothing in cmd/d2bot is hot. Earlier offline wins kept: display.frame 131 us -> 25 us, unitSource.Units 505 us -> 18 us. AC 2 stays open: no live hot spot to fix until an Andariel-scale arm is profiled (needs the owner go and a free slot)."
 evidence: "go test -bench 'Display|Units' ./cmd/d2bot (before and after in docs/probes/d2bot-cpu-profile-2026-12-18.md); TestDisplayFrameUnchanged, TestFriendsOncePerSnapshotMatchesPerUnit"
 owns:
   - "docs/probes/d2bot-cpu-profile-2026-12-18.md"
@@ -28,7 +28,7 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-18 07:17'
-remaining: "AC 1 pprof of an idle and a fighting slot and AC 2 cheap hot spots, both need a running lab slot with D2BOT_PPROF_HTTP=1. (hygsweep 2026-12-22: no unmerged agent branch and not in the merge queue (hygiene in_progress_idle); set In Progress when work restarts.)"
+remaining: "AC 2: profile a running Andariel arm (owner go, free slot), then fix cheap hot spots in cmd/d2bot."
 ---
 
 ## Description
@@ -39,7 +39,7 @@ Owner request 2026-12-18 (high priority). On the worker host each d2bot process 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pprof profile of an idle and a fighting slot with top 10 in docs/probes/d2bot-cpu-profile-2026-12-18.md
+- [x] #1 pprof profile of an idle and a fighting slot with top 10 in docs/probes/d2bot-cpu-profile-2026-12-18.md
 - [ ] #2 cheap hot spots fixed with before/after CPU per slot
 - [x] #3 follow-up cards listed for larger fixes
 <!-- AC:END -->
