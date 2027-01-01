@@ -18,6 +18,7 @@ branch: agent/namefix
 lane: next
 verified: U
 allow-adr: true
+result: "Docs only, not verified live. Renamed 19 dated docs (18 live-rule plus night-runbook) and rewrote references; archived 16 with stubs; banners on stale history docs. Generated files regenerate at merge."
 owns:
   - "backlog/doc-map.json"
   - "backlog/docs"
@@ -100,7 +101,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 19 live-rule dated docs renamed and every reference rewritten
-- [ ] #2 16 overtaken docs archived with stubs
-- [ ] #3 history banners added
+- [x] #1 19 live-rule dated docs renamed and every reference rewritten
+- [x] #2 16 overtaken docs archived with stubs
+- [x] #3 history banners added
 <!-- AC:END -->
