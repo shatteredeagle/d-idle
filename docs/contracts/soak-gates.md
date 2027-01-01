@@ -19,10 +19,12 @@ Numeric pass criteria for the d2d gate ladder (Gate 1 2 h, Gate 2 8 h, Gate 3 24
 ## Requirements
 
 ### Requirement: Gate 2 and Gate 3 meaning and floors
-Gates 2 and 3 SHALL judge stability and economy (goal G-C); progression to Andariel dead and Act 2 is goal G-B (milestone time per seed), not a pass condition. Gate 2 SHALL reach clvl 16, meet the Andariel criterion at clvl 14+, hire the merc and keep gold moving; while boss.andarielHold is on, reaching the Andariel gate meets it, after the lift an attempt is required. Source: plan-v2 s5, s10; ADR 0013. Reconciled 2026-11-04 (source: 2026-11-04-andarielspec, decision 6).
+Gates 2 and 3 SHALL judge stability and economy (goal G-C); progression to Andariel dead and Act 2 is goal G-B (milestone time per seed), not a pass condition. Gate 2 SHALL reach clvl 16, meet the Andariel criterion at the class-row floor (docs/knobs.md; the older clvl 14+ is history, see the merc-policy status note), hire the merc and keep gold moving; while boss.andarielHold is on, reaching the Andariel gate meets it, after the lift an attempt is required. Source: plan-v2 s5, s10; ADR 0013. Reconciled 2026-11-04 (source: 2026-11-04-andarielspec, decision 6).
+
+> Note 2027-01-01 (audit): the floors 14 and 17 in the Andariel scenarios below are history (class-row floors, every class 11, and `quests.andarielGateLevel` 0 ship; docs/knobs.md owns them; see the merc-policy status note). Prose note only.
 
 #### Scenario: Cheated run
-- **WHEN** a run used cheated gold or cheated levels
+- **WHEN** a run used cheated gold or cheated levels (terminology 2027-01-01: gold and levels are the quantities Gates 2 and 3 judge, so a setup that hands them over is CHEATED in the split of GLOSSARY; a generated setup that hands over neither is not)
 - **THEN** it does not count toward any gate
 
 #### Scenario: Interim evidence
@@ -94,6 +96,8 @@ The soak harness SHALL raise a critical alert when the bot RSS exceeds 8192 MB o
 ### Requirement: Start guard
 A soak start MUST be refused when free disk is under 10 GB, when the 1-minute load exceeds the backstop 28, or when `tools/capacity.sh --add <soak cost>` prints `NO`; there is no fixed slot cap. A multi-hour soak is also a big run (lab-rules spec). Source: docs/soak24.md section 2; docs/process/worker-capacity.md (code change to soak24.sh is a follow-up, S).
 
+> Note 2027-01-01 (owner, Q16): the load backstop and the `capacity.sh` check are machine guards, not a load policy; lab arms have no load gate and the big-run announcement rule is superseded (decisions.md section 2027-01-01). Prose note only.
+
 #### Scenario: Busy host
 - **WHEN** the predicted idle+nice after adding the soak is under 25 %
 - **THEN** `soak24.sh start` refuses with the capacity.sh output
@@ -122,6 +126,8 @@ A verdict MUST be PASS only when `report.txt` says PASS with exit 0; NO-DATA (ex
 
 ### Requirement: Death and exit invariants
 A seed SHALL violate DEATHS on more than 15 deaths per 1000 kills from 150 kills, on 3 deaths in 30 min without a clvl gain or 5 in 60 min, or on a death with no progress within 10 virtual min; RESTARTS on any bot restart; EXIT on an end under 95 percent of the requested hours, a non-zero exit or a recovered panic. Source: death-rule FAIL-1 and FAIL-3 (D); soakfix early end 95 percent (D); recovery window (J).
+
+> Note (audit): these numbers are copies; `death.ratePerK` and the related knobs in docs/contracts/death-rule.md and docs/knobs.md own them. Prose note only.
 
 #### Scenario: Early end
 - **WHEN** 3 virtual hours were requested and the command exited after 1
@@ -385,4 +391,4 @@ Owner of these values is this contract (the user approves them); the tests named
 
 ## Pending deltas (not in force)
 
-- d2d-container-soak (open, proposed): ADDED "d2d container one-slot 24 h soak". Superseded by ADR 0015 item 5 (container deferred until Gate A passes); stays on its card.
+- d2d-container-soak (open, proposed): ADDED "d2d container one-slot 24 h soak". Superseded by ADR 0015 item 5 (container deferred until Gate A passes; the tester build has been the d2d container since 2026-11-06, UNVERIFIED whether this card is still deferred); stays on its card.

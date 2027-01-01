@@ -16,7 +16,7 @@ The rules for running d2d, the private lockstep fork and live games without agen
 
 ## Requirements
 
-### Requirement: One d2d at a time
+### Requirement: d2d slot pool
 The d2d lab lock SHALL be a pool of 4 slots (slot 0 is the legacy `/tmp/d2d-lab.lock`); a run holds exactly one slot, only while a d2d runs, taken through `tools/d2dslot.sh run`; legacy single-lock holders occupy slot 0. Hidden d2d only; original-game rules are unchanged and the `pgrep -x d2d` refusal no longer applies. Source: user decision 2026-10-30; V live (tools/d2dslot-test.sh).
 
 #### Scenario: Lock held
@@ -27,7 +27,7 @@ The d2d lab lock SHALL be a pool of 4 slots (slot 0 is the legacy `/tmp/d2d-lab.
 - **WHEN** four agents call `tools/d2dslot.sh run` at once
 - **THEN** each gets a different slot, its own socket under `~/d2d-lab/slots/<n>/` and its own ports
 
-> Note 2027-01-01 (owner, accepted audit recommendation Q16): the pool of 4 slots is a machine guard of `tools/d2dslot.sh`, not a policy; lab arms carry no load gate and the worker host is open all day, hidden, nice 19 (docs/decisions.md section 2027-01-01). Prose note only; the requirement text and its Source line are unchanged.
+> Note 2027-01-01 (owner, Q16): the pool of 4 slots is a machine guard of `tools/d2dslot.sh`, not a policy; see the Q16 note under Safety limits for lab runs. Prose note only; the requirement text and its Source line are unchanged.
 
 #### Scenario: All slots held
 - **WHEN** a fifth run asks for a slot and none frees within its wait time
@@ -61,6 +61,8 @@ Every patch to the private d2d fork or lab patch set MUST be committed and pushe
 ### Requirement: GPL separation
 d2d code and text MUST NOT be copied into this repository (summaries with file-path citations only); the bot talks to d2d only over its socket as a separate program; the fork stays private and nothing ships or is distributed until a GPL reviewer is named by the user. Source: docs/decisions.md 2026-10-30 rule 3 and user answers.
 
+> Amended 2026-11-07 (owner, decisions.md Current truth, Fork bullet; ADR 0003 amended): the d.idle fork is published as the public GitHub fork `d2d-didle` (GPL-3.0-or-later, lab and cheat verbs flag-gated and off, no game data); the forge repo stays the private dev remote; the GPL source is public before binaries. The clause "the fork stays private and nothing ships or is distributed until a GPL reviewer is named" is history. Prose note only; the Source line is unchanged.
+
 #### Scenario: Patch file
 - **WHEN** a change produces a C++ patch
 - **THEN** it lives only in the private fork, not in this repo
@@ -80,9 +82,11 @@ No CD key, password, token or credential SHALL be written to the repo, a log, a 
 - **THEN** credentials are redacted or not printed at all
 
 ### Requirement: Safety limits for lab runs
-> Note 2027-01-01 (owner, Q16): the load-45 refusal below is a machine guard, not a load policy; lab arms have no load gate (decisions.md section 2027-01-01). Prose note only.
+> Note 2027-01-01 (owner, Q16; the canonical note of this file): the load-45 refusal below is a machine guard, not a load policy; lab arms have no load gate; the worker host is open all day, hidden, at nice 19 (so read "niced (10)" below as nice 19), through any load, stopping only for a game or the owner at the desktop (decisions.md section 2027-01-01). Prose note only.
 
 Lab runs SHALL be niced (10), refuse above load 45 or under 15 GB free disk, and leave no d2d process behind. New live work MUST also pass the floating capacity rule: `tools/capacity.sh --add <cores>` must not print `NO` (predicted idle+nice >= 25 %, iowait < 40 %, 5 minute average); there is no fixed Game.exe or d2d count, and offline and bug-fix work is not capped. Source: docs/d2d-soak.md section 1 (V); docs/process/worker-capacity.md.
+
+> Note 2027-01-01 (owner, Q16): OPEN whether `capacity.sh` still gates new live work; Q16 keeps only the coordinator's worker-pull caps and the CPU reserve, so read the `tools/capacity.sh --add` sentence above as advice until the owner says. Prose note only.
 
 #### Scenario: Run ends
 - **WHEN** a seed finishes or its wall limit is hit
@@ -99,7 +103,7 @@ Lab runs SHALL be niced (10), refuse above load 45 or under 15 GB free disk, and
 ### Requirement: Big run warning
 A BIG RUN (more than one new game or d2d instance at once, over 2 cores for over 30 minutes, or any multi-hour soak) SHALL be announced by the coordinator in chat and MUST start after 5 minutes unless the user replied hold or no; silence means go. The dispatch agent re-checks `tools/capacity.sh` before starting and aborts only on NO. Other work SHALL NOT wait for the user. Source: user decision 2026-10-30.
 
-> Superseded 2027-01-01 (owner, audit answer Q16): the big-run announcement rule goes; lab arms have no load gate. The coordinator's worker-pull caps and the CPU reserve stay as resource management. Prose note only; the requirement and its Source line are unchanged until the owner approves a contract edit.
+> Superseded 2027-01-01 (owner, Q16): the big-run announcement rule goes (see the Q16 note under Safety limits). The coordinator's worker-pull caps and the CPU reserve stay as resource management. Prose note only; the requirement and its Source line are unchanged until the owner approves a contract edit.
 
 #### Scenario: Silence
 - **WHEN** the warning was sent and 5 minutes pass without a reply
@@ -129,7 +133,7 @@ In a measured run (gate, soak, baseline, fidelity) the bot MUST act only through
 
 #### Scenario: Setup before start
 - **WHEN** a character gets level or gold writes before `d2cheat runstart <run>`
-- **THEN** they are declared in the run record and the run may still count where the spec allows cheated setup
+- **THEN** they are declared in the run record and the run may still count where the spec allows a generated setup (GLOSSARY Generated)
 
 #### Scenario: Write after start
 - **WHEN** `d2cheat ledger --since-run <run>` reports `writes after start: 1` or more
@@ -141,6 +145,8 @@ In a measured run (gate, soak, baseline, fidelity) the bot MUST act only through
 
 ### Requirement: Cheated runs and the writes line
 A run with a gameplay-affecting write after its start, or whose bot path needs a write to proceed, SHALL be reported as CHEATED and SHALL NOT count toward a gate, baseline or verdict; each soak or gate record SHALL carry `writes after start: N` from `d2cheat ledger --since-run <run>`. Source: ADR 0014; docs/cheats.md. Reconciled 2026-11-04 (source: 2026-11-01-memrules).
+
+> Note 2027-01-01 (owner, CHEATED split): CHEATED also covers an impossible setup and a setup that handed over the quantity under test; the write-after-start case in this requirement and its scenarios is the TAMPERED half (GLOSSARY). Prose note only; the requirement text and Source are unchanged.
 
 #### Scenario: Records
 - **WHEN** a soak or gate record is written
