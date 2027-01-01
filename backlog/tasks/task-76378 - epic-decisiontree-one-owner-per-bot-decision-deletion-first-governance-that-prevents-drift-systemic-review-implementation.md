@@ -17,6 +17,7 @@ no_milestone: "epic"
 branch: agent/revcards
 lane: now
 verified: U
+result: "epic opened 2027-01-03: doc docs/epics/epic-decisiontree.md, 36 child cards with epic key, counters to beat in the doc (not verified live; phases not started beyond mercchurn/chickenpct/stagedladder)"
 partial: true
 partial_reason: "epic: stays open until the phases are Done; the boxes are ticked by the weekly report"
 owns:
