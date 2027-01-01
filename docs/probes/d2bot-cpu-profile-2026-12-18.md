@@ -66,6 +66,40 @@ Result: the 110 to 125 percent per slot does NOT reproduce at clvl 1 in a lockst
 in `cmd/d2bot` from this data. U: an early-game hero has few monsters and small snapshots, and lockstep d2d is not real time; the figure was seen at
 Andariel-scale arms on the worker host. Next if the owner still wants the number: profile a running Andariel arm (needs the owner's go and a free slot).
 
+## 5b. Andariel-arm profile (2027-01-01)
+Source: lane-lab arm `level.fresh-andariel-sorc-b` seed 129560 (Sorceress, Fire Ball), d2bot at pin e7c2c537ca, `D2BOT_PPROF_HTTP=1`, 30 s CPU profile at about 60 virtual min (`cpu-t60-061408.pprof`, symbols embedded). Box load was about 30 with 7 other arms, nice 19, so the CPU share is contended (U).
+
+Numbers (V, read with `go tool pprof -top`): 30 s duration, 10.98 s samples = 36.6 percent of one core. Allocs and heap files have no symbols (`<unknown>`): 50.28 GB alloc_space total, 256 MB inuse_space (V, totals only).
+
+Top 10 cumulative (V; wrappers first, then work):
+| Function | cum s | cum % |
+|---|---|---|
+| bot.(*Runner).sweep / sweepPass | 7.52 | 68.5 |
+| combat.(*Fighter).Clear / fight | 7.07 | 64.4 |
+| main.fighterAdapter.Clear (wrapper) | 6.81 | 62.0 |
+| nav.(*Navigator).walk | 4.46 | 40.6 |
+| d2dinput.(*Pacer).Sleep (dueWatch, guards) | 3.44 | 31.3 |
+| bot.(*Runner).guardOnce | 3.23 | 29.4 |
+| nav.(*Navigator).GoTo | 3.16 | 28.8 |
+| d2denv.(*Reader).Snapshot | 2.75 | 25.1 |
+| d2dsrc.(*Source).Read | 2.63 | 24.0 |
+| combat.(*Fighter).lowMana | 2.46 | 22.4 |
+
+Flat top: runtime.memmove 8.4 percent, syscall 5.4, strings.ToLower 6.0 cum (71 percent from combat.friendlyKind, 21 from combat.Hostiles), mapaccess 5.6, GC mark about 9.
+
+Split by area (V, focus sums, cumulative so areas overlap): runtime GC and malloc 16.8 percent; internal/d2dsrc decode 21.1 (builder.world 9.0); bot pollWith/guard 24.0; nav 34.2; combat 50.9 (Hostiles 16.2, Friendlies 9.7, friendlyKind 8.7); watch handlers 2.0; display 1.6 (display.frame 1.4); cmd/d2bot own code: no function above 1.5 percent flat+callees beyond thin adapters (mercTown.SellableCount 3.9 is a wrapper over bot.sellable callees, Chores 3.4 likewise).
+
+Verdict: no cheap hot spot inside cmd/d2bot; the profile is in combat, d2dsrc and nav. The clvl 1 result (5a) was idle; here the bot uses 0.37 of a core, not 1.1 (U: contended box, profile at nice 19). Nothing was changed in cmd/d2bot in this round, so there is no before/after.
+
+Follow-up rows (proposals for the coordinator):
+| Title | Owns | Why | Share of CPU |
+|---|---|---|---|
+| combat: cache `Hostiles`/`Friendlies` per snapshot, drop `strings.ToLower` in `friendlyKind` | internal/combat | called per decision in fight/safety/lowMana loops; ToLower alone 6.0 percent | about 17 percent |
+| d2dsrc: cut per-read allocation in `builder.world` / `obj.get` | internal/d2dsrc | decode 21 percent of samples, memmove and GC follow | about 21 percent (GC 17 overlaps) |
+| nav: `observeWait` / `Field.AddDisc` per step | internal/nav | observe 11.9 percent, AddDisc 2.6 flat | about 12 percent |
+| bot: `tripState` per chores tick | internal/bot | 9.8 percent in choresDue | about 10 percent |
+| symbolized allocs profile | none (lab run) | allocs/heap files show `<unknown>`; re-take with the matching binary | n/a |
+
 ## 6. Follow-up cards (proposals, outside cmd/d2bot)
 | Title | Owns | Why |
 |---|---|---|
