@@ -159,6 +159,9 @@ type Pre struct {
 	Merc      *int       `json:"merc,omitempty"` // hireling.txt Id, nil: none
 	// MercLevel is the level of the hired merc (`debug merc level`, devp23 labverbs; 0 keeps the verb's level 1 merc), then healed.
 	MercLevel int `json:"merc_level,omitempty"`
+	// MercDead kills the hired merc after its level and heal (`debug merc kill`, V docs/forkcheats.md: the merc dies and
+	// `dump merc` reads dead:true); needs Merc. The merc-down drill's start (card mercdowndrill). The run is CHEATED.
+	MercDead bool `json:"merc_dead,omitempty"`
 	// RoomsUp brings every room of the level into play after the goto (`debug rooms up`, devp28): a town's NPCs (Ormus, Meshif,
 	// Alkor) and a level's objects exist only once their room is up. Needs start field.
 	RoomsUp bool `json:"rooms_up,omitempty"`

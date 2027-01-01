@@ -559,7 +559,6 @@ tools/provingground/scenarios/levelfresh.json  live-agent  assassinrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  barbrecert
 tools/provingground/scenarios/levelfresh.json  live-agent  druidrecert
 tools/provingground/scenarios/manage.json  credit-runner  pgequipfix
-tools/provingground/scenarios/mercdowndrill.json  credit-runner  mercdowndrill
 tools/provingground/scenarios/pilot-portal-timing.json  credit-runner  tspilots23
 tools/provingground/scenarios/pilot-quiver-reserve.json  credit-runner  tspilots23
 tools/provingground/scenarios/senses.json  credit-runner  rowdesign
