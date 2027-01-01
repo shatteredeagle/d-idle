@@ -157,6 +157,7 @@ func TestMercPotionVerbFailureBacksOff(t *testing.T) {
 func TestSafetyCrowdWithMercDownLeaves(t *testing.T) {
 	h, buf, st := mercHarness(t, merc.MercState{Known: true, Owned: true, Alive: true, LifePct: 100})
 	h.f.e.Tune.Combat.CrowdAdjacent = 3
+	h.f.e.Tune.Combat.MercLeaveGate = 0 // the gate has its own test (TestMercDownLeaveLifeGate)
 	h.s.stock(itHP1, 0, 3)
 	for i := 0; i < 9; i++ {
 		h.s.addMon(uint32(10+i), clsFallen, 105+float64(i%3), 98+float64(i%5), 30, 5, 5)
@@ -193,7 +194,7 @@ func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
 	{
 		h, _, _ := mercHarness(t, down)
 		h.f.SetCatalog(cat)
-		in := crowdIn(100, 8, 0, func(i *SafetyInput) { i.HasPortal = false })
+		in := crowdIn(60, 8, 0, func(i *SafetyInput) { i.HasPortal = false })
 		if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
 			t.Errorf("runner guard: %v want SafetyNone", got)
 		}
@@ -201,11 +202,11 @@ func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
 	// a portal is not a walk: it is taken even with a runner close
 	h, _, _ := mercHarness(t, down)
 	h.f.SetCatalog(cat)
-	if got := h.f.mercDownLeave(snap, crowdIn(100, 8, 0, nil)); got != TownPortal {
+	if got := h.f.mercDownLeave(snap, crowdIn(60, 8, 0, nil)); got != TownPortal {
 		t.Errorf("portal with a runner close: %v", got)
 	}
 	// surrounded: the cast would fail, so no portal (retreat or fight)
-	if got := h.f.mercDownLeave(snap, crowdIn(100, 8, 3, func(i *SafetyInput) { i.CanRetreat = false })); got != SafetyNone {
+	if got := h.f.mercDownLeave(snap, crowdIn(60, 8, 3, func(i *SafetyInput) { i.CanRetreat = false })); got != SafetyNone {
 		t.Errorf("surrounded: %v", got)
 	}
 }
@@ -218,7 +219,7 @@ func TestMercDownLeaveGapAndWatchOff(t *testing.T) {
 		t.Run(class.String(), func(t *testing.T) {
 			h, _, _ := mercHarness(t, merc.MercState{Known: true, Owned: true})
 			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class}}
-			in := crowdIn(100, 8, 0, nil)
+			in := crowdIn(60, 8, 0, nil)
 			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
 				t.Fatalf("first: %v", got)
 			}
@@ -442,7 +443,7 @@ func TestMercDownLeaveNeedsReviveGold(t *testing.T) {
 	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
 			h, buf, _ := mercHarness(t, merc.MercState{Known: true, Owned: true, Level: 20})
-			in := crowdIn(100, 8, 0, nil)
+			in := crowdIn(60, 8, 0, nil)
 			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class, Level: 20, Gold: 36}}
 			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
 				t.Fatalf("broke: %v", got)
@@ -455,6 +456,74 @@ func TestMercDownLeaveNeedsReviveGold(t *testing.T) {
 			snap.Player.Gold, snap.Player.StashGold = need-5, 10 // stash counts
 			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
 				t.Fatalf("affordable: %v", got)
+			}
+		})
+	}
+}
+
+// Card mercchurn: a dead merc and a crowd at full life with a full belt is no reason to portal (G1 att4 Barbarian: median
+// 89 percent life, 12 potions, nothing bought). Below the crowd drink line, or with no potion, the leave is as before.
+func TestMercDownLeaveLifeGate(t *testing.T) {
+	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			h, _, _ := mercHarness(t, merc.MercState{Known: true, Owned: true})
+			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class}}
+			for _, c := range []struct {
+				name string
+				in   SafetyInput
+				want SafetyAction
+			}{
+				{"life 100, potions: fights on", crowdIn(100, 8, 0, nil), SafetyNone},
+				{"life 66, potions: fights on", crowdIn(66, 8, 0, nil), SafetyNone},
+				{"life 65, potions: leaves", crowdIn(65, 8, 0, nil), TownPortal},
+				{"life 100, no potion: leaves", crowdIn(100, 8, 0, func(i *SafetyInput) { i.Belt = Belt{} }), TownPortal},
+			} {
+				h.f.mercSt.actAt = time.Time{}
+				if got := h.f.mercDownLeave(snap, c.in); got != c.want {
+					t.Errorf("%s: got %v want %v", c.name, got, c.want)
+				}
+			}
+			off := crowdIn(100, 8, 0, func(i *SafetyInput) { i.Tune.MercLeaveGate = 0 })
+			h.f.mercSt.actAt = time.Time{}
+			if got := h.f.mercDownLeave(snap, off); got != TownPortal {
+				t.Errorf("gate off: got %v want the old rule (portal)", got)
+			}
+		})
+	}
+}
+
+// Card mercchurn: after a merc-down leave portal from an area no second one from it within mercLeaveHoldSec unless life is below
+// portalEarlyPct; another area is free. Off (0) by default, set by the Barbarian profile.
+func TestMercDownLeaveHold(t *testing.T) {
+	for _, class := range []d2.Class{d2.Barbarian, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			hold := func(i *SafetyInput) { i.Tune.MercLeaveHoldSec = 60 }
+			h, _, _ := mercHarness(t, merc.MercState{Known: true, Owned: true})
+			mk := func(area int) *d2.Snapshot {
+				return &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: area, Class: class}}
+			}
+			gap := time.Duration(h.f.e.Tune.Merc.LeaveGapSec)*time.Second + time.Millisecond
+			if got := h.f.mercDownLeave(mk(5), crowdIn(60, 8, 0, hold)); got != TownPortal {
+				t.Fatalf("first: %v", got)
+			}
+			h.f.e.Clock.Sleep(gap)
+			if got := h.f.mercDownLeave(mk(5), crowdIn(60, 8, 0, hold)); got != SafetyNone {
+				t.Errorf("same area inside the hold: %v", got)
+			}
+			if got := h.f.mercDownLeave(mk(5), crowdIn(35, 8, 0, hold)); got != TownPortal {
+				t.Errorf("below portalEarlyPct: %v", got)
+			}
+			h.f.e.Clock.Sleep(gap)
+			if got := h.f.mercDownLeave(mk(6), crowdIn(60, 8, 0, hold)); got != TownPortal {
+				t.Errorf("other area: %v", got)
+			}
+			h.f.e.Clock.Sleep(gap)
+			if got := h.f.mercDownLeave(mk(6), crowdIn(60, 8, 0, nil)); got != TownPortal {
+				t.Errorf("hold off: %v", got)
+			}
+			h.f.e.Clock.Sleep(61 * time.Second)
+			if got := h.f.mercDownLeave(mk(6), crowdIn(60, 8, 0, hold)); got != TownPortal {
+				t.Errorf("after the hold: %v", got)
 			}
 		})
 	}

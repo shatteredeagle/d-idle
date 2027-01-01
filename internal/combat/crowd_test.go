@@ -335,3 +335,36 @@ func TestPotionlessAbandonRetreatsThenPortals(t *testing.T) {
 		t.Errorf("runner close: moved %.1f, portal %v; want neither", start-h.s.px, h.s.portalOpen)
 	}
 }
+
+// Card mercchurn: crowdDrinkFirstN drinks before the portal line while the belt is full and life is above the floor; Barbarian
+// numbers (crowdN 4, portal 45) and the default Sorceress row (crowdN 8, portal 70) both.
+func TestCrowdDrinkFirst(t *testing.T) {
+	drinkFirst := func(n, crowdN, portal int) func(*SafetyInput) {
+		return func(i *SafetyInput) {
+			i.Tune.CrowdDrinkFirstN, i.Tune.CrowdN, i.Tune.CrowdPortalPct = n, crowdN, portal
+		}
+	}
+	for _, c := range []struct {
+		name string
+		in   SafetyInput
+		want SafetyAction
+	}{
+		{"barbarian 44% full belt: drink", crowdIn(44, 5, 1, drinkFirst(4, 4, 45)), DrinkLife},
+		{"barbarian 44% off: portal as before", crowdIn(44, 5, 1, drinkFirst(0, 4, 45)), TownPortal},
+		{"barbarian 28% below the floor: portal", crowdIn(28, 5, 1, drinkFirst(4, 4, 45)), TownPortal},
+		{"barbarian 44% 3 potions: portal", crowdIn(44, 5, 1, func(i *SafetyInput) {
+			drinkFirst(4, 4, 45)(i)
+			i.Belt.Cols[0].Count = 3
+		}), TownPortal},
+		{"barbarian 44% drink not ready: portal", crowdIn(44, 5, 1, func(i *SafetyInput) {
+			drinkFirst(4, 4, 45)(i)
+			i.HealReady = false
+		}), TownPortal},
+		{"sorceress row 60% full belt: drink", crowdIn(60, 8, 1, drinkFirst(4, 8, 70)), DrinkLife},
+		{"sorceress row default: portal", crowdIn(60, 8, 1, nil), TownPortal},
+	} {
+		if got := Decide(c.in); got != c.want {
+			t.Errorf("%s: got %v want %v", c.name, got, c.want)
+		}
+	}
+}

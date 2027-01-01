@@ -16,6 +16,9 @@ import (
 type SafetyRule struct {
 	CrowdN         int `json:"crowdN,omitempty"`         // hostiles within 8 subtiles that make a crowd
 	CrowdPortalPct int `json:"crowdPortalPct,omitempty"` // town portal at or below this life percent in a crowd
+	// Card mercchurn: per-profile values of combat.mercLeaveHoldSec and combat.crowdDrinkFirstN (0 keeps the knob).
+	MercLeaveHoldSec int `json:"mercLeaveHoldSec,omitempty"`
+	CrowdDrinkFirstN int `json:"crowdDrinkFirstN,omitempty"`
 	// LeaveCastMs and LeaveMarginMs are the time-left rule of card leavetime (combat.leaveTime): the portal opens when life over
 	// the recent loss rate falls below LeaveCastMs+LeaveMarginMs. 0 LeaveCastMs = the rule is off for this profile.
 	LeaveCastMs   int `json:"leaveCastMs,omitempty"`   // decision-to-zone time of this build's portal trip
@@ -90,13 +93,15 @@ func (r *SafetyRule) ForMode(mode string) (*SafetyRule, error) {
 
 func (r *SafetyRule) check() error {
 	switch {
+	case r.MercLeaveHoldSec < 0 || r.MercLeaveHoldSec > 600 || r.CrowdDrinkFirstN < 0 || r.CrowdDrinkFirstN > 12:
+		return fmt.Errorf("safety mercLeaveHoldSec or crowdDrinkFirstN out of range")
 	case r.CrowdN < 0 || r.CrowdPortalPct < 0 || r.CrowdPortalPct > 90:
 		return fmt.Errorf("safety crowdN or crowdPortalPct out of range")
 	case r.LeaveMinSpanMs < 0 || time.Duration(r.LeaveMinSpanMs)*time.Millisecond > leaveWindow:
 		return fmt.Errorf("safety leaveMinSpanMs %d out of range (0 to %d)", r.LeaveMinSpanMs, leaveWindow.Milliseconds())
 	case r.LeaveCastMs < 0 || r.LeaveCastMs > 20000 || r.LeaveMarginMs < 0 || r.LeaveMarginMs > 20000:
 		return fmt.Errorf("safety leaveCastMs or leaveMarginMs out of range")
-	case (r.CrowdN > 0 || r.CrowdPortalPct > 0 || r.LeaveCastMs > 0 || r.LeaveMarginMs > 0 || r.LeaveMinSpanMs > 0) && !validSource(r.Source):
+	case (r.CrowdN > 0 || r.MercLeaveHoldSec > 0 || r.CrowdDrinkFirstN > 0 || r.CrowdPortalPct > 0 || r.LeaveCastMs > 0 || r.LeaveMarginMs > 0 || r.LeaveMinSpanMs > 0) && !validSource(r.Source):
 		return fmt.Errorf("safety needs a source tag (V, S or U)")
 	}
 	return nil
@@ -112,6 +117,12 @@ func (r *SafetyRule) apply(t env.CombatTuning) env.CombatTuning {
 	}
 	if r.CrowdPortalPct > 0 {
 		t.CrowdPortalPct = r.CrowdPortalPct
+	}
+	if r.MercLeaveHoldSec > 0 {
+		t.MercLeaveHoldSec = r.MercLeaveHoldSec
+	}
+	if r.CrowdDrinkFirstN > 0 {
+		t.CrowdDrinkFirstN = r.CrowdDrinkFirstN
 	}
 	return t
 }

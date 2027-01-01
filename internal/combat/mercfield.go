@@ -24,6 +24,8 @@ type mercFieldState struct {
 	mu                                   sync.Mutex // Safety is also called from the bot's guard goroutine
 	potionAt, noVerbAt, leaveAt, brokeAt time.Time
 	actAt                                time.Time // last merc-down leave action (merc.leaveGapSec)
+	portalAt                             time.Time // last merc-down leave portal and its area (combat.mercLeaveHoldSec)
+	portalArea                           int
 }
 
 // mercSnapshot reads the merc state through the wiring (cached there). ok is false when the rules are off or unknown.
@@ -50,6 +52,11 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 	if !ok || !merc.LeaveWithMercDown(st, in.Crowd >= t.CrowdN) {
 		return SafetyNone
 	}
+	lp := pct(in.Life, in.Max)
+	if t.MercLeaveGate != 0 && lp > t.CrowdDrinkPct && in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) > 0 {
+		// card mercchurn: a healthy hero with potions fights on; the crowd rule below the drink line still decides the rest
+		return SafetyNone
+	}
 	if need, gold, broke := f.mercUnaffordable(snap, st); broke {
 		// town cannot revive or rehire: the leave would burn the scroll for nothing and repeat on the next field visit
 		// (G1 arm 129550: gold 36, five seconds after a town visit)
@@ -74,6 +81,18 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 	default:
 		return SafetyNone
 	}
+	area := 0
+	if snap != nil && snap.Player != nil {
+		area = int(snap.Player.Area)
+	}
+	if a == TownPortal && t.MercLeaveHoldSec > 0 && lp >= t.PortalEarlyPct {
+		f.mercSt.mu.Lock()
+		held := !f.mercSt.portalAt.IsZero() && f.mercSt.portalArea == area && f.now().Sub(f.mercSt.portalAt) < time.Duration(t.MercLeaveHoldSec)*time.Second
+		f.mercSt.mu.Unlock()
+		if held {
+			return SafetyNone
+		}
+	}
 	// one merc trip per merc.leaveGapSec (Kolbot: a mid-fight merc trip at most every 5 s); the safety ladder asks every tick
 	now := f.now()
 	f.mercSt.mu.Lock()
@@ -82,6 +101,9 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 		return SafetyNone
 	}
 	f.mercSt.actAt = now
+	if a == TownPortal {
+		f.mercSt.portalAt, f.mercSt.portalArea = now, area
+	}
 	due := now.Sub(f.mercSt.leaveAt) >= mercLogEvery
 	if due {
 		f.mercSt.leaveAt = now
