@@ -367,7 +367,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76260*.md` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
@@ -378,6 +378,7 @@
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -422,6 +423,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ffd17889f4 12-31 19:15 `Merge agent/rowdesign3: Merge branch 'main' into rowdesign3` (rowdesign3)
+- 0a3c743c15 12-31 19:13 `Merge branch 'main' into rowdesign3` (-)
 - 432e5e6b98 12-31 18:51 `Merge agent/barbmana2: Merge branch 'main' into barbmana2` (barbmana2)
 - c8290e7675 12-31 18:49 `Merge branch 'main' into barbmana2` (-)
 - 84d91422cc 12-31 18:31 `barbmana2: merge origin/main` (-)
@@ -430,6 +433,4 @@
 - 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
 - a569afabcb 12-31 18:18 `Merge branch 'main' into leavefall3` (-)
 - 4ddff690de 12-31 18:18 `Merge origin/main into agent/bandhealth` (-)
-- e0cac39146 12-31 18:06 `Merge agent/umoddeath: Merge branch 'main' into umoddeath` (umoddeath)
-- 1facf342c9 12-31 18:05 `Merge branch 'main' into umoddeath` (-)
 <!-- statusgen:end -->
