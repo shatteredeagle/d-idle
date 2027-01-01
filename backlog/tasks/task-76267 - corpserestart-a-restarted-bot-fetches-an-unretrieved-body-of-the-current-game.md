@@ -20,6 +20,9 @@ lane: later
 verified: U
 owns:
   - "internal/bot/death.go"
+result: "not started: card only, lower priority; starts after the lab run of corpsebody2 + startdead; not verified live"
+partial: true
+partial_reason: "card only: the worker starts after the lab run of corpsebody2 and startdead"
 exclusive: []
 contracts: []
 ---
