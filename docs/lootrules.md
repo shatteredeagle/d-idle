@@ -348,7 +348,7 @@ The first attempt to make stage 1 the default (agent/lootquests) failed six pick
 
 ## 16. Scope `vault`: the player's loot filter (card filterscope, TASK-1206)
 
-> status: built and unit-tested offline, not wired into the bot or the page yet (cards tabwire, filterui, revealoverlay). Design: `docs/design/vault-tabs-2026-11-28.md` sections 5.1 and 8, `docs/design/loot-vault-player-agency-2026-11-28.md` section 4. Tags: V = read or run in this repo, S = secondary, U = unverified.
+> status: built and unit-tested offline, not wired into the bot or the page yet (cards tabwire, filterui, revealoverlay). Design: `docs/design/vault-tabs-design.md` sections 5.1 and 8, `docs/design/loot-vault-player-agency-2026-11-28.md` section 4. Tags: V = read or run in this repo, S = secondary, U = unverified.
 
 One engine, one more scope. `vault` is the door of the MAIN vault tab: it is asked for a ground unit that no affinity or currency tab claimed (V `internal/lootrules/vaultfilter.go`, `eval.go`). Actions: `vault` (let in) and `ignore` (skip, not walked to, not recorded). No scope default can be set: what no rule ignores is let in.
 

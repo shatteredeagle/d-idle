@@ -24,7 +24,7 @@ partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "the next 5 queue merges of all-ticked play-change cards each leave a docs/live-checks.md row (or stay Verify), per the owner's decided rule"
 owns:
-  - "docs/process/live-checks-policy-2026-12-21.md"
+  - "docs/process/live-checks-policy.md"
 exclusive: []
 contracts: []
 ---

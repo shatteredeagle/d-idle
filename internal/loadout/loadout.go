@@ -1,4 +1,4 @@
-// Package loadout is the player's combat loadout, schema didle.loadout/1 (docs/design/combat-loadout-2026-11-28.md,
+// Package loadout is the player's combat loadout, schema didle.loadout/1 (docs/design/combat-loadout.md,
 // card loadoutmodel): one file per hero, an ordered list of skill slots by NAME, or a pointer to a preset the hero
 // follows (the class example, another shipped profile, or Auto). It compiles to the delivery.Rotation the Fighter
 // reads. It knows no class and no skill: classes, skills and their delivery come from the capability table, presets

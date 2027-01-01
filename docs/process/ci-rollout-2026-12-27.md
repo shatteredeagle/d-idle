@@ -37,12 +37,12 @@ Test: `bash tools/ci/ci-apply-patches_test.sh` (fixture repo from `git archive`,
 - leakimpl nightly: dispatch `ci-nightly` (step 6): green, last step `leakcheck (FULL scan)` 1.5 to 7 min (U). Source: `leakimpl-2026-12-27.md`.
 - leakimpl checks: the `checks` log of a prose-only push shows `leakcheck plan: diff <sha>` and a scan of a few files in about 1 s; a push that touches a workflow shows `plan: full rule input changed (...)`. The first run of THIS PR is itself a workflow change, so it plans `full`; the `diff` line appears on the next prose-only push.
 - citestsplit: jobs `test-vet`, `test-go (1/2)`, `test-go (2/2)`, `test-scripts` run in parallel, `test` ends last and green. Targets: vet under 120 s, each shard under 300 s (the two within 60 s of each other, else refresh `shard-weights.tsv`), scripts about 130 s, whole run at most 6 min (U). A docs-only push: the four parts `skipped`, `test` green in under 30 s. Source: `citestsplit-2026-12-27.md`.
-- ciscope (needs `agent/ciscope` on main): `changes` log shows `go=none|pkgs|full`; a docs-only push skips `test-vet`, `test-go`, `test-windows`; a leaf-package change runs only its scope; a `.github/` touch (this PR) is `full` with both shards. Nightly: new job `full-tests` green. Source: `ciscope-2026-12-27.md` (on `agent/ciscope` until merged).
+- ciscope (needs `agent/ciscope` on main): `changes` log shows `go=none|pkgs|full`; a docs-only push skips `test-vet`, `test-go`, `test-windows`; a leaf-package change runs only its scope; a `.github/` touch (this PR) is `full` with both shards. Nightly: new job `full-tests` green. Source: `ciscope.md` (on `agent/ciscope` until merged).
 - The first run of this PR touches `.github/`, so every scoped part is `full`: that run proves the shards and the nightly, not the savings. Savings show on the next docs-only and leaf-package pushes.
 
 ## Part 2: ONE ordered ops-repo deploy list
 
-Two branches in the ops repo, in this order. `git merge-tree --write-tree` of the two exits 0 (no conflict; V, `redimpl-2026-12-27.md`, hunks do not overlap). Both are code in `tools/mergeq.py`, so each needs a worker restart; do ONE restart after BOTH are merged, when the queue is idle.
+Two branches in the ops repo, in this order. `git merge-tree --write-tree` of the two exits 0 (no conflict; V, `merge-queue-red-class-hold.md`, hunks do not overlap). Both are code in `tools/mergeq.py`, so each needs a worker restart; do ONE restart after BOTH are merged, when the queue is idle.
 
 Worker env, already set (nothing to add): `MERGE_FOLD_DONE=1` (also the code default, V: `tools/merge.sh` line 367 `${MERGE_FOLD_DONE:-1}`) and `MERGE_FULL_EVERY=1` (code default is 10, `tools/merge_scan.sh` line 17; set in the worker env, so every merge plans `full scheduled`). Defaults that need nothing: `MERGEQ_RED_CLASS` (on) and `MERGEQ_PF_HOLD_MAX` (3). The worker re-reads code and its env file only at start.
 

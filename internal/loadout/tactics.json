@@ -1,6 +1,6 @@
 {
   "schema": "didle.tactics/1",
-  "note": "Default tactics by delivery type (docs/design/combat-loadout-2026-11-28.md sections 4.2 and 4.3; cards loadoutmodel and loadoutexec). uses: the lane and rotation role of a slot by its skill's delivery purpose and observe (observe '*' matches any); a row without a role is not slottable and its ceiling is the reason the editor shows as 'not supported yet'. shapes: the default tactic per capability-table shape (the old delivery key); a shape with a ceiling is a side loop that does not read slots yet. Text is U until the Tier S matrix of section 8.1 runs; nothing here changes the profile path.",
+  "note": "Default tactics by delivery type (docs/design/combat-loadout.md sections 4.2 and 4.3; cards loadoutmodel and loadoutexec). uses: the lane and rotation role of a slot by its skill's delivery purpose and observe (observe '*' matches any); a row without a role is not slottable and its ceiling is the reason the editor shows as 'not supported yet'. shapes: the default tactic per capability-table shape (the old delivery key); a shape with a ceiling is a side loop that does not read slots yet. Text is U until the Tier S matrix of section 8.1 runs; nothing here changes the profile path.",
   "uses": [
     {"purpose": "damage", "observe": "*", "lane": "cast", "role": "attack", "label": "Attack"},
     {"purpose": "upkeep", "observe": "state", "lane": "cast", "role": "upkeep", "label": "Keep up"},

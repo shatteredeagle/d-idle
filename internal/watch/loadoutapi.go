@@ -12,7 +12,7 @@ import (
 	"d2lod-bot/internal/loadout"
 )
 
-// The combat loadout routes (docs/design/combat-loadout-2026-11-28.md section 5.7, card loadoutwire; docs/loadout.md):
+// The combat loadout routes (docs/design/combat-loadout.md section 5.7, card loadoutwire; docs/loadout.md):
 // GET /api/loadout on the viewer (schema watch.loadout/1), PUT /api/loadout and POST /api/loadout/undo on the answer
 // listener with the gates every control write has (origin list, token, JSON only, a body cap). A write names the
 // revision it was made against; a stale one is a 409. Late-bound: 503 "off" until the bot side exists.

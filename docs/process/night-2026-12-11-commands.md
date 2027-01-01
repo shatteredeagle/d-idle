@@ -1,6 +1,6 @@
 # Night 2026-12-11 command sheet (window 00:00 to 08:30 EST on Sat 2026-12-12)
 
-> status: rewritten 2026-12-11 for the owner's window (00:00 to 08:30 EST, 510 min, no midnight crossing; the owner allows unlimited concurrency there). Replaces the 23:00 to 07:00 draft. Runbook: `docs/process/night-runbook-2026-12-10.md`; plan: `docs/process/next-night-plan-2026-12-11.md`. Tags: V = seen in a dry run or test, U = unverified. Nothing here starts by itself; every start is a `--go`.
+> status: rewritten 2026-12-11 for the owner's window (00:00 to 08:30 EST, 510 min, no midnight crossing; the owner allows unlimited concurrency there). Replaces the 23:00 to 07:00 draft. Runbook: `docs/process/night-runbook.md`; plan: `docs/process/next-night-plan-2026-12-11.md`. Tags: V = seen in a dry run or test, U = unverified. Nothing here starts by itself; every start is a `--go`.
 
 Window arithmetic (V): a Sorceress drain slot needs 490 min and starts at 00:00, so it ends about 08:10, inside 08:30. The default `ANDY_NEED_SORC=490` is right; no override and no `ANDY_END_EPOCH`. The 8 h soak from 00:00 ends 08:00.
 

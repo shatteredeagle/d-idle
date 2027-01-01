@@ -11,7 +11,7 @@ Source: owner, 2026-12-07, correcting how the 2026-12-05 hardcore rule was writt
 
 Applied (proposed, 2026-12-14) by [ADR 0042](0042-softcore-boss-room-reflex.md): the softcore boss-room reflex is a mode-keyed row; hardcore keeps today's rule.
 
-Amends [ADR 0034](0034-no-live-questions.md) (hardcore parity): the last sentence of its item 1 ("Softcore and hardcore differ only in what follows a death") and its second "What was built" bullet ("no hardcore risk rows, no hardcore default, the `hc` field is a constant in the key"). Neither is rewritten; this record says how they are read from now on. Design note: [mode-keyed-variables-2026-12-07](../design/mode-keyed-variables-2026-12-07.md).
+Amends [ADR 0034](0034-no-live-questions.md) (hardcore parity): the last sentence of its item 1 ("Softcore and hardcore differ only in what follows a death") and its second "What was built" bullet ("no hardcore risk rows, no hardcore default, the `hc` field is a constant in the key"). Neither is rewritten; this record says how they are read from now on. Design note: [mode-keyed-variables](../design/mode-keyed-variables.md).
 
 ## Decision
 1. **One system.** Softcore and hardcore run the same routing, plan, executor, quest board, policy sheet, decision catalogue and gates (kit gates, boss readiness gates). There is no hardcore routing system, no hardcore plan, no hardcore-only code path in plan, route, nav, combat or boss code, and no class literal added for it.
