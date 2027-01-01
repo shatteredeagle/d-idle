@@ -117,11 +117,13 @@ func TestManaNeedForHonoursTheFlagInNormal(t *testing.T) {
 		{d2.Barbarian, "barbarian_warcry_endgame90", 2},
 		{d2.Paladin, "paladin-normal30-v2", ManaNeed(d2.Paladin)},
 		{d2.Barbarian, "", ManaNeed(d2.Barbarian)},
+		{d2.Sorceress, "", ManaNeed(d2.Sorceress)},
 	} {
 		if got := ManaNeedFor(tc.class, tc.build); got != tc.want {
 			t.Errorf("%v %q: need %d, want %d", tc.class, tc.build, got, tc.want)
 		}
 		in := Input{Class: tc.class, Build: tc.build, Diff: d2.Normal}
+		in.Level = 30 // past every manaFromClvl gate
 		if in.manaNeed() != tc.want {
 			t.Errorf("%v %q in Normal: need %d, want %d", tc.class, tc.build, in.manaNeed(), tc.want)
 		}

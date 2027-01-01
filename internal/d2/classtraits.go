@@ -21,6 +21,9 @@ type ClassTraits struct {
 	// a caster there but scores curses, Assassin is no caster but does not.
 	NoCurse  bool `json:"noCurse"`
 	ManaNeed int  `json:"manaNeed"`
+	// ManaFromClvl: below this character level the class behaves as ManaNeed 0 (no mana column, shrine, drinking or
+	// Mana Burn rule); 0 = no gate. Barbarian 6: SoloLeveling starts its mana belt column at clvl 6 (Barbarian.Start.js:108).
+	ManaFromClvl int `json:"manaFromClvl"`
 	// ManaKitBarPct: the road guard asks a caster for mana potions worth at least this
 	// percent of its max mana (rounded up, at least one, never above the flat count). 0 = the flat count (U: judgment; a
 	// 65 mana Sorceress with 30 mana potions is asked 1, one with 100 mana is asked 2 as before).
@@ -158,6 +161,27 @@ func NoCurseFor(c Class) (bool, error) {
 func (c Class) ManaNeed() int {
 	if t, err := TraitsOf(c); err == nil {
 		return t.ManaNeed
+	}
+	return 1
+}
+
+// ManaNeedAt is ManaNeed at a character level: 0 below the class's ManaFromClvl, the class value from it. An unknown
+// class is an error naming it.
+func ManaNeedAt(c Class, clvl int) (int, error) {
+	t, err := TraitsOf(c)
+	if err != nil {
+		return 0, err
+	}
+	if clvl < t.ManaFromClvl {
+		return 0, nil
+	}
+	return t.ManaNeed, nil
+}
+
+// ManaNeedAt is the method form of the package function; an unknown class reads 1 like ManaNeed.
+func (c Class) ManaNeedAt(clvl int) int {
+	if n, err := ManaNeedAt(c, clvl); err == nil {
+		return n
 	}
 	return 1
 }

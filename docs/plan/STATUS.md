@@ -367,7 +367,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76260*.md` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
@@ -375,10 +375,10 @@
 | rowround6 | proposed | - | `tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/` | - |
 | akararow2 | proposed | - | `tools/provingground/scenarios/board.json` | - |
 | corpseretry2 | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/bot/geargate.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/corpsegate_test.go`<br>`internal/bot/corpseretryheal_test.go` | - |
-| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go` | - |
-| manatrip2 | proposed | - | `internal/town/chores.go` | - |
+| leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -423,14 +423,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d9e2f77874 12-31 16:12 `Merge agent/critd1: Merge branch 'main' into critd1` (critd1)
-- 48d45ebd0c 12-31 16:10 `Merge branch 'main' into critd1` (-)
-- afcfc09629 12-31 16:01 `Merge agent/shrined4: Merge branch 'main' into shrined4` (shrined4)
-- adf6a116df 12-31 15:59 `Merge branch 'main' into shrined4` (-)
-- 634b3ee598 12-31 15:58 `Merge agent/hirelist2: Merge branch 'main' into hirelist2` (hirelist2)
-- bcc67eed9a 12-31 15:56 `Merge branch 'main' into hirelist2` (-)
-- d31b7c83c0 12-31 15:38 `Merge agent/corpseretry4: Merge branch 'main' into corpseretry4` (corpseretry4)
-- f6d3f49d11 12-31 15:37 `Merge branch 'main' into corpseretry4` (-)
-- 60b73eee7f 12-31 15:23 `Merge agent/corpsed2or: Merge branch 'main' into corpsed2or` (corpsed2or)
-- 58f6cfc13f 12-31 15:20 `Merge branch 'main' into corpsed2or` (-)
+- 965e4ec511 12-31 19:28 `Merge agent/immcap: Merge branch 'main' into immcap` (immcap)
+- 95284b246c 12-31 19:26 `Merge branch 'main' into immcap` (-)
+- ffd17889f4 12-31 19:15 `Merge agent/rowdesign3: Merge branch 'main' into rowdesign3` (rowdesign3)
+- 0a3c743c15 12-31 19:13 `Merge branch 'main' into rowdesign3` (-)
+- 432e5e6b98 12-31 18:51 `Merge agent/barbmana2: Merge branch 'main' into barbmana2` (barbmana2)
+- c8290e7675 12-31 18:49 `Merge branch 'main' into barbmana2` (-)
+- 84d91422cc 12-31 18:31 `barbmana2: merge origin/main` (-)
+- 1b4d054269 12-31 18:31 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
+- 375270d76e 12-31 18:30 `Merge branch 'main' into bandhealth` (-)
+- 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
 <!-- statusgen:end -->
