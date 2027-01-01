@@ -520,7 +520,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.retreatDanger | 2 | 1..3 | level | 3 | 1 | Pack danger at which resting happens out of sight. |
 | resource.hpReserve | 1 | 0..4 | count | 0 | 1 | Healing potions kept for emergencies, not spent on engaging. |
 | resource.economyManaPct | 40 | 10..70 | % | 10 | 1 | Below this mana percent the cheapest attack skill is used. |
-| resource.meleeMinLifePct | 50 | 30..80 | % | 30 | 4 | Life percent needed for the melee fallback when out of mana. |
+| resource.meleeMinLifePct | 50 | 30..80 | % | 30 | 5 | Life percent needed for the melee fallback when out of mana. |
 | resource.meleeMaxPack | 3 | 1..6 | count | 6 | 3 | Largest hostile count the melee fallback accepts. |
 | resource.lowManaWaitMs | 700 | 300..2000 | ms | 2000 | 3 | Wait when out of mana and nothing else is possible. |
 | resource.waitMaxSec | 8 | 2..30 | s | 30 | local var | Longest stretch of waiting for mana inside a fight before retreating. |

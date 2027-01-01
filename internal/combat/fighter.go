@@ -1324,16 +1324,19 @@ func drinkSkipReason(in SafetyInput, a SafetyAction) string {
 	if in.InTown || !in.InFight || in.Max <= 0 || in.Life <= 0 || pct(in.Life, in.Max) >= in.Tune.DrinkLifePct {
 		return ""
 	}
-	switch a {
-	case DrinkLife, DrinkRejuv:
+	if a == DrinkLife || a == DrinkRejuv {
 		return ""
-	case SafetyNone:
-		switch {
-		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
-			return "no healing potion in the belt"
-		case in.Belt.Count(PotionHealing) > 0 && !in.HealReady && (in.Belt.Count(PotionRejuv) == 0 || !in.RejuvReady):
-			return "potion cooldown" // cooldown or a working effect; a rejuvenation flag with none in the belt must not hide it
-		}
+	}
+	// A verdict that "came first" is a disagreement only when a potion could have been drunk. With an empty belt or a
+	// potion on cooldown the drink was never an option, so the line names that (card leavefall4: 115 of 165 'chose
+	// crowd-abandon first' lines in one sorc-b arm had an empty belt).
+	switch {
+	case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0:
+		return "no healing potion in the belt"
+	case in.Belt.Count(PotionHealing) > 0 && !in.HealReady && (in.Belt.Count(PotionRejuv) == 0 || !in.RejuvReady):
+		return "potion cooldown" // cooldown or a working effect; a rejuvenation flag with none in the belt must not hide it
+	}
+	if a == SafetyNone {
 		return "no rule asks for a drink"
 	}
 	return "chose " + a.String() + " first"
