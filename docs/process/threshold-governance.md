@@ -14,6 +14,6 @@
 ## Enforcement: tools/ci/knobbudget.py
 - Knob budget: compares the knob keys of `docs/knobs.md` (generated) at the merge base and at the branch tip. A net rise prints `REPORT: +N net knobs (informational; ...)` and never fails.
 - Evidence rows: for each file in `governed_files` of `tools/ci/knobbudget-baseline.json`, a row (a JSON object with a number of its own) whose numbers changed, or a new row, needs `evidence` and `evidence_ref` on it or on an ancestor object, with n >= 2 or a `margin-model:` ref. Editing only `evidence`, `evidence_ref` or `_comment` is not a change.
-- Phase: `tools/ci/check.sh` runs it with `--report` (findings print, exit 0) for one session; then drop `--report` and it fails the branch. Skipped for non-agent branches.
+- Phase: `tools/ci/check.sh` runs it with `--report` (findings print, exit 0) for one session; then drop `--report` and it fails the branch (still `--report` as of 2027-01-01, check.sh:158; dropping it is a coordinator card). Skipped for non-agent branches.
 - Governed today: `internal/plandata/admission.json` and `internal/plandata/povertyfarm.json`, all rows seeded n=1. Add a file to the list in the same change that seeds its rows. Not yet governed (follow-up, needs a loader that tolerates the fields): readiness floors (`internal/readiness/checks.json` rejects unknown fields), the per-build rows, the admission and route-guard numbers that still live in Go.
 - Tests: `python3 -I tools/ci/test_knobbudget.py`.

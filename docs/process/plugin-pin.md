@@ -1,5 +1,7 @@
 # Matt Pocock skills plugin: pin
 
+> status: current pin as of 2026-10-30; re-check before relying.
+
 Pinned (V, read from `~/.claude/plugins/installed_plugins.json` 2026-10-30): plugin `mattpocock-skills@claude-plugins-official`, version **1.3.1**, gitCommitSha `49dd158d1076134a641b33efb035946536778336`, installed 2026-10-30, scope user, cache `~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1` (read-only for agents). Review of the plugin: `matt-pocock-skills-fit.md`.
 
 ## Why no settings edit was made

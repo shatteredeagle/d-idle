@@ -18,7 +18,7 @@ G1 today is 8 of 10 earned Andariel kills for each of the seven classes with a S
 | wall per vmin | Paladin about 0.07, Sorceress about 0.04 to 0.07; vmin is game minutes, never wall | V (same files) |
 | Barbarian, Amazon, Assassin, Druid, Necromancer arm | no finished earned arm found in the cache (the Barbarian and 2 Paladin arms of the 12-27 night were stopped in the slot race, not judged) | V for the absence (`g1-notes.md`), cost U |
 | full Act 1/2/3 arm per class | no measured earned run (Freeze: no new Act 3 to 5 chains) | U |
-| parallelism | slotkeeper max 4 arms, load under 29, hidden, nice 19; at least 52 GB free; a launcher race once ran 8 arms | S (lane lead brief; V for max_arms 4 in `ARM.txt`) |
+| parallelism | slotkeeper max 4 arms, load under 29 (2026-12-27 state; caps and load gate superseded 2027-01-01), hidden, nice 19; at least 52 GB free; a launcher race once ran 8 arms | S (lane lead brief; V for max_arms 4 in `ARM.txt`) |
 
 G1 as is: 7 classes x 10 arms = 70 arms (8 of 10 needed; the stop-loss ends a class after 3 non-kills).
 - Paladin-like speed: 70 x 13 min = 15 arm-hours, about 4 h on 4 slots (S: arithmetic on V figures).

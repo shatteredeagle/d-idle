@@ -1,6 +1,6 @@
 # Test heroes: when, how and what they may prove
 
-> status: current (card herotpl, TASK-1150, owner request 2026-11-28). Tool: `tools/hero-kit/herokit.py`; templates: `data/heroes/<kit>.json`; rules data: `data/heroes/rules.json`. Nothing here was built live by this card; K1 exists as the hand-built clone of card pal19 (docs/probes/clone-sandbox-2026-11-28.md). Inputs: docs/probes/hero-kit-plan-2026-11-28.md (on branch agent/herokit until merged), docs/probes/test-characters.md, docs/ops/save-backups.md.
+> status: current (card herotpl, TASK-1150, owner request 2026-11-28). Tool: `tools/hero-kit/herokit.py`; templates: `data/heroes/<kit>.json`; rules data: `data/heroes/rules.json`. Nothing here was built live by this card; K1 exists as the hand-built clone of card pal19 (docs/probes/clone-sandbox-2026-11-28.md). Inputs: docs/probes/hero-kit-plan-2026-11-28.md (merged), docs/probes/test-characters.md, docs/ops/save-backups.md.
 
 Tags: V = checked in the repo or by a unit test today, S = another doc says so, U = unverified.
 
@@ -17,6 +17,8 @@ Past Act 1 a hero's gear, skill and stat spend and play history decide most comb
 A zero-write clone of a genuinely played hero is not cheated (owner, 2026-11-28).
 
 > Amended 2027-01-01 (owner, the CHEATED split; docs/decisions.md section 2027-01-01): the class **created** below is renamed **generated** when it passes the realism check (legit audit, `herokit.py validate` plausibility, the ADR 0033 gear tier) and stays **impossible** (CHEATED, counts for nothing) when it fails. A generated hero is evidence for whatever its scenario measures on a clean run, except a quantity the setup itself handed over (generated gold says nothing about economy; a generated level or kit says nothing about levelling pace). `CHEATED constrained` becomes `generated`; rule E6 keeps its effect. Where this file still says "created" or "CHEATED" for a realistic setup, read "generated". G1 and the release check stay Earned only.
+
+> Mapping (Q24): played-clone and lab-played = played; created = fresh, generated or impossible (GLOSSARY).
 
 | class | how made | setup writes | tag | may prove |
 |---|---|---|---|---|
@@ -43,7 +45,7 @@ Evidence rules (enforced by `herokit.py validate` and `evidence-check`, V unit t
 
 Which Proving Ground rows are truly zero-write today (V: `pre` blocks read with a script over `tools/provingground/scenarios/*.json`; all eleven declare only `pre.hero_profile: banked` on a fresh hero, which spends nothing at level 1, and assert `no_writes`):
 - zero-write: `amazon|assassin|barbarian|druid|necro.level-1-30`, `amazon|assassin|barbarian|druid|necro.earned-act2`, `necro.act1-earned`.
-- NOT zero-write: every other row. `pre.hero_profile: played` means `cmd stat`/`cmd skillpt`/`cmd select` after level verbs (created); `banked` with `level`, `gold`, `items`, `quests`, `waypoints`, `merc` or a field `start` is created; the five `soak.fault.*` rows set clvl 12, gold, potions and a field start (created, mechanics only).
+- NOT zero-write: every other row. `pre.hero_profile: played` means `cmd stat`/`cmd skillpt`/`cmd select` after level verbs (created, generated and scope-limited; cards still say `mechanics only` until the tool card); `banked` with `level`, `gold`, `items`, `quests`, `waypoints`, `merc` or a field `start` is created; the five `soak.fault.*` rows set clvl 12, gold, potions and a field start (created, mechanics only).
 - Gaps: no Sorceress or Paladin earned row exists. The four level-1-30 rows of lab night c ended RED at clvl 10 to 16 in 700 virtual minutes (V docs/probes/lab-night-results-2026-11-28c.md), the earned-act2 rows have not run, no earned save has been exported yet and `pre.from_save` is wired from a lab corpus (section 3a); its first set is the played-clone `pal-canary-clvl20` (card paladinlate, 2026-11-29). So lab-played is the right class for Act 2+ combat heroes, but it is not available today.
 
 ## 3a. `pre.from_save`: starting a Proving Ground run from a hero save set (card fromsave)
@@ -76,7 +78,7 @@ V by unit tests (`internal/scenario/herosave_test.go`, `cmd/d2scenario/herostage
 
 State copy decision for clones (this card): copy the goal queue, the quest board and points files and the ladder onboarding files; never the vault, the currency ledger (no doubled wallet), logs or incidents; the survival `ledger.json` and the deaths files are left out so the clone keeps its own counters (pal19 copied them; its record says so).
 
-Current kits (V `herokit.py validate`): K1 `k1-doofer-clone` ready (clone, combat evidence allowed in Act 1, spec snapshot pending); K2 `k2-act2-sorc` blocked (created, CHEATED, mechanics only); K2L `k2l-act2-sorc-labplayed` blocked (lab-played; no Sorceress earned row yet); K3 `k3-nm-gate` blocked stub (fork answers).
+Current kits (V `herokit.py validate`): K1 `k1-doofer-clone` ready (clone, combat evidence allowed in Act 1, spec snapshot pending); K2 `k2-act2-sorc` blocked (created, generated, scope-limited; cards still say `mechanics only` until the tool card); K2L `k2l-act2-sorc-labplayed` blocked (lab-played; no Sorceress earned row yet); K3 `k3-nm-gate` blocked stub (fork answers).
 
 K2 against K2L: a lab-played Sorceress through Act 1 is the better hero (behaviour evidence, real gear and history, no quest-board risk) and cheaper per rebuild once it exists (one nightly row, no prep), but not cheaper today: it needs a new `sorceress.earned-act2` row, about 8 h wall per attempt, and the bot does not yet clear Act 1 reliably in the lab. Build K2 (created) only for `bot.cubeJobs` mechanics; switch to K2L when an earned Sorceress save exists.
 
@@ -97,7 +99,7 @@ K2 against K2L: a lab-played Sorceress through Act 1 is the better hero (behavio
 
 ## 6. Verification and plausibility
 
-After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); one that passes with no IMPOSSIBLE finding and no validation error also gets the tag `CHEATED constrained` (`herokit.py validate` prints `CHEATED,CHEATED constrained`; the built save still gets `d2bot ops save check --legit` before a long-lived sandbox, E6), which stays mechanics only and never proves behaviour, balance or parity; a played one that fails is a validation error.
+After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); one that passes with no IMPOSSIBLE finding and no validation error also gets the tag `CHEATED constrained` (`herokit.py validate` prints `CHEATED,CHEATED constrained`; the built save still gets `d2bot ops save check --legit` before a long-lived sandbox, E6), which is a generated hero (owner 2027-01-01): evidence for what its scenario measures on a clean run, never for a quantity its setup handed over; until the lane-lab card changes `herokit.py`, cards still write `mechanics only` plus the scope sentence (E1); a played one that fails is a validation error.
 
 ## 7. Naming and registration
 
@@ -119,7 +121,7 @@ At most 7 sandboxes at once (`data/heroes/rules.json` `sandbox_cap`; the tool co
 
 - [ ] the consumer rows need a state no running hero has (section 1)
 - [ ] provenance class right; created heroes list every write with a reason; clones name a valid backup and zero writes; lab-played names the run and `writes after start: 0`
-- [ ] `herokit.py validate` ok, tags (CHEATED, IMPOSSIBLE) and the evidence class read and accepted
+- [ ] `herokit.py validate` ok, tags (CHEATED, IMPOSSIBLE) and the evidence class read and accepted (class: played, generated or impossible)
 - [ ] build spec filled: plan id matches the class, gear tier with its SME reference, merc and aura
 - [ ] resource check yes; the source container only read
 - [ ] instance record with `save_sha256`, gear snapshot and spec snapshot
