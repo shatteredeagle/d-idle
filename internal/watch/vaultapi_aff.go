@@ -10,7 +10,7 @@ import (
 	"d2lod-bot/internal/vaulttabs"
 )
 
-// The affinity editor and the currency tab view on the page's API (card shopui, docs/design/vault-tabs-2026-11-28.md
+// The affinity editor and the currency tab view on the page's API (card shopui, docs/design/vault-tabs-design.md
 // sections 9 and 12). POST /api/vault/tabs {ver, affinity:{id, aff}} sets a plain tab's affinity within the tier it owns
 // (changing it inside that tier is free, design 9.1; a bigger shape needs the next tier from the shop); aff null clears
 // it. GET /api/vault's tabs block carries the grid the editor draws (rows and rarity columns from data/vault/tabs.json)

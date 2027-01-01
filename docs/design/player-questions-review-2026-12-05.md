@@ -189,7 +189,7 @@ A choice is offered to players only if it has a proof row. Four rules (proposal)
 | Player gear | cannot be listed. Prove a property instead: for random legal gear sets the hero never stalls and readiness refuses a zone before the hero dies in it (the power against danger model, ADR 0011) | one property test, offline |
 | Pact option | no stall, no crash; deaths allowed | one scenario each |
 
-One warning outside this review's scope (S): the loadout condition words (`docs/design/combat-loadout-2026-11-28.md`, the `word.*` unlock rows) are a rule builder for combat. They can multiply behaviours far faster than the questions ever did. The same cap should be put to them before more words ship.
+One warning outside this review's scope (S): the loadout condition words (`docs/design/combat-loadout.md`, the `word.*` unlock rows) are a rule builder for combat. They can multiply behaviours far faster than the questions ever did. The same cap should be put to them before more words ship.
 
 ### 4.4 What happens to each part
 
@@ -209,7 +209,7 @@ One warning outside this review's scope (S): the loadout condition words (`docs/
 
 ### 4.5 Hardcore
 
-> status: amended 2026-12-07 by [ADR 0035](../adr/0035-one-system-mode-keyed-variables.md): the decision data stays mode-blind as below, but per-mode values of existing variables (chicken, retreat, potion lines) are allowed as mode-keyed data rows ([design note](mode-keyed-variables-2026-12-07.md)).
+> status: amended 2026-12-07 by [ADR 0035](../adr/0035-one-system-mode-keyed-variables.md): the decision data stays mode-blind as below, but per-mode values of existing variables (chicken, retreat, potion lines) are allowed as mode-keyed data rows ([design note](mode-keyed-variables.md)).
 
 Found (V):
 

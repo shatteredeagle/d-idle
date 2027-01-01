@@ -1,6 +1,6 @@
 # Proposal: class-scoped red hold (Fable M6, TASK-76022)
 
-> status: Decided: option B (owner 2026-12-27, see redimpl-2026-12-27.md). Original status: proposal for an owner decision, 2026-12-27. No implementation. Tags: V = read in the code or data just now, U = unverified. "The ops repo" is the private queue tooling (`tools/mergeq.py`, `tools/merge.sh`, `tools/merge_classify.py`); line numbers are of its master today.
+> status: Decided: option B (owner 2026-12-27, see merge-queue-red-class-hold.md). Original status: proposal for an owner decision, 2026-12-27. No implementation. Tags: V = read in the code or data just now, U = unverified. "The ops repo" is the private queue tooling (`tools/mergeq.py`, `tools/merge.sh`, `tools/merge_classify.py`); line numbers are of its master today.
 
 ## 1. How a red holds today (V)
 - V: `ci_state()` (mergeq.py:908) lists the last 20 `gh run` of main and returns `red` when ANY run of main's exact head sha has conclusion failure, timed_out or startup_failure (:925). It asks for workflow-level fields only (`workflowName`, `conclusion`), so it has no idea which job failed. A cancelled run is not red; it stays pending.

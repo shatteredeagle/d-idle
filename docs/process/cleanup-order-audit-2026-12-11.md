@@ -1,6 +1,6 @@
 # Cleanup-order audit, 2026-12-11
 
-> status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced; every row is U (read from source on origin/main fbff8731e), except the Go rule below (V: documented `testing` behaviour).
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced; every row is U (read from source on origin/main fbff8731e), except the Go rule below (V: documented `testing` behaviour).
 
 ## The shape
 

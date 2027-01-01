@@ -1,6 +1,6 @@
 # Loadout words (option B, O3)
 
-> status: current (cards wordsdata, wordsreveal, wordsui, wordsexec; 2026-11-29). Design: [combat-loadout-2026-11-28.md](design/combat-loadout-2026-11-28.md) section 6 and its amendment (Q1 O3, Q2 gold, Q3 reveal per hero, purchase per account); payment rules: [ADR 0029](adr/0029-vault-gold-payment.md) amended 2026-11-28. Tags: V verified by the offline test named, U unverified.
+> status: current (cards wordsdata, wordsreveal, wordsui, wordsexec; 2026-11-29). Design: [combat-loadout.md](design/combat-loadout.md) section 6 and its amendment (Q1 O3, Q2 gold, Q3 reveal per hero, purchase per account); payment rules: [ADR 0029](adr/0029-vault-gold-payment.md) amended 2026-11-28. Tags: V verified by the offline test named, U unverified.
 
 The words are the plain-language conditions on a skill slot of an own loadout. Since card wordsexec **all seven words are active**: the Fighter reads them, and a slot with a word applies only while its word holds (section "In play"). Heroes that follow their example, a preset or Auto carry no word and play exactly as before (V the unchanged parity tests `TestLoadoutSeamFollowExampleIdentical`, `TestLoadoutSeamSameFightOnTheSimulator`, `TestPresetFromProfileEqualsRotation`, plus `TestExampleIgnoresWordState`).
 

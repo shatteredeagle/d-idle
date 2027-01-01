@@ -93,7 +93,7 @@ type Chunk struct {
 	// does not hold its start (cainfix3 F3). Default false: the recovery waits, as before.
 	NoGold bool `json:"noGold,omitempty"`
 	// Choice says the chunk's hand-in is a one-time item service the PLAYER aims in the UI (imbue, sockets or personalize):
-	// the chunk waits in awaiting_choice and the bot never picks (docs/design/imbue-socket-ui-2026-12-07.md). Needs ends handin.
+	// the chunk waits in awaiting_choice and the bot never picks (docs/design/imbue-socket-ui.md). Needs ends handin.
 	Choice string `json:"choice,omitempty"`
 	// HoldPending says a dead boss (the quest word pending at an exact tier) does not end an auto chunk: a step after the
 	// kill (Tyrael's talk after Duriel) still has to run, so the chunk ends when the quest reads done or its steps are done.

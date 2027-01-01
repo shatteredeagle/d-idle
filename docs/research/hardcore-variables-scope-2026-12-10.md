@@ -1,6 +1,6 @@
 # Hardcore variables: what exists, what is missing (2026-12-10)
 
-> status: research, docs only. Rule: [ADR 0035](../adr/0035-one-system-mode-keyed-variables.md) (one system, mode-keyed variables; the owner's "same system, own variables"), [ADR 0036](../adr/0036-idle-vs-play-balance.md) (hardcore counts double). Design note with the starting values: [mode-keyed-variables-2026-12-07](../design/mode-keyed-variables-2026-12-07.md). Tags: V = read in the repo at origin/main 2026-12-10, S = inferred starting value (the repo's own tag), U = not read or not measured. Nothing here is measured in a hardcore run.
+> status: research, docs only. Rule: [ADR 0035](../adr/0035-one-system-mode-keyed-variables.md) (one system, mode-keyed variables; the owner's "same system, own variables"), [ADR 0036](../adr/0036-idle-vs-play-balance.md) (hardcore counts double). Design note with the starting values: [mode-keyed-variables](../design/mode-keyed-variables.md). Tags: V = read in the repo at origin/main 2026-12-10, S = inferred starting value (the repo's own tag), U = not read or not measured. Nothing here is measured in a hardcore run.
 
 ## 1. Where a hardcore-specific variable exists today
 

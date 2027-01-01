@@ -70,7 +70,7 @@ Fill with "measured gain" (number and command), "unchanged", or "not yet enabled
 | 1 | Stop unchecked commits reaching main (fold done, delta gate in auto commits, no Queued commits) | 1a and 1b not enabled (`MERGE_FOLD_DONE=0`, `AUTO_DONE_HYGIENE=0`); 1c merged (procq, V merge) | U: re-read C0, then C2 and C3 |
 | 2 | Ratchet as delta against main | card status U; check `docs/probes/fable-gaps-2026-12-22.md` and the board for the card | U |
 | 3 | Lab stops at the decision read | lab-lane change, outside the queue | U: ask the lab lead for arm-hours of the week |
-| 4 | Diff-scoped hygiene at add | merged (procq 4a, V `docs/process/queue-changes-2026-12-21.md`); procpre (75322) merged for local preflight, live pending | U: add duration from `result.timings` before and after |
+| 4 | Diff-scoped hygiene at add | merged (procq 4a, V `docs/process/merge-queue-process-changes.md`); procpre (75322) merged for local preflight, live pending | U: add duration from `result.timings` before and after |
 | 5 | Standing go for filed waves | owner decision never answered (S, fable-gaps) | U: check `started:` stamps |
 | 6 | Machine event log, direct merge notices | events.jsonl exists (V); notices stay a coordinator relay | U: line counts of events.jsonl in the window |
 | 7 | Card by construction (`new_task.py --worker`, `finish.py`) | `--worker` and finish.py named in AGENTS.md (V); effect on second passes unmeasured | U: C6 |
@@ -81,5 +81,5 @@ Fill with "measured gain" (number and command), "unchanged", or "not yet enabled
 ## What this skeleton did not do
 
 - No week 2 figure is filled: the window is 7 to 13 days in the future (V, date 2026-12-22).
-- The review files live under the coordinator's cache on the worker host, not in the repo; the baseline numbers above were read from them on 2026-12-22 (V) and the repo-side restatement is `docs/process/queue-changes-2026-12-21.md` and `docs/probes/fable-gaps-2026-12-22.md`.
+- The review files live under the coordinator's cache on the worker host, not in the repo; the baseline numbers above were read from them on 2026-12-22 (V) and the repo-side restatement is `docs/process/merge-queue-process-changes.md` and `docs/probes/fable-gaps-2026-12-22.md`.
 - No live game, no worker, no queue operation was run; all commands above are read-only. Only C1 and the C3 baseline were executed (offline, today) to check the commands work.

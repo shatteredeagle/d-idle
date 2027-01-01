@@ -1,4 +1,4 @@
-// Package vaultplace is the pure placer of the vault tabs (design docs/design/vault-tabs-2026-11-28.md, card
+// Package vaultplace is the pure placer of the vault tabs (design docs/design/vault-tabs-design.md, card
 // tabplace): given an item, its footprint, the tabs in the player's order, their occupancy and the main-tab filter, it
 // answers where the item goes, that it is ignored, or that it has nowhere to go. It holds no state and does no I/O
 // beyond loading its data file (data/vault/tabs.json); the store (card tabstore) applies the answer.

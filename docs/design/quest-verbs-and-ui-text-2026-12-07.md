@@ -1,5 +1,7 @@
 # Quest verbs and quest text in the UI (2026-12-07)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md.
+
 > status: design (card TASK-7314) plus the fork verb, built and tested on private fork branch `didle/quest-verbs` (commit b5e2e924c, private remote). The bot adapter and the UI are not built; section 6 lists their cards.
 
 Owner decisions (2026-12-07, chat):

@@ -1,4 +1,4 @@
-// The main-tab filter panel of the vault (card vaultfilterbase; docs/design/vault-tabs-2026-11-28.md section 8, docs/lootrules.md
+// The main-tab filter panel of the vault (card vaultfilterbase; docs/design/vault-tabs-design.md section 8, docs/lootrules.md
 // "Scope vault"). It was part of vault-shop.js; vault-shop.js loads this module when the panel opens. The panel is: the ON/OFF
 // switch, the item type by rarity grid, the gem type by grade grid and the BASE ITEM LIST (slot, weapon family, type, tier,
 // base; each base Default, Keep or Skip, with bulk buttons and a Mixed word on every group, collapse and a search box). An item

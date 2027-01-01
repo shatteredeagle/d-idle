@@ -1,5 +1,5 @@
 // Package vaulttabs joins the vault store (internal/vault, card tabstore) to the pure placer (internal/vaultplace, card
-// tabplace) for the player's side (card tabapi, docs/design/vault-tabs-2026-11-28.md sections 5.2 and 5.4): the items
+// tabplace) for the player's side (card tabapi, docs/design/vault-tabs-design.md sections 5.2 and 5.4): the items
 // that enter by the player's own action (the piece that comes off on Equip, a taken-back item) and the vault page's
 // "send to that tab" move. The recorder's drop chain is card tabwire's and does not live here.
 //

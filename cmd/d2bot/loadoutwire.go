@@ -22,7 +22,7 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// The combat loadout on the real bot (card loadoutwire; docs/loadout.md, design docs/design/combat-loadout-2026-11-28.md):
+// The combat loadout on the real bot (card loadoutwire; docs/loadout.md, design docs/design/combat-loadout.md):
 // the hero's file loadout-<hero>.json in the state dir writes the Fighter's rotation (a missing file is "follow the
 // example", today's play), and the same wire is the desk of GET/PUT /api/loadout. No list skips a skill because its
 // casts failed (card breakerdrop, user 2026-11-29); a skill known broken is blocked in the capability table instead.

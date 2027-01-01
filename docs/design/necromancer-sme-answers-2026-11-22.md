@@ -1,6 +1,6 @@
 # Necromancer build answers for the unattended bot (SME, 2026-11-22)
 
-> status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card necro2). Advice only, no code. Author: d2-sme agent.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card necro2). Advice only, no code. Author: d2-sme agent.
 
 Tags: SRC = read in a repo doc (path given); EXP = veteran experience, not looked up this turn; UNVERIFIED = I am not sure, check `skills.txt` or the fork before coding. Target is classic 1.14d. No web source was fetched this turn: every number not tagged SRC needs a check against `skills.txt`/`charstats.txt` before it becomes plan data.
 

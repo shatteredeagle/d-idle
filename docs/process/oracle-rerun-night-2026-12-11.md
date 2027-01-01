@@ -4,7 +4,7 @@
 
 > Window and load text superseded 2027-01-01 (owner): the worker host is open all day, no load gate (question 2 and Q16). The game check still applies. The PR cap text below (5 not counting #855) is also superseded: at most 5 open PRs counts fidelity PRs only, scenario-runner PRs have no cap (owner 2027-01-02); #855 was closed 2026-12-27.
 
-`WORKER` and `BUILDER` stand for the labrun aliases of the worker host and the builder (docs/process/lab-routing-2026-12-05.md); `PRIVATE` is the private fork remote (`git remote -v` in the fork checkout). Two reruns, in this order, in the night window only (00:00 to 08:30 EST), one job at a time:
+`WORKER` and `BUILDER` stand for the labrun aliases of the worker host and the builder (docs/process/lab-routing.md); `PRIVATE` is the private fork remote (`git remote -v` in the fork checkout). Two reruns, in this order, in the night window only (00:00 to 08:30 EST), one job at a time:
 
 1. Charsi's imbue oracle (fork branch `didle/imbue-pr2`, commits `18f539fa5` oracle and `62f46e63c` fix). Closes the residual risk R1 of [imbue-verification-2026-12-11](../probes/imbue-verification-2026-12-11.md): the verifier compared against the committed game lines, not a fresh game.exe run.
 2. The Council oracle follow-up CodeRabbit asked for on PR #1051 (head `didle/council-rounds-pr5`, public fork remote `ghfork`): registry rows plus `e.view` in `tools/emu/council_rounds.py`, with the 211 expect rows byte-identical.

@@ -17,7 +17,7 @@ card: "respecgate2"
 branch: agent/respecgate2
 lane: next
 owns:
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 result: "Docs only; section 8 updated (no gate, alternatives rejected). Not verified live (design doc)."

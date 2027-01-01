@@ -1,6 +1,6 @@
 # Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232)
 
-> status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs and the promotion are sections 6 and 7, which supersede the verdict of section 4). Source: card P3 "Sorceress tuples" of [docs/design/combat-loadout-2026-11-28.md](../design/combat-loadout-2026-11-28.md) (the delivery types the Paladin cannot prove) and the Paladin method of [paladin-proof-2026-11-29.md](paladin-proof-2026-11-29.md). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/sorcproof/`), or in the repo data named; S = read in another doc; U = unverified.
+> status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs and the promotion are sections 6 and 7, which supersede the verdict of section 4). Source: card P3 "Sorceress tuples" of [docs/design/combat-loadout.md](../design/combat-loadout.md) (the delivery types the Paladin cannot prove) and the Paladin method of [paladin-proof-2026-11-29.md](paladin-proof-2026-11-29.md). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/sorcproof/`), or in the repo data named; S = read in another doc; U = unverified.
 
 ## 1. The example under proof (V, read from the data and the bot's start line)
 

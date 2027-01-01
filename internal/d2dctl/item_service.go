@@ -7,7 +7,7 @@ import (
 )
 
 // The item service verbs of the private fork (apps/d2d/devctl/item_service_verbs.hpp, branch didle/item-verbs; owner design
-// docs/design/imbue-socket-ui-2026-12-07.md): the one-time item rewards without the NPC dialog. item imbue|socket|personalize
+// docs/design/imbue-socket-ui.md): the one-time item rewards without the NPC dialog. item imbue|socket|personalize
 // <unit id> puts the pack item on the cursor (0x19) and asks the NPC of that service on the level (0x38) when the game's own
 // checks pass on a copy; item reward-state reads the three rewards' pending and granted quest bits. Ordinary input, no lab
 // flag; caps lists input.item-service. Reply: one JSON line then "ok"; a refusal is "err <result> <why>" and nothing was sent.

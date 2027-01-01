@@ -1,4 +1,4 @@
-// Fighting tab (cards loadouteditor and uifighting; the file keeps its name; design docs/design/combat-loadout-2026-11-28.md section 5): the hero's skill bar from
+// Fighting tab (cards loadouteditor and uifighting; the file keeps its name; design docs/design/combat-loadout.md section 5): the hero's skill bar from
 // GET /api/loadout. Following a preset the bar is read-only and the editable parts are greyed with a dotted underline;
 // "Make it mine" copies it into a draft the player orders (the lane layout of loadoutlanes.js: grip, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save

@@ -1,6 +1,6 @@
 # Fable review 9: how a change travels, and why the dark ledger grows
 
-> status: current (reviewer run fr9, 2026-11-27 evening, docs only, nothing changed). Independent second opinion: written before reading any other document of this review folder (section 8 says what was and was not compared).
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (reviewer run fr9, 2026-11-27 evening, docs only, nothing changed). Independent second opinion: written before reading any other document of this review folder (section 8 says what was and was not compared).
 
 Question from the user: "the dark ledger keeps growing (33 rows, 5 added in one afternoon, only 2 closed) and we keep falling behind; how are we pulling in changes, and how do we speed it up?"
 

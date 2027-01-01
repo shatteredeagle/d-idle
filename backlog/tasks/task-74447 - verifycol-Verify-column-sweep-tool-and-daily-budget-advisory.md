@@ -24,7 +24,7 @@ owns:
   - "tools/backlog/verify_sweep.py"
   - "tools/backlog/verify_budget.py"
   - "tools/backlog/test_verify_sweep.py"
-  - "docs/process/verify-sweep-2026-12-14.md"
+  - "docs/process/verify-sweep.md"
   - "tools/backlog/check.py"
   - "backlog/config.yml"
 exclusive: []

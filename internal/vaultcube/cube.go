@@ -1,4 +1,4 @@
-// Package vaultcube is the player-driven Horadric Cube over the vault (card cubeback; docs/design/vault-tabs-2026-11-28.md
+// Package vaultcube is the player-driven Horadric Cube over the vault (card cubeback; docs/design/vault-tabs-design.md
 // section 12.1 and docs/design/loot-vault-player-agency-2026-11-28.md section 8). The player picks vault records (units
 // from currency slots and grid tabs), the fork's read-only `cube make` says what the game's cube would make of them,
 // and on a deterministic row the inputs are consumed (archived, reason "cubed: order <id>": the vault never deletes

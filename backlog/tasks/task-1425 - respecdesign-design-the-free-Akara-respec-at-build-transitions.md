@@ -20,7 +20,7 @@ ship: on
 evidence: docs/design/respec-2026-11-30.md exists with sections 1 to 5
 result: "Design doc docs/design/respec-2026-11-30.md: schema, flow, builds, tests, effort, 8 decisions. Not verified live."
 owns:
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
