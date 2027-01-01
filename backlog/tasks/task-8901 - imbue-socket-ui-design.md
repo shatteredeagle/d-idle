@@ -18,7 +18,7 @@ branch: agent/imbuechoice
 lane: next
 verified: U
 owns:
-  - "docs/design/imbue-socket-ui-2026-12-07.md"
+  - "docs/design/imbue-socket-ui.md"
 evidence: "docs only; read against internal/town/imbue.go, internal/talk/verbs.go, internal/questboard, internal/watch/questsapi.go"
 result: "design doc: awaiting_choice board state from the game's real reward state, candidate list and gear score hint, spend by verb, choose, choose/cancel and choose/skip (defer, never consumes the reward) routes with one-time guards, personalize as third service on the same card, one push and feed line on first appearance (no daily reminder), Live and Journey card with confirm and Decide later, offline test plan, three cards (about 12 agent-hours); owner answers of 2026-12-07 applied, open: purchased-extras label and engine questions. Docs only, nothing built or run."
 exclusive: []

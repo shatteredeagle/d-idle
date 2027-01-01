@@ -1,6 +1,6 @@
 package vaultkeep
 
-// Twin safety (card twinsafe; docs/design/vault-tabs-2026-11-28.md section 7, invariant P1 of
+// Twin safety (card twinsafe; docs/design/vault-tabs-design.md section 7, invariant P1 of
 // docs/design/loot-vault-player-agency-2026-11-28.md section 3.4). Every backpack item that is the player's carries a
 // player mark; an unmarked backpack item is the bot's own (a twin when its bytes equal a record's). The recoveries of Keep,
 // Equip, Sell and Carry count item bytes on the hero, so they leave the bot's items out before they count: a bot-held twin

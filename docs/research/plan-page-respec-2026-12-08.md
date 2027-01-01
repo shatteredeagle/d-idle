@@ -6,7 +6,7 @@
 
 - V (`internal/watch/web/points.js` `planReason`, `renderPlans`; `internal/watch/web/buildcards.js` line 129): every plan card has a Choose button that is disabled with a reason line whenever a plan is already locked (road.gold.button other than `none`, or Auto-spend off). The text it shows is the GOLD respec text: "Changing plan means a respec: N gold" (`internal/points/road.go` RoadGold).
 - V (`internal/points/autoalloc.go` `RespecView`, `SetBuild`): `respec.available` is hard-false ("until the fork verb exists"), and `POST /api/hero/build` for a different build while locked answers 409 `locked` ("a respec ... is the only way to change it, and respec is not available yet").
-- So the page already has its own, different respec story: the paid (gold) respec of decision D7 (`docs/design/respec-2026-11-30.md` section 8, `docs/decisions.md` ADR 0029 amended). The brief's confirm sentence ("This spends your free respec at Akara") is the free token, which is a different counter.
+- So the page already has its own, different respec story: the paid (gold) respec of decision D7 (`docs/design/respec-free-akara.md` section 8, `docs/decisions.md` ADR 0029 amended). The brief's confirm sentence ("This spends your free respec at Akara") is the free token, which is a different counter.
 
 ## 2. Two respecs, never merged (V, design D7 and 8.3)
 

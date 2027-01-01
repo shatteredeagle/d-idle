@@ -18,7 +18,7 @@ branch: agent/redimpl
 lane: next
 verified: U
 owns:
-  - "docs/process/redimpl-2026-12-27.md"
+  - "docs/process/merge-queue-red-class-hold.md"
 exclusive: []
 contracts: []
 result: "implemented in the ops repo on agent/redimpl-ops (not deployed, not verified live: fake-gh tests only); design and deploy/rollback in docs/process/redimpl-2026-12-27.md"

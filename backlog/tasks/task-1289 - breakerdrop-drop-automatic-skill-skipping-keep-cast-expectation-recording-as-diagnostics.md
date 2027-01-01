@@ -31,7 +31,7 @@ owns:
   - "data/darklaunch/"
   - "docs/knobs.md"
   - "docs/loadout.md"
-  - "docs/design/combat-loadout-2026-11-28.md"
+  - "docs/design/combat-loadout.md"
   - "docs/adr/0026-combat-engine-capability-table-and-grammar.md"
   - "cmd/d2scenario/"
   - "backlog/tasks/task-1259 - dark-combat.deliveryExpect-ledger-mirror.md"

@@ -1,6 +1,6 @@
 # The free Akara respec: verb, refund scope and live driver (card respecdriver)
 
-> status: current (2026-12-04). Implements the owner decision of 2026-12-04 (plans may depend on the free Akara respec; a respec verb that is functionally the Akara respec but lets skill points and stat points be refunded separately later). Design and slices 1 to 5: docs/design/respec-2026-11-30.md. Live results and tags: docs/probes/respec-verb-2026-12-04.md. Tags: **V** verified live (how said), **S** source read or offline test, **U** not run.
+> status: current (2026-12-04). Implements the owner decision of 2026-12-04 (plans may depend on the free Akara respec; a respec verb that is functionally the Akara respec but lets skill points and stat points be refunded separately later). Design and slices 1 to 5: docs/design/respec-free-akara.md. Live results and tags: docs/probes/respec-verb-2026-12-04.md. Tags: **V** verified live (how said), **S** source read or offline test, **U** not run.
 
 ## What exists
 

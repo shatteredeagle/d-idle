@@ -276,7 +276,7 @@ func cainReportNodes() []Node {
 		stageAtLeast(QCain, StageDone), stageAtLeast(QCain, StageCleared))}}
 }
 
-// Pick words of the three one-time item services. The PLAYER aims them in the UI (docs/design/imbue-socket-ui-2026-12-07.md):
+// Pick words of the three one-time item services. The PLAYER aims them in the UI (docs/design/imbue-socket-ui.md):
 // a step that carries one of these never chooses an item itself; the dialogue layer refuses it (talk.ErrChoiceNeeded) and
 // the quest board spends the reward on the item the player picked (questboard Chunk.Choice).
 const (

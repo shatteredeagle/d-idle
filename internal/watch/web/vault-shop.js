@@ -1,5 +1,5 @@
 // The vault tab shop, the affinity editor, the currency tab view and the main-tab filter (cards shopui and filterui;
-// docs/design/vault-tabs-2026-11-28.md sections 8, 9 and 12). It hangs on the tab bar of vault.js through the event
+// docs/design/vault-tabs-design.md sections 8, 9 and 12). It hangs on the tab bar of vault.js through the event
 // 'd2:vault-tabs' and asks vault.js to read the vault again with 'd2:vault-reload'. Nothing shows before the reveal: the
 // shop answers {locked:true} and the filter {locked:true} until the ladder rows open, and then there is no button, no
 // funnel and no price. Prices and refusals come from GET/POST /api/vault/shop; the page never sends a price to pay, only

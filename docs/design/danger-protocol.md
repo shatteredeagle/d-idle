@@ -1,6 +1,6 @@
 # Danger protocol and checkpoint portals (2026-11-25)
 
-> status: design proposal, no code. Part 1 reads the code (tags: V = verified in code or a cited live record, S = secondary doc, U = unverified). Part 2 uses the SME answer (`sme-danger-protocol-2026-11-25.md` in the private ops docs, all EXP unless noted) and the owner's framing: a safety portal is a CHECKPOINT between waypoints.
+> status: design proposal, no code. Part 1 reads the code (tags: V = verified in code or a cited live record, S = secondary doc, U = unverified). Part 2 uses the SME answer (`sme-danger-protocol.md` in the private ops docs, all EXP unless noted) and the owner's framing: a safety portal is a CHECKPOINT between waypoints.
 
 ## Today
 

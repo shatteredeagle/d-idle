@@ -1,6 +1,6 @@
 # Red main 2026-12-20: STATUS block differs in CI only (abbreviated hash length)
 
-> status: PROBE with a prevention plan (no code changed). Author: research agent, 2026-12-20. Predecessor proposal: `docs/process/red-main-prevention-2026-12-11.md` (never implemented; its owner token for fix-forward has since been built, see (c)).
+> status: PROBE with a prevention plan (no code changed). Author: research agent, 2026-12-20. Predecessor proposal: `docs/process/red-main-prevention.md` (never implemented; its owner token for fix-forward has since been built, see (c)).
 
 Tags: V = verified this session (command output cited); S = secondary (read in code or docs); U = unverified or inferred.
 

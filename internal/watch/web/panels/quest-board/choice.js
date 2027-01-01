@@ -1,4 +1,4 @@
-// The item choice UI (docs/design/imbue-socket-ui-2026-12-07.md section 4, card choiceui): the words and the sheet for Charsi's
+// The item choice UI (docs/design/imbue-socket-ui.md section 4, card choiceui): the words and the sheet for Charsi's
 // imbue, Larzuk's sockets and Anya's personalize, from `choice` / `choices` of GET /api/quests. The player picks one item in a
 // radio list, confirms in a dialog (the reward is permanent) and the page posts choose with the view's nonce and confirm:true;
 // "Decide later" posts choose/skip and never uses the reward. The score hint is a guide, labelled so, never preselected and never

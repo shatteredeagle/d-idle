@@ -56,7 +56,7 @@ Model column: H = Haiku, S = Sonnet, O = Opus singly, lab = lab lead reads, own 
 | R3-4.2i | d2d process reuse, fewer savepoints | TASK-1598 to 1600 (S) | postponed | | lab arm pair | lab |
 | R3-4.2x | every postponed trigger checked weekly, card filed the day it fires (tracker box 14) | none; `IMPLEMENTATION.md` does not exist | **NEW** 75360 trigcheck | this branch | none | S |
 
-## 2. Process review R1 (~/.cache/tick/procreview/R1-process-review.md) and queue-changes-2026-12-21.md
+## 2. Process review R1 (~/.cache/tick/procreview/R1-process-review.md) and merge-queue-process-changes.md
 
 Worker env on 2026-12-22 (V, `grep` of the worker settings file): `HYGIENE_CLOCK=1`, `MERGE_FOLD_DONE=0`, `AUTO_DONE_HYGIENE=0`, `MERGEQ_AUTODONE_ALLTICKED_VERIFY=1`, no gate fallback host; `events.jsonl` exists (V `ls`), so procq-ops is deployed with its two biggest features OFF.
 
