@@ -263,7 +263,6 @@ docs/upstream/cr-1245-log.md  live-agent  cr1245
 docs/upstream/d4-gate4-result.md  live-agent  d4gate4
 docs/upstream/next-pack-pick-2026-12-23.md  credit-runner  riskmapapply2
 docs/upstream/pack-inventory-2026-12-17.md  credit-runner  riskmapapply2
-docs/upstream/pr4-differential-plan.md  credit-runner  pr4diff
 internal/admit/admit_test.go  live-agent  cave1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
 internal/attempt/attempt.go  credit-runner  attemptcause
@@ -278,6 +277,7 @@ internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
+internal/bot/  credit-runner  potionwalk
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
 internal/bot/areaskip.go  credit-runner  voidgate

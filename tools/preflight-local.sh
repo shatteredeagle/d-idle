@@ -26,7 +26,7 @@ bad() { echo "FAIL  $*"; fail=1; }
 step() { # step NAME CMD...: runs CMD, prints its output only on failure; one retry when go's build cache is corrupt (R1 #10)
 	local n=$1 out; shift
 	out=$("$@" 2>&1); local rc=$?
-	if [ $rc != 0 ] && printf '%s\n' "$out" | grep -qE 'could not import|invalid cache|go-build/.*no such file or directory'; then
+	if [ $rc != 0 ] && printf '%s\n' "$out" | tools/gate-slot.sh --match-cache-damage; then
 		echo "warn  $n: corrupt go build cache suspected (could not import / invalid cache), retrying once"
 		out=$("$@" 2>&1); rc=$?
 	fi
@@ -92,7 +92,8 @@ elif printf '%s\n' "$changed0" | grep -qE '\.go$|^data/|knobs' && [ -f tools/pre
 		done <tools/preflight-sentinels.txt
 		# CI-equivalent env (tools/ci-env.sh): no game tables, as in the merge gate, so a table-needing test fails here and not at the gate
 		. tools/ci-env.sh
-		step "sentinel packages (tools/preflight-sentinels.txt, worker host, CI env)" labrun "${D2_LABRUN_HOST:-auto}" -- "${CI_ENV[@]}" nice -n 19 sh -c "$sentinel_script; exit \$rc"
+		# One whole-repo gate at a time on the worker host, and only below load 45 (tools/gate-slot.sh, card gatecap: the 2027-01-02 load-130 incident).
+		step "sentinel packages (tools/preflight-sentinels.txt, worker host, CI env, gate slot)" labrun "${D2_LABRUN_HOST:-auto}" -- tools/gate-slot.sh --name preflight-sentinel --retry-cache -- "${CI_ENV[@]}" nice -n 19 sh -c "$sentinel_script; exit \$rc"
 	else
 		echo "warn  labrun not found: sentinel packages SKIPPED (the merge gate runs them)"
 	fi

@@ -306,7 +306,6 @@
 | coldjnldoc | proposed | - | `docs/process/lab-cold-journals.md`<br>`docs/process/lab-lane.md` | - |
 | pierceharness | proposed | - | `tools/emu/pp_arrow.py` | - |
 | d4gate4 | proposed | - | `docs/upstream/d4-gate4-result.md` | `d2d-lab-binary`<br>`fork-branch:fid/timedstate-d4-r1` |
-| pr4diff | proposed | - | `docs/upstream/pr4-differential-plan.md` | - |
 | cr1245 | proposed | - | `docs/upstream/cr-1245-log.md` | - |
 | brokenoportal | proposed | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go` | - |
 | mercjudge | proposed | - | `internal/leveler/judge.go`<br>`internal/leveler/judge_test.go` | - |
@@ -391,6 +390,7 @@
 | barbpoints | proposed | - | `internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go`<br>`internal/points/store.go`<br>`cmd/d2bot/pointswire.go` | - |
 | pendingscen | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/scenarios/behaviours.json` | - |
 | churnmetric | proposed | - | `internal/bot/townentry.go`<br>`docs/g1-churn-metric.md`<br>`internal/churnmetric/`<br>`tools/areas/areas.tsv` | - |
+| potionwalk | proposed | - | `internal/bot/` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -435,14 +435,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- de38334b34 01-01 15:40 `Merge agent/pr4diff: Merge branch 'main' into pr4diff` (pr4diff)
+- 6c76352966 01-01 15:37 `Merge branch 'main' into pr4diff` (-)
+- 816295c24c 01-01 15:29 `Merge agent/gatecap: Merge branch 'main' into gatecap` (gatecap)
+- 4f407437e2 01-01 15:25 `Merge branch 'main' into gatecap` (-)
+- 18833f5831 01-01 15:23 `Merge agent/churndocs: Merge branch 'main' into churndocs` (churndocs)
+- 3f7e571bc1 01-01 15:19 `Merge branch 'main' into churndocs` (-)
+- a05270d2d7 01-01 15:13 `Merge branch 'main' into gatecap` (-)
 - 930d4cf8ea 01-01 15:09 `Merge agent/churnmetric: Merge branch 'main' into churnmetric` (churnmetric)
 - 54372b2123 01-01 15:04 `Merge branch 'main' into churnmetric` (-)
 - df0fe2d9f5 01-01 14:57 `Merge agent/winopen: Merge branch 'main' into winopen` (winopen)
-- 5220966f1b 01-01 14:30 `Merge branch 'main' into winopen` (-)
-- a4f5a8188d 01-01 14:21 `Merge remote-tracking branch 'origin/main' into agent/churnmetric` (-)
-- a8e94ac47a 01-01 14:17 `Merge agent/decappend: Merge branch 'main' into decappend` (decappend)
-- b61d6493be 01-01 14:10 `Merge branch 'main' into decappend` (-)
-- d1732f5a69 01-01 13:59 `Merge agent/barbpoints: Merge branch 'main' into barbpoints` (barbpoints)
-- da5801706a 01-01 13:55 `Merge branch 'main' into barbpoints` (-)
-- 8d1f0559be 01-01 13:42 `Merge agent/lab-cards-2027-01-03: Merge branch 'main' into lab-cards-2027-01-03` (lab-cards-2027-01-03)
 <!-- statusgen:end -->

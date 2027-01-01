@@ -1068,6 +1068,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
 - [pr-body-corrections-2026-12-22.md](upstream/pr-body-corrections-2026-12-22.md): Corrected bodies for two merged upstream PRs (DRAFT, not posted) (status: DRAFT, nothing posted. Owner 2026-12-22 allowed correcting the two public PR bodies (rows SR-2 and SR-5 of...)
 - [pr-queue.md](upstream/pr-queue.md): Upstream PR queue (d2d fidelity fixes against game.exe 1.14d) (status: current, 2026-11-11 (card TASK-332, agent prprep). Audit of every local candidate against upstream main...)
+- [pr4-differential-plan.md](upstream/pr4-differential-plan.md): PR4 setup ops: a game.exe differential to offer after the merge (plan) (status: current, 2027-01-02 (card pr4diff, TASK-75742). Plan only: nothing run, built, pushed or posted. PR4...)
 - [pr4-scope-2026-12-24.md](upstream/pr4-scope-2026-12-24.md): Ladder PR 4 scope: a headless runner owns the World and its tick (status: current, 2026-12-24 (card pr4scope, TASK-75730). Design and scoping only: nothing built, run, pushed or...)
 - [pr921-modding-review-DRAFT.md](upstream/pr921-modding-review-DRAFT.md): DRAFT review of psi29a/d2decomped#921 (modding and automation design), NOT POSTED (status: draft for the user's go (card pr921, TASK-1519). Nothing is posted, commented or reviewed on GitHub. Tags:...)
 - [prfix7-p04-r3-2026-11-15.md](upstream/prfix7-p04-r3-2026-11-15.md): P04 r3: the first verifier's required changes applied (2026-11-15, card prfix7, TASK-509) (status: current. Private fork branch `fid/hitrec-interrupt-r3` (private remote only, never force-pushed): oracle...)
@@ -2136,6 +2137,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `process/`
 
 - [gate-evidence-plan-2026-12-10.md](process/gate-evidence-plan-2026-12-10.md): Gate evidence plan for 0.1.6 rc to 0.1.7 stable (2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session (or the gate table...)
+- [gate-load-cap.md](process/gate-load-cap.md): Gate load cap: one whole-repo gate at a time, and the Go build cache heal (status: current (card gatecap, TASK-76317). Tags: V verified (how), S secondary, U unverified. Nothing here was...)
 - [soak-gates.md](process/soak-gates.md): Soak gates: what must be green before an 8 h soak starts (status: current (card soaktrip, 2026-12-09). Source: `docs/research/setup-failures-fable-review-2026-12-09.md`...)
 - [soak-mac-2026-12-08.md](process/soak-mac-2026-12-08.md): Mac 8 hour soak, didle 0.1.5 bundle on the M4 (card soakmac1208, TASK-16600) (status: running. Started 2026-12-08 00:14 EST, ends about 08:15 EST. Tags: V = seen this run, U = unverified.)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)

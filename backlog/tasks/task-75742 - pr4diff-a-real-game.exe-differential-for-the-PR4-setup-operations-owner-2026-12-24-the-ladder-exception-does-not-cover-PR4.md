@@ -1,7 +1,7 @@
 ---
 id: TASK-75742
 title: 'pr4diff: a real game.exe differential for the PR4 setup operations (owner 2026-12-24: the ladder exception does not cover PR4)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-24T16:00:00Z'
@@ -16,14 +16,14 @@ card: "pr4diff"
 no_milestone: "upstream PRs, decomp lane"
 branch: agent/pr4diff
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "plan doc written docs/upstream/pr4-differential-plan.md: per op function/harness/traps/cost/pass rule; nothing run (docs only); addresses are S from earlier traces, not re-read"
+evidence: "doc review; tools/preflight-local.sh"
 verified: U
 owns:
   - "docs/upstream/pr4-differential-plan.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 20:37'
 ---
 
 ## Description
@@ -34,5 +34,5 @@ Owner decision 2026-12-24: PR4 (headless test runner: WorldSession, Driver, Scri
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Plan doc names the differential per setup op with harness traps, lab cost and pass rule
+- [x] #1 Plan doc names the differential per setup op with harness traps, lab cost and pass rule
 <!-- AC:END -->
