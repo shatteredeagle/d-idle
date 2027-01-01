@@ -1,7 +1,7 @@
 ---
 id: TASK-76251
 title: 'immcap: unique and champion immunity pick, the cap at FUN_005a1370 (uniques.hpp:238) against d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-31T21:12:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/unique-immunity-cap-trace.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 00:26'
 ---
 
 ## Description
