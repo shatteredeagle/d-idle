@@ -1,7 +1,7 @@
 ---
 id: TASK-76303
 title: 'churndocs: replace the 3 per wall-minute churn rule in the povchurn live check and docs/live-checks.md'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:30:00Z'
@@ -25,6 +25,7 @@ owns:
   - "backlog/tasks/task-76281 - povchurn-poverty-town-churn-breaker-unaffordable-kit-no-portal-stop-the-leave-panic-return-loop.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 20:19'
 ---
 
 ## Description

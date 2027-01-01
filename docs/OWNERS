@@ -278,6 +278,7 @@ internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
+internal/bot/  credit-runner  potionwalk
 internal/bot/admission.go  credit-runner  archetypesrc
 internal/bot/ammolean_test.go  credit-runner  ammolean
 internal/bot/areaskip.go  credit-runner  voidgate
