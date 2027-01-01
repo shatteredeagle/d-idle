@@ -3,7 +3,7 @@
 
 check.py fails an open row once review_by < today, and the CI runner's today is UTC: a row dated D trips at D+1 00:00 UTC
 (19:00 EST on D). This prints one WARN line per open dark-launch review_by and the cap ratchet_by that trips within N hours
-(default 72), so nobody learns about it from a red main (docs/process/red-main-prevention-2026-12-11.md, item c). Always exit 0."""
+(default 72), so nobody learns about it from a red main (docs/process/red-main-prevention.md, item c). Always exit 0."""
 import argparse
 import json
 import os

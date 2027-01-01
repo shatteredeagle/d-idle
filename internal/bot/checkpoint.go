@@ -14,7 +14,7 @@ import (
 	"d2lod-bot/internal/plandata"
 )
 
-// Checkpoint portals (card checkpoint1, docs/design/danger-protocol-2026-11-25.md). A town portal cast on purpose at a
+// Checkpoint portals (card checkpoint1, docs/design/danger-protocol.md). A town portal cast on purpose at a
 // danger area while the hero is healthy and alone is a checkpoint between two waypoints: the retreat at low life and the
 // way back after a death. Off by default (bot.checkpointEnable). One record per game: the engine keeps one portal per
 // player, so a new cast anywhere replaces it.

@@ -1,5 +1,7 @@
 # Day report, 2026-12-11 (written about 17:00 EST)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; a report of 2026-12-11.
+
 One page for the owner. Sources: the coordinator log, main's history since 12-10 evening, the upstream PR list. Items marked (U) I could not confirm; numbers come from the agents' reports, not from a fresh run.
 
 ## 1. Shipped today (merged to main)

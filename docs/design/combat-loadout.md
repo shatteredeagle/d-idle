@@ -470,7 +470,7 @@ Order after the demo slice (amended: see the amendment): P3 (Sorceress tuples), 
 
 ## 11. Proposed text for the guarded files (not written here, per the guard rule)
 
-- `docs/decisions.md`, one line: "2026-11-28 (user): the cast order of a hero is its combat loadout (`didle.loadout/1`): an ordered slot list the player owns, first applicable slot fires, profiles are presets, Auto is the planner's derivation, bad builds are allowed, survival is not in the loadout; design docs/design/combat-loadout-2026-11-28.md."
+- `docs/decisions.md`, one line: "2026-11-28 (user): the cast order of a hero is its combat loadout (`didle.loadout/1`): an ordered slot list the player owns, first applicable slot fires, profiles are presets, Auto is the planner's derivation, bad builds are allowed, survival is not in the loadout; design docs/design/combat-loadout.md."
 - ADR 0020, an amendment line: the "one confirmation for attack skills" on unsupported skills is replaced by the editor's plain "not supported yet"; viability and unplayed hints are off by default.
 - ADR 0029, Q2 is YES (amended: see the amendment; card A0): the payment purpose widens from "a vault cost" to "a player-paid management cost on an explicit player order" (respec and words), same guard rails.
 - GLOSSARY: loadout, slot, lane, word, sealed phrase, example build, fight tape. None of these terms exists there today (U: not checked line by line).

@@ -18,7 +18,7 @@ lane: next
 ship: on
 evidence: "docs only: leakcheck, contracts and backlog checks pass; no behaviour change"
 owns:
-  - "docs/design/combat-loadout-2026-11-28.md"
+  - "docs/design/combat-loadout.md"
 exclusive: []
 contracts: []
 result: "Spec amended (docs only, not verified live): amendment section, Q1 Q2 Q3 Q6 answered, Paladin demo build first with a proven-completely definition, cards P0-P3 and A0 added, v1 slice shrunk to the Paladin."

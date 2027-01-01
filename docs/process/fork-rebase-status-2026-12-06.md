@@ -1,6 +1,6 @@
 # Fork rebase status 2026-12-06: the three failing regression tests
 
-> status: current (card forkrebasefix, owner decision 2026-12-06 "Port the hook back and investigate"). Follows the 2026-12-05 rebase round (`didle/rebase-20261205`, routine: docs/process/fork-rebase.md, cadence: docs/process/fork-sync-cadence.md). Tags: V run = reproduced or measured by a run (say how), V read = read in the source or the upstream history, I = inferred.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (card forkrebasefix, owner decision 2026-12-06 "Port the hook back and investigate"). Follows the 2026-12-05 rebase round (`didle/rebase-20261205`, routine: docs/process/fork-rebase.md, cadence: docs/process/fork-sync-cadence.md). Tags: V run = reproduced or measured by a run (say how), V read = read in the source or the upstream history, I = inferred.
 
 ## Result
 

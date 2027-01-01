@@ -1,5 +1,5 @@
 #!/bin/bash
-# Remote dispatch of Proving Ground lab jobs to the lab on the owner's Windows PC (card venuslab, docs/process/lab-routing-2026-12-05.md).
+# Remote dispatch of Proving Ground lab jobs to the lab on the owner's Windows PC (card venuslab, docs/process/lab-routing.md).
 # The jobs run in a Linux distro (WSL2) of that PC: native x86_64 lab engine, nice 19, 6 of 8 cores, at most 3 slots, a watchdog that
 # stops the job when the owner is using the PC. Same shape as tools/labmac.sh; runs on the dev host / any agent box.
 #   tools/labwin.sh run [--ttl SECS] [--sc DIR] [--env K=V]... KIND [runner flags]   one detached job; prints the job id

@@ -1,5 +1,7 @@
 # 06. Roadmap: phases, order, effort, risks, and the decisions only the owner can make
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; the roadmap ids (R1 to R17) live on in the cards.
+
 > status: REVIEW for the owner (design review 2026-11-19, card fablereview, docs only). Nothing here is decided or carded. Part of [00-summary.md](00-summary.md).
 >
 > Units: one **card** = one agent run of 60 to 90 minutes with tests (`docs/agents/rules-short.md`); **host-hours** = time on the builder's long lane or the lab. Estimates are mine [U]; ranges are honest, not padded. The bot-behaviour freeze stands until the owner answers Q1.

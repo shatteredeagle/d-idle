@@ -17,7 +17,7 @@ no_milestone: "addendum to the respecdesign card"
 branch: agent/respecgold
 lane: next
 owns:
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 result: "Section 8 added to docs/design/respec-2026-11-30.md: gate, cost curve, counters, D4/D2, alternatives; docs only, not verified live"

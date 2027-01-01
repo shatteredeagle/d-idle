@@ -1,6 +1,6 @@
 # Questions UI wave 1 (card questionsui, 2026-12-05)
 
-> status: current. Owner decisions of 2026-12-05 after docs/design/player-questions-review-2026-12-05.md (on agent/questionsreview). UI side only; the engine side is agent questionswave1.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original:. Owner decisions of 2026-12-05 after docs/design/player-questions-review-2026-12-05.md (on agent/questionsreview). UI side only; the engine side is agent questionswave1.
 
 ## What changed (V: Go tests of internal/watch, goldens, headless screenshots)
 - Equip sheet: the better-or-worse line is gone (`equipUpgradeWord`, `vt-eq-up` and the three copy keys removed). Equip shows what is worn and whether the item can be worn, nothing else.

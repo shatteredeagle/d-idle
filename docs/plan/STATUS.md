@@ -233,7 +233,7 @@
 | amakite | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go` | - |
 | necro-dim-curse | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | procsmoke | proposed | - | `backlog/tasks/` | - |
-| livepolicy | proposed | - | `docs/process/live-checks-policy-2026-12-21.md` | - |
+| livepolicy | proposed | - | `docs/process/live-checks-policy.md` | - |
 | forkcad | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | forkgaps | proposed | - | `docs/process/fork-sync-cadence.md` | - |
 | andygate | proposed | - | `internal/plandata/admission.json`<br>`internal/plandata/admission_test.go`<br>`docs/probes/andygate-fire-row-2026-12-22.md` | - |
@@ -405,6 +405,43 @@
 | pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
+| dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
+| dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
+| dtlog-safety | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/drinklog.go` | - |
+| dtlog-trip | proposed | - | `internal/resource/town.go`<br>`internal/town/trip.go` | - |
+| dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
+| dtlog-bossstart | proposed | - | `internal/bot/questboard.go`<br>`internal/boss/lines.go` | - |
+| dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
+| dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
+| dtbudget-count | proposed | - | `tools/ci/decisionbudget.py`<br>`tools/ci/decision-budget.json`<br>`tools/ci/test_decisionbudget.py` | - |
+| dtbudget-gate | proposed | - | `tools/ci/check.sh`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`tools/ci/knobbudget.py`<br>`docs/process/decision-budget.md` | - |
+| dtcharter | proposed | - | `docs/process/architecture-owner.md`<br>`docs/process/decision-files.md` | - |
+| dtdecpages | proposed | - | `docs/process/decisions/` | - |
+| dtmove-guard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/guardfilters.go` | - |
+| dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
+| dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go` | - |
+| dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
+| dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
+| dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
+| dtdead-m2 | proposed | - | `internal/plandata/chores-defaults.json`<br>`internal/resource/`<br>`internal/town/` | - |
+| dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/` | - |
+| dtdead-m4 | proposed | - | `internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go` | - |
+| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
+| dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/` | - |
+| dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
+| dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
+| dttrip-rule | proposed | - | `internal/resource/`<br>`internal/town/`<br>`docs/probes/dt-trip-rule.md` | - |
+| dtown-trip | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/bot/choresdue.go` | - |
+| dtown-survival | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`internal/boss/`<br>`internal/bot/loop.go` | - |
+| dtown-bossstart | proposed | - | `internal/bot/questboard.go`<br>`internal/boss/`<br>`internal/plandata/actgates.json`<br>`internal/plandata/runs.json` | - |
+| dtown-merc | proposed | - | `internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go` | - |
+| dtvendor-reserve | proposed | - | `internal/leveler/shop.go`<br>`internal/town/shop.go`<br>`data/`<br>`docs/probes/dt-vendor-reserve.md` | - |
+| dtown-gear | proposed | - | `internal/leveler/`<br>`internal/town/shop.go`<br>`internal/loot/`<br>`internal/items/` | - |
+| dtdark-rows | proposed | - | `data/darklaunch/`<br>`docs/probes/dt-dark-rows.md` | - |
+| dtown-build | proposed | - | `internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/bot/` | - |
+| dtstaged-ladder | proposed | - | `internal/combat/`<br>`internal/boss/`<br>`internal/bot/` | - |
+| dtlabprod | proposed | - | `internal/bot/fakes_test.go`<br>`cmd/d2bot/`<br>`docs/probes/dt-labprod.md` | - |
+| epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -449,14 +486,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
+- 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
+- f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
+- bc0b106f16 01-01 17:20 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
+- a4b237f7b3 01-01 17:18 `namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (-)
 - 83e924dec9 01-01 17:09 `Merge agent/mercchurn: Merge branch 'main' into mercchurn` (mercchurn)
 - e88f855674 01-01 17:06 `Merge branch 'main' into mercchurn` (-)
+- d0f0ac3b59 01-01 17:05 `namefix: merge origin/main, rebump config_hash, regenerate INDEX` (-)
 - 343726f141 01-01 17:01 `Merge agent/revdecide: Merge branch 'main' into revdecide` (revdecide)
 - 8cd2418c66 01-01 16:58 `Merge branch 'main' into revdecide` (-)
-- b72436b261 01-01 16:58 `Merge origin/main into mercchurn` (-)
-- 2a841816ef 01-01 16:49 `Merge agent/spendcap6: Merge branch 'main' into spendcap6` (spendcap6)
-- 5b3f9090fd 01-01 16:45 `Merge branch 'main' into spendcap6` (-)
-- b2950695dc 01-01 16:41 `Merge agent/srdesign2: Merge branch 'main' into srdesign2` (srdesign2)
-- 8c67f2b4da 01-01 16:37 `Merge branch 'main' into srdesign2` (-)
-- 97216ca64d 01-01 16:34 `Merge agent/srbook: Merge branch 'main' into srbook` (srbook)
 <!-- statusgen:end -->

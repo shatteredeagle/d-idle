@@ -1,6 +1,6 @@
 # Town planner, appendix B: data model, scenarios, migration
 
-> status: current (design review 2026-11-21, docs only; proposals, nothing built). Main doc: [town-planner.md](town-planner.md); current state: [appendix A](town-planner-a-current.md).
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (design review 2026-11-21, docs only; proposals, nothing built). Main doc: [town-planner.md](town-planner.md); current state: [appendix A](town-planner-a-current.md).
 > Tags: V = read in this tree at the cited file:line; U = unverified judgment. Type and file names below are proposals.
 
 ## B1. Package and types

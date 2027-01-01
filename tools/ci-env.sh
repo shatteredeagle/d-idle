@@ -6,7 +6,7 @@
 # What it sets (same text as GATE_CI_SNIP in tools/prequeue.sh and in the private gate-ci-env.sh; tools/prequeue_test.sh compares them):
 #   D2_DATA_DIR unset; D2_MPQ_DIR a nonexistent path (a dir that exists on a dev host, e.g. /tmp/d2mpq, would run table tests CI skips);
 #   D2_TABLES_DIR an empty temp dir (blocks the default-tables fallback), removed afterwards; exit code passed through;
-#   -skip=^TestFloorsReport$ appended to GOFLAGS (known debt, docs/process/ci-env-wrapper-2026-12-27.md).
+#   -skip=^TestFloorsReport$ appended to GOFLAGS (known debt, docs/process/ci-env-wrapper.md).
 # CI_ENV_SNIP is exported for scripts that must pass it through `sh -c`.
 CI_ENV_SNIP='E=$(mktemp -d) || exit 1; GOFLAGS="${GOFLAGS:+$GOFLAGS }-skip=^TestFloorsReport$" D2_TABLES_DIR=$E D2_MPQ_DIR=$E/absent env -u D2_DATA_DIR "$@"; rc=$?; rm -rf "$E"; exit $rc'
 if [ "${0##*/}" = ci-env.sh ]; then

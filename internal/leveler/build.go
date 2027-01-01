@@ -53,7 +53,7 @@ type Build struct {
 	// RespecPool is the data's post-respec allocation (documentation for a future respec flow; the planner ignores it).
 	RespecPool []SkillPts
 	// RespecSteps are the free-respec steps the data can act on (at most one per difficulty): only a step with a `to`
-	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-2026-11-30.md).
+	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-free-akara.md).
 	RespecSteps []RespecStep
 	// Class is the class this table is for (lower case; ParseBuild rejects a file without one).
 	Class string

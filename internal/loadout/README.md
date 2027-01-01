@@ -1,6 +1,6 @@
 # internal/loadout
 
-The player's combat loadout, `didle.loadout/1` (design: `docs/design/combat-loadout-2026-11-28.md`; cards loadoutmodel TASK-1226, loadoutexec TASK-1227).
+The player's combat loadout, `didle.loadout/1` (design: `docs/design/combat-loadout.md`; cards loadoutmodel TASK-1226, loadoutexec TASK-1227).
 
 - `File`: one per hero (`loadout-<hero>.json` in the state dir, `Store`; atomic write, `.bak` one-step undo). `follow` is `example` (the profile the hero's build selects today), `preset:<profile id>`, `auto` (the planner's `agency.Plan.Rotation`) or empty (the player's own `slots`, skill names only). A missing file is `follow: example`: today's behaviour.
 - `Validate`: strict decode plus the codes of design 3.2 (`class_mismatch`, `skill_unknown`, `skill_other_class`, `skill_unsupported`, `word_unknown`, `too_many_slots`, `follow_unknown`, `follow_with_slots`); every text names the class or skill. No fallback to another class.

@@ -1,6 +1,6 @@
 # Reveal overlay (card revealoverlay, TASK-1215)
 
-> status: current (2026-11-29). Card 13 of `docs/design/vault-tabs-2026-11-28.md` (section 10, decision B4). Framework: `docs/unlock-ladder.md`. Tags: V verified by the offline test named, U unverified.
+> status: current (2026-11-29). Card 13 of `docs/design/vault-tabs-design.md` (section 10, decision B4). Framework: `docs/unlock-ladder.md`. Tags: V verified by the offline test named, U unverified.
 
 ## What it is
 

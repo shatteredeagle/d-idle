@@ -12,7 +12,7 @@ import (
 	"d2lod-bot/internal/points"
 )
 
-// The free Akara respec as a town chore (docs/design/respec-2026-11-30.md section 3). Everything that touches the
+// The free Akara respec as a town chore (docs/design/respec-free-akara.md section 3). Everything that touches the
 // game goes through Respecer, so this file is offline-testable; the live adapter is not built (UNVERIFIED, needs the
 // lab, section 12 of the design). Gold respec: not built, bot-owned per-hero state only (D7).
 

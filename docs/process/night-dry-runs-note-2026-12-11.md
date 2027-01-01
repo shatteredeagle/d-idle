@@ -1,6 +1,6 @@
 # Night dry runs: keep them off the real folder (2026-12-11)
 
-> status: current note for the 2026-12-12 night; companion of night-final-sheet-2026-12-11.md (agent/nightfinal).
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: note for the 2026-12-12 night; companion of night-final-sheet-2026-12-11.md (agent/nightfinal).
 
 ## What went wrong (V: reproduced on a scratch folder)
 `andyrecert.sh drain --dry` makes a `<row>-<seed>.claim` dir per slot (mkdir) and removes it right after printing "would run". If the process dies between the two, the claim stays. V: piping the dry run into `head -1` (SIGPIPE on the next echo) leaves three claims; a plain run leaves none. The real drain skips a claimed seed (and `night.sh` refuses a non-empty night folder), so stale claims block or reshuffle tonight's seeds.

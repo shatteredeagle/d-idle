@@ -19,7 +19,7 @@ func (r *pickRec) Talk(_ context.Context, npc, pick string) error {
 	return nil
 }
 
-// The three one-time item rewards are the player's choice (docs/design/imbue-socket-ui-2026-12-07.md): no hand-in step of
+// The three one-time item rewards are the player's choice (docs/design/imbue-socket-ui.md): no hand-in step of
 // them picks an item itself ("imbue:best" and a bare "sockets" are gone), each carries its choice word.
 func TestItemServiceStepsNeverPickAnItem(t *testing.T) {
 	want := map[string]string{task.QTools: task.PickImbueChoice, task.QSiege: task.PickSocketsChoice, task.QBetrayal: task.PickPersonalizeChoice}
