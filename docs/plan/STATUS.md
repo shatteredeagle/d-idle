@@ -367,7 +367,7 @@
 | armlockblk | proposed | - | `tools/agentrun.sh`<br>`tools/agentrun_test.sh` | - |
 | ammoexitreview | proposed | - | `internal/town/ammo.go`<br>`internal/town/supplypolicy.json`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.ammoMeleeExit.json`<br>`data/darklaunch/town.ammoFirst.json`<br>`internal/town/ammo_test.go`<br>`docs/knobs.md`<br>`release/gates.json`<br>`docs/MILESTONES.md` | - |
 | reflexdrink | proposed | - | `internal/bot/safetylat.go`<br>`internal/bot/safetylat_test.go` | - |
-| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| rowdesign | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76260*.md` | - |
 | akararow | proposed | - | `tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround4 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
 | rowround5 | proposed | - | `tools/provingground/scenarios/senses.json`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/scenarios/board.json`<br>`tools/provingground/golden/` | - |
@@ -378,6 +378,9 @@
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go`<br>`internal/scenario/bodydeath.go`<br>`internal/scenario/bodydeath_test.go`<br>`cmd/d2scenario/body.go`<br>`cmd/d2scenario/body_test.go`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
+| riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -422,14 +425,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 8578a75e40 12-31 18:21 `Merge agent/leavefall3: Merge branch 'main' into leavefall3` (leavefall3)
-- a569afabcb 12-31 18:18 `Merge branch 'main' into leavefall3` (-)
-- e0cac39146 12-31 18:06 `Merge agent/umoddeath: Merge branch 'main' into umoddeath` (umoddeath)
-- 1facf342c9 12-31 18:05 `Merge branch 'main' into umoddeath` (-)
-- 62c7aad108 12-31 17:58 `Merge agent/barbmana: Merge branch 'main' into barbmana` (barbmana)
-- ba273ce1b4 12-31 17:56 `Merge branch 'main' into barbmana` (-)
-- b5f9a0945c 12-31 17:42 `Merge agent/manatrip2: Merge branch 'main' into manatrip2` (manatrip2)
-- fe1712f778 12-31 17:40 `Merge branch 'main' into manatrip2` (-)
-- c0d60ce939 12-31 17:28 `Merge agent/tppos: Merge branch 'main' into tppos` (tppos)
-- 0268b2e5b3 12-31 17:26 `Merge branch 'main' into tppos` (-)
+- c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
+- 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
+- 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
+- 79a3868b01 12-31 21:26 `Merge branch 'main' into riskmapapply2` (-)
+- 3bd6ffd676 12-31 21:12 `Merge agent/sme98: Merge branch 'main' into sme98` (sme98)
+- 3ed2466439 12-31 21:11 `Merge branch 'main' into sme98` (-)
+- 02919b3bf1 12-31 20:55 `Merge agent/corpsebody: Merge branch 'main' into corpsebody` (corpsebody)
+- c58f9bbef3 12-31 20:52 `Merge branch 'main' into corpsebody` (-)
+- a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
+- fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
 <!-- statusgen:end -->
