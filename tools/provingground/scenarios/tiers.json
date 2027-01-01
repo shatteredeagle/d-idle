@@ -779,6 +779,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "stagedladder.andariel.low-life-escape": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "step.act1.caster_belt.restock.necro": {
    "tier": "T3",
    "source": "map",
@@ -2242,11 +2247,6 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "savepoint.corpse-inplace": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "merc.down-leave-gate-full-life": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"

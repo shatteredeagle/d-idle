@@ -46,8 +46,6 @@ loadout.paladin-hammerdin-guide-cheated	Paladin	30	0	0	Blessed Hammer	left	33	c4
 loadout.paladin-hammerdin-late-cheated	Paladin	30	0	0	Blessed Hammer	left	33	ccd43a8dce0d
 loadout.sorceress-blizzard-late-cheated	Sorceress	30	0	0	Blizzard	right	32	42b9dc78f352
 loadout.sorceress-teleport-cheated	Sorceress	30	0	0	Blizzard	right	32	746f50384a0e
-merc.down-leave-gate-full-life	Paladin	18	0	0	Zeal	left	21	3120e5594b85
-merc.down-leave-gate-full-life	Sorceress	18	0	0	Fire Bolt	left	21	b43f12f1bd40
 necro.act1-andariel	Necromancer	26	0	0	Attack	left	29	9516ed641a53
 necro.act1-stage1	Necromancer	16	0	0	Attack	left	19	473234c3bf4c
 necro.act1-stage1-nomp	Necromancer	16	0	0	Attack	left	19	aefc1591849e
@@ -117,3 +115,5 @@ savepoint.corpse-inplace	Paladin	12	0	0	Zeal	left	15	b0c8971bc2b2
 savepoint.corpse-inplace	Sorceress	12	0	0	Fire Bolt	left	15	ca434972dc07
 senses.target.lifepct.paladin	Paladin	8	0	0	Attack	left	11	b0747bc398f7
 senses.target.lifepct.sorceress	Sorceress	8	0	0	Fire Bolt	left	10	9219fe862546
+stagedladder.andariel.low-life-escape	Barbarian	24	0	0	Double Swing	left	27	91683e37deb3
+stagedladder.andariel.low-life-escape	Sorceress	24	0	0	Fire Bolt	left	27	927c6d40f22b

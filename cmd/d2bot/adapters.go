@@ -122,9 +122,6 @@ func (a fighterAdapter) SetDeathWeights(w combat.DeathWeights) { a.f.SetDeathWei
 // SetWalking tells the fighter the bot is on a travel or quest walk (the crowd-abandon rule applies to walks).
 func (a fighterAdapter) SetWalking(on bool) { a.f.SetWalking(on) }
 
-// Staged reports a boss staging portal open (combat.Fighter.SetStaged): the potion burst rule stays a drink then (internal/bot/earlyexit.go bossStaged).
-func (a fighterAdapter) Staged() bool { return a.f.Staged() }
-
 // CastExposed passes the cast guard test to the potion burst portal (card guardone, internal/bot/earlyexit.go); silent with bot.castGuardMode 0.
 func (a fighterAdapter) CastExposed(snap *d2.Snapshot) (bool, string) { return a.f.CastExposed(snap) }
 
