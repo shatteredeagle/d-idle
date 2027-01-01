@@ -29,9 +29,9 @@ out=$(NIGHT_LOADAVG=$T/low NIGHT_WT=$T/good run pin --dry); rc=$?
 out=$(NIGHT_LOADAVG=$T/low NIGHT_WT=$T/bad run pin --dry); rc=$?
 [ $rc != 0 ] && echo "$out" | grep -q 'macsoakfix is not on origin/main' && ok "pin refuses without macsoakfix" || bad "pin no-fix: $out"
 out=$(NIGHT_LOADAVG=$T/high NIGHT_WT=$T/good run pin --dry); rc=$?
-[ $rc != 0 ] && echo "$out" | grep -q 'load1/core above' && ok "pin refuses on high load" || bad "pin load: $out"
+[ $rc = 0 ] && echo "$out" | grep -q 'no load gate' && ok "pin does not refuse on high load" || bad "pin load: $out"
 out=$(NIGHT_LOADAVG=$T/high NIGHT_WT=$T/good run pin --dry --force); rc=$?
-[ $rc = 0 ] && ok "pin --force overrides load" || bad "pin force: $out"
+[ $rc = 0 ] && ok "pin --force still accepted" || bad "pin force: $out"
 out=$(NIGHT_LOADAVG=$T/low NIGHT_WT=$T/good run pin); rc=$?
 [ $rc = 0 ] && [ -s "$T/cache/night-engine-commit.txt" ] && ok "pin records the engine commit" || bad "pin real: $out"
 
@@ -39,7 +39,7 @@ mkdir -p "$T/fork/bin"; touch "$T/fork/bin/d2d.line20261209-e882f88b-linuxbuild"
 out=$(NIGHT_LOADAVG=$T/low run flip --dry)
 echo "$out" | grep -q 'rollback: ln -sfn d2d.old' && [ "$(readlink "$T/fork/bin/d2d.current")" = d2d.old ] && ok "flip --dry changes nothing, prints rollback" || bad "flip dry: $out"
 out=$(NIGHT_LOADAVG=$T/high run flip --go); rc=$?
-[ $rc != 0 ] && [ "$(readlink "$T/fork/bin/d2d.current")" = d2d.old ] && ok "flip refuses on load" || bad "flip load: $out"
+[ $rc = 0 ] && ok "flip does not refuse on load" || bad "flip load: $out"
 out=$(NIGHT_LOADAVG=$T/low run flip --go)
 [ "$(readlink "$T/fork/bin/d2d.current")" = d2d.line20261209-e882f88b-linuxbuild ] && ok "flip --go switches" || bad "flip go: $out"
 
