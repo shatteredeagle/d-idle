@@ -20,6 +20,7 @@ verified: U
 owns:
   - "docs/contracts"
   - "docs/process"
+result: 'round 5 prose fixes applied in docs/contracts (merc-policy, m3-merc, fidelity-gate, backend-contract, upstream-pr, lab-rules, soak-gates, d2d-farm, stream-grid, public-split, vault-tabs, README, early-game-policy, death-rule, licence-policy, m3-act1run, m3-andariel, vq) and docs/process (about 45 pages); no Source line or Numbers value changed; offline docs only, not verified live'
 exclusive: []
 contracts: []
 ---
@@ -32,6 +33,6 @@ Why: round 5 of the decisions-record cleanup, contracts prose and process docs h
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 S1 prose fixes applied in docs/contracts and docs/process
-- [ ] #2 S2 and S3 prose fixes applied in docs/contracts and docs/process
+- [x] #1 S1 prose fixes applied in docs/contracts and docs/process
+- [x] #2 S2 and S3 prose fixes applied in docs/contracts and docs/process
 <!-- AC:END -->
