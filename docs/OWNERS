@@ -148,6 +148,7 @@ backlog/tasks/task-75318 - assassin-range-trap-Fire-Blast-range-probe-trap-burst
 backlog/tasks/task-76260*.md  credit-runner  rowdesign
 backlog/tasks/task-76263*  credit-runner  riskmapapply2
 backlog/tasks/task-76282*  credit-runner  barbdualdrill
+backlog/tasks/task-76290*  credit-runner  genlabel
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -446,6 +447,7 @@ internal/plandata/progression-normal.json  credit-runner  act2summfloor
 internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
+internal/points/autoalloc.go  credit-runner  barbpoints
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/attack.go  credit-runner  manatrip4
@@ -461,7 +463,10 @@ internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  corpsebody
+internal/scenario/scenario.go  credit-runner  genlabel
 internal/scenario/setup.go  credit-runner  corpsebody
+internal/scenario/setup.go  credit-runner  genlabel
+internal/scenario/setup_test.go  credit-runner  genlabel
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
 internal/task/act2.go  credit-runner  act2summfloor
@@ -535,13 +540,16 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-*.tsv  credit-runner  genlabel
 tools/provingground/golden/setup-played.tsv  credit-runner  barbdualdrill
 tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/barbdualdrill.json  credit-runner  barbdualdrill
+tools/provingground/scenarios/behaviours.json  credit-runner  pendingscen
 tools/provingground/scenarios/board.json  credit-runner  akararow
 tools/provingground/scenarios/board.json  credit-runner  akararow2
+tools/provingground/scenarios/board.json  credit-runner  pendingscen
 tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
 tools/provingground/scenarios/board.json  credit-runner  rowround5
