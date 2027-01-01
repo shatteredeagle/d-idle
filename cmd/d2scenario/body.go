@@ -94,6 +94,9 @@ func killAtBody(ctx context.Context, c bodyGame, b scenario.BodyPlan, ledger str
 	if body.Items == 0 {
 		return seed, fmt.Errorf("the body holds no items (nothing was worn)")
 	}
+	if b.Dead { // the bot starts on the death overlay; it respawns the hero itself (internal/bot pressContinue)
+		return finishBody(ctx, c, b, body, enc)
+	}
 	respawned := false
 	for i := 0; i < bodyEscTries && !respawned; i++ {
 		if err := c.Key(ctx, "Escape"); err != nil {
@@ -124,11 +127,16 @@ func killAtBody(ctx context.Context, c bodyGame, b scenario.BodyPlan, ledger str
 			return seed, err
 		}
 	}
+	return finishBody(ctx, c, b, body, enc)
+}
+
+// finishBody builds the death-log record from the body the game reports.
+func finishBody(ctx context.Context, c bodyGame, b scenario.BodyPlan, body d2dctl.Corpse, enc *json.Encoder) (scenario.CorpseSeed, error) {
 	level := 0
 	if sv, _, err := c.State(ctx); err == nil {
 		level = sv.Level
 	}
-	seed = b.Seed(int(math.Round(body.X*subPerCell)), int(math.Round(body.Y*subPerCell)), level)
+	seed := b.Seed(int(math.Round(body.X*subPerCell)), int(math.Round(body.Y*subPerCell)), level)
 	_ = enc.Encode(ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: "body", Reason: "READ-ONLY pre.body",
 		Reply: fmt.Sprintf("body at cell %.1f,%.1f area %d, %d items; record subtile %d,%d", body.X, body.Y, body.Level, body.Items, seed.X, seed.Y)})
 	return seed, nil

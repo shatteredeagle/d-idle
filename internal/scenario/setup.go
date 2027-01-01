@@ -96,7 +96,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if err := p.validateBody(); err != nil {
 			return Setup{}, fmt.Errorf("scenario %s: pre.body: %w", s.ID, err)
 		}
-		su.Body = &BodyPlan{Area: p.Area, Cell: p.Warp, Value: max(p.Body.Value, 1000)}
+		su.Body = &BodyPlan{Area: p.Area, Cell: p.Warp, Value: max(p.Body.Value, 1000), Dead: p.Body.StaysDead()}
 		tags["body-death"], tags["corpse-record"] = true, true
 	}
 
@@ -134,7 +134,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		tags["stat-write"] = true
 	}
 	if p.Gold > 0 {
-		if su.Body != nil { // gold is lost on death: the purse is written after the respawn
+		if su.Body != nil && !su.Body.Dead { // gold is lost on death: the purse is written after the respawn
 			su.Body.After = append(su.Body.After, Verb{Line: fmt.Sprintf("debug stat 14 %d", p.Gold), Reason: reason("purse, after the respawn")})
 		} else {
 			add("purse", fmt.Sprintf("debug stat 14 %d", p.Gold))

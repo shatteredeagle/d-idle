@@ -46,3 +46,25 @@ func TestBodyValidate(t *testing.T) {
 		}
 	}
 }
+
+func TestBodyStaysDeadKeepsPurseBeforeDeath(t *testing.T) {
+	no := false
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		s := bodyScenario()
+		s.Pre.Body.Respawn = &no
+		su, err := BuildSetup(s, class, 11)
+		if err != nil {
+			t.Fatal(class, err)
+		}
+		if !su.Body.Dead || len(su.Body.After) != 0 {
+			t.Errorf("%s: body %+v", class, su.Body)
+		}
+		found := false
+		for _, v := range su.Verbs {
+			found = found || v.Line == "debug stat 14 20"
+		}
+		if !found {
+			t.Errorf("%s: the purse must be written before the death when the hero stays dead", class)
+		}
+	}
+}

@@ -683,7 +683,7 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("senses seed: %v", err)
 		}
 	}
-	if su.Body != nil { // the hero dies with its worn gear, respawns in town, and the death log comes from the body the game reports
+	if su.Body != nil && !su.Body.Dead { // the hero dies with its worn gear, respawns in town, and the death log comes from the body the game reports
 		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
 		if err != nil {
 			return seedOut{}, fmt.Sprintf("body death: %v", err)
@@ -733,6 +733,15 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	}
 	if failed := prepSelfCheck(ctx, c, s, r.Class, p.ledger, tabs); failed != "" { // design 6.2: refuse a hero that is not the declared one
 		return seedOut{}, fmt.Sprintf("selfcheck: %s (rows in %s)", failed, p.ledger)
+	}
+	if su.Body != nil && su.Body.Dead { // the last write: a dead hero fails every later read, so the self-check ran first
+		cs, err := killAtBody(ctx, c, *su.Body, p.ledger)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("body death: %v", err)
+		}
+		if err := cs.Seed(filepath.Dir(p.state), nil); err != nil {
+			return seedOut{}, fmt.Sprintf("body corpse seed: %v", err)
+		}
 	}
 	return seeded, ""
 }
