@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into opanim <!--sg:agent/opanim-->
+- Merge branch 'main' into ammomulti <!--sg:agent/ammomulti-->
+- Merge branch 'main' into bossaura <!--sg:agent/bossaura-->
+- Merge branch 'main' into immcap <!--sg:agent/immcap-->
+- Merge branch 'main' into rowdesign3 <!--sg:agent/rowdesign3-->
+- Merge branch 'main' into barbmana2 <!--sg:agent/barbmana2-->
 - Merge branch 'main' into leavefall3 <!--sg:agent/leavefall3-->
 - Merge branch 'main' into umoddeath <!--sg:agent/umoddeath-->
 - Merge branch 'main' into barbmana <!--sg:agent/barbmana-->

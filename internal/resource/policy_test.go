@@ -126,7 +126,8 @@ func TestPotionPolicy(t *testing.T) {
 		{"mana low, poor with staff keeps potion", with(func(i *Input) { i.Hostiles = 2; i.Mana = 2; i.Gold = 40 }), PotionNone},
 		{"mana low, poor but elite", with(func(i *Input) { i.Hostiles = 2; i.Mana = 2; i.Gold = 40; i.PackDanger = 2 }), PotionMana},
 		{"mana ok for casts", with(func(i *Input) { i.Hostiles = 2; i.Mana = 11 }), PotionNone},
-		{"barbarian mana follows manaNeed", with(func(i *Input) { i.Class = d2.Barbarian; i.Hostiles = 2; i.Mana = 0 }), barbManaDrink()},
+		{"barbarian below clvl 6 never mana", with(func(i *Input) { i.Class = d2.Barbarian; i.Level = 5; i.Hostiles = 2; i.Mana = 0 }), PotionNone},
+		{"barbarian from clvl 6 drinks mana (SL)", with(func(i *Input) { i.Class = d2.Barbarian; i.Level = 6; i.Hostiles = 2; i.Mana = 0 }), PotionMana},
 		{"no potions", with(func(i *Input) { i.Hostiles = 2; i.Life = 10; i.Belt = Belt{} }), PotionNone},
 		{"town", with(func(i *Input) { i.InTown = true; i.Life = 5 }), PotionNone},
 	}
@@ -149,8 +150,14 @@ func TestPlanFor(t *testing.T) {
 	if p := PlanFor(d2.Sorceress, 8); cnt(p, PotionMana) != 2 || p.PrefTier != 2 || p.MaxTier != 2 {
 		t.Errorf("sorc 8: %+v", p)
 	}
-	if p := PlanFor(d2.Barbarian, 20); cnt(p, PotionMana) != min(ManaNeed(d2.Barbarian), 1) || p.PrefTier != 3 {
+	if p := PlanFor(d2.Barbarian, 20); cnt(p, PotionMana) != 1 || p.PrefTier != 3 {
 		t.Errorf("barb 20: %+v", p)
+	}
+	if p := PlanFor(d2.Barbarian, 5); cnt(p, PotionMana) != 0 {
+		t.Errorf("barb 5: %+v", p)
+	}
+	if p := PlanFor(d2.Sorceress, 1); cnt(p, PotionMana) != 2 {
+		t.Errorf("sorc 1: %+v", p)
 	}
 	if p := PlanFor(d2.Paladin, 40); cnt(p, PotionRejuv) != 1 || p.PrefTier != 4 {
 		t.Errorf("pal 40: %+v", p)
