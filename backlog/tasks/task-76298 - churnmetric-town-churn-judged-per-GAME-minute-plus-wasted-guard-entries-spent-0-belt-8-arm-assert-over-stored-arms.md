@@ -30,6 +30,7 @@ owns:
   - "internal/bot/townentry.go"
   - "docs/g1-churn-metric.md"
   - "internal/churnmetric/"
+  - "tools/areas/areas.tsv"
 exclusive: []
 contracts: []
 ---
