@@ -46,7 +46,7 @@ type QuestsTuning struct {
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 12, SpendCapLevels: 2, LegacyWall: 2, AndarielGateLevel: 0, StaffNeedsRadament: 1}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, SpendCapFails: 6, SpendCapLevels: 2, LegacyWall: 2, AndarielGateLevel: 0, StaffNeedsRadament: 1}
 }
 
 func questsKnobs() []Knob {
@@ -71,7 +71,7 @@ func questsKnobs() []Knob {
 			Desc: "Minutes a parked chunk (the bot gave up on it) holds the board before the board lets go of it and the other ready quests can start under their own readiness and gates; the released chunk is tried again later by itself (see quests.parkReleaseRetries). Owner decision 2026-12-06: a Tools of the Trade park held Andariel, the Cain scroll and the Countess for 1.7 h. A player-paused bot releases and retries nothing; the player's Stop is never undone by the board. 0: a park holds the board until the player taps Try again or Stop."},
 		{Key: "quests.parkReleaseRetries", Label: "Retries of a released quest", Unit: "count", Default: 3, Min: 0, Max: 20, NoHandicap: true,
 			Desc: "Times the board starts a released chunk again by itself, the wait doubling each time (quests.parkReleaseMin, then twice that, ...), and only while no other quest wants the board; after that it waits for the hero to gain a level, change the worn gear or the gold by a fifth."},
-		{Key: "quests.spendCapFails", Label: "Failed tries before the gold cap", Unit: "count", Default: 12, Min: 0, Max: 100, NoHandicap: true,
+		{Key: "quests.spendCapFails", Label: "Failed tries before the gold cap", Unit: "count", Default: 6, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "Failed or died slices on one OPTIONAL quest (data/questboard kind optional: Tools of the Trade, the Countess, ...) after which the bot gives up spending gold on it: no boss purse withdrawal and no automatic merc revive while that quest is live, and the board no longer starts it by itself. The quest row says it gave up and Try again clears the cap. The count survives a park, a release and a Stop. Evidence: docs/research/earned-hero-broke-2026-12-10.md (51 Smith attempts, 22 revives, 19k gold). 0: no cap."},
 		{Key: "quests.spendCapLevels", Label: "Levels that lift the gold cap", Unit: "levels", Default: 2, Min: 1, Max: 20, NoHandicap: true,
 			Desc: "The gold cap of quests.spendCapFails lifts by itself when the hero is this many levels above the level it gave up at, and the quest gets a fresh count."},

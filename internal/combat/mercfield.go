@@ -10,7 +10,7 @@ import (
 	"d2lod-bot/internal/merc"
 )
 
-// Field rules of the merc policy (card mercwire, docs/merc-wire.md). Both are off while Fighter.MercState is nil, which
+// Field rule of the merc policy (card mercwire, docs/merc-wire.md): the potion for the merc. It is off while Fighter.MercState is nil, which
 // is the case unless the merc wiring (cmd/d2bot/mercwire.go, knob merc.enabled) installs it.
 
 const (
@@ -19,11 +19,10 @@ const (
 	mercTrivialMax = 1 // fewer than 2 hostiles in the fight radius is a trivial fight (U: judgment)
 )
 
-// mercFieldState is the throttle state of the two rules.
+// mercFieldState is the throttle state of the merc potion.
 type mercFieldState struct {
-	mu                                   sync.Mutex // Safety is also called from the bot's guard goroutine
-	potionAt, noVerbAt, leaveAt, brokeAt time.Time
-	actAt                                time.Time // last merc-down leave action (merc.leaveGapSec)
+	mu                 sync.Mutex // Safety is also called from the bot's guard goroutine
+	potionAt, noVerbAt time.Time
 }
 
 // mercSnapshot reads the merc state through the wiring (cached there). ok is false when the rules are off or unknown.
@@ -33,76 +32,6 @@ func (f *Fighter) mercSnapshot() (merc.MercState, bool) {
 	}
 	st, err := f.MercState()
 	return st, err == nil && st.Known
-}
-
-// mercDownLeave is the crowd rule with the merc down (merc.LeaveWithMercDown): the pack that killed her is still here,
-// so leave instead of fighting on alone. A town portal when the cast can succeed, else a retreat step; never a retreat
-// while a runner is close (walking away from a runner only costs hits, so the fight goes on and
-// the ordinary crowd rule decides). SafetyNone: the rule has nothing to say.
-func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction {
-	t := in.Tune
-	if in.InTown || !in.InFight || t.CrowdN <= 0 || f.mercWatchOff.Load() {
-		// a boss script with MercWatchOff (Andariel): a dead merc does not end the fight (card mercchores)
-		return SafetyNone
-	}
-	st, ok := f.mercSnapshot()
-	if !ok || !merc.LeaveWithMercDown(st, in.Crowd >= t.CrowdN) {
-		return SafetyNone
-	}
-	if need, gold, broke := f.mercUnaffordable(snap, st); broke {
-		// town cannot revive or rehire: the leave would burn the scroll for nothing and repeat on the next field visit
-		// (G1 arm 129550: gold 36, five seconds after a town visit)
-		f.mercSt.mu.Lock()
-		now := f.now()
-		due := now.Sub(f.mercSt.brokeAt) >= mercLogEvery
-		if due {
-			f.mercSt.brokeAt = now
-		}
-		f.mercSt.mu.Unlock()
-		if due {
-			f.log().Info(fmt.Sprintf("%sdown in a crowd, not leaving: revive unaffordable gold=%d need=%d", merc.Prefix, gold, need))
-		}
-		return SafetyNone
-	}
-	var a SafetyAction
-	switch {
-	case in.HasPortal && !castBlockedBool(in):
-		a = TownPortal
-	case in.CanRetreat && !f.runnerClose(snap, snap.Player, float64(t.KiteDistance)):
-		a = CrowdRetreat
-	default:
-		return SafetyNone
-	}
-	// one merc trip per merc.leaveGapSec (Kolbot: a mid-fight merc trip at most every 5 s); the safety ladder asks every tick
-	now := f.now()
-	f.mercSt.mu.Lock()
-	if gap := time.Duration(f.e.Tune.Merc.LeaveGapSec) * time.Second; gap > 0 && !f.mercSt.actAt.IsZero() && now.Sub(f.mercSt.actAt) < gap {
-		f.mercSt.mu.Unlock()
-		return SafetyNone
-	}
-	f.mercSt.actAt = now
-	due := now.Sub(f.mercSt.leaveAt) >= mercLogEvery
-	if due {
-		f.mercSt.leaveAt = now
-	}
-	f.mercSt.mu.Unlock()
-	if due {
-		f.log().Info(fmt.Sprintf("%sdown in a crowd, leaving action=%s crowd=%d", merc.Prefix, a, in.Crowd))
-	}
-	return a
-}
-
-// mercUnaffordable reports whether a dead merc could not be revived in town now: carried plus stash gold under the bar
-// ShouldRevive tests (merc.ReviveNeed at the formula price; a rehire costs more than a revive, so the revive bar is the
-// lower one). An unknown merc level or player never blocks the leave.
-func (f *Fighter) mercUnaffordable(snap *d2.Snapshot, st merc.MercState) (need, gold int, broke bool) {
-	if st.Level < 1 || snap == nil || snap.Player == nil {
-		return 0, 0, false
-	}
-	gold = snap.Player.Gold + snap.Player.StashGold
-	c := merc.Ctx{Gold: gold, Level: snap.Player.Level, Knobs: merc.KnobsFrom(f.e.Tune.Merc)}
-	need = merc.ReviveNeed(c, merc.ReviveCost(st.Level))
-	return need, gold, gold < need
 }
 
 // mercPotion gives a healing potion from the belt to the merc below merc.potionLifePct in a non-trivial fight
