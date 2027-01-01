@@ -21,9 +21,9 @@ const (
 
 // mercFieldState is the throttle state of the two rules.
 type mercFieldState struct {
-	mu                          sync.Mutex // Safety is also called from the bot's guard goroutine
-	potionAt, noVerbAt, leaveAt time.Time
-	actAt                       time.Time // last merc-down leave action (merc.leaveGapSec)
+	mu                                   sync.Mutex // Safety is also called from the bot's guard goroutine
+	potionAt, noVerbAt, leaveAt, brokeAt time.Time
+	actAt                                time.Time // last merc-down leave action (merc.leaveGapSec)
 }
 
 // mercSnapshot reads the merc state through the wiring (cached there). ok is false when the rules are off or unknown.
@@ -48,6 +48,21 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 	}
 	st, ok := f.mercSnapshot()
 	if !ok || !merc.LeaveWithMercDown(st, in.Crowd >= t.CrowdN) {
+		return SafetyNone
+	}
+	if need, gold, broke := f.mercUnaffordable(snap, st); broke {
+		// town cannot revive or rehire: the leave would burn the scroll for nothing and repeat on the next field visit
+		// (G1 arm 129550: gold 36, five seconds after a town visit)
+		f.mercSt.mu.Lock()
+		now := f.now()
+		due := now.Sub(f.mercSt.brokeAt) >= mercLogEvery
+		if due {
+			f.mercSt.brokeAt = now
+		}
+		f.mercSt.mu.Unlock()
+		if due {
+			f.log().Info(fmt.Sprintf("%sdown in a crowd, not leaving: revive unaffordable gold=%d need=%d", merc.Prefix, gold, need))
+		}
 		return SafetyNone
 	}
 	var a SafetyAction
@@ -76,6 +91,19 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 		f.log().Info(fmt.Sprintf("%sdown in a crowd, leaving action=%s crowd=%d", merc.Prefix, a, in.Crowd))
 	}
 	return a
+}
+
+// mercUnaffordable reports whether a dead merc could not be revived in town now: carried plus stash gold under the bar
+// ShouldRevive tests (merc.ReviveNeed at the formula price; a rehire costs more than a revive, so the revive bar is the
+// lower one). An unknown merc level or player never blocks the leave.
+func (f *Fighter) mercUnaffordable(snap *d2.Snapshot, st merc.MercState) (need, gold int, broke bool) {
+	if st.Level < 1 || snap == nil || snap.Player == nil {
+		return 0, 0, false
+	}
+	gold = snap.Player.Gold + snap.Player.StashGold
+	c := merc.Ctx{Gold: gold, Level: snap.Player.Level, Knobs: merc.KnobsFrom(f.e.Tune.Merc)}
+	need = merc.ReviveNeed(c, merc.ReviveCost(st.Level))
+	return need, gold, gold < need
 }
 
 // mercPotion gives a healing potion from the belt to the merc below merc.potionLifePct in a non-trivial fight
