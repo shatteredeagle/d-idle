@@ -614,6 +614,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [friend-feed.md](friend-feed.md): Friend feed (retired) (status: RETIRED 2026-12-07; the container update feed (not used by the standalone app) is removed and the update...)
 - [friend-guide.md](friend-guide.md): d.idle friends pack: install guide (Linux) (status: BUILT offline (TASK-274, 2026-11-10); the install script was run once on the worker host in a scratch...)
 - [friendly.md](friendly.md): Friendly units (FRIENDLY)
+- [g1-churn-metric.md](g1-churn-metric.md): G1 town churn metric (TASK-76298)
 - [gear-policy.md](gear-policy.md): Gear policy: the player decides equipment (TASK gearplayer) (status: current, reaffirmed by ADR 0036 (2026-12-09). In the packaged app gear is the player's from minute one;...)
 - [gear-score-equip.md](gear-score-equip.md): Gear score equip (card slgear, opt-in experiment) (status: experiment, default off. Knob `leveler.gearScore` (0 default). Not a dark-launch row: it is an owner-run...)
 - [gear.md](gear.md): Gear and ammo model (agent GEAR, package `internal/gear`)
@@ -1326,7 +1327,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pg-ops-mglanes.md](process/pg-ops-mglanes.md): Lane policy on the builder: quotas, merge priority, two long slots (card mglanes, TASK-749) (status: current, rolled out 2026-11-21 (warn-only for one day, then enforced). Design:...)
 - [pg-ops-mgonejob.md](process/pg-ops-mgonejob.md): Merge gate as one locked builder job (card mgonejob, TASK-745) (status: repo half built 2026-11-28 (card road5), ops half NOT done. Design:...)
 - [pg-ops-mgwatchdog.md](process/pg-ops-mgwatchdog.md): Merge queue watchdog (card mgwatchdog, TASK-752) (status: current, rolled out 2026-11-21. Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md`...)
-- [pg-ops-pgnightly.md](process/pg-ops-pgnightly.md): The nightly Proving Ground job (card pgnightly, TASK-754) (status: repo side done 2026-11-27, scheduler side open (private ops repo). Design:...)
+- [pg-ops-pgnightly.md](process/pg-ops-pgnightly.md): The nightly Proving Ground job (card pgnightly, TASK-754) (status: window text superseded 2027-01-01 (owner, winopen): the host is open all day, hidden, nice 19, through any...)
 - [pipeline-audit-2026-11-24.md](process/pipeline-audit-2026-11-24.md): Pipeline audit, 2026-11-24 (status: current (card pipelineaudit, Opus reviewer, docs only). Scope: the engineering pipeline as it ran...)
 - [plugin-pin.md](process/plugin-pin.md): Matt Pocock skills plugin: pin
 - [points-verbs-devp14.md](process/points-verbs-devp14.md): Fork additions wanted for stat and skill points (devp14), and what the bot does without them (status: proposal for the fork-rebase routine (card agencyp0, 2026-11-19). Tags: V verified in the source of the...)

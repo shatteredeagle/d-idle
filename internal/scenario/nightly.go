@@ -21,8 +21,9 @@ const (
 	StageE2E   = "e2e"   // a T4 item, one per night, rotating
 )
 
-// NightlyPlan is the whole file. Window is the standing night allowance of the second worker host; the smoke stage runs
-// after each push on the builder and is not bound by the window.
+// NightlyPlan is the whole file. Window is when the scheduler may start jobs: since 2027-01-01 (owner) the whole day, written
+// 00:00-00:00; a window whose end is not after its start wraps midnight, equal clocks mean 24 h. The smoke stage runs after
+// each push on the builder and is not bound by the window.
 type NightlyPlan struct {
 	Version string `json:"version"`
 	Window  struct {
@@ -100,7 +101,7 @@ func parseClock(s string) (int, error) {
 	return t.Hour()*60 + t.Minute(), nil
 }
 
-// WindowMinutes is the length of the night window.
+// WindowMinutes is the length of the window (1440 when open all day).
 func (p NightlyPlan) WindowMinutes() int {
 	a, _ := parseClock(p.Window.Start)
 	b, _ := parseClock(p.Window.End)
@@ -122,7 +123,7 @@ func (p NightlyPlan) InWindow(t time.Time) bool {
 	return m >= a || m < b
 }
 
-// Validate keeps the plan inside ADR 0027: the window, at most 3 jobs, niced, hidden instances only, the sandbox left
+// Validate keeps the plan inside ADR 0027 as amended 2027-01-01 (no fixed window): at most 3 jobs, niced, hidden instances only, the sandbox left
 // alone, a smoke stage that is report-only, every job inside the window.
 func (p NightlyPlan) Validate() error {
 	if p.Version != NightlyVersion {
@@ -134,8 +135,9 @@ func (p NightlyPlan) Validate() error {
 	if _, err := parseClock(p.Window.End); err != nil {
 		return fmt.Errorf("window.end: %w", err)
 	}
-	if p.Window.Start != "23:00" || p.Window.End != "07:00" || p.Window.Zone != "EST" {
-		return fmt.Errorf("window %s-%s %s: the standing allowance is 23:00-07:00 EST (ADR 0027 item 4; a change needs the user)", p.Window.Start, p.Window.End, p.Window.Zone)
+	// Owner 2027-01-01: the host is open all day (shipped file: 00:00-00:00, 24 h), so any window is accepted; only the zone is fixed.
+	if p.Window.Zone != "EST" {
+		return fmt.Errorf("window zone %q: the clock is fixed UTC-5 (EST)", p.Window.Zone)
 	}
 	if p.MaxJobs < 1 || p.MaxJobs > 3 || len(p.Jobs) > p.MaxJobs {
 		return fmt.Errorf("max_jobs %d with %d jobs: at most 3 runs a night", p.MaxJobs, len(p.Jobs))

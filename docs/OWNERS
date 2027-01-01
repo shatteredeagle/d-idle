@@ -210,6 +210,7 @@ docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-class-paladin.md  live-agent  epic-class-paladin
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/g1-churn-metric.md  credit-runner  churnmetric
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/manatrip4.md  credit-runner  manatrip4
@@ -308,6 +309,8 @@ internal/bot/respecset.go  credit-runner  slrespecon
 internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/safetylat.go  credit-runner  reflexdrink
 internal/bot/safetylat_test.go  credit-runner  reflexdrink
+internal/bot/townentry.go  credit-runner  churnmetric
+internal/churnmetric/  credit-runner  churnmetric
 internal/combat/  credit-runner  combatcache
 internal/combat/amazonband_test.go  credit-runner  amazonband
 internal/combat/arrival.go  credit-runner  act2arrivalrow
@@ -498,6 +501,7 @@ tools/agentrun.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  armlockblk
 tools/agentrun_test.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  armlockblk
+tools/areas/areas.tsv  credit-runner  churnmetric
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/d2ddet/pair.sh  credit-runner  pairrace
