@@ -378,7 +378,7 @@
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
-| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go` | - |
+| corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go`<br>`internal/scenario/bodydeath.go`<br>`internal/scenario/bodydeath_test.go`<br>`cmd/d2scenario/body.go`<br>`cmd/d2scenario/body_test.go`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
@@ -424,6 +424,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 02919b3bf1 12-31 20:55 `Merge agent/corpsebody: Merge branch 'main' into corpsebody` (corpsebody)
+- c58f9bbef3 12-31 20:52 `Merge branch 'main' into corpsebody` (-)
 - a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
 - fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
 - 66b4cd488d 12-31 20:27 `Merge agent/portalcast: Merge branch 'main' into portalcast` (portalcast)
@@ -432,6 +434,4 @@
 - 1e3d3019ed 12-31 20:11 `Merge branch 'main' into opanim` (-)
 - 4cb075e604 12-31 20:02 `Merge agent/ammomulti: Merge branch 'main' into ammomulti` (ammomulti)
 - c2caadd3a6 12-31 20:01 `Merge branch 'main' into ammomulti` (-)
-- eb85ff8faf 12-31 19:44 `Merge agent/bossaura: Merge branch 'main' into bossaura` (bossaura)
-- 9622edf374 12-31 19:42 `Merge branch 'main' into bossaura` (-)
 <!-- statusgen:end -->
