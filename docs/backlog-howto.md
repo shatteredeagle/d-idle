@@ -19,6 +19,7 @@
 - Worker card in three commands (R1 #7): (1) `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> --ac ".." --worker --live "<what proves it live>"` writes `branch:`, `verify: live`, ONE unticked live-check box, `live_check:`, `partial: true` with a standard `partial_reason:`, `result: 'not started: card only'` and the milestone of the branch prefix (else a standard `no_milestone:`); (2) do the work and commit;
   (3) `python3 -I tools/backlog/finish.py <n> --result ".." --evidence ".." [--all-met]` fills `result:`, `evidence:`, `verified: offline`, ticks the non-live boxes (`--tick 1,2` for some), drops `partial:` only with `--all-met`, runs the cardstate check strictly and prints the ONE line to paste into your report. It never ticks the live box or touches `live_check:`, and refuses (exit 2, nothing written) a card that would end all ticked with no live box. Cards made without `--worker` are unchanged.
 - Before reporting: `tools/preflight-local.sh` (one command; it runs the backlog check, the contracts check, ownscheck, leakcheck and the other queue preflight checks; AGENTS.md).
+- Verification tags (optional today, WARN when missing on a Verify or play-path card): `verify_by:` (one or two methods) and `proof:`; vocabulary, closing evidence and rollout in [docs/process/verify-methods.md](process/verify-methods.md). `new_task.py --verify-by V` (repeatable) is required with `--worker` and `--verify live`.
 - Brief shape you will receive: `docs/agents/brief-template.md`.
 
 ---

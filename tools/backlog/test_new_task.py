@@ -103,6 +103,16 @@ class T(unittest.TestCase):
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
+    def test_verify_by_flag(self):
+        base = ["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--no-milestone", "x", "--branch", "agent/c"]
+        for extra in (["--verify", "live"], ["--worker", "--live", "y"], ["--verify", "live", "--verify-by", "bogus"],
+                      ["--verify-by", "none", "--verify-by", "soak", "--verify-by", "ui"]):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                new_task.main(base + extra, tasks_dir=tempfile.mkdtemp())
+        k = new_task.render_keys("c", ["a"], [], [], verify_by=["drill:x", "live-arm"])
+        self.assertIn('verify_by:\n  - "drill:x"\n  - "live-arm"\n', k + "\n")
+        self.assertNotIn("verify_by", new_task.render_keys("c", ["a"], [], []))
+
     def test_worker_started_stamp_and_finish_refusal(self):
         import datetime
         import finish
@@ -163,7 +173,7 @@ class T(unittest.TestCase):
                 f.write_text(FM)
                 with contextlib.redirect_stderr(io.StringIO()):
                     new_task.main(["t", "--card", f"c{k}", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/lane-bot-base",
-                                   "--worker", "--live", "x", "--no-milestone", "scratch"], git_branch=lambda: "agent/split",
+                                   "--worker", "--verify-by", "unit-only", "--live", "x", "--no-milestone", "scratch"], git_branch=lambda: "agent/split",
                                   run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr=""), tasks_dir=d)
                 self.assertIn("branch: agent/split\n", f.read_text())
             self.assertEqual(new_task.siblings(d, "agent/split"), ["TASK-9", "TASK-9"])
@@ -219,7 +229,7 @@ class T(unittest.TestCase):
                 calls.append(cmd)
                 return SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
             new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "alpha", "--dep", "TASK-2",
-                           "--verify", "live", "--no-milestone", "test", "--branch", "agent/c"], run=run, tasks_dir=d)
+                           "--verify", "live", "--verify-by", "unit-only", "--no-milestone", "test", "--branch", "agent/c"], run=run, tasks_dir=d)
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "--dep"], ["TASK-1", "TASK-2"])
             self.assertIn("verify: live\n", f.read_text())
             f.write_text(FM)

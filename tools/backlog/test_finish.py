@@ -39,7 +39,7 @@ def make(d, worker=True, acs=("do the thing", "test it")):
     if not worker:
         argv += ["--no-milestone", "test"]
     if worker:
-        argv += ["--worker", "--live", "the next 5 queue adds log no failure"]
+        argv += ["--worker", "--verify-by", "unit-only", "--live", "the next 5 queue adds log no failure"]
     ms = Path(d) / "ms"
     ms.mkdir(exist_ok=True)
     with contextlib.redirect_stdout(io.StringIO()):
