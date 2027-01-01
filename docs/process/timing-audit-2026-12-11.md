@@ -1,6 +1,6 @@
 # Timing audit: wall-clock assertions in unit tests (2026-12-11)
 
-> status: current (card timingaudit, docs only, no test edited). Trigger: three load flakes fixed on 2026-12-11 (TestPacingEndToEnd, sni TestRegistersAndReregisters, TestCampaignDoesNotRedoDenAfterRestart), each slept or waited a fixed time and then asserted. Rule: AGENTS.md "no wall-clock ceiling in a default unit test", [timing-tests.md](timing-tests.md). Box load of 10 to 60 is real.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (card timingaudit, docs only, no test edited). Trigger: three load flakes fixed on 2026-12-11 (TestPacingEndToEnd, sni TestRegistersAndReregisters, TestCampaignDoesNotRedoDenAfterRestart), each slept or waited a fixed time and then asserted. Rule: AGENTS.md "no wall-clock ceiling in a default unit test", [timing-tests.md](timing-tests.md). Box load of 10 to 60 is real.
 
 ## Method and tags
 

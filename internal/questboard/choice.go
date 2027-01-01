@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// The item choice (docs/design/imbue-socket-ui-2026-12-07.md, card C1): Charsi's imbue, Larzuk's sockets and Anya's
+// The item choice (docs/design/imbue-socket-ui.md, card C1): Charsi's imbue, Larzuk's sockets and Anya's
 // personalize are one-time rewards the PLAYER aims at an item in the UI. A chunk whose data says `choice` waits in the
 // state awaiting_choice (run status choosing): the bot never picks, no mode advances it, the plain hand-in tap is refused
 // `choice_needed`, and the board moves on to other quests while it waits. The reward itself is the game's own; this file

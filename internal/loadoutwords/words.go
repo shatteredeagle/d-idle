@@ -1,4 +1,4 @@
-// Package loadoutwords is the progression of the loadout condition words (O3, docs/design/combat-loadout-2026-11-28.md
+// Package loadoutwords is the progression of the loadout condition words (O3, docs/design/combat-loadout.md
 // section 6 and its amendment; card wordsreveal; ADR 0029 amended 2026-11-28). A play moment REVEALS a word for one
 // HERO (the ladder rows "word.<id>", data/unlocks/ladder.json, opened in a per-hero unlock file); STASH GOLD teaches it
 // once for the ACCOUNT (this package's ledger); a hero may author with a word it has revealed and the account owns. The

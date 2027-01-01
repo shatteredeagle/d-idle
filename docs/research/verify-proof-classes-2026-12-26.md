@@ -82,7 +82,7 @@ Oracle reach: E plus LE = 44 cards (13 percent) have an engine question; the ora
 | packfight2 | 239 | basic Attack fallback when gear rules out the build skill, fight.tick telemetry | L | live check: Paladin without a shield (build skill refused by gear): success = fight.tick lines logged  |
 | cain5b | 643 | CAIN-5b free Cain from the cage and report to Akara | L | live check: cain.cage Paladin 11 and Sorceress 3 with real archers: success = cage opened (quest word  |
 | bulkid | 654 | bulk identify, Cain trip planner, mass reveal | L | live check: same Cain drill as TASK-658 (design sections 9 and 11): success = bulk identify Cain trip  |
-| bulkid2 | 658 | bulk identify town adapters, scroll path, Ether payer | L | live check: live Cain drill of docs/design/bulk-identify-2026-11-18.md sections 9 and 11 on a lab slot |
+| bulkid2 | 658 | bulk identify town adapters, scroll path, Ether payer | L | live check: live Cain drill of docs/design/bulk-identify.md sections 9 and 11 on a lab slot |
 | cainfix3 | 680 | scenario-backed Search for Cain bot fixes (ban, crowd, recovery, start priority) | L | live check: cain.chain Paladin seed 11 on a lab slot, three runs: success = GREEN 3 of 3 with the d2bo |
 | countess2 | 705 | sound Countess scenario setup (full belt, Sorceress build) and the | L | live check: rerun the Countess scenario pair on the builder with the fire-build Sorceress and the Pala |
 | andariel1 | 708 | why Andariel is not offered at clvl 26, and the Monastery road nav | L | live check: Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/ |

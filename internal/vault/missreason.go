@@ -1,7 +1,7 @@
 package vault
 
 // MissWhy is Miss with a reason on the `miss` line (card tabwire: "nowhere", no tab could take the drop; design
-// docs/design/vault-tabs-2026-11-28.md 4.4). Replay counts it as any miss; an older binary ignores the field.
+// docs/design/vault-tabs-design.md 4.4). Replay counts it as any miss; an older binary ignores the field.
 func (s *Store) MissWhy(it Item, reason string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

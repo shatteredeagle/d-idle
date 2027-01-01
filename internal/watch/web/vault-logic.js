@@ -548,7 +548,7 @@ export function equipWornWords(rep, names, T) {
   return { text: parts.join(' '), kind: worn.length ? (failed.length ? 'info' : 'good') : 'bad' };
 }
 
-// ---- vault tabs (card tabui; docs/design/vault-tabs-2026-11-28.md sections 4, 5.4 and 12) ----
+// ---- vault tabs (card tabui; docs/design/vault-tabs-design.md sections 4, 5.4 and 12) ----
 // The page only draws what GET /api/vault's `tabs` block says (present only with loot.vaultTabs 1) and asks the server to move;
 // nothing here judges an item (no usable mark, no filter preview). The server re-checks every move (all or none, version).
 export const STACK_MAX = 5;

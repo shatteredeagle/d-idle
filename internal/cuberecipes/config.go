@@ -1,4 +1,4 @@
-// Package cuberecipes is the recipe book of the vault's Horadric Cube (card vaultrecipes; docs/design/vault-tabs-2026-11-28.md
+// Package cuberecipes is the recipe book of the vault's Horadric Cube (card vaultrecipes; docs/design/vault-tabs-design.md
 // sections 10 and 12.1). The recipes are the game's own cubemain table as the bot loaded it (data.DB.Cube): nothing of
 // the table is copied into the repo. This package groups them, gives each a stable id, remembers per hero which ones the
 // hero has worked out in the cube, and answers the book's view: an undiscovered recipe shows its name and output but

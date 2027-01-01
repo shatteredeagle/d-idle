@@ -1,7 +1,7 @@
 package plandata
 
 // checkpointAreas are the areas where a hero that is healthy and alone near the entrance drops a checkpoint portal
-// (card checkpoint1, docs/design/danger-protocol-2026-11-25.md): the dangerous stretches between two waypoints, ids
+// (card checkpoint1, docs/design/danger-protocol.md): the dangerous stretches between two waypoints, ids
 // from levels.txt (S: the 1.14d table as the nav and route-guard code use them; not re-read live here). Data, not code:
 // add an id with the reason to extend it.
 var checkpointAreas = map[int]string{

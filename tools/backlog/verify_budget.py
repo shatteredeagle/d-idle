@@ -56,7 +56,7 @@ def main(argv=None, out=sys.stdout):
           f"branch is {'a code' if code else 'a docs-only'} branch", file=out)
     if entered > left and code:
         print("verify budget: Verify grew in the last day; work the column down (live check, earned run, or an owner-accepted "
-              "'not verified live') before a new code branch (docs/process/verify-sweep-2026-12-14.md)", file=out)
+              "'not verified live') before a new code branch (docs/process/verify-sweep.md)", file=out)
         return 1
     return 0
 

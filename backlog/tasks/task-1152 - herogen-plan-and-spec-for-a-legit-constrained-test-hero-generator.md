@@ -16,7 +16,7 @@ ordinal: 545000
 card: "herogen"
 lane: next
 owns:
-  - "docs/design/legit-hero-generator-2026-11-28.md"
+  - "docs/design/legit-hero-generator.md"
 exclusive: []
 contracts: []
 result: "Design doc written (docs/design/legit-hero-generator-2026-11-28.md): rule catalogue with V/S/U status, internal/legit API, modes, item scope, tests, risks, six cards, reproducibility spec, ten corrections. Docs only, nothing built, not verified live. No build-specific code; rules read class data from the tables."

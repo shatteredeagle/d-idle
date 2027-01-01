@@ -4,7 +4,7 @@
 
 > History (2026-12-10). Window text (ADR 0027 as first written; ADR 0037 item 3 moved it to 00:00 to 08:30 unlimited) is superseded 2027-01-01 (owner): the worker host is open all day.
 
-Sources: night runbook `docs/process/night-runbook-2026-12-10.md` (NR); `docs/process/didle-0.1.8-group1-status-2026-12-10.md` (G1S); `docs/process/cut-0.1.7-evidence-collection-2026-12-10.md` (ECOL); `docs/probes/held-integration-2026-12-10.md` (HELD). Memory = `~/.claude/memory/<file>.md`.
+Sources: night runbook `docs/process/night-runbook.md` (NR); `docs/process/didle-0.1.8-group1-status-2026-12-10.md` (G1S); `docs/process/cut-0.1.7-evidence-collection-2026-12-10.md` (ECOL); `docs/probes/held-integration-2026-12-10.md` (HELD). Memory = `~/.claude/memory/<file>.md`.
 
 ## 1. The goal and the owner's standing rules
 

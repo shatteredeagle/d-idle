@@ -334,7 +334,7 @@ Code and repo (V, 2026-12-14 unless marked):
 - `.github/workflows/ci.yml`, `tools/ci/check.sh`, `tools/ci/test.sh`, `tools/ci/ui-gates.sh`, `tools/preflight-local.sh`, `tools/ops.sh`, `.gitignore`
 - `backlog/config.yml`, `tools/backlog/check.py`, `new_task.py`, `docs/backlog-howto.md`, card TASK-2271 (backlogcfg), TASK-22
 - `internal/watch/contract_test.go`, `compat_test.go`, `routetable_test.go`, `internal/watch/testdata/contract/`, `ui/test/realbot_test.dart`, `ui/tools/botsample.sh`, `docs/watch-api.md`, `internal/gear/tables.go`
-- `docs/adr/0038-flutter-second-toolchain.md`, `docs/decisions.md` (Current truth and the 2026-12-14 lines), `docs/ui-linux-build.md`, `docs/process/red-main-prevention-2026-12-11.md`, AGENTS.md
+- `docs/adr/0038-flutter-second-toolchain.md`, `docs/decisions.md` (Current truth and the 2026-12-14 lines), `docs/ui-linux-build.md`, `docs/process/red-main-prevention.md`, AGENTS.md
 - Backlog.md 1.55.3: `backlog --help`, `backlog task list --help`, `backlog decision --help`; the JavaScript embedded in the installed binary (functions `lte`, `cte`, `listRecentBranchTips`, `computeActiveBranchSnapshot`); timings in a throwaway clone
 - Claude Code 2.1.328: `claude --help`, `claude agents --help`; five headless runs in a throwaway repo for the CLAUDE.md loading rules
 - the workspace tool's `--help` and its `workspace`, `tab`, `worktree` subcommand help (flags only; no command was executed, its server was not reachable: U until run once by hand)

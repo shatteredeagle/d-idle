@@ -18,7 +18,7 @@ lane: next
 ship: on
 evidence: "docs only: leakcheck and backlog check pass on the doc; no behaviour change"
 owns:
-  - "docs/design/combat-loadout-2026-11-28.md"
+  - "docs/design/combat-loadout.md"
 exclusive: []
 contracts: []
 result: "Design spec written (docs only, nothing built, nothing run against a game): docs/design/combat-loadout-2026-11-28.md. Loadout = a second writer of delivery.Rotation; v1 slice is four cards for Sorceress, Paladin, Barbarian, Amazon; 11 open questions for the user with defaults (section 12); not verified live."

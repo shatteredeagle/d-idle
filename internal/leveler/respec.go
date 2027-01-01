@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// The free Akara respec (docs/design/respec-2026-11-30.md, slice 1: data and planner only, no game driver).
+// The free Akara respec (docs/design/respec-free-akara.md, slice 1: data and planner only, no game driver).
 // One token per difficulty (Den of Evil reward), a step never moves to another difficulty's token (D2), the step is
 // data per build (D1 narrow: fixed difficulty, `to`, pool, stats) and acts only on a locked build with Auto-spend on (D4).
 

@@ -128,7 +128,7 @@ const (
 	EvExactDone   Event = "exact_done"  // exact evidence says done
 	EvGameFailed  Event = "game_failed" // the game failed the quest
 	EvRestart     Event = "restart"
-	// EvChoiceWanted: the objective of a chunk with Choice is met; the item is the player's to pick (docs/design/imbue-socket-ui-2026-12-07.md
+	// EvChoiceWanted: the objective of a chunk with Choice is met; the item is the player's to pick (docs/design/imbue-socket-ui.md
 	// section 1). The run stays choosing while a spend is in flight and until the evidence says done: it holds nothing.
 	EvChoiceWanted Event = "choice_wanted"
 )

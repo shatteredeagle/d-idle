@@ -14,7 +14,7 @@ import (
 	"d2lod-bot/internal/delivery"
 )
 
-// The condition words of option B (docs/design/combat-loadout-2026-11-28.md section 6, card wordsdata). The table is
+// The condition words of option B (docs/design/combat-loadout.md section 6, card wordsdata). The table is
 // data (data/loadout/words.json); no word is a Go literal. A word only ever narrows when a slot applies: the Fighter
 // reads the predicates of activePredicates (card wordsexec, exec.go); a slot with a word whose predicate is not active
 // never applies (it is left out with a note, never played without its condition).

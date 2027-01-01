@@ -1,6 +1,6 @@
 # Next night plan 2026-12-11 (night of 12-11 to 12-12)
 
-> status: plan only, nothing started. Window: 00:00 to 08:30 EST, owner-approved heavy runs. Runbook: `docs/process/night-runbook-2026-12-10.md`. Tags: V = read from the files named (not re-run), U = unverified or my inference.
+> status: plan only, nothing started. Window: 00:00 to 08:30 EST, owner-approved heavy runs. Runbook: `docs/process/night-runbook.md`. Tags: V = read from the files named (not re-run), U = unverified or my inference.
 
 ## 1. What the overnight drain did (12-11, 00:00 to 08:30 EST)
 

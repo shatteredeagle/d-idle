@@ -22,7 +22,7 @@ result: "tools/night.sh and tools/night_test.sh pass with fakes (load, late drai
 owns:
   - "tools/night.sh"
   - "tools/night_test.sh"
-  - "docs/process/night-runbook-2026-12-10.md"
+  - "docs/process/night-runbook.md"
 exclusive: []
 contracts: []
 ---

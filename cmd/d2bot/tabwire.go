@@ -9,7 +9,7 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// Vault tabs wiring (card tabwire; docs/design/vault-tabs-2026-11-28.md): the recorder's seen events reach the unlock
+// Vault tabs wiring (card tabwire; docs/design/vault-tabs-design.md): the recorder's seen events reach the unlock
 // ladder of the watch screen (the reveal trigger vault_nowhere), and the appetite band gets its read-only route. The
 // recorder itself is wired in vaultwire.go; the store reads data/vault/tabs.json through vaultpage.go.
 

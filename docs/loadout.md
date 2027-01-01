@@ -1,6 +1,6 @@
 # Combat loadout: wiring, API and the Loadout tab
 
-> status: current (cards loadoutwire TASK-1229 and loadouteditor TASK-1230, 2026-11-29). Design: [design/combat-loadout-2026-11-28.md](design/combat-loadout-2026-11-28.md) (with its amendment). Model and executor: `internal/loadout/README.md` (cards loadoutmodel, loadoutexec). Nothing here was run against a game: every claim is offline (U for live play).
+> status: current (cards loadoutwire TASK-1229 and loadouteditor TASK-1230, 2026-11-29). Design: [design/combat-loadout.md](design/combat-loadout.md) (with its amendment). Model and executor: `internal/loadout/README.md` (cards loadoutmodel, loadoutexec). Nothing here was run against a game: every claim is offline (U for live play).
 
 ## On the bot (`cmd/d2bot/loadoutwire.go`)
 - Both backends (d2d and game.exe) give the Fighter a loadout provider: the hero's file `loadout-<hero>.json` in the instance state dir. No file = follow the class example = today's play (golden test of loadoutexec). The file is read once and kept until a write or an undo; a file that does not parse is logged once (`combat loadout unreadable`) and the hero plays its example.

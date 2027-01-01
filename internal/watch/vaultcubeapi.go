@@ -9,7 +9,7 @@ import (
 	"d2lod-bot/internal/vaultcube"
 )
 
-// The vault cube on the page's API (card cubeback, docs/design/vault-tabs-2026-11-28.md section 12.1). GET
+// The vault cube on the page's API (card cubeback, docs/design/vault-tabs-design.md section 12.1). GET
 // /api/vault/cube reports the cube-owned flag, why Combine is refused now and the last order; POST /api/vault/cube
 // {ids, key, ver?} combines the chosen vault records, on the answer listener's gate. The key makes the POST idempotent:
 // the same key answers the same order and never combines twice. The desk is late-bound (the d2bot wiring binds the

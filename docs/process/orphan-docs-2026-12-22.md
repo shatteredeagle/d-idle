@@ -1,5 +1,7 @@
 # Orphan docs WARNs, 2026-12-22 (card TASK-75436)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; 135 WARNs were counted then.
+
 Question: what are the 135 `WARN orphan` lines of `tools/ci/docs_hygiene.py`, and what fixes them.
 
 ## How the check works (V: read `check_orphans`, `tools/ci/docs_hygiene.py` line ~216)
