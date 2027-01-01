@@ -10,7 +10,13 @@ V (att4 logs): the Barbarian's guard/town-portal entries came at median 89 perce
 
 Behaviour change: Sorceress and Paladin also lose the early merc-down leave (their entries were at a median 71 percent with 2 to 3 potions; they now leave at the crowd rule's own portal line 70 only with crowdN 8 hostiles near, or by the other rules). Rollback: revert the commit. U: whether this costs them survival; the lab scenario and an earned arm decide.
 
-`SetMercWatch` stays as a no-op so `cmd/d2bot/boss.go` (bot lane) still builds; `merc.LeaveWithMercDown` and its test in internal/merc are now unused (bot lane). Config hash in release/gates.json bumped (the knob list changed).
+`SetMercWatch` (fighter.go) stays as a no-op because `cmd/d2bot/boss.go` (bot lane) still calls it; `merc.LeaveWithMercDown` and its test in internal/merc are unused (bot lane). Config hash in release/gates.json bumped (the knob list changed).
+
+## Evidence for Sorceress and Paladin losing the early leave
+The only data is the att4 tally (lane-bot note 2027-01-01): guard entries with a dead merc were counted per arm (merc-down-leave lines: Sorceress 129557 49, Paladin 129450 14, Barbarian 129561 42), and Sorceress/Paladin left at a median 71 percent life with 2 to 3 potions. No analysis of whether a Sorceress or Paladin merc-down leave saved a hero was found (grep of the andyrecert arms and the att4 tally: none found). So the loss is argued from the rule's design (a dead merc at full life is no emergency; the crowd rule still portals at its own line) and the Barbarian numbers (median 89 percent, 12 potions, 0 gold spent), not from a measured benefit. Rollback: revert the commit.
+
+## Scenario decisions
+`merc.down-unaffordable-stays` (mercdowndrill) is retired with its tiers and golden rows: its asserts read the mercbroke log lines that no longer exist and it could not fail without them. `merc.down-leave-gate-full-life` replaces it and discriminates (old code: 'leaving action=town-portal', new: none).
 
 ## Proof
 - Unit test `TestDeadMercNoPortalAtFullLife` (internal/combat): dead merc, crowd, full life, full belt gives no action with crowdN 8 and with the Barbarian profile's 4; fails on the old code (it answered TownPortal).

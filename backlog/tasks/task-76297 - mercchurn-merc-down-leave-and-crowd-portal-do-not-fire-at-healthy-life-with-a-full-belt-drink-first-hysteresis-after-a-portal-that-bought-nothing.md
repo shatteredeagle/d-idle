@@ -18,7 +18,7 @@ no_milestone: "hero lane fix from G1 att4 churn analysis"
 branch: agent/mercchurn
 lane: next
 verified: offline
-result: "REWORK under the knob freeze: verified offline, not live. The merc-down leave rule is DELETED (mercDownLeave, mercUnaffordable, actAt/leaveAt/brokeAt, knob merc.leaveGapSec, mercWatchOff; SetMercWatch is a no-op for cmd/d2bot) and crowdDecide alone decides (portal at life <= crowdPortalPct: profile 45, default 70; V code). Counts, origin/main vs branch: knobs 0 added / 1 removed (merc.leaveGapSec); safety decision paths 1 removed (mercDownLeave: town portal, retreat step, unaffordable skip); combat+env Go lines +26 / -195. Sorceress/Paladin also lose the early merc-down leave (median 71 pct life, 2-3 potions): U effect; rollback = revert. release/gates.json config_hash bumped to 73cef2b7bc77 (knob list changed). Scenario merc.down-leave-gate-full-life (Paladin + Sorceress) built, offline checks pass, NOT run live. V cites: in.Crowd raw count within 8 subtiles (crowd.go Crowd, fighter.go), Barbarian profile crowdN 4 / crowdPortalPct 45. The Rogue-dies-once-a-minute premise did not reproduce (Barbarian 0.38 revive-death pairs per wall min, Paladin worst 1.8, Sorceress 0.07); a revive gap is a bot-lane item. measures: merc-down leave gate at full life with potions: no live number yet."
+result: "REWORK under the knob freeze: verified offline, not live. The merc-down leave rule is DELETED (mercDownLeave, mercUnaffordable, actAt/leaveAt/brokeAt, knob merc.leaveGapSec, mercWatchOff; SetMercWatch is a no-op for cmd/d2bot) and crowdDecide alone decides (portal at life <= crowdPortalPct: profile 45, default 70; V code). Counts, origin/main vs branch: knobs 0 added / 1 removed (merc.leaveGapSec); safety decision paths 1 removed (mercDownLeave: town portal, retreat step, unaffordable skip); combat+env Go lines +26 / -195. Sorceress/Paladin also lose the early merc-down leave (median 71 pct life, 2-3 potions): U effect; rollback = revert. release/gates.json config_hash bumped to 73cef2b7bc77 (knob list changed). Scenario merc.down-leave-gate-full-life (Paladin + Sorceress) built, offline checks pass, NOT run live. V cites: in.Crowd raw count within 8 subtiles (crowd.go Crowd, fighter.go), Barbarian profile crowdN 4 / crowdPortalPct 45. The Rogue-dies-once-a-minute premise did not reproduce (Barbarian 0.38 revive-death pairs per wall min, Paladin worst 1.8, Sorceress 0.07); a revive gap is a bot-lane item. Evidence for Sorc/Pal losing the early leave: only the att4 tally (leave lines Sorc 49, Pal 14, Barbarian 42; Sorc/Pal at median 71 pct life with 2-3 potions); no arm data that a Sorc/Pal merc-down leave saved a hero (none found); rollback = revert. Retired scenario merc.down-unaffordable-stays (asserted deleted log lines) with tiers and golden rows; merc.down-leave-gate-full-life discriminates old (leaving action=town-portal) from new. Remaining bot-lane deletions: internal/merc/farm.go LeaveWithMercDown (+ farm_test.go), cmd/d2bot/boss.go SetMercWatch call and boss.Script MercWatchOff, then fighter.go SetMercWatch. measures: merc-down leave gate at full life with potions: no live number yet."
 evidence: "go vet + go test -p 1 ./internal/combat ./internal/env ./internal/scenario green under flock nice 19; TestDeadMercNoPortalAtFullLife; effcfg --app --check ok (73cef2b7bc77); docs/mercchurn.md; prequeue and preflight run by the coordinator"
 owns:
   - "internal/combat/mercfield.go"
@@ -35,6 +35,9 @@ owns:
   - "internal/combat/classdata/profiles.json"
   - "docs/mercchurn.md"
   - "release/gates.json"
+  - "internal/combat/fighter.go"
+  - "tools/provingground/scenarios/mercdowndrill.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---

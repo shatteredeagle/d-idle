@@ -2246,11 +2246,6 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
-  "merc.down-unaffordable-stays": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
   "merc.down-leave-gate-full-life": {
    "tier": "T3",
    "source": "map",
