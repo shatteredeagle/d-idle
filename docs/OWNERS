@@ -128,13 +128,17 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  uici-required
 backlog/tasks  user  playsession4h
+backlog/tasks/  credit-runner  auralab
 backlog/tasks/  credit-runner  cfgautopin
+backlog/tasks/  credit-runner  critd1lab
 backlog/tasks/  credit-runner  epiclabels
 backlog/tasks/  credit-runner  fabletrack
 backlog/tasks/  credit-runner  mergeqtables
 backlog/tasks/  credit-runner  procsmoke
 backlog/tasks/  credit-runner  queuespeedflags
+backlog/tasks/  credit-runner  strafeammolab
 backlog/tasks/  credit-runner  tunesheet
+backlog/tasks/  credit-runner  umblastlab
 backlog/tasks/task-75309 - slclassrecert-data-earned-Andariel-rows-and-seeds-for-Assassin-Amazon-Barbar.md  credit-runner  classchain
 backlog/tasks/task-75313 - amakite-Amazon-always-on-distance.md  credit-runner  classchain
 backlog/tasks/task-75314 - necro-ab-earned-A-B-Necromancer-SoloLeveling-Start-vs-summoner.md  credit-runner  classchain
@@ -242,9 +246,11 @@ docs/process/lab-lane.md  live-agent  coldjnldoc
 docs/process/live-checks-policy-2026-12-21.md  credit-runner  livepolicy
 docs/research/act2quests-merc-2026-12-20.md  credit-runner  act2merc
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
+docs/research/aura-pick-result.md  credit-runner  auralab
 docs/research/d2d-fidelity-riskmap.md  credit-runner  riskmapapply2
 docs/research/decomp-row27-trace.md  credit-runner  riskmapapply2
 docs/research/fidelity-matrix.md  credit-runner  riskmapapply2
+docs/research/monster-record-seedstep-d1-trace.md  credit-runner  critd1lab
 docs/research/queuespeed-measure-2026-12.md  credit-runner  qsmeasure
 docs/research/shrine-trace.md  credit-runner  riskmapapply2
 docs/research/slmercwatch-2026-12-23.md  credit-runner  slmercwatch
@@ -493,11 +499,15 @@ tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
 tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells
 tools/emu/act5ai_cells.py  credit-runner  act5ai-cells
 tools/emu/act5ai_cells.sh  credit-runner  act5ai-cells
+tools/emu/critd1_seedstep.py  credit-runner  critd1lab
 tools/emu/pp_arrow.py  credit-runner  pierceharness
 tools/emu/revivemode_d2d.py  credit-runner  revivemode-cell
 tools/emu/revivemode_d2d.sh  credit-runner  revivemode-cell
+tools/emu/sk_ammo.py  credit-runner  strafeammolab
 tools/emu/taunt_r4.py  credit-runner  taunt-r4
 tools/emu/taunt_r4.sh  credit-runner  taunt-r4
+tools/emu/um50_blast.py  credit-runner  umblastlab
+tools/emu/umod_aura_pick.py  credit-runner  auralab
 tools/preflight-local.sh  credit-runner  pfstamp
 tools/preflight_local_test.sh  credit-runner  pfstamp
 tools/probes/necrokitlive.md  live-agent  necrokitlive

@@ -378,7 +378,11 @@
 | leavefall2 | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/leavefalllog_test.go` | - |
 | tunesheet | proposed | - | `docs/probes/tunesheet.md`<br>`backlog/tasks/` | - |
 | admissionscript | proposed | - | `tools/rowmetrics` | - |
+| critd1lab | proposed | - | `backlog/tasks/`<br>`tools/emu/critd1_seedstep.py`<br>`docs/research/monster-record-seedstep-d1-trace.md` | - |
+| umblastlab | proposed | - | `backlog/tasks/`<br>`tools/emu/um50_blast.py` | - |
+| strafeammolab | proposed | - | `backlog/tasks/`<br>`tools/emu/sk_ammo.py` | - |
 | corpsebody | proposed | - | `cmd/d2scenario/run.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/corpseseed.go`<br>`internal/scenario/bodydeath.go`<br>`internal/scenario/bodydeath_test.go`<br>`cmd/d2scenario/body.go`<br>`cmd/d2scenario/body_test.go`<br>`tools/provingground/scenarios/corpse.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| auralab | proposed | - | `backlog/tasks/`<br>`tools/emu/umod_aura_pick.py`<br>`docs/research/aura-pick-result.md` | - |
 | portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -425,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bb3a234218 12-31 21:58 `Merge agent/coord-1231c: merge main` (coord-1231c)
+- 6d88b1116d 12-31 21:56 `merge main` (-)
 - c32a0d4c4b 12-31 21:43 `Merge agent/corpseretry5: Merge branch 'main' into corpseretry5` (corpseretry5)
 - 32256650c4 12-31 21:41 `Merge branch 'main' into corpseretry5` (-)
 - 9297dc9b95 12-31 21:28 `Merge agent/riskmapapply2: Merge branch 'main' into riskmapapply2` (riskmapapply2)
@@ -433,6 +439,4 @@
 - 3ed2466439 12-31 21:11 `Merge branch 'main' into sme98` (-)
 - 02919b3bf1 12-31 20:55 `Merge agent/corpsebody: Merge branch 'main' into corpsebody` (corpsebody)
 - c58f9bbef3 12-31 20:52 `Merge branch 'main' into corpsebody` (-)
-- a89b8795f1 12-31 20:43 `Merge agent/riskmapapply: Merge branch 'main' into riskmapapply` (riskmapapply)
-- fb10877d8b 12-31 20:41 `Merge branch 'main' into riskmapapply` (-)
 <!-- statusgen:end -->
