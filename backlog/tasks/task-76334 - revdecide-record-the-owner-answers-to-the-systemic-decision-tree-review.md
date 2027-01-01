@@ -15,6 +15,7 @@ card: "revdecide"
 serves: "infra"
 no_milestone: "owner decisions 2027-01-03"
 branch: agent/revdecide
+result: 'docs-only: 10 dated lines appended to docs/decisions.md (owner answers Q1-Q8 plus the review record); not verified live, not applicable'
 lane: next
 verified: U
 owns:
@@ -31,5 +32,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/decisions.md records the eight owner answers to the decision-tree review
+- [x] #1 docs/decisions.md records the eight owner answers to the decision-tree review
 <!-- AC:END -->
