@@ -7,12 +7,14 @@ decision-makers: owner
 
 Source: owner, grill 0007 on 2026-12-27 ([prebrief](../grills/0007-unlock-ladder/prebrief.md), [outcome](../grills/0007-unlock-ladder/outcome.md)). Tags: V = read in a repo file, D = a decision of the owner (date given), U = unverified.
 
+> Merc line 2027-01-02 (owner, Q11): where this ADR and the merc line of docs/decisions.md section 2027-01-02 differ, the merc line wins. Whether the row "Merc swap" and `auto_merc_hire` (docs/automation-unlocks.md) are one row is UNVERIFIED.
+
 Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the two scopes become grant and buy rows) and item 6 (the cap is raised by feats only, never by currency). Builds on [ADR 0040](0040-quest-auto-start-at-andariel.md) (quest auto-start at the Andariel kill, accepted 2026-12-27) and the 2026-12-27 lines of [docs/decisions.md](../decisions.md) (cap starts at 30 minutes; earned-unlock rule, respec excepted). Retires the Tally currency of [ADR 0016](0016-automation-ladder.md) Amendment 2026-11-06 and the tally prices of [ADR 0019](0019-pacts-and-unlocks-2026-11-07.md) (the ladder rows of `data/unlocks/ladder.json`). Closes the "Unlock ladder" and "hardcore heroes counting" parks of ADR 0036.
 
 ## Context
 
 - Two systems stood side by side with nothing linking either to the cap (prebrief section 3, V): the automations table (`data/unlocks/automations.json`: four boss-kill feats, a hero tier and an account tier of 3 heroes, hardcore weight 2) and the ladder table (`data/unlocks/ladder.json`: about 20 view-only rows opened by firsts, levels, quest stages, kills or bought with tally: loot 40, danger 80, alerts 60, order queue slots 2 and 3 as an alternative).
-- The cap decision of 2026-12-27 (D) sets 30 minutes and says unlocks raise it; the shipped `data/playcap/playcap.json` still says 60 and no row raises it (V). Card playcapunlock waits on these rungs (V, card file on main).
+- (History at 2026-12-27; landed: `data/playcap/playcap.json` 30 with the step table.) The cap decision of 2026-12-27 (D) sets 30 minutes and says unlocks raise it; the shipped `data/playcap/playcap.json` said 60 and no row raises it (V). Card playcapunlock waits on these rungs (V, card file on main).
 - Three meta currencies exist (V, GLOSSARY.md): Marks (per hero, banked into Tally), Tally (account-wide, prices ladder rows, charters and the pact multiplier) and Ether (account-wide, spent in the Vault). Stash gold already pays player costs through the ledgered, bounded payment of [ADR 0029](0029-vault-gold-payment.md) (vault tabs, loadout words, gold respec).
 - Pace fact: the earned Paladin Andariel kill came at 415.7 game minutes (V, decisions.md 2026-12-17, one bot run). That the app runs at one game minute per real minute is U.
 
@@ -54,7 +56,7 @@ Amends [ADR 0036](0036-idle-vs-play-balance.md) item 5 (earned automation: the t
    | Auto-equip (`auto_equip`) | grant | Baal, Nightmare |
    | Vault tidy (`auto_vault_tidy`) | buy | Andariel, Normal opens it; gold per hero, Ether per account |
 
-6. **The deferred automations** (earned-unlock rule of 2026-12-27). Each row ships with its feature card, never ahead of it; the Act 3 to 5 freeze is untouched (data rows only).
+6. **The deferred automations** (earned-unlock rule of 2026-12-27). Each row ships with its feature card, never ahead of it (rows exist as `planned` data entries until their feature cards merge); the Act 3 to 5 freeze is untouched (data rows only).
 
    | automation | kind | feat |
    |---|---|---|

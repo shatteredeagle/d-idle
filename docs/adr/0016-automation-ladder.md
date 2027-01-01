@@ -80,7 +80,7 @@ Tags: V read in the repo, S secondary or memory, U unverified, D the user's deci
 
 ### Cards
 
-24. Three new cards under a new goal G-G "Automation ladder": the decision-point store, the watch screen, the T0 slice. The WIP limit of 3 implementation agents stays. m3-act1run, m3-andariel, m3-merc and gameexe-retire-soak stay in the backlog as T4 and Gate A work and wait their turn in tier order; the coordinator parks them only if the card cap is still in force when the new cards are created.
+24. Three new cards under a new goal G-G "Automation ladder": the decision-point store, the watch screen, the T0 slice. The WIP limit of 3 implementation agents stays (dropped 2026-12-03). m3-act1run, m3-andariel, m3-merc and gameexe-retire-soak stay in the backlog as T4 and Gate A work and wait their turn in tier order; the coordinator parks them only if the card cap is still in force when the new cards are created.
 
 ### Gates and triggers
 

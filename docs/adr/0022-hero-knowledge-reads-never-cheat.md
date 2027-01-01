@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; "never cheat" means run integrity (ADR 0014); the 2027-01-01 setup split is in GLOSSARY (CHEATED)
 date: 2026-11-19
 decision-makers: user (popup, Fable review 2026-11-19)
 ---

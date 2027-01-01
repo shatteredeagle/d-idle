@@ -33,7 +33,7 @@ decision-makers: user
 ## Consequences
 
 - **Who may edit what.** A lane's lead and workers: the paths of their lane in the manifest, through cards whose `owns:` stays inside it (core may ride along). The lab lead: card files, and run results outside the repo. The coordinator: `backlog/`, and decision records when the owner decided and the brief names the file. Nobody hand-edits the generated shared files.
-- **AGENTS.md is not changed by this ADR.** The wording change is card agentsmd-lanes (Proposed), which starts when the manifest and the first lane file are on main.
+- **AGENTS.md is not changed by this ADR.** The wording change is card agentsmd-lanes (Proposed), which starts when the manifest and the first lane file are on main. (Done since: the Consequences bullet on AGENTS.md is done, see AGENTS.md section Lanes.)
 - A job that crosses lanes becomes one card per lane, linked bottom-up (core, bot, api, ui) with `dependencies:`, each leaving main green on its own. In the 30 days measured, 372 of 1,499 code branches would have been cut this way, 142 of them at the api and bot seam (V).
 - Cards carry one `lane-*` label (index line, decision 6); the planning `lane:` key keeps its meaning.
 - The first cards: lanemanifest, lanelink, uici, wirepin, in that order (index line, decision 10); then the ui lane file, the wire check, the coordinator runbook and the pilot.

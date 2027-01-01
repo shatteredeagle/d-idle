@@ -20,9 +20,9 @@ ADR 0014 gains a fifth allowed write purpose: a PLAYER-PAID VAULT COST on an exp
 3. Bounded: never more than the stash gold; never the purse or the inventory gold; amount at most the stash, at least 1.
 4. Idempotent by order id: a repeated order id changes nothing (the fork answers `paid:0, already:true`).
 5. Logged: every payment goes through `d2dctl.Pay`, which writes the cheat ledger line BEFORE the verb is sent with the reason `vault gold reveal order <id>`; it shows in `d2cheat ledger`. The fork logs its own line too.
-> Amended 2026-12-08: the packaged app launcher passes --vault-pay by default; the fork default stays off; a player order is still required (docs/decisions.md 2026-12-08 line).
-
 6. Off by default: a stock d2d or a lab fork without `--vault-pay` refuses the verb (`--lab-verbs` alone does not pay); `caps` lists `vault.paygold` only with the flag; the sandbox launch passes the flag only when the knob `loot.vaultRevealGold` is on.
+
+> Amended 2026-12-08 (rail 6): the packaged app launcher passes --vault-pay by default; the fork default stays off; a player order is still required (docs/decisions.md 2026-12-08 line).
 7. The bot's own play never depends on it. The reveal itself is the data unlock of the Ether path (affixes the vault already holds): no town visit, no scroll, no game step.
 
 ## Consequences

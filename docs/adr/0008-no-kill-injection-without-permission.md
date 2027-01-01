@@ -17,7 +17,7 @@ The Claude Code permission classifier denied `kill -9` of the soak own Game.exe 
 
 ## Decision Outcome
 
-Accepted 2026-10-30: the user granted a permission rule for the exact command (kill -9 of the soak Game.exe, run from the coordinator), after the classifier twice denied it without one. No agent kills a game process without such a rule. First use: G2 at 08:36:34, recovery logged `Game lost: restarting it` at 08:36:35, `recycle done` at 08:37:06 (31 s), farming again at about 08:38:06 (92 s, limit 3 min), no orphan winedevice: criteria 6 and 7 passed. The soak-gates spec keeps the 100 s requirement.
+Accepted 2026-10-30: the user granted a permission rule for the exact command (kill -9 of the soak Game.exe, run from the coordinator), after the classifier twice denied it without one. No agent kills a game process without such a rule. First use: G2 at 08:36:34, recovery logged `Game lost: restarting it` at 08:36:35, `recycle done` at 08:37:06 (31 s), farming again at about 08:38:06 (92 s, limit 3 min), no orphan winedevice: criteria 6 and 7 passed. The soak-gates spec keeps the 100 s requirement. (G1 and G2 here are the retired Game.exe soak names, ADR 0013; G1 to G8 are also the release gates today.)
 
 ## Consequences
 

@@ -26,7 +26,7 @@ Answers to the review's questions:
 - Q8: below-floor potions count only while gold is short, are never bought, and are sold first.
 - Q9: survival-model sizing is shadow only until two green runs per class.
 - Q10: staged knob `town.plan`: 0 off, 1 shadow, 2 guards and shop, 3 purse, 4 sell and pickup, 5 route.
-- Q11: `docs/contracts/town-basics.md` "Bank before the shop" is reworded to "the purse is settled once per visit to planned spend + chunk gold + carry line", in the card that changes the code.
+- Q11: `docs/contracts/town-basics.md` "Bank before the shop" is reworded to "the purse is settled once per visit to planned spend + chunk gold + carry line", in the card that changes the code. (Done: town-basics.md, Bank before the shop.)
 - Q12: this ADR and the glossary terms excursion, supply need, supply count, town plan, verdict.
 - Q13: the SME agent reviews the profile numbers once (one card).
 - Delivery: 11 cards; stages 1 and 2 first (counter and shadow, then guards and shop); pause before purse, sell and pickup, and route. Amended 2026-11-28 (user, ADR 0031): the pause is no longer a user look; each of those stages goes on with synthetic proof (stage scenario set green, invmon counts do not rise, 24 h sandbox watch with auto-revert) and the user reports anything that feels off.
