@@ -58,6 +58,8 @@ type Setup struct {
 	Ether int `json:"ether,omitempty"`
 	// Corpse is pre.corpse: the runner writes the death-log record before the bot starts (cmd/d2scenario).
 	Corpse *CorpseSeed `json:"corpse,omitempty"`
+	// Body is pre.body: the runner kills the hero with its worn gear, respawns it in town and seeds the death log from the real body.
+	Body *BodyPlan `json:"body,omitempty"`
 	// Senses is pre.senses: the runner seeds the unlock ladder and the Codex before the bot starts.
 	Senses *SensesSeed `json:"senses,omitempty"`
 	// VaultVerbs is true when the d2d of the run needs --vault-verbs (a vault seed, or the scenario's needs list an item verb).
@@ -90,6 +92,13 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	add := func(what, line string) { su.Verbs = append(su.Verbs, Verb{Line: line, Reason: reason(what)}) }
 	addSpawn := func(what, line string) { su.SpawnVerbs = append(su.SpawnVerbs, Verb{Line: line, Reason: reason(what)}) }
 	tags := map[string]bool{}
+	if p.Body != nil {
+		if err := p.validateBody(); err != nil {
+			return Setup{}, fmt.Errorf("scenario %s: pre.body: %w", s.ID, err)
+		}
+		su.Body = &BodyPlan{Area: p.Area, Cell: p.Warp, Value: max(p.Body.Value, 1000)}
+		tags["body-death"], tags["corpse-record"] = true, true
+	}
 
 	if p.Level > 1 {
 		exp, ok := telemetry.DefaultExpForLevel(p.Level)
@@ -125,7 +134,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		tags["stat-write"] = true
 	}
 	if p.Gold > 0 {
-		add("purse", fmt.Sprintf("debug stat 14 %d", p.Gold))
+		if su.Body != nil { // gold is lost on death: the purse is written after the respawn
+			su.Body.After = append(su.Body.After, Verb{Line: fmt.Sprintf("debug stat 14 %d", p.Gold), Reason: reason("purse, after the respawn")})
+		} else {
+			add("purse", fmt.Sprintf("debug stat 14 %d", p.Gold))
+		}
 	}
 	if p.Stash > 0 {
 		add("stash gold", fmt.Sprintf("debug stat 15 %d", p.Stash))
@@ -397,11 +410,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	if su.Summon = p.Summon; len(p.Summon) > 0 {
 		tags["summon"] = true
 	}
-	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["corpse-record"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
+	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["corpse-record"] || tags["body-death"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"] || p.BenchStage
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.SpawnVerbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.SpawnVerbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil || p.Corpse != nil || su.Body != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after

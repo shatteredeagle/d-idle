@@ -155,6 +155,8 @@ cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
 cmd/d2scenario/  credit-runner  jnllean-lab
+cmd/d2scenario/body.go  credit-runner  corpsebody
+cmd/d2scenario/body_test.go  credit-runner  corpsebody
 cmd/d2scenario/emit.go  credit-runner  dxsetupfile
 cmd/d2scenario/emit_test.go  credit-runner  dxsetupfile
 cmd/d2scenario/run.go  credit-runner  corpsebody
@@ -203,6 +205,7 @@ docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
 docs/pause.md  credit-runner  dxpausemenu
+docs/portalcast.md  credit-runner  portalcast
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/andygate-fire-row-2026-12-22.md  credit-runner  andygate
 docs/probes/armsdb-spike-2026-12-28.md  credit-runner  armsdbfollow
@@ -299,6 +302,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalrow
 internal/combat/arrival_test.go  credit-runner  act2arrivalrow
 internal/combat/assassinband_test.go  credit-runner  assassinmana
 internal/combat/barbband_test.go  credit-runner  barbband
+internal/combat/castguard.go  credit-runner  portalcast
 internal/combat/classdata/earlyrules.json  credit-runner  sloutofmana
 internal/combat/classdata/profiles.json  credit-runner  amakite
 internal/combat/classdata/profiles.json  credit-runner  amazonband
@@ -433,8 +437,11 @@ internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
+internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/scenario/bodydeath.go  credit-runner  corpsebody
+internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
@@ -510,6 +517,7 @@ tools/provingground/golden/  credit-runner  rowround4
 tools/provingground/golden/  credit-runner  rowround5
 tools/provingground/golden/  credit-runner  rowround6
 tools/provingground/golden/  credit-runner  sensesany
+tools/provingground/golden/setup-played.tsv  credit-runner  corpsebody
 tools/provingground/golden/setup-played.tsv  credit-runner  rowdesign
 tools/provingground/scenarios/act2quests.json  live-agent  act2quests
 tools/provingground/scenarios/board.json  credit-runner  akararow
@@ -518,6 +526,7 @@ tools/provingground/scenarios/board.json  credit-runner  pgscen
 tools/provingground/scenarios/board.json  credit-runner  rowround4
 tools/provingground/scenarios/board.json  credit-runner  rowround5
 tools/provingground/scenarios/cain.json  credit-runner  pgscen
+tools/provingground/scenarios/corpse.json  credit-runner  corpsebody
 tools/provingground/scenarios/corpse.json  credit-runner  rowdesign
 tools/provingground/scenarios/corpse.json  credit-runner  rowround4
 tools/provingground/scenarios/corpse.json  credit-runner  rowround5
