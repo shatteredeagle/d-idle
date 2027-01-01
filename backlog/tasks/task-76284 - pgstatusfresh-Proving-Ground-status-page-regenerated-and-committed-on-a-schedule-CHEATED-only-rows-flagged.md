@@ -8,7 +8,7 @@ created_date: '2027-01-01T17:28:00Z'
 labels:
   - ops
   - chore
-  - lane-ops
+  - lane-lab
 serves: "evidence"
 dependencies: []
 priority: high
