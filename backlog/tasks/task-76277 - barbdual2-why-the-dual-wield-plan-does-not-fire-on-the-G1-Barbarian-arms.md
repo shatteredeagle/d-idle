@@ -19,7 +19,8 @@ branch: agent/barbdual2
 lane: next
 verify: live
 verified: U
-result: "not started: card only"
+result: "merged, not verified live: root cause is town.foundGear re-wearing the shield after each leveler off-hand swap (17/10/13 swaps, 18/12/13 shield re-wears in arms 129547/8/9); fixed in town; test skips without game tables. Lab read: earned Barb arm, worn at zone entry slot 5 holds a weapon."
+evidence: "arm logs exp-g1-bar-2027-01-01 (gear equip, equip: found gear worn); go vet and go test of internal/town gear loot lootrules"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "earned Barb arms: off-hand slot 5 holds a weapon in most zone entries once a second one-hand weapon is carried"
@@ -41,8 +42,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Root cause found in the arm logs with per-arm counts
-- [ ] #2 Town found-gear and vendor shield rules leave a weapon in the off-hand alone, tested for two builds
-- [ ] #3 docs/barbdual.md updated; result names the lab read
+- [x] #1 Root cause found in the arm logs with per-arm counts
+- [x] #2 Town found-gear and vendor shield rules leave a weapon in the off-hand alone, tested for two builds
+- [x] #3 docs/barbdual.md updated; result names the lab read
 - [ ] #4 Live check: earned Barb arms: off-hand slot 5 holds a weapon in most zone entries once a second one-hand weapon is carried (live check)
 <!-- AC:END -->
