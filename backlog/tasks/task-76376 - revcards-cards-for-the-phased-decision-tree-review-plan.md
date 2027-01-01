@@ -23,6 +23,7 @@ evidence: "2027-01-03 python3 -I tools/backlog/check.py: 0 findings; tools/prefl
 result: "36 Proposed cards created on branch agent/revcards (Phase 0 17, Phase 1 7, Phase 2 7, Phase 3 5); python3 -I tools/backlog/check.py 0 findings; cards only, no code; not verified live (nothing to verify)"
 verified: offline
 owns:
+  - "backlog/tasks/task-76268 - pairrace-pair.sh-runs-of-the-same-d2d-binary-diverge-at-command-index-6-labels-status-at-tick-0-against-step-3-at-tick-3-so-the-pair-exits-1-on-any-binary.md"
   - "backlog/tasks/task-76336 - dtgolden-commit-the-effective-lines-golden-and-resolved-effcfg-values.md"
   - "backlog/tasks/task-76338 - dtlog-safety-input-logging-at-the-safety-seam.md"
   - "backlog/tasks/task-76349 - dtbudget-gate-failing-ratchet-in-hygiene-credit-rewrite-outcome-cap-exemption.md"

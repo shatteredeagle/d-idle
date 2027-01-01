@@ -17,6 +17,8 @@ no_milestone: "epic"
 branch: agent/revcards
 lane: now
 verified: U
+partial: true
+partial_reason: "epic: stays open until the phases are Done; the boxes are ticked by the weekly report"
 owns:
   - "docs/epics/epic-decisiontree.md"
 exclusive: []
