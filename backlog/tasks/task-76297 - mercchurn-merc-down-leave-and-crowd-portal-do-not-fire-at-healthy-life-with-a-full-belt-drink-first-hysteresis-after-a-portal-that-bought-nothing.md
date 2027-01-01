@@ -1,7 +1,7 @@
 ---
 id: TASK-76297
 title: 'mercchurn: merc-down leave and crowd portal do not fire at healthy life with a full belt; drink first, hysteresis after a portal that bought nothing'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:01:00Z'
@@ -40,6 +40,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 22:06'
 ---
 
 ## Description
