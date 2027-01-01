@@ -386,6 +386,8 @@
 | pairrace | proposed | - | `tools/d2ddet/pair.sh` | - |
 | combatcache | proposed | - | `internal/combat/` | - |
 | manatrip4 | proposed | - | `internal/resource/attack.go`<br>`internal/resource/attack_test.go`<br>`internal/combat/reach_test.go`<br>`docs/manatrip4.md` | - |
+| barbdualdrill | proposed | - | `tools/provingground/scenarios/barbdualdrill.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76282*`<br>`tools/provingground/scenarios/tiers.json` | - |
+| mercdowndrill | proposed | - | `tools/provingground/scenarios/mercdowndrill.json` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -430,14 +432,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9d370856a 01-01 12:46 `Merge agent/corpsepal12: Merge branch 'main' into corpsepal12` (corpsepal12)
+- 2a817c0c77 01-01 12:45 `Merge branch 'main' into corpsepal12` (-)
+- 2259615a20 01-01 12:36 `Merge agent/barbdualdrill: Merge branch 'main' into barbdualdrill` (barbdualdrill)
+- c2ffa86fd0 01-01 12:34 `Merge branch 'main' into barbdualdrill` (-)
 - c85401e8d1 01-01 12:15 `Merge agent/holdstorm: Merge branch 'main' into holdstorm` (holdstorm)
 - a6405c900a 01-01 12:13 `Merge branch 'main' into holdstorm` (-)
+- bde27782a1 01-01 12:07 `Merge branch 'main' into barbdualdrill` (-)
 - bfddf4a610 01-01 12:03 `Merge agent/portalcast2: Merge branch 'main' into portalcast2` (portalcast2)
+- f9432950de 01-01 12:01 `Merge commit 'e7ca2ffa0e' into agent/barbdualdrill` (-)
 - ddfa32be98 01-01 12:01 `Merge branch 'main' into portalcast2` (-)
-- b28069d9cc 01-01 11:49 `Merge agent/leavefall4: Merge branch 'main' into leavefall4` (leavefall4)
-- 02339f953c 01-01 11:47 `Merge branch 'main' into leavefall4` (-)
-- db9292aac6 01-01 11:40 `Merge agent/mercbroke: Merge branch 'main' into mercbroke` (mercbroke)
-- 0bf9dc6156 01-01 11:38 `Merge branch 'main' into mercbroke` (-)
-- 52bfbc5db1 01-01 11:28 `Merge agent/barbdual2: Merge branch 'main' into barbdual2` (barbdual2)
-- 5d7e7c7bc7 01-01 11:27 `Merge branch 'main' into barbdual2` (-)
 <!-- statusgen:end -->
