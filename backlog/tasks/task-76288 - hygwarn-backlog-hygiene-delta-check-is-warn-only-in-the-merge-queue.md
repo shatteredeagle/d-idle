@@ -18,8 +18,9 @@ no_milestone: "owner decision 2027-01-01, merge-queue friction"
 branch: agent/hygwarn
 lane: next
 ship: on
-evidence: queue run with a worse hygiene metric merges and prints the WARN line
+evidence: "python3 -I tools/backlog/test_hygiene.py (25 ok, new test_worse_metric_warns_and_exits_0_unless_strict); tools/preflight-local.sh"
 verified: U
+result: "hygiene.py --check is warn-only by default (WARN line, exit 0); HYGIENE_STRICT=1 or --strict restores exit 1. Not verified in a live queue run."
 owns:
   - "tools/ci/check.sh"
   - "tools/backlog/hygiene.py"
@@ -37,7 +38,7 @@ Owner decision 2027-01-01 (via didle-coordinator): 18 of 71 merge-queue failures
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 hygiene.py --check --vs origin/main in tools/ci/check.sh and the merge-queue preflight prints WARN and exits 0 when a metric is worse than origin/main; HYGIENE_STRICT=1 restores the blocking exit 1
-- [ ] #2 Test proves both modes (worse metric: warn exit 0 by default, exit 1 with HYGIENE_STRICT=1); docs/process/backlog-hygiene.md says so
-- [ ] #3 tools/preflight-local.sh clean
+- [x] #1 hygiene.py --check --vs origin/main in tools/ci/check.sh and the merge-queue preflight prints WARN and exits 0 when a metric is worse than origin/main; HYGIENE_STRICT=1 restores the blocking exit 1
+- [x] #2 Test proves both modes (worse metric: warn exit 0 by default, exit 1 with HYGIENE_STRICT=1); docs/process/backlog-hygiene.md says so
+- [x] #3 tools/preflight-local.sh clean
 <!-- AC:END -->
