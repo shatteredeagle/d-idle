@@ -27,6 +27,7 @@ started: 2027-01-01
 evidence: "go test -p 1 -run PovertyChurn ./internal/bot PASS; same test FAIL with the field hold removed"
 owns:
   - "internal/bot/"
+  - "internal/bot/goal.go"
 exclusive: []
 contracts: []
 ---
