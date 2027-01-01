@@ -28,6 +28,7 @@ owns:
   - "tools/ci/test_ownscheck.py"
   - "tools/ci/knobbudget.py"
   - "docs/process/decision-budget.md"
+  - "docs/process/threshold-governance.md"
   - "docs/process/decision-budget-patches"
   - "tools/ci/decisionbudget.py"
   - "tools/ci/decision-budget.json"
