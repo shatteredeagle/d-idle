@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-ops
-dependencies:
-  - TASK-76347
+dependencies: []
 priority: high
 ordinal: 69576000
 card: "dtbudget-gate"
