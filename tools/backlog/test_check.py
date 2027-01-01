@@ -30,6 +30,28 @@ class T(unittest.TestCase):
     def test_clean(self):
         self.assertEqual(self.run_dir([task(1, "a"), task(2, "b", "Deferred", ("ops", "chore", "parked"), asg="", size=False)]), [])
 
+    def test_verify_by(self):
+        ok = ["unit-only", "none", "drill:act1.den.clear", "oracle:d2why", "live-arm"]
+        for v in ok:
+            self.assertEqual(self.run_dir([task(1, "a", extra=f"verify_by:\n  - {v}\n")]), [], v)
+        self.assertEqual(self.run_dir([task(1, "a", extra="verify_by:\n  - drill:x\n  - live-arm\n")]), [])  # two values
+        self.assertEqual(self.run_dir([task(1, "a", extra="verify_by: [unit-only, soak]\n")]), [])  # flow list
+        for bad in ("nope", "drill:", "scenario", "Drill:x"):
+            self.assertTrue(any("verify_by" in x for x in self.run_dir([task(1, "a", extra=f"verify_by:\n  - {bad}\n")])), bad)
+        self.assertTrue(any("one or two" in x for x in self.run_dir([task(1, "a", extra="verify_by:\n  - none\n  - soak\n  - ui\n")])))
+        self.assertTrue(any("empty proof" in x for x in self.run_dir([task(1, "a", extra='proof: ""\n')])))
+        self.assertEqual(self.run_dir([task(1, "a", extra="proof: drill run r1 GREEN\n")]), [])
+
+    def test_verify_by_missing_only_warns(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "task-1 - x.md").write_text(task(1, "a", "Verify"))
+            (Path(d) / "task-2 - x.md").write_text(task(2, "b", "Verify", extra="verify_by: unit-only\n"))
+            (Path(d) / "task-3 - x.md").write_text(task(3, "c").replace("a/b", "internal/combat/x.go"))
+            (Path(d) / "task-4 - x.md").write_text(task(4, "e", "Done").replace("a/b", "internal/combat/x.go"))
+            w = check.warnings(d)
+            self.assertEqual(len([x for x in w if "no verify_by" in x]), 2)  # Verify without the key, play-path In Progress; Done is left alone
+            self.assertEqual(check.check(d), [])
+
     def test_serves(self):
         new = "created_date: '2026-12-28T00:00:00Z'\n"
         self.assertEqual(self.run_dir([task(1, "a", extra=new + "serves: infra\n")]), [])

@@ -67,6 +67,10 @@ CONTROLS_FROM = "2026-12-05"  # cards of a measuring kind need `controls:` only 
 CONTROL_KINDS = {"probe", "drill", "model-check", "d2d-measure"}  # plus any card with the `gate` track label (docs/process/variable-control.md)
 SERVES_FROM = "2026-12-28"  # cutover: cards created on or after this day need `serves:`; older cards are grandfathered (counted, never failed)
 SERVES_FIXED = {"evidence", "infra", "bot-pilot", "upstream"}  # plus player:<outcome> (free text after the colon, non-empty); docs/backlog-howto.md "serves:"
+# verify_by: one or two verification methods, docs/process/verify-methods.md section C. Stage 1: unknown values fail, a missing key only WARNs.
+VERIFY_BY_PLAIN = {"none", "unit-only", "scenario-new", "arm-assert", "live-arm", "soak", "ui", "ops-run", "hardware", "owner", "proven", "reopen", "unsure"}
+VERIFY_BY_ID = {"oracle", "scenario", "drill"}  # written <kind>:<id>; the id is only shape-checked in stage 1
+PLAY_PREFIXES = ("internal/bot", "internal/combat", "internal/nav", "internal/town", "internal/pickit", "internal/plan", "internal/game")  # live-checks-policy-2026-12-21.md
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
@@ -378,6 +382,7 @@ def check(tasks_dir, ledger_dir=None):
         wf = fm.get("wireframe")  # optional; a UI card without one is only a cardstate WARN
         if wf is not None and wf != "n/a" and not wf.startswith("https://"):
             findings.append(f"{f.name}: {card} has wireframe {wf!r}, allowed: an https URL or n/a")
+        findings += verify_by_findings(f.name, card, fm)
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
         findings += serves_findings(f.name, card, fm)
@@ -398,6 +403,42 @@ def check(tasks_dir, ledger_dir=None):
     return findings
 
 
+def verify_by_values(fm):
+    """The verify_by values of a card: a block list, a flow list [a, b] or a comma-separated scalar; None when the key is absent."""
+    if "verify_by" in fm["_lists"]:
+        return [v.strip() for v in fm["_lists"]["verify_by"]]
+    if "verify_by" not in fm:
+        return None
+    raw = fm["verify_by"].strip().strip("[]")
+    return [v.strip().strip("'\"") for v in raw.split(",")] if raw else []
+
+
+def verify_by_bad(v):
+    """Why v is not a verify_by value, or None."""
+    if v in VERIFY_BY_PLAIN:
+        return None
+    kind, sep, ident = v.partition(":")
+    if sep and kind in VERIFY_BY_ID and ident.strip() and ident == ident.strip() and " " not in ident:
+        return None
+    return f"unknown verify_by value {v!r} (allowed: {', '.join(sorted(VERIFY_BY_PLAIN))}, oracle:<tool>, scenario:<id>, drill:<id>)"
+
+
+def verify_by_findings(fname, card, fm):
+    vals = verify_by_values(fm)
+    out = []
+    if vals is not None:
+        if not 1 <= len(vals) <= 2:
+            out.append(f"{fname}: {card} verify_by needs one or two values, has {len(vals)}")
+        out += [f"{fname}: {card} {w}" for w in map(verify_by_bad, vals) if w]
+    if "proof" in fm and not fm["proof"].strip():
+        out.append(f"{fname}: {card} has an empty proof:")
+    return out
+
+
+def plays(fm):
+    return any(o.startswith(PLAY_PREFIXES) for o in fm["_lists"].get("owns", []))
+
+
 RESEARCH_SINCE = "2026-11-11"  # the rule is new: older research tasks are not warned about
 
 
@@ -413,6 +454,19 @@ def warnings(tasks_dir):
             continue
         if not re.search(r"(?i)consumer:?\s*\S", f.read_text()):
             out.append(f"{f.name}: research task has no named consumer card (add 'Consumer: <card>' to the description, or make the result a section of an existing doc)")
+    return out + verify_by_warnings(tasks_dir)
+
+
+def verify_by_warnings(tasks_dir):
+    """WARN: a Verify card, or an unmerged or dark card that owns a play path, without verify_by (stage 1 of docs/process/verify-methods.md)."""
+    out = []
+    for f in sorted(Path(tasks_dir).glob("task-*.md")):
+        fm = parse(f)
+        if not fm or fm.get("verify_by") or fm["_lists"].get("verify_by"):
+            continue
+        st = fm.get("status")
+        if st == "Verify" or (plays(fm) and st in ("In Progress", "Queued", "Dark")):
+            out.append(f"{f.name}: {st} card has no verify_by: (docs/process/verify-methods.md; one or two methods, e.g. verify_by: drill:<id>)")
     return out
 
 
