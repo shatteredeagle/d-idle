@@ -17,7 +17,7 @@ What a fresh character does from clvl 1 to about 12: take drops, Den of Evil fir
 ## Requirements
 
 ### Requirement: Den of Evil first
-A fresh character SHALL do the Den of Evil before anything else in Act 1 (campaign entry floor clvl 1, kit exception only for a character without scroll and potions below clvl 5) and take the skill point reward; it is optional in the game but always done first. Source: plan-v2 section 10.1 (user, 2026-10-30); docs/earlygame.md section 2 (V offline TestFreshCharacterStartsWithTheDenAndNeverStallsInAct1).
+A fresh character SHALL do the Den of Evil before anything else in Act 1 (campaign entry floor per `campaign.denMinLevelCaster` / `campaign.denMinLevelMelee`, see The Den floor requirements below; kit exception only for a character without scroll and potions below clvl 5) and take the skill point reward; it is optional in the game but always done first. Source: plan-v2 section 10.1 (user, 2026-10-30); docs/earlygame.md section 2 (V offline TestFreshCharacterStartsWithTheDenAndNeverStallsInAct1).
 
 #### Scenario: New Sorceress
 - **WHEN** a clvl 1 Sorceress with scroll and potions starts the campaign

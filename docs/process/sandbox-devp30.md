@@ -1,6 +1,6 @@
 # Sandbox image devp30 (loaded, not switched)
 
-> status: current (2026-11-25, round didle/rebase-20261125 of docs/process/fork-rebase.md). The image is loaded on the sandbox host next to devp29; the running container is untouched and stays on `d2dbot:devp27`. Switching needs the user's go. Tags: V = verified (how said), S = read from a tool or log, U = unverified. Previous notes: docs/process/sandbox-devp16.md (older), the private ops notes for devp27 and devp29.
+> status: current (2026-11-25, round didle/rebase-20261125 of docs/process/fork-rebase.md). The image is loaded on the sandbox host next to devp29; the running container is untouched and stays on `d2dbot:devp27`. Switching is done by the coordinator at a paired-batch boundary (user rule 2026-12-08); this note is stale for an image that no longer runs. Tags: V = verified (how said), S = read from a tool or log, U = unverified. Previous notes: docs/process/sandbox-devp16.md (older), the private ops notes for devp27 and devp29.
 
 ## What devp30 is
 - Fork branch `didle/rebase-20261125` on the private remote, tip `418eb931`: a MERGE (no rewrite, no force-push) of upstream main `d96a39adf` into `didle/directequip-20261125` (devp29: `item equipdirect`, `unequipdirect`, `wearset`) plus `didle/stepverbs3-20261124` (devp28: `debug rooms up`). V: `git merge-base --is-ancestor` shows the devp29 branch holds labverbs, stepverbs, stepverbs2 and rebase-20261124, but NOT stepverbs3, so stepverbs3 was merged in first (clean, 4 files).

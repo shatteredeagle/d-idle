@@ -1,6 +1,8 @@
 # Recert plan for the 0.1.9 stack: proving the "death is inevitable" design (2026-12-12)
 
-> status: PLAN, docs only (card recert19, task 71915; brief asked id 73500, `new_task.py` allocated the next free id). Nothing built or run. Tags: V = read in the named file or patch note this session, S = derived from V numbers (method stated), U = unverified or judgement, PROPOSED = a number for the owner to decide. Classic 1.14d Normal softcore; nothing is D2R. Companion: `stack-0.1.9-order-2026-12-12.md` (members, order), `night-final-sheet-2026-12-11.md` and `night-paladin-sheet-2026-12-12.md` (command shape).
+> status: PLAN, point-in-time 2026-12-12, docs only (card recert19, task 71915; brief asked id 73500, `new_task.py` allocated the next free id). Nothing built or run. Tags: V = read in the named file or patch note this session, S = derived from V numbers (method stated), U = unverified or judgement, PROPOSED = a number for the owner to decide. Classic 1.14d Normal softcore; nothing is D2R. Companion: `stack-0.1.9-order-2026-12-12.md` (members, order), `night-final-sheet-2026-12-11.md` and `night-paladin-sheet-2026-12-12.md` (command shape).
+
+> Window, load and gate text superseded (2027-01-01 question 2, Q16, and the 2026-12-23 level 11 gate line). Point-in-time.
 
 ## 0. Answer first
 1. The new design is judged on **time to the first Andariel attempt, attempts, kills, deaths, XP/h and gold at the attempt**, per fresh hero, not on "did it reach clvl 18". The old gate made clvl 18 the entry ticket and no 0.1.8 Sorceress reached it (section 1).

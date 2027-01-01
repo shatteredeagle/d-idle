@@ -2,6 +2,8 @@
 
 > status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs the app (step 1). Limits and quota facts: [../research/coderabbit-limits-20261102.md](../research/coderabbit-limits-20261102.md). Tags: V = fetched or run this session (source named), S = secondary, U = unverified.
 
+> Amended 2027-01-01 (Q3, standing 2026-12-23): on our upstream PRs always resolve and respond to CodeRabbit without asking. The 'owner's go' steps below apply to the fork STAGING PR only. UNVERIFIED whether the staging flow was ever run.
+
 Goal: let CodeRabbit review our own work first, so the one upstream PR per bundle arrives already cleaned and spends the maintainer's hourly allowance only once.
 
 ## 0. What was configured and how it was checked

@@ -2,6 +2,8 @@
 
 > status: PLAN, nothing here starts by itself and nothing was run for it. Owner order at 11:05 EST: all worker host load stopped. Tags: V = read in the repo today, S = reported to me in the brief (not re-checked), U = unsure or estimate. Related: `docs/process/night-2026-12-11-commands.md`, `docs/process/worker-capacity.md`, `docs/process/update-drill-neo.md`.
 
+> status: HISTORY (plan of 2026-12-11). The window, load caps and placement rules here are superseded 2027-01-01 (questions 2 and 16). The Neo drill section is done: see update-drill-neo.md.
+
 ## State at the stop (S)
 
 - Stopped, partial: flakes (harden `TestPacingEndToEnd` in `cmd/d2dview`, `TestRegistersAndReregisters` in `internal/dbusmini/sni`; branch `agent/flakes`); Council packaging rebuild (fork branch `didle/council-rounds-pr3` at `bfdd9be9a`, needs rebase on upstream main, rebuild, ship oracle; PR text prepared on `agent/councilfix5`); Opus imbue verification (fork branch `didle/imbue-diff`); next decomposition item `prnext6`.

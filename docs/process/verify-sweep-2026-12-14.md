@@ -1,6 +1,6 @@
 # Verify column sweep, 2026-12-14
 
-> status: current. Owner decision 2026-12-14 (project review, decision 11): admit the Verify debt once, then enforce a daily budget.
+> status: sweep tool current; the daily Verify budget is RETIRED 2027-01-01 (owner, question 7; replaced by docs/process/verify-methods.md and the live-checks policy). `verify_budget.py` stays an optional report, never a gate. Owner decision 2026-12-14 (project review, decision 11) was: admit the Verify debt once, then enforce a daily budget.
 
 Tools: `tools/backlog/verify_sweep.py` (classify, dry run by default) and `tools/backlog/verify_budget.py` (budget advisory). Tests: `python3 -I tools/backlog/test_verify_sweep.py`.
 
@@ -67,7 +67,7 @@ Verify cards: 427
 ## Apply (coordinator or owner, not run by the tool author)
 `python3 -I tools/backlog/verify_sweep.py --apply` then `git diff --stat`, `python3 -I tools/backlog/check.py`, commit. Class c: close by hand after a glance (`backlog task edit <n> -s Done`).
 
-## Daily budget
+## Daily budget (retired 2027-01-01, advisory report only)
 `python3 -I tools/backlog/verify_budget.py` prints the Verify count and how many cards entered and left Verify in the last 24 hours (git log of the `status:` lines on origin/main). It exits 1 when Verify grew and the current branch touches anything outside `docs/`, `backlog/` and `*.md`. Advisory hook for `tools/preflight-local.sh` (owned by another card, so only proposed here), to go before the final `if [ "$fail" = 0 ]` line:
 
     python3 -I tools/backlog/verify_budget.py || echo "WARN: $(basename "$0"): Verify budget (advisory, not a failure)"

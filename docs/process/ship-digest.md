@@ -22,9 +22,9 @@ Deterministic: sorted repo-relative paths and content hashes, no environment, ti
 
 ## Gate check (report-only)
 
-`tools/didle-gate-check.sh` prints a `ship digest:` line. If `release/gates.json` has `ship_digest` and it differs, the line is `WARN ship digest ...` and the exit code is unchanged. `ship_digest_blocking` is `false` (owner decision 2026-12-10: report-only in 0.1.8; flip to `true` for 0.1.9, after which a mismatch blocks a stable tag). `ship_digest` is optional and not set yet: record it next to the evidence of the soaked commit.
+`tools/didle-gate-check.sh` prints a `ship digest:` line. If `release/gates.json` has `ship_digest` and it differs, the line is `WARN ship digest ...` and the exit code is unchanged. As of 2027-01-01 the flag is still false; the flip is due before the first stable tag at or after 0.1.9 (OPEN: the owner may postpone it, no line records that). `ship_digest_blocking` is `false` (owner decision 2026-12-10: report-only in 0.1.8; flip to `true` for 0.1.9, after which a mismatch blocks a stable tag). `ship_digest` is optional and not set yet: record it next to the evidence of the soaked commit.
 
-## Measured values (V, `--digest` run on exported trees)
+## Measured values (V, `--digest` run on exported trees, measured 2026-12-10; re-run `effcfg --digest --short` before quoting)
 
 | commit | ship | code | data |
 |---|---|---|---|

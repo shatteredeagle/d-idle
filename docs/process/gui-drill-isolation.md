@@ -1,6 +1,6 @@
 # GUI drill isolation
 
-Real GUI windows on the worker host (a KDE Wayland desktop that belongs to the owner) must never open or be captured on the owner's session. An agent shell inherits `WAYLAND_DISPLAY`, so a toolkit started from it opens its window on the real desktop (happened once, about 3 minutes).
+(Owner rule 2026-12-10, repeated in the private lab rules.) Real GUI windows on the worker host (a KDE Wayland desktop that belongs to the owner) must never open or be captured on the owner's session. An agent shell inherits `WAYLAND_DISPLAY`, so a toolkit started from it opens its window on the real desktop (happened once, about 3 minutes).
 
 ## Rules
 - Run every GUI program through `tools/guirun.sh`. It starts its own Xvfb on a display number of at least 90 (through `tools/agentrun.sh`, so `tools/agentreap.sh` can stop it, TTL default 3600) and runs the command with a scrubbed environment: only `DISPLAY=:N`, a fresh private `XDG_RUNTIME_DIR`, no `WAYLAND_DISPLAY`, `XAUTHORITY` or session bus.

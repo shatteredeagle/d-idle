@@ -6,7 +6,7 @@ enforced_by: prose
 ---
 # Proposed contract text: m3-merc (merc-policy)
 
-> status: PROPOSED, not in force. Converted at OpenSpec removal stage 3 from the delta spec of card `m3-merc` (git tag `openspec-final`, path `openspec/changes/m3-merc/specs/merc-policy/spec.md`). When the work lands, the branch that implements it folds this text into `docs/contracts/merc-policy.md` and deletes this file. Backlog task: title starts with `m3-merc:`.
+> status: PROPOSED, not in force; read with decisions.md Q11 and Q17 (OPEN), the merc numbers are stale. Converted at OpenSpec removal stage 3 from the delta spec of card `m3-merc` (git tag `openspec-final`, path `openspec/changes/m3-merc/specs/merc-policy/spec.md`). When the work lands, the branch that implements it folds this text into `docs/contracts/merc-policy.md` and deletes this file. Backlog task: title starts with `m3-merc:`.
 
 The MODIFIED block `Revive and stop rule` of the card was dropped: stale, see `docs/process/spec-ledger-resolutions-20261104.md` row 8.
 

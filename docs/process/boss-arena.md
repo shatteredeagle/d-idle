@@ -29,7 +29,7 @@ go run ./cmd/d2scenario bossarena plan -class Paladin -axis level -values 15,17,
 labrun BUILDER --lane long --detach --notify --pull provingground-out -- tools/provingground/bossarena.sh -class Paladin -axis level -values 15,17,19 -gear T10 -merc on -attempts 3
 go run ./cmd/d2scenario bossarena report OUT        # or -json
 ```
-Rules for running: one cell at a time, hidden instance, nice 19, `agentrun.sh --ttl`, hidden, nice 19, any hour (owner 2027-01-01, docs/decisions.md section 2027-01-01; the earlier 23:00 to 07:00 window is superseded).
+Rules for running: one cell at a time, hidden instance, nice 19, `agentrun.sh --ttl`, any hour (owner 2027-01-01, docs/decisions.md section 2027-01-01; the earlier 23:00 to 07:00 window is superseded).
 
 ## Limits and decisions
 

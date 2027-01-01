@@ -9,7 +9,7 @@
 3. The board host holds the ledger (`$D2_PG_LEDGER`, default next to the agent status files) and one ingest command: validate, refuse a line without provenance or setup tag, append under a lock, skip a run id it has. The builder has no credential for the board host (V: none was created for this card; a push needs one), so the board host PULLS: a 10-minute user timer reads every `provingground-out/*/ledger.jsonl` of the last 3 days from the builder and feeds each file to the ingest command (idempotent, a refused file is reported and does not stop the others). A host that does have a credential can set `PG_LEDGER_CMD` in its env file and push as well; both paths are safe together.
 4. The status page `docs/process/proving-ground-status.md` is generated from the ledger by `d2scenario ledger status-doc` (ops wrapper `pg-status-doc.sh`); it is committed like any generated file by `tools/provingground/status_commit.sh` (card pgstatusfresh, below).
 
-## State on 2026-11-21
+## State on 2026-11-21 (historical; for current counts see the header of proving-ground-status.md)
 
 - V: `tools/provingground/pgenv_test.sh` (3 checks) and the ops tests `test_pg_ledger_pull.sh` (pull, idempotent re-pull, a spool without provenance refused and nothing of it written) and `test_pg_ingest.sh`; the pull timer is installed on the board host.
 - U: no scenario has run on the builder since the wiring, so the live ledger holds no line yet and the status page shows no runs. The first builder run is the proof (checklist below). The builder was unreachable by ssh for a long stretch of this session (memory at its cap), so the pull itself has not touched the live builder.
