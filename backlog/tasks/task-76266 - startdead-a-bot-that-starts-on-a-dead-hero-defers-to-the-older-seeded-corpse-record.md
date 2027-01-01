@@ -21,6 +21,11 @@ verified: U
 owns:
   - "internal/bot/death.go"
   - "internal/bot/death_test.go"
+  - "internal/bot/deathlog.go"
+  - "internal/bot/observe.go"
+  - "internal/bot/startdead_test.go"
+result: "merged, not verified live: a start-dead bot writes an unknown-value record (DeathRecord.Unknown) and retrievalDecision defers to the older seeded record; unit-proven on Sorceress and Paladin"
+evidence: "go test -p 1 -run TestStartDead ./internal/bot; before the fix the decision was ok=false why=corpse skipped (nothing on it) with value 0, pos 0,0"
 exclusive: []
 contracts: []
 ---
@@ -33,6 +38,6 @@ Read: observe.go recordDeath builds from the last living snapshot; a start-dead 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a first snapshot that is already dead writes a death record marked unknown-value (no last living snapshot) and retrievalDecision defers to the older record holding the gear instead of refusing on value 0
-- [ ] #2 unit test on two builds proves it (first snapshot dead in area 4 plus an older seeded record value 1500)
+- [x] #1 a first snapshot that is already dead writes a death record marked unknown-value (no last living snapshot) and retrievalDecision defers to the older record holding the gear instead of refusing on value 0
+- [x] #2 unit test on two builds proves it (first snapshot dead in area 4 plus an older seeded record value 1500)
 <!-- AC:END -->

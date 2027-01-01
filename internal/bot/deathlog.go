@@ -145,7 +145,7 @@ func (l *deathLog) gearCorpse(min int, since, skip time.Time) *DeathRecord {
 		if r.Time.Before(since) {
 			break
 		}
-		if r.Time.Equal(skip) || r.Retrieved || r.CorpseValue < min || r.Why == whyRetrievalFailed || r.Why == whySecondDeath {
+		if r.Time.Equal(skip) || r.Unknown || r.Retrieved || r.CorpseValue < min || r.Why == whyRetrievalFailed || r.Why == whySecondDeath {
 			continue
 		}
 		return r
@@ -160,6 +160,9 @@ func (l *deathLog) since(t time.Time, area int) int {
 		r := l.Records[i]
 		if r.Time.Before(t) {
 			break
+		}
+		if r.Unknown { // not a death the bot suffered: never part of a spiral count
+			continue
 		}
 		if area == 0 || r.Area == area {
 			n++
