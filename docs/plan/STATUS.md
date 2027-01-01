@@ -428,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe2c8fc6f1 01-01 04:29 `Merge agent/d2botcpu2: Merge branch 'main' into d2botcpu2` (d2botcpu2)
+- 6d28f43c49 01-01 04:26 `Merge branch 'main' into d2botcpu2` (-)
 - a602346cad 01-01 04:18 `Merge agent/corpsecards: Merge branch 'main' into corpsecards` (corpsecards)
 - 549fd6570e 01-01 04:15 `Merge branch 'main' into corpsecards` (-)
 - cc99e33aee 01-01 01:59 `Merge agent/lab-cards-2027-01-01: pairrace: result and partial reason (card only)` (lab-cards-2027-01-01)
@@ -436,6 +438,4 @@
 - 8817c5cf87 01-01 01:23 `Merge agent/startdead: corpserestart: card result and partial marker (card only)` (startdead)
 - 01cbc4fe90 01-01 00:41 `Merge remote-tracking branch 'origin/main' into agent/startdead` (-)
 - 671387f183 01-01 00:05 `Merge agent/corpsebody2: Merge branch 'main' into corpsebody2` (corpsebody2)
-- 8028e2cdfc 01-01 00:02 `Merge branch 'main' into corpsebody2` (-)
-- 3d6d7651a9 12-31 23:29 `Merge agent/crowdtripdec: Merge branch 'main' into crowdtripdec` (crowdtripdec)
 <!-- statusgen:end -->
