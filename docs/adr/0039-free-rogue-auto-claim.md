@@ -1,9 +1,11 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-14
 decision-makers: user
 ---
 # 0039: The free Rogue is claimed by the untended hero
+
+> Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner popup 2026-12-14, review decision 15). Was `proposed`.
 
 Source: owner popup 2026-12-14 on the whole-project review, decision 15 (V, memory d2-project-review-decisions-2026-12-14). Amends [ADR 0036](0036-idle-vs-play-balance.md) item 1 (clarified) and the 2026-12-10 mercplayer card as implemented.
 

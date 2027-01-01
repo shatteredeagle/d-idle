@@ -1,9 +1,11 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-14
 decision-makers: user
 ---
 # 0044: Lanes, first revision: work is split by path into session lanes
+
+> Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner decision 2026-12-14 and the ui pilot GO of 2026-12-17). Was `proposed`.
 
 > Amended 2026-12-20 by [ADR 0045](0045-bot-lane-split.md): the bot lane splits into bot (campaign and orchestration) and hero (combat and economy).
 

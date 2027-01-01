@@ -1,9 +1,11 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-13
 decision-makers: user
 ---
 # 0043: UI CPU gate while the live video plays
+
+> Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner popup 2026-12-13). Was `proposed`.
 
 Source: owner popup 2026-12-13 (V, memory d2-ui-principles-adoption, section "CPU gate decision"). Amends [ADR 0038](0038-flutter-second-toolchain.md) item 6.
 

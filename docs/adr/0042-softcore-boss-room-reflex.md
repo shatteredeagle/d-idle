@@ -1,9 +1,11 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-14
 decision-makers: user
 ---
 # 0042: Softcore boss-room reflex: potion, portal, then accept the death
+
+> Accepted 2027-01-01 by the owner in the decision review (source of the decision: owner popup 2026-12-14, review decision 6). Was `proposed`.
 
 Source: owner popup 2026-12-14, review decision 6 (V, memory d2-project-review-decisions-2026-12-14). Applies [ADR 0035](0035-one-system-mode-keyed-variables.md) (one system, mode-keyed variables).
 

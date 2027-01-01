@@ -5,6 +5,8 @@ decision-makers: user (popup, Fable review 2026-11-19)
 ---
 # 0024: Ladder-only runewords enabled in d.idle mode
 
+> Amended 2027-01-01 (owner, decision review): ladder runewords are ON everywhere, including gates and fidelity differentials; the text below that keeps gates and fidelity runs vanilla is superseded. The 2026-12-17 pins and baselines need a second look (UNVERIFIED which of them ran vanilla). See docs/decisions.md, section 2027-01-01.
+
 Source: user popup, 2026-11-19, on the Fable design review ([06-roadmap](../design/fable-review-2026-11-19/06-roadmap.md) section 7). Builds on [ADR 0020](0020-proving-ground-and-stat-skill-agency.md), which listed this question as open.
 
 ## Context
