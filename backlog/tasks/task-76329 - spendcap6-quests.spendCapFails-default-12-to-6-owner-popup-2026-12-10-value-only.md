@@ -24,6 +24,7 @@ owns:
   - "internal/env/tuning_quests.go"
   - "internal/env/spendcap_test.go"
   - "docs/knobs.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
