@@ -23,4 +23,4 @@ Source: owner popup 2026-12-14 on the whole-project review, decision 15 (V, memo
 - Implemented by branch agent/earned-rogue and agent/earned-rogue2 (V: merged on main; `internal/bot/leveling.go` `rogueClaimStep` no longer waits on `merc.auto`, test `TestRogueClaimRunsEvenWhenMercAutoIsOff`).
 - The `merc_hire` row (V `cmd/d2bot/mercrows.go`, `internal/bot/mercclaim.go` `MercClaimOffer`) is still produced while the Rogue is claimable and unclaimed; the claim runs by itself, so the row is a short window and `Take her` stays a valid earlier claim.
 - Docs and `release/features.json` carry the stale-line fixes of the decisions-apply card.
-- Amends: ADR 0036 item 1 (clarified), the 2026-12-10 mercplayer note.
+- Amends: ADR 0036 item 1 (clarified), the 2026-12-10 mercplayer note; clarifies ADR 0006 (the claim of the free Rogue; paid hire and revive stay the player's).

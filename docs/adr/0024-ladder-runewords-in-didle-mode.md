@@ -15,9 +15,13 @@ Ladder-only runewords (Spirit, Insight and more) are part of normal play for the
 
 ## Decision
 
+> (SUPERSEDED 2027-01-01, see the banner above: the sentence that keeps gates and fidelity runs vanilla.)
+
 They are enabled in d.idle mode as a visible rule in the fork. Gates and fidelity runs stay vanilla.
 
 ## Consequences
+
+> (SUPERSEDED 2027-01-01, see the banner above: the line that switches runewords off for gates, soaks and fidelity differentials.)
 
 - The rule is a flag in the fork, shown to the player, off for gates, soaks and fidelity differentials.
 - Build files may use these runewords only in d.idle mode; a gate scenario must not depend on them.

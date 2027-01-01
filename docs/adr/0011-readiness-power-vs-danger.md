@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; amended 2026-11-25 (legacyWall); the fixed floors and merc revive numbers are superseded by later owner lines (2026-12-04, 12-08, 12-17, 12-21, 12-23), the power versus danger direction and the keeper or throwaway merc rule stand; the 2026-12-17 revive relaxation is an OPEN owner point (decisions.md audit Q17)
 date: 2026-10-31
 decision-makers: user (grill 0003)
 ---

@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
 
+> Amendments accepted: [ADR 0039](0039-free-rogue-auto-claim.md) (item 1, accepted 2027-01-01), [ADR 0040](0040-quest-auto-start-at-andariel.md) (item 5, accepted 2026-12-27), [ADR 0046](0046-unlock-ladder-and-metaprogression.md) (items 5 and 6, accepted 2026-12-27); [ADR 0041](0041-play-time-cap-ab.md) (item 6) is superseded. Item 6 value now: 30 minutes, raised by boss feats (ADR 0046 item 4; `data/playcap/playcap.json`, V by the audit).
+
 Source: owner, grill 0006 on 2026-12-09 ([prebrief](../grills/0006-idle-vs-play-balance/prebrief.md), [outcome](../grills/0006-idle-vs-play-balance/outcome.md)). Tags: V = read in a repo file, D = a decision of the user (date given), U = unverified.
 
 Amended (proposed, 2026-12-14) by [ADR 0039](0039-free-rogue-auto-claim.md) (item 1: the free Rogue is claimed by the untended hero; paid hire and revive stay the player's), [ADR 0040](0040-quest-auto-start-at-andariel.md) (item 5: quest auto-start unlocks at the Andariel kill on Normal) and [ADR 0041](0041-play-time-cap-ab.md) (item 6: play-time cap A/B in the tester evening).

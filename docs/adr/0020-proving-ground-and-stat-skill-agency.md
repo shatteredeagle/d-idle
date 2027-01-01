@@ -1,5 +1,5 @@
 ---
-status: accepted (Q4, Q5, Q7, Q13 since decided in 0021 to 0024); item 2 respec line amended by 0032 (auto-respec with a locked build and Auto-spend on)
+status: accepted (Q4, Q5, Q7, Q13 since decided in 0021 to 0024); item 2 respec line amended by 0032 (auto-respec with a locked build and Auto-spend on); item 2 also amended by 0034 (item 3, Auto-spend for plan players, bank and ask retired); amended 2026-11-25 (report-only incident tier)
 date: 2026-11-19
 decision-makers: user (popup answers on the Fable design review, 2026-11-19)
 ---
@@ -38,7 +38,7 @@ Source: user decision 2026-11-25 (popup) on the Fable logic review, [section 5.3
 - Tier status: REPORT-ONLY. Tools and the report only; it is NOT in the merge gate. Moving it into the gate needs a later owner decision once its rows have run green for a stretch.
 - Item 1's wording "bot changes stop merging without a green scenario" is unchanged as the aim; this amendment is the first real step toward it.
 
-## Open (not decided; do not treat as settled)
+## Open at the time (Q4, Q5, Q7, Q13 have since been decided in 0024, 0022, 0023, 0021; the Codex pacing layer is superseded by the 2026-11-30 skills-never-locked line)
 
 - Q4: ladder-only runewords (Spirit, Insight and more) in d.idle mode, or vanilla.
 - Q5: what the hero may know (level room layout read verb, "reads never make a run CHEATED").

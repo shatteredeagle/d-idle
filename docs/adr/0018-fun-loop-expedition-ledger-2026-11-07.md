@@ -1,5 +1,5 @@
 ---
-status: accepted, amended by ADR 0020 (2026-11-19: item 6, the player spends every skill point)
+status: accepted, amended by ADR 0020 (2026-11-19: item 6, the player spends every skill point); item 6 amended 2026-11-19 by 0020 and again 2026-11-30 (skills never locked); item 3 amended by 0036; tally currency retired by 0046
 date: 2026-11-07
 decision-makers: user (popup answers on docs/research/fun-ideas.md, 2026-11-07)
 ---

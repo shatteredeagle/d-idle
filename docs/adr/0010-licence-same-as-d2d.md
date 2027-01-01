@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; the fork is also on the public GitHub fork (0003 amendment 2026-11-07); patches still never enter this repo
 date: 2026-10-30
 decision-makers: user, coordinator
 ---

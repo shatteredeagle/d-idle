@@ -318,7 +318,7 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
 **SOLID**:
-A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`.
+A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`. Since 2027-01-01 (owner, audit answer Q8) kit-solid does NOT speak for G1 or the release check, which count Earned only; kit-solid speaks for the smoke bar and arena readiness only.
 
 ### Agents and process
 
@@ -501,7 +501,7 @@ the list in ADR 0016 of set-aside ideas, opened only if the user says the game i
 The per-character currency: a stackable custom item (registry id `mark`) the hero carries; d.idle mode only. Carried marks can be lost with the hero; banking turns them into **Tally**. `docs/research/metacurrency-design.md`.
 
 **Tally**:
-The account-wide currency (registry id `tally`): banked worth in an append-only ledger per profile ("account" means per profile). Never lost; spent on ladder upgrades. See **Mark**, **Bank**.
+(RETIRED by ADR 0046, 2026-12-27; history only.) The account-wide currency (registry id `tally`): banked worth in an append-only ledger per profile ("account" means per profile). Never lost; spent on ladder upgrades. See **Mark**, **Bank**.
 
 **Bank**:
 The town action that removes a stack of marks (a cube recipe at first) and credits the observed loss to the Tally ledger.
@@ -565,7 +565,7 @@ scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates 
 the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
 
 **CHEATED** (redefined 2027-01-01, owner):
-a run that counts for nothing because it was tampered (a gameplay write after the start, or the write count unknown), or its setup is impossible, or its setup handed over the quantity under test. A generated, realistic setup on a clean run is not CHEATED. The original run-integrity meaning is ADR 0014; the setup split is in docs/decisions.md, section 2027-01-01.
+a run that counts for nothing because it was tampered (a gameplay write after the start, or the write count unknown), or its setup is impossible, or its setup handed over the quantity under test. A generated, realistic setup on a clean run is not CHEATED. The original run-integrity meaning is ADR 0014; the setup split is in docs/decisions.md, section 2027-01-01. A run whose write count is unknown, or that has no `runstart` marker, is tampered. Older texts that say "uncheated" (ADR 0015, 0016, Done means) mean Earned: a clean run on an earned setup.
 
 **Generated** (setup class, 2027-01-01, owner):
 a hero whose setup was written by setup verbs and passes the mechanical realism check (legit audit, `herokit.py validate`, the ADR 0033 gear tier). On a clean run it is evidence for what its scenario measures, except a quantity the setup itself handed over (generated gold cannot speak about economy). Setup classes: fresh, played, generated, impossible. `docs/process/test-heroes.md`.
@@ -573,11 +573,14 @@ a hero whose setup was written by setup verbs and passes the mechanical realism 
 **Tampered** (run integrity, 2027-01-01, owner):
 a run with any gameplay write after the start, or with an unknown write count. Its opposite is a clean run. A tampered run is CHEATED and counts for nothing.
 
+**Setup class mapping** (2027-01-01, owner, audit answer Q24):
+provenance classes of docs/process/test-heroes.md map to setup classes once: played-clone and lab-played are "played"; created splits into "fresh" (normal creation, no writes), "generated" (setup writes that pass the realism check) or "impossible". Ledger tags: EARNED for fresh and played, SETUP-EQUIPPED for a fixed gear tier, CHEATED for impossible or tampered, the code tags every pre write CHEATED until the lane-lab split card lands.
+
 **Unverified**:
 the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
 
 **Verified**:
-the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`.
+the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`. Since 2027-01-01 it also covers a clean run on a generated setup, shown as "Verified" with the setup named (audit answer Q1f).
 
 **Earned**:
 the run label (play) for a clean run on a fresh hero or an EARNED-chain save, no premade item set, items only from play, and the bot equips by a scored comparison (`resource.gearDecisions` and `leveler.gearScore`). Measures overall balance and human-like timings; reported with intervals; the standalone-app claim also needs it. `docs/process/run-labels.md`.

@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; clarified by 0039 (2027-01-01, the untended hero claims her, paid hire and revive stay the player); merc.enabled now defaults on (docs/knobs.md)
 date: 2026-10-30
 decision-makers: user (decisions made in conversation), coordinator
 ---
