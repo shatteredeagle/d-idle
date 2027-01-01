@@ -15,19 +15,23 @@ const PGHistory = 30
 // PGRun is one run of a cell's history. Flip marks a verdict or D1 change against the previous run of the same seed on
 // the same binaries (a flake event, design 2.7); a binary change is not a flip.
 type PGRun struct {
-	Run       string `json:"run"`
-	Seed      int64  `json:"seed"`
-	Verdict   string `json:"verdict"`
-	Reason    string `json:"reason,omitempty"`
-	Setup     string `json:"setup"`
-	D1        string `json:"d1,omitempty"`
-	BotCommit string `json:"bot_commit"`
-	BotDirty  bool   `json:"bot_dirty,omitempty"`
-	Host      string `json:"host"`
-	Event     string `json:"event"`
-	Branch    string `json:"branch,omitempty"`
-	Started   string `json:"started"`
-	Flip      bool   `json:"flip,omitempty"`
+	Run     string `json:"run"`
+	Seed    int64  `json:"seed"`
+	Verdict string `json:"verdict"`
+	Reason  string `json:"reason,omitempty"`
+	Setup   string `json:"setup"`
+	// SetupClass and Integrity answer two separate questions (owner decision 2027-01-01): how the starting state came
+	// about, and whether the run kept the rules after the start. See SetupClassOf and IntegrityOf.
+	SetupClass string `json:"setup_class"`
+	Integrity  string `json:"integrity"`
+	D1         string `json:"d1,omitempty"`
+	BotCommit  string `json:"bot_commit"`
+	BotDirty   bool   `json:"bot_dirty,omitempty"`
+	Host       string `json:"host"`
+	Event      string `json:"event"`
+	Branch     string `json:"branch,omitempty"`
+	Started    string `json:"started"`
+	Flip       bool   `json:"flip,omitempty"`
 }
 
 // PGCell is one scenario and class of the grid: the latest run, the derived stability (rolled up over its seeds), the
@@ -44,14 +48,80 @@ type PGCell struct {
 	Runs    int    `json:"runs"`
 	Blocked int    `json:"blocked"` // BLOCKED runs among Runs: reported, never stability evidence
 	Flips   int    `json:"flips"`
-	// CheatedOnly: the cell has judged runs and every one is CHEATED or IMPOSSIBLE, so it cannot count toward stable
-	// (mechanics evidence only). BLOCKED runs are not judged and do not decide it.
-	CheatedOnly bool    `json:"cheated_only,omitempty"`
-	History     []PGRun `json:"history"`
+	// MechanicsOnly: the cell has judged runs and every one is mechanics-only (setup class impossible or an integrity
+	// failure), so none of them counts toward stable. A generated or unclassified setup never makes a run mechanics-only.
+	// BLOCKED runs are not judged and do not decide it.
+	MechanicsOnly bool    `json:"mechanics_only,omitempty"`
+	History       []PGRun `json:"history"`
 }
 
-// CheatedOnlyFlag is the marker text the status page shows on a cheated-only row.
-const CheatedOnlyFlag = "cheated-only: cannot count toward stable"
+// Setup classes (owner decision 2027-01-01: CHEATED is split into setup realism and run integrity; a realistic generated
+// setup is evidence within the scenario's scope).
+const (
+	ClassFresh        = "fresh"
+	ClassPlayed       = "played"
+	ClassGenerated    = "generated"
+	ClassImpossible   = "impossible"
+	ClassUnclassified = "unclassified"
+)
+
+// Run integrity words.
+const (
+	IntegrityClean   = "clean"   // writes_after_start is 0
+	IntegrityFailed  = "failed"  // a gameplay write after the run start
+	IntegrityUnknown = "unknown" // the ledger line has no writes count
+)
+
+// SetupClassTagPrefix starts the setup tag the scenario side will write once the tag split lands (lab card):
+// setup_class=fresh|played|generated|impossible. It wins over the mapping of the old tags.
+const SetupClassTagPrefix = "setup_class="
+
+// SetupClassOf maps a ledger line to a setup class, conservatively. Mapping of today's tags (ledger.go SetupTag):
+//   - setup_class=<fresh|played|generated|impossible> tag: taken as written (the future tag);
+//   - IMPOSSIBLE: impossible;
+//   - EARNED (zero setup writes, reached by play): played (a fresh character is the degenerate case, the old tag cannot
+//     tell them apart, so the future tag is the only source of "fresh");
+//   - SETUP, SETUP-ONLY, SETUP-EQUIPPED (fixed gear tier, ADR 0033), SETUP-GATE (gate profile): generated, a declared
+//     setup written before the start;
+//   - CHEATED: unclassified (it used to mix realistic generated setups with warped or hand-set states; the tag cannot
+//     tell which), as are UNBUILT and anything else.
+func SetupClassOf(setup string, tags []string) string {
+	for _, t := range tags {
+		if v, ok := strings.CutPrefix(strings.ToLower(strings.TrimSpace(t)), SetupClassTagPrefix); ok {
+			switch v {
+			case ClassFresh, ClassPlayed, ClassGenerated, ClassImpossible:
+				return v
+			}
+		}
+	}
+	switch setup {
+	case SetupImpossible:
+		return ClassImpossible
+	case SetupEarned:
+		return ClassPlayed
+	case SetupSetup, SetupEquipped, SetupGate:
+		return ClassGenerated
+	}
+	return ClassUnclassified
+}
+
+// IntegrityOf is the run integrity from the writes-after-start count of the ledger line. A CHEATED, SETUP-EQUIPPED or
+// SETUP-GATE line that was demoted because of a write after the start (NewLedgerRecord) carries that count, so it shows
+// failed; an old line without the count is unknown, never assumed clean.
+func IntegrityOf(writes *int) string {
+	switch {
+	case writes == nil:
+		return IntegrityUnknown
+	case *writes > 0:
+		return IntegrityFailed
+	}
+	return IntegrityClean
+}
+
+// MechanicsOnlyRun: only an impossible setup or an integrity failure keeps a run from counting toward stable.
+func MechanicsOnlyRun(class, integrity string) bool {
+	return class == ClassImpossible || integrity == IntegrityFailed
+}
 
 // Page states beside the stability words.
 const (
@@ -102,7 +172,7 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 	prev := map[StabilityKey]LedgerRecord{}
 	broken := map[pgKey]bool{}
 	judged := map[pgKey]int{}
-	cheated := map[pgKey]int{}
+	mechOnly := map[pgKey]int{}
 	newest := ""
 	for _, r := range ord {
 		if r.Started > newest {
@@ -114,7 +184,7 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 			c = &PGCell{Scenario: r.Scenario, Class: r.Class, Tier: tiers.Tiers[r.Scenario].Tier}
 			cells[pk] = c
 		}
-		run := PGRun{Run: r.Run, Seed: r.Seed, Verdict: r.Verdict, Reason: r.Reason, Setup: r.Setup, D1: r.D1, BotCommit: r.BotCommit,
+		run := PGRun{Run: r.Run, Seed: r.Seed, Verdict: r.Verdict, Reason: r.Reason, Setup: r.Setup, SetupClass: SetupClassOf(r.Setup, r.SetupTags), Integrity: IntegrityOf(r.WritesN), D1: r.D1, BotCommit: r.BotCommit,
 			BotDirty: r.BotDirty, Host: r.Host, Event: r.Event, Branch: r.Branch, Started: r.Started}
 		sk := StabilityKey{r.Scenario, r.Class, r.Seed}
 		if p, ok := prev[sk]; ok && counted(p) && counted(r) && sameBot(p, r) && p.D2DSHA256 == r.D2DSHA256 &&
@@ -127,8 +197,8 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 		}
 		if r.Verdict != Blocked {
 			judged[pk]++
-			if r.Setup == SetupCheated || r.Setup == SetupImpossible {
-				cheated[pk]++
+			if MechanicsOnlyRun(run.SetupClass, run.Integrity) {
+				mechOnly[pk]++
 			}
 		}
 		if r.Verdict == Blocked {
@@ -142,7 +212,7 @@ func BuildPGPage(recs []LedgerRecord, rels []Release, tiers TierFile, branch str
 	page := PGPage{Version: PGPageVersion, Branch: branch, Newest: newest, Cells: make([]PGCell, 0, len(cells))}
 	for pk, c := range cells {
 		c.Stability = stab[pk]
-		c.CheatedOnly = judged[pk] > 0 && judged[pk] == cheated[pk]
+		c.MechanicsOnly = judged[pk] > 0 && judged[pk] == mechOnly[pk]
 		if c.Stability == "" {
 			c.Stability = StabilityCandidate
 		}
@@ -230,11 +300,13 @@ func PGStatusDoc(p PGPage) string {
 	default:
 		fmt.Fprintf(&b, "Branch filter: `%s`.\n\n", p.Branch)
 	}
-	nBlocked, nBroken, nCheated := 0, 0, 0
+	nBlocked, nBroken, nMech := 0, 0, 0
+	classes := map[string]int{}
 	for _, c := range p.Cells {
-		if c.CheatedOnly {
-			nCheated++
+		if c.MechanicsOnly {
+			nMech++
 		}
+		classes[c.Latest.SetupClass]++
 		switch c.State {
 		case PGBroken:
 			nBroken++
@@ -247,9 +319,10 @@ func PGStatusDoc(p PGPage) string {
 	if p.Newest != "" {
 		fmt.Fprintf(&b, "Newest run in this view: %s (from the ledger; if this date is old, the ledger or the regeneration stopped, see docs/process/pg-ledger-ops.md).\n\n", strings.SplitN(p.Newest, "T", 2)[0])
 	}
-	fmt.Fprintf(&b, "Cheated-only rows: %d of %d (every judged run is CHEATED or IMPOSSIBLE; `flag` says \"%s\").\n\n", nCheated, len(p.Cells), CheatedOnlyFlag)
-	b.WriteString("Only a `stable` scenario with a tier other than `none` may gate. `state` is the stability, or `blocked` when the latest run is BLOCKED (not judged), or `broken` when that run follows a GREEN one of the same seed. BLOCKED runs are counted in `blocked` and are never stability evidence. The streak of the stability rule keys on the bot binary hash and the d2d hash, not on the commit. CHEATED and IMPOSSIBLE rows are mechanics evidence only. SETUP-EQUIPPED rows (the fixed gear tier of ADR 0033, `gear_tier=` in the setup tags) are reported as \"kills X wearing the fixed <class>/T<n> kit (setup-equipped)\", never as uncheated, and never speak for a release. `flips` counts same-binary verdict or assertion-digest changes of one seed (flake events).\n\n")
-	b.WriteString("| scenario | class | tier | state | stability | verdict | setup | runs | blocked | flips | D1 | bot | branch | host | latest run | flag |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+	fmt.Fprintf(&b, "Setup class of the latest run per row: fresh %d, played %d, generated %d, impossible %d, unclassified %d. Mechanics-only rows: %d of %d (every judged run is `impossible` or has an integrity failure).\n\n",
+		classes[ClassFresh], classes[ClassPlayed], classes[ClassGenerated], classes[ClassImpossible], classes[ClassUnclassified], nMech, len(p.Cells))
+	b.WriteString("Only a `stable` scenario with a tier other than `none` may gate. `state` is the stability, or `blocked` when the latest run is BLOCKED (not judged), or `broken` when that run follows a GREEN one of the same seed. BLOCKED runs are counted in `blocked` and are never stability evidence. The streak of the stability rule keys on the bot binary hash and the d2d hash, not on the commit. `setup class` (how the start came about: fresh, played, generated, impossible, or unclassified when the ledger tag cannot tell; mapping in docs/process/pg-ledger-ops.md) and `integrity` (clean, failed = a gameplay write after the run start, unknown = the line has no count) are separate. A generated setup is evidence within the scenario scope and counts toward stable; only `impossible` or a failed integrity makes a run mechanics-only. The raw ledger tag stays in `setup`. SETUP-EQUIPPED rows (the fixed gear tier of ADR 0033, `gear_tier=` in the setup tags) are reported as \"kills X wearing the fixed <class>/T<n> kit (setup-equipped)\", never as uncheated, and never speak for a release. `flips` counts same-binary verdict or assertion-digest changes of one seed (flake events).\n\n")
+	b.WriteString("| scenario | class | tier | state | stability | verdict | setup | setup class | integrity | runs | blocked | flips | D1 | bot | branch | host | latest run |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 	for _, c := range p.Cells {
 		r := c.Latest
 		bot := r.BotCommit
@@ -260,15 +333,11 @@ func PGStatusDoc(p PGPage) string {
 		if tier == "" {
 			tier = "?"
 		}
-		flag := ""
-		if c.CheatedOnly {
-			flag = CheatedOnlyFlag
-		}
-		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s | %s | %d | %d | %d | %s | %s | %s | %s | %s | %s |\n", c.Scenario, c.Class, tier, c.State, c.Stability,
-			r.Verdict, r.Setup, c.Runs, c.Blocked, c.Flips, r.D1, bot, r.Branch, r.Host, r.Run, flag)
+		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s | %s | %s | %s | %d | %d | %d | %s | %s | %s | %s | %s |\n", c.Scenario, c.Class, tier, c.State, c.Stability,
+			r.Verdict, r.Setup, r.SetupClass, r.Integrity, c.Runs, c.Blocked, c.Flips, r.D1, bot, r.Branch, r.Host, r.Run)
 	}
 	if len(p.Cells) == 0 {
-		b.WriteString("| (no runs recorded) | | | | | | | | | | | | | | | |\n")
+		b.WriteString("| (no runs recorded) | | | | | | | | | | | | | | | | |\n")
 	}
 	return b.String()
 }

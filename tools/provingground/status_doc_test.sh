@@ -8,9 +8,9 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 line() { # scenario class seed setup verdict started
 	printf '{"v":1,"run":"j%s/%s/%s/%s","scenario":"%s","class":"%s","seed":%s,"stability":"candidate","verdict":"%s","setup":"%s","bot_commit":"a","d2d_sha256":"b","host":"builder","virtual_min":1,"wall_s":1,"event":"nightly","branch":"main","started":"%s"}\n' "$6" "$1" "$2" "$3" "$1" "$2" "$3" "$5" "$4" "$6"
 }
-{ line a.cheated Paladin 11 CHEATED GREEN 2027-01-02T01:00:00Z
+{ line a.cheated Paladin 11 IMPOSSIBLE GREEN 2027-01-02T01:00:00Z
   line a.cheated Paladin 11 IMPOSSIBLE RED 2027-01-02T02:00:00Z
-  line a.mixed Paladin 11 CHEATED GREEN 2027-01-02T01:00:00Z
+  line a.mixed Paladin 11 IMPOSSIBLE GREEN 2027-01-02T01:00:00Z
   line a.mixed Paladin 11 SETUP GREEN 2027-01-02T02:00:00Z; } >"$t/ledger.jsonl"
 # a throwaway repo with copies of the two scripts and the tiers file (the scripts find the repo from their own path)
 r="$t/repo"; mkdir -p "$r/tools/provingground/scenarios" "$r/docs/process"
@@ -23,9 +23,10 @@ tools/provingground/status_commit.sh "$t/ledger.jsonl" >"$t/out1" || fail "first
 grep -q 'committed' "$t/out1" || fail "first run made no commit: $(cat "$t/out1")"
 doc=docs/process/proving-ground-status.md
 grep -q 'Newest run in this view: 2027-01-02' "$doc" || fail "newest date missing"
-grep -q 'Cheated-only rows: 1 of 2' "$doc" || fail "cheated-only count"
-[ "$(grep -c 'cheated-only: cannot count toward stable |$' "$doc")" = 1 ] || fail "exactly one flagged row"
-grep '^| a.cheated ' "$doc" | grep -q 'cheated-only: cannot count toward stable |$' || fail "flag on the wrong row"
+grep -q 'Mechanics-only rows: 1 of 2' "$doc" || fail "mechanics-only count"
+! grep -q 'cheated-only' "$doc" || fail "old cheated-only flag still on the page"
+grep '^| a.cheated ' "$doc" | grep -q '| IMPOSSIBLE | impossible | unknown |' || fail "setup class / integrity of the impossible row"
+grep '^| a.mixed ' "$doc" | grep -q '| SETUP | generated | unknown |' || fail "setup class of the generated row"
 git log -1 --format=%s | grep -q 'newest ledger run 2027-01-02' || fail "commit message"
 tools/provingground/status_commit.sh "$t/ledger.jsonl" >"$t/out2"
 grep -q 'unchanged' "$t/out2" || fail "second run must not commit: $(cat "$t/out2")"
