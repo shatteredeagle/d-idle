@@ -129,6 +129,7 @@ Gap references are `file:line` in the upstream repo at `2a04c18e` (V in `gaps.js
 ### 7. mon_specials (1.10, 6 h)
 - `rules/uniques.hpp` 8 verified / 29 ported. Listed: `uniques.hpp:62` (fast/teleport picks untraced), `uniques.hpp:238` (at most two immunities skipped, `005a1370`), `uniques.hpp:282`, `uniques.hpp:141`, `fight.hpp:975` (published immunity rule), `fight.cpp:98` (one curse, one other state). Todo: thief and act-boss death mods untraced.
   - UPDATE umoddeath: `uniques.hpp:62` clean (S); `:141` display only; `:238` pointer stale (drifted), `:282` boss auras U. The todo "thief and act-boss death mods untraced" is closed, see the todo 26 update above. [source docs/research/unique-mods-thief-bossdeath-trace.md; S/U as tagged]
+  - UPDATE bossaura: `:282` boss auras: "table V run (decomp50), d2d rows match; pick RNG and minion skip U; no PR candidate (bossaura)"; the apply site moved to `ai.cpp` near line 4188. [source docs/research/boss-aura-mods-trace.md; table V run (S, earlier trace), d2d side V read, pick RNG and minion skip U]
 - Ours: no spawn-rate measurement for uniques or champions on either side.
 
 ### 8. hit_recovery (1.00, 3 h)
