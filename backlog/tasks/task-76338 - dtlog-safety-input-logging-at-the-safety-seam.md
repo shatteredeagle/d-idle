@@ -32,6 +32,10 @@ owns:
   - "internal/combat/fighter.go"
 exclusive: []
 contracts: []
+result: "Partial (log only, merged-not-verified-live). The `combat decision` line carries `input=` (zero-stripped JSON of every SafetyInput field except Tune) and `tune=` (hash of the input's own Tune; the harness tune differs because safety() derives it from profile rule and band). SafetyInput fields exact: 8 -> 25 exact + Tune by hash. Line size measured on the test line: 293 -> 683 bytes (time prefix included), rate limited to 1 line per action per second. Added post-Decide attrs (portal_backoff, pack_backoff, curse, pack_hp, pack_rv), lines for the curse-retreat, potion-policy and soft-no-leave stages (same line type), and one rule=none line on each change to none. Open for AC1: the rule id returned by the function itself (needs the decideBase refactor, the owner-function card) and the merc state (mercchurn removed the merc rule: AC text should drop it). Files: internal/combat/decisionlog.go, decisionlog_test.go, safety.go (json tag), fighter.go (two fields, four call sites)."
+evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat ok; TestDecisionLineInputRoundTrip, TestSafetyInputEncodeAllFields, TestDecisionLineNoneAndSize"
+partial: true
+partial_reason: "AC1 open: the rule id needs the decideBase refactor (owner-function card) and the card text still lists the merc state (rule removed by mercchurn); AC3 is the lab dtpairrows proof"
 ---
 
 ## Description
@@ -48,5 +52,3 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 - [x] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
 <!-- AC:END -->
 
-result: "Partial (log only, merged-not-verified-live). The `combat decision` line carries `input=` (zero-stripped JSON of every SafetyInput field except Tune) and `tune=` (hash of the input's own Tune; the harness tune differs because safety() derives it from profile rule and band). SafetyInput fields exact: 8 -> 25 exact + Tune by hash. Line size measured on the test line: 293 -> 683 bytes (time prefix included), rate limited to 1 line per action per second. Added post-Decide attrs (portal_backoff, pack_backoff, curse, pack_hp, pack_rv), lines for the curse-retreat, potion-policy and soft-no-leave stages (same line type), and one rule=none line on each change to none. Open for AC1: the rule id returned by the function itself (needs the decideBase refactor, the owner-function card) and the merc state (mercchurn removed the merc rule: AC text should drop it). Files: internal/combat/decisionlog.go, decisionlog_test.go, safety.go (json tag), fighter.go (two fields, four call sites)."
-evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat ok; TestDecisionLineInputRoundTrip, TestSafetyInputEncodeAllFields, TestDecisionLineNoneAndSize"
