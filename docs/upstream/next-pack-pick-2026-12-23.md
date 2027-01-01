@@ -33,7 +33,7 @@ Value caveat (S, `timedstate-d4-gate.md`): the Barbarian is frozen and no bot pr
 |---|---|---|---|
 | 2 | P12 hire list, Asheara roll order (`pr-hire-list-evidence-pack.md`, task-75556) | no deviation expected (hirepack assessment, `docs/upstream/hirepack-assessment-2026-12-23.md`, needs agent/hirepack merged first) | none unless the parked E1 check shows otherwise |
 | 3 | Death-corpse D2: the 75 percent step (`FUN_0057f700`, `0x57f81c..0x57f86c`; d2d `told x 75 / 100`, game.exe `(told / 100) x 75` above 1,048,576, clvl 60 and up) | no differential, no branch (inventory section 5, V read) | an emulator oracle for the step, a fix, the 100,000-case run, verifier; trivial value above clvl 60 |
-| 4 | Shrine row roll D4 (`FUN_0054f9d0`; `fid/shrine-roll-oracle-r1`) | oracle branch only, no deviation shown; the other shrine rows U (inventory 0b, queue note) | split to one claim; run the oracle against d2d's `roll_shrine`; everything after |
+| 4 | DROP (shrine-roll-d4-trace.md, 2026-12-31: done in dc38, clean, 0 of 200,000 differ, V run) Shrine row roll D4 (`FUN_0054f9d0`; `fid/shrine-roll-oracle-r1`) | oracle branch only, no deviation shown; the other shrine rows U (inventory 0b, queue note) | split to one claim; run the oracle against d2d's `roll_shrine`; everything after |
 | 5 | P11 pierce rows | REFUTED 2026-12-23 (verifier NO-GO: harness artefact, `docs/upstream/verifier-pierce-2026-12-23.md`); do not post | card pierceharness fixes the harness; then restart from the claim |
 
 Not candidates: cairn (merged), monster block (#1142), corpse experience (#1143), pvp death (#1228), the lab-verb drafts (`fork-*`, fork-only). Stale rows to fix at merge: inventory section 1 ranks 1 and 2 are merged.
