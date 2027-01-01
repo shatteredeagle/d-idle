@@ -623,13 +623,10 @@ tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  dtbudget-gate
 tools/ci/check.sh  credit-runner  hygdocsonly
-tools/ci/decision-budget.json  credit-runner  dtbudget-count
-tools/ci/decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/knobbudget.py  credit-runner  dtbudget-gate
 tools/ci/ownscheck.py  credit-runner  dtarchtags
 tools/ci/ownscheck.py  credit-runner  dtbudget-gate
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/ci/test_decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/test_ownscheck.py  credit-runner  dtarchtags
 tools/ci/test_ownscheck.py  credit-runner  dtbudget-gate
 tools/d2ddet/pair.sh  credit-runner  pairrace

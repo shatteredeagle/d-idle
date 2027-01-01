@@ -1,7 +1,7 @@
 ---
 id: TASK-76347
 title: 'dtbudget-count: the four counters and decision-budget.json baseline'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:42:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 contracts: []
 result: "Done offline, not verified live (no Go, no game). tools/ci/decisionbudget.py (report-only; --write, default compare, --strict for the later gate) generates tools/ci/decision-budget.json, rules stored in the file. Baseline on this tree: K 552 (review 553; main moved one knob), D 2233 leaves (numeric plus boolean per group in the file; numeric alone reproduces the review 680 / 188 / 310 / 245 exactly), S 10 named sites + literals 1067 (bot 268, combat 239, nav 161, boss 125, town 95, leveler 82, resource 59, loot 38), L 562 = 13 dark + 18 by_design (31, as review) + 531 arm default pins (of 1485 arm overrides; review 522 of 1,445, drift since its snapshot). Settled: Town.ToTown = 29 (regex Town\\.ToTown\\b in internal/bot non-test, comments stripped; the 17 came from a regex with an opening paren, which misses 12 sites that pass the method as a value); BotDecidesGear = 20 (regex .(BotDecidesGear|botGear)() over internal and cmd non-test, func lines skipped; the bare BotDecidesGear() call gives 9 because town wraps it in botGear()). Not wired into check.sh (not in owns; proposed line: shared decisionbudget python3 -I tools/ci/decisionbudget.py plus selftest tools/ci/test_decisionbudget.py, in the dtbudget-gate card)."
 evidence: "python3 -I tools/ci/test_decisionbudget.py OK (10 tests; a synthetic tree with one added knob row gives K 3 > baseline 2); python3 -I tools/ci/decisionbudget.py --write then no-arg run prints decisionbudget ok"
+updated_date: '2027-01-01 23:06'
 ---
 
 ## Description
