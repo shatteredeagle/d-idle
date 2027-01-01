@@ -18,7 +18,7 @@
 |---|---|---|---|
 | Revive bars | 9 (`ShouldRevive` + B2..B8) | U (M4 4) | none |
 | Hire paths, all inert | 7 (H1..H7) | U | `git grep -n 'w\.hirer\s*=' cmd \| wc -l` = 0 V (nothing assigns the hire-window reader, so no paid hire can run; the map's claim) |
-| `merc.*` knobs | 31 | V | `grep -c '{Key:' internal/env/tuning_merc.go` = 31; README group command = 31 (map 32: DIFF by 1) |
+| `merc.*` knobs | 31 | V | `grep -c '{Key:' internal/env/tuning_merc.go` = 31; README group command = 31. Measure: registered knob rows with the `merc.` prefix (`{Key:` entries of `tuning_merc.go`, rows of `docs/knobs.md`). The map's 32 (its own tally from `tuning_merc.go:6-37`) could not be reproduced; the extra one was not located, and the page number is 31 |
 | Adjacent knobs / retired merc knobs / reason codes / switches | 11 / 6 / 24 / 5 | U | none |
 | Knobs with no effect on the shipped path | 11 of 32 (+5 adjacent) | U | P-dead first |
 | Claim paths / predicate copies | 5 / 5 | U | none |
@@ -41,5 +41,5 @@ Dead stock (paid-hire stack, `MercDied`, `MercAliveGate`, `Ctx.HaveTP`, `Knobs.A
 
 ## Disagreements between map and recount
 
-- `merc.*` knobs: 31 (recount of `tuning_merc.go` and of `docs/knobs.md`) against 32 (map).
+- `merc.*` knobs: 31 registered rows (measure of the K counter) against 32 (map's own tally, not reproduced); the K-counter one is the page number.
 - Everything else is U from the map.

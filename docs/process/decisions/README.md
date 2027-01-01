@@ -34,7 +34,7 @@ Shared commands used on several pages:
 
 | counter | command | reading 2027-01-01 (origin/main 79e292651c) |
 |---|---|---|
-| K knob rows | `sed -n '/knobdump:begin/,/knobdump:end/p' docs/knobs.md \| grep -cE '^\|\s*[a-z][A-Za-z0-9]*\.[A-Za-z0-9_.]+\s*\|'` | 552 V (map and review: 553, DIFF by 1, same pattern as `tools/ci/knobbudget.py` KNOB_ROW) |
+| K knob rows | `sed -n '/knobdump:begin/,/knobdump:end/p' docs/knobs.md \| grep -cE '^\|\s*[a-z][A-Za-z0-9]*\.[A-Za-z0-9_.]+\s*\|'` | 552 V (equal to `tools/ci/decision-budget.json` K; the map and review say 553 by their own count of the same table; the extra row was not located, and the budget number is the page number) |
 | knobs by group | same, with `(combat\|resource\|bot\|town\|merc\|boss\|quests)\.` in place of the class | combat 78, resource 80, bot 117, town 68, merc 31, boss 18, quests 16 V |
 | retired knob files | `ls internal/env \| grep -c '^retired_'` | 56 V (map 56) |
 | dark-launch ledger rows | `ls data/darklaunch \| wc -l` | 88 V (map M6: 88) |

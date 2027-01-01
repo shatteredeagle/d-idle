@@ -17,9 +17,9 @@
 | What | Count | Tag | Re-count command |
 |---|---|---|---|
 | Pre-goal gates / runGoal hooks / area-choice stages | 17 / 23 / 13 | U (M6 1) | none |
-| `boardLegacy()` call sites (non-test, `internal/questboard`) | 18 | V | `git grep -n 'boardLegacy()' -- 'internal/questboard/*.go' ':!*_test.go' \| grep -v 'func (' \| wc -l` = 18 (map 20: DIFF by 2, exec_sm 4 against 5, desk_reason 1 against 2; the map's "non-test branches in `internal/bot`" wording is also wrong: all are in `internal/questboard`) |
+| `boardLegacy()` call sites (non-test, `internal/questboard`) | 23 (settled rule, S site `board_legacy_calls`: `\bboardLegacy\(\)` over `internal/**` and `cmd/**`, non-test, comments stripped) | V | `python3 tools/ci/decisionbudget.py` = 23. Two other measures are not the page number: my first grep restricted to `internal/questboard` gives 18 (package only; the rest of the 23 is in other packages), and the map's 20 is its own file-by-file tally (`exec` 8, `exec_sm` 5, `spendcap` 3, `desk_reason` 2, `desk` 1, `try` 1; the map located them in `internal/bot`, which is wrong) |
 | Functions with no non-test caller | `Plan.DifficultyFor` (`internal/bot/plan.go:717`), `task.ReadyForNext` (`internal/task/hell.go:48`) | V | `git grep -n 'DifficultyFor(\|ReadyForNext(' -- '*.go' ':!*_test.go'` shows only the two definitions (map: 2, equal) |
-| Lines naming the Andariel level knobs or defaults | 49 | V (a different measure) | `git grep -n 'andarielMinLevel\|AndarielMinLevel' -- '*.go' ':!*_test.go' \| wc -l` = 49; the map's 12 places are semantic sites, not lines |
+| Lines naming the Andariel level knobs or defaults (measure: source lines matching the regex, not places; the map's 12 counts distinct places that hold a level number) | 49 | V | `git grep -n 'andarielMinLevel\|AndarielMinLevel' -- '*.go' ':!*_test.go' \| wc -l` = 49; the map's 12 places are semantic sites, not lines |
 | Knobs in scope | quests 16, route 19 (U), campaign 15 (U), boss 18; `bot.*` 117 | V for quests, boss, bot | README group command (map: 68 in scope excluding `bot`) |
 | Retired knob files / dark-launch ledger rows | 56 / 88 | V | README commands (map: 56, 88) |
 | Readiness engines / refuse layers / route choosers | 11 (1 display-only) / 6 / 3 | U | none |
@@ -36,7 +36,7 @@ Legacy arm deletion (`boardLegacy()` with `repairLocked` and the `!Options.SM` c
 | Andariel level places | 12 | 1 | U |
 | Healing-potion floors for the boss start | 9 | 2 (start row and door row) | U |
 | Layers that can refuse the boss start | 6 | 1 | U |
-| `boardLegacy()` call sites | 20 (map), 18 (V) | 0 | V |
+| `boardLegacy()` call sites | 23 (settled rule; map 20 by its own tally) | 0 | V |
 | `gate` ban writes per arm | 1,148 | 0 | U |
 | Act-gate flips per arm | 279 | at most 20 | U |
 | Andariel chunk parks per arm | 15 | at most 4 | U |
@@ -44,5 +44,5 @@ Legacy arm deletion (`boardLegacy()` with `repairLocked` and the `!Options.SM` c
 
 ## Disagreements between map and recount
 
-- `boardLegacy()` call sites: 18 against 20; the map placed them in `internal/bot`.
+- `boardLegacy()`: one settled number, 23 (budget); 18 is the questboard-only subset and 20 the map's tally (see the table).
 - Everything else is U or a different measure as noted.

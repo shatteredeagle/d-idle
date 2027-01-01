@@ -18,7 +18,7 @@
 |---|---|---|---|
 | Buy paths / wear paths / comparators | 5 / 7 / 4 | U (M5 9) | none |
 | `GearDecisions` sites (player/bot switch) | 20 | V | `git grep -n 'GearDecisions' -- '*.go' ':!*_test.go' \| wc -l` = 20 (map: 20 call sites, equal) |
-| `BotDecidesGear` sites | 13 | V | `git grep -n 'BotDecidesGear' -- '*.go' ':!*_test.go' \| wc -l` = 13 (lines, includes the definition; the map's 20 is the `GearDecisions` family) |
+| `BotDecidesGear` / `botGear()` call sites (settled rule, S site `bot_decides_gear_calls`: regex `\.(?:BotDecidesGear\|botGear)\(\)`, `internal/**` and `cmd/**`, non-test, comments stripped, `func` lines skipped) | 20 | V | `python3 tools/ci/decisionbudget.py` = 20, equal to the map's 20 (the bare `BotDecidesGear()` call gives 9 because `internal/town` wraps it in `botGear()`). The 13 of my first raw grep counted identifier lines of `BotDecidesGear` only (wrapper calls missing, definition included): a different measure, not used |
 | Gear and shopping knobs | 22 | U | none (list in M5 9) |
 | Reserve and floor numbers on the buy side | 6 literals (3 rows x 2 copies) plus about 10 others | U | none |
 
@@ -33,10 +33,10 @@ Dead stock (`bot.povertyTier` with `ChorePlan.GearTier`: 5 writers, 0 readers; `
 | Gear buy paths | 5 | 3 (upgrade, rebuy, ammo) | U |
 | Comparators | 4 | 1 plus the ammo rule | U |
 | Gear knobs | 22 | about 15 | U |
-| `BotDecidesGear` / `GearDecisions` leaf sites | 20 (`GearDecisions` V) | 3 entry points | V today |
+| `BotDecidesGear` / `botGear()` call sites | 20 (settled rule) | 3 entry points | V today |
 | Vendor passes that bought nothing (5 arms) | 49 of 49 | recorded | U |
 
 ## Disagreements between map and recount
 
-- The map's "20 call sites" is the `GearDecisions` family (V 20); `BotDecidesGear` alone is 13 lines.
+- None: the map's 20 equals the settled rule. The `GearDecisions` grep (20 lines) is a separate measure (the knob `resource.gearDecisions` family) that happens to equal it.
 - Everything else is U.

@@ -17,7 +17,7 @@
 | What | Count | Tag | Re-count command |
 |---|---|---|---|
 | Independent trip implementations | 13 | U (M2 3) | none (structural; the map's path table P1..P22) |
-| `Town.ToTown` call sites in `internal/bot` | 35 | V | `git grep -n 'Town\.ToTown' -- 'internal/bot/*.go' ':!*_test.go' \| wc -l` = 35 (map 29: DIFF, tree moved on since the map's pin or the map missed files; per file: goal 8, task 8, loop 2, pausetown 2, playeraction 2, routeguard 2, others 1 each) |
+| `Town.ToTown` call sites in `internal/bot` (settled rule, S site `to_town_calls_bot` of `tools/ci/decisionbudget.py`: regex `\bTown\.ToTown\b`, `internal/bot/*.go`, non-test files, `//` comments stripped) | 29 | V | `python3 tools/ci/decisionbudget.py` (reading in `tools/ci/decision-budget.json`) = 29, equal to the map. A raw `git grep -n 'Town\.ToTown' -- 'internal/bot/*.go' ':!*_test.go' \| wc -l` gives 35 because it also counts 6 comment-only mentions (earlyroute.go:143, goal.go:2264, kitgate.go:216, pausetown.go:7, playeraction.go:123, routeguard.go:444); the difference is comments, not tests or other packages. The settled rule is the one the budget counts |
 | Reason producers in `choresDue` + `needChores` | 12 + 2 | U (M2 1) | `sed -n '538,674p' internal/bot/goal.go` (read, no count command yet) |
 | Healing-potion definitions | 9 | U | none |
 | Gold-basis definitions | 6 | U | none |
@@ -49,5 +49,5 @@ Measured symptom (one arm, 22.5 virtual hours, U): 479 town entries, 43 percent 
 
 ## Disagreements between map and recount
 
-- `Town.ToTown` in `internal/bot`: 35 (recount) against 29 (map).
+- `Town.ToTown` in `internal/bot`: none; 29 by the settled rule (map 29). A raw grep reads 35 only because it counts 6 comment lines.
 - Everything else is U from the map; no other count re-run here.
