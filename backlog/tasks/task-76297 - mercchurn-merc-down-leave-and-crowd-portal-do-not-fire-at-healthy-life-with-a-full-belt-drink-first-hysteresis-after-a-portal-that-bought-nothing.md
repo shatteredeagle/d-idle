@@ -35,6 +35,7 @@ owns:
   - "internal/combat/safetyrule_test.go"
   - "internal/combat/classdata/profiles.json"
   - "docs/mercchurn.md"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
