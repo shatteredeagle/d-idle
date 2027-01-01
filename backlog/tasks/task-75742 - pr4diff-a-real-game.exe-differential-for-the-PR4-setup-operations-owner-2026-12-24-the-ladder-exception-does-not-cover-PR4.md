@@ -16,9 +16,8 @@ card: "pr4diff"
 no_milestone: "upstream PRs, decomp lane"
 branch: agent/pr4diff
 lane: next
-partial: true
-partial_reason: "card only, nothing built yet"
-result: "not started: card only"
+result: "plan doc written docs/upstream/pr4-differential-plan.md: per op function/harness/traps/cost/pass rule; nothing run (docs only); addresses are S from earlier traces, not re-read"
+evidence: "doc review; tools/preflight-local.sh"
 verified: U
 owns:
   - "docs/upstream/pr4-differential-plan.md"
@@ -34,5 +33,5 @@ Owner decision 2026-12-24: PR4 (headless test runner: WorldSession, Driver, Scri
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Plan doc names the differential per setup op with harness traps, lab cost and pass rule
+- [x] #1 Plan doc names the differential per setup op with harness traps, lab cost and pass rule
 <!-- AC:END -->
