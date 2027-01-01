@@ -442,6 +442,7 @@
 | dtstaged-ladder | proposed | - | `internal/combat/`<br>`internal/boss/`<br>`internal/bot/` | - |
 | dtlabprod | proposed | - | `internal/bot/fakes_test.go`<br>`cmd/d2bot/`<br>`docs/probes/dt-labprod.md` | - |
 | epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
+| epicrule | proposed | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -486,6 +487,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
+- c6c15652b1 01-01 18:03 `Merge branch 'main' into epicrule` (-)
 - f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
 - 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
 - f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
@@ -494,6 +497,4 @@
 - 83e924dec9 01-01 17:09 `Merge agent/mercchurn: Merge branch 'main' into mercchurn` (mercchurn)
 - e88f855674 01-01 17:06 `Merge branch 'main' into mercchurn` (-)
 - d0f0ac3b59 01-01 17:05 `namefix: merge origin/main, rebump config_hash, regenerate INDEX` (-)
-- 343726f141 01-01 17:01 `Merge agent/revdecide: Merge branch 'main' into revdecide` (revdecide)
-- 8cd2418c66 01-01 16:58 `Merge branch 'main' into revdecide` (-)
 <!-- statusgen:end -->
