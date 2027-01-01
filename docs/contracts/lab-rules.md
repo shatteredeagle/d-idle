@@ -27,6 +27,8 @@ The d2d lab lock SHALL be a pool of 4 slots (slot 0 is the legacy `/tmp/d2d-lab.
 - **WHEN** four agents call `tools/d2dslot.sh run` at once
 - **THEN** each gets a different slot, its own socket under `~/d2d-lab/slots/<n>/` and its own ports
 
+> Note 2027-01-01 (owner, accepted audit recommendation Q16): the pool of 4 slots is a machine guard of `tools/d2dslot.sh`, not a policy; lab arms carry no load gate and the worker host is open all day, hidden, nice 19 (docs/decisions.md section 2027-01-01). Prose note only; the requirement text and its Source line are unchanged.
+
 #### Scenario: All slots held
 - **WHEN** a fifth run asks for a slot and none frees within its wait time
 - **THEN** it exits 75 and starts no d2d
@@ -78,6 +80,8 @@ No CD key, password, token or credential SHALL be written to the repo, a log, a 
 - **THEN** credentials are redacted or not printed at all
 
 ### Requirement: Safety limits for lab runs
+> Note 2027-01-01 (owner, Q16): the load-45 refusal below is a machine guard, not a load policy; lab arms have no load gate (decisions.md section 2027-01-01). Prose note only.
+
 Lab runs SHALL be niced (10), refuse above load 45 or under 15 GB free disk, and leave no d2d process behind. New live work MUST also pass the floating capacity rule: `tools/capacity.sh --add <cores>` must not print `NO` (predicted idle+nice >= 25 %, iowait < 40 %, 5 minute average); there is no fixed Game.exe or d2d count, and offline and bug-fix work is not capped. Source: docs/d2d-soak.md section 1 (V); docs/process/worker-capacity.md.
 
 #### Scenario: Run ends

@@ -14,7 +14,7 @@ Board when drafted (V, script over backlog/tasks): 435 Verify cards; 232 own a p
 4. Enforcement: WARN first. FAIL for new play cards 7 days after the warning pass merges. FAIL for all Verify cards once the `unsure` count is 0.
 5. Act 2 drills stay allowed as regression tests, never quoted as progress (the freeze of [9]).
 
-Note: CHEATED definition under owner revision, see decisions review; this doc quotes the current rule ([8]) and defines nothing beyond it.
+Note: CHEATED was redefined by the owner on 2027-01-01 (tampered run, impossible setup, or a setup that handed over the quantity under test; a generated, realistic setup on a clean run is not CHEATED). The definition is GLOSSARY CHEATED; this doc defines nothing beyond it, and where it says "generated setup" it means that class.
 
 ## A. Methods
 
