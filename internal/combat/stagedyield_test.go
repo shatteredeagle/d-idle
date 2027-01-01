@@ -30,7 +30,7 @@ func TestStagedYieldEndsTheKillOnTheLine(t *testing.T) {
 			h.s.mana, h.s.maxM = 200, 200
 			h.s.life = 60
 			h.f.e.Tune.Boss.Behaviour = c.behaviour
-			h.f.e.Tune.Combat.CrowdN = 0 // the crowd rules of the ladder are off here: this test reads the boss retreat line alone
+			h.s.noTP = true // no scroll: the ladder has no portal to take, this test reads the boss retreat line alone
 			h.s.addMon(10, clsBoss, 125, 100, 3000, 0, 0)
 			for i := 0; i < 6; i++ {
 				h.s.addMon(uint32(20+i), clsFallen, 104+float64(i%3), 97+float64(i%2)*6, 3000, 0, 0)

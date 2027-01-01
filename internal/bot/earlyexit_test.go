@@ -116,4 +116,3 @@ func TestStalePackDoesNotRedirectABoardChunk(t *testing.T) {
 		}
 	}
 }
-

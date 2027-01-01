@@ -304,7 +304,7 @@ func (f *Fighter) safetyAs(emitter string, snap *d2.Snapshot) SafetyAction {
 
 // softNoLeave is the softcore rule of card softleave (owner decision 2026-12-18, restating the 2026-12-14 boss-room reflex):
 // a softcore hero never leaves the game while a town portal tome or scroll with a usable cast is in the pack, whatever made
-// the portal unusable (nothing hostile in the fight radius, the portal back-off after failed tries, a staged run). It asks
+// the portal unusable (nothing hostile in the fight radius, the portal back-off after failed tries). It asks
 // for the portal; during the back-off it fights on instead of repeating the clicks. Hardcore keeps the leave.
 func (f *Fighter) softNoLeave(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 	if a != Chicken || f.hardcore.Load() || f.portalItem(snap) == nil {

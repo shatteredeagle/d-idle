@@ -1,0 +1,133 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "stagedladder.andariel.low-life-escape",
+   "title": "Staged Andariel run at low life with a scroll in hand: the survival ladder leaves (portal or chicken), never stands (stagedladder)",
+   "kind": "step",
+   "tier": "nightly",
+   "quest": {
+    "quest": "sisters_to_the_slaughter",
+    "chunk": "andariel"
+   },
+   "step": {
+    "action": "kill",
+    "target": "Andariel",
+    "nodes": [
+     "wp-cold-plains",
+     "to-catacombs",
+     "kill",
+     "home"
+    ]
+   },
+   "touches": [
+    "internal/combat/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.sisters_to_the_slaughter.andariel",
+    "combat.fight"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 19,
+    "gold": 6000,
+    "waypoints": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 3
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "merc": 0,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head"
+     },
+     {
+      "code": "qui",
+      "slot": "torso"
+     },
+     {
+      "code": "ssd",
+      "slot": "rhand"
+     },
+     {
+      "code": "buc",
+      "slot": "lhand"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "andariel"
+    ]
+   },
+   "budget": {
+    "virtual_min": 45
+   },
+   "matrix": {
+    "classes": [
+     "Barbarian",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED setup (level, gold, kit by SETUP verbs before the start), mechanics only: does a live staged boss run still escape at low life. Not evidence of balance or pace. Writes after the start must be 0.",
+   "notes": "Card stagedladder. measures: count of `combat escape blocked` lines with staged=true and final=none (lab att4 2027-01-01: 8 such lines, life 2 to 10 percent, scroll true, adjacent 6 to 13; before: >= 1 expected on the parent, after: 0). U: the scenario cannot force life 7 percent without a write after the start; it relies on Andariel taking the hero under the chicken line in a normal run, so a run without that moment passes vacuously: read the log for a `staged=true` line with life under 15 before trusting the pass. The offline proof is TestStagedRunStillEscapesAtLowLife and TestLoggedStagedEscapeLines in internal/combat/stagedladder_test.go.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "combat escape blocked .*final=none .*staged=true",
+     "max": 0,
+     "why": "a staged run no longer stands at the chicken line with a scroll in hand (lab att4: 8 such lines)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death in the staged fight is a RED"
+    }
+   ]
+  }
+ ]
+}
