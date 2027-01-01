@@ -37,7 +37,8 @@ type DeathRecord struct {
 	KillerChampion bool         `json:"killerChampion,omitempty"` // a champion pack member killed us: not a boss, not a danger-table lesson
 	Enchants       []uint8      `json:"enchants,omitempty"`       // raw monster enchant ids of the killer
 	LifeCurve      []LifeSample `json:"lifeCurve,omitempty"`
-	CorpseValue    int          `json:"corpseValue"` // estimated gold value of the equipped gear left on the corpse
+	Unknown        bool         `json:"unknown,omitempty"` // no living snapshot was ever seen (start-dead): value and position are not known
+	CorpseValue    int          `json:"corpseValue"`       // estimated gold value of the equipped gear left on the corpse
 	Retrieved      bool         `json:"retrieved,omitempty"`
 	Abandoned      bool         `json:"abandoned,omitempty"`
 	CostGold       int          `json:"costGold"`  // gold lost to the death itself
