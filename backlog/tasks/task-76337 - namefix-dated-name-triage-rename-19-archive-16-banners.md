@@ -1,7 +1,7 @@
 ---
 id: TASK-76337
 title: 'namefix: dated-name triage (rename 19, archive 16, banners)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:37:00Z'
@@ -93,6 +93,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 22:18'
 ---
 
 ## Description
