@@ -431,6 +431,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1aff2b8b4 01-01 13:20 `Merge agent/verifyby: Merge branch 'main' into verifyby` (verifyby)
+- 77b7ea1419 01-01 13:18 `Merge branch 'main' into verifyby` (-)
 - eaacaf95e0 01-01 13:12 `Merge agent/mercdowndrill: Merge branch 'main' into mercdowndrill` (mercdowndrill)
 - 0fce2ca455 01-01 13:10 `Merge branch 'main' into mercdowndrill` (-)
 - db4fe04075 01-01 12:53 `Merge agent/povchurn: Merge branch 'main' into povchurn` (povchurn)
@@ -439,6 +441,4 @@
 - 2a817c0c77 01-01 12:45 `Merge branch 'main' into corpsepal12` (-)
 - 2259615a20 01-01 12:36 `Merge agent/barbdualdrill: Merge branch 'main' into barbdualdrill` (barbdualdrill)
 - c2ffa86fd0 01-01 12:34 `Merge branch 'main' into barbdualdrill` (-)
-- c85401e8d1 01-01 12:15 `Merge agent/holdstorm: Merge branch 'main' into holdstorm` (holdstorm)
-- a6405c900a 01-01 12:13 `Merge branch 'main' into holdstorm` (-)
 <!-- statusgen:end -->

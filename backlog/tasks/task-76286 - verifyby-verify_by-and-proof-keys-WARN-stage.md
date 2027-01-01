@@ -1,7 +1,7 @@
 ---
 id: TASK-76286
 title: 'verifyby: verify_by and proof keys, WARN stage'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T17:47:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 18:18'
 ---
 
 ## Description
