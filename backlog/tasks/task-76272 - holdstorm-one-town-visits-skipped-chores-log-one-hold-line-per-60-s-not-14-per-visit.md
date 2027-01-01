@@ -1,7 +1,7 @@
 ---
 id: TASK-76272
 title: 'holdstorm: one town visit''s skipped chores log one hold line per 60 s, not 14 per visit'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T09:55:00Z'
@@ -26,6 +26,7 @@ result: "merged, not verified live: log-only hold storm throttled (one line per 
 evidence: "go test -p 1 -run Hold ./internal/bot"
 exclusive: []
 contracts: []
+updated_date: '2027-01-01 17:13'
 ---
 
 ## Description
