@@ -158,6 +158,7 @@ cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/ladder.go  credit-runner  autopayerwire
+cmd/d2bot/pointswire.go  credit-runner  barbpoints
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
@@ -448,6 +449,8 @@ internal/plandata/progression-normal.json  credit-runner  slbrokefarms
 internal/plandata/progression-normal.json  credit-runner  slcountessclear
 internal/plandata/progression-normal.json  credit-runner  slearlygrind
 internal/points/autoalloc.go  credit-runner  barbpoints
+internal/points/autoalloc_test.go  credit-runner  barbpoints
+internal/points/store.go  credit-runner  barbpoints
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/resource/attack.go  credit-runner  manatrip4

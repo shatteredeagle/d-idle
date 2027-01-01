@@ -194,8 +194,8 @@ func wirePoints(stateDir, hero string, ref *runnerRef, r *bot.Runner, e *env.Env
 	}
 	fillAutoAlloc(&cfg, db, e, e.Log)
 	d := points.NewDesk(cfg)
-	// A locked build with the allocator on owns the points: the leveler's own spending stays closed so they never double-spend.
-	r.SetPointsGate(func() bool { return (res().BotSpendsPoints() || d.Autopilot()) && !d.Locked() })
+	// A locked build (or a class default about to be adopted) with the allocator on owns the points: the leveler's own spending stays closed so they never double-spend.
+	r.SetPointsGate(func() bool { return (res().BotSpendsPoints() || d.Autopilot()) && !d.OwnsPoints() })
 	ref.pd = d
 	wireRespec(r, d, e)
 	runAutoAlloc(context.Background(), e.Clock, d, 3*time.Second)
