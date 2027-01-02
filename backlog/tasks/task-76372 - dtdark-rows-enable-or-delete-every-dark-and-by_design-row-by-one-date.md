@@ -12,7 +12,6 @@ labels:
 dependencies:
   - TASK-76359
   - TASK-76360
-  - TASK-76349
 priority: medium
 ordinal: 69599000
 card: "dtdark-rows"

@@ -22,8 +22,6 @@ type Act2Env interface {
 	// HasObject reports whether an object of the class exists in the current area. It must answer from presets (the
 	// static map), not from the nearby unit table, or a tomb scan cannot tell tombs apart from a distance.
 	HasObject(ctx context.Context, objClass int) bool
-	// HireMerc hires the act's mercenary with the given aura (town.Hirer.Hire with MercWant{Act: 2, Diff: Normal}).
-	HireMerc(ctx context.Context, act int, aura string, maxGold int) error
 }
 
 var (
@@ -117,12 +115,6 @@ func (a *Act2Runner) step(ctx context.Context, status func(string) Status, s Ste
 		}
 		a.Tomb = t
 		return nil
-	case KHire:
-		aura := ""
-		if len(s.Labels) > 0 {
-			aura = s.Labels[0]
-		}
-		return e.HireMerc(ctx, 2, aura, s.Obj)
 	}
 	return RunSteps(ctx, e, status, []Step{s})
 }

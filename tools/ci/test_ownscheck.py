@@ -130,6 +130,18 @@ class T(unittest.TestCase):
     def test_decisions_truth_insert_fails(self):
         self.assertEqual(len(self.dec_branch(self.DEC.replace("- two\n", "- two\n- three\n"))), 1)
 
+    def test_decisions_budget_exempt_line_appended_fails(self):
+        # fails before the decappend hole was closed: a plain append outside the block was admitted for any card
+        line = "\n## 2027-01-04 x\n\n- BUDGET-EXEMPT: card=d counter=K\n"
+        self.assertEqual(len(self.dec_branch(self.DEC + line)), 1)
+
+    def test_decisions_budget_exempt_line_inside_block_fails_without_allow_adr(self):
+        self.assertEqual(len(self.dec_branch(self.DEC.replace("- two\n", "- two\n- budget-exempt: card=d counter=K\n"))), 1)
+
+    def test_decisions_budget_exempt_line_with_allow_adr_passes(self):
+        line = "- BUDGET-EXEMPT: card=d counter=K\n"
+        self.assertEqual(self.dec_branch(self.DEC.replace("- two\n", "- two\n" + line), extra="allow-adr: true\n"), [])
+
     def test_decisions_allow_adr_passes_edit(self):
         self.assertEqual(self.dec_branch(self.DEC.replace("line", "changed"), extra="allow-adr: true\n"), [])
 

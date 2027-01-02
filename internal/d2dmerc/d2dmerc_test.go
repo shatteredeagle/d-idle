@@ -128,7 +128,7 @@ func TestUnknownCodeKeepsOwned(t *testing.T) {
 func TestLevelEstimateFeedsRevive(t *testing.T) {
 	dead := strings.Replace(fixture(t, "dump_head_late.json"), `"dead":false`, `"dead":true`, 1)
 	k := merc.DefaultKnobs()
-	ctx := merc.Ctx{Gold: 10000, Kit: 0, HaveTP: true, HavePotions: true, Knobs: k}
+	ctx := merc.Ctx{Gold: 10000, Kit: 0, HavePotions: true, Knobs: k}
 	st := state(t, dead, nil)
 	if d, _ := merc.ShouldRevive(st, ctx, 0); d.Do || d.Reason != merc.ReasonNoLevel {
 		t.Errorf("no estimate must refuse: %+v", d)

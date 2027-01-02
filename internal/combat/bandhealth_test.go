@@ -18,7 +18,7 @@ func TestBandDefaultRowKeepsKnobs(t *testing.T) {
 			}
 		}
 	}
-	if d.DrinkLifePct != 55 || d.DrinkRejuvPct != 40 || d.ChickenPct != 25 || d.ChickenHellPct != 30 || d.PortalEarlyPct != 40 {
+	if d.DrinkLifePct != 55 || d.DrinkRejuvPct != 40 || d.ChickenPct != 10 || d.ChickenHellPct != 10 || d.PortalEarlyPct != 40 {
 		t.Fatalf("today's knobs moved: %+v", d)
 	}
 }

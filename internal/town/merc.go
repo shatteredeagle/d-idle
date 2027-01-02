@@ -32,7 +32,7 @@ import (
 //     was misread as 360; the real Normal floor is 350, docs/research/merc-hire-price-correction-2026-12-11.md), the portrait "Pratham" appeared top left and a spear-armed Desert Mercenary stood beside the player.
 //     Row text lines were at y 136 + 33 i (i = 0..6, seven visible, a scrollbar for more: U); only row 4 was clicked.
 //
-// What is NOT known (U): which row carries which aura without reading the screen (hence MercWant.Row or a RowPicker),
+// What is NOT known (U): which row carries which aura without reading the screen (hence MercWant.Row),
 // rows beyond the seven visible, the revive line (the merc was never dead), the merc's inventory.
 
 // MercWant says which mercenary to hire.
@@ -41,27 +41,9 @@ type MercWant struct {
 	Diff    data.Difficulty // difficulty of the table rows (Normal for the first character)
 	Aura    string          // skills.txt name of the wanted aura: "Blessed Aim", "Defiance", "Prayer", "Might" ...
 	MaxGold int             // do not pay more than this (0 = whatever the gold allows)
-	// Row is the hire-window row to click (0 = top, V seven visible). A negative Row asks Pick; without a picker the
-	// hire stops with ErrMercRowUnknown because the aura of a row is only visible on screen (U: no memory reader).
-	Row  int
-	Pick RowPicker
-}
-
-// RowPicker chooses a hire-window row for a want: for example a screenshot reader that looks for MercTypeLabel(aura).
-type RowPicker func(ctx context.Context, w MercWant) (row int, err error)
-
-// MercTypeLabel is the type text the hire window prints for an aura in Normal (V: Defensive, Combat, Offensive screen
-// text; the mapping to auras is hireling.txt V: Id 7 Defiance, Id 6 Prayer, Id 8 Blessed Aim).
-func MercTypeLabel(aura string) string {
-	switch strings.ToLower(aura) {
-	case "defiance":
-		return "Defensive"
-	case "prayer":
-		return "Combat"
-	case "blessed aim":
-		return "Offensive"
-	}
-	return ""
+	// Row is the hire-window row to click (0 = top, V seven visible). A negative Row stops the hire with
+	// ErrMercRowUnknown because the aura of a row is only visible on screen (U: no memory reader).
+	Row int
 }
 
 // MercChoice is one hireable row: which hireling.txt row, its skill and the row index on the hire window.
@@ -126,7 +108,7 @@ var (
 	ErrNoMercNPC      = errors.New("town: no mercenary NPC in this act")
 	ErrNoCandidate    = errors.New("town: no hireling row matches")
 	// ErrMercRowUnknown: no row to click was given and the aura of a row is only readable on screen.
-	ErrMercRowUnknown = errors.New("town: hire row unknown (set MercWant.Row or Pick)")
+	ErrMercRowUnknown = errors.New("town: hire row unknown (set MercWant.Row)")
 )
 
 // MercMenu is the dialog of the hireling NPC top to bottom: Greiz (class 198) Talk, Hire, Cancel, V live. EntryTrade
@@ -198,8 +180,8 @@ func ClassMercAura(class d2.Class, diff data.Difficulty) (string, bool, error) {
 	return d2.MercAuraFor(class, names[diff])
 }
 
-// Hire talks to the act's mercenary NPC and clicks one row of the hire window. The click needs the row: w.Row or w.Pick
-// (see MercWant); without either the dialog is never opened. Proof: the gold falls. The NPC is clicked from where the
+// Hire talks to the act's mercenary NPC and clicks one row of the hire window. The click needs the row: w.Row
+// (see MercWant); without it the dialog is never opened. Proof: the gold falls. The NPC is clicked from where the
 // character stands (noWalk): Greiz stands beside the Sewers hatch and a nav walk to him killed Palli twice (V live).
 func (t *Town) Hire(ctx context.Context, w MercWant) (HireReport, error) {
 	var rep HireReport
@@ -225,11 +207,7 @@ func (t *Town) Hire(ctx context.Context, w MercWant) (HireReport, error) {
 	rep.Choice = cands[0]
 	rep.Steps = append(rep.Steps, fmt.Sprintf("want %s %s (hireling id %d)", rep.Choice.Row.Name, rep.Choice.Aura, rep.Choice.Row.ID))
 	row := w.Row
-	if w.Pick != nil {
-		if row, err = w.Pick(ctx, w); err != nil {
-			return rep, err
-		}
-	} else if row < 0 {
+	if row < 0 {
 		return rep, ErrMercRowUnknown
 	}
 	if row >= MercRowCount {
