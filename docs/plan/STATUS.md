@@ -404,6 +404,10 @@
 | srdebuginv | proposed | - | `docs/research/sr-debug-setter-inventory.md` | - |
 | pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
+| revivehold | proposed | - | `internal/merc/` | - |
+| mercdel1 | proposed | - | `internal/merc/farm.go`<br>`internal/merc/farm_test.go` | - |
+| mercdel2 | proposed | - | `cmd/d2bot/boss.go`<br>`internal/boss/act1.go`<br>`internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/mercwatch_test.go` | - |
+| mercdel3 | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/mercfield_test.go` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
@@ -474,14 +478,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 14f2bf387f 01-02 10:34 `Merge agent/revivehold: Merge branch 'main' into revivehold` (revivehold)
+- 7664efe613 01-02 10:32 `Merge branch 'main' into revivehold` (-)
+- d66fb81f57 01-02 10:29 `Merge agent/mercleftovers: Merge branch 'main' into mercleftovers` (mercleftovers)
+- 329425016f 01-02 10:27 `Merge branch 'main' into mercleftovers` (-)
 - 23087fa369 01-02 09:04 `Merge agent/dtdecpages: Merge branch 'main' into dtdecpages` (dtdecpages)
 - 0295fda9fb 01-02 09:02 `Merge branch 'main' into dtdecpages` (-)
 - 3989ebe9e5 01-02 04:20 `Merge agent/pair-finaltick2: Merge branch 'main' into pair-finaltick2` (pair-finaltick2)
 - 24c4f412c1 01-02 04:17 `Merge branch 'main' into pair-finaltick2` (-)
 - 0f02bc44ff 01-02 04:12 `Merge agent/d4rufffix: Merge branch 'main' into d4rufffix` (d4rufffix)
 - 0a72316f59 01-02 04:10 `Merge branch 'main' into d4rufffix` (-)
-- 50aff55a81 01-02 04:09 `Merge agent/d4packfix: Merge branch 'main' into d4packfix` (d4packfix)
-- e282d6d0f4 01-02 04:07 `Merge branch 'main' into d4packfix` (-)
-- 7c05c59e93 01-02 03:58 `Merge agent/dtbaseline: Merge branch 'main' into dtbaseline` (dtbaseline)
-- 5f0f5b769e 01-02 03:55 `Merge branch 'main' into dtbaseline` (-)
 <!-- statusgen:end -->
