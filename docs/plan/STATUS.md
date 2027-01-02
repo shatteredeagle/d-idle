@@ -405,9 +405,6 @@
 | pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
-| dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
-| dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
-| dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
@@ -419,9 +416,9 @@
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/`<br>`tools/ci/decision-budget.json`<br>`tools/ci/decisionbudget.py`<br>`docs/process/decision-files.md`<br>`docs/chickenpct.md` | - |
 | dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
-| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
+| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/contracts.go`<br>`internal/bot/amazonrebuybot_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/bot.md`<br>`docs/knobs.md`<br>`tools/ci/decision-budget.json`<br>`release/gates.json` | - |
 | dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
-| dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
+| dtdead-m7 | proposed | - | `internal/leveler/`<br>`internal/points/`<br>`internal/bot/respec_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/hammerunlock_test.go`<br>`internal/plandata/unlocks_class_test.go`<br>`internal/plandata/build-barbarian_warcry_endgame90.json`<br>`internal/plandata/build-druid_tornado_endgame90.json`<br>`internal/plandata/build-necromancer_summoner_endgame90.json`<br>`internal/plandata/build-paladin_hammerdin_endgame90.json`<br>`internal/plandata/build-sorceress_blizzard_endgame90.json`<br>`internal/plandata/build-paladin-zealot-lite.json`<br>`docs/plan/data/build-paladin-zealot-lite.json`<br>`docs/points.md`<br>`docs/palfix.md`<br>`docs/skill-unlocks.md`<br>`release/gates.json` | - |
 | dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
 | dttrip-rule | proposed | - | `internal/resource/`<br>`internal/town/`<br>`docs/probes/dt-trip-rule.md` | - |
 | dtown-trip | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/bot/choresdue.go` | - |
@@ -480,14 +477,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ffc374c14f 01-01 22:48 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
-- bc0cb07aca 01-01 22:44 `Merge branch 'main' into deadm3` (-)
-- 20237e6d2d 01-01 22:38 `Merge agent/dtdead-m2: Merge branch 'main' into dtdead-m2` (dtdead-m2)
-- bd012c06c9 01-01 22:35 `Merge origin/main into deadm3` (-)
-- e7827df33d 01-01 22:34 `Merge branch 'main' into dtdead-m2` (-)
-- bea72d78f7 01-01 22:18 `Merge agent/dtlog-tripheal: Merge branch 'main' into dtlog-tripheal` (dtlog-tripheal)
-- 60da5a714b 01-01 22:16 `Merge branch 'main' into dtlog-tripheal` (-)
-- 72cfa36435 01-01 22:16 `dtdead-m2: re-bump config_hash on main 48280c8af3` (-)
-- 01b137b71a 01-01 22:01 `Merge agent/stagedfix2: Merge branch 'main' into stagedfix2` (stagedfix2)
-- 13619c5daa 01-01 21:58 `Merge branch 'main' into stagedfix2` (-)
+- fe1362c878 01-02 00:43 `Merge agent/bossset: Merge branch 'main' into bossset` (bossset)
+- 480c3d7910 01-02 00:39 `Merge branch 'main' into bossset` (-)
+- b2b9e8480b 01-02 00:32 `Merge agent/dtpairrows: Merge branch 'main' into dtpairrows` (dtpairrows)
+- 438a6ff023 01-02 00:30 `Merge branch 'main' into dtpairrows` (-)
+- 60bb42749c 01-02 00:22 `Merge agent/forcing: Merge branch 'main' into forcing` (forcing)
+- 4bb7bc5893 01-02 00:19 `Merge branch 'main' into forcing` (-)
+- b846bbb4bf 01-02 00:07 `Merge agent/dtgolden: Merge branch 'main' into dtgolden` (dtgolden)
+- f7abc0aefc 01-02 00:04 `Merge branch 'main' into dtgolden` (-)
+- 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
+- 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
 <!-- statusgen:end -->
