@@ -407,7 +407,6 @@
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
 | dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
-| dtlog-trip | proposed | - | `internal/resource/town.go`<br>`internal/town/trip.go` | - |
 | dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
@@ -482,14 +481,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4b2c2b3a46 01-01 21:22 `Merge agent/dtlogtrip: Merge branch 'main' into dtlogtrip` (dtlogtrip)
+- 3714066c60 01-01 21:20 `Merge branch 'main' into dtlogtrip` (-)
 - f82193f7b4 01-01 20:55 `Merge agent/dtdead-m6: Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (dtdead-m6)
+- 087fd34eb8 01-01 20:51 `Merge origin/main into dtlogtrip` (-)
 - 3746d3c238 01-01 20:51 `Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (-)
 - 608eaa4e5a 01-01 20:47 `Merge agent/dtbudget-gate: Merge branch 'main' into dtbudget-gate` (dtbudget-gate)
 - c15ed1fbae 01-01 20:41 `Merge branch 'main' into dtbudget-gate` (-)
 - 8782bea258 01-01 20:32 `Merge agent/dtlogsafety: Merge branch 'main' into dtlogsafety` (dtlogsafety)
 - 04f805ef45 01-01 20:29 `Merge branch 'main' into dtlogsafety` (-)
 - d8ff3ef136 01-01 20:28 `Merge branch 'main' into dtbudget-gate` (-)
-- a0c27a1ec0 01-01 20:22 `Merge agent/stageddrill: Merge origin/main into stageddrill` (stageddrill)
-- 387269c128 01-01 20:14 `Merge origin/main into stageddrill` (-)
-- 5a5778f163 01-01 20:03 `Merge branch 'main' into dtlogsafety` (-)
 <!-- statusgen:end -->

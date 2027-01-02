@@ -572,7 +572,6 @@ internal/resource/attack_test.go  credit-runner  manatrip4
 internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
-internal/resource/town.go  credit-runner  dtlog-trip
 internal/scenario/bodydeath.go  credit-runner  corpsebody
 internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
@@ -612,7 +611,6 @@ internal/town/shop.go  credit-runner  dtvendor-reserve
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/supplypolicy.json  credit-runner  ammoexitreview
-internal/town/trip.go  credit-runner  dtlog-trip
 internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
 release/gates.json  credit-runner  ammoexitreview
