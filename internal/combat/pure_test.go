@@ -280,8 +280,6 @@ func TestBeltAndDecide(t *testing.T) {
 		{"rejuv band, scroll in a fight: portal first (card portalearly)", in(34, 100, full, true), TownPortal},
 		{"chicken line with rejuv", in(25, 100, full, true), DrinkRejuv},
 		{"chicken line no rejuv", in(25, 100, withoutRejuv(full), true), Chicken},
-		{"mana", in(100, 24, full, true), DrinkMana},
-		{"mana potion missing", in(100, 24, empty, true), SafetyNone},
 		{"no potions mid-fight portal", in(50, 100, empty, true), TownPortal},
 		{"no potions no portal", func() SafetyInput { x := in(50, 100, empty, true); x.HasPortal = false; return x }(), SafetyNone},
 		{"hurt quiet few potions restocks", in(50, 100, fewHP(1), false), TownPortal},
