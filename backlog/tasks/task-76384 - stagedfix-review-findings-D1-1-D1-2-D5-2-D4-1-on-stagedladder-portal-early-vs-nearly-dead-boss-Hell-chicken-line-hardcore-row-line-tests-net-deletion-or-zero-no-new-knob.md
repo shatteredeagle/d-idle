@@ -1,7 +1,7 @@
 ---
 id: TASK-76384
 title: 'stagedfix: review findings D1-1 D1-2 D5-2 D4-1 on stagedladder (portal-early vs nearly-dead boss, Hell chicken line, hardcore, row-line tests), net deletion or zero, no new knob'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T23:24:00Z'
@@ -35,6 +35,7 @@ result: "D1-1 BossFinish skips portal-early for a nearly dead boss (Fighter.SetS
 evidence: "go test -p 1 -short ./internal/combat ./internal/boss ./internal/bot ./cmd/d2bot"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 00:40'
 ---
 
 ## Description
