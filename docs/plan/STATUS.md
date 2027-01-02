@@ -408,7 +408,7 @@
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
-| dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go` | - |
+| dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/`<br>`tools/ci/decision-budget.json`<br>`tools/ci/decisionbudget.py`<br>`docs/process/decision-files.md`<br>`docs/chickenpct.md` | - |
@@ -475,14 +475,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 842d52d2b3 01-02 02:50 `Merge agent/dtmove-chores: Merge branch 'main' into dtmove-chores` (dtmove-chores)
+- 0e4ba6368b 01-02 02:48 `Merge branch 'main' into dtmove-chores` (-)
+- ebc08c73a6 01-02 02:42 `Merge agent/dtac2: Merge branch 'main' into dtac2` (dtac2)
+- 9406cd57ce 01-02 02:40 `Merge branch 'main' into dtac2` (-)
+- f13bf0ef69 01-02 02:27 `Merge agent/dtmove-chores: Merge branch 'main' into dtmove-chores` (dtmove-chores)
+- abbdd303f9 01-02 02:25 `Merge branch 'main' into dtmove-chores` (-)
 - 8d4ad70ed9 01-02 02:20 `Merge agent/dtmovemerc: Merge branch 'main' into dtmovemerc` (dtmovemerc)
 - f68d94edf6 01-02 02:18 `Merge branch 'main' into dtmovemerc` (-)
 - 2269de3f73 01-02 02:06 `Merge agent/dtmovelife: Merge branch 'main' into dtmovelife` (dtmovelife)
 - 6ea15c161b 01-02 02:04 `Merge branch 'main' into dtmovelife` (-)
-- a51a4f4c04 01-02 01:49 `Merge agent/dtmove-guard: Merge branch 'main' into dtmove-guard` (dtmove-guard)
-- 8f88ed5717 01-02 01:46 `Merge branch 'main' into dtmove-guard` (-)
-- 674c6eb663 01-02 01:40 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
-- af960aa482 01-02 01:38 `Merge branch 'main' into deadm3` (-)
-- bee257b806 01-02 01:32 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
-- 2d12d883d1 01-02 01:29 `Merge branch 'main' into dtlogmerc` (-)
 <!-- statusgen:end -->
