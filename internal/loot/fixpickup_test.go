@@ -49,7 +49,7 @@ func TestPotionSkippedByBufferWhenBeltFull(t *testing.T) {
 	for i := 0; i < 4; i++ {
 		w.Add("hp1", d2.ContBelt, i, 0)
 	}
-	w.Add("hp1", d2.ContInventory, 0, 0)
+	w.Add("hp3", d2.ContInventory, 0, 0) // equal tier: a worse pack potion would be swapped out (potionstock)
 	if wanted(l, w.NewItem("hp3", 2)) {
 		t.Fatal("belt full and pack buffer met: potion wanted")
 	}
@@ -72,7 +72,7 @@ func TestPotionPackRuleWhenNoColumnFits(t *testing.T) {
 	w.Add("rvs", d2.ContBelt, 1, 0)
 	w.Add("rvs", d2.ContBelt, 2, 0)
 	w.Add("rvs", d2.ContBelt, 3, 0)
-	w.Add("hp1", d2.ContInventory, 0, 0)
+	w.Add("hp3", d2.ContInventory, 0, 0)
 	if wanted(l, w.NewItem("hp3", 2)) {
 		t.Fatal("no column fits but the potion was wanted over the buffer")
 	}
