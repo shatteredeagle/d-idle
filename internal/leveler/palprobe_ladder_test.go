@@ -167,7 +167,7 @@ func TestPalProbeTwoHanderNeverOverShield(t *testing.T) {
 	sword := cand(6, "sword", 10, true, d2.BodyRHand)
 	shield := cand(7, "buckler", 3, true, d2.BodyLHand)
 	for _, eq := range []map[int]Cand{{d2.BodyLHand: shield}, {}} {
-		for _, sw := range ChooseGear(eq, []Cand{two, sword, shield}) {
+		for _, sw := range ChooseGearFor("", 0, eq, []Cand{two, sword, shield}) {
 			if sw.Item.ID() == 5 {
 				t.Errorf("two-hander planned (equipped %d slots): %v", len(eq), sw)
 			}

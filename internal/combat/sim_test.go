@@ -411,7 +411,7 @@ func TestChickenWhenNothingHelps(t *testing.T) {
 		t.Fatalf("want town portal, got %v portal=%v", err, h.s.portalOpen)
 	}
 	h2 := newHarness(t)
-	h2.s.life = 24
+	h2.s.life = 9
 	h2.s.noTP = true // neither potion nor portal: the softcore reflex leaves the game too
 	h2.s.addMon(10, clsFallen, 104, 100, 500, 1, 6)
 	_, err = h2.f.Clear(context.Background(), ClearOpts{})
@@ -422,7 +422,7 @@ func TestChickenWhenNothingHelps(t *testing.T) {
 
 func TestRejuvAtChickenLine(t *testing.T) {
 	h := newHarness(t)
-	h.s.life = 22
+	h.s.life = 9
 	h.s.stock(itRV, 3, 1)
 	h.s.addMon(10, clsFallen, 112, 100, 24, 1, 4)
 	res, err := h.f.Clear(context.Background(), ClearOpts{})
@@ -474,7 +474,7 @@ func TestKillBoss(t *testing.T) {
 func TestDeadIsReported(t *testing.T) {
 	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.ChickenPct = 15; tu.Combat.PortalEarlyPct = 0 })
 	h.s.stock(itHP1, 0, 3) // the 75 percent line drinks again after each heal
-	h.s.life = 30
+	h.s.life = 60          // above the reaction-sleep line (35): the one-shot lands during the reaction time
 	h.s.addMon(10, clsFallen, 104, 100, 500, 500, 6)
 	_, err := h.f.Clear(context.Background(), ClearOpts{})
 	if !errors.Is(err, ErrDead) && !errors.Is(err, ErrChicken) {

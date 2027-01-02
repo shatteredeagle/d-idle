@@ -500,11 +500,11 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 	if !first && snap.Player.InTown() && !rec.choreGaveUp {
 		plan := r.fullChores("after death") // heals and restocks potions before any corpse run
 		if rec.gearFirst {
-			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+			plan.Poverty = true
 			plan.Reason = "gear-first town trip before the corpse run"
 			r.e.Log.Info("corpse: gear-first town trip", "lost", rec.lostCore, "area", rec.area)
 		} else if !rec.retrieve && lost {
-			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+			plan.Poverty = true
 			plan.Reason = "poverty rebuild after death"
 		}
 		r.setWhy(WhyAfterDeath)
@@ -564,7 +564,7 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			rec.why = whyRetrievalFailed
 			if s := r.latest(); s != nil && equipCount(s) < rec.equipBefore {
 				plan := r.fullChores("poverty rebuild after failed retrieval")
-				plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+				plan.Poverty = true
 				l.trip = &trip{plan: plan, returnTo: fieldArea(s.Player), emergency: true}
 				r.setLastTrip(r.e.Clock.Now())
 			}

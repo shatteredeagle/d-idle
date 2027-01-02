@@ -3,7 +3,6 @@ package d2dsoakstat
 import (
 	"fmt"
 	"math"
-	"sort"
 	"strings"
 )
 
@@ -282,21 +281,6 @@ func NeededSeeds(sd, tol float64) int {
 	}
 	n := int(math.Ceil(math.Pow(1.96*sd/tol, 2)))
 	return max(n, 2)
-}
-
-// SortedStates returns the state names of a run, biggest share first (for printing).
-func SortedStates(r Run) []string {
-	var ks []string
-	for k := range r.States {
-		ks = append(ks, k)
-	}
-	sort.Slice(ks, func(i, j int) bool {
-		if r.States[ks[i]] != r.States[ks[j]] {
-			return r.States[ks[i]] > r.States[ks[j]]
-		}
-		return ks[i] < ks[j]
-	})
-	return ks
 }
 
 // proxyHP fills the life proxies of docs/d2d-fidelity.md (gate v2) when the log carries them (U, see Minute.HasHP):

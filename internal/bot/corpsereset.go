@@ -246,7 +246,7 @@ func (r *Runner) resetFirstFallback(why string) {
 	}
 	plan := r.fullChores("poverty rebuild after " + why)
 	if equipCount(s) < lostFrom {
-		plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+		plan.Poverty = true
 	}
 	r.e.Log.Info("corpse: reset-first fallback", "why", why, "worn", equipCount(s), "poverty", plan.Poverty)
 	r.loop.trip = &trip{plan: plan, returnTo: fieldArea(s.Player), emergency: true}

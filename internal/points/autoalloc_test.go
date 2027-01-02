@@ -166,16 +166,6 @@ func TestSetBuildLocksAndRefusesSwitch(t *testing.T) {
 	if s := f.desk(t, dir).store.Get(); !s.Locked || s.Build != "pal_a" || s.LockedAtLevel != 2 {
 		t.Errorf("stored %+v", s)
 	}
-	// a paid respec (a later card) clears the lock, counts, and the pick is free again
-	if err := d.store.ClearBuild(time.Unix(2000, 0)); err != nil {
-		t.Fatal(err)
-	}
-	if s := d.store.Get(); s.Locked || s.Build != "" || s.Respecs != 1 {
-		t.Errorf("after respec %+v", s)
-	}
-	if r := d.SetBuild("pal_x", true); !r.OK || r.Tier != BuildExperimental {
-		t.Errorf("experimental with confirm: %+v", r)
-	}
 }
 
 func TestAutoAllocFollowsBuildTwoClasses(t *testing.T) {
@@ -611,8 +601,7 @@ func TestDefaultPlanLeavesChosenAndUnknown(t *testing.T) {
 	}
 	// a hero whose player paused or set the switch, or respecced, has had a say: never given a default
 	for name, prep := range map[string]func(*Desk){
-		"respecced": func(d *Desk) { _ = d.store.ClearBuild(time.Unix(2000, 0)) },
-		"switch":    func(d *Desk) { _, _ = d.store.SetAutopilot(true, time.Unix(2000, 0)) },
+		"switch": func(d *Desk) { _, _ = d.store.SetAutopilot(true, time.Unix(2000, 0)) },
 	} {
 		g := newAllocFake(d2.Paladin)
 		g.defaults = f.defaults

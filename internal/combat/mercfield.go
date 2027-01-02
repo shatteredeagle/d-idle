@@ -90,8 +90,6 @@ func (f *Fighter) mercPotion(snap *d2.Snapshot, hs []Target) bool {
 	return true
 }
 
-func castBlockedBool(in SafetyInput) bool { b, _ := in.castBlocked(); return b }
-
 // beltPutter is an input that moves a pack item into a belt box (d2d "cmd belt put"; internal/town has the same seam).
 type beltPutter interface {
 	BeltPut(id uint32, box int) error

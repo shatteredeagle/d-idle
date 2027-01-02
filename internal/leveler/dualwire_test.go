@@ -49,8 +49,8 @@ func TestChooseGearSecondWeapon(t *testing.T) {
 	if got := left(ChooseGearFor(barb, 18, map[int]Cand{d2.BodyRHand: axe}, []Cand{axe2})); got == nil || got.Item.Unit.ID != 2 {
 		t.Fatalf("empty hand: %+v", got)
 	}
-	// ChooseGear itself (no build) keeps the old behaviour: no weapon in the left hand
-	if got := left(ChooseGear(map[int]Cand{d2.BodyRHand: axe}, []Cand{axe2})); got != nil && got.Item.Code != "hax" {
+	// ChooseGearFor with no build keeps the old behaviour: no weapon in the left hand
+	if got := left(ChooseGearFor("", 0, map[int]Cand{d2.BodyRHand: axe}, []Cand{axe2})); got != nil && got.Item.Code != "hax" {
 		t.Fatalf("plain: %+v", got)
 	}
 	// the main weapon being swapped in is not reused as the second one
@@ -108,8 +108,8 @@ func TestPlanBuysForSecondWeapon(t *testing.T) {
 	if got := PlanBuysFor(sorc, 18, eq, nil, stock, 500); len(got) != 0 {
 		t.Fatalf("sorceress buys %v", got)
 	}
-	if got := PlanBuys(eq, nil, stock, 500); len(got) != 0 {
-		t.Fatalf("plain PlanBuys buys %v", got)
+	if got := PlanBuysFor("", 0, eq, nil, stock, 500); len(got) != 0 {
+		t.Fatalf("plain PlanBuysFor buys %v", got)
 	}
 	if got := PlanBuysFor(barb, 18, eq, nil, stock, 50); len(got) != 0 {
 		t.Fatalf("over budget buys %v", got)

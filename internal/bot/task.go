@@ -146,8 +146,6 @@ func (r *Runner) killedBoss(name string) bool {
 
 // ---- the step ------------------------------------------------------------------------------------------
 
-func (r *Runner) campaign(c control) *task.Campaign { return c.spec.camp }
-
 // phaseState picks the runner state shown while a step of the given phase runs.
 func phaseState(phase string) (State, string) {
 	switch phase {

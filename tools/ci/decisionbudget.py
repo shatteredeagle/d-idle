@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
-"""Decision budget: the four counters and their baseline file. Stdlib only, report-only.
+"""Decision budget: the four counters, their baseline file and the failing ratchet. Stdlib only.
 
-  decisionbudget.py [--root .] [--baseline tools/ci/decision-budget.json] [--write | --check | --strict]
+  decisionbudget.py [--root .] [--baseline tools/ci/decision-budget.json] [--base origin/main] [--branch agent/x]
+                    [--write | --check | --strict | --credit | --outcome-cap]
 
   (default, --check)  count the tree, compare with the baseline file, print one line per counter that is above its
-                      baseline, exit 0 (report-only). --strict exits 1 on a finding (for the later gate card).
+                      baseline, exit 0 (for reading by hand).
+  --strict            the gate (tools/ci/check.sh): the same findings, exit 1. Also a finding: a number of the committed
+                      baseline file that is above the same number at the merge base (a branch may not raise its own ceiling).
+                      A finding whose counter is named by a line BUDGET-EXEMPT in the Current-truth block of docs/decisions.md
+                      for one of this branch's cards is waived (rule 6; the line is read only inside that block).
+  --credit            rule 2: rewrite the baseline file from the tree when no counter is above it (the merge step runs it,
+                      tools/sharedgen regen); otherwise leave it and exit 1.
+  --outcome-cap       is this branch exempt from the 2026-12-26 outcome cap? exit 0 = exempt (a deletion or merge card:
+                      no counter up, at least one down against the merge base, and a card proof by oracle, scenario or drill).
   --write             regenerate the baseline file from the tree (deterministic: sorted keys, no timestamps).
 
 The four counters (decision-tree review 2027-01-02, section 5.1). Every rule is stored in the JSON next to its number,
@@ -26,6 +35,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 BASELINE = "tools/ci/decision-budget.json"
@@ -39,7 +49,6 @@ D_GROUPS = {
     "boss": ["internal/boss/encounters.json", "internal/boss/scriptlines.json"],
     "classdata_other": ["internal/combat/classdata/*.json"],
     "classdata_profiles": ["internal/combat/classdata/profiles.json"],
-    "combat_bandhealth": ["internal/combat/bandhealth.json"],
     "decide": ["internal/decide/*.json"],
     "diffready": ["internal/diffready/*.json"],
     "loadout": ["data/loadout/*.json"],
@@ -267,6 +276,92 @@ def dumps(doc):
     return json.dumps(doc, indent=1, sort_keys=True) + "\n"
 
 
+EXEMPT_LINE = re.compile(r"^\s*-\s*BUDGET-EXEMPT:\s*card=(\S+)\s+counter=(\S+)")
+TRUTH_HEAD = re.compile(r"^## Current truth\b")
+PROOF_VERIFY_BY = re.compile(r"^(oracle|scenario|drill):")  # verify-methods.md: differential, scenario (goldens), drill
+
+
+def git(root, *args):
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def exemptions(text):
+    """[(card, counter)] of BUDGET-EXEMPT lines inside the Current-truth block (its heading to the next `## `); a line anywhere
+    else in docs/decisions.md is ignored, because only an allow-adr card may change that block (ownscheck.py)."""
+    lines = text.splitlines()
+    start = next((i + 1 for i, l in enumerate(lines) if TRUTH_HEAD.match(l)), None)
+    if start is None:
+        return []
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return [m.groups() for m in (EXEMPT_LINE.match(l) for l in lines[start:end]) if m]
+
+
+def covered(name, token):
+    return name == token or name.startswith(token + ".")
+
+
+def branch_cards(root, branch):
+    """Card keys of the branch: its name after agent/, plus every card whose branch: key equals it (best effort)."""
+    names = {branch.split("/", 1)[-1]}
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ownscheck
+        sg = ownscheck.load_sharedgen(root)
+        names |= {t["card"] for t in sg.load_tasks(root) if t["branch"] == branch and t["card"]}
+    except Exception:
+        pass
+    return names
+
+
+def base_gated(root, base, rel):
+    """gated() of the baseline file at the merge base with `base`, or None when there is none (no git, new file)."""
+    mb = git(root, "merge-base", base, "HEAD")
+    txt = git(root, "show", "%s:%s" % (mb.strip(), rel)) if mb else None
+    try:
+        return gated(json.loads(txt)) if txt else None
+    except (ValueError, KeyError):
+        return None
+
+
+def raised_ceilings(root, base, rel, head_doc):
+    old = base_gated(root, base, rel)
+    if old is None:
+        return []
+    new = gated(head_doc)
+    return ["baseline file raises %s: %d > %d at the merge base" % (k, new[k], old.get(k, 0)) for k in sorted(new) if new[k] > old.get(k, 0)]
+
+
+def outcome_cap_exempt(before, cur, verify_by):
+    """(exempt, why): the test the outcome cap names. before is gated() at the merge base (or None)."""
+    c = gated(cur)
+    if before is None:
+        return False, "no merge-base counters to compare"
+    up = sorted(k for k in c if c[k] > before.get(k, 0))
+    down = sorted(k for k in before if c.get(k, 0) < before[k])
+    if up:
+        return False, "counter up: " + ", ".join(up)
+    if not down:
+        return False, "no counter lowered: not a deletion or merge card"
+    if not any(PROOF_VERIFY_BY.match(v) for v in verify_by):
+        return False, "no verify_by proof of kind oracle:, scenario: or drill: on the card"
+    return True, "no counter up, lowered: " + ", ".join(down[:6]) + (" ..." if len(down) > 6 else "")
+
+
+def card_verify_by(root, branch):
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ownscheck
+        sg = ownscheck.load_sharedgen(root)
+        out = []
+        for t in sg.load_tasks(root):
+            if t["branch"] == branch:
+                out += ownscheck.list_key(ownscheck.front_matter(t["path"]), "verify_by")
+        return out
+    except Exception:
+        return []
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=".")
@@ -274,6 +369,10 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--credit", action="store_true")
+    ap.add_argument("--outcome-cap", action="store_true")
+    ap.add_argument("--base", default="origin/main")
+    ap.add_argument("--branch", default="")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     path = a.baseline if os.path.isabs(a.baseline) else os.path.join(root, a.baseline)
@@ -293,6 +392,33 @@ def main(argv=None):
         print("decisionbudget: no usable baseline (%s)" % e)
         return 1 if a.strict else 0
     findings = compare(base, cur)
+    branch = a.branch or (git(root, "rev-parse", "--abbrev-ref", "HEAD") or "").strip()
+    if a.outcome_cap:
+        ok, why = outcome_cap_exempt(base_gated(root, a.base, os.path.relpath(path, root).replace(os.sep, "/")), cur,
+                                     card_verify_by(root, branch))
+        print("decisionbudget outcome-cap: %s (%s)" % ("EXEMPT" if ok else "COUNTS", why))
+        return 0 if ok else 1
+    if a.credit:
+        if findings:
+            print("decisionbudget credit: not written, %d counter(s) above the baseline" % len(findings))
+            return 1
+        if dumps(cur) != dumps(base):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(dumps(cur))
+            print("decisionbudget credit: baseline lowered to the tree (%s)" % os.path.relpath(path, root))
+        return 0
+    if a.strict:
+        findings += raised_ceilings(root, a.base, os.path.relpath(path, root).replace(os.sep, "/"), base)
+        dec = read(root, "docs/decisions.md") if os.path.exists(os.path.join(root, "docs", "decisions.md")) else ""
+        waive = [c for card, c in exemptions(dec) if card in branch_cards(root, branch)] if branch.startswith("agent/") else []
+        kept = []
+        for f in findings:
+            name = f.split(" ")[0] if not f.startswith("baseline file raises") else f.split(" ")[3].rstrip(":")
+            if any(covered(name, t) for t in waive):
+                print("WAIVED decisionbudget: %s (BUDGET-EXEMPT line in docs/decisions.md)" % f)
+            else:
+                kept.append(f)
+        findings = kept
     for f in findings:
         print("%s decisionbudget: %s" % ("FAIL" if a.strict else "REPORT", f))
     if not findings:
