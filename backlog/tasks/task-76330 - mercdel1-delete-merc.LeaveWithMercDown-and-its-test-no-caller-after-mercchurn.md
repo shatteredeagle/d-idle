@@ -1,7 +1,7 @@
 ---
 id: TASK-76330
 title: 'mercdel1: delete merc.LeaveWithMercDown and its test (no caller after mercchurn)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T20:36:00Z'
@@ -25,6 +25,7 @@ owns:
   - "internal/merc/farm_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 16:35'
 ---
 
 ## Description

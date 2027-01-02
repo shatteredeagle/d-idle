@@ -532,8 +532,6 @@ internal/merc/  credit-runner  dtdead-m4
 internal/merc/  credit-runner  dtown-merc
 internal/merc/  credit-runner  revivehold
 internal/merc/auraplan.go  credit-runner  palmercprayer
-internal/merc/farm.go  credit-runner  mercdel1
-internal/merc/farm_test.go  credit-runner  mercdel1
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
