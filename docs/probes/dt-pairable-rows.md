@@ -22,7 +22,7 @@ Each number below says which tip it was measured with.
 | merc.down-unaffordable-stays (tree `e51e2ebb87`, crowdN 3, 40 spawns) | Paladin | 11 | U | 23923 | **4/5** (VL); rep4 DIFFERENT at command index 256 (`step 2` vs `step 1` at ticks 260 / 259: startup stepper pacing) | 0 | one miss in five, so not yet pairable by the 5-identical rule. |
 | d2bot.det-d4 (`tools/d2ddet/pair.sh`) | Sorceress ("Dety") | 23 | 5000 ticks | 10324 | 5/5 IDENTICAL with pair-finaltick (VL), plus 5/5 more with pair-finaltick2 (VL) | none | town and route only, no fight, so it is not a combat row. Before pair-finaltick: 2 of 3, the third differed at index 10577 on the last tick. Before the pairrace fix: the index-6 race. |
 | d2bot.det-ds-dtl-base, 30000 ticks | Sorceress | 23 | 30000 ticks | 61571 vs 61569 (old rule); 61289 (finaltick2) | old rule: **NON-pairable**. With pair-finaltick2: **5/5 IDENTICAL** over 61289 commands (VL) | none | Old rule: the bot quits at tick 2179, the journal tick column is non-monotone (another clock reaches 14677), commands 61569 vs 61571, the only differences inside tick 2179 (280 vs 282 commands, `cmd use 11` vs `debug states`). With pair-finaltick2 the final tick 2179 is ignored (259 to 279 commands dropped per journal). |
-| arena.andariel.sorceress-atk.l18-t10-merc (tree `647463b7f3`, base `373960820877`) | Sorceress | 11 | U | 57781 | 4 pairs (2 logging same-binary, 2 base, and 2 cross) all IDENTICAL (VL) | 27 | 0 `boss start` lines: the arena bypasses the quest-board seam. **PAIRABLE** (combat row). |
+| arena.andariel.sorceress-atk.l18-t10-merc (tree `647463b7f3`, base `373960820877`) | Sorceress | 11 | U | 57781 | 2 same-binary pairs (logging and base) IDENTICAL, plus 2 cross pairs IDENTICAL (VL); only 2 same-binary pairs, far below 5 runs | 27 | 0 `boss start` lines: the arena bypasses the quest-board seam. **Not counted** (2 same-binary pairs only), neutral on 2 pairs. |
 | drill.andariel.clvl19 (board-driven) | Paladin | 11 | 45 vmin | differs | **NON-pairable** (VL) | U | see below. `boss start` lines: 3 per logging run, 0 base; `town trip` lines 6 to 7 per run. |
 
 drill.andariel.clvl19 detail: same-binary pairs DIFFER at command index 417 (tick 208, `caps` vs `debug missiles` order inside the same tick; base1 vs base2 and the logging pairs alike); in the second set at indices 1034 and 1706; the journals have different lengths (for example 29096 vs 34972 ticks). The per-tick multiset compare (appendix) still finds hundreds to tens of thousands of ticks differing, so this is not an ordering artifact: the runs play different games.
@@ -49,13 +49,13 @@ Runs through the Orrery queue equaled direct runs: one pair via lab job `lg-01MB
 
 ## 4. Stop condition (card AC3)
 
-If no combat-heavy row is pairable, P-pair is dropped as a gate and the chain-level merges (M6 level-slice tails, route choosers) move behind P-arms. That condition is **not met**: the barbdual row (Barbarian, seed 11, combat, 5/5 identical) is pairable, and the arena Sorceress row is pairable on 4 pairs (fewer than the 5-run rule, so it is provisional). The gate stays. Only the rows marked PAIRABLE above may gate cards; the Paladin merc row (4/5) and the board-driven drill row do not yet.
+If no combat-heavy row is pairable, P-pair is dropped as a gate and the chain-level merges (M6 level-slice tails, route choosers) move behind P-arms. That condition is **not met**: the barbdual row (Barbarian, seed 11, combat, 5/5 identical) is pairable, while the arena Sorceress row is not counted (2 same-binary pairs only, neutral on 2 pairs). The gate stays. Only the rows marked PAIRABLE above may gate cards; the Paladin merc row (4/5) and the board-driven drill row do not yet.
 
 ## 5. Known limits
 
 - Board-seam neutrality on a pairable board row was not obtained (the only board row is non-pairable).
 - Merc row: 1 startup pacing miss in 5 (index 256).
-- One class per combat row only: Barbarian (5/5) and Sorceress (4 pairs, arena); the per-class count of six in AC1 was not reached, 5 per row.
+- Class coverage: Barbarian = barbdual row (5/5, combat); Sorceress = the det row (5/5 and 5/5 more, town and route only, no fight) and the arena row (not counted, combat); Paladin = the merc row (4/5) and the board drill row (non-pairable). The card asks six same-binary runs per class; the data has 5 per row, so AC1 stays unticked.
 - Possible later card: a pairable board-driven row.
 - The tips above are a merged-or-queued harness stack; numbers measured before pair-finaltick2 use the old last-tick rule and are labeled so.
 
