@@ -1,7 +1,7 @@
 ---
 id: TASK-76358
 title: 'dtdead-m2: delete dead stock of the town trip (M2)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:51:00Z'
@@ -38,6 +38,7 @@ partial: true
 partial_reason: "AC2 neutral-pair proof waits for lab dtgolden/dtpairrows; effcfg hash moved (chores table is hashed) so the census must confirm no reader"
 result: "M2-1 only (plandata town_trip rows): deleted, merged, not verified live. Before/after: 4 files, 49 lines deleted and 18 changed-in (gofmt realign, docs table); 8 town_trip JSON rows x2 copies removed, ChoreTrip struct and ClassChores.TownTrip and ChoreTable.AllClasses removed. Knob rows K 0 change, decisionbudget K/D/L unchanged (L.total 564 vs baseline 562 is pre-existing, report-only). config_hash moved 65ee39f6e4e7 -> dd916831a829 in release/gates.json (effcfg --app prints it; the chores table is in the shipped config). Not done: M2-2..15 are LIVE per the worklist; the neutral-pair proof waits for lab dtgolden/dtpairrows (AC 2 left unticked)."
 evidence: "grep TownTrip|ChoreTrip|town_trip: no reader outside the struct and data; go vet + go test -p 1 internal/plandata internal/watch ok"
+updated_date: '2027-01-02 03:34'
 ---
 
 ## Description

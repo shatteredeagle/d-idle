@@ -417,7 +417,6 @@
 | dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
-| dtdead-m2 | proposed | - | `internal/plandata/chores-defaults.json`<br>`internal/resource/`<br>`internal/town/` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/` | - |
 | dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
 | dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
@@ -481,14 +480,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20237e6d2d 01-01 22:38 `Merge agent/dtdead-m2: Merge branch 'main' into dtdead-m2` (dtdead-m2)
+- e7827df33d 01-01 22:34 `Merge branch 'main' into dtdead-m2` (-)
 - bea72d78f7 01-01 22:18 `Merge agent/dtlog-tripheal: Merge branch 'main' into dtlog-tripheal` (dtlog-tripheal)
 - 60da5a714b 01-01 22:16 `Merge branch 'main' into dtlog-tripheal` (-)
+- 72cfa36435 01-01 22:16 `dtdead-m2: re-bump config_hash on main 48280c8af3` (-)
 - 01b137b71a 01-01 22:01 `Merge agent/stagedfix2: Merge branch 'main' into stagedfix2` (stagedfix2)
 - 13619c5daa 01-01 21:58 `Merge branch 'main' into stagedfix2` (-)
 - dd1774bf42 01-01 21:43 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
 - 0f767de439 01-01 21:40 `Merge branch 'main' into deadm4` (-)
 - a530d98842 01-01 21:39 `Merge origin/main into stagedfix2` (-)
-- 4b2c2b3a46 01-01 21:22 `Merge agent/dtlogtrip: Merge branch 'main' into dtlogtrip` (dtlogtrip)
-- 3714066c60 01-01 21:20 `Merge branch 'main' into dtlogtrip` (-)
-- 54dc7ce949 01-01 21:16 `Merge origin/main into deadm4; card owns the merc-policy contract it edits` (-)
 <!-- statusgen:end -->
