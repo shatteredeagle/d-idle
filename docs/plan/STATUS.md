@@ -477,6 +477,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe1362c878 01-02 00:43 `Merge agent/bossset: Merge branch 'main' into bossset` (bossset)
+- 480c3d7910 01-02 00:39 `Merge branch 'main' into bossset` (-)
 - b2b9e8480b 01-02 00:32 `Merge agent/dtpairrows: Merge branch 'main' into dtpairrows` (dtpairrows)
 - 438a6ff023 01-02 00:30 `Merge branch 'main' into dtpairrows` (-)
 - 60bb42749c 01-02 00:22 `Merge agent/forcing: Merge branch 'main' into forcing` (forcing)
@@ -485,6 +487,4 @@
 - f7abc0aefc 01-02 00:04 `Merge branch 'main' into dtgolden` (-)
 - 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
 - 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
-- 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
-- e0c7399eeb 01-01 23:34 `Merge branch 'main' into dtdead-m7` (-)
 <!-- statusgen:end -->

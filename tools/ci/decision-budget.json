@@ -131,7 +131,7 @@
  },
  "L": {
   "arm_default_pins": 531,
-  "arm_overrides": 1481,
+  "arm_overrides": 1487,
   "by_design": 18,
   "dark": 13,
   "ledger_rows": 31,
