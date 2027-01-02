@@ -1,0 +1,122 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "boss.finish.andariel",
+   "title": "Boss-finish row (card bossset): a staged Andariel fight with the boss nearly dead and the hero between the chicken line (10) and the portal-early line (40)",
+   "kind": "behaviour",
+   "tier": "full",
+   "pre": {
+    "start": "field",
+    "area": 37,
+    "level": 19,
+    "gear_tier": "Paladin/T10",
+    "kit_extra": [
+     {
+      "code": "hp1",
+      "count": 2
+     }
+    ],
+    "hero_profile": "played",
+    "gold": 3000,
+    "difficulty": "normal",
+    "waypoints": [
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 1,
+      "word": 1
+     },
+     {
+      "record": 2,
+      "word": 1
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "merc": 0,
+    "merc_level": 19,
+    "clear_spare": "andariel",
+    "full_life": true
+   },
+   "trigger": {
+    "goals": "reach:45",
+    "knobs": {
+     "boss.andarielHold": 0,
+     "boss.andarielMinLevel": 1,
+     "boss.andarielMinLevelMerc": 1,
+     "boss.retreat": 0,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "tap_try": true,
+    "tap_chunks": [
+     "andariel"
+    ],
+    "boss_name": "Andariel",
+    "boss_life_pct": 12,
+    "hero_life_pct": 28
+   },
+   "budget": {
+    "virtual_min": 20
+   },
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision .*\\blife_pct=(1[0-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
+     "min": 1,
+     "why": "void-setup guard: a staged decision was logged with the hero at 10 to 39 percent (passes on both trees)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision action=town-portal .*\\blife_pct=(1[0-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
+     "max": 0,
+     "why": "NEW: no portal-early trip while the staged boss is under 25 percent and the hero is above the row chicken line (RED on 3b4115bd32)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision .*BossFinish.*\\bstaged=true\\b",
+     "min": 1,
+     "why": "NEW: the decision input shows the boss-finish rule fired (absent on the tree without it)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^d2scenario: bossset: debug mon set ",
+     "min": 1,
+     "why": "void-setup guard: the timed boss-life write was sent"
+    }
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "build": "lab",
+   "provenance": "CHEATED/IMPOSSIBLE setup (setup class generated): start at Andariel (area 37), level 19, gear tier T10, potions and Rogue merc by SETUP verbs, PLUS two timed SETUP writes the runner sends once after the start, between two bot commands, when the bot's own monsters read first shows Andariel awake or hurt: `debug mon set <id> frac 225` (her life to about 12 percent) and `debug hit <n>` (the hero to about 28 percent). Both are ledgered with the reason 'SETUP: trigger.boss_life_pct' and are NOT the bot's writes, so `writes after start` (the bot's journal) stays 0 while the run is CHEATED by the timed write. A regression test (mechanics proof) for the staged boss-finish rule, never a G1/G2 verdict, never evidence for what a played hero survives.",
+   "notes": "Card bossset (lab lane, owner+coordinator decision A 2027-01-05). Purpose: the att5 pair of trees could not differ on the boss-finish half of stagedfix (a89091e4a7) because no fight put the hero under the portal-early line (40) with the staged boss under its row's noRetreatBossPct (25, encounters.json) and the hero above the row chicken line (10). The field start puts the hero at Andariel; the board taps the andariel chunk (staged boss run, Fighter.Staged); the runner relay (cmd/d2scenario/bossset.go) writes the boss to 12 percent and the hero to 28 percent at the first awake-or-hurt read. Expected NEW (stagedfix, BossFinish): decisions in the window are drinks, never action=town-portal, and the decision input carries BossFinish true. Expected RED (3b4115bd32 = a89091e4a7^, no BossFinish): the portal-early rule answers town-portal (rule life-or-belt) while she is under 25 percent. The skip itself has no log line of its own: `combat early portal skipped gate=earlier-rule` is what it writes (the gate list has no boss-finish entry, V internal/combat/evidence.go), so the asserts read the decision lines (`combat decision action=... staged=true`) and the BossFinish flag of the logged input. U until a run: that a decision line falls in the window (a void setup fails the first assert, it is not a pass).",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/boss/"
+   ]
+  }
+ ]
+}
