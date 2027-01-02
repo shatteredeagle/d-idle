@@ -1,7 +1,7 @@
 ---
 id: TASK-76397
 title: 'tripheal: goal.go in-town ''town trip'' line uses tripHealKV (log text only, integrator patch of dtlog-trip)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T02:40:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/bot/goal.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 03:16'
 ---
 
 ## Description
