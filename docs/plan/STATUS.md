@@ -485,14 +485,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6fc9431748 01-01 19:23 `Merge agent/sharedgenfix: Merge branch 'main' into sharedgenfix` (sharedgenfix)
+- 2d558ecdb2 01-01 19:01 `Merge branch 'main' into sharedgenfix` (-)
 - f7c8a526d4 01-01 18:57 `Merge agent/dtcharter: Merge branch 'main' into dtcharter` (dtcharter)
+- 1e1c80b385 01-01 18:56 `Merge remote-tracking branch 'origin/main' into agent/sharedgenfix` (-)
 - 7f5347146c 01-01 18:55 `Merge branch 'main' into dtcharter` (-)
 - b149ed08d1 01-01 18:42 `Merge agent/mercchurn-drill: Merge branch 'main' into mercchurn-drill` (mercchurn-drill)
 - abf1d88171 01-01 18:38 `Merge branch 'main' into mercchurn-drill` (-)
 - 287acf58f4 01-01 18:22 `Merge agent/stagedladder: Merge branch 'main' into stagedladder` (stagedladder)
 - a3b94e2af7 01-01 18:17 `Merge branch 'main' into stagedladder` (-)
 - 7986bf825a 01-01 18:09 `Merge agent/dtbudget-count: Merge branch 'main' into dtbudget-count` (dtbudget-count)
-- 691079b39f 01-01 18:09 `Merge origin/main into mercchurn-drill` (-)
-- 5060c924cb 01-01 18:06 `Merge branch 'main' into dtbudget-count` (-)
-- c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
 <!-- statusgen:end -->

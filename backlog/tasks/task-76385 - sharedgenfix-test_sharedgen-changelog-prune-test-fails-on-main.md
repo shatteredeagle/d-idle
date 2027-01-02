@@ -1,7 +1,7 @@
 ---
 id: TASK-76385
 title: 'sharedgenfix: test_sharedgen changelog-prune test fails on main'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T23:27:00Z'
@@ -26,6 +26,7 @@ owns:
   - "tools/sharedgen/sharedgen.py"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 00:01'
 ---
 
 ## Description
