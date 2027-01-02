@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Threshold governance check (P10, docs/process/threshold-governance.md). Stdlib only.
 
-  knobbudget.py [--base origin/main] [--head HEAD] [--branch agent/x] [--root .] [--report]
+  knobbudget.py [--base origin/main] [--head HEAD] [--branch agent/x] [--root .]
 
 Two rules, both against the merge base with --base:
-  1. Knob budget (information only): the knob keys of docs/knobs.md (generated, between the knobdump markers); a net
-     rise prints a REPORT line and never fails. Count is reviewed in the weekly review (owner decision 2026-12-03).
+  1. Knob additions (FAILING since owner decision 2027-01-03; reverses the 2026-12-03 report): the knob keys of docs/knobs.md
+     (generated, between the knobdump markers). A branch that adds a knob must remove at least two knob rows of the same group
+     (the text before the first dot of the key, the proxy for "the same decision") for each one it adds, and the removed rows
+     must not be on the dead-stock list tools/ci/decision-deadstock.txt (one key per line, # comments; absent = empty).
+     The total count is the ratchet of tools/ci/decisionbudget.py, which check.sh runs next to this script (docs/process/decision-budget.md).
   2. Evidence rows: in the files listed in tools/ci/knobbudget-baseline.json ("governed_files") a row (a JSON object
      with a numeric value of its own) whose numbers changed or that is new must carry `evidence` (n) and `evidence_ref`,
      here or on an ancestor object, with n >= 2 or an evidence_ref that starts with `margin-model:`.
      A row with n = 1 is "single incident: needs seed set": its first change needs a better row.
---report prints findings and exits 0 (report-only phase); without it findings exit 1.
+Findings exit 1; there is no report-only mode.
 Branches that are not agent/* are skipped (exit 0).
 """
 import argparse
@@ -43,14 +46,27 @@ def knob_keys(text):
     return {KNOB_ROW.match(l).group(1) for l in body.splitlines() if KNOB_ROW.match(l)}
 
 
-def knob_findings(base_text, head_text, card_fm=""):
+def group(key):
+    return key.split(".", 1)[0]
+
+
+def dead_keys(text):
+    return {l.split("#")[0].strip() for l in (text or "").splitlines() if l.split("#")[0].strip()}
+
+
+def knob_findings(base_text, head_text, card_fm="", dead=frozenset()):
+    """Rule 3 for knob rows: each added knob needs two live (not dead-stock) removals of its own group in the same branch."""
     added = knob_keys(head_text) - knob_keys(base_text)
     removed = knob_keys(base_text) - knob_keys(head_text)
-    net = len(added) - len(removed)
-    if net <= 0:
-        return []
-    return ["REPORT: +%d net knobs (informational; each needs a default, a test and a graduation plan) (added %s; removed %s)"
-            % (net, ", ".join(sorted(added)) or "none", ", ".join(sorted(removed)) or "none")]
+    out = []
+    for g in sorted({group(k) for k in added}):
+        a = sorted(k for k in added if group(k) == g)
+        live = sorted(k for k in removed if group(k) == g and k not in dead)
+        if len(live) < 2 * len(a):
+            out.append("knob freeze: adds %s but removes only %d live knob(s) of group %s (%s); each addition needs two removals "
+                       "from the same group, dead stock does not count (docs/process/decision-budget.md rule 3)"
+                       % (", ".join(a), len(live), g, ", ".join(live) or "none"))
+    return out
 
 
 def rows(node, path="", inherited=None, out=None):
@@ -117,7 +133,8 @@ def check(root, base, head, branch):
     mb = git(root, "merge-base", base, head).strip()
     findings = []
     findings += knob_findings(git(root, "show", "%s:docs/knobs.md" % mb, check=False),
-                              git(root, "show", "%s:docs/knobs.md" % head, check=False), card_front_matter(root, branch))
+                              git(root, "show", "%s:docs/knobs.md" % head, check=False), card_front_matter(root, branch),
+                              dead_keys(git(root, "show", "%s:tools/ci/decision-deadstock.txt" % mb, check=False)))
     cfg = json.loads(git(root, "show", "%s:tools/ci/knobbudget-baseline.json" % head))
     for f in cfg.get("governed_files", []):
         h = git(root, "show", "%s:%s" % (head, f), check=False)
@@ -134,7 +151,6 @@ def main(argv=None):
     ap.add_argument("--head", default="HEAD")
     ap.add_argument("--branch", default="")
     ap.add_argument("--root", default=".")
-    ap.add_argument("--report", action="store_true")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     branch = a.branch or git(root, "rev-parse", "--abbrev-ref", a.head).strip()
@@ -146,15 +162,11 @@ def main(argv=None):
     except RuntimeError as e:
         print("knobbudget: skipped (%s)" % e)
         return 0
-    info = [f for f in findings if f.startswith("REPORT: ")]
-    findings = [f for f in findings if f not in info]
-    for f in info:
-        print("knobbudget: %s" % f)
     for f in findings:
-        print("%s knobbudget: %s" % ("REPORT" if a.report else "FAIL", f))
-    if not findings and not info:
+        print("FAIL knobbudget: %s" % f)
+    if not findings:
         print("knobbudget ok (%s)" % branch)
-    return 1 if findings and not a.report else 0
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":

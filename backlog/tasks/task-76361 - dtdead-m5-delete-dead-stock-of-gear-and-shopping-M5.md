@@ -12,7 +12,6 @@ labels:
 dependencies:
   - TASK-76336
   - TASK-76335
-  - TASK-76349
 priority: medium
 ordinal: 69588000
 card: "dtdead-m5"
