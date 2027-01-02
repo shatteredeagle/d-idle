@@ -166,7 +166,7 @@
   },
   "sites": [
    {
-    "count": 20,
+    "count": 18,
     "globs": [
      "internal/**/*.go",
      "cmd/**/*.go"
