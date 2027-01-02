@@ -215,7 +215,7 @@ Each item: what, the exact numbers, tag of the numbers. P1 first. All are offlin
 
 ## Wiring (WIREUP)
 `combat.EntryGate` is called from `Plan.EntryAllowed` (internal/bot/plan.go): `DifficultyFor` no longer offers Nightmare/Hell below the act 1 floor, and the planner (`target0`) excludes a picked step the gate refuses and re-picks. Area monster level is not passed (0): only the act floor and the Hell act 1 dungeon floor apply. Act 1 "dungeon" = area id > 7 and != 17 (S, levels.tsv ids from memory). The progression-nightmare.json Blood Moor enter level is now 36 (both copies).
-Merc: `Runner.mercChore` (resource.go) hires in Lut Gholein when no merc was ever seen and gold >= `Bot.MercHireMinGold`; revives only with `Bot.MercReviveUnverified` (default off, U dialog). Needs a `bot.MercTown` on the Townsman (`cmd/d2bot/merc_adapter.go`). Hire still needs a RowPicker (U).
+Merc: `Runner.mercChore` (resource.go) hires in Lut Gholein when no merc was ever seen and gold >= `Bot.MercHireMinGold`; revives only with `Bot.MercReviveUnverified` (default off, U dialog). Needs a `bot.MercTown` on the Townsman (`cmd/d2bot/merc_adapter.go`). Hire still needs a row (U).
 
 ## Wiring (MISSILES)
 New, not yet called by the fight loop (fight.go is not in this agent's directories):
