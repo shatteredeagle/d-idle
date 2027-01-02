@@ -1250,6 +1250,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: the user directive 2026-11-26/27 stays the source; the owner decision 2026-12-16 supersedes only the...)
 - [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [day-report-2026-12-11.md](process/day-report-2026-12-11.md): Day report, 2026-12-11 (written about 17:00 EST) (status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's...)
+- [dead-code-report.md](process/dead-code-report.md): Dead-code report (advisory) (status: advisory since card deadcodeci (TASK-76408). Neither script gates anything until the owner flips them....)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
 - [dependencies.md](process/dependencies.md): Go modules and tools: rule and register
@@ -1637,6 +1638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [druidlev-cause-2026-12-23.md](probes/druidlev-cause-2026-12-23.md): Druid seed 6283, Andariel: why the board run started with three potions and ended in 44 s, and how the... (status: study (card druidlevstudy, TASK-75528 for lab card TASK-75527), doc only; no code, data or knob changed,...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dt-deadcode-experiment.md](probes/dt-deadcode-experiment.md): deadcode and staticcheck on the bot: adopt or skip (card deadcodeexp)
 - [dt-golden.md](probes/dt-golden.md): dt-golden: resolved thresholds and the layer that won (card dtgolden) (status: current. Instrument of the decision-tree review of 2027-01-02, Phase 0 step 2 (proof P-golden).)
 - [dt-pairable-rows.md](probes/dt-pairable-rows.md): Pairable scenario rows (decision-tree review, Phase 0, 2027-01-01) (status: current, card dtpairrows (TASK-76335), docs only. Source: lab-lane measurements on the lab worker, copied...)
 - [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
