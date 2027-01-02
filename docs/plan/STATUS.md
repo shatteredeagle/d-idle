@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c4c6a9ab7 01-02 03:12 `Merge agent/dtmovelife: Merge branch 'main' into dtmovelife` (dtmovelife)
+- 34ed85deb1 01-02 03:10 `Merge branch 'main' into dtmovelife` (-)
 - 6ee32178bb 01-02 03:04 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
 - ad0fc27386 01-02 03:02 `Merge branch 'main' into deadm4` (-)
 - 90e75ed9c3 01-02 02:57 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
@@ -483,6 +485,4 @@
 - 0e4ba6368b 01-02 02:48 `Merge branch 'main' into dtmove-chores` (-)
 - ebc08c73a6 01-02 02:42 `Merge agent/dtac2: Merge branch 'main' into dtac2` (dtac2)
 - 9406cd57ce 01-02 02:40 `Merge branch 'main' into dtac2` (-)
-- f13bf0ef69 01-02 02:27 `Merge agent/dtmove-chores: Merge branch 'main' into dtmove-chores` (dtmove-chores)
-- abbdd303f9 01-02 02:25 `Merge branch 'main' into dtmove-chores` (-)
 <!-- statusgen:end -->
