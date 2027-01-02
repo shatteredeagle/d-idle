@@ -130,10 +130,10 @@ type SafetyInput struct {
 	Softcore   bool               // softcore reflex (card earnedreflex): potion, then portal, then accept the fight; leaving the game only with neither. False keeps the hardcore rule (leave at the chicken line)
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
 	// Time-left rule (card leavetime, combat.leaveTime; leaveTimeDecide). NeedSec 0 = off.
-	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
-	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
-	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
-	Tune            env.CombatTuning
+	LeaveNeedSec    float64          // the portal trip time plus margin of the profile
+	LeaveLossPerSec float64          // life lost per second over the recent trail, 0 when life is not falling
+	Hostile         bool             // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
+	Tune            env.CombatTuning `json:"-"` // not in the decision line input (constant per run, logged as tune=<hash>)
 }
 
 // castBlocked reports whether a town portal cast is too exposed now, with the reason.
