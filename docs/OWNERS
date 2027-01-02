@@ -279,7 +279,6 @@ docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
-docs/process/decision-budget.md  credit-runner  dtbudget-gate
 docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -614,14 +613,10 @@ tools/agentrun_test.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  armlockblk
 tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
-tools/ci/check.sh  credit-runner  dtbudget-gate
 tools/ci/check.sh  credit-runner  hygdocsonly
-tools/ci/knobbudget.py  credit-runner  dtbudget-gate
 tools/ci/ownscheck.py  credit-runner  dtarchtags
-tools/ci/ownscheck.py  credit-runner  dtbudget-gate
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/ci/test_ownscheck.py  credit-runner  dtarchtags
-tools/ci/test_ownscheck.py  credit-runner  dtbudget-gate
 tools/d2ddet/pair.sh  credit-runner  pairrace
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/act2fam_cells.py  credit-runner  act2fam-cells

@@ -384,6 +384,13 @@ def regen(root):
             raise SystemExit("sharedgen: %s failed: %s" % (tool, (r.stderr or r.stdout).strip()[-300:]))
         if tree_hash(os.path.join(root, rel)) != before:
             changed.append(rel)
+    # decision budget credit (docs/process/decision-budget.md rule 2): the baseline is rewritten down to the merged tree, never up
+    db = os.path.join(root, "tools", "ci", "decision-budget.json")
+    if os.path.exists(db) and os.path.exists(os.path.join(root, "tools", "ci", "decisionbudget.py")):
+        before = open(db, "rb").read()
+        run([sys.executable, "-I", "tools/ci/decisionbudget.py", "--credit"], root)  # exit 1 = a counter is above it: left as is
+        if open(db, "rb").read() != before:
+            changed.append("tools/ci/decision-budget.json")
     return changed
 
 

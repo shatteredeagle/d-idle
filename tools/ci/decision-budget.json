@@ -141,7 +141,7 @@
  },
  "L": {
   "arm_default_pins": 531,
-  "arm_overrides": 1485,
+  "arm_overrides": 1484,
   "by_design": 18,
   "dark": 13,
   "ledger_rows": 31,
@@ -195,7 +195,7 @@
     "regex": "\\breturn\\s+(?:TownPortal|Chicken|CrowdAbandon|CrowdRetreat)\\b"
    },
    {
-    "count": 24,
+    "count": 23,
     "globs": [
      "internal/combat/*.go"
     ],

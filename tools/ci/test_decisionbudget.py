@@ -117,5 +117,64 @@ class Main(unittest.TestCase):
         self.assertEqual(D.main(["--root", t.root, "--strict"]), 1)
 
 
+DEC = "# d\n\n## Current truth (x)\n\n- a\n%s\n## Later\n\n%s\n"
+
+
+class Rule6AndCredit(unittest.TestCase):
+    def test_exemption_read_only_inside_current_truth(self):
+        line = "- BUDGET-EXEMPT: card=mycard counter=K"
+        self.assertEqual(D.exemptions(DEC % (line, "")), [("mycard", "K")])
+        self.assertEqual(D.exemptions(DEC % ("", line)), [])  # appended outside the guarded block: ignored
+        self.assertEqual(D.exemptions("no heading\n" + line), [])
+
+    def test_covered(self):
+        self.assertTrue(D.covered("D.boss", "D"))
+        self.assertTrue(D.covered("K", "K"))
+        self.assertFalse(D.covered("KX", "K"))
+        self.assertFalse(D.covered("D.boss", "D.bo"))
+
+    def test_strict_waived_only_by_own_card(self):
+        t = Tree().base()
+        self.addCleanup(t.d.cleanup)
+        D.main(["--root", t.root, "--write"])
+        t.put("docs/knobs.md", knobs_md([("a.b", "1"), ("c.d", "0.5"), ("e.f", "2")]))
+        args = ["--root", t.root, "--strict", "--branch", "agent/mycard"]
+        self.assertEqual(D.main(args), 1)
+        t.put("docs/decisions.md", DEC % ("- BUDGET-EXEMPT: card=other counter=K", ""))
+        self.assertEqual(D.main(args), 1)
+        t.put("docs/decisions.md", DEC % ("", "- BUDGET-EXEMPT: card=mycard counter=K"))
+        self.assertEqual(D.main(args), 1)  # outside the guarded block
+        t.put("docs/decisions.md", DEC % ("- BUDGET-EXEMPT: card=mycard counter=K", ""))
+        self.assertEqual(D.main(args), 0)
+        t.put("docs/knobs.md", knobs_md([("a.b", "1"), ("c.d", "0.5")]))
+        t.put("internal/boss/scriptlines.json", {"z": 1})
+        self.assertEqual(D.main(args), 1)  # a different counter is not covered
+
+    def test_credit_lowers_and_never_raises(self):
+        t = Tree().base()
+        self.addCleanup(t.d.cleanup)
+        D.main(["--root", t.root, "--write"])
+        before = D.gated(json.load(open(os.path.join(t.root, D.BASELINE))))
+        t.put("docs/knobs.md", knobs_md([("a.b", "1")]))
+        self.assertEqual(D.main(["--root", t.root, "--credit"]), 0)
+        after = D.gated(json.load(open(os.path.join(t.root, D.BASELINE))))
+        self.assertEqual((before["K"], after["K"]), (2, 1))
+        t.put("docs/knobs.md", knobs_md([("a.b", "1"), ("c.d", "0.5")]))
+        self.assertEqual(D.main(["--root", t.root, "--credit"]), 1)
+        self.assertEqual(D.gated(json.load(open(os.path.join(t.root, D.BASELINE))))["K"], 1)
+
+    def test_outcome_cap_exemption_test(self):
+        t = Tree().base()
+        self.addCleanup(t.d.cleanup)
+        before = D.gated(t.count())
+        t.put("docs/knobs.md", knobs_md([("a.b", "1")]))
+        cur = t.count()
+        self.assertEqual(D.outcome_cap_exempt(before, cur, ["oracle:d2ddet"])[0], True)
+        self.assertFalse(D.outcome_cap_exempt(before, cur, ["unit-only"])[0])  # no golden or differential proof
+        t.put("internal/boss/scriptlines.json", {"z": 1})
+        self.assertFalse(D.outcome_cap_exempt(before, t.count(), ["oracle:x"])[0])  # a counter went up
+        self.assertFalse(D.outcome_cap_exempt(None, cur, ["oracle:x"])[0])
+
+
 if __name__ == "__main__":
     unittest.main()
