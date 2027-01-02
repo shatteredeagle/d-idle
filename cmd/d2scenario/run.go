@@ -1243,11 +1243,12 @@ func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scen
 	if relay != nil {
 		log := relay.Stop()
 		if f, err := os.OpenFile(trace, os.O_APPEND|os.O_WRONLY, 0o644); err == nil {
-			for _, l := range log {
-				fmt.Fprintf(f, "d2scenario: bossset: %s\n", l)
-			}
 			if len(log) == 0 {
-				fmt.Fprintf(f, "d2scenario: bossset: the trigger never held (no awake or hurt %s in the bot's monsters reads)\n", s.Trigger.BossName)
+				log = []string{"the trigger never held (the boss was not listed after the board started its run)"}
+			}
+			for _, l := range log { // one JSON line each, like the bot's own, so a log_line assertion reads them
+				b, _ := json.Marshal(map[string]string{"time": time.Now().Format(time.RFC3339Nano), "level": "INFO", "msg": "bossset", "note": l})
+				f.Write(append(b, '\n'))
 			}
 			f.Close()
 		}

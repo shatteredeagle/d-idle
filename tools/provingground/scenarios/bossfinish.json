@@ -94,7 +94,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^d2scenario: bossset: debug mon set ",
+     "pattern": "^bossset note=debug mon set ",
      "min": 1,
      "why": "void-setup guard: the timed boss-life write was sent"
     }
