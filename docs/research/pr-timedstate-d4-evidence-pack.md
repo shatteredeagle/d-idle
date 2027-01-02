@@ -179,7 +179,7 @@ Notes for the poster (not part of the body): the phrase "no other unit differs" 
 | 7 Their rules | author is the owner's noreply identity; **committer must be the owner too: set by the owner at post time** (section 9); `Agent: Claude Code` in the PR body; commit body 3 lines |
 | 8 Spacing | not checked (U) |
 
-## 9. Commands not run (the owner's standing go applies only to a `PROOF: complete` pack)
+## 9. Commands not run (the owner's standing go applies only once the PROOF line reads complete)
 
 Gate-7 step, owner only, at post time (the committer step covers the final squashed tip of r2 + the ruff fix, `fid/timedstate-d4-r2-fix`): the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step. The owner's step sets AUTHOR and COMMITTER on the squashed commit (the ruff commit's author is Claude too, not only its committer) and keeps r2's 3-line message (subject, one body line, `Agent: Claude Code`).
 
