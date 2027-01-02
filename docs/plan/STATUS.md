@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 50aff55a81 01-02 04:09 `Merge agent/d4packfix: Merge branch 'main' into d4packfix` (d4packfix)
+- e282d6d0f4 01-02 04:07 `Merge branch 'main' into d4packfix` (-)
 - 7c05c59e93 01-02 03:58 `Merge agent/dtbaseline: Merge branch 'main' into dtbaseline` (dtbaseline)
 - 5f0f5b769e 01-02 03:55 `Merge branch 'main' into dtbaseline` (-)
 - 9febe6f4fe 01-02 03:42 `Merge agent/necrodead: Merge branch 'main' into necrodead` (necrodead)
@@ -483,6 +485,4 @@
 - c47d979b99 01-02 03:32 `Merge branch 'main' into mercdead2` (-)
 - e54a8160ae 01-02 03:27 `Merge agent/deadm1: Merge branch 'main' into deadm1` (deadm1)
 - aef5572532 01-02 03:25 `Merge branch 'main' into deadm1` (-)
-- 2923c6553d 01-02 03:19 `Merge agent/dtmovemerc: Merge branch 'main' into dtmovemerc` (dtmovemerc)
-- 44fa220f95 01-02 03:17 `Merge branch 'main' into dtmovemerc` (-)
 <!-- statusgen:end -->

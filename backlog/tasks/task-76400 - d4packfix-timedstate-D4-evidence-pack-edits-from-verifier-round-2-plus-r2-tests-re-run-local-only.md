@@ -1,7 +1,7 @@
 ---
 id: TASK-76400
 title: 'd4packfix: timedstate D4 evidence pack edits from verifier round 2 plus r2 tests re-run (local only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T03:11:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive:
   - "fork-branch:fid/timedstate-d4-r2"
 contracts: []
+updated_date: '2027-01-02 09:07'
 ---
 
 ## Description
