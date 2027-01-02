@@ -15,14 +15,15 @@ ordinal: 69555000
 card: "pairrace"
 serves: "infra"
 no_milestone: "lab tooling, found in d4gate4 step 3"
-branch: agent/lab-cards-2027-01-01
+branch: agent/pairrace-fix
 lane: next
 verified: U
-result: "not started: card only (bug found in the d4gate4 lab run, evidence in the description; verified live: the divergence was seen on two pairs, the fix is not started)"
+result: "merged, not verified live: pair.sh READ_VERBS now masks `labels status` (a watch-feed poll whose tick races the bot commands); labels on/off/toggle stay compared; offline test pair_test.sh race-masked and labels-write-compared. Live same-binary pair x3 still to run by the lab lane."
 partial: true
-partial_reason: "bug card filed by the lab lane; a worker fixes it, the box stays open until the same command passes on main"
+partial_reason: "fix is offline only; the AC needs the lab lane to run pair.sh same-binary live 3 times"
 owns:
   - "tools/d2ddet/pair.sh"
+  - "tools/d2ddet/pair_test.sh"
 exclusive: []
 contracts: []
 ---
