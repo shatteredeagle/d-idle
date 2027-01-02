@@ -419,7 +419,7 @@
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
 | dtdead-m2 | proposed | - | `internal/plandata/chores-defaults.json`<br>`internal/resource/`<br>`internal/town/` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/` | - |
-| dtdead-m4 | proposed | - | `internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go` | - |
+| dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
 | dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
 | dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
 | dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
@@ -481,14 +481,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dd1774bf42 01-01 21:43 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
+- 0f767de439 01-01 21:40 `Merge branch 'main' into deadm4` (-)
 - 4b2c2b3a46 01-01 21:22 `Merge agent/dtlogtrip: Merge branch 'main' into dtlogtrip` (dtlogtrip)
 - 3714066c60 01-01 21:20 `Merge branch 'main' into dtlogtrip` (-)
+- 54dc7ce949 01-01 21:16 `Merge origin/main into deadm4; card owns the merc-policy contract it edits` (-)
+- 03ba4223af 01-01 20:58 `Merge origin/main into deadm4` (-)
 - f82193f7b4 01-01 20:55 `Merge agent/dtdead-m6: Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (dtdead-m6)
 - 087fd34eb8 01-01 20:51 `Merge origin/main into dtlogtrip` (-)
 - 3746d3c238 01-01 20:51 `Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (-)
 - 608eaa4e5a 01-01 20:47 `Merge agent/dtbudget-gate: Merge branch 'main' into dtbudget-gate` (dtbudget-gate)
-- c15ed1fbae 01-01 20:41 `Merge branch 'main' into dtbudget-gate` (-)
-- 8782bea258 01-01 20:32 `Merge agent/dtlogsafety: Merge branch 'main' into dtlogsafety` (dtlogsafety)
-- 04f805ef45 01-01 20:29 `Merge branch 'main' into dtlogsafety` (-)
-- d8ff3ef136 01-01 20:28 `Merge branch 'main' into dtbudget-gate` (-)
 <!-- statusgen:end -->
