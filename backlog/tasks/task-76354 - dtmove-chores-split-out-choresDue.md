@@ -25,6 +25,10 @@ verified: U
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/choresdue.go"
+  - "internal/bot/goal_drink_sites_test.go"
+result: "pure move: choresDue and tripState (173 lines with doc comments) from goal.go into internal/bot/choresdue.go, bodies byte-identical (every removed line present in the new file), goal_drink_sites_test.go reads the new file (+5). goal.go 173 lines shorter; knobs 0, paths 0; decisionbudget K 551 D 2231 L 562 unchanged. New file for dtarchtags: internal/bot/choresdue.go. Merged, not verified live; the commands-only pair and dtgolden are lab's (AC2 open)."
+partial: true
+partial_reason: "AC2 neutral pair and dtgolden are lab's"
 exclusive: []
 contracts: []
 ---
@@ -37,7 +41,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 File move only: choresDue and tripState out of goal.go (the one-integrator-a-day file) into internal/bot/choresdue.go (pure move); the function bodies are byte-identical apart from the receiver or package qualifier
+- [x] #1 File move only: choresDue and tripState out of goal.go (the one-integrator-a-day file) into internal/bot/choresdue.go (pure move); the function bodies are byte-identical apart from the receiver or package qualifier
 - [ ] #2 Proven neutral: go vet and go test -p 1 of the touched packages unchanged, commands-only pair identical on a pairable row, golden (dtgolden) unchanged
-- [ ] #3 New file paths listed in the result so dtarchtags adds them to tools/lanes/lanes.tsv with the hero lane tag (this card does not edit lanes.tsv)
+- [x] #3 New file paths listed in the result so dtarchtags adds them to tools/lanes/lanes.tsv with the hero lane tag (this card does not edit lanes.tsv)
 <!-- AC:END -->
