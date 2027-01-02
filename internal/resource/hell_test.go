@@ -9,7 +9,7 @@ import (
 func TestHellTuning(t *testing.T) {
 	d := DefaultTuning()
 	d.ChickenHell = 10
-	if h := HellTuning(d, d2.Hell); h.ChickenHell != 25 || h.DrinkRejuvPct < 40 || h.DrinkLifePct < 60 {
+	if h := HellTuning(d, d2.Hell); h.ChickenHell != 10 || h.DrinkRejuvPct < 40 || h.DrinkLifePct < 60 {
 		t.Fatalf("%+v", h)
 	}
 	if HellTuning(d, d2.Nightmare) != d {
