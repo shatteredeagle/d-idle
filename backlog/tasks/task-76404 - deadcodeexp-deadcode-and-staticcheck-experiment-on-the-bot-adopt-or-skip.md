@@ -21,7 +21,7 @@ ship: on
 evidence: probe doc with measured counts and the exact command line
 verified: U
 result: "adopt both as advisory: deadcode found 9 of 25 VETTED-DEAD (7 full, 2 partial), 0 wrongly dead; staticcheck 0 of 25 but 25 new U1000; cost seconds and under 4 GB; licences BSD-3 and MIT; offline probe, not verified live"
-controls: TODO
+controls: "free: static analysis of source, no game, no seeds; tools pinned to exact versions, same two commits and same flags for every count; host load 7 to 11 at nice 19; counts are exact, cost numbers are single runs"
 owns:
   - "docs/probes/dt-deadcode-experiment.md"
 exclusive: []
