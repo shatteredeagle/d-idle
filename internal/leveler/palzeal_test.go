@@ -54,13 +54,13 @@ func TestSelectionUnchangedForAllClasses(t *testing.T) {
 	}
 }
 
-// The metadata fills gaps only: a taken selector, a class with a default or an endgame table keeps its entry.
+// The metadata fills gaps only: a taken selector keeps its entry.
 func TestRegisterDataTablesFillsGapsOnly(t *testing.T) {
 	tbl := func(sel, extra string) *fstest.MapFile {
 		return &fstest.MapFile{Data: []byte(`{"build":"x","selector":"` + sel + `"` + extra + `}`)}
 	}
 	fsys := fstest.MapFS{
-		"build-a.json": tbl("zz-new", `,"endgame_for":"Paladin","default_for_class":"sorceress"`),
+		"build-a.json": tbl("zz-new", ""),
 		"build-b.json": tbl("fallback", ""),
 		"other.json":   tbl("zz-ignored", ""),
 	}
@@ -71,9 +71,6 @@ func TestRegisterDataTablesFillsGapsOnly(t *testing.T) {
 	}
 	if _, ok := buildFiles["zz-ignored"]; ok {
 		t.Error("non build- file registered")
-	}
-	if EndgameBuildName("paladin") != "paladin_hammerdin_endgame90" || DefaultBuildName("sorceress") != "fallback" {
-		t.Error("metadata overrode an existing class choice")
 	}
 }
 

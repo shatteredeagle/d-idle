@@ -27,11 +27,11 @@ func TestOffClassWeaponIsNeverBought(t *testing.T) {
 	spear := cand(2, "Spear", 3.6, true, d2.BodyRHand)
 	spear.Price = 281
 	spear.OffClass = true
-	got := PlanBuys(map[int]Cand{}, nil, []Cand{spear}, 2399)
+	got := PlanBuysFor("", 0, map[int]Cand{}, nil, []Cand{spear}, 2399)
 	if len(got) != 0 {
 		t.Fatalf("bought %v with only an off-class weapon on offer", got)
 	}
-	got = PlanBuys(map[int]Cand{}, nil, []Cand{spear, staff}, 2399)
+	got = PlanBuysFor("", 0, map[int]Cand{}, nil, []Cand{spear, staff}, 2399)
 	if len(got) != 1 || got[0].ID() != 1 {
 		t.Fatalf("buys %v", got)
 	}

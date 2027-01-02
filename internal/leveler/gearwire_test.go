@@ -31,14 +31,14 @@ func TestChooseGearKeepsQuiverAndBow(t *testing.T) {
 	quiver := Cand{Unit: d2.Unit{ID: 1}, Ranged: true, Usable: true, Score: 1, Slots: nil}
 	shield := cand(2, "shield", 50, true, d2.BodyLHand)
 	sword := cand(3, "sword", 50, true, d2.BodyRHand)
-	if sw := ChooseGear(map[int]Cand{d2.BodyLHand: quiver}, []Cand{shield}); len(sw) != 0 {
+	if sw := ChooseGearFor("", 0, map[int]Cand{d2.BodyLHand: quiver}, []Cand{shield}); len(sw) != 0 {
 		t.Fatalf("shield over quiver: %v", sw)
 	}
 	bow := quiver
-	if sw := ChooseGear(map[int]Cand{d2.BodyRHand: bow}, []Cand{sword}); len(sw) != 0 {
+	if sw := ChooseGearFor("", 0, map[int]Cand{d2.BodyRHand: bow}, []Cand{sword}); len(sw) != 0 {
 		t.Fatalf("sword over bow: %v", sw)
 	}
-	if sw := ChooseGear(map[int]Cand{}, []Cand{shield, sword}); len(sw) != 2 {
+	if sw := ChooseGearFor("", 0, map[int]Cand{}, []Cand{shield, sword}); len(sw) != 2 {
 		t.Fatalf("plain fill: %v", sw)
 	}
 }
