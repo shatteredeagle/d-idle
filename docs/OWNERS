@@ -440,12 +440,8 @@ internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
-internal/combat/dodge.go  credit-runner  missiledodgeretire
-internal/combat/dodge_test.go  credit-runner  missiledodgeretire
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
-internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
-internal/combat/fight.go  credit-runner  missiledodgeretire
 internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  mercdel3
 internal/combat/fighter.go  credit-runner  slchicken10
@@ -487,7 +483,6 @@ internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census2-bot
 internal/env/tuning_bot.go  credit-runner  dtdead-m5
 internal/env/tuning_combat.go  credit-runner  census1-hero
-internal/env/tuning_combat.go  credit-runner  missiledodgeretire
 internal/env/tuning_combat.go  credit-runner  slchicken10
 internal/env/tuning_ladder.go  credit-runner  census2-bot
 internal/env/tuning_leveler.go  credit-runner  census2-bot

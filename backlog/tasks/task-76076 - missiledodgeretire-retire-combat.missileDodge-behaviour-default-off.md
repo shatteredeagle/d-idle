@@ -1,7 +1,7 @@
 ---
 id: TASK-76076
 title: 'missiledodgeretire: retire combat.missileDodge, behaviour = default off'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-28T17:30:00Z'
@@ -32,6 +32,7 @@ exclusive: []
 contracts: []
 knob:
   - "combat.missileDodge"
+updated_date: '2027-01-02 15:42'
 ---
 
 ## Description

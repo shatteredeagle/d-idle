@@ -348,7 +348,6 @@
 | arenapool | proposed | - | `tools/provingground/arena.py`<br>`tools/provingground/arena_test.py` | - |
 | playcapunlock | proposed | - | `docs/design/playcap-unlock-rows-2026-12-27.md` | - |
 | autopayerwire | proposed | - | `cmd/d2bot/ladder.go` | - |
-| missiledodgeretire | proposed | - | `internal/combat/dodge.go`<br>`internal/combat/fight.go`<br>`internal/combat/dodge_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/env/tuning_combat.go` | - |
 | salerelease | proposed | - | `internal/vaultkeep/sale.go`<br>`internal/vaultkeep/sale_test.go` | - |
 | snapkeep3 | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`docs/probes/snapkeep-promote-gap-2026-12-28.md` | - |
 | playsession4h | proposed | - | `backlog/tasks` | - |
@@ -478,6 +477,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cbe8d3cf89 01-02 10:45 `Merge agent/missiledodge-retire: Merge branch 'main' into missiledodge-retire` (missiledodge-retire)
+- 988006c605 01-02 10:42 `Merge branch 'main' into missiledodge-retire` (-)
 - 14f2bf387f 01-02 10:34 `Merge agent/revivehold: Merge branch 'main' into revivehold` (revivehold)
 - 7664efe613 01-02 10:32 `Merge branch 'main' into revivehold` (-)
 - d66fb81f57 01-02 10:29 `Merge agent/mercleftovers: Merge branch 'main' into mercleftovers` (mercleftovers)
@@ -486,6 +487,4 @@
 - 0295fda9fb 01-02 09:02 `Merge branch 'main' into dtdecpages` (-)
 - 3989ebe9e5 01-02 04:20 `Merge agent/pair-finaltick2: Merge branch 'main' into pair-finaltick2` (pair-finaltick2)
 - 24c4f412c1 01-02 04:17 `Merge branch 'main' into pair-finaltick2` (-)
-- 0f02bc44ff 01-02 04:12 `Merge agent/d4rufffix: Merge branch 'main' into d4rufffix` (d4rufffix)
-- 0a72316f59 01-02 04:10 `Merge branch 'main' into d4rufffix` (-)
 <!-- statusgen:end -->
