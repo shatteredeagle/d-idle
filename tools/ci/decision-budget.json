@@ -141,7 +141,7 @@
  },
  "L": {
   "arm_default_pins": 531,
-  "arm_overrides": 1484,
+  "arm_overrides": 1481,
   "by_design": 18,
   "dark": 13,
   "ledger_rows": 31,
@@ -158,15 +158,15 @@
     "leveler": 82,
     "loot": 38,
     "nav": 161,
-    "resource": 59,
+    "resource": 58,
     "town": 95
    },
    "regex": "^\\s*(?:const\\s+)?[A-Za-z_]\\w*\\s*:?=\\s*-?\\d",
-   "total": 1067
+   "total": 1066
   },
   "sites": [
    {
-    "count": 20,
+    "count": 18,
     "globs": [
      "internal/**/*.go",
      "cmd/**/*.go"

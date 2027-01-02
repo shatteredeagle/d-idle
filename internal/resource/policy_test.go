@@ -254,6 +254,7 @@ func TestTownTripTrigger(t *testing.T) {
 
 func TestAbortFight(t *testing.T) {
 	tu := DefaultTuning()
+	tu.ChickenPct, tu.ChickenHell = 25, 30 // the lines these cases were written at; the global default is 10 since card chickenpct
 	fight := func(f func(*Input)) Input {
 		return with(func(i *Input) { i.Hostiles = 3; f(i) })
 	}

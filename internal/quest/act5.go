@@ -164,7 +164,3 @@ func Act5Handler(quest string) (Handler, bool) {
 var Act5Order = []string{
 	"act5_intro", "siege_harrogath", "rescue_arreat", "prison_of_ice", "betrayal_harrogath", "rite_of_passage", "eve_of_destruction",
 }
-
-// Act5Merc is Qual-Kehk's barbarian hire (price factor 9000, V hireling.txt; row U). Act 3's Iron Wolf is cheaper.
-var Act5Merc = Handler{Quest: "act5_merc", Name: "Hire a barbarian", Tag: "U",
-	Steps: []Step{{Kind: KHire, Labels: []string{"Bash"}, Tag: "U"}}}

@@ -18,18 +18,39 @@ card: "dtdead-m4"
 epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
-branch: agent/dtdead-m4
+branch: agent/deadm4
 lane: next
 verify_by:
   - "oracle:effcfg-golden"
   - "oracle:d2ddet-pair"
 verified: U
 owns:
+  - "docs/contracts/merc-policy.md"
   - "internal/merc/"
   - "internal/combat/mercfield.go"
   - "cmd/d2bot/mercwire.go"
+  - "cmd/d2bot/"
+  - "internal/bot/resource.go"
+  - "internal/quest/"
+  - "internal/town/merc.go"
+  - "internal/town/merc_test.go"
+  - "internal/town/palprobe_merc_test.go"
+  - "internal/d2dmerc/d2dmerc_test.go"
+  - "internal/watch/mercapi_test.go"
+  - "tools/ci/literalcount-baseline.json"
+  - "docs/merc-wire.md"
+  - "docs/merc.md"
+  - "docs/wiring.md"
+  - "docs/act2.md"
+  - "docs/gear-policy.md"
+  - "docs/difficulty.md"
 exclusive: []
-contracts: []
+contracts:
+  - "merc-policy"
+partial: true
+partial_reason: "M4-17 kept (Hirer.Rows is the live rehire refusal of M4-12; ParseOffers sits behind the merc.Reader.Offers interface method); M4-16 MercCandidates kept (Town.Hire reads it); M4-8 ladder enum value dead stays (other points use merc=dead); the paid-hire pieces merc.ShouldReplace/PlanStrip/LogHireWindow/LogStrip are now test-only (follow-up)"
+result: "Source: owner 2027-01-04, relayed by the coordinator: contract merc-policy.md revive line no longer requires a town portal. Deleted M4-1 MercDied, M4-2 MercAliveGate (+LowGold/DeadExtra), M4-3 auraplan.go, M4-4 Ctx.HaveTP, M4-5 Knobs.Auto, M4-6 mercWire.seen, M4-7 Ctx.BowOrJavelin (+AuraPrefs param), M4-8 mercWanted revive branch, M4-11 HireStep (+hirer, first-visit merc.json state), M4-16 MercWant.Pick/RowPicker/MercTypeLabel, M4-18 KHire/HireMerc/Act2Merc/Act3Merc/Act5Merc. 113 insertions, 1078 deletions (82/1034 in Go). Decision budget K 552 D 2233 L 562 before and after (no Tune knob row removed; deleted items are struct fields and code paths). config_hash 65ee39f6e4e7 unchanged. Merged, not verified live; golden/pair proofs land with the lab."
+evidence: "go vet of merc town quest d2dmerc bot cmd/d2bot watch task tools; go test -short -p 1 of the same: ok (cmd/d2bot TestBestiaryWiredWithTableAndRestart failed once in the full run, passes alone and on rerun); effcfg --app --check ok; decisionbudget ok; GOOS=windows vet ok"
 ---
 
 ## Description
@@ -40,7 +61,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
+- [x] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
 - [ ] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
 - [ ] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 17 lower (U); hire paths 7 to 0; merc.* knobs 32 to about 15 after dtmerc-owner
 - [ ] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)

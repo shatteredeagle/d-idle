@@ -6,10 +6,9 @@ import "d2lod-bot/internal/d2"
 // (reasoned, tune with the soak): nothing here is measured, the numbers come from the difficulty doc.
 
 const (
-	hellChickenFloor = 25 // never chicken below this life % in Hell (item 24)
-	hellRejuvPct     = 40 // Hell: rejuvenation from this life % (normal tuning 35)
-	hellLifePct      = 60 // Hell: healing potion from this life % (normal tuning 55)
-	hellRejuvLevel   = 45 // from this level a Hell character carries two rejuvenation columns
+	hellRejuvPct   = 40 // Hell: rejuvenation from this life % (normal tuning 35)
+	hellLifePct    = 60 // Hell: healing potion from this life % (normal tuning 55)
+	hellRejuvLevel = 45 // from this level a Hell character carries two rejuvenation columns
 
 	// ManaBurn* follow item 9/24: more than 20% of the mana pool gone in under 3 s means a mana burn unit is on us.
 	ManaBurnLossPct  = 20
@@ -22,13 +21,12 @@ const (
 	AntidoteResist = 25
 )
 
-// HellTuning raises the potion thresholds for Hell and leaves Normal/Nightmare untouched. The chicken line is
-// floored at 25% (item 24); the drink lines are a little higher because Hell hits harder than the potion gap.
+// HellTuning raises the potion thresholds for Hell and leaves Normal/Nightmare untouched. The chicken line is the
+// global one (card stagedfix2 removed the Hell floor of 25 so one Hell line exists, safety.go); the drink lines are a little higher because Hell hits harder than the potion gap.
 func HellTuning(t Tuning, d d2.Difficulty) Tuning {
 	if d != d2.Hell {
 		return t
 	}
-	t.ChickenHell = max(t.ChickenHell, hellChickenFloor)
 	t.DrinkRejuvPct = max(t.DrinkRejuvPct, hellRejuvPct)
 	t.DrinkLifePct = max(t.DrinkLifePct, hellLifePct)
 	return t
