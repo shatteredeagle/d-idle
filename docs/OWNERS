@@ -188,7 +188,6 @@ cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
-cmd/effcfg/  credit-runner  dtgolden
 cmd/effcfg/main.go  credit-runner  classhash
 cmd/effcfg/main.go  credit-runner  effcfghelp
 cmd/leakcheck/main.go  credit-runner  leakwords
@@ -266,7 +265,6 @@ docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
 docs/probes/dt-baseline.md  credit-runner  dtbaseline
 docs/probes/dt-corpus.md  credit-runner  dtcorpus
 docs/probes/dt-dark-rows.md  credit-runner  dtdark-rows
-docs/probes/dt-golden.md  credit-runner  dtgolden
 docs/probes/dt-labprod.md  credit-runner  dtlabprod
 docs/probes/dt-pairable-rows.md  credit-runner  dtpairrows
 docs/probes/dt-trip-rule.md  credit-runner  dttrip-rule
@@ -459,7 +457,6 @@ internal/d2dinput/pacer.go  credit-runner  ticksync1
 internal/d2dmerc/d2dmerc_test.go  credit-runner  dtdead-m4
 internal/d2dsrc/items.go  credit-runner  mercstatsrc
 internal/d2dsrc/items_test.go  credit-runner  mercstatsrc
-internal/decide/  credit-runner  dtgolden
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
